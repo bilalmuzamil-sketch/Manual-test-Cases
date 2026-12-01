@@ -1,0 +1,295 @@
+
+######## FOLDER 12: Release day (8)
+
+=== 10000881 v5 cb4 ub2 refs: SV-12309 (S7-N2)
+T: A customer that bills itself and goes on Credit Hold is refused an invoice with the same messages as before
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Customer "BT-REL-4 Solo" exists that no other test uses, on the COD credit term.
+- Work order R4 for "BT-REL-4 Solo" is in Complete with at least one line and bills itself. It is open in two browser tabs.
+STEPS:
+- In the first tab, open the Finance tab of work order R4.
+- In the second tab, open the customer page of "BT-REL-4 Solo", open "Edit Customer", set Credit Terms to Credit Hold and click "Save".
+- Switch to the first tab without reloading and click "Create Invoice".
+- Reload the first tab.
+EXP:
+- Step 1: "Create Invoice" is enabled and no Credit Hold banner shows.
+- Step 3: Invoicing is refused with "Cannot invoice this customer. Customer is on Credit Hold" and no invoice is created.
+- Step 4: The work order shows "This customer is on Credit Hold!" and is still Complete with no invoice. No "Change Bill To" button shows.
+OURS: Credit Hold is also checked when invoicing a self-billed work order
+
+=== 10005191 v1 cb2 ub2 refs: SV-12316 (S14-R1 S14-R2 S14-R3)
+T: On release day an asset's Work Orders tab also lists the earlier owner's work orders and adds a Customer filter
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- Asset "BT-REL-5 Unit" exists on production at "Location A". Before the release it belonged to customer "BT-REL-5 Old Owner", which had a work order on it, and then moved to customer "BT-REL-5 New Owner", which also has a work order on it. Both work orders are service work orders at "Location A", and you are on "Location A".
+- Before the release, a screenshot of the asset's Work Orders tab (opened from "BT-REL-5 New Owner") was saved, listing only the new owner's work orders.
+STEPS:
+- Open the asset page of "BT-REL-5 Unit" from "BT-REL-5 New Owner" and open its Work Orders tab.
+- Click the "Customer" chip.
+EXP:
+- Step 1: The tab lists the work orders of both "BT-REL-5 Old Owner" and "BT-REL-5 New Owner", where the saved screenshot listed only the new owner's.
+- Step 1: A chip reading "Customer: All customers" sits beside Status.
+- Step 2: The list offers "All customers" and both owners, A to Z.
+OURS: NONE
+
+=== 10005192 v1 cb2 ub2 refs: SV-12304 (S2-R1 S2-R6 S2-R7 S2-R8)
+T: On release day Edit Customer shows Bill Invoices To and hides an empty Address 2 behind a + button
+PRE:
+- You are logged in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+- Two customers exist that no other test uses: "BT-REL-6 Two Lines", with Address 1 and Address 2 saved (note the Address 2 value), and "BT-REL-6 One Line", with Address 1 only. On production after the release, use customers that were saved before the release; elsewhere any such customers will do.
+STEPS:
+- Open the customer page of "BT-REL-6 Two Lines" and open "Edit Customer".
+- Close Edit Customer without saving, open the customer page of "BT-REL-6 One Line" and open "Edit Customer".
+- Hover over the + button beside Address 1.
+- Click the + button.
+- Close Edit Customer without saving and open "Edit Customer" again.
+EXP:
+- Step 1: Address 2 shows with the noted value and an x button beside it. A "Bill Invoices To" field reads "This customer".
+- Step 2: Address 2 is hidden and a + button shows beside Address 1. A "Bill Invoices To" field reads "This customer".
+- Step 3: The tooltip reads "Add Address 2".
+- Step 4: An empty Address 2 field shows.
+- Step 5: Address 2 is hidden again behind the + button: nothing was saved.
+OURS: NONE
+
+=== 10005193 v1 cb2 ub2 refs: SV-12321 (S19-R6 S19-N1)
+T: On release day the invoice CSV export gains a last Service Customer column, blank for a self-billed invoice
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- A CSV export of the invoice list was taken on production shortly before the release and kept (below: the before file).
+- Customer "BT-REL-7 Solo" exists that no other test uses. Work order R7 for it is in Complete with at least one line and bills itself.
+STEPS:
+- Open work order R7, open the Finance tab and click "Create Invoice".
+- Export the invoice list to CSV with the existing invoice CSV export, for a date range that includes today.
+- Open the new file and the before file side by side.
+EXP:
+- Step 1: The invoice is created.
+- Step 3: The new file's heading row has the same columns in the same order as the before file's, plus one new last column, "Service Customer".
+- Step 3: Work order R7's invoice row reads "BT-REL-7 Solo" under "Customer" and is blank under "Service Customer".
+OURS: NONE
+
+=== 10005194 v1 cb2 ub2 refs: SV-12309 (S7-R1a)
+T: After release an invoice keeps its saved Bill To phone, while an invoice from before the release prints the current phone
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- Customer "BT-REL-8 Solo" exists on production with phone number 555-0101 saved, and bills itself.
+- Work order R8a for "BT-REL-8 Solo" was invoiced before the release.
+- Work order R8b for "BT-REL-8 Solo" was invoiced after the release, while the phone was 555-0101.
+STEPS:
+- Open the customer page of "BT-REL-8 Solo", open "Edit Customer", change the phone number to 555-0199 and click "Save".
+- Open work order R8a, open the Finance tab and open the invoice's printed document (PDF).
+- Open work order R8b, open the Finance tab and open the invoice's printed document (PDF).
+- Open the customer page of "BT-REL-8 Solo", open "Edit Customer", change the phone number back to 555-0101 and click "Save".
+EXP:
+- Step 1: The customer card shows 555-0199.
+- Step 2: The "Bill To" block prints 555-0199, the current phone.
+- Step 3: The "Bill To" block prints 555-0101, the phone saved when the invoice was created.
+- Step 4: The customer card shows 555-0101 again.
+OURS: NONE
+
+=== 10000877 v5 cb4 ub2 refs: SV-12289, SV-12305 (S3-R1 S3-R2)
+T: On release day existing work orders and part sales show Bill To reading This customer with unchanged totals
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- No setting for Bill To was changed on the production test account (Bill To has no feature flag).
+- Customer "BT-REL-1 Fleet" exists on production. An open work order (Estimate) for it, called work order R1, and an open part sale for it, called part sale R1, were made before the release; their totals were noted before the release.
+STEPS:
+- Open work order R1 and expand the Customer card.
+- Open the work order's Finance tab.
+- Open part sale R1 and expand its Customer card.
+- Read the part sale's total.
+EXP:
+- Step 1: A "Bill To" field shows under Authorizer, reading "This customer".
+- Step 2: The estimate total equals the total noted before the release, to the cent.
+- Step 3: A "Bill To" field shows under Authorizer, reading "This customer".
+- Step 4: The total equals the total noted before the release, to the cent.
+OURS: Existing work orders bill their own customer after the release
+
+=== 10000878 v5 cb4 ub2 refs: SV-12289, SV-12310, SV-12312 (S8-N2 S10-N1)
+T: On release day invoices created before the release keep their totals, balances and documents
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- Customer "BT-REL-2 Fleet" exists on production. Work order R2 for it was invoiced before the release. Before the release, its invoice PDF was saved and the invoice total, the invoice balance and the customer's balance on AR Aging were noted. The customer's phone has not changed since the PDF was saved.
+STEPS:
+- Open the customer page of "BT-REL-2 Fleet" and open its Invoices tab.
+- Open AR Aging and find "BT-REL-2 Fleet".
+- Open work order R2, open the Finance tab and open the invoice's printed document (PDF).
+EXP:
+- Step 1: Work order R2's invoice is listed with the same total and balance as noted before the release. The tab has no "Customer" column, since no row on it is billed for someone else.
+- Step 2: The customer's balance equals the balance noted before the release.
+- Step 3: The document matches the PDF saved before the release: the same single "Bill To" block naming "BT-REL-2 Fleet", the same totals, and no "Customer" block. On the legacy design the one difference is the heading "Remit Payment To", where the saved PDF reads "Remit payment to".
+OURS: Existing invoices and balances are unchanged after the release
+
+=== 10000880 v5 cb4 ub2 refs: SV-12289 (RELEASE-CREDITS)
+T: A credit on an invoice created before the release reduces that customer's revenue, as before
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- This test runs on production right after the Bill To release, on the production test account. The records below were made on production before the release. If they were not made before the release, or production cannot be used, mark the test Blocked.
+- Customer "BT-REL-3 Fleet" exists on production. Work order R3 for it was invoiced before the release for two parts: "BT-REL-3 Part One" at $260.00 and "BT-REL-3 Part Two" at $40.00 ($300.00 before tax), and is not paid.
+- "BT-REL-3 Fleet" has no other sales today, so its sales figure for today comes only from this credit.
+STEPS:
+- Open the shop's sales report that lists sales by customer, for today, and read the line of "BT-REL-3 Fleet" (if it has none, its sales for today are $0.00).
+- Open work order R3, open the Finance tab and issue a credit from the invoice for "BT-REL-3 Part Two" only, the way credits from an invoice are issued today.
+- Open the same sales report for today again.
+EXP:
+- Step 2: A credit of $40.00 is issued on the invoice.
+- Step 3: The sales of "BT-REL-3 Fleet" for today are $40.00 lower than in step 1 ($0.00 − $40.00 = −$40.00 when step 1 showed no line). No other customer's line moved.
+OURS: A credit on an invoice from before the release keeps today's revenue split
+
+######## FOLDER 13: What must not change (9)
+
+=== 10000882 v5 cb4 ub2 refs: SV-12289 (REGRESSION-TRUCK)
+T: The truck and its history stay with the customer when someone else pays
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Two customers exist that no other test uses: "BT-REG-1 Branch", with asset "BT-REG-1 Unit", and "BT-REG-1 Payer", with asset "BT-REG-1 Payer Unit".
+- Work order G1 for "BT-REG-1 Branch" on "BT-REG-1 Unit" is invoiced while billed to "BT-REG-1 Payer".
+STEPS:
+- Open the customer page of "BT-REG-1 Branch" and open its assets.
+- Open the customer page of "BT-REG-1 Payer" and open its assets.
+- Open the asset page of "BT-REG-1 Unit" and open its Work Orders tab.
+EXP:
+- Step 1: "BT-REG-1 Unit" is listed under "BT-REG-1 Branch".
+- Step 2: "BT-REG-1 Payer Unit" is listed; "BT-REG-1 Unit" is not: the truck did not move to the payer.
+- Step 3: Work order G1 is listed in the asset's history with "BT-REG-1 Branch" as its customer.
+OURS: The truck and its history stay with the customer when someone else pays
+
+=== 10000883 v5 cb4 ub2 refs: SV-12309 (S7-R3)
+T: Tax follows the customer: a tax-exempt Bill To is still charged tax on a taxable customer's job
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- A sales tax applies to parts at "Location A". Below it is taken as 5%; if the rate differs, use it and recompute the figures.
+- Two customers exist that no other test uses: "BT-REG-2 Branch", taxable, and "BT-REG-2 Payer", marked tax exempt in its customer tax settings. If the customer settings offer no way to mark a customer tax exempt, mark the test Blocked.
+- Work order G2 for "BT-REG-2 Branch" is in Complete with one part line at $100.00, and bills itself.
+STEPS:
+- Open work order G2 and read the tax and total on the Finance tab.
+- Expand the Customer card and pick "BT-REG-2 Payer" in the "Bill To" field.
+- Read the tax and total on the Finance tab again.
+- Click "Create Invoice".
+EXP:
+- Step 1: Tax $5.00 and total $105.00 ($100.00 + 5% of $100.00).
+- Step 2: The "Bill To" field reads "BT-REG-2 Payer".
+- Step 3: Tax is still $5.00 and the total still $105.00, the same as in step 1.
+- Step 4: The invoice is created with tax $5.00 and total $105.00.
+OURS: A tax-exempt payer is still charged tax on a taxable customer's job
+
+=== 10000884 v5 cb4 ub2 refs: SV-12289 (REGRESSION-ESTIMATEEMAIL)
+T: Estimate emails still go to the customer's contacts when someone else pays
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Two customers exist that no other test uses: "BT-REG-3 Branch", with contact "BT-REG-3 Branch Contact" who has an email address, and "BT-REG-3 Payer", with contact "BT-REG-3 Payer Contact" who has an email address.
+- Work order G3 for "BT-REG-3 Branch" is in Estimate with one line and bills itself.
+STEPS:
+- Open work order G3 and open the window that sends the estimate for approval by email.
+- Close the window without sending.
+- Expand the Customer card and pick "BT-REG-3 Payer" in the "Bill To" field.
+- Open the estimate send window again.
+EXP:
+- Step 1: "BT-REG-3 Branch Contact" is offered as a recipient; "BT-REG-3 Payer Contact" is not.
+- Step 3: The "Bill To" field reads "BT-REG-3 Payer".
+- Step 4: The recipients are the same as in step 1: "BT-REG-3 Branch Contact" is offered and "BT-REG-3 Payer Contact" is neither offered nor ticked.
+OURS: Estimate emails still go to the customer's contacts
+
+=== 10000885 v5 cb4 ub2 refs: SV-12289 (REGRESSION-STANDALONECREDIT)
+T: A credit with no invoice stays on the one customer it is added to
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Two customers exist that no other test uses: "BT-REG-4 Branch" and "BT-REG-4 Payer", neither holding any credit.
+- Work order G4 for "BT-REG-4 Branch" is in Estimate, billed to "BT-REG-4 Payer", so the customer has work billed to someone else.
+STEPS:
+- Open the customer page of "BT-REG-4 Branch" and read its available credit.
+- Add a $15.00 credit with no invoice (a goodwill credit) to "BT-REG-4 Branch", the way credits with no invoice are added today.
+- Open the customer page of "BT-REG-4 Payer" and read its available credit.
+EXP:
+- Step 1: The available credit is $0.00.
+- Step 2: The available credit of "BT-REG-4 Branch" is $15.00 ($0.00 + $15.00).
+- Step 3: The available credit of "BT-REG-4 Payer" is still $0.00.
+OURS: A standalone credit stays on one customer as today
+
+=== 10000886 v5 cb4 ub2 refs: SV-12289 (REGRESSION-LISTS)
+T: The Work Orders list, Board View and Tech View show no Bill To
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Three customers exist that no other test uses: "BT-REG-5 Branch", "BT-REG-5 Payer" and "BT-REG-5 Solo".
+- Work order G5a for "BT-REG-5 Branch" is Approved and billed to "BT-REG-5 Payer"; work order G5b for "BT-REG-5 Solo" is Approved and bills itself, as the baseline row.
+STEPS:
+- Open the Work Orders list and find work orders G5a and G5b.
+- Open Board View and find both cards.
+- Open Tech View and find work order G5a.
+EXP:
+- Step 1: G5a shows "BT-REG-5 Branch" as its customer and G5b shows "BT-REG-5 Solo"; both rows have the same columns. There is no "Bill To" column, and "BT-REG-5 Payer" is not named.
+- Step 2: G5a's card shows "BT-REG-5 Branch", laid out like G5b's card. No "Bill To" and no "BT-REG-5 Payer" show.
+- Step 3: G5a shows "BT-REG-5 Branch"; no "Bill To" and no "BT-REG-5 Payer" show.
+OURS: The Work Orders list, Board View and Tech View show no Bill To
+
+=== 10000887 v5 cb4 ub2 refs: SV-12289 (S10-N1 REGRESSION-IMPORTS)
+T: An imported historical invoice has no Bill To and keeps its imported values
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Customer "BT-REG-6 Fleet" exists that no other test uses, with one historical invoice imported through the organization's historical invoice import. Note the imported invoice's number and total from the import file. If the organization cannot import historical invoices, mark the test Blocked.
+STEPS:
+- Open the customer page of "BT-REG-6 Fleet" and open its Invoices tab.
+- Open the imported invoice.
+EXP:
+- Step 1: The imported invoice is listed with the number and total from the import file. The tab has no "Customer" column.
+- Step 2: The invoice names "BT-REG-6 Fleet" only, with the total from the import file, and no "Customer" block or second customer.
+OURS: An imported historical invoice has no Bill To and is unchanged
+
+=== 10000888 v5 cb4 ub2 refs: SV-12305 (S3-R6 S3-R8)
+T: New Work Order and New Part Sale add no field; a saved default applies quietly on create
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+- Three customers exist that no other test uses: "BT-REG-7 Branch", with asset "BT-REG-7 Unit", "BT-REG-7 Payer" and "BT-REG-7 Solo", with asset "BT-REG-7 Solo Unit".
+- "BT-REG-7 Branch" has "Bill Invoices To" saved as "BT-REG-7 Payer"; "BT-REG-7 Solo" has no saved default, as the baseline.
+STEPS:
+- Click "New Work Order" and pick "BT-REG-7 Solo" and "BT-REG-7 Solo Unit"; then close the window without saving.
+- Click "New Work Order" and pick "BT-REG-7 Branch" and "BT-REG-7 Unit".
+- Save the new work order and expand its Customer card.
+- Click "New Part Sale" and pick "BT-REG-7 Branch".
+- Save the new part sale and expand its Customer card.
+EXP:
+- Step 2: The window shows the same fields as in step 1, with no "Bill To" field.
+- Step 3: The "Bill To" field reads "BT-REG-7 Payer".
+- Step 4: The window shows no "Bill To" field.
+- Step 5: The "Bill To" field reads "BT-REG-7 Payer".
+OURS: New Work Order picks up a saved default without any new field
+
+=== 10000889 v7 cb4 ub2 refs: SV-12310, SV-12312 (S8-N1 S10-N1 S7-R3)
+T: A work order that bills its own customer invoices with the same totals and document layout as before
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- A sales tax applies to parts at "Location A". Below it is taken as 5%; if the rate differs, use it and recompute the figures.
+- The location's document design is modern and the location has a Remit To set (only read here; change nothing).
+- Customer "BT-REG-8 Solo" exists that no other test uses and bills itself. Work order G8 for it is in Complete with one part line at $100.00.
+STEPS:
+- Open work order G8 and read the total on the Finance tab.
+- Click "Create Invoice".
+- Open the new invoice's printed document (PDF).
+- Open the customer page of "BT-REG-8 Solo" and open its Invoices tab.
+EXP:
+- Step 1: Total $105.00 ($100.00 + 5% tax $5.00).
+- Step 2: The invoice is created for $105.00, the same as the estimate in step 1.
+- Step 3: The address row has a single "Bill To" block naming "BT-REG-8 Solo", joined with "Remit Payment To" in one box with a divider. No "Customer" block prints.
+- Step 4: The invoice is listed with total $105.00. The tab has no "Customer" column.
+OURS: A shop that never picks a payer sees today's invoice and totals
+
+=== 10005195 v1 cb2 ub2 refs: SV-12289 (REGRESSION-SALESREPORTS)
+T: Sales reports still name the customer the work was for when someone else pays
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Two customers exist that no other test uses: "BT-REG-9 Branch" and "BT-REG-9 Payer", neither with any sales today.
+- Work order G9 for "BT-REG-9 Branch" is in Complete with one part line at $100.00, billed to "BT-REG-9 Payer".
+STEPS:
+- Open the shop's sales report that lists sales by customer, for today, and look for both customers.
+- Open work order G9, open the Finance tab and click "Create Invoice".
+- Open the same sales report for today again.
+EXP:
+- Step 1: Neither "BT-REG-9 Branch" nor "BT-REG-9 Payer" has sales today.
+- Step 2: The invoice is created.
+- Step 3: "BT-REG-9 Branch" shows sales of $100.00 before tax ($0.00 + $100.00); "BT-REG-9 Payer" shows no sales.
+OURS: NONE

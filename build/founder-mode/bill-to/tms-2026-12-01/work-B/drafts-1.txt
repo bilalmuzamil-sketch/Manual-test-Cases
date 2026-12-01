@@ -1,0 +1,377 @@
+@@ 10000768 CORRECT
+TITLE: The send window lists the Bill To's contacts and ticks its Billing contact
+TAGS: title blocked bundle noresult
+PRE:
+- You are logged in as an Admin (the role opens work orders, their Finance tab and the invoice's send window, and edits customers and contacts).
+- A customer from older data has a contact whose Department is "Billing" and who has an email address. This release has no control to set a contact's Department, so use an existing one. Below they are called the payer and the Billing contact.
+- The payer also has a contact added for this test, first name "Aaa", last name "Aaa BT-S9-1", with an email address, so it comes first A to Z.
+- A customer that no other test uses, "BT-S9-1 Customer", has a contact "BT-S9-1 Own Contact" with an email address.
+- Work order 1 for "BT-S9-1 Customer" exists, invoiced, whose Customer card "Bill To" field was set to the payer before it was invoiced.
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+Close the window without sending.
+Open the payer's customer page.
+Delete the contact "Aaa Aaa BT-S9-1".
+EXP:
+1: =L 1
+2: =L 2
+3: The window closes and no email is sent.
+4: The payer's page lists the Billing contact and "Aaa Aaa BT-S9-1".
+5: =L 4
+
+@@ 10000769 CORRECT
+TITLE: With no Billing contact the first Bill To contact A to Z with an email is ticked
+TAGS: title
+PRE:
+=L
+STEPS:
+=L
+
+@@ 10000770 CORRECT
+TITLE: Extra recipients and For Customer attachments are sent only when chosen
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+Tick "Zack Young BT-S9-4".
+Type the extra address in the window's address field.
+Click Send.
+Open the invoice's email window again.
+Tick "Include 'For Customer' Attachments in email".
+Click Send.
+EXP:
+1: The Finance tab shows the invoice.
+2: =L 1
+3: =L 2
+4: =L 3
+5: =L 4
+6: =L 5
+7: "Include 'For Customer' Attachments in email" is ticked.
+8: =L 7
+
+@@ 10000771 CORRECT
+TITLE: With no Bill To contact email, nothing is ticked and a typed address gets it
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+Type the extra address in the window's address field.
+Click Send.
+EXP:
+1: The Finance tab shows the invoice.
+2: =L 1
+3: =L 2
+4: =L 3
+
+@@ 10000773 CORRECT
+TITLE: A self-billed invoice's send window lists the customer's own contacts
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Open the Finance tab.
+Open the invoice's email window.
+EXP:
+1: Work order 1 opens, Invoiced.
+2: =L 1
+3: The Finance tab shows the invoice.
+4: =L 2
+
+@@ 10005177 CORRECT
+TITLE: A Billing contact with no email is skipped for the first contact with an email
+TAGS: title blocked bundle noresult
+PRE:
+- You are logged in as an Admin (the role opens work orders, their Finance tab and the invoice's send window, and edits customers and contacts).
+- A customer from older data has a contact whose Department is "Billing" and who has no email address. This release has no control to set a contact's Department and this test does not edit that contact, so use an existing one. Below they are called the payer and the Billing contact.
+- The payer also has a contact added for this test, first name "Aaa", last name "Aaa BT-S9-7", with an email address, so it comes first A to Z among the contacts with an email.
+- A customer that no other test uses, "BT-S9-7 Customer", has a contact "BT-S9-7 Own Contact" with an email address.
+- Work order 1 for "BT-S9-7 Customer" exists, invoiced, whose Customer card "Bill To" field was set to the payer before it was invoiced.
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+Close the window without sending.
+Open the payer's customer page.
+Delete the contact "Aaa Aaa BT-S9-7".
+EXP:
+1: The Finance tab shows the invoice.
+2: =L 1
+3: The window closes and no email is sent.
+4: The payer's page lists the Billing contact and "Aaa Aaa BT-S9-7".
+5: =L 3
+
+@@ 10005178 CORRECT
+TITLE: A part sale invoice's send window ticks the Bill To's first contact A to Z
+TAGS: title
+PRE:
+=L
+STEPS:
+=L
+
+@@ 10005179 CORRECT
+TITLE: The send window never shows the customer's contacts while it loads
+TAGS: title
+PRE:
+- You are logged in as an Admin (the role opens work orders, their Finance tab and the invoice's send window).
+- A customer that no other test uses, "BT-S9-9 Payer", has one contact, "Bella Baker BT-S9-9", with an email address.
+- A customer that no other test uses, "BT-S9-9 Customer", has a contact "BT-S9-9 Own Contact" with an email address.
+- Work order 1 for "BT-S9-9 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-9 Payer" before it was invoiced.
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+EXP:
+1: The Finance tab shows the invoice.
+2: Watch the contact list until it fills: "BT-S9-9 Own Contact" is never listed, not even for a moment while the window opens.
+2: When the list has filled, "Bella Baker BT-S9-9" is listed and ticked.
+AUTO: AUTOMATION: HOLD - the loading state passes too fast to see by eye; checking that it shows needs developer tools, so it is a developer or automated check
+REFS: SV-12311 (S9-R5)
++WRONG: The case told the tester to slow the connection in Chrome DevTools (Network panel, Slow 3G) to see the loading state. A manual case may not need developer tools, and our library had already listed this behaviour as one a manual tester cannot see (NO-MANUAL-PROPOSAL, S9-06).
++CHANGED: Removed DevTools from the preconditions and steps; the case keeps the part a person can see (the customer's contacts never appear, the Bill To's contact ends up ticked) and is held for the loading-state part, which needs a developer or automated check.
++BASED: Rule 114: "No step may require what a manual tester cannot do: ... browser devtools"; "if it truly cannot be done by hand, mark the case AUTOMATION: HOLD - <reason>". PRD v21 S9-R5: "While the Bill To's contacts load, the window shows a loading state, never the customer's contacts."
+
+@@ 10005180 CORRECT
+TITLE: Self-billed send window ticks the same contacts on staging and production
+TAGS: title blocked r141 bundle
+PRE:
+- You can log in as the same Admin user on production and on staging, at a location of the same name on both.
+- Production still runs the release before Bill To, and staging runs the Bill To build.
+- Make sure the app's time-zone setting and your computer's time zone are the same on both environments.
+- On each environment, a customer that no other test uses, "BT-S9-10 Solo", bills itself and has two contacts with email addresses, added in this order: "Zack Young BT-S9-10" first, then "Bella Baker BT-S9-10", so the order they were added in differs from A to Z.
+- On each environment, work order 1 for "BT-S9-10 Solo" exists, invoiced, billing itself. The records are new and owned by this test, so nothing needs restoring.
+- Open both sides in the same sitting and take a screenshot of each send window.
+STEPS:
+On production, open work order 1's Finance tab.
+Open the invoice's email window.
+Take a screenshot of the window.
+Close the window without sending.
+On staging, open work order 1's Finance tab.
+Open the invoice's email window.
+Take a screenshot of the window.
+EXP:
+1: The Finance tab shows the invoice.
+2: The window lists "Zack Young BT-S9-10" and "Bella Baker BT-S9-10". Note which of them are ticked, or that none is.
+3: The screenshot shows the production window with its ticked contacts.
+4: The window closes and no email is sent.
+5: The Finance tab shows the invoice.
+6: The window lists "Zack Young BT-S9-10" and "Bella Baker BT-S9-10", and exactly the contacts noted in step 2 are ticked.
+7: The two screenshots show the same contacts ticked.
+
+@@ 10001738 CORRECT
+TITLE: Design: Long and special-character contact names stay in their send window rows
+TAGS: bundle stepfmt
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Open the invoice's email window.
+EXP:
+1: The Finance tab shows the invoice.
+2: =L 1
+
+@@ 10000774 CORRECT
+TITLE: An invoice billed to the payer sits on the payer's tab, A/R Aging and statement
+TAGS: title bundle r141date
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- You are on "Location A", and every record below was created while on "Location A", so the reports below include them.
+- Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so today's invoice cannot fall on another day.
+- Two customers exist that no other test uses, "BT-S10-1 Branch" and "BT-S10-1 Payer". Neither has any other invoice, deposit, payment or credit.
+- A work order for "BT-S10-1 Branch" on any of its assets, called work order 1, has "BT-S10-1 Payer" picked in the Customer card's "Bill To" field and was invoiced today for a total of $210.00 (set the part price so the total reads $210.00). Nothing is paid on it.
+STEPS:
+Open the Invoices tab of "BT-S10-1 Payer".
+Open the Invoices tab of "BT-S10-1 Branch".
+Open the A/R Aging report for today.
+Open the statement of "BT-S10-1 Payer" with today as its end date.
+Open the statement of "BT-S10-1 Branch" with today as its end date.
+
+@@ 10000777 CORRECT
+TAGS: bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Click "Add Deposit".
+Enter 50.00 as the amount.
+Pick any payment method.
+Save the deposit.
+Expand the Customer card.
+Hover over the "Bill To" field.
+Open the Deposits tab of "BT-S10-2 Payer".
+Open the Deposits tab of "BT-S10-2 Branch".
+EXP:
+1: The Finance tab shows no deposit.
+2: The deposit window opens.
+3: The amount reads 50.00.
+4: The payment method is picked.
+5: =L 2
+6: The "Bill To" field reads "BT-S10-2 Payer".
+7: =L 3
+8: =L 4
+9: =L 5
+
+@@ 10000778 CORRECT
+TAGS: bundle noresult
+PRE:
+=L
+STEPS:
+Open part sale 1's Finance tab.
+Issue a credit on the invoice for the returned part, the way a returned-parts credit is issued today.
+Open the credits of "BT-S10-3 Payer" on its customer page.
+Open the credits of "BT-S10-3 Branch" on its customer page.
+EXP:
+1: The Finance tab shows the $80.00 invoice.
+2: =L 2
+3: =L 3
+4: =L 4
+
+@@ 10000779 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open the Invoices tab of "BT-S10-4 Payer".
+Tick work order 1's invoice.
+Tick work order 2's invoice.
+Click "New Payment".
+Pick any payment method.
+Submit the payment for the full amount shown.
+Reload the Invoices tab of "BT-S10-4 Payer".
+EXP:
+1: =L 1
+2: Work order 1's row is ticked.
+3: =L 2
+4: =L 3
+5: The payment method is picked.
+6: =L 4
+7: =L 5
+
+@@ 10000780 CORRECT
+TITLE: Paying an invoice that moved to another payer is refused with an error toast
+TAGS: title blocked bundle noresult
+PRE:
+=L
+STEPS:
+In the first tab, tick work order 1's invoice.
+Click "New Payment".
+In the second tab, click "Reverse" on the invoice.
+Expand the Customer card.
+In the "Bill To" field, pick "BT-S10-5 New Payer".
+On the Finance tab, click "Create Invoice".
+In the first tab, pick any payment method.
+Submit the payment.
+Open the Payments tab of "BT-S10-5 Payer".
+Open the Invoices tab of "BT-S10-5 New Payer".
+EXP:
+1: Work order 1's invoice is ticked.
+2: =L 1
+3: The invoice is removed (answer yes if a confirmation shows) and work order 1 is Complete.
+4: The "Bill To" field reads "BT-S10-5 Payer" and is not locked.
+5: The "Bill To" field reads "BT-S10-5 New Payer".
+6: =L 4
+7: The payment method is picked.
+8: =L 5
+9: =L 6
+10: =L 7
+
+@@ 10000781 CORRECT
+TITLE: The payer's Invoices tab Customer column keeps the name saved on the invoice
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Open the Invoices tab of "BT-S10-6 Payer".
+Search the tab for work order 2's invoice number.
+Clear the search.
+Open the customer page of "BT-S10-6 Branch".
+Click "Edit Customer".
+Change its name to "BT-S10-6 Branch Renamed".
+Click "Save".
+Open the Invoices tab of "BT-S10-6 Payer" again.
+EXP:
+1: =L 1
+2: =L 2
+3: =L 3
+4: The customer page of "BT-S10-6 Branch" opens.
+5: The Edit Customer window opens.
+6: The name field reads "BT-S10-6 Branch Renamed".
+7: The window closes and the page shows "BT-S10-6 Branch Renamed".
+8: =L 5
+
+@@ 10000782 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open the Invoices tab of "BT-S10-7 Solo".
+Open the Invoices tab of "BT-S10-7 Payer".
+
+@@ 10000784 CORRECT
+TITLE: A credit from an invoice billed to the payer lowers the customer's sales
+TAGS: title bundle noresult r141date
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- You are on "Location A", and every record below was created while on "Location A", so the reports below include them.
+- Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so today's invoice and credit cannot fall on another day.
+- Two customers exist that no other test uses, "BT-S10-8 Branch" and "BT-S10-8 Payer". Neither has any other sale today.
+- A work order for "BT-S10-8 Branch", called work order 1, created after the release, has "BT-S10-8 Payer" picked as "Bill To" and was invoiced today for two parts: part 1 at $260.00 and part 2 at $40.00, total $300.00 (no tax, fees or shop supplies).
+STEPS:
+Open the Sales by Customer report for today.
+Open work order 1's Finance tab.
+Issue a credit on the invoice for part 2 returned, the way a returned-parts credit is issued today.
+Open the Sales by Customer report for today again.
+EXP:
+1: =L 1
+2: The Finance tab shows the $300.00 invoice.
+3: =L 3
+4: =L 4
+
+@@ 10000785 CORRECT
+TITLE: Payments and credits applied before the release stay as they were
+TAGS: blocked r141 hold_release
+PRE:
+- You are logged in as an Admin on the production test account, at the location where the records below were made.
+- Bill To has been released to production.
+- Before the release, work order 1 (for any customer) was invoiced and partly paid, and a credit was issued from the invoice of work order 2 (same customer). Screenshots taken before the release show work order 1's Finance tab (total, payment and balance), work order 2's Finance tab (the credit) and the Sales by Customer report for the day work order 2 was invoiced.
+- Make sure you use the same user, the same location, the same app time-zone setting and computer time zone, and the same report date as when those screenshots were taken. Take a screenshot of each screen below to keep beside the old ones.
+STEPS:
+Open work order 1's Finance tab.
+Open work order 2's Finance tab.
+Open the Sales by Customer report for the day work order 2 was invoiced.
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against records made before it
+
+@@ 10001737 CORRECT
+TITLE: Design: Long names stay inside the Invoices tab cells and the payment toast
+TAGS: title blocked bundle noresult
+PRE:
+=L
+STEPS:
+In the first tab, resize the window to 1536 pixels wide.
+Switch "Open only" off.
+Switch "Open only" on.
+Tick work order 1's invoice.
+Click "New Payment".
+In the second tab, click "Reverse" on the invoice.
+Expand the Customer card.
+Pick "BT-S10-9 Other Payer" in the "Bill To" field.
+On the Finance tab, click "Create Invoice".
+In the first tab, pick any payment method.
+Submit the payment.
+EXP:
+1: =L 1
+2: =L 2
+3: =L 3
+4: Work order 1's invoice is ticked.
+5: The "New Customer Payment" window lists work order 1's invoice.
+6: The invoice is removed (answer yes if a confirmation shows) and work order 1 is Complete.
+7: The "Bill To" field shows the long payer's name and is not locked.
+8: The "Bill To" field reads "BT-S10-9 Other Payer".
+9: Work order 1 is Invoiced again.
+10: The payment method is picked.
+11: =L 8
++NOTE: Question 16 (the Customer column and "Open only") is open; steps 2 and 3 judge only that headers do not move sideways, which question 16's option (a) and the current S10-N1 wording both expect while a billed-for-others invoice stays listed.

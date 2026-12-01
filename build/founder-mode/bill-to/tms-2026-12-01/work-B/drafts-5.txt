@@ -1,0 +1,432 @@
+@@ 10000881 CORRECT
+TITLE: A self-billed customer on Credit Hold is refused an invoice with today's texts
+FOLDER: Invoicing to the Bill To
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+In the first tab, open the Finance tab of work order R4.
+In the second tab, open the customer page of "BT-REL-4 Solo".
+Click "Edit Customer".
+Set Credit Terms to Credit Hold.
+Click "Save".
+Switch to the first tab without reloading.
+Click "Create Invoice".
+Reload the first tab.
+EXP:
+1: =L 1
+2: The customer page of "BT-REL-4 Solo" opens.
+3: The Edit Customer window opens.
+4: Credit Terms reads Credit Hold.
+5: The window closes and the customer page shows the Credit Hold term.
+6: The first tab still shows "Create Invoice" enabled and no Credit Hold banner.
+7: =L 3
+8: =L 4
++WRONG: The case sat under Release day for a release-day line that PRD v21 no longer has ("Credit Hold blocking Create Invoice is now also checked on the server. The same customers are blocked, with the same message (Story 7)." was removed). The check itself still stands.
++CHANGED: Kept the check (Vladimir's messages are the PRD's own words) and propose moving the case to the folder "Invoicing to the Bill To".
++BASED: PRD v21 S7-N2: "When the customer pays for itself, Credit Hold reads and blocks exactly as today ("This customer is on Credit Hold!", "Cannot invoice this customer. Customer is on Credit Hold")." S7-R10: "The server refuses an invoice for a Bill To on Credit Hold with M2, however the Credit Hold term is capitalized." PRD diff 14 Nov to 1 Dec: the release-day bullet about the server Credit Hold check was removed.
++NOTE: Folder move is a proposal for the QA lead (the case is batch B's; the target folder is batch A's).
+
+@@ 10005191 CORRECT
+TITLE: On release day an asset's Work Orders tab adds the earlier owner's work orders
+TAGS: title blocked hold_release r141 bundle
+PRE:
+- You are logged in as an administrator (a role with every permission), on the production test account at "Location A", right after the Bill To release.
+- Asset "BT-REL-5 Unit" exists on production at "Location A". Before the release it belonged to customer "BT-REL-5 Old Owner", which had a work order on it, and then moved to customer "BT-REL-5 New Owner", which also has a work order on it. Both work orders are service work orders at "Location A".
+- Before the release, a screenshot of the asset's Work Orders tab (opened from "BT-REL-5 New Owner") was saved, listing only the new owner's work orders. It was taken by the same user, at the same location, with the same Status filter you use now.
+STEPS:
+Open the Work Orders tab of asset "BT-REL-5 Unit" from the customer page of "BT-REL-5 New Owner".
+Take a screenshot of the tab.
+Click the "Customer" chip.
+EXP:
+1: =L 1
+2: The screenshot shows both owners' work orders; keep it beside the one saved before the release.
+3: =L 2
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against records made before it
+
+@@ 10005192 CORRECT
+TITLE: On release day Edit Customer shows Bill Invoices To and hides an empty Address 2
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open the customer page of "BT-REL-6 Two Lines".
+Click "Edit Customer".
+Close Edit Customer without saving.
+Open the customer page of "BT-REL-6 One Line".
+Click "Edit Customer".
+Hover over the + button beside Address 1.
+Click the + button.
+Close Edit Customer without saving.
+Click "Edit Customer" again.
+EXP:
+1: The customer page of "BT-REL-6 Two Lines" opens.
+2: =L 1
+3: The window closes.
+4: The customer page of "BT-REL-6 One Line" opens.
+5: =L 2
+6: =L 3
+7: =L 4
+8: The window closes.
+9: =L 5
+
+@@ 10005193 CORRECT
+TITLE: On release day the invoice CSV gains a last Service Customer column
+TAGS: title blocked hold_release r141 bundle
+PRE:
+- You are logged in as an administrator (a role with every permission), on the production test account at "Location A", right after the Bill To release.
+- A CSV export of the invoice list was taken on production shortly before the release and kept (below: the before file), by the same user, at the same location, with the same app time-zone setting and computer time zone you use now.
+- Customer "BT-REL-7 Solo" exists that no other test uses. Work order R7 for it is in Complete with at least one line and bills itself.
+STEPS:
+Open work order R7's Finance tab.
+Click "Create Invoice".
+Export the invoice list to CSV with the existing invoice CSV export, for a date range that includes today.
+Open the new file and the before file side by side.
+EXP:
+1: The Finance tab shows "Create Invoice".
+2: =L 1
+3: A CSV file downloads.
+4: =L 3
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against a file exported before it
+
+@@ 10005194 CORRECT
+TITLE: After release an invoice keeps its saved phone and an older one prints the new
+TAGS: title blocked bundle hold_release
+PRE:
+- You are logged in as an administrator (a role with every permission), on the production test account at "Location A", right after the Bill To release.
+- Make sure the organization's document design setting is modern: the legacy Bill To block prints no phone.
+- Customer "BT-REL-8 Solo" exists on production with phone number 555-0101 saved, and bills itself.
+- Work order R8a for "BT-REL-8 Solo" was invoiced before the release.
+- Work order R8b for "BT-REL-8 Solo" was invoiced after the release, while the phone was 555-0101.
+STEPS:
+Open the customer page of "BT-REL-8 Solo".
+Click "Edit Customer".
+Change the phone number to 555-0199.
+Click "Save".
+Open work order R8a's Finance tab.
+Open the invoice's printed document (PDF).
+Open work order R8b's Finance tab.
+Open the invoice's printed document (PDF).
+Open the customer page of "BT-REL-8 Solo".
+Click "Edit Customer".
+Change the phone number back to 555-0101.
+Click "Save".
+EXP:
+1: The customer page of "BT-REL-8 Solo" opens.
+2: The Edit Customer window opens.
+3: The phone field reads 555-0199.
+4: =L 1
+5: The Finance tab shows R8a's invoice.
+6: =L 2
+7: The Finance tab shows R8b's invoice.
+8: =L 3
+9: The customer page of "BT-REL-8 Solo" opens.
+10: The Edit Customer window opens.
+11: The phone field reads 555-0101.
+12: =L 4
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against an invoice made before it
++WRONG: The case did not fix the document design. PRD v19 says the legacy Bill To block prints no phone, so on a legacy shop both phone checks would fail for the wrong reason.
++CHANGED: Added the precondition that the design setting is modern.
++BASED: PRD v21 S7-R1: "The legacy design's Bill To block prints the same lines as today, with no phone." S7-R1a: "Every invoice created after release saves its Bill To phone, including an invoice a customer pays for itself. Invoices created before release keep printing the customer's current phone."
+
+@@ 10000877 CORRECT
+TITLE: On release day existing work orders and part sales show Bill To This customer
+TAGS: title blocked bundle hold_release r141
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit', on the production test account, right after the Bill To release.
+- No setting for Bill To was changed on the production test account (Bill To has no feature flag).
+- Customer "BT-REL-1 Fleet" exists on production. An open work order (Estimate) for it, called work order R1, and an open part sale for it, called part sale R1, were made before the release; their totals were noted before the release by the same user, at the same location you use now.
+STEPS:
+Open work order R1.
+Expand the Customer card.
+Open the work order's Finance tab.
+Open part sale R1.
+Expand its Customer card.
+EXP:
+1: Work order R1 opens.
+2: =L 1
+3: =L 2
+4: Part sale R1 opens, and its total equals the total noted before the release, to the cent.
+5: =L 3
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against records made before it
+
+@@ 10000878 CORRECT
+TITLE: On release day older invoices keep their totals, balances and documents
+TAGS: title blocked bundle hold_release r141
+PRE:
+- You are logged in as an administrator (a role with every permission), on the production test account at "Location A", right after the Bill To release.
+- Customer "BT-REL-2 Fleet" exists on production. Work order R2 for it was invoiced before the release. Before the release, its invoice PDF was saved and the invoice total, the invoice balance and the customer's balance on AR Aging were noted, by the same user, at the same location, with the same app time-zone setting and computer time zone, and with the same AR Aging date you use now. The customer's phone has not changed since the PDF was saved.
+STEPS:
+Open the Invoices tab of "BT-REL-2 Fleet".
+Open AR Aging.
+Open work order R2's Finance tab.
+Open the invoice's printed document (PDF).
+EXP:
+1: =L 1
+2: Find "BT-REL-2 Fleet": the customer's balance equals the balance noted before the release.
+3: The Finance tab shows the invoice.
+4: =L 3
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against records made before it
+
+@@ 10000880 CORRECT
+TITLE: A credit on an invoice from before the release lowers that customer's sales
+TAGS: title blocked bundle hold_release r141date
+PRE:
+- You are logged in as an administrator (a role with every permission), on the production test account at "Location A", right after the Bill To release.
+- Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so today's credit cannot fall on another day.
+- Customer "BT-REL-3 Fleet" exists on production. Work order R3 for it was invoiced before the release for two parts: "BT-REL-3 Part One" at $260.00 and "BT-REL-3 Part Two" at $40.00 ($300.00 before tax), and is not paid.
+- "BT-REL-3 Fleet" has no other sales today, so its sales figure for today comes only from this credit.
+STEPS:
+Open the shop's sales report that lists sales by customer, for today.
+Open work order R3's Finance tab.
+Issue a credit from the invoice for "BT-REL-3 Part Two" only, the way credits from an invoice are issued today.
+Open the same sales report for today again.
+EXP:
+1: The report opens; note the sales of "BT-REL-3 Fleet" for today ($0.00 if it has no line).
+2: The Finance tab shows the invoice.
+3: =L 2
+4: =L 3
+AUTO: AUTOMATION: HOLD - runs on production after the Bill To release, against an invoice made before it
+
+@@ 10000882 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open the Assets tab of "BT-REG-1 Branch".
+Open the Assets tab of "BT-REG-1 Payer".
+Open the Work Orders tab of asset "BT-REG-1 Unit".
+
+@@ 10000883 CORRECT
+TITLE: Tax follows the customer: a tax-exempt Bill To is still charged tax
+TAGS: title blocked bundle
+PRE:
+=L
+STEPS:
+Open work order G2's Finance tab.
+Expand the Customer card.
+Click the "Bill To" field.
+Pick "BT-REG-2 Payer".
+Reload the Finance tab.
+Click "Create Invoice".
+EXP:
+1: =L 1
+2: The "Bill To" field reads "This customer".
+3: The list opens.
+4: =L 2
+5: =L 3
+6: =L 4
+
+@@ 10000884 CORRECT
+TAGS: bundle noresult
+PRE:
+=L
+STEPS:
+Open work order G3.
+Open the window that sends the estimate for approval by email.
+Close the window without sending.
+Expand the Customer card.
+Click the "Bill To" field.
+Pick "BT-REG-3 Payer".
+Open the estimate send window again.
+EXP:
+1: Work order G3 opens, in Estimate.
+2: =L 1
+3: The window closes and nothing is sent.
+4: The "Bill To" field reads "This customer".
+5: The list opens.
+6: =L 3
+7: =L 4
+
+@@ 10000885 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open the credits of "BT-REG-4 Branch" on its customer page.
+Add a $15.00 credit with no invoice (a goodwill credit) to "BT-REG-4 Branch", the way credits with no invoice are added today.
+Open the credits of "BT-REG-4 Payer" on its customer page.
+
+@@ 10000886 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open the Work Orders list.
+Open Board View.
+Open Tech View.
+EXP:
+1: Find work orders G5a and G5b.
+1: =L 1
+2: Find both cards.
+2: =L 2
+3: Find work order G5a.
+3: =L 3
+
+@@ 10000887 CORRECT
+TAGS: blocked bundle
+PRE:
+=L
+STEPS:
+Open the Invoices tab of "BT-REG-6 Fleet".
+Open the imported invoice.
+
+@@ 10000888 CORRECT
+TITLE: New Work Order and New Part Sale add no Bill To field, a default still applies
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Click "New Work Order".
+Pick "BT-REG-7 Solo".
+Pick "BT-REG-7 Solo Unit".
+Close the window without saving.
+Click "New Work Order".
+Pick "BT-REG-7 Branch".
+Pick "BT-REG-7 Unit".
+Save the new work order.
+Expand its Customer card.
+Click "New Part Sale".
+Pick "BT-REG-7 Branch".
+Save the new part sale.
+Expand its Customer card.
+EXP:
+1: The New Work Order window opens.
+2: "BT-REG-7 Solo" is picked.
+3: "BT-REG-7 Solo Unit" is picked. Note the fields the window shows: there is no "Bill To" field.
+4: The window closes and no work order is made.
+5: The New Work Order window opens.
+6: "BT-REG-7 Branch" is picked.
+7: =L 2
+8: The work order is created for "BT-REG-7 Branch".
+9: =L 3
+10: =L 4
+11: "BT-REG-7 Branch" is picked.
+12: The part sale is created for "BT-REG-7 Branch".
+13: =L 5
+
+@@ 10000889 CORRECT
+TITLE: A self-billed work order invoices with the same totals and layout as before
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open work order G8's Finance tab.
+Click "Create Invoice".
+Open the new invoice's printed document (PDF).
+Open the Invoices tab of "BT-REG-8 Solo".
+
+@@ 10005195 CORRECT
+TAGS: bundle r141date
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so today's invoice cannot fall on another day.
+- Two customers exist that no other test uses: "BT-REG-9 Branch" and "BT-REG-9 Payer", neither with any sales today.
+- Work order G9 for "BT-REG-9 Branch" is in Complete with one part line at $100.00, billed to "BT-REG-9 Payer".
+STEPS:
+Open the shop's sales report that lists sales by customer, for today.
+Open work order G9's Finance tab.
+Click "Create Invoice".
+Open the same sales report for today again.
+EXP:
+1: =L 1
+2: The Finance tab shows "Create Invoice".
+3: =L 2
+4: =L 3
+
+@@ NEW-B19 NEW
+FOLDER: What must not change
+TITLE: The asset's Invoices tab names the customer the work was for, not the payer
+PRE:
+- You are logged in as an Admin (the role opens customers, assets and their tabs).
+- Two customers exist that no other test uses: "BT-REG-10 Branch", with an asset "BT-REG-10 Unit", and "BT-REG-10 Payer".
+- Work order 1 for "BT-REG-10 Branch" on "BT-REG-10 Unit" was invoiced while billed to "BT-REG-10 Payer".
+STEPS:
+Open the Invoices tab of asset "BT-REG-10 Unit" from the customer page of "BT-REG-10 Branch".
+EXP:
+1: Work order 1's invoice is listed, and its "Customer" column reads "BT-REG-10 Branch", not "BT-REG-10 Payer".
+REFS: SV-12289, SV-12310 (GOALS)
++WRONG: No case checked the asset's own Invoices tab, which the tech plan says would otherwise start naming the payer.
++CHANGED: New invariant case.
++BASED: PRD v21 Goals: "The truck's history, pricing and revenue stay with the customer the work was for on every invoice billed to someone else." Tech plan rev 4 D3: "The asset Invoices tab "Customer" column ... reads service_customer_company_name first (Phase 4), so the column keeps naming the customer the work was for." Jira SV-13231: "The asset Invoices tab "Customer" column still names the customer the work was for on a bill-to invoice." (Digest row 54.)
+
+@@ NEW-B20 NEW
+FOLDER: What must not change
+TITLE: The Customers list, asset Invoices tab and a contact page load with Bill To data
+PRE:
+- You are logged in as an Admin (the role opens customers, assets and contacts).
+- Two customers exist that no other test uses: "BT-REG-11 Branch", with an asset "BT-REG-11 Unit", a contact "BT-REG-11 Branch Contact" and "Bill Invoices To" saved as "BT-REG-11 Payer"; and "BT-REG-11 Payer".
+- Work order 1 for "BT-REG-11 Branch" on "BT-REG-11 Unit" was invoiced while billed to "BT-REG-11 Payer", with "BT-REG-11 Branch Contact" as its authorizer, so each page below holds Bill To data.
+STEPS:
+Open Customers.
+Search for "BT-REG-11".
+Open the Invoices tab of asset "BT-REG-11 Unit".
+Open the page of the contact "BT-REG-11 Branch Contact".
+EXP:
+1: The Customers list opens with no error message.
+2: Both "BT-REG-11 Branch" and "BT-REG-11 Payer" are listed, with no error message.
+3: Work order 1's invoice is listed, with no error message.
+4: The contact's page opens with its details and invoices, with no error message.
+REFS: SV-12289, SV-13235 (NFR-003)
++WRONG: No case checked the three pages the tech plan names as at risk when Bill To data exists.
++CHANGED: New invariant case (the forward half; the rollback half is a release check, not a tester's).
++BASED: Jira SV-13235: "The Customers list, the asset Invoices tab and the contact view load with Bill To rows (no 500s)." Tech plan rev 4 §7, manual checklist 12: "Pages with Bill To data load: Customers list, asset Invoices tab ("Customer" = the customer the work was for), contact view (D22, D3)." (Digest row 85.)
+
+@@ NEW-B21 NEW
+FOLDER: What must not change
+TITLE: Sales by Representative names the customer the work was for when another pays
+PRE:
+- You are logged in as an administrator (a role with every permission), on "Location A".
+- Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so today's invoice cannot fall on another day.
+- A staff member "BT-REG-12 Rep" can be picked as a sales representative.
+- Two customers exist that no other test uses, "BT-REG-12 Branch" and "BT-REG-12 Payer", neither with any sales today.
+- Work order 1 for "BT-REG-12 Branch" is in Complete with one part line at $100.00, its Sales Representative is "BT-REG-12 Rep", and it is billed to "BT-REG-12 Payer".
+STEPS:
+Open work order 1's Finance tab.
+Click "Create Invoice".
+Open the Sales by Representative report for today.
+EXP:
+1: The Finance tab shows "Create Invoice".
+2: The invoice is created.
+3: Under "BT-REG-12 Rep", work order 1's invoice names "BT-REG-12 Branch" as the customer, not "BT-REG-12 Payer".
+REFS: SV-12289, SV-13231 (OOS-REPORTS)
++WRONG: Sales by Customer was covered (10005195), but not Sales by Representative, which the tech plan changes the same way.
++CHANGED: New invariant case.
++BASED: PRD v21 Out of Scope: "Until then, sales reports name the customer the work was for." Tech plan rev 4 D3: "Sales by Customer / Sales by Representative read customer_company_name as the customer's label and switch to COALESCE(service_customer_company_name, customer_company_name)". Jira SV-13231: "Sales by Customer and Sales by Rep label bill-to invoices with the service customer." (Digest row 53.)
+
+@@ NEW-B22 NEW
+FOLDER: What must not change
+TITLE: The purchase order, statement and reminder send windows match production
+PRE:
+- You can log in as the same Admin user on production and on staging, at a location of the same name on both. Production still runs the release before Bill To; staging runs the Bill To build.
+- Make sure the app's time-zone setting and your computer's time zone are the same on both environments.
+- On each environment, a vendor "BT-REG-13 Vendor" with one contact that has an email address, and a purchase order for it, PO 1; and a customer "BT-REG-13 Customer" with one contact that has an email address and one unpaid invoice, so it has a statement and a reminder to send.
+- Open both sides in the same sitting and take a screenshot of each window.
+STEPS:
+On production, open PO 1's email window.
+Close the window without sending.
+On staging, open PO 1's email window.
+Close the window without sending.
+On production, open the statement email window of "BT-REG-13 Customer".
+Close the window without sending.
+On staging, open the statement email window of "BT-REG-13 Customer".
+Close the window without sending.
+On production, open the reminder email window of "BT-REG-13 Customer".
+Close the window without sending.
+On staging, open the reminder email window of "BT-REG-13 Customer".
+EXP:
+1: The window lists the vendor's contact. Take a screenshot.
+2: The window closes and nothing is sent.
+3: The window lists the same contact, ticked the same way, with the same fields and buttons in the same places as the production screenshot from step 1. Take a screenshot.
+4: The window closes and nothing is sent.
+5: The window lists the customer's contact. Take a screenshot.
+6: The window closes and nothing is sent.
+7: The window matches the production screenshot from step 5 in the same way as in step 3. Take a screenshot.
+8: The window closes and nothing is sent.
+9: The window lists the customer's contact. Take a screenshot.
+10: The window closes and nothing is sent.
+11: The window matches the production screenshot from step 9 in the same way as in step 3. Take a screenshot.
+REFS: SV-12289, SV-12311 (S9-N1)
++WRONG: No case checked that the other send windows, which share the invoice send window's parts, stay as they are.
++CHANGED: New invariant case, compared side by side with production under the same conditions.
++BASED: Tech plan rev 4 Phase 5: "SendEmailDialog.vue is not changed (shared with POs, statements, reminders)." PRD v21 Goals: "A shop that never picks a different Bill To sees every total, balance, report and document unchanged." (Digest row 61; Rule 141 for the comparison.)

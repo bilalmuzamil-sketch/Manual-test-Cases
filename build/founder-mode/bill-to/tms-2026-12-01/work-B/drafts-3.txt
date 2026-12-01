@@ -1,0 +1,488 @@
+@@ 10000807 CORRECT
+TITLE: Changing a work order's Bill To adds a Bill To changed entry with both links
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click the "Bill To" field.
+Pick "BT-S13-1 Payer".
+Open the Work Order Log from the work order's menu.
+Click "BT-S13-1 Payer" in the "Bill To changed" entry.
+EXP:
+1: Work order 1 opens.
+2: =L 1
+3: The list opens with "BT-S13-1 Branch (this customer)" first.
+4: =L 2
+5: =L 3
+6: =L 4
+
+@@ 10000809 CORRECT
+TITLE: Changing a part sale's Bill To adds a Bill To changed entry to its log
+TAGS: title bundle
+PRE:
+=L
+STEPS:
+Open part sale 1.
+Expand its Customer card.
+Click the "Bill To" field.
+Pick "BT-S13-2 Payer".
+Open the part sale's log.
+EXP:
+1: Part sale 1 opens.
+2: =L 1
+3: The list opens with "BT-S13-2 Branch (this customer)" first.
+4: =L 2
+5: =L 3
+
+@@ 10000810 CORRECT
+TITLE: Change Customer that moves the Bill To to the new default adds a log entry
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click "Change Customer" (the two arrows at the top right of the Customer card).
+Pick "BT-S13-3 Branch Two".
+Confirm the change.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens.
+2: =L 1
+3: The Change Customer window opens.
+4: "BT-S13-3 Branch Two" is picked.
+5: =L 3
+6: =L 4
+
+@@ 10000811 CORRECT
+TITLE: Plain Change Customer on a self-billed work order logs only the customer change
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click "Change Customer" (the two arrows at the top right of the Customer card).
+Pick "BT-S13-4 Branch Two".
+Confirm the change.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens.
+2: =L 1
+3: The Change Customer window opens.
+4: "BT-S13-4 Branch Two" is picked.
+5: =L 3
+6: =L 4
+
+@@ 10000812 CORRECT
+TAGS: blocked noresult
+PRE:
+=L
+STEPS:
+=L
+EXP:
+1: Work order 1 opens.
+2: =L 2
+
+@@ 10005186 CORRECT
+TITLE: Change Customer to a customer with a default adds a Bill To changed entry
+TAGS: title bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click "Change Customer" (the two arrows at the top right of the Customer card).
+Pick "BT-S13-7 Branch Two".
+Confirm the change.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens.
+2: =L 1
+3: The Change Customer window opens.
+4: "BT-S13-7 Branch Two" is picked.
+5: =L 3
+6: =L 4
+
+@@ 10001741 CORRECT
+TAGS: bundle
+PRE:
+=L
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click the "Bill To" field.
+Pick "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+Click the "Bill To" field.
+Pick the symbols customer.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens.
+2: =L 1
+3: The list opens.
+4: =L 2
+5: The list opens.
+6: =L 3
+7: =L 4
+
+@@ NEW-B10 NEW
+FOLDER: Work Order Log
+TITLE: Picking the current Bill To again adds no Bill To changed entry
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S13-8 Branch" and "BT-S13-8 Payer". Neither has a saved "Bill Invoices To".
+- An Open work order (Estimate) for "BT-S13-8 Branch", called work order 1, had its "Bill To" changed once from "This customer" to "BT-S13-8 Payer", so its log holds exactly one "Bill To changed" entry.
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click the "Bill To" field.
+Pick "BT-S13-8 Payer", the Bill To it already has.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens.
+2: The "Bill To" field reads "BT-S13-8 Payer".
+3: The list opens and "BT-S13-8 Payer" is in it.
+4: The "Bill To" field still reads "BT-S13-8 Payer".
+5: The log still holds exactly one "Bill To changed" entry, from "BT-S13-8 Branch" to "BT-S13-8 Payer": step 4 added none.
+REFS: SV-12315 (S13-R1)
++WRONG: No case checked that re-picking the same Bill To is not logged as a change.
++CHANGED: New case, with the existing entry as the control a tester can see.
++BASED: PRD v21 S13-R1: "Each Bill To change adds a "Bill To changed" entry on the work order or part sale log." Tech plan rev 4 Phase 1: "if (self::sameNullableUuid($new, $this->getBillToCompanyId())) { return null; }   // no-op" (digest row 30: picking the current Bill To is no change).
+
+@@ NEW-B11 NEW
+FOLDER: Work Order Log
+TITLE: Change Customer on an invoiced bill-to work order logs its Bill To change
+PRE:
+- You are logged in as an Admin (the role changes a work order's customer and has 'View History Logs' and 'Customers → View').
+- Four customers exist that no other test uses: "BT-S13-9 Branch One" with "Bill Invoices To" saved as "BT-S13-9 Payer One", and "BT-S13-9 Branch Two" with "Bill Invoices To" saved as "BT-S13-9 Payer Two".
+- Work order 1 for "BT-S13-9 Branch One", created after its default was saved (so it bills "BT-S13-9 Payer One"), is Invoiced, with no deposit, payment or credit.
+STEPS:
+Open work order 1.
+Expand its Customer card.
+Click "Change Customer" (the two arrows at the top right of the Customer card).
+Pick "BT-S13-9 Branch Two".
+Confirm the change.
+Open the Work Order Log from the work order's menu.
+EXP:
+1: Work order 1 opens, Invoiced.
+2: The "Bill To" field reads "BT-S13-9 Payer One" and is locked.
+3: The Change Customer window opens.
+4: "BT-S13-9 Branch Two" is picked.
+5: The work order's customer is "BT-S13-9 Branch Two", and the locked "Bill To" field still reads "BT-S13-9 Payer One", the invoice's Bill To.
+6: The log shows the customer change from "BT-S13-9 Branch One" to "BT-S13-9 Branch Two".
+6: It also shows a "Bill To changed" entry from "BT-S13-9 Payer One" to "BT-S13-9 Payer Two", each a link.
+REFS: SV-12315, SV-12308, SV-12307 (S13-R3 S6-R1 S6-N1 S5-R1a)
++WRONG: No case covered the log when Change Customer moves the Bill To of a work order that is already invoiced.
++CHANGED: New case: the log records the work order's own Bill To change while the locked field keeps showing the invoice's Bill To.
++BASED: PRD v21 S13-R3: "A Change Customer that moves the Bill To other than simply with the customer adds the same entry." S6-R1: "If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default". S6-N1: "Story 6's rules apply in every status, Invoiced included, but an issued invoice never changes: it keeps its Bill To." S5-R1a: "While Invoiced, the field shows the invoice's Bill To, even if Change Customer has since moved the work order's Bill To (S6-N1)." Tech plan D23: "The audit log and Change Customer keep using the work order's own value." (Digest row 36.)
++NOTE: The second precondition names four customers in two pairs; every one is used in the steps or results.
+
+@@ 10000813 CORRECT
+TITLE: The asset Work Orders tab lists every owner's work orders at this location
+TAGS: title blocked bundle noresult
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-1 Unit" from the customer page of "BT-S14-1 Owner".
+Resize the browser window to 1600 pixels wide.
+In the tab's Search, type the characters that work order 1's and work order 2's numbers start with in common (for example the location prefix).
+In the header, switch the location to "Location B".
+Open the Work Orders tab of "BT-S14-1 Unit" again.
+EXP:
+1: =L 1
+2: =L 2
+3: =L 3
+4: The header shows "Location B".
+5: =L 5
+
+@@ 10000816 CORRECT
+TITLE: The Customer chip lists customers and Bill Tos A to Z and filters by either
+TAGS: title blocked bundle
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-2 Unit" from the customer page of "BT-S14-2 Mesa Owner".
+Click the "Customer" chip.
+Tick "BT-S14-2 Alder Payer".
+Click outside the panel.
+Click the "Customer" chip.
+Tick "BT-S14-2 Zinnia Previous Owner".
+Click outside the panel.
+EXP:
+1: =L 1
+2: =L 2
+3: =L 3
+4: =L 4
+5: The panel opens with "BT-S14-2 Alder Payer" ticked.
+6: "BT-S14-2 Zinnia Previous Owner" is ticked as well as "BT-S14-2 Alder Payer".
+7: =L 6
+
+@@ 10000819 CORRECT
+TAGS: bundle noresult
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-5 Unit" from the customer page of "BT-S14-5 Owner".
+Click the "Customer" chip.
+Open work order 9.
+Expand its Customer card.
+Click the "Bill To" field.
+Pick "BT-S14-5 Quillfeather Fleet".
+Open the Work Orders tab of "BT-S14-5 Unit" again.
+Click the "Customer" chip.
+Type "Quillfeather" in the chip's search box.
+EXP:
+1: =L 1
+2: =L 2
+3: Work order 9 opens.
+4: The "Bill To" field reads "This customer".
+5: The list opens.
+6: =L 4
+7: 9 rows are listed, and work order 9's Bill To cell reads "BT-S14-5 Quillfeather Fleet".
+8: =L 5
+9: =L 6
+
+@@ 10000823 CORRECT
+TAGS: blocked bundle
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-3 Unit One" from the customer page of "BT-S14-3 Owner".
+Click the "Customer" chip.
+Tick "BT-S14-3 Previous Owner".
+Click outside the panel.
+Open the Work Orders tab of "BT-S14-3 Unit Two".
+Open the Work Orders tab of "BT-S14-3 Unit One" again.
+EXP:
+1: =L 1
+2: The panel opens with "All customers" ticked.
+3: =L 2
+4: =L 3
+5: =L 4
+6: =L 5
+
+@@ 10000824 CORRECT
+TAGS: blocked bundle
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-4 Unit" from the customer page of "BT-S14-4 Owner".
+Click the "Customer" chip.
+Tick "BT-S14-4 Previous Owner".
+Click outside the panel.
+Add "Imported" to the Status filter.
+Remove "Imported" from the Status filter.
+EXP:
+1: =L 1
+2: The panel opens with "All customers" ticked.
+3: =L 2
+4: =L 3
+5: =L 4
+6: =L 5
+
+@@ 10000825 CORRECT
+TITLE: The Bill To column shows even before the rows that bill someone else load
+TAGS: title blocked bundle
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Three customers exist that no other test uses: "BT-S14-6 Owner", "BT-S14-6 Payer One" and "BT-S14-6 Payer Two", none with a saved "Bill Invoices To".
+- An asset "BT-S14-6 Unit" of "BT-S14-6 Owner" has enough work orders at this location (at least 30) that the tab does not show them all at once. All bill "BT-S14-6 Owner" except the two newest: one billed to "BT-S14-6 Payer One", the newest billed to "BT-S14-6 Payer Two". Because the tab lists oldest first, those two rows are not among the rows that show first.
+STEPS:
+Open the Work Orders tab of asset "BT-S14-6 Unit" from the customer page of "BT-S14-6 Owner".
+Scroll the tab to its last rows (or open its last page) until the two newest work orders show.
+EXP:
+1: =L 1
+2: =L 2
+
+@@ 10001742 CORRECT
+TITLE: Design: Long names stay in their asset tab cells and nothing moves sideways
+TAGS: title bundle design
+PRE:
+=L
+STEPS:
+Open the Work Orders tab of asset "BT-S14-7 Unit" from the customer page of "BT-S14-7 Owner".
+Take a screenshot of the page.
+Click the "Customer" chip.
+Tick "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+Click outside the panel.
+Add "Imported" to the Status filter.
+EXP:
+1: A "Bill To" column shows after Customer. Each long name stays inside its own Bill To cell: no part of it covers the next column or the row under it.
+1: The symbols customer's name shows exactly as saved: the & " ' < > characters appear as typed, not turned into other characters or codes.
+2: =L 2
+3: =L 3
+4: =L 4
+5: =L 5
+6: =L 6
++WRONG: Step 1 also expected "The last columns run past the right edge and the table scrolls sideways." That is how the design shows it, but whether sideways scrolling at 1440 pixels is accepted is our open question 10 to the PO.
++NOTE: Question 17 (the Bill To column after filtering) does not change these results: the filtered list in step 5 still holds a row that bills someone else.
+
+@@ NEW-B12 NEW
+FOLDER: Asset Work Orders tab - whole history and Customer filter
+TITLE: The Customer filter is not remembered when you come back to the same asset
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Two customers exist that no other test uses, "BT-S14-8 Previous Owner" and "BT-S14-8 Owner", neither with a saved "Bill Invoices To".
+- An asset "BT-S14-8 Unit" first belonged to "BT-S14-8 Previous Owner" (work order 1 at this location, older) and now belongs to "BT-S14-8 Owner" (work order 2 at this location, newer). Both bill their own customer.
+STEPS:
+Open the Work Orders tab of asset "BT-S14-8 Unit" from the customer page of "BT-S14-8 Owner".
+Click the "Customer" chip.
+Tick "BT-S14-8 Previous Owner".
+Click outside the panel.
+Open the customer page of "BT-S14-8 Owner".
+Open the Work Orders tab of asset "BT-S14-8 Unit" again.
+EXP:
+1: Work order 1 and work order 2 are listed: 2 rows.
+2: The panel opens with "All customers" ticked.
+3: "BT-S14-8 Previous Owner" is ticked and the panel shows "1 selected".
+4: Only work order 1 is listed: 1 row.
+5: The customer page of "BT-S14-8 Owner" opens.
+6: The chip reads "Customer: All customers" and work order 1 and work order 2 are both listed again: 2 rows.
+REFS: SV-12316 (S14-R7)
++WRONG: No case checked that the Customer filter resets on the same asset; only opening another asset was covered.
++CHANGED: New case: leave the asset and come back; the filter is back to All customers.
++BASED: PRD v21 S14-R7: "The Customer filter resets when another asset is opened." Tech plan rev 4 D9: "the Customer chip is local state (not saved to the account) so it resets per asset"; Phase 7: "kept out of useReportFilters' account persistence ... so it resets per asset (S14-R7)" (digest row 65).
+
+@@ 10000832 CORRECT
+TITLE: The payer's portal contact can pay its invoice and sees no other job
+TAGS: title noresult
+PRE:
+- The customer portal runs the release with Bill To support, and the shop uses it.
+=L-The shop uses the customer portal.
+=L
+STEPS:
+=L
+EXP:
+1: The portal opens for "BT-S16-1 Payer Contact".
+2: =L 2
+3: =L 3
+4: =L 4
++WRONG: The precondition did not say the portal must run the release that carries Bill To; the PRD makes the portal app's part of Story 16 a release dependency.
++CHANGED: Added that precondition.
++BASED: PRD v21 Story 16, Release dependency: "the customer portal app ships S16-R1 to S16-R6" (widened from S16-R2 to S16-R4 and S16-R6 on 27 Nov, change log).
+
+@@ 10000838 CORRECT
+TAGS: blocked bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Create a customer portal deposit link for $25.00 (today's deposit link action).
+In the second browser, open the deposit link.
+Pay the $25.00 with the test card.
+Open the Deposits tab of "BT-S16-5 Payer".
+Open the Deposits tab of "BT-S16-5 Fleet".
+EXP:
+1: The Finance tab shows no deposit.
+2: A $25.00 deposit link is made.
+3: =L 3
+4: =L 4
+5: =L 5
+6: =L 6
+
+@@ 10000839 CORRECT
+TITLE: A self-billed customer's portal contact sees Pay and no Billed to line
+TAGS: title noresult
+PRE:
+=L
+STEPS:
+=L
+EXP:
+1: The portal opens for "BT-S16-6 Solo Contact".
+2: =L 2
+3: =L 3
+
+@@ 10005188 CORRECT
+TITLE: The payer's portal contact pays several invoices, including one for other work
+TAGS: title blocked noresult
+PRE:
+=L
+STEPS:
+=L
+EXP:
+1: The portal opens for "BT-S16-7 Payer Contact".
+2: =L 2
+
+@@ 10000833 CORRECT
+TITLE: The customer's contact sees bill-to invoices read-only and pays only its own
+TAGS: title blocked noresult
+PRE:
+=L
+STEPS:
+=L
+EXP:
+1: The portal opens for "BT-S16-2 Fleet Contact".
+2: =L 2
+3: =L 3
+4: =L 4
+
+@@ 10000834 CORRECT
+TAGS: blocked noresult
+PRE:
+=L
+STEPS:
+=L
+EXP:
+1: The Finance tab shows "Create Invoice".
+2: =L 2
+3: =L 3
+4: =L 4
+
+@@ 10000837 CORRECT
+TITLE: A deposit link paid after the Bill To changed is refused and records nothing
+TAGS: title blocked bundle noresult
+PRE:
+=L
+STEPS:
+Open work order 1's Finance tab.
+Create a customer portal deposit link for $25.00 (today's deposit link action).
+Expand the Customer card.
+Click the "Bill To" field.
+Pick "BT-S16-4 New Payer".
+In the second browser, open the deposit link.
+Pay the $25.00 with the test card.
+Reload work order 1's Finance tab.
+EXP:
+1: The Finance tab shows no deposit.
+2: =L 2
+3: The "Bill To" field reads "BT-S16-4 Payer".
+4: The list opens: the field is not locked, because no deposit is held.
+5: The "Bill To" field reads "BT-S16-4 New Payer".
+6: =L 4
+7: =L 5
+8: =L 6
+
+@@ NEW-B13 NEW
+FOLDER: Customer portal
+TITLE: A deposit link paid after Change Customer on an invoiced work order
+PRE:
+- The shop uses the customer portal, and the portal runs the release with Bill To support.
+- You are logged in as an Admin (the role creates deposit links, invoices and changes a work order's customer).
+- Four customers exist that no other test uses: "BT-S16-8 Branch One" with "Bill Invoices To" saved as "BT-S16-8 Payer One", and "BT-S16-8 Branch Two" with "Bill Invoices To" saved as "BT-S16-8 Payer Two".
+- Work order 1 for "BT-S16-8 Branch One", created after its default was saved (so it bills "BT-S16-8 Payer One"), is Complete with no deposit.
+- A second browser (or a private window) is open for the portal payment page, and a test card is available.
+STEPS:
+Open work order 1's Finance tab.
+Create a customer portal deposit link for $25.00 (today's deposit link action).
+Click "Create Invoice".
+Click "Change Customer" (the two arrows at the top right of the Customer card).
+Pick "BT-S16-8 Branch Two".
+Confirm the change.
+In the second browser, open the deposit link.
+Pay the $25.00 with the test card.
+EXP:
+1: The Finance tab shows no deposit.
+2: A $25.00 deposit link is made while "BT-S16-8 Payer One" is the Bill To.
+3: The invoice is created, billed to "BT-S16-8 Payer One".
+4: The Change Customer window opens.
+5: "BT-S16-8 Branch Two" is picked.
+6: The work order's customer is "BT-S16-8 Branch Two"; its own Bill To has moved to "BT-S16-8 Payer Two" while the invoice keeps "BT-S16-8 Payer One".
+7: The portal payment page for $25.00 opens.
+8: As S16-R7 is written: the payment is refused with "This work order is now billed to another customer. Contact the shop." and no deposit is recorded.
+AUTO: AUTOMATION: HOLD - waiting on the PO: on an invoiced work order, which Bill To the deposit link check compares (open item from the tech plan digest, row 39)
+REFS: SV-12318, SV-12308 (S16-R6 S16-R7 S6-R1 S10-R2)
++WRONG: No case covered a deposit link paid after Change Customer moved the Bill To of an invoiced work order; the PRD and the tech plan read differently here.
++CHANGED: New held case written to the PRD's words; it is released or changed when the PO answers.
++BASED: PRD v21 S16-R7: "If the work order's Bill To has changed since, paying the link is refused with G3 before any card is charged; no deposit is recorded." Tech plan D19: the check "compares bill_to_company_id with the work order's current receivable", which D18 makes the invoice's once invoiced (digest row 39, DIVERGE open).

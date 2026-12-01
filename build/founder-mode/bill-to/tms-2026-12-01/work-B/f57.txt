@@ -1,0 +1,414 @@
+
+######## FOLDER 5: Work Order Log (7)
+
+=== 10000807 v7 cb4 ub2 refs: SV-12315 (S13-R1 S13-R2)
+T: Changing a work order's Bill To adds a Bill To changed entry to the Work Order Log, with both customers as links
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S13-1 Branch" and "BT-S13-1 Payer". Neither has a saved "Bill Invoices To". "BT-S13-1 Branch" has an asset, "BT-S13-1 Unit".
+- An Open work order (Estimate) for "BT-S13-1 Branch" on "BT-S13-1 Unit" bills itself. Below it is called work order 1.
+STEPS:
+- Open work order 1 and expand its Customer card.
+- Click the "Bill To" field and pick "BT-S13-1 Payer".
+- Open the Work Order Log from the work order's menu.
+- Click "BT-S13-1 Payer" in the "Bill To changed" entry.
+EXP:
+- Step 1: The "Bill To" field under Authorizer reads "This customer".
+- Step 2: The "Bill To" field reads "BT-S13-1 Payer".
+- Step 3: The newest entry has the Event "Bill To changed". Its Details read "Bill To:" then "BT-S13-1 Branch", an arrow, then "BT-S13-1 Payer".
+- Step 3: Both customer names in the entry are links.
+- Step 4: The customer page of "BT-S13-1 Payer" opens.
+OURS: Changing the Bill To adds a Bill To changed entry to the log
+
+=== 10000809 v7 cb4 ub2 refs: SV-12315 (S13-R1 S13-R2)
+T: Changing a part sale's Bill To adds a Bill To changed entry to the part sale's log
+PRE:
+- You are logged in as a user whose role has 'Part sales → Create & Edit', 'View History Logs' and 'Customers → View'.
+- Two customers exist that no other test uses, "BT-S13-2 Branch" and "BT-S13-2 Payer". Neither has a saved "Bill Invoices To".
+- An open part sale for "BT-S13-2 Branch" bills itself. Below it is called part sale 1.
+STEPS:
+- Open part sale 1 and expand its Customer card.
+- Click the "Bill To" field and pick "BT-S13-2 Payer".
+- Open the part sale's log.
+EXP:
+- Step 1: The "Bill To" field under Authorizer reads "This customer".
+- Step 2: The "Bill To" field reads "BT-S13-2 Payer".
+- Step 3: The newest entry is "Bill To changed", with "Bill To:" from "BT-S13-2 Branch" to "BT-S13-2 Payer", each a link.
+OURS: Changing a part sale's Bill To adds the entry to its log
+
+=== 10000810 v5 cb4 ub2 refs: SV-12315, SV-12308 (S13-R3 S6-R1)
+T: Change Customer that moves the Bill To to the new customer's default adds a Bill To changed entry
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Four customers exist that no other test uses: "BT-S13-3 Branch One", "BT-S13-3 Payer One", "BT-S13-3 Branch Two" and "BT-S13-3 Payer Two".
+- "BT-S13-3 Branch One" has "Bill Invoices To" saved as "BT-S13-3 Payer One" and an asset, "BT-S13-3 Unit". "BT-S13-3 Branch Two" has "Bill Invoices To" saved as "BT-S13-3 Payer Two".
+- An Open work order (Estimate) for "BT-S13-3 Branch One" on "BT-S13-3 Unit", created after the default was saved, so it bills "BT-S13-3 Payer One". It holds no deposit. Below it is called work order 1.
+STEPS:
+- Open work order 1 and expand its Customer card.
+- Click Change Customer (the two arrows at the top right of the Customer card).
+- Pick "BT-S13-3 Branch Two" and confirm the change.
+- Open the Work Order Log from the work order's menu.
+EXP:
+- Step 1: The "Bill To" field reads "BT-S13-3 Payer One".
+- Step 3: The work order's customer is "BT-S13-3 Branch Two" and the "Bill To" field reads "BT-S13-3 Payer Two".
+- Step 4: The log shows the customer change entry from "BT-S13-3 Branch One" to "BT-S13-3 Branch Two".
+- Step 4: It also shows a "Bill To changed" entry with "Bill To:" from "BT-S13-3 Payer One" to "BT-S13-3 Payer Two", each a link.
+OURS: Change Customer that moves the Bill To to a new default logs it
+
+=== 10000811 v5 cb4 ub2 refs: SV-12315 (S13-N1)
+T: A plain Change Customer on a self-billed work order logs only the customer change
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S13-4 Branch One" and "BT-S13-4 Branch Two". Neither has a saved "Bill Invoices To". "BT-S13-4 Branch One" has an asset, "BT-S13-4 Unit".
+- An Open work order (Estimate) for "BT-S13-4 Branch One" on "BT-S13-4 Unit" bills itself. Below it is called work order 1.
+STEPS:
+- Open work order 1 and expand its Customer card.
+- Click Change Customer (the two arrows at the top right of the Customer card).
+- Pick "BT-S13-4 Branch Two" and confirm the change.
+- Open the Work Order Log from the work order's menu.
+EXP:
+- Step 1: The "Bill To" field reads "This customer".
+- Step 3: The work order's customer is "BT-S13-4 Branch Two" and the "Bill To" field still reads "This customer".
+- Step 4: The newest entry is the customer change entry from "BT-S13-4 Branch One" to "BT-S13-4 Branch Two".
+- Step 4: No "Bill To changed" entry was added for this change.
+OURS: Plain Change Customer on a self-billed work order logs only that change
+
+=== 10000812 v5 cb4 ub2 refs: SV-12315 (S13-N2)
+T: Without Customers View the Bill To changed entry shows the names without links
+PRE:
+- You are logged in as a user whose role can open work orders and has 'View History Logs' but not 'Customers → View'. If no such role exists, create one for this test. If this role cannot open the work order, mark the test Blocked.
+- Two customers exist that no other test uses, "BT-S13-5 Branch" and "BT-S13-5 Payer".
+- An Open work order (Estimate) for "BT-S13-5 Branch" whose "Bill To" an Admin changed from "This customer" to "BT-S13-5 Payer", so its log holds a "Bill To changed" entry. Below it is called work order 1.
+STEPS:
+- Open work order 1.
+- Open the Work Order Log from the work order's menu.
+EXP:
+- Step 2: The "Bill To changed" entry shows "Bill To:" with "BT-S13-5 Branch" and "BT-S13-5 Payer".
+- Step 2: Neither name is a link: clicking it opens nothing.
+OURS: Without Customers View the log shows the names without links
+
+=== 10005186 v1 cb2 ub2 refs: SV-12315, SV-12308 (S13-R3 S6-R1)
+T: Change Customer on a self-billed work order to a customer with a saved default adds a Bill To changed entry
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Three customers exist that no other test uses: "BT-S13-7 Branch One", "BT-S13-7 Branch Two" and "BT-S13-7 Payer". "BT-S13-7 Branch One" has no saved "Bill Invoices To" and has an asset, "BT-S13-7 Unit". "BT-S13-7 Branch Two" has "Bill Invoices To" saved as "BT-S13-7 Payer".
+- An Open work order (Estimate) for "BT-S13-7 Branch One" on "BT-S13-7 Unit" bills itself and holds no deposit. Below it is called work order 1.
+STEPS:
+- Open work order 1 and expand its Customer card.
+- Click Change Customer (the two arrows at the top right of the Customer card).
+- Pick "BT-S13-7 Branch Two" and confirm the change.
+- Open the Work Order Log from the work order's menu.
+EXP:
+- Step 1: The "Bill To" field reads "This customer".
+- Step 3: The work order's customer is "BT-S13-7 Branch Two" and the "Bill To" field reads "BT-S13-7 Payer".
+- Step 4: The log shows the customer change entry from "BT-S13-7 Branch One" to "BT-S13-7 Branch Two".
+- Step 4: It also shows a "Bill To changed" entry with "Bill To:" from "BT-S13-7 Branch One" to "BT-S13-7 Payer", each a link.
+OURS: NONE
+
+=== 10001741 v3 cb4 ub2 refs: SV-12315 (S13-R1 S13-R2)
+T: Long and unusual customer names stay inside the Work Order Log Details cell
+PRE:
+- You are logged in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+- Use a desktop browser window 1440 pixels wide at 100% zoom.
+- Three customers exist that no other test uses, none with a saved "Bill Invoices To": "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" with an asset "BT-S13-6 Unit"; "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; and one whose name is exactly BT-S13-6 A&B "Fleet" O'Neil (1<2) & 3>1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+- An Open work order (Estimate) for "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" on "BT-S13-6 Unit" bills itself. Below it is called work order 1.
+STEPS:
+- Open work order 1 and expand its Customer card.
+- Click the "Bill To" field and pick "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+- Click the "Bill To" field and pick the symbols customer.
+- Open the Work Order Log from the work order's menu.
+EXP:
+- Step 1: The "Bill To" field reads "This customer".
+- Step 2: The "Bill To" field shows "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (it may be cut at the card's width).
+- Step 3: The "Bill To" field shows the symbols customer's name.
+- Step 4: The two newest entries are "Bill To changed": the newer from "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest" to the symbols customer, the older from "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" to "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest", each name a link.
+- Step 4: Every name stays inside its own Details cell: no part of it covers the next column or the row under it.
+- Step 4: The symbols customer's name shows exactly as saved: the & " ' < > characters appear as typed, not turned into other characters or codes.
+OURS: Design: Work Order Log shows long Bill To names inside the Details cell
+
+######## FOLDER 6: Asset Work Orders tab - whole history and Customer filter (7)
+
+=== 10000813 v7 cb4 ub2 refs: SV-12316 (S14-R1 S14-R2 S14-R6)
+T: The asset Work Orders tab lists every owner's work orders at the current location, with a Customer chip and no Bill To column when all bill themselves
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Your organization has at least two locations, called "Location A" and "Location B". You are on "Location A".
+- Two customers exist that no other test uses, "BT-S14-1 Previous Owner" and "BT-S14-1 Owner". Neither has a saved "Bill Invoices To".
+- An asset "BT-S14-1 Unit" first belonged to "BT-S14-1 Previous Owner", which has work order 1 on it at "Location A". The asset was then moved to "BT-S14-1 Owner" (change its owner on the asset), which has work order 2 on it at "Location A" and work order 3 at "Location B". All three bill their own customer. If the asset's owner cannot be changed, mark the test Blocked.
+STEPS:
+- Open the customer page of "BT-S14-1 Owner" and open the Work Orders tab of "BT-S14-1 Unit".
+- Resize the browser window to 1600 pixels wide.
+- In the tab's Search, type the characters that work order 1's and work order 2's numbers start with in common (for example the location prefix).
+- In the header, switch the location to "Location B".
+- Open the Work Orders tab of "BT-S14-1 Unit" again.
+EXP:
+- Step 1: Work order 1 ("BT-S14-1 Previous Owner") and work order 2 ("BT-S14-1 Owner") are listed, work order 1 first (oldest first): 2 rows. Work order 3 is not listed.
+- Step 1: The Customer column names each row's customer, and there is no "Bill To" column.
+- Step 1: The toolbar reads Search, Status, a chip "Customer: All customers", then New at the right edge.
+- Step 2: The toolbar still sits on one line; nothing wraps.
+- Step 3: Both work order 1 and work order 2 are listed; the search box, Status, the Customer chip and New still sit on one line.
+- Step 5: Work order 3 is listed; work orders 1 and 2 are not.
+OURS: The asset's Work Orders tab lists every owner's work orders
+
+=== 10000816 v7 cb4 ub2 refs: SV-12316 (S14-R3 S14-R4 S14-R5 S14-R6)
+T: The Customer chip lists every customer and Bill To A to Z, and picking customers keeps work orders where they are customer or Bill To
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Three customers exist that no other test uses: "BT-S14-2 Mesa Owner", "BT-S14-2 Alder Payer" and "BT-S14-2 Zinnia Previous Owner". None has a saved "Bill Invoices To".
+- An asset "BT-S14-2 Unit" first belonged to "BT-S14-2 Zinnia Previous Owner" and now belongs to "BT-S14-2 Mesa Owner". At this location it has work order 1 for "BT-S14-2 Zinnia Previous Owner", billing itself (older), and work order 2 for "BT-S14-2 Mesa Owner", billed to "BT-S14-2 Alder Payer" (newer). No other work orders. If the asset's owner cannot be changed, mark the test Blocked.
+STEPS:
+- Open the customer page of "BT-S14-2 Mesa Owner" and open the Work Orders tab of "BT-S14-2 Unit".
+- Click the "Customer" chip.
+- Tick "BT-S14-2 Alder Payer".
+- Click outside the panel.
+- Click the "Customer" chip and also tick "BT-S14-2 Zinnia Previous Owner".
+- Click outside the panel.
+EXP:
+- Step 1: Work order 1 and work order 2 are listed. A "Bill To" column sits right after Customer: work order 2 reads "BT-S14-2 Alder Payer" and work order 1's Bill To cell is blank.
+- Step 2: A panel opens under the chip: "All customers" ticked first, then the line "All customers are included. Pick one or more to narrow.", then "BT-S14-2 Alder Payer", "BT-S14-2 Mesa Owner", "BT-S14-2 Zinnia Previous Owner" in that A to Z order. "BT-S14-2 Alder Payer" is listed although it is only a Bill To.
+- Step 2: No search box shows (3 customer options).
+- Step 3: "BT-S14-2 Alder Payer" is ticked and the panel shows "1 selected"; the chip reads "Customer:" and the start of "BT-S14-2 Alder Payer" (shortened with "..." if it does not fit).
+- Step 4: The panel closes and only work order 2 is listed ("BT-S14-2 Alder Payer" is its Bill To): 1 row. Work order 1 is not listed.
+- Step 6: Work order 1 (its customer is "BT-S14-2 Zinnia Previous Owner") and work order 2 (its Bill To is "BT-S14-2 Alder Payer") are both listed: 2 rows.
+OURS: Customer chip options are every customer or Bill To on the asset, A to Z
+
+=== 10000819 v5 cb4 ub2 refs: SV-12316 (S14-R5)
+T: The Customer chip offers search only once it has more than 8 options
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do). The role also has 'Work orders → Create & Edit'.
+- Customers that no other test uses: "BT-S14-5 Owner"; seven payers "BT-S14-5 Payer 1" to "BT-S14-5 Payer 7"; and "BT-S14-5 Quillfeather Fleet". None has a saved "Bill Invoices To". No other customer's name contains "Quillfeather".
+- An asset "BT-S14-5 Unit" of "BT-S14-5 Owner" has nine Open work orders at this location: one billing "BT-S14-5 Owner"; seven billed to "BT-S14-5 Payer 1" to "BT-S14-5 Payer 7", one each; and a ninth, the newest, billing "BT-S14-5 Owner" (below, work order 9). So the chip has exactly 8 options.
+STEPS:
+- Open the customer page of "BT-S14-5 Owner" and open the Work Orders tab of "BT-S14-5 Unit".
+- Click the "Customer" chip.
+- Open work order 9 and expand its Customer card.
+- Click the "Bill To" field and pick "BT-S14-5 Quillfeather Fleet".
+- Open the Work Orders tab of "BT-S14-5 Unit" again and click the "Customer" chip.
+- Type "Quillfeather" in the chip's search box.
+EXP:
+- Step 1: 9 rows are listed.
+- Step 2: The panel lists "All customers" and 8 customer options, and no search box shows.
+- Step 4: The "Bill To" field reads "BT-S14-5 Quillfeather Fleet".
+- Step 5: The panel now offers a search box, "Search customers", with the 9 customer options.
+- Step 6: The customer options narrow to "BT-S14-5 Quillfeather Fleet"; the other eight customers are not listed.
+OURS: With more than 8 options the Customer chip offers search
+
+=== 10000823 v5 cb4 ub2 refs: SV-12316 (S14-R7 S14-R4)
+T: The Customer filter resets when another asset is opened
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Two customers exist that no other test uses, "BT-S14-3 Previous Owner" and "BT-S14-3 Owner", neither with a saved "Bill Invoices To".
+- An asset "BT-S14-3 Unit One" first belonged to "BT-S14-3 Previous Owner" (work order 1 at this location, older) and now belongs to "BT-S14-3 Owner" (work order 2 at this location, newer). Both bill their own customer. If the asset's owner cannot be changed, mark the test Blocked.
+- A second asset "BT-S14-3 Unit Two" of "BT-S14-3 Owner" has one work order at this location, work order 3.
+STEPS:
+- Open the customer page of "BT-S14-3 Owner" and open the Work Orders tab of "BT-S14-3 Unit One".
+- Click the "Customer" chip and tick "BT-S14-3 Previous Owner".
+- Click outside the panel.
+- Open the Work Orders tab of "BT-S14-3 Unit Two".
+- Open the Work Orders tab of "BT-S14-3 Unit One" again.
+EXP:
+- Step 1: Work order 1 and work order 2 are listed: 2 rows.
+- Step 2: "BT-S14-3 Previous Owner" is ticked and the panel shows "1 selected".
+- Step 3: Only work order 1 is listed: 1 row.
+- Step 4: The chip reads "Customer: All customers" and work order 3 is listed.
+- Step 5: The chip reads "Customer: All customers" and work order 1 and work order 2 are both listed: 2 rows.
+OURS: The Customer filter resets when another asset is opened
+
+=== 10000824 v5 cb4 ub2 refs: SV-12316 (S14-N1)
+T: Adding Imported to the Status filter disables and clears the Customer filter
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Two customers exist that no other test uses, "BT-S14-4 Previous Owner" and "BT-S14-4 Owner", neither with a saved "Bill Invoices To".
+- An asset "BT-S14-4 Unit" first belonged to "BT-S14-4 Previous Owner" (work order 1 at this location, older) and now belongs to "BT-S14-4 Owner" (work order 2 at this location, newer). Both bill their own customer. If the asset's owner cannot be changed, mark the test Blocked.
+STEPS:
+- Open the customer page of "BT-S14-4 Owner" and open the Work Orders tab of "BT-S14-4 Unit".
+- Click the "Customer" chip and tick "BT-S14-4 Previous Owner".
+- Click outside the panel.
+- Add "Imported" to the Status filter.
+- Remove "Imported" from the Status filter.
+EXP:
+- Step 1: Work order 1 and work order 2 are listed: 2 rows.
+- Step 2: "BT-S14-4 Previous Owner" is ticked.
+- Step 3: Only work order 1 is listed: 1 row.
+- Step 4: The "Customer" chip is disabled and reads "Customer: All customers": the pick was cleared.
+- Step 5: The "Customer" chip can be clicked again and still reads "Customer: All customers".
+OURS: Picking Imported in Status disables and clears the Customer filter
+
+=== 10000825 v8 cb4 ub2 refs: SV-12316 (S14-R6)
+T: The Bill To column shows even when the only rows that bill someone else have not loaded yet
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Three customers exist that no other test uses: "BT-S14-6 Owner", "BT-S14-6 Payer One" and "BT-S14-6 Payer Two", none with a saved "Bill Invoices To".
+- An asset "BT-S14-6 Unit" of "BT-S14-6 Owner" has at least 30 work orders at this location. All bill "BT-S14-6 Owner" except the two newest: one billed to "BT-S14-6 Payer One", the newest billed to "BT-S14-6 Payer Two". Because the tab lists oldest first, those two rows are not among the rows that show first. If all rows show at once without loading more, add work orders until they do not; if that is not possible, mark the test Blocked. If either of the two payer rows shows before you load more rows, mark the test Blocked and write the tab's sort order in the result comment.
+STEPS:
+- Open the customer page of "BT-S14-6 Owner" and open the Work Orders tab of "BT-S14-6 Unit".
+- Scroll the tab to its last rows (or open its last page) until the two newest work orders show.
+EXP:
+- Step 1: The rows that show first all bill "BT-S14-6 Owner", and a "Bill To" column already shows after Customer, blank on each of those rows.
+- Step 2: The second-newest row reads "BT-S14-6 Payer One" and the newest reads "BT-S14-6 Payer Two" under Bill To; the rows above them stay blank.
+OURS: The Bill To column shows when the payer's row is on a later page
+
+=== 10001742 v3 cb4 ub2 refs: SV-12316 (S14-R2 S14-R3 S14-R6 S14-N1)
+T: Long and unusual names stay in their cells and rows on the asset tab, and nothing moves sideways when the Customer chip is used
+PRE:
+- You are logged in as a user who can view assets and their work orders (an Admin will do).
+- Use a desktop browser window 1440 pixels wide at 100% zoom.
+- Customers that no other test uses, none with a saved "Bill Invoices To": "BT-S14-7 Owner"; "BT-S14-7 Northern Plains Heavy Truck and Trailer Repair Services West"; "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; and one whose name is exactly BT-S14-7 A&B "Fleet" O'Neil (1<2) & 3>1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+- An asset "BT-S14-7 Unit" of "BT-S14-7 Owner" has four work orders for "BT-S14-7 Owner" at this location: one billing itself, and one each billed to the long spaced name, the long unspaced name and the symbols customer.
+STEPS:
+- Open the customer page of "BT-S14-7 Owner" and open the Work Orders tab of "BT-S14-7 Unit".
+- Take a screenshot of the page.
+- Click the "Customer" chip.
+- Tick "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+- Click outside the panel.
+- Add "Imported" to the Status filter.
+EXP:
+- Step 1: A "Bill To" column shows after Customer. Each long name stays inside its own Bill To cell: no part of it covers the next column or the row under it.
+- Step 1: The symbols customer's name shows exactly as saved: the & " ' < > characters appear as typed, not turned into other characters or codes.
+- Step 1: The last columns run past the right edge and the table scrolls sideways.
+- Step 2: You have a picture of where each heading and button sits.
+- Step 3: The panel lists all four customers. Each long name stays inside its own row and does not cover the row under it; every row's tick box is fully visible; the symbols customer's name shows exactly as saved.
+- Step 3: Every column heading is in the same place as in your screenshot.
+- Step 4: Only "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is ticked; the rows above and below it stay unticked. The chip reads "Customer:" and the start of that name, shortened with "...".
+- Step 5: Only the work order billed to "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is listed. The search box, Status, the Customer chip and New sit on one line with New fully visible; every column heading is in the same place as in your screenshot.
+- Step 6: The "Customer" chip is disabled and reads "Customer: All customers"; every column heading is in the same place as in your screenshot.
+OURS: Design: Customer chip shortens a long name and the toolbar stays on one line
+
+######## FOLDER 7: Customer portal (7)
+
+=== 10000832 v5 cb4 ub2 refs: SV-12318 (S16-R1 S16-R5)
+T: The payer's portal contact sees and can pay the invoice billed to the payer, and none of the customer's other jobs
+PRE:
+- The shop uses the customer portal.
+- Two customers exist that no other test uses: "BT-S16-1 Fleet", the customer the work is for, with an asset "BT-S16-1 Unit", and "BT-S16-1 Payer" with a contact "BT-S16-1 Payer Contact" who can sign in to the customer portal.
+- Work order 1, for "BT-S16-1 Fleet" on "BT-S16-1 Unit", is invoiced for $150.00, unpaid, billed to "BT-S16-1 Payer".
+- Work order 2, for "BT-S16-1 Fleet" on a second asset "BT-S16-1 Other Unit", is invoiced and bills itself, so the customer has another job and asset the payer must not see.
+STEPS:
+- Sign in to the customer portal as "BT-S16-1 Payer Contact".
+- Open the list of invoices and jobs.
+- Open work order 1's invoice.
+- Click "Pay".
+EXP:
+- Step 2: Work order 1's invoice is listed. Work order 2 is not listed, and "BT-S16-1 Other Unit" is not shown anywhere in the portal.
+- Step 3: The $150.00 invoice for work order 1 shows with a "Pay" button.
+- Step 4: The payment form for $150.00 opens.
+OURS: The payer's portal contact sees the invoice and can pay it
+
+=== 10000838 v5 cb4 ub2 refs: SV-12318, SV-12312 (S16-R6 S10-R2)
+T: A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab
+PRE:
+- The customer portal release with Bill To support is live. If it is not, mark the test Blocked.
+- The shop uses the customer portal.
+- You are logged in as a user who can create invoices and take payments, as today (an Admin role fits).
+- Two customers exist that no other test uses: "BT-S16-5 Fleet", the customer the work is for, and "BT-S16-5 Payer".
+- Work order 1, for "BT-S16-5 Fleet", is Approved, billed to "BT-S16-5 Payer", with no deposit taken.
+- A second browser (or a private window) is open for the portal payment page, and a test card is available.
+STEPS:
+- Open work order 1's Finance tab.
+- Create a customer portal deposit link for $25.00 (today's deposit link action).
+- In the second browser, open the deposit link.
+- Pay the $25.00 with the test card.
+- Open the customer page of "BT-S16-5 Payer" and its Deposits tab.
+- Open the customer page of "BT-S16-5 Fleet" and its Deposits tab.
+EXP:
+- Step 3: The portal payment page for $25.00 opens.
+- Step 4: The payment goes through.
+- Step 5: The $25.00 deposit for work order 1 is listed.
+- Step 6: No deposit for work order 1 is listed.
+OURS: A deposit link paid with the Bill To unchanged lands on the payer
+
+=== 10000839 v5 cb4 ub2 refs: SV-12318 (S16-N1)
+T: When the customer pays for itself, its portal contact sees Pay and no Billed to line
+PRE:
+- The shop uses the customer portal.
+- A customer that no other test uses, "BT-S16-6 Solo", bills itself and has a contact "BT-S16-6 Solo Contact" who can sign in to the customer portal.
+- Work order 1, for "BT-S16-6 Solo", is invoiced for $90.00, unpaid, and bills itself.
+STEPS:
+- Sign in to the customer portal as "BT-S16-6 Solo Contact".
+- Open work order 1's invoice.
+- Click "Pay".
+EXP:
+- Step 2: The $90.00 invoice shows with its "Pay" button, and no "Billed to" line.
+- Step 3: The payment form for $90.00 opens.
+OURS: When the customer pays for itself the portal works as today
+
+=== 10005188 v1 cb2 ub2 refs: SV-12318 (S16-R4 S16-R1)
+T: The payer's portal contact pays several invoices at once, including the one billed to it for another customer's work
+PRE:
+- The customer portal release with Bill To support is live. If it is not, mark the test Blocked.
+- The shop uses the customer portal.
+- Two customers exist that no other test uses: "BT-S16-7 Fleet", the customer the work is for, and "BT-S16-7 Payer" with a contact "BT-S16-7 Payer Contact" who can sign in to the customer portal.
+- Work order 1, for "BT-S16-7 Fleet", is invoiced for $150.00, unpaid, billed to "BT-S16-7 Payer".
+- Work order 2, for "BT-S16-7 Payer", is invoiced for $40.00, unpaid, and bills itself.
+- Work order 3, for "BT-S16-7 Fleet", is invoiced for $70.00, unpaid, and bills itself, so there is an invoice the payer does not owe.
+STEPS:
+- Sign in to the customer portal as "BT-S16-7 Payer Contact".
+- Choose to pay several invoices at once.
+EXP:
+- Step 2: Work order 1's $150.00 invoice and work order 2's $40.00 invoice are both included. Work order 3's $70.00 invoice is not included.
+OURS: NONE
+
+=== 10000833 v5 cb4 ub2 refs: SV-12318 (S16-R2 S16-R4)
+T: The customer's portal contact sees invoices billed to others read-only with Billed to, and pays only its own
+PRE:
+- The customer portal release with Bill To support is live. If it is not, mark the test Blocked.
+- The shop uses the customer portal.
+- Three customers exist that no other test uses: "BT-S16-2 Fleet", the customer the work is for, with a contact "BT-S16-2 Fleet Contact" who can sign in to the customer portal; "BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest", a payer with a long name and no spaces; and "BT-S16-2 A&B O'Neil < Parts > & Sons", a payer whose name holds the characters & ' < >. If a name field stops before the end of a name, use the longest name it takes.
+- Work order 1, for "BT-S16-2 Fleet", is invoiced for $150.00, unpaid, billed to "BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+- Work order 2, for "BT-S16-2 Fleet", is invoiced for $90.00, unpaid, billed to "BT-S16-2 A&B O'Neil < Parts > & Sons".
+- Work order 3, for "BT-S16-2 Fleet", is invoiced for $60.00, unpaid, and bills itself, so the contact has one invoice of its own to pay.
+STEPS:
+- Sign in to the customer portal as "BT-S16-2 Fleet Contact".
+- Open work order 1's invoice.
+- Open work order 2's invoice.
+- Choose to pay several invoices at once.
+EXP:
+- Step 2: The invoice shows read-only. Where "Pay" would be, it reads "Billed to BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest", and there is no "Pay" button.
+- Step 2: The "Billed to" line stays inside the invoice: no part of the name covers the amounts or other text, or runs past the edge of the screen.
+- Step 3: The invoice shows read-only with "Billed to BT-S16-2 A&B O'Neil < Parts > & Sons" and no "Pay" button; the & ' < > characters appear as typed, not as other characters or codes.
+- Step 4: Work order 3's $60.00 invoice is included. Work order 1's $150.00 and work order 2's $90.00 invoices are not included.
+OURS: The customer's portal contact sees the invoice read-only with Billed to
+
+=== 10000834 v4 cb4 ub2 refs: SV-12318 (S16-R3)
+T: The invoice created email goes to the payer's portal contact, not the customer's
+PRE:
+- The customer portal release with Bill To support is live. If it is not, mark the test Blocked.
+- The shop uses the customer portal.
+- You are logged in as a user who can create invoices and take payments, as today (an Admin role fits).
+- Two customers exist that no other test uses: "BT-S16-3 Fleet", the customer the work is for, with a contact "BT-S16-3 Fleet Contact" who can sign in to the customer portal, and "BT-S16-3 Payer" with a contact "BT-S16-3 Payer Contact" who can sign in to the customer portal. Both contacts have mailboxes you can read.
+- Work order 1, for "BT-S16-3 Fleet", is Complete and ready to invoice, billed to "BT-S16-3 Payer".
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Create Invoice".
+- Open the mailbox of "BT-S16-3 Payer Contact".
+- Open the mailbox of "BT-S16-3 Fleet Contact".
+EXP:
+- Step 2: The invoice is created.
+- Step 3: The mailbox has the customer portal "invoice created" email for work order 1's invoice.
+- Step 4: The mailbox has no "invoice created" email for work order 1's invoice.
+OURS: The invoice created email goes only to the payer's portal contacts
+
+=== 10000837 v4 cb4 ub2 refs: SV-12318 (S16-R6 S16-R7 G3)
+T: A deposit link paid after the Bill To changed is refused with the shop contact message and records no deposit
+PRE:
+- The customer portal release with Bill To support is live. If it is not, mark the test Blocked.
+- The shop uses the customer portal.
+- You are logged in as a user who can create invoices and take payments, as today (an Admin role fits).
+- The same user's role also has 'Work orders → Create & Edit', so the Bill To can be changed.
+- Three customers exist that no other test uses: "BT-S16-4 Fleet", the customer the work is for; "BT-S16-4 Payer"; and "BT-S16-4 New Payer".
+- Work order 1, for "BT-S16-4 Fleet", is Approved, billed to "BT-S16-4 Payer", with no deposit taken.
+- A second browser (or a private window) is open for the portal payment page, and a test card is available.
+STEPS:
+- Open work order 1's Finance tab.
+- Create a customer portal deposit link for $25.00 (today's deposit link action).
+- Expand the Customer card, click the "Bill To" field and pick "BT-S16-4 New Payer".
+- In the second browser, open the deposit link.
+- Pay the $25.00 with the test card.
+- Back on work order 1, reload the Finance tab.
+EXP:
+- Step 2: A $25.00 deposit link is made while "BT-S16-4 Payer" is the Bill To.
+- Step 3: The "Bill To" field reads "BT-S16-4 New Payer": no deposit is held, so the field is not locked.
+- Step 4: The portal payment page for $25.00 opens.
+- Step 5: The payment is refused with "This work order is now billed to another customer. Contact the shop." and no payment confirmation shows.
+- Step 6: No $25.00 deposit is listed on work order 1's Finance tab.
+OURS: A deposit link paid after the Bill To changed is refused

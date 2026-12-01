@@ -1,0 +1,410 @@
+
+######## FOLDER 3: Reverse and invoice again (9)
+
+=== 10000786 v5 cb4 ub2 refs: SV-12313 (S11-R1)
+T: Reverse removes the invoice and reopens the work order to Complete, for a self-billed and a bill-to invoice alike
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Three customers exist that no other test uses: "BT-S11-1 Solo", "BT-S11-1 Branch" and "BT-S11-1 Payer".
+- Work order 1, for "BT-S11-1 Solo", bills itself and is invoiced today. Work order 2, for "BT-S11-1 Branch", has "BT-S11-1 Payer" picked as "Bill To" and is invoiced today. Neither has a payment, deposit or credit.
+STEPS:
+- Open the Invoices tab of "BT-S11-1 Payer".
+- Open work order 1's Finance tab, click "Reverse" on the invoice and confirm if asked.
+- Open work order 2's Finance tab, click "Reverse" on the invoice and confirm if asked.
+- Expand work order 2's Customer card.
+- Open the Invoices tab of "BT-S11-1 Payer" again.
+EXP:
+- Step 1: Work order 2's invoice is listed.
+- Step 2: The invoice is removed, work order 1's status is Complete and "Create Invoice" shows on the Finance tab.
+- Step 3: The invoice is removed, work order 2's status is Complete and "Create Invoice" shows on the Finance tab, the same result as for work order 1.
+- Step 4: The "Bill To" field still reads "BT-S11-1 Payer".
+- Step 5: Work order 2's invoice is no longer listed.
+OURS: Reverse removes the invoice and puts the work order back to Complete
+
+=== 10000787 v5 cb4 ub2 refs: SV-12313, SV-12309 (S11-R2 S11-R3 S11-R4 S7-R2 S7-R3 S7-R4 S5-R1 S5-R8)
+T: After Reverse the Bill To unlocks and invoicing again bills the new payer with its term, PO rule and the same number
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Three customers exist that no other test uses: "BT-S11-2 Branch", "BT-S11-2 Payer" and "BT-S11-2 New Payer" with "PO is required" on. "BT-S11-2 Payer" and "BT-S11-2 New Payer" are on two credit terms that give different due dates (set in Edit Customer, Credit Terms; note the number of days each term gives). If two such terms cannot be set, mark the test Blocked.
+- A work order for "BT-S11-2 Branch", called work order 1, has "BT-S11-2 Payer" picked as "Bill To" and was invoiced today for $100.00, with no payment, deposit or credit. Its Customer PO is empty.
+STEPS:
+- Open work order 1's Finance tab.
+- Open the invoice's document.
+- Expand the Customer card and hover over the "Bill To" field.
+- On the Finance tab, click "Reverse" on the invoice and confirm if asked.
+- Click the "Bill To" field and pick "BT-S11-2 New Payer".
+- On the Finance tab, click "Create Invoice" with Customer PO empty.
+- Type "BT-S11-2-PO" in "Customer PO" and click "Create Invoice".
+- Open the new invoice's document.
+EXP:
+- Step 1: The invoice is listed for $100.00 with its invoice number; remember that number.
+- Step 2: The "Bill To" block names "BT-S11-2 Payer" and the due date is the invoice date plus the days of the credit term of "BT-S11-2 Payer".
+- Step 3: The field is read-only and its tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+- Step 4: The invoice is removed and work order 1 is Complete.
+- Step 5: The list opens (the field is unlocked) and the field then reads "BT-S11-2 New Payer".
+- Step 6: The invoice is refused with "Customer PO is required." and work order 1 stays Complete.
+- Step 7: The invoice is created with the same invoice number as in step 1, total $100.00, and work order 1 is Invoiced.
+- Step 8: The "Bill To" block names "BT-S11-2 New Payer", the Customer PO reads "BT-S11-2-PO", and the due date is the invoice date plus the days of the credit term of "BT-S11-2 New Payer", not the date from step 2.
+OURS: After Reverse the Bill To can be changed
+
+=== 10000789 v5 cb4 ub2 refs: SV-12313 (S11-R5 S11-R6)
+T: Reverse on a paid self-billed invoice keeps today's message and adds Open Payments to the customer's own Payments tab
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- A customer that no other test uses, "BT-S11-7 Solo", bills itself.
+- A work order for "BT-S11-7 Solo", called work order 1, was invoiced for $100.00 and paid in full by "BT-S11-7 Solo" with one $100.00 payment.
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice.
+- Click "Open Payments".
+EXP:
+- Step 1: The invoice shows Balance $0.00 ($100.00 − $100.00).
+- Step 2: A "Warning" window opens reading "This invoice has been paid, please delete payment before reversing.", word for word, with the buttons "OPEN PAYMENTS" and "CLOSE" side by side, in capitals.
+- Step 3: The Payments tab of "BT-S11-7 Solo" opens and lists the $100.00 payment.
+OURS: The invoice made again keeps the same invoice number
+
+=== 10000790 v5 cb4 ub2 refs: SV-12313 (S11-R5 S11-R6 S11-N1 M6)
+T: Reverse on a partly paid invoice billed to the payer shows M6 with Open Payments; after the payment is deleted Reverse works
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Two customers exist that no other test uses, "BT-S11-3 Branch" and "BT-S11-3 Payer".
+- A work order for "BT-S11-3 Branch", called work order 1, has "BT-S11-3 Payer" picked as "Bill To" and was invoiced for $100.00. A $40.00 payment from "BT-S11-3 Payer" is applied to it, and nothing else.
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice.
+- Click "Close".
+- Click "Reverse" on the invoice again.
+- Click "Open Payments".
+- Delete the $40.00 payment for work order 1's invoice.
+- Open work order 1's Finance tab and click "Reverse" on the invoice, confirming if asked.
+EXP:
+- Step 1: The invoice shows Balance $60.00 ($100.00 − $40.00).
+- Step 2: A "Warning" window opens reading "This invoice has been paid by BT-S11-3 Payer. Delete the payment before reversing.", with the buttons "OPEN PAYMENTS" and "CLOSE" side by side, in capitals.
+- Step 3: The window closes; the invoice is still listed and work order 1 is still Invoiced.
+- Step 5: The Payments tab of "BT-S11-3 Payer" opens and lists the $40.00 payment.
+- Step 6: The payment is no longer listed.
+- Step 7: The invoice is removed and work order 1 is Complete.
+OURS: Reverse is refused while a payment is applied
+
+=== 10000791 v5 cb4 ub2 refs: SV-12313, SV-12307 (S11-E1 S5-R4 S5-R8 S10-R2)
+T: A deposit taken under the wrong payer is reversed, the Bill To changed, and the deposit taken again under the new payer
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Three customers exist that no other test uses: "BT-S11-4 Branch", "BT-S11-4 Wrong Payer" and "BT-S11-4 Right Payer".
+- A work order for "BT-S11-4 Branch", called work order 1, is Approved, has "BT-S11-4 Wrong Payer" picked as "Bill To" and holds one $10.00 deposit, taken on its Finance tab after that Bill To was picked.
+STEPS:
+- Open work order 1, expand the Customer card and hover over the "Bill To" field.
+- Open the Finance tab and reverse the $10.00 deposit.
+- Expand the Customer card, click the "Bill To" field and pick "BT-S11-4 Right Payer".
+- On the Finance tab, click "Add Deposit", enter 10.00, pick any payment method and save the deposit.
+- Hover over the Customer card's "Bill To" field.
+- Open the customer page of "BT-S11-4 Right Payer" and click its Deposits tab.
+EXP:
+- Step 1: The field is read-only and its tooltip reads "This work order has a $10.00 deposit from BT-S11-4 Wrong Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+- Step 2: The deposit shows as reversed.
+- Step 3: The list opens (the field is unlocked) and the field then reads "BT-S11-4 Right Payer".
+- Step 4: The Finance tab lists the new $10.00 deposit.
+- Step 5: The tooltip now reads "This work order has a $10.00 deposit from BT-S11-4 Right Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+- Step 6: The $10.00 deposit for work order 1 is listed.
+OURS: A deposit under the wrong payer is reversed and taken again under the new one
+
+=== 10000792 v5 cb4 ub2 refs: SV-12313 (S11-N1)
+T: Reverse is refused while a deposit is applied to the invoice
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Two customers exist that no other test uses, "BT-S11-5 Branch" and "BT-S11-5 Payer".
+- A work order for "BT-S11-5 Branch", called work order 1, has "BT-S11-5 Payer" picked as "Bill To", was invoiced for $100.00 and has a $30.00 deposit taken under "BT-S11-5 Payer" applied to the invoice. No payment or credit is applied.
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice and confirm if asked.
+- Reload work order 1.
+EXP:
+- Step 1: The invoice shows Balance $70.00 ($100.00 − $30.00).
+- Step 2: Reverse is refused.
+- Step 3: The invoice is still listed with Balance $70.00 and work order 1 is still Invoiced.
+OURS: Reverse is refused while a deposit is applied to the invoice
+
+=== 10000793 v5 cb4 ub2 refs: SV-12313 (S11-N1)
+T: Reverse is refused once a credit issued from the invoice has been used
+PRE:
+- You are logged in as an Admin (a role that can create invoices, take deposits and payments, issue credits and open reports).
+- Two customers exist that no other test uses, "BT-S11-6 Branch" and "BT-S11-6 Payer".
+- Work order 1, for "BT-S11-6 Branch", has "BT-S11-6 Payer" picked as "Bill To" and was invoiced for $100.00; a $20.00 credit for a returned part was issued from that invoice.
+- That $20.00 credit was then used toward a second invoice of "BT-S11-6 Payer" (work order 2, any customer). If the credit cannot be used that way, mark the test Blocked.
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice and confirm if asked.
+- Reload work order 1.
+EXP:
+- Step 1: The invoice and the $20.00 credit are listed.
+- Step 2: Reverse is refused.
+- Step 3: The invoice is still listed and work order 1 is still Invoiced.
+OURS: Reverse is refused while a credit is applied to the invoice
+
+=== 10005181 v1 cb2 ub2 refs: SV-12313 (S11-R7)
+T: Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only
+PRE:
+- You are logged in as a user whose role can reverse invoices and has 'Customers → View' but not 'View and Manage AP/AR Data'. If no such role exists, create one for this test.
+- Two customers exist that no other test uses, "BT-S11-8 Branch" and "BT-S11-8 Payer".
+- A work order for "BT-S11-8 Branch", called work order 1, has "BT-S11-8 Payer" picked as "Bill To", was invoiced for $100.00 and is partly paid with a $40.00 payment from "BT-S11-8 Payer" (set up by an Admin).
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice.
+EXP:
+- Step 1: The invoice shows Balance $60.00 ($100.00 − $40.00).
+- Step 2: A "Warning" window opens reading "This invoice has been paid by BT-S11-8 Payer. Delete the payment before reversing.", with a "CLOSE" button and no "OPEN PAYMENTS" button.
+OURS: NONE
+
+=== 10005182 v1 cb2 ub2 refs: SV-12313 (S11-R7)
+T: Without Customers View the Reverse warning shows M6 with Close only
+PRE:
+- You are logged in as a user whose role can reverse invoices and has 'View and Manage AP/AR Data' but not 'Customers → View'. If no such role exists, create one for this test.
+- Two customers exist that no other test uses, "BT-S11-9 Branch" and "BT-S11-9 Payer".
+- A work order for "BT-S11-9 Branch", called work order 1, has "BT-S11-9 Payer" picked as "Bill To", was invoiced for $100.00 and is partly paid with a $40.00 payment from "BT-S11-9 Payer" (set up by an Admin).
+STEPS:
+- Open work order 1's Finance tab.
+- Click "Reverse" on the invoice.
+EXP:
+- Step 1: The invoice shows Balance $60.00 ($100.00 − $40.00).
+- Step 2: A "Warning" window opens reading "This invoice has been paid by BT-S11-9 Payer. Delete the payment before reversing.", with a "CLOSE" button and no "OPEN PAYMENTS" button.
+OURS: NONE
+
+######## FOLDER 4: Deleting a customer that pays for others (10)
+
+=== 10000794 v7 cb4 ub2 refs: SV-12314 (S12-R1 S12-R2 S12-R3 D8)
+T: Deleting a customer that is one customer's default opens Delete Customer; Cancel keeps the customer and the default
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S12-1 Payer" and "BT-S12-1 Branch". "BT-S12-1 Payer" has no work orders, part sales, assets or contacts of its own and is not the Bill To on any work order or part sale, so only the default can stop the delete.
+- "BT-S12-1 Branch" has "Bill Invoices To" saved as "BT-S12-1 Payer", and no other customer has "BT-S12-1 Payer" as its default.
+STEPS:
+- Open the customer page of "BT-S12-1 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "Cancel" in the "Delete Customer" window.
+- Open the customer page of "BT-S12-1 Payer" again.
+- Open the customer page of "BT-S12-1 Branch".
+EXP:
+- Step 1: The card shows a "Pays for" counter showing 1.
+- Step 2: Edit Customer opens and "Delete" is offered.
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-1 Branch. Remove it from that customer first."
+- Step 4: "BT-S12-1 Branch" shows as a link, and the window has "Cancel" and "Remove As Default Bill To" buttons.
+- Step 5: The "Delete Customer" window closes.
+- Step 6: The page of "BT-S12-1 Payer" opens (it was not deleted) and still shows "Pays for" 1.
+- Step 7: The card still shows "Bill Invoices To" with "BT-S12-1 Payer".
+OURS: Deleting a payer that is another customer's default opens Delete Customer
+
+=== 10000795 v7 cb4 ub2 refs: SV-12314 (S12-R2 S12-R4 S12-R5 D8)
+T: Remove As Default Bill To for two dependent customers clears both defaults and returns to the delete Confirmation
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+- Three customers exist that no other test uses: "BT-S12-2 Payer", "BT-S12-2 Alpha Branch" and "BT-S12-2 Zulu Branch". "BT-S12-2 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+- Both branches have "Bill Invoices To" saved as "BT-S12-2 Payer", and no other customer has "BT-S12-2 Payer" as its default.
+STEPS:
+- Open the customer page of "BT-S12-2 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "Remove As Default Bill To".
+- Click "Remove".
+- Click "Cancel" in the "Confirmation" window.
+- Open the customer page of "BT-S12-2 Payer" again.
+- Open the customer page of "BT-S12-2 Alpha Branch".
+- Open the customer page of "BT-S12-2 Zulu Branch".
+EXP:
+- Step 1: The card shows a "Pays for" counter showing 2.
+- Step 2: Edit Customer opens and "Delete" is offered.
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: The "Delete Customer" window reads "This customer is the default Bill To for BT-S12-2 Alpha Branch, BT-S12-2 Zulu Branch. Remove it from those customers first." The two names may be in either order; each is a link.
+- Step 5: A window titled "Remove as default Bill To" reads "Remove BT-S12-2 Payer as the default Bill To for 2 customers? Open work orders keep their Bill To." with "Remove" and "Cancel".
+- Step 6: The window closes and the delete "Confirmation" window ("Are you sure you want to delete this company?") shows again.
+- Step 7: The "Confirmation" window closes.
+- Step 8: The page of "BT-S12-2 Payer" opens (not deleted); its card shows the Contacts and Assets counters and no "Pays for" counter.
+- Step 9: The card shows its Contacts and Assets counters and no "Bill Invoices To" line.
+- Step 10: The card shows its Contacts and Assets counters and no "Bill Invoices To" line.
+OURS: Delete Customer names every dependent customer
+
+=== 10000800 v7 cb4 ub2 refs: SV-12314 (S12-R4 S12-R5 S12-R6 D8)
+T: After Remove As Default Bill To for one customer, deleting again removes the payer
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S12-3 Payer" and "BT-S12-3 Branch". "BT-S12-3 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+- "BT-S12-3 Branch" has "Bill Invoices To" saved as "BT-S12-3 Payer", and no other customer has "BT-S12-3 Payer" as its default.
+STEPS:
+- Open the customer page of "BT-S12-3 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "Remove As Default Bill To".
+- Click "Remove".
+- Click "Delete" in the "Confirmation" window.
+- Open Customers and search for "BT-S12-3 Payer".
+- Search Customers for "BT-S12-3 Branch".
+- Open the customer page of "BT-S12-3 Branch".
+EXP:
+- Step 1: The card shows a "Pays for" counter showing 1.
+- Step 2: Edit Customer opens and "Delete" is offered.
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: The "Delete Customer" window reads "This customer is the default Bill To for BT-S12-3 Branch. Remove it from that customer first."
+- Step 5: A window titled "Remove as default Bill To" reads "Remove BT-S12-3 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To." with "Remove" and "Cancel" buttons.
+- Step 6: The window closes and the delete "Confirmation" window shows again.
+- Step 7: The customer is deleted and no "Delete Customer" window opens.
+- Step 8: No customer named "BT-S12-3 Payer" is found.
+- Step 9: "BT-S12-3 Branch" is found, so the search works.
+- Step 10: The card shows its Contacts and Assets counters and no "Bill Invoices To" line: it bills itself.
+OURS: After removing the defaults the payer can be deleted
+
+=== 10000802 v5 cb4 ub2 refs: SV-12314 (S12-R7)
+T: A customer that is the Bill To on a work order cannot be deleted
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Work orders → Create & Edit'.
+- Two customers exist that no other test uses, "BT-S12-4 Payer" and "BT-S12-4 Branch". Neither has a saved "Bill Invoices To"; "BT-S12-4 Payer" has no work orders, part sales, assets or contacts of its own.
+- An Open work order (Estimate) for "BT-S12-4 Branch" on its asset "BT-S12-4 Unit" has its "Bill To" picked as "BT-S12-4 Payer" on the Customer card, so the payer is the Bill To on a work order.
+STEPS:
+- Open the customer page of "BT-S12-4 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Open the customer page of "BT-S12-4 Payer" again.
+EXP:
+- Step 2: Edit Customer opens and "Delete" is offered.
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens.
+- Step 5: The page of "BT-S12-4 Payer" opens: the customer was not deleted.
+OURS: A payer that is the Bill To on a work order cannot be deleted
+
+=== 10000803 v5 cb4 ub2 refs: SV-12314 (S12-R7)
+T: A customer that is the Bill To on a part sale cannot be deleted
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Part sales → Create & Edit'.
+- Two customers exist that no other test uses, "BT-S12-5 Payer" and "BT-S12-5 Branch". Neither has a saved "Bill Invoices To"; "BT-S12-5 Payer" has no work orders, part sales, assets or contacts of its own.
+- An open part sale for "BT-S12-5 Branch" has its "Bill To" picked as "BT-S12-5 Payer" on the Customer card, so the payer is the Bill To on a part sale.
+STEPS:
+- Open the customer page of "BT-S12-5 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Open the customer page of "BT-S12-5 Payer" again.
+EXP:
+- Step 2: Edit Customer opens and "Delete" is offered.
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens.
+- Step 5: The page of "BT-S12-5 Payer" opens: the customer was not deleted.
+OURS: A payer that is the Bill To on a part sale cannot be deleted
+
+=== 10000804 v5 cb4 ub2 refs: SV-12314 (S12-R7 S12-R8 S12-R1)
+T: A default that is also the Bill To on a work order gets today's refusal first, and Delete Customer only once that is fixed
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Work orders → Create & Edit'.
+- Two customers exist that no other test uses, "BT-S12-6 Payer" and "BT-S12-6 Branch". "BT-S12-6 Payer" has no work orders, part sales, assets or contacts of its own.
+- "BT-S12-6 Branch" has "Bill Invoices To" saved as "BT-S12-6 Payer" and an asset, "BT-S12-6 Unit".
+- An Open work order (Estimate) for "BT-S12-6 Branch" on "BT-S12-6 Unit", created after the default was saved, so its Bill To is "BT-S12-6 Payer". Below it is called work order 1.
+STEPS:
+- Open the Edit Customer window of "BT-S12-6 Payer" from its customer page.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Open work order 1 and expand its Customer card.
+- In the "Bill To" field, pick "BT-S12-6 Branch (this customer)".
+- Open the Edit Customer window of "BT-S12-6 Payer" from its customer page.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+EXP:
+- Step 2: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 3: An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens and the customer is not deleted.
+- Step 4: The "Bill To" field reads "BT-S12-6 Payer".
+- Step 5: The "Bill To" field reads "This customer".
+- Step 7: The "Confirmation" window shows again.
+- Step 8: The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-6 Branch. Remove it from that customer first."
+OURS: Today's delete refusal comes before the Delete Customer window
+
+=== 10000805 v5 cb4 ub2 refs: SV-12314 (S12-N1 S12-R2)
+T: Without View and Manage AP/AR Data the Delete Customer window has no Remove As Default Bill To
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data'. If no such role exists, create one for this test.
+- Two customers exist that no other test uses, "BT-S12-8 Payer" and "BT-S12-8 Branch" (set up by an Admin). "BT-S12-8 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+- "BT-S12-8 Branch" has "Bill Invoices To" saved as "BT-S12-8 Payer".
+STEPS:
+- Open the Edit Customer window of "BT-S12-8 Payer" from its customer page.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "BT-S12-8 Branch" in the "Delete Customer" window.
+EXP:
+- Step 2: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 3: The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-8 Branch. Remove it from that customer first."
+- Step 3: The window has "Cancel"; no "Remove As Default Bill To" button shows.
+- Step 4: The customer page of "BT-S12-8 Branch" opens, showing "Bill Invoices To" with "BT-S12-8 Payer".
+OURS: Without AP/AR Data the Delete Customer window has no Remove button
+
+=== 10000806 v5 cb4 ub2 refs: SV-12314 (S12-N1 S12-R2)
+T: Without Customers Create & Edit the Delete Customer window has no Remove As Default Bill To
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'View and Manage AP/AR Data' and 'Customers → View' but not 'Customers → Create & Edit'. If no such role exists, create one for this test. If this role cannot open Edit Customer or has no "Delete" there, mark the test Blocked and say so in the result comment.
+- Two customers exist that no other test uses, "BT-S12-9 Payer" and "BT-S12-9 Branch" (set up by an Admin). "BT-S12-9 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+- "BT-S12-9 Branch" has "Bill Invoices To" saved as "BT-S12-9 Payer".
+STEPS:
+- Open the Edit Customer window of "BT-S12-9 Payer" from its customer page.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "BT-S12-9 Branch" in the "Delete Customer" window.
+EXP:
+- Step 2: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 3: The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-9 Branch. Remove it from that customer first."
+- Step 3: The window has "Cancel"; no "Remove As Default Bill To" button shows.
+- Step 4: The customer page of "BT-S12-9 Branch" opens, showing "Bill Invoices To" with "BT-S12-9 Payer".
+OURS: Without Customers Create & Edit the Delete Customer window has no Remove button
+
+=== 10005185 v1 cb2 ub2 refs: SV-12314 (S12-R8 S12-R1)
+T: A default that also has a contact gets today's contact refusal first, and Delete Customer once the contact is gone
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+- Two customers exist that no other test uses, "BT-S12-7 Payer" and "BT-S12-7 Branch". "BT-S12-7 Payer" has no work orders, part sales or assets, is not the Bill To on any work order or part sale, and has one contact, "BT-S12-7 Contact".
+- "BT-S12-7 Branch" has "Bill Invoices To" saved as "BT-S12-7 Payer".
+STEPS:
+- Open the customer page of "BT-S12-7 Payer".
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Open the customer page of "BT-S12-7 Payer" again.
+- Delete the contact "BT-S12-7 Contact" from the customer's contacts.
+- Open its Edit Customer window.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "Cancel".
+EXP:
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 4: The delete is refused with the app's existing refusal for a customer with contacts (its text is not quoted in the sources: write it in the result comment). No "Delete Customer" window opens.
+- Step 5: The page opens (not deleted) and shows a "Pays for" counter showing 1.
+- Step 6: The contact is removed and the customer's contact count drops by 1.
+- Step 8: The "Confirmation" window shows again.
+- Step 9: The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-7 Branch. Remove it from that customer first."
+- Step 10: The window closes and the customer is not deleted.
+OURS: NONE
+
+=== 10001739 v3 cb4 ub2 refs: SV-12314 (S12-R2 S12-R4 D8)
+T: Long and unusual customer names stay inside the Delete Customer and Remove as default Bill To windows
+PRE:
+- You are logged in as a user whose role can delete customers (as today) and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+- Use a desktop browser window 1440 pixels wide at 100% zoom.
+- A payer that no other test uses, "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest", has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+- Three customers that no other test uses have "Bill Invoices To" saved as that payer: "BT-S12-10 Northern Plains Heavy Truck and Trailer Repair Services West"; one named BT-S12-10 Short Branch; and one whose name is exactly BT-S12-10 A&B "Fleet" O'Neil (1<2) & 3>1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+STEPS:
+- Open the Edit Customer window of "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest" from its customer page.
+- Click "Delete".
+- Click "Delete" in the "Confirmation" window.
+- Click "Remove As Default Bill To".
+- Click "Cancel" in the "Remove as default Bill To" window.
+- Close every window still open with "Cancel".
+- Open the customer page of "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+EXP:
+- Step 2: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+- Step 3: The "Delete Customer" window names all three dependent customers, comma separated, each as a link.
+- Step 3: Every name stays inside the window: no part of a name runs past the window's edge or covers another name.
+- Step 3: The symbols customer's name shows exactly as saved: the & " ' < > characters appear as typed, not turned into other characters or codes.
+- Step 3: The "Cancel" and "Remove As Default Bill To" buttons are fully visible.
+- Step 4: The "Remove as default Bill To" window reads "Remove BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest as the default Bill To for 3 customers? Open work orders keep their Bill To."; the whole question stays inside the window and does not cover the buttons.
+- Step 4: The "Remove" and "Cancel" buttons are fully visible.
+- Step 5: The "Remove as default Bill To" window closes.
+- Step 7: The page opens (not deleted) and shows a "Pays for" counter showing 3, one per dependent customer: no default was removed.
+OURS: Design: Delete Customer window lists long dependent names inside the window
