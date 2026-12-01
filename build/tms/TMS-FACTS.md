@@ -623,3 +623,14 @@ Conditions checked first: TestRail `get_section/54275` → 400 *"not a valid sec
   every case assigned to Mudassir, no milestone as in TestRail, external_key testrail-run-560). TestRail Tiered cases had no
   edits for 96 min (last 13:34 UTC); final dry run 802/802 SAME, pictures complete (764). TestRail run 560 has no statuses
   yet (25 assignment-only entries) → nothing to copy. Not added to any nightly run.
+
+## 33 · 2026-12-01 — Who else changed the Bill To cases in TMS (read only)
+
+- Folder **Founder Mode (September 2026) > Bill To** (TMS 10000025, 24 folders): **231 live cases** — 206 created by us
+  (Bilal), **25 created by Vladimir Tomovic** (C10005171–C10005195, 27 Nov). **229 of 231 have a Vladimir version, all dated
+  2026-11-27** (190 changed title + preconditions + steps + expected; 13 without the title; 1 title + preconditions + expected).
+  Only 2 cases are untouched by anyone else. No other person appears.
+- **Pictures:** 98 of his edited cases had embedded pictures (208) before his edit; **all 98 lost them** in his version.
+- **Deleted in TMS:** 73 Bill To cases by Vladimir on 27 Nov (soft, restorable) + 1 by us on 14 Nov (C10000761, approved).
+- Full list: `build/tms/billto-changed-by-others-2026-12-01.csv`. **TestRail could not be checked: it answers 503
+  "TestRail Instance Locked"** (1 Dec). TMS key is now a network secret on this environment (no `/tmp` copy).
