@@ -2692,5 +2692,9 @@
    },
    "gate_problems": []
   }
- ]
+ ],
+ "reading_coverage": "See LEARN-B.md, section 'Reading coverage (Rule 119)': the 118 batch B cases 100%, PRD v21 100%, PRD diff 100%, tech plan digest 100%, tech plan rev 4 in part (lines 73-324, 463-502, 534-624 and 941-1163 not read line by line; listed there), design text of p2, p4, p5, p6, p7 and the cover 100%.",
+ "self_check": "Read end to end as a manual tester: 10000758, 10000780, NEW-B11, NEW-B14, 10005180 (and 10000753, 10000764, 10001759). Fixed from it: NEW-B14 step 12 no longer assumes which QuickBooks customer receives the re-sent invoice; 10000766, 10000841, 10000855 step numbers inside results; 10005179 and NEW-B22 one action per step.",
+ "po_questions": "PO-B.md: B1 (QuickBooks waiting payment after its invoice is marked as exported, S17-R4b) and B2 (Reverse with only a deposit applied, S11-R5 vs S11-N1).",
+ "gates": "Script gates on every drafted case: no Blocked line, title <= 80 and no semicolon, one action per step (pattern check plus a read of every step containing 'and'), a Step N result for every step, AUTOMATION line last, no case ids in tester text, a source on every CORRECT/NEW row: 0 problems."
 }
