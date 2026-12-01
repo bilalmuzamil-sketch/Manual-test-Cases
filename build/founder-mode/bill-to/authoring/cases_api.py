@@ -61,12 +61,12 @@ api("API-09", "Creating an invoice through the Public API for a payer on Credit 
     [A, cust("B", ", the payer, on the Credit Hold credit term"), wo(1, "A", "in Complete, ready to invoice,", "B")],
     ["Send the Public API request that creates an invoice for work order 1.", "Send GET for work order 1 through the Public API."],
     [["The request is refused with an error response.", "No invoice is created."], ["Work order 1, customer A's work billed to customer B, is still Complete, with no invoice."]],
-    ["S19-R10", "KD-API", "KD-CH", "REL-7"])
+    ["S19-R10", "KD-API", "KD-CH"])   # 1 Dec 2026: REL-7 left the release-day list (PRD v21)
 api("API-10", "Public API invoice for a self-billed customer on Credit Hold is refused",
     [cust("A", ", that bills itself, on the Credit Hold credit term"), wo(1, "A", "in Complete, ready to invoice,")],
     ["Send the Public API request that creates an invoice for work order 1.", "Send GET for work order 1 through the Public API."],
     [["The request is refused with an error response.", "No invoice is created."], ["Work order 1, customer A's, is still Complete, with no invoice."]],
-    ["REL-7", "S19-R10"])
+    ["S19-R10", "KD-API"])   # 1 Dec 2026: PRD v21 KD-API "Its existing Credit Hold ... checks ... read the Bill To"
 api("API-11", "The Public API cannot set a work order's Bill To",
     [A, B, cust("C"), wo(1, "A", "in Estimate", "B")],
     ["Send the Public API request that updates work order 1, with a Bill To of customer C.", "Send GET for work order 1 through the Public API."],

@@ -41,19 +41,22 @@ def _load(fn):
     txt = md_to_text(md)
     return md, txt, ws(txt), ws(re.sub(r"<[^>]+>", "", re.sub(r"\[([^\]]*)\]\((https?:[^)]*)\)", r"\1", md).replace("*Basis:*", "Basis:")))
 PRD_FILES = {"0.5": f"{P}/sources/CONFLUENCE-1003585538-v0.5-2026-11-09.md",
-             "0.5 (edited 14 Nov 2026)": f"{P}/sources/CONFLUENCE-1003585538-read-2026-11-14.md"}
+             "0.5 (edited 14 Nov 2026)": f"{P}/sources/CONFLUENCE-1003585538-read-2026-11-14.md",
+             "21 (30 Nov 2026)": f"{P}/sources/CONFLUENCE-1003585538-read-2026-12-01.md"}   # 1 Dec 2026 full pass (QA lead: "Full pass, all 383")
 PRD_TEXTS = {v: _load(f) for v, f in PRD_FILES.items()}
-PRD_FILE = PRD_FILES["0.5 (edited 14 Nov 2026)"]
-PRD_MD, PRD_TXT, PRDW, PRD_RAWW = PRD_TEXTS["0.5 (edited 14 Nov 2026)"]
-JIRA_FILE = f"{P}/sources/JIRA-SV-12289-tickets-2026-11-09.md"
+PRD_FILE = PRD_FILES["21 (30 Nov 2026)"]
+PRD_MD, PRD_TXT, PRDW, PRD_RAWW = PRD_TEXTS["21 (30 Nov 2026)"]
+JIRA_FILE = f"{P}/sources/JIRA-SV-12289-tickets-2026-12-01.md"
 JIRAW = ws(re.sub(r"\[([^\]]*)\]\((https?:[^)]*)\)", r"\1", open(JIRA_FILE).read()))
 
-PRD_VERSION = "0.5 (edited 14 Nov 2026)"
+PRD_VERSION = "21 (30 Nov 2026)"
 PRD_NAMES = {"0.5": ('PRD "Bill To", Confluence 1003585538, version 0.5 (6 Nov 2026, pending approval, Chris Ward)', "read 9 Nov 2026"),
              "0.5 (edited 14 Nov 2026)": ('PRD "Bill To", Confluence 1003585538, version 0.5 (edited 14 Nov 2026), pending approval, Chris Ward; '
-                                          'Story 8 redone on 14 Nov 2026, status line still v0.5, Change Log empty', "read 14 Nov 2026")}
+                                          'Story 8 redone on 14 Nov 2026, status line still v0.5, Change Log empty', "read 14 Nov 2026"),
+             "21 (30 Nov 2026)": ('PRD "Bill To", Confluence 1003585538, version 21 (30 Nov 2026), ready for development 2026-11-27, Chris Ward',
+                                  "read 1 Dec 2026")}
 PRD_NAME, PRD_READ = PRD_NAMES[PRD_VERSION]
-JIRA_NAME = "Jira tickets under epic SV-12289 (saved 9 Nov 2026, sources/JIRA-SV-12289-tickets-2026-11-09.md)"
+JIRA_NAME = "Jira tickets under epic SV-12289 (saved 1 Dec 2026, sources/JIRA-SV-12289-tickets-2026-12-01.md)"
 EPIC = "SV-12289"
 DESIGN_URL = "https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd"
 NOBUILD = "The build is not yet available to check this case against."
@@ -79,7 +82,7 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-?\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 179: raise SystemExit(f"the PRD copy has {len(CODE)} requirement codes; this library was written for 179 (178 + S8-R8, 14 Nov 2026)")
+if len(CODE) != 193: raise SystemExit(f"the PRD copy has {len(CODE)} requirement codes; this library was written for 193 (PRD v21, 30 Nov 2026; was 179 on 14 Nov 2026)")
 
 
 def prd_line(start):
@@ -135,13 +138,25 @@ for line in PRD_MD.split("\n"):
     if _inside and line.startswith("## "): break
     if _inside and line.startswith("| ") and not line.startswith("| Id") and not re.match(r"^\|[\s|:-]+\|\s*$", line):
         _ufs.append(" | ".join(ws(x) for x in line.strip().strip("|").split("|")))
-if len(_ufs) != 19: raise SystemExit(f"User Feedback Summary has {len(_ufs)} rows; expected 19")
-for i, row in enumerate(_ufs, 1): _n(f"UFS-{i:02d}", "User Feedback Summary", row)
+# 1 Dec 2026 (PRD v21): four rows were added in the middle of the table (M6, Q2, N1, N2). Rows keep the number they had on 14 Nov 2026
+# (matched by Id and Trigger, so no case's reference moves); the new rows take UFS-20 to UFS-23.
+if len(_ufs) != 23: raise SystemExit(f"User Feedback Summary has {len(_ufs)} rows; expected 23 (PRD v21)")
+_UFS_ORDER = [("M1", "Change the Bill To while one deposit is held"), ("M1", "Same, several deposits"), ("M1", "Deposits from more than one customer"),
+              ("M1", "On a part sale"), ("M2", "Create Invoice"), ("M3", "Payment applied"), ("M5", "Payment uses"), ("M4", "Change the Bill To on an Invoiced"),
+              ("D3", "Counter Sale picked"), ("D3", "A default saved"), ("D8", "Delete a customer that is someone"), ("D8", "Confirm removal"),
+              ("S12-R7", "Delete a customer that is a Bill To"), ("Help", "\"Bill Invoices To\" window"), ("Help", "Edit Customer field"),
+              ("Pays for", "Counter tooltip"), ("Portal", "Customer's contact"), ("Q1", "QuickBooks: same-name"), ("G3", "Customer portal"),
+              ("M6", "Reverse a paid"), ("Q2", "QuickBooks: a payment waiting"), ("N1", "New Work Order for a customer whose saved default Bill To is on Credit Hold"),
+              ("N2", "New Work Order for a customer whose saved default Bill To is over")]
+for i, (rid, trig) in enumerate(_UFS_ORDER, 1):
+    hit = [r for r in _ufs if r.split(" | ")[0] == rid and r.split(" | ")[1].startswith(trig)]
+    if len(hit) != 1: raise SystemExit(f"User Feedback Summary row {rid} / {trig}: {len(hit)} matches")
+    _n(f"UFS-{i:02d}", "User Feedback Summary", hit[0])
 # UFS row numbers, for readability in the case files
 UFS = {"M1-one": "UFS-01", "M1-several": "UFS-02", "M1-customers": "UFS-03", "M1-partsale": "UFS-04", "M2": "UFS-05", "M3": "UFS-06",
        "M5": "UFS-07", "M4": "UFS-08", "D3-pick": "UFS-09", "D3-save": "UFS-10", "D8-delete": "UFS-11", "D8-confirm": "UFS-12",
        "S12-R7": "UFS-13", "Help-window": "UFS-14", "Help-edit": "UFS-15", "Pays for": "UFS-16", "Portal": "UFS-17", "Q1": "UFS-18",
-       "G3": "UFS-19"}
+       "G3": "UFS-19", "M6": "UFS-20", "Q2": "UFS-21", "N1": "UFS-22", "N2": "UFS-23"}
 # 19 rows: M1 x4, M2, M3, M5, M4, D3 x2, D8 x2, S12-R7, Help x2, Pays for, Portal, Q1, G3
 KD = {
  "KD-SPLIT": ("Two customers, split by job.", 2),
@@ -150,13 +165,13 @@ KD = {
  "KD-DEP": ("Deposits lock the Bill To.", 4),
  "KD-DEF": ("A saved default Bill To, one hop, applied at creation only.", 2),
  "KD-AUTH": ("The authorizer list adds the Bill To's contacts when the Bill To differs.", 1),
- "KD-BAND": ("\"Service For\" band on documents, only when the Bill To differs.", 1),
+ "KD-BAND": ("\"Customer\" block in the address row, only when the Bill To differs.", 2),   # 1 Dec 2026, PRD v21 (was the "Service For" band)
  "KD-CS": ("Counter Sale is never the Bill To for another customer, and always bills itself by default.", 1),
  "KD-CH": ("The Bill To's Credit Hold blocks invoicing, checked on the server; its credit limit warns but never blocks.", 1),
  "KD-PAY": ("A payment settles only invoices its own customer owes.", 2),
  "KD-CREDIT": ("A credit issued from an invoice reduces the revenue of that invoice's customer, not the Bill To's.", 2),
  "KD-ASSET": ("The asset's Work Orders tab shows its whole history at the current location by default", 1),
- "KD-API": ("The Public API is additive, with one deliberate change:", 1),
+ "KD-API": ("The Public API is additive.", 2),   # 1 Dec 2026, PRD v21 (was "additive, with one deliberate change")
  "KD-CC": ("Change Customer never makes a self-billed document bill the old customer.", 2),
  "KD-AH": ("AccountingHub receives the invoice under the Bill To, as QuickBooks does.", 2),
  "KD-ADDR": ("Address 2 on demand ships with Bill To.", 2),
@@ -187,8 +202,11 @@ _n("REL-0b", "Feature Overview, Release day", prd_sentence("Credits on invoices 
 _n("REL-0c", "Feature Overview, Release day", prd_sentence("Bill To has no feature flag;"))
 RELB = ["The asset page's Work Orders tab lists", "Users who can change a work order's customer see", "Users with 'Customers → Create & Edit' and",
         "In New Customer and Edit Customer, an empty Address 2", "The invoice CSV export gains a last column",
-        "Credit Hold blocking Create Invoice is now also checked", "Creating an invoice through the Public API for a customer on Credit Hold"]
-for i, s in enumerate(RELB, 1): _n(f"REL-{i}", "Feature Overview, Release day", prd_line(s))
+        None, None,   # REL-6 and REL-7 (server Credit Hold check, Public API refusal) left the release-day list in PRD v21 (1 Dec 2026)
+        "Every invoice created from release day saves its Bill To phone", "On every legacy document and batch invoice, the heading",
+        "Reversing a paid invoice shows an \"Open Payments\" button"]
+for i, s in enumerate(RELB, 1):
+    if s: _n(f"REL-{i}", "Feature Overview, Release day", prd_line(s))
 SBA = {"SBA-PICK": "Pick or change the Bill To", "SBA-CC": "Change Customer", "SBA-DEP": "Take a deposit", "SBA-INV": "Create the invoice",
        "SBA-PAY": "Take a payment", "SBA-REV": "Reverse the invoice", "SBA-AGAIN": "Invoice again after Reverse"}
 for k, s in SBA.items(): _n(k, "Feature Overview, State by action (Action | Open | Invoiced | Internal or No Charge)", raw_row(s))
@@ -222,7 +240,7 @@ NOT_TESTABLE = {
 STORY = {1: ("SV-12303", "Story 1, Saved default Bill To on the customer page"), 2: ("SV-12304", "Story 2, Bill Invoices To in New Customer and Edit Customer"),
          3: ("SV-12305", "Story 3, Bill To on the work order and part sale Customer card"), 4: ("SV-12306", "Story 4, Authorizer list when someone else pays"),
          5: ("SV-12307", "Story 5, Locked Bill To: invoiced and deposits"), 6: ("SV-12308", "Story 6, Change Customer with a Bill To"),
-         7: ("SV-12309", "Story 7, Invoicing to the Bill To"), 8: ("SV-12310", "Story 8, \"Service For\" band on invoices and estimates"),
+         7: ("SV-12309", "Story 7, Invoicing to the Bill To"), 8: ("SV-12310", "Story 8, Customer, Bill To and Remit Payment To on invoices and estimates"),
          9: ("SV-12311", "Story 9, Invoice email to the Bill To"), 10: ("SV-12312", "Story 10, Receivables follow the Bill To"),
          11: ("SV-12313", "Story 11, Reverse and invoice again"), 12: ("SV-12314", "Story 12, Deleting a customer that pays for others"),
          13: ("SV-12315", "Story 13, Work Order Log"), 14: ("SV-12316", "Story 14, Asset Work Orders tab: whole history and Customer filter"),

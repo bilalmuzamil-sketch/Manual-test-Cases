@@ -43,4 +43,4 @@ C("REL-05", S, "Credit Hold is also checked when invoicing a self-billed work or
   [["Create Invoice is enabled."], ["The second tab shows work order 1 for customer A."], ["Customer A's Edit Customer window opens."],
    ["Credit Terms shows Credit Hold."], ["Customer A is saved on Credit Hold."], ["The first tab still shows Create Invoice enabled."],
    ['Invoicing is refused with the same message as today: "Cannot invoice this customer. Customer is on Credit Hold"', "No invoice is created."]],
-  ["REL-6", "S7-N2", "KD-CH"])
+  ["S7-N2", "KD-CH"])   # 1 Dec 2026: REL-6 left the release-day list (PRD v21)
