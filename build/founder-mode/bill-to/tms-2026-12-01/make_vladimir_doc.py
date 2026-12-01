@@ -115,7 +115,8 @@ for r in B["rows"]:
     if r["verdict"] == "NEW" and r.get("doc"): why[r.get("key") or r.get("tms_id")] = {"what_was_wrong": r["doc"].get("wrong"), "based_on": r["doc"].get("based_on")}
 for r in C["new_design_cases"]: why[r["key"]] = r.get("doc_row") or {}
 def src_name(b):
-    b = (b[0] if isinstance(b, list) and b else b) or ""; return re.split(r":\s*\"", b, 1)[0][:160]
+    b = (b[0] if isinstance(b, list) and b else b) or ""; b = re.sub(r"<[^>]+>", " ", html.unescape(str(b)))
+    return re.split(r":\s*\"", short(b, 400), 1)[0][:160].strip()
 for c in D:
     if c["action"] != "create": continue
     d = why.get(c["key"], {}); i = NEWID.get(c["key"])

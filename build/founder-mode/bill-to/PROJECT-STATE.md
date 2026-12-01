@@ -37,3 +37,25 @@
 - S8-09 C1062367 deleted (copy applied/C1062367-S8-09-before-delete.json); removed from the library and map; run 558 now 322 tests.
 - Folder 132467 note "Test cases are current as of 11/14/2026 ...". NOT written: the other 332 cases keep their earlier From line date.
 - Test links: story8-2026-11-14/TESTS-TO-RUN-2026-11-14.md.
+
+## 1 Dec 2026 — Bill To moved to TMS, brought to PRD v21 and written (QA lead: "All of it (Recommended)", "New run, assign to me (Recommended)")
+- **Home is now TMS** (Rule 142): folder 10000025 "Bill To" (25 folders incl. new "Design — how it looks" 10000165), **353 live cases**. TestRail
+  section 132467 is no longer worked.
+- Sources: PRD Confluence 1003585538 **v21** (30 Nov), tech plan rev 4 (27 Nov), design 1796113750-b233, epic + 19 stories + 10 verification
+  tasks (`sources/`, `currency-2026-12-01/`). Vladimir Tomovic's 231 cases (27 Nov, PRD v18) reviewed: 6 kept, 224 corrected, 1 retired
+  (10000703, soft delete), 123 new (44 behaviour + 80 design, of which 38 held on PO questions or the release). `tms-2026-12-01/REVIEW-*.json`,
+  `FINAL-DRAFTS.json`, `REVIEW-SUMMARY-2026-12-01.md`.
+- Gates before writing: readiness 0 hard problems, Rule 141 0 failing (45 cases reworded, `merge-scripts/fix_rule141.py`), all 115
+  "does not / never" results read, sample of 4 read (`FINAL-GATES.txt`). Edit lock: nothing edited since the morning export.
+- Rule 142: snapshot before (231 cases, 20 runs, 4,062 run items, 0 results) and after: all 231 changes and 123 creations are ours (user 4),
+  0 run items changed (runs keep their pinned versions), 0 results anywhere; the only run items removed are the 20 untested items of the
+  retired case 10000703. Write: 229 updated + 1 trial, 123 created, 1 deleted, 1 move (10000881), 0 read-back mismatches
+  (`ops-write-2026-12-01.jsonl`, `write-result-2026-12-01.json`).
+- **Run 62 "Bill To - Execution"** (milestone 10000000, assigned to Bilal, 353 items, all current case versions). **Run 36 closed** (0 results).
+  Folder note: "Test cases are current as of 12/01/2026 ...".
+- Doc for Vladimir (what was wrong, what changed, based on what, plus what we adopted from him):
+  https://docs.google.com/document/d/130SV_HSoyhKXYFpqrsMAwxz5dA9h48nfq1If8swYTJQ/edit (source `tms-2026-12-01/VLADIMIR-DOC-2026-12-01.html`).
+- Adopted permanently (Rule 117, 17th amendment): per-case record names and exact permissions in the sign-in line.
+- Ticket sweep 1 Dec 16:30 UTC: 30 tickets, 0 unhandled; the only change after our read is Chris Ward reassigning 29 tickets to Nikola
+  Milosevic (no content change). PRD handled version 21.
+- Waiting on Chris Ward: sheet questions 1-7, 9, 10, 12, 13, 19, 21-27 (`build/PO-QUESTIONS-OPEN.md`).
