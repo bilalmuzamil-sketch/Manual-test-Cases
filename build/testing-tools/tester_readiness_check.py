@@ -39,6 +39,8 @@ HARD = {
 NEG = r"\b(does not|doesn't|is not|isn't|never|no longer|nothing|not shown|not listed|not sent|is gone|stays? unchanged)\b"
 
 
+# 1 Dec 2026 (Rule 117 seventeenth amendment): per-case record names such as "BT-S1-1 Payer", "BT-D-12", "BT-REL-9" (letters prefix
+# plus two or more hyphens) are not case ids; they are removed before the "case id in tester text" check. "S1-01", "DATA-01", "C123456" still fail.
 def txt(s):
     s = re.sub(r"<li>", "\n - ", s or ""); s = re.sub(r"</p>|</ul>|<br ?/?>", "\n", s); s = re.sub(r"<[^>]+>", "", s)
     return re.sub(r"\n\s*\n+", "\n", html.unescape(s)).strip()
@@ -66,7 +68,7 @@ def main():
         raw = "\n".join(f.get(x) or "" for x in ("custom_preconds", "custom_steps"))  # a link's address is lost when tags are stripped
         for name, pat in HARD.items():
             # a look word inside a quoted design name ("The native Location menu") or in a design title is not the check itself
-            src = re.sub(r'\S+\.png', '', re.sub(r'"[^"\n]*"|“[^”]*”', '""', inner)) if name == "vague look" else (inner if name == "case id in tester text" else (body + "\n" + raw if "link" in name else body))
+            src = re.sub(r'\S+\.png', '', re.sub(r'"[^"\n]*"|“[^”]*”', '""', inner)) if name == "vague look" else (re.sub(r"\b[A-Z]{2,4}-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*[a-z]?\b", "RECNAME", inner) if name == "case id in tester text" else (body + "\n" + raw if "link" in name else body))
             m = re.search(pat, src, re.I if name != "case id in tester text" else 0)
             if m: hard.append(f"{k}: {name}: …{src[max(0, m.start() - 60):m.end() + 40]}…".replace("\n", " "))
         for line in t["exp"].splitlines():
