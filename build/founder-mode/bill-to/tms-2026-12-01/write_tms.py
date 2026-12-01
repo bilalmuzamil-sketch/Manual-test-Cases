@@ -19,6 +19,8 @@ ROOT = 10000025
 DESIGN_FOLDER = "Design — how it looks"
 D = json.load(open(f"{H}/FINAL-DRAFTS.json"))
 D = D if isinstance(D, list) else D.get("cases") or D.get("entries")
+ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None   # trial on named keys first
+if ONLY: D = [c for c in D if c["key"] in ONLY]
 LIVE = {c["id"]: c for c in json.load(open(f"{H}/live-cases-2026-12-01.json"))}
 LOG = f"{H}/ops-write-2026-12-01.jsonl"
 PIC_IDS = f"{H}/picture-ids.json"
@@ -75,11 +77,11 @@ def main():
     print("plan:", dict(Counter(c["action"] for c in D)))
     t = TMS(log_path=LOG)
     # edit lock: re-read every existing case now
-    changed = []
+    changed = []; live_sec = {}
     for c in D:
         if c.get("tms_id") and c["action"] in ("update", "keep", "delete"):
             live = t.case(c["tms_id"]); live = live.get("data", live)
-            x = LIVE.get(c["tms_id"], {})
+            x = LIVE.get(c["tms_id"], {}); live_sec[c["tms_id"]] = live.get("section_id")
             if live.get("version_no") != x.get("version_no") or live.get("updated_by") != x.get("updated_by"):
                 changed.append((c["tms_id"], x.get("version_no"), live.get("version_no"), live.get("updated_by")))
     print("edited since the 1 Dec export (skipped):", changed)
@@ -128,8 +130,7 @@ def main():
             code, d = t.update_case(c["tms_id"], body)
             cid = c["tms_id"]
             if code >= 300: res["mismatch"].append((c["key"], f"update {code} {json.dumps(d)[:200]}")); continue
-            live = LIVE.get(cid, {})
-            if live.get("section_id") != sec:
+            if live_sec.get(cid) != sec:   # live folder from the edit-lock read (the export has no section_id)
                 mc, _ = t.move_case(cid, sec); res["moved"].append((cid, mc))
             res["updated"].append(cid)
         else:
@@ -143,7 +144,7 @@ def main():
         t.log("verify", cid, 200, "OK" if not bad else "MISMATCH " + ",".join(bad))
         if bad: res["mismatch"].append((c["key"], cid, bad))
         time.sleep(0.05)
-    json.dump(res, open(f"{H}/write-result-2026-12-01.json", "w"), indent=1)
+    json.dump(res, open(f"{H}/write-result-2026-12-01{'-only' if ONLY else ''}.json", "w"), indent=1)
     print({k: len(v) for k, v in res.items()}); print("mismatch:", res["mismatch"][:20])
 
 
