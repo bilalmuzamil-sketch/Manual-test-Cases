@@ -1,0 +1,164 @@
+diff --git a/build/founder-mode/bill-to/authoring/cases_s1.py b/build/founder-mode/bill-to/authoring/cases_s1.py
+index 2fbc0b67b..c9b51cf37 100644
+--- a/build/founder-mode/bill-to/authoring/cases_s1.py
++++ b/build/founder-mode/bill-to/authoring/cases_s1.py
+@@ -133,8 +133,8 @@ C("S1-18", S, "Picking Counter Sale as another customer's default is refused",
+   marker=HOLD("the Counter Sale customer is never offered in the field, so only a request sent from outside the screens reaches this refusal"))
+ C("S1-19", S, "If saving a default fails, an error toast shows and the window stays open",
+   [ADMIN, B, DEF_AB, cust("C")],
+-  [OPEN_A, CHANGE, 'In "Bill Invoices To", pick customer C.', "Click Save while the save cannot go through."],
++  [OPEN_A, CHANGE, 'In "Bill Invoices To", pick customer C.', "Click Save while the save cannot go through.", RELOAD],
+   [["\"Change\" shows."], ['The "Bill Invoices To" window opens.'], ["The field shows customer C's name."],
+-   ["The app's standard error toast shows.", 'The "Bill Invoices To" window stays open with customer C picked.',
+-    'After a reload, customer A\'s card still shows "Bill Invoices To" with customer B\'s name.']],
++   ["The app's standard error toast shows.", 'The "Bill Invoices To" window stays open with customer C picked.'],
++   ['Customer A\'s card shows "Bill Invoices To" with customer B\'s name: the failed save changed nothing.']],
+   ["EH-S1-1"], marker=HOLD("a save failure cannot be caused from the screens; it needs the save to be made to fail"))
+diff --git a/build/founder-mode/bill-to/authoring/cases_s2.py b/build/founder-mode/bill-to/authoring/cases_s2.py
+index d552beb45..7674f9aaa 100644
+--- a/build/founder-mode/bill-to/authoring/cases_s2.py
++++ b/build/founder-mode/bill-to/authoring/cases_s2.py
+@@ -4,12 +4,14 @@ saving with the window's Save, Address 2 on demand (+, x, tooltips, a stored Add
+ from bt_lib import C, HOLD, UFS
+ from common import *
+ 
++M1201 = "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026"   # cases rewritten or added on 1 Dec 2026 (PRD v21)
++
+ S = "S2"
+ NEWC = "Click New Customer."
+ EDIT_A = "Open customer A's Edit Customer window."
+ FIELD = 'Click the "Bill Invoices To" field.'
+-CT = ("Use a build where New Customer and Edit Customer show the Credit Terms and Credit Limit fields beside each other and a Sales "
+-      "Representative field (they come from the Credit Terms and Split Representatives work).")
++CT = ("Use a build where New Customer and Edit Customer show a Credit Limit field and a Sales Representative field (the Sales "
++      "Representative field comes from the Split Representatives work, which ships separately from Bill To).")
+ 
+ C("S2-01", S, "New Customer shows Bill Invoices To reading This customer, with no help line",
+   [ADMIN, "Start on the Customers page."],
+@@ -19,14 +21,14 @@ C("S2-01", S, "New Customer shows Bill Invoices To reading This customer, with n
+ C("S2-02", S, "Bill Invoices To sits after Credit Limit and before Sales Representative",
+   [ADMIN, CT, "Start on the Customers page."],
+   [NEWC],
+-  [['"Bill Invoices To" sits on the line after Credit Terms and Credit Limit.', '"Sales Representative" comes right after "Bill Invoices To".']],
+-  ["S2-R2", "OOS-03"])
++  [['"Bill Invoices To" comes right after "Credit Limit".', '"Sales Representative" comes right after "Bill Invoices To".']],
++  ["S2-R2", "OOS-03"], marker=M1201)
+ C("S2-03", S, "Edit Customer shows the field in place with its help line",
+   [ADMIN, CT, cust("A", ", that bills itself")],
+   [EDIT_A],
+-  [['"Bill Invoices To" reads "This customer".', '"Bill Invoices To" sits after Credit Terms and Credit Limit and before Sales Representative.',
++  [['"Bill Invoices To" reads "This customer".', '"Bill Invoices To" comes right after "Credit Limit" and right before "Sales Representative".',
+     'Under the field: "New work orders and part sales bill to this customer. Existing ones don\'t change."']],
+-  ["S2-R1", "S2-R2", "S2-R3", UFS["Help-edit"], "REL-3"])
++  ["S2-R1", "S2-R2", "S2-R3", UFS["Help-edit"], "REL-3"], marker=M1201)
+ C("S2-04", S, "New Customer offers New customer (this customer) before a name is typed",
+   [ADMIN, "Start on the Customers page."],
+   [NEWC, FIELD],
+@@ -56,9 +58,10 @@ C("S2-07", S, "Closing Edit Customer without Save keeps the old Bill Invoices To
+ C("S2-08", S, "If any part of saving a new customer fails, no customer is created",
+   [ADMIN, cust("B"), "Start on the Customers page."],
+   [NEWC, "Fill in the fields New Customer needs with a new name for this test.", 'In "Bill Invoices To", pick customer B.',
+-   "Click Save while the Bill To part of the save cannot go through."],
++   "Click Save while the Bill To part of the save cannot go through.", "Click Cancel.", "Type the new name in the Customers page search."],
+   [["The New Customer window opens."], ["The fields are filled."], ["The field shows customer B's name."],
+-   ["The app's standard error toast shows and the window stays open.", "Searching Customers for the new name finds no customer: nothing was saved."]],
++   ["The app's standard error toast shows and the window stays open."], ["The window closes."],
++   ["No customer with the new name is found: nothing was saved (the error toast in step 4 shows the save was tried)."]],
+   ["S2-R5", "EH-S1-1"], marker=HOLD("one part of the save cannot be made to fail from the screens"))
+ C("S2-09", S, "An empty Address 2 is hidden behind a + beside Address 1",
+   [ADMIN, "Start on the Customers page."],
+diff --git a/build/founder-mode/bill-to/authoring/cases_s4.py b/build/founder-mode/bill-to/authoring/cases_s4.py
+index eba276640..fb61dc0b0 100644
+--- a/build/founder-mode/bill-to/authoring/cases_s4.py
++++ b/build/founder-mode/bill-to/authoring/cases_s4.py
+@@ -4,6 +4,8 @@ itself, a customer's Authorizer that stays, a contact of any other customer refu
+ from bt_lib import C, HOLD
+ from common import *
+ 
++M1201 = "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026"   # cases rewritten or added on 1 Dec 2026 (PRD v21)
++
+ S = "S4"
+ A2 = cust("A", ", with two contacts, contact A1 and contact A2, that can be picked as Authorizer")
+ B2 = cust("B", ", the payer, with two contacts, contact B1 and contact B2, that can be picked as Authorizer")
+@@ -27,15 +29,15 @@ C("S4-03", S, "Changing the Bill To clears an Authorizer from the previous payer
+   [ADMIN, cust("A"), B2, cust("C"), wo(1, "A", "in Estimate", "B", ", with contact B1 saved as Authorizer")],
+   [OPEN_WO, EXPAND, CLICK_BT, "Pick customer C in the list."],
+   [["Work order 1 opens for customer A."], ["Authorizer shows contact B1.", bt_reads("B")], ["The list opens."],
+-   [bt_reads("C"), 'Authorizer is cleared and reads "No authorizer".', "No message shows about the Authorizer."]],
+-  ["S4-R4"])
++   [bt_reads("C"), "Authorizer is cleared: it no longer shows contact B1.", "No message shows about the Authorizer."]],
++  ["S4-R4"], marker=M1201)
+ C("S4-04", S, "Change Customer clears an Authorizer from a payer that stays",
+   [ADMIN, cust("A", ", that bills itself"), B2, cust("D", ", that bills itself"),
+    wo(1, "A", "in Estimate", "B", ", where customer B was picked on the Customer card, with contact B1 saved as Authorizer")],
+   [OPEN_WO, EXPAND, "Click Change Customer (the two arrows at the top right of the Customer card).", "Pick customer D.", "Confirm the change."],
+   [["Work order 1 opens for customer A."], ["Authorizer shows contact B1.", bt_reads("B")], ["The customer picker opens."], ["Customer D is picked."],
+-   ["The work order's customer is customer D.", bt_reads("B"), 'Authorizer is cleared and reads "No authorizer".']],
+-  ["S4-R5", "S6-R2"])
++   ["The work order's customer is customer D.", bt_reads("B"), "Authorizer is cleared: it no longer shows contact B1."]],
++  ["S4-R5", "S6-R2"], marker=M1201)
+ C("S4-05", S, "When the customer pays for itself the Authorizer list is one line per contact",
+   [ADMIN, cust("A", ", that bills itself, with two contacts, contact A1 and contact A2, that can be picked as Authorizer"), wo(1, "A")],
+   [OPEN_WO, EXPAND, AUTH],
+@@ -50,11 +52,13 @@ C("S4-06", S, "An Authorizer from the customer stays when the Bill To changes",
+ C("S4-07", S, "A contact of a customer that no longer pays is refused as Authorizer",
+   [ADMIN, cust("A"), B2, cust("C"), wo(1, "A", "in Estimate", "B"), "Open work order 1 in two browser tabs."],
+   ["In the first tab, expand the Customer card.", "In the first tab, click the Authorizer field.", "Switch to the second tab.", EXPAND,
+-   CLICK_BT, "Pick customer C in the list.", "Switch to the first tab.", "Pick contact B1 in the Authorizer list."],
++   CLICK_BT, "Pick customer C in the list.", "Switch to the first tab.", "Pick contact B1 in the Authorizer list.", RELOAD, EXPAND],
+   [[bt_reads("B")], ["Contact B1 is offered."], ["The second tab shows work order 1 for customer A."], [bt_reads("B")], ["The list opens."],
+    [bt_reads("C")], ["The first tab still shows the open Authorizer list."],
+-   ["The pick is refused, as a contact of any other customer is refused today.", "After a reload, Authorizer does not show contact B1."]],
+-  ["S4-N3"])
++   ["The pick is refused, the way a contact of any other customer is refused."],
++   ["The page reloads."],
++   ["The Customer card's \"Bill To\" field reads customer C's name, the change made in the second tab.", "Authorizer does not show contact B1: the refused pick was not saved."]],
++  ["S4-N3"], marker=M1201)
+ C("S4-08", S, "On a phone the Authorizer list shows the payer's contacts with names",
+   [ADMIN, "Use a phone, or a browser window 390 pixels wide.", A2, B2, wo(1, "A", "in Estimate", "B")],
+   [OPEN_WO, "Tap to open the work order details.", "Tap the Authorizer field."],
+diff --git a/build/founder-mode/bill-to/authoring/cases_s5.py b/build/founder-mode/bill-to/authoring/cases_s5.py
+index e6a273bbf..6660d4882 100644
+--- a/build/founder-mode/bill-to/authoring/cases_s5.py
++++ b/build/founder-mode/bill-to/authoring/cases_s5.py
+@@ -5,6 +5,8 @@ is open (two tabs), invoiced with deposits, phones, and the error toast timing.
+ from bt_lib import C, HOLD, UFS
+ from common import *
+ 
++M1201 = "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026"   # cases rewritten or added on 1 Dec 2026 (PRD v21)
++
+ S = "S5"
+ A = cust("A")
+ B = cust("B", ", the payer")
+@@ -169,3 +171,31 @@ C("S5-25", S, "On a phone, tapping a locked Bill To shows the toast with no hove
+   [["Work order 1 opens for customer A, in the phone layout."], [bt_reads("B")],
+    ['An error toast shows "' + M1_ONE.format(amt="$10.00", c="B") + '" with "Open Deposits".', "No hover was needed to see the message."]],
+   ["FF-S5", "S5-R5"], note=NAME_NOTE)
++
++# 1 Dec 2026 (PRD v21, new S5-R1a, Chris ruling 27 Nov 2026): while Invoiced the locked field shows the invoice's Bill To, even after Change
++# Customer has moved the work order's Bill To (S6-N1); after Reverse it shows the work order's Bill To. Two cases (Rule 136): each starts from
++# its own records. The tech plan (decision D23, SV-13230) is not read yet: TECHPLAN-WATCH-A.json.
++PAY_B = cust("B", ", customer A's payer")
++DEF_A = cust("A", ", whose Bill Invoices To is saved as customer B")
++PAY_C = cust("C", ", customer D's payer")
++DEF_D = cust("D", ", whose Bill Invoices To is saved as customer C")
++CCB = "Click Change Customer (the two arrows at the top right of the Customer card)."
++C("S5-26", S, "After Change Customer, an invoiced Bill To still shows the invoice's payer",
++  [ADMIN, PAY_B, DEF_A, PAY_C, DEF_D,
++   wo(1, "A", "invoiced (no payment, deposit or credit applied)", "B", ", made after customer A's default was saved, so its Bill To came from the default")],
++  [OPEN_WO, CCB, "Pick customer D.", "Confirm the change.", EXPAND, HOVER_BT],
++  [["Work order 1 opens for customer A, with status Invoiced."], ["The customer picker opens."], ["Customer D is picked."],
++   ["The work order's customer is customer D."],
++   [bt_reads("B"), "It does not read customer C's name, although customer C is customer D's saved default: the field shows the invoice's Bill To."],
++   [f'The tooltip reads "{M4}"']],
++  ["S5-R1a", "S5-R1", "S6-R1", "S6-N1", UFS["M4"]], marker=M1201)
++C("S5-27", S, "After Reverse, the Bill To shows the work order's own payer",
++  [ADMIN, PAY_B, DEF_A, PAY_C, DEF_D,
++   "Have a new work order for this test, work order 1, made for customer A after customer A's default was saved, so it is billed to "
++   "customer B, then invoiced (no payment, deposit or credit applied), and after that moved to customer D with Change Customer."],
++  [OPEN_WO, FIN, "Reverse the invoice.", EXPAND, CLICK_BT],
++  [["Work order 1 opens for customer D, with status Invoiced."], ["The Finance tab shows the invoice, whose Bill To block names customer B."],
++   ["The invoice is removed and work order 1 goes back to Complete."],
++   [bt_reads("C"), "Customer C is the work order's own Bill To (customer D's saved default); customer B's name no longer shows."],
++   ["The list opens: the field can be changed again."]],
++  ["S5-R1a", "S5-R8", "S6-R1", "S6-N1"], marker=M1201)
