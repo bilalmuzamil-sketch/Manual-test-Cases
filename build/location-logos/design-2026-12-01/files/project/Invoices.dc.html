@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoices keep their logo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#175cd3}a:hover{color:#0b254d}
+</style>
+</helmet>
+<div style="width: 3240px; height: 1110px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; background: var(--sv-surface-canvas, #f8fafc); font-family: Inter, system-ui, sans-serif; color: var(--sv-text-primary, #364152)">
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #697586">Before · Production code</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">An old invoice today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Invoice S-17303 from August. Today every invoice, old or new, reprints with whatever the organization logo file is now, so replacing the logo changes every past invoice on reprint.</p>
+    <img src="/_blob/308a4f21953842e65cfd9ea29090224b" alt="Production invoice S-17303 for Staging Lethbridge printing the current organization logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Modern</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">1. Issued before the switch</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Lethbridge invoice S-17532 was issued on Nov 5 while Lethbridge used the organization logo ("ORG LOGO C"). Lethbridge has since switched to its own logo. The invoice still prints C, everywhere it is opened.</p>
+    <img src="/_blob/034660751a60595aa2b8819480f05ce0" alt="Modern invoice S-17532 still printing ORG LOGO C after Lethbridge switched logos" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Legacy</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">2. Same invoice, legacy</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">The same frozen logo in the legacy layout. Batch print, the email attachment and the customer portal copy were checked and print the same frozen logo.</p>
+    <img src="/_blob/14603b9d43b5c217ada26fbce592436d" alt="Legacy invoice S-17532 still printing ORG LOGO C" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Modern</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">3. Same location, today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">A Lethbridge estimate opened today prints Lethbridge's new logo. Only what is invoiced from now on carries it.</p>
+    <img src="/_blob/3258f161de9ea38fd76c95d8a3fd8377" alt="Modern estimate S-17580 for Staging Lethbridge printing its new logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Modern</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">4. Organization logo replaced</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Heavy Duty invoice S-17513 was locked on release day to the logo it showed then ("ORG LOGO A"). The organization logo has since been replaced with C; the invoice still prints A.</p>
+    <img src="/_blob/9f5c140036a677461aa01b94410c1913" alt="Modern invoice S-17513 still printing ORG LOGO A after the organization logo was replaced" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3240,"height":1110}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organization logo, before and after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#175cd3}a:hover{color:#0b254d}
+</style>
+</helmet>
+<div style="width: 2520px; height: 900px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; background: var(--sv-surface-canvas, #f8fafc); font-family: Inter, system-ui, sans-serif; color: var(--sv-text-primary, #364152)">
+  <div style="width: 1100px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #697586">Before · Production code</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Settings > Organization today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 44px">The organization logo is uploaded here, with the pencil button. (The logo file was put in place on this local stack for the shot.)</p>
+    <img src="/_blob/a06ada1de669ebad3f854218fdcccb0d" alt="Production Settings Organization tab with ORG LOGO A" style="width: 1100px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 1100px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Settings > Organization after</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 44px">Same screen, same place, same upload rules; replacing the logo no longer changes any issued invoice. An organization that uses AccountingHub also sees the grey line under the logo (S5-R5); one without AccountingHub never does (S5-N3).</p>
+    <img src="/_blob/b65c92162ab72f231014807fd0f3601a" alt="Settings Organization tab after the change with the AccountingHub line under the logo" style="width: 1100px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2520,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

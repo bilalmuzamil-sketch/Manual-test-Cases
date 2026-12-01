@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Estimates, before and after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#175cd3}a:hover{color:#0b254d}
+</style>
+</helmet>
+<div style="width: 3900px; height: 1110px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; background: var(--sv-surface-canvas, #f8fafc); font-family: Inter, system-ui, sans-serif; color: var(--sv-text-primary, #364152)">
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #697586">Before · Production code</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Heavy Duty estimate today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">The organization logo (here "ORG LOGO A"). On this production build the organization prints the legacy layout. The local stack held no logo file, so the organization logo file was put in place for this shot and removed after.</p>
+    <img src="/_blob/18ebbac7786afae15d7ad0b1a909655e" alt="Production estimate S-16135 for Staging Heavy Duty printing ORG LOGO A" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #697586">Before · Production code</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Lethbridge estimate today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">The same organization logo on the other location. The name, address and phone already come from the location; only the logo is shared.</p>
+    <img src="/_blob/1a631bd41d25b080d92ef42288de03bf" alt="Production estimate S-16384 for Staging Lethbridge printing the same ORG LOGO A" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Modern</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Heavy Duty estimate</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Heavy Duty has its own logo ("LOCATION B"), so its estimate prints it. Estimates are not final, so they always show the location's current logo.</p>
+    <img src="/_blob/74f8878ee9ac307c97d96dc223485508" alt="Modern estimate S-16135 for Staging Heavy Duty printing the LOCATION B logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Modern</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Lethbridge estimate</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Lethbridge has its own logo too (the local test image), and prints it. Each location's estimates carry their own branding.</p>
+    <img src="/_blob/3258f161de9ea38fd76c95d8a3fd8377" alt="Modern estimate S-17580 for Staging Lethbridge printing its own logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Legacy</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Heavy Duty estimate, legacy</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Same rule in the legacy layout (Settings > Invoice design switched to legacy for this shot, then back to modern).</p>
+    <img src="/_blob/6f032820fead52d3ec042ad7ab4fe255" alt="Legacy estimate S-16135 for Staging Heavy Duty printing the LOCATION B logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build · Legacy</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Lethbridge estimate, legacy</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 88px">Lethbridge's own logo in the legacy layout.</p>
+    <img src="/_blob/88ce3c0412ae84b458eccc51cce0c368" alt="Legacy estimate S-17580 for Staging Lethbridge printing its own logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3900,"height":1110}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

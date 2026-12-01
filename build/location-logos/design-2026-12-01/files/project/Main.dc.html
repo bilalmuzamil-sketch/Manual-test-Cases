@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Location window, before and after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#175cd3}a:hover{color:#0b254d}
+</style>
+</helmet>
+<div style="width: 3900px; height: 1400px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; background: var(--sv-surface-canvas, #f8fafc); font-family: Inter, system-ui, sans-serif; color: var(--sv-text-primary, #364152)">
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #697586">Before · Production code</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">Edit Location today</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">No logo control. Every location prints the one organization logo.</p>
+    <img src="/_blob/f8ab52a01649292f0a1e192659439695" alt="Production Edit Location window for Staging Lethbridge with no logo setting" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">1. Release day: Use organization logo</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">Under Default Color, a Logo choice with two options. "Use organization logo" is chosen for every location on release day, so nothing changes. AccountingHub shops also see the grey line about manual invoices (S1-R8).</p>
+    <img src="/_blob/c66cbbc3142aa24582b333f4e10b27b9" alt="Edit Location window with Use organization logo chosen and the AccountingHub line under the choice" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">2. Use location logo: upload box</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">Choosing "Use location logo" shows the upload box right below, the same picker as the organization logo (PNG or JPEG, up to 600 KB). Nothing is saved until Save &amp; Close. Shown on New Location.</p>
+    <img src="/_blob/92cb140a162707e2b69cfa91f8816588" alt="New Location window with Use location logo chosen and an empty logo upload box" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">3. Save blocked with no logo</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">Save &amp; Close on "Use location logo" with no logo: nothing is saved. "Upload a logo for this location, or choose Use organization logo." shows under the box and as an error toast.</p>
+    <img src="/_blob/bc73cacb149e23a0be720d9405f4b625" alt="Save blocked: Upload a logo for this location, or choose Use organization logo." style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">4. Own logo uploaded and saved</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">Staging Heavy Duty on "Use location logo" with its own logo saved. The pencil button replaces it. This location's estimates and new invoices now print this logo.</p>
+    <img src="/_blob/241eda106ed23216cc6a7150da8e8fd5" alt="Edit Location window for Staging Heavy Duty on Use location logo, showing its own LOCATION B logo" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+  <div style="width: 600px; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #175cd3">After · This build</div>
+    <div style="font-size: 22px; font-weight: 600; color: #121926">5. Back to organization logo: own logo kept</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; min-height: 66px">Choosing "Use organization logo" again hides the upload box and goes back to the organization logo on Save. The own logo is kept, so choosing "Use location logo" later brings it straight back without a new upload.</p>
+    <img src="/_blob/cb2686ae59ff0c9cd8385cd093d3d16e" alt="Edit Location window for Staging Heavy Duty with Use organization logo chosen again" style="width: 600px; border: 1px solid #e3e8ef; border-radius: 8px">
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3900,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
