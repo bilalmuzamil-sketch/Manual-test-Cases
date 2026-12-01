@@ -19,7 +19,7 @@ for c in D:
     if re.search(r"mark (the|this) test Blocked|mark only this check Blocked", t, re.I): bad.append(f"{k}: Blocked line")
     if sorted(b["step"] for b in c["expected"]) != list(range(1, len(c["steps"]) + 1)) and sorted(set(b["step"] for b in c["expected"])) != list(range(1, len(c["steps"]) + 1)):
         bad.append(f"{k}: steps {len(c['steps'])} vs results {[b['step'] for b in c['expected']]}")
-    if re.search(r"[<>]", t): bad.append(f"{k}: angle bracket")
+    if "<" in t: bad.append(f"{k}: \"<\" in tester text (TMS cuts text after an unescaped <; \">\" in menu paths is escaped on write)")
     if re.search(r"\bC?100\d{5}\b", t): bad.append(f"{k}: case id in tester text")
     if not str(c.get("automation", "")).startswith("AUTOMATION:"): bad.append(f"{k}: AUTOMATION line")
     if c.get("folder") != "Miscellaneous": bad.append(f"{k}: folder {c.get('folder')}")
