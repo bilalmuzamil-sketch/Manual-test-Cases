@@ -1,0 +1,68 @@
+## SV-12303 Saved default Bill To on the customer page — 9 line(s) not in PRD v21
+   * Error: If saving fails, the app's standard error toast shows and the window stays open.
+   * Error: If the "Pays for" list cannot load, the app's standard error toast shows and the window closes.
+   * Error: Saving a default on Counter Sale is refused with "Counter Sale always bills itself."
+   * Error: Picking Counter Sale as a default is refused with "Counter Sale can't be the Bill To for another customer."
+   * Help: "New work orders and part sales for \[customer\] will be billed to this customer. Existing ones don't change." ("Bill Invoices To" window; Static line)
+   * Help: "New work orders and part sales bill to this customer. Existing ones don't change." (Edit Customer field; Static line)
+   * Pays for: "Customers billed to this customer by default" / "\[customer\] pays for" / "These customers bill new work orders and part sales to \[customer\] by default." (Counter tooltip / window; Tooltip; window with "Close")
+   * D3: "Counter Sale can't be the Bill To for another customer." (Counter Sale picked as a Bill To or default; Standard error toast)
+   * D3: "Counter Sale always bills itself." (A default saved on Counter Sale; Standard error toast)
+## SV-12304 Bill Invoices To in New Customer and Edit Customer — 5 line(s) not in PRD v21
+   * Error: Same refusals and messages as Story 1.
+   * Help: "New work orders and part sales for \[customer\] will be billed to this customer. Existing ones don't change." ("Bill Invoices To" window; Static line)
+   * Help: "New work orders and part sales bill to this customer. Existing ones don't change." (Edit Customer field; Static line)
+   * D3: "Counter Sale can't be the Bill To for another customer." (Counter Sale picked as a Bill To or default; Standard error toast)
+   * D3: "Counter Sale always bills itself." (A default saved on Counter Sale; Standard error toast)
+## SV-12305 Bill To on the work order and part sale Customer card — 5 line(s) not in PRD v21
+   * Error: Picking Counter Sale through any path is refused with "Counter Sale can't be the Bill To for another customer."
+   * Error: If the save fails, the app's standard error toast shows and the field keeps its previous value.
+   * Error: If a search fails, the app's standard error toast shows and the list keeps its previous options.
+   * D3: "Counter Sale can't be the Bill To for another customer." (Counter Sale picked as a Bill To or default; Standard error toast)
+   * D3: "Counter Sale always bills itself." (A default saved on Counter Sale; Standard error toast)
+## SV-12306 Authorizer list when someone else pays — 0 line(s) not in PRD v21
+## SV-12307 Locked Bill To: invoiced and deposits — 5 line(s) not in PRD v21
+   * M1: "This work order has a \[$amount\] deposit from \[customer\]. Reverse it, change the Bill To, then take the deposit again under the new Bill To." (Change the Bill To while one deposit is held; Field tooltip; on click, error toast with "Open Deposits")
+   * M1: "This work order has \[$total\] in deposits from \[customer\]. Reverse them, change the Bill To, then take the deposits again under the new Bill To." (Same, several deposits; Same as above)
+   * M1: \[customer\] reads "\[N\] customers" (Deposits from more than one customer; Same as above)
+   * M1: "work order" reads "part sale" (On a part sale; Same as above)
+   * M4: "Invoiced. Reverse the invoice to change who's billed." (Change the Bill To on an Invoiced document; Field tooltip; on click, error toast with "Go To Invoice")
+## SV-12308 Change Customer with a Bill To — 1 line(s) not in PRD v21
+   * S6-N1: On an Invoiced document, the invoice keeps its Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
+## SV-12309 Invoicing to the Bill To — 2 line(s) not in PRD v21
+   * S7-R5: The Over Credit warning measures the Bill To's limit against everything the Bill To owes; it never blocks. (PRD: Story 7, R5)
+   * M2: "Cannot invoice. The Bill To customer, \[Bill To\], is on Credit Hold" (Create Invoice when the Bill To is on Credit Hold; Banner with "Change Bill To"; Create Invoice tooltip; error toast with "Change Bill To")
+## SV-12310 Customer, Bill To and Remit Payment To on invoices and estimates — 0 line(s) not in PRD v21
+## SV-12311 Invoice email to the Bill To — 1 line(s) not in PRD v21
+   * S9-R2: It pre-ticks the Bill To's contact marked Billing that has an email address, else its first contact A to Z by name that has one. If no contact has an email address, nothing is pre-ticked. (PRD: Story 9, R2)
+## SV-12312 Receivables follow the Bill To — 3 line(s) not in PRD v21
+   * Error: M3 and M5 show as an error toast and no payment is recorded.
+   * M3: "This payment can only be applied to invoices billed to \[customer\]." (Payment applied to another customer's invoice; Standard error toast)
+   * M5: "This payment can only use deposits and credits held by \[customer\]." (Payment uses a deposit or credit held by another customer; Standard error toast)
+## SV-12313 Reverse and invoice again — 5 line(s) not in PRD v21
+   * M1: "This work order has a \[$amount\] deposit from \[customer\]. Reverse it, change the Bill To, then take the deposit again under the new Bill To." (Change the Bill To while one deposit is held; Field tooltip; on click, error toast with "Open Deposits")
+   * M1: "This work order has \[$total\] in deposits from \[customer\]. Reverse them, change the Bill To, then take the deposits again under the new Bill To." (Same, several deposits; Same as above)
+   * M1: \[customer\] reads "\[N\] customers" (Deposits from more than one customer; Same as above)
+   * M1: "work order" reads "part sale" (On a part sale; Same as above)
+   * M6: "This invoice has been paid by \[Bill To\]. Delete the payment before reversing." (Reverse a paid or partly paid invoice billed to someone else; "Warning" window with "Open Payments" and "Close")
+## SV-12314 Deleting a customer that pays for others — 4 line(s) not in PRD v21
+   * Error: If removing the defaults fails, the app's standard error toast shows and the confirmation stays open.
+   * D8: "This customer is the default Bill To for \[names, comma separated\]. Remove it from \[that customer / those customers\] first." (Delete a customer that is someone's default; "Delete Customer" window with links, "Cancel", "Remove As Default Bill To")
+   * D8: "Remove \[customer\] as the default Bill To for \[N\] \[customer / customers\]? Open work orders keep their Bill To." (Confirm removal; Confirmation with "Remove", "Cancel")
+   * S12-R7: "Company with a work order cannot be deleted." (Delete a customer that is a Bill To on any work order; Standard error toast (today's message))
+## SV-12315 Work Order Log — 0 line(s) not in PRD v21
+## SV-12316 Asset Work Orders tab: whole history and Customer filter — 1 line(s) not in PRD v21
+   * Error: If the Customer filter's options cannot load, the app's standard error toast shows and the chip offers only "All customers".
+## SV-12317 Internal and No Charge work orders — 0 line(s) not in PRD v21
+## SV-12318 Customer portal — 3 line(s) not in PRD v21
+   * Dependency: the customer portal app ships S16-R2 to S16-R4 and runs ShopView's deposit check before it charges a card for a deposit link, showing the G3 message verbatim. ShopView also refuses to record such a deposit with G3.
+   * Portal: "Billed to \[Bill To\]" (Customer's contact views an invoice billed to someone else; In place of Pay)
+   * G3: "This work order is now billed to another customer. Contact the shop." (Customer portal: a deposit link is paid after the work order's Bill To changed; Portal payment error; no card is charged)
+## SV-12319 QuickBooks sync — 3 line(s) not in PRD v21
+   * S17-R4: If that QuickBooks customer is already linked to another ShopView customer, the invoice is not sent and appears on the Unexported report with Q1. (PRD: Story 17, R4)
+   * Error: A failed sync follows today's failure path (the Unexported report).
+   * Q1: "QuickBooks customer \[name\] is already linked to another ShopView customer." (QuickBooks: same-name customer linked to another ShopView customer; Unexported report reason; invoice not sent)
+## SV-12320 AccountingHub — 1 line(s) not in PRD v21
+   * S18-R2: What AccountingHub receives keeps its current format; on an invoice billed to someone else, the customer it names is the Bill To. The AccountingHub owner confirms AccountingHub handles this before release. (PRD: Story 18, R2)
+## SV-12321 IBS, invoice export and Public API — 1 line(s) not in PRD v21
+   * S19-R5: In the invoice CSV export, "Customer" is the Bill To and "Terms" is the term saved on the invoice. (PRD: Story 19, R5)

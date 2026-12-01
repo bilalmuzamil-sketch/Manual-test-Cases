@@ -1,0 +1,1389 @@
+{
+ "API-01": {
+  "title": "Public API work order shows the Bill To and keeps customer as the customer",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: S19-R7",
+   "quote not in v21: Feature Overview, Integrations",
+   "quote not in v21: Key Decisions",
+   "codes INT-5, KD-API, S19-R7"
+  ]
+ },
+ "API-02": {
+  "title": "Public API invoice shows the Bill To and keeps customer as the customer",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: S19-R7",
+   "quote not in v21: Feature Overview, Integrations",
+   "codes INT-5, S19-R7"
+  ]
+ },
+ "API-03": {
+  "title": "Public API self-billed work order shows itself as Bill To",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: S19-R7",
+   "codes S19-R7"
+  ]
+ },
+ "API-06": {
+  "title": "Public API lists work as before without the Bill To filter",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: S19-R7",
+   "quote not in v21: Key Decisions",
+   "codes KD-API, S19-R7"
+  ]
+ },
+ "API-09": {
+  "title": "Creating an invoice through the Public API for a payer on Credit Hold is refused",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: Key Decisions",
+   "quote not in v21: Feature Overview, Release day",
+   "codes KD-API, REL-7, S19-R10"
+  ]
+ },
+ "API-10": {
+  "title": "Public API invoice for a self-billed customer on Credit Hold is refused",
+  "held": false,
+  "sec": "API",
+  "why": [
+   "quote not in v21: Feature Overview, Release day",
+   "codes REL-7, S19-R10"
+  ]
+ },
+ "DATA-01": {
+  "title": "The payer's balance is the same on its Invoices tab, A/R Aging and statement",
+  "held": false,
+  "sec": "DATA",
+  "why": [
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "DATA-02": {
+  "title": "A part payment lowers the payer's balance the same way everywhere",
+  "held": false,
+  "sec": "DATA",
+  "why": [
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png, bt-p5-08-after-new-customer-payment.png"
+  ]
+ },
+ "DATA-03": {
+  "title": "A deposit taken under the payer reduces what the payer owes",
+  "held": false,
+  "sec": "DATA",
+  "why": [
+   "codes S10-R9"
+  ]
+ },
+ "D-01": {
+  "title": "Design: New Customer shows Bill Invoices To between Credit Limit and Sales Rep",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S2-R2",
+   "codes S2-R2"
+  ]
+ },
+ "D-08": {
+  "title": "Design: A customer that bills itself shows no Bill Invoices To line",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "design refs p4/p5: bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "D-26": {
+  "title": "Design: Invoiced Bill To shows the Invoiced tooltip",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "codes S5-R1"
+  ]
+ },
+ "D-29": {
+  "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "codes S5-R6"
+  ]
+ },
+ "D-32": {
+  "title": "Design: Credit Hold banner and pill show on the work order Lines tab",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "codes S7-R11"
+  ]
+ },
+ "D-36": {
+  "title": "Design: Modern invoice billed to someone else prints the two-line band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R5",
+   "codes S7-R1, S8-R1, S8-R4, S8-R5",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band, the band",
+   "design refs p4/p5: bt-p4-01-before-modern-invoice-2026-11-14.png, bt-p4-02-after-modern-invoice-2026-11-14.png"
+  ]
+ },
+ "D-37": {
+  "title": "Design: Legacy invoice billed to someone else prints the two-line band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R6",
+   "codes S8-R1, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-03-before-legacy-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "D-38": {
+  "title": "Design: Modern estimate prints the band with the customer's current address",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R8",
+   "codes S8-R1, S8-R6, S8-R8",
+   "tester text: \" · \", SERVICE FOR, the band",
+   "design refs p4/p5: bt-p4-05-before-modern-estimate-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png"
+  ]
+ },
+ "D-39": {
+  "title": "Design: Legacy estimate billed to someone else prints the two-line band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "codes S8-R1, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-07-before-legacy-estimate-2026-11-14.png, bt-p4-08-after-legacy-estimate-2026-11-14.png"
+  ]
+ },
+ "D-40": {
+  "title": "Design: Modern part sale with a vehicle prints the same band, with no unit",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "codes S8-R4, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-09-before-modern-part-sale-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "D-41": {
+  "title": "Design: Legacy part sale with a vehicle prints the same band, with no unit",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "codes S8-R4, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-11-before-legacy-part-sale-2026-11-14.png, bt-p4-12-after-legacy-part-sale-2026-11-14.png"
+  ]
+ },
+ "D-42": {
+  "title": "Design: Modern part sale without a vehicle prints the same two-line band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "codes S8-R4, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, band",
+   "design refs p4/p5: bt-p4-09-before-modern-part-sale-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "D-43": {
+  "title": "Design: Legacy part sale without a vehicle prints the same two-line band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "codes S8-R4, S8-R6",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, band",
+   "design refs p4/p5: bt-p4-11-before-legacy-part-sale-2026-11-14.png, bt-p4-12-after-legacy-part-sale-2026-11-14.png"
+  ]
+ },
+ "D-44": {
+  "title": "Design: Modern invoice that pays for itself prints no band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-N1",
+   "codes S8-N1",
+   "tester text: SERVICE FOR, band",
+   "design refs p4/p5: bt-p4-13-before-modern-pays-for-itself-2026-11-14.png, bt-p4-14-after-modern-pays-for-itself-2026-11-14.png"
+  ]
+ },
+ "D-45": {
+  "title": "Design: Legacy invoice that pays for itself prints no band",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-N1",
+   "codes S8-N1",
+   "tester text: Remit payment to, band",
+   "design refs p4/p5: bt-p4-15-before-legacy-pays-for-itself-2026-11-14.png, bt-p4-16-after-legacy-pays-for-itself-2026-11-14.png"
+  ]
+ },
+ "D-46": {
+  "title": "Design: Batch invoice prints a band only on invoices billed to someone else",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-N1",
+   "codes S8-N1, S8-R6",
+   "tester text: \" · \", SERVICE FOR, band, the band",
+   "design refs p4/p5: bt-p4-17-before-batch-page-1-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "D-47": {
+  "title": "Design: Payer's Invoices tab shows the Service For column after No.",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S10-R6",
+   "codes S10-R6",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-01-before-a-j-invoices.png, bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "D-48": {
+  "title": "Design: Invoices tab hides Service For when no row is for someone else",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S10-N1",
+   "codes S10-N1",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-09-before-orchard-city-invoices.png, bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "D-49": {
+  "title": "Design: New Customer Payment window is unchanged for the payer",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-06-after-rows-picked.png, bt-p5-07-before-new-customer-payment.png, bt-p5-08-after-new-customer-payment.png"
+  ]
+ },
+ "D-50": {
+  "title": "Design: Sending invoice lists the Bill To's contact ticked",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S9-R2",
+   "codes S9-R2",
+   "tester text: marked Billing",
+   "design refs p4/p5: bt-p5-11-before-sending-invoice-s2-17581.png, bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "D-51": {
+  "title": "Design: Payer page on a phone shows Pays for and Bill Invoices To",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "design refs p4/p5: bt-p5-14-before-phone.png, bt-p5-15-after-phone.png"
+  ]
+ },
+ "D-59": {
+  "title": "Design: Asset tab shows a Bill To column after Customer",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "D-60": {
+  "title": "Design: Asset tab shows no Bill To column when every row bills itself",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "D-65": {
+  "title": "Design: Legacy invoice Bill To block prints no phone",
+  "held": true,
+  "sec": "DESIGN",
+  "why": [
+   "codes S7-R1",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "D-67": {
+  "title": "Design: Asset tab with a Bill To column scrolls sideways at 1440",
+  "held": true,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "D-68": {
+  "title": "Design: Bill To lock tooltip sits beside the Bill To value",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "codes S5-R1"
+  ]
+ },
+ "INV-06": {
+  "title": "An imported historical invoice has no Bill To and is unchanged",
+  "held": false,
+  "sec": "INV",
+  "why": [
+   "tester text: SERVICE FOR, Service For, band"
+  ]
+ },
+ "INV-08": {
+  "title": "A shop that never picks a payer sees today's invoice and totals",
+  "held": false,
+  "sec": "INV",
+  "why": [
+   "quote not in v21: S8-N1",
+   "quote not in v21: S10-N1",
+   "codes S10-N1, S8-N1",
+   "tester text: SERVICE FOR, Service For, band",
+   "design refs p4/p5: bt-p4-14-after-modern-pays-for-itself-2026-11-14.png, bt-p4-16-after-legacy-pays-for-itself-2026-11-14.png, bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "REL-01": {
+  "title": "Existing work orders bill their own customer after the release",
+  "held": true,
+  "sec": "REL",
+  "why": [
+   "codes REL-0a, REL-2"
+  ]
+ },
+ "REL-02": {
+  "title": "Existing invoices and balances are unchanged after the release",
+  "held": true,
+  "sec": "REL",
+  "why": [
+   "quote not in v21: S8-N2",
+   "codes REL-0a, S8-N2",
+   "tester text: Service For, band"
+  ]
+ },
+ "REL-03": {
+  "title": "Bill To is on for every shop at release with no setting to switch",
+  "held": true,
+  "sec": "REL",
+  "why": [
+   "codes REL-0c, REL-2"
+  ]
+ },
+ "REL-04": {
+  "title": "A credit on an invoice from before the release keeps today's revenue split",
+  "held": true,
+  "sec": "REL",
+  "why": [
+   "codes REL-0b"
+  ]
+ },
+ "REL-05": {
+  "title": "Credit Hold is also checked when invoicing a self-billed work order",
+  "held": false,
+  "sec": "REL",
+  "why": [
+   "quote not in v21: Feature Overview, Release day",
+   "codes REL-6"
+  ]
+ },
+ "S1-04": {
+  "title": "Picking (this customer) and saving clears the default",
+  "held": false,
+  "sec": "S1",
+  "why": [
+   "design refs p4/p5: bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "S1-10": {
+  "title": "A customer that bills itself shows no Bill Invoices To line",
+  "held": false,
+  "sec": "S1",
+  "why": [
+   "design refs p4/p5: bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "S1-17": {
+  "title": "Saving a default on Counter Sale is refused",
+  "held": true,
+  "sec": "S1",
+  "why": [
+   "codes EH-S1-2"
+  ]
+ },
+ "S1-18": {
+  "title": "Picking Counter Sale as another customer's default is refused",
+  "held": true,
+  "sec": "S1",
+  "why": [
+   "codes EH-S1-3"
+  ]
+ },
+ "S1-19": {
+  "title": "If saving a default fails, an error toast shows and the window stays open",
+  "held": true,
+  "sec": "S1",
+  "why": [
+   "codes EH-S1-1"
+  ]
+ },
+ "S10-01": {
+  "title": "The invoice sits on the payer's Invoices tab, not the customer's",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png, bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "S10-02": {
+  "title": "A/R Aging shows the receivable under the payer",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "S10-03": {
+  "title": "The payer's statement lists the invoice",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "S10-06": {
+  "title": "One payment covers the payer's invoices for two customers",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "design refs p4/p5: bt-p5-08-after-new-customer-payment.png"
+  ]
+ },
+ "S10-08": {
+  "title": "A payment that uses another customer's deposit or credit is refused",
+  "held": true,
+  "sec": "S10",
+  "why": [
+   "codes S10-R9"
+  ]
+ },
+ "S10-09": {
+  "title": "The payer's Invoices tab names the service customer in Service For",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "quote not in v21: S10-R6",
+   "codes S10-R6",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "S10-10": {
+  "title": "No Service For column when nothing on the tab is billed for someone else",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "quote not in v21: S10-N1",
+   "codes S10-N1",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "S10-11": {
+  "title": "The Service For column stays after a search narrows to own invoices",
+  "held": false,
+  "sec": "S10",
+  "why": [
+   "quote not in v21: S10-N1",
+   "codes S10-N1",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-10-after-orchard-city-invoices.png"
+  ]
+ },
+ "S11-01": {
+  "title": "Reverse removes the invoice and puts the work order back to Complete",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-R1"
+  ]
+ },
+ "S11-02": {
+  "title": "After Reverse the Bill To can be changed",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-R2"
+  ]
+ },
+ "S11-03": {
+  "title": "Invoicing again bills the new payer with its own term and PO rule",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-R3"
+  ]
+ },
+ "S11-04": {
+  "title": "The invoice made again keeps the same invoice number",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-R4"
+  ]
+ },
+ "S11-05": {
+  "title": "Reverse is refused while a payment is applied",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-N1"
+  ]
+ },
+ "S11-06": {
+  "title": "A deposit under the wrong payer is reversed and taken again under the new one",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-E1"
+  ]
+ },
+ "S11-07": {
+  "title": "Reverse is refused while a deposit is applied to the invoice",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-N1"
+  ]
+ },
+ "S11-08": {
+  "title": "Reverse is refused while a credit is applied to the invoice",
+  "held": false,
+  "sec": "S11",
+  "why": [
+   "codes S11-N1"
+  ]
+ },
+ "S14-01": {
+  "title": "The asset's Work Orders tab lists every owner's work orders",
+  "held": false,
+  "sec": "S14",
+  "why": [
+   "codes REL-1"
+  ]
+ },
+ "S14-09": {
+  "title": "A Bill To column shows when a row bills someone else",
+  "held": false,
+  "sec": "S14",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "S14-10": {
+  "title": "No Bill To column when every row bills its own customer",
+  "held": false,
+  "sec": "S14",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "S14-13": {
+  "title": "The Bill To column shows when the payer's row is on a later page",
+  "held": true,
+  "sec": "S14",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "S15-06": {
+  "title": "Billing a payer does not make a billable work order internal",
+  "held": true,
+  "sec": "S15",
+  "why": [
+   "codes DEP-S15"
+  ]
+ },
+ "S16-01": {
+  "title": "The payer's portal contact sees the invoice and can pay it",
+  "held": false,
+  "sec": "S16",
+  "why": [
+   "codes INT-4"
+  ]
+ },
+ "S16-02": {
+  "title": "The customer's portal contact sees the invoice read-only with Billed to",
+  "held": true,
+  "sec": "S16",
+  "why": [
+   "codes INT-4"
+  ]
+ },
+ "S16-06": {
+  "title": "A deposit link paid after the Bill To changed is refused",
+  "held": true,
+  "sec": "S16",
+  "why": [
+   "quote not in v21: Story 16, Release dependency",
+   "codes DEP-S16"
+  ]
+ },
+ "S17-04": {
+  "title": "A same-name QuickBooks customer linked elsewhere puts the invoice on Unexported",
+  "held": false,
+  "sec": "S17",
+  "why": [
+   "quote not in v21: S17-R4",
+   "codes S17-R4"
+  ]
+ },
+ "S18-01": {
+  "title": "The invoice reaches AccountingHub under the payer",
+  "held": true,
+  "sec": "S18",
+  "why": [
+   "quote not in v21: Feature Overview, Integrations",
+   "quote not in v21: Key Decisions",
+   "codes KD-AH"
+  ]
+ },
+ "S18-02": {
+  "title": "AccountingHub AR and aging group the invoice under the payer",
+  "held": true,
+  "sec": "S18",
+  "why": [
+   "quote not in v21: Key Decisions",
+   "codes KD-AH"
+  ]
+ },
+ "S18-04": {
+  "title": "Payments, deposits and credits reach AccountingHub under the payer",
+  "held": true,
+  "sec": "S18",
+  "why": [
+   "quote not in v21: Key Decisions",
+   "codes KD-AH"
+  ]
+ },
+ "S19-01": {
+  "title": "The invoice uses the payer's IBS account and prints its IBS number",
+  "held": false,
+  "sec": "S19",
+  "why": [
+   "codes S19-R1"
+  ]
+ },
+ "S19-02": {
+  "title": "The invoice goes into the payer's IBS batch",
+  "held": false,
+  "sec": "S19",
+  "why": [
+   "codes S19-R1"
+  ]
+ },
+ "S19-06": {
+  "title": "The CSV export names the payer as Customer with the saved term",
+  "held": false,
+  "sec": "S19",
+  "why": [
+   "quote not in v21: S19-R5",
+   "codes S19-R5"
+  ]
+ },
+ "S19-07": {
+  "title": "Service Customer, the export's last column, names the customer the work was for",
+  "held": false,
+  "sec": "S19",
+  "why": [
+   "quote not in v21: S19-R6",
+   "codes REL-5, S19-R6"
+  ]
+ },
+ "S19-08": {
+  "title": "Invoices created before the release export as before",
+  "held": true,
+  "sec": "S19",
+  "why": [
+   "codes REL-0a, REL-5"
+  ]
+ },
+ "S2-01": {
+  "title": "New Customer shows Bill Invoices To reading This customer, with no help line",
+  "held": false,
+  "sec": "S2",
+  "why": [
+   "codes REL-3"
+  ]
+ },
+ "S2-02": {
+  "title": "Bill Invoices To sits after Credit Limit and before Sales Representative",
+  "held": false,
+  "sec": "S2",
+  "why": [
+   "quote not in v21: S2-R2",
+   "codes S2-R2"
+  ]
+ },
+ "S2-03": {
+  "title": "Edit Customer shows the field in place with its help line",
+  "held": false,
+  "sec": "S2",
+  "why": [
+   "quote not in v21: S2-R2",
+   "codes REL-3, S2-R2"
+  ]
+ },
+ "S2-08": {
+  "title": "If any part of saving a new customer fails, no customer is created",
+  "held": true,
+  "sec": "S2",
+  "why": [
+   "codes EH-S1-1"
+  ]
+ },
+ "S2-09": {
+  "title": "An empty Address 2 is hidden behind a + beside Address 1",
+  "held": false,
+  "sec": "S2",
+  "why": [
+   "codes REL-4"
+  ]
+ },
+ "S3-01": {
+  "title": "Work order Customer card shows Bill To reading This customer",
+  "held": false,
+  "sec": "S3",
+  "why": [
+   "codes REL-2"
+  ]
+ },
+ "S3-02": {
+  "title": "Part sale Customer card shows Bill To reading This customer",
+  "held": false,
+  "sec": "S3",
+  "why": [
+   "codes REL-2"
+  ]
+ },
+ "S3-21": {
+  "title": "Picking Counter Sale as a Bill To is refused",
+  "held": true,
+  "sec": "S3",
+  "why": [
+   "codes EH-S3-1"
+  ]
+ },
+ "S3-30": {
+  "title": "If the Bill To save fails, an error toast shows and the old value stays",
+  "held": true,
+  "sec": "S3",
+  "why": [
+   "codes EH-S3-2"
+  ]
+ },
+ "S5-01": {
+  "title": "An invoiced work order's Bill To is read-only with the invoiced tooltip",
+  "held": false,
+  "sec": "S5",
+  "why": [
+   "codes S5-R1"
+  ]
+ },
+ "S5-04": {
+  "title": "An invoiced part sale's Bill To is locked with Go To Invoice",
+  "held": false,
+  "sec": "S5",
+  "why": [
+   "codes S5-R1"
+  ]
+ },
+ "S5-05": {
+  "title": "A Paid work order's Bill To is locked like an invoiced one",
+  "held": false,
+  "sec": "S5",
+  "why": [
+   "codes S5-R1"
+  ]
+ },
+ "S5-08": {
+  "title": "Open Deposits opens the Deposits tab of the customer holding the deposit",
+  "held": false,
+  "sec": "S5",
+  "why": [
+   "codes S5-R6"
+  ]
+ },
+ "S5-11": {
+  "title": "Deposits from two customers name the number of customers",
+  "held": true,
+  "sec": "S5",
+  "why": [
+   "codes S5-R6"
+  ]
+ },
+ "S6-01": {
+  "title": "A self-billed work order follows the new customer's saved default",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "codes S6-R1"
+  ]
+ },
+ "S6-02": {
+  "title": "A self-billed work order bills the new customer when it has no default",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "codes S6-R1"
+  ]
+ },
+ "S6-03": {
+  "title": "A Bill To that came from the old default follows the new default",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "codes S6-R1"
+  ]
+ },
+ "S6-04": {
+  "title": "A Bill To from the old default becomes the new customer when it has none",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "codes S6-R1"
+  ]
+ },
+ "S6-09": {
+  "title": "After Change Customer and Reverse, invoicing again bills the new customer",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "quote not in v21: S6-N1",
+   "codes S6-N1"
+  ]
+ },
+ "S6-10": {
+  "title": "Change Customer on an invoiced work order keeps the invoice's payer",
+  "held": false,
+  "sec": "S6",
+  "why": [
+   "quote not in v21: S6-N1",
+   "codes S6-N1"
+  ]
+ },
+ "S7-01": {
+  "title": "The invoice's Bill To block prints the payer's name, address and phone",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "codes S7-R1",
+   "design refs p4/p5: bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-08-after-legacy-estimate-2026-11-14.png, bt-p4-12-after-legacy-part-sale-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "S7-02": {
+  "title": "Later changes to the payer do not change an existing invoice",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "codes S7-R1",
+   "design refs p4/p5: bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-08-after-legacy-estimate-2026-11-14.png, bt-p4-12-after-legacy-part-sale-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "S7-05": {
+  "title": "The payer's PO is required rule blocks invoicing with no Customer PO",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "quote not in v21: S7-R4",
+   "codes S7-R4"
+  ]
+ },
+ "S7-06": {
+  "title": "The customer's own PO is required rule does not apply when someone else pays",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "quote not in v21: S7-R4",
+   "codes S7-R4"
+  ]
+ },
+ "S7-07": {
+  "title": "Over Credit warns against the payer's limit and still lets you invoice",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "quote not in v21: S7-R5",
+   "codes S7-R5",
+   "tester text: Over Credit"
+  ]
+ },
+ "S7-08": {
+  "title": "No Over Credit warning when the payer is far under its limit",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "quote not in v21: S7-R5",
+   "codes S7-R5",
+   "tester text: Over Credit"
+  ]
+ },
+ "S7-16": {
+  "title": "The work order's Credit Hold badge describes the payer",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "codes S7-R11"
+  ]
+ },
+ "S7-17": {
+  "title": "The work order's Over Limit badge describes the payer",
+  "held": false,
+  "sec": "S7",
+  "why": [
+   "codes S7-R11"
+  ]
+ },
+ "S7-23": {
+  "title": "A part sale's Credit Hold badge follows the payer",
+  "held": true,
+  "sec": "S7",
+  "why": [
+   "codes S7-R11"
+  ]
+ },
+ "S7-24": {
+  "title": "The legacy invoice's Bill To block prints the payer's phone",
+  "held": true,
+  "sec": "S7",
+  "why": [
+   "codes S7-R1",
+   "design refs p4/p5: bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-08-after-legacy-estimate-2026-11-14.png, bt-p4-12-after-legacy-part-sale-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "S8-01": {
+  "title": "Modern invoice prints the two-line Service For band under the address row",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R2",
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "quote not in v21: Key Decisions",
+   "quote not in v21: Feature Overview, Core Bill To",
+   "codes CORE-7, KD-BAND, S8-R1, S8-R2, S8-R4, S8-R6",
+   "tester text: \" · \", SERVICE FOR, Service For, The band, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "S8-02": {
+  "title": "Legacy invoice prints the two-line Service For band",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R4",
+   "codes S8-R1, S8-R4, S8-R6",
+   "tester text: \" · \", SERVICE FOR, Service For, The band, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "S8-03": {
+  "title": "Modern estimate prints the two-line Service For band",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "quote not in v21: Key Decisions",
+   "codes KD-BAND, S8-R1, S8-R6",
+   "tester text: \" · \", SERVICE FOR, Service For, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "S8-04": {
+  "title": "Legacy estimate prints the two-line Service For band",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "codes S8-R1, S8-R6",
+   "tester text: \" · \", SERVICE FOR, Service For, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-18-after-batch-page-1-2026-11-14.png"
+  ]
+ },
+ "S8-05": {
+  "title": "The Service For band is light gray with a thin gray border",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R5",
+   "codes S8-R5",
+   "tester text: Service For, The band, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-06": {
+  "title": "A missing street drops out of the band's address with its comma",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R3",
+   "quote not in v21: S8-R2",
+   "codes S8-R2, S8-R3",
+   "tester text: \" · \", SERVICE FOR, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-07": {
+  "title": "A missing postal code drops out of the band's address",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R3",
+   "quote not in v21: S8-R2",
+   "codes S8-R2, S8-R3",
+   "tester text: \" · \", SERVICE FOR, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-08": {
+  "title": "A missing city drops out of the band's address with its comma",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R3",
+   "quote not in v21: S8-R2",
+   "codes S8-R2, S8-R3",
+   "tester text: \" · \", SERVICE FOR, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-10": {
+  "title": "A part sale with a vehicle prints the same band, with no unit",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "codes S8-R1, S8-R4, S8-R6",
+   "tester text: \" · \", SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "S8-11": {
+  "title": "A part sale without a vehicle prints the same band",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R4",
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-R1",
+   "codes S8-R1, S8-R4, S8-R6",
+   "tester text: \" · \", SERVICE FOR, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png, bt-p4-10-after-modern-part-sale-2026-11-14.png"
+  ]
+ },
+ "S8-12": {
+  "title": "A batch invoice gives each invoice billed to someone else its own band",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R6",
+   "quote not in v21: S8-N1",
+   "codes S8-N1, S8-R6",
+   "tester text: \" · \", SERVICE FOR, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png, bt-p4-14-after-modern-pays-for-itself-2026-11-14.png, bt-p4-16-after-legacy-pays-for-itself-2026-11-14.png"
+  ]
+ },
+ "S8-13": {
+  "title": "The Service For band leaves the address row as it was",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R7",
+   "quote not in v21: Out of Scope",
+   "codes S8-R7",
+   "tester text: Service For, The band, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-14": {
+  "title": "No band prints when the customer pays for itself",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-N1",
+   "quote not in v21: Key Decisions",
+   "codes KD-BAND, S8-N1",
+   "tester text: SERVICE FOR, band",
+   "design refs p4/p5: bt-p4-14-after-modern-pays-for-itself-2026-11-14.png, bt-p4-16-after-legacy-pays-for-itself-2026-11-14.png"
+  ]
+ },
+ "S8-15": {
+  "title": "Invoices created before the release never print the band",
+  "held": true,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-N2",
+   "codes S8-N2",
+   "tester text: SERVICE FOR, band, the band"
+  ]
+ },
+ "S8-16": {
+  "title": "The band's address includes Address 2 after the street",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R2",
+   "quote not in v21: S8-R1",
+   "codes S8-R1, S8-R2",
+   "tester text: \" · \", SERVICE FOR, The band, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "S8-17": {
+  "title": "With no address on file the band prints the name alone",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R3",
+   "codes S8-R3",
+   "tester text: \" · \", SERVICE FOR, band, the band"
+  ]
+ },
+ "S8-18": {
+  "title": "An invoice keeps the name and address it was created with",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R8",
+   "codes S8-R8",
+   "tester text: \" · \", The band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png"
+  ]
+ },
+ "S8-19": {
+  "title": "Changing the work order's customer leaves the invoice's band as it was",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R8",
+   "quote not in v21: S6-N1",
+   "codes S6-N1, S8-R8",
+   "tester text: \" · \", The band, band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png"
+  ]
+ },
+ "S8-20": {
+  "title": "An estimate shows the customer's current address",
+  "held": false,
+  "sec": "S8",
+  "why": [
+   "quote not in v21: S8-R8",
+   "codes S8-R8",
+   "tester text: \" · \", The band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png, bt-p4-06-after-modern-estimate-2026-11-14.png"
+  ]
+ },
+ "S9-01": {
+  "title": "The invoice email lists the payer's contacts and ticks its Billing contact",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "quote not in v21: S9-R2",
+   "codes S9-R2",
+   "tester text: marked Billing",
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "S9-02": {
+  "title": "With no Billing contact the payer's first contact A to Z is ticked",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "quote not in v21: S9-R2",
+   "codes S9-R2",
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "S9-03": {
+  "title": "Staff can tick another payer contact and type an address",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "tester text: marked Billing",
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "S9-04": {
+  "title": "For Customer attachments start unticked and are not sent unless ticked",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "tester text: marked Billing",
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "S9-05": {
+  "title": "A ticked For Customer box sends the attachment to the payer",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "tester text: marked Billing",
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "S9-07": {
+  "title": "When the customer pays for itself the email list is today's",
+  "held": false,
+  "sec": "S9",
+  "why": [
+   "tester text: marked Billing"
+  ]
+ },
+ "D-82": {
+  "title": "Design: A long name and address stay inside the band on modern invoices",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R2",
+   "quote not in v21: S8-R7",
+   "codes S8-R1, S8-R2, S8-R7",
+   "tester text: \" · \", SERVICE FOR, The band, band, the band",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png"
+  ]
+ },
+ "D-83": {
+  "title": "Design: A long name and address stay inside the band on legacy invoices",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S8-R1",
+   "quote not in v21: S8-R2",
+   "quote not in v21: S8-R7",
+   "codes S8-R1, S8-R2, S8-R7",
+   "tester text: \" · \", Remit payment to, SERVICE FOR, The band, band, the band",
+   "design refs p4/p5: bt-p4-04-after-legacy-invoice-2026-11-14.png"
+  ]
+ },
+ "D-84": {
+  "title": "Design: Invoice Bill To block prints a long payer name with its IBS number",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "codes S7-R1",
+   "design refs p4/p5: bt-p4-02-after-modern-invoice-2026-11-14.png"
+  ]
+ },
+ "D-85": {
+  "title": "Design: Long Service For names never cover Memo on the payer's Invoices tab",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S10-R6",
+   "codes S10-R6",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png"
+  ]
+ },
+ "D-86": {
+  "title": "Design: Long contact names stay in their rows in Sending invoice",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "design refs p4/p5: bt-p5-12-after-sending-invoice-s2-17581.png"
+  ]
+ },
+ "D-93": {
+  "title": "Design: Unexported report keeps a long QuickBooks customer name inside its row",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S17-R4",
+   "codes S17-R4"
+  ]
+ },
+ "S19-09": {
+  "title": "Invoice CSV export keeps long and unusual names whole in their cells",
+  "held": false,
+  "sec": "S19",
+  "why": [
+   "quote not in v21: S19-R5",
+   "quote not in v21: S19-R6",
+   "codes S19-R5, S19-R6"
+  ]
+ },
+ "D-100": {
+  "title": "Design: Sorting the asset Work Orders tab keeps the Bill To column in place",
+  "held": false,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "D-101": {
+  "title": "Design: Service For column keeps its place when Open only is switched",
+  "held": true,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S10-N1",
+   "quote not in v21: S10-R6",
+   "codes S10-N1, S10-R6",
+   "tester text: Service For",
+   "design refs p4/p5: bt-p5-02-after-a-j-invoices.png, bt-p5-04-after-valders-open-only-off.png"
+  ]
+ },
+ "D-102": {
+  "title": "Design: Picking a customer in the chip keeps the table headings in place",
+  "held": true,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ },
+ "D-103": {
+  "title": "Design: Choosing Imported in Status keeps the table headings in place",
+  "held": true,
+  "sec": "DESIGN",
+  "why": [
+   "quote not in v21: S14-R6",
+   "codes S14-R6"
+  ]
+ }
+}

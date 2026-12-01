@@ -1,0 +1,202 @@
+5c5
+< | **Status** | Pending approval from Mat and Amani (v0.5, 2026-11-06). Built locally; stories SV-12303 to SV-12321. |
+---
+> | **Status** | Ready for development 2026-11-27 |
+29c29
+< - When the Bill To differs from the customer, printed invoices and estimates carry a "Service For" band naming the customer and its address.
+---
+> - When the Bill To differs from the customer, printed invoices and estimates show a "Customer" block at the top left of the address row, naming the customer and its address, with the Bill To beside it.
+35c35
+< - **AccountingHub:** the invoice is sent under the Bill To, as it is to QuickBooks; nothing changes in what AccountingHub receives or how it reads it (Story 18).
+---
+> - **AccountingHub:** the invoice is sent under the Bill To, as it is to QuickBooks. What AccountingHub receives keeps its format; on an invoice billed to someone else, the customer it names is the Bill To (Story 18).
+38c38
+< - **Public API:** Bill To is added alongside existing fields; nothing existing changes meaning. Creating an invoice for a Bill To on Credit Hold is refused (Story 19).
+---
+> - **Public API:** Bill To is added alongside existing fields. On an invoice billed to someone else, the invoice's existing "bill\_to" block names the Bill To, as the printed invoice does. Creating an invoice for a Bill To on Credit Hold is refused (Story 19).
+49,50c49,51
+< - Credit Hold blocking Create Invoice is now also checked on the server. The same customers are blocked, with the same message (Story 7).
+< - Creating an invoice through the Public API for a customer on Credit Hold is now refused (Story 19).
+---
+> - Every invoice created from release day saves its Bill To phone, so a later phone change no longer changes it. Invoices created before release keep printing the current phone (S7-R1a).
+> - On every legacy document and batch invoice, the heading "Remit payment to" reads "Remit Payment To" (S8-R7).
+> - Reversing a paid invoice shows an "Open Payments" button beside "Close" (S11-R6).
+66c67
+< - **Ship To.** Ships after Bill To as its own release. The Service For band leaves room for a Ship To block beside the Bill To.
+---
+> - **Ship To.** Ships after Bill To as its own release. The address row leaves room for a Ship To block; when a document needs all four blocks, Ship To prints as a full-width banner under the row (S8-R9).
+76c77
+< - **A "Paid by" pointer on the service customer's side:** follow-up.
+---
+> - **A "Paid by" pointer on the service customer's side** (work order Finance tab, the customer's Invoices tab): follow-up. Reverse on a paid invoice already points to the payer (S11-R5, S11-R6).
+106c107
+< - **"Service For" band on documents, only when the Bill To differs.** The document header stays Bill To led; the band names the customer and its address, satisfying the California and Florida customer-naming rules (Bus. & Prof. Code 9880.1(f); Fla. Stat. 559.903(1)). **Rejected:** Bill To and Service For blocks side by side (tight on a printed page). *Basis:* A6, D9; owning PM 2026-11-06 (option B2), redone 2026-11-13 (owning PM: the customer's address replaces the unit, year, make and model, which the asset table already prints); `d-reversal-invoice-header-addresses` (decided 2026-08-14), distinguished: the band renders only when the roles differ.
+---
+> - **"Customer" block in the address row, only when the Bill To differs.** The address row reads Customer, Bill To, then Remit Payment To on the right; the Customer block names the customer and its address, satisfying the California and Florida customer-naming rules (Bus. & Prof. Code 9880.1(f); Fla. Stat. 559.903(1)). Labelled "Customer", the word ShopView already uses for this person on every work order and part sale. A document whose customer pays for itself is unchanged, and legacy documents are add-only. Remit Payment To never moves; when Ship To arrives and all four blocks are needed, Ship To is the banner. **Rejected:** a full-width Customer band under the address row (the design review wanted the customer as a proper block, top left); moving Remit Payment To to a banner (waits until shops can edit their own document templates). *Basis:* A6, D9; owning PM 2026-11-17 and 2026-11-19, from the design review; `d-reversal-invoice-header-addresses` (decided 2026-08-14), distinguished: the Customer block renders only when the roles differ.
+112c113
+< - **The Public API is additive, with one deliberate change: an invoice for a Bill To on Credit Hold is refused.** *Basis:* D4, D5, D10.
+---
+> - **The Public API is additive.** Its existing Credit Hold and Customer PO checks on invoice creation read the Bill To, as the app does. *Basis:* D4, D5, D10.
+114c115
+< - **AccountingHub receives the invoice under the Bill To, as QuickBooks does.** The invoice, its payments, deposits and credits sit on one customer, and no AccountingHub change is needed. **Rejected:** sending both customers so AccountingHub splits the receivable from revenue, which needs AccountingHub work and a timed release. ShopView's own reports still credit the work to the customer. *Basis:* owning PM, 2026-11-06.
+---
+> - **AccountingHub receives the invoice under the Bill To, as QuickBooks does.** The invoice, its payments, deposits and credits sit on one customer. The event keeps its format; on an invoice billed to someone else, the customer it names is the Bill To. The tech plan confirms AccountingHub creates or finds the Bill To from that customer. **Rejected:** sending both customers so AccountingHub splits the receivable from revenue, which needs AccountingHub work and a timed release. ShopView's own reports still credit the work to the customer. *Basis:* owning PM, 2026-11-06.
+178a180
+> - If the "Pays for" list cannot load, the app's standard error toast shows and the window closes.
+199c201
+< - **S2-R2:** The field sits after Credit Terms | Credit Limit and before Sales Representative (context: field order shared with SV-11638 and SV-10890).
+---
+> - **S2-R2:** The field sits after Credit Limit and before Sales Representative, when those fields are present (context: SV-11638 and SV-10890 ship separately from Bill To).
+253a256
+> - If a search fails, the app's standard error toast shows and the list keeps its previous options.
+300a304,305
+> 
+>   **S5-R1a:** While Invoiced, the field shows the invoice's Bill To, even if Change Customer has since moved the work order's Bill To (S6-N1). After Reverse, it shows the work order's Bill To.
+305c310
+< - **S5-R6:** "Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits.
+---
+> - **S5-R6:** "Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits. On a tie, it opens the first of those customers A to Z.
+337c342
+< - **S6-R1:** If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer.
+---
+> - **S6-R1:** If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer. On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1).
+343c348
+< - **S6-N1:** On an Invoiced document, the invoice keeps its Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
+---
+> - **S6-N1:** Story 6's rules apply in every status, Invoiced included, but an issued invoice never changes: it keeps its Bill To. Invoicing again after Reverse bills the work order's Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
+365c370,371
+< - **S7-R1:** The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created.
+---
+> - **S7-R1:** The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created. The legacy design's Bill To block prints the same lines as today, with no phone.
+> - **S7-R1a:** Every invoice created after release saves its Bill To phone, including an invoice a customer pays for itself. Invoices created before release keep printing the customer's current phone.
+368,369c374,376
+< - **S7-R4:** The Bill To's "PO is required" applies to Customer PO.
+< - **S7-R5:** The Over Credit warning measures the Bill To's limit against everything the Bill To owes; it never blocks.
+---
+> - **S7-R4:** The Bill To's "PO is required" applies to Customer PO: with it set and Customer PO empty, the invoice is refused with "Customer PO is required.", as today for the customer.
+> - **S7-R5:** The work order's "Over limit" badge (S7-R11) measures the Bill To's limit against everything the Bill To owes; it never blocks. No new warning appears at invoice creation.
+> - **S7-R5a:** New Work Order's over-limit and Credit Hold prompts check the customer's saved default Bill To when one is set, else the customer. When they check the saved default Bill To, they name it (N1, N2); otherwise they read as today.
+388c395
+< ### Story 8: "Service For" band on invoices and estimates
+---
+> ### Story 8: Customer, Bill To and Remit Payment To on invoices and estimates
+392c399
+< **Design:** <https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd> (Bill To design file, page 4: Service For band on invoices and estimates)
+---
+> **Design:** <https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd> (Bill To design file, page 4: Address blocks on invoices and estimates)
+400c407,408
+< - The document's Bill To differs from its customer.
+---
+> - The Customer block: the document's Bill To differs from its customer.
+> - The "Remit Payment To" heading (S8-R7): every legacy document and batch invoice.
+404,411c412,421
+< - **S8-R1:** A full-width band prints directly under the address row. Its first line reads "SERVICE FOR". Its second line reads the customer's name, then " · " and that customer's own address, in the same weight as the address.
+< - **S8-R2:** The address reads street, then Address 2 when filled, city, then the province or state and the postal or ZIP code, the parts separated by commas, for example "965 Smith Course, Port Peterchester, Yukon Territory Y5P 3K3". The province or state and the postal code never split across two lines.
+< - **S8-R3:** Missing address parts drop out with their separator. With no address on file, the second line prints the name alone, with no " · ".
+< - **S8-R4:** The band never repeats the unit, year, make or model; the asset table below it prints them. A part sale prints the same band as a work order.
+< - **S8-R5:** The band has a light gray fill and a thin gray border so it reads in black and white.
+< - **S8-R6:** The band prints on the modern and legacy layouts, invoice and estimate, part sale invoice and batch invoice.
+< - **S8-R7:** The band leaves the address row free for a future Ship To block.
+< - **S8-R8:** An invoice prints the name and address it was created with. A later change to that customer's name or address, or to the work order's customer, never changes an existing invoice (S7-E1). An estimate prints them as they are now.
+---
+> - **S8-R1:** The address row prints at most three blocks, in this order: Customer, Bill To, Ship To, Remit Payment To. Remit Payment To is always the rightmost block and never moves.
+> - **S8-R2:** When the Bill To differs from the customer, the first block is headed "Customer" and prints the customer's name and own address. The next block is headed "Bill To" and prints the Bill To (S7-R1).
+> - **S8-R3:** The Customer block prints the address line by line in the same format as the Bill To block: street, Address 2 when filled, then city, province or state and the postal or ZIP code. Missing parts drop out. With no address on file, it prints the name alone.
+> - **S8-R4:** The Customer block prints no phone and never repeats the unit, year, make or model; the asset table below prints them.
+> - **S8-R5:** Modern design: each block is its own white box with rounded corners and a thin gray border, side by side in one row. Remit Payment To prints only when the location has a Remit To set, as today.
+> - **S8-R6:** Legacy design: the Customer block prints top left, the Bill To in the middle and Remit Payment To on the right. Remit Payment To always prints, filled with the shop's own details when no Remit To is set, as today. On legacy documents and the batch invoice, when the row has three blocks, the middle block's text is centered; the left block stays left aligned and Remit Payment To stays right aligned.
+> - **S8-R7:** On every legacy document and batch invoice, the heading "Remit payment to" reads "Remit Payment To", whether or not a Bill To is used.
+> - **S8-R8:** The layout applies to the modern and legacy invoice and estimate, the part sale invoice and the batch invoice. The batch invoice shows Remit Payment To only when a Remit To is set.
+> - **S8-R9:** Ship To (a later release): when a document would need all four blocks, Ship To prints as a full-width banner under the row, on both designs, and Remit Payment To stays in the row. A Ship To whose address is the same as the Customer's or the Bill To's prints no block. In this release no document prints a Ship To.
+> - **S8-R10:** An invoice prints the customer name and address it was created with. A later change to that customer's name or address, or to the work order's customer, never changes an existing invoice (S7-E1). An estimate prints them as they are now.
+415,416c425,427
+< - **S8-N1:** When the customer pays for itself, no band prints and the document is unchanged.
+< - **S8-N2:** Invoices created before this release never print the band.
+---
+> - **S8-N1:** When the customer pays for itself, the address row is unchanged: a single "Bill To" block, and on the modern design the Bill To and Remit Payment To stay joined in one box with a divider, exactly as today.
+> - **S8-N2:** Invoices created before this release never print a Customer block.
+> - **S8-N3:** On the legacy design no existing block is moved, hidden or relabeled, apart from the heading in S8-R7.
+435c446
+< - **S9-R2:** It pre-ticks the Bill To's contact marked Billing, else its first contact A to Z by name.
+---
+> - **S9-R2:** It pre-ticks the Bill To's contact whose Department is Billing that has an email address, else its first contact A to Z by name that has one. If no contact has an email address, nothing is pre-ticked.
+442a454
+> - **S9-N2:** This release adds no control for setting a contact's Department; only contacts that already carry Billing are found by the first rule.
+465c477
+< - **S10-R6:** The Bill To's Invoices tab shows a "Service For" column naming the customer the work was for.
+---
+> - **S10-R6:** The Bill To's Invoices tab shows a "Customer" column naming the customer the work was for, as saved on the invoice when it was created.
+468c480
+< - **S10-R9:** A payment can use only deposits and credits held by the paying customer; otherwise it is refused with M5.
+---
+> - **S10-R9:** A payment can use only deposits and credits held by the paying customer; otherwise it is refused with M5. Payments recorded in AccountingHub and sent to ShopView are checked the same way, as today; a refused one goes back to AccountingHub as unavailable.
+472c484
+< - **S10-N1:** The "Service For" column is hidden when no row on the tab, before any search, is billed for someone else.
+---
+> - **S10-N1:** The "Customer" column is hidden when no row on the tab, before any search, is billed for someone else.
+484c496
+< **Design:** No screen change.
+---
+> **Design:** <https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd> (Bill To design file, page 5: Getting paid, row "Reversing a paid invoice")
+499a512,514
+> - **S11-R5:** Reverse on a paid or partly paid invoice opens the "Warning" window. When the invoice is billed to someone else it reads M6; otherwise it reads, as today, "This invoice has been paid, please delete payment before reversing."
+> - **S11-R6:** The window has an "Open Payments" button beside "Close". It opens the Payments tab of the invoice's Bill To, which is the customer itself when it pays for itself. The window shows its buttons in capitals, as it does today.
+> - **S11-R7:** Users without View and Manage AP/AR Data, or without Customers view, see the message and "Close" only.
+588c603
+< - **S14-R6:** A "Bill To" column shows when at least one row bills someone else; it is blank on self-billed rows.
+---
+> - **S14-R6:** A "Bill To" column shows when any work order in the list, not only those loaded so far, bills someone else; it is blank on self-billed rows.
+594a610,613
+> **Error Handling:**
+> 
+> - If the Customer filter's options cannot load, the app's standard error toast shows and the chip offers only "All customers".
+> 
+605c624
+< **Dependency:** applies when Internal Work Orders (SV-11665) ships; rules from its PRD (Confluence 942243841).
+---
+> **Dependency:** applies when Internal Work Orders (SV-11665) ships; rules from its PRD (Confluence 942243841). If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred to ship with Internal Work Orders or right after it, and Bill To ships without it.
+631c650
+< **Release dependency:** the customer portal app ships S16-R2 to S16-R4 and runs ShopView's deposit check before it charges a card for a deposit link, showing the G3 message verbatim. ShopView also refuses to record such a deposit with G3.
+---
+> **Release dependency:** the customer portal app ships S16-R1 to S16-R6, and runs ShopView's deposit check before it charges a card for a deposit link, showing the G3 message verbatim. ShopView also refuses to record such a deposit with G3.
+650a670,673
+> **Edge Cases:**
+> 
+> - **S16-E1:** If the Bill To changes in the few seconds between that check and the charge, the card is charged, ShopView refuses to record the deposit with G3, and the portal refunds the charge automatically. This window is accepted for this release.
+> 
+674c697,700
+< - **S17-R4:** If that QuickBooks customer is already linked to another ShopView customer, the invoice is not sent and appears on the Unexported report with Q1.
+---
+> - **S17-R4:** If that QuickBooks customer is already linked to another ShopView customer, an invoice billed to someone else is not sent and appears on the Unexported report with Q1.
+> - **S17-R4a:** Every other document sent to QuickBooks for that customer (an invoice billed to its own customer, payments other than S17-R4b, deposits, credits, refunds) syncs exactly as today. Changing that for every document is a separate change (SV-13226).
+> 
+>   **S17-R4b:** A payment on an invoice held by S17-R4 is not sent either. It waits on the Unexported report with that invoice, its reason reading Q2, and is sent once the invoice is. A payment that also pays other invoices waits as a whole. If the invoice is marked as exported instead of being sent, the payment is not sent on its own; it stays on the Unexported report for staff to export or mark as exported.
+701c727
+< - **S18-R2:** What AccountingHub receives keeps its current format; no AccountingHub change is needed.
+---
+> - **S18-R2:** What AccountingHub receives keeps its current format; on an invoice billed to someone else, the customer it names is the Bill To. The tech plan confirms AccountingHub creates or finds the Bill To from that customer.
+724a751
+> - **S19-R1a:** An estimate prints the current Bill To's IBS remit-to, matching the invoice it will become.
+728,730c755,757
+< - **S19-R5:** In the invoice CSV export, "Customer" is the Bill To and "Terms" is the term saved on the invoice.
+< - **S19-R6:** The export's last column, "Service Customer", names the customer the work was for when someone else is billed.
+< - **S19-R7:** The Public API adds the Bill To to work orders and invoices; existing customer fields keep naming the customer.
+---
+> - **S19-R5:** In the invoice CSV export, "Customer" is the Bill To's current name and "Terms" is the term saved on the invoice.
+> - **S19-R6:** The export's last column, "Service Customer", names the customer the work was for when someone else is billed, using the name saved on the invoice, as the Invoices tab does (S10-R6).
+> - **S19-R7:** The Public API adds the Bill To to work orders and invoices. The customer fields keep identifying the customer the work was for; the invoice's existing "bill\_to" block names the Bill To, as the printed invoice does. The per-customer invoice list stays by the customer the work was for; a payer's invoices are listed with the Bill To filter (S19-R8).
+755a783
+> | M6 | Reverse a paid or partly paid invoice billed to someone else | "This invoice has been paid by \[Bill To\]. Delete the payment before reversing." | "Warning" window with "Open Payments" and "Close" |
+765a794,796
+> | Q2 | QuickBooks: a payment waiting for an invoice held by Q1 | "Waiting for invoice \[number\] to be sent to QuickBooks. It is sent once that invoice is." | Unexported report reason; payment not sent |
+> | N1 | New Work Order for a customer whose saved default Bill To is on Credit Hold | "Are you sure you want to open a new work order? The Bill To customer, \[Bill To\], is on Credit Hold and the work order will not be able to be invoiced." | Confirmation window, as today |
+> | N2 | New Work Order for a customer whose saved default Bill To is over its credit limit | "Are you sure you want to open a new work order? The Bill To customer, \[Bill To\], is over their credit limit." | Confirmation window, as today |
+771a803,810
+> | 2026-11-24 | Chris Ward | S17-R4, new S17-R4a: the same-name refusal applies only to invoices billed to someone else; everything else syncs as today (SV-13226 for the rest). S7-R5, new S7-R5a: the existing "Over limit" badge measures the Bill To, no new warning; New Work Order prompts check the saved default Bill To. New S7-R1a: every invoice after release saves its Bill To phone. S9-R2, new S9-N2: Billing means Department = Billing, no new control. New S19-R1a: estimates print the current Bill To's IBS remit-to. S19-R5, S19-R6: export names. Story 15: deferral rule. S6-N1: Story 6 rules in every status. Release day: phone. v16. | Engineering tech plan questions on v15, 2026-11-24. Chris ruling. |
+> | 2026-11-24 | Chris Ward | New S16-E1: a Bill To change in the seconds between the portal's deposit check and the charge is charged, refused with G3 and refunded automatically; accepted for this release. Story 16 release dependency adds S16-R6. v17. | Engineering follow-up 8 on v16, 2026-11-24. Chris ruling. |
+> | 2026-11-25 | Chris Ward | S8-R6: on legacy documents and the batch invoice, the middle of three address blocks is centered. v18. | Chris ruling, 2026-11-25. Design file page 4 updated. |
+> | 2026-11-27 | Chris Ward | New S17-R4b: a payment on an invoice held by S17-R4 waits on the Unexported report with that invoice; a payment that also pays other invoices waits as a whole. S17-R4a now points to it. | Milan's tech plan sign-off follow-up 9. Chris ruling. |
+> | 2026-11-27 | Chris Ward | New S5-R1a: while Invoiced, the locked field shows the invoice's Bill To; after Reverse, the work order's. | Milan's tech plan sign-off follow-up 10. Chris ruling. |
+> | 2026-11-27 | Chris Ward | Story 16 release dependency: the portal app ships S16-R1 to S16-R6 (was S16-R2 to S16-R4 and S16-R6). | Milan's tech plan sign-off FYI. |
+> | 2026-11-27 | Chris Ward | S5-R6: a tie opens the first customer A to Z. S6-R1: on an Invoiced document a self-billed Bill To stays self-billed (S6-N1). S7-R1: the legacy Bill To block prints no phone, as today. Release day: added the "Remit Payment To" heading (S8-R7) and the "Open Payments" button (S11-R6). v19. | QA open questions (Bill To test rework), 2026-11-27. Chris ruling. |
+> | 2026-11-30 | Chris Ward | S17-R4b: the waiting payment's Unexported reason is new message Q2; a held invoice marked as exported leaves its payment for staff to handle. S7-R5a: when New Work Order checks the saved default Bill To, its prompts name it (new N1, N2). v21. | Gaps found building S17-R4b and S7-R5a, 2026-11-30. Chris ruling. |
