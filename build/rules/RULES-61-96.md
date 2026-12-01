@@ -3017,6 +3017,21 @@ day ("Yes, record it permanently").
    field is the tester's link back to it.
 7. First suite under NO: Tiered Pricing (14 Nov 2026).
 
+### 117 — SEVENTEENTH AMENDMENT, PERMANENT (QA lead, 1 Dec 2026): per-case record names and the exact permissions in the sign-in line
+
+Adopted from Vladimir Tomovic's Bill To cases in TMS (27 Nov 2026), after the QA lead chose them ("Per-case record names (Recommended),
+Exact permissions in sign-in") and, asked one-time or permanent with the change stated back ("Permanent would mean every future case uses
+per-case record names like "BT-S1-1 Payer" instead of "customer A / B", and a sign-in line naming the exact permissions instead of "an
+Admin""), answered "Permanent".
+
+1. **Every record a case uses has a unique, readable per-case name** built from a short case prefix (feature letters + story + a number
+   unique in the suite, e.g. "BT-S1-1 Payer", "BT-S1-1 Branch", "work order BT-S5-7"), used the same way in preconditions, steps and
+   results. No "customer A / customer B", no "work order 1". Two cases never share a name.
+2. **The sign-in line names the exact permissions the steps need**, in the product's own words: "Sign in as a user whose role has
+   'Customers → Create & Edit' and 'View and Manage AP/AR Data'", not "Sign in as an Admin". "An Admin" is kept only where the case
+   truly needs full admin rights and no narrower permission is named in the sources; the reason is then given.
+Everything else in the fourteenth to sixteenth amendments stands.
+
 ## 118 · EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (all projects, permanent)
 
 Standing instruction from the QA lead, 2026-10-06, recorded with his explicit approval ("This message is my
