@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–141** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–142** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -134,6 +134,10 @@ These are stated here **in full** because a session that gets only this far must
   and carry a control record. Nothing is called "different from production/before" unless both sides were seen on screen that day under
   the same conditions; a contradicting developer statement is checked on screen first; a fresh worker tries to disprove it; titles state
   what the screen shows; anything that could block a release goes to the QA lead first. Why: SV-12853 (L-22).
+- **🔴 TMS REPLACES TESTRAIL; NO TMS WRITE MAY LOSE ANYONE'S RESULT OR EDIT (142, 1 Dec 2026, PERMANENT).** Every TestRail rule applies to
+  TMS. Before any TMS write, photograph every run entry and result it can touch (`tms_results_snapshot.py`); write only if no other
+  person's result, status, comment, assignee or case edit can be lost; runs keep their pinned case versions unless they have no results;
+  photograph again after and compare; any unintended difference: stop, restore, tell the QA lead. Read Rule 142 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.

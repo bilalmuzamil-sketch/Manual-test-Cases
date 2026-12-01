@@ -19,7 +19,26 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tms_client import TMS  # noqa: E402
-from tms_sync import TestRail, id_map, section_map, tms_subtree  # noqa: E402
+try:   # the TestRail-era helpers (TMS session's tms_sync.py); not needed for --tms-section (1 Dec 2026: TMS replaces TestRail, Rule 142)
+    from tms_sync import TestRail, id_map, section_map, tms_subtree  # noqa: E402
+except ImportError:
+    section_map = None
+
+
+def tms_folder_cases(tms, folder):
+    """TMS case numbers in TMS folder `folder` and every folder under it (TMS ids, no TestRail mapping)."""
+    want, stack = set(), list(tms.tree(1))
+    def walk(nodes, inside):
+        for n in nodes:
+            ins = inside or n["id"] == folder
+            if ins: want.add(n["id"])
+            walk(n.get("children", []), ins)
+    walk(stack, False)
+    if not want: raise SystemExit("TMS folder %s not found" % folder)
+    ids = set()
+    for sid in want:
+        ids |= {c["id"] for c in tms.get_all("/projects/1/cases", {"section_id": sid})}
+    return ids
 
 
 def tracked_cases(tms, section):
@@ -31,10 +50,14 @@ def tracked_cases(tms, section):
     return ids
 
 
-def snap(section, out):
+def snap(section, out, tms_folder=None):
     tms = TMS()
-    cases = tracked_cases(tms, section)
-    s = {"section": section, "cases": sorted(cases), "runs": {}, "items": {}}
+    cases = tms_folder_cases(tms, tms_folder) if tms_folder else tracked_cases(tms, section)
+    s = {"section": section, "tms_folder": tms_folder, "cases": sorted(cases), "runs": {}, "items": {},
+         "case_state": {}}   # 1 Dec 2026 (Rule 142): each case's version, editor and time, so a person's edit made meanwhile is caught
+    for cid in sorted(cases):
+        c = tms.case(cid); c = c.get("data", c)
+        s["case_state"][str(cid)] = {k: c.get(k) for k in ("version_no", "updated_by", "updated_at", "section_id", "deleted_at")}
     for r in tms.get_all("/projects/1/runs"):
         hit = False
         for it in tms.get_all("/runs/%d/items" % r["id"]):
@@ -76,6 +99,10 @@ def compare(a, b):
     for rid, r in A["runs"].items():
         if B["runs"].get(rid, {}).get("counts") != r["counts"]:
             bad.append("run %s '%s' totals %s -> %s" % (rid, r["name"], r["counts"], B["runs"].get(rid, {}).get("counts")))
+    for cid, x in A.get("case_state", {}).items():
+        y = B.get("case_state", {}).get(cid)
+        if y and x != y:
+            bad.append("case %s changed: %r -> %r (expected only if WE edited it; check the op log)" % (cid, x, y))
     new_results = sum(len(v["results"]) for v in B["items"].values()) - sum(len(v["results"]) for v in A["items"].values())
     pinned = sum(1 for i, x in A["items"].items() if i in B["items"] and x["case_version_id"] != B["items"][i]["case_version_id"])
     print("compared %d run items: %d problem(s); results added meanwhile: %d; run items now pointing at a newer case version: %d"
@@ -89,10 +116,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s1 = sub.add_parser("snap")
-    s1.add_argument("--section", type=int, required=True)
+    s1.add_argument("--section", type=int)
+    s1.add_argument("--tms-section", type=int, help="a TMS folder id (whole subtree); use instead of --section")
     s1.add_argument("--out", required=True)
     s2 = sub.add_parser("compare")
     s2.add_argument("a")
     s2.add_argument("b")
     a = ap.parse_args()
-    sys.exit(snap(a.section, a.out) if a.cmd == "snap" else compare(a.a, a.b))
+    sys.exit(snap(a.section, a.out, getattr(a, "tms_section", None)) if a.cmd == "snap" else compare(a.a, a.b))

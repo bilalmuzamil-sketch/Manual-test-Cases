@@ -3719,3 +3719,21 @@ fix before release). Lesson L-22.
 6. Every suite's build.py checks point 1 on cases that mention production, "before the release", "today's", "unchanged" or an old build.
 
 **Gate built 18 Nov 2026 (QA lead: "Exact value, else production", build.py check in all nine suites):** `build/testing-tools/rule141_gate.py` checks points 1 and 2 on every case in `<suite>/authoring/proposals.json`. It is called by all nine suites' build.py files and by `tester_readiness_check.py`, so every write script refuses a failing case. The 442 cases from the 18 Nov audit are listed in `rule141-baseline-2026-11-18.json` with a fingerprint of their text. They show as "fix pending" while the text is unchanged; once the text changes, the case must pass. The check looks for plain phrases: "the same location", "the same Admin/user", time zone with browser/computer's and same/both, "the same as-of date", "same sitting" or "side by side", "screenshots of both", and for dates, the time zone and "noon"/"midday"/"control invoice/bill/document". How to fix a case: write the exact value from the source; where no source gives it, compare side by side with production under the same conditions.
+
+## 142 · TMS REPLACES TESTRAIL, AND NO TMS WRITE MAY LOSE ANYONE'S RESULT OR EDIT (all projects, permanent)
+
+Ordered by the QA lead, 1 Dec 2026: *"Going forward we will be adding/updating/working on test cases in TMS which is the replacement of
+testrail"* and *"when you edit anything in TMS first you MUST ALWAYS make sure that editing anything does not make the results to be lost of
+someone else have passed/failed any test cases or anything unexpected does not happen which may bite me back."* Recorded as worded back to
+him and approved ("Record it permanently (Recommended)").
+
+1. **TMS (https://tms.shopview.com, API /api/v1) replaces TestRail.** Every rule that names TestRail applies to TMS (writes need his
+   go-ahead, Rule 6; runs kept in step, Rules 34/123; foreign cases hands-off, Rule 38; Automated cases, Rules 65/71; readiness check, 138;
+   folder currency note, 140). Key: /tmp/tms/creds.json only (Rule 82). Facts and CRUD map: build/tms/TMS-HOWTO-FROM-OTHER-SESSION-2026-12-01.md.
+2. **Before any TMS write**, photograph every run entry and result of the cases, runs and milestones the write can touch
+   (`build/testing-tools/tms_results_snapshot.py snap`).
+3. **Write only if no other person's result, status, comment, assignee or case edit can be lost.** A case another person edited since our
+   last write is not overwritten without his go-ahead (Rule 123), and "only ours" is re-proved immediately before each write.
+4. **Runs keep the case version they hold** (TMS pins versions) unless the run has no results; a run with results is never rebuilt.
+5. **Right after the write**, photograph again and compare (`tms_results_snapshot.py compare`). Any difference not intended: stop, restore
+   what was there, and tell him.
