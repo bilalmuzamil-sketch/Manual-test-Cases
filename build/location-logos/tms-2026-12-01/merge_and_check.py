@@ -8,7 +8,7 @@ SCR = "/tmp/claude-0/-home-user-Manual-test-Cases/06e6c85d-c9b5-5e70-a786-f21cb2
 D = []
 for f in ("REVIEW-A.json", "REVIEW-B.json"):
     for r in json.load(open(f"{H}/{f}"))["rows"]:
-        if r.get("key"): D.append(r)
+        if r.get("key") and (r.get("verdict") == "NEW" or "--all" in sys.argv): D.append(r)   # QA lead 2 Dec: only NEW cases go to TMS
 bad = []
 keys = collections.Counter(c["key"] for c in D); bad += [f"{k}: duplicate key" for k, n in keys.items() if n > 1]
 owner = collections.defaultdict(set)
@@ -34,10 +34,10 @@ for c in D:
                               "custom_steps": "<ol>" + "".join(f"<li>{e(s)}</li>" for s in c["steps"]) + "</ol>",
                               "custom_expected": "".join(f"<p>Step {b['step']}:</p><ul>" + "".join(f"<li>{e(r)}</li>" for r in b["results"]) + "</ul>" for b in c["expected"]) + f"<p>{e(c['automation'])}</p>"}}
 os.makedirs(f"{SCR}/authoring", exist_ok=True); json.dump(P, open(f"{SCR}/authoring/proposals.json", "w"))
-r = subprocess.run([sys.executable, f"{T}/tester_readiness_check.py", SCR, "--sample", sys.argv[1] if len(sys.argv) > 1 else "0"], capture_output=True, text=True)
+r = subprocess.run([sys.executable, f"{T}/tester_readiness_check.py", SCR, "--sample", next((a for a in sys.argv[1:] if a.isdigit()), "0")], capture_output=True, text=True)
 sys.path.insert(0, T); import rule141_gate as G
 r141 = [(k, G.fails(v)) for k, v in P.items() if G.fails(v)]
-json.dump(D, open(f"{H}/FINAL-DRAFTS.json", "w"), indent=1, ensure_ascii=False)
+json.dump(D, open(f"{H}/FINAL-DRAFTS{'-ALL' if '--all' in sys.argv else ''}.json", "w"), indent=1, ensure_ascii=False)
 print("drafts", len(D), dict(collections.Counter(c["verdict"] for c in D)), "held", sum(1 for c in D if c.get("held")))
 print("gate problems", len(bad)); [print("  ", x) for x in bad[:30]]
 print("record names in more than one case:", len(shared)); [print("  ", n, v) for n, v in list(shared.items())[:20]]
