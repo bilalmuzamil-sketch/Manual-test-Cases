@@ -29,3 +29,9 @@
 - QA branch from the epic: https://sv12801.qa.shopview.com (Stefan Mitrovic, 1 Dec). Story Defects filed by Mudassir: SV-13624, SV-13643.
 - PO question sheet (QA lead: "Create the sheet (Recommended)"):
   https://docs.google.com/spreadsheets/d/1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, questions 1-4, Bill To sheet format.
+- **36 new cases written** (QA lead: "OK Go ahead with the 36 Location Logo cases"): TMS folder "Miscellaneous" 10000166 under 10000106,
+  folder note "current as of 12/02/2026". 17 design pictures attached. Every create read back, 0 mismatches. Rule 142: snapshots before and
+  after (103 of Mudassir's cases, 7 runs, 720 run items, 70 results): 0 problems, none of his cases changed, the 36 new cases are ours.
+  3 held (release day: LL-B-61, LL-B-66, LL-B-67). No run created yet (QA lead to decide).
+- Doc for Mudassir (98 corrections with paste-ready corrected versions, 4 fine, 1 possibly retired, 16 behaviours with no manual case, the 36
+  new cases): https://docs.google.com/document/d/1WJmEnDiyP0w6WKXCLGp7EoytjzmbU9ZcCe0TL2SUkVk/edit (source tms-2026-12-01/MUDASSIR-DOC-2026-12-02.html).
