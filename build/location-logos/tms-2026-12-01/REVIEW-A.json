@@ -623,8 +623,8 @@
   },
   {
    "key": "LL-A-02",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002887,
    "folder": "Miscellaneous",
    "title": "After the release an existing location shows Use organization logo",
    "preconditions": [
@@ -664,9 +664,9 @@
    ],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: his case mixed the release-day check into a case that also creates locations, so it could not be run on its own.",
-    "changed": "A release-day check of one named existing location, with both sides seen under the same conditions (Rule 141).",
+    "case": "10002887 https://tms.shopview.com/cases/10002887 — All locations on 'Use organization logo' after deploy",
+    "wrong": "One line of steps and one line of results with no 'Step N:' results; it checks on deploy day without saying which location, user and before-copy to compare with (Rule 141).",
+    "changed": "Corrected copy LL-A-02: After the release an existing location shows Use organization logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), S1-R2: \"\\\"Use organization logo\\\" is chosen for every existing location on release day and for every new location.\"",
      "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), S6-R1: \"Every existing location is set to \\\"Use organization logo\\\".\""
@@ -1961,8 +1961,8 @@
   },
   {
    "key": "LL-A-18",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002901,
    "folder": "Miscellaneous",
    "title": "Without App Settings the Organization settings cannot be opened",
    "preconditions": [
@@ -1991,9 +1991,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: no case checked that the organization logo page stays closed to users without App Settings.",
-    "changed": "Same check as the Locations page, for Settings > Organization.",
+    "case": "10002901 https://tms.shopview.com/cases/10002901 — Same users who manage org logo manage location logos",
+    "wrong": "One line of steps and one line of results with no 'Step N:' results; 'Role with App Settings vs role without' names no role, no permissions and no records, so a tester cannot set it up; both pages are checked in one step.",
+    "changed": "Corrected copy LL-A-18: Without App Settings the Organization settings cannot be opened.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), Key Decisions, Permissions: \"Viewing and changing a location's logo is governed by 'Page Access → Settings → App Settings', the same setting that governs Settings > Organization, where the organization logo lives.\"",
      "SV-13223 (task): \"A user without App Settings access can't open either page.\""
@@ -3876,8 +3876,8 @@
   },
   {
    "key": "LL-A-43",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002901,
    "folder": "Miscellaneous",
    "title": "A non-Admin role with App Settings can give a location its own logo",
    "preconditions": [
@@ -3946,9 +3946,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: only the refused side of the permission was tested; nothing showed that a role with App Settings (not only an Admin) can do it.",
-    "changed": "A non-Admin role with App Settings changes and saves a location's logo.",
+    "case": "10002901 https://tms.shopview.com/cases/10002901 — Same users who manage org logo manage location logos",
+    "wrong": "One line of steps and one line of results with no 'Step N:' results; 'Role with App Settings vs role without' names no role, no permissions and no records, so a tester cannot set it up; both pages are checked in one step.",
+    "changed": "Corrected copy LL-A-43: A non-Admin role with App Settings can give a location its own logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), Key Decisions, Permissions: \"No new permission and no narrowing ... Viewing and changing a location's logo is governed by 'Page Access → Settings → App Settings'\"",
      "SV-13220 (task): \"Whoever has 'Page Access → Settings → App Settings' today can do all of this; nobody new can.\""
