@@ -1525,7 +1525,7 @@
    "title": "Existing part sale credit keeps its logo when its location changes logo",
    "preconditions": [
     "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', 'Part sales → Create & Edit' and 'Page Access → Settings → App Settings'.",
-    "Have an existing part sale credit made before part sale credits stopped being offered, for a part sale invoiced at a location no other test uses today (below: the old location and the part sale credit).",
+    "Have an existing part sale credit made before part sale credits were retired, for a part sale invoiced at a location no other test uses (below: the old location and the part sale credit).",
     "Make sure the old location is on \"Use organization logo\".",
     "Have \"LL-S3-15 Own.png\" (a PNG of about 50 KB showing the white text LL-S3-15 OWN on a red background) on your computer."
    ],
@@ -1597,21 +1597,22 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: HOLD - waiting on the PO: how a tester gets a part sale credit to test",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
    "refs": "SV-12958 SV-12959 (S3-R1 S4-R2)",
    "pictures": [
     "p3-invoices-2-after-1-issued-before-the-switch.png"
    ],
-   "held": true,
+   "held": false,
    "doc_row": {
     "case": "10002835 https://tms.shopview.com/cases/10002835 Part sale credit prints Location of invoice it credits (kept)",
     "wrong": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); \"At HD create a part sale credit\" cannot be done: no new part sale credits can be created (Invoice Design Selection spec Q21; tech plan Phase 2). The case passed in run 54, so what was printed was probably another document. Steps bundle actions; no \"Step N:\" results.",
-    "changed": "Uses an existing part sale credit and checks that it keeps its logo when its location switches to its own logo. Held until the PO says how a tester should test this row (PO question 1). After the test, set the old location back to \"Use organization logo\".",
+    "changed": "Uses an existing part sale credit made before part sale credits were retired and checks that it keeps its logo when its location switches to its own logo. Released on Chris Ward's answer 3 (2 Dec 2026): existing part sale credits only; they keep the logo they show on release day and never change when a location or organization logo changes afterward. Which location's logo a part sale credit prints (\"the location of the invoice it credits\") is a developer check, so it is not in this case. After the test, set the old location back to \"Use organization logo\".",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Part sale credit | The location of the invoice it credits | Yes, from the moment it is issued\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S4-R2: \"Switching a location between the two logo choices, or changing its logo, never changes a document that is already final.\"",
      "Fact (Invoice Design Selection spec, Q21, our repo): no new part sale credits can be created; existing ones print in the legacy layout.",
-     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Phase 2: \"Do not revive HTTP creation, which returns 410.\""
+     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Phase 2: \"Do not revive HTTP creation, which returns 410.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 3: \"3. (a) Existing part sale credits only. Use ones made before they were retired: on release day they keep the logo they show that day, and they never change when a location or organization logo changes afterward. \"The location of the invoice it credits\" is a developer check. Please rewrite the two test cases that issue a new one.\""
     ]
    }
   },
@@ -4561,7 +4562,7 @@
    "preconditions": [
     "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', 'Part sales → Create & Edit' and 'Page Access → Settings → App Settings'.",
     "No one else is testing in this organization while you replace its logo, because the organization logo is shared by every location.",
-    "Have an existing part sale credit made before part sale credits stopped being offered (below: the part sale credit), whose location is on \"Use organization logo\".",
+    "Have an existing part sale credit made before part sale credits were retired (below: the part sale credit), whose location is on \"Use organization logo\".",
     "Have \"LL-S4-11 Org Two.png\" (a PNG of about 50 KB showing the white text LL-S4-11 ORG TWO on a purple background) on your computer."
    ],
    "steps": [
@@ -4611,20 +4612,21 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: HOLD - waiting on the PO: how a tester gets a part sale credit to test",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
    "refs": "SV-12959 (S4-R1 S4-R3)",
    "pictures": [
     "p3-invoices-5-after-4-organization-logo-replaced.png"
    ],
-   "held": true,
+   "held": false,
    "doc_row": {
     "case": "10002870 https://tms.shopview.com/cases/10002870 Part sale credit keeps its logo",
     "wrong": "\"Issue a part sale credit at HD (own B)\" cannot be done: no new part sale credits can be created (Invoice Design Selection spec Q21, tech plan Phase 2), yet the case passed in run 54; steps bundle actions; no \"Step N:\" results.",
-    "changed": "Uses an existing part sale credit; held until the PO says how part sale credits are to be tested (PO question 1).",
+    "changed": "Uses an existing part sale credit made before part sale credits were retired and checks that it keeps its logo when the organization logo is replaced. Released on Chris Ward's answer 3 (2 Dec 2026): existing part sale credits only; they never change when a location or organization logo changes afterward. \"The location of the invoice it credits\" is a developer check.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S4-R3: \"Replacing the organization logo never changes a document that is already final.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Part sale credit | The location of the invoice it credits | Yes, from the moment it is issued\"",
-     "Fact (Invoice Design Selection spec, Q21, our repo): no new part sale credits can be created."
+     "Fact (Invoice Design Selection spec, Q21, our repo): no new part sale credits can be created.",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 3: \"3. (a) Existing part sale credits only. Use ones made before they were retired: on release day they keep the logo they show that day, and they never change when a location or organization logo changes afterward. \"The location of the invoice it credits\" is a developer check. Please rewrite the two test cases that issue a new one.\""
     ]
    }
   },
@@ -5333,11 +5335,13 @@
    "doc_row": {
     "case": "10002878 https://tms.shopview.com/cases/10002878 None",
     "wrong": "\"Invoice at a test location with own logo\" names no records; the permission to delete a location is not in the sign-in; steps are one-liners with no \"Step N:\" results; the invoice is never seen before the delete.",
-    "changed": "Location, customer and invoice made for this test; the invoice is opened from its customer before and after the location is deleted.",
+    "changed": "No manual case: the check moves to the developers, per Chris Ward's answer 4 (2 Dec 2026). There is no way to delete a location in the app, and the hidden delete refuses any location used by a work order or a staff enrollment, so a user cannot cause this; developers check it with prepared data. The draft is kept in this file for reference only and is not offered to Mudassir as a case.",
     "based_on": [
-     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S4-E5: \"Deleting a location does not change the logo of any final document it issued.\""
+     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S4-E5: \"Deleting a location does not change the logo of any final document it issued.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 4: \"4. (b) Developer check only. There is no way to delete a location in the app, and the hidden delete refuses any location used by a work order or a staff enrollment, so a user can't cause this. S3-E1, S8-R2 and S4-E5 are checked by developers with prepared data.\""
     ]
-   }
+   },
+   "no_manual": true
   },
   {
    "key": "LL-B-58",
@@ -5669,7 +5673,7 @@
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', 'View and Manage AP/AR Data' and 'Page Access → Settings → App Settings'.",
     "No one else is testing in this organization while you replace its logo, because the organization logo is shared by every location.",
-    "The production test account holds, from before the release: credit memo LL-REL-3, one imported invoice (the imported invoice LL-REL-3) and one part sale credit (the part sale credit LL-REL-3). The day before the release a PDF of each was saved (the before copies).",
+    "The production test account holds, from before the release: credit memo LL-REL-3, one imported invoice (the imported invoice LL-REL-3) and one part sale credit made before part sale credits were retired (the part sale credit LL-REL-3). The day before the release a PDF of each was saved (the before copies).",
     "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-3 New Org.png\" (a PNG of about 50 KB showing the white text LL-REL-3 NEW ORG on a purple background) on your computer."
    ],
@@ -5743,16 +5747,17 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: HOLD - run on production release day, with the before-release copies saved the day before",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
    "refs": "SV-12961 (S6-R3 S6-R4)",
    "pictures": [],
-   "held": true,
+   "held": false,
    "doc_row": {
     "case": "10002889 https://tms.shopview.com/cases/10002889 Existing final docs locked to release-day logo",
     "wrong": "Same case: the credit memo, imported invoice and part sale credit part.",
-    "changed": "The other final types issued before the release, compared with copies saved the day before, then after the organization logo is replaced.",
+    "changed": "The other final types issued before the release, compared with copies saved the day before, then after the organization logo is replaced. Released on Chris Ward's answer 3 (2 Dec 2026): the part sale credit is an existing one made before they were retired; it keeps the logo it shows on release day and never changes afterward. Which location's logo it prints is a developer check.",
     "based_on": [
-     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R3: \"Every invoice, imported invoice, credit memo and part sale credit already issued is locked to the logo it shows that day.\""
+     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R3: \"Every invoice, imported invoice, credit memo and part sale credit already issued is locked to the logo it shows that day.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 3: \"3. (a) Existing part sale credits only. Use ones made before they were retired: on release day they keep the logo they show that day, and they never change when a location or organization logo changes afterward. \"The location of the invoice it credits\" is a developer check. Please rewrite the two test cases that issue a new one.\""
     ]
    }
   },
@@ -6850,12 +6855,14 @@
    "doc_row": {
     "case": "10002897 https://tms.shopview.com/cases/10002897 AH location not found in ShopView → org logo",
     "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 \"Manual invoice with AH location whose ShopView location missing\" is a state, not an action, and no source says how a tester makes it; there is no \"Step N:\" result per step.",
-    "changed": "The ShopView location of a manual invoice is deleted, then the invoice is printed. Held on PO question 2.",
+    "changed": "No manual case: the check moves to the developers, per Chris Ward's answer 4 (2 Dec 2026). There is no way to delete a location in the app, and the hidden delete refuses any location used by a work order or a staff enrollment, so a user cannot cause this; developers check it with prepared data. The draft is kept in this file for reference only and is not offered to Mudassir as a case.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-R2: \"If the issuing location cannot be found, the letterhead ShopView supplies carries the organization logo.\"",
-     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Appendix C: \"An AccountingHub location exists, but its corresponding ShopView location cannot be found: ShopView supplies the organization logo and AccountingHub prints it.\""
+     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Appendix C: \"An AccountingHub location exists, but its corresponding ShopView location cannot be found: ShopView supplies the organization logo and AccountingHub prints it.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 4: \"4. (b) Developer check only. There is no way to delete a location in the app, and the hidden delete refuses any location used by a work order or a staff enrollment, so a user can't cause this. S3-E1, S8-R2 and S4-E5 are checked by developers with prepared data.\""
     ]
-   }
+   },
+   "no_manual": true
   },
   {
    "key": "LL-B-78",

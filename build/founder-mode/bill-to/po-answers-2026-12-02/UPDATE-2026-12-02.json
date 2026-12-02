@@ -1,0 +1,3493 @@
+{
+ "written": "2026-12-02",
+ "by": "worker (draft only; nothing written to TMS)",
+ "sources": {
+  "prd": "Bill To PRD v22, Confluence 1003585538, 2026-12-02T13:46Z (read in full 2 Dec 2026, file sources/CONFLUENCE-1003585538-v22-read-2026-12-02.md; diff v21 to v22 read in full)",
+  "answers": "po-answers-2026-12-02/CHRIS-ANSWERS-2026-12-02.md (sheet 1o55Q5O5..., column E, read in full 2 Dec 2026)",
+  "base": "tms-2026-12-01/FINAL-DRAFTS.json (1 Dec 2026 write) + write-result-2026-12-01.json"
+ },
+ "qa_lead_choice": "Named set + new cases (Recommended)",
+ "named_set": 111,
+ "counts": {
+  "update": 31,
+  "confirmed": 76,
+  "delete": 4,
+  "create": 13
+ },
+ "released_from_hold": [
+  "DC-H06",
+  "NEW-A03",
+  "DC-H10",
+  "10000709",
+  "10000710",
+  "10000712",
+  "NEW-A15",
+  "DC-H13a",
+  "DC-H13b",
+  "DC-H13c",
+  "DC-H07",
+  "DC-H12a",
+  "DC-H12b",
+  "NEW-B13"
+ ],
+ "gates": {
+  "problems": []
+ },
+ "notes": [
+  "Released held cases join the Bill To run only when written (Rule 130); deletions need the QA lead's go-ahead (Rules 6, 130).",
+  "Cases written 1 Dec from Vladimir's cases were edited with the QA lead's permission on 1 Dec; 10000699 (a KEEP case in his words) is left unchanged.",
+  "NEW-D2-13 is a production release-day case and carries the release-day HOLD line of its folder, like the other release-day cases, not the 'Not available on Build' line."
+ ],
+ "entries": [
+  {
+   "key": "10000626",
+   "action": "update",
+   "tms_id": 10000626,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Saved default Bill To on the customer page",
+   "section_id": 10000026,
+   "title": "The customer page shows Bill Invoices To with Change",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+    "Have two customers created for this test, \"BT-S1-1 Payer\" and \"BT-S1-1 Branch\".",
+    "Have \"Bill Invoices To\" saved as \"BT-S1-1 Payer\" on \"BT-S1-1 Branch\" (set it in Edit Customer)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S1-1 Branch\".",
+    "On the left card, click \"Change\" beside \"Bill Invoices To\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The left card shows \"Bill Invoices To\" with \"BT-S1-1 Payer\", and \"Change\" beside the name.",
+      "The line sits under IBS, with the Contacts and Assets counters below it."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A window titled \"Bill Invoices To\" opens, showing the line \"New work orders and part sales for BT-S1-1 Branch will be billed to this customer. Existing ones don't change.\"",
+      "The window has a \"Bill Invoices To\" field showing \"BT-S1-1 Payer\", and two buttons, \"Cancel\" and \"Save\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12303 (S1-R1 S1-R2 S1-R3 S1-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p1-buda-page.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p1-buda-page.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p1-buda-change-dialog.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q6 (Chris 6): \"(a) Keep Cancel and Save, as drawn.\" PRD v22 S1-R4. This is the PRD-version case for S1-R4: the window's buttons now read Cancel and Save.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000628",
+   "tms_id": 10000628,
+   "action": "confirmed",
+   "reason": "Still right on v22: checks S1-R4's searchable field and S1-R5's first option; it says nothing about the buttons, and the current pick is typed into view (S3-R3 is the work order field)."
+  },
+  {
+   "key": "10000629",
+   "tms_id": 10000629,
+   "action": "confirmed",
+   "reason": "Still right on v22: S1-R5, S1-R7, S1-N1, S1-N4 unchanged; no button list is asserted."
+  },
+  {
+   "key": "10000630",
+   "tms_id": 10000630,
+   "action": "confirmed",
+   "reason": "Still right on v22: S1-R6, S3-R6, S3-R8 unchanged."
+  },
+  {
+   "key": "10001726",
+   "tms_id": 10001726,
+   "action": "confirmed",
+   "reason": "Still right on v22: a layout case for long names; \"opens with its Save button\" is still true with Cancel beside it (Cancel and Save are checked in 10000626 and 10005422)."
+  },
+  {
+   "key": "NEW-A01",
+   "tms_id": 10005311,
+   "action": "confirmed",
+   "reason": "Still right on v22: S1-N5 unchanged."
+  },
+  {
+   "key": "DC-09",
+   "tms_id": 10005363,
+   "action": "confirmed",
+   "reason": "Still right on v22 and the design: the blue Save at the bottom right is as drawn; the Cancel button beside it is checked by the released design case 10005422."
+  },
+  {
+   "key": "DC-H06",
+   "action": "update",
+   "tms_id": 10005422,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill Invoices To window has Cancel before Save",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-69 Payer\".",
+    "Have a new customer for this test, \"BT-D-69 Branch\", with \"BT-D-69 Payer\" saved as its Bill Invoices To.",
+    "Start on \"BT-D-69 Branch\"'s page.",
+    "Open the attached picture after-p1-buda-change-dialog.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click Change under Bill Invoices To."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The window's buttons read \"Cancel\" (grey) then \"Save\" (blue), left to right, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12303 (S1-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p1-buda-change-dialog.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q6 (Chris 6): \"(a) Keep Cancel and Save, as drawn.\" PRD v22 S1-R4. The design's side won: held design-version case released (Rule 130), marker updated.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000644",
+   "tms_id": 10000644,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Edit Customer list keeps the current pick in its A to Z place, which is what S3-R3 now says for the work order field too."
+  },
+  {
+   "key": "10000659",
+   "action": "update",
+   "tms_id": 10000659,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "section_id": 10000028,
+   "title": "A work order billed to someone else shows the payer's name in Bill To",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S3-3 Shop\" and \"BT-S3-3 Zulu Payer\". \"BT-S3-3 Shop\" has an asset, \"BT-S3-3 Unit\".",
+    "Have an Estimate work order for \"BT-S3-3 Shop\" on \"BT-S3-3 Unit\" with \"BT-S3-3 Zulu Payer\" picked as its Bill To on the Customer card (work order BT-S3-3)."
+   ],
+   "steps": [
+    "Open work order BT-S3-3.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-3 opens for \"BT-S3-3 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The card's header still names \"BT-S3-3 Shop\" as the customer, and the \"Bill To\" field under Authorizer reads \"BT-S3-3 Zulu Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list opens with \"BT-S3-3 Shop (this customer)\" first.",
+      "\"BT-S3-3 Zulu Payer\" is in the list, highlighted as the current pick."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12305 (S3-R2 S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo79-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-change-bill-to.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-phone-credit-hold-change-bill-to.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q4 (Chris 4): \"(a) As the spec: \\\"(this customer)\\\" first, then every customer A to Z, with the current Bill To in its A to Z place. Test with a Bill To inside the first 50 names.\" PRD v22 S3-R3 (adds: listed second when not among the first 50 matches). The A to Z place of the current Bill To is now checked by the released 10005313 (split from this case), so the three extra customers this case kept but never used are dropped (Rule 137); the case still checks that the field names the payer and that the payer is in the list.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000660",
+   "tms_id": 10000660,
+   "action": "confirmed",
+   "reason": "Still right on v22: the list starts with (this customer), sorts A to Z and narrows by typing; no current pick is involved (the work order bills itself)."
+  },
+  {
+   "key": "10000661",
+   "tms_id": 10000661,
+   "action": "confirmed",
+   "reason": "Still right on v22: the work order bills itself, so the new \"listed second\" sentence of S3-R3 does not apply; the first-50 limit is unchanged."
+  },
+  {
+   "key": "10000674",
+   "tms_id": 10000674,
+   "action": "confirmed",
+   "reason": "Still right on v22: S3-R9 unchanged; the payer is typed into view."
+  },
+  {
+   "key": "10000739",
+   "tms_id": 10000739,
+   "action": "confirmed",
+   "reason": "Still right on v22: \"(this customer) first and the payer highlighted\" holds whether the payer is in its A to Z place or listed second; the banner position is not asserted."
+  },
+  {
+   "key": "DC-05",
+   "tms_id": 10005359,
+   "action": "confirmed",
+   "reason": "Still right on v22: Edit Customer list keeps the current pick in its A to Z place."
+  },
+  {
+   "key": "DC-18",
+   "tms_id": 10005372,
+   "action": "confirmed",
+   "reason": "Still right on v22: the search keeps (this customer) first and never shows an empty list."
+  },
+  {
+   "key": "DC-33",
+   "tms_id": 10005387,
+   "action": "confirmed",
+   "reason": "Still right on v22: only (this customer) first is asserted."
+  },
+  {
+   "key": "NEW-A03",
+   "action": "update",
+   "tms_id": 10005313,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "section_id": 10000028,
+   "title": "The current Bill To keeps its A to Z place in the Bill To list",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have five customers created for this test: \"BT-S3-20 Shop\", \"BT-S3-20 Ref Alpha\", \"BT-S3-20 Ref Bravo\", \"BT-S3-20 Ref Charlie\" and \"BT-S3-20 Ref Zulu Payer\", so three customers sort before the payer. \"BT-S3-20 Shop\" has an asset, \"BT-S3-20 Unit\". No other customer's name contains \"BT-S3-20 Ref\".",
+    "Have an Estimate work order for \"BT-S3-20 Shop\" on \"BT-S3-20 Unit\" with \"BT-S3-20 Ref Zulu Payer\" picked as its Bill To (work order BT-S3-20)."
+   ],
+   "steps": [
+    "Open work order BT-S3-20.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field.",
+    "Type \"BT-S3-20 Ref\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-20 opens for \"BT-S3-20 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S3-20 Ref Zulu Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list opens with \"BT-S3-20 Shop (this customer)\" first."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The list shows \"BT-S3-20 Shop (this customer)\" first, then \"BT-S3-20 Ref Alpha\", \"BT-S3-20 Ref Bravo\", \"BT-S3-20 Ref Charlie\" and \"BT-S3-20 Ref Zulu Payer\", in that order.",
+      "The current Bill To, \"BT-S3-20 Ref Zulu Payer\", sits in its A to Z place at the end, not moved up to second."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12305 (S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-open.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-search.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "split_of": "10000659",
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q4 (Chris 4): \"(a) As the spec: \\\"(this customer)\\\" first, then every customer A to Z, with the current Bill To in its A to Z place. Test with a Bill To inside the first 50 names.\" PRD v22 S3-R3 (adds: listed second when not among the first 50 matches). The PRD's side (a) won: held case released and rewritten to the ruling, using a Bill To inside the first 50 names as Chris asked. Records renamed \"BT-S3-20 Ref …\" so the typed search matches the four other customers and not the work order's own customer.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CHANGED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "DC-H04",
+   "action": "delete",
+   "tms_id": 10005420,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill To list puts the current Bill To second, before A to Z",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-67 Payer\", and at least 5 other customers whose names sort before \"BT-D-67 Payer\"'s.",
+    "Have a new open work order for this test for \"BT-D-67 Customer\" with \"BT-D-67 Payer\" picked as its Bill To.",
+    "Start on the work order page.",
+    "Open the attached pictures after-p3-credit-hold-change-bill-to.png, after-p3-phone-credit-hold-change-bill-to.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To field on the customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The row with \"BT-D-67 Customer\" followed by \"(this customer)\" is first.",
+      "\"BT-D-67 Payer\", the current Bill To, is second, highlighted blue, ahead of the A to Z list.",
+      "The other customers follow A to Z."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - the design differs from the PRD, waiting on the PO (question 4)",
+   "refs": "SV-12305 (S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-change-bill-to.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-phone-credit-hold-change-bill-to.png"
+   ],
+   "source_batch": "C",
+   "held": true,
+   "why": "Q4 (Chris 4): \"(a) As the spec: \\\"(this customer)\\\" first, then every customer A to Z, with the current Bill To in its A to Z place. Test with a Bill To inside the first 50 names.\" PRD v22 S3-R3 (adds: listed second when not among the first 50 matches). Design-version case \"Bill To list puts the current Bill To second\": the design lost (the current Bill To keeps its A to Z place; it is listed second only when it is not among the first 50 matches, checked by the new case NEW-D2-01). Delete with the QA lead's go-ahead (Rule 130)."
+  },
+  {
+   "key": "10000813",
+   "tms_id": 10000813,
+   "action": "confirmed",
+   "reason": "Still right on v22: Story 14 unchanged; the case does not judge sideways scrolling at 1440 pixels."
+  },
+  {
+   "key": "10000816",
+   "tms_id": 10000816,
+   "action": "confirmed",
+   "reason": "Still right on v22: Story 14 unchanged; the case does not judge sideways scrolling at 1440 pixels."
+  },
+  {
+   "key": "10000825",
+   "tms_id": 10000825,
+   "action": "confirmed",
+   "reason": "Still right on v22: Story 14 unchanged; the case does not judge sideways scrolling at 1440 pixels."
+  },
+  {
+   "key": "10001742",
+   "tms_id": 10001742,
+   "action": "confirmed",
+   "reason": "Still right: checks that headings stay put and long names stay in their cells; the page-never-scrolls-sideways check from answer Q10 is the new case NEW-D2-11."
+  },
+  {
+   "key": "DC-61",
+   "tms_id": 10005416,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Bill To column's place and presence are unchanged; no sideways-scroll judgement."
+  },
+  {
+   "key": "DC-62",
+   "tms_id": 10005417,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Bill To column's place and presence are unchanged; no sideways-scroll judgement."
+  },
+  {
+   "key": "DC-63",
+   "tms_id": 10005418,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Bill To column's place and presence are unchanged; no sideways-scroll judgement."
+  },
+  {
+   "key": "DC-H16",
+   "tms_id": 10005431,
+   "action": "confirmed",
+   "reason": "Still right: released 1 Dec 2026 on the tech plan's answer; nothing in v22 or the 2 Dec answers touches the Invoices tab Customer column."
+  },
+  {
+   "key": "DC-H17",
+   "tms_id": 10005432,
+   "action": "confirmed",
+   "reason": "Still right: released 1 Dec 2026 on the tech plan's answer (D9); unchanged by v22."
+  },
+  {
+   "key": "DC-H10",
+   "action": "update",
+   "tms_id": 10005425,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: With a Bill To column the asset table scrolls sideways at 1440",
+   "preconditions": [
+    "Sign in as a user whose role can view assets and their work orders, at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-72 Payer\".",
+    "Have a new asset for this test, \"BT-D-72 Unit\", of \"BT-D-72 Customer\" with one work order at the test location billed to \"BT-D-72 Payer\".",
+    "Open the attached picture after-p7-asset854-work-orders.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the page of asset \"BT-D-72 Unit\".",
+    "Scroll the Work Orders table to its right end."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A \"Bill To\" column shows after Customer, and the last columns run past the table's right edge (the Total Price header shows only its first letter), as in the picture."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The table scrolls sideways inside itself and the \"Total Price\" header shows in full."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12316 (S14-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p7-asset854-work-orders.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q10 (Chris 9): \"(a) Sideways scrolling inside the table at 1440 is fine when the Bill To column shows. Check that the page itself never scrolls sideways.\" Sheet only (not in PRD v22). The design's side won: held design-version case released (Rule 130); a step to scroll the table is added so the tester sees the hidden columns come into view inside the table.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000695",
+   "action": "update",
+   "tms_id": 10000695,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Have two customers created for this test, \"BT-S5-1 Customer\" (with an asset) and \"BT-S5-1 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-1 Customer\", billed to \"BT-S5-1 Payer\" (pick the payer in the Customer card's \"Bill To\" field, complete the work order and create the invoice) (work order BT-S5-1)."
+   ],
+   "steps": [
+    "Open work order BT-S5-1.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Wait 10 seconds without clicking anything.",
+    "Click the \"Bill To\" field again.",
+    "Click \"Go To Invoice\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-1 opens for \"BT-S5-1 Customer\" with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-1 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button. No customer list opens.",
+      "The toast has no \"Close\" button: \"Go To Invoice\" is its only button."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast fades away by itself after 10 seconds."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The same toast shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Work order BT-S5-1's Finance tab opens. The invoice is still there and the status is still Invoiced."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R1 S5-R2 S5-R3 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-invoiced-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. As-built answer goes into the PRD-version case: the toast with the button has no Close.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000698",
+   "tms_id": 10000698,
+   "action": "confirmed",
+   "reason": "Still right on v22: the part sale toast offers Go To Invoice; the no-Close detail is checked on the same toast in 10000695."
+  },
+  {
+   "key": "10000699",
+   "tms_id": 10000699,
+   "action": "confirmed",
+   "reason": "Still right on v22, left word for word (a KEEP case in Vladimir's words): the no-Close detail is checked on the same toast in 10000695."
+  },
+  {
+   "key": "10000700",
+   "action": "update",
+   "tms_id": 10000700,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "Have two customers created for this test, \"BT-S5-4 Customer\" (with an asset) and \"BT-S5-4 Payer\".",
+    "Have an Approved work order for \"BT-S5-4 Customer\", billed to \"BT-S5-4 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed (work order BT-S5-4)."
+   ],
+   "steps": [
+    "Open work order BT-S5-4.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Wait 10 seconds without clicking anything.",
+    "Click the \"Bill To\" field again.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-4 opens for \"BT-S5-4 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-4 Payer\" and is read-only. The Change Customer button (the two arrows at the top right of the Customer card) is still shown and enabled."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has a $10.00 deposit from BT-S5-4 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with an \"Open Deposits\" button. No customer list opens.",
+      "The toast has no \"Close\" button: \"Open Deposits\" is its only button."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast fades away by itself after 10 seconds."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The same toast shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Deposits tab of \"BT-S5-4 Payer\" opens and lists the $10.00 deposit."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R4 S5-R5 S5-R6 S5-R7 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. As-built answer goes into the PRD-version case: the deposit toast with the button has no Close.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000704",
+   "tms_id": 10000704,
+   "action": "confirmed",
+   "reason": "Still right on v22: checks the part sale wording of the deposit message; the no-Close detail is checked on the same toast in 10000700."
+  },
+  {
+   "key": "10000709",
+   "action": "update",
+   "tms_id": 10000709,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Invoicing & payments → View' but not 'See Financial Data' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-8 Customer\" (with an asset) and \"BT-S5-8 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-8 Customer\", billed to \"BT-S5-8 Payer\", set up by an Admin (work order BT-S5-8)."
+   ],
+   "steps": [
+    "Open work order BT-S5-8.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-8 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-8 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button. No customer list opens.",
+      "The toast has the same close button as the app's other error messages."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q1 (Chris 1): \"(a) The button needs both permissions. Missing either one, the message shows with no button.\" PRD v22 S5-N1, S5-N2. Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. The PRD's side won on Q1 (missing either permission hides the button): held case released (Rule 130), and the Q5 answer adds the standard close button.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000710",
+   "action": "update",
+   "tms_id": 10000710,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'See Financial Data' but not 'Invoicing & payments → View' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-9 Customer\" (with an asset) and \"BT-S5-9 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-9 Customer\", billed to \"BT-S5-9 Payer\", set up by an Admin (work order BT-S5-9)."
+   ],
+   "steps": [
+    "Open work order BT-S5-9.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-9 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-9 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button. No customer list opens.",
+      "The toast has the same close button as the app's other error messages."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q1 (Chris 1): \"(a) The button needs both permissions. Missing either one, the message shows with no button.\" PRD v22 S5-N1, S5-N2. Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. The PRD's side won on Q1 (missing either permission hides the button): held case released (Rule 130), and the Q5 answer adds the standard close button.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000712",
+   "action": "update",
+   "tms_id": 10000712,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'View and Manage AP/AR Data' but not 'Customers → View' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-11 Customer\" (with an asset) and \"BT-S5-11 Payer\".",
+    "Have an Approved work order for \"BT-S5-11 Customer\", billed to \"BT-S5-11 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-11)."
+   ],
+   "steps": [
+    "Open work order BT-S5-11.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-11 opens for \"BT-S5-11 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-11 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-11 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button. No customer list opens.",
+      "The toast has the same close button as the app's other error messages."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q1 (Chris 1): \"(a) The button needs both permissions. Missing either one, the message shows with no button.\" PRD v22 S5-N1, S5-N2. Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. The PRD's side won on Q1 (missing either permission hides the button): held case released (Rule 130), and the Q5 answer adds the standard close button.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000711",
+   "action": "update",
+   "tms_id": 10000711,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data' (a Foreman role usually fits; if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-10 Customer\" (with an asset) and \"BT-S5-10 Payer\".",
+    "Have an Approved work order for \"BT-S5-10 Customer\", billed to \"BT-S5-10 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-10)."
+   ],
+   "steps": [
+    "Open work order BT-S5-10.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field.",
+    "Wait 5 seconds without clicking anything.",
+    "Wait 5 more seconds without clicking anything."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-10 opens for \"BT-S5-10 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-10 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button. No customer list opens.",
+      "The toast has the same close button as the app's other error messages."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The toast is still showing, 5 seconds after it appeared."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast has faded away by itself."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. Without the button's permissions the toast carries the app's standard close button and fades after 10 seconds, not 3 (a click, not a server refusal); two wait steps check the timing.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000713",
+   "tms_id": 10000713,
+   "action": "confirmed",
+   "reason": "Still right on v22. S5-N3 (a user who cannot change the Bill To) is not what answer Q5 names; the case asserts no close control either way."
+  },
+  {
+   "key": "10000714",
+   "tms_id": 10000714,
+   "action": "confirmed",
+   "reason": "Still right on v22. S5-N3 (a user who cannot change the Bill To) is not what answer Q5 names; the case asserts no close control either way."
+  },
+  {
+   "key": "10000715",
+   "tms_id": 10000715,
+   "action": "confirmed",
+   "reason": "Still right on v22. S5-E1 refusal with Go To Invoice: still right; the no-Close detail is checked in 10000695."
+  },
+  {
+   "key": "10000716",
+   "tms_id": 10000716,
+   "action": "confirmed",
+   "reason": "Still right on v22. S5-E2 refusal with Open Deposits: still right; the no-Close detail is checked in 10000700."
+  },
+  {
+   "key": "10000717",
+   "tms_id": 10000717,
+   "action": "confirmed",
+   "reason": "Still right on v22. S5-E3: still right on v22."
+  },
+  {
+   "key": "10000718",
+   "tms_id": 10000718,
+   "action": "confirmed",
+   "reason": "Still right on v22. Phone tap, no AP/AR access: still right on v22 (missing one permission hides the button, as answer Q1 says)."
+  },
+  {
+   "key": "10001733",
+   "tms_id": 10001733,
+   "action": "confirmed",
+   "reason": "Still right on v22. Layout of long names in the list and toast: still right; it asserts every toast button fully visible, whatever they are."
+  },
+  {
+   "key": "NEW-A05",
+   "tms_id": 10005315,
+   "action": "confirmed",
+   "reason": "Still right on v22. Missing both permissions: still right on v22 (S5-N1)."
+  },
+  {
+   "key": "NEW-A06",
+   "tms_id": 10005316,
+   "action": "confirmed",
+   "reason": "Still right on v22. Missing both permissions: still right on v22 (S5-N2)."
+  },
+  {
+   "key": "DC-30",
+   "tms_id": 10005384,
+   "action": "confirmed",
+   "reason": "Still right on v22. Design case for the no-button toast: still right; it asserts only that Open Deposits is absent."
+  },
+  {
+   "key": "DC-31",
+   "tms_id": 10005385,
+   "action": "confirmed",
+   "reason": "Still right on v22. Phone design case: still right; it asserts only that Open Deposits is absent."
+  },
+  {
+   "key": "DC-27",
+   "action": "update",
+   "tms_id": 10005381,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-27 Payer\".",
+    "Have a new work order for this test for \"BT-D-27 Customer\", billed to \"BT-D-27 Payer\", invoiced.",
+    "Start on the work order page.",
+    "Open the attached picture after-p3-invoiced-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To value.",
+    "Click Go To Invoice in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red error toast shows at the bottom right with a warning triangle and the white text \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "A white \"Go To Invoice\" button shows in the toast.",
+      "There is no \"Close\" button in the toast: \"Go To Invoice\" is its only button. Where the attached picture also draws a \"Close\" button, the picture is out of date."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order's Finance tab opens and the invoice is still there: nothing was reversed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R2 S5-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. Chris: \"The design picture with both buttons will be fixed.\" The design case now says the toast has no Close, and that the picture's Close is out of date.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-29",
+   "action": "update",
+   "tms_id": 10005383,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-29 Payer\".",
+    "Have a new open work order for this test for \"BT-D-29 Customer\", billed to \"BT-D-29 Payer\", holding one $10.00 deposit taken after \"BT-D-29 Payer\" was picked.",
+    "Start on the work order page.",
+    "Open the attached picture after-p3-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To value.",
+    "Click Open Deposits in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red error toast shows at the bottom right with a warning triangle and the deposit message, wrapped over several lines inside the toast.",
+      "A white \"Open Deposits\" button shows in the toast.",
+      "There is no \"Close\" button in the toast: \"Open Deposits\" is its only button. Where the attached picture also draws a \"Close\" button, the picture is out of date."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-D-29 Payer\"'s Deposits tab opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R5 S5-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. Chris: \"The design picture with both buttons will be fixed.\" The design case now says the toast has no Close, and that the picture's Close is out of date.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-H05",
+   "action": "delete",
+   "tms_id": 10005421,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill To lock toasts carry a Close button",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-68 Payer\".",
+    "Have a new work order for this test for \"BT-D-68 Customer\", billed to \"BT-D-68 Payer\", invoiced.",
+    "Open the attached pictures after-p3-invoiced-toast.png, after-p3-deposits-toast.png, after-p3-mary-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Click the Bill To value."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The red toast shows \"Go To Invoice\" and, after it, a white \"Close\" button, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - the design differs from the PRD, waiting on the PO (question 5)",
+   "refs": "SV-12307 (S5-R2 S5-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": true,
+   "why": "Q5 (Chris 5): \"As built, which is neither (a) nor (b): with permission, the red message shows only its action button (\\\"Go To Invoice\\\" or \\\"Open Deposits\\\"), no Close. Without permission, the same red message shows with the standard close button every error message has. Both fade after 10 seconds.\" PRD v22 section 8 intro. Design-version case \"Bill To lock toasts carry a Close button\": neither the design (a) nor the old spec (b) won; the as-built answer is now in the PRD-version cases 10000695, 10000700, 10000709 to 10000712 and the design cases 10005381 and 10005383. Delete with the QA lead's go-ahead (Rule 130)."
+  },
+  {
+   "key": "10000697",
+   "tms_id": 10000697,
+   "action": "confirmed",
+   "reason": "Still right on v22: after Reverse the field shows the work order's Bill To and unlocks (S5-R1a last sentence, S5-R8)."
+  },
+  {
+   "key": "10000722",
+   "tms_id": 10000722,
+   "action": "confirmed",
+   "reason": "Still right on v22: the invoice bills a payer, not the former customer; the field shows the invoice's Bill To and, after Reverse, the work order's."
+  },
+  {
+   "key": "NEW-A07",
+   "tms_id": 10005317,
+   "action": "confirmed",
+   "reason": "Still right on v22: this case already checks the new S5-R1a sentence (a self-billed invoice moved by Change Customer shows the former customer's name, never \"This customer\")."
+  },
+  {
+   "key": "NEW-A21",
+   "tms_id": 10005331,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Over Limit badge of an invoiced work order follows the invoice's payer."
+  },
+  {
+   "key": "NEW-B11",
+   "tms_id": 10005343,
+   "action": "confirmed",
+   "reason": "Still right on v22: S13-R3 and S5-R1a unchanged in meaning."
+  },
+  {
+   "key": "10000735",
+   "tms_id": 10000735,
+   "action": "confirmed",
+   "reason": "Still right on v22: work order Over Limit badge; the part sale version is the new case NEW-D2-05."
+  },
+  {
+   "key": "10000736",
+   "tms_id": 10000736,
+   "action": "confirmed",
+   "reason": "Still right on v22: work order Over Limit badge; the part sale version is the new case NEW-D2-05."
+  },
+  {
+   "key": "10000737",
+   "action": "update",
+   "tms_id": 10000737,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "Have two customers created for this test: \"BT-S7-12 Branch\" on the COD credit term, and \"BT-S7-12 Payer\" on the Credit Hold credit term.",
+    "Have a work order for \"BT-S7-12 Branch\" in Complete with one completed labor line, ready to invoice, whose \"Bill To\" was picked as \"BT-S7-12 Payer\" (work order BT-S7-12)."
+   ],
+   "steps": [
+    "Open work order BT-S7-12.",
+    "Open the Finance tab.",
+    "Hover over \"Create Invoice\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A banner under the work order's tab bar, above the lines, reads \"Cannot invoice. The Bill To customer, BT-S7-12 Payer, is on Credit Hold\", with a \"Change Bill To\" button.",
+      "The work order header shows a \"Credit Hold\" badge, although \"BT-S7-12 Branch\" is on COD."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The same banner with \"Change Bill To\" still shows on the Finance tab. The toolbar still shows Customer PO, \"Add Deposit\" and \"Create Invoice\".",
+      "\"Create Invoice\" is disabled."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Cannot invoice. The Bill To customer, BT-S7-12 Payer, is on Credit Hold\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R6 S7-R8 S7-R11 M2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-banner.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-finance.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-credit-hold-banner.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q13 (Chris 11): \"(a) As drawn: where today's Credit Hold banner already sits (under the tab bar, above the lines or the document). Part sales: Finance tab.\" PRD v22 S7-R6. The banner's place is reworded from \"page header\" to where v22 S7-R6 puts it.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000738",
+   "tms_id": 10000738,
+   "action": "confirmed",
+   "reason": "Still right on v22: on a part sale the banner shows on the Finance tab (S7-R6), which is where step 2 looks."
+  },
+  {
+   "key": "10000740",
+   "tms_id": 10000740,
+   "action": "confirmed",
+   "reason": "Still right on v22: the phone banner and Change Bill To; the place is checked by the released design case 10005430."
+  },
+  {
+   "key": "10000748",
+   "action": "update",
+   "tms_id": 10000748,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have two customers created for this test, \"BT-S7-19 Branch\" and \"BT-S7-19 Payer\", both on the COD credit term.",
+    "Have a work order for \"BT-S7-19 Branch\" whose \"Bill To\" was picked as \"BT-S7-19 Payer\", invoiced and not paid (work order BT-S7-19-1).",
+    "Have an open work order for \"BT-S7-19 Branch\" in Complete whose \"Bill To\" was picked as \"BT-S7-19 Payer\", as a control that the hold took effect (work order BT-S7-19-3)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S7-19 Payer\".",
+    "Open Edit Customer.",
+    "Change Credit Terms to Credit Hold.",
+    "Click \"Save\".",
+    "Open work order BT-S7-19-3.",
+    "Open work order BT-S7-19-1."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S7-19 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Credit Terms shows Credit Hold."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the payer is saved on Credit Hold."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S7-19-3 shows the banner \"Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Work order BT-S7-19-1 shows status Invoiced and the banner \"This customer is on Credit Hold!\".",
+      "No banner starting \"Cannot invoice. The Bill To customer\" and no \"Change Bill To\" button show on it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-N4 S7-N2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q2 (Chris 2): \"(b) Nothing. The customer is not paying, so its own Credit Hold does not apply (S7-N1, S7-R11). If the Bill To on the invoice is on Credit Hold, the banner reads as today.\" PRD v22 S7-N4. Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner (\"reads as today\"; its words are the ones PRD S7-N2 quotes); the case now checks that banner as well as the absence of the Bill To banner.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "NEW-A15",
+   "action": "update",
+   "tms_id": 10005325,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "Invoiced and billed to a payer: no banner for the customer's own Credit Hold",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test, \"BT-S7-23 Branch\" on the Credit Hold credit term and \"BT-S7-23 Payer\" on the COD credit term.",
+    "Have a work order for \"BT-S7-23 Branch\" whose \"Bill To\" was picked as \"BT-S7-23 Payer\", invoiced and not paid (work order BT-S7-23-1).",
+    "Have a work order for \"BT-S7-23 Branch\" that bills itself, invoiced and not paid, as the baseline (work order BT-S7-23-2)."
+   ],
+   "steps": [
+    "Open work order BT-S7-23-2.",
+    "Open work order BT-S7-23-1."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S7-23-2 shows the banner \"This customer is on Credit Hold!\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Work order BT-S7-23-1 shows status Invoiced and no Credit Hold banner: neither \"This customer is on Credit Hold!\" nor a banner starting \"Cannot invoice. The Bill To customer\".",
+      "Its header shows no \"Credit Hold\" badge."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-N4 S7-N1 S7-R11)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "split_of": "10000748",
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q2 (Chris 2): \"(b) Nothing. The customer is not paying, so its own Credit Hold does not apply (S7-N1, S7-R11). If the Bill To on the invoice is on Credit Hold, the banner reads as today.\" PRD v22 S7-N4. Answer (b) won: held case released and rewritten to it; the payer is on COD, so the Credit Hold badge is absent too (S7-R11).",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10001735",
+   "tms_id": 10001735,
+   "action": "confirmed",
+   "reason": "Still right on v22: the banner moves the content down by its height, which matches the place S7-R6 now names."
+  },
+  {
+   "key": "NEW-A17",
+   "action": "update",
+   "tms_id": 10005327,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "Edit Work Order's Credit Hold prompt names a Bill To on Credit Hold",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S7-25 Branch\" on COD, \"BT-S7-25 Hold Payer\" on Credit Hold and \"BT-S7-25 Held Branch\" on Credit Hold.",
+    "Have an Approved work order for \"BT-S7-25 Branch\" whose \"Bill To\" was picked as \"BT-S7-25 Hold Payer\" (work order BT-S7-25-1).",
+    "Have an Approved work order for \"BT-S7-25 Held Branch\" that bills itself (work order BT-S7-25-2)."
+   ],
+   "steps": [
+    "Open work order BT-S7-25-1.",
+    "Open Edit Work Order.",
+    "Save the window without changing anything.",
+    "Cancel the confirmation.",
+    "Open work order BT-S7-25-2.",
+    "Open Edit Work Order.",
+    "Save the window without changing anything."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S7-25-1 shows the banner \"Cannot invoice. The Bill To customer, BT-S7-25 Hold Payer, is on Credit Hold\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Work Order window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A confirmation window reads \"Are you sure you want to save this work order? The Bill To customer, BT-S7-25 Hold Payer, is on Credit Hold and the work order will not be able to be invoiced.\", although \"BT-S7-25 Branch\" is on COD."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The confirmation closes and the Edit Work Order window stays open."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S7-25-2 shows the banner \"This customer is on Credit Hold!\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Edit Work Order window opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A Credit Hold confirmation shows. Its words do not contain \"The Bill To customer\": the customer pays for itself, so no Bill To is named."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R5b N3 S7-N2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-banner.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "Q22 (Chris 14): \"When someone else is billed, saving Edit Work Order asks: \\\"Are you sure you want to save this work order? The Bill To customer, [Bill To], is on Credit Hold and the work order will not be able to be invoiced.\\\" When the customer pays for itself, today's words stay.\" PRD v22 S7-R5b, N3. Rewritten to S7-R5b: the prompt now has exact words (N3), and the second work order is now the self-billed control (today's words, which do not name a Bill To). The old second part (a customer on Credit Hold billed to a payer not on hold) is split into the new case NEW-D2-06 (Rule 136).",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CHANGED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "NEW-A18",
+   "tms_id": 10005328,
+   "action": "confirmed",
+   "reason": "Still right on v22: on a part sale the banner shows on the Finance tab (S7-R6), where step 4 looks."
+  },
+  {
+   "key": "DC-32",
+   "action": "update",
+   "tms_id": 10005386,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Credit Hold banner and pill show on the work order",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-32 Payer\", on the Credit Hold credit term.",
+    "Have a new customer for this test, \"BT-D-32 Customer\", on the COD credit term.",
+    "Have a new open work order for this test for \"BT-D-32 Customer\" with \"BT-D-32 Payer\" picked as its Bill To.",
+    "Open the attached pictures after-p3-credit-hold-banner.png, before-p3-credit-hold-banner.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Resize the browser window to 1536 pixels wide."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red-outlined \"Credit Hold\" pill shows beside the status pill under the work order number.",
+      "A full-width pink banner with red text sits under the tab bar, above the lines table, and reads \"Cannot invoice. The Bill To customer, BT-D-32 Payer, is on Credit Hold\" with no full stop.",
+      "A red \"Change Bill To\" sits at the banner's bottom right."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The banner text stays on one line and nothing overlaps."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R6 S7-R11)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-banner.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-credit-hold-banner.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "Q13 (Chris 11): \"(a) As drawn: where today's Credit Hold banner already sits (under the tab bar, above the lines or the document). Part sales: Finance tab.\" PRD v22 S7-R6. The design case now names where the banner sits, as drawn.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-H13a",
+   "action": "update",
+   "tms_id": 10005428,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Work order Credit Hold banner sits under the tab bar",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-75 Payer\", on the Credit Hold credit term.",
+    "Have a new open work order for this test for \"BT-D-75 Customer\" with \"BT-D-75 Payer\" picked as its Bill To.",
+    "Open the attached picture after-p3-credit-hold-banner.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Credit Hold banner sits under the Lines / Parts / Notes / Stats / Finance tab bar, above the lines table, not in the page header, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-banner.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q13 (Chris 11): \"(a) As drawn: where today's Credit Hold banner already sits (under the tab bar, above the lines or the document). Part sales: Finance tab.\" PRD v22 S7-R6. The design's side won: held design-version case released (Rule 130), marker updated; text unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "DC-H13b",
+   "action": "update",
+   "tms_id": 10005429,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Credit Hold banner shows on the work order Finance tab",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-76 Payer\", on the Credit Hold credit term.",
+    "Have a new open work order for this test for \"BT-D-76 Customer\" with \"BT-D-76 Payer\" picked as its Bill To.",
+    "Open the attached pictures after-p3-credit-hold-finance.png, before-p3-credit-hold-finance.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Click the Finance tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Credit Hold pill shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The same pink banner with \"Change Bill To\" shows under the Finance toolbar, as in the picture.",
+      "The toolbar (Customer PO, icons, Add Deposit, Create Invoice) keeps its place."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-finance.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-credit-hold-finance.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q13 (Chris 11): \"(a) As drawn: where today's Credit Hold banner already sits (under the tab bar, above the lines or the document). Part sales: Finance tab.\" PRD v22 S7-R6. The design's side won: held design-version case released (Rule 130), marker updated; text unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "DC-H13c",
+   "action": "update",
+   "tms_id": 10005430,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Credit Hold banner and Change Bill To on a phone",
+   "preconditions": [
+    "Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a new customer for this test, \"BT-D-77 Payer\", on the Credit Hold credit term.",
+    "Have a new open work order for this test for \"BT-D-77 Customer\" with \"BT-D-77 Payer\" picked as its Bill To.",
+    "Open the attached pictures after-p3-phone-credit-hold.png, after-p3-phone-credit-hold-change-bill-to.png, before-p3-phone-credit-hold.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Tap Change Bill To in the banner."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red-outlined \"Credit Hold\" pill shows in the summary card.",
+      "The pink banner sits above the first line, its text wrapping over two lines, with \"Change Bill To\" at its bottom right, as in the picture."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order details open, scroll to the customer card and the Bill To list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12309 (S7-R6 S7-R7)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-phone-credit-hold.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-phone-credit-hold-change-bill-to.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-phone-credit-hold.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q13 (Chris 11): \"(a) As drawn: where today's Credit Hold banner already sits (under the tab bar, above the lines or the document). Part sales: Finance tab.\" PRD v22 S7-R6. The design's side won: held design-version case released (Rule 130), marker updated; text unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000753",
+   "tms_id": 10000753,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "10000758",
+   "tms_id": 10000758,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "10001762",
+   "tms_id": 10001762,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "NEW-B01",
+   "tms_id": 10005333,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-34",
+   "tms_id": 10005388,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-35",
+   "tms_id": 10005389,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-36",
+   "tms_id": 10005390,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-37",
+   "tms_id": 10005391,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-38",
+   "tms_id": 10005392,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-39",
+   "tms_id": 10005393,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-40",
+   "tms_id": 10005394,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-40b",
+   "tms_id": 10005395,
+   "action": "confirmed",
+   "reason": "Still right on v22: the Customer block uses the Bill To block's format (S8-R3 unchanged, answer Q19 (a)); the never-split rule S8-R3a is the new cases NEW-D2-07 and NEW-D2-08."
+  },
+  {
+   "key": "DC-H19",
+   "action": "delete",
+   "tms_id": 10005433,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Legacy Customer block prints its last address line as drawn",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Make sure the organization's document design setting is the legacy layout.",
+    "Have a new customer for this test, \"BT-D-81 Payer\", with a full address on file.",
+    "Have a new customer for this test, \"BT-D-81 Customer\", the customer the work is for, with a street, city, province and postal code on file.",
+    "Have a new work order for this test for \"BT-D-81 Customer\" billed to \"BT-D-81 Payer\", invoiced.",
+    "Start on the work order's page.",
+    "Open the attached pictures v6-legacy-invoice-4-paid-by-other-remit.png, v6-legacy-invoice-3-paid-by-other-no-remit.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Finance tab.",
+    "Click the print icon on the Finance tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Customer block prints the city followed by a comma, then the province and postal code with no comma between them (for example \"West Theresa,\" then \"Saskatchewan Y1G4E4\"), as in the pictures."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - the design differs from the PRD, waiting on the PO (question 19)",
+   "refs": "SV-12310 (S8-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/v6-legacy-invoice-4-paid-by-other-remit.png",
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/v6-legacy-invoice-3-paid-by-other-no-remit.png"
+   ],
+   "source_batch": "C",
+   "held": true,
+   "why": "Q19 (Chris 12): \"(a) The same format as the Bill To block, per S8-R3. A developer fixes the Customer block; the design pictures will be retaken.\" PRD v22 S8-R3 (unchanged). Design-version case \"Legacy Customer block prints its last address line as drawn\": the design lost (the Customer block follows the Bill To block's format, S8-R3; the PRD-version cases 10005333 and 10005389 already check it). Delete with the QA lead's go-ahead (Rule 130)."
+  },
+  {
+   "key": "10000789",
+   "tms_id": 10000789,
+   "action": "confirmed",
+   "reason": "Still right on v22: a self-billed paid invoice; M7 applies only to invoices billed to someone else."
+  },
+  {
+   "key": "10000790",
+   "tms_id": 10000790,
+   "action": "confirmed",
+   "reason": "Still right on v22: a payment only, so M6 (S11-R5); the deposit-and-payment variant is the new case NEW-D2-10."
+  },
+  {
+   "key": "10000792",
+   "action": "update",
+   "tms_id": 10000792,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Reverse and invoice again",
+   "section_id": 10000036,
+   "title": "Reverse with only a deposit applied warns and opens the payer's Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.",
+    "Two customers exist that no other test uses, \"BT-S11-5 Branch\" and \"BT-S11-5 Payer\".",
+    "A work order for \"BT-S11-5 Branch\", called work order BT-S11-5, has \"BT-S11-5 Payer\" picked as \"Bill To\", was invoiced for $100.00 and has a $30.00 deposit taken under \"BT-S11-5 Payer\" applied to the invoice. No payment or credit is applied."
+   ],
+   "steps": [
+    "Open work order BT-S11-5's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"CLOSE\".",
+    "Click \"Reverse\" on the invoice again.",
+    "Click \"OPEN DEPOSITS\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $70.00 ($100.00 − $30.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-5 Payer applied. Reverse the deposit before reversing.\", with the buttons \"OPEN DEPOSITS\" and \"CLOSE\" side by side, in capitals."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window closes; the invoice is still listed and work order BT-S11-5 is still Invoiced."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Warning\" window opens again with the same message and buttons."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Deposits tab of \"BT-S11-5 Payer\" opens and lists the $30.00 deposit."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12313 (S11-R5a S11-N1 M7)",
+   "pictures": [],
+   "source_batch": "B",
+   "held": false,
+   "picture_note": "none fits: the design does not draw the deposit warning (new in PRD v22)",
+   "why": "Q24 (Chris 16): \"(c) Billed to someone else, deposit applied, no payment: the \\\"Warning\\\" window reads \\\"This invoice has a deposit from [Bill To] applied. Reverse the deposit before reversing.\\\" with \\\"Open Deposits\\\" and \\\"Close\\\" (new message M7; same permissions as Open Payments). If a payment is also applied, M6 shows. A self-billed invoice stays as today.\" PRD v22 S11-R5a, M7. The deposit-only reverse on an invoice billed to someone else now has exact words (M7) and an Open Deposits button that opens the Bill To's Deposits tab (S11-R5a); the vague \"write the message shown\" result is replaced.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CHANGED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000793",
+   "tms_id": 10000793,
+   "action": "confirmed",
+   "reason": "Still right on v22: a used credit, not a deposit or payment, so neither M6 nor M7 applies; S11-N1 unchanged."
+  },
+  {
+   "key": "NEW-B08",
+   "tms_id": 10005340,
+   "action": "confirmed",
+   "reason": "Still right on v22: an unused credit, nothing applied."
+  },
+  {
+   "key": "DC-50",
+   "tms_id": 10005405,
+   "action": "confirmed",
+   "reason": "Still right on v22: paid invoice billed to someone else, M6 window as drawn."
+  },
+  {
+   "key": "DC-51",
+   "tms_id": 10005406,
+   "action": "confirmed",
+   "reason": "Still right on v22: self-billed paid invoice, as drawn."
+  },
+  {
+   "key": "DC-53",
+   "tms_id": 10005408,
+   "action": "confirmed",
+   "reason": "Still right on v22: phone layout of the paid warning, as drawn."
+  },
+  {
+   "key": "10000795",
+   "action": "update",
+   "tms_id": 10000795,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Deleting a customer that pays for others",
+   "section_id": 10000037,
+   "title": "Remove As Default Bill To clears both defaults and returns to the Confirmation",
+   "preconditions": [
+    "Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).",
+    "Three customers exist that no other test uses: \"BT-S12-2 Payer\", \"BT-S12-2 Alpha Branch\" and \"BT-S12-2 Zulu Branch\". \"BT-S12-2 Payer\" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.",
+    "Both branches have \"Bill Invoices To\" saved as \"BT-S12-2 Payer\", and no other customer has \"BT-S12-2 Payer\" as its default."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S12-2 Payer\".",
+    "Open its Edit Customer window.",
+    "Click \"Delete\".",
+    "Click \"Delete\" in the \"Confirmation\" window.",
+    "Click \"Remove As Default Bill To\".",
+    "Click \"Remove\".",
+    "Click \"Cancel\" in the \"Confirmation\" window.",
+    "Open the customer page of \"BT-S12-2 Payer\" again.",
+    "Open the customer page of \"BT-S12-2 Alpha Branch\".",
+    "Open the customer page of \"BT-S12-2 Zulu Branch\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows a \"Pays for\" counter showing 2."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens and \"Delete\" is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Confirmation\" window asks \"Are you sure you want to delete this company?\" with \"Cancel\" and \"Delete\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Delete Customer\" window reads \"This customer is the default Bill To for BT-S12-2 Alpha Branch, BT-S12-2 Zulu Branch. Remove it from those customers first.\" The two names may be in either order; each is a link."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A window titled \"Remove as default Bill To\" reads \"Remove BT-S12-2 Payer as the default Bill To for 2 customers? Open work orders keep their Bill To.\" with the buttons \"Cancel\" and \"Remove\", in that order from left to right."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The window closes and the delete \"Confirmation\" window (\"Are you sure you want to delete this company?\") shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The \"Confirmation\" window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The page of \"BT-S12-2 Payer\" opens (not deleted); its card shows the Contacts and Assets counters and no \"Pays for\" counter."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The card shows its Contacts and Assets counters and no \"Bill Invoices To\" line."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The card shows its Contacts and Assets counters and no \"Bill Invoices To\" line."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12314 (S12-R2 S12-R4 S12-R5 D8)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-blocked.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-confirm.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-result.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-del-after-remove.png"
+   ],
+   "source_batch": "B",
+   "held": false,
+   "why": "Q7 (Chris 7): \"(a) Cancel, Remove, as drawn.\" PRD v22 S12-R4, D8. The confirmation's buttons now read Cancel, then Remove.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000800",
+   "action": "update",
+   "tms_id": 10000800,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Deleting a customer that pays for others",
+   "section_id": 10000037,
+   "title": "After Remove As Default Bill To, deleting again removes the payer",
+   "preconditions": [
+    "Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).",
+    "Two customers exist that no other test uses, \"BT-S12-3 Payer\" and \"BT-S12-3 Branch\". \"BT-S12-3 Payer\" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.",
+    "\"BT-S12-3 Branch\" has \"Bill Invoices To\" saved as \"BT-S12-3 Payer\", and no other customer has \"BT-S12-3 Payer\" as its default."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S12-3 Payer\".",
+    "Open its Edit Customer window.",
+    "Click \"Delete\".",
+    "Click \"Delete\" in the \"Confirmation\" window.",
+    "Click \"Remove As Default Bill To\".",
+    "Click \"Remove\".",
+    "Click \"Delete\" in the \"Confirmation\" window.",
+    "Open Customers.",
+    "Search for \"BT-S12-3 Payer\".",
+    "Search for \"BT-S12-3 Branch\".",
+    "Open the customer page of \"BT-S12-3 Branch\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows a \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens and \"Delete\" is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Confirmation\" window asks \"Are you sure you want to delete this company?\" with \"Cancel\" and \"Delete\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Delete Customer\" window reads \"This customer is the default Bill To for BT-S12-3 Branch. Remove it from that customer first.\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A window titled \"Remove as default Bill To\" reads \"Remove BT-S12-3 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To.\" with the buttons \"Cancel\" and \"Remove\", in that order from left to right."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The window closes and the delete \"Confirmation\" window shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The customer is deleted and no \"Delete Customer\" window opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Customers list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "No customer named \"BT-S12-3 Payer\" is found."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"BT-S12-3 Branch\" is found, so the search works."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The card shows its Contacts and Assets counters and no \"Bill Invoices To\" line: it bills itself."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12314 (S12-R4 S12-R5 S12-R6 D8)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-blocked.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-confirm.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-result.png"
+   ],
+   "source_batch": "B",
+   "held": false,
+   "why": "Q7 (Chris 7): \"(a) Cancel, Remove, as drawn.\" PRD v22 S12-R4, D8. The confirmation's buttons now read Cancel, then Remove.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10001739",
+   "tms_id": 10001739,
+   "action": "confirmed",
+   "reason": "Still right on v22: it asserts only that Remove and Cancel are fully visible, not their order (the order is checked in 10000795, 10000800 and 10005423)."
+  },
+  {
+   "key": "DC-55",
+   "action": "update",
+   "tms_id": 10005410,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Remove as default Bill To asks its question with Cancel and Remove",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-55 Payer\", with no work orders, part sales, assets or contacts.",
+    "Have a new customer for this test, \"BT-D-55 Branch\", with \"BT-D-55 Payer\" saved as its Bill Invoices To.",
+    "Start on \"BT-D-55 Payer\"'s Edit Customer window.",
+    "Open the attached picture after-p6-remove-confirm.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click Delete.",
+    "Click Delete in the Confirmation window.",
+    "Click Remove As Default Bill To."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Confirmation window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Delete Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A window titled \"Remove as default Bill To\" opens on top.",
+      "It reads \"Remove BT-D-55 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To.\".",
+      "It has a \"Cancel\" button and a \"Remove\" button."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12314 (S12-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-confirm.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "Q7 (Chris 7): \"(a) Cancel, Remove, as drawn.\" PRD v22 S12-R4, D8. Title and result now name the buttons in the drawn order.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-56",
+   "tms_id": 10005411,
+   "action": "confirmed",
+   "reason": "Still right on v22: S12-R5, S12-R6 unchanged."
+  },
+  {
+   "key": "DC-H07",
+   "action": "update",
+   "tms_id": 10005423,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Remove as default Bill To shows Cancel before Remove",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-70 Payer\", with no work orders, part sales, assets or contacts.",
+    "Have a new customer for this test, \"BT-D-70 Branch\", with \"BT-D-70 Payer\" saved as its Bill Invoices To.",
+    "Start on \"BT-D-70 Payer\"'s Edit Customer window.",
+    "Open the attached picture after-p6-remove-confirm.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click Delete.",
+    "Click Delete in the Confirmation window.",
+    "Click Remove As Default Bill To."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Confirmation window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Delete Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The buttons read \"Cancel\" (grey) then \"Remove\" (blue), left to right, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12314 (S12-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-remove-confirm.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q7 (Chris 7): \"(a) Cancel, Remove, as drawn.\" PRD v22 S12-R4, D8. The design's side won: held design-version case released (Rule 130), marker updated; text unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10001741",
+   "action": "update",
+   "tms_id": 10001741,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Work Order Log",
+   "section_id": 10000038,
+   "title": "Long and unusual customer names stay inside the Work Order Log Details cell",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).",
+    "Use a desktop browser window 1440 pixels wide at 100% zoom.",
+    "Three customers exist that no other test uses, none with a saved \"Bill Invoices To\": \"BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West\" with an asset \"BT-S13-6 Unit\"; \"BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest\"; and one whose name is exactly BT-S13-6 A&B \"Fleet\" O'Neil (1[less-than sign]2) & 3[greater-than sign]1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.",
+    "An Open work order (Estimate) for \"BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West\" on \"BT-S13-6 Unit\" bills itself. Below it is called work order BT-S13-6.",
+    "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters."
+   ],
+   "steps": [
+    "Open work order BT-S13-6.",
+    "Expand its Customer card.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest\".",
+    "Click the \"Bill To\" field.",
+    "Pick the symbols customer.",
+    "Open the Work Order Log from the work order's menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S13-6 opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"This customer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Bill To\" field shows \"BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest\"; if it is too long for the field, it ends in \"...\" and stays inside the card."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field shows the symbols customer's name."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The two newest entries are \"Bill To changed\": the newer from \"BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest\" to the symbols customer, the older from \"BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West\" to \"BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest\", each name a link.",
+      "Every name stays inside its own Details cell: no part of it covers the next column or the row under it.",
+      "The symbols customer's name shows exactly as saved: the & \" ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12315, SV-12305 (S13-R1 S13-R2 S3-R10)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-log.png"
+   ],
+   "source_batch": "B",
+   "held": false,
+   "note": "The less-than and greater-than characters are written as [less-than sign] and [greater-than sign] because TMS strips them; the last precondition tells the tester to type the characters themselves.",
+   "why": "Q9 (Chris 8): \"(b) Show \\\"...\\\" and the full name on hover or tap.\" PRD v22 S3-R10. The field's long-name result now follows S3-R10 (ends in \"...\") instead of \"may be cut at the card's width\".",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-H09",
+   "action": "delete",
+   "tms_id": 10005424,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Long Bill To name is cut at the card edge with no ellipsis",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-71 Valders Diesel & Fleet Repair\" (a name longer than 25 characters, with spaces).",
+    "Have a new open work order for this test for \"BT-D-71 Customer\" with \"BT-D-71 Valders Diesel & Fleet Repair\" picked as its Bill To.",
+    "Open the attached picture after-p2-wo-billto-picked.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Bill To shows the start of \"BT-D-71 Valders Diesel & Fleet Repair\" cut at the card's right edge (for example \"BT-D-71 Valders Diesel & Fl\"), with no \"...\" and no tooltip, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - the sources do not settle this yet, waiting on the PO (question 9)",
+   "refs": "SV-12305 (S3-R2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-picked.png"
+   ],
+   "source_batch": "C",
+   "held": true,
+   "why": "Q9 (Chris 8): \"(b) Show \\\"...\\\" and the full name on hover or tap.\" PRD v22 S3-R10. Design-version case \"Long Bill To name is cut at the card edge with no ellipsis\": the design lost (S3-R10: \"...\" and the full name on hover or tap, new cases NEW-D2-02 and NEW-D2-03). Delete with the QA lead's go-ahead (Rule 130)."
+  },
+  {
+   "key": "DC-H12a",
+   "action": "update",
+   "tms_id": 10005426,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill To list is drawn wider than the card",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new open work order for this test for \"BT-D-73 Customer\" (an Estimate is fine), billing \"BT-D-73 Customer\" itself, and at least 10 other customers in the organization.",
+    "Start on the work order page.",
+    "Open the attached picture after-p2-wo-billto-open.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To field on the customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The field shows a border, \"This customer\" selected and an up arrow.",
+      "The list is drawn wider than the card and covers the edge of the lines table, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12305 (S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-open.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q12 (Chris 10): \"(a) As drawn. It is the app's standard search list, the same as the Customer and Asset fields. Check that the whole list is readable and clickable.\" Sheet only (not in PRD v22). The design's side won: held design-version case released (Rule 130), marker updated; text unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "DC-H12b",
+   "action": "update",
+   "tms_id": 10005427,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill Invoices To list opening upward runs over the top bar",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide and 900 pixels tall, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-74 Payer\".",
+    "Have a new customer for this test, \"BT-D-74 Branch\", with \"BT-D-74 Payer\" saved as its Bill Invoices To.",
+    "Start on \"BT-D-74 Branch\"'s page.",
+    "Open the attached pictures after-p1-buda-change-dialog-open.png, after-p3-credit-hold-change-bill-to.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click Change under Bill Invoices To.",
+    "Click the Bill Invoices To field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The list opens above the field and reaches the top of the browser window, covering part of the app's top bar, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12303 (S1-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p1-buda-change-dialog-open.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-change-bill-to.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q12 (Chris 10): \"(a) As drawn. It is the app's standard search list, the same as the Customer and Asset fields. Check that the whole list is readable and clickable.\" Sheet only (not in PRD v22). The design's side won: held design-version case released (Rule 130), marker updated; text unchanged. Readable and clickable rows are the new case NEW-D2-12.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000779",
+   "tms_id": 10000779,
+   "action": "confirmed",
+   "reason": "Still right on v22: one payment from the payer across two customers' invoices (S10-R4)."
+  },
+  {
+   "key": "10000874",
+   "tms_id": 10000874,
+   "action": "confirmed",
+   "reason": "Still right on v22: balances follow the Bill To."
+  },
+  {
+   "key": "NEW-B09",
+   "tms_id": 10005341,
+   "action": "confirmed",
+   "reason": "Still right on v22: this case already checks the behaviour of the 9th release-day item on the build (a payment after Change Customer on a self-billed invoice settles on the original customer); the production release-day check is the new case NEW-D2-13."
+  },
+  {
+   "key": "DC-48",
+   "tms_id": 10005403,
+   "action": "confirmed",
+   "reason": "Still right on v22: the New Customer Payment window as drawn."
+  },
+  {
+   "key": "10000837",
+   "tms_id": 10000837,
+   "action": "confirmed",
+   "reason": "Still right on v22: the work order is Approved (not invoiced), so its own Bill To counts and it changed."
+  },
+  {
+   "key": "NEW-B13",
+   "action": "update",
+   "tms_id": 10005345,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Customer portal",
+   "section_id": 10000040,
+   "title": "A deposit link paid after Change Customer on an invoiced work order goes through",
+   "preconditions": [
+    "The shop uses the customer portal, and the portal runs the release with Bill To support.",
+    "Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take deposits and take payments.",
+    "Four customers exist that no other test uses: \"BT-S16-8 Branch One\" with \"Bill Invoices To\" saved as \"BT-S16-8 Payer One\", and \"BT-S16-8 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S16-8 Payer Two\".",
+    "Work order BT-S16-8 for \"BT-S16-8 Branch One\", created after its default was saved (so it bills \"BT-S16-8 Payer One\"), is Complete with no deposit.",
+    "A second browser (or a private window) is open for the portal payment page, and a test card is available."
+   ],
+   "steps": [
+    "Open work order BT-S16-8's Finance tab.",
+    "Create a customer portal deposit link for $25.00 (the existing deposit link action).",
+    "Click \"Create Invoice\".",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S16-8 Branch Two\".",
+    "Confirm the change.",
+    "In the second browser, open the deposit link.",
+    "Pay the $25.00 with the test card.",
+    "Reload work order BT-S16-8's Finance tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows no deposit."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A $25.00 deposit link is made while \"BT-S16-8 Payer One\" is the Bill To."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The invoice is created, billed to \"BT-S16-8 Payer One\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Change Customer window opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"BT-S16-8 Branch Two\" is picked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The work order's customer is \"BT-S16-8 Branch Two\"; its own Bill To has moved to \"BT-S16-8 Payer Two\" while the invoice keeps \"BT-S16-8 Payer One\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The portal payment page for $25.00 opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The payment goes through: the portal confirms it, and the message \"This work order is now billed to another customer. Contact the shop.\" does not show."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A $25.00 deposit from \"BT-S16-8 Payer One\" is listed on the Finance tab."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12318, SV-12308 (S16-R6 S16-R7 S5-R1a S6-R1)",
+   "pictures": [],
+   "source_batch": "B",
+   "held": false,
+   "picture_note": "none fits: the design does not shoot the customer portal.",
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "Q27 (Chris 19): \"(b) Accept the payment. While invoiced, the invoice's Bill To counts (as for the locked field, S5-R1a), and it did not change.\" PRD v22 S16-R7. Answer (b) won: held case released and rewritten to it; the payment goes through and the deposit lands on the invoice's Bill To, which the link remembered (S16-R6).",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "NEW-B14",
+   "tms_id": 10005346,
+   "action": "confirmed",
+   "reason": "Still right on v22: the held invoice is sent after the rename, so its payment goes with it (Q2 reason); the marked-as-exported reason is in 10005348."
+  },
+  {
+   "key": "NEW-B15",
+   "action": "update",
+   "tms_id": 10005347,
+   "folder_path": "Founder Mode (September 2026) > Bill To > QuickBooks sync",
+   "section_id": 10000041,
+   "title": "A payment that also pays another invoice waits on Unexported as a whole",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments and open reports.",
+    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.",
+    "Three customers exist that no other test uses: \"BT-S17-10 Fleet\", the customer the work is for; \"BT-S17-10 Owner\", linked to the QuickBooks customer \"BT-S17-10 Twin Fleet\"; and \"BT-S17-10 Twin Fleet\", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name (reached as for the other name-twin cases: create \"BT-S17-10 Twin Fleet\", invoice one work order for it, rename it to \"BT-S17-10 Owner\", then create the second \"BT-S17-10 Twin Fleet\").",
+    "Work order BT-S17-10-1, for \"BT-S17-10 Fleet\", billed to \"BT-S17-10 Twin Fleet\", was invoiced for $100.00 and is held on the Unexported report.",
+    "Work order BT-S17-10-2, for \"BT-S17-10 Twin Fleet\", billing itself, was invoiced for $80.00 and is in QuickBooks."
+   ],
+   "steps": [
+    "Open the Invoices tab of \"BT-S17-10 Twin Fleet\".",
+    "Tick work order BT-S17-10-1's invoice.",
+    "Tick work order BT-S17-10-2's invoice.",
+    "Click \"New Payment\".",
+    "Submit a payment of $180.00 with any payment method.",
+    "Open the Unexported report.",
+    "In QuickBooks, open the customer \"BT-S17-10 Twin Fleet\" and its transactions."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Both invoices are listed; work order BT-S17-10-1's row reads \"BT-S17-10 Fleet\" under \"Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Work order BT-S17-10-1's invoice is ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S17-10-2's invoice is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"New Customer Payment\" window lists both invoices and \"Payment amount\" reads $180.00 ($100.00 + $80.00)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The payment is recorded and both invoices show Balance $0.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The $180.00 payment is listed once, as a whole, with the reason \"Waiting for invoice [work order BT-S17-10-1's invoice number] to be sent to QuickBooks. It is sent once that invoice is.\" Work order BT-S17-10-1's invoice is listed with the reason \"QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The transactions show work order BT-S17-10-2's $80.00 invoice, still unpaid there, and no part of the $180.00 payment."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12319 (S17-R4b S17-R4a)",
+   "pictures": [],
+   "source_batch": "B",
+   "held": false,
+   "picture_note": "none fits: QuickBooks has no screen in the design.",
+   "why": "Coordinator 2 Dec: the tester text named the internal code \"Q1 reason\"; it now gives the PRD v22 section 8 Q1 message words (Rule 7). Nothing else changed."
+  },
+  {
+   "key": "NEW-B16",
+   "action": "update",
+   "tms_id": 10005348,
+   "folder_path": "Founder Mode (September 2026) > Bill To > QuickBooks sync",
+   "section_id": 10000041,
+   "title": "A held invoice marked as exported leaves its payment with a new reason",
+   "preconditions": [
+    "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data' and can open reports and export invoices.",
+    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.",
+    "Three customers exist that no other test uses: \"BT-S17-11 Fleet\", the customer the work is for; \"BT-S17-11 Owner\", linked to the QuickBooks customer \"BT-S17-11 Twin Fleet\"; and \"BT-S17-11 Twin Fleet\", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name (reached as for the other name-twin cases).",
+    "Work order BT-S17-11, for \"BT-S17-11 Fleet\", billed to \"BT-S17-11 Twin Fleet\", was invoiced for $100.00 and paid in full by \"BT-S17-11 Twin Fleet\"; both the invoice and the payment are on the Unexported report."
+   ],
+   "steps": [
+    "Open the Unexported report.",
+    "Mark work order BT-S17-11's invoice as exported.",
+    "Reload the Unexported report.",
+    "In QuickBooks, open the customer \"BT-S17-11 Twin Fleet\" and its transactions."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S17-11's invoice is listed with the reason \"QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer.\" Note its invoice number.",
+      "The $100.00 payment is listed with the reason \"Waiting for invoice [the number you noted] to be sent to QuickBooks. It is sent once that invoice is.\""
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The invoice is marked as exported."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S17-11's invoice is no longer listed.",
+      "The $100.00 payment is still listed, not sent, with the reason \"Invoice [the number you noted] was marked as exported, so this payment is not sent automatically. Export it or mark it as exported.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The transactions show neither work order BT-S17-11's invoice nor the $100.00 payment."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12319 (S17-R4b Q3)",
+   "pictures": [],
+   "source_batch": "B",
+   "held": false,
+   "picture_note": "none fits: QuickBooks has no screen in the design.",
+   "why": "Q23 (Chris 15): \"(b) New reason once the invoice is marked as exported: \\\"Invoice [number] was marked as exported, so this payment is not sent automatically. Export it or mark it as exported.\\\"\" PRD v22 S17-R4b, Q3. The payment's reason after the invoice is marked as exported now has exact words (Q3); the case no longer asks the tester to write the reason down, and the reason codes in its text are replaced by the words the tester sees.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CHANGED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "NEW-D2-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "section_id": 10000028,
+   "title": "A current Bill To outside the first 50 matches is listed second",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have 52 customers created for this test: \"BT-S3-22 Shop\", with an asset \"BT-S3-22 Unit\", and 51 customers named \"BT-S3-22 Match 01\" to \"BT-S3-22 Match 51\" (two digits each, so they sort A to Z in number order). No other customer's name contains \"BT-S3-22 Match\".",
+    "Have an Estimate work order for \"BT-S3-22 Shop\" on \"BT-S3-22 Unit\" with \"BT-S3-22 Match 51\" picked as its Bill To (work order BT-S3-22)."
+   ],
+   "steps": [
+    "Open work order BT-S3-22.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field.",
+    "Type \"BT-S3-22 Match\".",
+    "Scroll to the end of the list."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-22 opens for \"BT-S3-22 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S3-22 Match 51\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list opens with \"BT-S3-22 Shop (this customer)\" first."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The list shows \"BT-S3-22 Shop (this customer)\" first and \"BT-S3-22 Match 51\", the current Bill To, second.",
+      "After them come \"BT-S3-22 Match 01\", \"BT-S3-22 Match 02\" and onward, A to Z."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The list ends at \"BT-S3-22 Match 50\" (the first 50 of the 51 matches).",
+      "\"BT-S3-22 Match 51\" is not listed again at the end: it shows once, in second place."
+     ]
+    }
+   ],
+   "refs": "SV-12305 (S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-search.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q4 (Chris 4): \"(a) As the spec: \\\"(this customer)\\\" first, then every customer A to Z, with the current Bill To in its A to Z place. Test with a Bill To inside the first 50 names.\" PRD v22 S3-R3 (adds: listed second when not among the first 50 matches). New: no case checked the v22 sentence \"when it is not among the first 50 matches, it is listed second\"."
+  },
+  {
+   "key": "NEW-D2-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "section_id": 10000028,
+   "title": "A long Bill To name ends in \"...\" and hovering shows the full name",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have two customers created for this test: \"BT-S3-23 Shop\", with an asset \"BT-S3-23 Unit\", and \"BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West\" (below: the long payer).",
+    "Have an Estimate work order for \"BT-S3-23 Shop\" on \"BT-S3-23 Unit\" with the long payer picked as its Bill To (work order BT-S3-23)."
+   ],
+   "steps": [
+    "Open work order BT-S3-23.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-23 opens for \"BT-S3-23 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field shows the start of the long payer's name ending in \"...\", and the name stays inside the field."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A tooltip shows the full name \"BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West\"."
+     ]
+    }
+   ],
+   "refs": "SV-12305 (S3-R10)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-picked.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q9 (Chris 8): \"(b) Show \\\"...\\\" and the full name on hover or tap.\" PRD v22 S3-R10. New: S3-R10 is new in v22 (desktop hover part)."
+  },
+  {
+   "key": "NEW-D2-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "section_id": 10000028,
+   "title": "On a phone, tapping a long Bill To name shows the full name",
+   "preconditions": [
+    "Sign in as a user whose role can open work orders but does not have 'Work orders → Create & Edit' (if no such role exists, create one for this test).",
+    "Use a phone, or a browser window 390 pixels wide.",
+    "Have two customers created for this test: \"BT-S3-24 Shop\", with an asset \"BT-S3-24 Unit\", and \"BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West\" (below: the long payer).",
+    "Have an Estimate work order for \"BT-S3-24 Shop\" on \"BT-S3-24 Unit\" with the long payer picked as its Bill To, set up by an Admin (work order BT-S3-24)."
+   ],
+   "steps": [
+    "Open work order BT-S3-24.",
+    "Open the work order Details.",
+    "Tap the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-24 opens in the phone layout."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Customer card shows \"Bill To\" with the start of the long payer's name ending in \"...\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The full name \"BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West\" shows, with no hover needed."
+     ]
+    }
+   ],
+   "refs": "SV-12305 (S3-R10 S3-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo-billto-picked.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q9 (Chris 8): \"(b) Show \\\"...\\\" and the full name on hover or tap.\" PRD v22 S3-R10. New: S3-R10 is new in v22 (phone tap part). The user cannot change the Bill To, so the field is read-only (S3-N1) and a tap cannot open the customer list instead."
+  },
+  {
+   "key": "NEW-D2-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "A part sale's Credit Hold badge describes its payer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part sales → Create & Edit'.",
+    "Have four customers created for this test: \"BT-S7-31 Branch\" on COD, \"BT-S7-31 Hold Payer\" on Credit Hold, \"BT-S7-31 Held Branch\" on Credit Hold and \"BT-S7-31 Good Payer\" on COD.",
+    "Have an open part sale for \"BT-S7-31 Branch\" whose \"Bill To\" was picked as \"BT-S7-31 Hold Payer\" (part sale BT-S7-31-1).",
+    "Have an open part sale for \"BT-S7-31 Held Branch\" whose \"Bill To\" was picked as \"BT-S7-31 Good Payer\" (part sale BT-S7-31-2)."
+   ],
+   "steps": [
+    "Open part sale BT-S7-31-1.",
+    "Open part sale BT-S7-31-2."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Part sale BT-S7-31-1's header shows a \"Credit Hold\" badge, although \"BT-S7-31 Branch\" is on COD."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Part sale BT-S7-31-2's header shows no \"Credit Hold\" badge, although \"BT-S7-31 Held Branch\" is on Credit Hold."
+     ]
+    }
+   ],
+   "refs": "SV-12309 (S7-R11 S7-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-part-sale-card.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q3 (Chris 3): \"(a) The payer, the same as on a work order. Part sales use the same status card.\" PRD v22 S7-R11. New: S7-R11 now names part sales; no case checked a part sale's Credit Hold badge."
+  },
+  {
+   "key": "NEW-D2-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "A part sale's Over Limit badge measures its payer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part sales → Create & Edit'.",
+    "Have a credit term other than COD and Credit Hold (the credit check is skipped for COD).",
+    "Have two customers created for this test: \"BT-S7-32 Branch\" with no credit limit and nothing owed, and \"BT-S7-32 Payer\" on that term with a $500.00 credit limit.",
+    "Have \"BT-S7-32 Payer\" owe $600.00 on one unpaid invoice of its own (a work order for it invoiced with lines totalling $600.00, set up by an Admin), so it is over its limit.",
+    "Have an open part sale for \"BT-S7-32 Branch\" with no parts ($0.00), whose \"Bill To\" was picked as \"BT-S7-32 Payer\" (part sale BT-S7-32-1).",
+    "Have an open part sale for \"BT-S7-32 Branch\" that bills itself (part sale BT-S7-32-2)."
+   ],
+   "steps": [
+    "Open part sale BT-S7-32-2.",
+    "Open part sale BT-S7-32-1."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Part sale BT-S7-32-2's header shows no \"Over Limit\" badge: \"BT-S7-32 Branch\" has no limit and owes nothing."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Part sale BT-S7-32-1's header shows an \"Over Limit\" badge: \"BT-S7-32 Payer\" owes $600.00 ($600.00 invoice + $0.00 part sale), over its $500.00 limit."
+     ]
+    }
+   ],
+   "refs": "SV-12309 (S7-R11 S7-R5)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-part-sale-card.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q3 (Chris 3): \"(a) The payer, the same as on a work order. Part sales use the same status card.\" PRD v22 S7-R11. New: S7-R11 now names part sales; no case checked a part sale's Over Limit badge."
+  },
+  {
+   "key": "NEW-D2-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "section_id": 10000032,
+   "title": "Edit Work Order asks nothing when only the customer is on Credit Hold",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S7-30 Held Branch\" on Credit Hold and \"BT-S7-30 Good Payer\" on COD.",
+    "Have an Approved work order for \"BT-S7-30 Held Branch\" whose \"Bill To\" was picked as \"BT-S7-30 Good Payer\" (work order BT-S7-30)."
+   ],
+   "steps": [
+    "Open work order BT-S7-30.",
+    "Open Edit Work Order.",
+    "Save the window without changing anything."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S7-30 shows no Credit Hold banner."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Work Order window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "No Credit Hold confirmation shows, although \"BT-S7-30 Held Branch\" is on Credit Hold; the window closes and the work order is saved."
+     ]
+    }
+   ],
+   "refs": "SV-12309 (S7-R5b S7-N1)",
+   "split_of": "10005327",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-banner.png"
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO: does saving Edit Work Order still show today's Credit Hold prompt when only the customer is on Credit Hold and someone else is billed (question 28)",
+   "held": true,
+   "source_batch": "U",
+   "why": "Q22 (Chris 14): \"When someone else is billed, saving Edit Work Order asks: \\\"Are you sure you want to save this work order? The Bill To customer, [Bill To], is on Credit Hold and the work order will not be able to be invoiced.\\\" When the customer pays for itself, today's words stay.\" PRD v22 S7-R5b, N3. Split from 10005327 (Rule 136): its old second part. Answer Q22 makes the prompt N3 only when someone else is billed and on Credit Hold; the tech plan (Phase 4: \"In edit mode the Credit Hold prompt … uses the work order's receivable\") and S7-N1 give no prompt when only the customer is on hold. | Coordinator 2 Dec: PRD v22 S7-R5b \"otherwise the prompt reads as today\" can mean today's prompt still shows; the tech plan says it does not. Held on question 28 (Rule 58)."
+  },
+  {
+   "key": "NEW-D2-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Customer, Bill To and Remit Payment To on invoices and estimates",
+   "section_id": 10000033,
+   "title": "Modern invoice keeps province and postal code together in every block",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at \"BT-S8-22 Coast\".",
+    "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+    "Have a location created for this test, \"BT-S8-22 Coast\", that your user can work at, with a Remit To set whose address has the city \"Port Peterchester Heights North\", province British Columbia and postal code \"V8W 1N6\". Work at \"BT-S8-22 Coast\"; the work order below is created there.",
+    "Have a customer created for this test, \"BT-S8-22 Customer\", with Address 1 \"8237 Brittney Divide Industrial Park Access Road\", city \"Port Peterchester Heights North\", province British Columbia, postal code \"P5H 7C4\", and an asset \"BT-S8-22 Unit\".",
+    "Have a customer created for this test, \"BT-S8-22 Payer\", with Address 1 \"4100 South Lake Tahoe Boulevard Building C\", city \"South Lake Tahoe Junction Crossing\", state California, ZIP code \"96150-1234\".",
+    "Work order BT-S8-22 for \"BT-S8-22 Customer\" on \"BT-S8-22 Unit\" exists, invoiced, whose Customer card \"Bill To\" field was set to \"BT-S8-22 Payer\" before it was invoiced."
+   ],
+   "steps": [
+    "Open work order BT-S8-22's Finance tab.",
+    "Open the invoice's PDF."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "In the Customer block, \"British Columbia\" and \"P5H 7C4\" print together on one line: no line break falls inside either of them or between them. Where the address line is too long, it breaks before \"British Columbia\".",
+      "In the Bill To block, \"California\" and \"96150-1234\" print together on one line, with no line break inside or between them.",
+      "In the Remit Payment To block, \"British Columbia\" and \"V8W 1N6\" print together on one line, with no line break inside or between them."
+     ]
+    }
+   ],
+   "refs": "SV-12310 (S8-R3a S8-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/v5-modern-invoice-4-paid-by-other-remit.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q25 (Chris 17): \"(a) Never split. The province or state and the postal or ZIP code always stay together on one line, in every address block, modern and legacy.\" PRD v22 S8-R3a. New: S8-R3a is new in v22 (modern design; the other design is NEW-D2-08). Long street and city names make each address line wrap, so a split would show. | Coordinator 2 Dec: uses a location made for this test instead of changing Location A's shared Remit To address (Rule 137)."
+  },
+  {
+   "key": "NEW-D2-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Customer, Bill To and Remit Payment To on invoices and estimates",
+   "section_id": 10000033,
+   "title": "Legacy invoice keeps province and postal code together in every block",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at \"BT-S8-23 Coast\".",
+    "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.",
+    "Have a location created for this test, \"BT-S8-23 Coast\", that your user can work at, with a Remit To set whose address has the city \"Port Peterchester Heights North\", province British Columbia and postal code \"V8W 1N6\". Work at \"BT-S8-23 Coast\"; the work order below is created there.",
+    "Have a customer created for this test, \"BT-S8-23 Customer\", with Address 1 \"8237 Brittney Divide Industrial Park Access Road\", city \"Port Peterchester Heights North\", province British Columbia, postal code \"P5H 7C4\", and an asset \"BT-S8-23 Unit\".",
+    "Have a customer created for this test, \"BT-S8-23 Payer\", with Address 1 \"4100 South Lake Tahoe Boulevard Building C\", city \"South Lake Tahoe Junction Crossing\", state California, ZIP code \"96150-1234\".",
+    "Work order BT-S8-23 for \"BT-S8-23 Customer\" on \"BT-S8-23 Unit\" exists, invoiced, whose Customer card \"Bill To\" field was set to \"BT-S8-23 Payer\" before it was invoiced."
+   ],
+   "steps": [
+    "Open work order BT-S8-23's Finance tab.",
+    "Open the invoice's PDF."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "In the Customer block, \"British Columbia\" and \"P5H 7C4\" print together on one line: no line break falls inside either of them or between them. Where the address line is too long, it breaks before \"British Columbia\".",
+      "In the Bill To block, \"California\" and \"96150-1234\" print together on one line, with no line break inside or between them.",
+      "In the Remit Payment To block, \"British Columbia\" and \"V8W 1N6\" print together on one line, with no line break inside or between them."
+     ]
+    }
+   ],
+   "refs": "SV-12310 (S8-R3a S8-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/v6-legacy-invoice-4-paid-by-other-remit.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q25 (Chris 17): \"(a) Never split. The province or state and the postal or ZIP code always stay together on one line, in every address block, modern and legacy.\" PRD v22 S8-R3a. New: S8-R3a is new in v22 (legacy design; the other design is NEW-D2-07). Long street and city names make each address line wrap, so a split would show. | Coordinator 2 Dec: uses a location made for this test instead of changing Location A's shared Remit To address (Rule 137)."
+  },
+  {
+   "key": "NEW-D2-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Reverse and invoice again",
+   "section_id": 10000036,
+   "title": "Without AP/AR access the deposit reverse warning offers only Close",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'See Financial Data' and 'Customers → View' and can reverse invoices, but not 'View and Manage AP/AR Data' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S11-11 Branch\" and \"BT-S11-11 Payer\".",
+    "Have a work order for \"BT-S11-11 Branch\" with \"BT-S11-11 Payer\" picked as \"Bill To\", invoiced for $100.00, with a $30.00 deposit taken under \"BT-S11-11 Payer\" applied to the invoice and no payment or credit, set up by an Admin (work order BT-S11-11)."
+   ],
+   "steps": [
+    "Open work order BT-S11-11's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"CLOSE\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $70.00 ($100.00 − $30.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-11 Payer applied. Reverse the deposit before reversing.\"",
+      "Its only button is \"CLOSE\": there is no \"OPEN DEPOSITS\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window closes; the invoice is still listed and work order BT-S11-11 is still Invoiced."
+     ]
+    }
+   ],
+   "refs": "SV-12313 (S11-R5a S11-R7 M7)",
+   "picture_note": "none fits: the design does not draw the deposit warning (new in PRD v22)",
+   "pictures": [],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q24 (Chris 16): \"(c) Billed to someone else, deposit applied, no payment: the \\\"Warning\\\" window reads \\\"This invoice has a deposit from [Bill To] applied. Reverse the deposit before reversing.\\\" with \\\"Open Deposits\\\" and \\\"Close\\\" (new message M7; same permissions as Open Payments). If a payment is also applied, M6 shows. A self-billed invoice stays as today.\" PRD v22 S11-R5a, M7. New: S11-R5a says S11-R7 applies to both buttons; without View and Manage AP/AR Data the deposit warning offers Close only."
+  },
+  {
+   "key": "NEW-D2-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Reverse and invoice again",
+   "section_id": 10000036,
+   "title": "Reverse with a deposit and a payment applied shows the paid warning",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.",
+    "Have two customers created for this test, \"BT-S11-12 Branch\" and \"BT-S11-12 Payer\".",
+    "Have a work order for \"BT-S11-12 Branch\" with \"BT-S11-12 Payer\" picked as \"Bill To\", invoiced for $100.00, with a $30.00 deposit taken under \"BT-S11-12 Payer\" and a $20.00 payment from \"BT-S11-12 Payer\" both applied to the invoice (work order BT-S11-12)."
+   ],
+   "steps": [
+    "Open work order BT-S11-12's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"OPEN PAYMENTS\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $50.00 ($100.00 − $30.00 − $20.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has been paid by BT-S11-12 Payer. Delete the payment before reversing.\", with the buttons \"OPEN PAYMENTS\" and \"CLOSE\" side by side, in capitals.",
+      "It does not show the deposit message \"This invoice has a deposit from BT-S11-12 Payer applied.\""
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Payments tab of \"BT-S11-12 Payer\" opens and lists the $20.00 payment."
+     ]
+    }
+   ],
+   "refs": "SV-12313 (S11-R5a S11-R5 S11-R6 M6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/after-p5-reverse-paid-bill-to.png",
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/after-p5-reverse-open-payments-landing.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q24 (Chris 16): \"(c) Billed to someone else, deposit applied, no payment: the \\\"Warning\\\" window reads \\\"This invoice has a deposit from [Bill To] applied. Reverse the deposit before reversing.\\\" with \\\"Open Deposits\\\" and \\\"Close\\\" (new message M7; same permissions as Open Payments). If a payment is also applied, M6 shows. A self-billed invoice stays as today.\" PRD v22 S11-R5a, M7. New: S11-R5a \"With a payment applied, it reads M6\": a deposit and a payment together show the paid warning, not the deposit one."
+  },
+  {
+   "key": "NEW-D2-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": 10000165,
+   "title": "Design: With a Bill To column the asset page never scrolls sideways",
+   "preconditions": [
+    "Sign in as a user whose role can view assets and their work orders, at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-82 Payer\".",
+    "Have a new asset for this test, \"BT-D-82 Unit\", of \"BT-D-82 Customer\", with one work order at the test location billed to \"BT-D-82 Payer\", so the Bill To column shows.",
+    "Open the attached picture after-p7-asset854-work-orders.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the Work Orders tab of asset \"BT-D-82 Unit\".",
+    "Scroll the Work Orders table to its right end.",
+    "Hold Shift and turn the mouse wheel with the pointer over the page header."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A \"Bill To\" column shows after Customer.",
+      "The browser window has no sideways scroll bar for the page itself; only the table may have one."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The table's last columns come into view inside the table.",
+      "The page header, the asset details and the toolbar (Search, Status, the Customer chip and New) stay where they were."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page does not move sideways: the page header and the left edge of the page stay where they were."
+     ]
+    }
+   ],
+   "refs": "SV-12316 (S14-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p7-asset854-work-orders.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q10 (Chris 9): \"(a) Sideways scrolling inside the table at 1440 is fine when the Bill To column shows. Check that the page itself never scrolls sideways.\" Sheet only (not in PRD v22). New: the page itself never scrolls sideways at 1440 pixels while the asset table may."
+  },
+  {
+   "key": "NEW-D2-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": 10000165,
+   "title": "Design: The upward Bill Invoices To list can be read and clicked to its top",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide and 900 pixels tall, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-83 Payer\".",
+    "Have a new customer for this test, \"BT-D-83 Branch\", with \"BT-D-83 Payer\" saved as its Bill Invoices To.",
+    "Start on \"BT-D-83 Branch\"'s page.",
+    "Open the attached picture after-p1-buda-change-dialog-open.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click Change under Bill Invoices To.",
+    "Click the Bill Invoices To field.",
+    "Scroll the list to its top.",
+    "Click the row \"BT-D-83 Branch (this customer)\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Bill Invoices To window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The list opens above the field, as in the picture."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The first row, \"BT-D-83 Branch (this customer)\", is fully visible: no part of it is hidden under the app's top bar or cut off by the top of the browser window.",
+      "Every row from the first to the last can be read."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The list closes and the field reads \"BT-D-83 Branch (this customer)\": the top row took the click."
+     ]
+    }
+   ],
+   "refs": "SV-12303 (S1-R4 S1-R5)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p1-buda-change-dialog-open.png"
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "held": false,
+   "source_batch": "U",
+   "why": "Q12 (Chris 10): \"(a) As drawn. It is the app's standard search list, the same as the Customer and Asset fields. Check that the whole list is readable and clickable.\" Sheet only (not in PRD v22). New: the upward list is drawn as is; every row of it must be readable and clickable."
+  },
+  {
+   "key": "NEW-D2-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
+   "section_id": 10000046,
+   "title": "On release day a payment after Change Customer settles the original's invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments, on the production test account at \"Location A\", right after the Bill To release.",
+    "Customers \"BT-REL-12 Original\" and \"BT-REL-12 New\" exist on production, each billing itself.",
+    "Work order BT-REL-12, for \"BT-REL-12 Original\", was invoiced for $100.00 before the release, billing itself, with nothing paid on it."
+   ],
+   "steps": [
+    "Open work order BT-REL-12.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-REL-12 New\".",
+    "Confirm the change.",
+    "Open the Finance tab.",
+    "Record a $100.00 payment on the invoice from the Finance tab.",
+    "Open the Payments tab of \"BT-REL-12 Original\".",
+    "Open the Payments tab of \"BT-REL-12 New\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-REL-12 opens, Invoiced, for \"BT-REL-12 Original\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Change Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-REL-12 New\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Customer card shows \"BT-REL-12 New\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Finance tab shows the $100.00 invoice with Balance $100.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The payment is recorded with no error, and the invoice shows Balance $0.00 ($100.00 − $100.00)."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The $100.00 payment for work order BT-REL-12's invoice is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "No payment for work order BT-REL-12's invoice is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - runs on production after the Bill To release, against an invoice made before it",
+   "held": true,
+   "refs": "SV-12312, SV-12308 (S10-R4 S6-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-wo77-change-customer.png"
+   ],
+   "source_batch": "U",
+   "why": "Q26 (Chris 18): \"(a) Intended. It becomes the 9th change on the release day list.\" PRD v22 Release day, 9th item (S10-R4). New: release-day check of the 9th item on production with an invoice made before the release (the build check is 10005341). Exact values only, no comparison with an earlier screen, so Rule 141's two-sides conditions do not apply."
+  }
+ ]
+}

@@ -2738,7 +2738,7 @@
    "verdict": "CORRECT",
    "replaces": 10002822,
    "folder": "Miscellaneous",
-   "title": "A failed upload keeps the saved logo in the box",
+   "title": "A failed upload shows Network Error and keeps the saved logo",
    "preconditions": [
     "Sign in as a user whose role has 'Page Access → Settings → App Settings'.",
     "Have a location created for this test, \"LL-S2-28 North\", on \"Use location logo\" with its own logo saved, a PNG showing the words \"LL-S2-28 OLD\".",
@@ -2751,6 +2751,7 @@
     "Turn off the computer's network connection.",
     "Click the pencil button in the logo box.",
     "Choose \"LL-S2-28 New.png\" in the file window.",
+    "Wait 10 seconds without clicking anything.",
     "Turn the computer's network connection back on.",
     "Click the X at the top right of the window, leaving without saving if the app asks.",
     "Click the edit icon on the \"LL-S2-28 North\" row."
@@ -2783,30 +2784,36 @@
     {
      "step": 5,
      "results": [
-      "An error message shows that the upload failed.",
+      "An error message reads \"Network Error\".",
       "The box still shows the \"LL-S2-28 OLD\" picture."
      ]
     },
     {
      "step": 6,
      "results": [
-      "The Edit Location window is still open."
+      "The \"Network Error\" message has faded away by itself, and the box still shows the \"LL-S2-28 OLD\" picture."
      ]
     },
     {
      "step": 7,
      "results": [
-      "The window closes."
+      "The Edit Location window is still open."
      ]
     },
     {
      "step": 8,
      "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
       "The box shows the \"LL-S2-28 OLD\" picture."
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
    "refs": "SV-12957 (S2 error handling)",
    "pictures": [
     "p1-settings-5-after-4-own-logo-uploaded-and-saved.png"
@@ -2815,9 +2822,10 @@
    "doc_row": {
     "case": "10002822 https://tms.shopview.com/cases/10002822 \"Network/server failure keeps previous box; retry works\"",
     "wrong": "Shared records HD/LB are changed by other cases in the same folder, so the result depends on the order the cases run in (Rule 137); it used browser developer tools (offline mode), which a manual tester does not use; the retry half is its own case.",
-    "changed": "Turning the computer's network off is something a tester can do by hand. The exact words of the failure message are a PO question (the PRD says only \"the same error message ShopView shows today\").",
+    "changed": "Turning the computer's network off is something a tester can do by hand, and it gives the lost-connection failure. Its message, from Chris Ward's answer 1 (2 Dec 2026), is \"Network Error\", shown for 10 seconds, and the saved logo stays as it was. Of the three failures he named, this is the only one a tester can reach: the server taking too long (\"The server took too long to respond\", with \"The request may still be finishing — check whether it went through before trying again.\") and a server error (\"Ooooops! An error occurred\", with \"Contact support for more information\") cannot be caused by hand, so they are kept out of the steps and left to the developers' checks.",
     "based_on": [
-     "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), Story 2 Error Handling: \"Any other upload failure (for example a lost connection or a server error) shows the same error message ShopView shows today for that failure. Nothing is uploaded, the box keeps what it showed before, and choosing the file again tries again.\""
+     "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), Story 2 Error Handling: \"Any other upload failure (for example a lost connection or a server error) shows the same error message ShopView shows today for that failure. Nothing is uploaded, the box keeps what it showed before, and choosing the file again tries again.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 1: \"1. (a) Check the exact words. A failed upload shows ShopView's standard upload error, and the saved logo stays as it was. Lost connection: \"Network Error\" (shows 10 seconds). The server took too long: \"The server took too long to respond\", with the line \"The request may still be finishing — check whether it went through before trying again.\" Server error: \"Ooooops! An error occurred\", with the line \"Contact support for more information\".\""
     ]
    }
   },
@@ -2873,7 +2881,7 @@
     {
      "step": 5,
      "results": [
-      "An error message shows that the upload failed.",
+      "An error message reads \"Network Error\".",
       "The box still shows the \"LL-S2-29 OLD\" picture."
      ]
     },
@@ -2908,7 +2916,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
    "refs": "SV-12957 (S2 error handling tech plan same-file retry)",
    "pictures": [
     "p1-settings-5-after-4-own-logo-uploaded-and-saved.png"
@@ -2917,10 +2925,11 @@
    "doc_row": {
     "case": "10002824 https://tms.shopview.com/cases/10002824 \"Same file re-selected uploads again\"",
     "wrong": "Picking the same file twice after a successful upload has nothing a tester can see; the tech plan's same-file point is about trying again after a failure.",
-    "changed": "The same file is chosen again after a failed upload and must upload and save.",
+    "changed": "The same file is chosen again after a failed upload and must upload and save. The failure is the lost connection a tester causes by turning the network off; its message is \"Network Error\" (Chris Ward's answer 1, 2 Dec 2026). The other two failures he named (the server taking too long, a server error) cannot be caused by hand and are kept out of the steps.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918, v17 (25 Nov 2026, Chris Ward), Story 2 Error Handling: \"choosing the file again tries again.\"",
-     "Tech plan Location Logos (21 Nov 2026, written on PRD v15), file TECH-PLAN-Location-Logos-2026-12-01.md, Phase 4: \"Same-file retry resets the input.\""
+     "Tech plan Location Logos (21 Nov 2026, written on PRD v15), file TECH-PLAN-Location-Logos-2026-12-01.md, Phase 4: \"Same-file retry resets the input.\"",
+     "Chris Ward's answers, Location Logos question sheet 1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, column E, read 2 Dec 2026, answer 1: \"1. (a) Check the exact words. A failed upload shows ShopView's standard upload error, and the saved logo stays as it was. Lost connection: \"Network Error\" (shows 10 seconds). The server took too long: \"The server took too long to respond\", with the line \"The request may still be finishing — check whether it went through before trying again.\" Server error: \"Ooooops! An error occurred\", with the line \"Contact support for more information\".\""
     ]
    }
   },
