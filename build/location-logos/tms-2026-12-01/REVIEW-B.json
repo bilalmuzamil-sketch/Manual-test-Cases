@@ -1,6 +1,13 @@
 {
  "batch": "B",
  "date": "2026-12-01",
+ "updated": "2026-12-02 (Mudassir's folders 6-9 added; NEW drafts that correct one of his cases re-marked CORRECT)",
+ "withdrawn": [
+  {
+   "key": "LL-B-60",
+   "reason": "Duplicate of batch A's LL-A-02, the corrected copy of 10002887 (all locations on \"Use organization logo\" after the release); withdrawn on the coordinator's word of 2 Dec 2026."
+  }
+ ],
  "prd_version": 17,
  "rows": [
   {
@@ -12,7 +19,9 @@
    "run54": "Passed",
    "automation_flag": "Automated",
    "replaced_by": [
-    "LL-B-01"
+    "LL-B-01",
+    "LL-B-02",
+    "LL-B-26"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); steps bundle several actions in one line (Rule 135); there is no \"Step N:\" result per step; \"Print, download, email and (if offered) batch print it\" is four actions in one step; \"Repeat in legacy invoice design\" does not say how; \"create a estimate\" is not an action a tester can do (an estimate is a work order not yet invoiced). The expectation (LOGO B everywhere) is right."
   },
@@ -25,7 +34,8 @@
    "run54": "Passed",
    "automation_flag": "Automated",
    "replaced_by": [
-    "LL-B-03"
+    "LL-B-03",
+    "LL-B-04"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); steps bundle several actions in one line (Rule 135); there is no \"Step N:\" result per step; step 3 switches the top bar to the other location and \"reopens\" the part sale, but the app does not open another location's record without switching to it (his own note on 10002827, SV-7262), so the step cannot be done as written."
   },
@@ -38,7 +48,8 @@
    "run54": "Passed",
    "automation_flag": "Automated",
    "replaced_by": [
-    "LL-B-05"
+    "LL-B-05",
+    "LL-B-06"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); steps bundle several actions in one line (Rule 135); there is no \"Step N:\" result per step; \"Repeat in legacy invoice design\" after the invoice exists cannot work: an invoice keeps the design it was created in, so switching the setting afterwards does not reprint it in legacy."
   },
@@ -51,7 +62,8 @@
    "run54": "Passed",
    "automation_flag": "Automated",
    "replaced_by": [
-    "LL-B-07"
+    "LL-B-07",
+    "LL-B-08"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); steps bundle several actions in one line (Rule 135); there is no \"Step N:\" result per step; \"Repeat in legacy\" after invoicing cannot reprint an invoice in legacy; step 3 \"switch top bar to LB; reopen\" cannot be done (the app does not open another location's record without switching to it)."
   },
@@ -77,7 +89,8 @@
    "run54": "Untested",
    "automation_flag": "Automated",
    "replaced_by": [
-    "LL-B-11"
+    "LL-B-11",
+    "LL-B-12"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); steps bundle several actions in one line (Rule 135); there is no \"Step N:\" result per step; \"At HD create a credit invoice\" gives no state to set up; \"Repeat in legacy\" after the credit invoice exists cannot reprint it in legacy; step 3 cannot be done (other location's record)."
   },
@@ -246,7 +259,10 @@
    "run54": "Passed",
    "automation_flag": "Manual",
    "replaced_by": [
-    "LL-B-27"
+    "LL-B-27",
+    "LL-B-28",
+    "LL-B-29",
+    "LL-B-30"
    ],
    "reason": "His preconditions are one shared block for every case: an Admin, the organization logo, two named locations and nine test images (600,000/600,001-byte, .gif, .svg, renamed .pdf, wide, tall) that this case never uses (Rule 137); \"Set HD logo to very wide PNG; print estimate\" is a settings change plus a print in one step; \"Same position and box as org logo\" has nothing on screen to compare against; modern and legacy are both asked of one run without saying how to switch."
   },
@@ -275,7 +291,8 @@
     "LL-B-34",
     "LL-B-35",
     "LL-B-36",
-    "LL-B-37"
+    "LL-B-37",
+    "LL-B-79"
    ],
    "reason": "His one step \"Print each document type\" holds twelve documents and their outputs in one action, so one failure hides the rest; the precondition still lists nine unused test files. The expectation matches S3-N1 (v13 wording, current in v17). Split into four runnable parts (Rule 136)."
   },
@@ -548,6 +565,246 @@
    "reason": "Steps bundle actions (\"Change HD to C and replace org logo\"); the shared HD location and organization logo are changed with no warning; no logo is checked before the change, so \"Still B\" cannot be judged; no \"Step N:\" results. "
   },
   {
+   "id": 10002887,
+   "link": "https://tms.shopview.com/cases/10002887",
+   "title": "All locations on 'Use organization logo' after deploy",
+   "folder": "6. Release day",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [],
+   "reason": "Corrected copy in batch A (LL-A-02 / LL-A-18, LL-A-43): LL-A-02."
+  },
+  {
+   "id": 10002888,
+   "link": "https://tms.shopview.com/cases/10002888",
+   "title": "Every document prints same logo as day before",
+   "folder": "6. Release day",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-64"
+   ],
+   "reason": "The precondition \"capture PDFs of each doc type before deploy\" names no records and no conditions (same user, location, time zones, as-of date); step 1 bundles reprint and compare for every type; \"Identical logos (geometry unchanged)\" has nothing named to compare; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002889,
+   "link": "https://tms.shopview.com/cases/10002889",
+   "title": "Existing final docs locked to release-day logo",
+   "folder": "6. Release day",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-62",
+    "LL-B-63"
+   ],
+   "reason": "The precondition says only \"Staging after deploy\": no invoice is named, no copy is saved before the release, so nobody can tell which logo the invoice had on release day; step 2 bundles four document types; the organization logo is replaced on a shared organization with no warning; S6-R2 is cited but not checked; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002890,
+   "link": "https://tms.shopview.com/cases/10002890",
+   "title": "No-logo org keeps no-logo output and locks it",
+   "folder": "6. Release day",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-65"
+   ],
+   "reason": "\"Staging org without logo\" names no documents and no before copies; step 2 bundles an upload and reprints; the expected \"Unchanged no-logo output\" does not say that the imported invoice prints the ShopView logo (S3-N1); there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002891,
+   "link": "https://tms.shopview.com/cases/10002891",
+   "title": "Backfill interrupted/resumed never shows wrong logo",
+   "folder": "6. Release day",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [],
+   "reason": "Not runnable by a manual tester: starting, killing and resuming the backfill command on dev/staging is an engineering operation (tech plan Phase 6, SV-13225), not a product action. No manual copy; listed under no_manual_case. He could move it to the release checklist for engineering."
+  },
+  {
+   "id": 10002892,
+   "link": "https://tms.shopview.com/cases/10002892",
+   "title": "Portal header always org logo",
+   "folder": "7. Customer Portal",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Automated",
+   "replaced_by": [
+    "LL-B-68"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); S7-E1 is cited but nothing changes a location's logo while the portal is open; \"Header ORG A\" is the only result."
+  },
+  {
+   "id": 10002893,
+   "link": "https://tms.shopview.com/cases/10002893",
+   "title": "Portal invoice matches ShopView incl. kept logo",
+   "folder": "7. Customer Portal",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-70"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles issuing an invoice and changing the logo; step 2 bundles open and download; there is no portal contact; the ShopView copy is never opened, so \"matches ShopView\" cannot be judged; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002894,
+   "link": "https://tms.shopview.com/cases/10002894",
+   "title": "Portal header with no org logo shows ShopView logo",
+   "folder": "7. Customer Portal",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-69"
+   ],
+   "reason": "\"Org without logo\" and \"Open portal\" give no portal contact to sign in as; there is no \"Step N:\" result per step. The expectation is right."
+  },
+  {
+   "id": 10002895,
+   "link": "https://tms.shopview.com/cases/10002895",
+   "title": "Estimate approval keeps logo it was sent with",
+   "folder": "7. Customer Portal",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Automated",
+   "replaced_by": [
+    "LL-B-71"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); no portal contact is set up; \"Change HD to C\" is several actions in one step and changes the shared Heavy Duty location; there is no \"Step N:\" result per step. The expectation (portal B, ShopView C) is right."
+  },
+  {
+   "id": 10002949,
+   "link": "https://tms.shopview.com/cases/10002949",
+   "title": "Shared inspection report or statement opens in the portal as the exact file sent",
+   "folder": "7. Customer Portal",
+   "verdict": "RETIRE-candidate",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [],
+   "reason": "The premise has no source: no source says how an inspection report or a statement is shared to the portal. The tech plan says \"Generic attachments stream original bytes; no dedicated inspection/statement portal route was found. Do not invent portal pages.\" (Phase 5). Its expected result also runs against PRD v17 S4-N1 (\"...inspection reports, statements... do not keep a logo; they show the current one\"), unless the item is a stored file. No PRD requirement code backs it."
+  },
+  {
+   "id": 10002896,
+   "link": "https://tms.shopview.com/cases/10002896",
+   "title": "AH manual invoice prints issuing location's current logo",
+   "folder": "8. AccountingHub manual invoices",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-74",
+    "LL-B-75"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles creating and printing; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002897,
+   "link": "https://tms.shopview.com/cases/10002897",
+   "title": "AH location not found in ShopView → org logo",
+   "folder": "8. AccountingHub manual invoices",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-77"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 \"Manual invoice with AH location whose ShopView location missing\" is a state, not an action, and no source says how a tester makes it; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002898,
+   "link": "https://tms.shopview.com/cases/10002898",
+   "title": "AH manual invoice with no AH location → no logo",
+   "folder": "8. AccountingHub manual invoices",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-78"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); the organization logo matters (it is what must not appear) but nothing checks it exists; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002899,
+   "link": "https://tms.shopview.com/cases/10002899",
+   "title": "Synced ShopView invoice in AH keeps issued logo",
+   "folder": "8. AccountingHub manual invoices",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-92"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles issuing an invoice and changing the logo, and does not say how (\"change to C\"); the AccountingHub organization is not one where ShopView invoices appear in AccountingHub; there is no \"Step N:\" result per step; \"Spec: tech manual AH\" points at the tech plan without the line. The expectation (B, the issued logo) is right."
+  },
+  {
+   "id": 10002900,
+   "link": "https://tms.shopview.com/cases/10002900",
+   "title": "No other AH change",
+   "folder": "8. AccountingHub manual invoices",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-93"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); the one step \"Smoke AH invoices/settings\" and the result \"No UI change in AH\" give a tester nothing to do or compare: no screen, record or before copy is named; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002901,
+   "link": "https://tms.shopview.com/cases/10002901",
+   "title": "Same users who manage org logo manage location logos",
+   "folder": "9. Permissions & regression",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Automated",
+   "replaced_by": [],
+   "reason": "Corrected copy in batch A (LL-A-02 / LL-A-18, LL-A-43): LL-A-18 and LL-A-43."
+  },
+  {
+   "id": 10002902,
+   "link": "https://tms.shopview.com/cases/10002902",
+   "title": "No history entry for logo changes",
+   "folder": "9. Permissions & regression",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); \"check audit/history\" names no screen, and no source says where a location's or the organization's history would show. No copy drafted: he knows the app's history screens and can name the one to check; the expectation (no entry) is the PRD's Out of Scope sentence. Listed under no_manual_case until a screen is named."
+  },
+  {
+   "id": 10002903,
+   "link": "https://tms.shopview.com/cases/10002903",
+   "title": "No logo in email bodies; nothing to QuickBooks",
+   "folder": "9. Permissions & regression",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-82",
+    "LL-B-83"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); two unrelated checks in one case (Rule 136); no location with its own logo, so an empty email body proves nothing; no inbox to read; there is no \"Step N:\" result per step."
+  },
+  {
+   "id": 10002904,
+   "link": "https://tms.shopview.com/cases/10002904",
+   "title": "Batch print performance with many invoices",
+   "folder": "9. Permissions & regression",
+   "verdict": "CORRECT",
+   "run54": null,
+   "automation_flag": "Manual",
+   "replaced_by": [
+    "LL-B-10"
+   ],
+   "reason": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); \"Completes in normal time\" cannot be judged by hand: no source gives a time (tech plan D6 is an engineering choice, not a requirement); 50 or more invoices is set-up the case does not describe."
+  },
+  {
    "key": "LL-B-01",
    "verdict": "CORRECT",
    "replaces": 10002827,
@@ -602,8 +859,8 @@
   },
   {
    "key": "LL-B-02",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002827,
    "folder": "Miscellaneous",
    "title": "Work order estimate prints its location's own logo (legacy)",
    "preconditions": [
@@ -643,9 +900,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: the legacy design of this table row had no case of its own.",
-    "changed": "A legacy work order estimate from a location on its own logo, opened in one action, with the logo, its place and the letterhead checked.",
+    "case": "10002827 https://tms.shopview.com/cases/10002827 Estimate (WO not invoiced) prints Issuing location, now",
+    "wrong": "His step 3 \"Repeat in legacy invoice design\" does not say how, and sits in the same case as the modern check.",
+    "changed": "The legacy work-order estimate, with the design setting made legacy in the preconditions (estimates follow the current setting).",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Estimate (any work order or part sale not yet invoiced) | Issuing location, now | No\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R1: \"Each document prints the logo in the table below, in both the modern and legacy designs.\"",
@@ -708,8 +965,8 @@
   },
   {
    "key": "LL-B-04",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002828,
    "folder": "Miscellaneous",
    "title": "Part sale estimate prints its location's own logo (legacy)",
    "preconditions": [
@@ -749,9 +1006,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: the legacy design of this table row had no case of its own.",
-    "changed": "A legacy part sale estimate from a location on its own logo, opened in one action, with the logo, its place and the letterhead checked.",
+    "case": "10002828 https://tms.shopview.com/cases/10002828 Estimate (part sale not invoiced) prints Issuing location, now",
+    "wrong": "His step 4 \"Repeat in legacy invoice design\" does not say how.",
+    "changed": "The legacy part sale estimate, with the design setting made legacy in the preconditions.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Estimate (any work order or part sale not yet invoiced) | Issuing location, now | No\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R1: \"Each document prints the logo in the table below, in both the modern and legacy designs.\"",
@@ -812,8 +1069,8 @@
   },
   {
    "key": "LL-B-06",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002829,
    "folder": "Miscellaneous",
    "title": "Work order invoice prints its location's own logo (legacy)",
    "preconditions": [
@@ -851,9 +1108,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: the legacy design of this table row had no case of its own.",
-    "changed": "A legacy work order invoice from a location on its own logo, created while the design setting was legacy.",
+    "case": "10002829 https://tms.shopview.com/cases/10002829 Service invoice prints Issuing location (kept)",
+    "wrong": "His step 3 \"Repeat in legacy invoice design\" cannot work after the invoice exists: an invoice keeps the design it was created in.",
+    "changed": "A work order invoice created while the design setting was legacy.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Invoice: service, part sale, batch member, credit invoice | Issuing location | Yes, from the moment it is invoiced\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R1: \"Each document prints the logo in the table below, in both the modern and legacy designs.\"",
@@ -914,8 +1171,8 @@
   },
   {
    "key": "LL-B-08",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002830,
    "folder": "Miscellaneous",
    "title": "Part sale invoice prints its location's own logo (legacy)",
    "preconditions": [
@@ -953,9 +1210,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: the legacy design of this table row had no case of its own.",
-    "changed": "A legacy part sale invoice from a location on its own logo, created while the design setting was legacy.",
+    "case": "10002830 https://tms.shopview.com/cases/10002830 Part sale invoice prints Issuing location (kept)",
+    "wrong": "His step 4 \"Repeat in legacy\" cannot reprint an existing invoice in legacy.",
+    "changed": "A part sale invoice created while the design setting was legacy.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Invoice: service, part sale, batch member, credit invoice | Issuing location | Yes, from the moment it is invoiced\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R1: \"Each document prints the logo in the table below, in both the modern and legacy designs.\"",
@@ -1021,8 +1278,8 @@
   },
   {
    "key": "LL-B-10",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002904,
    "folder": "Miscellaneous",
    "title": "A batch print of two locations' invoices shows each location's logo",
    "preconditions": [
@@ -1065,9 +1322,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: no case printed invoices of two locations together, the one batch where the signed-in location differs from one invoice's location.",
-    "changed": "A batch print holding one invoice from each of two locations, each on its own logo. Pictures: [] because the design draws no batch print.",
+    "case": "10002904 https://tms.shopview.com/cases/10002904 Batch print performance with many invoices",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); \"Completes in normal time\" cannot be judged by hand: no source gives a time (tech plan D6 is an engineering choice, not a requirement); 50 or more invoices is set-up the case does not describe.",
+    "changed": "The logo part only: a batch print of invoices from two locations, each with its own logo. The speed part has no manual case.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R3: \"A document a location issued prints that location's logo whatever location the user is signed in at.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R2: \"Printing, downloading, batch printing and emailing a document all print the same logo.\"",
@@ -1124,8 +1381,8 @@
   },
   {
    "key": "LL-B-12",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002832,
    "folder": "Miscellaneous",
    "title": "Credit invoice prints its location's own logo (legacy)",
    "preconditions": [
@@ -1160,9 +1417,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: the legacy design of the credit invoice row had no case.",
-    "changed": "A legacy credit invoice issued while the design setting was legacy. Pictures: [] because the design draws no credit invoice.",
+    "case": "10002832 https://tms.shopview.com/cases/10002832 Credit invoice prints Issuing location (kept)",
+    "wrong": "His step 4 \"Repeat in legacy\" cannot reprint an existing credit invoice in legacy.",
+    "changed": "A credit invoice issued while the design setting was legacy.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"Invoice: service, part sale, batch member, credit invoice | Issuing location | Yes, from the moment it is invoiced\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R1: \"Each document prints the logo in the table below, in both the modern and legacy designs.\""
@@ -2102,8 +2359,8 @@
   },
   {
    "key": "LL-B-26",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002827,
    "folder": "Miscellaneous",
    "title": "An estimate's print, download and email all show the same logo",
    "preconditions": [
@@ -2173,9 +2430,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: no case checked the ways of opening a document that is not final (his output-path steps were bundled into the per-document cases).",
-    "changed": "Print, download and email of one estimate, one action per step.",
+    "case": "10002827 https://tms.shopview.com/cases/10002827 Estimate (WO not invoiced) prints Issuing location, now",
+    "wrong": "His step 2 \"Print, download, email and (if offered) batch print it\" is four actions in one step with no contact or inbox to email to.",
+    "changed": "Print, download and email of one estimate, one action per step, with a contact whose inbox the tester can read.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R2: \"Printing, downloading, batch printing and emailing a document all print the same logo.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R6: \"The email attachment is the same file as the download.\""
@@ -2263,8 +2520,8 @@
   },
   {
    "key": "LL-B-28",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002858,
    "folder": "Miscellaneous",
    "title": "Design: Very tall location logo fits the logo box (estimate, modern)",
    "preconditions": [
@@ -2332,9 +2589,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S3-R7 says \"on every document\"; his single case covered only a tall-or-wide estimate in one layout.",
-    "changed": "A tall logo on a estimate in the modern layout, compared side by side with the same document from a location on the organization logo.",
+    "case": "10002858 https://tms.shopview.com/cases/10002858 Logo placement and box size same as org logo; wide/tall scaled",
+    "wrong": "His step 2 \"Set very tall PNG; print\" bundles a settings change and a print; \"modern + legacy\" in one run without saying how to switch; nothing to compare the box against.",
+    "changed": "A very tall logo on a modern estimate, compared side by side with an estimate from a location on the organization logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R7: \"A location logo prints in the same place and inside the same size box as the organization logo prints today, on every document; a very wide or very tall image is scaled down to fit that box, as the organization logo is today.\""
     ]
@@ -2342,8 +2599,8 @@
   },
   {
    "key": "LL-B-29",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002858,
    "folder": "Miscellaneous",
    "title": "Design: Very wide location logo fits the logo box (estimate, legacy)",
    "preconditions": [
@@ -2411,9 +2668,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S3-R7 says \"on every document\"; his single case covered only a wide-or-wide estimate in one layout.",
-    "changed": "A wide logo on a estimate in the legacy layout, compared side by side with the same document from a location on the organization logo.",
+    "case": "10002858 https://tms.shopview.com/cases/10002858 Logo placement and box size same as org logo; wide/tall scaled",
+    "wrong": "His expected asks for legacy too, but no step makes the layout legacy.",
+    "changed": "A very wide logo on a legacy estimate, compared side by side.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R7: \"A location logo prints in the same place and inside the same size box as the organization logo prints today, on every document; a very wide or very tall image is scaled down to fit that box, as the organization logo is today.\""
     ]
@@ -2421,8 +2678,8 @@
   },
   {
    "key": "LL-B-30",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002858,
    "folder": "Miscellaneous",
    "title": "Design: Very tall location logo fits the logo box (estimate, legacy)",
    "preconditions": [
@@ -2490,9 +2747,9 @@
    ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S3-R7 says \"on every document\"; his single case covered only a tall-or-wide estimate in one layout.",
-    "changed": "A tall logo on a estimate in the legacy layout, compared side by side with the same document from a location on the organization logo.",
+    "case": "10002858 https://tms.shopview.com/cases/10002858 Logo placement and box size same as org logo; wide/tall scaled",
+    "wrong": "His expected asks for legacy too, but no step makes the layout legacy.",
+    "changed": "A very tall logo on a legacy estimate, compared side by side.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-R7: \"A location logo prints in the same place and inside the same size box as the organization logo prints today, on every document; a very wide or very tall image is scaled down to fit that box, as the organization logo is today.\""
     ]
@@ -5268,67 +5525,6 @@
    }
   },
   {
-   "key": "LL-B-60",
-   "verdict": "NEW",
-   "replaces": null,
-   "folder": "Miscellaneous",
-   "title": "After the release every existing location shows Use organization logo",
-   "preconditions": [
-    "Sign in on the production test account as a user whose role has 'Page Access → Settings → App Settings'.",
-    "The production test account has at least two locations made before the release, \"LL-REL-1 East\" and \"LL-REL-1 West\".",
-    "The release with Location Logos has just been applied to production."
-   ],
-   "steps": [
-    "Open Settings > Locations.",
-    "Open \"LL-REL-1 East\".",
-    "Close the window without saving.",
-    "Open \"LL-REL-1 West\"."
-   ],
-   "expected": [
-    {
-     "step": 1,
-     "results": [
-      "The locations list shows \"LL-REL-1 East\" and \"LL-REL-1 West\"."
-     ]
-    },
-    {
-     "step": 2,
-     "results": [
-      "The Edit Location window shows the Logo choice with \"Use organization logo\" chosen.",
-      "No logo upload box shows."
-     ]
-    },
-    {
-     "step": 3,
-     "results": [
-      "The window closes."
-     ]
-    },
-    {
-     "step": 4,
-     "results": [
-      "The Edit Location window shows \"Use organization logo\" chosen.",
-      "No logo upload box shows."
-     ]
-    }
-   ],
-   "automation": "AUTOMATION: HOLD - run on production release day, with the before-release copies saved the day before",
-   "refs": "SV-12961 SV-12956 (S6-R1 S1-R2)",
-   "pictures": [
-    "p1-settings-2-after-1-release-day-use-organization-logo.png"
-   ],
-   "held": true,
-   "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
-    "changed": "Two pre-release locations opened on release day.",
-    "based_on": [
-     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R1: \"Every existing location is set to \\\"Use organization logo\\\".\"",
-     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S1-R2: \"\\\"Use organization logo\\\" is chosen for every existing location on release day and for every new location.\""
-    ]
-   }
-  },
-  {
    "key": "LL-B-61",
    "verdict": "NEW",
    "replaces": null,
@@ -5337,7 +5533,7 @@
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Page Access → Settings → App Settings'.",
     "The day before the release, a screenshot of Settings > Organization was saved, showing the organization logo (the before copy).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both."
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both."
    ],
    "steps": [
     "Open Settings > Organization.",
@@ -5373,7 +5569,7 @@
    "held": true,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
+    "wrong": "NEW: his Story 6 cases (10002887-10002890) never check that the organization logo itself is the same picture after the release (S6-R2 is cited in 10002889 but its steps check documents only).",
     "changed": "Release-day comparison with a screenshot saved the day before.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R2: \"Each organization's current logo becomes the first logo on record for it, unchanged.\""
@@ -5382,15 +5578,15 @@
   },
   {
    "key": "LL-B-62",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002889,
    "folder": "Miscellaneous",
    "title": "Pre-release invoice keeps its logo when the organization logo is replaced",
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings'.",
     "No one else is testing in this organization while you replace its logo, because the organization logo is shared by every location.",
     "Work order LL-REL-2 was invoiced on production before the release at \"LL-REL-2 East\", a location no other test changes. The day before the release its invoice PDF was saved (the before copy).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-2 New Org.png\" (a PNG of about 50 KB showing the white text LL-REL-2 NEW ORG on a purple background) on your computer."
    ],
    "steps": [
@@ -5454,9 +5650,9 @@
    ],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
-    "changed": "Release-day comparison, then the organization logo is replaced on the production test account. Afterwards put the old organization logo back.",
+    "case": "10002889 https://tms.shopview.com/cases/10002889 Existing final docs locked to release-day logo",
+    "wrong": "The precondition says only \"Staging after deploy\": no invoice is named, no copy is saved before the release, so nobody can tell which logo the invoice had on release day; step 2 bundles four document types; the organization logo is replaced on a shared organization with no warning; S6-R2 is cited but not checked; there is no \"Step N:\" result per step.",
+    "changed": "An invoice issued before the release, compared with a PDF saved the day before, then checked again after the organization logo is replaced (Rule 141 conditions).",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R3: \"Every invoice, imported invoice, credit memo and part sale credit already issued is locked to the logo it shows that day.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R4: \"After release, every document prints exactly the logo it printed the day before.\"",
@@ -5466,15 +5662,15 @@
   },
   {
    "key": "LL-B-63",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002889,
    "folder": "Miscellaneous",
    "title": "Credit memo, imported invoice and part sale credit keep their pre-release logo",
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', 'View and Manage AP/AR Data' and 'Page Access → Settings → App Settings'.",
     "No one else is testing in this organization while you replace its logo, because the organization logo is shared by every location.",
     "The production test account holds, from before the release: credit memo LL-REL-3, one imported invoice (the imported invoice LL-REL-3) and one part sale credit (the part sale credit LL-REL-3). The day before the release a PDF of each was saved (the before copies).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-3 New Org.png\" (a PNG of about 50 KB showing the white text LL-REL-3 NEW ORG on a purple background) on your computer."
    ],
    "steps": [
@@ -5552,9 +5748,9 @@
    "pictures": [],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
-    "changed": "The other final types issued before the release, compared with copies saved the day before, then checked again after the organization logo is replaced. Afterwards put the old organization logo back.",
+    "case": "10002889 https://tms.shopview.com/cases/10002889 Existing final docs locked to release-day logo",
+    "wrong": "Same case: the credit memo, imported invoice and part sale credit part.",
+    "changed": "The other final types issued before the release, compared with copies saved the day before, then after the organization logo is replaced.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R3: \"Every invoice, imported invoice, credit memo and part sale credit already issued is locked to the logo it shows that day.\""
     ]
@@ -5562,14 +5758,14 @@
   },
   {
    "key": "LL-B-64",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002888,
    "folder": "Miscellaneous",
    "title": "After the release current documents print the same logo as the day before",
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', 'Customers → View' and 'View and Manage AP/AR Data' and can open purchase orders and reports, at \"LL-REL-4 East\".",
     "The production test account holds, from before the release at \"LL-REL-4 East\": work order LL-REL-4 not invoiced, PO LL-REL-4, and customer \"LL-REL-4 Fleet\" with an unpaid invoice. The day before the release the estimate PDF of work order LL-REL-4, the PDF of PO LL-REL-4, the statement of \"LL-REL-4 Fleet\" and a Sales By Customer report PDF for yesterday were saved (the before copies).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both."
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both."
    ],
    "steps": [
     "Open the estimate print preview (PDF) of work order LL-REL-4.",
@@ -5610,9 +5806,9 @@
    ],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
-    "changed": "Release-day comparison of the documents that show the current logo.",
+    "case": "10002888 https://tms.shopview.com/cases/10002888 Every document prints same logo as day before",
+    "wrong": "The precondition \"capture PDFs of each doc type before deploy\" names no records and no conditions (same user, location, time zones, as-of date); step 1 bundles reprint and compare for every type; \"Identical logos (geometry unchanged)\" has nothing named to compare; there is no \"Step N:\" result per step.",
+    "changed": "Estimate, purchase order, statement and report PDF reprinted on release day and compared side by side with copies saved the day before, under Rule 141 conditions.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-R4: \"After release, every document prints exactly the logo it printed the day before.\""
     ]
@@ -5620,15 +5816,15 @@
   },
   {
    "key": "LL-B-65",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002890,
    "folder": "Miscellaneous",
    "title": "An organization with no logo keeps its no-logo output after the release",
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings'.",
     "Use a production test organization that has never had an organization logo uploaded.",
     "Before the release it held work order LL-REL-5 (invoiced) and one imported invoice (the imported invoice LL-REL-5); the day before the release their PDFs were saved (the before copies).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-5 Org.png\" (a PNG of about 50 KB showing the white text LL-REL-5 ORG on a blue background) on your computer."
    ],
    "steps": [
@@ -5690,9 +5886,9 @@
    "pictures": [],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
-    "changed": "Release-day check on a no-logo production test organization, then its first logo is uploaded.",
+    "case": "10002890 https://tms.shopview.com/cases/10002890 No-logo org keeps no-logo output and locks it",
+    "wrong": "\"Staging org without logo\" names no documents and no before copies; step 2 bundles an upload and reprints; the expected \"Unchanged no-logo output\" does not say that the imported invoice prints the ShopView logo (S3-N1); there is no \"Step N:\" result per step.",
+    "changed": "Release-day check on a no-logo organization's invoice and imported invoice, then its first logo is uploaded.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-N1: \"An organization with no logo keeps today's no-logo output (S3-N1); its already-issued final documents are locked to it (S4-E3).\""
     ]
@@ -5708,7 +5904,7 @@
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings'.",
     "No one else is testing in this organization while you replace its logo, because the organization logo is shared by every location.",
     "Work order LL-REL-6 was invoiced on production before the organization logo was last replaced (before the release). Today it reprints with the organization logo of the day before the release; that PDF was saved the day before the release (the before copy).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-6 New Org.png\" (a PNG of about 50 KB showing the white text LL-REL-6 NEW ORG on a purple background) on your computer."
    ],
    "steps": [
@@ -5759,7 +5955,7 @@
    "held": true,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: Story 6 had no case.",
+    "wrong": "NEW: none of his Story 6 cases covers S6-E1 (an invoice whose original logo was overwritten before the release).",
     "changed": "An invoice whose original logo was overwritten before the release; checked on release day and after a further replacement. Afterwards put the old organization logo back.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S6-E1: \"Logos replaced before release cannot be restored; documents issued with them stay on the logo they show on release day.\""
@@ -5775,7 +5971,7 @@
    "preconditions": [
     "Sign in on the production test account as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings', at \"LL-REL-7 East\".",
     "Before the release, the estimate of work order LL-REL-7 at \"LL-REL-7 East\" was sent for approval to \"LL-REL-7 Contact\", who can sign in to the customer portal; the approval request opened in the portal was screenshotted the day before the release (the before copy).",
-    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and use the same as-of date; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
+    "Use the same user and the same location as when the before-release copies were saved, and make sure the app's time-zone setting and your computer's time zone are both the same as then and the as-of date is the same; open each saved copy side by side with today's document in the same sitting and take screenshots of both.",
     "Have \"LL-REL-7 Own.png\" (a PNG of about 50 KB showing the white text LL-REL-7 OWN on a red background) on your computer."
    ],
    "steps": [
@@ -5845,7 +6041,7 @@
    "held": true,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: no portal case existed.",
+    "wrong": "NEW: his 10002895 covers S7-E2 after the release only; no case checks an approval request sent before the release (tech plan SV-13224).",
     "changed": "Release-day check of an approval request sent before the release, after its location switches to its own logo. Afterwards set the location back to \"Use organization logo\".",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-E2: \"An estimate approval request opened in the portal shows the logo it was sent with, even after the location's logo changes.\"",
@@ -5855,8 +6051,8 @@
   },
   {
    "key": "LL-B-68",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002892,
    "folder": "Miscellaneous",
    "title": "Portal header keeps the organization logo when a location uses its own",
    "preconditions": [
@@ -5927,8 +6123,8 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 7 had no case.",
+    "case": "10002892 https://tms.shopview.com/cases/10002892 Portal header always org logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); S7-E1 is cited but nothing changes a location's logo while the portal is open; \"Header ORG A\" is the only result.",
     "changed": "Portal header checked while a location uses its own logo and again after that location's logo changes.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-R1: \"The portal header shows the organization logo, whatever the locations' choices.\"",
@@ -5938,8 +6134,8 @@
   },
   {
    "key": "LL-B-69",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002894,
    "folder": "Miscellaneous",
    "title": "Portal header shows the ShopView logo when the organization has no logo",
    "preconditions": [
@@ -5962,9 +6158,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 7 had no case.",
-    "changed": "One sign-in to the portal of a no-logo organization.",
+    "case": "10002894 https://tms.shopview.com/cases/10002894 Portal header with no org logo shows ShopView logo",
+    "wrong": "\"Org without logo\" and \"Open portal\" give no portal contact to sign in as; there is no \"Step N:\" result per step. The expectation is right.",
+    "changed": "Sign in to the portal of a no-logo organization as a named contact.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-N1: \"If the organization has no logo, the portal header shows the ShopView logo, as today.\""
     ]
@@ -5972,28 +6168,36 @@
   },
   {
    "key": "LL-B-70",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002893,
    "folder": "Miscellaneous",
-   "title": "An invoice in the portal shows the same logo as in ShopView",
+   "title": "A portal invoice shows ShopView's logo, kept after a logo change",
    "preconditions": [
-    "Sign in to ShopView as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at \"LL-S7-3 East\".",
+    "Sign in to ShopView as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings', at \"LL-S7-3 East\".",
     "The shop uses the customer portal.",
-    "Have a location created for this test, \"LL-S7-3 East\", that your user can work at, set to \"Use location logo\" with \"LL-S7-3 East.png\" (a PNG of about 50 KB showing the white text LL-S7-3 EAST on a red background) saved as its logo.",
+    "Have a location created for this test, \"LL-S7-3 East\", that your user can work at, set to \"Use location logo\" with \"LL-S7-3 First.png\" (a PNG of about 50 KB showing the white text LL-S7-3 FIRST on a red background) saved as its logo.",
     "Make sure the organization logo in Settings > Organization is a picture that differs from every logo named in this test (for example a blue PNG showing the text LL ORG), so the two can be told apart.",
-    "Have a customer created for this test, \"LL-S7-3 Fleet\", with an asset, \"LL-S7-3 Unit\", a contact, \"LL-S7-3 Contact\", who can sign in to the customer portal, and a work order at \"LL-S7-3 East\" on it, invoiced after the logo was saved (work order LL-S7-3)."
+    "Have \"LL-S7-3 Second.png\" (a PNG of about 50 KB showing the white text LL-S7-3 SECOND on a green background) on your computer.",
+    "Have a customer created for this test, \"LL-S7-3 Fleet\", with an asset, \"LL-S7-3 Unit\", a contact, \"LL-S7-3 Contact\", who can sign in to the customer portal, and a work order at \"LL-S7-3 East\" on it, invoiced after the first logo was saved (work order LL-S7-3)."
    ],
    "steps": [
     "Open the invoice print preview (PDF) of work order LL-S7-3.",
     "In a private browser window, sign in to the customer portal as \"LL-S7-3 Contact\".",
     "Open the invoice of work order LL-S7-3.",
-    "Download the invoice from the portal."
+    "Download the invoice from the portal.",
+    "Open Settings > Locations.",
+    "Open \"LL-S7-3 East\".",
+    "Click the pencil button in the logo box.",
+    "Choose the file \"LL-S7-3 Second.png\".",
+    "Click Save & Close.",
+    "In the portal window, reload the invoice of work order LL-S7-3.",
+    "Download the invoice from the portal again."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The invoice shows the red \"LL-S7-3 EAST\" picture."
+      "The invoice shows the red \"LL-S7-3 FIRST\" picture."
      ]
     },
     {
@@ -6005,7 +6209,7 @@
     {
      "step": 3,
      "results": [
-      "The portal invoice shows the same red \"LL-S7-3 EAST\" picture in the same place as in ShopView."
+      "The portal invoice shows the same red \"LL-S7-3 FIRST\" picture in the same place as in ShopView."
      ]
     },
     {
@@ -6014,16 +6218,61 @@
       "The downloaded PDF shows the same red picture.",
       "The organization logo does not show."
      ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The locations list shows \"LL-S7-3 East\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Edit Location window for \"LL-S7-3 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The file picker opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The box shows the picture from the file \"LL-S7-3 Second.png\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The window closes with no error message."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The portal invoice still shows the red \"LL-S7-3 FIRST\" picture.",
+      "The green \"LL-S7-3 SECOND\" picture does not show."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The downloaded PDF still shows the red \"LL-S7-3 FIRST\" picture."
+     ]
     }
    ],
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
-   "refs": "SV-12962 (S7-R2)",
-   "pictures": [],
+   "refs": "SV-12962 SV-12959 (S7-R2 S4-R5)",
+   "pictures": [
+    "p3-invoices-3-after-2-same-invoice-legacy.png"
+   ],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 7 had no case (his 10002867 named the portal in one word with no portal login).",
-    "changed": "One invoice opened in ShopView and then opened and downloaded in the portal.",
+    "case": "10002893 https://tms.shopview.com/cases/10002893 Portal invoice matches ShopView incl. kept logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles issuing an invoice and changing the logo; step 2 bundles open and download; there is no portal contact; the ShopView copy is never opened, so \"matches ShopView\" cannot be judged; there is no \"Step N:\" result per step.",
+    "changed": "The invoice is opened in ShopView and in the portal and downloaded, then the location's logo changes and the portal copy still shows the issued logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-R2: \"An invoice opened or downloaded in the portal prints the same logo it prints in ShopView, its kept logo included (S4-R5).\""
     ]
@@ -6031,14 +6280,14 @@
   },
   {
    "key": "LL-B-71",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002895,
    "folder": "Miscellaneous",
    "title": "An approval request in the portal keeps the logo it was sent with",
    "preconditions": [
-    "Sign in to ShopView as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings' and can send estimates for approval, at \"LL-S7-4 East\".",
+    "Sign in to ShopView as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings' and can send estimates for approval, at \"LL-S7-3 East\".",
     "The shop uses the customer portal.",
-    "Have a location created for this test, \"LL-S7-4 East\", that your user can work at, set to \"Use location logo\" with \"LL-S7-4 First.png\" (a PNG of about 50 KB showing the white text LL-S7-4 FIRST on a red background) saved as its logo.",
+    "Have a location created for this test, \"LL-S7-3 East\", that your user can work at, set to \"Use location logo\" with \"LL-S7-4 First.png\" (a PNG of about 50 KB showing the white text LL-S7-4 FIRST on a red background) saved as its logo.",
     "Make sure the organization logo in Settings > Organization is a picture that differs from every logo named in this test (for example a blue PNG showing the text LL ORG), so the two can be told apart.",
     "Have \"LL-S7-4 Second.png\" (a PNG of about 50 KB showing the white text LL-S7-4 SECOND on a green background) on your computer.",
     "Have a customer created for this test, \"LL-S7-4 Fleet\", with an asset, \"LL-S7-4 Unit\", a contact, \"LL-S7-4 Contact\", who can sign in to the customer portal, and a work order at \"LL-S7-4 East\" on it with one labor line, not invoiced (work order LL-S7-4)."
@@ -6047,7 +6296,7 @@
     "Open work order LL-S7-4.",
     "Send its estimate for approval to \"LL-S7-4 Contact\".",
     "Open Settings > Locations.",
-    "Open \"LL-S7-4 East\".",
+    "Open \"LL-S7-3 East\".",
     "Click the pencil button in the logo box.",
     "Choose the file \"LL-S7-4 Second.png\".",
     "Click Save & Close.",
@@ -6071,13 +6320,13 @@
     {
      "step": 3,
      "results": [
-      "The locations list shows \"LL-S7-4 East\"."
+      "The locations list shows \"LL-S7-3 East\"."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The Edit Location window for \"LL-S7-4 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
+      "The Edit Location window for \"LL-S7-3 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
      ]
     },
     {
@@ -6123,9 +6372,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S7-E2 (PRD v15) had no case.",
-    "changed": "Approval sent on the first logo; location logo changed; portal copy keeps the first, ShopView estimate shows the second.",
+    "case": "10002895 https://tms.shopview.com/cases/10002895 Estimate approval keeps logo it was sent with",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); no portal contact is set up; \"Change HD to C\" is several actions in one step and changes the shared Heavy Duty location; there is no \"Step N:\" result per step. The expectation (portal B, ShopView C) is right.",
+    "changed": "Approval sent on the location's first logo; the logo is changed in single steps; portal copy keeps the first, ShopView estimate shows the second.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-E2: \"An estimate approval request opened in the portal shows the logo it was sent with, even after the location's logo changes. This is the one exception to S7-R2's rule that a document in the portal prints what it prints in ShopView.\"",
      "Tech plan Location Logos (21 Nov 2026, written against PRD v15), SV-13224: \"Send an approval, then change the location's logo and the organization logo. The approval opened in the portal still shows the logo it was sent with; the estimate in ShopView shows the current one.\""
@@ -6205,7 +6454,7 @@
    "held": false,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: tech-plan check (SV-13224) with no case.",
+    "wrong": "NEW: his 10002895 does not cover an approval sent while the organization had no logo (tech plan SV-13224).",
     "changed": "Approval sent while the organization had no logo; first logo uploaded; the portal copy still has none.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S7-E2: \"An estimate approval request opened in the portal shows the logo it was sent with, even after the location's logo changes.\"",
@@ -6315,7 +6564,7 @@
    "held": false,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: tech-plan check (SV-13224) with no case.",
+    "wrong": "NEW: his 10002895 does not cover resending an approval with new lines (tech plan SV-13224).",
     "changed": "First approval on the first logo; logo changed; resend with a new line; new copy has the second logo, old one Obsolete and unchanged.",
     "based_on": [
      "Tech plan Location Logos (21 Nov 2026, written against PRD v15), SV-13224 and Phase 5: \"Resending with new lines creates a new copy with the logo current at that send, and the old request becomes Obsolete.\"",
@@ -6325,8 +6574,8 @@
   },
   {
    "key": "LL-B-74",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002896,
    "folder": "Miscellaneous",
    "title": "AccountingHub manual invoice prints its location's own logo",
    "preconditions": [
@@ -6360,9 +6609,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 8 had no case.",
-    "changed": "One manual invoice of a location on its own logo, printed.",
+    "case": "10002896 https://tms.shopview.com/cases/10002896 AH manual invoice prints issuing location's current logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles creating and printing; there is no \"Step N:\" result per step.",
+    "changed": "Its first half: one manual invoice of a location on its own logo, printed.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-R1: \"The letterhead ShopView supplies carries the issuing location's effective logo at print time.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Story 3 table row: \"AccountingHub manual invoice letterhead | Issuing location, now | Open (Story 8)\""
@@ -6371,8 +6620,8 @@
   },
   {
    "key": "LL-B-75",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002896,
    "folder": "Miscellaneous",
    "title": "AccountingHub manual invoice reprint carries the location's new logo",
    "preconditions": [
@@ -6386,7 +6635,6 @@
    "steps": [
     "Open AccountingHub manual invoice LL-S8-2.",
     "Print it (PDF).",
-    "Take a screenshot of the PDF.",
     "Open Settings > Locations.",
     "Open \"LL-S8-2 East\".",
     "Click the pencil button in the logo box.",
@@ -6411,62 +6659,55 @@
     {
      "step": 3,
      "results": [
-      "The screenshot is saved."
+      "The locations list shows \"LL-S8-2 East\"."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The locations list shows \"LL-S8-2 East\"."
+      "The Edit Location window for \"LL-S8-2 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
      ]
     },
     {
      "step": 5,
      "results": [
-      "The Edit Location window for \"LL-S8-2 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
+      "The file picker opens."
      ]
     },
     {
      "step": 6,
      "results": [
-      "The file picker opens."
+      "The box shows the picture from the file \"LL-S8-2 Second.png\"."
      ]
     },
     {
      "step": 7,
      "results": [
-      "The box shows the picture from the file \"LL-S8-2 Second.png\"."
+      "The window closes with no error message."
      ]
     },
     {
      "step": 8,
      "results": [
-      "The window closes with no error message."
+      "Manual invoice LL-S8-2 opens."
      ]
     },
     {
      "step": 9,
      "results": [
-      "Manual invoice LL-S8-2 opens."
-     ]
-    },
-    {
-     "step": 10,
-     "results": [
       "The letterhead now shows the green \"LL-S8-2 SECOND\" picture.",
-      "The red \"LL-S8-2 FIRST\" picture does not show.",
-      "Side by side with the screenshot, everything else on the invoice is the same: name, address, phone, lines, tax lines and totals."
+      "The red \"LL-S8-2 FIRST\" picture does not show."
      ]
     }
    ],
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
-   "refs": "SV-12963 (S8-R3 S8-N1)",
+   "refs": "SV-12963 (S8-R1 S8-R3)",
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: Story 8 had no case.",
-    "changed": "Manual invoice printed before and after its location's new logo; the rest of the invoice compared side by side.",
+    "case": "10002896 https://tms.shopview.com/cases/10002896 AH manual invoice prints issuing location's current logo",
+    "wrong": "Step 2 bundles a logo change and a reprint (\"Change HD to C; reprint same invoice\").",
+    "changed": "Its second half: the location's logo changes in single steps and the reprint carries the new logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-R3: \"A manual invoice does not keep the logo it was issued with: a reprint after the location or organization logo changes carries the new logo.\"",
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-N1: \"ShopView makes no change inside AccountingHub.\"",
@@ -6549,7 +6790,7 @@
    "held": false,
    "doc_row": {
     "case": "NEW",
-    "wrong": "NEW: Story 8 had no case.",
+    "wrong": "NEW: his 10002896 covers S8-R3 for a change of the location's logo only; S8-R3 also names a replaced organization logo.",
     "changed": "Manual invoice of a location on the organization logo, reprinted after the organization logo is replaced.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-R3: \"A manual invoice does not keep the logo it was issued with: a reprint after the location or organization logo changes carries the new logo.\""
@@ -6558,8 +6799,8 @@
   },
   {
    "key": "LL-B-77",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002897,
    "folder": "Miscellaneous",
    "title": "AccountingHub manual invoice of a deleted location prints the organization logo",
    "preconditions": [
@@ -6607,9 +6848,9 @@
    "pictures": [],
    "held": true,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S8-R2 (reworded in PRD v14) had no case.",
-    "changed": "The ShopView location of a manual invoice is deleted; the manual invoice prints the organization logo. Held on PO question 2 (how a location stops being found).",
+    "case": "10002897 https://tms.shopview.com/cases/10002897 AH location not found in ShopView → org logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 \"Manual invoice with AH location whose ShopView location missing\" is a state, not an action, and no source says how a tester makes it; there is no \"Step N:\" result per step.",
+    "changed": "The ShopView location of a manual invoice is deleted, then the invoice is printed. Held on PO question 2.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-R2: \"If the issuing location cannot be found, the letterhead ShopView supplies carries the organization logo.\"",
      "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Appendix C: \"An AccountingHub location exists, but its corresponding ShopView location cannot be found: ShopView supplies the organization logo and AccountingHub prints it.\""
@@ -6618,8 +6859,8 @@
   },
   {
    "key": "LL-B-78",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002898,
    "folder": "Miscellaneous",
    "title": "AccountingHub manual invoice with no AccountingHub location prints no logo",
    "preconditions": [
@@ -6651,9 +6892,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S8-N2 (PRD v14) had no case.",
-    "changed": "A manual invoice with no AccountingHub location, printed.",
+    "case": "10002898 https://tms.shopview.com/cases/10002898 AH manual invoice with no AH location → no logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); the organization logo matters (it is what must not appear) but nothing checks it exists; there is no \"Step N:\" result per step.",
+    "changed": "A manual invoice with no AccountingHub location, in an organization that has a logo, printed.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-N2: \"A manual invoice with no AccountingHub location prints AccountingHub's header with no logo, as today.\""
     ]
@@ -6661,8 +6902,8 @@
   },
   {
    "key": "LL-B-79",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002860,
    "folder": "Miscellaneous",
    "title": "With no logo anywhere, an AccountingHub manual invoice prints no logo",
    "preconditions": [
@@ -6694,9 +6935,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW: S3-N1's AccountingHub part had no case (his 10002860 listed it with no steps).",
-    "changed": "One manual invoice in a no-logo AccountingHub organization.",
+    "case": "10002860 https://tms.shopview.com/cases/10002860 No org logo: per-document no-logo output",
+    "wrong": "His one step \"Print each document type\" lists the AccountingHub letterhead with no AccountingHub organization or manual invoice set up.",
+    "changed": "A manual invoice in a no-logo AccountingHub organization, printed.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S3-N1: \"... Estimates, invoices of every kind, credit memos, part sale credits, report PDFs and AccountingHub manual invoice letterheads print no logo. ...\""
     ]
@@ -6920,8 +7161,8 @@
   },
   {
    "key": "LL-B-82",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002903,
    "folder": "Miscellaneous",
    "title": "The invoice email body has no logo when the location has its own",
    "preconditions": [
@@ -6980,9 +7221,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW (must-not-change): the PRD's statement about email bodies had no case.",
-    "changed": "One invoice email: body has no logo; the attachment proves the location logo is set.",
+    "case": "10002903 https://tms.shopview.com/cases/10002903 No logo in email bodies; nothing to QuickBooks",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); two unrelated checks in one case (Rule 136); no location with its own logo, so an empty email body proves nothing; no inbox to read; there is no \"Step N:\" result per step.",
+    "changed": "Email part: an invoice from a location with its own logo is emailed; the body has no logo while the attachment does.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Out of Scope: \"Email bodies. No email template prints a logo today, and none does after.\""
     ]
@@ -6990,8 +7231,8 @@
   },
   {
    "key": "LL-B-83",
-   "verdict": "NEW",
-   "replaces": null,
+   "verdict": "CORRECT",
+   "replaces": 10002903,
    "folder": "Miscellaneous",
    "title": "No logo goes to QuickBooks with an invoice from a location with its own",
    "preconditions": [
@@ -7024,9 +7265,9 @@
    "pictures": [],
    "held": false,
    "doc_row": {
-    "case": "NEW",
-    "wrong": "NEW (must-not-change): the PRD's QuickBooks statement had no case.",
-    "changed": "An invoice from a location on its own logo, looked at in QuickBooks, with the QuickBooks company's own logo cleared as a control.",
+    "case": "10002903 https://tms.shopview.com/cases/10002903 No logo in email bodies; nothing to QuickBooks",
+    "wrong": "QuickBooks part: \"nothing new in QB\" cannot be judged, and the QuickBooks company may have its own logo.",
+    "changed": "QuickBooks part: the QuickBooks company's own logo is cleared as a control, then the synced invoice shows no logo.",
     "based_on": [
      "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Out of Scope: \"QuickBooks. No logo syncs to QuickBooks today, and none does after.\""
     ]
@@ -7404,6 +7645,193 @@
      "Skill 21 §6d line 9 (QA lead, 13 Nov 2026): stress data wherever typed text shows."
     ]
    }
+  },
+  {
+   "key": "LL-B-92",
+   "verdict": "CORRECT",
+   "replaces": 10002899,
+   "folder": "Miscellaneous",
+   "title": "A ShopView invoice printed from AccountingHub keeps its issued logo",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and 'Page Access → Settings → App Settings' and who can open invoices in AccountingHub.",
+    "Use a test organization that uses AccountingHub, where ShopView invoices show up in AccountingHub.",
+    "Have a location created for this test, \"LL-S8-7 East\", that your user can work at, set to \"Use location logo\" with \"LL-S8-7 First.png\" (a PNG of about 50 KB showing the white text LL-S8-7 FIRST on a red background) saved as its logo.",
+    "Make sure the organization logo in Settings > Organization is a picture that differs from every logo named in this test (for example a blue PNG showing the text LL ORG), so the two can be told apart.",
+    "Have \"LL-S8-7 Second.png\" (a PNG of about 50 KB showing the white text LL-S8-7 SECOND on a green background) on your computer.",
+    "Have a customer created for this test, \"LL-S8-7 Fleet\", with an asset, \"LL-S8-7 Unit\", and a work order at \"LL-S8-7 East\" on it, invoiced in ShopView after the first logo was saved (work order LL-S8-7)."
+   ],
+   "steps": [
+    "Open Settings > Locations.",
+    "Open \"LL-S8-7 East\".",
+    "Click the pencil button in the logo box.",
+    "Choose the file \"LL-S8-7 Second.png\".",
+    "Click Save & Close.",
+    "In AccountingHub, open the invoice of work order LL-S8-7.",
+    "Print it (PDF)."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The locations list shows \"LL-S8-7 East\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Location window for \"LL-S8-7 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The file picker opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The box shows the picture from the file \"LL-S8-7 Second.png\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The window closes with no error message."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The invoice of work order LL-S8-7 opens in AccountingHub."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The printed invoice shows the red \"LL-S8-7 FIRST\" picture.",
+      "The green \"LL-S8-7 SECOND\" picture does not show."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
+   "refs": "SV-12963 SV-12959 (S4-R1 S4-R2)",
+   "pictures": [],
+   "held": false,
+   "doc_row": {
+    "case": "10002899 https://tms.shopview.com/cases/10002899 Synced ShopView invoice in AH keeps issued logo",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); step 1 bundles issuing an invoice and changing the logo, and does not say how (\"change to C\"); the AccountingHub organization is not one where ShopView invoices appear in AccountingHub; there is no \"Step N:\" result per step; \"Spec: tech manual AH\" points at the tech plan without the line. The expectation (B, the issued logo) is right.",
+    "changed": "Invoice issued on the location's first logo; the location's logo is changed in single steps; the invoice is printed from AccountingHub and still shows the first logo.",
+    "based_on": [
+     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S4-R2: \"Switching a location between the two logo choices, or changing its logo, never changes a document that is already final.\"",
+     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Manual verification 6: \"native accounting manual old reprint changes to current issuing logo; mirrored core invoice keeps its issued logo\""
+    ]
+   }
+  },
+  {
+   "key": "LL-B-93",
+   "verdict": "CORRECT",
+   "replaces": 10002900,
+   "folder": "Miscellaneous",
+   "title": "A location logo change alters nothing on an AccountingHub invoice but the logo",
+   "preconditions": [
+    "Sign in as a user who can print AccountingHub manual invoices and whose role has 'Page Access → Settings → App Settings'.",
+    "Use a test organization that uses AccountingHub and can create AccountingHub manual invoices.",
+    "Have a location created for this test, \"LL-S8-8 East\", that your user can work at, set to \"Use location logo\" with \"LL-S8-8 First.png\" (a PNG of about 50 KB showing the white text LL-S8-8 FIRST on a red background) saved as its logo, linked to an AccountingHub location.",
+    "Make sure the organization logo in Settings > Organization is a picture that differs from every logo named in this test (for example a blue PNG showing the text LL ORG), so the two can be told apart.",
+    "Have \"LL-S8-8 Second.png\" (a PNG of about 50 KB showing the white text LL-S8-8 SECOND on a green background) on your computer.",
+    "Have an AccountingHub manual invoice created for this test with two lines and tax (manual invoice LL-S8-8) whose AccountingHub location is the one linked to \"LL-S8-8 East\".",
+    "Do the whole test in one sitting, as the same user, without changing the app's time-zone setting or your computer's time zone, so both copies have the same as-of date; take screenshots of both PDFs and compare them side by side."
+   ],
+   "steps": [
+    "Open AccountingHub manual invoice LL-S8-8.",
+    "Print it (PDF).",
+    "Take a screenshot of the PDF.",
+    "Open Settings > Locations.",
+    "Open \"LL-S8-8 East\".",
+    "Click the pencil button in the logo box.",
+    "Choose the file \"LL-S8-8 Second.png\".",
+    "Click Save & Close.",
+    "Open AccountingHub manual invoice LL-S8-8.",
+    "Print it (PDF)."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Manual invoice LL-S8-8 opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The letterhead shows the red \"LL-S8-8 FIRST\" picture."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The locations list shows \"LL-S8-8 East\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Location window for \"LL-S8-8 East\" opens with \"Use location logo\" chosen and the location's current logo in the box."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The file picker opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The box shows the picture from the file \"LL-S8-8 Second.png\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The window closes with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Manual invoice LL-S8-8 opens with the same fields as before."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The letterhead shows the green \"LL-S8-8 SECOND\" picture.",
+      "Side by side with the screenshot, everything else is the same: the location name, address and phone, the customer, both lines, the tax lines, the totals and any disclaimer text."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026",
+   "refs": "SV-12963 (S8-N1 S8-R3)",
+   "pictures": [],
+   "held": false,
+   "doc_row": {
+    "case": "10002900 https://tms.shopview.com/cases/10002900 No other AH change",
+    "wrong": "His shared precondition block (an Admin, the organization logo, Heavy Duty and Lethbridge and nine test files) is pasted in though the case uses none of the files (Rule 137); the one step \"Smoke AH invoices/settings\" and the result \"No UI change in AH\" give a tester nothing to do or compare: no screen, record or before copy is named; there is no \"Step N:\" result per step.",
+    "changed": "A manual invoice printed before and after its location's logo changes, compared side by side: only the logo differs.",
+    "based_on": [
+     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), S8-N1: \"ShopView makes no change inside AccountingHub.\"",
+     "PRD Location Logos, Confluence 1020198918 v17 (Chris Ward, 25 Nov 2026), Out of Scope: \"Any change inside AccountingHub itself. This PRD changes only the letterhead ShopView supplies.\"",
+     "Tech plan Location Logos (21 Nov 2026, written against PRD v15), Section 5: \"payload field names, disclaimers and financial behavior unchanged.\""
+    ]
+   }
   }
  ],
  "no_manual_case": [
@@ -7433,7 +7861,7 @@
   },
   {
    "code": "Tech plan Phase 6 / SV-13225: backfill interrupted and resumed, rollback to the previous release and roll-forward",
-   "his_case": null,
+   "his_case": 10002891,
    "reason": "Deployment and command-line operations on staging, not product actions; a manual tester cannot run them.",
    "for": "engineering release check"
   },
@@ -7445,9 +7873,21 @@
   },
   {
    "code": "PRD Out of Scope: \"A history entry for logo changes ... records no history entry today, and that stays as it is\"",
-   "his_case": null,
+   "his_case": 10002902,
    "reason": "No source names a screen where a location's or the organization's history would show, so a tester has nothing to look at; batch A owns the settings screens and may cover it if such a screen exists.",
    "for": "batch A / developer"
+  },
+  {
+   "code": "Tech plan D6: batch print speed with 50 or more invoices",
+   "his_case": 10002904,
+   "reason": "No source gives a time a tester could judge; D6 is an engineering choice. The logo part is LL-B-10.",
+   "for": "engineering performance check"
+  },
+  {
+   "code": "His 10002949: inspection report or statement shared to the portal",
+   "his_case": 10002949,
+   "reason": "RETIRE-candidate: no source says how these reach the portal (tech plan Phase 5: no portal page for them).",
+   "for": "Mudassir"
   },
   {
    "code": "Tech plan Phase 3: \"merged PDF\" output",
@@ -7682,7 +8122,8 @@
      "LL-B-49",
      "LL-B-50",
      "LL-B-58",
-     "LL-B-59"
+     "LL-B-59",
+     "LL-B-92"
     ],
     "his": [
      10002864,
@@ -7706,7 +8147,8 @@
      "LL-B-48",
      "LL-B-49",
      "LL-B-59",
-     "LL-B-81"
+     "LL-B-81",
+     "LL-B-92"
     ],
     "his": [
      10002864,
@@ -7739,7 +8181,8 @@
    "S4-R5": {
     "ours": [
      "LL-B-44",
-     "LL-B-48"
+     "LL-B-48",
+     "LL-B-70"
     ],
     "his": [
      10002867
@@ -7797,16 +8240,18 @@
     ]
    },
    "S6-R1": {
-    "ours": [
-     "LL-B-60"
-    ],
-    "his": []
+    "ours": [],
+    "his": [
+     10002887
+    ]
    },
    "S6-R2": {
     "ours": [
      "LL-B-61"
     ],
-    "his": []
+    "his": [
+     10002889
+    ]
    },
    "S6-R3": {
     "ours": [
@@ -7814,7 +8259,9 @@
      "LL-B-63",
      "LL-B-66"
     ],
-    "his": []
+    "his": [
+     10002889
+    ]
    },
    "S6-R4": {
     "ours": [
@@ -7823,13 +8270,17 @@
      "LL-B-64",
      "LL-B-67"
     ],
-    "his": []
+    "his": [
+     10002888
+    ]
    },
    "S6-N1": {
     "ours": [
      "LL-B-65"
     ],
-    "his": []
+    "his": [
+     10002890
+    ]
    },
    "S6-E1": {
     "ours": [
@@ -7841,26 +8292,34 @@
     "ours": [
      "LL-B-68"
     ],
-    "his": []
+    "his": [
+     10002892
+    ]
    },
    "S7-R2": {
     "ours": [
      "LL-B-44",
      "LL-B-70"
     ],
-    "his": []
+    "his": [
+     10002893
+    ]
    },
    "S7-N1": {
     "ours": [
      "LL-B-69"
     ],
-    "his": []
+    "his": [
+     10002894
+    ]
    },
    "S7-E1": {
     "ours": [
      "LL-B-68"
     ],
-    "his": []
+    "his": [
+     10002892
+    ]
    },
    "S7-E2": {
     "ours": [
@@ -7870,39 +8329,53 @@
      "LL-B-72",
      "LL-B-73"
     ],
-    "his": []
+    "his": [
+     10002895
+    ]
    },
    "S8-R1": {
     "ours": [
      "LL-B-74",
+     "LL-B-75",
      "LL-B-79"
     ],
-    "his": []
+    "his": [
+     10002896
+    ]
    },
    "S8-R2": {
     "ours": [
      "LL-B-77"
     ],
-    "his": []
+    "his": [
+     10002897
+    ]
    },
    "S8-R3": {
     "ours": [
      "LL-B-75",
-     "LL-B-76"
+     "LL-B-76",
+     "LL-B-93"
     ],
-    "his": []
+    "his": [
+     10002896
+    ]
    },
    "S8-N1": {
     "ours": [
-     "LL-B-75"
+     "LL-B-93"
     ],
-    "his": []
+    "his": [
+     10002900
+    ]
    },
    "S8-N2": {
     "ours": [
      "LL-B-78"
     ],
-    "his": []
+    "his": [
+     10002898
+    ]
    }
   },
   "story3_table_rows": {
@@ -7977,7 +8450,9 @@
    ],
    "Customer portal header": [
     "LL-B-68",
-    "LL-B-69"
+    "LL-B-69",
+    10002892,
+    10002894
    ],
    "AccountingHub manual invoice letterhead": [
     "LL-B-74",
@@ -7985,7 +8460,10 @@
     "LL-B-76",
     "LL-B-77",
     "LL-B-78",
-    "LL-B-79"
+    "LL-B-79",
+    10002896,
+    10002897,
+    10002898
    ]
   },
   "must_not_change": {
@@ -7996,10 +8474,12 @@
     "LL-B-81"
    ],
    "Email bodies print no logo": [
-    "LL-B-82"
+    "LL-B-82",
+    10002903
    ],
    "QuickBooks gets no logo": [
-    "LL-B-83"
+    "LL-B-83",
+    10002903
    ],
    "Other locations keep the organization logo": [
     "LL-B-33"
@@ -8009,17 +8489,21 @@
     "LL-B-69"
    ],
    "AccountingHub invoice unchanged except the logo": [
-    "LL-B-75"
+    "LL-B-93",
+    10002900
    ],
    "Release day: every document prints the day-before logo": [
-    "LL-B-60",
+    "LL-A-02 (batch A)",
     "LL-B-61",
     "LL-B-62",
     "LL-B-63",
     "LL-B-64",
     "LL-B-65",
     "LL-B-66",
-    "LL-B-67"
+    "LL-B-67",
+    10002888,
+    10002889,
+    10002890
    ],
    "Layout: logo in the same place and box": [
     "LL-B-27",
@@ -8032,7 +8516,10 @@
     "LL-B-86",
     "LL-B-87"
    ],
-   "History entries": "no_manual_case"
+   "History entries": [
+    "no_manual_case",
+    10002902
+   ]
   },
   "tech_plan": {
    "D19 estimate and approval letterhead from the work order's location (answered SV-13307 q1)": [
@@ -8064,7 +8551,18 @@
    "AH location exists, ShopView location gone (Appendix C)": [
     "LL-B-77"
    ],
-   "Backfill / rollback (SV-13225)": "no_manual_case"
+   "Backfill / rollback (SV-13225)": [
+    "no_manual_case",
+    10002891
+   ],
+   "Mirrored ShopView invoice in AccountingHub keeps its issued logo (manual verification 6)": [
+    "LL-B-92",
+    10002899
+   ],
+   "Batch print speed (D6)": [
+    "no_manual_case",
+    10002904
+   ]
   },
   "design_checklist_6d": {
    "6d-1 every state drawn has a Design case": [

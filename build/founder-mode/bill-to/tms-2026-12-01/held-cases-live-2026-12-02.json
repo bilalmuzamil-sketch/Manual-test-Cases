@@ -1,0 +1,230 @@
+[
+ [
+  10005313,
+  "Bill To on the work order and part sale Customer card",
+  "Where the current Bill To sits in the open Bill To list",
+  "the PRD and the design differ on where the current Bill To sits in the list; waiting on the PO (question 4)"
+ ],
+ [
+  10000709,
+  "Locked Bill To - invoiced and deposits",
+  "Without See Financial Data the Invoiced toast has no Go To Invoice",
+  "waiting on the PO: does missing only one of the two permissions hide the button (question 1)"
+ ],
+ [
+  10000710,
+  "Locked Bill To - invoiced and deposits",
+  "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+  "waiting on the PO: does missing only one of the two permissions hide the button (question 1)"
+ ],
+ [
+  10000712,
+  "Locked Bill To - invoiced and deposits",
+  "Without Customers View the deposit toast has no Open Deposits",
+  "waiting on the PO: does missing only one of the two permissions hide the button (question 1)"
+ ],
+ [
+  10005325,
+  "Invoicing to the Bill To",
+  "Invoiced, billed to a payer: banner when its own customer is on Credit Hold",
+  "waiting on the PO: whose Credit Hold the banner on an invoiced work order shows (question 2)"
+ ],
+ [
+  10000767,
+  "Customer, Bill To and Remit Payment To on invoices and estimates",
+  "An invoice created before the release prints no Customer block after it",
+  "runs on production after the Bill To release, against an invoice made before it"
+ ],
+ [
+  10005179,
+  "Invoice email to the Bill To",
+  "The send window never shows the customer's contacts while it loads",
+  "the instant while the window loads is too short to judge by eye; only a recorded or scripted run can check that the customer's own contact never flashes"
+ ],
+ [
+  10000785,
+  "Receivables follow the Bill To",
+  "Payments and credits applied before the release stay as they were",
+  "runs on production after the Bill To release, against records made before it"
+ ],
+ [
+  10005345,
+  "Customer portal",
+  "A deposit link paid after Change Customer on an invoiced work order",
+  "waiting on the PO: on an invoiced work order, which Bill To the deposit link check compares (question 27)"
+ ],
+ [
+  10000846,
+  "QuickBooks sync",
+  "An invoice sent to QuickBooks before the release is not sent again",
+  "runs on production after the Bill To release, against an invoice sent before it"
+ ],
+ [
+  10000857,
+  "IBS and invoice export",
+  "An invoice created before the release reads the customer's current IBS account",
+  "runs on production after the Bill To release, against an invoice made before it"
+ ],
+ [
+  10000860,
+  "IBS and invoice export",
+  "Invoices from before the release export as before, plus a blank Service Customer",
+  "runs on production after the Bill To release, against a file exported before it"
+ ],
+ [
+  10000869,
+  "API - Public API Bill To on work orders and invoices",
+  "Public API refuses an invoice when the Bill To is on Credit Hold or needs a PO",
+  "Public API invoice creation is switched off today, so a refusal proves nothing until it is switched on"
+ ],
+ [
+  10005191,
+  "Release day",
+  "On release day an asset's Work Orders tab adds the earlier owner's work orders",
+  "runs on production after the Bill To release, against records made before it"
+ ],
+ [
+  10005193,
+  "Release day",
+  "On release day the invoice CSV gains a last Service Customer column",
+  "runs on production after the Bill To release, against a file exported before it"
+ ],
+ [
+  10005194,
+  "Release day",
+  "After release an invoice keeps its saved phone and an older one prints the new",
+  "runs on production after the Bill To release, against an invoice made before it"
+ ],
+ [
+  10000877,
+  "Release day",
+  "On release day existing work orders and part sales show Bill To This customer",
+  "runs on production after the Bill To release, against records made before it"
+ ],
+ [
+  10000878,
+  "Release day",
+  "On release day older invoices keep their totals, balances and documents",
+  "runs on production after the Bill To release, against records made before it"
+ ],
+ [
+  10000880,
+  "Release day",
+  "A credit on an invoice from before the release lowers that customer's sales",
+  "runs on production after the Bill To release, against an invoice made before it"
+ ],
+ [
+  10000826,
+  "Internal and No Charge work orders",
+  "An internal work order shows no Bill To field, while a billable work order does",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10000827,
+  "Internal and No Charge work orders",
+  "No Charge hides the Bill To, and converting back drops the picked payer",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10000828,
+  "Internal and No Charge work orders",
+  "Converting a No Charge work order back to billable starts from the default",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10000829,
+  "Internal and No Charge work orders",
+  "Changing to an internal customer removes the Bill To, even one picked by hand",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10000830,
+  "Internal and No Charge work orders",
+  "An internal customer is never offered in the Bill To list",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10000831,
+  "Internal and No Charge work orders",
+  "Billing a payer does not make a billable work order internal",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10005187,
+  "Internal and No Charge work orders",
+  "Bill Invoices To in Edit Customer never offers an internal customer",
+  "runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)"
+ ],
+ [
+  10005420,
+  "Design \u2014 how it looks",
+  "Design: Bill To list puts the current Bill To second, before A to Z",
+  "the design differs from the PRD, waiting on the PO (question 4)"
+ ],
+ [
+  10005421,
+  "Design \u2014 how it looks",
+  "Design: Bill To lock toasts carry a Close button",
+  "the design differs from the PRD, waiting on the PO (question 5)"
+ ],
+ [
+  10005422,
+  "Design \u2014 how it looks",
+  "Design: Bill Invoices To window has Cancel before Save",
+  "the design differs from the PRD, waiting on the PO (question 6)"
+ ],
+ [
+  10005423,
+  "Design \u2014 how it looks",
+  "Design: Remove as default Bill To shows Cancel before Remove",
+  "the design differs from the PRD, waiting on the PO (question 7)"
+ ],
+ [
+  10005424,
+  "Design \u2014 how it looks",
+  "Design: Long Bill To name is cut at the card edge with no ellipsis",
+  "the sources do not settle this yet, waiting on the PO (question 9)"
+ ],
+ [
+  10005425,
+  "Design \u2014 how it looks",
+  "Design: Asset tab with a Bill To column scrolls sideways at 1440",
+  "the sources do not settle this yet, waiting on the PO (question 10)"
+ ],
+ [
+  10005426,
+  "Design \u2014 how it looks",
+  "Design: Bill To list is drawn wider than the card",
+  "the sources do not settle this yet, waiting on the PO (question 12)"
+ ],
+ [
+  10005427,
+  "Design \u2014 how it looks",
+  "Design: Bill Invoices To list opening upward runs over the top bar",
+  "the sources do not settle this yet, waiting on the PO (question 12)"
+ ],
+ [
+  10005428,
+  "Design \u2014 how it looks",
+  "Design: Work order Credit Hold banner sits under the tab bar",
+  "the design differs from the PRD, waiting on the PO (question 13)"
+ ],
+ [
+  10005429,
+  "Design \u2014 how it looks",
+  "Design: Credit Hold banner shows on the work order Finance tab",
+  "the design differs from the PRD, waiting on the PO (question 13)"
+ ],
+ [
+  10005430,
+  "Design \u2014 how it looks",
+  "Design: Credit Hold banner and Change Bill To on a phone",
+  "the design differs from the PRD, waiting on the PO (question 13)"
+ ],
+ [
+  10005433,
+  "Design \u2014 how it looks",
+  "Design: Legacy Customer block prints its last address line as drawn",
+  "the design differs from the PRD, waiting on the PO (question 19)"
+ ]
+]
