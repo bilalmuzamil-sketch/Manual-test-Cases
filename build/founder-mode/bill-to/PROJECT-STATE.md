@@ -69,3 +69,4 @@
 - Written to TMS: 0 mismatches, edit lock clean. Run 62: 13 added, 32 items moved to latest versions (no results anywhere), 4 removed -> 362 items.
   Rule 142 compare: every case change ours, 0 results before and after; the removed cases' items also left nightly run 63 (untested).
 - Bill To now: 362 live cases. Held: release-day items, Internal Work Orders (Story 15), Public API, the recorded-run case, and NEW-D2-06.
+- Question 28 added to the Bill To sheet (row 28, teal; QA lead "Add question 28 (Recommended)"); NEW-D2-06 held on it.
