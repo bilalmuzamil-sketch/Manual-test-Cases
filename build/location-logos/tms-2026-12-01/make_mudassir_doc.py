@@ -26,7 +26,7 @@ def case_html(r):
     return "".join(o)
 v = collections.Counter((his.get(i) or {}).get("verdict") for i in M)
 out = ["<h1>Location Logos test cases: suggested corrections for Mudassir</h1>",
-       "<p>From Bilal Muzamil's QA work on Location Logos, 2 December 2026.</p>",
+       "<p>From Bilal Muzamil's QA work on Location Logos, 2 December 2026. Updated the same day with Chris Ward's answers to the four Location Logos questions (upload failure words, part sale credits, a location that cannot be found).</p>",
        "<p>We checked all " + str(len(M)) + " of your Location Logos cases in TMS against the PRD (now version 17, 25 Nov 2026), the engineering tech plan "
        "(21 Nov 2026, written against version 15), the design and every ticket under SV-12801, including your questions and Chris's answers on SV-13307. "
        "We have not changed any of your cases, results or runs. Below, for each case we think needs a fix: what is wrong, a corrected version you can "
@@ -49,6 +49,9 @@ for i in sorted(M):
                + (f" (run 54: {e((c.get('run54') or {}).get('status'))})" if c.get("run54") else "") + f". {e(r.get('reason'))}</p>")
     for d in drafts.get(i, []):
         dr = d.get("doc_row") or {}
+        if d.get("no_manual"):
+            out.append(f"<p><strong>What is wrong:</strong> {e(dr.get('wrong'))}</p><p><strong>Chris Ward's answer (2 Dec 2026):</strong> {e(dr.get('changed'))}</p>"
+                       + "<p><strong>Based on:</strong></p>" + based(dr.get("based_on"))); continue
         out.append(f"<p><strong>What is wrong:</strong> {e(dr.get('wrong'))}</p><p><strong>Corrected version:</strong></p>" + case_html(d)
                    + "<p><strong>Based on:</strong></p>" + based(dr.get("based_on")))
 nm = []
@@ -58,8 +61,9 @@ out.append("<h2>Behaviours a manual tester cannot check</h2><ul>" + "".join(f"<l
 out.append("<h2>New cases in the folder \"Miscellaneous\"</h2><p>Each covers something the sources need and no case of yours covers.</p><ul>")
 for r in rows:
     if r.get("key") in NEWID: out.append(f"<li>{link(NEWID[r['key']])} {e(r['title'])}</li>")
-out.append("</ul><h2>Open questions to Chris Ward</h2><p>Four new questions are in the Location Logos question sheet (upload failure words; S2-R8a "
-           "missing from SV-12957 and the verification tasks; part sale credits; a location that cannot be found). The corrections for 10002835, "
-           "10002870 and 10002897 wait on the answers.</p>")
+out.append("</ul><h2>Chris Ward's answers (2 Dec 2026)</h2><ul><li>Upload failure: check the exact words. Lost connection shows \"Network Error\" for 10 seconds; the saved logo stays.</li>"
+           "<li>S2-R8a is now in SV-12957, and the verification tasks point at PRD version 17.</li>"
+           "<li>Part sale credits: test existing ones only (made before they were retired); \"the location of the invoice it credits\" is a developer check.</li>"
+           "<li>No user can delete a location, so S3-E1, S8-R2 and S4-E5 are developer checks with prepared data.</li></ul>")
 open("MUDASSIR-DOC-2026-12-02.html", "w").write("<html><head><meta charset='utf-8'></head><body>" + "\n".join(out) + "</body></html>")
 print(v, "drafts for", len(drafts), "of his cases; bytes", sum(map(len, out)), "no_manual", len(nm))

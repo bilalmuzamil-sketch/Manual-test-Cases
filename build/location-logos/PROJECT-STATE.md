@@ -36,3 +36,6 @@
 - Doc for Mudassir (98 corrections with paste-ready corrected versions, 4 fine, 1 possibly retired, 16 behaviours with no manual case, the 36
   new cases): https://docs.google.com/document/d/1WJmEnDiyP0w6WKXCLGp7EoytjzmbU9ZcCe0TL2SUkVk/edit (source tms-2026-12-01/MUDASSIR-DOC-2026-12-02.html).
 - Run: QA lead 2 Dec, "No run for now". The 36 new cases are in no run; the nightly runs pick them up on their own.
+- 2 Dec 2026, Chris answered questions 1-4 (QA lead: "Update Mudassir's doc (Recommended)"): no TMS case affected. Corrections LL-A-28/29
+  (exact "Network Error" words), LL-B-15/50/63 (released: existing part sale credits) and LL-B-57/77 (developer-only) updated. Updated doc:
+  https://docs.google.com/document/d/1aJ9DwaDWuPQ7mAKZG79_Q85_-WBiiVX3V4pjJWK-3oM/edit ; the first doc is retitled SUPERSEDED with a pointer.

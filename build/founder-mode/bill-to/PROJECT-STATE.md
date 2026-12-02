@@ -59,3 +59,13 @@
 - Ticket sweep 1 Dec 16:30 UTC: 30 tickets, 0 unhandled; the only change after our read is Chris Ward reassigning 29 tickets to Nikola
   Milosevic (no content change). PRD handled version 21.
 - Waiting on Chris Ward: sheet questions 1-7, 9, 10, 12, 13, 19, 21-27 (`build/PO-QUESTIONS-OPEN.md`).
+
+## 2 Dec 2026 — Chris Ward answered every question; PRD v22 (QA lead: "Named set + new cases (Recommended)")
+- Answers: `po-answers-2026-12-02/CHRIS-ANSWERS-2026-12-02.md`; PRD v22 (Confluence 1003585538, 2 Dec 13:46 UTC, "v22: Bilal QA answers") saved,
+  diff `sources/PRD-DIFF-v21-to-v22-2026-12-02.txt`. Q10 and Q12 are on the sheet only.
+- Named set of 111 cases re-read: 75 confirmed, 32 updated (14 held cases released, 10005347's internal "Q1 reason" replaced by the message words),
+  4 removed (design-version cases whose design lost: 10005420, 10005421, 10005424, 10005433), 13 new (10005472-10005484).
+  NEW-D2-06 held on a new question 28 (S7-R5b "otherwise the prompt reads as today" vs tech plan Phase 4), not yet on the sheet (QA lead to decide).
+- Written to TMS: 0 mismatches, edit lock clean. Run 62: 13 added, 32 items moved to latest versions (no results anywhere), 4 removed -> 362 items.
+  Rule 142 compare: every case change ours, 0 results before and after; the removed cases' items also left nightly run 63 (untested).
+- Bill To now: 362 live cases. Held: release-day items, Internal Work Orders (Story 15), Public API, the recorded-run case, and NEW-D2-06.
