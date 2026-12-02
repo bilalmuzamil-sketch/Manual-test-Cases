@@ -1,0 +1,67 @@
+51a52
+> - A payment on an invoice its own customer owes now settles it on that customer's account even after Change Customer moved the work order to someone else; before, it went to the new customer's account (S10-R4).
+157c158
+< - **S1-R4:** The window has a searchable "Bill Invoices To" field and a "Save" button.
+---
+> - **S1-R4:** The window has a searchable "Bill Invoices To" field and "Cancel" and "Save" buttons.
+238c239
+< - **S3-R3:** Typing searches every customer in the organization except Counter Sale, A to Z, showing the first 50 matches; the first option is always "[customer] (this customer)".
+---
+> - **S3-R3:** Typing searches every customer in the organization except Counter Sale, A to Z, showing the first 50 matches; the first option is always "[customer] (this customer)". The current Bill To sits in its A to Z place; when it is not among the first 50 matches, it is listed second so the field can show its name.
+244a246
+> - **S3-R10:** A Bill To name too long for the field ends in "...", and the full name shows on hover or tap.
+305c307
+<   **S5-R1a:** While Invoiced, the field shows the invoice's Bill To, even if Change Customer has since moved the work order's Bill To (S6-N1). After Reverse, it shows the work order's Bill To.
+---
+>   **S5-R1a:** While Invoiced, the field shows the invoice's Bill To, even if Change Customer has since moved the work order's Bill To (S6-N1). An invoice that bills the work order's former customer shows that customer's name, never "This customer". After Reverse, it shows the work order's Bill To.
+316,317c318,319
+< - **S5-N1:** Without 'Invoicing & payments → View' and 'See Financial Data', the M4 toast shows with no button.
+< - **S5-N2:** Without 'View and Manage AP/AR Data' and 'Customers → View', the M1 toast shows with no button.
+---
+> - **S5-N1:** Unless the user has both 'Invoicing & payments → View' and 'See Financial Data', the M4 toast shows with no button.
+> - **S5-N2:** Unless the user has both 'View and Manage AP/AR Data' and 'Customers → View', the M1 toast shows with no button.
+377c379,380
+< - **S7-R6:** If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a "Change Bill To" button (work orders: page header; part sales: Finance tab).
+---
+> - **S7-R5b:** Saving Edit Work Order when the work order is billed to someone else and its Bill To is on Credit Hold asks N3; otherwise the prompt reads as today.
+> - **S7-R6:** If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a "Change Bill To" button (work orders: where today's Credit Hold banner shows, under the tab bar, above the lines or the document; part sales: Finance tab).
+382c385
+< - **S7-R11:** The work order's Credit Hold and Over Limit badges describe the Bill To.
+---
+> - **S7-R11:** The Credit Hold and Over Limit badges of a work order or part sale describe the Bill To.
+389c392
+< - **S7-N4:** Once invoiced, the banner reads as today.
+---
+> - **S7-N4:** Once invoiced, the banner reads as today and shows only when the invoice's Bill To is on Credit Hold; the customer's own Credit Hold shows nothing when someone else is billed.
+414a418
+> - **S8-R3a:** In every address block, on both designs, the province or state and the postal or ZIP code stay together on one line; a long address wraps before them, never inside them.
+512a517
+> - **S11-R5a:** When the invoice is billed to someone else and only deposits are applied to it (no payment), the window reads M7 with "Open Deposits" beside "Close"; "Open Deposits" opens the Deposits tab of the invoice's Bill To. With a payment applied, it reads M6 (S11-R6). S11-R7 applies to both buttons.
+543c548
+< - **S12-R4:** "Remove As Default Bill To" asks to confirm, in a window titled "Remove as default Bill To" with "Remove" and "Cancel".
+---
+> - **S12-R4:** "Remove As Default Bill To" asks to confirm, in a window titled "Remove as default Bill To" with "Cancel" and "Remove".
+664c669
+< - **S16-R7:** If the work order's Bill To has changed since, paying the link is refused with G3 before any card is charged; no deposit is recorded.
+---
+> - **S16-R7:** If who owes the work order has changed since (while Invoiced, the invoice's Bill To; otherwise the work order's Bill To), paying the link is refused with G3 before any card is charged; no deposit is recorded.
+700c705
+<   **S17-R4b:** A payment on an invoice held by S17-R4 is not sent either. It waits on the Unexported report with that invoice, its reason reading Q2, and is sent once the invoice is. A payment that also pays other invoices waits as a whole. If the invoice is marked as exported instead of being sent, the payment is not sent on its own; it stays on the Unexported report for staff to export or mark as exported.
+---
+>   **S17-R4b:** A payment on an invoice held by S17-R4 is not sent either. It waits on the Unexported report with that invoice, its reason reading Q2, and is sent once the invoice is. A payment that also pays other invoices waits as a whole. If the invoice is marked as exported instead of being sent, the payment is not sent on its own; it stays on the Unexported report for staff to export or mark as exported, its reason reading Q3.
+771c776
+< Error toasts with a button fade after 10 seconds. Server refusals without a button show as the app's standard error toast, captioned "Please try to resolve this.", and fade after 3 seconds. Buttons and column headers are listed as they render (Title Case).
+---
+> Error toasts with a button fade after 10 seconds. Server refusals without a button show as the app's standard error toast, captioned "Please try to resolve this.", and fade after 3 seconds. The locked Bill To field's toasts (M1, M4) show only their action button, with no Close; a user without the button's permissions sees the app's standard close button instead, and both fade after 10 seconds. Buttons and column headers are listed as they render (Title Case).
+783a789
+> | M7 | Reverse an invoice billed to someone else that has only deposits applied | "This invoice has a deposit from [Bill To] applied. Reverse the deposit before reversing." | "Warning" window with "Open Deposits" and "Close" |
+787c793
+< | D8 | Confirm removal | "Remove [customer] as the default Bill To for [N] [customer / customers]? Open work orders keep their Bill To." | Confirmation with "Remove", "Cancel" |
+---
+> | D8 | Confirm removal | "Remove [customer] as the default Bill To for [N] [customer / customers]? Open work orders keep their Bill To." | Confirmation with "Cancel", "Remove" |
+794a801
+> | Q3 | QuickBooks: a payment waiting for an invoice that was then marked as exported | "Invoice [number] was marked as exported, so this payment is not sent automatically. Export it or mark it as exported." | Unexported report reason; payment not sent |
+796a804
+> | N3 | Edit Work Order saved when the work order's Bill To is someone else and on Credit Hold | "Are you sure you want to save this work order? The Bill To customer, [Bill To], is on Credit Hold and the work order will not be able to be invoiced." | Confirmation window, as today |
+810a819
+> | 2026-12-02 | Chris Ward | S1-R4 lists Cancel. S3-R3: the current Bill To's place in the list. New S3-R10: long Bill To names end in "...". S5-R1a: a former customer's invoice shows its name. S5-N1, S5-N2: the button needs both permissions. New S7-R5b and message N3: Edit Work Order's Credit Hold prompt names the Bill To. S7-R6: banner placement. S7-R11: part sales too. S7-N4: an invoiced banner follows the invoice's Bill To. New S8-R3a: postal codes never split. New S11-R5a and message M7: Reverse with only deposits applied. S12-R4 and D8: Cancel before Remove. S16-R7: an invoiced work order compares the invoice's Bill To. S17-R4b and message Q3. Release day: payments after Change Customer. Section 8: locked-field toasts. v22. | QA questions (Bill To test cases on v21), 2026-12-02. Chris ruling. |
