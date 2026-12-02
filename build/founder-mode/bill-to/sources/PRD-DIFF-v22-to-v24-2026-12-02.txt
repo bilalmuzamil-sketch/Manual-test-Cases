@@ -1,0 +1,11 @@
+379d378
+< - **S7-R5b:** Saving Edit Work Order when the work order is billed to someone else and its Bill To is on Credit Hold asks N3; otherwise the prompt reads as today.
+776c775
+< Error toasts with a button fade after 10 seconds. Server refusals without a button show as the app's standard error toast, captioned "Please try to resolve this.", and fade after 3 seconds. The locked Bill To field's toasts (M1, M4) show only their action button, with no Close; a user without the button's permissions sees the app's standard close button instead, and both fade after 10 seconds. Buttons and column headers are listed as they render (Title Case).
+---
+> Error toasts with a button fade after 10 seconds. Server refusals without a button show as the app's standard error toast, captioned "Please try to resolve this.", and fade after 3 seconds. The locked Bill To field's toasts (M1, M4) show their action button and "Close"; a user without the button's permissions sees "Close" only. Both fade after 10 seconds. Buttons and column headers are listed as they render (Title Case).
+804d802
+< | N3 | Edit Work Order saved when the work order's Bill To is someone else and on Credit Hold | "Are you sure you want to save this work order? The Bill To customer, [Bill To], is on Credit Hold and the work order will not be able to be invoiced." | Confirmation window, as today |
+819a818,819
+> | 2026-12-02 | Chris Ward | Section 8: the locked Bill To field's toasts show "Close" beside the action button, as built. v23. | Checked against the build after v22. Chris ruling (as built). |
+> | 2026-12-02 | Chris Ward | S7-R5b and message N3 removed: no screen opens Edit Work Order, so the prompt cannot be reached. v24. | Checked against the build after v23. Chris ruling. |

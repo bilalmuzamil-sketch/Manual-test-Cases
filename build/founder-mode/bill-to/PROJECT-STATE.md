@@ -70,3 +70,7 @@
   Rule 142 compare: every case change ours, 0 results before and after; the removed cases' items also left nightly run 63 (untested).
 - Bill To now: 362 live cases. Held: release-day items, Internal Work Orders (Story 15), Public API, the recorded-run case, and NEW-D2-06.
 - Question 28 added to the Bill To sheet (row 28, teal; QA lead "Add question 28 (Recommended)"); NEW-D2-06 held on it.
+- 2 Dec 2026, later: Chris answered question 28 ("Please drop this test") and published PRD v23 (lock toasts show their action button and "Close";
+  without the permissions "Close" only, as built) and v24 (S7-R5b and N3 removed: no Edit Work Order screen). QA lead: "Named set (Recommended)".
+  20 toast cases updated, 10005421 restored and rewritten (design version won after all), 10005327 and 10005477 removed. 0 mismatches; run 62 kept
+  in step (restored case added, 20 items moved to latest, 2 removed). No open Bill To question remains. Bill To: 361 live cases.

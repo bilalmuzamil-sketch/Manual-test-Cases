@@ -1,0 +1,1248 @@
+{
+ "written": "2026-12-02",
+ "entries": [
+  {
+   "key": "10000695",
+   "action": "update",
+   "tms_id": 10000695,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Have two customers created for this test, \"BT-S5-1 Customer\" (with an asset) and \"BT-S5-1 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-1 Customer\", billed to \"BT-S5-1 Payer\" (pick the payer in the Customer card's \"Bill To\" field, complete the work order and create the invoice) (work order BT-S5-1)."
+   ],
+   "steps": [
+    "Open work order BT-S5-1.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Wait 10 seconds without clicking anything.",
+    "Click the \"Bill To\" field again.",
+    "Click \"Go To Invoice\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-1 opens for \"BT-S5-1 Customer\" with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-1 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button. No customer list opens.",
+      "The toast has two buttons: \"Go To Invoice\" and \"Close\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast fades away by itself after 10 seconds."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The same toast shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Work order BT-S5-1's Finance tab opens. The invoice is still there and the status is still Invoiced."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R1 S5-R2 S5-R3 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-invoiced-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000700",
+   "action": "update",
+   "tms_id": 10000700,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "Have two customers created for this test, \"BT-S5-4 Customer\" (with an asset) and \"BT-S5-4 Payer\".",
+    "Have an Approved work order for \"BT-S5-4 Customer\", billed to \"BT-S5-4 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed (work order BT-S5-4)."
+   ],
+   "steps": [
+    "Open work order BT-S5-4.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Wait 10 seconds without clicking anything.",
+    "Click the \"Bill To\" field again.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-4 opens for \"BT-S5-4 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-4 Payer\" and is read-only. The Change Customer button (the two arrows at the top right of the Customer card) is still shown and enabled."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has a $10.00 deposit from BT-S5-4 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with an \"Open Deposits\" button. No customer list opens.",
+      "The toast has two buttons: \"Open Deposits\" and \"Close\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast fades away by itself after 10 seconds."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The same toast shows again."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Deposits tab of \"BT-S5-4 Payer\" opens and lists the $10.00 deposit."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R4 S5-R5 S5-R6 S5-R7 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/before-p3-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000698",
+   "action": "update",
+   "tms_id": 10000698,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "An invoiced part sale's Bill To is locked and its toast offers Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Have two customers created for this test, \"BT-S5-2 Customer\" and \"BT-S5-2 Payer\".",
+    "Have an invoiced (not paid) part sale for \"BT-S5-2 Customer\", billed to \"BT-S5-2 Payer\" (pick the payer in the Customer card's \"Bill To\" field, then create the invoice) (part sale BT-S5-2)."
+   ],
+   "steps": [
+    "Open part sale BT-S5-2.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Click \"Go To Invoice\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Part sale BT-S5-2 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-2 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Part sale BT-S5-2's Finance tab opens and the invoice is still there."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R1 S5-R2 S5-R3 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-part-sale-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000699",
+   "action": "update",
+   "tms_id": 10000699,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A Paid work order's Bill To is locked like an invoiced one",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Two customers exist that no other test uses, \"BT-S5-3 Customer\" (with an asset) and \"BT-S5-3 Payer\".",
+    "A work order for \"BT-S5-3 Customer\" exists, billed to \"BT-S5-3 Payer\", invoiced and paid in full from the payer's account, so its status is Paid. Below it is called work order BT-S5-3."
+   ],
+   "steps": [
+    "Open work order BT-S5-3.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-3 opens with status Paid."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-3 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R1 S5-R2 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "KEEP: title, steps, results and meaning are Vladimir's word for word; only the AUTOMATION line and pictures are added and record labels renamed to the per-case names (adopted practice); sign-in line rewritten with exact permissions (adopted practice).",
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000704",
+   "action": "update",
+   "tms_id": 10000704,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "On a part sale the deposit message says part sale",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part sales → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "Have two customers created for this test, \"BT-S5-7 Customer\" and \"BT-S5-7 Payer\".",
+    "Have an open part sale for \"BT-S5-7 Customer\", billed to \"BT-S5-7 Payer\", holding one $20.00 deposit taken after the payer was picked, not reversed (part sale BT-S5-7)."
+   ],
+   "steps": [
+    "Open part sale BT-S5-7.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Part sale BT-S5-7 opens for \"BT-S5-7 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-7 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This part sale has a $20.00 deposit from BT-S5-7 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with an \"Open Deposits\" button and a \"Close\" button. No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R4 S5-R5 S5-R7 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p2-part-sale-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000709",
+   "action": "update",
+   "tms_id": 10000709,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Invoicing & payments → View' but not 'See Financial Data' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-8 Customer\" (with an asset) and \"BT-S5-8 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-8 Customer\", billed to \"BT-S5-8 Payer\", set up by an Admin (work order BT-S5-8)."
+   ],
+   "steps": [
+    "Open work order BT-S5-8.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-8 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-8 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button. No customer list opens.",
+      "The toast's only button is \"Close\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000710",
+   "action": "update",
+   "tms_id": 10000710,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'See Financial Data' but not 'Invoicing & payments → View' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-9 Customer\" (with an asset) and \"BT-S5-9 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-9 Customer\", billed to \"BT-S5-9 Payer\", set up by an Admin (work order BT-S5-9)."
+   ],
+   "steps": [
+    "Open work order BT-S5-9.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-9 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-9 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button. No customer list opens.",
+      "The toast's only button is \"Close\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000711",
+   "action": "update",
+   "tms_id": 10000711,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data' (a Foreman role usually fits; if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-10 Customer\" (with an asset) and \"BT-S5-10 Payer\".",
+    "Have an Approved work order for \"BT-S5-10 Customer\", billed to \"BT-S5-10 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-10)."
+   ],
+   "steps": [
+    "Open work order BT-S5-10.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field.",
+    "Wait 5 seconds without clicking anything.",
+    "Wait 5 more seconds without clicking anything."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-10 opens for \"BT-S5-10 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-10 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button. No customer list opens.",
+      "The toast's only button is \"Close\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The toast is still showing, 5 seconds after it appeared."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast has faded away by itself."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "10000712",
+   "action": "update",
+   "tms_id": 10000712,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'View and Manage AP/AR Data' but not 'Customers → View' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-11 Customer\" (with an asset) and \"BT-S5-11 Payer\".",
+    "Have an Approved work order for \"BT-S5-11 Customer\", billed to \"BT-S5-11 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-11)."
+   ],
+   "steps": [
+    "Open work order BT-S5-11.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-11 opens for \"BT-S5-11 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-11 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-11 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button. No customer list opens.",
+      "The toast's only button is \"Close\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "note": "Released from hold on 2 Dec 2026 on Chris Ward's answer (see why); marker updated.",
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CHANGED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   },
+   "released_from_hold": true
+  },
+  {
+   "key": "10000713",
+   "action": "update",
+   "tms_id": 10000713,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A user who cannot change the Bill To gets the Invoiced toast with only Close",
+   "preconditions": [
+    "Sign in as a user whose role can open work orders and has 'Invoicing & payments → View' and 'See Financial Data', but not 'Work orders → Create & Edit' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-12 Customer\" (with an asset) and \"BT-S5-12 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-12 Customer\", billed to \"BT-S5-12 Payer\", set up by an Admin (work order BT-S5-12)."
+   ],
+   "steps": [
+    "Open work order BT-S5-12.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-12 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-12 Payer\", read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button, even though this role can open the Finance tab. The toast's only button is \"Close\". No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N3 S5-R1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000714",
+   "action": "update",
+   "tms_id": 10000714,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A user who cannot change the Bill To gets the deposit toast with only Close",
+   "preconditions": [
+    "Sign in as a user whose role can open work orders and has 'View and Manage AP/AR Data' and 'Customers → View', but not 'Work orders → Create & Edit' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-13 Customer\" (with an asset) and \"BT-S5-13 Payer\".",
+    "Have an Approved work order for \"BT-S5-13 Customer\", billed to \"BT-S5-13 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-13)."
+   ],
+   "steps": [
+    "Open work order BT-S5-13.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-13 opens for \"BT-S5-13 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-13 Payer\", read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-13 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button, even though this role can open Deposits. The toast's only button is \"Close\". No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N3 S5-R4 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "NEW-A05",
+   "action": "update",
+   "tms_id": 10005315,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without both Invoicing View and See Financial Data the toast shows only Close",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' but neither 'Invoicing & payments → View' nor 'See Financial Data' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-19 Customer\" (with an asset) and \"BT-S5-19 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-19 Customer\", billed to \"BT-S5-19 Payer\", set up by an Admin (work order BT-S5-19)."
+   ],
+   "steps": [
+    "Open work order BT-S5-19.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-19 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-19 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "The toast has no \"Go To Invoice\" button. The toast's only button is \"Close\". No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "NEW-A06",
+   "action": "update",
+   "tms_id": 10005316,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' but neither 'View and Manage AP/AR Data' nor 'Customers → View' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S5-20 Customer\" (with an asset) and \"BT-S5-20 Payer\".",
+    "Have an Approved work order for \"BT-S5-20 Customer\", billed to \"BT-S5-20 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-20)."
+   ],
+   "steps": [
+    "Open work order BT-S5-20.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-20 opens for \"BT-S5-20 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-20 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-20 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+      "The toast has no \"Open Deposits\" button. The toast's only button is \"Close\". No customer list opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000718",
+   "action": "update",
+   "tms_id": 10000718,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "On a phone, tapping a deposit-locked Bill To shows the toast without any hover",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data' (a Foreman role usually fits).",
+    "Use a phone, or a browser window 390 pixels wide.",
+    "Have two customers created for this test, \"BT-S5-17 Customer\" (with an asset) and \"BT-S5-17 Payer\".",
+    "Have an Approved work order for \"BT-S5-17 Customer\", billed to \"BT-S5-17 Payer\", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-17)."
+   ],
+   "steps": [
+    "Open work order BT-S5-17.",
+    "Open the work order Details.",
+    "Tap the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-17 opens in the phone layout."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Customer card shows \"Bill To\" reading \"BT-S5-17 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An error toast shows \"This work order has a $10.00 deposit from BT-S5-17 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\", with no hover needed.",
+      "The toast has no \"Open Deposits\" button. The toast's only button is \"Close\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R5 S5-N2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-phone-deposits-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000715",
+   "action": "update",
+   "tms_id": 10000715,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "A Bill To change after invoicing in another tab is refused and the field locks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Have three customers created for this test: \"BT-S5-14 Customer\" (with an asset), \"BT-S5-14 Payer\" and \"BT-S5-14 Other\".",
+    "Have a Complete work order for \"BT-S5-14 Customer\", billed to \"BT-S5-14 Payer\", ready to invoice (work order BT-S5-14).",
+    "Open work order BT-S5-14 in two browser tabs."
+   ],
+   "steps": [
+    "In the first tab, expand the Customer card.",
+    "Switch to the second tab.",
+    "Open the Finance tab.",
+    "Click \"Create Invoice\".",
+    "Switch to the first tab without reloading it.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S5-14 Other\".",
+    "Hover over the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-14 Payer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The second tab shows work order BT-S5-14."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Finance tab shows \"Create Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The invoice is created and work order BT-S5-14's status is Invoiced."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The first tab still shows the \"Bill To\" field as it was."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Bill To list opens, because the first tab has not refreshed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The change is refused with an error toast \"Invoiced. Reverse the invoice to change who's billed.\" with \"Go To Invoice\" and \"Close\", and the field refreshes to its locked state, still reading \"BT-S5-14 Payer\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-E1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-card.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "10000717",
+   "action": "update",
+   "tms_id": 10000717,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "title": "An invoiced work order that also holds a deposit shows the Invoiced message",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'See Financial Data', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "Have two customers created for this test, \"BT-S5-16 Customer\" (with an asset) and \"BT-S5-16 Payer\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-16 Customer\", billed to \"BT-S5-16 Payer\", holding a $10.00 deposit taken before it was invoiced and not reversed. The deposit may show as applied to the invoice; it still counts because it is not reversed (work order BT-S5-16)."
+   ],
+   "steps": [
+    "Open work order BT-S5-16.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-16 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-16 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\" and not the deposit message."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with \"Go To Invoice\" and \"Close\", and no \"Open Deposits\" button."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-E3 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png"
+   ],
+   "source_batch": "A",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "DC-27",
+   "action": "update",
+   "tms_id": 10005381,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-27 Payer\".",
+    "Have a new work order for this test for \"BT-D-27 Customer\", billed to \"BT-D-27 Payer\", invoiced.",
+    "Start on the work order page.",
+    "Open the attached picture after-p3-invoiced-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To value.",
+    "Click Go To Invoice in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red error toast shows at the bottom right with a warning triangle and the white text \"Invoiced. Reverse the invoice to change who's billed.\"",
+      "A white \"Go To Invoice\" button shows in the toast.",
+      "The toast shows \"Go To Invoice\" and a \"Close\" button, as in the attached picture. "
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order's Finance tab opens and the invoice is still there: nothing was reversed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R2 S5-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-29",
+   "action": "update",
+   "tms_id": 10005383,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit', at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have a new customer for this test, \"BT-D-29 Payer\".",
+    "Have a new open work order for this test for \"BT-D-29 Customer\", billed to \"BT-D-29 Payer\", holding one $10.00 deposit taken after \"BT-D-29 Payer\" was picked.",
+    "Start on the work order page.",
+    "Open the attached picture after-p3-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Click the Bill To value.",
+    "Click Open Deposits in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A red error toast shows at the bottom right with a warning triangle and the deposit message, wrapped over several lines inside the toast.",
+      "A white \"Open Deposits\" button shows in the toast.",
+      "The toast shows \"Open Deposits\" and a \"Close\" button, as in the attached picture. "
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-D-29 Payer\"'s Deposits tab opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R5 S5-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED",
+    "automation": "CHANGED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "held": "CONFIRMED",
+    "checked_against": "PRD v22 (Confluence 1003585538, 2026-12-02) and Chris Ward's answers of 2 Dec 2026"
+   }
+  },
+  {
+   "key": "DC-30",
+   "action": "update",
+   "tms_id": 10005384,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Deposit toast has no Open Deposits for a user without AP/AR",
+   "preconditions": [
+    "Sign in as a user without 'View and Manage AP/AR Data' (for example the Foreman role), at the test location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have (set up by an Admin) a new customer for this test, \"BT-D-30 Payer\", and a new open work order for this test for \"BT-D-30 Customer\", billed to \"BT-D-30 Payer\", holding one $10.00 deposit.",
+    "Open the attached pictures after-p3-mary-deposits-card.png, after-p3-mary-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Click the Bill To value."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer card shows \"Bill To\" with \"BT-D-30 Payer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A red error toast shows the deposit message.",
+      "No \"Open Deposits\" button shows; the toast's only button is \"Close\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12305, SV-12307 (S3-N1 S5-N2 S5-N3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-card.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "DC-31",
+   "action": "update",
+   "tms_id": 10005385,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Tapping a deposit-held Bill To on a phone shows the toast",
+   "preconditions": [
+    "Use a phone, or a browser window 390 pixels wide, signed in as a user without 'View and Manage AP/AR Data', at the test location.",
+    "Have (set up by an Admin) a new customer for this test, \"BT-D-31 Payer\", and a new open work order for this test for \"BT-D-31 Customer\", billed to \"BT-D-31 Payer\", holding one $10.00 deposit.",
+    "Open the attached picture after-p3-mary-phone-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Tap Show Details.",
+    "Tap the Bill To value."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The customer card shows Bill To."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A red toast spanning the screen width shows the deposit message, with no Open Deposits button and a \"Close\" button; no hover was needed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R5 S5-N3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-phone-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "PRD v23 section 8 (Chris Ward, 2 Dec 2026, \"as built\"): the locked Bill To field's toasts show their action button and \"Close\"; without the permissions, \"Close\" only."
+  },
+  {
+   "key": "DC-H05",
+   "action": "restore",
+   "tms_id": 10005421,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Design — how it looks",
+   "section_id": null,
+   "title": "Design: Bill To lock toasts carry a Close button",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location (the last two make \"Go To Invoice\" show).",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have two new customers for this test, \"BT-D-68 Customer\" and \"BT-D-68 Payer\".",
+    "Have a new work order for this test for \"BT-D-68 Customer\", billed to \"BT-D-68 Payer\", invoiced.",
+    "Open the attached pictures after-p3-invoiced-toast.png, after-p3-deposits-toast.png, after-p3-mary-deposits-toast.png at 100% zoom beside the screen."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Click the Bill To value."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The red toast shows \"Go To Invoice\" and, after it, a white \"Close\" button, as in the picture."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026",
+   "refs": "SV-12307 (S5-R2 S5-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-mary-deposits-toast.png"
+   ],
+   "source_batch": "C",
+   "held": false,
+   "why": "Removed this morning when Q5 went against the design; PRD v23 restores the design's \"Close\" button. Restored and released."
+  },
+  {
+   "key": "NEW-A17",
+   "tms_id": 10005327,
+   "action": "delete",
+   "title": "Edit Work Order's Credit Hold prompt names a Bill To on Credit Hold",
+   "why": "PRD v24 removed S7-R5b and message N3: no screen opens Edit Work Order (Chris Ward, question 28)."
+  },
+  {
+   "key": "NEW-D2-06",
+   "tms_id": 10005477,
+   "action": "delete",
+   "title": "Edit Work Order asks nothing when only the customer is on Credit Hold",
+   "why": "Held on question 28; Chris: \"Please drop this test.\" PRD v24."
+  }
+ ]
+}
