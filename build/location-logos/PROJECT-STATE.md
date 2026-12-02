@@ -19,3 +19,13 @@
   fokder as Miscellaneous".** So: Mudassir's 84 cases are never edited; a new folder "Miscellaneous" under 10000106 holds (a) every case the
   sources need that his suite lacks and (b) a corrected copy of each of his cases that is out of date or mistaken against PRD v17, the design
   and the tech plan (his original stays as it is). Nothing is written to TMS before the QA lead approves the drafts.
+
+## 2 Dec 2026
+- QA lead: **"Only the 65 new ones"** go to TMS (corrections of Mudassir's cases go to him in a doc, not into TMS); run question still open
+  ("We are not adding all 151 test cases right- we are only adding the new test cases to the run right?": yes, only new cases).
+- Found and owned: the 1 Dec export missed Mudassir's folders 6-9 (TMS 10000112-10000115, 19 cases of 25 Nov). Reconciled: LL-A-02,
+  LL-A-18, LL-A-43 and 25 batch-B drafts became corrections of his cases; 10002949 is a retire candidate; 10002891 and 10002904's speed part
+  have no manual case. NEW drafts now 14 (A) + 22 (B) = 36, to be re-merged and gated before any write.
+- QA branch from the epic: https://sv12801.qa.shopview.com (Stefan Mitrovic, 1 Dec). Story Defects filed by Mudassir: SV-13624, SV-13643.
+- PO question sheet (QA lead: "Create the sheet (Recommended)"):
+  https://docs.google.com/spreadsheets/d/1UgRWfuccgsgt_IC8mktyDLPKrhZqWcvvoZV7TR2SUVo, questions 1-4, Bill To sheet format.
