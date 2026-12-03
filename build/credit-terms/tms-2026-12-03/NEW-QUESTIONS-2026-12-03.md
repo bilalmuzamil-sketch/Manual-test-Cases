@@ -85,3 +85,12 @@ Where we found it: Spec v10 S4-R11, S12-R3, S4-N3; Jira SV-11673 (Story 4), SV-1
 Not asked (reported to the QA lead instead, L-20): the A/R dashboard wording in S11-R14 (the screen was deleted by SV-11315; no test depends on
 it); "balance" vs SV-9493's "amount owed" in S9-R1 (no test depends on it); another user's open app seeing a new term only after a reload (no test
 depends on it); the plan's missing Delete refusal after a rename (the spec is clear, our test follows it).
+
+---
+
+## Added by the coordinator, 3 Dec 2026 (QA lead: "If there is any TechPlan VS PRD contradiction that shopuld be the part of the question sheet too.")
+
+Every plan-vs-PRD contradiction in TECH-PLAN-FINDINGS (rows marked FYI as well as DIVERGE) is now on the sheet. Added as rows 24-28, light purple,
+numbered 23-27, text as written to the sheet: 23 Phase 3 invoice-date preview (row 3), 24 Delete after a rename (row 18), 25 inactive-term edit
+message in the Phase 1 code example (row 19), 26 a new term in already open screens (row 25), 27 the A/R dashboard in S11-R14 (row 17).
+Question 19's "What we know today" now also quotes the plan (one version behind S8-R6). Rows 1, 16 and 23 of the findings were already questions 19-21.
