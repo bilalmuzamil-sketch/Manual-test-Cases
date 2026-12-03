@@ -3765,6 +3765,8 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     (worked example 28 Oct 2026, What/Why C549088: role "ZZAUTOTEST User B - no invoices"; Tech restored to Technician, 6
     permissions read back). Guards: match the account by an exact cell (never "the first row"), never save another person's
     record, and write the restore step into the case so the tester restores it too. Never applies to production or TestRail.
+    **AMENDMENT 2026-12-03 (QA lead; Rule 122):** the tag on data this rule lets us create is now **`Test-<QA branch code>`** (e.g. "Test-SV-11638 Customer A"),
+    replacing `ZZAUTOTEST` for every record made from this date. Records made earlier keep their ZZAUTOTEST names and stay throwaway.
 
 108. **A SOURCE VERIFICATION READS THE WHOLE DOCUMENT AND EVERY LINK IT NAMES — NEVER JUST THE
     REQUIREMENT SECTION (all projects, permanent; QA lead, 2026-09-10).**
@@ -4379,3 +4381,10 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     code, so anyone can trace them to the feature at a glance.
     **(c) TESTS NAME THEM.** When a test names such a record, it uses the exact name read back from the screen (Rule 112 for later
     identifier corrections).
+
+    **AMENDMENT 2026-12-03 (QA lead, same day; Rule 63 conflict put to him and answered):** *"The name should be something like
+    this 'Test-{{Branchcode}}'"* — asked whether that replaces the ZZAUTOTEST tag of Rules 6/107 or sits beside it, he chose
+    *"Test- replaces ZZAUTOTEST"*, with the code *"SV-11638"* (the feature's ticket code, not the long QA-site name).
+    **THE NAME IS NOW `Test-<QA branch code> <what it is>`**, e.g. "Test-SV-11638 Customer A"; compact where a field is short
+    (a 21-character vendor invoice number: "Test-SV11638-A"). This replaces "ZZAUTOTEST <code>" in (a)–(c) above. Records made
+    before 2026-12-03 keep their ZZAUTOTEST names. ⛔ SUPERSEDED, kept dated: the "ZZAUTOTEST <QA branch code>" form of 2026-12-03 morning.

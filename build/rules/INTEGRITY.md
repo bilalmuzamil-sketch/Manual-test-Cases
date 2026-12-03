@@ -525,3 +525,6 @@ Rule count 116 → **117**.
   CLAUDE.md §2; §1 unchanged (no admission requested).
 - **2026-12-03 — Rule 122 added (QA lead: "Yes standing rule: Test+QA branch code"):** every record this lane creates is named
   "ZZAUTOTEST <QA branch code> <what it is>". Rule count 121 → **122**. Index row added in CLAUDE.md §2; §1 unchanged.
+- **2026-12-03 — Rule 122 amended (QA lead: "Test-{{Branchcode}}", then "Test- replaces ZZAUTOTEST", code "SV-11638"):** records are
+  named "Test-<QA branch code> …"; dated amendment notes added to Rules 6 and 107; CLAUDE.md §1 `ZZAUTOTEST` → `Test-<code>` in the
+  Rule 6 and Rule 107(c) bullets (+2 bytes); index row 122 updated. Earlier ZZAUTOTEST records keep their names.

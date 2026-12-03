@@ -31,7 +31,7 @@ do not capture; tell the QA lead the version you saw.
 4. Sort so the **most recently changed** invoices are first (a "Last modified" / "Last updated" column, or the sort option for it).
    If QuickBooks offers no such column, sort by invoice date, newest first, and say so.
 5. For the **top 20** invoices write down: invoice number, customer, invoice date, amount, status, last-changed date and time.
-6. Search the customer filter or the list for customers whose name starts with **"ZZAUTOTEST SV-11638"** and list any invoices
+6. Search the customer filter or the list for customers whose name starts with **"Test-SV-11638"** and list any invoices
    you find for them (there may be none — say "none").
 7. Take screenshots: (a) the top of the list with the total visible, (b) the filter/sort settings you used, (c) the search in step 6.
 8. Note the date, time and time zone when you captured.
@@ -51,7 +51,7 @@ Total invoices: <number>
 Top 20 (most recently changed first):
 invoice_no | customer | invoice_date | amount | status | last_changed
 <one line per invoice>
-ZZAUTOTEST SV-11638 invoices: <list, or "none">
+Test-SV-11638 invoices: <list, or "none">
 Problems or doubts: <anything that did not match these steps, or "none">
 END
 ```

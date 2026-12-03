@@ -50,7 +50,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
 - **NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6).** TestRail is the only real production system.
   No `add_case` / `update_case` / `delete_case` / run write / result write without the QA lead's
   explicit go-ahead. Everything else (staging, QA, prod test orgs, QuickBooks) is disposable — act
-  freely there, tag throwaway data `ZZAUTOTEST`, restore what you change.
+  freely there, tag throwaway data `Test-<code>`, restore what you change.
 - **🛑 NO EXTERNAL ARTEFACT WITHOUT HIS EXPLICIT PERMISSION, AND NO DEFECTS (62 · 106).**
   **(a)** TestRail cases are NOT held — `add_case`/`update_case` are permitted and expected; never report a
   requirement uncoverable "while the hold stands". Jira: permission PER ASK. **ACTIVE HOLD (2026-08-10):** no
@@ -138,7 +138,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   exits 0; an unclosable proof is an OPEN GAP.
   **(c) Unblock yourself (107).** On QA branches and staging, without asking: create/change/delete test
   data, edit roles/permissions and assign them, switch workplace, use the screen or go behind it, walk a
-  neighbouring feature, write tooling — tag `ZZAUTOTEST`, restore what is not the point (6). Try and NAME
+  neighbouring feature, write tooling — tag `Test-<code>`, restore what is not the point (6). Try and NAME
   seven routes (search · read the refusal · other surface · seed · neighbouring feature · change the
   role/data · prove the instrument) before "blocked"; a shared account (e.g. Tech's role) is used and restored. Never overrides 62 · 6 · 38 · 71 · 82; production is
   not a test environment. Full text: rules 97, 104, 107.
@@ -369,7 +369,7 @@ rule. Generated from the split files' own headers.
 | **119** | EVERY LINE OF A TEST CASE SERVES THAT ONE TEST — preconditions, steps and expected result; a test that needs setup keeps PRECONDITIONS (what must be true) and a separate, plain numbered SETUP (how, in the build's labels, one item per thing to make) (QA lead, 2026-11-03) |
 | **120** | EVERY REFERENCE TO RECORDED WORK NAMES ITS FILE — an open question, a past pass, a draft or a register entry is pointed at by its full repo path in backticks, the branch when it is not this session's, and the link of any Doc or Sheet, each with plain words of what it holds; check the path exists before naming it (100) (QA lead, 2026-11-04) |
 | **121** | "RELEASE-DAY" TESTS ARE DONE ON STAGING, NEVER ON PRODUCTION — a test that checks what a release does to existing data takes its "before" values on staging before the feature reaches staging and runs on staging after it arrives; check staging's build first; every suite going forward (QA lead, 2026-12-03) |
-| **122** | EVERY RECORD WE CREATE IS NAMED "ZZAUTOTEST <QA branch code> <what it is>" — e.g. "ZZAUTOTEST SV-11638 Customer A", on QA sites and staging alike; compact form where a field is short (e.g. `ZZAUTO-SV11638-A`); tests use the name read back from the screen (QA lead, 2026-12-03) |
+| **122** | EVERY RECORD WE CREATE IS NAMED "Test-<QA branch code> <what it is>" — e.g. "Test-SV-11638 Customer A", on QA sites and staging alike; replaces the ZZAUTOTEST tag from 2026-12-03 (amends 6 and 107); compact form where a field is short (e.g. `Test-SV11638-A`); tests use the name read back from the screen (QA lead, 2026-12-03) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

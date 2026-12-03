@@ -45,6 +45,8 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
    settings/roles/location you change.) **The ONLY real/production system is
    TestRail — NEVER write to TestRail (create/update/delete cases, runs, or results)
    without explicit user permission.**
+    **AMENDMENT 2026-12-03 (QA lead; Rule 122):** the throwaway tag is now **`Test-<QA branch code>`** (e.g. "Test-SV-11638 Customer A"),
+    replacing `ZZAUTOTEST` for every record made from this date. Records made earlier keep their ZZAUTOTEST names and stay throwaway.
 7. **PO & Dev questions (all projects):** When preparing open questions for a
    Product Owner OR for Developers, write them in the SIMPLEST, non-technical
    layman form. Each question = plain "What happens now" + "the question" +

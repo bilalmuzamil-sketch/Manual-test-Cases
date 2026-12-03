@@ -75,3 +75,5 @@ values in their preconditions (`apply/before_values_to_tests.py`; Expected, step
 held until Credit Terms reaches staging). The QuickBooks invoice list is handed to ChatGPT: `staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`.
 - Renamed the same day after the QA branch code (QA lead): staging records "ZZAUTOTEST SV-11638 …", vendor invoice
   "ZZAUTO-SV11638-A"; tests C724041, C724087, C724092 updated (`apply/rename_in_tests.py`), C724099 named none.
+- Renamed again (QA lead: "Test-{{Branchcode}}", replacing ZZAUTOTEST): staging records "Test-SV-11638 …", vendor invoice
+  "Test-SV11638-A"; C724041, C724087, C724092 updated (`apply/rename_test_prefix.py`); Rule 122 amended, notes on Rules 6 and 107.
