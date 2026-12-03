@@ -3752,3 +3752,24 @@ him and approved ("Record it permanently (Recommended)").
 4. **Runs keep the case version they hold** (TMS pins versions) unless the run has no results; a run with results is never rebuilt.
 5. **Right after the write**, photograph again and compare (`tms_results_snapshot.py compare`). Any difference not intended: stop, restore
    what was there, and tell him.
+
+## 143 · ANOTHER PERSON'S TEST CASE KEEPS ITS OWNER'S FORMAT WHEN IT IS UPDATED; OUR OWN CASES TAKE OUR FORMAT WHEN THAT HELPS THE TESTER (all projects, permanent)
+
+Ordered by the QA lead, 3 Dec 2026 (Credit Terms, Vladimir Tomovic's cases): *"when you update or correct the test cases created by vladimir
+make sure that the format of Vladimir's test cases remains the same, so that Vladimir may not come forward and say that I changed the test
+cases and made them wrong. Because for Vladimir, his format matters. Always when you change/update anyone's test cases to update them per the
+sources update make sure that you dont change the format of those test cases, however you can change the format with my permission if keeping
+the same format makes the test case unrunnable by the manual QA tester or makes the test wrong. And if the test case is created by me and
+changing its format makes the test case better and easier to manually run by a manual QA tester please change it following our formatting
+rules."* Worded back to him and approved as permanent ("Permanent rule (Recommended)").
+
+1. **A case created by someone else** (owning QA, another squad member) that has to change because a source changed keeps its owner's
+   format: title style, preconditions/steps/expected layout, wording style, notes, refs style, and no block of ours added (no quotes section,
+   AUTOMATION line, "Step N:" layout or picture block it did not have). Only the words that are wrong against the source change. This narrows
+   Rules 41/117/134 for such cases: the WHOLE case is still re-checked top to bottom, but the rewrite keeps the owner's shape.
+2. **If keeping the owner's format would leave the case unrunnable by a manual tester, or the test wrong**, stop and ask the QA lead first
+   (Rule 139: what, why, my recommendation), and change the format only with his yes. Permission to edit someone else's case at all is still
+   Rule 123 (his go-ahead with the list); Rule 142 still guards every TMS write.
+3. **A case the QA lead created (created under his account by us)** takes our formatting rules (Rule 117 and its amendments) whenever that
+   makes it better and easier for a manual tester to run; a pure style change that does not help the tester is not made.
+4. Every pass report says, per case changed, whose format it kept.
