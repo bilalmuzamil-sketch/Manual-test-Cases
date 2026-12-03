@@ -1,0 +1,20 @@
+PAGE "Customer Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone"
+DUMP 01-after-select
+AFTER SELECT "Customer Import Preview cloud_upload Prepaid-Import.Csv cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway."
+SUBMIT 1 true
+AFTER SUBMIT "Customer Import Preview Clear File Import Contacts To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway. Company_name Address_1 Address_2 State_or_province Postal_code City Telephone" [] ""
+DUMP 02-after-submit
+FOUND []
+PAGE "Customer Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone"
+DUMP 01-after-select
+AFTER SELECT "Customer Import Preview cloud_upload Prepaid-Import.Csv cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway."
+SUBMIT 1 true
+AFTER SUBMIT "Customer Import Preview Clear File Import Contacts To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway. Company_name Address_1 Address_2 State_or_province Postal_code City Telephone" [] ""
+DUMP 02-after-submit
+PREVIEW ROW ["","ZZAUTOTEST CT-R121 Prepaid Customer 4035550123 ZZAUTOTEST Contact Prepaid",""]
+IMPORT BTN 1
+AFTER IMPORT ["check_circle\nSuccessfully imported data\nClose"] ""
+DUMP 03-after-import
+FOUND ["ZZAUTOTEST CT-R121 Prepaid Customer 4035550123 0"]
+PREPAID TERM in Edit Customer: "Prepaid"
+DUMP 04-prepaid-edit

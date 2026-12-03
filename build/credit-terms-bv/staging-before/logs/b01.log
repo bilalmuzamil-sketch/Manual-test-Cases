@@ -1,0 +1,42 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919 | marker v26.48.2-9194140
+NEWCUST LABELS ["Name *","Phone","Address 1","Address 2","City","ZIP/Postal code","State/Province","Country","Sales Representative","Notes","Website","IBS"]
+FAIL custA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-custA
+NEWCUST LABELS ["Name *","Phone","Address 1","Address 2","City","ZIP/Postal code","State/Province","Country","Sales Representative","Notes","Website","IBS"]
+FAIL cod locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 02-FAIL-cod
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-vendorA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919 | marker v26.48.2-9194140
+MADE customerA https://app.staging.shopview.com/customers
+FAIL custA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-custA
+MADE codCustomer https://app.staging.shopview.com/customers
+FAIL cod locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 02-FAIL-cod
+VBTNS ["search\nSearch","New Vendor"]
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-vendorA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919 | marker v26.48.2-9194140
+OPENED customerA https://app.staging.shopview.com/customers/77a8cbe0-120c-40e0-86e3-887ea791ffc3/work-orders
+EDITCUST LABELS ["Name *","Phone","Address 1","Address 2","City","ZIP/Postal code","State/Province","Country","Credit Terms","Credit Limit","Sales Representative","Default Labor Rate","Default Shop Supplies","Min","Max","Notes","Website","IBS","Taxes"]
+TERMS ["COD","Due on Receipt","Net 7","Net 15","Net 20","Net 30","Net 45","Net 50","Net 60","Net 90","Net 120","Credit Hold"]
+LIMIT FIELD 1
+DUMP 01-customerA-edit-filled
+DIALOGS after save 0
+DUMP 02-customerA-card
+CARD customerA null
+OPENED codCustomer https://app.staging.shopview.com/customers/f0cc7ed2-85ee-4fc0-bb7a-058b6ff7fc17/work-orders
+EDITCUST LABELS ["Name *","Phone","Address 1","Address 2","City","ZIP/Postal code","State/Province","Country","Credit Terms","Credit Limit","Sales Representative","Default Labor Rate","Default Shop Supplies","Min","Max","Notes","Website","IBS","Taxes"]
+TERMS ["COD","Due on Receipt","Net 7","Net 15","Net 20","Net 30","Net 45","Net 50","Net 60","Net 90","Net 120","Credit Hold"]
+LIMIT FIELD 1
+DUMP 03-codCustomer-edit-filled
+DIALOGS after save 0
+DUMP 04-codCustomer-card
+CARD codCustomer null
+VBTNS ["search\nSearch","New Vendor"]
+FAIL vendorA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 05-FAIL-vendorA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

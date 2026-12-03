@@ -1,0 +1,53 @@
+VALUES customerA | term Net 30 | limit 750.00
+DUMP 01-customerA-edit-readback
+VALUES codCustomer | term COD | limit 1,000.00
+DUMP 02-codCustomer-edit-readback
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+DUMP 03-vendorA-filled
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 04-FAIL-vendorA
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+VLIMIT VALUE 1500
+DUMP 01-vendorA-filled
+SAVEBTN 0
+FAIL vendorA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 02-FAIL-vendorA
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+VLIMIT VALUE 1500
+DUMP 01-vendorA-filled
+SAVEBTN 0 []
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-vendorA
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+VLIMIT VALUE 1500
+DUMP 01-vendorA-filled
+DLGBTNS [["BUTTON|close|vis","I|cancel|hid","I|cancel|hid","BUTTON|Save & close|vis"]]
+SAVEBTN 1
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-vendorA
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+VLIMIT VALUE 1500
+DUMP 01-vendorA-filled
+DLGBTNS [["BUTTON|close|vis","I|cancel|hid","I|cancel|hid","BUTTON|Save & close|vis"]]
+SAVEBTN 1
+AFTER SAVE dialogs 1 "New Vendor close Name * Address 1 Address 2 City ZIP/Postal Code Telephone Email State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms Net 45 arrow_drop_down $ Credit Limit Taxes arrow_drop_down Taxes is a required field Notes Website Save & Close" ["Taxes is a required field"]
+DUMP 02-after-save
+FAIL vendorA locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-vendorA
+NEWVEND LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"]
+VLIMIT 1
+TAXES ["E2E C146393 Alt Tax (8%)","E2E C154601 Tax 1792065223212-103 (10%)","E2E Defer-A Tax 1792587894108-123 (10%)","E2E Defer-A Tax 1792671667853-864 (10%)","E2E Defer-B Tax 1792587895408-174 (10%)","E2E Defer-B Tax 1792671669230-561 (10%)","E2E FM GST 5 (5%)","E2E Invoice Refresh QST 9.975 (9.975%)"]
+VLIMIT VALUE 1,500.00
+DUMP 01-vendorA-filled
+DLGBTNS [["BUTTON|close|vis","I|cancel|hid","I|cancel|hid","BUTTON|Save & close|vis"]]
+SAVEBTN 1
+AFTER SAVE dialogs 0 "" ["check_circle\nVendor \"ZZAUTOTEST CT-R121 Vendor A\" created\nClose"]
+DUMP 02-after-save
+DUMP 03-vendorA-page
+VALUES vendorA | term Net 45 | limit 1,500.00
+DUMP 04-vendorA-edit-readback

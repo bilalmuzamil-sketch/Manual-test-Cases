@@ -1,0 +1,21 @@
+// Contacts import on staging: one ZZAUTOTEST customer whose credit term text is "Prepaid" (not one of the app's terms). Read back in Edit Customer.
+import { start } from './lib.mjs';
+import fs from 'fs';
+const OUT = 'b07'; const K = await start(OUT, '/administration/contacts-import'); const { r, page, T, dump, step, go, dlg, mclick, fld } = K;
+const REC = JSON.parse(fs.readFileSync('records.json')); const save = () => fs.writeFileSync('records.json', JSON.stringify(REC, null, 1));
+await step('import', async () => { if (REC.prepaidCustomer) return; await go('/administration/contacts-import'); await page.waitForTimeout(2500); console.log('PAGE', JSON.stringify(T(await page.locator('main').innerText()).slice(0, 300)));
+  await page.locator('input[type=file]').first().setInputFiles(process.cwd() + '/prepaid-import.csv'); await page.waitForTimeout(3000); await dump('after-select', true); console.log('AFTER SELECT', JSON.stringify(T(await page.locator('main').innerText()).slice(0, 600)));
+  const sub = page.locator('button:visible').filter({ hasText: /Submit File/i }); console.log('SUBMIT', await sub.count(), await sub.first().isEnabled().catch(() => 'n/a')); await sub.first().click(); await page.waitForTimeout(6000);
+  console.log('AFTER SUBMIT', JSON.stringify(T(await page.locator('main').innerText()).slice(0, 600)), JSON.stringify(await page.locator('.q-notification').allInnerTexts()), JSON.stringify(T((await page.locator('.q-dialog:visible').allInnerTexts()).join('|')).slice(0, 300))); await dump('after-submit', true);
+  console.log('PREVIEW ROW', JSON.stringify((await page.locator('main tbody tr').allInnerTexts()).map(T).slice(0, 3)));
+  const imp = page.locator('button:visible').filter({ hasText: /Import Contacts/i }); console.log('IMPORT BTN', await imp.count()); await imp.first().click(); await page.waitForTimeout(6000);
+  console.log('AFTER IMPORT', JSON.stringify(await page.locator('.q-notification').allInnerTexts()), JSON.stringify(T((await page.locator('.q-dialog:visible').allInnerTexts()).join('|')).slice(0, 300))); await dump('after-import', true);
+  const ok = page.locator('.q-dialog:visible button').filter({ hasText: /^(Ok|OK|Close)$/ }); if (await ok.count()) await ok.first().click();
+  REC.prepaidCustomer = { name: 'ZZAUTOTEST CT-R121 Prepaid Customer', imported: true }; save(); });
+await step('find', async () => { await go('/customers'); await page.locator('main').getByText('Search', { exact: true }).first().click(); await page.waitForTimeout(500); await page.locator('main input:visible').first().fill('CT-R121 Prepaid'); await page.waitForTimeout(3500);
+  const rows = (await page.locator('main tbody tr').allInnerTexts()).map(T).filter(Boolean); console.log('FOUND', JSON.stringify(rows)); if (!rows.length) return;
+  await page.locator('main').getByText('ZZAUTOTEST CT-R121 Prepaid Customer', { exact: true }).first().click(); await page.waitForTimeout(3500); REC.prepaidCustomer.url = page.url(); save();
+  await mclick(page.locator('main button:visible, main i').filter({ hasText: /^edit_note$/ }).first()); await page.waitForTimeout(2500);
+  const term = T((await fld(dlg(), /Credit Terms/i).innerText()).replace('Credit Terms', '').replace('arrow_drop_down', '')); REC.prepaidCustomer.term = term; save(); console.log('PREPAID TERM in Edit Customer:', JSON.stringify(term)); await dump('prepaid-edit');
+  await dlg().locator('button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(900); const c = page.locator('.q-dialog:visible button').filter({ hasText: /^Close$/ }); if (await c.count()) await c.first().click(); });
+await r.browser?.close?.(); process.exit(0);

@@ -1,0 +1,11 @@
+PREVIEW {"invoice":"INV-S2-43182","invoiceDate":"Oct 5, 2026","dueDate":"Oct 5, 2026","terms":"Prepaid","hasCreate":true,"hasNewPayment":false}
+OCT5 INVOICE {"invoice":"INV-S2-43182","invoiceDate":"Oct 5, 2026","dueDate":"Oct 5, 2026","terms":"Prepaid","hasCreate":false,"hasNewPayment":true}
+DUMP 01-oct5-invoice
+43181 BEFORE {"invoice":"INV-S2-43181","invoiceDate":"Oct 5, 2026","dueDate":"Oct 5, 2026","terms":"Prepaid","hasCreate":false,"hasNewPayment":true}
+MENU ["Reverse","Issue Credit"]
+WARN "Warning close This action will re-open and undo the invoice. Are you sure you want to proceed? Reverse Cancel"
+43181 AFTER {"invoice":"INV-S2-43181","invoiceDate":"Dec 3, 2026","dueDate":"Dec 3, 2026","terms":"Prepaid","hasCreate":true,"hasNewPayment":false}
+DUMP 02-reversed
+EMPTY WO "Lines Parts Notes Stats Finance more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total Empty bays, endless possibilities. Get Going! AI SHOPCOACH LINE"
+FAIL delete-empty locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-delete-empty

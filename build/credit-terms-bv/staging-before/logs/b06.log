@@ -1,0 +1,58 @@
+VI FIELD 1
+DATE 12/03/2026
+RB 1 false
+DUMP 01-before-receive
+FAIL receive locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-receive
+NC 0
+FAIL contact locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-contact
+VI FIELD 1
+DATE 12/03/2026
+CHECKBOXES 2
+RB 1 false
+DUMP 01-before-receive
+FAIL receive locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-receive
+NC 0
+FAIL contact locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-contact
+VI FIELD 1
+DATE 12/03/2026
+CHECKBOXES 2
+TICKED false
+RB 1 false
+DUMP 01-before-receive
+FAIL receive locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-receive
+CURL https://app.staging.shopview.com/customers/77a8cbe0-120c-40e0-86e3-887ea791ffc3/contacts ["ShopHub expand_more","search Search customers, work orders, parts... Ctrl K","timer Clock In","Staging Heavy Duty - 9919 5.19 Hrs Today","edit_note","Add Contact","search Search","New Contact"]
+NC 0
+FAIL contact locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-contact
+VI FIELD 1
+DATE 12/03/2026
+CHECKBOXES 2
+ROWHTML <td data-v-55fdcecd="" class="cbx-cell"><div data-v-55fdcecd="" class="q-checkbox cursor-pointer no-outline row inline no-wrap items-center" tabindex="0" role="checkbox" aria-checked="true" data-test-id="checkbox_item_d16eca5a-3246-4321-9702-e6529b108f81"><div class="q-checkbox__inner relative-position non-selectable q-checkbox__inner--truthy" aria-hidden="true" style="font-size: 35px;"><input class="hidden q-checkbox__native absolute q-ma-none q-pa-none" type="checkbox"><div class="q-checkbox__bg absolute"><svg class="q-checkbox__svg fit absolute-full" viewBox="0 0 24 24"><path class="q-checkbox__truthy" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path><path class="q-checkbox__indet" d="M4,14H20V10H4"></path></svg></div></div><span class="no-outline" tabindex="-1"></span></div></td><td data-v-55fdcecd="" class="part-cell"><span data-v-55fdcecd="" class="pn-display">ZZAUTO-CT121-P
+TICKED ["false"] BTN ["Receive Parts (0)"]
+RB 1 false
+DUMP 01-before-receive
+FAIL receive locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-receive
+CURL https://app.staging.shopview.com/customers/77a8cbe0-120c-40e0-86e3-887ea791ffc3/contacts ["ShopHub expand_more","search Search customers, work orders, parts... Ctrl K","timer Clock In","Staging Heavy Duty - 9919 5.19 Hrs Today","edit_note","Add Contact","search Search","New Contact"]
+NC 0
+FAIL contact locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-contact
+VI FIELD 1
+DATE 12/03/2026
+CHECKBOXES 2
+BTN ["Receive Parts (1)"]
+RB 1 true
+DUMP 01-before-receive
+AFTER URL https://app.staging.shopview.com/order/dd05bdc9-ef30-4ee6-a5b7-674dc9ca8f41?receive=1 | notif [] | dialogs ""
+DUMP 02-after-receive
+CURL https://app.staging.shopview.com/customers/77a8cbe0-120c-40e0-86e3-887ea791ffc3/contacts ["ShopHub expand_more","search Search customers, work orders, parts... Ctrl K","timer Clock In","Staging Heavy Duty - 9919 5.19 Hrs Today","edit_note","Add Contact","search Search","New Contact"]
+NC 1
+CONTACT DLG "New Contact close First Name Last Name Title Email Telephone Mobile Approves Work Customer Portal Access Save"
+DUMP 03-contact-dialog
+CLABELS ["First name","Last name","Title","Email","Telephone","Mobile"]
+CONTACT SAVED dialogs 0

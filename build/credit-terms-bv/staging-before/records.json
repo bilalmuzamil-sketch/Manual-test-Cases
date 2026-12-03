@@ -1,0 +1,70 @@
+{
+ "customerA": {
+  "name": "ZZAUTOTEST CT-R121 Customer A",
+  "url": "https://app.staging.shopview.com/customers/77a8cbe0-120c-40e0-86e3-887ea791ffc3/work-orders",
+  "card": null,
+  "term": "Net 30",
+  "limit": "750.00"
+ },
+ "codCustomer": {
+  "name": "ZZAUTOTEST CT-R121 COD Customer",
+  "url": "https://app.staging.shopview.com/customers/f0cc7ed2-85ee-4fc0-bb7a-058b6ff7fc17/work-orders",
+  "card": null,
+  "term": "COD",
+  "limit": "1,000.00"
+ },
+ "vendorA": {
+  "name": "ZZAUTOTEST CT-R121 Vendor A",
+  "url": "https://app.staging.shopview.com/parts/vendor/bfa5aa6b-0975-4705-8887-b1c0d6e87852/contacts",
+  "term": "Net 45",
+  "limit": "1,500.00"
+ },
+ "invoiceA": {
+  "url": "https://app.staging.shopview.com/workorders/793b24ce-33e1-420e-bffa-d38bcd7702f4/lines",
+  "invoiced": true,
+  "invoice": "INV-S2-43178",
+  "dueDate": "Jan 2, 2027",
+  "workOrder": "S2-43178",
+  "invoiceDate": "Dec 3, 2026",
+  "terms": "Net 30"
+ },
+ "billA": {
+  "number": "ZZAUTO-CT121-A",
+  "vendor": "ZZAUTOTEST CT-R121 Vendor A",
+  "url": "https://app.staging.shopview.com/parts/delivery/3025ffd6-fdf3-4bb6-a1dc-38e142d40cce",
+  "listRow": "- ZZAUTO-CT121-A I2-1648 AS ZZAUTOTEST CT-R121 Vendor A Today Today Jan 17, 2027 $120.00 -",
+  "dueDate": "Jan 17, 2027",
+  "invoiceDate": "Dec 3, 2026 (shown as Today)"
+ },
+ "prepaidCustomer": {
+  "name": "ZZAUTOTEST CT-R121 Prepaid Customer",
+  "imported": true,
+  "url": "https://app.staging.shopview.com/customers/92897f28-759a-411f-b0a0-b86c8d37a8f1/work-orders",
+  "term": "Prepaid"
+ },
+ "prepaidWO1": {
+  "workOrder": "S2-43180",
+  "url": "https://app.staging.shopview.com/workorders/4ba6fa63-3ccf-4d4b-847d-2869af87b35b/finance",
+  "state": "Complete, not invoiced"
+ },
+ "prepaidInvoice": {
+  "url": "https://app.staging.shopview.com/workorders/73365d3a-210e-47c3-bad3-b46a7e7db10d/finance",
+  "workOrder": "S2-43182",
+  "invoice": "INV-S2-43182",
+  "invoiceDate": "Oct 5, 2026",
+  "dueDate": "Oct 5, 2026",
+  "terms": "Prepaid",
+  "hasCreate": false,
+  "hasNewPayment": true,
+  "dateA": "Oct 5, 2026"
+ },
+ "spareCompleteWO": {
+  "workOrder": "S2-43181",
+  "url": "https://app.staging.shopview.com/workorders/e79c57f9-2725-4cca-badf-8ebd34de8871/finance",
+  "state": "Complete, not invoiced (its Oct 5 invoice was reversed by mistake)"
+ },
+ "emptyWO": {
+  "url": "https://app.staging.shopview.com/workorders/be5f6b78-f145-468d-88d0-c910c12c0a84/lines",
+  "state": "open, no lines (left by a stalled run; delete did not go through)"
+ }
+}

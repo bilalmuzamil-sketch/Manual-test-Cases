@@ -3233,3 +3233,10 @@ rather than making the next person re-derive this — `verify_toggle.py` prints 
 - **TMS (seen 3 Dec 2026):** `POST /projects/1/sections {"name", "parent_id", "description"}` → 201 and returns `(code, data)` from
   `tms_client.create_section` (index the data, not the tuple). `POST /sections/{id}/move {"parent_id": <new parent>}` → 200 moves a
   folder with its tests. Credit Terms held tests live in folder "On-Hold - Unblock them" (10000169) under 91454 (QA lead, 3 Dec).
+- **Staging v26.48.2-9194140 record-making facts (3 Dec 2026, `build/credit-terms-bv/staging-before/`):** `New Customer` has no
+  `Credit Terms`/`Credit Limit` (set them in `Edit Customer`); a new vendor needs `Taxes` ("Exempt (0%)"); the vendor window's
+  button text is "Save & close" (shown "Save & Close"); a received vendor invoice number is at most **21 characters** (longer keeps
+  `Receive Parts` greyed out); on the receive page the part's tick box starts ticked — don't click it; a customer's contact is added
+  from its `Contacts` tab → `New Contact`; contacts import = `Select CSV File` → `Submit File` → preview → `Import Contacts`, and a
+  `credit_terms` text the app doesn't know (e.g. "Prepaid") is stored as typed; on a work order's `Finance` tab type the
+  `Invoice Date`, press Enter and wait ~2 s before `Create Invoice`, or the invoice takes today's date.

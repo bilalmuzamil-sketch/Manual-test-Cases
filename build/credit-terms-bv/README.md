@@ -67,3 +67,9 @@ Hand-over: 336 READY tests in TMS folder 91454 (run 59 "Credit Terms - Execution
   values can still be taken there.
 - Folder "On-Hold - Unblock them" (10000169) under Credit Terms holds every held test: the 4 staging tests, the 3 AccountingHub tests,
   C724096, C10005505, and the Public API folder (10000168, moved inside whole) with its 10 tests (`apply/onhold_folder.py`).
+
+## Rule 121 "before" values on staging (3 Dec 2026, QA lead "Option A")
+Taken on staging v26.48.2-9194140 (no Credit Terms yet) at Staging Heavy Duty - 9919: `staging-before/BEFORE-VALUES-2026-12-03.md`
+(records, values, screenshots `staging-before/b*/`). The four tests C724041, C724087, C724092, C724099 now name those records and
+values in their preconditions (`apply/before_values_to_tests.py`; Expected, steps, last-checked and AUTOMATION lines unchanged; still
+held until Credit Terms reaches staging). The QuickBooks invoice list is handed to ChatGPT: `staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`.

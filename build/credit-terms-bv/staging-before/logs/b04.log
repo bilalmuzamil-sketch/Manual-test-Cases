@@ -1,0 +1,34 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+FAIL invoiceA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-invoiceA
+FAIL billA locator.innerText: Timeout 15000ms exceeded.
+DUMP 02-FAIL-billA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+FAIL invoiceA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-invoiceA
+PO ROWS 1
+PO ROW - I2-1648 ZZAUTOTEST CT-R121... Ordered Today Admin Shopview $120.00 - Receive
+Invoice Date default 12/03/2026
+DUMP 02-receive-filled
+FAIL billA locator.innerText: Timeout 15000ms exceeded.
+DUMP 03-FAIL-billA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+FAIL invoiceA locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-invoiceA
+PO ROWS 1
+PO ROW - I2-1648 ZZAUTOTEST CT-R121... Ordered Today Admin Shopview $120.00 - Receive
+Invoice Date default 12/03/2026
+DUMP 02-receive-filled
+FAIL billA locator.innerText: Timeout 15000ms exceeded.
+DUMP 03-FAIL-billA
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+DUMP 01-wo-x
+INVOICE A {"url":"https://app.staging.shopview.com/workorders/793b24ce-33e1-420e-bffa-d38bcd7702f4/lines","invoiced":true,"invoice":"INV-S2-43178","dueDate":"Jan 2, 2027"}
+VI ROW - ZZAUTO-CT121-A I2-1648 AS ZZAUTOTEST CT-R121 Vendor A Today Today Jan 17, 2027 $120.00 -
+VI HDR ["Work Order arrow_drop_up","Invoice Number arrow_drop_up","Order Number arrow_drop_up","Received By arrow_drop_up","Vendor Name arrow_drop_up","Date Received arrow_drop_up","Invoice Date arrow_drop_up","Due Date arrow_drop_up","arrow_drop_up Total Cost","Note arrow_drop_up"]
+DUMP 02-billA-page
+BILL A {"number":"ZZAUTO-CT121-A","vendor":"ZZAUTOTEST CT-R121 Vendor A","url":"https://app.staging.shopview.com/parts/delivery/3025ffd6-fdf3-4bb6-a1dc-38e142d40cce","listRow":"- ZZAUTO-CT121-A I2-1648 AS ZZAUTOTEST CT-R121 Vendor A Today Today Jan 17, 2027 $120.00 -","dueDate":"Jan 17, 2027"}
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
