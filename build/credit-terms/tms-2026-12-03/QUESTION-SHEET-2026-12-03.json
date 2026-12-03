@@ -1,0 +1,343 @@
+{
+ "spreadsheet_id": "15S4Giqs10rQZ69CSK4RgqoYalryaSqxHM0iWBv7fdVw",
+ "range_read": "A1:J60 (returned Sheet1!A1:J60; data ends at row 24)",
+ "read_on": "2026-12-03",
+ "read_by": "worker, read only (Google Sheets get_values)",
+ "answers_present": [],
+ "raw_values": [
+  [
+   "Credit terms – questions for Chris Ward (23 Oct 2026)"
+  ],
+  [
+   "Hi Chris, we are writing the Credit terms test cases from the feature spec (version 3, 22 Oct), its Jira stories (SV-11670 to SV-11681) and the design canvas \"Default Credit Terms\", and found the points below that only you can decide. Please write your answer in the yellow column (a letter such as (a) is enough)."
+  ],
+  [
+   "Colour guide:",
+   "Yellow = please write your answer here",
+   "Blue = the topic",
+   "Grey = where we found it",
+   "Light green = new questions added 28 Oct 2026"
+  ],
+  [],
+  [
+   "#",
+   "Topic",
+   "Question for you",
+   "What we know today",
+   "Your answer",
+   "Where we found it"
+  ],
+  [
+   "1",
+   "Credit terms: release day: a missing requirement number",
+   "Story 11 (release day) jumps from requirement 14 to requirement 16. Is a requirement missing there?\n(a) Nothing is missing; the number was simply skipped\n(b) A requirement was removed by mistake (please add it back)\n(c) Not sure — please check with the engineers",
+   "Story 11 lists S11-R14 and then S11-R16; there is no S11-R15 in the PRD or in story SV-11680.",
+   "",
+   "PRD v3 (22 Oct 2026) Story 11, S11-R14 and S11-R16; Jira SV-11680 (Story 11)"
+  ],
+  [
+   "2",
+   "Credit terms: the order of \"any other term\" in the list",
+   "The Credit Terms list puts \"any other term A to Z\" between the day-of-the-following-month terms and Credit Hold. Which terms are these, when a shop can only create Net terms and day-of-the-following-month terms?\n(a) None today; the place is kept for term kinds added later\n(b) Text stored on customers from old imports that matches no term, when it shows in a Credit Terms dropdown\n(c) Something else (please say what)",
+   "S1-R5: \"every \"day of the following month\" term by day, lowest first; any other term A to Z; Credit Hold last.\"",
+   "",
+   "PRD v3 S1-R5; Jira SV-11670 (Story 1)"
+  ],
+  [
+   "3",
+   "Credit terms: a term renamed by someone else while my page is open",
+   "If another user RENAMES a term (or changes its days) after my Credit Terms page loaded, and I then use that term's menu (for example Make Default or Delete), what should I see?\n(a) The action is refused with a new message (please give the exact words)\n(b) The action goes ahead on the renamed term (only in-use, default and deleted changes refuse it)\n(c) Not sure — please check with the engineers",
+   "S2-E2: \"If a term becomes in use, becomes the default, or is changed by another user after the page loaded, the save is refused with the reason in S2 Error Handling\" — but the Error Handling texts cover in use, default, the three locked terms, inactive or Credit Hold, and deleted; none covers a rename or a change of days.",
+   "",
+   "PRD v3 S2-E2 and Story 2 Error Handling; Jira SV-11671 (Story 2)"
+  ],
+  [
+   "4",
+   "Credit terms: \"(Inactive)\" on other screens",
+   "Where else a customer's credit term is shown (the A/R Collection call list \"Credit term:\", the customer on a work order or part sale), should a deactivated term read \"Net 30 (Inactive)\" or just \"Net 30\"?\n(a) \"(Inactive)\" only on the customer card, the vendor card and the Edit windows; every other screen shows the plain name\n(b) \"(Inactive)\" on every screen that shows the term except invoices and printed documents\n(c) Something else (please say which screens)",
+   "S5-R8: \"The customer card's \"Credit term\" shows \"{name} (Inactive)\" for a deactivated term. Invoices and printed documents show the plain name.\" Other screens are not named.",
+   "",
+   "PRD v3 S5-R8; Jira SV-11674 (Story 5)"
+  ],
+  [
+   "5",
+   "Credit terms: Move Customers note for a deactivated term",
+   "When customers are moved off a deactivated term, does the note on each customer and the Credit Terms Log name the old term plainly (\"from Net 60\") or with \"(Inactive)\" (\"from Net 60 (Inactive)\")?\n(a) The plain name, as on invoices\n(b) The name with \"(Inactive)\", as on the customer card\n(c) Not sure — please check with the engineers",
+   "S4-R11: \"Credit term changed from {old term} to {new term} by {user name} (Move Customers).\"; S12-R3: \"{n} customers from {from} to {to}\". S4-N3 makes a deactivated term a valid source but does not say how it is named.",
+   "",
+   "PRD v3 S4-R11, S4-N3, S12-R3; Jira SV-11673 (Story 4), SV-11681 (Story 12)"
+  ],
+  [
+   "6",
+   "Credit terms: Move Customers note for an old spelling such as \"NET 30\"",
+   "A customer stored with an old spelling such as \"NET 30\" is moved off Net 30. Does its note say \"from NET 30\" (what was stored) or \"from Net 30\" (the term's spelling)?\n(a) \"from Net 30\" (the term's spelling)\n(b) \"from NET 30\" (the text that was stored)\n(c) Not sure — please check with the engineers",
+   "S4-R11: \"Credit term changed from {old term} to {new term}\"; S11-E2: customers with an odd spelling \"keep that stored text\" and \"show their stored text on the card\".",
+   "",
+   "PRD v3 S4-R11, S11-E2; Jira SV-11673 (Story 4), SV-11680 (Story 11)"
+  ],
+  [
+   "7",
+   "Credit terms: which term a changed invoice date uses",
+   "An invoice was created when the customer was on Net 30. Later the customer is moved to Net 60, and then someone changes that invoice's date. Is the new due date counted with Net 30 (the invoice's own term) or Net 60 (the customer's term now)?\n(a) Net 30, the term the invoice was created with (the invoice keeps its term)\n(b) Net 60, the customer's term now (and the invoice's term changes to Net 60)\n(c) Net 60 for the due date, but the invoice still prints Net 30\n(d) Not sure — please check with the engineers",
+   "S7-R7: \"An invoice keeps the term and due date it was created with. Changing the customer's term later ... never changes an existing invoice.\" S7-R8: \"When a user changes the invoice date on an invoice (existing behavior), the due date is recalculated from the customer's term by the rules above\".",
+   "",
+   "PRD v3 S7-R7, S7-R8; Jira SV-11676 (Story 7)"
+  ],
+  [
+   "8",
+   "Credit terms: the words in the Due on Receipt info tooltip",
+   "On the Credit Terms page, Due on Receipt has an info (i) icon. Hovering it shows a sentence. The design and the spec use different words for the second half of that sentence. Which words should the tooltip show?\n(a) As the spec: \"Payment is due on the invoice date. You can charge the invoice to the customer's account instead of taking payment.\"\n(b) As the design: \"Payment is due on the invoice date, but you can create the invoice without taking payment.\"\n(c) Something else (please give the exact words).",
+   "The spec gives the first wording for this tooltip (and in its summary table). The design draws the tooltip open with the second wording, and uses the same words on every page of the design. The COD and Credit Hold tooltips match the spec word for word.",
+   "",
+   "Spec: Story 1 (SV-11670), the info-icon tooltip texts; summary table row \"Hover the info icon on Due on Receipt\". the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 1 \"List and row menus\", picture \"Info tooltip: Due on Receipt\"."
+  ],
+  [
+   "9",
+   "Credit terms: the Inactive tab when it is empty",
+   "When a shop has no deactivated terms, the Inactive tab shows the line \"No inactive terms\" and its count reads 0. The design keeps the table's column headings (Name, Due, Customers, Vendors) and shows the line as one row inside the table. The spec says the line shows \"in place of the table\". Which is right?\n(a) As the design: the column headings stay and the line sits under them, inside the table.\n(b) As the spec: no table at all, only the line \"No inactive terms\".\n(c) Something else (please say).",
+   "The words agree. Only whether the column headings stay is different. The design notes say this picture was \"drawn from the rule, not checked against the build\".",
+   "",
+   "Spec: Story 1 (SV-11670), the empty Inactive tab; summary table row \"Inactive tab is empty\" (\"Inline line in place of the table\"). the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 4 \"Everything deactivated and an empty tab\", picture \"A new shop: Inactive tab empty\"."
+  ],
+  [
+   "10",
+   "Credit terms: the blue explanation line in the New Credit Term window when the name is wrong",
+   "In the New Credit Term window, a blue line under the options explains the term while the number is valid (for example \"Net 14 Days means payment is due 14 days after the invoice date. An invoice dated Oct 21 is due Nov 4.\"). Suppose the user types a valid number but a name that is not allowed, for example \"net 30\" (already a standard term). Should the blue line show?\n(a) Yes, as the spec: the line depends only on the number; the name error shows under the Name at the same time.\n(b) No, as the design note says: \"No sentence shows while a field is invalid.\"\n(c) Something else (please say).",
+   "The spec says the line shows while the chosen box holds a valid number and disappears while the number is invalid. The design's note says no sentence shows while any field is invalid. The design's picture cannot decide it, because both the name and the number are wrong in it.",
+   "",
+   "Spec: Story 3 (SV-11672), the blue information line. the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 3 \"New credit term and Inactive tab\", picture \"Validation errors\" and its note."
+  ],
+  [
+   "11",
+   "Credit terms: when the \"Enter a name.\" error first shows in the New Credit Term window",
+   "The user opens New Credit Term, clicks into the Name box, types nothing, and clicks somewhere else in the window. Should the error \"Enter a name.\" show?\n(a) No, as the spec: the name is checked only once the user has typed in it (then each time they leave it) or presses Create.\n(b) Yes, as the design note can be read: \"Errors show only after a field is touched or Create is pressed\" (clicking in and out counts as touching).\n(c) Something else (please say).",
+   "The spec says opening the window, or clicking an option or a box before typing a name, never shows a Name error. The design note says errors show after a field is \"touched\", which could include clicking in and out without typing. Both agree the window opens with no error.",
+   "",
+   "Spec: Story 3 (SV-11672), when the Name is checked. the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 3, picture \"Validation errors\" and its note."
+  ],
+  [
+   "12",
+   "Credit terms: which pictures to follow for the look of the new screens",
+   "The design has two kinds of pictures of the same new screens: pictures drawn for the design (marked \"This design\") and pictures taken from the build (marked \"Build (local …)\"). They look different in a few places: the font; the table headings (small grey in the drawn pictures, bold black in the build); the Cancel button (white with a grey border, or grey filled); the close × (grey or blue); the Move To box (outlined with a small arrow, or filled with a solid arrow); ticked boxes in Move Customers (light blue with a blue tick, or solid blue with a white tick). Testers compare the screen with the pictures, so which should they follow?\n(a) The drawn \"This design\" pictures, for all of these.\n(b) The build pictures, for all of these.\n(c) It differs per item (please say which for each).",
+   "Every design note says \"layout, wording and states match the build\". The design system the drawings use says ticked boxes use a light tint, not solid blue. Nothing about what the screens do is different, only the look.",
+   "",
+   "the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 1 pictures \"Active tab: one table\" and \"Row menu: a standard term\"; page 2 pictures \"Move Customers from COD\" and \"Move To COD: the $0 line\"; page 1 \"Make Net 30 the default\" and \"Delete Credit Term confirmation\"."
+  ],
+  [],
+  [
+   "Chris Ward New questions added 28 Oct 2026 (light green). Thank you, Chris. We read the engineers' technical plan (26 Oct) and the feature spec version 5 (26 Oct). Version 5 already settles question 3 (\"Someone else changed this credit term. Reload the page and try again.\"). The plan does five things the spec does not say. Please write your answer in the yellow column, as before (a letter such as (a) is enough)."
+  ],
+  [
+   "13",
+   "Credit terms: a customer deleted while the Move Customers window is open",
+   "Someone opens Move Customers on a term, with its customers ticked. Before they press Move, another user deletes one of the ticked customers. What should happen when they press Move?\n(a) As the engineers' plan: nothing is moved, \"Couldn't move the customers. Nothing was changed. Please try again.\" shows, the list reloads and the user presses Move again\n(b) The other ticked customers are moved and the deleted one is simply left out, like a customer whose term was changed meanwhile\n(c) Something else (please say)",
+   "The spec only says what happens to a ticked customer whose term was changed meanwhile: S4-E1 \"A customer ticked in the window whose term another user changed meanwhile is left alone and not counted in the toast.\" The engineers' plan (decision D32) cancels the whole move when a ticked customer was deleted, and calls this a narrow difference from S4-E1.",
+   "",
+   "Spec v5 (26 Oct 2026) S4-E1; Jira SV-11673 (Story 4); engineers' technical plan (26 Oct 2026), decision D32"
+  ],
+  [
+   "14",
+   "Credit terms: term names that differ only in accents",
+   "A shop has its own term \"Cafe 30\". Someone creates a new term \"Café 30\". Should it be refused?\n(a) Yes, as the engineers' plan: refused with \"A term called Cafe 30 already exists.\" (names that differ only in accents count as the same name)\n(b) No: only capitals and spaces are ignored, so \"Café 30\" is a new name and is created\n(c) Something else (please say)",
+   "S3-R9: \"Name matches another of the shop's terms, active or inactive, ignoring capitals and spaces: \"A term called {existing name} already exists.\"\" The engineers' plan (decision D30) also ignores accents, because the database compares names that way, and calls this stricter than the spec and harmless.",
+   "",
+   "Spec v5 S3-R9; Jira SV-11672 (Story 3); engineers' technical plan, decision D30"
+  ],
+  [
+   "15",
+   "Credit terms: a new term with the same name as old imported text",
+   "Some customers hold the text \"Net 10\" from an old import, and the shop has no term with that name. Someone creates a term called \"Net 10\". What should happen to those customers?\n(a) As the engineers' plan: they are on the new term at once: its Customers count includes them, it is in use straight away (so it can't be edited or deleted), and their future invoices are due by its rule; their existing invoices keep their due dates\n(b) They stay as they are until someone moves them onto the new term\n(c) Something else (please say)",
+   "The spec matches names ignoring capitals and spaces for every count and move (S1-R12, S4-R3) and keeps text that matches no term as it was stored (S11-E2 and the import rules). It does not say what happens when a new term's name matches text that customers already hold. The engineers' plan (decision D34) takes those customers onto the new term at once and says it will tell you as an FYI.",
+   "",
+   "Spec v5 S1-R12, S4-R3, S11-E2, S3-R9; engineers' technical plan, decision D34"
+  ],
+  [
+   "16",
+   "Credit terms: Edit Customer when the chosen term was deactivated meanwhile",
+   "Someone opens Edit Customer and picks Net 45. Before they press Save, another user deactivates Net 45. What should happen on Save?\n(a) As the engineers' plan: refused with \"Pick an active credit term.\", the same message as New Customer, and the window stays open\n(b) The customer is saved on Net 45 (and then shows \"Net 45 (Inactive)\")\n(c) Something else (please say)",
+   "The spec gives this refusal only for New Customer: \"If the chosen term was deactivated or deleted after the form opened, Save on New Customer is refused and the app's standard error alert shows \"Pick an active credit term.\" The form stays open.\" It does not say what Edit Customer does. The engineers' plan (decision D29) refuses Edit Customer the same way, reasoning that it is the same window.",
+   "",
+   "Spec v5 Story 5 Error Handling; Jira SV-11674 (Story 5); engineers' technical plan, decision D29"
+  ],
+  [
+   "17",
+   "Credit terms: saving a customer whose credit term is blank",
+   "A customer has a blank credit term from an old import (it counts as COD). Someone opens Edit Customer, changes only the phone number and saves. What is stored as the customer's credit term?\n(a) As the engineers' plan: it stays blank, as before (and still counts as COD)\n(b) The shop's default term is filled in\n(c) COD is written\n(d) Something else (please say)",
+   "The spec counts a blank term as COD (S1-R12, S4-R3) and fills in the default on New Customer (S5-R2). For imports, a blank cell keeps the stored term (S10-E3). It does not say what Edit Customer saves for a customer whose term is blank. The engineers' plan (decision D25) keeps the stored term whenever a save sends a blank term, so no save after release writes a blank term.",
+   "",
+   "Spec v5 S1-R12, S4-R3, S5-R2, S10-E3; Jira SV-11674 (Story 5); engineers' technical plan, decision D25"
+  ],
+  [
+   "18",
+   "Credit terms: Make Default or Delete after another user renamed the term",
+   "My Credit Terms page is open. Another user renames term A (or changes its days). Without reloading, I choose Make Default for New Customers on term A and confirm (or Delete Credit Term). What should happen?\n(a) As the spec: refused with \"Someone else changed this credit term. Reload the page and try again.\"\n(b) As the engineers' plan reads: the action goes ahead (the plan gives Make Default and Delete no refusal for this)\n(c) Something else (please say)",
+   "Your version 5 adds \"Someone else changed this credit term. Reload the page and try again.\" for \"the term was changed by another user after the page loaded, and did not become in use or the default, S2-E2\", which answers our question 3. The engineers' plan uses this message only for an edit saved in the Edit Credit Term window; its Make Default and Delete requests list no such refusal. Our test follows your spec.",
+   "",
+   "Spec v5 S2-E2 and Story 2 Error Handling; Jira SV-11671 (Story 2); engineers' technical plan, section 5 (the Make Default and Delete requests)"
+  ]
+ ],
+ "questions": [
+  {
+   "number": "1",
+   "topic": "Credit terms: release day: a missing requirement number",
+   "question": "Story 11 (release day) jumps from requirement 14 to requirement 16. Is a requirement missing there?\n(a) Nothing is missing; the number was simply skipped\n(b) A requirement was removed by mistake (please add it back)\n(c) Not sure — please check with the engineers",
+   "what_we_know_today": "Story 11 lists S11-R14 and then S11-R16; there is no S11-R15 in the PRD or in story SV-11680.",
+   "answer": "",
+   "where_found": "PRD v3 (22 Oct 2026) Story 11, S11-R14 and S11-R16; Jira SV-11680 (Story 11)",
+   "sheet_row": 6
+  },
+  {
+   "number": "2",
+   "topic": "Credit terms: the order of \"any other term\" in the list",
+   "question": "The Credit Terms list puts \"any other term A to Z\" between the day-of-the-following-month terms and Credit Hold. Which terms are these, when a shop can only create Net terms and day-of-the-following-month terms?\n(a) None today; the place is kept for term kinds added later\n(b) Text stored on customers from old imports that matches no term, when it shows in a Credit Terms dropdown\n(c) Something else (please say what)",
+   "what_we_know_today": "S1-R5: \"every \"day of the following month\" term by day, lowest first; any other term A to Z; Credit Hold last.\"",
+   "answer": "",
+   "where_found": "PRD v3 S1-R5; Jira SV-11670 (Story 1)",
+   "sheet_row": 7
+  },
+  {
+   "number": "3",
+   "topic": "Credit terms: a term renamed by someone else while my page is open",
+   "question": "If another user RENAMES a term (or changes its days) after my Credit Terms page loaded, and I then use that term's menu (for example Make Default or Delete), what should I see?\n(a) The action is refused with a new message (please give the exact words)\n(b) The action goes ahead on the renamed term (only in-use, default and deleted changes refuse it)\n(c) Not sure — please check with the engineers",
+   "what_we_know_today": "S2-E2: \"If a term becomes in use, becomes the default, or is changed by another user after the page loaded, the save is refused with the reason in S2 Error Handling\" — but the Error Handling texts cover in use, default, the three locked terms, inactive or Credit Hold, and deleted; none covers a rename or a change of days.",
+   "answer": "",
+   "where_found": "PRD v3 S2-E2 and Story 2 Error Handling; Jira SV-11671 (Story 2)",
+   "sheet_row": 8
+  },
+  {
+   "number": "4",
+   "topic": "Credit terms: \"(Inactive)\" on other screens",
+   "question": "Where else a customer's credit term is shown (the A/R Collection call list \"Credit term:\", the customer on a work order or part sale), should a deactivated term read \"Net 30 (Inactive)\" or just \"Net 30\"?\n(a) \"(Inactive)\" only on the customer card, the vendor card and the Edit windows; every other screen shows the plain name\n(b) \"(Inactive)\" on every screen that shows the term except invoices and printed documents\n(c) Something else (please say which screens)",
+   "what_we_know_today": "S5-R8: \"The customer card's \"Credit term\" shows \"{name} (Inactive)\" for a deactivated term. Invoices and printed documents show the plain name.\" Other screens are not named.",
+   "answer": "",
+   "where_found": "PRD v3 S5-R8; Jira SV-11674 (Story 5)",
+   "sheet_row": 9
+  },
+  {
+   "number": "5",
+   "topic": "Credit terms: Move Customers note for a deactivated term",
+   "question": "When customers are moved off a deactivated term, does the note on each customer and the Credit Terms Log name the old term plainly (\"from Net 60\") or with \"(Inactive)\" (\"from Net 60 (Inactive)\")?\n(a) The plain name, as on invoices\n(b) The name with \"(Inactive)\", as on the customer card\n(c) Not sure — please check with the engineers",
+   "what_we_know_today": "S4-R11: \"Credit term changed from {old term} to {new term} by {user name} (Move Customers).\"; S12-R3: \"{n} customers from {from} to {to}\". S4-N3 makes a deactivated term a valid source but does not say how it is named.",
+   "answer": "",
+   "where_found": "PRD v3 S4-R11, S4-N3, S12-R3; Jira SV-11673 (Story 4), SV-11681 (Story 12)",
+   "sheet_row": 10
+  },
+  {
+   "number": "6",
+   "topic": "Credit terms: Move Customers note for an old spelling such as \"NET 30\"",
+   "question": "A customer stored with an old spelling such as \"NET 30\" is moved off Net 30. Does its note say \"from NET 30\" (what was stored) or \"from Net 30\" (the term's spelling)?\n(a) \"from Net 30\" (the term's spelling)\n(b) \"from NET 30\" (the text that was stored)\n(c) Not sure — please check with the engineers",
+   "what_we_know_today": "S4-R11: \"Credit term changed from {old term} to {new term}\"; S11-E2: customers with an odd spelling \"keep that stored text\" and \"show their stored text on the card\".",
+   "answer": "",
+   "where_found": "PRD v3 S4-R11, S11-E2; Jira SV-11673 (Story 4), SV-11680 (Story 11)",
+   "sheet_row": 11
+  },
+  {
+   "number": "7",
+   "topic": "Credit terms: which term a changed invoice date uses",
+   "question": "An invoice was created when the customer was on Net 30. Later the customer is moved to Net 60, and then someone changes that invoice's date. Is the new due date counted with Net 30 (the invoice's own term) or Net 60 (the customer's term now)?\n(a) Net 30, the term the invoice was created with (the invoice keeps its term)\n(b) Net 60, the customer's term now (and the invoice's term changes to Net 60)\n(c) Net 60 for the due date, but the invoice still prints Net 30\n(d) Not sure — please check with the engineers",
+   "what_we_know_today": "S7-R7: \"An invoice keeps the term and due date it was created with. Changing the customer's term later ... never changes an existing invoice.\" S7-R8: \"When a user changes the invoice date on an invoice (existing behavior), the due date is recalculated from the customer's term by the rules above\".",
+   "answer": "",
+   "where_found": "PRD v3 S7-R7, S7-R8; Jira SV-11676 (Story 7)",
+   "sheet_row": 12
+  },
+  {
+   "number": "8",
+   "topic": "Credit terms: the words in the Due on Receipt info tooltip",
+   "question": "On the Credit Terms page, Due on Receipt has an info (i) icon. Hovering it shows a sentence. The design and the spec use different words for the second half of that sentence. Which words should the tooltip show?\n(a) As the spec: \"Payment is due on the invoice date. You can charge the invoice to the customer's account instead of taking payment.\"\n(b) As the design: \"Payment is due on the invoice date, but you can create the invoice without taking payment.\"\n(c) Something else (please give the exact words).",
+   "what_we_know_today": "The spec gives the first wording for this tooltip (and in its summary table). The design draws the tooltip open with the second wording, and uses the same words on every page of the design. The COD and Credit Hold tooltips match the spec word for word.",
+   "answer": "",
+   "where_found": "Spec: Story 1 (SV-11670), the info-icon tooltip texts; summary table row \"Hover the info icon on Due on Receipt\". the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 1 \"List and row menus\", picture \"Info tooltip: Due on Receipt\".",
+   "sheet_row": 13
+  },
+  {
+   "number": "9",
+   "topic": "Credit terms: the Inactive tab when it is empty",
+   "question": "When a shop has no deactivated terms, the Inactive tab shows the line \"No inactive terms\" and its count reads 0. The design keeps the table's column headings (Name, Due, Customers, Vendors) and shows the line as one row inside the table. The spec says the line shows \"in place of the table\". Which is right?\n(a) As the design: the column headings stay and the line sits under them, inside the table.\n(b) As the spec: no table at all, only the line \"No inactive terms\".\n(c) Something else (please say).",
+   "what_we_know_today": "The words agree. Only whether the column headings stay is different. The design notes say this picture was \"drawn from the rule, not checked against the build\".",
+   "answer": "",
+   "where_found": "Spec: Story 1 (SV-11670), the empty Inactive tab; summary table row \"Inactive tab is empty\" (\"Inline line in place of the table\"). the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 4 \"Everything deactivated and an empty tab\", picture \"A new shop: Inactive tab empty\".",
+   "sheet_row": 14
+  },
+  {
+   "number": "10",
+   "topic": "Credit terms: the blue explanation line in the New Credit Term window when the name is wrong",
+   "question": "In the New Credit Term window, a blue line under the options explains the term while the number is valid (for example \"Net 14 Days means payment is due 14 days after the invoice date. An invoice dated Oct 21 is due Nov 4.\"). Suppose the user types a valid number but a name that is not allowed, for example \"net 30\" (already a standard term). Should the blue line show?\n(a) Yes, as the spec: the line depends only on the number; the name error shows under the Name at the same time.\n(b) No, as the design note says: \"No sentence shows while a field is invalid.\"\n(c) Something else (please say).",
+   "what_we_know_today": "The spec says the line shows while the chosen box holds a valid number and disappears while the number is invalid. The design's note says no sentence shows while any field is invalid. The design's picture cannot decide it, because both the name and the number are wrong in it.",
+   "answer": "",
+   "where_found": "Spec: Story 3 (SV-11672), the blue information line. the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 3 \"New credit term and Inactive tab\", picture \"Validation errors\" and its note.",
+   "sheet_row": 15
+  },
+  {
+   "number": "11",
+   "topic": "Credit terms: when the \"Enter a name.\" error first shows in the New Credit Term window",
+   "question": "The user opens New Credit Term, clicks into the Name box, types nothing, and clicks somewhere else in the window. Should the error \"Enter a name.\" show?\n(a) No, as the spec: the name is checked only once the user has typed in it (then each time they leave it) or presses Create.\n(b) Yes, as the design note can be read: \"Errors show only after a field is touched or Create is pressed\" (clicking in and out counts as touching).\n(c) Something else (please say).",
+   "what_we_know_today": "The spec says opening the window, or clicking an option or a box before typing a name, never shows a Name error. The design note says errors show after a field is \"touched\", which could include clicking in and out without typing. Both agree the window opens with no error.",
+   "answer": "",
+   "where_found": "Spec: Story 3 (SV-11672), when the Name is checked. the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 3, picture \"Validation errors\" and its note.",
+   "sheet_row": 16
+  },
+  {
+   "number": "12",
+   "topic": "Credit terms: which pictures to follow for the look of the new screens",
+   "question": "The design has two kinds of pictures of the same new screens: pictures drawn for the design (marked \"This design\") and pictures taken from the build (marked \"Build (local …)\"). They look different in a few places: the font; the table headings (small grey in the drawn pictures, bold black in the build); the Cancel button (white with a grey border, or grey filled); the close × (grey or blue); the Move To box (outlined with a small arrow, or filled with a solid arrow); ticked boxes in Move Customers (light blue with a blue tick, or solid blue with a white tick). Testers compare the screen with the pictures, so which should they follow?\n(a) The drawn \"This design\" pictures, for all of these.\n(b) The build pictures, for all of these.\n(c) It differs per item (please say which for each).",
+   "what_we_know_today": "Every design note says \"layout, wording and states match the build\". The design system the drawings use says ticked boxes use a light tint, not solid blue. Nothing about what the screens do is different, only the look.",
+   "answer": "",
+   "where_found": "the design canvas \"Default Credit Terms\" (https://claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf), page 1 pictures \"Active tab: one table\" and \"Row menu: a standard term\"; page 2 pictures \"Move Customers from COD\" and \"Move To COD: the $0 line\"; page 1 \"Make Net 30 the default\" and \"Delete Credit Term confirmation\".",
+   "sheet_row": 17
+  },
+  {
+   "number": "13",
+   "topic": "Credit terms: a customer deleted while the Move Customers window is open",
+   "question": "Someone opens Move Customers on a term, with its customers ticked. Before they press Move, another user deletes one of the ticked customers. What should happen when they press Move?\n(a) As the engineers' plan: nothing is moved, \"Couldn't move the customers. Nothing was changed. Please try again.\" shows, the list reloads and the user presses Move again\n(b) The other ticked customers are moved and the deleted one is simply left out, like a customer whose term was changed meanwhile\n(c) Something else (please say)",
+   "what_we_know_today": "The spec only says what happens to a ticked customer whose term was changed meanwhile: S4-E1 \"A customer ticked in the window whose term another user changed meanwhile is left alone and not counted in the toast.\" The engineers' plan (decision D32) cancels the whole move when a ticked customer was deleted, and calls this a narrow difference from S4-E1.",
+   "answer": "",
+   "where_found": "Spec v5 (26 Oct 2026) S4-E1; Jira SV-11673 (Story 4); engineers' technical plan (26 Oct 2026), decision D32",
+   "sheet_row": 20
+  },
+  {
+   "number": "14",
+   "topic": "Credit terms: term names that differ only in accents",
+   "question": "A shop has its own term \"Cafe 30\". Someone creates a new term \"Café 30\". Should it be refused?\n(a) Yes, as the engineers' plan: refused with \"A term called Cafe 30 already exists.\" (names that differ only in accents count as the same name)\n(b) No: only capitals and spaces are ignored, so \"Café 30\" is a new name and is created\n(c) Something else (please say)",
+   "what_we_know_today": "S3-R9: \"Name matches another of the shop's terms, active or inactive, ignoring capitals and spaces: \"A term called {existing name} already exists.\"\" The engineers' plan (decision D30) also ignores accents, because the database compares names that way, and calls this stricter than the spec and harmless.",
+   "answer": "",
+   "where_found": "Spec v5 S3-R9; Jira SV-11672 (Story 3); engineers' technical plan, decision D30",
+   "sheet_row": 21
+  },
+  {
+   "number": "15",
+   "topic": "Credit terms: a new term with the same name as old imported text",
+   "question": "Some customers hold the text \"Net 10\" from an old import, and the shop has no term with that name. Someone creates a term called \"Net 10\". What should happen to those customers?\n(a) As the engineers' plan: they are on the new term at once: its Customers count includes them, it is in use straight away (so it can't be edited or deleted), and their future invoices are due by its rule; their existing invoices keep their due dates\n(b) They stay as they are until someone moves them onto the new term\n(c) Something else (please say)",
+   "what_we_know_today": "The spec matches names ignoring capitals and spaces for every count and move (S1-R12, S4-R3) and keeps text that matches no term as it was stored (S11-E2 and the import rules). It does not say what happens when a new term's name matches text that customers already hold. The engineers' plan (decision D34) takes those customers onto the new term at once and says it will tell you as an FYI.",
+   "answer": "",
+   "where_found": "Spec v5 S1-R12, S4-R3, S11-E2, S3-R9; engineers' technical plan, decision D34",
+   "sheet_row": 22
+  },
+  {
+   "number": "16",
+   "topic": "Credit terms: Edit Customer when the chosen term was deactivated meanwhile",
+   "question": "Someone opens Edit Customer and picks Net 45. Before they press Save, another user deactivates Net 45. What should happen on Save?\n(a) As the engineers' plan: refused with \"Pick an active credit term.\", the same message as New Customer, and the window stays open\n(b) The customer is saved on Net 45 (and then shows \"Net 45 (Inactive)\")\n(c) Something else (please say)",
+   "what_we_know_today": "The spec gives this refusal only for New Customer: \"If the chosen term was deactivated or deleted after the form opened, Save on New Customer is refused and the app's standard error alert shows \"Pick an active credit term.\" The form stays open.\" It does not say what Edit Customer does. The engineers' plan (decision D29) refuses Edit Customer the same way, reasoning that it is the same window.",
+   "answer": "",
+   "where_found": "Spec v5 Story 5 Error Handling; Jira SV-11674 (Story 5); engineers' technical plan, decision D29",
+   "sheet_row": 23
+  },
+  {
+   "number": "17",
+   "topic": "Credit terms: saving a customer whose credit term is blank",
+   "question": "A customer has a blank credit term from an old import (it counts as COD). Someone opens Edit Customer, changes only the phone number and saves. What is stored as the customer's credit term?\n(a) As the engineers' plan: it stays blank, as before (and still counts as COD)\n(b) The shop's default term is filled in\n(c) COD is written\n(d) Something else (please say)",
+   "what_we_know_today": "The spec counts a blank term as COD (S1-R12, S4-R3) and fills in the default on New Customer (S5-R2). For imports, a blank cell keeps the stored term (S10-E3). It does not say what Edit Customer saves for a customer whose term is blank. The engineers' plan (decision D25) keeps the stored term whenever a save sends a blank term, so no save after release writes a blank term.",
+   "answer": "",
+   "where_found": "Spec v5 S1-R12, S4-R3, S5-R2, S10-E3; Jira SV-11674 (Story 5); engineers' technical plan, decision D25",
+   "sheet_row": 24
+  },
+  {
+   "number": "18",
+   "topic": "Credit terms: Make Default or Delete after another user renamed the term",
+   "question": "My Credit Terms page is open. Another user renames term A (or changes its days). Without reloading, I choose Make Default for New Customers on term A and confirm (or Delete Credit Term). What should happen?\n(a) As the spec: refused with \"Someone else changed this credit term. Reload the page and try again.\"\n(b) As the engineers' plan reads: the action goes ahead (the plan gives Make Default and Delete no refusal for this)\n(c) Something else (please say)",
+   "what_we_know_today": "Your version 5 adds \"Someone else changed this credit term. Reload the page and try again.\" for \"the term was changed by another user after the page loaded, and did not become in use or the default, S2-E2\", which answers our question 3. The engineers' plan uses this message only for an edit saved in the Edit Credit Term window; its Make Default and Delete requests list no such refusal. Our test follows your spec.",
+   "answer": "",
+   "where_found": "Spec v5 S2-E2 and Story 2 Error Handling; Jira SV-11671 (Story 2); engineers' technical plan, section 5 (the Make Default and Delete requests)",
+   "sheet_row": 25
+  }
+ ]
+}
