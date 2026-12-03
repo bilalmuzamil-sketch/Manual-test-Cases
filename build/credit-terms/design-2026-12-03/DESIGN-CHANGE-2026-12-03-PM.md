@@ -21,3 +21,4 @@ with the icon-font cache replaced by live font loading; log `render/render-log.j
 ct-p1-02-info-tooltip-due-on-receipt.png, ct-p4-03-a-new-shop-inactive-tab-empty.png, ct-p2-05-moved.png (each read in full); every other drawn
 picture differs only by 20 pixels in one header icon (font loading), not a design change. Cases that attach the three changed pictures:
 ct-p1-02 → 723877, 723878 · ct-p4-03 → 723887, 724095, 724164 · ct-p2-05 → 723972, 723974, 724159.
+- The unchanged re-renders (59 pictures identical to the 23 Oct set but for a 20-pixel icon-font difference) and the working canvas copy project-full/ were moved out of the repo (duplicates of design-2026-10-23); only the 3 redrawn pictures are kept here.
