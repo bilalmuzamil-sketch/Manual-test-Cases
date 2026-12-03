@@ -3224,3 +3224,9 @@ rather than making the next person re-derive this — `verify_toggle.py` prints 
   story, mileage and engine hours all off (so: "Missing Details" → VIN → "Finish Work Order", no "Mark Reviewed"). Before
   writing any Setup step that finishes a work order, READ these switches on the build and name them in the Setup.
   Evidence: `build/ar-ap-aging-bv/probe/s08`, `s09`; code `missingVehicleDetails` in `app/src/components/ts/work-orders/Model.ts`.
+
+### 2026-12-03 — Credit Terms on QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), and TMS
+- **Sign-in:** `qa-branch-boot.mjs sv-11638-credit-te-fedc26 <route> admin` works for the new host form; the API host is `sv-11638-credit-te-fedc26api.qa.shopview.com` (no dot before `api`), and the boot script reads `/tmp/qa-cookies/sv-11638-credit-te-fedc26-sso.txt`. Run `ensure_bridge.sh` from the repo root.
+- **On Settings → Credit Terms, the row menu's `Deactivate` acts at once (no confirmation).** In a probe, only hover it; to undo, Inactive tab → "⋯" → `Reactivate`. `Make Default for New Customers`, `Edit`, `Delete Credit Term` and a move to COD/Credit Hold all open a window first (Cancel closes it).
+- A complete work order is not in the Work Orders list's default statuses; the top search box finds it by number. The invoice menu's `Reverse` opens a `Warning` window first.
+- **TMS:** a run entry is pinned to a case version. After editing cases, `POST /runs/{id}/items/update-version {"case_ids": [...]}` moves those entries to the latest version (status and results stay). Never edit a case that has a result in any run (QA lead, 3 Dec 2026): re-check just before each write — results arrive while testers work. Tools: `build/credit-terms-bv/tms/survey.py` (cases + run results), `build/credit-terms-bv/apply/apply.py` (guarded write).

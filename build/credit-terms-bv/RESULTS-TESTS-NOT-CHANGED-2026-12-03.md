@@ -1,0 +1,211 @@
+# Credit Terms: tests that already have results, checked on the build but NOT changed
+
+QA lead, 3 Dec 2026: "do not update/change the test case for which anyone has left the test result for their test RUN". These tests were checked on build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) the same way as the rest; below is what each WOULD get if it were written. Nothing here was written to TMS.
+
+86 tests (from the live read of 3 Dec 2026, about 14:40 UTC). Results keep arriving while Mudassir tests, so the write re-checked each test just before writing it.
+
+## 4 have a button or menu name that does not match the screen
+
+These would mislead Mudassir. Each line shows the current wording and the wording seen on the build.
+
+- **C724060** — A Net 30 customer over a $500 limit still gets the unchanged warning (result by nightly automated run) — https://tms.shopview.com/cases/724060
+  - "Click "New Work Order"." -> "Click "Create Work Order"."
+  - "Confirm the New Work Order window with its create button." -> "Click "Save" in the New Work Order window."
+  - (route only) "Start on the Work Orders page." -> "Start on the Work Orders page (click Work Orders in the top menu)."
+- **C724065** — A Due on Receipt customer over its limit gets no warning or badge (result by Mudassir Qamar) — https://tms.shopview.com/cases/724065
+  - "Click "New Work Order"." -> "Click "Create Work Order"."
+  - "Confirm the New Work Order window with its create button." -> "Click "Save" in the New Work Order window."
+  - (route only) "Start on the Work Orders page." -> "Start on the Work Orders page (click Work Orders in the top menu)."
+  - (route only) "Open work order 1." -> "Open work order 1 (type its number in the search box at the top of the page and pick it)."
+- **C724066** — A Credit Hold customer gets its own notice, not the over-credit warning (result by Mudassir Qamar) — https://tms.shopview.com/cases/724066
+  - "Click "New Work Order"." -> "Click "Create Work Order"."
+  - "Confirm the New Work Order window with its create button." -> "Click "Save" in the New Work Order window."
+  - (route only) "Start on the Work Orders page." -> "Start on the Work Orders page (click Work Orders in the top menu)."
+  - (route only) "Open CT-S9-07 WO." -> "Open CT-S9-07 WO (type its work order number in the search box at the top of the page and pick it)."
+- **C724069** — A balance equal to the limit does not warn, one cent over does (result by nightly automated run) — https://tms.shopview.com/cases/724069
+  - "Click "New Work Order"." -> "Click "Create Work Order"."
+  - "Confirm the New Work Order window with its create button." -> "Click "Save" in the New Work Order window."
+  - "Click "New Work Order"." -> "Click "Create Work Order"."
+  - "Confirm the New Work Order window with its create button." -> "Click "Save" in the New Work Order window."
+  - (route only) "Start on the Work Orders page." -> "Start on the Work Orders page (click Work Orders in the top menu)."
+
+## 81 only lack the route to their starting screen
+
+The steps are right; the fix would only add how to get to the first screen, e.g. "(Customers in the top menu)". A tester who knows the app can run them as they are.
+
+- **C723865** — Credit Terms sits under Payment Methods in Settings and opens on Active (result by Mudassir Qamar) — https://tms.shopview.com/cases/723865
+  - "Start on the Settings page." -> "Start on the Settings page (click your location name and initials at the top right, then Settings)."
+- **C723867** — The Active tab lists terms in the fixed order, Credit Hold last (result by Mudassir Qamar) — https://tms.shopview.com/cases/723867
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723869** — Clicking Name sorts A to Z, and again Z to A (result by Mudassir Qamar) — https://tms.shopview.com/cases/723869
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723872** — Clicking Due sorts in the page's usual order, and again in reverse (result by Mudassir Qamar) — https://tms.shopview.com/cases/723872
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723873** — A column sort is not kept after leaving the page (result by Mudassir Qamar) — https://tms.shopview.com/cases/723873
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723874** — The Due column describes each standard term in words (result by Mudassir Qamar) — https://tms.shopview.com/cases/723874
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723875** — The Due column reads 1 day and ordinal days correctly for the shop's terms (result by Mudassir Qamar) — https://tms.shopview.com/cases/723875
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723876** — The info icon on COD explains the term on hover (result by Mudassir Qamar) — https://tms.shopview.com/cases/723876
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723877** — The info icon on Due on Receipt explains the term on hover (result by Mudassir Qamar) — https://tms.shopview.com/cases/723877
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723878** — The info icon on Credit Hold explains the term on hover (result by Mudassir Qamar) — https://tms.shopview.com/cases/723878
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723879** — The lock icon on COD, Due on Receipt and Credit Hold explains why (result by Mudassir Qamar) — https://tms.shopview.com/cases/723879
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723880** — No other term shows an info icon or a lock icon (result by Mudassir Qamar) — https://tms.shopview.com/cases/723880
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723882** — The Default tag follows the shop's own term when it is the default (result by Mudassir Qamar) — https://tms.shopview.com/cases/723882
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723883** — Customers and Vendors counts are right aligned and show 0 when none (result by Mudassir Qamar) — https://tms.shopview.com/cases/723883
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723885** — Switching location reloads the page with the same terms and counts (result by Mudassir Qamar) — https://tms.shopview.com/cases/723885
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723886** — Without Settings Finance a user cannot see or open Credit Terms (result by Mudassir Qamar) — https://tms.shopview.com/cases/723886
+  - "Start on the Settings page." -> "Start on the Settings page (click your location name and initials at the top right, then Settings)."
+- **C723887** — An empty Inactive tab says "No inactive terms" (result by Mudassir Qamar) — https://tms.shopview.com/cases/723887
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723888** — Every row has a menu, even Credit Hold and the default COD (result by Mudassir Qamar) — https://tms.shopview.com/cases/723888
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723903** — Due on Receipt shows Make Default and Move Customers only (result by Mudassir Qamar) — https://tms.shopview.com/cases/723903
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723905** — Credit Hold shows only Move Customers, never Make Default (result by Mudassir Qamar) — https://tms.shopview.com/cases/723905
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723906** — An active standard Net term can be made default, moved or deactivated (result by Mudassir Qamar) — https://tms.shopview.com/cases/723906
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723909** — An unused term of the shop's own shows every item, Delete last in red (result by Mudassir Qamar) — https://tms.shopview.com/cases/723909
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723910** — A shop term held by a customer blocks Edit and Delete (result by Mudassir Qamar) — https://tms.shopview.com/cases/723910
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723912** — A shop term held only by invoices says how many invoices (result by Mudassir Qamar) — https://tms.shopview.com/cases/723912
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723913** — The holders text names customers, vendors and invoices with counts (result by Mudassir Qamar) — https://tms.shopview.com/cases/723913
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723914** — The holders text uses the singular for one of each kind (result by Mudassir Qamar) — https://tms.shopview.com/cases/723914
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723916** — The default shop term blocks Deactivate and Delete with the default reason (result by Mudassir Qamar) — https://tms.shopview.com/cases/723916
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723917** — An inactive unused shop term can be reactivated or deleted (result by Mudassir Qamar) — https://tms.shopview.com/cases/723917
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723920** — Make Default asks first and says customers keep their term (result by Mudassir Qamar) — https://tms.shopview.com/cases/723920
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723922** — Deactivate acts at once and moves the term to the Inactive tab (result by Mudassir Qamar) — https://tms.shopview.com/cases/723922
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723925** — Delete asks for confirmation and removes an unused term (result by Mudassir Qamar) — https://tms.shopview.com/cases/723925
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723926** — A double click on Make Default saves once (result by Mudassir Qamar) — https://tms.shopview.com/cases/723926
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723929** — Renaming the unused default term keeps it the default (result by Mudassir Qamar) — https://tms.shopview.com/cases/723929
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723937** — New Credit Term opens with Name focused and Net X days chosen (result by Mudassir Qamar) — https://tms.shopview.com/cases/723937
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723938** — Clicking the disabled Day box chooses it and empties Days (result by Mudassir Qamar) — https://tms.shopview.com/cases/723938
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723939** — The blue line explains a Net term with today's date as the example (result by Mudassir Qamar) — https://tms.shopview.com/cases/723939
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723940** — The blue line explains a day-of-the-following-month term (result by Mudassir Qamar) — https://tms.shopview.com/cases/723940
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723941** — With no name typed, the blue line says "This term" (result by Mudassir Qamar) — https://tms.shopview.com/cases/723941
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723943** — Create Credit Term stays disabled until name and number are valid (result by Mudassir Qamar) — https://tms.shopview.com/cases/723943
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723944** — Creating a Net term shows a toast and puts it in every picker (result by Mudassir Qamar) — https://tms.shopview.com/cases/723944
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+  - "Open Edit Customer for customer A in a new tab." -> "Open Edit Customer for customer A in a new tab (Customers in the top menu, then click the name, then the pencil icon on the customer card)."
+  - "Open Edit Vendor for vendor A in a new tab." -> "Open Edit Vendor for vendor A in a new tab (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card)."
+- **C723945** — Creating a day-of-the-following-month term lists it after the Net terms (result by Mudassir Qamar) — https://tms.shopview.com/cases/723945
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723946** — Clearing the name and leaving the field shows "Enter a name." (result by Mudassir Qamar) — https://tms.shopview.com/cases/723946
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723947** — Opening the window or clicking an option never shows a name error (result by Mudassir Qamar) — https://tms.shopview.com/cases/723947
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723948** — The Name field stops at 31 characters (result by Mudassir Qamar) — https://tms.shopview.com/cases/723948
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723949** — A name that is a standard term in other capitals or spacing is refused (result by Mudassir Qamar) — https://tms.shopview.com/cases/723949
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723951** — Days must be a whole number from 1 to 365 (result by Mudassir Qamar) — https://tms.shopview.com/cases/723951
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723952** — Day must be a whole number from 1 to 31 (result by Mudassir Qamar) — https://tms.shopview.com/cases/723952
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723953** — Correcting an invalid number clears the error at once (result by Mudassir Qamar) — https://tms.shopview.com/cases/723953
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723954** — Extra spaces in a name are removed before it is saved (result by Mudassir Qamar) — https://tms.shopview.com/cases/723954
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723957** — A double click on Create Credit Term creates one term (result by Mudassir Qamar) — https://tms.shopview.com/cases/723957
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723958** — Escape or a click outside does not close the window (result by Mudassir Qamar) — https://tms.shopview.com/cases/723958
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723965** — Move Customers lists the term's customers A to Z, all ticked (result by Mudassir Qamar) — https://tms.shopview.com/cases/723965
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723968** — Searching narrows the list, Enter moves nobody, no match says so (result by Mudassir Qamar) — https://tms.shopview.com/cases/723968
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723969** — Select None and Select All act only on the customers the search shows (result by Mudassir Qamar) — https://tms.shopview.com/cases/723969
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723970** — Move To offers every active term except the source, in page order (result by Mudassir Qamar) — https://tms.shopview.com/cases/723970
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723971** — The Move button is disabled with nobody ticked or no term chosen (result by Mudassir Qamar) — https://tms.shopview.com/cases/723971
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723973** — Moving one customer says "1 customer moved" (result by Mudassir Qamar) — https://tms.shopview.com/cases/723973
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723974** — Each moved customer gets a note naming the old term, new term and user (result by Mudassir Qamar) — https://tms.shopview.com/cases/723974
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+  - "Open customer A's customer page." -> "Open customer A's customer page (Customers in the top menu, then click the name)."
+- **C723976** — Moving to COD warns about limits and asks first, Cancel keeps choices (result by Mudassir Qamar) — https://tms.shopview.com/cases/723976
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723978** — Customers moved to Credit Hold get a $0 limit and cannot be invoiced (result by Mudassir Qamar) — https://tms.shopview.com/cases/723978
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+  - "Open customer A's customer page." -> "Open customer A's customer page (Customers in the top menu, then click the name)."
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C723980** — A move changes only the term, and only for ticked customers (result by Mudassir Qamar) — https://tms.shopview.com/cases/723980
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+  - "Open customer A's customer page." -> "Open customer A's customer page (Customers in the top menu, then click the name)."
+  - "Open customer C's customer page." -> "Open customer C's customer page (Customers in the top menu, then click the name)."
+  - "Open customer D's customer page." -> "Open customer D's customer page (Customers in the top menu, then click the name)."
+- **C723982** — A double click on Move moves the customers once (result by Mudassir Qamar) — https://tms.shopview.com/cases/723982
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723983** — A double click on Set Limits To $0 And Move moves once (result by Mudassir Qamar) — https://tms.shopview.com/cases/723983
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723984** — Escape or a click outside keeps the Move window, Cancel closes it (result by Mudassir Qamar) — https://tms.shopview.com/cases/723984
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C723989** — Credit Hold customers can be moved off Credit Hold (result by Mudassir Qamar) — https://tms.shopview.com/cases/723989
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+  - "Open Edit Customer for customer A." -> "Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card)."
+- **C724035** — An invoice keeps its term and due date when the customer is edited (result by Mudassir Qamar) — https://tms.shopview.com/cases/724035
+  - "Open Edit Customer for customer A." -> "Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card)."
+  - "Open invoice A." -> "Open invoice A (the Finance tab of its work order)."
+- **C724106** — The page menu holds Audit Log, which opens the Credit Terms Log (result by Mudassir Qamar) — https://tms.shopview.com/cases/724106
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724107** — Creating a term writes a "Credit term created" row (result by Mudassir Qamar) — https://tms.shopview.com/cases/724107
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724108** — Renaming a term logs only the name change (result by Mudassir Qamar) — https://tms.shopview.com/cases/724108
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724111** — Deactivating and reactivating a term each write a row (result by Mudassir Qamar) — https://tms.shopview.com/cases/724111
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724112** — Deleting a term writes a row and its earlier rows stay (result by Mudassir Qamar) — https://tms.shopview.com/cases/724112
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724113** — Changing the default writes a "Default changed" row (result by Mudassir Qamar) — https://tms.shopview.com/cases/724113
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724119** — Cancelling Make Default writes no log row (result by Mudassir Qamar) — https://tms.shopview.com/cases/724119
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724127** — Net 30 is due 30 days after the invoice date (result by Mudassir Qamar) — https://tms.shopview.com/cases/724127
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724130** — Day 31 in a 30-day month uses the month's last day (result by Mudassir Qamar) — https://tms.shopview.com/cases/724130
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724132** — Day 30 or 31 invoiced in January 2028 falls on Feb 29 (result by Mudassir Qamar) — https://tms.shopview.com/cases/724132
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724134** — A December invoice is due in January of the next year (result by Mudassir Qamar) — https://tms.shopview.com/cases/724134
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724138** — Net 30 across the March clock change is due on the 30th day (result by Mudassir Qamar) — https://tms.shopview.com/cases/724138
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724139** — Net 30 across the November clock change is due on the 30th day (result by Mudassir Qamar) — https://tms.shopview.com/cases/724139
+  - "Open work order 1's Finance tab." -> "Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab)."
+- **C724151** — Customers counts update straight after a move (result by Mudassir Qamar) — https://tms.shopview.com/cases/724151
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+- **C724155** — Toast and log use the singular for one customer moved (result by Mudassir Qamar) — https://tms.shopview.com/cases/724155
+  - "Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab." -> "Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab."
+
+## 1 need no wording fix (only the "Last checked" line and the AUTOMATION line, which were not written)
+
+- C724038 — A vendor invoice is due by the vendor's term and recalculated on change (result by Mudassir Qamar) — not yet seen: a new vendor invoice form in Parts
