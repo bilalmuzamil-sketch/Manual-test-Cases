@@ -1,29 +1,62 @@
-# Handoff — capture the QuickBooks "before" values for one ShopView release test
+# Script for ChatGPT — QuickBooks "before" capture for the ShopView Credit Terms release
 
-**What this is for.** ShopView is about to release a feature called Credit Terms. A test checks that the release does not
-re-send or change any invoice in QuickBooks. To check that afterwards, we need a "before" picture of the QuickBooks invoice
-list, taken now, before the release reaches ShopView's **staging** site (https://app.staging.shopview.com).
+Copy everything between the two lines into ChatGPT.
 
-**Where.** The QuickBooks Online company that ShopView **staging** is connected to (ShopView staging: Settings →
-Integrations → QuickBooks shows it as connected; the page does not name the company — use the company the QA team uses for
-staging).
+---
 
-**When.** Now, before the Credit Terms release is deployed to staging. Staging today runs build v26.48.2-9194140, without
-Credit Terms. If staging's version has changed by the time you start, stop and tell the QA lead.
+You are helping a QA team. Please do one careful, look-only task in QuickBooks Online and send back the result in the exact format
+at the end.
 
-**Do not change anything** in QuickBooks: no edits, no new invoices, no sending, no deleting. Look and capture only.
+**Why.** ShopView is about to release a feature called Credit Terms to its staging site (https://app.staging.shopview.com).
+One test checks that the release does not re-send or change any invoice in QuickBooks. To prove that later, we need a "before"
+picture of the QuickBooks invoice list now, before the release reaches staging.
 
-**What to capture.**
-1. In QuickBooks, open the invoice list (Sales → Invoices, or the equivalent list of all invoices). Show all dates and all statuses.
-2. Write down the **total number of invoices** in the list.
-3. Sort the list so the **most recently changed** invoices are at the top (or use "Last modified" if the list offers it), and
-   write down, for the newest 20: invoice number, customer, date, amount, status and last-changed date/time.
-4. Take screenshots of the list (top of the list, with the total visible) and of the sort/filter you used.
-5. Also look for invoices whose customer name starts with "ZZAUTOTEST SV-11638" and note any you find (there may be none).
+**Where.** The QuickBooks Online company that ShopView staging is connected to. (In ShopView staging, Settings → Integrations →
+QuickBooks shows it as connected, but does not name the company. Use the company the QA lead tells you is connected to staging.
+If you are not sure which company it is, stop and ask the QA lead.)
 
-**How to hand it back.** A short note with: the date and time you captured (with time zone), the QuickBooks company name,
-the total count, the table of the newest 20, and the screenshots. Send it to the QA lead, who will attach it to the test
-"Nothing is re-sent to QuickBooks at release".
+**Before you start.** Open https://app.staging.shopview.com in a browser and check the page's version (it is in the page source as
+`<meta name="app-version" ...>`). It should be **v26.48.2-9194140**. If it is different, Credit Terms may already be on staging:
+do not capture; tell the QA lead the version you saw.
 
-**After the release reaches staging,** the same capture is taken again and compared: same count (apart from invoices other
-people created in between), and none of the invoices captured here shows a newer last-changed date because of the release.
+**Rules.**
+- Look only. Do not edit, create, send, void, delete or re-sync anything in QuickBooks.
+- Do not change any QuickBooks setting, filter you can't put back, or connection.
+- Never paste passwords or sign-in codes into your answer.
+
+**Steps.**
+1. In QuickBooks Online, open the list of all invoices (Sales → Invoices, or Sales → All sales filtered to Invoices).
+2. Set the filters so **all** invoices show: Date = All dates, Status = All. Note any filter you could not set to "all".
+3. Write down the **total number of invoices** the list shows (the count at the top or bottom of the list).
+4. Sort so the **most recently changed** invoices are first (a "Last modified" / "Last updated" column, or the sort option for it).
+   If QuickBooks offers no such column, sort by invoice date, newest first, and say so.
+5. For the **top 20** invoices write down: invoice number, customer, invoice date, amount, status, last-changed date and time.
+6. Search the customer filter or the list for customers whose name starts with **"ZZAUTOTEST SV-11638"** and list any invoices
+   you find for them (there may be none — say "none").
+7. Take screenshots: (a) the top of the list with the total visible, (b) the filter/sort settings you used, (c) the search in step 6.
+8. Note the date, time and time zone when you captured.
+
+**What to send back.** Send the block below, filled in, plus the screenshots, to the QA lead. He will paste it into the Claude
+session that keeps the ShopView tests; that session adds it to the test "Nothing is re-sent to QuickBooks at release".
+Use exactly these headings so it can be read without guessing:
+
+```
+QB-BEFORE-CAPTURE
+Captured at: <YYYY-MM-DD HH:MM, time zone>
+ShopView staging version seen: <e.g. v26.48.2-9194140>
+QuickBooks company: <company name>
+Filters used: <date filter, status filter, anything not set to "all">
+Sorted by: <column and direction>
+Total invoices: <number>
+Top 20 (most recently changed first):
+invoice_no | customer | invoice_date | amount | status | last_changed
+<one line per invoice>
+ZZAUTOTEST SV-11638 invoices: <list, or "none">
+Problems or doubts: <anything that did not match these steps, or "none">
+END
+```
+
+**Later (not now).** After the Credit Terms release reaches staging, the QA lead may ask you to repeat exactly the same steps
+with the same filters and sort, and send a block headed `QB-AFTER-CAPTURE` in the same format, so the two can be compared.
+
+---

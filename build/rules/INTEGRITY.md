@@ -523,3 +523,5 @@ Rule count 116 → **117**.
   "release-day" tests (before/after a deployment) are done on staging, never production: the "before" values are taken on staging
   before the feature reaches staging, and the test runs on staging after it arrives. Rule count 120 → **121**. Index row added in
   CLAUDE.md §2; §1 unchanged (no admission requested).
+- **2026-12-03 — Rule 122 added (QA lead: "Yes standing rule: Test+QA branch code"):** every record this lane creates is named
+  "ZZAUTOTEST <QA branch code> <what it is>". Rule count 121 → **122**. Index row added in CLAUDE.md §2; §1 unchanged.

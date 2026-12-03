@@ -4365,3 +4365,17 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     should be taken on staging now. Already there ⇒ the window has passed: say so and ask how to proceed (never use production instead).
     **(d) EVERY SUITE.** Applies when authoring a new suite, when build-verifying one, and to any existing case of this kind that is
     touched. Production stays outside testing (107); this rule removes production from these tests, it never adds it.
+
+122. **EVERY RECORD WE CREATE IS NAMED WITH THE TEST TAG AND THE QA BRANCH CODE — "ZZAUTOTEST <QA branch code> <what it is>", e.g.
+    "ZZAUTOTEST SV-11638 Customer A" (all projects, every suite going forward; permanent; QA lead 2026-12-03).**
+    USER DIRECTIVE (2026-12-03, verbatim): *"I would suggest naming everything you create after the QA Branch code"* — then, asked
+    whether to make it a standing rule: *"Yes standing rule: Test+QA branch code"*.
+    **THE RULE:**
+    **(a) THE NAME.** Every record this lane creates on a QA site or on staging — customers, vendors, terms, roles, locations, work
+    orders' free-text names, invoice/vendor-invoice numbers we type, import files, notes — is named `ZZAUTOTEST <QA branch code> …`,
+    where the code is the feature's QA branch / epic code (e.g. `SV-11638`). `ZZAUTOTEST` stays first (Rules 6 and 107: it marks
+    throwaway data). Where a field is too short, keep both parts compact (e.g. a 21-character vendor invoice number `ZZAUTO-SV11638-A`).
+    **(b) STAGING TOO.** Records made on staging for a feature (for example Rule 121 "before" values) carry that feature's QA branch
+    code, so anyone can trace them to the feature at a glance.
+    **(c) TESTS NAME THEM.** When a test names such a record, it uses the exact name read back from the screen (Rule 112 for later
+    identifier corrections).
