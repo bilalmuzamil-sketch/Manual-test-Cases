@@ -58,3 +58,12 @@ Results: 220 now, 0 lost, 0 changed since the before-read.
 ## Close (3 Dec 2026)
 QA lead: C724021, C724024, C724038 → "Option B" (left unchanged; not part of the hand-over); Vladimir's two stay → "OK".
 Hand-over: 336 READY tests in TMS folder 91454 (run 59 "Credit Terms - Execution").
+
+## Rule 121 and the On-Hold folder (3 Dec 2026, QA lead)
+- Rule 121 saved (`build/rules/RULES-61-ONWARD.md`, index row in CLAUDE.md, `build/rules/INTEGRITY.md`): release-day tests are done on
+  staging. C724041, C724087, C724092, C724099 now say staging (app.staging.shopview.com) and "before the Credit Terms release reached
+  staging"; marker `AUTOMATION: HOLD - needs the before values taken on staging before Credit Terms reaches staging; run on staging
+  after it arrives` (`apply/staging4.py`). Staging is at v26.48.2-9194140, which does not contain Credit Terms yet, so the "before"
+  values can still be taken there.
+- Folder "On-Hold - Unblock them" (10000169) under Credit Terms holds every held test: the 4 staging tests, the 3 AccountingHub tests,
+  C724096, C10005505, and the Public API folder (10000168, moved inside whole) with its 10 tests (`apply/onhold_folder.py`).

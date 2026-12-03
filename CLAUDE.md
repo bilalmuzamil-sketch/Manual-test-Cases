@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **120 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **121 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -223,7 +223,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71). Full text: `build/rules/RULES-21-40.md` rule 38.
 
-## 2 · THE RULE INDEX — all 120 rules, and where each one lives
+## 2 · THE RULE INDEX — all 121 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -368,6 +368,7 @@ rule. Generated from the split files' own headers.
 | **118** | NOTHING HALTS, STOPS OR WASTES TIME — work around every blocker the same turn (107, incl. shared-account workarounds), ask in parallel never instead, fix failing tools at once; only an empty queue, a decision already put to him with nothing else left, or a gated blocker with no workaround may stop the work (QA lead, 2026-10-28) |
 | **119** | EVERY LINE OF A TEST CASE SERVES THAT ONE TEST — preconditions, steps and expected result; a test that needs setup keeps PRECONDITIONS (what must be true) and a separate, plain numbered SETUP (how, in the build's labels, one item per thing to make) (QA lead, 2026-11-03) |
 | **120** | EVERY REFERENCE TO RECORDED WORK NAMES ITS FILE — an open question, a past pass, a draft or a register entry is pointed at by its full repo path in backticks, the branch when it is not this session's, and the link of any Doc or Sheet, each with plain words of what it holds; check the path exists before naming it (100) (QA lead, 2026-11-04) |
+| **121** | "RELEASE-DAY" TESTS ARE DONE ON STAGING, NEVER ON PRODUCTION — a test that checks what a release does to existing data takes its "before" values on staging before the feature reaches staging and runs on staging after it arrives; check staging's build first; every suite going forward (QA lead, 2026-12-03) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

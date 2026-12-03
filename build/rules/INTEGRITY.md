@@ -519,3 +519,7 @@ Rule count 116 → **117**.
   "Name each file by its path (120)". To stay under the §1 cap two paths in §1 were shortened to names that still resolve (pointers
   kept, full paths unchanged elsewhere): `python3 build/testing-tools/plain_check.py <draft>` → `plain_check.py <draft>` (full command
   in rule 103) and `build/APP-ACTIONS-PLAYBOOK.md` §A → "playbook §A" (full path in §4 and §6 of CLAUDE.md). §1 = 19,992 bytes.
+- **2026-12-03 — Rule 121 added (QA lead's explicit instruction, "Save it as a rule for going forward too for new testing suites"):**
+  "release-day" tests (before/after a deployment) are done on staging, never production: the "before" values are taken on staging
+  before the feature reaches staging, and the test runs on staging after it arrives. Rule count 120 → **121**. Index row added in
+  CLAUDE.md §2; §1 unchanged (no admission requested).

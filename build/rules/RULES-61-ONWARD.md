@@ -4341,3 +4341,27 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     **(d) MEASURED, NOT REMEMBERED.** Before naming a file, check it exists at that path on that branch (`ls`, or
     `git show origin/<branch>:<path>`) in this session (100). A path from memory or another session's report is not named until checked.
     Adds to 98 and 99 (every ask is self-contained).
+
+121. **"RELEASE-DAY" TESTS ARE DONE ON STAGING, NEVER ON PRODUCTION — A TEST THAT CHECKS WHAT A RELEASE DOES TO EXISTING DATA TAKES
+    ITS "BEFORE" VALUES ON STAGING BEFORE THE FEATURE REACHES STAGING, AND RUNS ON STAGING AFTER IT ARRIVES
+    (all projects, every suite going forward; permanent; QA lead 2026-12-03).**
+    USER DIRECTIVE (2026-12-03, verbatim): *"Our process is to first test on QA environment and then on staging and only after that it
+    is released to production, so you can ALWAYS consider such tests to be done on STAGING which you believe needs to be done on
+    production, so what you need to do on production before the deployment on production you can do that on staging. Such test cases
+    should always be tested on staging and you can take the site sata from STAGING instead of live site before the deployment to
+    staging."* — then: *"Save it as a rule for going forward too for new testing suites"*. Given about four Credit Terms tests
+    (C724041, C724087, C724092, C724099) that were held as "run on production after the release".
+    **THE RULE:**
+    **(a) THE PATH IS QA SITE → STAGING → PRODUCTION.** Any test that would need production before and after a deployment ("nothing
+    changes at release", "an old record keeps its value on release day", "nothing is re-sent at release") is a STAGING test: the
+    "before" values (and screenshots) are taken on staging before the feature is deployed to staging, and the test runs on staging
+    after the deployment.
+    **(b) WORDING.** Preconditions name staging (https://app.staging.shopview.com) and "before the <feature> release reaches staging";
+    never production or "the live app". While the deployment has not happened, the marker is
+    `AUTOMATION: HOLD - needs the before values taken on staging before <feature> reaches staging; run on staging after it arrives`.
+    The Expected keeps the source's words (57/114); only the environment in Preconditions/Steps and the marker change.
+    **(c) CHECK WHERE THE FEATURE IS FIRST.** Before writing or verifying such a test, read staging's build marker and check whether
+    the feature's code is in it (the feature branch merged into `develop` at that commit). Not there yet ⇒ the "before" values can and
+    should be taken on staging now. Already there ⇒ the window has passed: say so and ask how to proceed (never use production instead).
+    **(d) EVERY SUITE.** Applies when authoring a new suite, when build-verifying one, and to any existing case of this kind that is
+    touched. Production stays outside testing (107); this rule removes production from these tests, it never adds it.
