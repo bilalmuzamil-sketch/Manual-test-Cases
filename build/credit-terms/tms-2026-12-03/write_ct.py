@@ -31,7 +31,7 @@ def render(c):
     steps = "<ol>" + "".join(f"<li>{e(s)}</li>" for s in c["steps"]) + "</ol>"
     exp = "".join(f"<p>Step {b['step']}:</p><ul>" + "".join(f"<li>{e(r)}</li>" for r in b["results"]) + "</ul>" for b in c["expected"])
     if c.get("note"): exp += f"<p></p><p>{e(c['note'])}</p>"
-    exp += f"<p></p><p>{e(c['automation'])}</p>"
+    if c.get("automation"): exp += f"<p></p><p>{e(c['automation'])}</p>"   # Vladimir's own cases carry none (Rule 143)
     return {"title": c["title"], "preconditions": pre, "steps": steps, "expected": exp, "refs": c.get("refs") or ""}
 
 def repair(cid, r):
@@ -55,7 +55,7 @@ def gates(cases):
         if sorted(b["step"] for b in c["expected"]) != list(range(1, len(c["steps"]) + 1)): bad.append(f"{k}: steps vs results")
         if re.search(r"[<>]", t): bad.append(f"{k}: angle bracket")
         if re.search(r"\b(C?7\d{5}|100\d{5})\b", t): bad.append(f"{k}: case id in tester text")
-        if not (c.get("automation") or "").startswith("AUTOMATION:"): bad.append(f"{k}: AUTOMATION line")
+        if c.get("owner_format") != "vladimir" and not (c.get("automation") or "").startswith("AUTOMATION:"): bad.append(f"{k}: AUTOMATION line")
         if not c.get("refs"): bad.append(f"{k}: refs")
         for p in c.get("pictures") or []:
             if p not in PIC: bad.append(f"{k}: picture not uploaded {p}")
@@ -68,8 +68,8 @@ def main():
     plan = []
     for cid, r in RP.items():
         if ONLY and cid not in ONLY: continue
-        if r["skip"]: continue
         c = dmap.get(cid)
+        if r["skip"] and not (c and c.get("owner_format") == "vladimir" and r["live"]["automation_status"] != 3): continue
         if c and c["verdict"] == "DELETE": plan.append(("delete", cid, None))
         elif c and c["verdict"] == "UPDATE": plan.append(("update", cid, render(c)))
         else: plan.append(("repair", cid, repair(cid, r)))
@@ -80,6 +80,22 @@ def main():
     print("plan", Counter(p[0] for p in plan), "| gate failures", len(g)); [print("  ", x) for x in g[:40]]
     if not APPLY or g: return
     t = TMS(log_path=LOG); res = {"done": [], "skipped_locked": [], "mismatch": []}
+    FOLD = {}
+    def folder(name):   # "Miscellaneous" / "Miscellaneous/Design — how it looks" under suite folder 91454 (QA lead 3 Dec: a separate folder)
+        if str(name).isdigit(): return int(name)
+        if name in FOLD: return FOLD[name]
+        parent = 91454
+        for part in name.split("/"):
+            kids = {n["name"]: n["id"] for n in walk(t.tree(1)) if n.get("parent_id") == parent}
+            if part not in kids:
+                code, d = t.create_section(1, part, parent_id=parent); d = (d or {}).get("data", d) or {}
+                if code >= 300: sys.exit(f"folder create failed {part}: {code}")
+                kids[part] = d["id"]
+            parent = kids[part]
+        FOLD[name] = parent; return parent
+    def walk(nodes):
+        for n in nodes:
+            yield n; yield from walk(n.get("children", []))
     for op, cid, body in plan:
         if op != "create":
             got = t.case(int(cid)); got = got.get("data", got); lv = RP[cid]["live"]
@@ -88,7 +104,7 @@ def main():
         if op == "delete":
             code, _ = t.delete_case(int(cid)); res["done"].append((op, cid, code)); continue
         if op == "create":
-            sec, b = body; code, d = t.create_case(int(sec), case_payload(template=1, priority=2, type=7, test_layer=1, **b))
+            sec, b = body; code, d = t.create_case(folder(sec), case_payload(template=1, priority=2, type=7, test_layer=1, **b))
             d = (d or {}).get("data", d) or {}
             if code >= 300 or not d.get("id"): res["mismatch"].append((cid, f"create {code}")); continue
             key, cid, body = cid, str(d["id"]), b
