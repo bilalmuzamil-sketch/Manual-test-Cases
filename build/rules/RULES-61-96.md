@@ -3540,6 +3540,15 @@ Verbatim: *"Keep both, so when its time to create questions, just ask me which f
 3. Every report's "Waiting on the PO" (Rule 132) reads the answers from whichever format the suite uses.
 4. Sheets already sent stay sheets until answered (QA lead, 16 Nov 2026: "Leave them as they are").
 
+**Amended 3 Dec 2026 (QA lead, permanent; replaces "the other questions keep their numbers" in the 13 Nov amendment and in the 16 Nov
+question-page amendment):** *"when you delete the questions going forward you always keep the Google doc showing the Questions with correct
+sequence number like 1,2,3,4 and not like this 1, 3, 5"* (Credit Terms sheet; he renumbered it himself). After any question row (or question-page
+document) is deleted, the remaining questions are numbered again 1, 2, 3 … in sheet order, in the same pass. Then every reference to an old number
+is corrected the same day: the welcome text, block headers, any question's own text, our case notes and AUTOMATION hold lines ("waiting on the PO
+(question N)"), `build/PO-QUESTIONS-OPEN.md`, and the suite's files; an old-to-new map is kept in the suite's folder. A reference to a removed
+question is reworded to name its topic, never its old number.
+
+
 ## 132 · EVERY UNANSWERED PO QUESTION IS IN EVERY REPORT UNTIL IT IS ANSWERED — NEVER MISSED (all projects, permanent)
 
 **Ordered by the QA lead, 20 Oct 2026, verbatim:** *"This is the best thing please make it a permanent rule for yourself that when you
@@ -3773,3 +3782,18 @@ rules."* Worded back to him and approved as permanent ("Permanent rule (Recommen
 3. **A case the QA lead created (created under his account by us)** takes our formatting rules (Rule 117 and its amendments) whenever that
    makes it better and easier for a manual tester to run; a pure style change that does not help the tester is not made.
 4. Every pass report says, per case changed, whose format it kept.
+
+## 144 · EVERY TECH-PLAN-VERSUS-PRD CONTRADICTION GOES ON THE PO QUESTION SHEET, EVEN WHEN THE PRD IS CLEAR (all projects, permanent)
+
+Ordered by the QA lead, 3 Dec 2026 (Credit Terms): *"If there is any TechPlan VS PRD contradiction that should be the part of the question sheet
+too."* Recorded on his "Yes record the rule above" to the wording put to him: every tech-plan-versus-PRD contradiction goes on the PO question
+sheet, even when the PRD is clear.
+
+1. Every place where the engineering tech plan (or any engineering document or code read for a feature) says something different from the PRD
+   becomes a question on that suite's PO sheet (Rule 131 format: topic, (a)/(b)/(c) with our suggestion first, what we know today quoting both
+   sides, where we found it) — including a stale line inside the plan, a code example that disagrees with the plan's own decision, and wording
+   in the PRD that the plan says is out of date. "FYI only, the PRD is clear" is not an outcome any more (this narrows lesson L-20 for plan
+   contradictions).
+2. Where the PRD is clear, the cases follow the PRD and are not held; the question says "Our test follows the spec". Where the PRD is silent or
+   ambiguous, Rules 58/96 still apply (the case is held).
+3. Every pass that reads a tech plan lists its contradictions and the question number each became.
