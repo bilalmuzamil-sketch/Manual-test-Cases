@@ -54,3 +54,7 @@ finding aid only; every label below was confirmed on screen.
 4 production after release, 1 organization with no settings record, 1 customer delete); 3 still "HOLD - not yet build-verified"
 (C724021, C724024, C724038 — they have results); 2 Vladimir Tomovic's (C10005197, C10005198), never changed.
 Results: 220 now, 0 lost, 0 changed since the before-read.
+
+## Close (3 Dec 2026)
+QA lead: C724021, C724024, C724038 → "Option B" (left unchanged; not part of the hand-over); Vladimir's two stay → "OK".
+Hand-over: 336 READY tests in TMS folder 91454 (run 59 "Credit Terms - Execution").

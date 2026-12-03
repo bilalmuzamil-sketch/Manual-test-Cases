@@ -2972,3 +2972,4 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 3. 10 Public API tests held as not manually testable — move to their own folder? (A recommended)
 4. QuickBooks test company and AccountingHub on the test site, to finish the partly checked tests.
 5. C724144 (blank new vendor invoice not offered by the build) — question for Chris Ward's sheet? (A recommended)
+- **Closed 3 Dec 2026 (QA lead):** asks 1–5 above answered ("Option B", "OK", "Option A" with a reviewable folder name, "OK", "Option B") and carried out — see `build/credit-terms-bv/README.md`. Follow-up asks: C724021, C724024, C724038 (have results, still "not yet build-verified") → "Option B": left as they are, out of the hand-over; Vladimir's C10005197, C10005198 stay where they are → "OK". Nothing open for Credit Terms build verification.
