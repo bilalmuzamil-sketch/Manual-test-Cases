@@ -165,3 +165,7 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
   added; every plan-vs-PRD contradiction added (Rule 144); the QA lead renumbered the sheet 1-19 and every reference was corrected the same day
   (sheet text, 17 TMS cases' notes and hold lines via renumber_tms.py, PO-QUESTIONS-OPEN; map QUESTION-RENUMBER-MAP-2026-12-03.json).
 - Open: questions 1-19 unanswered; held cases 724206-724209 (q1-q4), 10005498 (q11); q5 named by 7 look cases.
+- Final photograph after the question-number fix (`snap-after2-2026-12-03.json`): the 17 cases are the only case changes (ours); every earlier
+  result is still there. Mudassir Qamar started executing run 59 at 11:54 UTC (after our run refresh at 11:48): 35 Passed results on the new
+  versions, comments name the QA branch. One of them (723867, Passed 11:54:21) was on a case whose note we reworded for the renumbering at about
+  11:55; its result stayed (TMS keeps status and results when an entry moves version).
