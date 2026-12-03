@@ -24,3 +24,6 @@ numbering 1-19 as renumbered by the QA lead on 3 Dec; old numbers in ../tms-2026
 | 17 | Edit after another user deactivated the term | "17. (a) \"Reactivate this term to edit it.\"" |
 | 18 | New term in already open screens | "18. (a) After that user reloads or reopens the screen." |
 | 19 | A/R dashboard in S11-R14 | "19. (a) Yes, drop it. Nothing to test there." |
+| 20 | Message for a name differing from a standard term only in accents | "20. (b) \"A term called Net 30 already exists.\" S3-R9 is fixed in v12." |
+| 21 | New term in a screen opened again without a reload | "21. (b) Only after a page reload. S3-R7 is fixed in v12." |
+| 22 | "Balance" in the Over Credit rule | "22. (a) Yes. \"Balance\" is the amount owed that SV-9493 uses, and S9-R1 now says so in v12." |
