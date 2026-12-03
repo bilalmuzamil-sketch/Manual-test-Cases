@@ -1,0 +1,39 @@
+# Credit Terms — build verification on QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), 3 Dec 2026
+
+**Order (QA lead, 3 Dec 2026):** build-verify TMS folder 91454 (https://tms.shopview.com/projects/1/library?section=91454) on
+https://sv-11638-credit-te-fedc26.qa.shopview.com, working in TMS (TestRail is replaced), and **do not change any test that has a
+result in any run**. Answers: documents "Without" (the test-writing session read PRD v10 and the 3 Dec tech plan today); Setup
+"Say what must exist" (no Setup click lists); the writing session had finished; tests with results: "Yes, list only".
+
+**Product code:** `feature/SV-11638-credit-terms` at the build marker's commit `ab5ea0b3dd` (worktree /home/user/shopview-ct) —
+finding aid only; every label below was confirmed on screen.
+
+## What was done
+1. Read-only survey of the folder and of every run (`tms/survey.py` → `tms/survey-91454.json`, `tms/survey-91454-v2.json`), full
+   bodies (`tms/bodies-v1.json`, `tms/bodies-v2.json`). 360 tests; results keep arriving while Mudassir runs run 59.
+2. Screen walk, probes `probe/c01`–`c20` (text + screenshots + `probe/logs/`). Labels: `build/OBSERVED-UI-LABELS-sv-11638-credit-te-fedc26.md`.
+   One slip: `Deactivate` on Net 20 acts with no confirmation; it was reactivated at once (c02/c03) and the Credit Terms Log shows both rows.
+3. Plan (`apply/plan.py` → `apply/plan.json`, `apply/plan-info.json`, `apply/skip.json`): for every test with no result and not
+   Vladimir's — the route to the starting screen in the build's labels, wrong labels corrected ("Create Work Order", the New Work
+   Order window's "Save", Imports instead of "Data Import", Parts → Vendor Invoices, the Reverse "Warning" window, "Create Custom
+   Role", the vendor invoice pencil), the "Last checked" (or "Partly checked") line and the AUTOMATION line. Expected results untouched.
+4. Gates on the planned text (`gates.py`, `check_tester_runnable.py --bodies`, `label_check.py`): clean except the held tests listed below.
+5. Guarded write (`apply/apply.py`, log `apply/write-log.jsonl`): before each write, no result on the test in runs 59/8 or any newer
+   run, and the live version unchanged since the plan; every write read back. Then runs 59 and 8 moved only the written tests to
+   their new versions (`update-version`; status and results stay).
+6. Tests with results: checked the same way, **not written**; what each would get is in `RESULTS-TESTS-NOT-CHANGED-2026-12-03.md`.
+
+## Outcome (live read after the write, 3 Dec 2026 ~15:25 UTC)
+- 360 tests in the folder. **243 written**, every one read back equal: 223 `AUTOMATION: READY`; 20 held (10 Public API tests →
+  "not manually testable"; 3 AccountingHub; 1 new vendor invoice C724144; 6 earlier holds kept as written by the writing session).
+  21 of the 243 say "Partly checked" (13 QuickBooks side, 3 production steps, 3 AccountingHub, 1 QuickBooks + production, 1 new vendor invoice).
+- **Not written: 117** — 86 had a result when the plan was made, 29 got one before their turn came (skipped by the guard), 2 are
+  Vladimir Tomovic's (C10005197, C10005198). The 115 with results are listed in `RESULTS-TESTS-NOT-CHANGED-2026-12-03.md`
+  (17 with a wrong button/menu name, 95 lacking only the route, 3 needing nothing).
+- **Results:** 148 before, 203 after; 0 lost, 0 changed (`tms/survey-91454-v2.json` vs `tms/survey-91454-after.json`).
+  26 tests got a result from Mudassir 1–2 minutes AFTER they were written (15:21–15:23 UTC, about one every 3–4 seconds):
+  `apply/written-then-result.json`. Nothing was written to a test that had a result at the moment of writing.
+- Runs: run 59 moved 219 written tests to their new versions, run 8 moved 211 (the rest are not in run 8 or had a result).
+  Nightly runs untouched.
+- Gates on the live text of the 243: route gate and label check clean except the held tests C724058, C724084, C724085, C724144;
+  tester-runnable gate flags only the word "API" in the 10 Public API tests.
