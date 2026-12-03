@@ -37,3 +37,20 @@ finding aid only; every label below was confirmed on screen.
   Nightly runs untouched.
 - Gates on the live text of the 243: route gate and label check clean except the held tests C724058, C724084, C724085, C724144;
   tester-runnable gate flags only the word "API" in the 10 Public API tests.
+
+## QA lead's answers (3 Dec 2026) and what was done
+1. "Option B" → all 112 tests with results that needed a wording fix were written (names, routes, last-checked line, AUTOMATION line),
+   version-guarded and read back (`apply/plan2.json`, `apply/write2-log.jsonl`). Their run entries were NOT moved: each result stays
+   on the version that was tested. 3 tests with results had no wording change and were not written: C724021, C724024, C724038.
+2. "OK" (the 26 marked just after updating).
+3. "Option A (name that folder accordingly so that manual tester can review them)" → folder 10000168 "Public API tests — need a
+   request tool (manual testers: review, and run them if you can)" under Credit Terms; the 10 tests moved there (`apply/api_folder.py`).
+4. "OK". 5. "Option B" → C724144 rewritten to start from receiving parts on a purchase order (same three steps; Expected unchanged
+   apart from the last-checked and AUTOMATION lines); runs 59 and 8 moved to its new version (`apply/rewrite_724144.py`).
+6. "OK".
+
+## Final state (live read `tms/survey-91454-final.json`, `tms/bodies-final.json`)
+360 tests: 336 READY (335 "Last checked", 20 "Partly checked" across READY and held); 19 held (10 Public API, 3 AccountingHub,
+4 production after release, 1 organization with no settings record, 1 customer delete); 3 still "HOLD - not yet build-verified"
+(C724021, C724024, C724038 — they have results); 2 Vladimir Tomovic's (C10005197, C10005198), never changed.
+Results: 220 now, 0 lost, 0 changed since the before-read.
