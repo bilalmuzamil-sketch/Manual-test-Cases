@@ -180,3 +180,12 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
   10005505 (customer deleted during a move) is held until the build shows that Delete on the customer page removes a customer.
 - No manual case: answer 10 (a blank stored term stays blank) — a tester cannot make a blank term after release.
 - New questions 20-22 on the sheet (rows 31-33, light orange; Rule 144, plan vs PRD v11). No case held on them.
+
+### 3 Dec 2026, late afternoon — answers 20-22, PRD v12, design version 1796303444-b88a
+- PRD v12 (Chris Ward 13:59Z "QA test case answers round 2"): S3-R7 reload only, S3-R9 "Nét 30" gets "A term called Net 30 already exists.",
+  S9-R1 balance = SV-9493 amount owed. Design: 4 boards changed (answers 1, 2, 11 applied; answers 3 and 4 captions not yet), 3 pictures redrawn
+  (ct-p1-02, ct-p4-03, ct-p2-05; `design-2026-12-03/DESIGN-CHANGE-2026-12-03-PM.md`); redrawn pictures uploaded, picture-ids.json updated.
+- TMS round 2 (Rule 142 compare clean: 110 results before, none lost; 22 new results by Mudassir during the write): 10005507, 10005515, 724164
+  rewritten; 723877, 723878, 723887, 723972, 723974, 724095, 724159 picture swapped. Runs 59/8 moved to the new versions.
+  Re-test list for Mudassir (Passed before their picture was redrawn): 723877, 723878, 723887 (run 59).
+- No question open. Tech plan impact sheet: TECH-PLAN-IMPACT-SHEET-2026-12-03.md.
