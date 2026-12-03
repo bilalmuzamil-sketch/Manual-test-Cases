@@ -169,3 +169,14 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
   result is still there. Mudassir Qamar started executing run 59 at 11:54 UTC (after our run refresh at 11:48): 35 Passed results on the new
   versions, comments name the QA branch. One of them (723867, Passed 11:54:21) was on a case whose note we reworded for the renumbering at about
   11:55; its result stayed (TMS keeps status and results when an entry moves version).
+
+### 3 Dec 2026, afternoon — Chris Ward's answers 1-19 and PRD v11 (QA lead: "Named set (Recommended)"; run 59 "Move + list to re-test")
+- PRD Confluence 963346440 v11 (Chris Ward, 3 Dec 13:06Z, "QA test case answers 2026-12-03"), read in full; diff `sources/PRD-DIFF-v10-to-v11-2026-12-03.txt`.
+  Design canvas unchanged (Chris's promised fixes for answers 1 and 11 not in it yet). Answers: `po-answers-2026-12-03/CHRIS-ANSWERS-2026-12-03.md`.
+- TMS (`po-answers-2026-12-03/`, Rule 142 photographs before/after, compare clean: 102 results before and after, none lost): 5 held design-version
+  cases deleted (724206-724209, 10005498; their untested entries left runs 59 and the nightly runs, none had a result); 13 updated (724164, 724177,
+  the 7 look cases now judged by the build pictures per answer 5, 724051, 10005497, 724046, 10005495); 12 new in Miscellaneous 10000167
+  (10005504-10005515), added to run 59. Runs 59 and 8 moved to the new versions; none of the changed cases had a result, so nothing to re-test.
+  10005505 (customer deleted during a move) is held until the build shows that Delete on the customer page removes a customer.
+- No manual case: answer 10 (a blank stored term stays blank) — a tester cannot make a blank term after release.
+- New questions 20-22 on the sheet (rows 31-33, light orange; Rule 144, plan vs PRD v11). No case held on them.
