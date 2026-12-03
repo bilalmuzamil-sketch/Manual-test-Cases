@@ -2965,3 +2965,10 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - **CO-6 (both) — BUILD VERIFICATION BLOCKED (Rule 85):** neither suite has a QA build/environment yet, so build verification cannot start. Both are SOURCE-VERIFIED ONLY. Run skill 11 when a build lands.
 
 </details>
+
+## Credit Terms build verification (TMS folder 91454, test site sv-11638-credit-te-fedc26), 3 Dec 2026 — open asks
+1. 17 tests with results name a button/menu the site lacks (list: `build/credit-terms-bv/RESULTS-TESTS-NOT-CHANGED-2026-12-03.md`) — fix names after the run? (A recommended)
+2. 26 tests marked by Mudassir 1–2 minutes after being updated (`build/credit-terms-bv/apply/written-then-result.json`) — information only.
+3. 10 Public API tests held as not manually testable — move to their own folder? (A recommended)
+4. QuickBooks test company and AccountingHub on the test site, to finish the partly checked tests.
+5. C724144 (blank new vendor invoice not offered by the build) — question for Chris Ward's sheet? (A recommended)
