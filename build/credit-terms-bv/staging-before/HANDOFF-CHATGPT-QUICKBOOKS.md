@@ -19,7 +19,7 @@ Credit Terms. If staging's version has changed by the time you start, stop and t
 3. Sort the list so the **most recently changed** invoices are at the top (or use "Last modified" if the list offers it), and
    write down, for the newest 20: invoice number, customer, date, amount, status and last-changed date/time.
 4. Take screenshots of the list (top of the list, with the total visible) and of the sort/filter you used.
-5. Also look for invoices whose customer name starts with "ZZAUTOTEST CT-R121" and note any you find (there may be none).
+5. Also look for invoices whose customer name starts with "ZZAUTOTEST SV-11638" and note any you find (there may be none).
 
 **How to hand it back.** A short note with: the date and time you captured (with time zone), the QuickBooks company name,
 the total count, the table of the newest 20, and the screenshots. Send it to the QA lead, who will attach it to the test

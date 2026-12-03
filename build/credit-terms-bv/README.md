@@ -73,3 +73,5 @@ Taken on staging v26.48.2-9194140 (no Credit Terms yet) at Staging Heavy Duty - 
 (records, values, screenshots `staging-before/b*/`). The four tests C724041, C724087, C724092, C724099 now name those records and
 values in their preconditions (`apply/before_values_to_tests.py`; Expected, steps, last-checked and AUTOMATION lines unchanged; still
 held until Credit Terms reaches staging). The QuickBooks invoice list is handed to ChatGPT: `staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`.
+- Renamed the same day after the QA branch code (QA lead): staging records "ZZAUTOTEST SV-11638 …", vendor invoice
+  "ZZAUTO-SV11638-A"; tests C724041, C724087, C724092 updated (`apply/rename_in_tests.py`), C724099 named none.
