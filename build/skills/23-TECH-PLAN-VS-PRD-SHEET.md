@@ -1,4 +1,4 @@
-# Skill 23 — The Tech plan vs PRD sheet (for every new testing suite that has a tech plan)
+# Skill 23 — The PRD and tech plan differences sheet (for every new testing suite that has a tech plan)
 
 **Ordered by the QA lead, 3 Dec 2026** (Credit Terms): *"Good save this as an example of Tech plan VS PRD sample to create for other new upcoming
 testing suites."* Context: a developer said following the PRD alone would have caused no loss, ignoring the tech plan. The QA lead asked
@@ -6,7 +6,7 @@ what in the tech plan differed from the PRD and other sources, what it made us c
 was right, and examples where the PRD was right and the plan was wrong.
 
 **Worked example (the sample — copy it, never edit it):**
-- Frozen sample: https://docs.google.com/spreadsheets/d/1zK3Hgzo_w_S3dyzIA8gvHlHnCD4Vux28_02BQ_TVJHM ("SAMPLE – Tech plan vs PRD sheet … do not edit")
+- Frozen sample: https://docs.google.com/spreadsheets/d/1zK3Hgzo_w_S3dyzIA8gvHlHnCD4Vux28_02BQ_TVJHM ("SAMPLE – PRD and tech plan differences sheet … do not edit"; neutral wording as approved by the QA lead, 3 Dec 2026: "Good Save it as an updated example for future.")
 - The live Credit Terms sheet it was copied from: https://docs.google.com/spreadsheets/d/1Lj6A1VrB8DXe-adWxM9qhD2k-DxDfKHQxgxZqHZQKco
 - Its evidence in the repo: `build/credit-terms/tms-2026-12-03/TECH-PLAN-FINDINGS-2026-12-03.md` (every plan row, verbatim),
   `build/credit-terms/po-answers-2026-12-03/CHRIS-ANSWERS-2026-12-03.md`, `build/credit-terms/sources/PRD-DIFF-v10-to-v11…`, `…v11-to-v12…`,
@@ -27,7 +27,7 @@ reflect the answers, so every row can say what was changed. If the PO has not an
 5. The design, where it took a side (for example a design caption that agreed with the old PRD text).
 
 ## The sheet: three tabs, in this order (copy the sample and replace the rows)
-Title: "<Feature> – what the tech plan showed that the PRD did not (<date>)". Owner: the QA lead's account. Plain words for a non-technical reader
+Title: "<Feature> – PRD and tech plan differences and how each was settled (<date>)". Owner: the QA lead's account. Plain words for a non-technical reader
 (Rules 7, 9): no code names, no file paths, no API paths in tester-facing columns; TMS numbers are fine and are written with the link pattern
 once in the header (https://tms.shopview.com/cases/NUMBER).
 
@@ -36,23 +36,24 @@ corrected (TMS numbers); test cases added (TMS numbers); High / Medium / Low cou
 real defects (the build follows the plan, the PO chose the PRD); the two kinds of damage avoided — (1) a wrong build passing our old cases,
 (2) a correct build being reported as a bug; what is still open; where the evidence is; the question sheet link.
 
-**Tab 2 · PRD vs Tech Plan – who was right** (one row per finding, grouped and colour-coded in column A):
-- **A. PRD correct, tech plan wrong** (green) — the PO kept the PRD. Following only the plan would have given cases that pass defects.
-- **B. Tech plan correct, PRD wrong or out of date** (red) — the PO changed the PRD to match the plan. Following only the PRD would have given
-  false bug reports on correct code.
-- **C. PRD silent, tech plan filled the gap** (orange) — the PO confirmed the plan (or there was no disagreement). Following only the PRD would
-  have left built behaviour untested.
-- **D. Neither** (grey) — the same thing in different words, or our own case was wrong.
+**Tab 2 · PRD and Tech Plan – how each was settled** (one row per finding, grouped and colour-coded in column A):
+- **A. <PO> kept the PRD's description** (green) — using only the tech plan, the cases would not have checked the agreed behaviour.
+- **B. <PO> updated the PRD to match what the engineers built** (light blue) — using only the earlier PRD version, the agreed behaviour would
+  have been reported as a bug.
+- **C. The tech plan covered a detail the PRD did not mention yet; <PO> confirmed it** (orange) — using only the PRD, built behaviour would
+  have had no case.
+- **D. Same meaning in both, or our own test case needed correcting** (grey).
 A finding that is partly A and partly B (Credit Terms finding 1) gets a row in each group, marked "(partly)".
 Columns: Group · Finding (row number on the Findings tab) · Topic · **Example: what a tester does and sees** (a concrete, made-up scenario with
-values and dates a tester could run) · What the PRD said · What the tech plan said · Who was right (and the question number / PRD version that
-settled it) · If we had followed ONLY the PRD · If we had followed ONLY the tech plan. Last row: Totals per group and the two "only" verdicts.
+values and dates a tester could run) · What the PRD said · What the tech plan said · How <PO> settled it (and the question number / PRD version)
+· If our cases had used only the PRD (version N) · If our cases had used only the tech plan. Last row: Totals per group and the two "only" lines.
 
 **Tab 3 · Findings** (one row per finding, numbered): # · Topic · What the tech plan said · What the PRD or other sources said · How it was
-settled · What we changed in the test cases (TMS numbers, changed / new / deleted / held) · What could have gone wrong without the change ·
-Risk (High / Medium / Low, conditional colours) · Kind of difference (plan behind the PRD, plan differs from PRD, stale line inside the plan,
-plan contradicted itself, plan adds behaviour the PRD did not state, plan stricter than the PRD, PRD out of date, different words for the same
-thing, plan showed our case was wrong, plan gave the detail a tester needs, plan names a screen the PRD covers only in general).
+settled · What we changed in the test cases (TMS numbers, changed / new / deleted / held) · What the update protects against ·
+Risk (High / Medium / Low, conditional colours) · Kind of difference, in neutral words only: documents written at different times; tech plan
+describes it differently from the PRD; two parts of the tech plan describe it differently; tech plan covers a detail the PRD did not mention
+yet; tech plan's rule covers more than the PRD's wording did; screen removed by another feature after the PRD was written; different words
+for the same figure; our own test case needed correcting; tech plan gives the detail a tester needs; tech plan names a specific printout.
 
 ## Risk rating (the same scale every time)
 - **High** — without the change a wrong build passes on money, dates, customer data or an integration (QuickBooks, AccountingHub, payments),
@@ -60,8 +61,16 @@ thing, plan showed our case was wrong, plan gave the detail a tester needs, plan
 - **Medium** — a user-visible rule is untested or a false bug would cost a developer and QA cycle.
 - **Low** — wording, a message, or something no manual case can reach.
 
+## Wording: neutral, never blame (QA lead, 3 Dec 2026: "I do not want the wording to be like this which says PRD was wrong or to blame the PRD creator")
+- Never write that the PRD, the tech plan or anyone who wrote them was "wrong", "out of date", "stale", "contradicted itself" or "to blame",
+  and never ask or answer "who is to blame". Describe what each document said, when, and how the PO settled it ("kept the PRD's
+  description", "updated the PRD to match what was built", "the tech plan covered a detail the PRD did not mention yet").
+- Say on the Summary that a PRD and a tech plan are written at different times and for different readers, so differences are expected.
+- Group colours are neutral (green, light blue, orange, grey); no red for a document or a person. Red/High is only for the Risk column.
+- "What the update protects against" is phrased as what our cases would have done, not as a fault of a document.
+
 ## Honesty rules for this sheet
-- "Who was right" comes only from the PO's written answer or a PRD version — never from the build and never from our opinion (Rules 57, 58).
+- "How it was settled" comes only from the PO's written answer or a PRD version — never from the build and never from our opinion (Rules 57, 58).
 - Say plainly where the PRD alone was enough (group A) — the sheet is not an argument for the plan; its point is that differences go to the PO.
 - "What could have gone wrong" describes what a test would have done (pass a wrong build / fail a correct one / not exist) and the user-visible
   effect; it never claims a defect exists until a build check observed it (Rule 12). "Likely to find a real defect" is allowed when the plan
