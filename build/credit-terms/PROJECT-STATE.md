@@ -148,3 +148,20 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
   no "mark this test Blocked" line; no quotes sections. Run 59 "Credit Terms - Execution" (342, untested); nightly runs hold 2 Passed results.
 - QA lead's choices: V1 named set + TMS repairs (changed requirements, pictures re-attached, AUTOMATION lines back, Vladimir's edits verified;
   a doc for Vladimir only if an edit changed what a test checks); Chris's questions 1, 2, 4-18: "Re-check and keep the needed ones (Recommended)".
+
+### 3 Dec 2026 — pass done (named set + TMS repairs), files in `tms-2026-12-03/`
+- Sources read in full: PRD v10, the new tech plan (`sources/tech-plan-Credit-Terms-2026-12-03.md`, 1,125 lines, revised 1 Dec for PRD v9),
+  the ticket sweep (SV-13646, SV-11740, SV-6713 added as NO-CASE), the design (unchanged since the 23 Oct drive:
+  `design-2026-12-03/DESIGN-CURRENCY-2026-12-03.md`). Worker outputs: TECH-PLAN-FINDINGS, QUESTION-RECHECK, DESIGN-CHECK, V10-DRAFTS.
+- Vladimir's 255 edits of 30 Nov (VLAD-DIFF.json): 252 filled refs only; 724085 updated and 10005197/10005198 created by him for S10-R7 v10 — all
+  correct against v10 and the plan, so no change and no doc for him (Rule 143: his cases keep his format).
+- TMS write (Rule 142 photographs before/after, compare clean: no status, result, assignee or history changed; 64 results before and after):
+  14 UPDATE (723999, 724000, 724046, 724105, 724156, 724051, 724052, 724066, 724080, 724082, 724083, 724084; 10000146 and 10000147 rewritten
+  for the Rule 141 gate), 326 repaired (design pictures attached in TMS instead of TestRail links; AUTOMATION line back), 11 NEW in folder
+  "Miscellaneous" 10000167 (QA lead: missing cases in a separate folder): 10005493-10005503. V10-N12 (batch invoice) dropped: no route a tester
+  can follow. Runs 59 (now 353) and 8 moved to the new versions (no results in either); nightly runs untouched (QA lead). Folder 91454 currency
+  note 12/03/2026 (Rule 140). 64 older cases remain "Rule 141 fix pending" from the 18 Nov audit.
+- Chris Ward's sheet: old questions 1-7 and 18 deleted (answered by v5/v10 or not needed; copy QUESTION-SHEET-2026-12-03.json); new questions
+  added; every plan-vs-PRD contradiction added (Rule 144); the QA lead renumbered the sheet 1-19 and every reference was corrected the same day
+  (sheet text, 17 TMS cases' notes and hold lines via renumber_tms.py, PO-QUESTIONS-OPEN; map QUESTION-RENUMBER-MAP-2026-12-03.json).
+- Open: questions 1-19 unanswered; held cases 724206-724209 (q1-q4), 10005498 (q11); q5 named by 7 look cases.
