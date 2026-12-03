@@ -2973,6 +2973,4 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 4. QuickBooks test company and AccountingHub on the test site, to finish the partly checked tests.
 5. C724144 (blank new vendor invoice not offered by the build) — question for Chris Ward's sheet? (A recommended)
 - **Closed 3 Dec 2026 (QA lead):** asks 1–5 above answered ("Option B", "OK", "Option A" with a reviewable folder name, "OK", "Option B") and carried out — see `build/credit-terms-bv/README.md`. Follow-up asks: C724021, C724024, C724038 (have results, still "not yet build-verified") → "Option B": left as they are, out of the hand-over; Vladimir's C10005197, C10005198 stay where they are → "OK". Nothing open for Credit Terms build verification.
-- **Credit Terms, 3 Dec 2026:** waiting on the ChatGPT QuickBooks "before" capture (`build/credit-terms-bv/staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`);
-  when the `QB-BEFORE-CAPTURE` block comes back, save it next to the handoff and add its total and capture time to C724099's
-  preconditions (no results on it; guarded write). Must happen before Credit Terms reaches staging.
+- **Credit Terms, 3 Dec 2026 (amended):** the whole QuickBooks release check (C724099) is ChatGPT's task, before and after the release reaches staging (QA lead); script `build/credit-terms-bv/staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`. Nothing comes back to this session unless a step fails or is blocked.
