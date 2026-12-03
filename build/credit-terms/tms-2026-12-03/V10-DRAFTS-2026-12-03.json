@@ -1432,36 +1432,131 @@
    "held": false
   },
   {
-   "key": "V10-N12",
-   "tms_id": null,
-   "verdict": "NEW",
-   "reason": "Plan D24 names the batch invoice template among those that clipped the term (PRD S5-R11: invoices print a 31-character term in full). No live case prints a batch invoice. The batch print route is to be confirmed in build verification.",
+   "key": "V10-U13",
+   "tms_id": 10000146,
+   "verdict": "UPDATE",
+   "folder": 91461,
+   "reason": "Coordinator, 3 Dec 2026: the Rule 138 readiness check (Rule 141 gate) failed this case: its results judge dates but it named no time zone and had no control record. Rewritten top to bottom in our format (Rule 134; created under the QA lead's account, Rule 143 point 3): per-case record names, exact permissions, the time zone and a control vendor invoice. Same behaviour checked (PRD v10 S7-R9, unchanged since v5).",
    "depends_on": [
-    "S5-R11",
-    "plan D24"
+    "S7-R9"
    ],
-   "folder": "Miscellaneous",
-   "title": "A 31-character term prints in full on a batch invoice",
+   "title": "A/P aging shows a vendor invoice's new due date after its date changes",
    "preconditions": [
-    "Sign in as an Admin at the test location (the case invoices two work orders and prints them together; the sources name no narrower set of permissions for that).",
-    "Create a term of the shop's own for this test, \"CT-V10-12 Fleet Accounts Net 30\" (31 characters), due 30 days after the invoice date.",
-    "Have a customer created for this test, \"CT-V10-12 Customer\", on CT-V10-12 Fleet Accounts Net 30, with two invoiced work orders."
+    "Sign in as a user whose role has 'Settings → Finance', 'Parts → Vendors' (create and edit vendors and vendor invoices) and 'Reports → A/P Aging Detail', at the test location.",
+    "Make sure the test location's time zone setting and your computer's time zone are the same (for example both US Eastern); every date below is judged on that location's calendar.",
+    "Create a term of the shop's own for this test, \"CT-U13 Net 14\", due 14 days after the invoice date.",
+    "Have a vendor created for this test, \"CT-U13 Vendor\", on CT-U13 Net 14.",
+    "Have a vendor invoice created for this test, \"CT-U13 Bill\", for CT-U13 Vendor, with the invoice date Oct 5, 2026, unpaid.",
+    "Have a second vendor invoice created for this test, \"CT-U13 Control Bill\", for CT-U13 Vendor, with the invoice date Oct 5, 2026, unpaid. It is the control and is not changed."
    ],
    "steps": [
-    "Print the two invoices of CT-V10-12 Customer together as one batch invoice."
+    "Open the A/P Aging Detail report (Reports, then \"A/P Aging Detail\" under ACCOUNTS PAYABLE).",
+    "Open CT-U13 Bill in Parts, Vendors, Vendor Invoices.",
+    "Change the invoice date to Oct 20, 2026.",
+    "Save the vendor invoice.",
+    "Open the A/P Aging Detail report again (Reports, then \"A/P Aging Detail\" under ACCOUNTS PAYABLE)."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "On each invoice of the batch print the terms read \"CT-V10-12 Fleet Accounts Net 30\", every character.",
-      "Nothing is cut off and the name does not end in \"...\"."
+      "Under CT-U13 Vendor, CT-U13 Bill and CT-U13 Control Bill both show the Due Date Oct 19, 2026 (Oct 5 + 14 days)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor invoice shows the due date Oct 19, 2026."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The due date is recalculated to Nov 3, 2026 (Oct 20 + 14 days)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The vendor invoice is saved with the due date Nov 3, 2026."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "CT-U13 Bill's row now shows the Due Date Nov 3, 2026, the same as the vendor invoice.",
+      "CT-U13 Control Bill's row still shows Oct 19, 2026."
      ]
     }
    ],
    "note": "",
    "automation": "AUTOMATION: HOLD - not yet build-verified",
-   "refs": "SV-11674",
+   "refs": "SV-11676",
+   "pictures": [],
+   "held": false
+  },
+  {
+   "key": "V10-U14",
+   "tms_id": 10000147,
+   "verdict": "UPDATE",
+   "folder": 91461,
+   "reason": "Coordinator, 3 Dec 2026: the Rule 138 readiness check (Rule 141 gate) failed this case: its results judge dates but it named no time zone and had no control record. Rewritten top to bottom in our format (Rule 134; created under the QA lead's account, Rule 143 point 3): per-case record names, exact permissions, the time zone and a control vendor invoice. Same behaviour checked (PRD v10 S7-R9, unchanged since v5).",
+   "depends_on": [
+    "S7-R9"
+   ],
+   "title": "A/P aging shows a vendor invoice's new due date after its vendor changes",
+   "preconditions": [
+    "Sign in as a user whose role has 'Settings → Finance', 'Parts → Vendors' (create and edit vendors and vendor invoices) and 'Reports → A/P Aging Detail', at the test location.",
+    "Make sure the test location's time zone setting and your computer's time zone are the same (for example both US Eastern); every date below is judged on that location's calendar.",
+    "Create a term of the shop's own for this test, \"CT-U14 Net 14\", due 14 days after the invoice date.",
+    "Have a vendor created for this test, \"CT-U14 Vendor\", on CT-U14 Net 14.",
+    "Have a second vendor created for this test, \"CT-U14 Other Vendor\", on Net 30.",
+    "Have a vendor invoice created for this test, \"CT-U14 Bill\", for CT-U14 Vendor, with the invoice date Oct 5, 2026, unpaid.",
+    "Have a second vendor invoice created for this test, \"CT-U14 Control Bill\", for CT-U14 Vendor, with the invoice date Oct 5, 2026, unpaid. It is the control and is not changed."
+   ],
+   "steps": [
+    "Open the A/P Aging Detail report (Reports, then \"A/P Aging Detail\" under ACCOUNTS PAYABLE).",
+    "Open CT-U14 Bill in Parts, Vendors, Vendor Invoices.",
+    "Change the vendor to CT-U14 Other Vendor.",
+    "Save the vendor invoice.",
+    "Open the A/P Aging Detail report again (Reports, then \"A/P Aging Detail\" under ACCOUNTS PAYABLE)."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Under CT-U14 Vendor, CT-U14 Bill and CT-U14 Control Bill both show the Due Date Oct 19, 2026 (Oct 5 + 14 days)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor invoice shows the due date Oct 19, 2026."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The due date is recalculated to Nov 4, 2026 (Oct 5 + 30 days, Net 30)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The vendor invoice is saved with the due date Nov 4, 2026."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "CT-U14 Bill now shows under CT-U14 Other Vendor with the Due Date Nov 4, 2026, the same as the vendor invoice.",
+      "CT-U14 Control Bill still shows under CT-U14 Vendor with Oct 19, 2026."
+     ]
+    }
+   ],
+   "note": "",
+   "automation": "AUTOMATION: HOLD - not yet build-verified",
+   "refs": "SV-11676",
    "pictures": [],
    "held": false
   }
@@ -1636,6 +1731,10 @@
   {
    "what": "Legacy terms over 999 days reach QuickBooks clamped to 999 days (plan ADD-2)",
    "reason": "Plan-only, user-visible; the plan itself says it needs Product's OK, which is not recorded. Question 21 (draft); written when answered."
+  },
+  {
+   "what": "A 31-character term prints in full on a batch invoice (plan D24 / NFR-7, PRD S5-R11)",
+   "reason": "Coordinator review 3 Dec 2026: no route a manual tester can follow to print a batch invoice is known (our Bill To work found no batch flag or batch print in the work-order list; the plan's own check is an automated PDF test, §Testing 4). Dropped from the drafts as not runnable (Rule 114); the legacy invoice and part sale invoice cases cover the same Terms cell change."
   }
  ]
 }
