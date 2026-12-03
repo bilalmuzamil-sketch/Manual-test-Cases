@@ -1,0 +1,26 @@
+// Credit Terms page windows: page menu, Credit Terms Log, Edit, Make Default, Deactivate, Move Customers, Delete, tooltips, Inactive tab. Every window cancelled; nothing saved.
+import { start } from './lib.mjs';
+const OUT = 'c02'; const { page, dump, step, dlg, r } = await start(OUT, '/administration/credit-terms');
+const row = name => page.locator('main tbody tr').filter({ has: page.locator('td').first().getByText(name, { exact: true }) }).first();
+const menu = async name => { await row(name).locator('button').last().click(); await page.waitForTimeout(700); };
+const item = t => page.locator('.q-menu:visible .q-item').filter({ hasText: new RegExp('^\\s*\\w*\\s*' + t + '\\s*$') }).first();
+const cancel = async () => { const b = dlg().getByRole('button', { name: /^Cancel$/ }); if (await b.count()) await b.first().click(); else await dlg().locator('button').filter({ hasText: 'close' }).first().click(); await page.waitForTimeout(700); };
+const tip = async (name, t) => { await menu(name); await item(t).hover(); await page.waitForTimeout(1200); const tt = await page.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts(); console.log('TIP', name, '|', t, '|', JSON.stringify(tt)); await page.keyboard.press('Escape'); await page.waitForTimeout(400); };
+await step('tabs', async () => { console.log('TABS', JSON.stringify(await page.locator('main .q-tab').allInnerTexts())); });
+await step('pagemenu', async () => { await page.getByRole('button', { name: 'More actions' }).first().click(); await page.waitForTimeout(600); console.log('PAGEMENU', JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts()));
+  await page.locator('.q-menu:visible .q-item').filter({ hasText: 'Audit Log' }).first().click(); await dump('credit-terms-log'); console.log('LOGBTN', JSON.stringify(await dlg().locator('button').allInnerTexts())); await dlg().locator('button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(800); console.log('LOG-OPEN-AFTER-CLOSE', await page.locator('.q-dialog:visible').count()); });
+await step('edit', async () => { await menu('QA Mud 25th Edited'); await item('Edit').click(); await dump('edit-window'); console.log('EDITBTN', JSON.stringify(await dlg().locator('button').allInnerTexts())); await cancel(); });
+await step('makedefault', async () => { await menu('Net 20'); await item('Make Default for New Customers').click(); await dump('make-default-window'); console.log('MDBTN', JSON.stringify(await dlg().locator('button').allInnerTexts())); await cancel(); });
+await step('deactivate', async () => { await menu('Net 20'); await item('Deactivate').click(); await dump('deactivate-window'); console.log('DEBTN', JSON.stringify(await dlg().locator('button').allInnerTexts())); await cancel(); });
+await step('move', async () => { await menu('Net 7'); await item('Move Customers').click(); await page.waitForTimeout(1500); await dump('move-customers-net7'); console.log('MOVEBTN', JSON.stringify(await dlg().locator('button').allInnerTexts()));
+  const sel = dlg().locator('.q-select, .q-field').first(); console.log('MOVEFIELDS', JSON.stringify(await dlg().locator('.q-field__label, label').allInnerTexts()));
+  await dlg().locator('.q-select').first().click(); await page.waitForTimeout(800); console.log('MOVETO-OPTIONS', JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts())); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  await cancel(); });
+await step('delete', async () => { await menu('QA Mud 25th Edited'); await item('Delete Credit Term').click(); await dump('delete-window'); console.log('DELBTN', JSON.stringify(await dlg().locator('button').allInnerTexts())); await cancel(); });
+await step('tips', async () => { await tip('Net 20', 'Move Customers'); await tip('QA Mud One Day Net Term Long 31', 'Edit'); await tip('QA Mud One Day Net Term Long 31', 'Delete Credit Term'); await tip('Credit 5Default', 'Deactivate'); await tip('Credit Hold', 'Move Customers');
+  for (const n of ['COD', 'Due on Receipt', 'Credit Hold']) { await row(n).locator('i').filter({ hasText: 'info' }).first().hover(); await page.waitForTimeout(1000); console.log('INFO', n, JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts()));
+    await row(n).locator('i').filter({ hasText: 'lock' }).first().hover(); await page.waitForTimeout(1000); console.log('LOCK', n, JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts())); } });
+await step('inactive', async () => { await page.locator('main .q-tab').filter({ hasText: 'Inactive' }).first().click(); await page.waitForTimeout(2000); await dump('inactive-tab', true);
+  const rows = page.locator('main tbody tr'); const n = await rows.count(); for (let i = 0; i < n; i++) { console.log('IROW', i, JSON.stringify(await rows.nth(i).locator('td').allInnerTexts()));
+    await rows.nth(i).locator('button').last().click().catch(() => {}); await page.waitForTimeout(600); console.log('IMENU', i, JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts())); await page.keyboard.press('Escape'); await page.waitForTimeout(300); } });
+await r.browser.close();

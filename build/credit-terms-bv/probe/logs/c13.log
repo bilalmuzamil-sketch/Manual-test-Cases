@@ -1,0 +1,11 @@
+MENU Net 7 ["check_circle\nMake Default for New Customers","person\nMove Customers","archive\nDeactivate"]
+AFTER-NONE ["close","Select All","Select None","Cancel","Move 0 Customers"] ["0 selected"]
+AFTER-TICK ["close","Select All","Select None","Cancel","Move 1 Customer"]
+AFTER-TICK2 ["close","Select All","Select None","Cancel","Move 2 Customers"]
+01-move-to-cod https://sv-11638-credit-te-fedc26.qa.shopview.com/administration/credit-terms 545
+02-zero-limit-confirm https://sv-11638-credit-te-fedc26.qa.shopview.com/administration/credit-terms 748
+CONFBTN ["close","Cancel","Set Limits To $0 And Move"]
+CONF-TEXTTRANSFORM uppercase | Set Limits to $0 and Move
+DIALOGS-OPEN 1
+DIALOGS-OPEN-END 0
+NET7-ROW ["Net 7","7 days after the invoice date","16","2","more_horiz"]

@@ -1,0 +1,24 @@
+// Hover texts on the Credit Terms page (no clicks on menu items), then the Customers area: New Customer, a customer page, Edit Customer. Nothing saved.
+import { start, A } from './lib.mjs';
+const OUT = 'c04'; const { page, dump, step, dlg, go, r } = await start(OUT, '/administration/credit-terms');
+const row = name => page.locator('main tbody tr').filter({ has: page.locator('td').first().getByText(name, { exact: true }) }).first();
+const tip = async (name, t) => { await row(name).locator('button').last().click(); await page.waitForTimeout(700);
+  await page.locator('.q-menu:visible .q-item').filter({ hasText: t }).first().hover(); await page.waitForTimeout(1300);
+  console.log('TIP', name, '|', t, '|', JSON.stringify(await page.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts())); await page.keyboard.press('Escape'); await page.waitForTimeout(500); };
+await step('tips', async () => { for (const [n, t] of [['Net 20', 'Move Customers'], ['QA Mud One Day Net Term Long 31', 'Edit'], ['QA Mud One Day Net Term Long 31', 'Delete Credit Term'], ['Credit 5Default', 'Deactivate'], ['Credit Hold', 'Move Customers'], ['next 10', 'Move Customers'], ['Net 30', 'Deactivate']]) await step('tip-' + n + t, () => tip(n, t)); });
+await step('icons', async () => { for (const n of ['COD', 'Due on Receipt', 'Credit Hold']) { for (const ic of ['info', 'lock']) { await row(n).locator('i').filter({ hasText: new RegExp('^' + ic + '$') }).first().hover(); await page.waitForTimeout(1200);
+  console.log('ICON', n, ic, JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts())); await page.mouse.move(5, 5); await page.waitForTimeout(400); } } });
+await step('default-tag', async () => { console.log('DEFROW', JSON.stringify(await row('Credit 5Default').innerHTML().then(h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300)))); });
+await step('customers', async () => { await go('/customers'); await dump('customers-page', true); console.log('CUSTBTN', JSON.stringify(await page.locator('main button:visible').allInnerTexts())); });
+await step('newcust', async () => { await page.locator('main button:visible').filter({ hasText: /New Customer/i }).first().click(); await page.waitForTimeout(1500); await dump('new-customer');
+  console.log('NCLABELS', JSON.stringify(await dlg().locator('.q-field__label, label, .q-tab, button').allInnerTexts()));
+  const ct = dlg().locator('.q-field').filter({ hasText: /Credit Term/i }).first(); console.log('CTFIELD', JSON.stringify(await ct.innerText().catch(() => 'none')));
+  await ct.click(); await page.waitForTimeout(900); console.log('CTOPTIONS', JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts())); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  const cl = dlg().locator('.q-field').filter({ hasText: /Credit Limit/i }).first(); console.log('CLFIELD', JSON.stringify(await cl.innerText().catch(() => 'none'))); await cl.hover(); await page.waitForTimeout(1200);
+  console.log('CLTIP', JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts()));
+  await dlg().getByRole('button', { name: /^Cancel$/ }).first().click().catch(async () => { await dlg().locator('button').filter({ hasText: 'close' }).first().click(); }); await page.waitForTimeout(800); await dump('after-cancel'); });
+await step('custpage', async () => { await go('/customers'); await page.locator('main tbody tr').first().click(); await page.waitForTimeout(2500); await dump('customer-page', true);
+  console.log('CUSTTABS', JSON.stringify(await page.locator('main .q-tab').allInnerTexts())); console.log('PENCILS', await page.locator('main i').filter({ hasText: /^edit$/ }).count()); });
+await step('editcust', async () => { await page.locator('main i').filter({ hasText: /^edit$/ }).first().click(); await page.waitForTimeout(1500); await dump('edit-customer');
+  console.log('ECLABELS', JSON.stringify(await dlg().locator('.q-field__label, label, .q-tab, button').allInnerTexts())); await dlg().getByRole('button', { name: /^Cancel$/ }).first().click().catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(800); });
+await r.browser.close();

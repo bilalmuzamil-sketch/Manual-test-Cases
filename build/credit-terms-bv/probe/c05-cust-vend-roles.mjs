@@ -1,0 +1,20 @@
+// Customer page + Edit Customer + Notes; Parts > Vendors: New Vendor, vendor page, Edit Vendor, Vendor Invoices; Roles & Permissions. Nothing saved.
+import { start } from './lib.mjs';
+const OUT = 'c05'; const { page, dump, step, dlg, go, r } = await start(OUT, '/customers');
+const closeDlg = async () => { for (let i = 0; i < 3 && await page.locator('.q-dialog:visible').count(); i++) { const c = dlg().getByRole('button', { name: /^Cancel$/ }); if (await c.count()) await c.first().click(); else await dlg().locator('button').filter({ hasText: /^close$/ }).first().click().catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(900);
+  const leave = page.locator('.q-dialog:visible button').filter({ hasText: /Discard|Leave|Close without|Yes/i }); if (await leave.count()) { console.log('CLOSECONFIRM', JSON.stringify(await dlg().innerText())); await leave.first().click(); await page.waitForTimeout(700); } } };
+await step('custpage', async () => { await page.locator('main').getByText('Abbey Road Towing', { exact: true }).first().click(); await page.waitForTimeout(3000); await dump('customer-page', true);
+  console.log('CUSTTABS', JSON.stringify(await page.locator('main .q-tab').allInnerTexts())); });
+await step('editcust', async () => { const p = page.locator('main button, main i').filter({ hasText: /^edit$/ }); console.log('PENCILS', await p.count()); await p.first().click(); await page.waitForTimeout(1500); await dump('edit-customer');
+  console.log('ECLABELS', JSON.stringify(await dlg().locator('.q-field__label, button').allInnerTexts())); const cl = dlg().locator('.q-field').filter({ hasText: /Credit Limit/i }).first(); await cl.hover(); await page.waitForTimeout(1300); console.log('CLTIP', JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts())); await closeDlg(); });
+await step('notes', async () => { await page.locator('main .q-tab').filter({ hasText: /Notes/i }).first().click(); await page.waitForTimeout(2000); await dump('customer-notes', true); });
+await step('vendors', async () => { await go('/parts/vendors'); await dump('vendors-page', true); console.log('VBTN', JSON.stringify(await page.locator('main button:visible').allInnerTexts())); console.log('VTABS', JSON.stringify(await page.locator('main .q-tab, .q-tabs .q-tab').allInnerTexts())); });
+await step('newvendor', async () => { await page.locator('main button:visible').filter({ hasText: /New Vendor/i }).first().click(); await page.waitForTimeout(1500); await dump('new-vendor');
+  console.log('NVLABELS', JSON.stringify(await dlg().locator('.q-field__label, button').allInnerTexts())); const ct = dlg().locator('.q-field').filter({ hasText: /Credit Term/i }).first(); await ct.click().catch(() => {}); await page.waitForTimeout(900);
+  console.log('NVCT', JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts())); await page.keyboard.press('Escape'); await page.waitForTimeout(400); await closeDlg(); });
+await step('vendorpage', async () => { await go('/parts/vendors'); await page.locator('main tbody tr td').first().click(); await page.waitForTimeout(3000); await dump('vendor-page', true);
+  const p = page.locator('main button, main i').filter({ hasText: /^edit$/ }); console.log('VPENCILS', await p.count()); await p.first().click(); await page.waitForTimeout(1500); await dump('edit-vendor'); console.log('EVLABELS', JSON.stringify(await dlg().locator('.q-field__label, button').allInnerTexts())); await closeDlg(); });
+await step('vinv', async () => { await go('/parts/vendors'); await page.locator('main .q-tab, .q-tabs .q-tab, a').filter({ hasText: /Vendor Invoices/i }).first().click(); await page.waitForTimeout(2500); await dump('vendor-invoices', true);
+  console.log('VIBTN', JSON.stringify(await page.locator('main button:visible').allInnerTexts())); });
+await step('roles', async () => { await go('/administration/roles-and-permissions'); await dump('roles', true); console.log('RBTN', JSON.stringify(await page.locator('main button:visible').allInnerTexts())); });
+await r.browser.close();

@@ -1,0 +1,20 @@
+// Edit Customer (customer card edit icon), vendor page + Edit Vendor, Roles & Permissions (list, a custom-role editor opened read-only), Imports, Locations, Settings tabs, QuickBooks, Open API. Nothing saved.
+import { start } from './lib.mjs';
+const OUT = 'c06'; const { page, dump, step, dlg, go, r } = await start(OUT, '/customers');
+const closeDlg = async () => { for (let i = 0; i < 3 && await page.locator('.q-dialog:visible').count(); i++) { const c = dlg().getByRole('button', { name: /^Cancel$/ }); if (await c.count()) await c.first().click(); else await dlg().locator('button').filter({ hasText: /^close$/ }).first().click().catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(900);
+  if (await page.locator('.q-dialog:visible').count()) console.log('STILL-OPEN', JSON.stringify((await dlg().innerText()).slice(0, 300))); const leave = page.locator('.q-dialog:visible button').filter({ hasText: /Discard|Leave|Close without|^Yes$|Don.t save/i }); if (await leave.count()) { await leave.first().click(); await page.waitForTimeout(700); } } };
+await step('editcust', async () => { await page.locator('main').getByText('Abbey Road Towing', { exact: true }).first().click(); await page.waitForTimeout(3000);
+  await page.locator('main i, main button').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(1500); await dump('edit-customer');
+  console.log('ECLABELS', JSON.stringify(await dlg().locator('.q-field__label, button').allInnerTexts()));
+  const cl = dlg().locator('.q-field').filter({ hasText: /Credit Limit/i }).first(); await cl.hover(); await page.waitForTimeout(1300); console.log('CLTIP', JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts())); await closeDlg(); });
+await step('vendorpage', async () => { await go('/parts/vendors'); const first = page.locator('main tbody tr').first(); console.log('VROW', JSON.stringify(await first.innerText())); await first.locator('td').nth(0).click(); await page.waitForTimeout(3000); await dump('vendor-page', true);
+  const p = page.locator('main i, main button').filter({ hasText: /^(edit|edit_note)$/ }); console.log('VPENCILS', await p.count()); await p.first().click(); await page.waitForTimeout(1500); await dump('edit-vendor'); console.log('EVLABELS', JSON.stringify(await dlg().locator('.q-field__label, button').allInnerTexts())); await closeDlg(); });
+await step('roles', async () => { await go('/administration/roles-permissions'); await dump('roles', true); console.log('RBTN', JSON.stringify(await page.locator('main button:visible').allInnerTexts())); });
+await step('newrole', async () => { await go('/administration/roles-permissions/new'); await page.waitForTimeout(2000); await dump('create-role', true); });
+await step('imports', async () => { for (const p of ['contacts-import', 'vendors-import']) { await go('/administration/' + p); await dump(p, true); } });
+await step('locations', async () => { await go('/administration/locations'); await dump('locations', true); });
+await step('settings-tabs', async () => { await go('/administration/settings'); console.log('STABS', JSON.stringify(await page.locator('main .q-tab').allInnerTexts()));
+  for (const t of ['Invoice', 'Work Orders']) { await page.locator('main .q-tab').filter({ hasText: new RegExp('^\\s*' + t + '\\s*$') }).first().click(); await page.waitForTimeout(2000); await dump('settings-' + t.replace(' ', '-'), true); } });
+await step('qb', async () => { await go('/administration/QuickBooks'); await dump('quickbooks', true); });
+await step('openapi', async () => { await go('/administration/open-api'); await dump('open-api', true); });
+await r.browser.close();

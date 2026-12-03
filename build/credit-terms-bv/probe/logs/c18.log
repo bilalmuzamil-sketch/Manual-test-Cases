@@ -1,0 +1,25 @@
+USERMENU ["AS\nAdmin ShopView\<email>\nEdit Profile\nChange Location:\nSouth Dallas Service Cent..\nevent_note\nMy Timesheets\nco_present\nCustomer Portal New\nopen_in_new\ncredit_card\nBilling\nopen_in_new\ncampaign\nWhat's New\nopen_in_new\nsettings\nSettings\nlogout\nLogout\nlight_mode\nLight\ndark_mode\nDark"]
+01-global-search https://sv-11638-credit-te-fedc26.qa.shopview.com/workorders?tab=work_orders 511
+SEARCHHIT 1
+SEARCHGO https://sv-11638-credit-te-fedc26.qa.shopview.com/workorders/d0624654-18cf-4723-ad30-eacb6cfc7a05/lines
+VENDOR-EDIT-ICONS ["q-ml-none q-mb-sm card-title-wrapper | Edit vendor"]
+02-reverse-warning https://sv-11638-credit-te-fedc26.qa.shopview.com/workorders/59c0c7d7-0780-4d92-88e4-e7e8552f2b2b/finance 109
+REVBTN ["close","Reverse","Cancel"]
+DIALOGS-AFTER 0
+STILL-INVOICED null
+ROLE  []
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "lock" ["lock","visibility"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "lock" ["lock","visibility"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE "\t" ["edit","more_vert"]
+ROLE  []
+FAIL partsale locator.click: Timeout 12000ms exceeded.
+03-FAIL-partsale https://sv-11638-credit-te-fedc26.qa.shopview.com/parts/part-sales?status=estimate&status=approved 2102
