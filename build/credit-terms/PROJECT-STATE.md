@@ -136,3 +136,15 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
 - No case touched by the plan; no new plan-versus-page point beyond sheet questions 13-18. Asked the QA lead named set / full pass (recommended: no change).
 - QA lead, 3 Nov 2026: "No change (Recommended)". All 340 cases and the question sheet left as they are.
 - 4 Nov 2026: QA lead ordered the project's execution run (in milestone 5) deleted: run deleted (record build/milestone-5-2026-11-03/). The cases are unchanged.
+
+## 3 Dec 2026 — Credit Terms in TMS brought up to date (QA lead: "Named set + TMS repairs (Recommended)")
+- Sources now: PRD Confluence 963346440 **v10** (1 Dec 2026, Chris Ward; v5 -> v10 changed S4-R11, S5-R8, S7-R8, S8-R6, S10-R7 and "In use";
+  `sources/CONFLUENCE-963346440-v10-read-2026-12-03.md`, `sources/PRD-DIFF-v5-to-v10-2026-12-03.txt`). Stories updated 2 Dec only to copy v10's
+  wording; 26 Nov assignee changes. Epic SV-11638 "Dev Complete" 3 Dec (Parth); QA branch https://sv-11638-credit-te-fedc26.qa.shopview.com/.
+  New linked ticket SV-13646 (AccountingHub, another epic). A newer engineering tech plan (Parth, 27 Nov) exists: the QA lead will share it
+  ("I'll share the link/file"); nothing is written to TMS before it is read in full.
+- TMS (folder 91454, 15 folders): 342 live cases (340 ours, 2 by Vladimir Tomovic); Vladimir edited 255 on 30 Nov. Live copy:
+  `tms-live-2026-12-03.json`. 167 cases still point to pictures "stored in TestRail" (none attached in TMS); no case carries the AUTOMATION line;
+  no "mark this test Blocked" line; no quotes sections. Run 59 "Credit Terms - Execution" (342, untested); nightly runs hold 2 Passed results.
+- QA lead's choices: V1 named set + TMS repairs (changed requirements, pictures re-attached, AUTOMATION lines back, Vladimir's edits verified;
+  a doc for Vladimir only if an edit changed what a test checks); Chris's questions 1, 2, 4-18: "Re-check and keep the needed ones (Recommended)".
