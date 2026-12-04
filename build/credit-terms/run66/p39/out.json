@@ -493,5 +493,205 @@
    },
    "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoCustEdit/02-menu-ZZCTEmpty0182-Active.png"
   }
- }
+ },
+ "ZZ CT All3": {
+  "role": "ZZ CT All3",
+  "assign": {
+   "before": "Role ZZ CT NoCustEdit arrow_drop_down",
+   "after": "Role ZZ CT All3 arrow_drop_down",
+   "found": 1,
+   "dl": [
+    "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT All3 arrow_drop_down visibility Location South Dall"
+   ]
+  },
+  "who": "ZZ CT All3",
+  "s2": "Move Customers from ZZ CT 874 0182 close",
+  "ch": true,
+  "s3": [
+   [
+    "close",
+    false
+   ],
+   [
+    "Select All",
+    false
+   ],
+   [
+    "Select None",
+    false
+   ],
+   [
+    "Cancel",
+    false
+   ],
+   [
+    "Move 1 Customer",
+    false
+   ]
+  ],
+  "s4": [
+   "check_circle 1 customer moved to Net 45. Close"
+  ],
+  "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTAll3/01-874-moved.png"
+ },
+ "ZZ CT NoAPAR": {
+  "role": "ZZ CT NoAPAR",
+  "assign": {
+   "before": "Role ZZ CT All3 arrow_drop_down",
+   "after": "Role ZZ CT NoAPAR arrow_drop_down",
+   "found": 1,
+   "dl": [
+    "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT NoAPAR arrow_drop_down visibility Location South Da"
+   ]
+  },
+  "who": "ZZ CT NoAPAR",
+  "net30": {
+   "items": [
+    [
+     "Make Default for New Customers",
+     false,
+     ""
+    ],
+    [
+     "Move Customers",
+     true,
+     "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+    ],
+    [
+     "Deactivate",
+     false,
+     "Hide from customer and vendor pickers"
+    ]
+   ],
+   "clicked": {
+    "dialogs": 0,
+    "menuOpen": 1,
+    "menuAfterEsc": 1
+   },
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoAPAR/01-menu-Net30-Active.png"
+  },
+  "empty": {
+   "items": [
+    [
+     "Edit",
+     false,
+     ""
+    ],
+    [
+     "Make Default for New Customers",
+     false,
+     ""
+    ],
+    [
+     "Move Customers",
+     true,
+     "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+    ],
+    [
+     "Deactivate",
+     false,
+     "Hide from customer and vendor pickers"
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     "Delete Credit Term",
+     false,
+     ""
+    ]
+   ],
+   "clicked": {
+    "dialogs": 0,
+    "menuOpen": 1,
+    "menuAfterEsc": 1
+   },
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoAPAR/02-menu-ZZCTEmpty0182-Active.png"
+  },
+  "n895": {
+   "url": "https://sv-11638-credit-te-fedc26.qa.shopview.com/customers",
+   "labels": [
+    "Name *",
+    "Phone",
+    "Address 1",
+    "Address 2",
+    "City",
+    "ZIP/Postal Code",
+    "State/Province",
+    "Country",
+    "Sales Representative",
+    "Notes",
+    "Website",
+    "IBS"
+   ],
+   "hasCT": false,
+   "hasCL": false,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoAPAR/03-895-new.png"
+  },
+  "e895": [
+   "Name *",
+   "Phone",
+   "Address 1",
+   "Address 2",
+   "City",
+   "ZIP/Postal Code",
+   "State/Province",
+   "Country",
+   "Sales Representative",
+   "Notes",
+   "Website",
+   "IBS"
+  ],
+  "pic895e": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoAPAR/04-895-edit.png",
+  "s896": true,
+  "nm896": "ZZ CT 896 Cust 0182",
+  "s897": true,
+  "nm897": "ZZ CT 897 Cust 0182",
+  "e898": [
+   "Name *",
+   "Phone",
+   "Address 1",
+   "Address 2",
+   "City",
+   "ZIP/Postal Code",
+   "State/Province",
+   "Country",
+   "Sales Representative",
+   "Notes",
+   "Website",
+   "IBS"
+  ],
+  "pic898": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/ZZCTNoAPAR/05-898-edit.png",
+  "s898open": 0
+ },
+ "rb896": {
+  "ct": "COD",
+  "cl": "0.00",
+  "clDisabled": true,
+  "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/admin/11-admin-ZZCT896Cust0182.png"
+ },
+ "rb897": {
+  "ct": "Net 30",
+  "cl": "0.00",
+  "clDisabled": false,
+  "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/admin/12-admin-ZZCT897Cust0182.png"
+ },
+ "rb898": {
+  "ct": "Net 45",
+  "cl": "900.00",
+  "clDisabled": false,
+  "phone": "(555) 010 - 8980",
+  "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p39/admin/13-admin-898.png"
+ },
+ "restore": {
+  "before": "Role ZZ CT NoAPAR arrow_drop_down",
+  "after": "Role Technician arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role Technician arrow_drop_down visibility Location South Dall"
+  ]
+ },
+ "cod": "no item Make Default for New Customers"
 }

@@ -1,0 +1,116 @@
+{
+ "333871": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 4: pressing Escape does not close the menu after the greyed \"Move Customers\" was clicked.",
+  "lines": [
+   "Setup: Tech ShopView on custom role \"ZZ CT FinOnly\" (Settings \u2192 Finance on, Customers \u2192 Create & Edit off, View and Manage AP/AR Data off); Net 30 not the default; term A = \"ZZ CT Empty 0182\" with no customer. Tech put back on Technician afterwards.",
+   "Steps 1-3: \"Move Customers\" is greyed while \"Make Default for New Customers\" and \"Deactivate\" are available; the hover reads \"You need Customers \u2192 Create & Edit and View and Manage AP/AR Data to move customers.\"; clicking it opens nothing.",
+   "Step 4: after clicking the greyed item, pressing Escape does NOT close the menu - it stays open (seen in three separate sign-ins).",
+   "Steps 5-6: on term A \"Move Customers\" is greyed with the same permission reason (not the no-customers reason).",
+   "The test gives no source sentence for Escape here, so this is put to the QA lead as a question, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333871-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333871-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333871-03.png"
+  ]
+ },
+ "333872": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 4: pressing Escape does not close the menu after the greyed \"Move Customers\" was clicked.",
+  "lines": [
+   "Setup: Tech ShopView on \"ZZ CT NoAPAR\" (Finance on, Customers \u2192 Create & Edit on, AP/AR off).",
+   "Steps 1-3: \"Move Customers\" greyed, Make Default and Deactivate available; hover reads the permission reason; clicking opens nothing.",
+   "Step 4: after clicking the greyed item, pressing Escape does NOT close the menu - it stays open (seen in three separate sign-ins).",
+   "Steps 5-6: term A's \"Move Customers\" is greyed with the permission reason.",
+   "The test gives no source sentence for Escape here, so this is put to the QA lead as a question, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333872-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333872-02.png"
+  ]
+ },
+ "333873": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 4: pressing Escape does not close the menu after the greyed \"Move Customers\" was clicked.",
+  "lines": [
+   "Setup: Tech ShopView on \"ZZ CT NoCustEdit\" (Finance on, AP/AR on, Customers \u2192 Create & Edit off - read back on the role; this user has no New Customer button).",
+   "Steps 1-3: \"Move Customers\" greyed, Make Default and Deactivate available; hover reads the permission reason; clicking opens nothing.",
+   "Step 4: after clicking the greyed item, pressing Escape does NOT close the menu - it stays open (seen in three separate sign-ins).",
+   "Steps 5-6: term A's \"Move Customers\" is greyed with the permission reason.",
+   "The test gives no source sentence for Escape here, so this is put to the QA lead as a question, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333873-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333873-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333873-03.png"
+  ]
+ },
+ "333874": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Tech ShopView on \"ZZ CT All3\" (Finance, Customers \u2192 Create & Edit and AP/AR all on); term A = \"ZZ CT 874 0182\" (20 days) with one customer; Net 45 active.",
+   "Steps 1-3: \"Move Customers from ZZ CT 874 0182\" opens; Net 45 chosen; \"Move 1 Customer\" is enabled.",
+   "Step 4: the toast \"1 customer moved to Net 45.\" shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333874-01.png"
+  ]
+ },
+ "333895": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Tech ShopView on \"ZZ CT NoAPAR\" (Customers \u2192 Create & Edit on, AP/AR off).",
+   "Steps 1-2: New Customer opens with neither \"Credit Terms\" nor \"Credit Limit\"; it closes.",
+   "Step 3: Edit Customer for customer A shows neither field either."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333895-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333895-02.png"
+  ]
+ },
+ "333896": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: same role; COD the default.",
+   "Steps 1-3: the user creates \"ZZ CT 896 Cust 0182\" with a name only; it saves.",
+   "Step 4: in the Admin's browser Edit Customer reads Credit Terms COD and Credit Limit $0.00."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333896-01.png"
+  ]
+ },
+ "333897": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 4: the stored limit is blank, but Edit Customer shows \"$ 0.00\".",
+  "lines": [
+   "Setup: same role; Net 30 made the default (COD set back afterwards).",
+   "Steps 1-3: the user creates \"ZZ CT 897 Cust 0182\" with a name only; it saves.",
+   "Step 4: in the Admin's browser Edit Customer reads Credit Terms Net 30 and Credit Limit \"$ 0.00\". Read through the Public API the customer's credit limit is empty (null), so the stored value is blank as the test expects, but the screen shows $ 0.00 rather than a blank box.",
+   "The test gives no source sentence for how a blank limit is shown, so this is put to the QA lead as a question, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333897-01.png"
+  ]
+ },
+ "333898": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: same role; customer A \"ZZ CT 898 Cust\" on Net 45 with $900.00.",
+   "Steps 1-3: Edit Customer opens without Credit Terms or Credit Limit; the phone is changed to (555) 010-8980 and saved.",
+   "Step 4: in the Admin's browser Credit Terms still reads Net 45 and Credit Limit 900.00."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333898-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333898-02.png"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "c897": [],
+ "roleNCE": {
+  "view": "true",
+  "ce": "false",
+  "apar": "true",
+  "finance": "true"
+ },
+ "picRole": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/admin/01-nce-role.png",
+ "assign ZZ CT NoCustEdit": {
+  "before": "Role Technician arrow_drop_down",
+  "after": "Role ZZ CT NoCustEdit arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT NoCustEdit arrow_drop_down visibility Location Sout"
+  ]
+ },
+ "nceNewCustomerBtn": 1,
+ "picCust": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/ZZCTNoCustEdit/01-customers.png",
+ "picMenu": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/ZZCTNoCustEdit/02-net30-menu.png",
+ "nceMove": "Move Customers from Net 30 close search Select All Select None 341 selected Abilene Fuel Transport Able Hands Moving Access Point Lift Rentals Airport Road Towi",
+ "picMove": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/ZZCTNoCustEdit/03-move-opened.png",
+ "assign ZZ CT FinOnly": {
+  "before": "Role ZZ CT NoCustEdit arrow_drop_down",
+  "after": "Role ZZ CT FinOnly arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT FinOnly arrow_drop_down visibility Location South D"
+  ]
+ },
+ "finAfterClick": {
+  "dialogs": 0,
+  "menus": 1
+ },
+ "picFin1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/ZZCTFinOnly/01-after-click.png",
+ "finAfterEsc": {
+  "menus": 1,
+  "menuText": [
+   "check_circle Make Default for New Customers person Move Customers archive Deacti"
+  ]
+ },
+ "picFin2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p49/ZZCTFinOnly/02-after-escape.png",
+ "restore": {
+  "before": "Role ZZ CT FinOnly arrow_drop_down",
+  "after": "Role Technician arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role Technician arrow_drop_down visibility Location South Dall"
+  ]
+ }
+}

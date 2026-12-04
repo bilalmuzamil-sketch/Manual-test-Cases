@@ -1,0 +1,103 @@
+{
+ "c897id": "14d37057-8acd-4c51-9c55-c6b918fdf58f",
+ "c897": {
+  "credit_term": "Net 30",
+  "credit_limit": null
+ },
+ "roleNCE": {
+  "view": "true",
+  "ce": "false",
+  "apar": "true",
+  "finance": "true"
+ },
+ "picRole": "/home/user/Manual-test-Cases/build/credit-terms/run66/p51/admin/01-nce-role.png",
+ "assign ZZ CT NoCustEdit": {
+  "before": "Role Technician arrow_drop_down",
+  "after": "Role ZZ CT NoCustEdit arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT NoCustEdit arrow_drop_down visibility Location Sout"
+  ]
+ },
+ "nceNewCustomerBtn": 0,
+ "picCust": "/home/user/Manual-test-Cases/build/credit-terms/run66/p51/ZZCTNoCustEdit/01-customers.png",
+ "picMenu": "/home/user/Manual-test-Cases/build/credit-terms/run66/p51/ZZCTNoCustEdit/02-net30-menu.png",
+ "ERR ZZ CT NoCustEdit": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.q-menu').last().locator('.q-item').filter({ hasText: 'Move Customers' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <div role=\"menuitem\" data-v-1559908a=\"\" aria-disabled=\"true\" class=\"q-item q-item-type ro",
+ "assign ZZ CT FinOnly": {
+  "before": "Role ZZ CT NoCustEdit arrow_drop_down",
+  "after": "Role ZZ CT FinOnly arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role ZZ CT FinOnly arrow_drop_down visibility Location South D"
+  ]
+ },
+ "finAfterClick": {
+  "dialogs": 0,
+  "menus": 1
+ },
+ "picFin1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p51/ZZCTFinOnly/01-after-click.png",
+ "finAfterEsc": {
+  "menus": 1,
+  "menuText": [
+   "check_circle Make Default for New Customers person Move Customers archive Deacti"
+  ]
+ },
+ "picFin2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p51/ZZCTFinOnly/02-after-escape.png",
+ "finNet30": [
+  [
+   "Make Default for New Customers",
+   false,
+   ""
+  ],
+  [
+   "Move Customers",
+   true,
+   "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+  ],
+  [
+   "Deactivate",
+   false,
+   "Hide from customer and vendor pickers"
+  ]
+ ],
+ "finEmpty": [
+  [
+   "Edit",
+   false,
+   ""
+  ],
+  [
+   "Make Default for New Customers",
+   false,
+   ""
+  ],
+  [
+   "Move Customers",
+   true,
+   "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+  ],
+  [
+   "Deactivate",
+   false,
+   "Hide from customer and vendor pickers"
+  ],
+  [
+   null,
+   null,
+   null
+  ],
+  [
+   "Delete Credit Term",
+   false,
+   ""
+  ]
+ ],
+ "restore": {
+  "before": "Role ZZ CT FinOnly arrow_drop_down",
+  "after": "Role Technician arrow_drop_down",
+  "found": 1,
+  "dl": [
+   "Edit Staff Member close First Name Last Name Email Salary Type arrow_drop_down $ Salary Job Title Role Technician arrow_drop_down visibility Location South Dall"
+  ]
+ }
+}
