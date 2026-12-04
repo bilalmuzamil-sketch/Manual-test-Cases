@@ -1,0 +1,135 @@
+{
+ "333774": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Hold Inv1 0440\" (14 days); a customer on it got one invoice (raised through the app), then was moved to Net 30.",
+   "Step 1: Customers and Vendors read 0 and 0.",
+   "Steps 2-3: Edit and Delete Credit Term are greyed; the Edit hover reads \"Used by 1 invoice\" with \"Deactivate it instead to take it out of the pickers.\" below it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333774-01.png"
+  ]
+ },
+ "333793": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD default; term A = \"ZZ Hold Vnd2 0440\" (day 10 of the following month) held by exactly two vendors (made through the Public API), no customer or invoice.",
+   "Step 1: the menu shows, in order: Edit (pencil, greyed), Make Default for New Customers (circle check), Move Customers (person, greyed), Deactivate (archive), a divider, Delete Credit Term (trash, greyed); nothing else.",
+   "Step 2: Edit's hover reads \"Used by 2 vendors\" with \"Deactivate it instead to take it out of the pickers.\" below.",
+   "Step 3: Move Customers' hover reads \"No customers are on this term\".",
+   "Step 4: Delete Credit Term's hover reads \"Used by 2 vendors\" with \"Deactivate it instead to take it out of the pickers.\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333793-01.png"
+  ]
+ },
+ "333794": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Hold Inv5 0440\" (14 days); its customer got five invoices, then moved to Net 30.",
+   "Step 1: the menu shows, in order: Edit (pencil, greyed), Make Default for New Customers (circle check), Move Customers (person, greyed), Deactivate (archive), a divider, Delete Credit Term (trash, greyed).",
+   "Step 2: Edit's hover reads \"Used by 5 invoices\" with \"Deactivate it instead to take it out of the pickers.\".",
+   "Steps 3-4: Move Customers reads \"No customers are on this term\"; Delete Credit Term reads \"Used by 5 invoices\" with the same second line."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333794-01.png"
+  ]
+ },
+ "333795": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Hold Big 0440\" (14 days) held by 12 customers, 3 vendors and 40 invoices (8 of the first 40 invoice creations were refused and were made again).",
+   "Step 1: the menu shows, in order: Edit (pencil, greyed), Make Default for New Customers (circle check), Move Customers (person), Deactivate (archive), a divider, Delete Credit Term (trash, greyed).",
+   "Step 2: Edit's hover reads \"Used by 12 customers, 3 vendors and 40 invoices\" with \"Deactivate it instead to take it out of the pickers.\" below it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333795-01.png"
+  ]
+ },
+ "333796": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Hold One 0440\" (day 5) held by exactly 1 customer, 1 vendor and 1 invoice.",
+   "Step 1: the menu shows, in order: Edit (pencil, greyed), Make Default for New Customers (circle check), Move Customers (person), Deactivate (archive), a divider, Delete Credit Term (trash, greyed).",
+   "Step 2: Delete Credit Term's hover reads \"Used by 1 customer, 1 vendor and 1 invoice\" with \"Deactivate it instead to take it out of the pickers.\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333796-01.png"
+  ]
+ },
+ "333797": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Hold C1V2 0440\" (14 days) held by 1 customer and 2 vendors, no invoice.",
+   "Step 1: the menu shows, in order: Edit (pencil, greyed), Make Default for New Customers (circle check), Move Customers (person), Deactivate (archive), a divider, Delete Credit Term (trash, greyed).",
+   "Step 2: Edit's hover reads \"Used by 1 customer and 2 vendors\" with \"Deactivate it instead to take it out of the pickers.\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333797-01.png"
+  ]
+ },
+ "333803": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD default; term A = \"ZZ MakeDef 0440\" (14 days); customer A on COD with $0.00; COD's Customers count before = 1721.",
+   "Steps 1-2: the confirmation \"Make ZZ MakeDef 0440 the default?\" opens.",
+   "Step 3: the Default tag moves to term A; the green toast reads \"ZZ MakeDef 0440 is now the default\" with \"New customers start on ZZ MakeDef 0440.\"; COD's count stays 1721.",
+   "Step 4: customer A, opened in a new tab, still reads COD. (COD made the default again afterwards.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333803-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333803-02.png"
+  ]
+ },
+ "333805": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD default; customer A and vendor A made for this test, both on Net 30 (Net 30 reactivated afterwards).",
+   "Step 1: \"Deactivate\" is available although Net 30 is in use.",
+   "Step 2: toast \"Net 30 deactivated\".",
+   "Steps 3-4: the customer card reads \"Net 30 (Inactive)\"; Edit Customer shows \"Net 30 (Inactive)\" selected.",
+   "Step 5: the vendor card reads \"Net 30 (Inactive)\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333805-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333805-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333805-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333805-04.png"
+  ]
+ },
+ "333806": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD default; Net 50 inactive; customer A on COD; Net 45 and Net 60 active. Net 50 deactivated again afterwards.",
+   "Step 2: Reactivate opens no confirmation; Net 50 leaves the Inactive tab, the counts go from Active 106 / Inactive 8 to 107 / 7, toast \"Net 50 reactivated\".",
+   "Step 3: Net 50 is back on the Active tab between Net 45 and Net 60.",
+   "Steps 4-5: Edit Customer in a new tab offers Net 50 again, between Net 45 and Net 60."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333806-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333806-02.png"
+  ]
+ },
+ "333813": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ DelRace 0440\" (14 days, unused); customer A on COD.",
+   "Steps 1-2: your delete confirmation opens.",
+   "Steps 3-4: user B sets customer A to term A and saves; the card reads ZZ DelRace 0440.",
+   "Step 5: your red Delete Credit Term shows the alert \"Used by 1 customer. Deactivate it instead to take it out of the pickers.\"; the confirmation stays open and the term is not deleted (still listed, 1 customer)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333813-01.png"
+  ]
+ }
+}
