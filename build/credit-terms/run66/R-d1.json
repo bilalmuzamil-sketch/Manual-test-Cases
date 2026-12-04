@@ -1,0 +1,280 @@
+{
+ "334024": {
+  "status": "Passed",
+  "lines": [
+   "Setup: all twelve standard terms active, COD the default.",
+   "Step 1: side menu Finance group: Payment Methods, then Credit Terms (clock icon) in blue; title top left; square outlined ... and the only blue button + New Credit Term at the top right; Active/Inactive tabs then one table (no card) with Name, Due, Customers, Vendors and an unheaded last column; counts right aligned, 0 shown as 0; every row one line ending in a grey ...; only COD, Due on Receipt and Credit Hold carry info and lock icons; headings bold and dark, app font (Nunito Sans).",
+   "Step 2: at 1536 px no sideways scroll, nothing cut off, same layout."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334024-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334024-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334025": {
+  "status": "Failed",
+  "failed_steps": "Failed at steps 2 and 3: the lock and info boxes open below the row, not to the right of the icon, and the lock text wraps onto three lines",
+  "source": "Design picture ct-p1-01-active-tab-one-table.png shows the lock box to the right of the icon, over the COD row's Due text, on two lines \"Always available.\" / \"COD, Due on Receipt and Credit Hold can't be deactivated.\"; ct-p1-03-info-tooltip-cod.png shows the info box the same way",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Credit Terms page, Active tab, COD the default.",
+   "Hover the lock icon on the COD row: the dark grey box opens BELOW the row, centred under the icon, and wraps onto three lines. Wording is right.",
+   "Hover the info icon: same, below the row (wording right: \"Cash on delivery. COD customers can't charge to account, so payment is taken when the invoice is created.\").",
+   "The design draws both boxes to the right of the icon, over the Due text."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334025-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334025-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334025-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334025-03.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334026": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Net 30 active and not the default.",
+   "Steps 1-2: row menu, then \"Make Net 30 the default?\".",
+   "Step 3: a green toast at the bottom right: white check-circle, \"Net 30 is now the default\", \"New customers start on Net 30.\" below it, Close at the right (as ct-p1-10).",
+   "Step 4: at 1536 px nothing overlaps or is cut off. (COD put back as default after.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334026-01.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334027": {
+  "status": "Failed",
+  "failed_steps": "Failed at steps 1 and 2: the count pills have no fill (outline only) and the unselected tab's label is black, not grey",
+  "source": "Design picture ct-p1-01-active-tab-one-table.png (and the build pictures ct-p1-05 / ct-p3-05 / ct-p4-02) show the selected tab with a light-blue filled pill and the unselected tab with grey text and a light-grey filled pill",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Credit Terms page; at least one inactive term.",
+   "Active selected: blue text and blue line under it (right), but its count pill is only a thin outline with no light-blue fill.",
+   "Inactive: black text and a white pill with a grey outline, not grey text with a light-grey pill.",
+   "Click Inactive: the blue moves across, but the same outline-only pills show.",
+   "Measured: pill inside colour = page background (249,250,251); design pill colours (233,245,255) and (238,242,246)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334027-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334027-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334027-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334027-03.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334028": {
+  "status": "Passed",
+  "lines": [
+   "Setup: own term \"ZZ Design Thirty One Chars 3457\" (31 characters, 45 days).",
+   "Step 1: it reads in full on one line, no dots, among the 45-day terms (after Net 45, before Net 50).",
+   "Step 2: at 1536 px still one line, nothing cut off, no sideways scroll."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334028-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334028-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334029": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 1: the Default pill is an outline only, not a light-blue pill",
+  "source": "Design picture ct-p1-01-active-tab-one-table.png and ct-p1-10-saved.png show a light-blue filled \"Default\" pill with blue text after the name",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Due on Receipt the default, Net 30 active.",
+   "The Default pill follows Due on Receipt after the info and lock icons and no other row has it (right), but it has no light-blue fill: white with a thin blue outline.",
+   "After making Net 30 the default the pill moves to directly after \"Net 30\" (right), same outline-only look.",
+   "At 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334029-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334029-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334029-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334029-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334032": {
+  "status": "Passed",
+  "lines": [
+   "Setup: own term \"ZZ Design Day25 3457\", day 25 of the following month, held by nothing.",
+   "Step 1: white menu under the ..., as wide as its longest item: Edit (pencil), Make Default for New Customers (circle tick), Move Customers (person) greyed, Deactivate (archive), divider, Delete Credit Term (bin) in red text and icon with no red background (as ct-p1-04).",
+   "Step 2: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334032-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334032-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334033": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Net 15 active, not default, held by 7 customers.",
+   "Step 1: menu lists Make Default for New Customers, Move Customers, Deactivate with icons; no Edit or Delete.",
+   "Steps 2-3: the hovered menu row turns light grey (as ct-p2-01); hovering Deactivate opens \"Hide from customer and vendor pickers\" to the LEFT of the menu.",
+   "Step 4: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334033-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334033-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334035": {
+  "status": "Passed",
+  "lines": [
+   "Setup: own term \"ZZ Design Used 3457\" (day 10), held by 1 customer and 2 vendors.",
+   "Step 1: Edit greyed; Make Default, Move Customers, Deactivate normal; Delete Credit Term greyed (no longer red).",
+   "Step 2: box left of the menu: \"Used by 1 customer and 2 vendors\" / \"Deactivate it instead to take it out of the pickers.\" (wraps the same way as the build picture ct-p1-07).",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334035-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334035-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334036": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 1: the case says the Net 30 row turns light grey; the row only greys while the mouse is on it, not while its menu is open, and the case wording is ambiguous (table row or menu row)",
+  "lines": [
+   "Everything else matches: Net 30 (the default, held by 382 customers) shows a small menu with Move Customers and Deactivate, Deactivate greyed, no Make Default; hovering Deactivate opens \"This is your default for new customers\" / \"Pick another default first.\" to the left of the menu; nothing cut off at 1536 px.",
+   "The Net 30 table row is not grey while its menu is open (it greys only under the mouse). The drawn picture ct-p1-08 shows the table row grey; the build pictures (ct-p1-05, ct-p1-07, ct-p2-01) grey only the hovered menu row, as the build does.",
+   "Question for the QA lead: does 'the row turns light grey' mean the table row (then this fails) or the hovered menu row (then this passes)? Recommendation: treat it as the menu row, as the other build pictures do, and mark Passed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334036-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334036-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334038": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Net 7 deactivated, held by 16 customers.",
+   "Step 1: Inactive tab menu lists Reactivate (circular arrow) then Move Customers; no Make Default.",
+   "Step 2: hovered row turns light grey; \"Show in pickers again\" to the left of the menu (as ct-p3-05).",
+   "Step 3: at 1536 px nothing overlaps. (Net 7 reactivated afterwards.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334038-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334038-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334039": {
+  "status": "Passed",
+  "lines": [
+   "Step 1: a small menu under the button with one item, \"Audit Log\", no icon, as wide as the item (as ct-p1-13).",
+   "Step 2: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334039-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334039-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334040": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 2: the Make Net 30 the default? window is as wide as the New Credit Term window (both 605 px), not narrower",
+  "source": "Design picture ct-p1-09-make-net-30-the-default.png draws the window 517 px wide against 637 px for the New Credit Term window (ct-p3-01); the case: \"The window is narrower and its corners less rounded than the New Credit Term window.\"",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Net 30 active, not the default.",
+   "Row menu > Make Default for New Customers: the window opens in the middle of the dimmed page with the title \"Make Net 30 the default?\", a blue close x, the message \"New customers start on Net 30. Customers you already have keep their current term.\", and grey Cancel then blue Make Default (all right).",
+   "Its width is 605 px, the same as the New Credit Term window (605 px) measured on the same screen.",
+   "At 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334040-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334040-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334040-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334040-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334041": {
+  "status": "Passed",
+  "lines": [
+   "Setup: own term \"CT-D-12 Net 9\" (9 days, held by nothing).",
+   "Step 2: window over the dimmed page: bold \"Confirmation\", blue close x, \"Are you sure you want to delete this credit term?\", grey Cancel with white text then a red Delete Credit Term (as ct-p1-11).",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334041-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334041-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334042": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 3: the drawn design and the design's own build picture disagree on how the unchosen box and the blue sentence look",
+  "lines": [
+   "Matches: window \"New Credit Term\" with close x; Name \"Net 14 Days\" with floating label and the grey hint \"Up to 31 characters. Prints on invoices and goes to QuickBooks.\"; Due Net X days chosen with 14; light-blue box with info icon \"Net 14 Days means payment is due 14 days after the invoice date. An invoice dated Dec 4 is due Dec 18.\" (today Dec 4, +14 = Dec 18); Cancel grey and Create Credit Term blue; nothing cut off at 1536 px.",
+   "Differs from the drawn picture ct-p3-01: the unchosen Day box is white (not greyed), 'of the following month' is not pale, and the sentence text is near-black, not blue. The build picture ct-p3-04 in the same design pack looks exactly like the build.",
+   "Question for the QA lead: which one rules here, the drawn picture ct-p3-01 or the build picture ct-p3-04? Recommendation: the build picture (it is what the design notes say 'matches the build'), and mark Passed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334042-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334042-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334042-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334043": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 3: same question as 334042 (greyed box and pale text in the drawn design, not in the design's build picture)",
+  "lines": [
+   "Matches: Name \"10th of next month\"; clicking the Day box chooses \"Due day of the following month\" and puts the cursor in Day; the blue box reads \"10th of next month means payment is due on the 10th of the following month. An invoice dated Dec 4 is due Jan 10.\"; nothing cut off at 1536 px.",
+   "Differs from the drawn picture ct-p3-02: the Days box is white (not greyed) and 'days after the invoice date' is not pale; the sentence text is near-black.",
+   "Question for the QA lead (same as 334042): drawn picture or the build picture ct-p3-04? Recommendation: the build picture, and mark Passed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334043-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334043-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334044": {
+  "status": "Passed",
+  "lines": [
+   "Step 1: the window opens with no error.",
+   "Step 3: after \"net 30\" and 400: Name and Days have red borders and red labels; under Name \"Net 30 is already a standard term. Pick another name.\" and under Days \"Enter 1 to 365 days.\"; no blue line; Create Credit Term pale blue (disabled); Cancel grey, close x blue.",
+   "Step 4: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334044-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334044-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334045": {
+  "status": "Passed",
+  "lines": [
+   "Setup: own term \"CT-D-16 Net 45\" (45 days, held by nothing).",
+   "Step 2: \"Edit Credit Term\" filled: Name CT-D-16 Net 45 selected, Due Net X days with 45, Day empty, the blue line (\"... An invoice dated Dec 4 is due Jan 18.\"), grey Cancel and blue Save Changes, blue close x (as ct-p3-04).",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334045-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334045-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334050": {
+  "status": "Passed",
+  "lines": [
+   "Setup: term created then edited (name and days both changed).",
+   "Step 2: wide window: bold \"Credit Terms Log\" left, search with magnifier, close x right; Event, User, Details, Date, Time on a light-grey band; newest on top; the edit row shows \"Name: ... -> ...\" and \"Due: 14 days ... -> 21 days ...\" one under the other.",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334050-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334050-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
