@@ -1,0 +1,35 @@
+{
+ "334037": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 2: the box under Move Customers wraps onto three lines instead of one",
+  "source": "Design picture ct-p2-09-without-the-customer-permissions.png shows the box to the left of the menu on one line: \"You need Customers \u2192 Create & Edit and View and Manage AP/AR Data to move customers.\"",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: a user (Tech ShopView) on a role with Settings and Finance but without Customers \u2192 Create & Edit (read back on the role page); Due on Receipt the default.",
+   "Credit Terms > \u22ef on the COD row > hover Move Customers.",
+   "The box opens to the left of the menu with the right words, but it is narrow and wraps onto three lines.",
+   "The design draws it on one line. Same kind of narrow box as the COD lock and info boxes (test 334025)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334037-00.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334037-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334037-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334037-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334056": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Tech ShopView on a role that can create customers but has no View and Manage AP/AR Data (read back on the role page).",
+   "Step 1: New Customer has no Credit Terms and no Credit Limit; Sales Representative follows State/Province and Country directly, with no gap (as ct-p5-05).",
+   "Step 2: at 1536 px nothing overlaps or is cut off.",
+   "Tech ShopView was put back on Technician afterwards."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334056-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334056-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
