@@ -1,0 +1,46 @@
+{
+ "333923": {
+  "case_id": 10000146,
+  "status": "Blocked",
+  "ticket": "SV-13838",
+  "head": "Blocked at step 3: while editing, the due date does not recalculate until Save (question to the product owner in SV-13838)",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: CT-U13 Vendor on a 14-day term, CT-U13 Bill and CT-U13 Control Bill both dated Oct 5, 2026.",
+   "Steps 1-2 match: both bills show the due date Oct 19, 2026.",
+   "Step 3: after changing the Invoice Date to Oct 20, 2026, the Due date on the edit screen still reads Oct 19, 2026; the expected Nov 3, 2026 shows only after Save.",
+   "Step 4 matches: saved with the due date Nov 3, 2026.",
+   "Step 5 matches: on A/P Aging Detail the changed bill reads Nov 3, 2026 and the control bill still reads Oct 19, 2026.",
+   "Steps 1, 2, 4 and 5 match. Step 3 does not: while editing, the Due date keeps the old date and only changes after Save. That is reported in the ticket, with a question to the product owner (Chris Ward) whether it is acceptable; this test waits for the answer."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333923-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333923-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333923-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333923-04.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333923-ap5.png"
+  ]
+ },
+ "333924": {
+  "case_id": 10000147,
+  "status": "Blocked",
+  "ticket": "SV-13838",
+  "head": "Blocked at step 3: while editing, the due date does not recalculate until Save (question to the product owner in SV-13838)",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: CT-U14 Vendor on a 14-day term, CT-U14 Other Vendor on Net 30, CT-U14 Bill and CT-U14 Control Bill dated Oct 5, 2026.",
+   "Steps 1-2 match: both bills show the due date Oct 19, 2026.",
+   "Step 3: after changing the Vendor to CT-U14 Other Vendor, the Due date on the edit screen still reads Oct 19, 2026; the expected Nov 4, 2026 shows only after Save.",
+   "Step 4 matches: saved with the due date Nov 4, 2026.",
+   "Step 5 matches: on A/P Aging Detail the bill now shows under CT-U14 Other Vendor with Nov 4, 2026, and the control bill stays under CT-U14 Vendor with Oct 19, 2026.",
+   "Steps 1, 2, 4 and 5 match. Step 3 does not: while editing, the Due date keeps the old date and only changes after Save. That is reported in the ticket, with a question to the product owner (Chris Ward) whether it is acceptable; this test waits for the answer."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333924-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333924-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333924-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333924-04.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333924-ap5.png"
+  ]
+ }
+}
