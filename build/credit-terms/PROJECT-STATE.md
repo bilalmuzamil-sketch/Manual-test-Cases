@@ -189,3 +189,9 @@ P-OLD recipe updated; applied 26 Oct, read back clean. 7. QA branch: given when 
   rewritten; 723877, 723878, 723887, 723972, 723974, 724095, 724159 picture swapped. Runs 59/8 moved to the new versions.
   Re-test list for Mudassir (Passed before their picture was redrawn): 723877, 723878, 723887 (run 59).
 - No question open. Tech plan impact sheet: TECH-PLAN-IMPACT-SHEET-2026-12-03.md.
+
+### 4 Dec 2026 — new run "Credit term - Testing"
+QA lead: "create a test run for Credit term and name it (Credit term - Testing) and include all the tests in that test run and do not make it
+the part of any Milestone". Created TMS run **66** "Credit term - Testing", no milestone, 360 entries = every live case in folder 91454 and its
+subfolders (read back: all 360 present, all untested). Runs 59 (Vladimir's, milestone 10000000) and 8 left as they are.
+Evidence: po-answers-2026-12-03/run-testing-result-2026-12-04.json, ops-run-2026-12-04.jsonl.
