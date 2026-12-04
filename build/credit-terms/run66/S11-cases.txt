@@ -1,0 +1,74 @@
+### 333961 (case 724086) An existing shop keeps COD as its default after the release
+PRE: <ul> - Sign in as an Admin at the test location. - Use an organization that existed before the release and whose default for new customers nobody has changed since. - Choose a name for a new customer, customer A. - Start on the Settings page (click your location name and initials at the top right, then Settings). - <strong>Attached pictures</strong> - ct-p1-06-row-menu-cod-the-default.png -
+STEPS: <ol> - Click "Credit Terms" in the Finance group. - Click the "⋯" page menu beside "New Credit Term". - Click "Audit Log". - Open the Customers page. - Click "New Customer". - Type the name of customer A in Customer Name. - Click Save.
+EXP: - Step 1: <ul> - The page opens (no feature setting had to be switched on). - COD carries the "Default" tag. - Step 2: <ul> - The menu opens. - Step 3: <ul> - There is no "Default changed" row, so the default has been COD since the release. - Step 4: <ul> - The Customers page opens. - Step 5: <ul> - Credit Terms is prefilled with COD (Default). - Step 6: <ul> - The field shows customer A. - Step 7: <ul> - The customer is created on COD, as before the release. - - 
+
+### 333962 (case 724088) The Counter Sale customer stays on COD whatever the default
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Use the organization's built-in Counter Sale customer; this test calls it customer A. - Make sure at least one other customer holds COD, so Move Customers can open. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Click the "⋯" at the right of the "COD" row. - Click "Move Customers". - Type customer A's name in "Search customers". - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The menu opens. - Step 2: <ul> - A window titled "Move Customers from COD" opens. - Step 3: <ul> - "No customers match your search." shows: the Counter Sale customer is never listed, so it can never be moved. - Step 4: <ul> - The "Credit term" reads COD, although the default is Net 30. - - 
+
+### 333963 (case 724089) At release all twelve standard terms are active and the shop has none of its own
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure the organization existed before the release, and nobody has used the Credit Terms page since. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Read the Active tab. - Click the "Inactive" tab.
+EXP: - Step 1: <ul> - It lists exactly the twelve standard terms: COD, Due on Receipt, Net 7, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120, Credit Hold, and its count reads 12. - Step 2: <ul> - It reads "No inactive terms" with a count of 0. - - 
+
+### 333964 (case 724090) COD at invoicing works as before, with no Charge Account
+PRE: <ul> - Sign in as an Admin at the test location. - Create work order 1 for this test, complete and ready to invoice (every part received, review done), for a customer who holds COD.
+STEPS: <ol> - Open work order 1's Finance tab (type its number in the search box at the top of the page, pick it, then click the Finance tab). - Click Create Invoice. - Close the payment window without paying.
+EXP: - Step 1: <ul> - Create Invoice is enabled. - Step 2: <ul> - The payment window opens, as before the release. - Charge Account is not offered. - Step 3: <ul> - The new invoice is removed again, as before the release. - The work order is back to ready to invoice. - - 
+
+### 333965 (case 724091) Every other term still opens the payment window with Charge Account
+PRE: <ul> - Sign in as an Admin at the test location. - Create work order 1 for this test, complete, for a customer on Due on Receipt. - Create work order 2 for this test, complete, for a customer on Net 30.
+STEPS: <ol> - On work order 1's Finance tab, click Create Invoice. - Close the payment window without paying. - On work order 2's Finance tab, click Create Invoice. - Close the payment window without paying.
+EXP: - Step 1: <ul> - The payment window opens and Charge Account is offered. - Step 2: <ul> - The invoice is still listed on the Finance tab. - Step 3: <ul> - The payment window opens and Charge Account is offered. - Step 4: <ul> - The invoice is still listed on the Finance tab. - - 
+
+### 333966 (case 724093) The first edit of an old COD customer shows and saves $0
+PRE: <ul> - Sign in as an Admin at the test location. - Have customer A, from before the release, on COD with a credit limit of $1,000.00 still stored. - <strong>Attached pictures</strong> - ct-p6-06-edit-customer-cod-or-credit-hold-locks-the-limit.png -
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Click Save. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - Credit Limit shows $0.00, disabled. - Step 2: <ul> - The customer saves. - Step 3: <ul> - The credit limit now reads $0.00. - - 
+
+### 333967 (case 724094) An old COD customer moved to Credit Hold gets $0, its limit kept in the note
+PRE: <ul> - Sign in as an Admin at the test location. - Have customer A, from before the release, on COD with a credit limit of $1,000.00 still stored. - Note your user name. - Make sure COD is the shop's default for new customers. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Click the "⋯" at the right of the "COD" row. - Click "Move Customers". - Click "Select None". - Type customer A's name in "Search customers". - Tick customer A. - Choose "Credit Hold" in "Move To". - Click "Move 1 Customer". - Click "Set Limits To $0 And Move". - Open customer A's customer page (Customers in the top menu, then click the name). - Click the "Notes" tab.
+EXP: - Step 1: <ul> - The menu opens. - Step 2: <ul> - The "Move Customers from COD" window opens with every COD customer ticked. - Step 3: <ul> - The count reads "0 selected". - Step 4: <ul> - Only customer A is listed. - Step 5: <ul> - The count reads "1 selected". - Step 6: <ul> - The line "Their credit limit will be set to $0." shows. - Step 7: <ul> - The confirmation "Set 1 customer's credit limit to $0?" opens. - Step 8: <ul> - The toast "1 customer moved to Credit Hold." shows. - Step 9: <ul> - The "Credit term" reads Credit Hold and the credit limit reads $0.00. - Step 10: <ul> - The note reads "Credit term changed from COD to Credit Hold by your user name (Move Customers). Credit limit $1,000.00 → $0." - - 
+
+### 333968 (case 724095) A new organization created after the release starts on Due on Receipt
+PRE: <ul> - Sign in as an Admin of an organization created after the release whose Credit Terms page has never been changed. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab. - <strong>Attached pictures</strong> - ct-p4-03-a-new-shop-inactive-tab-empty.png -
+STEPS: <ol> - Look at the Name column. - Open the Customers page. - Click "New Customer".
+EXP: - Step 1: <ul> - Due on Receipt carries the "Default" tag. - Step 2: <ul> - The Customers page opens. - Step 3: <ul> - Credit Terms is prefilled with Due on Receipt (Default). - - 
+
+### 333969 (case 724097) A credit memo's due date on a statement counts on the location's calendar
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure the test location's time zone has daylight saving time. - Have customer A on Net 30 at the test location, with a credit memo dated Oct 20, 2026.
+STEPS: <ol> - Open customer A's statement (customer page, Invoices tab, the print icon "Print statement"). - Open the customer's unpaid transactions list.
+EXP: - Step 1: <ul> - The credit memo's due date reads Nov 19, 2026 (Oct 20 + 30 days; the Nov 1 clock change does not move it). - Step 2: <ul> - The credit memo's due date reads Nov 19, 2026, the same. - - Before the release this screen could show one day less; the later date is the correct one. - - 
+
+### 333970 (case 724098) Customers stored as "NET 30" keep that text and count under Net 30
+PRE: <ul> - Sign in as an Admin at the test location. - Have customer A, from before the release, stored with the credit term text "NET 30". - Make sure Net 30 is active. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Note the Net 30 row's Customers count. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - It includes customer A. - Step 2: <ul> - The "Credit term" reads "NET 30", the stored text (the release did not rewrite it). - - 
+
+### 333971 (case 724100) Statements, the portal and A/R aging show no credit term screens
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure customer A holds the shop's own term A and has an open invoice A.
+STEPS: <ol> - Open customer A's statement (customer page, Invoices tab, the print icon "Print statement"). - Open invoice A in the customer portal. - Open the invoice document from the portal. - Open Reports, A/R Aging Summary.
+EXP: - Step 1: <ul> - The statement has no new screen and shows no credit term name. - Step 2: <ul> - The portal page shows no credit term name. - Step 3: <ul> - The printed invoice shows term A, as any printed invoice does. - Step 4: <ul> - No new credit term screen or column appears. - - 
+
+### 333972 (case 724102) The Customers list has no bulk credit term change
+PRE: <ul> - Sign in as an Admin at the test location. - Start on the Customers page (click Customers in the top menu).
+STEPS: <ol> - Look at the Customers list's buttons, menus and row actions.
+EXP: - Step 1: <ul> - There is no action to change the credit term of several customers. - Move Customers lives only on the Credit Terms page. - - 
+
+### 333973 (case 724103) Changing one customer's term leaves no note and no log row
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 30. - Make sure Net 45 is active. - Write down the newest row of the Credit Terms Log before you start.
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Choose "Net 45" in Credit Terms. - Click Save. - Click the "Notes" tab. - Open the Credit Terms page. - Click the "⋯" page menu beside "New Credit Term". - Click "Audit Log".
+EXP: - Step 1: <ul> - The Edit Customer window for customer A opens. - Step 2: <ul> - The dropdown shows Net 45. - Step 3: <ul> - The window closes and the customer is saved on Net 45. - Step 4: <ul> - No new note about the credit term was written (only Move Customers writes one). - Step 5: <ul> - The Credit Terms page opens. - Step 6: <ul> - The menu opens. - Step 7: <ul> - The newest row is still the one you wrote down: no row was written for this change. - - 
+
+### 333974 (case 724104) The twelve standard terms can never be edited, renamed or deleted
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure all twelve standard terms are active and COD is the default for new customers. - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Click the "⋯" at the right of the "Net 30" row. - Press Escape. - Click the "⋯" at the right of the "Credit Hold" row.
+EXP: - Step 1: <ul> - The menu has no "Edit" and no "Delete Credit Term". - Step 2: <ul> - The menu closes. - Step 3: <ul> - The menu has no "Edit" and no "Delete Credit Term". - - 
+
+### 333975 (case 724105) A/R Aging Collection shows a deactivated term without (Inactive)
+PRE: <ul> - Sign in as an Admin at the test location (the case creates and deactivates a term, invoices a customer and opens A/R Aging Collection; the sources name no narrower set of permissions for that). - Create a term of the shop's own for this test, "CT-S11-20 Net 60", due 60 days after the invoice date. - Have a customer created for this test, "CT-S11-20 Customer", on CT-S11-20 Net 60, with one open (unpaid) invoice, so it is listed on A/R Aging Collection. - Then deactivate CT-S11-20 Net 60.
+STEPS: <ol> - Open CT-S11-20 Customer's customer page (Customers in the top menu, then click the name). - Open Reports, A/R Aging Collection. - Search for CT-S11-20 Customer on the report.
+EXP: - Step 1: <ul> - The customer card's "Credit term" reads "CT-S11-20 Net 60 (Inactive)". - Step 2: <ul> - The report opens. - Step 3: <ul> - CT-S11-20 Customer's "Credit term:" reads "CT-S11-20 Net 60", the plain name. - It does not read "CT-S11-20 Net 60 (Inactive)". - - 

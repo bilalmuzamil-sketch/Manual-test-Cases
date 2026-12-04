@@ -1,0 +1,39 @@
+### 333904 (case 724027) The vendor Credit Terms dropdown lists active terms, with no Default tag
+PRE: <ul> - Sign in as an Admin at the test location. - Have the shop's own active term A, due 10 days after the invoice date, set as the default for new customers. - Have the shop's own active term B, due on day 5 of the following month. - Make sure Net 50 is deactivated and every other standard term is active. - Other terms of the shop may also be offered; check only the order of the named terms. - Start on the Vendors page (Parts in the top menu, then Vendors in the left menu). - <strong>Attached pictures</strong> - ct-p7-02-new-vendor-starts-on-cod-picker-with-your-terms.png - - ct-p7-04-edit-vendor-the-picker-with-your-terms.png -
+STEPS: <ol> - Click "New Vendor". - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The "New Vendor" window opens. - Step 2: <ul> - It lists the active terms in the page order: COD first, Due on Receipt second, then the Net terms by days with term A after Net 7 and before Net 15, then Net 15 to Net 120 (Net 50 missing), then the day-of-the-following-month terms with term B among them, and Credit Hold last. - No item carries a "Default" tag (not even term A). - - 
+
+### 333905 (case 724028) New Vendor starts on COD whatever the customer default is
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Choose a name for the new vendor, vendor A. - Start on the Vendors page (Parts in the top menu, then Vendors in the left menu). - <strong>Attached pictures</strong> - ct-p7-01-new-vendor-today.png - - ct-p7-02-new-vendor-starts-on-cod-picker-with-your-terms.png -
+STEPS: <ol> - Click "New Vendor". - Type the name of vendor A in Name. - Click Save & Close. - Open vendor A's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name).
+EXP: - Step 1: <ul> - The "New Vendor" window opens. - Credit Terms reads COD (not Net 30). - Step 2: <ul> - The field shows the name as typed. - Step 3: <ul> - The vendor is saved. - Step 4: <ul> - The "Credit term" reads COD. - - 
+
+### 333906 (case 724029) A vendor on a deactivated term shows it as inactive until another is picked
+PRE: <ul> - Sign in as an Admin at the test location. - Create vendor A for this test, on Net 60. - Then make sure Net 60 is deactivated. - Create vendor B for this test, on Net 30. - Make sure Net 45 is active. - <strong>Attached pictures</strong> - ct-p7-06-vendor-on-a-deactivated-term.png - - ct-p7-07-edit-vendor-keeps-the-inactive-term.png - - ct-p7-08-any-other-vendor-s-picker.png -
+STEPS: <ol> - Open vendor A's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name). - Click the pencil icon on the vendor card to open Edit Vendor. - Open the Credit Terms dropdown. - Choose "Net 45". - Click Save & Close. - Open Edit Vendor for vendor B (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card). - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The "Credit term" reads "Net 60 (Inactive)". - Step 2: <ul> - "Net 60 (Inactive)" is selected in Credit Terms. - Step 3: <ul> - "Net 60 (Inactive)" is listed after the active terms. - Step 4: <ul> - The dropdown shows Net 45. - Step 5: <ul> - The vendor saves on Net 45. - Step 6: <ul> - Credit Terms reads Net 30. - Step 7: <ul> - Net 60 is not offered to vendor B. - - 
+
+### 333907 (case 724030) Vendor credit limits stay editable on COD and Credit Hold
+PRE: <ul> - Sign in as an Admin at the test location. - Create vendor A for this test, on COD with a credit limit of $2,000.00. - <strong>Attached pictures</strong> - ct-p7-02-new-vendor-starts-on-cod-picker-with-your-terms.png -
+STEPS: <ol> - Open Edit Vendor for vendor A (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card). - Replace the limit with 2500. - Choose "Credit Hold" in Credit Terms. - Click Save & Close.
+EXP: - Step 1: <ul> - Credit Limit reads $2,000.00 and is editable (no lock, no $0.00). - Step 2: <ul> - The limit reads 2500. - Step 3: <ul> - The limit still reads 2500 and stays editable. - Step 4: <ul> - The vendor saves on Credit Hold with a $2,500.00 limit, exactly as before the release. - - 
+
+### 333908 (case 724031) New Vendor checks the name only after typing or on Save & Close
+PRE: <ul> - Sign in as an Admin at the test location. - Start on the Vendors page (Parts in the top menu, then Vendors in the left menu).
+STEPS: <ol> - Click "New Vendor". - Click the Credit Terms dropdown without typing a name. - Press Escape. - Type "x" in Name. - Delete the x. - Click another field. - Click Save & Close.
+EXP: - Step 1: <ul> - The "New Vendor" window opens. - Step 2: <ul> - No "Name is a required field" message shows. - Step 3: <ul> - The dropdown closes. - Step 4: <ul> - The name reads x. - Step 5: <ul> - The Name field is empty. - Step 6: <ul> - The message "Name is a required field" shows. - Step 7: <ul> - The vendor is not saved and the message still shows. - No other new message appears. - - 
+
+### 333909 (case 724032) Edit Vendor checks the name only after typing or on Save & Close
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure vendor A exists.
+STEPS: <ol> - Open Edit Vendor for vendor A (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card). - Click the Credit Terms dropdown. - Press Escape. - Clear the Name. - Click another field.
+EXP: - Step 1: <ul> - The Edit Vendor window for vendor A opens. - Step 2: <ul> - No name message shows. - Step 3: <ul> - The dropdown closes. - Step 4: <ul> - The Name field is empty. - Step 5: <ul> - The message "Name is a required field" shows. - - 
+
+### 333910 (case 724033) Long term names wrap in the vendor dropdown and card
+PRE: <ul> - Sign in as an Admin at the test location. - Have the shop's own term A with a 31-character name, held by vendor A. - Then make sure term A is deactivated. - Have the shop's own active term B, also with a 31-character name.
+STEPS: <ol> - Open vendor A's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name). - Click the pencil icon on the vendor card to open Edit Vendor. - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The card shows the whole of "term A (Inactive)", wrapping if needed. - Step 2: <ul> - The selected value shows the whole name and "(Inactive)". - Step 3: <ul> - Term B and "term A (Inactive)" show in full. - Long names wrap, nothing is cut off. - - 
+
+### 333911 (case 724034) Without AP/AR Data access the vendor Credit Terms field stays hidden
+PRE: <ul> - Sign in as a user on a custom role with the vendor permissions to create and edit vendors but not View and Manage AP/AR Data. - Make sure vendor A exists. - Start on the Vendors page (Parts in the top menu, then Vendors in the left menu).
+STEPS: <ol> - Click "New Vendor". - Close the window. - Open Edit Vendor for vendor A (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card).
+EXP: - Step 1: <ul> - The "New Vendor" window opens. - "Credit Terms" does not show, as today. - Step 2: <ul> - The window closes. - Step 3: <ul> - "Credit Terms" does not show. - - 

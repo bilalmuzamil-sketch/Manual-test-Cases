@@ -1,0 +1,74 @@
+### 333946 (case 724070) A customer imported with a blank credit term gets the shop's default
+PRE: <ul> - Sign in as an Admin at the test location. - Create a new term of the shop's own for this test, term A, due 14 days after the invoice date, and make it the default for new customers. - Have a contacts import file with one new customer, customer A, whose credit term cell is empty.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The "Credit term" reads term A. - - 
+
+### 333947 (case 724071) Imported term text in any capitals or spacing saves in the term's spelling
+PRE: <ul> - Sign in as an Admin at the test location. - Have the shop's own active term named "Net 10". - Have a contacts import file with three new customers: customer A with the credit term "net 10", customer B with "NET10" and customer C with "Net 10".
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open customer A's customer page (Customers in the top menu, then click the name). - Open customer B's customer page (Customers in the top menu, then click the name). - Open customer C's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The "Credit term" reads "Net 10" (the term's own spelling). - Step 3: <ul> - Customer B's "Credit term" reads "Net 10". - Step 4: <ul> - Customer C's "Credit term" reads "Net 10". - - 
+
+### 333948 (case 724072) Imported term text that matches no term is saved as sent
+PRE: <ul> - Sign in as an Admin at the test location. - Have a contacts import file with one new customer, customer A, whose credit term is "Prepaid", a text that matches no term.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open customer A's customer page (Customers in the top menu, then click the name). - Click the pencil icon on the customer card to open Edit Customer. - Close Edit Customer without saving.
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - The import shows no new error message. - Step 2: <ul> - The "Credit term" reads "Prepaid" exactly as sent. - Step 3: <ul> - "Prepaid" shows selected after the active terms, without "(Inactive)". - Step 4: <ul> - Nothing changes. - - 
+
+### 333949 (case 724073) An imported name matching a deactivated term is saved as that term
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 60 is deactivated. - Have a contacts import file with one new customer, customer A, whose credit term is "net 60".
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The "Credit term" reads "Net 60 (Inactive)". - - 
+
+### 333950 (case 724074) A new customer imported on COD or Credit Hold gets a $0 limit
+PRE: <ul> - Sign in as an Admin at the test location. - Have a contacts import file with three new customers: customer A on COD with a credit limit of 500, customer B on Credit Hold with a credit limit of 750, and customer C (made for this test) on Net 30 with a credit limit of 900.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Close it without saving. - Open Edit Customer for customer B (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Close it without saving. - Open Edit Customer for customer C (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - Credit Limit shows $0.00, disabled (the 500 in the file was not kept). - Step 3: <ul> - The window closes. - Step 4: <ul> - Credit Limit shows $0.00, disabled. - Step 5: <ul> - The window closes. - Step 6: <ul> - Credit Limit shows $900.00, as sent (a Net term's limit is handled as before the release). - - 
+
+### 333951 (case 724075) An import update with a blank term cell keeps the stored term
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 45. - Have a contacts import file that updates customer A (same customer) with a new phone number and an empty credit term cell.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The phone number is updated and the "Credit term" still reads Net 45. - - 
+
+### 333952 (case 724076) An import update onto COD saves a $0 limit and the row is not refused
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 30 with a credit limit of $800.00. - Have a contacts import file that updates customer A with the credit term "COD" and the credit limit 800.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - Credit Terms reads COD and Credit Limit shows $0.00, disabled. - - 
+
+### 333953 (case 724077) An import update of an old COD customer clears its stored limit
+PRE: <ul> - Sign in as an Admin at the test location. - Have customer A, from before the release, on COD with a credit limit of $1,000.00 still stored. - Have a contacts import file that updates customer A with a new phone number, the credit term "COD" and an empty credit limit cell.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - Credit Terms reads COD. - Credit Limit shows $0.00, disabled. - The stored $1,000.00 is gone: the file names COD, so the import saved $0 although the credit limit cell was empty. - - 
+
+### 333954 (case 724078) Vendors imported with a blank term start on COD, not the default
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Have the shop's own active term named "Net 10". - Have a vendor import file with two new vendors: vendor A with an empty credit term cell and vendor B with the credit term "NET10".
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Vendors" under Imports in the left menu. - Open vendor A's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name). - Open vendor B's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The "Credit term" reads COD (not Net 30). - Step 3: <ul> - The "Credit term" reads "Net 10" (the term's spelling). - - 
+
+### 333955 (case 724079) A vendor import update with a blank term cell keeps the stored term
+PRE: <ul> - Sign in as an Admin at the test location. - Create vendor A for this test, on Net 60. - Have a vendor import file that updates vendor A with a new phone number and an empty credit term cell.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Vendors" under Imports in the left menu. - Open vendor A's vendor page (Parts in the top menu, then Vendors in the left menu, then click the name).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The phone number is updated and the "Credit term" still reads Net 60. - - 
+
+### 333956 (case 10000148) An import update with an empty credit limit cell keeps the stored limit
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 30 with a credit limit of $800.00. - Have a contacts import file that updates customer A with a new phone number, the credit term "Net 30" and an empty credit limit cell.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The phone number is the new one from the file, so the update ran. - Credit Terms still reads Net 30. - Credit Limit still shows $800.00: the empty cell kept the stored limit (before the release it set the limit to $0). - - 
+
+### 333957 (case 10000149) An import update with no credit limit column keeps the stored limit
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 30 with a credit limit of $800.00. - Have a contacts import file that updates customer A with a new phone number and the credit term "Net 30", and has no credit limit column at all.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - The phone number is the new one from the file, so the update ran. - Credit Terms still reads Net 30. - Credit Limit still shows $800.00: the missing cell kept the stored limit (before the release it set the limit to $0). - - 
+
+### 333958 (case 10000150) An import update onto Credit Hold with an empty limit cell saves $0
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test, on Net 30 with a credit limit of $800.00. - Have a contacts import file that updates customer A with the credit term "Credit Hold" and an empty credit limit cell.
+STEPS: <ol> - Import the file through Settings (click your location name and initials at the top right), then "Contacts" under Imports in the left menu. - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The import finishes. - No row is refused because of its credit term. - Step 2: <ul> - Credit Terms reads Credit Hold. - Credit Limit shows $0.00, disabled: a customer the import moves onto Credit Hold gets $0, although the empty cell would otherwise keep the stored $800.00. - - 
+
+### 333959 (case 10005197) A vendor sent through the API with a term in other capitals saves in the term's spelling
+PRE: <ul> - Sign in as an Admin at the test location. - Have a valid Public API key for the test organization, the Public API documentation from the developers (it gives the request to create a vendor), and a request tool. - Have the shop's own active term named "Net 10". - Choose names for two new vendors, vendor A and vendor B.
+STEPS: <ol> - Send a Public API request that creates vendor A with the credit term "net 10". - Send a Public API request that creates vendor B with the credit term "net 30". - Open vendor A's vendor page. - Open vendor B's vendor page.
+EXP: - Step 1: <ul> - The request is accepted and vendor A is created. - Step 2: <ul> - The request is accepted and vendor B is created. - Step 3: <ul> - The "Credit term" reads "Net 10" (the shop's term's spelling), not "net 10". - Step 4: <ul> - The "Credit term" reads "Net 30" (the standard term's spelling), not "net 30". - - The tester sends a Public API request in this case, using the Public API documentation: the engineering plan (26 Oct 2026) names the request that creates a vendor POST /api/v1/vendors.
+
+### 333960 (case 10005198) A vendor created through the API with a blank term starts on COD
+PRE: <ul> - Sign in as an Admin at the test location. - Have a valid Public API key for the test organization, the Public API documentation from the developers (it gives the request to create a vendor), and a request tool. - Make sure Net 30 is the shop's default for new customers. - Choose a name for a new vendor, vendor A.
+STEPS: <ol> - Send a Public API request that creates vendor A with the credit term set to an empty text (""). - Open vendor A's vendor page.
+EXP: - Step 1: <ul> - The request is accepted and vendor A is created. - Step 2: <ul> - The "Credit term" reads COD, the same as a vendor sent with no credit term: not blank, not "net_30" and not Net 30 (the default for new customers). - - The tester sends a Public API request in this case, using the Public API documentation: the engineering plan (26 Oct 2026) names the request that creates a vendor POST /api/v1/vendors.

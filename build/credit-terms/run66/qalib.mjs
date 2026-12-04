@@ -3,7 +3,7 @@
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
 export async function qaStart(OUT) { fs.mkdirSync(OUT, { recursive: true }); const c = JSON.parse(fs.readFileSync('/tmp/qa-cookies/sv11638-full.json', 'utf8')); const HOST = c.host;
   const browser = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: Number(process.env.DPR || 1), timezoneId: 'Asia/Karachi', ignoreHTTPSErrors: true, acceptDownloads: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: Number(process.env.DPR || 1), timezoneId: process.env.TZID || 'Asia/Karachi', ignoreHTTPSErrors: true, acceptDownloads: true /* TZID: run the browser on the location's zone (Rule 125: browser and location must match) */ });
   const add = async (domain) => ctx.addCookies((process.env.CK || 'sv_sso_session,PHPSESSID').split(',').filter((n) => c[n]).map((name) => ({ name, value: c[name], domain, path: '/', secure: true, sameSite: 'None' })));
   await add(HOST); const hosts = new Set(); await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort()); /* 4 Dec: QA site - quick-login allowed (was blocked: the blocked call sent the app to the sleep page) */
   const page = await ctx.newPage(); page.on('request', (r) => { try { const h = new URL(r.url()).host; if (h !== HOST && /shopview/.test(h)) hosts.add(h); } catch {} });
