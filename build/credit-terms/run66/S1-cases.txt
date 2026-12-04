@@ -1,0 +1,169 @@
+### 333749 (case 723865) Credit Terms sits under Payment Methods in Settings and opens on Active
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - In the Settings menu, find the Finance group.</li> - Click "Credit Terms".</li></ol>
+EXP:  - Step 1:</p><ul> - The Finance group shows "Credit Terms" directly below "Payment Methods".</li></ul> - Step 2:</p><ul> - The Credit Terms page opens.</li> - Its header reads "Credit Terms", with a primary "New Credit Term" button at the top right and a "⋯" menu beside it.</li> - Below the header are two tabs, "Active" and "Inactive", each followed by the number of terms in it, and the Active tab is selected.</li></ul> - </p> - 
+
+### 333750 (case 723866) Both tabs show the same columns at the same widths
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure at least one term is deactivated; call it term A.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p> - ct-p4-02-inactive-tab-the-rest.png</p> - </p>
+STEPS: <ol> - Look at the column headings of the table on the Active tab.</li> - Click the "Inactive" tab.</li></ol>
+EXP:  - Step 1:</p><ul> - The table has one heading row reading Name, Due, Customers and Vendors, followed by a column with no heading that holds a "⋯" button on every row.</li> - There is one table only (no separate sections for standard terms and the shop's own terms).</li></ul> - Step 2:</p><ul> - The Inactive tab shows term A in a table with the same four headings and the unlabeled "⋯" column, and every column is as wide as on the Active tab (the headings do not move when you switch tabs).</li></ul> - </p> - 
+
+### 333751 (case 723867) The Active tab lists terms in the fixed order, Credit Hold last
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Make sure the shop has five active terms of its own: term A due 10 days after the invoice date, term B due 30 days after the invoice date, term C due on day 1 of the following month, term D due on day 22 of the following month, and term E due on day 1 of the following month. Term E's name comes after term C's in A to Z order.</li> - Other terms m
+STEPS: <ol> - Without clicking any column heading, read the Name column from top to bottom.</li></ol>
+EXP:  - Step 1:</p><ul> - COD is the first row, Due on Receipt the second and Credit Hold the last.</li> - In between, the Net terms (standard and the shop's own) run by number of days, lowest first: Net 7, then term A (10 days), then Net 15, Net 20, Net 30, then term B (30 days, after Net 30 because ties sort A to Z by name), then Net 45, Net 50, Net 60, Net 90, Net 120.</li> - After every Net term come the day-of-the-following-month terms by day: term C, then term E (both day 1, A to Z by name), then term D (day 22).</li></ul> - </p> - The order also has a place for "any other term A to Z" before Credit Hold; no term a shop can create today falls there (the engineers' plan gives a term only five kinds: COD, Due on Receipt, Credit Hold, Net days and day of the following month). This case checks every kind a shop can create.</p> - </p> - 
+
+### 333752 (case 723868) The Inactive tab uses the same order as the Active tab
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure Net 60, Net 7 and the shop's own term A, due on day 5 of the following month, are deactivated.</li> - Other terms may also be listed; check only the order of the named rows.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p4-02-inactive-tab-the-rest.p
+STEPS: <ol> - Click the "Inactive" tab.</li></ol>
+EXP:  - Step 1:</p><ul> - Reading down the Inactive tab, Net 7 comes before Net 60, which comes before term A.</li> - The tab's count equals the number of rows on it.</li></ul> - </p> - 
+
+### 333753 (case 723869) Clicking Name sorts A to Z, and again Z to A
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Click the "Name" column heading.</li> - Click the "Name" column heading again.</li></ol>
+EXP:  - Step 1:</p><ul> - The Name column reads A to Z from top to bottom: COD, Credit Hold and Due on Receipt come before the Net terms, and every name is at or after the one above it in the alphabet.</li></ul> - Step 2:</p><ul> - The order reverses, Z to A: the Net terms (and any later names) come first, and Due on Receipt, Credit Hold and COD are the last three rows in that order.</li></ul> - </p> - 
+
+### 333754 (case 723870) Clicking Customers sorts lowest count first, and again highest first
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Create three new terms of the shop's own for this test: term A held by exactly 1 customer, term B by 2 and term C by 3.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Click the "Customers" column heading.</li> - Click the "Customers" column heading again.</li></ol>
+EXP:  - Step 1:</p><ul> - The Customers column reads from top to bottom in rising order (every number is the same as or higher than the one above it), so term A (1) is above term B (2), which is above term C (3).</li></ul> - Step 2:</p><ul> - The order reverses: every number is the same as or lower than the one above it, and term C (3) is above term B (2), which is above term A (1).</li></ul> - </p> - 
+
+### 333755 (case 723871) Clicking Vendors sorts lowest count first, and again highest first
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Create two new terms of the shop's own for this test: term A held by exactly 1 vendor and term B by 2.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Click the "Vendors" column heading.</li> - Click the "Vendors" column heading again.</li></ol>
+EXP:  - Step 1:</p><ul> - The Vendors column reads from top to bottom in rising order (each number the same as or higher than the one above), with term A (1) above term B (2).</li></ul> - Step 2:</p><ul> - The order reverses (each number the same as or lower than the one above), with term B (2) above term A (1).</li></ul> - </p> - 
+
+### 333756 (case 723872) Clicking Due sorts in the page's usual order, and again in reverse
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Have the shop's own active term A, due on day 10 of the following month.</li> - Other terms may also be listed; check only the order of the named rows.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>A
+STEPS: <ol> - Click the "Name" column heading.</li> - Click the "Due" column heading.</li> - Click the "Due" column heading again.</li></ol>
+EXP:  - Step 1:</p><ul> - The rows are sorted by name A to Z.</li></ul> - Step 2:</p><ul> - The rows return to the page's usual order: COD first, Due on Receipt second, the Net terms by number of days, then the day-of-the-following-month terms with term A among them, Credit Hold last.</li></ul> - Step 3:</p><ul> - The order reverses: Credit Hold first, then the day-of-the-following-month terms (highest day first, term A among them), then the Net terms from the longest down to Net 7, then Due on Receipt, then COD last.</li></ul> - </p> - 
+
+### 333757 (case 723873) A column sort is not kept after leaving the page
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Click the "Name" column heading.</li> - In the Settings menu, click "Payment Methods".</li> - In the Settings menu, click "Credit Terms".</li></ol>
+EXP:  - Step 1:</p><ul> - The rows are sorted by name A to Z (COD, Credit Hold, Due on Receipt, …).</li></ul> - Step 2:</p><ul> - The Payment Methods page opens.</li></ul> - Step 3:</p><ul> - The Credit Terms page opens on the Active tab in its usual order: COD, Due on Receipt, Net 7 … Net 120, Credit Hold last.</li> - The Name sort was not kept.</li></ul> - </p> - 
+
+### 333758 (case 723874) The Due column describes each standard term in words
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Read the Due column for every row.</li></ol>
+EXP:  - Step 1:</p><ul> - COD reads "Paid when the invoice is created"</li> - Due on Receipt reads "Due on the invoice date"</li> - Net 7 reads "7 days after the invoice date", Net 15 "15 days after the invoice date", Net 20 "20 days after the invoice date", Net 30 "30 days after the invoice date", Net 45 "45 days after the invoice date", Net 50 "50 days after the invoice date", Net 60 "60 days after the invoice date", Net 90 "90 days after the invoice date", Net 120 "120 days after the invoice date"</li> - Credit Hold reads "Invoicing is blocked".</li></ul> - </p> - 
+
+### 333759 (case 723875) The Due column reads 1 day and ordinal days correctly for the shop's terms
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure the shop has its own active terms: term A due 1 day after the invoice date, term B due 365 days after, and day-of-the-following-month terms C (day 1), D (day 2), E (day 3), F (day 11), G (day 12), H (day 13), J (day 21), K (day 22), L (day 23) and M (day 31).</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.
+STEPS: <ol> - Read the Due column for term A to term M.</li></ol>
+EXP:  - Step 1:</p><ul> - Term A reads "1 day after the invoice date" (singular).</li> - Term B reads "365 days after the invoice date"</li> - Term C "1st of the following month", term D "2nd of the following month", term E "3rd of the following month", term F "11th of the following month", term G "12th of the following month", term H "13th of the following month", term J "21st of the following month", term K "22nd of the following month", term L "23rd of the following month", term M "31st of the following month".</li></ul> - </p> - 
+
+### 333760 (case 723876) The info icon on COD explains the term on hover
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-03-info-tooltip-cod.png</p> - </p>
+STEPS: <ol> - Hover the info icon after the name "COD".</li></ol>
+EXP:  - Step 1:</p><ul> - After the name "COD" there is an info icon and then a lock icon.</li> - Hovering the info icon shows: "Cash on delivery. COD customers can't charge to account, so payment is taken when the invoice is created."</li></ul> - </p> - 
+
+### 333761 (case 723877) The info icon on Due on Receipt explains the term on hover
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-02-info-tooltip-due-on-receipt.png</p> - </p>
+STEPS: <ol> - Hover the info icon after the name "Due on Receipt".</li></ol>
+EXP:  - Step 1:</p><ul> - After the name "Due on Receipt" there is an info icon and then a lock icon.</li> - Hovering the info icon shows: "Payment is due on the invoice date. You can charge the invoice to the customer's account instead of taking payment."</li></ul> - </p> - 
+
+### 333762 (case 723878) The info icon on Credit Hold explains the term on hover
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-02-info-tooltip-due-on-receipt.png</p> - </p>
+STEPS: <ol> - Hover the info icon after the name "Credit Hold".</li></ol>
+EXP:  - Step 1:</p><ul> - After the name "Credit Hold" there is an info icon and then a lock icon.</li> - Hovering the info icon shows: "No invoices can be created for a customer on Credit Hold until their credit term is changed."</li></ul> - </p> - 
+
+### 333763 (case 723879) The lock icon on COD, Due on Receipt and Credit Hold explains why
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p>
+STEPS: <ol> - Hover the lock icon on the "COD" row.</li> - Hover the lock icon on the "Due on Receipt" row.</li> - Hover the lock icon on the "Credit Hold" row.</li></ol>
+EXP:  - Step 1:</p><ul> - The hover shows "Always available." with the line "COD, Due on Receipt and Credit Hold can't be deactivated." below it.</li></ul> - Step 2:</p><ul> - The same two lines show.</li></ul> - Step 3:</p><ul> - The same two lines show.</li></ul> - </p> - 
+
+### 333764 (case 723880) No other term shows an info icon or a lock icon
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Have the shop's own active term A, due 14 days after the invoice date.</li> - Have the shop's own active term B, due on day 10 of the following month.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>At
+STEPS: <ol> - Look at the Name cell of every row other than COD, Due on Receipt and Credit Hold.</li></ol>
+EXP:  - Step 1:</p><ul> - Net 7, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120, term A and term B show their name only: no info icon and no lock icon (COD, Due on Receipt and Credit Hold are the only rows with them).</li></ul> - </p> - 
+
+### 333765 (case 723881) The Default tag sits after COD's icons and on one row only
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png</p> - </p> - ct-p1-06-row-menu-cod-the-default.png</p> - </p>
+STEPS: <ol> - Look at the "COD" row's Name cell.</li></ol>
+EXP:  - Step 1:</p><ul> - The COD row reads "COD", then the info icon, then the lock icon, then a "Default" tag.</li> - No other row carries a "Default" tag.</li></ul> - </p> - 
+
+### 333766 (case 723882) The Default tag follows the shop's own term when it is the default
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Have the shop's own active term A, due 14 days after the invoice date, set as the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-10-saved.png</p> - </p>
+STEPS: <ol> - Look at the term A row's Name cell.</li></ol>
+EXP:  - Step 1:</p><ul> - It reads term A's name followed directly by a "Default" tag (no info or lock icon).</li> - COD shows its info and lock icons and no "Default" tag.</li> - Term A is the only row with the tag.</li></ul> - </p> - 
+
+### 333767 (case 723883) Customers and Vendors counts are right aligned and show 0 when none
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Create a new term of the shop's own for this test, term A, due 14 days after the invoice date, held by no customer and no vendor.</li> - Make sure at least one customer holds Net 30.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-01-active-tab-one-table.png
+STEPS: <ol> - Look at the Customers and Vendors cells of the term A row.</li></ol>
+EXP:  - Step 1:</p><ul> - Both cells read "0" (not blank, not a dash), right aligned in their columns.</li> - Net 30's Customers count is right aligned, its last digit lined up with the 0 of the term A row.</li></ul> - </p> - 
+
+### 333768 (case 723884) A long term name wraps onto a second line and is never cut off
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Have the shop's own active term A with a 31-character name, due 14 days after the invoice date, set as the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-12-a-31-character-term-name.png</p> - </p>
+STEPS: <ol> - Look at the term A row's Name cell, with the browser window at its narrowest desktop width (for example 1280 pixels).</li></ol>
+EXP:  - Step 1:</p><ul> - The whole name shows, every character, wrapping onto a second line if it does not fit.</li> - No "..." and no cut-off letters.</li> - The "Default" tag comes after the end of the name.</li></ul> - </p> - 
+
+### 333769 (case 723885) Switching location reloads the page with the same terms and counts
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure you are also enrolled at a second location, location B.</li> - Have the shop's own active term A, due 14 days after the invoice date, held by 2 customers and set as the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul>
+STEPS: <ol> - Write down every row's name, Customers count and Vendors count, and which row has the Default tag.</li> - Switch location to location B with the location switcher at the top right.</li></ol>
+EXP:  - Step 1:</p><ul> - Term A shows the Default tag and 2 customers.</li></ul> - Step 2:</p><ul> - The page reloads and shows exactly the same rows in the same order, with the same Customers and Vendors counts and the Default tag still on term A.</li> - The terms and the default belong to the whole organization, not to a location.</li></ul> - </p> - 
+
+### 333770 (case 723886) Without Settings Finance a user cannot see or open Credit Terms
+PRE: <ul> - Sign in as a user whose role has every Settings page except Finance.</li> - Have the web addresses of the Credit Terms page and of the Payment Methods page, copied earlier from an Admin's browser.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Look at the Settings menu.</li> - Paste the Credit Terms page's web address into the browser's address bar.</li> - Press Enter.</li> - Paste the Payment Methods page's web address into the browser's address bar.</li> - Press Enter.</li></ol>
+EXP:  - Step 1:</p><ul> - There is no Finance group (or it has no items), so neither "Payment Methods" nor "Credit Terms" shows.</li></ul> - Step 2:</p><ul> - The address is in the address bar.</li></ul> - Step 3:</p><ul> - The Credit Terms page does not show.</li> - No "New Credit Term" button is reachable.</li></ul> - Step 4:</p><ul> - The address is in the address bar.</li></ul> - Step 5:</p><ul> - The app behaves exactly as in step 3 (the same redirect or not-found page): this user is kept out of Payment Methods the same way as out of Credit Terms.</li></ul> - </p> - 
+
+### 333771 (case 723887) An empty Inactive tab says "No inactive terms"
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Make sure no term is deactivated (every standard term is active and the shop has no inactive term of its own).</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p4-03-
+STEPS: <ol> - Click the "Inactive" tab.</li></ol>
+EXP:  - Step 1:</p><ul> - The tab label shows a count of 0, and in place of the table the line "No inactive terms" shows.</li></ul> - </p> - 
+
+### 333772 (case 723888) Every row has a menu, even Credit Hold and the default COD
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure all twelve standard terms are active and COD is the default for new customers.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Credit Terms" under Finance in the left menu), Active tab.</li></ul> - <strong>Attached pictures</strong></p> - ct-p1-06-row-menu-cod-the-default.png</p> - </p> - ct-p2-09-without-the-customer-permissions.png</p> - </p>
+STEPS: <ol> - Click the "⋯" at the right of the "Credit Hold" row.</li> - Press Escape.</li> - Click the "⋯" at the right of the "COD" row.</li></ol>
+EXP:  - Step 1:</p><ul> - A menu opens, holding at least "Move Customers".</li></ul> - Step 2:</p><ul> - The menu closes.</li></ul> - Step 3:</p><ul> - A menu opens, holding at least "Move Customers".</li> - Every row on the page has a "⋯" button.</li></ul> - </p> - 
+
+### 333773 (case 723889) With every term deactivated, Active keeps the three fixed terms and the default
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Have exactly two terms of the shop's own and no others: term A, due 14 days after the invoice date, and term B, due on the 10th of the following month.</li> - Make sure term A is the default for new customers.</li> - Make sure every term that can be switched off is deactivated: Net 7, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120 and term B.</li> - Start on the Credit Terms page (click your location name and initials at th
+STEPS: <ol> - Read the rows on the Active tab.</li> - Click the "Inactive" tab.</li></ol>
+EXP:  - Step 1:</p><ul> - Active lists exactly COD, Due on Receipt, term A (with the Default tag) and Credit Hold, in that order, and its count reads 4.</li></ul> - Step 2:</p><ul> - Inactive lists Net 7, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120 and term B, in that order, and its count reads 10.</li></ul> - </p> - 
+
+### 333774 (case 723890) A term held only by an invoice shows 0 and 0 but is still in use
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Create a new term of the shop's own for this test, term A, due 14 days after the invoice date.</li> - Create a customer for this test on term A, and create one invoice for that customer.</li> - Then change that customer's credit term to Net 30, so term A is held by no customer or vendor but is still in use by the invoice.</li> - Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then "Cred
+STEPS: <ol> - Look at the term A row's Customers and Vendors cells.</li> - Click the "⋯" at the right of the term A row.</li> - Hover "Edit".</li></ol>
+EXP:  - Step 1:</p><ul> - Both read 0.</li></ul> - Step 2:</p><ul> - The menu shows "Edit" and "Delete Credit Term" greyed out.</li></ul> - Step 3:</p><ul> - The hover reads "Used by 1 invoice" with "Deactivate it instead to take it out of the pickers." below it.</li></ul> - </p> - 
+
+### 333775 (case 723893) The Admin role has Settings Finance on and it cannot be turned off
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Start on the Roles & Permissions page (click your location name and initials at the top right, then Settings, then "Roles & Permissions" in the left menu).</li></ul>
+STEPS: <ol> - Click the pencil on the "Admin" role.</li> - Try to turn the "Finance" toggle off.</li></ol>
+EXP:  - Step 1:</p><ul> - The Admin role opens for editing.</li> - "Finance" is a sub-row under "Settings" and is on.</li></ul> - Step 2:</p><ul> - The toggle cannot be turned off (it is disabled, as every Admin toggle is).</li></ul> - </p> - 
+
+### 333776 (case 723894) The out-of-the-box Parts Manager role can open Credit Terms and move customers
+PRE: <ul> - Sign in as a user on the out-of-the-box "Parts Manager" role, reset to its template.</li> - Make sure at least one customer holds Net 30.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Click "Credit Terms" in the Finance group.</li> - Click the "⋯" at the right of the "Net 30" row.</li> - Hover "Move Customers".</li></ol>
+EXP:  - Step 1:</p><ul> - The Credit Terms page opens on the Active tab.</li></ul> - Step 2:</p><ul> - The menu shows "Move Customers" in normal (not greyed) text.</li></ul> - Step 3:</p><ul> - No reason shows on hover (the item is not blocked).</li></ul> - </p> - 
+
+### 333777 (case 723895) The out-of-the-box Office User role can open Credit Terms and move customers
+PRE: <ul> - Sign in as a user on the out-of-the-box "Office User" role, reset to its template.</li> - Make sure at least one customer holds Net 30.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Click "Credit Terms" in the Finance group.</li> - Click the "⋯" at the right of the "Net 30" row.</li> - Hover "Move Customers".</li></ol>
+EXP:  - Step 1:</p><ul> - The Credit Terms page opens on the Active tab.</li></ul> - Step 2:</p><ul> - The menu shows "Move Customers" in normal (not greyed) text.</li></ul> - Step 3:</p><ul> - No reason shows on hover (the item is not blocked).</li></ul> - </p> - The PRD calls the role "Office User"; on Roles & Permissions it may read "Office". Use the out-of-the-box office role.</p> - </p> - 
+
+### 333778 (case 723896) The out-of-the-box Service Manager role cannot open Credit Terms
+PRE: <ul> - Sign in as a user on the out-of-the-box "Service Manager" role, reset to its template.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Look at the Finance group of the Settings menu.</li> - Open the Customers page.</li> - Click "New Customer".</li></ol>
+EXP:  - Step 1:</p><ul> - "Credit Terms" does not show (the role does not have Settings, Finance).</li></ul> - Step 2:</p><ul> - The Customers page opens.</li></ul> - Step 3:</p><ul> - New Customer shows the "Credit Terms" and "Credit Limit" fields (the role has View and Manage AP/AR Data).</li></ul> - </p> - 
+
+### 333779 (case 723897) The out-of-the-box Senior Service Advisor role cannot open Credit Terms
+PRE: <ul> - Sign in as a user on the out-of-the-box "Senior Service Advisor" role, reset to its template.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Look at the Finance group of the Settings menu.</li> - Open the Customers page.</li> - Click "New Customer".</li></ol>
+EXP:  - Step 1:</p><ul> - "Credit Terms" does not show (the role does not have Settings, Finance).</li></ul> - Step 2:</p><ul> - The Customers page opens.</li></ul> - Step 3:</p><ul> - New Customer shows the "Credit Terms" and "Credit Limit" fields (the role has View and Manage AP/AR Data).</li></ul> - </p> - 
+
+### 333780 (case 723898) The out-of-the-box Sales Representative role cannot open Credit Terms
+PRE: <ul> - Sign in as a user on the out-of-the-box "Sales Representative" role, reset to its template.</li> - Start on the Settings page (click your location name and initials at the top right, then Settings).</li></ul>
+STEPS: <ol> - Look at the Finance group of the Settings menu.</li> - Open the Customers page.</li> - Click "New Customer".</li></ol>
+EXP:  - Step 1:</p><ul> - "Credit Terms" does not show (the role does not have Settings, Finance).</li></ul> - Step 2:</p><ul> - The Customers page opens.</li></ul> - Step 3:</p><ul> - New Customer shows the "Credit Terms" and "Credit Limit" fields (the role has View and Manage AP/AR Data).</li></ul> - </p> - 
+
+### 333781 (case 723899) Five other out-of-the-box roles have Settings Finance off
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Make sure the out-of-the-box roles are reset to their templates.</li> - Start on the Roles & Permissions page (click your location name and initials at the top right, then Settings, then "Roles & Permissions" in the left menu).</li></ul>
+STEPS: <ol> - Click the pencil (or eye) icon on the "Service Advisor" row to open its permissions.</li> - Click the pencil (or eye) icon on the "Foreman" row to open its permissions.</li> - Click the pencil (or eye) icon on the "Technician" row to open its permissions.</li> - Click the pencil (or eye) icon on the "Parts Technician" row to open its permissions.</li> - Click the pencil (or eye) icon on the "Time Clock User" row to open its permissions.</li></ol>
+EXP:  - Step 1:</p><ul> - "Finance" under "Settings" is off.</li></ul> - Step 2:</p><ul> - "Finance" under "Settings" is off.</li></ul> - Step 3:</p><ul> - "Finance" under "Settings" is off.</li></ul> - Step 4:</p><ul> - "Finance" under "Settings" is off.</li></ul> - Step 5:</p><ul> - "Finance" under "Settings" is off.</li></ul> - </p> - The PRD names "Parts Technician" and "Time Clock User"; on Roles & Permissions they may read "Parts Tech" and "Time Clock".</p> - </p> - 
+
+### 333782 (case 723900) No new permission appears on Roles & Permissions
+PRE: <ul> - Sign in as an Admin at the test location.</li> - Start on the Roles & Permissions page (click your location name and initials at the top right, then Settings, then "Roles & Permissions" in the left menu).</li></ul>
+STEPS: <ol> - Click the "Create Custom Role" button.</li></ol>
+EXP:  - Step 1:</p><ul> - The role editor opens.</li> - There is no new toggle for credit terms.</li> - Credit Terms is governed by the existing "Finance" sub-row under "Settings".</li> - Move Customers is governed by the existing "Customers" row's "Create & Edit" column and the "View and Manage AP/AR Data" cross toggle.</li> - The Settings sub-toggles are the same six as before the release (App Settings, Service, Parts, Finance, Data Import, View/Manage Wages).</li></ul> - </p> - 

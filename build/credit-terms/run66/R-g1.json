@@ -1,0 +1,129 @@
+{
+ "333753": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 1: after clicking \"Name\", the names read A to Z (case ignored): COD, Credit 5, Credit Hold, Due on Receipt, then the Net terms and the later names; each name is at or after the one above it.",
+   "Step 2: clicking \"Name\" again reverses the order, Z to A; the last rows are Due on Receipt, Credit Hold, Credit 5, COD - \"Credit 5\" is a term another tester made, and it sits between Credit Hold and COD because of the alphabet."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333753-02-sort-Name-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333753-03-sort-Name-2.png"
+  ]
+ },
+ "333755": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 1: after clicking \"Vendors\", the Vendors numbers rise from top to bottom (0 ... 1 ... 2 ... 788); a term with 1 vendor (Net 10) is above a term with 2 (Net 7).",
+   "Step 2: clicking \"Vendors\" again reverses it (788 ... 0); Net 7 (2) is now above Net 10 (1).",
+   "Existing terms with 1 and 2 vendors were used in place of new terms A and B; the check is the same."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333755-07-sort-Vendors-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333755-08-sort-Vendors-2.png"
+  ]
+ },
+ "333757": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 1: after clicking \"Name\" the list reads COD, Credit 5, Credit Hold, Due on Receipt, ... (A to Z).",
+   "Step 2: \"Payment Methods\" in the left menu opens the Payment Methods page.",
+   "Step 3: clicking \"Credit Terms\" again opens it on the Active tab in its usual order: COD, Due on Receipt, the Net terms by days (1 day, Net 7, ...), Credit Hold last. The Name sort was not kept."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333757-09-after-return.png"
+  ]
+ },
+ "333758": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "COD reads \"Paid when the invoice is created\"; Due on Receipt \"Due on the invoice date\".",
+   "Net 7, 15, 20, 30, 45, 50, 60, 90 and 120 read \"<number> days after the invoice date\" (for example \"30 days after the invoice date\").",
+   "Credit Hold reads \"Invoicing is blocked\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333758-01-active.png"
+  ]
+ },
+ "333760": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "After the name \"COD\" there is an info icon and then a lock icon.",
+   "Hovering the info icon shows: \"Cash on delivery. COD customers can't charge to account, so payment is taken when the invoice is created.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333760-10-hover-COD-info.png"
+  ]
+ },
+ "333761": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "After the name \"Due on Receipt\" there is an info icon and then a lock icon.",
+   "Hovering the info icon shows: \"Payment is due on the invoice date. You can charge the invoice to the customer's account instead of taking payment.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333761-12-hover-DueonReceipt-info.png"
+  ]
+ },
+ "333762": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "After the name \"Credit Hold\" there is an info icon and then a lock icon.",
+   "Hovering the info icon shows: \"No invoices can be created for a customer on Credit Hold until their credit term is changed.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333762-14-hover-CreditHold-info.png"
+  ]
+ },
+ "333763": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 1-3: hovering the lock icon on COD, Due on Receipt and Credit Hold each shows \"Always available.\" with \"COD, Due on Receipt and Credit Hold can't be deactivated.\" below it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333763-11-hover-COD-lock.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333763-13-hover-DueonReceipt-lock.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333763-15-hover-CreditHold-lock.png"
+  ]
+ },
+ "333764": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Net 7, Net 10, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120 and the shops' own terms (Credit 5, next 10, QA MUD Joiner12 and others) show their name only - no info icon, no lock icon.",
+   "Only COD, Due on Receipt and Credit Hold have the two icons."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333764-01-active.png"
+  ]
+ },
+ "333767": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "A term no customer or vendor holds (Net 20, also Net 90) reads \"0\" and \"0\" - not blank, not a dash - right aligned in both columns.",
+   "Net 30's Customers count (304) is right aligned; its last digit lines up with the 0 of the Net 20 row.",
+   "An existing term with no customers or vendors was used in place of a new term A; the check is the same."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333767-01-active.png"
+  ]
+ },
+ "333771": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The Inactive tab reads \"Inactive 0\", and in place of a table the line \"No inactive terms\" shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333771-16-inactive.png"
+  ]
+ }
+}
