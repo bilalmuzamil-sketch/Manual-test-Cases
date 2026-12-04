@@ -1,0 +1,8 @@
+// loclib.mjs — 4 Dec 2026: Settings > Locations through the screen (from p65_985): read the rows, set a location's Timezone (type a word, pick the zone, Save).
+export function LOC(s) { const p = s.page;
+  const locRows = async () => { await p.goto(`https://${s.HOST}/administration/locations`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4500); return p.evaluate(() => [...document.querySelectorAll('main tbody tr')].map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)); };
+  const openEdit = async (loc) => { await locRows(); await p.locator('main tbody tr', { hasText: loc }).first().locator('button, i').filter({ hasText: /edit/ }).last().click(); await p.waitForTimeout(3000); return p.locator('.q-dialog:visible').last(); };
+  const tzField = (d) => d.locator('.q-field').filter({ hasText: /Time ?zone/i }).first();
+  const setTz = async (loc, tz, word) => { const d = await openEdit(loc); const f = tzField(d); if ((await f.innerText()).includes(tz)) { await p.keyboard.press('Escape'); return 'already'; } await f.click(); await p.waitForTimeout(800); await p.keyboard.type(word); await p.waitForTimeout(1500); await p.locator('.q-menu:visible .q-item').filter({ hasText: tz }).first().click(); await p.waitForTimeout(800); await d.locator('button').filter({ hasText: /^\s*Save/ }).last().click(); await p.waitForTimeout(3000); return 'set'; };
+  const readTz = async (loc) => { const d = await openEdit(loc); const t = (await tzField(d).innerText()).replace(/\s+/g, ' ').trim(); await p.keyboard.press('Escape'); await p.waitForTimeout(800); return t; };
+  return { locRows, openEdit, tzField, setTz, readTz }; }
