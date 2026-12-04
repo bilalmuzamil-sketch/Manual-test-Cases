@@ -1,0 +1,13 @@
+# Credit Terms — story defects filed (run 66, QA site sv-11638-credit-te-fedc26)
+
+QA lead, 4 Dec 2026: *"for credit term, I would suggest keep on creating the story defects as you find one and give me the list of all the defects which you have created so that I can later verify them."*
+Each ticket: Story Defect · parent = owning story · Medium · relates-to link · one inline picture · Sources quoted from the live design/story · Test case link. Status read live when listed.
+
+| # | Ticket | What it reports | Story | Test (run 66) | Filed |
+|---|---|---|---|---|---|
+| 1 | [SV-13828](https://shopview.atlassian.net/browse/SV-13828) | New Customer: Credit Limit starts at $0.00 instead of blank | SV-11674 | 334053 · https://tms.shopview.com/cases/724187 | 4 Dec, approved |
+| 2 | [SV-13830](https://shopview.atlassian.net/browse/SV-13830) | Credit Terms list: "Default" tag is an outline, not a light-blue pill | SV-11670 | 334029 · https://tms.shopview.com/cases/724162 | 4 Dec, approved (batch) |
+| 3 | [SV-13831](https://shopview.atlassian.net/browse/SV-13831) | COD lock/info tooltips open below the row; lock text on three lines | SV-11670 | 334025 · https://tms.shopview.com/cases/724158 | 4 Dec, approved (batch) |
+| 4 | [SV-13832](https://shopview.atlassian.net/browse/SV-13832) | Active/Inactive tab count pills have no fill; unselected label black | SV-11670 | 334027 · https://tms.shopview.com/cases/724160 | 4 Dec, approved (batch) |
+| 5 | [SV-13833](https://shopview.atlassian.net/browse/SV-13833) | "Make Default" confirmation 605 px wide, design confirm window 520 px | SV-11671 | 334040 · https://tms.shopview.com/cases/724173 | 4 Dec, approved (batch) |
+| 6 | [SV-13834](https://shopview.atlassian.net/browse/SV-13834) | New Customer term list: "Default" tag outline at the row's far right | SV-11674 | 334054 · https://tms.shopview.com/cases/724188 | 4 Dec, approved (batch) |

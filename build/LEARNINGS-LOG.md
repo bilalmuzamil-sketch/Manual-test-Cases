@@ -670,3 +670,9 @@
 
 ## L0733 — 2026-12-04 — The QA site's saved sign-in lasts about 10 hours; when it ends, STOP the queue
 - The sv-11638 cookies (supplied by the QA lead before 03:00 UTC) stopped working at ~13:10 UTC: pages redirect to Google "Sign in to continue to ShopView" (the HTML still answers 200, so check a real page or `/api/quick-login/users` → 401, not `curl /`). Queued browser jobs then fail one after another and a bulk job can seed data before it reaches the screen — stop every queued job (TaskStop; pgrep for ones started with &) and ask for new cookies with the full site address (Rule 138).
+
+## L0734 — 2026-12-04 — QA lead rulings for Credit Terms: file story defects as found (keep a list), ask the PO inside a ticket, verify on production before calling anything "expected"
+- *"for credit term, I would suggest keep on creating the story defects as you find one and give me the list of all the defects which you have created so that I can later verify them."* → for Credit Terms only, no per-ticket ask (narrows Rule 113 for this project); every ticket still passes Rule 140/106 (live source quoted, not a duplicate, reproduced that day) and goes into `build/credit-terms/DEFECTS-FILED.md`; report the list.
+- A behaviour question for the PO (vendor bill due date only after Save): *"Create ticket and Tag Chris Ward as a question to confirm if that is acceptable or not if acceptable then mark the ticket as obsolete."*
+- *"Yes expected IF prod behaves the same way - Always verify on prod when a confusion or such question arises."* → before recording any "this is expected" verdict, observe the same steps on production that day (Rule 143).
+- The Staging move is now standing Rule 144 (also applies to data from before the release that the QA branch lacks).
