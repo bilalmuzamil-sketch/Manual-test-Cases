@@ -1,0 +1,318 @@
+{
+ "333820": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: all twelve standard terms active (Net 50 reactivated for this check), COD the default.",
+   "Step 1: \"New Credit Term\" opens with the cursor in Name and the hint \"Up to 31 characters. Prints on invoices and goes to QuickBooks.\" under it.",
+   "Two options: \"Due Net X days\" (Days box, \"days after the invoice date\") chosen, and \"Due day of the following month\" (Day box, \"of the following month\"); both boxes empty, Day greyed.",
+   "Buttons \"Cancel\" and a greyed \"Create Credit Term\"; there is no early-payment discount option."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333820-01.png"
+  ]
+ },
+ "333821": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 2: Days reads 14.",
+   "Step 3: clicking the greyed Day box chooses \"Due day of the following month\", puts the cursor in Day and greys and empties Days.",
+   "Step 4: clicking the greyed Days box chooses \"Due Net X days\" again, cursor in Days (empty, the 14 not kept), Day greyed and empty."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333821-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333821-02.png"
+  ]
+ },
+ "333822": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Date A = Dec 3 (the test location's calendar, America/Edmonton); date B = Dec 17.",
+   "Step 3: the blue line reads \"Net 14 Days means payment is due 14 days after the invoice date. An invoice dated Dec 3 is due Dec 17.\"",
+   "Step 4: with 0 the blue line is gone.",
+   "Step 5: with 15 it is back: \"... An invoice dated Dec 3 is due Dec 18.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333822-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333822-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333822-03.png"
+  ]
+ },
+ "333823": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Date A = Dec 3; date B = Jan 10.",
+   "Step 3: \"Due day of the following month\" is chosen.",
+   "Step 4: the blue line reads \"10th of next month means payment is due on the 10th of the following month. An invoice dated Dec 3 is due Jan 10.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333823-01.png"
+  ]
+ },
+ "333824": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Date A = Dec 3; date B = Jan 2.",
+   "Step 2: the blue line reads \"This term means payment is due 30 days after the invoice date. An invoice dated Dec 3 is due Jan 2.\" and no Name message shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333824-01.png"
+  ]
+ },
+ "333825": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: location B = Fort Worth Fleet Center; its time zone was set to Asia/Karachi so its date (Dec 4) is a day ahead of South Dallas (America/Edmonton, Dec 3). Set back to America/Edmonton afterwards.",
+   "Step 2: at South Dallas the blue line reads \"... An invoice dated Dec 3 is due Dec 17.\"",
+   "Steps 3-5: Cancel closes the window; switching to Fort Worth Fleet Center works; New Credit Term opens.",
+   "Step 6: the blue line now reads \"... An invoice dated Dec 4 is due Dec 18.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333825-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333825-02.png"
+  ]
+ },
+ "333826": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 2: with only the name \"Net 9\", Create Credit Term stays greyed.",
+   "Step 3: with 9 days it becomes clickable.",
+   "Step 4: clearing the name greys it again."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333826-01.png"
+  ]
+ },
+ "333827": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: all twelve standard terms active, COD the default; term A = \"ZZ S3 Net 14 6584\"; customer A \"ZZAUTOTEST CT Cust 827 9924\"; vendor A = \"4 Star Truck Repair\".",
+   "Steps 1-4: the blue line shows; Create Credit Term closes the window with the green toast \"ZZ S3 Net 14 6584 created\"; the row sits between Net 7 and Net 15, \"14 days after the invoice date\", 0 customers, 0 vendors.",
+   "Steps 5-6: Edit Customer in a new tab offers the term between Net 7 and Net 15.",
+   "Steps 7-8: Edit Vendor in a new tab offers it too, between Net 7 and Net 15."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333827-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333827-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333827-03.png"
+  ]
+ },
+ "333828": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ S3 Day 10 6584\".",
+   "Steps 3-4: \"Due day of the following month\" chosen; the blue line shows.",
+   "Step 5: toast \"ZZ S3 Day 10 6584 created\"; the row is after Net 120 and before Credit Hold, Due \"10th of the following month\", 0 and 0."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333828-01.png"
+  ]
+ },
+ "333829": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 2-3: x typed, then deleted; Name empty.",
+   "Step 4: clicking the Days box shows \"Enter a name.\" under Name.",
+   "Step 5: typing \"Net 9\" removes that message."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333829-01.png"
+  ]
+ },
+ "333830": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 2-4: clicking the Day box, the Days box and the \"Due day of the following month\" option never shows a message under Name."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333830-01.png"
+  ]
+ },
+ "333831": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 2: a 32-character name was typed; Name holds only the first 31 characters and no error shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333831-01.png"
+  ]
+ },
+ "333832": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 2-3: \"net 30\" shows \"Net 30 is already a standard term. Pick another name.\" and Create Credit Term is greyed.",
+   "Steps 4-5: \"Net30\" shows the same message.",
+   "Steps 6-7: \"due on receipt\" shows \"Due on Receipt is already a standard term. Pick another name.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333832-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333832-02.png"
+  ]
+ },
+ "333833": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Net 14\" (active, 14 days); term B = \"ZZ Day 5\" (day 5, inactive).",
+   "Steps 2-3: \"ZZ  NET  14\" shows \"A term called ZZ Net 14 already exists.\" and Create Credit Term is greyed.",
+   "Steps 4-5: \"ZZ Day 5\" shows \"A term called ZZ Day 5 already exists.\" although it is inactive."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333833-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333833-02.png"
+  ]
+ },
+ "333834": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 3-5: 0, 366 and 1.5 each show \"Enter 1 to 365 days.\"",
+   "Steps 6-7: 365 and 1 clear the message and the blue line shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333834-01.png"
+  ]
+ },
+ "333835": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 3: \"Due day of the following month\" chosen.",
+   "Steps 4-6: 0, 32 and 2.5 each show \"Enter a day from 1 to 31.\"",
+   "Steps 7-8: 31 and 1 clear the message and the blue line shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333835-01.png"
+  ]
+ },
+ "333836": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 2-3: Day box chosen; 0 shows \"Enter a day from 1 to 31.\"",
+   "Step 4: replacing it with 25 clears the message at once, cursor still in the box."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333836-01.png"
+  ]
+ },
+ "333837": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Spaced 6584\", typed as two spaces + \"ZZ   Spaced 6584\" + one space.",
+   "Steps 2-3: the Name shows the extra spaces; the blue line shows.",
+   "Step 4: the toast \"ZZ Spaced 6584 created\" and the new row both read single spaces, nothing before or after."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333837-01.png"
+  ]
+ },
+ "333838": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S3 Edit 6584\" (10 days, unused).",
+   "Steps 1-2: the menu opens; \"Edit Credit Term\" opens with the name, \"Due Net X days\" and 10; buttons \"Cancel\" and \"Save Changes\".",
+   "Step 3: no \"already exists\" message; the window closes with the toast \"ZZ S3 Edit 6584 saved\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333838-01.png"
+  ]
+ },
+ "333839": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ S3 Edit 6584\" renamed to term B = \"ZZ S3 Renamed 6584\".",
+   "Step 4: \"Due day of the following month\" chosen and Days emptied.",
+   "Steps 5-6: blue line shows; the window closes with the green toast \"ZZ S3 Renamed 6584 saved\"; the row reads Due \"15th of the following month\", after the Net terms."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333839-01.png"
+  ]
+ },
+ "333840": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Double B 9924\".",
+   "Step 4: during the save the button is greyed; one toast \"ZZ Double B 9924 created\", no \"already exists\" error, and the term is listed once."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333840-01.png"
+  ]
+ },
+ "333841": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 2-3: name and 14 typed; blue line shows.",
+   "Steps 4-5: Escape and a click outside both leave the window open with everything still typed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333841-01.png"
+  ]
+ },
+ "333842": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Discard 6584\".",
+   "Steps 2-4: Cancel closes the window with no toast and no row; New Credit Term opens empty.",
+   "Steps 5-7: the close icon also closes it without saving; it opens empty again; no row was added."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333842-01.png"
+  ]
+ },
+ "333843": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"Net 25 ZZ 6584\", term B = \"Net 14 ZZ 6584\".",
+   "Steps 2-5: no Name message; term A created on day 25 - its Due reads \"25th of the following month\".",
+   "Steps 6-9: no Name message; blue line shows; toast \"Net 14 ZZ 6584 created\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333843-01.png"
+  ]
+ },
+ "333844": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ Race 9924\".",
+   "Steps 1-7: both windows filled (14 in yours, 20 in user B's); user B sees \"ZZ Race 9924 created\".",
+   "Step 8: your Create shows the alert \"A term called ZZ Race 9924 already exists.\"; your window stays open with the name and 14."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333844-01.png"
+  ]
+ },
+ "333845": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ Edit Race 9924\" (14 days, unused); customer A \"ZZAUTOTEST CT Cust 845 9924\".",
+   "Steps 1-3: Edit Credit Term open, 21 typed; the blue line shows 21 days.",
+   "Steps 4-5: user B puts customer A on term A and saves.",
+   "Step 6: your Save Changes shows the alert \"Used by 1 customer. Deactivate it instead to take it out of the pickers.\"; the window stays with 21; the row still reads 14 days."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333845-01.png"
+  ]
+ }
+}
