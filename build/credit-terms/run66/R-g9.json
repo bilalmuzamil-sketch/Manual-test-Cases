@@ -1,0 +1,109 @@
+{
+ "333811": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own unused term \"ZZ R811\" (14 days) was made the default for this test; COD was set back afterwards.",
+   "Steps 1-3: its menu offers \"Edit\"; the \"Edit Credit Term\" window opens; the Name was replaced with \"ZZ R811 B\".",
+   "Step 4: \"Save Changes\" closes the window, the toast \"ZZ R811 B saved\" shows, and the row now reads ZZ R811 B with the \"Default\" tag still on it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333811-01-811.png"
+  ]
+ },
+ "333812": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-3: user B made \"ZZ C812\" the default and saw \"ZZ C812 is now the default\".",
+   "Step 4: in your browser, without reloading, the menu still offered \"Deactivate\" (not greyed).",
+   "Step 5: clicking it shows the error alert \"This is your default for new customers. Pick another default first.\" and the term stays on the Active tab."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333812-02-812.png"
+  ]
+ },
+ "333814": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-2: your delete confirmation for \"ZZ C814\" was open.",
+   "Steps 3-5: user B made ZZ C814 the default and saw \"ZZ C814 is now the default\".",
+   "Step 6: clicking the red \"Delete Credit Term\" shows the error alert \"This is your default for new customers. Pick another default first.\"; the confirmation stays open and the term is not deleted."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333814-03-814.png"
+  ]
+ },
+ "333815": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-2: your Make Default confirmation for \"ZZ C815\" was open.",
+   "Steps 3-4: user B deactivated it and saw \"ZZ C815 deactivated\".",
+   "Step 5: clicking \"Make Default\" shows the error alert \"Pick an active term other than Credit Hold.\"; the Default tag stays on COD."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333815-04-815.png"
+  ]
+ },
+ "333816": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-2: your delete confirmation for \"ZZ C816\" was open.",
+   "Steps 3-5: user B deleted it and saw \"ZZ C816 deleted\".",
+   "Step 6: clicking your red \"Delete Credit Term\" shows the error alert \"Credit term not found.\" and the confirmation stays open."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333816-05-816.png"
+  ]
+ },
+ "333817": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-4: user B renamed \"ZZ C817\" to \"ZZ C817 B\" and saw \"ZZ C817 B saved\".",
+   "Step 5: your page, not reloaded, still showed the old name ZZ C817.",
+   "Steps 6-7: Make Default \u2192 \"Make Default\" shows the error alert \"Someone else changed this credit term. Reload the page and try again.\"; the Default tag stays on COD.",
+   "Step 8: after reloading, the row reads \"ZZ C817 B\" without the Default tag; COD still carries it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333817-06-817.png"
+  ]
+ },
+ "333818": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-3: your Edit Credit Term window for \"ZZ C818\" opened with 14 in Days; changing it to 21, the blue line reads \"ZZ C818 means payment is due 21 days after the invoice date. An invoice dated Dec 3 is due Dec 24.\"",
+   "Steps 4-5: user B deactivated it and saw \"ZZ C818 deactivated\".",
+   "Step 6: \"Save Changes\" shows the error alert \"Reactivate this term to edit it.\"; the window stays open with 21 in Days.",
+   "Steps 7-9: Cancel closes it; after reloading, the Active tab no longer lists ZZ C818, and the Inactive tab lists it with \"14 days after the invoice date\" - your change was not saved."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333818-07-818.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333818-08-818-inactive.png"
+  ]
+ },
+ "333819": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers were used: \"your browser\" and \"user B\" are two separate Admin sessions (the QA site's quick-login), each with the page open; a fresh term (14 days) was made for each test.",
+   "Steps 1-6: both opened Edit on \"ZZ C819\"; user B changed Days to 21 and saved (\"ZZ C819 saved\"); user B's row reads \"21 days after the invoice date\".",
+   "Step 7: your blue line read \"ZZ C819 means payment is due 28 days after the invoice date\" after typing 28.",
+   "Step 8: \"Save Changes\" shows the error alert \"Someone else changed this credit term. Reload the page and try again.\"; the window stays open with 28 in Days.",
+   "Steps 9-10: Cancel closes it; after reloading the row reads \"21 days after the invoice date\" - the other change stands and yours was not saved."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333819-09-819.png"
+  ]
+ }
+}
