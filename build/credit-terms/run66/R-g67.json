@@ -1,0 +1,19 @@
+{
+ "333969": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at steps 1 and 2: neither screen shows a due date for a credit memo, so \"Nov 19, 2026\" cannot be read anywhere the test points",
+  "lines": [
+   "Set up: customer A on Net 30 at South Dallas (Edmonton, which has the Nov 1 clock change); a $50 store credit issued with Credit Date Oct 20, 2026 (Customers > customer > Invoices > Issue Credit).",
+   "Step 1: the statement lists the credit (Oct 20, 2026, Credit #:CM-4400) with no due date; due dates are printed only for invoices.",
+   "Step 2: the customer's unpaid transactions (Invoices tab and the New Payment window) show the credit's date Oct 20, 2026 and no due date.",
+   "For information: A/R Aging Detail (not part of this test) shows the credit's Due Date as Oct 20, 2026, its own date. The due date the app stores for it is 2026-11-19 06:00 UTC, which is 11 pm on Nov 18 in Edmonton time.",
+   "Question for the QA lead: where should a tester read a credit memo's due date? If on A/R Aging Detail, it reads Oct 20 there, not Nov 19."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333969-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333969-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333969-03.png"
+  ]
+ }
+}
