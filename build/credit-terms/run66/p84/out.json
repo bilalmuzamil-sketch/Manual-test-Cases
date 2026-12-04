@@ -165,5 +165,247 @@
    "check_circle COD is now the default New customers start on COD. Close",
    "check_circle Successfully imported data Close"
   ]
+ },
+ "334082": {
+  "absent": true,
+  "cimp": {
+   "file": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//082-contacts.csv",
+   "preview": [
+    [
+     "Company_name",
+     "Address_1",
+     "Address_2",
+     "City",
+     "State_or_province",
+     "Postal_code",
+     "Credit_terms",
+     "Credit_limit",
+     "Ibs",
+     "Telephone",
+     "Email",
+     "First_name",
+     "Last_name",
+     "Contact_telephone",
+     "Mobile"
+    ],
+    [
+     ""
+    ],
+    [
+     "CT-A-23 Customer Y1718",
+     "1 Test Road",
+     "",
+     "Edmonton",
+     "Alberta",
+     "T5J 0N3",
+     "CT-A-23 NET12 Y1718",
+     "",
+     "",
+     "7805550101",
+     "",
+     "ZZ",
+     "Import",
+     "",
+     ""
+    ],
+    [
+     ""
+    ]
+   ],
+   "picPreview": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//06-082-contacts-preview.png",
+   "importBtn": "Import Contacts",
+   "after": "Customer Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway.",
+   "picAfter": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//07-082-contacts-after.png",
+   "toasts": [
+    "check_circle Successfully imported data Close"
+   ]
+  },
+  "vimp": {
+   "file": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//082-vendors.csv",
+   "preview": [
+    [
+     "Name",
+     "Address_1",
+     "Address_2",
+     "Email",
+     "State_or_province",
+     "Postal_code",
+     "Credit_terms",
+     "Credit_limit",
+     "City",
+     "Telephone",
+     "First_name",
+     "Last_name",
+     "Contact_telephone",
+     "Contact_mobile",
+     "Contact_email"
+    ],
+    [
+     ""
+    ],
+    [
+     "CT-A-23 Vendor Y1718",
+     "1 Test Road",
+     "",
+     "",
+     "Alberta",
+     "T5J 0N3",
+     "ct-a-23 net 12 y1718",
+     "",
+     "Edmonton",
+     "7805550101",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ]
+   ],
+   "picPreview": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//08-082-vendors-preview.png",
+   "importBtn": "Import Vendors",
+   "after": "Vendors Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a vendors import you need to have a csv file with following columns: name, email, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, contact_mobile, contact_email. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway.",
+   "picAfter": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//09-082-vendors-after.png",
+   "toasts": [
+    "check_circle Successfully imported data Close"
+   ]
+  },
+  "vend": null,
+  "s2": {
+   "msgs": [
+    "Up to 31 characters. Prints on invoices and goes to QuickBooks."
+   ],
+   "blue": "CT-A-23 Net 12 Y1718 means payment is due 12 days after the invoice date. An invoice dated Dec 4 is due Dec 16."
+  },
+  "pic3": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//10-082-dialog.png",
+  "s4t": [
+   "check_circle CT-A-23 Net 12 Y1718 created Close"
+  ],
+  "s4": [
+   "1",
+   "1"
+  ],
+  "pic4": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//11-082-row.png",
+  "items": [
+   [
+    "mode_edit_outline Edit",
+    true
+   ],
+   [
+    "check_circle Make Default for New Customers",
+    false
+   ],
+   [
+    "person Move Customers",
+    false
+   ],
+   [
+    "archive Deactivate",
+    false
+   ],
+   [
+    "delete Delete Credit Term",
+    true
+   ]
+  ],
+  "tip": [
+   "Used by 1 customer and 1 vendor Deactivate it instead to take it out of the pickers."
+  ],
+  "pic6": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//12-082-hover.png",
+  "toasts": [
+   "check_circle CT-A-23 Net 12 Y1718 created Close"
+  ]
+ },
+ "settled": {
+  "a950": {
+   "ct": "COD",
+   "cl": "0.00",
+   "clDisabled": true,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//13-950-A-edit-settled.png"
+  },
+  "b950": {
+   "ct": "Credit Hold",
+   "cl": "0.00",
+   "clDisabled": true,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//14-950-B-edit-settled.png"
+  },
+  "c950": {
+   "ct": "Net 30",
+   "cl": "900.00",
+   "clDisabled": false,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//15-950-C-edit-settled.png"
+  },
+  "e952": {
+   "ct": "COD",
+   "cl": "0.00",
+   "clDisabled": true,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//16-952-edit-settled.png"
+  },
+  "e958": {
+   "ct": "Credit Hold",
+   "cl": "0.00",
+   "clDisabled": true,
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//17-958-edit-settled.png"
+  },
+  "toasts": []
+ },
+ "inactive-find": {
+  "listBtns": [
+   "search Search",
+   "New Customer"
+  ],
+  "head": [
+   "Customer Name\narrow_drop_up",
+   "Telephone\narrow_drop_up",
+   "Address 1",
+   "Address 2",
+   "City",
+   "State/Province\narrow_drop_up",
+   "Assets\narrow_drop_up"
+  ],
+  "picList": "/home/user/Manual-test-Cases/build/credit-terms/run66/p84//18-customers-list.png",
+  "listKeys": [
+   "id",
+   "name",
+   "address_1",
+   "address_2",
+   "state_or_province",
+   "postal_code",
+   "city",
+   "telephone",
+   "notes",
+   "pin_notes",
+   "sales_rep_first_name",
+   "sales_rep_last_name",
+   "sales_rep_id",
+   "website",
+   "shop_supplies_charge",
+   "max_shop_supplies_charge",
+   "credit_term",
+   "organization_id",
+   "ibs",
+   "labour_type_id",
+   "require_po",
+   "country_code",
+   "min_shop_supplies_charge",
+   "tax_exempt_local",
+   "tax_exempt_federal",
+   "is_system_default",
+   "external_id",
+   "external_source",
+   "created_at",
+   "updated_at",
+   "maintenance_notifications",
+   "internal",
+   "vehicle_count",
+   "number_of_customers",
+   "first_name",
+   "last_name",
+   "deletable",
+   "default_internal_category"
+  ],
+  "toasts": []
  }
 }
