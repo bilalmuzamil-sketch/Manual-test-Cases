@@ -1,0 +1,93 @@
+{
+ "333750": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own term \"ZZ Day 5\" (term A) was deactivated for this test (Net 7 and Net 60 too, for the next test).",
+   "Step 1: the Active table has one heading row - Name, Due, Customers, Vendors - and an unlabelled last column with a \"...\" on every row; one table only.",
+   "Step 2: the Inactive tab shows ZZ Day 5 in a table with the same four headings and the unlabelled \"...\" column; every column starts at the same place and has the same width as on Active (Name 371, Due 418, Customers 139, Vendors 139 pixels), so nothing moves when switching tabs."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333750-01-active-with-zz.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333750-08-inactive-after.png"
+  ]
+ },
+ "333751": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own terms were made for this test - ZZ A Net 10 (10 days), ZZ B Net 30 (30 days), ZZ C Day 1, ZZ D Day 22 and ZZ E Day 1 (E after C in A to Z).",
+   "COD is first, Due on Receipt second, Credit Hold last.",
+   "In between, the Net terms run by days, lowest first: ... Net 7, Net 10, ZZ A Net 10, ..., Net 15, Net 20, Net 30, ZZ B Net 30 (after Net 30: ties go A to Z), Net 45, Net 50, Net 60, Net 90, Net 120 (and a 365-day term after them).",
+   "After every Net term come the day-of-the-following-month terms by day: ZZ C Day 1, then ZZ E Day 1, ..., ZZ D Day 22, ... Other testers' terms sit in their places by the same rules."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333751-01-active-with-zz.png"
+  ]
+ },
+ "333752": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 60, Net 7 and the shop's own \"ZZ Day 5\" (due on day 5 of the following month) were deactivated for this test.",
+   "Step 1: the Inactive tab reads Net 7, then Net 60, then ZZ Day 5.",
+   "The tab reads \"Inactive 3\" and shows 3 rows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333752-08-inactive-after.png"
+  ]
+ },
+ "333756": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own term \"ZZ Day 10\" (day 10 of the following month) was made for this test.",
+   "Step 1: after clicking \"Name\" the rows read A to Z.",
+   "Step 2: after clicking \"Due\" the rows return to the usual order: COD, Due on Receipt, the Net terms by days, then the day-of-the-month terms (ZZ Day 10 among them), Credit Hold last.",
+   "Step 3: clicking \"Due\" again reverses it: Credit Hold first, the day-of-the-month terms highest day first (ZZ Day 10 among them), the Net terms longest first down to Net 7 (then two 1-day terms other testers made), Due on Receipt, COD last."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333756-03-name-sort.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333756-04-due-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333756-05-due-2.png"
+  ]
+ },
+ "333759": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own terms were made for this test - 1 day, 365 days, and days 1, 2, 3, 11, 12, 13, 21, 22, 23 and 31 of the following month.",
+   "The 1-day term reads \"1 day after the invoice date\" (singular); the 365-day term \"365 days after the invoice date\".",
+   "The day terms read \"1st\", \"2nd\", \"3rd\", \"11th\", \"12th\", \"13th\", \"21st\", \"22nd\", \"23rd\" and \"31st of the following month\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333759-01-active-with-zz.png"
+  ]
+ },
+ "333766": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the shop's own term \"ZZ Net 14\" (14 days after the invoice date) was made and set as default with \"Make Default for New Customers\" (the confirmation read \"Make ZZ Net 14 the default? New customers start on ZZ Net 14. Customers you already have keep their current term.\").",
+   "Step 1: the ZZ Net 14 row reads its name followed directly by a \"Default\" tag, with no info or lock icon.",
+   "COD shows its info and lock icons and no \"Default\" tag; ZZ Net 14 is the only row with the tag."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333766-06-default-zz-net14.png"
+  ]
+ },
+ "333772": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 1: the \"...\" on the Credit Hold row opens a menu holding \"Move Customers\".",
+   "Step 2: Escape closes it.",
+   "Step 3: the \"...\" on the COD row opens a menu holding \"Make Default for New Customers\" and \"Move Customers\".",
+   "Every row on the page has a \"...\" button."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333772-02-menu-CreditHold.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333772-01-menu-COD.png"
+  ]
+ }
+}
