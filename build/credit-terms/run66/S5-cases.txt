@@ -1,0 +1,119 @@
+### 333880 (case 724001) New Customer shows Credit Terms and Credit Limit, prefilled with the default
+PRE: <ul> - Sign in as an Admin at the test location. - Have the shop's own active term A, due 14 days after the invoice date, set as the default for new customers. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-01-new-customer-today.png - - ct-p5-02-new-customer-credit-terms-prefilled-with-the-def.png -
+STEPS: <ol> - Click "New Customer".
+EXP: - Step 1: <ul> - The "New Customer" window opens. - The window shows a "Credit Terms" dropdown and a "Credit Limit" field side by side, in the same place they sit on Edit Customer. - Credit Terms already reads term A, with a "Default" tag after the name, and Credit Limit is editable. - - 
+
+### 333881 (case 724002) The Credit Terms dropdown lists active terms in page order
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Make sure Net 50 is deactivated and every other standard term is active. - Have the shop's own active terms A (due 10 days after the invoice date) and B (due on day 5 of the following month). - Have the shop's own term C, deactivated. - Other terms of the shop may also be offered; check only the order of the named terms. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-03-new-customer-the-credit-terms-picker.png -
+STEPS: <ol> - Click "New Customer". - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - It lists the active terms in the page order: COD first (with a "Default" tag), Due on Receipt second, then the Net terms by days with term A after Net 7 and before Net 15, then Net 15 to Net 120 (Net 50 missing), then the day-of-the-following-month terms with term B among them, and Credit Hold last, with no "Default" tag. - Net 50 and term C (inactive) are not offered. - - 
+
+### 333882 (case 724003) Choosing COD locks Credit Limit at $0.00 with the reason on hover
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-04-new-customer-cod-picked-limit-locked-at-0.png -
+STEPS: <ol> - Click "New Customer". - Type 500 in Credit Limit. - Choose "COD" in Credit Terms. - Hover Credit Limit.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - Credit Limit reads 500. - Step 3: <ul> - Credit Limit changes to $0.00 and is disabled. - Step 4: <ul> - The hover reads "COD and Credit Hold customers can't charge to account, so they have no credit limit." - - 
+
+### 333883 (case 724004) Choosing Credit Hold also locks Credit Limit at $0.00
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-04-new-customer-cod-picked-limit-locked-at-0.png - - ct-p6-06-edit-customer-cod-or-credit-hold-locks-the-limit.png -
+STEPS: <ol> - Click "New Customer". - Type 750 in Credit Limit. - Choose "Credit Hold" in Credit Terms. - Hover Credit Limit.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - Credit Limit reads 750. - Step 3: <ul> - Credit Limit changes to $0.00 and is disabled. - Step 4: <ul> - The hover reads "COD and Credit Hold customers can't charge to account, so they have no credit limit." - - 
+
+### 333884 (case 724005) Switching from COD to a Net term unlocks Credit Limit at $0.00
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Make sure Net 30 is active. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-04-new-customer-cod-picked-limit-locked-at-0.png -
+STEPS: <ol> - Click "New Customer". - Choose "Net 30" in Credit Terms. - Type 1200 in Credit Limit.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Credit Terms reads COD and Credit Limit shows $0.00, disabled. - Step 2: <ul> - Credit Limit becomes editable and still reads $0.00. - Step 3: <ul> - Credit Limit reads 1200. - - 
+
+### 333885 (case 724006) Saving New Customer creates the customer with the chosen term and limit
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Have the shop's own active term A (made for this test), due 14 days after the invoice date. - Choose a name for the new customer, customer A. - Start on the Customers page (click Customers in the top menu).
+STEPS: <ol> - Click "New Customer". - Type the name of customer A in Customer Name. - Choose term A in Credit Terms. - Type 800 in Credit Limit. - Click Save. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - The field shows the name as typed. - Step 3: <ul> - The dropdown shows term A. - Step 4: <ul> - Credit Limit reads 800. - Step 5: <ul> - The window closes and the new customer is saved. - Step 6: <ul> - The "Credit term" reads term A and the credit limit is $800.00. - No extra screen was needed to set the term. - - 
+
+### 333886 (case 724007) New Customer from New Work Order has Credit Terms prefilled too
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Net 30 is the shop's default for new customers. - Choose a name for the new customer, customer A. - Start on the Work Orders page (click Work Orders in the top menu).
+STEPS: <ol> - Click "Create Work Order". - Choose to add a new customer from the customer picker. - Type the name of customer A in Customer Name. - Click Save. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The New Work Order window opens. - Step 2: <ul> - The same "New Customer" window opens, with Credit Terms reading Net 30 (Default) and Credit Limit beside it. - Step 3: <ul> - The field shows the name as typed. - Step 4: <ul> - The window closes and customer A is picked as the work order's customer. - Step 5: <ul> - The "Credit term" reads Net 30. - - 
+
+### 333887 (case 724008) New Customer from New Part Sale has Credit Terms prefilled too
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure Due on Receipt is the shop's default for new customers. - Choose a name for the new customer, customer A. - Start on the Part Sales page (Parts in the top menu, then Part Sales in the left menu).
+STEPS: <ol> - Click "New Part Sale". - Choose to add a new customer from the customer picker. - Type the name of customer A in Customer Name. - Click Save. - Open customer A's customer page (Customers in the top menu, then click the name).
+EXP: - Step 1: <ul> - The New Part Sale window opens. - Step 2: <ul> - The same "New Customer" window opens, with Credit Terms reading Due on Receipt (Default). - Step 3: <ul> - The field shows the name as typed. - Step 4: <ul> - The window closes and customer A is picked as the part sale's customer. - Step 5: <ul> - The "Credit term" reads Due on Receipt. - - 
+
+### 333888 (case 724009) A deactivated term shows as inactive on the customer, plain on invoices
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Create customer A for this test, on Net 60. - Then make sure Net 60 is deactivated. - Create invoice A for customer A (invoice one of customer A's complete work orders) after Net 60 was deactivated. - <strong>Attached pictures</strong> - ct-p6-02-customer-on-a-deactivated-term.png - - ct-p6-04-edit-customer-keeps-the-inactive-term.png -
+STEPS: <ol> - Open customer A's customer page (Customers in the top menu, then click the name). - Click the pencil icon on the customer card to open Edit Customer. - Open the Credit Terms dropdown. - Press Escape. - Click Save without changing anything. - Open invoice A's printed invoice.
+EXP: - Step 1: <ul> - The card's "Credit term" reads "Net 60 (Inactive)". - Step 2: <ul> - Credit Terms shows "Net 60 (Inactive)" selected. - Step 3: <ul> - "Net 60 (Inactive)" is listed after all the active terms (after Credit Hold). - Step 4: <ul> - The dropdown closes, still on Net 60 (Inactive). - Step 5: <ul> - The customer saves and stays on Net 60 (Inactive). - Step 6: <ul> - The terms read "Net 60", without "(Inactive)". - - 
+
+### 333889 (case 724010) Once another term is saved, the inactive term is no longer offered
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Create customer A for this test, on Net 60. - Then make sure Net 60 is deactivated. - Make sure Net 30 is active. - <strong>Attached pictures</strong> - ct-p6-05-this-customer-s-picker.png - - ct-p6-07-any-other-customer-s-picker.png -
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Choose "Net 30" in Credit Terms. - Click Save. - Click the pencil icon on the customer card again to open Edit Customer. - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - "Net 60 (Inactive)" is selected. - Step 2: <ul> - The dropdown shows Net 30. - Step 3: <ul> - The customer saves on Net 30. - Step 4: <ul> - Credit Terms reads Net 30. - Step 5: <ul> - "Net 60" and "Net 60 (Inactive)" are not offered any more. - - 
+
+### 333890 (case 724011) New Customer checks the name only after typing or on Save
+PRE: <ul> - Sign in as an Admin at the test location. - Start on the Customers page (click Customers in the top menu).
+STEPS: <ol> - Click "New Customer". - Click the Credit Terms dropdown without typing a name. - Press Escape. - Type "x" in Customer Name. - Delete the x. - Click the Credit Limit field. - Click "Cancel". - Click "New Customer". - Click Save without typing anything.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - No "Customer name is a required field" message shows. - Step 3: <ul> - The dropdown closes. - Step 4: <ul> - The name reads x. - Step 5: <ul> - The Name field is empty. - Step 6: <ul> - The message "Customer name is a required field" shows under the name. - Step 7: <ul> - The window closes. - Step 8: <ul> - The "New Customer" window opens. - Step 9: <ul> - The message "Customer name is a required field" shows and the customer is not created. - - 
+
+### 333891 (case 724012) Edit Customer checks the name only after typing or on Save
+PRE: <ul> - Sign in as an Admin at the test location. - Create customer A for this test.
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Click the Credit Terms dropdown. - Press Escape. - Clear the Customer Name. - Click the Credit Limit field. - Click Save.
+EXP: - Step 1: <ul> - The Edit Customer window for customer A opens. - Step 2: <ul> - No name message shows. - Step 3: <ul> - The dropdown closes. - Step 4: <ul> - The Name field is empty. - Step 5: <ul> - The message "Customer name is a required field" shows. - Step 6: <ul> - The customer is not saved and the message still shows. - - 
+
+### 333892 (case 724013) A 31-character term prints in full on modern invoices and estimates
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure the organization uses the modern invoice design. - Have the shop's own term A with a 31-character name. - Have work order 1, with an estimate and an invoice, for a customer who holds term A.
+STEPS: <ol> - Open the printed estimate of work order 1. - Open the printed invoice of work order 1 (the print icon on its Finance tab). - Open the work order print of work order 1.
+EXP: - Step 1: <ul> - The terms show every character of term A, without clipping or "...". - Step 2: <ul> - The terms show every character of term A, without clipping. - Step 3: <ul> - The work order print does not show the credit term at all. - - 
+
+### 333893 (case 724014) A 31-character term prints in full on legacy invoices and estimates
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure the organization uses the legacy invoice design. - Have the shop's own term A with a 31-character name. - Have work order 1, with an estimate and an invoice, for a customer who holds term A.
+STEPS: <ol> - Open the printed estimate of work order 1. - Open the printed invoice of work order 1 (the print icon on its Finance tab). - Open the work order print of work order 1.
+EXP: - Step 1: <ul> - The terms show every character of term A, without clipping or "...". - Step 2: <ul> - The terms show every character of term A, without clipping. - Step 3: <ul> - The work order print does not show the credit term at all. - - 
+
+### 333894 (case 724015) Long term names wrap in the dropdown and on the customer card
+PRE: <ul> - Sign in as an Admin at the test location. - Have the shop's own active term A with a 31-character name, set as the default for new customers. - Have the shop's own term B, also with a 31-character name, held by customer A. - Then make sure term B is deactivated.
+STEPS: <ol> - Open customer A's customer page (Customers in the top menu, then click the name). - Click the pencil icon on the customer card to open Edit Customer. - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The card shows the whole of "term B (Inactive)", wrapping if needed. - Nothing is cut off. - Step 2: <ul> - The selected value shows the whole name and "(Inactive)". - Step 3: <ul> - Term A shows in full followed by its "Default" tag, and "term B (Inactive)" shows in full. - Long names wrap. - - 
+
+### 333895 (case 724016) Without AP/AR Data access, New and Edit Customer show neither field
+PRE: <ul> - Sign in as a user on a custom role that has Customers → Create & Edit but not View and Manage AP/AR Data. - Make sure customer A exists. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-05-new-customer-without-view-and-manage-ap-ar-data.png -
+STEPS: <ol> - Click "New Customer". - Click "Cancel". - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card).
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Neither "Credit Terms" nor "Credit Limit" shows. - The window looks as it did before the release. - Step 2: <ul> - The window closes. - Step 3: <ul> - Neither "Credit Terms" nor "Credit Limit" shows (as Edit Customer today). - - 
+
+### 333896 (case 724017) A customer created without AP/AR access gets the default COD and $0
+PRE: <ul> - Sign in as a user on a custom role that has Customers → Create & Edit but not View and Manage AP/AR Data. - Make sure COD is the shop's default for new customers. - Choose a name for the new customer, customer A. - Have an Admin signed in to a second browser, to check the result. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-05-new-customer-without-view-and-manage-ap-ar-data.png -
+STEPS: <ol> - Click "New Customer". - Type the name of customer A in Customer Name. - Click Save. - In the Admin's browser, open Edit Customer for customer A.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - The field shows the name as typed. - Step 3: <ul> - The window closes and the new customer is saved. - Step 4: <ul> - Credit Terms reads COD and the customer has a credit limit of $0.00. - - 
+
+### 333897 (case 724018) A customer created without AP/AR access gets the default Net 30
+PRE: <ul> - Sign in as a user on a custom role that has Customers → Create & Edit but not View and Manage AP/AR Data. - Make sure Net 30 is the shop's default for new customers. - Choose a name for the new customer, customer A. - Have an Admin signed in to a second browser, to check the result. - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-05-new-customer-without-view-and-manage-ap-ar-data.png -
+STEPS: <ol> - Click "New Customer". - Type the name of customer A in Customer Name. - Click Save. - In the Admin's browser, open Edit Customer for customer A.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - The field shows the name as typed. - Step 3: <ul> - The window closes and the new customer is saved. - Step 4: <ul> - Credit Terms reads Net 30 and the customer has no credit limit (blank). - - 
+
+### 333898 (case 724019) Editing a customer without AP/AR access keeps its term and limit
+PRE: <ul> - Sign in as a user on a custom role that has Customers → Create & Edit but not View and Manage AP/AR Data. - Create customer A for this test, on Net 45 with a credit limit of $900.00. - Have an Admin signed in to a second browser, to check the result.
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Change the phone number. - Click Save. - In the Admin's browser, open Edit Customer for customer A.
+EXP: - Step 1: <ul> - The Edit Customer window for customer A opens without Credit Terms or Credit Limit. - Step 2: <ul> - The new number is typed. - Step 3: <ul> - The customer is saved. - Step 4: <ul> - Credit Terms still reads Net 45 and Credit Limit still reads $900.00. - - 
+
+### 333899 (case 724020) A user without Settings Finance still gets the default and the shop's terms
+PRE: <ul> - Sign in as a user on the out-of-the-box "Service Manager" role (Customers → Create & Edit and View and Manage AP/AR Data, no Settings → Finance). - Have the shop's own active term A, due 14 days after the invoice date, set as the default for new customers. - Start on the Customers page (click Customers in the top menu).
+STEPS: <ol> - Click "New Customer". - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - Term A is preselected with its "Default" tag and the shop's own terms are offered, although this user cannot open the Credit Terms page. - - 
+
+### 333900 (case 724021) If the default changes while New Customer is open, the form keeps its term
+PRE: <ul> - Sign in as an Admin at the test location. - Have a second user, user B, signed in with the "Admin" role in a second browser (you are signed in as an Admin in the first). - Make sure COD is the shop's default for new customers. - Choose a name for the new customer, customer A. - Make sure Net 30 is active. - Start with your browser showing the Customers page and user B's browser showing the Credit Terms page.
+STEPS: <ol> - Click "New Customer". - Type the name of customer A in Customer Name. - In user B's browser, click the "⋯" at the right of the "Net 30" row. - In user B's browser, click "Make Default for New Customers". - In user B's browser, click "Make Default". - In your browser, look at Credit Terms. - Click Save.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - Credit Terms reads COD (Default). - Step 3: <ul> - The menu opens. - Step 4: <ul> - The confirmation opens. - Step 5: <ul> - User B sees "Net 30 is now the default". - Step 6: <ul> - It still reads COD (the form keeps the term it showed). - Step 7: <ul> - The customer is created on COD, the term the form showed. - - AUTOMATION: HOLD - not yet build-verified
+
+### 333901 (case 724022) A customer stored with unknown term text shows that text in Edit Customer
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure customer A is stored with a credit term text ShopView does not know, "Prepaid" (from an old import).
+STEPS: <ol> - Open Edit Customer for customer A (Customers in the top menu, then click the name, then the pencil icon on the customer card). - Open the Credit Terms dropdown.
+EXP: - Step 1: <ul> - Credit Terms shows "Prepaid" selected, without "(Inactive)". - Step 2: <ul> - "Prepaid" is listed after the active terms. - - 
+
+### 333902 (case 724024) Saving New Customer on a term deactivated meanwhile is refused
+PRE: <ul> - Sign in as an Admin at the test location. - Have a second user, user B, signed in with the "Admin" role in a second browser (you are signed in as an Admin in the first). - Make sure COD is the shop's default for new customers. - Have the shop's own active term A (made for this test), due 14 days after the invoice date. - Choose a name for the new customer, customer A. - Start with your browser showing the Customers page and user B's browser showing the Credit Terms page.
+STEPS: <ol> - Click "New Customer". - Type the name of customer A in Customer Name. - Choose term A in Credit Terms. - In user B's browser, click the "⋯" at the right of the term A row. - In user B's browser, click "Deactivate". - In your browser, click Save.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - Step 2: <ul> - The field shows the name as typed. - Step 3: <ul> - The dropdown shows term A. - Step 4: <ul> - The menu opens. - Step 5: <ul> - User B sees "term A deactivated". - Step 6: <ul> - The app's error alert shows "Pick an active credit term." The New Customer window stays open and the customer is not created. - - AUTOMATION: HOLD - not yet build-verified
+
+### 333903 (case 724026) On a phone, Credit Terms and Credit Limit stay side by side
+PRE: <ul> - Sign in as an Admin at the test location. - Make sure COD is the shop's default for new customers. - Use a phone (or a browser window 390 pixels wide with touch input). - Start on the Customers page (click Customers in the top menu). - <strong>Attached pictures</strong> - ct-p5-04-new-customer-cod-picked-limit-locked-at-0.png -
+STEPS: <ol> - Click "New Customer". - Tap the locked Credit Limit. - Tap the Credit Limit again.
+EXP: - Step 1: <ul> - The "New Customer" window opens. - They sit side by side on one row, as City / ZIP and State / Country do. - Step 2: <ul> - The explanation "COD and Credit Hold customers can't charge to account, so they have no credit limit." shows under the field. - Step 3: <ul> - The explanation hides. - - 

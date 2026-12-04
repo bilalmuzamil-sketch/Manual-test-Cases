@@ -1,0 +1,91 @@
+{
+ "333880": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 1: Credit Terms reads the default term, but no \"Default\" tag shows after the name in the field.",
+  "lines": [
+   "Setup: the shop's own active term \"ZZ Net 14\" (14 days) was made the default; COD was set back afterwards.",
+   "Step 1: New Customer opens with Credit Terms and Credit Limit side by side; Credit Terms reads \"ZZ Net 14\" and Credit Limit is editable.",
+   "The field shows the name only. The \"Default\" tag appears inside the opened list (next to the default term), not in the closed field.",
+   "The test gives no source sentence saying the closed field must carry the tag, so this is put to the QA lead as a question, not marked Failed.",
+   "What needs to be done: the QA lead decides whether the tag belongs in the closed field; if not, step 1 of the test needs rewording."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333880-01-field-no-default-tag.png"
+  ]
+ },
+ "333881": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD is the default; Net 50 is inactive and every other standard term is active; term A = \"ZZ A Net 10\" (10 days), term B = \"ZZ B Day 5\" (day 5 of the following month), term C = \"ZZ Day 5\" (inactive).",
+   "Step 2: the list starts with COD (with the \"Default\" tag), then Due on Receipt, then the Net terms by days with ZZ A Net 10 after Net 7 and before Net 15.",
+   "Net 15, 20, 30, 45, 60, 90, 120 follow, with no Net 50; then the day-of-the-following-month terms with ZZ B Day 5 among them; Credit Hold is last with no tag.",
+   "Net 50 and ZZ Day 5 (inactive) are not offered. All 44 offered names were read, top to bottom."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333881-01-list-top.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333881-02-list-bottom.png"
+  ]
+ },
+ "333882": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD is this shop's default, so Net 30 was chosen first to let a limit be typed (the window then matches the test's starting point).",
+   "Step 2: Credit Limit reads 500.",
+   "Step 3: choosing COD changes Credit Limit to $ 0.00 and it cannot be typed in.",
+   "Step 4: the hover reads \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333882-01-limit-500.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333882-02-cod-locks.png"
+  ]
+ },
+ "333883": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 30 was chosen so a limit could be typed.",
+   "Step 2: Credit Limit reads 750.",
+   "Step 3: choosing Credit Hold changes Credit Limit to $ 0.00 and it cannot be typed in.",
+   "Step 4: the hover reads \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333883-01-credit-hold-locks.png"
+  ]
+ },
+ "333884": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD is the default and Net 30 is active.",
+   "Step 1: New Customer opens with Credit Terms COD and Credit Limit $ 0.00, locked.",
+   "Step 2: choosing Net 30 unlocks Credit Limit, still reading 0.00.",
+   "Step 3: Credit Limit reads 1200."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333884-01-net30-unlocks.png"
+  ]
+ },
+ "333885": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 6: the new customer's card shows no \"Credit term\" or credit limit line at all.",
+  "lines": [
+   "Setup: COD is the default; term A = \"ZZ Net 14\" (14 days); customer A = \"ZZAUTOTEST CT Cust 885 30057\".",
+   "Steps 1-5: the name, ZZ Net 14 and 800 were entered; Save closed the window and the customer was saved (the app then offers a New Contact window, which was closed).",
+   "Step 6: the customer card shows only Sales Representative, Contacts and Assets - no \"Credit term\" and no credit limit.",
+   "Edit Customer on the same customer shows Credit Terms ZZ Net 14 and Credit Limit 800.00, so the values were saved.",
+   "A customer that has an address (Abbey Road Towing) does show \"Credit term\" and \"Credit limit\" on its card, so the line seems to hide when the customer has no address.",
+   "The test gives no source sentence for the card, so this is put to the QA lead as a question, not marked Failed.",
+   "What needs to be done: the QA lead decides whether the card must always show the credit term; if yes it is a fault to report, if not step 6 needs rewording."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333885-01-filled.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333885-02-card-no-credit-term.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333885-03-saved-values.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333885-04-other-customer-card.png"
+  ]
+ }
+}

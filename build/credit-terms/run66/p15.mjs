@@ -1,0 +1,20 @@
+// p15.mjs — 4 Dec 2026, run 66 S5: 333882 COD lock (option text is "CODDefault" in textContent); customer 885 card + Edit Customer read-back; a comparison customer on a held term.
+import { qaStart } from './qalib.mjs'; import fs from 'fs';
+const OUT = new URL('./p15/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const o = {};
+const field = (d, label) => d.locator(`.q-field:has(.q-field__label:text-is("${label}"))`).first();
+const readF = async (d) => { const ct = field(d, 'Credit Terms'), cl = field(d, 'Credit Limit'); return { ct: (await ct.innerText()).replace(/\s+/g, ' ').trim(), cl: await cl.locator('input').inputValue(), clDisabled: await cl.evaluate((e) => /disabled/.test(e.className) || !!e.querySelector('input:disabled')) }; };
+const wheel = async (dy, n = 1) => { const m = p.locator('.q-menu:visible').last(); const b = await m.boundingBox(); if (!b) return; await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); for (let i = 0; i < n; i++) { await p.mouse.wheel(0, dy); await p.waitForTimeout(250); } await p.waitForTimeout(400); };
+const items = () => p.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+const toTop = async () => { for (let i = 0; i < 30; i++) { await wheel(-600, 3); const it = await items(); if (it[0] && /^COD/.test(it[0])) return true; } return false; };
+const choose = async (d, name) => { await field(d, 'Credit Terms').click(); await p.waitForTimeout(1200); await toTop(); const re = new RegExp('^\\s*' + name.replace(/ /g, '\\s*') + '(\\s*Default)?\\s*$');
+  for (let i = 0; i < 60; i++) { const it = p.locator('.q-menu:visible .q-item').filter({ hasText: re }).first(); if (await it.count()) { await it.click(); await p.waitForTimeout(900); return true; } await wheel(150); } await p.keyboard.press('Escape'); return false; };
+await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await p.getByRole('button', { name: /New Customer/i }).first().click(); await p.waitForTimeout(4000); let d = p.locator('.q-dialog:visible').last();
+o.f0 = await readF(d); o.ch1 = await choose(d, 'Net 30'); const inp = field(d, 'Credit Limit').locator('input'); await inp.click(); await inp.fill('500'); await p.waitForTimeout(500); o.f882a = await readF(d); o.pic882a = await s.shot('882-limit-500');
+o.ch882 = await choose(d, 'COD'); o.f882 = await readF(d); o.pic882b = await s.shot('882-cod-chosen'); await field(d, 'Credit Limit').hover(); await p.waitForTimeout(1200); o.tip882 = await p.locator('.q-tooltip:visible').last().innerText().catch(() => ''); o.pic882c = await s.shot('882-hover-reason');
+await p.keyboard.press('Escape'); await p.waitForTimeout(800);
+const card = async (tag) => { await p.waitForTimeout(6000); const t = await p.locator('body').innerText(); o[tag + 'Card'] = t.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 40); o[tag + 'Pic'] = await s.shot(tag + '-card');
+  await p.locator('i:text-is("edit_note"), button:has(i:text-matches("edit"))').first().click().catch(() => {}); await p.waitForTimeout(3500); const dd = p.locator('.q-dialog:visible').last(); if (await dd.count()) { o[tag + 'Edit'] = await readF(dd).catch((e) => String(e)); o[tag + 'EditPic'] = await s.shot(tag + '-edit'); await p.keyboard.press('Escape'); await p.waitForTimeout(800); } };
+await p.goto(`https://${s.HOST}/customers/dfd4af5e-6d92-4805-a0da-b691af13bbbf`, { waitUntil: 'domcontentloaded' }); await card('c885');
+// a customer moved onto ZZ Held By 2 earlier — find one via the API the page itself uses is not needed: open the first customer in the list for comparison
+await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await p.getByText('Abbey Road Towing').first().click(); await card('abbey');
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 7000)); await s.close(); process.exit(0);
