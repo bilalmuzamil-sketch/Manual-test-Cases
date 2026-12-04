@@ -1,0 +1,37 @@
+{
+ "334030": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Net 30 made the default; every other term that can be was deactivated through its row menu (186 shop terms; the list of every term switched off and back on is kept with the test evidence).",
+   "Step 1: the Active tab lists only COD, Due on Receipt, Net 30 with its Default tag, and Credit Hold, in that order.",
+   "Step 2: the Inactive tab lists the other 190 terms in the same order the Active tab uses, in the same columns at the same positions (headings did not move), with no info icon, lock icon or Default tag.",
+   "Step 3: at 1536 px nothing overlaps or is cut off.",
+   "Afterwards every term that was active at the start was switched back on, COD made the default again, and the Active list read back identical to the start."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334030-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334030-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334030-w1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334030-w2.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334031": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 1: \"No inactive terms\" is shown at the left under the tabs, not centred",
+  "source": "Design picture ct-p4-03-a-new-shop-inactive-tab-empty.png shows one grey line \"No inactive terms\" centred under the tabs, with no table and no headings",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: every inactive term was switched back on, so the shop had no inactive term (21 terms reactivated, then switched off again afterwards).",
+   "Credit Terms > Inactive tab: count reads 0, no table and no column headings (right).",
+   "The one grey line \"No inactive terms\" sits at the left edge under the tabs instead of centred.",
+   "At 1536 px nothing overlaps or is cut off. (The tab's outline-only count pill is the fault already raised for test 334027.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
