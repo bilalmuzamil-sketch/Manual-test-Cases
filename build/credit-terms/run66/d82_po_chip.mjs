@@ -1,0 +1,19 @@
+// d82_po_chip.mjs — 4 Dec 2026, run 66 Design 334068: the invoice's reference chips with a Customer PO filled in (d79 left it empty, so only Work Order and Terms showed).
+// Types ZZPO-068 into the Customer PO box on work order S36781-19704 (Finance tab), leaves the box, reloads and reads the chips; photographs at 1440 and 1536.
+import { qaStart } from './qalib.mjs'; import fs from 'fs';
+process.env.TZID = 'America/Edmonton';
+const OUT = new URL('./d82/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const o = {};
+await p.goto(`https://${s.HOST}/administration/settings`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
+await p.setViewportSize({ width: 1440, height: 900 });
+const go = async () => { await p.goto(`https://${s.HOST}/workorders?search=S36781-19704`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); };
+// find the work order by its number through the list search, then the Finance tab
+await go(); const row = p.locator('main tbody tr', { hasText: 'S36781-19704' }).first(); o.row = await row.count(); if (o.row) { await row.click(); await p.waitForTimeout(5000); }
+if (!/workorders\/[0-9a-f-]{36}/.test(p.url())) { o.searchFallback = true; await p.locator('header input, input[placeholder^="Search"]').first().fill('S36781-19704'); await p.waitForTimeout(3000); await p.keyboard.press('Enter'); await p.waitForTimeout(5000); }
+o.url = p.url(); const id = (p.url().match(/workorders\/([0-9a-f-]{36})/) || [])[1]; o.id = !!id;
+if (id) { await p.goto(`https://${s.HOST}/workorders/${id}/finance`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000);
+  const po = p.locator('input[aria-label="Customer PO"]').first(); o.poBox = await po.count(); if (o.poBox) { await po.click(); await po.fill('ZZPO-068'); await p.keyboard.press('Tab'); await p.waitForTimeout(4000); }
+  await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForTimeout(9000); const t = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
+  o.head = (t.match(/Invoice: INV-\S+ Invoice date: \w+ \d+, \d{4} Due date: \w+ \d+, \d{4}/) || [])[0]; o.chips = (t.match(/Work Order S\S+.{0,90}?Terms ZZ Design D10 \d+/) || [])[0]; o.poValue = await po.inputValue().catch(() => null);
+  await p.locator('main').getByText(/^Terms/).first().scrollIntoViewIfNeeded().catch(() => {}); await p.evaluate(() => window.scrollTo(0, 0)); o.pic = await s.shot('068-with-po');
+  await p.setViewportSize({ width: 1536, height: 864 }); await p.waitForTimeout(1200); o.sideways = await p.evaluate(() => document.scrollingElement.scrollWidth > document.scrollingElement.clientWidth); o.pic1536 = await s.shot('068-with-po-1536'); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await s.close(); process.exit(0);
