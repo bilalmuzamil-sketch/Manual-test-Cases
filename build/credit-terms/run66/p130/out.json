@@ -1,0 +1,310 @@
+{
+ "assign": {
+  "found": 1,
+  "row": "Tech ShopView tech@shopview.com Admin/Accounting 2 Departments Nov 22, 2026 Nov 22, 2026 No Yes edit_note"
+ },
+ "acctUrl": "/accounting",
+ "dom": [
+  [
+   "DIV",
+   "ellipsis",
+   "A.text-grey-8 q-tab accounting-nav-item /accounting/sales/credit-memos"
+  ],
+  [
+   "DIV",
+   "ellipsis",
+   "A.text-grey-8 q-tab accounting-nav-item /accounting/purchases/bills"
+  ]
+ ],
+ "links": [
+  [
+   "Dashboard",
+   "/accounting"
+  ],
+  [
+   "Customers",
+   "/accounting/sales/customers"
+  ],
+  [
+   "Invoices",
+   "/accounting/sales/invoices"
+  ],
+  [
+   "Payments",
+   "/accounting/sales/payments"
+  ],
+  [
+   "Customer deposits",
+   "/accounting/sales/deposits"
+  ],
+  [
+   "Credit memos",
+   "/accounting/sales/credit-memos"
+  ],
+  [
+   "Refunds",
+   "/accounting/sales/refunds"
+  ],
+  [
+   "Vendors",
+   "/accounting/purchases/vendors"
+  ],
+  [
+   "Bills",
+   "/accounting/purchases/bills"
+  ],
+  [
+   "Expenses",
+   "/accounting/purchases/expenses"
+  ],
+  [
+   "Vendor payments",
+   "/accounting/purchases/payments"
+  ],
+  [
+   "Vendor credits",
+   "/accounting/purchases/credits"
+  ],
+  [
+   "Transactions",
+   "/accounting/banking/transactions"
+  ],
+  [
+   "Bank deposits",
+   "/accounting/banking/bank-deposits"
+  ],
+  [
+   "Rules",
+   "/accounting/banking/rules"
+  ],
+  [
+   "Reconciliations",
+   "/accounting/banking/reconciliations"
+  ],
+  [
+   "Batch deposits",
+   "/accounting/banking/batch-deposits"
+  ],
+  [
+   "Asset register",
+   "/accounting/fixed-assets"
+  ],
+  [
+   "Depreciation",
+   "/accounting/depreciation-runs"
+  ],
+  [
+   "All reports",
+   "/accounting/reports"
+  ],
+  [
+   "Chart of accounts",
+   "/accounting/ledger/accounts"
+  ],
+  [
+   "Journal entries",
+   "/accounting/ledger/journal-entries"
+  ],
+  [
+   "Accounting events",
+   "/accounting/reports/event-log"
+  ],
+  [
+   "Recurring transactions",
+   "/accounting/recurring"
+  ]
+ ],
+ "pages": {
+  "Customers": {
+   "href": "/accounting/sales/customers",
+   "err": true,
+   "text": "Customers Search name, email, phone Active: Active keyboard_arrow_down cancel Source keyboard_arrow_down Sorted by Name, A→Z Name arrow_upward Source unfold_more filter_list Email unfold_more Phone un",
+   "api": [
+    "502 /api/accounting/customers?page=1&per_page=25&active%5B%5D=1&with_options=1"
+   ]
+  },
+  "Invoices": {
+   "href": "/accounting/sales/invoices",
+   "err": true,
+   "text": "Invoices event_repeat Recurring Import history Status keyboard_arrow_down Customer keyboard_arrow_down Sorted by Date, newest first Invoice # unfold_more Source unfold_more filter_list Customer unfold",
+   "api": [
+    "502 /api/accounting/invoices?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Payments": {
+   "href": "/accounting/sales/payments",
+   "err": true,
+   "text": "Payments Status keyboard_arrow_down Customer keyboard_arrow_down Sorted by Date, newest first Date arrow_downward filter_list Customer unfold_more filter_list Amount unfold_more filter_list Method unf",
+   "api": [
+    "502 /api/accounting/payments?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Customer deposits": {
+   "href": "/accounting/sales/deposits",
+   "err": true,
+   "text": "Customer deposits Status keyboard_arrow_down Sorted by Date, newest first Source unfold_more filter_list Date arrow_downward filter_list Deposit # unfold_more Customer unfold_more filter_list Amount u",
+   "api": [
+    "502 /api/accounting/customer-deposits?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Credit memos": {
+   "href": "/accounting/sales/credit-memos",
+   "err": true,
+   "text": "Customer credit memos Status keyboard_arrow_down Sorted by Date, newest first Source unfold_more filter_list Number unfold_more Date arrow_downward filter_list Customer unfold_more filter_list Amount ",
+   "api": [
+    "502 /api/accounting/credit-memos?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Refunds": {
+   "href": "/accounting/sales/refunds",
+   "err": true,
+   "text": "Customer refunds Status keyboard_arrow_down Sorted by Date, newest first Date arrow_downward filter_list Customer unfold_more filter_list Credit memo unfold_more Amount unfold_more filter_list Status ",
+   "api": [
+    "502 /api/accounting/customer-refunds?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Vendors": {
+   "href": "/accounting/purchases/vendors",
+   "err": true,
+   "text": "Vendors Search name, email, phone Active keyboard_arrow_down Sorted by Name, A→Z Name arrow_upward Source unfold_more filter_list Email unfold_more Phone unfold_more City unfold_more State unfold_more",
+   "api": [
+    "502 /api/accounting/vendors?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Bills": {
+   "href": "/accounting/purchases/bills",
+   "err": true,
+   "text": "Bills event_repeat Recurring Import history Status keyboard_arrow_down Vendor keyboard_arrow_down Sorted by Date, newest first Date arrow_downward filter_list Bill # unfold_more Source unfold_more fil",
+   "api": [
+    "502 /api/accounting/vendor-bills?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Expenses": {
+   "href": "/accounting/purchases/expenses",
+   "err": true,
+   "text": "Expenses event_repeat Recurring Status All statuses arrow_drop_down Customer / Vendor arrow_drop_down Unable to load expenses. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/expenses?page=1&per_page=25"
+   ]
+  },
+  "Vendor payments": {
+   "href": "/accounting/purchases/payments",
+   "err": true,
+   "text": "Vendor payments Sorted by Date, newest first Source unfold_more filter_list Date arrow_downward filter_list Vendor unfold_more filter_list Amount unfold_more filter_list Method unfold_more filter_list",
+   "api": [
+    "502 /api/accounting/vendor-payments?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Vendor credits": {
+   "href": "/accounting/purchases/credits",
+   "err": true,
+   "text": "Vendor credits Status keyboard_arrow_down Sorted by Date, newest first Source unfold_more filter_list Date arrow_downward filter_list Credit # unfold_more Vendor unfold_more filter_list Amount unfold_",
+   "api": [
+    "502 /api/accounting/vendor-credits?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Transactions": {
+   "href": "/accounting/banking/transactions",
+   "err": true,
+   "text": "Transactions Review, categorize, and post activity from your connected bank feeds. For review (0) Categorized (0) Excluded (0) Showing 0–0 of 0 search Date keyboard_arrow_down Amount keyboard_arrow_do",
+   "api": [
+    "502 /api/accounting/bank-transactions?tab=for_review&page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Bank deposits": {
+   "href": "/accounting/banking/bank-deposits",
+   "err": true,
+   "text": "Bank deposits Status All statuses arrow_drop_down Customer / Vendor arrow_drop_down Unable to load bank deposits. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/bank-deposits?page=1&per_page=25"
+   ]
+  },
+  "Rules": {
+   "href": "/accounting/banking/rules",
+   "err": true,
+   "text": "Bank Transaction Rules Unable to load transaction rules. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/bank-transaction-rules?per_page=100"
+   ]
+  },
+  "Reconciliations": {
+   "href": "/accounting/banking/reconciliations",
+   "err": true,
+   "text": "Bank Reconciliations Unable to load reconciliations. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/bank-reconciliations?page=1&per_page=25"
+   ]
+  },
+  "Batch deposits": {
+   "href": "/accounting/banking/batch-deposits",
+   "err": true,
+   "text": "Batch deposits Portal Sync Status keyboard_arrow_down Sorted by Date, newest first Reference unfold_more Date arrow_downward filter_list Bank account unfold_more filter_list Receipts unfold_more filte",
+   "api": [
+    "502 /api/accounting/portal-sync/summary",
+    "502 /api/accounting/batch-deposits?page=1&per_page=25&with_options=1"
+   ]
+  },
+  "Asset register": {
+   "href": "/accounting/fixed-assets",
+   "err": true,
+   "text": "Fixed assets New asset Show voided and canceled Search Number, name, serial update Depreciation Runs upload_file Import CSV Cost—Depreciation—Book value— Status keyboard_arrow_down Account keyboard_ar",
+   "api": [
+    "502 /api/accounting/fixed-assets?page=1&per_page=50&with_options=1"
+   ]
+  },
+  "Depreciation": {
+   "href": "/accounting/depreciation-runs",
+   "err": true,
+   "text": "Depreciation Record depreciation Unable to load depreciation runs. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/depreciation-runs?page=1&per_page=25"
+   ]
+  },
+  "All reports": {
+   "href": "/accounting/reports",
+   "err": true,
+   "text": "Reports search expand_more Financial statements Profit & loss star_outline Balance sheet star_outline Cash flow star_outline Trial balance star_outline expand_more Accounts receivable AR aging star_ou",
+   "api": [
+    "502 /api/accounting/report-preferences"
+   ]
+  },
+  "Chart of accounts": {
+   "href": "/accounting/ledger/accounts",
+   "err": true,
+   "text": "Chart of accounts Type All types arrow_drop_down Status Active arrow_drop_down Unable to load the chart of accounts. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/accounts?active=true"
+   ]
+  },
+  "Journal entries": {
+   "href": "/accounting/ledger/journal-entries",
+   "err": true,
+   "text": "Journal Entries event_repeat Recurring Import history Manual System All search Date: Fiscal year keyboard_arrow_down cancel Account keyboard_arrow_down Posted by keyboard_arrow_down Entry lifecycle ke",
+   "api": [
+    "502 /api/accounting/journal-entries?page=1&per_page=25&source_group=manual"
+   ]
+  },
+  "Accounting events": {
+   "href": "/accounting/reports/event-log",
+   "err": true,
+   "text": "chevron_left Reports Accounting Events Status keyboard_arrow_down Sorted by When, newest first When arrow_downward filter_list Type unfold_more filter_list Status unfold_more filter_list Attempts unfo",
+   "api": [
+    "502 /api/accounting/accounting-events/outbound?page=1&per_page=25",
+    "502 /api/accounting/accounting-events?page=1&per_page=25"
+   ]
+  },
+  "Recurring transactions": {
+   "href": "/accounting/recurring",
+   "err": true,
+   "text": "Recurring transactions Unable to load recurring transactions. The accounting service may be temporarily unavailable. Retry",
+   "api": [
+    "502 /api/accounting/workspace-settings/recurring-transactions/summary"
+   ]
+  }
+ },
+ "reports": "no Export / Vendor Bill text",
+ "back": {
+  "found": 1,
+  "row": "Tech ShopView tech@shopview.com Technician 2 Departments Nov 22, 2026 Nov 22, 2026 No Yes edit_note"
+ }
+}

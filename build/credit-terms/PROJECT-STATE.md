@@ -7,6 +7,8 @@
 - **No Jira tickets** without the QA lead's per-ticket approval (62/113). Failed results carry "ticket held with the QA lead".
 
 ## Progress
+
+- 4 Dec 17:40–18:15 UTC — **Re-check of all 43 "Staging -" tests (QA lead's ask): none can run on the QA site yet.** QuickBooks still not connected (fresh invoice S36781-19724 → "needs to be reconnected"); AccountingHub now shows for the Admin/Accounting role but all 23 pages 502; the Customer Portal menu item now exists but its sign-in fails (500); the 20 data-based moves re-proven. Nothing written to TMS. Full table: `run66/recheck/RECHECK-2026-12-04.md` (L0737).
 - 4 Dec 03:06 UTC — 333749 Passed (first test, proof TMS works).
 - 4 Dec 03:11 UTC — S1 batch g1 Passed: 333753, 333755, 333757, 333758, 333760–333764, 333767, 333771 (`R-g1.json`). Site facts: 18 active terms (12 standard + testers' terms), 0 inactive; the DEFAULT term is "Credit 5" (a tester's term), not COD ⇒ tests whose setup needs COD as default (333765, 333772, …) need COD set back as default first.
 - Left in S1: 333750 (needs a deactivated term), 333751/333752 (need terms A–E / deactivated terms), 333754 (terms with 1/2/3 customers), 333756 (exact steps Name→Due→Due with a day-10 term), 333759 (terms with 1/365 days and days 1,2,3,11,12,13,21,22,23,31), 333765/333766 (default tag), 333768 (long name), 333769 (switch location), 333770 (no Settings Finance), 333772 (row menus), 333773/333774, 333775–333782 (roles).
