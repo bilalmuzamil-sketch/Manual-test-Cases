@@ -1,0 +1,20 @@
+// p98_ap.mjs — 4 Dec 2026, run 66: step 5 of 333923 / 333924 (after-state of the bills made by p76e): A/P Aging Detail filtered to the CT-U13 and CT-U14 vendors with every
+// past-due group opened (the chevron icon in the group row, then the header chevron as a fallback), rows read. Also the evidence for the release-day tests that need an
+// untouched organisation (333961, 333963, 333993): Credit Terms Active / Inactive counts and the Audit Log's newest rows on this site.
+import { qaStart } from './qalib.mjs'; import { CT } from './ctlib.mjs'; import fs from 'fs';
+process.env.TZID = 'America/Edmonton';
+const OUT = new URL('./p98/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const c = CT(s); const o = {}; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
+const rows = () => p.locator('main tbody tr').evaluateAll((trs) => trs.map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
+const ap = async (vendors, tag) => { const r = {}; await p.goto(`https://${s.HOST}/reports/ap-aging-detail`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(9000); await p.locator('button').filter({ hasText: /Vendor:/ }).first().click(); await p.waitForTimeout(2000);
+  for (const v of vendors) { const sb = p.locator('.q-menu:visible input[placeholder="Search vendors"]').first(); await sb.fill(v); await p.waitForTimeout(3000); const box = p.locator('.q-menu:visible [role=checkbox], .q-menu:visible .q-checkbox, .q-menu:visible label').filter({ hasText: v }).first(); r['found_' + v] = await box.count(); if (r['found_' + v]) { await box.click(); await p.waitForTimeout(1000); } }
+  await p.keyboard.press('Escape'); await p.waitForTimeout(6000); r.before = await rows();
+  for (let k = 0; k < 8; k++) { const grp = p.locator('main tbody tr').filter({ hasText: /days past due \([1-9]|Current \([1-9]/ }).filter({ hasText: /keyboard_arrow_right/ }); if (!(await grp.count())) break; await grp.first().getByText('keyboard_arrow_right', { exact: true }).first().click({ force: true }); await p.waitForTimeout(2500); }
+  r.afterIcon = await rows(); if (!r.afterIcon.some((x) => /CTU1[34]/.test(x))) { await p.locator('main thead').getByText(/keyboard_arrow_right|chevron_right|expand/).first().click({ force: true }).catch(() => {}); await p.waitForTimeout(3000); r.afterHeader = await rows(); }
+  const all = r.afterHeader || r.afterIcon; r.hits = all.filter((x) => /CTU1[34]|CT-U1[34]/.test(x)); r.pic = await s.shot(tag); return r; };
+o['333923'] = await ap(['CT-U13 Vendor 6402'], '923-ap-after'); save(); console.log(JSON.stringify(o['333923']).slice(0, 900));
+o['333924'] = await ap(['CT-U14 Vendor 6402', 'CT-U14 Other Vendor 6402'], '924-ap-after'); save(); console.log(JSON.stringify(o['333924']).slice(0, 900));
+await c.open(); o.active = { tabs: (await p.locator('main [role=tab]').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim()), rows: (await rows()).slice(0, 40) }; o.picActive = await s.shot('release-active');
+await p.locator('main [role=tab]', { hasText: 'Inactive' }).first().click(); await p.waitForTimeout(2500); o.inactive = (await rows()).slice(0, 15); o.picInactive = await s.shot('release-inactive');
+await c.open(); await p.locator('button[aria-label="More actions"]').first().click(); await p.waitForTimeout(800); await p.locator('.q-menu:visible').last().getByText('Audit Log', { exact: true }).click(); await p.waitForTimeout(4000); o.log = (await p.locator('.q-dialog:visible').last().locator('tbody tr').evaluateAll((trs) => trs.map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()))).slice(0, 8); o.picLog = await s.shot('release-log');
+save(); console.log(JSON.stringify({ active: o.active.tabs, log: o.log.slice(0, 3) })); await s.close(); process.exit(0);
