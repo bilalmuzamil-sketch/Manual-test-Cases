@@ -1,0 +1,39 @@
+{
+ "333915": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at steps 3 and 5: the due date shown while editing does not change until Save; the test's expected result has no source sentence to judge that against",
+  "lines": [
+   "Setup: term A \"ZZ S7 V14 8807\" (14 days); vendor A on term A, vendor B on Net 30 (made through the Public API). This build has no unsaved \"new vendor invoice\" screen: a vendor invoice is made by receiving a purchase order, so steps 1-2 were done on the receive screen (Invoice Date 10/05/2026, Receive Parts).",
+   "Steps 1-2 match: the new vendor invoice reads Invoice date Oct 5, 2026 and Due date Oct 19, 2026.",
+   "Step 3 does not match: after changing Invoice Date to 10/20/2026 (pencil > inline edit, typed into the field), the Due date still reads Oct 19, 2026 until Save. Step 4: after Save (\"Invoice updated successfully\") it reads Nov 3, 2026, as expected.",
+   "Step 5 does not match the same way: after choosing vendor B the Due date still reads Nov 3, 2026. Step 6: after Save and a reload the stored due date is Nov 19, 2026, as expected.",
+   "Why Blocked and not Failed: this test names no source sentence for showing the new due date before saving, so there is nothing to quote in a failure. Put to the QA lead: should the vendor invoice show the recalculated due date while editing, or is showing it after Save enough?",
+   "Not tried: picking the date from the calendar instead of typing it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333915-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333915-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333915-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333915-04.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333915-05.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334012": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 2: the due date shown while editing does not change until Save; the test's expected result has no source sentence to judge that against",
+  "lines": [
+   "Setup: vendor A on Credit Hold, vendor B on Net 45 (Public API); a purchase order for vendor A made with New PO.",
+   "Step 1 matches: received with Invoice Date Oct 5, 2026, the vendor invoice's due date reads Oct 5, 2026 (Credit Hold: due on the invoice date).",
+   "Step 2 does not match: after choosing vendor B in the vendor invoice's edit, the due date still reads Oct 5, 2026 until Save (the test expects Nov 19, 2026).",
+   "Step 3 matches: after Save (\"Invoice updated successfully\") and a reload, the stored due date is Nov 19, 2026.",
+   "Why Blocked and not Failed: this test names no source sentence for showing the new due date before saving, so there is nothing to quote in a failure. Put to the QA lead: should the vendor invoice show the recalculated due date while editing, or is showing it after Save enough?"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334012-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334012-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334012-03.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
