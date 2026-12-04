@@ -1,0 +1,99 @@
+{
+ "333846": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 30 the default; term A = \"ZZ S4 846 9327\" (15 days); customers \"ZZ S4 846 A/B/C 9327\" with limits $500.00, $0.00, $1,000.00.",
+   "Step 2: \"Move Customers from ZZ S4 846 9327\" opens with, top to bottom: the \"Search customers\" box; \"Select All\", \"Select None\" and \"3 selected\"; customers A, B, C in that order, all ticked; \"Move To\" reading Net 30 with the hint \"Prefilled with your default for new customers.\"; buttons \"Cancel\" and \"Move 3 Customers\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333846-01.png"
+  ]
+ },
+ "333849": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 849 9327\"; customer B's name ends in \"Kiwi\", a word in neither other name.",
+   "Step 3: typing \"kiwi\" (lower case) lists only customer B.",
+   "Step 4: Enter moves nobody - the window stays open and no toast shows.",
+   "Step 5: \"qqqq\" shows \"No customers match your search.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333849-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333849-02.png"
+  ]
+ },
+ "333850": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 850 9327\"; customers A, B (ends \"Kiwi\"), C.",
+   "Steps 3-4: searching \"Kiwi\" lists only B; Select None unticks B and the count reads \"2 selected\".",
+   "Step 5: clearing the search lists all three - A and C still ticked, B unticked.",
+   "Steps 6-7: Select None gives \"0 selected\" with all unticked; Select All gives \"3 selected\" with all ticked."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333850-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333850-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333850-03.png"
+  ]
+ },
+ "333851": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 30 default; Net 15 held by 7 customers; Net 50 inactive, other standard terms active; term A = \"ZZ Day 5\" (inactive); term B = \"ZZ A Net 10\" (10 days, active).",
+   "Step 2: \"Move Customers from Net 15\" opens.",
+   "Step 3: Move To offers COD first, Due on Receipt second, then the Net terms by days with ZZ A Net 10 after Net 7 and before Net 20, then Net 20, Net 30, Net 45, Net 60, Net 90, Net 120, and Credit Hold last (all 60 names read). Net 15, Net 50 and ZZ Day 5 are not offered."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333851-01.png"
+  ]
+ },
+ "333857": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 857 4806\"; three customers with limits $500.00, $0.00, $1,000.00.",
+   "Step 3: choosing COD shows \"Their credit limit will be set to $0.\" below Move To.",
+   "Step 4: the confirmation \"Set 3 customers' credit limit to $0?\" says \"This can't be undone. Their current limits are kept in each customer's note, and the Credit Terms Log records the move.\" with \"Cancel\" and a red \"Set Limits To $0 And Move\".",
+   "Step 5: Cancel returns to Move Customers with all three ticked and Move To still COD."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333857-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333857-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333857-03.png"
+  ]
+ },
+ "333858": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 858 4806\"; customers A, B, C with limits $500.00, $0.00, $1,000.00; user name Admin ShopView.",
+   "Steps 3-5: the $0 line and the confirmation show; the window closes with the toast \"3 customers moved to COD.\"",
+   "Step 6: A's note reads \"Credit term changed from ZZ S4 858 4806 to COD by Admin ShopView (Move Customers). Credit limit $500.00 \u2192 $0.\"; limit now $0.00.",
+   "Step 7: B's note has no credit-limit part.",
+   "Step 8: C's note ends \"Credit limit $1,000.00 \u2192 $0.\"; limit now $0.00."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333858-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333858-02.png"
+  ]
+ },
+ "333865": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 865 9327\"; three customers.",
+   "Steps 3-4: unticking B gives \"2 selected\"; Move To shows Net 45.",
+   "Steps 5-6: Escape and a click outside both leave the window open, unchanged.",
+   "Step 7: Cancel closes it with no toast; all three are still on term A.",
+   "Steps 8-10: reopening shows all three ticked again; the close icon closes it without moving anyone."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333865-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333865-02.png"
+  ]
+ }
+}

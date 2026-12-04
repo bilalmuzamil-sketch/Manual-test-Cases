@@ -1,0 +1,5 @@
+// p28_seedtest.mjs — 4 Dec 2026: prove API seeding: create a customer on a term, then try stored terms "NET 30", null (blank) and "Prepaid"; read each back on its card / Edit Customer.
+import { qaStart } from './qalib.mjs'; import { MV } from './mvlib.mjs'; import { NC } from './nclib.mjs'; import fs from 'fs';
+const OUT = new URL('./p28/', import.meta.url).pathname; const s = await qaStart(OUT); const m = MV(s); const n = NC(s); const o = {}; const T = Date.now() % 100000;
+for (const [k, term] of [['net30caps', 'NET 30'], ['blank', null], ['prepaid', 'Prepaid'], ['empty', '']]) { const nm = `ZZAUTOTEST CT Seed ${k} ${T}`; const c = await m.createCustomer(nm, 'Net 30', 0); const ch = c.id ? await m.change(c.id, nm, term, 0) : null; o[k] = { c, ch: ch && { status: ch.status, j: JSON.stringify(ch.j).slice(0, 200) }, card: c.id ? (await m.card(c.id)).term : null, id: c.id, name: nm }; console.log(k, JSON.stringify(o[k])); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); await s.close(); process.exit(0);

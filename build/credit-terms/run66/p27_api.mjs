@@ -1,0 +1,8 @@
+// p27_api.mjs — 4 Dec 2026: capture the customer create / update requests the New / Edit Customer windows send (for API seeding under Rule 14), and the credit-terms list call.
+import { qaStart } from './qalib.mjs'; import { NC } from './nclib.mjs'; import fs from 'fs';
+const OUT = new URL('./p27/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const n = NC(s); const o = { req: [] }; const T = Date.now() % 100000;
+p.on('request', (r) => { const u = r.url(); if (/\/api\//.test(u) && /customer|credit-term|contact/i.test(u) && r.method() !== 'GET' || /credit-terms(\?|$)/.test(u)) o.req.push({ m: r.method(), u: u.replace(/^https:\/\//, ''), body: (r.postData() || '').slice(0, 1200), h: Object.fromEntries(Object.entries(r.headers()).filter(([k]) => /auth|token|x-|content-type|accept$/i.test(k)).map(([k, v]) => [k, k === 'authorization' ? v.slice(0, 12) + '…' : v.slice(0, 60)])) }); });
+p.on('response', async (r) => { if (/\/api\/customers$/.test(r.url()) && r.request().method() === 'POST') { try { o.createResp = (await r.text()).slice(0, 800); } catch {} } });
+const nm = 'ZZAUTOTEST CT API Probe ' + T; await n.create(nm, 'Net 30', 250); await n.openCustomer(nm); const d = await n.openEdit(); await n.choose(d, 'Net 45'); await d.getByRole('button', { name: /^Save/ }).last().click(); await p.waitForTimeout(3000);
+o.ls = await p.evaluate(() => Object.keys(localStorage).map((k) => [k, (localStorage.getItem(k) || '').slice(0, 40)]));
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 6000)); await s.close(); process.exit(0);
