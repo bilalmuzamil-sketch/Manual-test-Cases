@@ -1,0 +1,70 @@
+{
+ "v": {
+  "status": 201,
+  "id": "7f4334b7-469f-4c0f-9084-d8c3c8d95a8f",
+  "term": "Net 30"
+ },
+ "po": {
+  "vendor": true,
+  "pnMenu": [],
+  "picPn": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//01-po-partnumber-ZZPN7842.png",
+  "pnValue": "ZZPN7842",
+  "category": "Uncategorized",
+  "picForm": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//02-po-form-ZZPN7842.png",
+  "rows": [
+   "ZZAUTOTEST credit terms part ZZPN7842 ZZPN7842 ZZ CT PO Probe 7842 Uncategorized 1 $25.00000 $25.00 delete_outline"
+  ],
+  "msgs": [],
+  "open": 0,
+  "picSaved": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//03-po-saved-ZZPN7842.png"
+ },
+ "rcv": {
+  "found": 1,
+  "url": "https://sv-11638-credit-te-fedc26.qa.shopview.com/order/291622a5-0242-4f6f-920a-3363e9935bb3?receive=1",
+  "screen": "ZZ CT PO Probe 7842 1 part Vendor Invoice # * event Invoice Date * Receive parts Part number & description Cost Qty ordered Qty received Total ZZPN7842 ZZAUTOTEST credit terms part ZZPN7842 $25.00000 1.00 $25.00 Subtotal $25.00 Tax $ Total $26.25 Delivery note Receive Parts (1)",
+  "inputs": [
+   [
+    "Vendor invoice # *",
+    "input_invoice_291622a5-0242-4f6f-920a-3363e9935bb3",
+    ""
+   ],
+   [
+    "Invoice date *",
+    "date_input_invoice_date_291622a5-0242-4f6f-920a-3363e9935bb3",
+    "12/04/2026"
+   ],
+   [
+    null,
+    "input_qty_2774bd3f-99c3-45c9-b96c-76a4ccad73ea",
+    "1"
+   ],
+   [
+    null,
+    "input_tax_291622a5-0242-4f6f-920a-3363e9935bb3",
+    "1.25"
+   ]
+  ],
+  "picScreen": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//04-probe-receive-screen.png"
+ },
+ "fin": {
+  "dateShown": "10/05/2026",
+  "picFilled": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//05-probe-receive-filled.png",
+  "btn": "Receive Parts (1)",
+  "after": "https://sv-11638-credit-te-fedc26.qa.shopview.com/parts/orders",
+  "toast": []
+ },
+ "vi": {
+  "found": 1,
+  "listRow": "- ZZINV7842 I36781-1537 AS ZZ CT PO Probe 7842 Today Oct 5, 2026 Nov 4, 2026 $26.25 -",
+  "url": "https://sv-11638-credit-te-fedc26.qa.shopview.com/parts/delivery/ec1cbb3c-de04-4d52-acd5-bf714e0c748f",
+  "id": "ec1cbb3c-de04-4d52-acd5-bf714e0c748f",
+  "head": {
+   "invDate": "Oct 5, 2026",
+   "due": "Nov 4, 2026",
+   "vendor": "Invoice edit_note ZZINV7842 Invoice date Oct 5, 2026 Due date Nov 4, 2026 Vendor ZZ CT PO Probe 7842"
+  },
+  "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//06-probe-vendor-invoice.png"
+ },
+ "ERR": "TimeoutError: locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.q-dialog:visible').last()\u001b[22m\n",
+ "errPic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p75//07-error.png"
+}

@@ -1,0 +1,32 @@
+{
+ "333905": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 30 made the default for new customers (COD put back afterwards).",
+   "Step 1: the \"New Vendor\" window opens and Credit Terms reads COD (not Net 30).",
+   "Steps 2-3: with only the name typed, Save & Close is refused with \"Taxes is a required field\" (a field this test's steps do not mention); after picking the tax \"Exempt (0%)\" the vendor saved (toast \"Vendor ... created\").",
+   "Step 4: vendor A's page reads Credit term COD.",
+   "For the test steps: add \"pick a Tax\" before Save & Close, so a tester can follow them as written."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333905-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333905-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333905-03.png"
+  ]
+ },
+ "333908": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 2: clicking the Credit Terms dropdown with no name typed shows no message.",
+   "Step 3: Escape closes the dropdown.",
+   "Steps 4-6: typing x, deleting it and clicking another field shows \"Name is a required field\".",
+   "Step 7: Save & Close leaves the window open (not saved) with that same message only; no other new message (not even for the empty Taxes field)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333908-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333908-02.png"
+  ]
+ }
+}
