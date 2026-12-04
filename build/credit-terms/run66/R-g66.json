@@ -1,0 +1,33 @@
+{
+ "334008": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: the shop's own term due on day 10 of the following month; work order 1 at South Dallas (America/Edmonton), complete and reviewed; the tester's browser clock on Asia/Karachi.",
+   "Note: the precondition says to be signed in at another location, but the top search only lists work orders of the location you are signed in at, so the Edmonton work order was opened while signed in at South Dallas with the browser clock on Asia/Karachi (another time zone than Edmonton's).",
+   "Step 1: the Finance tab shows Invoice date and Due date.",
+   "Step 2: with Invoice Date Oct 5, 2026 the Due date reads Nov 10, 2026 (not Nov 9)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334008-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334008-02.png"
+  ]
+ },
+ "333917": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 3: from location B (Fort Worth) invoice A cannot be opened \u2014 its work order belongs to South Dallas",
+  "lines": [
+   "Step 1 matches: at South Dallas, invoice A (Oct 5, 2026, the shop's day-10 term) shows Due date Nov 10, 2026.",
+   "Step 2: switching to Fort Worth works.",
+   "Step 3: from Fort Worth the work order cannot be reached: the top search lists only Fort Worth's work orders, a direct link goes back to the list, and on the customer's Invoices tab invoice A's row has no actions.",
+   "Step 4 (user B at Fort Worth) is blocked the same way.",
+   "Question for the QA lead: the app keeps each work order (and its Finance tab) to its own location, so steps 3-4 cannot be followed as written. Should they be rewritten (for example: read the due date on the customer's statement from location B), or the test moved?"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333917-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333917-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333917-03.png"
+  ]
+ }
+}
