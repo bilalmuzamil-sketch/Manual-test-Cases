@@ -1,0 +1,154 @@
+{
+ "333976": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Step 1: the \"\u22ef\" page menu beside New Credit Term holds exactly one item, \"Audit Log\".",
+   "Step 2: a window titled \"Credit Terms Log\" opens with a Search box and a table with the columns Event, User, Details, Date and Time - no Line column."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333976-01.png"
+  ]
+ },
+ "333977": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Create 9621\" (14 days); user Admin ShopView.",
+   "Steps 1-4: the window opens, the blue line shows, the toast \"ZZ Log Create 9621 created\" shows.",
+   "Steps 5-6: the newest row then read Event \"Credit term created\", User Admin ShopView, Details \"ZZ Log Create 9621: 14 days after the invoice date\", Dec 4, 2026 with the time."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333977-01.png"
+  ]
+ },
+ "333978": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Ren 9621\" renamed to \"ZZ Log Ren B 9621\"; toast \"ZZ Log Ren B 9621 saved\".",
+   "Step 6: the row reads \"Credit term edited\" / \"Name: ZZ Log Ren 9621 \u2192 ZZ Log Ren B 9621\", nothing about Due."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333978-01.png"
+  ]
+ },
+ "333979": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Days 9621\"; 14 replaced with 21; the blue line showed 21 days; green toast.",
+   "Step 6: the row reads \"Credit term edited\" / \"Due: 14 days after the invoice date \u2192 21 days after the invoice date\", nothing about the name."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333979-01.png"
+  ]
+ },
+ "333980": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Both 9621\" renamed to \"ZZ Log Both B 9621\" and switched to day 10 of the following month; green toast.",
+   "Step 8: the row reads \"Credit term edited\" with \"Name: ZZ Log Both 9621 \u2192 ZZ Log Both B 9621\" and \"Due: 14 days after the invoice date \u2192 10th of the following month\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333980-01.png"
+  ]
+ },
+ "333981": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 1-5: Net 45 deactivated (toast \"Net 45 deactivated\"), listed on Inactive, reactivated (toast \"Net 45 reactivated\").",
+   "Step 7: the two newest rows, newest first: \"Credit term reactivated\" / \"Net 45: 45 days after the invoice date\", then \"Credit term deactivated\" / \"Net 45: 45 days after the invoice date\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333981-01.png"
+  ]
+ },
+ "333982": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Del 9621\" (14 days); toasts \"\u2026 created\" and \"\u2026 deleted\".",
+   "Step 9: the newest row reads \"Credit term deleted\" / \"ZZ Log Del 9621: 14 days after the invoice date\", and the earlier \"Credit term created\" row is still below it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333982-01.png"
+  ]
+ },
+ "333983": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD the default; term A = \"ZZ Log Def 9621\" (14 days).",
+   "Steps 1-3: confirmation, then the green toast \"ZZ Log Def 9621 is now the default\".",
+   "Step 5: the row reads \"Default changed\" / \"COD \u2192 ZZ Log Def 9621\". (COD was made the default again afterwards, which wrote its own row.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333983-01.png"
+  ]
+ },
+ "333984": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log Move 9621\" (20 days) with three customers; Net 45 active.",
+   "Steps 2-4: the window opens with 3 selected, Net 45 chosen, green toast \"3 customers moved to Net 45.\"",
+   "Step 6: the row reads \"Customers moved\" / \"3 customers from ZZ Log Move 9621 to Net 45\", with no credit-limit line."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333984-01.png"
+  ]
+ },
+ "333988": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log NoDel 9621\"; the newest row written down = its \"Credit term created\" row.",
+   "Steps 1-3: Delete Credit Term \u2192 confirmation \u2192 Cancel.",
+   "Step 5: the log has no row for the cancelled delete: the term's newest row is still \"Credit term created\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333988-01.png"
+  ]
+ },
+ "333989": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log NoDef 9621\".",
+   "Steps 1-3: Make Default for New Customers \u2192 confirmation \u2192 Cancel.",
+   "Step 5: no row was written; the term's newest row is still \"Credit term created\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333989-01.png"
+  ]
+ },
+ "333990": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Term A = \"ZZ Log NoEdit 9621\".",
+   "Steps 1-3: Edit \u2192 Save Changes with nothing changed; the window closes.",
+   "Step 5: no row was written; the newest row is still \"Credit term created\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333990-01.png"
+  ]
+ },
+ "333991": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ Log Refuse 9621\" (14 days, unused).",
+   "Steps 1-5: your delete confirmation open; user B makes term A the default.",
+   "Step 6: your red Delete Credit Term shows the alert \"This is your default for new customers. Pick another default first.\"",
+   "Step 9: the newest row is user B's \"Default changed\" (COD \u2192 ZZ Log Refuse 9621); there is no \"Credit term deleted\" row. (COD made the default again afterwards.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333991-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333991-02.png"
+  ]
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "334099": {
+  "mk": "saved",
+  "d": "closed",
+  "s1": [
+   201,
+   "CT-S10-11 Net 14"
+  ],
+  "s2": [
+   201,
+   "CT-S10-11 Net 14"
+  ],
+  "s3": {
+   "term": "CT-S10-11 Net 14",
+   "limit": "$0.00",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//01-099-a.png"
+  },
+  "s4": {
+   "term": "CT-S10-11 Net 14",
+   "limit": "$0.00",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//02-099-b.png"
+  },
+  "back": "closed"
+ },
+ "334100": {
+  "s1": 201,
+  "s2": "Net 10",
+  "s3": {
+   "term": "Net 10",
+   "limit": "$0.00",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//03-100.png"
+  }
+ },
+ "334101": {
+  "mk": "saved",
+  "s1": [
+   200,
+   "CT-S10-13 Net 10"
+  ],
+  "s2": {
+   "term": "CT-S10-13 Net 10",
+   "limit": "$0.00",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//04-101-a.png"
+  },
+  "s3": [
+   200,
+   "Prepaid"
+  ],
+  "s4": {
+   "term": "Prepaid",
+   "limit": "$0.00",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//05-101-b.png"
+  },
+  "custId": "5292ef5d-afdf-49e9-a2bb-03287387eae4"
+ },
+ "334102": {
+  "s1": [
+   201,
+   "COD",
+   0
+  ],
+  "s2": {
+   "ct": "COD",
+   "cl": "0.00",
+   "clDisabled": true
+  },
+  "pic2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//06-102-a.png",
+  "s4": [
+   200,
+   "Credit Hold",
+   0
+  ],
+  "s5": {
+   "ct": "Credit Hold",
+   "cl": "0.00",
+   "clDisabled": true
+  },
+  "pic5": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//07-102-b.png"
+ },
+ "334103": {
+  "candidates": []
+ },
+ "334104": {
+  "termPaths": [],
+  "vendorCreateTerm": "Payment terms label. Omitted or blank, the vendor starts on\n`COD`. A term the shop has is stored in the shop's spelling\n(`net 30` becomes `Net 30`); other text is stored as sent.\n"
+ },
+ "calls": [
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "CT-S10-11 Customer A 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"7dea6f96-02e7-41af-9ee7-f03f30b55a69\",\"name\":\"CT-S10-11 Customer A 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"CT-S10-11 Net 14\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:49:36Z\",\"updated_at\":\"2026-12-04T07:49:36Z\"},\"meta\":{\"request_id\":\"1909b992-ded5-4d77-9842-bce612d199de\",\"timestamp\":\"2026-12-04T07:49:36Z\""
+  },
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "CT-S10-11 Customer B 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA",
+    "credit_term": ""
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"2a63e3d1-e7d4-465f-bd83-c3111c825c9e\",\"name\":\"CT-S10-11 Customer B 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"CT-S10-11 Net 14\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:49:36Z\",\"updated_at\":\"2026-12-04T07:49:36Z\"},\"meta\":{\"request_id\":\"dbe70303-dda4-4c35-ba0c-e47388430150\",\"timestamp\":\"2026-12-04T07:49:36Z\""
+  },
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "ZZ API 100 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA",
+    "credit_term": "net 10"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"913517fe-9bdb-4f67-876f-1b016fa4ab5d\",\"name\":\"ZZ API 100 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 10\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:49:59Z\",\"updated_at\":\"2026-12-04T07:49:59Z\"},\"meta\":{\"request_id\":\"71038b2d-a3a2-49de-90f9-7136cd79ba6e\",\"timestamp\":\"2026-12-04T07:49:59Z\"}}"
+  },
+  {
+   "method": "GET",
+   "path": "/customers/913517fe-9bdb-4f67-876f-1b016fa4ab5d",
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"913517fe-9bdb-4f67-876f-1b016fa4ab5d\",\"name\":\"ZZ API 100 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 10\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:49:59Z\",\"updated_at\":\"2026-12-04T07:49:59Z\"},\"meta\":{\"request_id\":\"35d1564c-b8d5-4966-87c3-a092064ecf09\",\"timestamp\":\"2026-12-04T07:49:59Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "CT-S10-13 Customer 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA",
+    "credit_term": "Net 30"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"5292ef5d-afdf-49e9-a2bb-03287387eae4\",\"name\":\"CT-S10-13 Customer 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 30\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:29Z\",\"updated_at\":\"2026-12-04T07:50:29Z\"},\"meta\":{\"request_id\":\"102f74a2-615e-4eba-87f1-a8530d5eeef1\",\"timestamp\":\"2026-12-04T07:50:29Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customers/5292ef5d-afdf-49e9-a2bb-03287387eae4",
+   "body": {
+    "credit_term": "ct-s10-13 net10"
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"5292ef5d-afdf-49e9-a2bb-03287387eae4\",\"name\":\"CT-S10-13 Customer 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"CT-S10-13 Net 10\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:29Z\",\"updated_at\":\"2026-12-04T07:50:29Z\"},\"meta\":{\"request_id\":\"c689e8f8-b9bd-4600-81ba-9d6ba4727acf\",\"timestamp\":\"2026-12-04T07:50:29Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customers/5292ef5d-afdf-49e9-a2bb-03287387eae4",
+   "body": {
+    "credit_term": "Prepaid"
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"5292ef5d-afdf-49e9-a2bb-03287387eae4\",\"name\":\"CT-S10-13 Customer 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Prepaid\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:29Z\",\"updated_at\":\"2026-12-04T07:50:35Z\"},\"meta\":{\"request_id\":\"c8e1d8fa-794b-485a-930d-c5bd9d923b8a\",\"timestamp\":\"2026-12-04T07:50:35Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "CT-S10-14 Customer A 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA",
+    "credit_term": "COD",
+    "credit_limit": 50000
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"bef37de2-ddfb-4c6c-a061-4333647d52fa\",\"name\":\"CT-S10-14 Customer A 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"COD\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:41Z\",\"updated_at\":\"2026-12-04T07:50:41Z\"},\"meta\":{\"request_id\":\"9cb6ff4f-977d-4c5b-9d2e-74974bc88905\",\"timestamp\":\"2026-12-04T07:50:41Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/customers",
+   "body": {
+    "name": "CT-S10-14 Customer B 1532",
+    "address_1": "1 Test Street",
+    "city": "Calgary",
+    "country_code": "CA",
+    "credit_term": "Net 30",
+    "credit_limit": 20000
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"272cbe88-21df-4c35-8ff8-faf66556c324\",\"name\":\"CT-S10-14 Customer B 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 30\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:51Z\",\"updated_at\":\"2026-12-04T07:50:51Z\"},\"meta\":{\"request_id\":\"8be0efb4-4098-4966-b45c-c4716f028c64\",\"timestamp\":\"2026-12-04T07:50:51Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customers/272cbe88-21df-4c35-8ff8-faf66556c324",
+   "body": {
+    "credit_term": "Credit Hold",
+    "credit_limit": 60000
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"272cbe88-21df-4c35-8ff8-faf66556c324\",\"name\":\"CT-S10-14 Customer B 1532\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Credit Hold\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T07:50:51Z\",\"updated_at\":\"2026-12-04T07:50:52Z\"},\"meta\":{\"request_id\":\"eb5c2c27-251c-4c6e-9b74-e6d1289d8eaf\",\"timestamp\":\"2026-12-04T07:50:52Z\"}}"
+  },
+  {
+   "method": "GET",
+   "path": "/customers?per_page=200&page=1",
+   "status": 200,
+   "resp": "{\"data\":[{\"id\":\"0012244a-bc98-4327-92b4-0b32272f83f0\",\"name\":\"ZZ S4 876 A 6339\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 60\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T06:35:09Z\",\"updated_at\":\"2026-12-04T06:35:49Z\"},{\"id\":\"0016e2c6-6ad6-4b44-ad2a-f55cf138dff9\",\"name\":\"Carrington Steel Erectors\",\"address_1\":\"2675 Kristen Inlet "
+  }
+ ]
+}
