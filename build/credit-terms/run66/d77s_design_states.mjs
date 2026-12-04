@@ -1,11 +1,11 @@
-// d77_design_states.mjs — 4 Dec 2026, run 66 Design, the three whole-page states, each restored exactly:
+// d77s_design_states.mjs — 4 Dec 2026, run 66 Design, the three whole-page states, each restored exactly:
 // 334031 (no inactive term): reactivate every inactive term (list L0 kept), photograph the empty Inactive tab, then (334030) deactivate every term that can be,
 // with Net 30 the default; photograph Active and Inactive; then reactivate exactly the terms that were active at the start and deactivate L0 again; COD default.
 // 334034 is not run (see note in the body).
 // Through the screen (row menus and the Move Customers window), the way a tester does it; every list of names is written to out.json.
 import { qaStart } from './qalib.mjs'; import { CT } from './ctlib.mjs'; import { MV } from './mvlib.mjs'; import fs from 'fs';
 process.env.TZID = 'America/Edmonton';
-const OUT = new URL('./d77/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const c = CT(s), m = MV(s); const o = {}; const T = String(Date.now() % 10000).padStart(4, '0');
+const OUT = new URL('./d77s/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const c = CT(s), m = MV(s); const o = {}; const T = String(Date.now() % 10000).padStart(4, '0');
 const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
 await p.goto(`https://${s.HOST}/administration/settings`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
 const wide = async (tag) => { await p.setViewportSize({ width: 1536, height: 864 }); await p.waitForTimeout(1200); const mm = await p.evaluate(() => { const se = document.scrollingElement; return { sideways: se.scrollWidth > se.clientWidth }; }); mm.pic = await s.shot(tag + '-1536'); await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(600); return mm; };
