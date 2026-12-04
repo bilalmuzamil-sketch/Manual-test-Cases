@@ -1,0 +1,7 @@
+// p66_qb2.mjs — 4 Dec 2026, run 66: second look at Settings → QuickBooks, this time with South Dallas selected in this browser only (localStorage), plus the Reports list for the QB Unexported report. Read-only.
+import { qaStart } from './qalib.mjs'; import fs from 'fs';
+const OUT = new URL('./p66/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const o = {};
+await p.goto(`https://${s.HOST}/administration/QuickBooks`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
+for (let i = 0; i < 2; i++) { await p.goto(`https://${s.HOST}/administration/QuickBooks`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(9000); o['main' + i] = (await p.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 300); o['header' + i] = (await p.locator('header').innerText()).replace(/\s+/g, ' ').slice(-40); o['pic' + i] = await s.shot('quickbooks-' + i); }
+await p.goto(`https://${s.HOST}/administration/open-api`, { waitUntil: 'domcontentloaded' }).catch(() => {}); await p.waitForTimeout(6000); o.controlOpenApi = (await p.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 200);
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1)); await s.close(); process.exit(0);
