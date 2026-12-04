@@ -1,0 +1,36 @@
+{
+ "333922": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 2: an existing invoice's date cannot be changed on this test site (only the Accounting module edits it, and it is not switched on here)",
+  "lines": [
+   "Setup done: customer \"CT-S7-10 Customer 5554\" on Net 30; work order invoiced with Invoice Date Oct 5, 2026; customer then changed to Net 60.",
+   "Step 1 matches: the invoice shows Terms Net 30 and due Nov 4, 2026.",
+   "Once a work order is invoiced, its Finance tab has no Invoice Date field: only Customer PO, download, email, print, the settings gear (print columns) and two menus (Audit Log / Timesheets / Print Work Order and Reverse / Issue Credit). The customer's Invoices tab row has no edit action either.",
+   "The app's own code has one place that edits an existing invoice's date: the Accounting module's invoice form. This site does not have that module (its page reads \"Contact us ... to talk about adding the Accounting module\").",
+   "To unblock: run this test on an organization with the Accounting module switched on, or tell us the screen where an invoice's date is changed in this build.",
+   "Not affected: due dates on invoices dated before they are created (tests 333912-333914, 333919, 333995-334007) all pass."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/redate-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/redate-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334074": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 2: an existing invoice's date cannot be changed on this test site (only the Accounting module edits it, and it is not switched on here)",
+  "lines": [
+   "Setup done: term \"CT-V10-03 10th 5554\" (day 10 of the following month); customer on it; work order invoiced with Invoice Date Oct 5, 2026; customer then changed to Net 60.",
+   "Step 1 matches: the invoice shows Terms \"CT-V10-03 10th 5554\" and due Nov 10, 2026.",
+   "Once a work order is invoiced, its Finance tab has no Invoice Date field: only Customer PO, download, email, print, the settings gear (print columns) and two menus (Audit Log / Timesheets / Print Work Order and Reverse / Issue Credit). The customer's Invoices tab row has no edit action either.",
+   "The app's own code has one place that edits an existing invoice's date: the Accounting module's invoice form. This site does not have that module (its page reads \"Contact us ... to talk about adding the Accounting module\").",
+   "To unblock: run this test on an organization with the Accounting module switched on, or tell us the screen where an invoice's date is changed in this build.",
+   "Not affected: due dates on invoices dated before they are created (tests 333912-333914, 333919, 333995-334007) all pass."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/redate-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/redate-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
