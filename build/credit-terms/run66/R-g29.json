@@ -1,0 +1,86 @@
+{
+ "333962": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Net 30 made the default for new customers; this site's built-in Counter Sale customer is \"Prairie Winds Snow Removal\".",
+   "Step 2: the window \"Move Customers from COD\" opens.",
+   "Step 3: searching the Counter Sale customer shows \"No customers match your search.\"",
+   "Step 4: its customer page's \"Credit term\" reads COD, although the default is Net 30. (COD put back as the default afterwards.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333962-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333962-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333964": {
+  "status": "Passed",
+  "lines": [
+   "Setup: a complete work order for a customer on COD.",
+   "Step 1: Create Invoice is enabled.",
+   "Step 2: the payment window opens; it offers Make Payment and Send to Terminal only, no Charge Account.",
+   "Step 3: after closing it with its X, Create Invoice shows again and the work order reads Complete: the invoice was removed and the work order is ready to invoice again."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333964-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333964-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333965": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at steps 2 and 4: closing the payment window removed the invoice, and this test's expected result has no source sentence to judge it against",
+  "lines": [
+   "Steps 1 and 3 match: for a Due on Receipt customer and for a Net 30 customer, Create Invoice opens the payment window and Charge Account is offered.",
+   "Steps 2 and 4 do not match: after closing the payment window with its X (without paying), Create Invoice shows again and the work order reads Complete. The invoice is not kept on the Finance tab. The test expects \"The invoice is still listed on the Finance tab.\"",
+   "The same happens for COD (test 333964), where removing the invoice is the expected behaviour as before the release.",
+   "Why Blocked and not Failed: this test names no source sentence for keeping the invoice, so there is nothing to quote in a failure. Put to the QA lead as a question: should closing the window keep a Net 30 or Due on Receipt invoice?",
+   "What to do: once the QA lead answers, re-run steps 2 and 4 and mark Passed or Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-04.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333972": {
+  "status": "Passed",
+  "lines": [
+   "Step 1: the Customers list offers only Search and New Customer; there are no tick boxes and no row menus, so there is no way to change several customers' credit terms at once.",
+   "Move Customers is only on the Credit Terms page (row menu)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333972-01.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333973": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer A on Net 30; the newest log row noted first (Default changed, Net 30 to COD).",
+   "Steps 1-3: Edit Customer opened, Net 45 chosen, saved; the customer page's \"Credit term\" reads Net 45.",
+   "Step 4: the Notes tab shows \"No Customer Notes Yet\": no note was written.",
+   "Step 7: the Credit Terms Log's newest row is still the one noted before: no row was written for this change."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333973-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333973-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333974": {
+  "status": "Passed",
+  "lines": [
+   "Step 1: the Net 30 menu holds Make Default for New Customers, Move Customers and Deactivate; no Edit and no Delete Credit Term.",
+   "Step 2: Escape closes it.",
+   "Step 3: the Credit Hold menu holds Move Customers only; no Edit and no Delete Credit Term."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333974-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333974-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
