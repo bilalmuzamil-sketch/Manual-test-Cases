@@ -1,0 +1,17 @@
+{
+ "334009": {
+  "case_id": 724141,
+  "feature": "A location with no time zone",
+  "line": "A location with no time zone set is not available on the QA branch, will be tested on Staging environment",
+  "head": "This test needs to be tested on Staging because the data it needs is not available in the QA branch: a location with no time zone set.",
+  "comment_lines": [
+   "Both QA-site locations have a time zone. Clearing it is not possible: in Edit Location the field keeps its zone, and a save sent with the zone emptied is refused with an error.",
+   "A new location cannot be saved without one either: New Location says \"Timezone is a required field\" (seen in two new organizations made on 4 Dec 2026).",
+   "So only a location from before time zones were required can have none. What the tester must do: run it on Staging with such a location, if one exists."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334009-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334009-02.png"
+  ]
+ }
+}

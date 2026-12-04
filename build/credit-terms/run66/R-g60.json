@@ -1,0 +1,15 @@
+{
+ "334013": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: vendor A on Net 30 made for this test; a purchase order at location B (Fort Worth) whose time zone was set to Pacific/Kiritimati, a day ahead (Dec 5 there, Dec 4 at South Dallas, 15:14 UTC); Fort Worth put back to America/Edmonton afterwards.",
+   "Step 1: at Fort Worth the delivery is received (invoice date defaults to 12/05/2026) and its vendor invoice is created.",
+   "Step 2: the vendor invoice's due date reads Jan 4, 2027 = date B (Fort Worth's Dec 5 + 30), not Jan 3, 2027 (South Dallas's date + 30)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334013-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334013-02.png"
+  ]
+ }
+}
