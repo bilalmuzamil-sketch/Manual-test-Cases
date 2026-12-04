@@ -1,0 +1,17 @@
+// p141_917.mjs — 4 Dec 2026, run 66 333917 retest. Production (p140) confirms a work order is kept to its own location (another location's link → "WorkOrder not found",
+// search finds nothing), the same as this QA site — so steps 3-4 cannot open the Finance tab from location B. The due date of invoice A (S36781-19700, Oct 5, 2026,
+// term "ZZ S7 917 D10 7146", due Nov 10, 2026) is read from location B (Fort Worth) on the screens that do show it there: the customer's statement (customer page >
+// Invoices > print statement, the same API call) and A/R Aging Detail — as Admin and as user B (Tech, on its own role). Baseline at South Dallas first.
+import { qaStart } from './qalib.mjs'; import { MV } from './mvlib.mjs'; import fs from 'fs'; import { execSync } from 'child_process';
+process.env.TZID = 'America/Edmonton';
+const OUT = new URL('./p141/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = {}; const SD = 'b3c8c820-f815-4cf1-8938-10956c5ee71a', FW = 'f8a8b802-7780-4b16-bf10-343caeb616b2', CUST = 'db32f112-317b-4a9d-9ba2-9054ed7f82a2';
+const read = async (s, who, loc, tag) => { const p = s.page; const m = MV(s); const r = {}; r.sw = (await m.call('/api/iam/change-location', { workplace_id: loc, workplace_timezone: 'America/Edmonton' })).status;
+  await p.goto(`https://${s.HOST}/customers/${CUST}/invoices`, { waitUntil: 'domcontentloaded' }); await p.evaluate((l) => localStorage.setItem('location', JSON.stringify(l)), loc); await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000);
+  r.header = (await p.locator('header').innerText()).replace(/\s+/g, ' ').match(/(South Dallas|Fort Worth)[^ ]* ?[^ ]*/)?.[0]; r.row = (await p.locator('main tbody tr').filter({ hasText: '19700' }).first().innerText().catch(() => '')).replace(/\s+/g, ' '); r.pic = await s.shot(tag + '-invoices');
+  const pr = await p.context().request.get(`https://${s.HOST.replace('.qa.shopview.com', 'api.qa.shopview.com')}/api/customers/${CUST}/statement-pdf`, { headers: { 'x-location-id': loc, Accept: 'application/pdf' } }); r.pdf = pr.status();
+  if (pr.status() === 200) { const f = OUT + tag + '-statement.pdf'; fs.writeFileSync(f, await pr.body()); const tx = execSync(`pdftotext -layout '${f}' -`, { encoding: 'utf8' }); r.line = tx.split('\n').filter((x) => /19700/.test(x)).map((x) => x.replace(/\s+/g, ' ').trim()); r.heads = tx.split('\n').filter((x) => /Due|Date/i.test(x)).map((x) => x.replace(/\s+/g, ' ').trim()).slice(0, 3); try { execSync(`pdftoppm -png -r 110 -f 1 -l 1 '${f}' '${OUT}${tag}-statement'`); r.png = OUT + tag + '-statement-1.png'; } catch {} }
+  await p.goto(`https://${s.HOST}/reports/ar-aging-detail`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(9000); const t = (await p.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' '); r.aging = (t.match(/.{0,80}19700.{0,80}/) || [])[0] || 'S36781-19700 not in the first screen'; r.agingPic = await s.shot(tag + '-ar-aging-detail');
+  o[tag] = r; fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); };
+const a = await qaStart(OUT); try { await read(a, 'Admin', SD, 'sd-admin'); await read(a, 'Admin', FW, 'fw-admin'); } catch (e) { o.ERR = String(e).slice(0, 200); } await a.close();
+process.env.QL = 'Tech'; const t = await qaStart(OUT + 'tech/'); try { await read(t, 'Tech', FW, 'fw-tech'); } catch (e) { o.ERRt = String(e).slice(0, 200); } await t.close();
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 4000)); process.exit(0);

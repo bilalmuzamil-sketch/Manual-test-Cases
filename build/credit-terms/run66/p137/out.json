@@ -1,0 +1,179 @@
+{
+ "utc": "2026-12-04T18:38:36.487Z",
+ "login": 200,
+ "fePerms": 46,
+ "A": {
+  "n": 30,
+  "pickKeys": [
+   "id",
+   "workplace_id",
+   "vendor_id",
+   "order_id",
+   "delivery_user_id",
+   "date_received",
+   "total_price",
+   "total_price_decimal",
+   "note",
+   "order_number",
+   "invoice_date",
+   "invoice_number",
+   "tax",
+   "due_date",
+   "delivery_user_name",
+   "vendor_name",
+   "work_order_number",
+   "work_order_display_number",
+   "order_user_name",
+   "invoiceShopId"
+  ],
+  "vi": {
+   "id": "7c3852bc-a315-49fe-a21b-b1b264962d24",
+   "no": "ZZ-12279-B",
+   "date": "2026-11-20 19:00:00",
+   "due": "2026-11-20 19:00:00",
+   "vendor": "ZZ prod rt vendor 7138690"
+  },
+  "before": {
+   "invDate": "Nov 20, 2026",
+   "due": "Nov 20, 2026",
+   "vendor": "Invoice edit_note ZZ-12279-B Invoice date Nov 20, 2026 Due date Nov 20, 2026 Vendor ZZ prod rt vendor 7138690"
+  },
+  "dueShown": "Nov 20, 2026",
+  "edit": {
+   "inputs": [
+    [
+     "Invoice number",
+     "input_invoice_number",
+     "ZZ-12279-B"
+    ],
+    [
+     "Invoice date",
+     "input_invoice_date",
+     "11/20/2026"
+    ],
+    [
+     "Vendor",
+     "delivery_vendor_select",
+     ""
+    ],
+    [
+     "Tax",
+     "input_tax",
+     "0.00"
+    ]
+   ],
+   "due": "Nov 20, 2026",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p137/02-A-edit-edit-open.png"
+  },
+  "typed": {
+   "shown": "10/20/2026",
+   "due": "Nov 20, 2026",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p137/03-A-typed-date-set.png"
+  },
+  "dueWhileEditing": "Nov 20, 2026",
+  "pic1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p137/04-A-while-editing.png",
+  "saved": {
+   "head": {
+    "invDate": "Oct 20, 2026",
+    "due": "Oct 20, 2026",
+    "vendor": "Invoice edit_note ZZ-12279-B Invoice date Oct 20, 2026 Due date Oct 20, 2026 Vendor ZZ prod rt vendor 7138690"
+   },
+   "toast": [
+    "check_circle Invoice updated successfully Close"
+   ],
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p137/05-A-saved-saved.png"
+  },
+  "dueAfterSave": "Oct 20, 2026",
+  "pic2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p137/06-A-after-save.png"
+ },
+ "B": {
+  "menus": [
+   {
+    "where": "wo",
+    "i": 0,
+    "items": [
+     [
+      "Audit Log",
+      false
+     ],
+     [
+      "Timesheets (0)",
+      false
+     ],
+     [
+      "Add Work Order Fee / Discount",
+      false
+     ],
+     [
+      "Print Work Order",
+      false
+     ],
+     [
+      "Delete Work Order",
+      false
+     ]
+    ],
+    "plainEscapeClosed": true
+   },
+   {
+    "where": "wo",
+    "i": 1,
+    "items": [
+     [
+      "Add Labor Fee / Discount",
+      false
+     ]
+    ],
+    "plainEscapeClosed": true
+   },
+   {
+    "where": "wo",
+    "i": 2,
+    "items": [
+     [
+      "Add Labor Fee / Discount",
+      false
+     ]
+    ],
+    "plainEscapeClosed": true
+   },
+   {
+    "where": "wo",
+    "i": 3,
+    "items": [
+     [
+      "Add Labor Fee / Discount",
+      false
+     ]
+    ],
+    "plainEscapeClosed": true
+   }
+  ]
+ },
+ "C": {
+  "n": 100,
+  "sampleKeys": [
+   "credit_term"
+  ],
+  "note": "no customer with a null limit among the first 60"
+ },
+ "D": {
+  "iam": {
+   "s": 404,
+   "t": "{\"errors\":[{\"error\":\"'resource' was not found.\"}]}"
+  }
+ },
+ "E": {
+  "/api/credit-memos?pagination[rowsPerPage]=10": {
+   "s": 405,
+   "t": "{\"errors\":[{\"error\":\"No route found for \\\"GET http://api.shopview.com/api/credit-memos\\\": Method Not Allowed (Allow: POST)\"}]}"
+  },
+  "/api/customers/credit-memos?pagination[rowsPerPage]=10": {
+   "s": 404,
+   "t": "{\"errors\":[{\"error\":\"'resource' was not found.\"}]}"
+  }
+ },
+ "toasts": [
+  "check_circle Invoice updated successfully Close"
+ ]
+}

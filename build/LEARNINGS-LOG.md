@@ -704,3 +704,15 @@
 - Data moves re-proven in one call each: customer created with term `''`/`null` → stored as the current default; `"NET 30"` → "Net 30" (`p135_data.mjs`).
 - Evidence and the per-test table: `build/credit-terms/run66/recheck/RECHECK-2026-12-04.md`.
 - #credit-terms #staging #accounting #portal #quickbooks #roles → L0736
+
+## L0738 — 2026-12-04 — Unblocking held Credit Terms tests: production comparisons, the source settles "Default" tags, and "Pick" completes a part sale
+- **A part sale reaches Complete by pressing "Pick" on its in-stock part** (Parts tab, part row) — no other step; Create Invoice then enables (Charge Account in the payment window keeps the invoice). The ⋮ menu also has "Set Status ▸". Script `build/credit-terms/run66/p145_ps.mjs`. Before this, Authorize alone left Create Invoice greyed for hours of attempts.
+- **Production has no Credit Terms page and no Credit Terms field on New Customer** (4 Dec 2026, `p136_prod.mjs`); Edit Customer on production does have Credit Terms + Credit Limit. A customer saved with a name only shows **no Credit term line on its card on production either** (the card shows term/limit only with an address).
+- **Production keeps a work order to its own location**: from another location its link says "WorkOrder not found" and returns to the list; top search finds nothing (`p140_prod.mjs`, locations from `GET /api/workplaces`). Read a due date from another location through the customer's **statement** (`/api/customers/<id>/statement-pdf` with that location's `x-location-id`) — "Due: <date>" is printed per invoice (`p141_917.mjs`).
+- **Production vendor invoice edit also keeps the old Due date until Save** (`p137_prod.mjs`) — same as the QA site (SV-13838).
+- **Credit memo due date:** neither production nor QA prints a due date for a credit on the statement or Invoices tab; `list-unpaid-transaction` carries it. QA stored 2026-11-19 06:00 UTC = **midnight Nov 19 in Edmonton** (UTC−6 in winter 2026, L0724) — an earlier comment that said "11 pm Nov 18" was wrong and was corrected in the new result.
+- **The internal `/api/customers/view` shows a blank credit limit as 0**; the Public API (`/api/v1/customers/<id>`, by id — `?search=` is ignored) shows `null`. Read the Public API before calling a limit blank or $0.
+- **"Default" tag questions are settled by the story, not the build:** SV-11674 S5-R3 puts the tag in the opened dropdown; the design picture ct-p5-02 shows the closed field with the name only → the build is right; the test wording is stricter (Expected left unchanged, reported).
+- Production has **no greyed (disabled) menu items** in work order / part menus — it hides unavailable actions — so "Escape after clicking a greyed item" cannot be compared there (`p143_prod.mjs`).
+- Production scripts share one header: `build/credit-terms/run66/prodhead.inc` (sign-in as the second admin account, `call`, `shot`, `save`), output dir from `PDIR=`.
+- #credit-terms #production #part-sale #location #credit-memo #default-tag → L0737
