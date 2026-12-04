@@ -1,0 +1,42 @@
+{
+ "333861": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: the shop term A (15 days) held by customers A (phone, address, $700.00 limit), C and E; customer D on Net 20. No staff member is set up as a sales representative on this site, so every customer's sales representative is Unassigned.",
+   "Steps 1-4: the menu opens, \"Move Customers from <term A>\" opens, with customer C unticked the count reads 2 selected and the button \"Move 2 Customers\".",
+   "Step 5: the toast reads \"2 customers moved to Net 45.\"",
+   "Step 6: customer A reads Net 45; phone, address, sales representative and the $700.00 limit are unchanged; its Notes gained one \"Credit term change\" note.",
+   "Step 7: customer C is still on term A, with no notes.",
+   "Step 8: customer D is still on Net 20, with no notes."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-04.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-05.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-06.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333861-07.png"
+  ]
+ },
+ "333888": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: customer A on Net 60 with invoice A; Net 60 then deactivated (switched back on afterwards).",
+   "Step 1: the card's Credit term reads \"Net 60 (Inactive)\".",
+   "Step 2: Edit Customer shows \"Net 60 (Inactive)\" selected.",
+   "Step 3: \"Net 60 (Inactive)\" is listed after all the active terms, after Credit Hold.",
+   "Step 4: Escape closes the list, still on Net 60 (Inactive).",
+   "Step 5: Save without changes keeps the customer on Net 60 (Inactive).",
+   "Step 6: the printed invoice reads \"Terms Net 60\", without \"(Inactive)\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333888-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333888-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333888-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333888-04.png"
+  ]
+ }
+}
