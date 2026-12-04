@@ -24,5 +24,120 @@
    "check_circle ZZ S7 918c N14 2954 created Close",
    "check_circle ZZ S7 918c N14 2954 deactivated Close"
   ]
+ },
+ "334023": {
+  "mk": "saved",
+  "payInputs": [
+   [
+    "text",
+    "Payment date",
+    "date_input_payment_date",
+    "Dec 04, 2026"
+   ],
+   [
+    "text",
+    "Payment method",
+    "select_payment_method",
+    "Charge Account"
+   ],
+   [
+    "text",
+    "Reference number",
+    "input_reference_number",
+    ""
+   ],
+   [
+    "checkbox",
+    null,
+    null,
+    "on"
+   ]
+  ],
+  "pmCount": 1,
+  "methods": [
+   "EFT",
+   "Visa",
+   "Cash",
+   "E-transfer",
+   "Check",
+   "Gift card",
+   "Amex",
+   "Debit",
+   "Payroll deduction",
+   "Mastercard",
+   "Applied credit",
+   "Exmerce",
+   "check Charge Account"
+  ],
+  "method": "EFT",
+  "rowChecked": "true",
+  "payReady": "New Customer Payment close event Payment Date Payment Method EFT arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S36781-19660 Today Dec 18, 2026 $174.04 $ Amount to credit: $ Payment amount: $174.04 Make Payment Charge Account Send to Terminal",
+  "picPay": "/home/user/Manual-test-Cases/build/credit-terms/run66/p90//03-023-pay-ready.png",
+  "mpDisabled": false,
+  "afterPay": {
+   "dialogs": 0,
+   "toasts": [
+    "check_circle CT-DATA-27 Net 14 Y2954 created Close",
+    "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+   ]
+  },
+  "custInvoices1": [
+   "Dec 4, 2026 Invoice S36781-19660 - $174.04 $0.00 Paid"
+  ],
+  "picInv1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p90//04-023-invoices-after-pay.png",
+  "rev": {
+   "inv": "Dec 4, 2026",
+   "due": "Dec 18, 2026",
+   "terms": "CT-DATA-27 Net 14 Y2954",
+   "create": 1,
+   "status": "Complete"
+  },
+  "open": {
+   "inv": "Dec 4, 2026",
+   "due": "Dec 18, 2026",
+   "terms": "CT-DATA-27 Net 14 Y2954",
+   "create": 0,
+   "status": "Invoiced"
+  },
+  "estimate": "S-19663",
+  "custInvoices2": [
+   "Dec 4, 2026 Invoice S36781-19662 - $174.04 $174.04 Unpaid"
+  ],
+  "picInv2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p90//05-023-invoices-all.png",
+  "chg": 200,
+  "s1": [
+   "0",
+   "0"
+  ],
+  "items": [
+   [
+    "mode_edit_outline Edit",
+    true
+   ],
+   [
+    "check_circle Make Default for New Customers",
+    false
+   ],
+   [
+    "person Move Customers",
+    true
+   ],
+   [
+    "archive Deactivate",
+    false
+   ],
+   [
+    "delete Delete Credit Term",
+    true
+   ]
+  ],
+  "tip": [
+   "Used by 2 invoices Deactivate it instead to take it out of the pickers."
+  ],
+  "picHover": "/home/user/Manual-test-Cases/build/credit-terms/run66/p90//06-023-hover.png",
+  "toasts": [
+   "check_circle CT-DATA-27 Net 14 Y2954 created Close",
+   "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+  ]
  }
 }

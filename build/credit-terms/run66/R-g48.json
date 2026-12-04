@@ -1,0 +1,34 @@
+{
+ "333918": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set-up: term A \"ZZ S7 918c N14 2954\" (14 days after the invoice date); a ready work order for a customer on term A; then term A deactivated (\"deactivated\" toast).",
+   "Steps 1-2: the Finance tab preview shows; with Invoice Date Oct 5, 2026 the Due date reads Oct 19, 2026.",
+   "Step 3: Create Invoice (Charge Account) creates the invoice; the work order reads Invoiced.",
+   "Step 4: the printed invoice shows Terms \"ZZ S7 918c N14 2954\" (no \"(Inactive)\") and Due date Oct 19, 2026.",
+   "How the print was read: the print icon opens the browser's print window, which the test browser cannot show, so the same document was taken with the Finance tab's download button (INV-S36781-19659.pdf)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333918-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333918-02.png"
+  ]
+ },
+ "334023": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set-up: term \"CT-DATA-27 Net 14 Y2954\"; customer \"CT-DATA-27 Customer Y2954\" on it with three invoices and one estimate (S-19663, never invoiced).",
+   "Invoice 1 paid in full in New Customer Payment (Payment Method EFT, Make Payment): its row reads Balance $0.00, Paid. Invoice 2 reversed (Finance tab menu, Reverse): the work order is back to Complete with Create Invoice offered. Invoice 3 left open (Invoiced).",
+   "Then the customer was moved to Net 30.",
+   "Step 1: the row reads Customers 0 and Vendors 0; in its menu \"Edit\" and \"Delete Credit Term\" are greyed out.",
+   "Step 2: hovering \"Edit\" reads \"Used by 2 invoices\" and \"Deactivate it instead to take it out of the pickers.\" - the paid and the open invoice count, the reversed invoice and the estimate do not.",
+   "Seen along the way (not part of this test): after the payment a notice said the QuickBooks sync is incomplete - this test site is not connected to QuickBooks."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334023-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334023-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334023-03.png"
+  ]
+ }
+}
