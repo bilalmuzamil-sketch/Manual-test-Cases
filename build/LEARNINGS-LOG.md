@@ -652,3 +652,7 @@
 - In this container `python3` resolves to /usr/local/bin/python3, whose PIL import picks up the broken /usr/lib/python3/dist-packages copy. `/usr/bin/python3 build/testing-tools/annotate_v2.py …` loads /usr/local/lib/python3.13/dist-packages/PIL and works.
 - QA-site registration (`/register`, "Register your organization here") is guarded in the app bundle: it opens only for a SIGNED-IN user whose e-mail ends in @shopview.com — the shared Admin quick-login qualifies; signed out it redirects to the login page. `POST /api/register` takes adminEmail, companyName, first/last name and the work order start number.
 - A/P Aging Detail groups rows by past-due bucket and keeps every group closed; clicking the row itself does not open it (p76e) — click the chevron icon in the row (p98).
+
+## L0730 — 2026-12-04 — Scarce real records: run the read-only test first, and pick an asset before Save in New Work Order
+- p92 consumed all three pre-release COD-with-limit customers (333953 import, 333966 first edit, 333967 move each clear the limit) before 333940 was confirmed — and 333940 then failed to reach its check because New Work Order's Save stops at "Asset is a required field" BEFORE the over-credit confirmation (p61 picked an asset; p92 did not). With a non-renewable record: run and VERIFY the non-destructive test first, then the destructive ones.
+- New Work Order: pick an asset (Add Asset field) before Save, or no over-credit / credit-hold dialog can appear.
