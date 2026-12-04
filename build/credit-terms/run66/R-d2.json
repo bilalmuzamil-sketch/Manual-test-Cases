@@ -1,0 +1,154 @@
+{
+ "334046": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Due on Receipt the default; COD holds 1,730 customers; the first one (Abbott Tree Service) stands in for CT-D-17 Customer.",
+   "Step 2: \"Move Customers from COD\": Search customers box with magnifier; blue Select All / Select None left and \"N selected\" grey right; a bordered scrolling list, one customer per row with lines between, A to Z, all ticked; Move To reads Due on Receipt (shown in capitals as \"Due On Receipt\") with \"Prefilled with your default for new customers.\"; Cancel and blue Move N Customers.",
+   "Step 3: unticking one gives 1729 selected and \"Move 1729 Customers\".",
+   "Step 4: at 1536 px nothing overlaps or is cut off. Nothing was moved (Cancel)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334046-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334046-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334047": {
+  "status": "Passed",
+  "lines": [
+   "Setup: Due on Receipt the default; Net 7 and Net 15 active.",
+   "Step 3: the list opens over the customer list: Due on Receipt first, light blue with blue text, then the other active terms in the page's order; COD is not in the list (checked all 158 entries) and no row has a Default pill.",
+   "Step 4: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334047-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334047-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334048": {
+  "status": "Passed",
+  "lines": [
+   "Setup: COD the default; Net 7 held by 16 customers.",
+   "Step 2: \"Move Customers from Net 7\" with Move To reading COD and two grey lines under it: \"Prefilled with your default for new customers.\" and \"Their credit limit will be set to $0.\"",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334048-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334048-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334049": {
+  "status": "Passed",
+  "lines": [
+   "Step 3: over the Move window: bold \"Set 16 customers' credit limit to $0?\", \"This can't be undone. Their current limits are kept in each customer's note, and the Credit Terms Log records the move.\", grey Cancel with white text, then red Set Limits To $0 And Move.",
+   "Step 4: Cancel closes it; the Move window keeps all 16 ticks and Move To COD.",
+   "Step 5: at 1536 px nothing overlaps. Nothing was moved."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334049-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334049-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334049-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334053": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 1: Credit Limit is not empty; it reads $ 0.00",
+  "source": "Design picture ct-p5-02-new-customer-credit-terms-prefilled-with-the-def.png shows Credit Limit empty; its note: \"Credit Limit now sits beside it, as on Edit Customer, and starts blank (blank means no limit).\"",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Due on Receipt the default for new customers.",
+   "Customers > New Customer: after State/Province and Country comes one row with Credit Terms (reads Due on Receipt) left and Credit Limit right, same widths, then Sales Representative (all right).",
+   "Credit Limit already reads \"$ 0.00\" instead of being empty.",
+   "At 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334053-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334053-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334053-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334055": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 2: the case asks for a light-grey greyed box; the build shows the locked box white with grey text, like the design pack's build picture",
+  "lines": [
+   "Matches: Net 30 the default; New Customer > COD chosen: Credit Limit reads \"$ 0.00\" in grey and is locked; hovering it opens \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\" under the field; nothing cut off at 1536 px.",
+   "Differs from the drawn picture ct-p5-04: the box itself is white, not light-grey.",
+   "Question for the QA lead (same as 334042): the drawn design greys the locked box; the design pack's build picture ct-p3-04 shows locked boxes white, as the build does. Which rules? Recommendation: the build picture, and mark Passed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334055-01.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334057": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer A on Net 50, then Net 50 deactivated.",
+   "Step 1: the card shows \"Credit term\" with \"Net 50 (Inactive)\" under it, whole, in the same place and style as today's card.",
+   "Step 2: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334057-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334057-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334059": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer on Net 30 with $5,000.00.",
+   "Steps 2-3: COD chosen in Edit Customer: Credit Limit reads \"$ 0.00\", greyed and locked; hover opens \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\" under the field.",
+   "Step 4: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334059-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334059-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334062": {
+  "status": "Passed",
+  "lines": [
+   "Setup: the shop's own Net 10 active; Due on Receipt the customer default.",
+   "Step 1: New Vendor shows Credit Terms COD and Credit Limit \"$ 0.00\", editable, side by side.",
+   "Step 2: the list shows the active terms in the page's order with Net 10 among the Net terms; no Default pill.",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334062-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334062-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334062-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334063": {
+  "status": "Passed",
+  "lines": [
+   "Setup: vendor on Net 30.",
+   "Step 2: text-only rows in the same order as the customer dropdown; Net 30 highlighted light blue with a blue tick before the name; no Default pill.",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334063-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334063-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334065": {
+  "status": "Passed",
+  "lines": [
+   "Setup: vendor A on Net 50, then Net 50 deactivated.",
+   "Step 1: the vendor card shows \"Credit term\" with \"Net 50 (Inactive)\" under it, whole, same place and style.",
+   "Step 2: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334065-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334065-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
