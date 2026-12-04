@@ -1,0 +1,34 @@
+{
+ "333965": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "QA lead ruling, 4 Dec 2026: closing the payment window and taking the invoice back off is expected when production behaves the same way.",
+   "QA site: for a Due on Receipt customer and for a Net 30 customer, Create Invoice opens the payment window with Charge Account; closing it with X takes the invoice back off (pictures from the earlier run).",
+   "Production checked the same day (app.shopview.com, Truck Hill 1, Net 30 customer, work order S1-1986): Create Invoice opens the payment window with Charge Account; after closing it with X the work order is back to Complete and Create Invoice shows again, so production takes the invoice back off too.",
+   "So this matches production and is recorded as Passed on the QA lead's ruling. Note: the test's written expected result still says the invoice stays, so the test text differs from this ruling and has been reported, not changed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/prod-965-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/prod-965-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333965-04.png"
+  ]
+ },
+ "333921": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "QA lead ruling, 4 Dec 2026: closing the payment window and taking the invoice back off is expected when production behaves the same way.",
+   "QA site: for a customer on a 14-day shop term with a $5,000.00 limit, Create Invoice opens the payment window with Charge Account; closing it with X takes the invoice back off (pictures from the earlier run).",
+   "Production checked the same day (app.shopview.com, Truck Hill 1, Net 30 customer, work order S1-1986): Create Invoice opens the payment window with Charge Account; after closing it with X the work order is back to Complete and Create Invoice shows again, so production takes the invoice back off too.",
+   "So this matches production and is recorded as Passed on the QA lead's ruling. Note: the test's written expected result still says the invoice stays, so the test text differs from this ruling and has been reported, not changed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/prod-965-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/prod-965-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333921-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333921-02.png"
+  ]
+ }
+}
