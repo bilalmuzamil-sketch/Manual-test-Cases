@@ -1,0 +1,45 @@
+{
+ "side": "",
+ "links": [
+  [
+   "call\nContacts",
+   "/administration/contacts-import"
+  ],
+  [
+   "local_shipping\nAssets",
+   "/administration/vehicles-import"
+  ],
+  [
+   "store\nVendors",
+   "/administration/vendors-import"
+  ],
+  [
+   "inventory_2\nInventory",
+   "/administration/inventory-import"
+  ],
+  [
+   "receipt_long\nInvoices",
+   "/administration/invoices-import"
+  ]
+ ],
+ "page_call\nContacts": "Customer Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, mobile, email, credit_terms, credit_limit, ibs. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway.",
+ "btn_call\nContacts": [
+  "cloud_download\nDownload Template",
+  "Submit File"
+ ],
+ "page_local_shipping\nAssets": "Assets Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a assets import, you need first to import contacts data. Then you need to have a csv file with following columns: make, model, customer, year, engine_hours, vin/serial#, mileage, license_plate, unit, tag_on_the_door, color Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway.",
+ "btn_local_shipping\nAssets": [
+  "cloud_download\nDownload Template",
+  "Submit File"
+ ],
+ "page_store\nVendors": "Vendors Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a vendors import you need to have a csv file with following columns: name, email, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone, contact_mobile, contact_email. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway.",
+ "btn_store\nVendors": [
+  "cloud_download\nDownload Template",
+  "Submit File"
+ ],
+ "page_inventory_2\nInventory": "Inventory Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a inventory import, you should first do the vendor import. You can still import inventory without vendors. And then you need to have a csv file with following columns: name, part_number, uom, quantity, min_qty, max_qty, grid_location, purchase_price, core_price, vendor, manufacturer, category, tags. The tags column is optional. Multiple tags should be separated by commas within the same cell (e.g. \"TAG1, TAG2\"). Tags will be automatically converted to uppercase. Your file's first row must contain these columns. Also, new line separator is used for new row, comma for columns. To assign multiple bin locations to a single part, add multiple rows with the same part number. Each row's grid_location specifies the bin location name, and quantity specifies the amount in that bin. If grid_location is left empty, the part will be assigned to the Unassigned bin. Don't worry if your csv file doesn't contain all the values in a row, your data will be imported anyway. Empty bays, endless possibilities. Get Going!",
+ "btn_inventory_2\nInventory": [
+  "cloud_download\nDownload Template",
+  "Submit File"
+ ]
+}

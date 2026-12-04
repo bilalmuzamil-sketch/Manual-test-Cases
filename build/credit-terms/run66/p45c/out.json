@@ -1,0 +1,51 @@
+{
+ "334108": {
+  "s1": [
+   200,
+   "Net 60",
+   "5550109108"
+  ],
+  "s2": {
+   "term": "Net 60",
+   "phone": "5550109108",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45c//01-108.png"
+  }
+ },
+ "calls": [
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "CT-V10-09 Vendor 6852",
+    "credit_term": "Net 60",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"7f2a8a39-9308-44fd-8c16-69e2cb1907db\",\"name\":\"CT-V10-09 Vendor 6852\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 60\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:42:03Z\",\"updated_at\":\"2026-12-04T08:42:03Z\"},\"meta\":{\"request_id\":\"5ef9e6c1-a647-4c05-a151-efe9bb87a05b\",\"timestamp\":\"2026-12-04T08:42:03Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/vendors/7f2a8a39-9308-44fd-8c16-69e2cb1907db",
+   "body": {
+    "telephone": "5550109108",
+    "credit_term": ""
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"7f2a8a39-9308-44fd-8c16-69e2cb1907db\",\"name\":\"CT-V10-09 Vendor 6852\",\"email\":null,\"telephone\":\"5550109108\",\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 60\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:42:03Z\",\"updated_at\":\"2026-12-04T08:42:03Z\"},\"meta\":{\"request_id\":\"8da4e9f3-3d51-474c-bd56-eedba95dd611\",\"timestamp\":\"2026-12-04T08:42:03Z\"}}"
+  }
+ ],
+ "inactiveBefore": [
+  "ZZ Held By 1",
+  "ZZ C815",
+  "ZZ C818",
+  "Net 50",
+  "CT-S11-20 Net 60 6574",
+  "CT-S4-35 Net 60",
+  "CT-V10-02 Net 60",
+  "Net 60",
+  "ZZ Day 5"
+ ],
+ "re60": "done",
+ "activeHas60": true
+}

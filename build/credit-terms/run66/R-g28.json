@@ -1,0 +1,63 @@
+{
+ "334105": {
+  "lines": [
+   "Setup: Net 30 was the default for new customers at the time.",
+   "Step 1: a Public API request created vendor \"ZZ API Vendor 105\" with no credit term; it was accepted (created, 201) and the reply named the credit term COD.",
+   "Step 2: the vendor page's \"Credit term\" reads COD: not \"net_30\" and not Net 30."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334105-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333960": {
+  "lines": [
+   "Setup: Net 30 was the default for new customers at the time.",
+   "Step 1: a Public API request created vendor \"ZZ API Vendor 960\" with the credit term set to empty text; it was accepted (created).",
+   "Step 2: the vendor page's \"Credit term\" reads COD: not blank, not \"net_30\", not Net 30."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333960-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333959": {
+  "lines": [
+   "Steps 1-2: Public API requests created vendor A with \"net 10\" and vendor B with \"net 30\"; both were accepted (created).",
+   "Step 3: vendor A's \"Credit term\" reads \"Net 10\", the shop term's spelling.",
+   "Step 4: vendor B's \"Credit term\" reads \"Net 30\", the standard term's spelling."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333959-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333959-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334107": {
+  "lines": [
+   "Setup: term \"CT-V10-08 Net 10\" (10 days); vendor \"CT-V10-08 Vendor\" made on Net 30.",
+   "Step 1: a Public API update with credit term \"ct-v10-08 net10\" was accepted.",
+   "Step 2: the vendor page's \"Credit term\" reads \"CT-V10-08 Net 10\", the term's own spelling."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334107-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334108": {
+  "lines": [
+   "Setup: vendor \"CT-V10-09 Vendor\" made on Net 60, with Net 60 active.",
+   "Step 1: a Public API update with a new phone number and the credit term as empty text was accepted.",
+   "Step 2: the vendor page shows the new phone 5550109108, so the update ran, and \"Credit term\" still reads Net 60."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334108-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}

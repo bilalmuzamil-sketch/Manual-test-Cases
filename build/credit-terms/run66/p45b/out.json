@@ -1,0 +1,162 @@
+{
+ "333959": {
+  "s1": [
+   201,
+   "Net 10"
+  ],
+  "s2": [
+   201,
+   "Net 30"
+  ],
+  "s3": {
+   "term": "Net 10",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//03-959-a.png"
+  },
+  "s4": {
+   "term": "Net 30",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//04-959-b.png"
+  }
+ },
+ "333960": {
+  "s1": [
+   201,
+   "COD"
+  ],
+  "s2": {
+   "term": "COD",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//02-960.png"
+  }
+ },
+ "334105": {
+  "s1": [
+   201,
+   "COD"
+  ],
+  "s2": {
+   "term": "COD",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//01-105.png"
+  }
+ },
+ "334107": {
+  "mk": "exists",
+  "s1": [
+   200,
+   "CT-V10-08 Net 10"
+  ],
+  "s2": {
+   "term": "CT-V10-08 Net 10",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//05-107.png"
+  }
+ },
+ "334108": {
+  "s1": [
+   200,
+   "Net 60",
+   "5550109108"
+  ],
+  "s2": {
+   "term": "Net 60 (Inactive)",
+   "phone": "5550109108",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45b//06-108.png"
+  }
+ },
+ "calls": [
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 105 1782",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"5b27f4c0-afad-4281-a8b7-6f67eaab43e5\",\"name\":\"ZZ API Vendor 105 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"COD\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:33:28Z\",\"updated_at\":\"2026-12-04T08:33:28Z\"},\"meta\":{\"request_id\":\"c908a186-e2eb-4da6-be16-ab89f86e115a\",\"timestamp\":\"2026-12-04T08:33:28Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 960 1782",
+    "credit_term": "",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"4dda4591-225c-41bf-bc55-c3c6493bb915\",\"name\":\"ZZ API Vendor 960 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"COD\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:33:34Z\",\"updated_at\":\"2026-12-04T08:33:34Z\"},\"meta\":{\"request_id\":\"bd0f79b5-c58c-404c-8dab-876e6bc1e928\",\"timestamp\":\"2026-12-04T08:33:34Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 959 A 1782",
+    "credit_term": "net 10",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"d62d539e-5f0d-4071-99df-ba640517d16e\",\"name\":\"ZZ API Vendor 959 A 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 10\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:33:51Z\",\"updated_at\":\"2026-12-04T08:33:51Z\"},\"meta\":{\"request_id\":\"4c70ac82-d2fb-4900-84a9-3c28ee2f4b3f\",\"timestamp\":\"2026-12-04T08:33:51Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 959 B 1782",
+    "credit_term": "net 30",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"c48bbde1-7f0b-440d-bef9-e49c742d008c\",\"name\":\"ZZ API Vendor 959 B 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 30\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:33:52Z\",\"updated_at\":\"2026-12-04T08:33:52Z\"},\"meta\":{\"request_id\":\"e80b16df-89c7-43d4-ba68-401782a024c3\",\"timestamp\":\"2026-12-04T08:33:52Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "CT-V10-08 Vendor 1782",
+    "credit_term": "Net 30",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"03d081e7-9a96-4c4f-b13d-1086ac0f7b09\",\"name\":\"CT-V10-08 Vendor 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 30\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:34:17Z\",\"updated_at\":\"2026-12-04T08:34:17Z\"},\"meta\":{\"request_id\":\"56a48ef9-818d-4bfe-9d6e-e416fbb73b57\",\"timestamp\":\"2026-12-04T08:34:17Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/vendors/03d081e7-9a96-4c4f-b13d-1086ac0f7b09",
+   "body": {
+    "credit_term": "ct-v10-08 net10"
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"03d081e7-9a96-4c4f-b13d-1086ac0f7b09\",\"name\":\"CT-V10-08 Vendor 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"CT-V10-08 Net 10\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:34:17Z\",\"updated_at\":\"2026-12-04T08:34:17Z\"},\"meta\":{\"request_id\":\"144ce7a8-3e75-4504-9491-ed96292817dc\",\"timestamp\":\"2026-12-04T08:34:18Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "CT-V10-09 Vendor 1782",
+    "credit_term": "Net 60",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+    "location_id": "b3c8c820-f815-4cf1-8938-10956c5ee71a"
+   },
+   "status": 201,
+   "resp": "{\"data\":{\"id\":\"b474de6f-a310-45cc-bcd0-dab30032144d\",\"name\":\"CT-V10-09 Vendor 1782\",\"email\":null,\"telephone\":null,\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 60\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:34:24Z\",\"updated_at\":\"2026-12-04T08:34:24Z\"},\"meta\":{\"request_id\":\"e82653ac-e1c7-454e-87c4-e1d969752796\",\"timestamp\":\"2026-12-04T08:34:24Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/vendors/b474de6f-a310-45cc-bcd0-dab30032144d",
+   "body": {
+    "telephone": "5550109108",
+    "credit_term": ""
+   },
+   "status": 200,
+   "resp": "{\"data\":{\"id\":\"b474de6f-a310-45cc-bcd0-dab30032144d\",\"name\":\"CT-V10-09 Vendor 1782\",\"email\":null,\"telephone\":\"5550109108\",\"address_1\":null,\"address_2\":null,\"city\":null,\"state_or_province\":null,\"postal_code\":null,\"country_code\":null,\"website\":null,\"notes\":null,\"credit_term\":\"Net 60\",\"credit_limit\":0,\"tax_id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"created_at\":\"2026-12-04T08:34:24Z\",\"updated_at\":\"2026-12-04T08:34:24Z\"},\"meta\":{\"request_id\":\"f96e0be8-38eb-4bfe-8aac-e2641c821a5f\",\"timestamp\":\"2026-12-04T08:34:24Z\"}}"
+  }
+ ],
+ "d30": "no item Make Default for New Customers",
+ "dCOD": "closed"
+}
