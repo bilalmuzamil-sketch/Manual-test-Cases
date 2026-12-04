@@ -1,0 +1,36 @@
+{
+ "333902": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two browsers, both signed in as Admin; COD the default; the shop's own term A (14 days) made for this test.",
+   "Steps 1-3: New Customer opens, the name shows as typed, term A is chosen in Credit Terms.",
+   "Steps 4-5: in user B's browser term A is deactivated and user B sees \"... deactivated\".",
+   "Step 6: Save in your browser shows the error alert \"Pick an active credit term.\", the New Customer window stays open and the customer is not created."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333902-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333902-02.png"
+  ]
+ },
+ "333900": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: Credit Terms reads \"COD\" with no \"(Default)\" after it; whether the field itself must carry the tag is the open question already holding tests 333880, 333886 and 333887",
+  "lines": [
+   "Two browsers, both signed in as Admin; COD the default at the start (and again at the end).",
+   "Step 1 matches: New Customer opens.",
+   "Step 2: Credit Terms reads \"COD\", without \"(Default)\" after it \u2014 the same open question as tests 333880, 333886, 333887.",
+   "Steps 3-5 match: user B makes Net 30 the default and sees \"Net 30 is now the default\".",
+   "Step 6 matches: your form still reads COD.",
+   "Step 7 matches: Save creates the customer on COD, the term the form showed.",
+   "What to do: once the QA lead answers the Default-tag question, mark this test Passed or Failed from step 2."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333900-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333900-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333900-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333900-04.png"
+  ]
+ }
+}
