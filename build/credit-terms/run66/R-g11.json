@@ -1,0 +1,82 @@
+{
+ "333886": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: the New Customer window reads \"Net 30\" with no \"(Default)\" tag in the Credit Terms field.",
+  "lines": [
+   "Setup: Net 30 made the default for new customers; COD set back afterwards.",
+   "Step 1: Create Work Order opens the New Work Order window; its \"Add\" button next to Customer opens the same New Customer window.",
+   "Step 2: Credit Terms reads \"Net 30\" and Credit Limit sits beside it; the \"Default\" tag shows only inside the opened list, not in the field.",
+   "Steps 3-4: the name was typed and saved. A \"New Contact\" window then opens over New Customer; after it is saved, the work order has the new customer picked and the app moves on to New Asset.",
+   "The test gives no source sentence saying the closed field must carry the tag, so this is put to the QA lead as a question (same as the plain New Customer test), not marked Failed.",
+   "Step 5 also meets the card question from the plain New Customer test: a customer saved with only a name shows no \"Credit term\" line on its card."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333886-01-field-net30-no-tag.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333886-02-customer-picked.png"
+  ]
+ },
+ "333887": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: the New Customer window reads \"Due On Receipt\" with no \"(Default)\" tag in the Credit Terms field.",
+  "lines": [
+   "Setup: Due on Receipt made the default for new customers; COD set back afterwards.",
+   "Step 1: New Part Sale opens; its \"Add\" button next to Customer opens the same New Customer window.",
+   "Step 2: Credit Terms reads \"Due On Receipt\"; inside the opened list it reads \"Due on Receipt\" with the \"Default\" tag.",
+   "Steps 3-4: after Save and the New Contact window, the part sale has the new customer picked.",
+   "Step 5: the customer card shows no \"Credit term\" line (customer saved with only a name); Edit Customer shows Credit Terms \"Due On Receipt\", so the term was saved.",
+   "The test gives no source sentence saying the closed field must carry the tag, so this is put to the QA lead as a question (same as the plain New Customer test), not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333887-01-field-dor-no-tag.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333887-02-list-tag.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333887-03-customer-picked.png"
+  ]
+ },
+ "333890": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Steps 1-3: clicking Credit Terms with no name typed shows no name message; Escape closes the list.",
+   "Steps 4-6: typing x and deleting it leaves the Name empty; the message \"Customer name is a required field\" shows only once Credit Limit is clicked.",
+   "Step 7: the window has no \"Cancel\" button - the X asks \"Are you sure you want to close this dialog?\" and \"Close\" shuts the window. The step wording needs updating to this.",
+   "Steps 8-9: New Customer opens again clean; Save with nothing typed shows the message, the window stays open and no customer is created."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333890-01-message-after-typing.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333890-02-no-cancel-x-confirms.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333890-03-reopened-clean.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333890-04-save-empty.png"
+  ]
+ },
+ "333891": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customer A \"ZZAUTOTEST CT Cust 891 70263\" created.",
+   "Steps 1-3: Edit Customer opens; clicking Credit Terms shows no name message; Escape closes the list.",
+   "Steps 4-5: clearing the name and clicking Credit Limit shows \"Customer name is a required field\".",
+   "Step 6: Save keeps the window open with the message; the card still shows the old name."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333891-01-message.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333891-02-save-refused.png"
+  ]
+ },
+ "333903": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD is the default; window 390 pixels wide with touch input.",
+   "Step 1: New Customer opens; Credit Terms and Credit Limit share one row, as City / ZIP and State / Country do.",
+   "Step 2: tapping the locked Credit Limit shows \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\" under the field.",
+   "Step 3: tapping again hides it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333903-01-side-by-side.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333903-02-tap-shows.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333903-03-tap-hides.png"
+  ]
+ }
+}
