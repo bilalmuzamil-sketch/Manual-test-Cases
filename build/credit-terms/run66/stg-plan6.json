@@ -1,0 +1,16 @@
+{
+ "334097": {
+  "case_id": 724096,
+  "feature": "An organization with no settings record",
+  "line": "An organization that has no settings record yet (one from before the release that has never saved its settings) is not available on the QA branch, will be tested on Staging environment",
+  "head": "This test needs to be tested on Staging because the data it needs is not available in the QA branch: an organization with no settings record.",
+  "comment_lines": [
+   "The QA branch's own organization already has its settings record (its default has been changed many times today).",
+   "A brand-new organization registered on the QA site on 4 Dec 2026 got a settings record at once: its Credit Terms list already names a default (Due on Receipt) before anything was changed, so an organization with no record cannot be made here.",
+   "What the tester must do: run it on Staging with an organization from before the release that has never saved its settings, if one exists there."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333968-01.png"
+  ]
+ }
+}

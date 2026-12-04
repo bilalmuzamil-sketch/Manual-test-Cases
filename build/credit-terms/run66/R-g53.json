@@ -1,0 +1,18 @@
+{
+ "333968": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 3: the field shows \"Due On Receipt\" with no \"(Default)\" after it; whether the field itself must carry the tag is the open question already holding tests 333880, 333886 and 333887",
+  "lines": [
+   "Set up: a new organization registered on the QA site on 4 Dec 2026 (after the release), its administrator invited by e-mail and signed in; a first location added (a new shop must add one before any other page opens).",
+   "Step 1 matches: on the Credit Terms page (Active 12, Inactive 0) Due on Receipt carries the Default tag; nothing else has it.",
+   "Step 2 matches: the Customers page opens (only the Counter Sale customer).",
+   "Step 3: New Customer opens with Credit Terms prefilled with \"Due On Receipt\" (the shop default), but the field shows no \"(Default)\" after it. The story says the default carries a Default tag in the dropdown list; it does not say clearly that the filled-in field shows it. Same question as tests 333880, 333886, 333887.",
+   "What to do: once the QA lead answers that question, mark this test Passed or Failed from step 3."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333968-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333968-02.png"
+  ]
+ }
+}
