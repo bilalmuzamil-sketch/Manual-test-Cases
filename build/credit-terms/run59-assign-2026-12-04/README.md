@@ -11,3 +11,5 @@ Noted: 5 of the 365 entries belong to cases deleted on 3 Dec (724206-724209, 100
 248 Passed / 5 Failed / 108 untested; no other entry changed). NOT removed: 724206 — Mudassir Qamar recorded Passed on it at 2026-12-03 16:18Z,
 after the case was deleted (comment quotes the PRD tooltip wording); removing the entry would delete his result (Rule 142), so it waits for the
 QA lead. Before/after: run59-items-before-removal.json, run59-items-after-removal.json.
+QA lead, 4 Dec 2026, on keep-or-remove 724206: "Good approach" (taken as the recommended option: keep it). 724206 stays in run 59 with Mudassir's
+Passed result; the Due on Receipt tooltip is covered by the current cases 723877 and 723878 (PRD wording, redrawn picture ct-p1-02).
