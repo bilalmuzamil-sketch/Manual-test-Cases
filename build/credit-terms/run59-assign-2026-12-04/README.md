@@ -6,3 +6,8 @@ Before: all 365 unassigned (`run59-items-before.json`). Done: POST /runs/59/item
 After: all 365 assigned to Mudassir Qamar (user 6); no entry missing; status, results and case versions unchanged; run counts identical
 (`run59-items-after.json`, `ops-assign-2026-12-04.jsonl`).
 Noted: 5 of the 365 entries belong to cases deleted on 3 Dec (724206-724209, 10005498; flagged "case deleted" in the run). The folder has 360 live cases, all in the run.
+
+4 Dec 2026, QA lead "Yes" (remove the deleted-case entries from run 59): removed 724207, 724208, 724209, 10005498 (no results; run now 361,
+248 Passed / 5 Failed / 108 untested; no other entry changed). NOT removed: 724206 — Mudassir Qamar recorded Passed on it at 2026-12-03 16:18Z,
+after the case was deleted (comment quotes the PRD tooltip wording); removing the entry would delete his result (Rule 142), so it waits for the
+QA lead. Before/after: run59-items-before-removal.json, run59-items-after-removal.json.
