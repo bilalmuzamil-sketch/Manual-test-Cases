@@ -1,0 +1,89 @@
+{
+ "333912": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer A on Net 30; invoice A made on the Finance tab with Invoice Date Oct 5, 2026 (Create Invoice, then Charge Account): Terms Net 30, due Nov 4, 2026.",
+   "Steps 1-3: Edit Customer opened, Net 60 chosen, saved; the card reads Net 60.",
+   "Step 4: invoice A still shows Terms Net 30 and Due date Nov 4, 2026.",
+   "Browser and location both on America/Edmonton."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333912-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333912-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333912-03.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333913": {
+  "status": "Passed",
+  "lines": [
+   "Setup: invoice A dated Oct 5, 2026 for a Net 30 customer (due Nov 4, 2026).",
+   "Steps 1-2: Net 30's menu > Deactivate: the toast \"Net 30 deactivated\" shows.",
+   "Step 3: invoice A still shows Terms Net 30 (plain name) and Due date Nov 4, 2026. Net 30 reactivated afterwards."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333913-01.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333914": {
+  "status": "Passed",
+  "lines": [
+   "Setup: term A \"ZZ S7 914 N20 5554\" (20 days); invoice A dated Oct 5, 2026 for customer A on it (due Oct 25, 2026); Net 60 active.",
+   "Steps 1-4: Move Customers from term A opens with 1 selected, Move To Net 60, toast \"1 customer moved to Net 60.\"",
+   "Step 5: invoice A still shows Terms term A and Due date Oct 25, 2026."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333914-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333914-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333921": {
+  "status": "Blocked",
+  "failed_steps": "Blocked at step 3: closing the payment window took the invoice back off; this test's expected result has no source sentence to judge it against",
+  "lines": [
+   "Steps 1-2 match: for a customer on a 14-day shop term with a $5,000.00 limit, Create Invoice is enabled, the invoice is created and the payment window opens offering Charge Account.",
+   "Step 3 does not match: after closing the payment window with its X, Create Invoice shows again and the work order reads Complete. The test expects \"The invoice stays (it is not removed, unlike a COD invoice).\"",
+   "Same behaviour as test 333965 (Net 30 and Due on Receipt). Our earlier notes show production also takes the invoice back off when that window is closed with its X.",
+   "Why Blocked and not Failed: the test names no source sentence, so there is nothing to quote in a failure. Put to the QA lead with 333965 as one question."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333921-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333921-02.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334072": {
+  "status": "Passed",
+  "lines": [
+   "Setup: term \"CT-V10-01 Net 14 5554\"; its only invoice made, then the customer moved to Net 30 (so only the invoice holds the term).",
+   "Steps 1-3: the row reads 0 customers and 0 vendors; Edit and Delete Credit Term are greyed; Edit's hover reads \"Used by 1 invoice\" / \"Deactivate it instead to take it out of the pickers.\"",
+   "Steps 4-7: the invoice's menu shows Reverse; the Warning opens; after Reverse, Create Invoice shows again.",
+   "Steps 8-9: the term's menu now has Edit and Delete Credit Term available (not greyed)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334072-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334072-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334072-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334072-04.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334083": {
+  "status": "Passed",
+  "lines": [
+   "Setup: no term \"CT-A-24 Net 12 Z5554\"; customer imported with credit term text \"CT-A-24 NET12 Z5554\" (saved as sent); WO 1 invoiced Oct 5, 2026 - its due date is Oct 5, 2026 (date A).",
+   "Steps 2-6: the term \"CT-A-24 Net 12 Z5554\" (12 days) created: toast \"... created\" and its Customers reads 1.",
+   "Steps 7-9: WO 2 with Invoice Date Oct 5, 2026 previews due Oct 17, 2026 and is created due Oct 17, 2026.",
+   "Step 10: WO 1's invoice still reads due Oct 5, 2026 (date A).",
+   "(Names carry a 4-digit suffix so the term could be new for this run.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334083-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334083-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334083-03.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
