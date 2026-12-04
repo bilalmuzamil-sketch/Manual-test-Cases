@@ -1,0 +1,8 @@
+# Credit Terms — run 59 assigned to Mudassir Qamar (4 Dec 2026)
+
+QA lead, 4 Dec 2026: "https://tms.shopview.com/runs/59 asign all test cases to Mudassir".
+Run 59 "Credit Terms - Execution" (Vladimir's, milestone 10000000): 365 entries, 248 Passed, 5 Failed, 112 untested.
+Before: all 365 unassigned (`run59-items-before.json`). Done: POST /runs/59/items/assign {case_ids: all 365, assigned_to: 6}.
+After: all 365 assigned to Mudassir Qamar (user 6); no entry missing; status, results and case versions unchanged; run counts identical
+(`run59-items-after.json`, `ops-assign-2026-12-04.jsonl`).
+Noted: 5 of the 365 entries belong to cases deleted on 3 Dec (724206-724209, 10005498; flagged "case deleted" in the run). The folder has 360 live cases, all in the run.
