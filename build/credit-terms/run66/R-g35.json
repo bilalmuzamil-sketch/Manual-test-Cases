@@ -1,0 +1,48 @@
+{
+ "334076": {
+  "lines": [
+   "Two browsers signed in separately: yours, and \"User B\" (a second signed-in session).",
+   "Setup: COD default; term \"CT-V10-07 Net 14 4138\" held by nothing; Credit Terms page open in both.",
+   "Steps 1-2: your menu > Delete Credit Term opens the confirmation.",
+   "Steps 3-6: User B renames it to \"CT-V10-07 Renamed 4138\" and sees the toast \"CT-V10-07 Renamed 4138 saved\".",
+   "Step 7: your red Delete Credit Term shows the error alert \"Someone else changed this credit term. Reload the page and try again.\" and the confirmation stays open.",
+   "Steps 8-9: after closing it, the row reads \"CT-V10-07 Renamed 4138\": not deleted."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334076-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334076-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334084": {
+  "lines": [
+   "Two browsers signed in separately: yours, and \"User B\" (a second signed-in session).",
+   "Setup: term \"CT-A-25 Net 25 4138\"; customer on Net 30.",
+   "Steps 1-2: your Edit Customer reads Net 30; CT-A-25 Net 25 4138 chosen.",
+   "Steps 3-4: User B deactivates it (toast \"CT-A-25 Net 25 4138 deactivated\").",
+   "Step 5: your Save shows the error alert \"Pick an active credit term.\" and Edit Customer stays open.",
+   "Step 6: after Cancel the card still reads Net 30."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334084-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334084-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334085": {
+  "lines": [
+   "Two browsers signed in separately: yours, and \"User B\" (a second signed-in session).",
+   "Setup: term \"CT-A-26 Net 25 4138\"; customer on it.",
+   "Steps 1-2: your Edit Customer reads CT-A-26 Net 25 4138; a new phone number typed.",
+   "Steps 3-4: User B deactivates the term (toast \"... deactivated\").",
+   "Step 5: your Save closes the window with no error; the card shows the new phone (780) 555-0142 and \"CT-A-26 Net 25 4138 (Inactive)\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334085-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
