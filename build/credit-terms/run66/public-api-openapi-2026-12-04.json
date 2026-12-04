@@ -3,7 +3,7 @@
     "info": {
         "title": "ShopView Public API",
         "version": "1.0.0-beta.1",
-        "description": "The ShopView Public API allows you to programmatically access and manage your shop data.\nUse it to build integrations with ERPs, accounting systems, telematics providers, and more.\n\n## Authentication\nAll requests require a Bearer token in the `Authorization` header:\n```\nAuthorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\nAPI keys are created in **Administration > Open API > API Keys**. Each key has scoped\npermissions (e.g. `customers:read`, `customers:write`).\n\n## Locations\nEvery API key is **organization-scoped**: it reads and writes the data of every location in\nyour organization, and never another organization's data. There is no way to limit a key to\none location, and a key that was once created with a location reaches every location too (see\nthe 2026-10-15 changelog entry).\n\nTo work with one location, name it in the request: the listings that document a `location_id`\nfilter return only that location's records, the writes that place a record at a location take\nits `location_id` in the body, and the `/locations/{location_id}/...` routes list one\nlocation's departments, inventory, staff and work orders.\n\n## Pagination\nAll list endpoints use cursor-based pagination. Pass `limit` (1-100, default 50) and\n`cursor` (from previous response) as query parameters.\n\n## Rate Limiting\nRequests are rate-limited per organization: every API key of an organization shares one limit.\nThe current limit is returned in response headers: `X-RateLimit-Limit`,\n`X-RateLimit-Remaining`, `X-RateLimit-Reset`.\n\n## Idempotency\nPOST requests accept an `Idempotency-Key` header. Replaying the same key with the same\npayload returns the original response. A different payload returns `409 Conflict`.\n",
+        "description": "The ShopView Public API allows you to programmatically access and manage your shop data.\nUse it to build integrations with ERPs, accounting systems, telematics providers, and more.\n\n## Authentication\nAll requests require a Bearer token in the `Authorization` header:\n```\nAuthorization: Bearer <YOUR-API-KEY>\n```\nAPI keys are created in **Administration > Open API > API Keys**. Each key has scoped\npermissions (e.g. `customers:read`, `customers:write`).\n\n## Locations\nEvery API key is **organization-scoped**: it reads and writes the data of every location in\nyour organization, and never another organization's data. There is no way to limit a key to\none location, and a key that was once created with a location reaches every location too (see\nthe 2026-10-15 changelog entry).\n\nTo work with one location, name it in the request: the listings that document a `location_id`\nfilter return only that location's records, the writes that place a record at a location take\nits `location_id` in the body, and the `/locations/{location_id}/...` routes list one\nlocation's departments, inventory, staff and work orders.\n\n## Pagination\nAll list endpoints use cursor-based pagination. Pass `limit` (1-100, default 50) and\n`cursor` (from previous response) as query parameters.\n\n## Rate Limiting\nRequests are rate-limited per organization: every API key of an organization shares one limit.\nThe current limit is returned in response headers: `X-RateLimit-Limit`,\n`X-RateLimit-Remaining`, `X-RateLimit-Reset`.\n\n## Idempotency\nPOST requests accept an `Idempotency-Key` header. Replaying the same key with the same\npayload returns the original response. A different payload returns `409 Conflict`.\n",
         "contact": {
             "name": "ShopView Support",
             "url": "https://shopview.com/support"
@@ -5695,7 +5695,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X GET \"https://app.shopview.com/api/v1/customers?limit=10\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n"
+                        "source": "curl -X GET \"https://app.shopview.com/api/v1/customers?limit=10\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\"\n"
                     }
                 ],
                 "parameters": [
@@ -5789,7 +5789,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X POST \"https://app.shopview.com/api/v1/customers\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-001\" \\\n  -d '{\n    \"name\": \"Xuson Builders\",\n    \"address_1\": \"742 Evergreen Terrace\",\n    \"city\": \"West Norvalton\",\n    \"state_or_province\": \"ON\",\n    \"postal_code\": \"K1A 0B1\",\n    \"country_code\": \"CA\"\n  }'\n"
+                        "source": "curl -X POST \"https://app.shopview.com/api/v1/customers\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-001\" \\\n  -d '{\n    \"name\": \"Xuson Builders\",\n    \"address_1\": \"742 Evergreen Terrace\",\n    \"city\": \"West Norvalton\",\n    \"state_or_province\": \"ON\",\n    \"postal_code\": \"K1A 0B1\",\n    \"country_code\": \"CA\"\n  }'\n"
                     }
                 ],
                 "requestBody": {
@@ -5850,7 +5850,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X GET \"https://app.shopview.com/api/v1/customers/00122246-ab6d-47ee-a885-3425c7bda754\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n"
+                        "source": "curl -X GET \"https://app.shopview.com/api/v1/customers/00122246-ab6d-47ee-a885-3425c7bda754\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\"\n"
                     }
                 ],
                 "parameters": [
@@ -6026,7 +6026,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X POST \"https://app.shopview.com/api/v1/customers/00122246-ab6d-47ee-a885-3425c7bda754/contacts\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-002\" \\\n  -d '{\n    \"first_name\": \"Sarah\",\n    \"location_id\": \"ae000001-0000-0000-0000-000000000001\",\n    \"last_name\": \"Mitchell\",\n    \"email\": \"sarah.mitchell@xuson.example.com\",\n    \"is_authorizer\": true,\n    \"external_id\": \"ERP-CONTACT-4821\"\n  }'\n"
+                        "source": "curl -X POST \"https://app.shopview.com/api/v1/customers/00122246-ab6d-47ee-a885-3425c7bda754/contacts\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-002\" \\\n  -d '{\n    \"first_name\": \"Sarah\",\n    \"location_id\": \"ae000001-0000-0000-0000-000000000001\",\n    \"last_name\": \"Mitchell\",\n    \"email\": \"sarah.mitchell@xuson.example.com\",\n    \"is_authorizer\": true,\n    \"external_id\": \"ERP-CONTACT-4821\"\n  }'\n"
                     }
                 ],
                 "parameters": [
@@ -7044,7 +7044,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X GET \"https://app.shopview.com/api/v1/work-orders?limit=25\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n"
+                        "source": "curl -X GET \"https://app.shopview.com/api/v1/work-orders?limit=25\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\"\n"
                     }
                 ],
                 "parameters": [
@@ -7129,7 +7129,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X POST \"https://app.shopview.com/api/v1/work-orders\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-003\" \\\n  -d '{\n    \"location_id\": \"aa11bb22-cc33-dd44-ee55-ff6677889900\",\n    \"company_id\": \"00122246-ab6d-47ee-a885-3425c7bda754\",\n    \"vehicle_id\": \"00052898-1a2b-3c4d-5e6f-789012345678\",\n    \"customer_id\": \"11223344-5566-7788-99aa-bbccddeeff00\",\n    \"mileage\": 184250,\n    \"priority\": \"high\",\n    \"external_id\": \"ERP-WO-10042\"\n  }'\n"
+                        "source": "curl -X POST \"https://app.shopview.com/api/v1/work-orders\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-003\" \\\n  -d '{\n    \"location_id\": \"aa11bb22-cc33-dd44-ee55-ff6677889900\",\n    \"company_id\": \"00122246-ab6d-47ee-a885-3425c7bda754\",\n    \"vehicle_id\": \"00052898-1a2b-3c4d-5e6f-789012345678\",\n    \"customer_id\": \"11223344-5566-7788-99aa-bbccddeeff00\",\n    \"mileage\": 184250,\n    \"priority\": \"high\",\n    \"external_id\": \"ERP-WO-10042\"\n  }'\n"
                     }
                 ],
                 "requestBody": {
@@ -7312,7 +7312,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X PATCH \"https://app.shopview.com/api/v1/work-orders/ERP-WO-10042\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"mileage\": 184250,\n    \"tech_assigned_id\": \"af000001-0000-0000-0000-000000000001\",\n    \"customer_po\": \"CUST-PO-7781\",\n    \"priority\": null\n  }'\n"
+                        "source": "curl -X PATCH \"https://app.shopview.com/api/v1/work-orders/ERP-WO-10042\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"mileage\": 184250,\n    \"tech_assigned_id\": \"af000001-0000-0000-0000-000000000001\",\n    \"customer_po\": \"CUST-PO-7781\",\n    \"priority\": null\n  }'\n"
                     }
                 ],
                 "parameters": [
@@ -7997,7 +7997,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X GET \"https://app.shopview.com/api/v1/invoices?limit=50&status=paid&created_on_from=2026-01-01&created_on_to=2026-01-31\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n"
+                        "source": "curl -X GET \"https://app.shopview.com/api/v1/invoices?limit=50&status=paid&created_on_from=2026-01-01&created_on_to=2026-01-31\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\"\n"
                     }
                 ],
                 "parameters": [
@@ -8896,7 +8896,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X POST \"https://app.shopview.com/api/v1/payments\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-003\" \\\n  -d '{\n    \"customer_id\": \"00122246-ab6d-47ee-a885-3425c7bda754\",\n    \"location_id\": \"ae000001-0000-0000-0000-000000000001\",\n    \"payment_date\": \"2026-10-02T14:03:11Z\",\n    \"payment_method\": \"AMEX\",\n    \"reference_number\": \"AUTH-998877\",\n    \"memo\": \"October statement\",\n    \"applications\": [\n      { \"invoice_id\": \"f1000001-0000-0000-0000-000000000001\", \"amount\": 62954 }\n    ],\n    \"deposit_amount\": 1046,\n    \"external_id\": \"ERP-PAY-10042\"\n  }'\n"
+                        "source": "curl -X POST \"https://app.shopview.com/api/v1/payments\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: unique-request-id-003\" \\\n  -d '{\n    \"customer_id\": \"00122246-ab6d-47ee-a885-3425c7bda754\",\n    \"location_id\": \"ae000001-0000-0000-0000-000000000001\",\n    \"payment_date\": \"2026-10-02T14:03:11Z\",\n    \"payment_method\": \"AMEX\",\n    \"reference_number\": \"AUTH-998877\",\n    \"memo\": \"October statement\",\n    \"applications\": [\n      { \"invoice_id\": \"f1000001-0000-0000-0000-000000000001\", \"amount\": 62954 }\n    ],\n    \"deposit_amount\": 1046,\n    \"external_id\": \"ERP-PAY-10042\"\n  }'\n"
                     }
                 ],
                 "requestBody": {
@@ -11671,7 +11671,7 @@
                     {
                         "lang": "curl",
                         "label": "cURL",
-                        "source": "curl -X GET \"https://app.shopview.com/api/v1/vendor-invoices?limit=50&invoice_date_from=2026-01-01&invoice_date_to=2026-01-31\" \\\n  -H \"Authorization: Bearer svk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n"
+                        "source": "curl -X GET \"https://app.shopview.com/api/v1/vendor-invoices?limit=50&invoice_date_from=2026-01-01&invoice_date_to=2026-01-31\" \\\n  -H \"Authorization: Bearer <YOUR-API-KEY>\"\n"
                     }
                 ],
                 "parameters": [
