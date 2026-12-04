@@ -1,0 +1,114 @@
+{
+ "333788": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Net 45 is active and held by 1 customer; COD is the default.",
+   "Step 1: the menu shows exactly, in order: \"Make Default for New Customers\", \"Move Customers\", \"Deactivate\"; nothing else.",
+   "Step 2: hovering \"Deactivate\" reads \"Hide from customer and vendor pickers\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333788-01-menu-Net45-Active.png"
+  ]
+ },
+ "333790": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Net 30 (held by 304 customers) was made the default for this test; COD was set back afterwards.",
+   "Step 1: the menu shows exactly, in order: \"Move Customers\", \"Deactivate\" (greyed out); nothing else.",
+   "Step 2: hovering \"Deactivate\" reads \"This is your default for new customers\" with \"Pick another default first.\" below it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333790-02-menu-Net30-Active.png"
+  ]
+ },
+ "333802": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The shop's own term \"ZZ Net 14\" (14 days) was used; COD is the default.",
+   "Step 2: a confirmation opens titled \"Make ZZ Net 14 the default?\" with \"New customers start on ZZ Net 14. Customers you already have keep their current term.\" and the buttons \"Cancel\" and \"Make Default\".",
+   "Step 3: \"Cancel\" closes it; the Default tag stays on COD and no toast shows."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333802-04-make-default-confirm.png"
+  ]
+ },
+ "333804": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Before: Active 36, Inactive 5 (other terms had been deactivated by earlier tests).",
+   "Step 2: no confirmation opens; Net 45 leaves the Active tab, the tabs read Active 35 and Inactive 6, and a green toast shows \"Net 45 deactivated\".",
+   "Step 3: the Inactive tab lists Net 45 in its usual place (after Net 7, before Net 50 and Net 60)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333804-05-deactivated-net45.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333804-06-inactive-net45.png"
+  ]
+ },
+ "333807": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The shop's own term \"ZZ Del 807\" (14 days, unused) was made for this test.",
+   "Step 2: a confirmation opens titled \"Confirmation\" with \"Are you sure you want to delete this credit term?\", a \"Cancel\" button and a red \"Delete Credit Term\" button.",
+   "Step 3: \"Cancel\" closes it and the term is still listed.",
+   "Steps 4-6: deleting again removes the term, the Active count goes from 36 to 35, and a green toast shows \"ZZ Del 807 deleted\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333807-08-delete-confirm.png"
+  ]
+ },
+ "333808": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The shop's own term \"ZZ Net 14\" was used; COD was the default.",
+   "Step 3: double-clicking \"Make Default\" quickly gives exactly one toast: \"ZZ Net 14 is now the default\" with \"New customers start on ZZ Net 14.\"",
+   "Step 5: the Credit Terms Log holds exactly one new \"Default changed\" row, \"COD \u2192 ZZ Net 14\".",
+   "The button's short disabled moment while saving was too brief to capture on a screenshot; the single toast and single log row show it saved once. COD was set back as default afterwards."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333808-09-audit-log.png"
+  ]
+ },
+ "333809": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The shop's own term \"ZZ Del 809\" (14 days, unused) was made for this test.",
+   "Step 3: double-clicking the red \"Delete Credit Term\" quickly gives one toast \"ZZ Del 809 deleted\" and no error alert; the term is gone, and the Credit Terms Log shows one \"Credit term deleted\" row for it.",
+   "The button's short disabled moment was too brief to capture on a screenshot."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333809-09-audit-log.png"
+  ]
+ },
+ "333810": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The shop's own term \"ZZ Toast Name Thirty One Chars!\" (31 characters, 14 days, unused) was made for this test.",
+   "Step 2: the toast reads \"ZZ Toast Name Thirty One Chars! deactivated\", every character of the name; nothing is cut off or replaced by \"...\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333810-07-toast-31-chars.png"
+  ]
+ },
+ "333801": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 3: the Down arrow never highlights the greyed \"Delete Credit Term\" - the keyboard skips greyed items.",
+  "lines": [
+   "Setup: the shop's own term \"ZZ Held By 3\" (held by 3 customers, so Edit and Delete are greyed) was used.",
+   "Step 3: pressing the Down arrow 8 times moves the highlight only among the items that can be used (Make Default, Move Customers, Deactivate); \"Delete Credit Term\" is never highlighted.",
+   "The test gives no source sentence saying a greyed item must take the highlight, so this cannot be judged as a fault - it is put to the QA lead as a question.",
+   "What needs to be done: the QA lead decides whether skipping greyed items is right; if yes, step 3 of the test needs rewording."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333801-03-keyboard-delete-highlighted.png"
+  ]
+ }
+}
