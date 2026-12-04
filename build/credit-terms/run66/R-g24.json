@@ -1,0 +1,138 @@
+{
+ "333936": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: Net 30, limit $500.00, unpaid invoices $696.16 (the test says $600.00 - any amount over $500 serves).",
+   "Steps 1-2: New Work Order opens with customer A (and its asset).",
+   "Step 3: a window titled \"Confirmation\" opens: \"Are you sure you want to open a new work order? This customer is over their credit limit.\" with a red \"Create\" and \"Cancel\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333936-01.png"
+  ]
+ },
+ "333937": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer: Net 30, limit $500.00, unpaid $696.16; an open work order (Estimate) and a part sale.",
+   "Step 1: the work order shows the \"Over Limit\" badge beside its status.",
+   "Step 2: the part sale shows the \"Over Limit\" badge."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333937-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333937-02.png"
+  ]
+ },
+ "333938": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: Net 30, limit $500.00, unpaid $522.12 (over $500).",
+   "Steps 1-3: New Part Sale with customer A saves straight away - no over-credit question; the new part sale shows the \"Over Limit\" badge."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333938-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333938-02.png"
+  ]
+ },
+ "333939": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: Net 30, limit $0.00, unpaid $696.16. Customer B: Net 30, limit blank (cleared through the Public API, reads null), unpaid $696.16.",
+   "Steps 1-3: New Work Order for A opens the work order straight away - no confirmation.",
+   "Steps 4-5: open work orders of A and of B show no \"Over Limit\" badge."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333939-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333939-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333939-03.png"
+  ]
+ },
+ "333941": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: Due on Receipt, limit $500.00, unpaid $522.12.",
+   "Steps 1-3: New Work Order goes straight on - no confirmation.",
+   "Step 4: its open work order shows no \"Over Limit\" badge."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333941-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333941-02.png"
+  ]
+ },
+ "333944": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: shop's own term \"ZZ Net 14\" (14 days), limit $500.00, unpaid $522.12.",
+   "Step 3: the Confirmation opens: \"Are you sure you want to open a new work order? This customer is over their credit limit.\" with a red \"Create\" and \"Cancel\".",
+   "Step 4: its open work order shows the \"Over Limit\" badge."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333944-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333944-02.png"
+  ]
+ },
+ "333945": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customers made for this test; unpaid invoices raised on real work orders ($174.04 each) through the app; the customer's balance read back from its account.",
+   "Customer A: Net 30, balance $348.08 and limit set to exactly $348.08. Customer B: Net 30, balance $174.04 and limit $174.03 (one cent over). The test's own figures are $500.00 / $500.01; the same equal / one-cent-over rule was used with the amounts the invoices produced.",
+   "Steps 1-3: for customer A New Work Order goes straight on - no confirmation (equal does not exceed).",
+   "Steps 4-6: for customer B the Confirmation opens: \"Are you sure you want to open a new work order? This customer is over their credit limit.\" with a red \"Create\" and \"Cancel\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333945-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333945-02.png"
+  ]
+ },
+ "333940": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at the precondition: no customer on COD still holds an old credit limit, and none can be made.",
+  "lines": [
+   "The test needs a COD customer still holding $1,000.00 from before the release.",
+   "Every route now zeroes it or applies the default (proved: Public API, New/Edit Customer, the app's own save call); all 3,950 customers were read and none has it. It is a pre-release data state that cannot be built on this QA site.",
+   "What needs to be done: run it where pre-release data exists, or the QA lead rules it out of reach here."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333940-01.png"
+  ]
+ },
+ "333942": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at the precondition: no customer on Credit Hold still holds an old credit limit, and none can be made.",
+  "lines": [
+   "The test needs a Credit Hold customer still holding $1,000.00 from before the release (its own text says only such a customer can exist).",
+   "Every route now zeroes it or applies the default (proved: Public API, New/Edit Customer, the app's own save call); all 3,950 customers were read and none has it. It is a pre-release data state that cannot be built on this QA site.",
+   "What needs to be done: run it where pre-release data exists, or the QA lead rules it out of reach here."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333942-01.png"
+  ]
+ },
+ "333943": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at the precondition: no customer is stored with a blank credit term, and none can be made.",
+  "lines": [
+   "The test needs a customer from before the release with a blank credit term.",
+   "Sending a blank term through the Public API or the app's own save stores the shop's default instead; all 3,950 customers were read and none is blank.",
+   "What needs to be done: run it where pre-release data exists, or the QA lead rules it out of reach here."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333943-01.png"
+  ]
+ }
+}
