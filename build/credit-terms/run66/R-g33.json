@@ -1,0 +1,67 @@
+{
+ "334073": {
+  "lines": [
+   "Setup: term \"CT-V10-02 Net 60 8056\" (60 days), customer on it, an open complete work order S-19618 (not invoiced), then the term deactivated.",
+   "Step 1: the customer card's \"Credit term\" reads \"CT-V10-02 Net 60 8056 (Inactive)\".",
+   "Step 2: the work order's main page shows no credit term; its Finance tab (invoice preview) shows Terms \"CT-V10-02 Net 60 8056\", the plain name, without (Inactive)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334073-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334073-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334073-03.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334079": {
+  "lines": [
+   "Setup: Net 30 active; today on the location's calendar is Dec 4, 2026 (date A), so date B is Dec 18.",
+   "Steps 2-3: with Name \"net 30\" and Days 14, \"Net 30 is already a standard term. Pick another name.\" shows under Name.",
+   "The blue line still shows: \"net 30 means payment is due 14 days after the invoice date. An invoice dated Dec 4 is due Dec 18.\"",
+   "\"Create Credit Term\" is disabled."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334079-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334080": {
+  "lines": [
+   "Setup: shop term \"CT-A-21 Cafe 30 8056\" (30 days).",
+   "Steps 2-3: Name \"CT-A-21 Caf\u00e9 30 8056\", then clicking the Days box shows \"A term called CT-A-21 Cafe 30 8056 already exists.\" under Name; Create Credit Term is disabled.",
+   "(A 4-digit suffix was added to the names so a fresh term could be made for this run.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334080-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334081": {
+  "lines": [
+   "Steps 2-3: Name \"N\u00e9t 30\", then the Days box: \"A term called Net 30 already exists.\"; Create Credit Term disabled.",
+   "Steps 4-5: Name replaced with \"net 30\", then the Days box: the message now reads \"Net 30 is already a standard term. Pick another name.\"; Create Credit Term disabled.",
+   "The Days box, left empty after being clicked twice, also shows \"Enter 1 to 365 days.\" (the test does not mention it)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334081-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334081-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334088": {
+  "lines": [
+   "Setup: COD default, Net 30 active; term \"CT-A-29 Net 60 8056\" with one customer, then deactivated.",
+   "Steps 1-2: the Inactive tab lists it; its menu shows Reactivate and Move Customers (and the greyed Delete Credit Term).",
+   "Steps 3-5: \"Move Customers from CT-A-29 Net 60 8056\" with 1 selected, Move To Net 30, toast \"1 customer moved to Net 30.\"",
+   "Step 7: the newest log row reads \"Customers moved\" / \"1 customer from CT-A-29 Net 60 8056 to Net 30\" - the old term named plainly, no (Inactive)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334088-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
