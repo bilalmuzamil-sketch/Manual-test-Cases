@@ -1,0 +1,15 @@
+{
+ "334051": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: the precondition 'no change has been saved on the Credit Terms page since release' cannot be met on this QA site",
+  "lines": [
+   "The Credit Terms Log on this site already holds hundreds of changes made by every tester since the release.",
+   "Log rows cannot be edited or deleted (test 333987 passed), and this QA site has a single organization, so there is no way to reach an empty log here.",
+   "To unblock: run this test on a brand-new organization (or a fresh site) before anyone changes a credit term; then open Audit Log and compare with ct-p1-15-credit-terms-log-empty.png."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334051-01.png"
+  ]
+ }
+}

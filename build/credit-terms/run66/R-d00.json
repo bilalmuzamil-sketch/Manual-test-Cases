@@ -1,0 +1,15 @@
+{
+ "334034": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 1: COD holds ~1,722 customers on this shared site; emptying it means rewriting every one of them",
+  "lines": [
+   "The test needs COD to be the default with no customer on it except the Counter Sale customer.",
+   "On this QA site COD holds about 1,722 customers. Emptying it means moving all of them off COD and back, which writes a $0-limit note on every customer and a log row, on a site another tester is using today. That cannot be undone, so it was not done.",
+   "Question for the QA lead: run this test on a fresh test organization where COD has no customers, or accept the Credit Hold / Due on Receipt row menu (the same menu component, already checked) as covering it? Recommendation: run it on a fresh test organization."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334034-01.png"
+  ]
+ }
+}
