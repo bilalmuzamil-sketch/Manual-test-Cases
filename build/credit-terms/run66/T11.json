@@ -1,0 +1,21 @@
+{
+ "333894": {
+  "case_id": 724015,
+  "status": "Failed",
+  "ticket": "SV-13860",
+  "head": "Failed at step 2: the selected term name is cut off in the Edit Customer Credit Terms field (\"ZZ Toast Name Thirty One Chars! (...\")",
+  "source": "Story SV-11674, S5-R14: \"Term names are never cut off in the Credit Terms dropdown or on the customer card, including with \"(Inactive)\" or the \"Default\" tag; long names wrap.\"",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: term B \"ZZ Toast Name Thirty One Chars!\" (31 characters) given to customer A, then deactivated.",
+   "Step 1 matches: the card shows the whole \"ZZ Toast Name Thirty One Chars! (Inactive)\", wrapped onto two lines.",
+   "Step 2: in Edit Customer (page fully loaded, 1440 px and 1536 px) the Credit Terms field reads \"ZZ Toast Name Thirty One Chars! (...\" \u2014 the end of the name and \"(Inactive)\" are cut off.",
+   "Step 3 matches: the open list shows both long names in full."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333894-01-card-wraps.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/tickets/T11-term-cut-off.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333894-03-list-b-full.png"
+  ]
+ }
+}
