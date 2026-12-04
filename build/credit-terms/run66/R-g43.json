@@ -1,0 +1,71 @@
+{
+ "333950": {
+  "lines": [
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file > Import Contacts): \"Successfully imported data\", no row refused. Customers A (COD, 500), B (Credit Hold, 750), C (Net 30, 900).",
+   "Steps 2-3: customer A's Edit Customer: Credit Limit $0.00, disabled (the 500 was not kept).",
+   "Steps 4-5: customer B: Credit Limit $0.00, disabled.",
+   "Step 6: customer C: Credit Limit $900.00, as sent.",
+   "Closing Edit Customer with its X asks \"Are you sure you want to close this dialog?\"; Close shuts it without saving."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333950-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333950-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333950-03.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333952": {
+  "lines": [
+   "Setup: customer A on Net 30 with a $800.00 limit.",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file > Import Contacts): \"Successfully imported data\", no row refused. (update with credit term \"COD\" and limit 800)",
+   "Step 2: Edit Customer reads Credit Terms COD and Credit Limit $0.00, disabled."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333952-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333958": {
+  "lines": [
+   "Setup: customer A on Net 30 with a $800.00 limit.",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file > Import Contacts): \"Successfully imported data\", no row refused. (update with credit term \"Credit Hold\" and an empty limit cell)",
+   "Step 2: Edit Customer reads Credit Terms Credit Hold and Credit Limit $0.00, disabled (the stored $800.00 was replaced)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333958-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333955": {
+  "lines": [
+   "Setup: vendor A on Net 60 (made through the Public API).",
+   "Step 1: Settings > Imports > Vendors with a file updating vendor A (new phone 7805550188, empty credit term cell): \"Successfully imported data\", no row refused. (The Vendors page text lists no credit term column, but its downloaded template has credit_terms and credit_limit.)",
+   "Step 2: vendor A's page shows the new phone and Credit term still Net 60."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333955-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333955-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334082": {
+  "lines": [
+   "Setup: no term \"CT-A-23 Net 12 Y1718\"; customer imported (Contacts) with credit term \"CT-A-23 NET12 Y1718\" and vendor imported (Vendors) with \"ct-a-23 net 12 y1718\" - both saved as sent.",
+   "Steps 1-3: Name \"CT-A-23 Net 12 Y1718\" with no error, Days 12, the blue line shows.",
+   "Step 4: toast \"CT-A-23 Net 12 Y1718 created\"; the row reads Customers 1 and Vendors 1.",
+   "Steps 5-6: Edit and Delete Credit Term are greyed; Edit's hover reads \"Used by 1 customer and 1 vendor\" / \"Deactivate it instead to take it out of the pickers.\"",
+   "(A suffix was added to the names so the term could be new for this run.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334082-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334082-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334082-03.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}

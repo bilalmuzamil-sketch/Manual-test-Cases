@@ -1,0 +1,16 @@
+{
+ "334015": {
+  "case_id": 724147,
+  "feature": "Customer status (Accounting module)",
+  "comment_lines": [
+   "On the QA site steps 1-2 were run and match: the three customers imported (none refused); after a reload Net 30 went from 378 to 380 (\"NET 30\" and \"net30\" both count as Net 30) and term A reads 1.",
+   "Steps 3-4 need a customer set to inactive. This build has no customer status outside the Accounting module (no status in Edit Customer, the customer page, the Customers list or the customer record), and the Accounting module is not switched on here.",
+   "Moved to Staging per the QA lead (4 Dec): preconditions now start with \"Customer status (Accounting module) not enabled on the QA branch, will be tested on Staging environment\"; title prefixed \"Staging\". Expected results unchanged."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334015-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334015-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/redate-02.png"
+  ]
+ }
+}
