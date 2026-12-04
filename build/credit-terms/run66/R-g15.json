@@ -1,0 +1,135 @@
+{
+ "333852": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD the default; customer A \"ZZ S4 852 A 5462\" on COD; Net 30 active.",
+   "Step 2: \"Move Customers from COD\" opens; Move To is empty and no hint shows.",
+   "Step 3: Select None gives \"0 selected\" and a greyed \"Move 0 Customers\".",
+   "Steps 4-5: searching A lists only A; ticking it gives \"1 selected\" and \"Move 1 Customer\", still greyed (Move To empty).",
+   "Step 6: choosing Net 30 makes \"Move 1 Customer\" clickable."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333852-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333852-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333852-03.png"
+  ]
+ },
+ "333853": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD the default; term A = \"ZZ S4 853 5462\" (15 days); customers A ($500.00), B, C ($1,000.00); Net 30's Customers count before = 326.",
+   "Step 3: no line about credit limits shows.",
+   "Step 4: no confirmation; the window closes with the green toast \"3 customers moved to Net 30.\"; term A now reads 0 and Net 30 reads 329.",
+   "Steps 5-6: A reads Net 30 with $500.00; C reads Net 30 with $1,000.00."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333853-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333853-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333853-03.png"
+  ]
+ },
+ "333854": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 854 5462\" (20 days), one customer; Net 45 active.",
+   "Step 3: the button reads \"Move 1 Customer\".",
+   "Step 4: the toast reads \"1 customer moved to Net 45.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333854-01.png"
+  ]
+ },
+ "333860": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD the default; customer A \"ZZ S4 860 A 5462\" on COD with $0.00; Net 30 active.",
+   "Step 3: Select None gives \"0 selected\".",
+   "Steps 4-5: search lists only A; ticked, \"1 selected\".",
+   "Step 6: choosing Net 30 shows no $0 line.",
+   "Step 7: no confirmation; toast \"1 customer moved to Net 30.\"",
+   "Step 8: Edit Customer reads Net 30 and Credit Limit 0.00, now editable."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333860-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333860-02.png"
+  ]
+ },
+ "333863": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 863 5462\" (20 days), two customers; Net 45 active.",
+   "Step 3: the button reads \"Move 2 Customers\".",
+   "Step 4: on a quick double-click the button greys while saving; one toast \"2 customers moved to Net 45.\"",
+   "Step 5: customer A has exactly one move note.",
+   "Steps 6-7: the Credit Terms Log has exactly one new \"Customers moved\" row: \"2 customers from ZZ S4 863 5462 to Net 45\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333863-01.png"
+  ]
+ },
+ "333864": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 864 5462\"; customer A with $500.00.",
+   "Steps 3-4: the $0 line and the confirmation \"Set 1 customer's credit limit to $0?\" show.",
+   "Step 5: on a quick double-click \"Set Limits To $0 And Move\" greys while saving; one toast \"1 customer moved to COD.\"",
+   "Step 6: exactly one new move note: \"Credit term changed from ZZ S4 864 5462 to COD by Admin ShopView (Move Customers). Credit limit $500.00 \u2192 $0.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333864-01.png"
+  ]
+ },
+ "333869": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ S4 869 5462\" (14 days) with customer A, then deactivated; Net 30 active.",
+   "Steps 1-2: the Inactive tab lists term A; its menu shows \"Reactivate\", \"Move Customers\" and a greyed \"Delete Credit Term\".",
+   "Steps 3-5: the window opens with A ticked; Net 30 chosen; toast \"1 customer moved to Net 30.\"; term A's Customers now 0.",
+   "Steps 6-8: \"Delete Credit Term\" is no longer greyed; the confirmation opens; the red button shows the toast \"ZZ S4 869 5462 deleted\" and the row is gone."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333869-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333869-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333869-03.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333869-04.png"
+  ]
+ },
+ "333870": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customer A \"ZZ S4 870 A 5462\" on Credit Hold with $0.00 (Credit Hold held 2 customers); Net 30 active.",
+   "Steps 3-5: Select None gives \"0 selected\"; search lists only A; ticked, \"1 selected\".",
+   "Step 6: Net 30 chosen - no $0 line.",
+   "Step 7: toast \"1 customer moved to Net 30.\"; Credit Hold now holds 1 - the other customer stayed.",
+   "Step 8: Edit Customer reads Net 30 and Credit Limit 0.00, editable."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333870-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333870-02.png"
+  ]
+ },
+ "333862": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 5: the customer card shows no \"Credit term\" line for a customer with no address.",
+  "lines": [
+   "Setup: term A = \"ZZ S4 862 5462\" (20 days); customer A \"ZZ S4 862 A 5462\" created with no address; Net 45 active.",
+   "Steps 3-4: the button is enabled; the toast \"1 customer moved to Net 45.\" shows and no error appears.",
+   "Step 5: the customer card shows only Sales Representative, Contacts and Assets - no \"Credit term\" line. Edit Customer reads Net 45, so the move did land.",
+   "This is the same open question as the New Customer test: the card hides the credit term when the customer has no address. The test gives no source sentence for the card, so it is put to the QA lead, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333862-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333862-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333862-03.png"
+  ]
+ }
+}
