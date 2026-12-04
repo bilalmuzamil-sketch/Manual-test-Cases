@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('main tbody tr').filter({ hasText: 'South Dallas' }).first().locator('button, i').filter({ hasText: /edit/ }).last()[22m
+
+    at openEdit (/home/user/Manual-test-Cases/build/credit-terms/run66/loclib.mjs:4:169)
+    at async Object.readTz (/home/user/Manual-test-Cases/build/credit-terms/run66/loclib.mjs:7:45)
+    at async file:///home/user/Manual-test-Cases/build/credit-terms/run66/p96_tz.mjs:20:95 {
+  log: [
+    "  - waiting for locator('main tbody tr').filter({ hasText: 'South Dallas' }).first().locator('button, i').filter({ hasText: /edit/ }).last()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
