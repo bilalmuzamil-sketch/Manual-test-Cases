@@ -600,3 +600,10 @@
 - Customer card hides Address / Phone / **Credit term / Credit limit** when the customer has no address (seen 4 Dec; put to the QA lead as a question). New Customer's closed Credit Terms field never shows the "Default" tag (only the open list does).
 - **Timestamps in a log or report must be read from the clock** (`date -u`), never estimated: 4 Dec the PROJECT-STATE progress lines carried guessed times hours off and were corrected from the commit times.
 - #credit-terms #qa-site #seeding #roles #invoice → L0720
+
+## L0722 — 2026-12-04 — Never pipe the secret scanner into `tail`: the pipe's exit code is tail's, so a FAILED scan still lets `&& git commit` run
+- 4 Dec: `python3 build/testing-tools/scan_secrets.py --staged | tail -1 && git commit …` committed a file the scan had refused (the Public API docs' example key `svk_live_xxxx…` — a placeholder, no real key; real key proven absent from HEAD; placeholder replaced; `--tracked` scan then clean).
+- Correct form: `python3 build/testing-tools/scan_secrets.py --staged --quiet; rc=$?; [ $rc -eq 0 ] && git commit …` (or `set -o pipefail`). Read the exit code, never the last line.
+- Saved API description files carry vendors' example keys: replace them with `<YOUR-API-KEY>` before staging.
+- Also learned 4 Dec on the Credit Terms QA site: Public API key = Settings → Open API → Create API Key ("Full Access"; shown once → `/tmp/qa-openapi/key`, chmod 600); spec at `<api>/api/v1/openapi.json`. Customer `credit_term` via Public API: shop spelling for known terms, other text stored AS SENT ("Prepaid"), blank → default; vendors blank → COD. Finance tab "Create Invoice" is a `button` outside `<main>` (find by text); closing the "New Customer Payment" window with its X calls `/api/invoices/remove-customer-transaction` and the invoice is undone — even for a Net 30 customer; use "Charge Account" to keep an unpaid invoice. The invoice create request carries the client-computed `due_date` and `created_on`.
+- #secrets #git #credit-terms #public-api #invoice → L0721
