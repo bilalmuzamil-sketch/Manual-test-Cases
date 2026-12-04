@@ -1,0 +1,5 @@
+// p43_openapi_x.mjs — 4 Dec 2026: look at Settings → Open API (keys, docs link) — no key created here.
+import { qaStart } from './qalib.mjs'; import fs from 'fs';
+const OUT = new URL('./p43/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const o = {};
+await p.goto(`https://${s.HOST}/administration/locations`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await p.getByText('Open API', { exact: true }).first().click(); await p.waitForTimeout(4000); o.url = p.url(); o.text = (await p.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 1500); o.btns = (await p.locator('main button:visible').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim()); o.links = await p.locator('main a').evaluateAll((as) => as.map((a) => [a.innerText.trim(), a.href])); o.pic = await s.shot('open-api');
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 3000)); await s.close(); process.exit(0);

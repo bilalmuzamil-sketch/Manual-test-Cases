@@ -1,0 +1,96 @@
+{
+ "333770": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: the quick-login user \"Tech ShopView\" was put on a custom role \"ZZ CT NoFinance\" with every Settings page on except Finance (App Settings, Service, Parts, Integrations, Data Import, View/Manage Wages); put back on Technician afterwards.",
+   "Step 1: the Settings menu has no Finance group - neither \"Payment Methods\" nor \"Credit Terms\" shows.",
+   "Steps 2-3: pasting the Credit Terms page address sends the user to Work Orders; no \"New Credit Term\" button is reachable.",
+   "Steps 4-5: pasting the Payment Methods page address does exactly the same."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333770-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333770-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333770-03.png"
+  ]
+ },
+ "333776": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Parts Manager reset to its template first (Reset To Template made Save clickable, so it had been changed - saved back to default); Tech ShopView put on it.",
+   "Step 1: Settings shows the Finance group with Credit Terms; the Credit Terms page opens on the Active tab.",
+   "Steps 2-3: on the Net 30 row menu \"Move Customers\" is in normal text and no reason shows on hover."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333776-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333776-02.png"
+  ]
+ },
+ "333777": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Tech ShopView put on the out-of-the-box Office User role (a locked system role - no Reset To Template; its page shows a summary).",
+   "Step 1: Settings shows the Finance group with Credit Terms; the page opens on the Active tab.",
+   "Steps 2-3: on the Net 30 row menu \"Move Customers\" is in normal text and no reason shows on hover."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333777-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333777-02.png"
+  ]
+ },
+ "333778": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Service Manager reset to its template first (it had been changed - saved back to default); Tech ShopView put on it.",
+   "Step 1: the Settings menu has no Finance group, so \"Credit Terms\" does not show.",
+   "Steps 2-3: the Customers page opens and New Customer shows \"Credit Terms\" and \"Credit Limit\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333778-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333778-02.png"
+  ]
+ },
+ "333779": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Senior Service Advisor reset to its template first (it had been changed - saved back to default); Tech ShopView put on it.",
+   "Step 1: this role has no Settings item at all in the top-right menu, so there is no Finance group and no \"Credit Terms\" (the test's starting point \"the Settings page\" cannot be reached by this role).",
+   "Steps 2-3: the Customers page opens and New Customer shows \"Credit Terms\" and \"Credit Limit\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333779-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333779-02.png"
+  ]
+ },
+ "333780": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: Sales Representative checked with Reset To Template (Save stayed greyed - already default); Tech ShopView put on it.",
+   "Step 1: this role has no Settings item at all, so there is no Finance group and no \"Credit Terms\" (the starting point \"the Settings page\" cannot be reached by this role).",
+   "Steps 2-3: the Customers page opens and New Customer shows \"Credit Terms\" and \"Credit Limit\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333780-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333780-02.png"
+  ]
+ },
+ "333899": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: term A is preselected, but no \"Default\" tag shows in the Credit Terms field.",
+  "lines": [
+   "Setup: Tech ShopView on the out-of-the-box Service Manager role (reset to template); term A = \"ZZ Net 14\" (14 days) made the default; COD set back afterwards.",
+   "Step 2: New Customer opens with Credit Terms reading \"ZZ Net 14\" - no \"Default\" tag after it in the field; the open list offers the shop's own terms (79 names) although this role cannot open the Credit Terms page.",
+   "Same open question as the plain New Customer test: the tag shows only inside the open list. The test gives no source sentence for the closed field, so it is put to the QA lead, not marked Failed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333899-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333899-02.png"
+  ]
+ }
+}
