@@ -1,0 +1,8 @@
+// p82_994pic.mjs — 4 Dec 2026, run 66: pictures for 333994 (vendor "ZZ Vendor 994 3970" now on Net 45; the Credit Terms Log's newest row unchanged by that edit). Read-only.
+import { qaStart } from './qalib.mjs'; import { PO } from './polib.mjs'; import { CT } from './ctlib.mjs'; import fs from 'fs';
+const OUT = new URL('./p82/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const po = PO(s, OUT); const c = CT(s); const o = {};
+await p.goto(`https://${s.HOST}/parts/vendors`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
+const since = new Date(Date.now() - 4 * 3600e3).toISOString(); let id = null; for (let pg = 1; pg <= 10 && !id; pg++) { const r = await po.api('GET', `/vendors?updated_since=${encodeURIComponent(since)}&per_page=50&page=${pg}`); id = (r.j?.data || []).find((x) => x.name === 'ZZ Vendor 994 3970')?.id; if ((r.j?.data || []).length < 50) break; }
+o.id = id; if (id) { await p.goto(`https://${s.HOST}/parts/vendor/${id}/contacts`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); o.card = await s.shot('994-card'); }
+await c.open(); await p.locator('button[aria-label="More actions"]').first().click(); await p.waitForTimeout(800); await p.locator('.q-menu:visible').last().getByText('Audit Log', { exact: true }).click(); await p.waitForTimeout(3500); o.log = await s.shot('994-log');
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await s.close(); process.exit(0);

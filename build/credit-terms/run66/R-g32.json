@@ -1,0 +1,83 @@
+{
+ "333904": {
+  "lines": [
+   "Setup: term A \"ZZ A Net 10\" (10 days) made the default for new customers; term B \"ZZ B Day 5\" (day 5 of the following month); Net 50 deactivated for the test and reactivated after.",
+   "Step 1: the New Vendor window opens.",
+   "Step 2: the dropdown (110 items, read top to bottom) lists COD first, Due on Receipt second, then the Net terms by days with term A after Net 7 and before Net 15, then Net 15 ... Net 120 with Net 50 missing, then the day-of-the-following-month terms with term B among them, and Credit Hold last.",
+   "No item carries a Default tag, not even term A."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333904-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333906": {
+  "lines": [
+   "Setup: vendor A on Net 60, then Net 60 deactivated; vendor B on Net 30; Net 45 active.",
+   "Steps 1-3: vendor A's page reads \"Net 60 (Inactive)\"; in Edit Vendor it is selected and listed after the active terms (after Credit Hold).",
+   "Steps 4-5: Net 45 chosen; the vendor saved on Net 45.",
+   "Steps 6-7: vendor B's Edit Vendor reads Net 30 and Net 60 is not offered.",
+   "Net 60 reactivated afterwards."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333906-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333906-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333907": {
+  "lines": [
+   "Setup: vendor A on COD with a $2,000.00 limit.",
+   "Step 1: Credit Limit reads 2,000.00 and is editable (no lock, no $0.00).",
+   "Steps 2-3: replaced with 2500, then Credit Hold chosen: the limit still reads 2,500.00 and stays editable.",
+   "Step 4: the vendor page reads Credit term Credit Hold and Credit limit $2,500.00."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333907-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333907-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333909": {
+  "lines": [
+   "Steps 1-3: Edit Vendor opens; clicking Credit Terms shows no name message; Escape closes the dropdown.",
+   "Steps 4-5: clearing the Name and clicking another field shows \"Name is a required field\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333909-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333910": {
+  "lines": [
+   "Setup: term A \"ZZ Toast Name Thirty One Chars!\" (31 characters) held by vendor A, then deactivated; term B \"ZZ Long Name Wraps To Two Lines\" (31 characters) active.",
+   "Step 1: the vendor page shows the whole \"ZZ Toast Name Thirty One Chars! (Inactive)\".",
+   "Step 2: Edit Vendor's selected value shows the whole name and \"(Inactive)\" (the field is wide enough; nothing overflows).",
+   "Step 3: the dropdown shows term B and \"ZZ Toast Name Thirty One Chars! (Inactive)\" in full; nothing is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333910-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333910-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333910-03.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333994": {
+  "lines": [
+   "Setup: vendor A made on Net 30; the newest log row written down first (Credit term deleted ... 03:05 AM).",
+   "Steps 1-3: Edit Vendor, Net 45 chosen, Save & Close: the vendor reads Net 45.",
+   "Steps 4-6: the Credit Terms Log's newest row is still the one written down: a vendor's term change writes no log row."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333994-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333994-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
