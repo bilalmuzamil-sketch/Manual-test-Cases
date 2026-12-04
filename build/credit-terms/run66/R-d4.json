@@ -1,0 +1,72 @@
+{
+ "334054": {
+  "status": "Failed",
+  "failed_steps": "Failed at step 2: the Default tag is an outline at the far right of the row, not a light-blue pill right after the name",
+  "source": "Design picture ct-p5-03-new-customer-the-credit-terms-picker.png shows \"Due on Receipt\" followed directly by a light-blue filled \"Default\" pill",
+  "ticket": "held with the QA lead (no Jira ticket filed)",
+  "lines": [
+   "Set up: Due on Receipt the default for new customers.",
+   "Customers > New Customer > click Credit Terms: the list is as wide as the box, text-only rows, COD first, then Due on Receipt highlighted light blue with blue text, then the other active terms; no row shows a hover text (all right).",
+   "The \"Default\" tag after Due on Receipt is a white box with a thin blue outline sitting at the far right of the row, not a light-blue pill right after the name.",
+   "Same outline-only look as the Default tag on the Credit Terms page (test 334029)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334054-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334054-d.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334058": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer on Net 50 with $5,000.00; Net 50 deactivated.",
+   "Step 1: Edit Customer opens with Credit Terms \"Net 50 (Inactive)\" and Credit Limit \"$ 5,000.00\" (editable), side by side after State/Province and Country.",
+   "Step 2: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334058-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334058-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334060": {
+  "status": "Passed",
+  "lines": [
+   "Setup: customer on Net 50; Net 50 deactivated.",
+   "Step 2: the list shows the active terms in the page's order with no Net 50 among them (all 159 entries read), then last, after Credit Hold, \"Net 50 (Inactive)\", selected and highlighted.",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334060-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334060-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334061": {
+  "status": "Passed",
+  "lines": [
+   "Setup: a customer on Net 30; Net 50 deactivated.",
+   "Step 2: active terms only, Net 30 highlighted; neither Net 50 nor \"Net 50 (Inactive)\" (none in all 163 entries; Net 45 is followed by Net 60).",
+   "Step 3: at 1536 px nothing overlaps or is cut off."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334061-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334061-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "334064": {
+  "status": "Passed",
+  "lines": [
+   "Setup: vendor on Net 50; Net 50 deactivated; Net 120 active.",
+   "Step 1: Edit Vendor's Credit Terms reads \"Net 50 (Inactive)\".",
+   "Step 2: the list ends with Net 120 (then the shop's Net 365), the day-of-month terms, Credit Hold, then \"Net 50 (Inactive)\" last, ticked and highlighted.",
+   "Step 3: at 1536 px nothing overlaps or is cut off. (Net 50 reactivated afterwards.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334064-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334064-w.png"
+  ],
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
