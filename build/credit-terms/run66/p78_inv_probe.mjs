@@ -1,0 +1,18 @@
+// p78_inv_probe.mjs — 4 Dec 2026, run 66: how to make a back-dated invoice (Oct 5, 2026) and where Reverse is. Two Net 30 work orders:
+// A: /api/invoices/create with an invoice_date field (does the app take it?); B: the Finance tab's Invoice Date set to 10/05/2026 + Create Invoice, then leave the page without touching the payment window.
+// Then the Finance tab's menus are listed (no Reverse clicked). Browser on America/Edmonton.
+import { qaStart } from './qalib.mjs'; import { INV } from './invlib.mjs'; import fs from 'fs';
+process.env.TZID = process.env.TZID || 'America/Edmonton';
+const OUT = new URL('./p78/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const iv = INV(s); const o = {}; const T = String(Date.now() % 10000).padStart(4, '0');
+await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
+const prev = async () => { const t = (await p.locator('main').innerText()).replace(/\s+/g, ' '); return { inv: (t.match(/Invoice date: (\w+ \d+, \d{4})/) || [])[1], due: (t.match(/Due date: (\w+ \d+, \d{4})/) || [])[1], terms: (t.match(/Terms (.{1,40}?) WORK PERFORMED/) || [])[1], status: (t.match(/(Complete|Invoiced|Paid|Closed|Reversed)/) || [])[1], create: await p.getByRole('button', { name: /Create Invoice/ }).count() }; };
+const fin = async (id) => { await p.goto(`https://${s.HOST}/workorders/${id}/finance`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(9000); };
+try {
+  const a = await iv.readyWO(`ZZ CT InvA ${T}`, 'Net 30', 0); let r; for (let i = 0; i < 4; i++) { r = await iv.call('/api/invoices/create', { work_order_id: a.woId, invoice_date: '2026-10-05' }); if (r.status < 300) break; await p.waitForTimeout(2000); } o.apiA = { status: r.status, j: JSON.stringify(r.j).slice(0, 400) }; await fin(a.woId); o.finA = await prev(); o.picA = await s.shot('A-finance');
+  const b = await iv.readyWO(`ZZ CT InvB ${T}`, 'Net 30', 0); await fin(b.woId); const box = p.locator('input[aria-label="Invoice Date"]').first(); await box.click(); await box.fill('10/05/2026'); await box.press('Enter').catch(() => {}); await p.waitForTimeout(2500); await p.keyboard.press('Escape'); await p.waitForTimeout(1500); o.prevB = await prev();
+  await p.getByRole('button', { name: /Create Invoice/ }).first().click(); await p.waitForTimeout(6000); o.dlgB = (await p.locator('.q-dialog:visible').last().innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300); o.picB1 = await s.shot('B-payment-window');
+  await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3000); await fin(b.woId); o.finB = await prev(); o.picB2 = await s.shot('B-finance-after-leaving');
+  const dots = p.locator('main').getByText('more_vert', { exact: true }); o.dots = await dots.count(); for (let i = 0; i < Math.min(o.dots, 3); i++) { await dots.nth(i).click().catch(() => {}); await p.waitForTimeout(1200); o['menu' + i] = await p.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim())); if (o['menu' + i].length) o['picMenu' + i] = await s.shot('B-menu-' + i); await p.keyboard.press('Escape'); await p.waitForTimeout(500); }
+  o.ids = { a: a.woId, b: b.woId, an: a.number, bn: b.number };
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await s.shot('error'); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1)); await s.close(); process.exit(0);
