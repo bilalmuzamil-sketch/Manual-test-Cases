@@ -1,0 +1,8 @@
+// p5.mjs — 4 Dec 2026, run 66 (333754): bring "ZZ Held By 1" back to exactly 1 customer (2 moved back to COD), then click "Customers" twice and read the order.
+import { qaStart } from './qalib.mjs'; import { CT, moveN, countOf } from './ctlib.mjs'; import fs from 'fs';
+const OUT = new URL('./p5/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const c = CT(s); const o = {};
+const have = await countOf(s, c, 'ZZ Held By 1'); if (have > 1) o.back = await moveN(s, c, 'ZZ Held By 1', have - 1, 'COD');
+o.counts = { a: await countOf(s, c, 'ZZ Held By 1'), b: await countOf(s, c, 'ZZ Held By 2'), c: await countOf(s, c, 'ZZ Held By 3') };
+const rows = () => p.evaluate(() => [...document.querySelectorAll('main tbody tr')].map((tr) => [...tr.querySelectorAll('td')].slice(0, 3).map((t) => t.innerText.replace(/\b(info|lock|Default)\b/g, '').replace(/\s+/g, ' ').trim())));
+await c.open(); const th = p.locator('main thead th', { hasText: 'Customers' }).first(); await th.click(); await p.waitForTimeout(2500); o.s1 = await rows(); o.pic1 = await s.shot('customers-1'); await th.click(); await p.waitForTimeout(2500); o.s2 = await rows(); o.pic2 = await s.shot('customers-2');
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); const f = (r) => r.map((x) => x[0] + ':' + x[2]).filter((x) => /Held By/.test(x)); console.log(JSON.stringify({ back: o.back?.label, counts: o.counts, s1: f(o.s1), s2: f(o.s2), mono1: o.s1.every((r, i, a) => !i || Number(a[i - 1][2]) <= Number(r[2])), mono2: o.s2.every((r, i, a) => !i || Number(a[i - 1][2]) >= Number(r[2])) })); await s.close(); process.exit(0);

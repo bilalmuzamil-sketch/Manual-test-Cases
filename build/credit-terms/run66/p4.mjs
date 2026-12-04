@@ -1,0 +1,13 @@
+// p4.mjs — 4 Dec 2026, run 66: (a) COD row element positions: name, info, lock, Default tag (333765); (b) make a 31-character, 14-day term the default and read
+// its row at 1280 px (333768), then COD default again; (c) open Move Customers on Net 45 and record the dialog (no save).
+import { qaStart } from './qalib.mjs'; import { CT } from './ctlib.mjs'; import fs from 'fs';
+const OUT = new URL('./p4/', import.meta.url).pathname; const s = await qaStart(OUT); const p = s.page; const c = CT(s); const o = {};
+const pos = (nm) => p.evaluate((nm) => { const tr = [...document.querySelectorAll('main tbody tr')].find((r) => (r.querySelector('td')?.innerText || '').replace(/\b(info|lock|Default)\b/g, '').replace(/\s+/g, ' ').trim().startsWith(nm)); if (!tr) return null; const td = tr.querySelector('td');
+  const leaf = [...td.querySelectorAll('*')].filter((e) => e.children.length === 0 && e.innerText.trim()); const r = document.createRange(); r.selectNodeContents(td); const rs = [...r.getClientRects()].filter((x) => x.width > 2);
+  return { parts: leaf.map((e) => [e.innerText.trim(), Math.round(e.getBoundingClientRect().x), Math.round(e.getBoundingClientRect().right), Math.round(e.getBoundingClientRect().top)]), lines: new Set(rs.map((x) => Math.round(x.top))).size, scrollW: td.scrollWidth, clientW: td.clientWidth, tdW: Math.round(td.getBoundingClientRect().width) }; }, nm);
+await c.open(); o.cod = await pos('COD'); o.picCod = await s.shot('cod-row');
+const L = 'ZZ Thirty One Character Name 14'; o.create = await c.create(L, 'net', 14); await c.open(); o.mk = await c.menu(L, 'Make Default for New Customers'); if (o.mk?.dialog) o.mkc = await c.confirm(/Make Default/i);
+await p.setViewportSize({ width: 1280, height: 900 }); await c.open(); o.long = await pos(L); const lr = p.locator('main tbody tr', { hasText: 'Thirty One' }).first(); await lr.scrollIntoViewIfNeeded(); await p.waitForTimeout(800); o.picLong = await s.shot('long-default-1280'); await p.setViewportSize({ width: 1440, height: 900 });
+await c.open(); o.back = await c.menu('COD', 'Make Default for New Customers'); if (o.back?.dialog) o.backc = await c.confirm(/Make Default/i); await c.open(); o.codAfter = await pos('COD');
+await c.open(); o.move = await c.menu('Net 45', 'Move Customers'); o.picMove = await s.shot('move-customers-dialog'); o.moveInputs = await p.locator('.q-dialog:visible').last().locator('input, button').evaluateAll((es) => es.map((e) => [e.tagName, e.type, e.getAttribute('aria-label'), e.innerText?.trim().slice(0, 40)])).catch(() => []); await p.keyboard.press('Escape');
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 4000)); await s.close(); process.exit(0);
