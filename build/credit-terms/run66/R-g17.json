@@ -1,0 +1,68 @@
+{
+ "333855": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: COD the default; term A = \"ZZ S4 855 6339\" (20 days); customer A with $0.00; user name Admin ShopView; Net 45 active.",
+   "Steps 3-4: the button reads \"Move 1 Customer\"; the green toast \"1 customer moved to Net 45.\" shows.",
+   "Steps 5-6: on customer A's Notes tab a new note by Admin ShopView reads \"Credit term changed from ZZ S4 855 6339 to Net 45 by Admin ShopView (Move Customers).\" with nothing about the credit limit after it."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333855-01.png"
+  ]
+ },
+ "333866": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: term A = \"ZZ Thirty One Character Name 14\" (31 characters, active); term B = \"ZZ Long Name Wraps To Two Lines\" (31 characters, active); customer A with a 77-character name on term A.",
+   "Step 2: the title shows the whole \"Move Customers from ZZ Thirty One Character Name 14\"; the customer's row shows the whole name, wrapping onto two lines; nothing is cut off or ends in \"...\" (the text fits its box).",
+   "Step 3: the whole of term B shows in Move To."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333866-01.png"
+  ]
+ },
+ "333875": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ S4 875 6339\" with customers A and B; Net 45 and Net 60 active.",
+   "Steps 1-3: Move Customers open with both ticked, Move To Net 45, button \"Move 2 Customers\".",
+   "Steps 4-5: user B sets customer B to Net 60 and saves.",
+   "Step 6: your move shows the toast \"1 customer moved to Net 45.\" - only customer A counted.",
+   "Step 7: customer B stays on Net 60 with no move note.",
+   "Steps 8-9: the new Credit Terms Log row reads \"1 customer from ZZ S4 875 6339 to Net 45\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333875-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333875-02.png"
+  ]
+ },
+ "333876": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ S4 876 6339\" with customer A.",
+   "Steps 1-3: Move Customers open, Net 45 chosen, button \"Move 1 Customer\".",
+   "Steps 4-5: user B sets customer A to Net 60 and saves.",
+   "Step 6: your move shows the alert \"Pick at least one customer to move.\" and the window stays open."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333876-01.png"
+  ]
+ },
+ "333877": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Two Admin sessions; term A = \"ZZ S4 877 6339\" with customer A; Net 45 active (reactivated again afterwards).",
+   "Steps 1-3: Move Customers open, Move To Net 45.",
+   "Steps 4-5: user B deactivates Net 45 and sees \"Net 45 deactivated\".",
+   "Step 6: your move shows the alert \"Pick an active term other than ZZ S4 877 6339.\"; the window stays open and customer A is still on term A."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333877-01.png"
+  ]
+ }
+}
