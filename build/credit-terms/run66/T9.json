@@ -1,0 +1,22 @@
+{
+ "334031": {
+  "case_id": 724164,
+  "status": "Failed",
+  "ticket": "SV-13847",
+  "head": "Failed at step 1: \"No inactive terms\" is shown at the left under the tabs, not centred",
+  "source": "Design picture ct-p4-03-a-new-shop-inactive-tab-empty.png shows one grey line \"No inactive terms\" centred under the tabs, with no table and no headings; the design system table empty state sets text-align: center.",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Set up: every inactive term was switched back on, so the shop had no inactive term (21 terms reactivated, then switched off again afterwards).",
+   "Credit Terms > Inactive tab: count reads 0, no table and no column headings (right).",
+   "The one grey line \"No inactive terms\" sits at the left edge under the tabs instead of centred.",
+   "At 1536 px nothing overlaps or is cut off. (The tab's outline-only count pill is the fault already raised for test 334027.)"
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-d.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334031-w.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/tickets/T9-inactive-empty-compare.png"
+  ]
+ }
+}
