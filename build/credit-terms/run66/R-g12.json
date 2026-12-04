@@ -1,0 +1,34 @@
+{
+ "333889": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Setup: customer A \"ZZAUTOTEST CT Cust 889 93891\" created on Net 60, then Net 60 deactivated; Net 30 active. Net 60 was reactivated afterwards.",
+   "Step 1: Edit Customer shows \"Net 60 (Inactive)\" selected.",
+   "Steps 2-3: Net 30 chosen and saved; the card's Credit term reads Net 30.",
+   "Steps 4-5: Edit Customer again reads Net 30; the list (43 names, read to the end) offers neither \"Net 60\" nor \"Net 60 (Inactive)\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333889-01-saved-net30.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333889-02-no-net60.png"
+  ]
+ },
+ "333894": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at step 2: the selected value in Edit Customer is cut off - it reads \"ZZ Toast Name Thirty One Chars! (...\".",
+  "lines": [
+   "Setup: term A \"ZZ Thirty One Character Name 14\" (31 characters) made the default; term B \"ZZ Toast Name Thirty One Chars!\" (31 characters) given to customer A \"ZZAUTOTEST CT Cust 894 93891\", then deactivated. COD set back as default afterwards.",
+   "Step 1: the card shows the whole \"ZZ Toast Name Thirty One Chars! (Inactive)\", wrapped onto two lines.",
+   "Step 2: the Credit Terms field shows \"ZZ Toast Name Thirty One Chars! (...\" - the end of the name and \"(Inactive)\" are cut off with three dots.",
+   "Step 3: in the open list, term A reads in full with its \"Default\" tag and term B reads in full as \"ZZ Toast Name Thirty One Chars! (Inactive)\" after Credit Hold.",
+   "The test gives no source sentence for the field, so the cut-off is put to the QA lead as a question, not marked Failed.",
+   "What needs to be done: the QA lead decides whether the closed field must show the whole name; if yes it is a fault to report."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333894-01-card-wraps.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333894-02-field-cut-off.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333894-03-list-b-full.png"
+  ]
+ }
+}
