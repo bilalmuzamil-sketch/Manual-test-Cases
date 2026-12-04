@@ -6,9 +6,9 @@ const OUT = new URL('./d82/', import.meta.url).pathname; const s = await qaStart
 await p.goto(`https://${s.HOST}/administration/settings`, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => { localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); localStorage.setItem('timezone', JSON.stringify('America/Edmonton')); });
 await p.setViewportSize({ width: 1440, height: 900 });
 const go = async () => { await p.goto(`https://${s.HOST}/workorders?search=S36781-19704`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); };
-// find the work order by its number through the list search, then the Finance tab
-await go(); const row = p.locator('main tbody tr', { hasText: 'S36781-19704' }).first(); o.row = await row.count(); if (o.row) { await row.click(); await p.waitForTimeout(5000); }
-if (!/workorders\/[0-9a-f-]{36}/.test(p.url())) { o.searchFallback = true; await p.locator('header input, input[placeholder^="Search"]').first().fill('S36781-19704'); await p.waitForTimeout(3000); await p.keyboard.press('Enter'); await p.waitForTimeout(5000); }
+// find the work order through the search box at the top of the page (Ctrl K), as a tester would
+const openByNumber = async () => { await p.goto(`https://${s.HOST}/workorders`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); await p.getByText(/^Searc/).first().click().catch(() => {}); await p.waitForTimeout(1500); await p.keyboard.type('S36781-19704'); await p.waitForTimeout(4000); o.hits = await p.locator('.q-dialog .q-item, .q-menu .q-item, [role=option]').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 80)).slice(0, 6)); const hit = p.locator('.q-dialog .q-item, .q-menu .q-item, [role=option]').filter({ hasText: '19704' }).first(); if (await hit.count()) await hit.click(); else await p.keyboard.press('Enter'); await p.waitForTimeout(6000); };
+await openByNumber(); o.searchPic = await s.shot('search');
 o.url = p.url(); const id = (p.url().match(/workorders\/([0-9a-f-]{36})/) || [])[1]; o.id = !!id;
 if (id) { await p.goto(`https://${s.HOST}/workorders/${id}/finance`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000);
   const po = p.locator('input[aria-label="Customer PO"]').first(); o.poBox = await po.count(); if (o.poBox) { await po.click(); await po.fill('ZZPO-068'); await p.keyboard.press('Tab'); await p.waitForTimeout(4000); }
