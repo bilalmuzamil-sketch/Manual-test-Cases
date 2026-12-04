@@ -1,0 +1,91 @@
+{
+ "333946": {
+  "lines": [
+   "Setup: term A \"ZZ S10 Def 0019\" (14 days) made the default for new customers (COD put back afterwards).",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused.",
+   "Step 2: customer A (credit term cell empty) reads Credit term \"ZZ S10 Def 0019\" - term A."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333946-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333946-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333947": {
+  "lines": [
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused.",
+   "Steps 2-4: customers imported with \"net 10\", \"NET10\" and \"Net 10\" all read Credit term \"Net 10\" (the term's own spelling)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333947-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333947-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333947-03.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333948": {
+  "lines": [
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused. No new error message.",
+   "Step 2: the customer reads Credit term \"Prepaid\" exactly as sent.",
+   "Step 3: Edit Customer shows \"Prepaid\" selected, listed after the active terms (last, after Credit Hold), without \"(Inactive)\".",
+   "Step 4: closed without saving; the customer still reads Prepaid."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333948-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333948-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333949": {
+  "lines": [
+   "Setup: Net 60 deactivated (reactivated afterwards).",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused.",
+   "Step 2: the customer imported with \"net 60\" reads \"Net 60 (Inactive)\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333949-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333951": {
+  "lines": [
+   "Setup: customer A on Net 45.",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused. (update of the same customer: new phone, empty credit term cell)",
+   "Step 2: the phone is now 7805550199 and the Credit term still reads Net 45."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333951-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333951-02.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333956": {
+  "lines": [
+   "Setup: customer A on Net 30 with a $800.00 limit.",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused. (update: new phone, credit term \"Net 30\", empty credit limit cell)",
+   "Step 2: the phone is the new one (7805550177), Credit Terms still Net 30 and Credit Limit still $800.00 (also read in Edit Customer: 800.00)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333956-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ },
+ "333957": {
+  "lines": [
+   "Setup: customer A on Net 30 with a $800.00 limit.",
+   "Imported through Settings > Imports > Contacts (pick the file > Submit file shows the preview > Import Contacts): toast \"Successfully imported data\", no row refused. (update: new phone, credit term \"Net 30\", the file has no credit_limit column)",
+   "Step 2: the phone is the new one (7805550166), Credit Terms still Net 30 and Credit Limit still $800.00 (Edit Customer: 800.00)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/333957-01.png"
+  ],
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b"
+ }
+}
