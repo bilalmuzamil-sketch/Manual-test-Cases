@@ -1,0 +1,612 @@
+{
+ "roles": [
+  "",
+  "Sales Representative Reports and financial data access only Sales Representative System 9 edit more_vert",
+  "Service Advisor Work order and customer management with invoicing access Service Advisor System 1 edit more_vert",
+  "Parts Manager Full parts and inventory control Parts Manager System 0 edit more_vert",
+  "Service Manager Full operational access, limited admin (App Settings + Wages only) Service Manager System 0 edit more_vert",
+  "lock Office User Office administration, reporting, and back-office operations Office User System 0 visibility",
+  "Admin Full system access Admin System 83 edit more_vert",
+  "lock Time Clock User Clock in/out only Time Clock User System 1 visibility",
+  "Parts Technician Parts operations and vendor management Parts Technician System 1 edit more_vert",
+  "Senior Service Advisor Work order and customer management with expanded access Senior Service Advisor System 0 edit more_vert",
+  "Technician Assigned work orders and time tracking (Tech View) Technician System 60 edit more_vert",
+  "Foreman Oversees technicians and work orders Foreman System 11 edit more_vert",
+  "QA Mud CT All3 - Parts Manager Custom 0 edit more_vert",
+  "Admin/Accounting - Admin Custom 2 edit more_vert",
+  "QA Mud CT NoCustEdit - Parts Manager Custom 0 edit more_vert",
+  "QA Mud CT FinOnly - Parts Manager Custom 0 edit more_vert",
+  "QA Mud CT NoAPAR - Parts Manager Custom 0 edit more_vert",
+  ""
+ ],
+ "btns": [
+  "search Search",
+  "Create Custom Role",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "visibility",
+  "edit",
+  "more_vert",
+  "visibility",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert",
+  "edit",
+  "more_vert"
+ ],
+ "tpl": "Choose a template Start from a template to pre-fill settings, or skip to start from scratch. close Admin Full system access Foreman Oversees technicians and work orders Office User Office administration, reporting, and back-office operations Parts Manager Full parts and inventory control Parts Technician Parts operations and vendor management Sales Representative Reports and financial data access only Senior Service Advisor Work order and customer management with expanded access Service Advisor Work order and customer management with invoicing access Service Manager Full operational access, limited admin (App Settings + Wages only) Technician Assigned work orders and time tracking (Tech View) Time Clock User Clock in/out only Skip Apply",
+ "pic1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//01-template.png",
+ "tpl2": "Choose a template Start from a template to pre-fill settings, or skip to start from scratch. close Admin Full system access Foreman Oversees technicians and work orders Office User Office administration, reporting, and back-office operations Parts Manager Full parts and inventory control Parts Technician Parts operations and vendor management Sales Representative Reports and financial data access ",
+ "goBtn": "Apply",
+ "url": "https://sv-11638-credit-te-fedc26.qa.shopview.com/administration/roles-permissions/new?template=5f2b50ac-86d0-410f-a625-c453d37936ea",
+ "pic2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//02-editor.png",
+ "text": "Create Role close Basic Details Add basic information about the role you are creating Role Name* Description Permissions Set permissions that determine what users in this role can see and do. search Work orders Manage work orders the core operational records in ShopView. View Create & Edit Delete View mode Controls interface complexity, not access controls. Full View Tech view info Full View Complete interface with all fields visible and editable (subject to CRUD permissions). The estimate column shows the actual estimate value. Full parts request form with all fields. All workflow actions available (approve, review, split etc...). Review work orders Pick parts Order parts Receive later Move labor Work order lines Add, edit, and remove the individual labor and part lines on a work order. Create & Edit Delete Schedule View and manage scheduled jobs across the shop calendar. View Create & Edit Delete Customers Access and maintain customer records and contact details. View Create & Edit Delete Invoicing & payments Generate invoices and record payments against work orders. View Create & Edit Delete / Reverse Timesheets Track and review technician labor hours and time entries. View Create & Edit Parts Department Manage parts inventory, part library, sales, and vendor operations. Part sales Manage part sales, returns and related transactions. View Create & Edit Delete Part Library and Inventory Manage the parts library and inventory levels. View Create & Edit Delete Vendor and orde",
+ "inputs": [
+  [
+   "Role name*",
+   ""
+  ],
+  [
+   "Search permission",
+   ""
+  ]
+ ],
+ "rows_Customers": [
+  [
+   "View",
+   "checkbox",
+   "true",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "true",
+   null
+  ],
+  [
+   "Delete",
+   "checkbox",
+   "true",
+   null
+  ],
+  [
+   "Reports Performance statistics, labor/parts/total reports, and analytics",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Customer portal Customer facing portal configuration and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Settings Application configuration and administration.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightApp Settings",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightService",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightParts",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightFinance",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightIntegrations",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightData Import",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightView/Manage Wages",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Billing Portal Billing portal access and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Accounting access Allows opening the Accounting module. Without it, no accounting permissi",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightBank reconciliation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightRun depreciation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Accounting settings Chart-of-account mappings, fiscal periods, company info, and workspace",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "See Financial Data Controls visibility of pricing, cost, and margin data across work order",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "View and Manage AP/AR Data Controls visibility of unpaid invoices, payments and credits ta",
+   "switch",
+   "true",
+   null
+  ]
+ ],
+ "pic_Customers": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//03-search-Customers.png",
+ "rows_AP/AR": [
+  [
+   "Reports Performance statistics, labor/parts/total reports, and analytics",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Customer portal Customer facing portal configuration and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Settings Application configuration and administration.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightApp Settings",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightService",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightParts",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightFinance",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightIntegrations",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightData Import",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightView/Manage Wages",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Billing Portal Billing portal access and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Accounting access Allows opening the Accounting module. Without it, no accounting permissi",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightBank reconciliation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightRun depreciation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Accounting settings Chart-of-account mappings, fiscal periods, company info, and workspace",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "See Financial Data Controls visibility of pricing, cost, and margin data across work order",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "View and Manage AP/AR Data Controls visibility of unpaid invoices, payments and credits ta",
+   "switch",
+   "true",
+   null
+  ]
+ ],
+ "pic_AP/AR": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//04-search-APAR.png",
+ "rows_Finance": [
+  [
+   "Reports Performance statistics, labor/parts/total reports, and analytics",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Customer portal Customer facing portal configuration and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Settings Application configuration and administration.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightApp Settings",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightService",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightParts",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightFinance",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightIntegrations",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightData Import",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightView/Manage Wages",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Billing Portal Billing portal access and management.",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "Accounting access Allows opening the Accounting module. Without it, no accounting permissi",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightBank reconciliation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "subdirectory_arrow_rightRun depreciation",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Create & Edit",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "View",
+   "checkbox",
+   "false",
+   null
+  ],
+  [
+   "Accounting settings Chart-of-account mappings, fiscal periods, company info, and workspace",
+   "switch",
+   "false",
+   null
+  ],
+  [
+   "See Financial Data Controls visibility of pricing, cost, and margin data across work order",
+   "switch",
+   "true",
+   null
+  ],
+  [
+   "View and Manage AP/AR Data Controls visibility of unpaid invoices, payments and credits ta",
+   "switch",
+   "true",
+   null
+  ]
+ ],
+ "pic_Finance": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//05-search-Finance.png",
+ "editorBtns": [
+  "close",
+  "restart_alt Reset To Template",
+  "Cancel",
+  "Create"
+ ],
+ "staff": [],
+ "pic3": "/home/user/Manual-test-Cases/build/credit-terms/run66/p36b//06-staff.png"
+}

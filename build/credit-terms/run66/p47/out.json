@@ -1,0 +1,63 @@
+{
+ "req": [
+  {
+   "m": "POST",
+   "u": "/api/work-orders/invoices/estimate",
+   "body": "{\"work_order_id\":\"84f1be32-60d0-40cf-b4f2-86699364de11\",\"type\":\"html\",\"isEstimate\":0,\"includeDeclined\":0,\"issueDate\":\"2026-12-04T07:04:26+00:00\",\"dueDate\":\"2027-01-03T07:04:26+00:00\",\"historyEvent\":null}"
+  },
+  {
+   "m": "POST",
+   "u": "/api/work-orders/invoices/estimate",
+   "body": "{\"work_order_id\":\"84f1be32-60d0-40cf-b4f2-86699364de11\",\"type\":\"html\",\"isEstimate\":0,\"includeDeclined\":0,\"issueDate\":\"2026-10-05T18:00:00.000Z\",\"dueDate\":\"2026-11-04T18:00:00.000Z\",\"historyEvent\":null}"
+  },
+  {
+   "m": "POST",
+   "u": "/api/invoices/create",
+   "body": "{\"invoice_number\":\"S36781-19491\",\"due_date\":\"2026-11-04T18:00:00.000Z\",\"discount\":0,\"cost\":\"165.75\",\"customer_id\":\"e7d6b29b-e575-4d2d-8d5a-2f65649d7492\",\"company_id\":\"ee9a6393-36a0-4916-bbc4-6ac1c0cf6abb\",\"work_order_id\":\"84f1be32-60d0-40cf-b4f2-86699364de11\",\"work_place_id\":\"b3c8c820-f815-4cf1-8938-10956c5ee71a\",\"work_order_part_cost\":\"0.00\",\"work_order_labour_cost\":\"150.00\",\"time_estimate\":\"0.00\",\"include_declined\":false,\"created_on\":\"2026-10-05T18:00:00.000Z\",\"tax\":{\"id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"name\":\"GST\",\"isEnabledLabor\":true,\"isEnabledParts\":true,\"isEnabledShopSupplies\":t"
+  },
+  {
+   "m": "POST",
+   "u": "/api/invoices/remove-customer-transaction",
+   "body": "{\"id\":\"8c157b05-d33e-4e46-b1af-76722bc020be\"}"
+  },
+  {
+   "m": "POST",
+   "u": "/api/work-orders/invoices/estimate",
+   "body": "{\"work_order_id\":\"84f1be32-60d0-40cf-b4f2-86699364de11\",\"type\":\"html\",\"isEstimate\":0,\"includeDeclined\":0,\"issueDate\":\"2026-12-04T07:04:38+00:00\",\"dueDate\":\"2027-01-03T07:04:38+00:00\",\"historyEvent\":null}"
+  }
+ ],
+ "wo": {
+  "customerId": "ee9a6393-36a0-4916-bbc4-6ac1c0cf6abb",
+  "contact_id": "e7d6b29b-e575-4d2d-8d5a-2f65649d7492",
+  "vehicle_id": "c2a2d790-f3f2-4497-8c1d-2133c3a658fa",
+  "woId": "84f1be32-60d0-40cf-b4f2-86699364de11",
+  "number": "S-19491",
+  "status": "Complete",
+  "reviewed": true
+ },
+ "preview": "Invoice date: Oct 5, 2026 Due date: Nov 4, 2026",
+ "terms": "Net 30 ",
+ "pic1": "/home/user/Manual-test-Cases/build/credit-terms/run66/p47//01-preview.png",
+ "cib": [
+  "BUTTON",
+  "q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg",
+  false,
+  null
+ ],
+ "createResp": [
+  201,
+  "{\"data\":{\"invoice_id\":\"1b733469-bd0c-4567-93dd-56df8444f8b6\",\"customer_account_id\":\"af0f9d7c-71dd-473f-ad0f-cde495e1c770\",\"auto_paid\":false,\"auto_paid_credit_id\":null,\"auto_paid_credit_amount\":0,\"auto_paid_deposit_amount\":0,\"auto_apply_status\":null,\"remaining_balance\":174.04}}"
+ ],
+ "dialog": "New Customer Payment close event Payment Date Payment Method Charge Account arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S36781-19491 Oct 5, 2026 Nov 4, 2026 $174.04 Amount to credit: $0.00 Payment amount: $0.00 Make Payment Charge Account Send to Terminal",
+ "pic2": "/home/user/Manual-test-Cases/build/credit-terms/run66/p47//02-after-create.png",
+ "afterClose": "",
+ "finalButtons": [
+  "more_vert",
+  "get_app",
+  "email",
+  "print",
+  "settings",
+  "Create Invoice"
+ ],
+ "pic3": "/home/user/Manual-test-Cases/build/credit-terms/run66/p47//03-final.png"
+}
