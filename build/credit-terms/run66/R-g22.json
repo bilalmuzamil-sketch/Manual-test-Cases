@@ -1,0 +1,78 @@
+{
+ "334099": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Requests were sent with an Open API key made for this test (Settings \u2192 Open API, \"ZZ CT run66\") to the Public API at <api>/api/v1, as the documentation gives them.",
+   "Setup: term \"CT-S10-11 Net 14\" (14 days) made the default; COD set back afterwards.",
+   "Steps 1-2: POST /customers for Customer A with no credit_term and for Customer B with credit_term \"\" - both accepted (201), both read back on CT-S10-11 Net 14.",
+   "Steps 3-4: both customer pages read Credit term \"CT-S10-11 Net 14\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334099-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334099-02.png"
+  ]
+ },
+ "334100": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Requests were sent with an Open API key made for this test (Settings \u2192 Open API, \"ZZ CT run66\") to the Public API at <api>/api/v1, as the documentation gives them.",
+   "Step 1: POST /customers with credit_term \"net 10\" is accepted (201).",
+   "Step 2: reading the customer back gives credit_term \"Net 10\".",
+   "Step 3: the customer page reads Credit term \"Net 10\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334100-01.png"
+  ]
+ },
+ "334101": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Requests were sent with an Open API key made for this test (Settings \u2192 Open API, \"ZZ CT run66\") to the Public API at <api>/api/v1, as the documentation gives them.",
+   "Setup: term \"CT-S10-13 Net 10\" (10 days); a customer made for this test on Net 30.",
+   "Steps 1-2: PATCH with \"ct-s10-13 net10\" accepted (200); the page reads \"CT-S10-13 Net 10\".",
+   "Steps 3-4: PATCH with \"Prepaid\" accepted (200, not refused); after reload the page reads \"Prepaid\" exactly as sent."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334101-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334101-02.png"
+  ]
+ },
+ "334102": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "Requests were sent with an Open API key made for this test (Settings \u2192 Open API, \"ZZ CT run66\") to the Public API at <api>/api/v1, as the documentation gives them.",
+   "Steps 1-3: POST /customers with credit_term \"COD\" and limit 500 is accepted; Edit Customer reads COD with Credit Limit $0.00, greyed; closed without saving.",
+   "Steps 4-5: PATCH of Customer B (Net 30, $200) to \"Credit Hold\" with limit 600 is accepted; Edit Customer reads Credit Hold with $0.00, greyed."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334102-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334102-02.png"
+  ]
+ },
+ "334104": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The Public API description on this site (<api>/api/v1/openapi.json, read 4 Dec) was searched.",
+   "Step 1: there is no request that lists the shop's credit terms or its default (no path for terms or settings).",
+   "Step 2: the create-vendor request says: \"Payment terms label. Omitted or blank, the vendor starts on COD. A term the shop has is stored in the shop's spelling (net 30 becomes Net 30); other text is stored as sent.\" - no \"net_30\"."
+  ],
+  "pictures": []
+ },
+ "334103": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at the precondition: no customer on this site is on COD while still holding an old credit limit, and none can be made.",
+  "lines": [
+   "The test needs a customer on COD that still holds $1,000.00 stored before the feature shipped.",
+   "All 3,950 customers were read through the Public API: none is on COD or Credit Hold with a limit above $0.",
+   "Every way to make one now sets the limit to $0 on COD: the Public API (its documentation says so and the 334102 check proved it), New/Edit Customer and the app's own save call.",
+   "This is a data state only an older database has; it cannot be built on this QA site. What needs to be done: run this test where pre-release COD customers with a limit exist, or the QA lead decides it is out of reach here."
+  ],
+  "pictures": []
+ }
+}

@@ -1,4 +1,35 @@
 {
+ "333959": {
+  "s1": [
+   422,
+   null
+  ],
+  "s2": [
+   422,
+   null
+  ],
+  "s3": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//10-959-a.png"
+  },
+  "s4": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//11-959-b.png"
+  }
+ },
+ "333960": {
+  "s1": [
+   422,
+   null
+  ],
+  "s2": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//09-960.png"
+  }
+ },
  "334099": {
   "mk": "saved",
   "d": "closed",
@@ -83,6 +114,41 @@
  "334104": {
   "termPaths": [],
   "vendorCreateTerm": "Payment terms label. Omitted or blank, the vendor starts on\n`COD`. A term the shop has is stored in the shop's spelling\n(`net 30` becomes `Net 30`); other text is stored as sent.\n"
+ },
+ "334105": {
+  "s1": [
+   422,
+   null
+  ],
+  "s2": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//08-105.png"
+  }
+ },
+ "334107": {
+  "mk": "saved",
+  "s1": [
+   404,
+   null
+  ],
+  "s2": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//12-107.png"
+  }
+ },
+ "334108": {
+  "s1": [
+   404,
+   null,
+   null
+  ],
+  "s2": {
+   "term": "Credit limit",
+   "phone": "N/A",
+   "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/p45//13-108.png"
+  }
  },
  "calls": [
   {
@@ -203,6 +269,87 @@
    "path": "/customers?per_page=200&page=1",
    "status": 200,
    "resp": "{\"data\":[{\"id\":\"0012244a-bc98-4327-92b4-0b32272f83f0\",\"name\":\"ZZ S4 876 A 6339\",\"address_1\":\"1 Test Street\",\"address_2\":null,\"city\":\"Calgary\",\"state_or_province\":null,\"postal_code\":null,\"country_code\":\"CA\",\"telephone\":null,\"website\":null,\"notes\":null,\"pin_notes\":false,\"credit_term\":\"Net 60\",\"require_po\":false,\"tax_exempt_local\":false,\"tax_exempt_federal\":false,\"tax_id\":null,\"labor_type_id\":null,\"credit_limit\":0,\"created_at\":\"2026-12-04T06:35:09Z\",\"updated_at\":\"2026-12-04T06:35:49Z\"},{\"id\":\"0016e2c6-6ad6-4b44-ad2a-f55cf138dff9\",\"name\":\"Carrington Steel Erectors\",\"address_1\":\"2675 Kristen Inlet "
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 105 1532"
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"9ea01329-992a-41a7-b886-9213c97cdd98\",\"timestamp\":\"2026-12-04T07:51:12Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 960 1532",
+    "credit_term": ""
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"9b38835d-a5de-450a-9b44-08a2614baf80\",\"timestamp\":\"2026-12-04T07:51:18Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 959 A 1532",
+    "credit_term": "net 10"
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"f498bbe4-773b-429b-845c-e3869bb8011f\",\"timestamp\":\"2026-12-04T07:51:35Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "ZZ API Vendor 959 B 1532",
+    "credit_term": "net 30"
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"df2fdd14-fe34-45d7-97c0-a6559c52d210\",\"timestamp\":\"2026-12-04T07:51:35Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "CT-V10-08 Vendor 1532",
+    "credit_term": "Net 30"
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"9c7aa74e-a6bd-4665-9399-748c1ad6d626\",\"timestamp\":\"2026-12-04T07:52:11Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/vendors/undefined",
+   "body": {
+    "credit_term": "ct-v10-08 net10"
+   },
+   "status": 404,
+   "resp": "{\"error\":{\"code\":\"not_found\",\"message\":\"Vendor not found.\"},\"meta\":{\"request_id\":\"b75f2715-ca66-41eb-afa1-4b35b908d6c2\",\"timestamp\":\"2026-12-04T07:52:11Z\"}}"
+  },
+  {
+   "method": "POST",
+   "path": "/vendors",
+   "body": {
+    "name": "CT-V10-09 Vendor 1532",
+    "credit_term": "Net 60"
+   },
+   "status": 422,
+   "resp": "{\"error\":{\"code\":\"validation_error\",\"message\":\"Validation failed.\",\"details\":{\"tax_id\":\"tax_id is required.\",\"location_id\":\"location_id is required.\"}},\"meta\":{\"request_id\":\"9c23d93e-9cbd-44d9-a919-d9e73676922e\",\"timestamp\":\"2026-12-04T07:52:17Z\"}}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/vendors/undefined",
+   "body": {
+    "phone": "5550109108",
+    "telephone": "5550109108",
+    "credit_term": ""
+   },
+   "status": 404,
+   "resp": "{\"error\":{\"code\":\"not_found\",\"message\":\"Vendor not found.\"},\"meta\":{\"request_id\":\"23302a27-3e58-4aa4-b10d-80e92ca93848\",\"timestamp\":\"2026-12-04T07:52:17Z\"}}"
   }
- ]
+ ],
+ "d30": "closed",
+ "dCOD": "closed"
 }

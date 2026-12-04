@@ -1,0 +1,30 @@
+{
+ "334104": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "lines": [
+   "The Public API description on this site (<api>/api/v1/openapi.json, read 4 Dec) was searched.",
+   "The documentation page (Settings \u2192 Open API \u2192 API Documentation) lists the request groups; none covers credit terms.",
+   "Step 1: there is no request that lists the shop's credit terms or its default (no path for terms or settings).",
+   "Step 2: the create-vendor request says: \"Payment terms label. Omitted or blank, the vendor starts on COD. A term the shop has is stored in the shop's spelling (net 30 becomes Net 30); other text is stored as sent.\" - no \"net_30\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334104-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334104-02.png"
+  ]
+ },
+ "334103": {
+  "status": "Blocked",
+  "build": "v26.48.1-ab5ea0b",
+  "failed_steps": "Blocked at the precondition: no customer on this site is on COD while still holding an old credit limit, and none can be made.",
+  "lines": [
+   "The test needs a customer on COD that still holds $1,000.00 stored before the feature shipped.",
+   "All 3,950 customers were read through the Public API: none is on COD or Credit Hold with a limit above $0.",
+   "Every way to make one now sets the limit to $0 on COD: the Public API (its documentation says so and the 334102 check proved it), New/Edit Customer and the app's own save call.",
+   "This is a data state only an older database has; it cannot be built on this QA site. What needs to be done: run this test where pre-release COD customers with a limit exist, or the QA lead decides it is out of reach here."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics/334103-01.png"
+  ]
+ }
+}
