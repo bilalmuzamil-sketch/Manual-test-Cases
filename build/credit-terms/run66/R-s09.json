@@ -1,0 +1,38 @@
+{
+ "333922": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.",
+  "failed_steps": "Blocked at step 2: there is no way in the app to change the invoice date of an invoice that already exists, so \"Change its invoice date to Oct 10, 2026\" cannot be done.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/redate-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/redate-2.png"
+  ],
+  "lines": [
+   "Step 1 not reached with this test's own record: the check used invoice S2-43402 (invoiced, Terms ZZ CT925 Net14 2174) to look for the date box.",
+   "Looked everywhere a user could change the date of an invoice that already exists: the work order's Finance tab (every box, button and menu), the customer's Invoices list, and AccountingHub > Invoices.",
+   "The Invoice Date box shows only while the work order is Complete and not yet invoiced; once invoiced, the date and due date are plain text. AccountingHub shows a ShopView invoice as view only (Preview PDF, Download PDF, Write off).",
+   "Production (old code) has the same rule, so this is not something the release removed; the only other route, Reverse and invoice again, gives a NEW invoice that takes the customer's current term (story rule S7-E3), which is not what this test checks.",
+   "Story SV-11676 rule S7-R8 calls changing an invoice's date \"existing behavior\" - the screen it means could not be found; question put to the QA lead (and Chris if needed): which screen, or retire this test.",
+   "Nothing was changed by this check."
+  ]
+ },
+ "334074": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.",
+  "failed_steps": "Blocked at step 2: there is no way in the app to change the invoice date of an invoice that already exists, so \"Change its invoice date to Nov 12, 2026\" cannot be done.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/redate-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/redate-2.png"
+  ],
+  "lines": [
+   "Same finding as the Net 30 version of this test (re-dating an invoice): the check used invoice S2-43402 (invoiced, Terms ZZ CT925 Net14 2174).",
+   "Looked everywhere a user could change the date of an invoice that already exists: the work order's Finance tab (every box, button and menu), the customer's Invoices list, and AccountingHub > Invoices.",
+   "The Invoice Date box shows only while the work order is Complete and not yet invoiced; once invoiced, the date and due date are plain text. AccountingHub shows a ShopView invoice as view only (Preview PDF, Download PDF, Write off).",
+   "Production (old code) has the same rule, so this is not something the release removed; the only other route, Reverse and invoice again, gives a NEW invoice that takes the customer's current term (story rule S7-E3), which is not what this test checks.",
+   "Story SV-11676 rule S7-R8 calls changing an invoice's date \"existing behavior\" - the screen it means could not be found; question put to the QA lead (and Chris if needed): which screen, or retire this test.",
+   "Nothing was changed by this check."
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+// s45_acctinv2.mjs — open our invoice S2-43402 in AccountingHub > Invoices and list what can be edited (date?). Read-only: menus opened and closed, nothing saved.
+import { stgStart } from './stglib.mjs'; import fs from 'fs';
+const OUT = new URL('./s45/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const o = {}; const NUM = process.env.NUM || 'S2-43402';
+const vis = async () => p.evaluate(() => ({ inputs: [...document.querySelectorAll('input,textarea')].filter((e) => e.offsetParent).map((e) => [e.getAttribute('aria-label') || e.placeholder || e.name || e.closest('label')?.innerText?.slice(0, 30) || '', e.value, e.readOnly || e.disabled]), btns: [...document.querySelectorAll('button,a.q-btn')].filter((e) => e.offsetParent).map((e) => e.innerText.replace(/\s+/g, ' ').trim() || e.getAttribute('aria-label') || '').filter(Boolean) }));
+try {
+  const r = await s.call('/api/accounting/invoices?search=' + NUM + '&per_page=5', null, 'GET'); o.api = [r.status, JSON.stringify(r.j).slice(0, 1500)];
+  const list = r.j?.invoices || r.j?.data?.collection || []; const it = (Array.isArray(list) ? list : []).find((x) => JSON.stringify(x).includes(process.env.CUST || NUM)); o.id = it?.id;
+  if (o.id) { await p.goto(`https://${s.HOST}/accounting/sales/invoices/${o.id}`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(10000); o.url = p.url(); o.text = (await p.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 2000); o.v = await vis(); o.pic = await s.shot('acct-invoice');
+    const kebabs = p.locator('main button:visible').filter({ has: p.locator('i', { hasText: /more_vert|more_horiz|expand_more|arrow_drop_down/ }) }); o.menus = []; for (let i = 0; i < Math.min(await kebabs.count(), 5); i++) { await kebabs.nth(i).click().catch(() => {}); await p.waitForTimeout(1200); o.menus.push((await p.locator('.q-menu:visible').innerText().catch(() => '')).replace(/\s+/g, ' ')); await p.keyboard.press('Escape'); await p.waitForTimeout(400); } }
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await s.shot('error').catch(() => ''); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 6000)); await s.close(); process.exit(0);

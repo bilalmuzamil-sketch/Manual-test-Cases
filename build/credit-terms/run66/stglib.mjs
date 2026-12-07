@@ -14,8 +14,10 @@ export async function stgStart(OUT) { fs.mkdirSync(OUT, { recursive: true }); co
   if (pr.st !== 200 || fp.st !== 200) throw new Error('staging session not valid: profile ' + pr.st + ' perms ' + fp.st);
   const u = pr.j.data.user, wl = wp.j?.data?.collection || [], fd = fp.j.data; const dw = (process.env.STG_LOC && wl.find((x) => x.name === process.env.STG_LOC)) || wl.find((x) => x.name === 'Staging Heavy Duty - 9919') || wl.find((x) => x.is_default) || wl[0];
   const login = { role: { id: u.role_id, fePermissions: fd.fe_permissions, name: 'Admin', description: '', isDefault: true, isDeletable: false, isEditable: true },
-    details: { user_id: null, intercom_data: {}, name: u.first_name + ' ' + u.last_name, email: u.email, avatar_url: null, default_workplace: dw.id, workplace_timezone: dw.timezone, staff_id: null, clockable: false, created_on: null, bookkeeping_enabled: true, last_page_visited: null } };
-  /* 7 Dec 2026: the app shows feature-gated pages (Settings > QuickBooks, Open API, Accounting) only from localStorage "organization_features" (+ "_timestamp"),
+    details: { user_id: null, intercom_data: { company: { id: process.env.STG_ORG || 'd55bc308-e61a-438d-b5f1-c7a73c89d49f' } }, name: u.first_name + ' ' + u.last_name, email: u.email, avatar_url: null, default_workplace: dw.id, workplace_timezone: dw.timezone, staff_id: null, clockable: false, created_on: null, bookkeeping_enabled: true, last_page_visited: null } };
+  /* 7 Dec 2026 (2): AccountingHub list pages read user.data.details.intercom_data.company.id (useAccountingListState) — with intercom_data {} every list section
+     showed "Something went wrong loading this section" (instrument fault, found by printing the error boundary's catch, s44_eb.mjs). Filled with the organization id.
+     7 Dec 2026: the app shows feature-gated pages (Settings > QuickBooks, Open API, Accounting) only from localStorage "organization_features" (+ "_timestamp"),
      which a real sign-in fills; without it those menus and routes look missing (instrument fault, Rule 104). Fill it from the organization's own feature list. */
   const ORG = process.env.STG_ORG || 'd55bc308-e61a-438d-b5f1-c7a73c89d49f'; const ff = await api('/api/organization/feature-flags?organization_id=' + ORG); const FEAT = ff.j?.data?.features || [];
   await ctx.addInitScript((feat) => { try { localStorage.setItem('organization_features', JSON.stringify(feat)); localStorage.setItem('organization_features_timestamp', String(Date.now())); } catch (e) {} }, FEAT);

@@ -1,0 +1,20 @@
+{
+ "334009": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin, browser on America/Edmonton.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/009-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/009-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/009-3.png"
+  ],
+  "lines": [
+   "Test location: ZZAUTOTEST Location Empty with its Timezone cleared (Edit Location shows Timezone blank). The screen refuses an empty time zone, so it was cleared through the same save the screen uses, then read back as blank.",
+   "Customer ZZ CT009 Net30 4331 on Net 30; work order S-43422 at that location, complete and reviewed, ready to invoice.",
+   "Step 1: the Finance tab preview shows Invoice date (Dec 7, 2026) and Due date (Jan 6, 2027).",
+   "Step 2: Invoice Date set to 10/20/2026 - the preview reads Invoice date Oct 20, 2026, Due date Nov 19, 2026, Terms Net 30, as the test expects (read twice).",
+   "The browser was on Edmonton time, whose clock changes on Nov 1 inside this span, and the due date still did not move a day.",
+   "No invoice was created."
+  ]
+ }
+}

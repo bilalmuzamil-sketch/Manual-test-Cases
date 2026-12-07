@@ -1,0 +1,12 @@
+{
+ "claim": "an existing invoice's date cannot be changed (333922/334074)",
+ "proofs": {
+  "positive_control": {"passed": true, "evidence": "Same screen method finds the 'Invoice Date' box on a Complete (not yet invoiced) work order's Finance tab: it set back-dated invoice dates for every invoice made today (stginv.mjs readyWO/invoice, e.g. S2-43402 dated Oct 5 2026, s15/out.json)."},
+  "tried_through_the_screen": {"passed": true, "evidence": "Invoiced work order Finance tab walked by clicks: inputs Contact/Authorizer/Mileage/Engine Hours/License Plate/Customer PO only, every menu opened: 'Audit Log Timesheets Print Work Order', print settings, 'Reverse Issue Credit' (s34/out.json, s34/01-finance-invoiced.png). Customer Invoices row date/number/action cells clicked on the QA site (p86/out.json). AccountingHub > Invoices > a ShopView invoice: only Preview PDF, Download PDF, Write off (s45/out.json, s45/01-acct-invoice.png)."},
+  "waited_and_retried": {"passed": true, "evidence": "Finance tab read after 9 s settle on Staging (s34) and on the QA site on 4 Dec (p86); AccountingHub invoice read after 10 s (s45), two separate days and two sites."},
+  "checked_for_navigation": {"passed": true, "evidence": "p86 records the URL after every click (number cell navigates to the work order Finance tab, which was then read); s45 detail URL recorded; menus listed then closed."},
+  "precondition_read_back": {"passed": true, "evidence": "Work order is invoiced: woKeys is_invoice_created true, invoice_id 76773f8e..., credit_term 'ZZ CT925 Net14 2174' (s34/out.json)."},
+  "searched_the_repo": {"passed": true, "evidence": "recall.py 're-date invoice date change invoiced work order'; grep 're-date|S7-R8' across build/credit-terms; L0725/L0621 only describe the pre-invoice Invoice Date box."},
+  "asked_what_would_make_this_my_fault": {"passed": true, "evidence": "Most likely: a hidden permission or feature flag hides the box. Ruled out from the app's own code: InvoiceActionBar shows the Invoice Date box only when workOrder.status_value === 'complete' (plus invoicing edit permission, which this Admin has) on Staging (InvoiceActionBar.DCU39hfi.js) and production (InvoiceActionBar.BpCzJtw1.js); the Public API has no invoice write endpoint (openapi.json: /invoices GET only). The AccountingHub section failure seen first was my own session fault (intercom company id), fixed in stglib before the AccountingHub check."}
+ }
+}
