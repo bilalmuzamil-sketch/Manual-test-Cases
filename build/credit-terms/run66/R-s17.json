@@ -1,0 +1,19 @@
+{
+ "334094": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin - against the requirement as the Product Owner corrected it the same day.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-accountinghub.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-create-batch.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-pdf-compare.png"
+  ],
+  "lines": [
+   "Step 1: AccountingHub's copy of the invoice holds the due date and no term name.",
+   "Step 2: IBS batch for invoice S2-43450 (shop's own term ZZ CT925 Net14 2174): batch_export.csv carries no term and no due date; the batch invoice PDF prints Terms ZZ CT925 Net14 2174 and Due date Oct 19, 2026, like any printed invoice. Production gives the same two files.",
+   "Product Owner (Chris Ward) on SV-13906, 7 Dec 2026: \"The batch invoice PDF is the printed invoice, so it shows Terms and the due date like any printed invoice (S5-R11), including a shop's own term name. The batch file stays as today, with no term and no due date. No change to the build.\"",
+   "Story SV-11677 (updated 7 Dec 2026), S8-R8: \"AccountingHub and IBS are unchanged. AccountingHub receives each invoice's or vendor invoice's due date only, never the term name. The IBS batch file carries no term and no due date, as today; the batch invoice PDF prints Terms and the due date like any printed invoice (S5-R11), so it can show a shop's own term name.\"",
+   "SV-13906 https://shopview.atlassian.net/browse/SV-13906 closed Obsolete. The test's own expected text still reads the old rule and needs aligning (waiting on the QA lead's go-ahead)."
+  ]
+ }
+}
