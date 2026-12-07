@@ -5,7 +5,7 @@ export async function qbStart(OUT, which = 'can') { fs.mkdirSync(OUT, { recursiv
   const browser = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true, locale: which === 'us' ? 'en-US' : 'en-CA', timezoneId: 'Asia/Karachi', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
   await ctx.addCookies(Object.entries(c.cookies).map(([name, value]) => ({ name, value, domain: '.intuit.com', path: '/', secure: true, sameSite: 'None' })));
-  await ctx.route(/accounts\.intuit\.com\/.*sign-?(in|out)|\/logout/i, (r) => r.abort());
+  if (process.env.ALLOWSIGNIN) await ctx.route(/sign-?out|\/logout/i, (r) => r.abort()); else await ctx.route(/accounts\.intuit\.com\/.*sign-?(in|out)|\/logout/i, (r) => r.abort()); /* ALLOWSIGNIN=1: let the company chooser page load (no password is ever typed) */
   const page = await ctx.newPage(); page.setDefaultTimeout(30000); let n = 0;
   const shot = async (t) => { const f = `${OUT}/${String(++n).padStart(2, '0')}-${t}.png`; await page.screenshot({ path: f }).catch(() => {}); return f; };
   const text = async () => (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');

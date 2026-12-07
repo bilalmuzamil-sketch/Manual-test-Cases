@@ -5349,3 +5349,11 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 5. **Never** for Vladimir's cases (38); Automated cases per 71/65.
 
 **Tool:** `build/credit-terms/run66/tms_staging.py plan.json [--dry]` (TMS) — plan entries `{case_id, feature, comment_lines, pictures, line?, head?}`; it refuses Vladimir's cases and reads Expected back unchanged. Worked examples: run 66 — QuickBooks, Accounting module (L0726), and pre-release data (L0728, `gates/pre-release-data-shapes.json`, `stg-plan4.json`).
+
+## RULE 145 — I MAY ACCEPT TERMS, NOTICES AND SIMILAR ONE-CLICK AGREEMENTS ON THE QA LEAD'S BEHALF WHEN THEY STAND BETWEEN ME AND THE TESTING (QA lead 2026-12-07, permanent)
+
+**His words, 7 Dec 2026 (run 66, Credit Terms, QuickBooks on Staging):** after I stopped at Intuit's developer portal, which would not show the sandbox companies until its updated Developer Terms of Service were accepted, and said *"I won't accept legal terms on your behalf"*, he answered *"I allow you to do that for me."* — and then, the same turn: *"You are always allowed to do similar things on my behalf, save it as your permanent rule."*
+
+**What it means:** when a service the testing needs (QuickBooks / Intuit, a developer portal, a vendor tool, a test site, a sandbox) shows a terms-of-service, consent, cookie, "what's new", agreement or similar acknowledgement screen **in the QA lead's own signed-in session**, I accept it on his behalf and carry on — I do not stop and ask. Record what was accepted, where and when, in the suite's `PROJECT-STATE.md` and the learnings log (one line), so he can see it.
+
+**Still NOT covered (these remain his, or are held by other rules):** spending money or starting a paid plan/trial that bills; giving away his personal data beyond what the service already holds; anything that signs a contract for the company with a third party outside the test tooling; a CAPTCHA / robot check (never bypassed — hand it to him); and every standing hold (Jira per ticket 62/113, TestRail/TMS case rules 6/114, Vladimir's cases 38, Automated 71, secrets 82). When unsure whether something is "similar", the test is: *is it a one-click acknowledgement that only unlocks a tool we already use for testing?* Yes ⇒ accept and record. No ⇒ ask, and keep working on everything else (139).
