@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ship To (SV-13430): read me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 2056px; height: 1560px; box-sizing: border-box; padding: 48px; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600">Ship To (SV-13430): read me</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; font-size: 19px; line-height: 28px; color: #1f2937"><div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">Design file for <strong>Ship To</strong>, epic SV-13430. One page per flow. Each page runs left to right in the order a person moves through it. Every board is a real screenshot of the app, not a mockup.</p>
+<p style="margin: 0"><span style="font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1e3a8a">After: this build</span> the local Ship To build, branch project/ship-to-clean, shots at 250d03d88ab6 (screens with no change since were kept from 8ba3e5f41b7f, 80a7aa38c74d, 3b0c54a6a9ba and ceff82721d2c). Location Staging Heavy Duty - 9919, 1960 Spall Road, Kelowna, British Columbia; signed in as an admin.</p>
+<p style="margin: 0"><span style="font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #78350f">Production (v26.48.0)</span> the code shops run today: release tag v26.48.0 (8a4e200274ce), checked out on the same stack with the same data, Redis flushed. Same customer, same work order, same document on both sides.</p>
+<p style="margin: 0"><span style="font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #14532d">New, no before exists</span> a screen production does not have at all. <span style="font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f3e8ff; color: #581c87">After: this build, limited user</span> a local test user (Kathryn Tucker) on a local test role, named on each board.</p>
+<p style="margin: 0"><strong>One data set.</strong> West Channel Marine Construction keeps four saved addresses; its default is Penticton job site (HST BC). The location's own tax is GST (5%). Work orders S2-19367 and S2-19368 were made for the tax and log shots and deleted afterwards, so customer lists match production.</p>
+<p style="margin: 0"><strong>Bill To ships first.</strong> Ship To is released right after Bill To (SV-12289) and builds on it, so after shots also show Bill To's parts: the Bill To line on the card, Bill Invoices To in the customer window, and Bill To on documents. Production has neither.</p>
+<p style="margin: 0"><strong>Printed documents</strong> are real PDFs from the app's own pipeline (page 1, top 4.8 inches, 150 dpi). Where an invoiced document needed a Ship To (batch, credit memo, part sale credit, the invoiced card, the report), its stored Ship To copy was written straight onto that invoice for the shot and removed afterwards. Every test setting was put back. Invoiced documents reuse one test Ship To copy, Bear Creek Kelowna yard (Drop Ship Location for part sales), whatever their customer.</p>
+<p style="margin: 0">This build branches from the code before v26.48.0 and from the Bill To build, so a few after shots show screens Ship To does not change differently from production: the printout's Asset / VIN/Serial # labels read Vehicle / VIN, the Sales Tax report has no description line, and the asset Work Orders tab has Bill To's Customer filter. These come from the branch's age and from Bill To, not Ship To, and they resolve when the branch is merged.</p>
+<p style="margin: 0">Local test data: lorem ipsum notes and a placeholder logo are not part of Ship To.</p>
+</div><div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0"><strong>Pages</strong></p>
+<ol style="margin: 0; padding-left: 26px"><li>Customer: default Ship To and saved addresses</li><li>Add Address and Edit Address window</li><li>Work order: pick a Ship To</li><li>Tax follows the Ship To</li><li>Part sale</li><li>Asset Ship To</li><li>Printed documents</li><li>Sales Tax Collected report</li><li>Release day: shops that never use Ship To</li><li>Dark mode</li></ol>
+<p style="margin: 0"><strong>No screen, so no board</strong></p>
+<ul style="margin: 0; padding-left: 26px"><li>QuickBooks Online: the invoice and its credits send the Ship To as the QuickBooks shipping address. ShopView's own tax is still the tax QuickBooks gets (sandbox test 2026-11-20).</li><li>Customer portal: no change in this release.</li><li>Edit Address: Name offers Google address suggestions, and Add Address offers them on Address 1, as Edit Customer does today. Not captured: Google's service is not available on the build these shots come from.</li><li>New Work Order and New Part Sale: no Ship To field; the default fills in on creation and shows on the card.</li></ul>
+<p style="margin: 0"><strong>Who sees what:</strong> anyone who can change the document's Ship To sees the field on the card. Everyone else sees it only when it is not This customer, read only.</p>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2056,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
