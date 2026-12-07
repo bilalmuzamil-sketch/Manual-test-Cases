@@ -1,0 +1,19 @@
+{
+ "334097": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked on Staging (app.staging.shopview.com, build v26.48.2-6004479) and checked on production (app.shopview.com), 7 Dec 2026.",
+  "failed_steps": "Blocked at the precondition: no organization without a settings record exists or can be made, so step 1 cannot be run on the right organization.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/097-1.png"
+  ],
+  "lines": [
+   "The test needs an organization that has never saved its settings (no settings record).",
+   "Our Staging organization has a settings record.",
+   "A new organization registered on Staging today cannot be signed in to: Staging allows only Google sign-in for staff, and the new admin's address is not a Google account.",
+   "A new organization registered on production today (old code, ZZ CT PreRelease Org 210422) already had a settings record straight after sign-up, before any settings page was opened - so the app always makes the record when an organization is created.",
+   "So only very old organizations can be in this state, and no tester can make or recognise one (the test itself is marked as not automatable for this reason). Question put to the QA lead: retire it, or have a developer remove one test organization's settings record.",
+   "Nothing in either organization's settings was changed."
+  ]
+ }
+}

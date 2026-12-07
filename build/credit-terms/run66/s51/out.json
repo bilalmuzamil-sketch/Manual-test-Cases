@@ -1,0 +1,28 @@
+{
+ "box": "zzctstgorg008529",
+ "company": "ZZ CT NewOrg 008529",
+ "landed": "https://api.staging.shopview.com/api/iam/confirm-invitation/redirect?email=bilal.<token>.com&expires=1798376026&id=<token>&signature=<token>&token=<token>",
+ "setFields": [],
+ "pic5": "/home/user/Manual-test-Cases/build/credit-terms/run66/s51/01-set-password.png",
+ "pwInputs": 0,
+ "afterSet": "https://api.staging.shopview.com/api/iam/confirm-invitation/redirect?email=bilal.<token>.com&expires=1798376026&id=<token>&signature=<token>&token=<token>",
+ "pic6": "/home/user/Manual-test-Cases/build/credit-terms/run66/s51/02-after-set.png",
+ "loginFields": [
+  [
+   "email",
+   "identifier"
+  ]
+ ],
+ "afterLogin": "https://accounts.google.com/v3/signin/rejected?app_domain=https://auth.staging.shopview.com&client_id=<token>.apps.googleusercontent.com&continue=https://accounts.google.com/signin/oauth/legacy/consent?<token>.apps.googleusercontent.com%23&dsh=S-1138439937:<token>&epd=<token>&flowName=GeneralOAuthLite&hd=shopview.com&idnf=bilal.muzamil%2Bzzctstgorg008529@shopview.com&o2v=2&opparams=%253Fhd%253Dshopview.com&prompt=select_account&rart=<token>&redirect_uri=https://auth.staging.shopview.com/callback&response_type=code&rhlk=le&rrk=46&scope=openid+email+profile&service=lso&state=%7B%22payload%22:+%7B%22return_to%22:+%22https://auth.staging.shopview.com/callback%22,+%22redirect_after%22:+%22https://app.staging.shopview.com/login%22,+%22exp%22:+1796648684%7D,+%22sig%22:+<token>",
+ "pic7": "/home/user/Manual-test-Cases/build/credit-terms/run66/s51/03-signed-in.png",
+ "settings": [
+  401,
+  "{\"error\":\"sso_required\",\"sso_redirect_url\":\"https:\\/\\/auth.staging.shopview.com\\/login?return_to=https%3A%2F%2Fauth.staging.shopview.com%2Fcallback\"}"
+ ],
+ "terms": [
+  401,
+  "{\"error\":\"sso_required\",\"sso_redirect_url\":\"https:\\/\\/auth.staging.shopview.com\\/login?return_to=https%3A%2F%2Fauth.staging.shopview.com%2Fcallback\"}"
+ ],
+ "pic10": "/home/user/Manual-test-Cases/build/credit-terms/run66/s51/04-customers.png",
+ "ERR": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /New Customer/i }).first()\u001b[22m\n"
+}

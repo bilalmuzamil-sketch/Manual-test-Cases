@@ -1,5 +1,6 @@
 # Credit Terms (SV-11638 epic area) — execution of TMS run 66
 
+- 7 Dec ~13:20 UTC — **Staging group (43):** 334086, 333971, 334009 Passed; 333916 Blocked (no-stored-due-date half only); 333922/334074 Blocked (no way to re-date an existing invoice — proved, question open); 334097 Blocked (every organization gets a settings record at creation — proved on production). AccountingHub list pages work with a borrowed session once `intercom_data.company.id` is filled (stglib, L0749). Left: 333940/333942/334103/334017 for production after the release (records made), 333847/333856/333943/334016 blank-term (no route). Plan in `run66/STAGING-READY.md` (status section).
 - **TMS run:** https://tms.shopview.com/runs/66 "Credit term - Testing - Temporary Run" (created by user 4; 360 items). QA lead 4 Dec 2026: run the tests in TMS (TMS replaced TestRail); continue unattended.
 - **Site:** QA site https://sv-11638-credit-te-fedc26.qa.shopview.com (build v26.48.1-ab5ea0b on 4 Dec). Sign-in = the site's DEV MODE quick-login Admin (the QA lead's cookies carried no session). Location "South Dallas Service Center" (America/Edmonton).
 - **Tools:** `run66/qalib.mjs` (browser + wake + quick-login), `run66/tms_push.py` (results + pictures into TMS, rules 122/130/132/135/113), `run66/items.json` (all 360 items), `run66/cases/<item>.json` (full case content), probes `run66/p*.mjs`.

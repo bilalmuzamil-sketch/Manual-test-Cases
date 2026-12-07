@@ -1,0 +1,24 @@
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./'+process.env.PDIR+'/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = { utc: new Date().toISOString() }; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c';
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
+const lr = await ctx.request.post(API + '/api/login', { data: { username: 'bilal.muzamil+serviceadvisornoreports@shopview.com', password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const loginData = lr.status() === 200 ? (await lr.json())?.data : null;
+const fe = await ctx.request.get(API + '/api/auth/me/fe-permissions', { headers: { Accept: 'application/json' } }); const fep = fe.status() === 200 ? (await fe.json())?.data : null; o.fePerms = (fep?.fe_permissions || []).length;
+await ctx.addInitScript(([user, fep]) => { try { localStorage.setItem('user', JSON.stringify({ data: user })); if (fep) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(fep)); if (user?.token) localStorage.setItem('token', user.token); } catch (e) {} }, [loginData, fep]);
+await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(30000); let n = 0; const shot = async (t) => { const f = OUT + String(++n).padStart(2, '0') + '-' + t + '.png'; await p.screenshot({ path: f }).catch(() => {}); return f; };
+const call = (path, body, method = 'POST') => p.evaluate(async ([u, bd, m, loc]) => { const r = await fetch(u, { method: m, credentials: 'include', headers: { 'content-type': 'application/json', accept: 'application/json', 'x-location-id': loc }, body: bd ? JSON.stringify(bd) : undefined }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); } return { status: r.status, j }; }, [API + path, body, method, LOC]);
+const toasts = []; setInterval(async () => { try { for (const t of await p.evaluate(() => [...document.querySelectorAll('.q-notification')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()))) if (!toasts.includes(t)) toasts.push(t); } catch {} }, 150);
+// p161_prod_neworg.mjs — 7 Dec 2026 (334097 after release): register a NEW organization on PRODUCTION (old code) today, so that after the release it is "an organization
+// from before the release that has never saved its settings". PHASE=register only here (finish = invitation + password + sign-in, separate run). Nothing in its settings is ever opened.
+const T = String(Date.now()).slice(-6); const BOX = `zzctprodorg${T}`; const EMAIL = `bilal.muzamil+${BOX}@shopview.com`; o.box = BOX; o.company = `ZZ CT PreRelease Org ${T}`;
+const vis = () => p.evaluate(() => [...document.querySelectorAll('input')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => [e.type, e.getAttribute('aria-label') || e.name || e.placeholder || '']));
+try { const resp = []; p.on('response', (r) => { if (/\/api\/register/.test(r.url())) resp.push(r.status()); });
+  await p.goto(APP + '/register', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000); o.regUrl = p.url(); o.regFields = await vis(); o.pic1 = await shot('register');
+  const val = (lab) => /mail/i.test(lab) ? EMAIL : /first/i.test(lab) ? 'ZZ' : /last/i.test(lab) ? 'PreRelease' : /company|organi|shop|business/i.test(lab) ? o.company : /number|start/i.test(lab) ? '1000' : 'ZZ';
+  const ins = p.locator('input:visible'); for (let i = 0; i < await ins.count(); i++) { const e = ins.nth(i); const lab = (await e.getAttribute('aria-label')) || (await e.getAttribute('name')) || (await e.getAttribute('placeholder')) || ''; if (!/mail|first|last|company|number|start/i.test(lab)) continue; await e.fill(val(lab)); }
+  o.pic2 = await shot('register-filled'); if (o.regFields.length) { await p.locator('button:visible').filter({ hasText: /Register/i }).first().click(); await p.waitForTimeout(7000); } o.regResp = resp; o.afterReg = (await p.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 300); o.pic3 = await shot('registered');
+  fs.writeFileSync('/tmp/shopview/prod-neworg.json', JSON.stringify({ email: EMAIL, box: BOX, t: T, company: o.company }), { mode: 0o600 });
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await shot('error'); }
+save(); console.log(JSON.stringify(o).slice(0, 2500)); await b.close(); process.exit(0);

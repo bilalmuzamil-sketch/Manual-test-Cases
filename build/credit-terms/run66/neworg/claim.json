@@ -1,0 +1,10 @@
+{"claim": "an organization with no settings record cannot be found or made (334097)",
+ "proofs": {
+  "positive_control": {"passed": true, "evidence": "The same read (GET /api/organizations/settings) returns the settings record of the Staging organization (id a365cd17..., s50/out.json) and of a production organization (p162/out.json) - the method sees a record when one exists."},
+  "tried_through_the_screen": {"passed": true, "evidence": "Two organizations registered through the Register screen as a user would (Staging s51 pictures 01-03, production p161 pictures 01-03), invitation accepted through the e-mail link and password set on the screen (p162/01-set-password.png)."},
+  "waited_and_retried": {"passed": true, "evidence": "Three organizations on two environments: Staging own org (s50), Staging new org (s51, sign-in refused - Google sign-in only for staff), production new org (p161/p162)."},
+  "checked_for_navigation": {"passed": true, "evidence": "URLs recorded after registration, invitation and password steps (s51/out.json, p162/out.json: landed confirm-invitation, then /administration/locations)."},
+  "precondition_read_back": {"passed": true, "evidence": "Production new org 'ZZ CT PreRelease Org 210422' signed in (login 200) and its settings read BEFORE any settings screen was opened: record id 1e873e56... exists (p162/out.json)."},
+  "searched_the_repo": {"passed": true, "evidence": "recall.py 'organization no settings record'; L0736 (QA-site new organization), p97b; nothing describes making an organization without a settings record."},
+  "asked_what_would_make_this_my_fault": {"passed": true, "evidence": "Most likely: the settings record was created by my own visit to a settings page. Ruled out: p162 reads the settings through the API straight after sign-in, the only page opened was the app's own after-password landing (/administration/locations), and registration itself happened in the registering admin's session (p161) without opening the new org."}
+ }}
