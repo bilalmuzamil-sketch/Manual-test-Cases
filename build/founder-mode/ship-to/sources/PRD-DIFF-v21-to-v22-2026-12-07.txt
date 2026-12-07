@@ -1,0 +1,39 @@
+--- v21
++++ v22
+@@ -184 +184 @@
+-- **S2-R1:** When the customer has a default Ship To, the customer page left card shows "Ship To" with the address on one line: name · street \[Address 2\] · city, State/Province ZIP/Postal (Address 2 only when filled).
++- **S2-R1:** When the customer has a default Ship To, the customer page left card shows "Ship To" with the address as one joined line: name · street \[Address 2\] · city, State/Province ZIP/Postal (Address 2 only when filled). A long line wraps inside the card; it is never cut off.
+@@ -278 +278 @@
+-- **S4-N1:** Without 'Work orders → Create & Edit', Taxes is disabled.
++- **S4-N1:** Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and no tax is saved.
+@@ -350 +350 @@
+-- **S6-R2:** Each saved address shows its name, and under it "\[City\], \[State/Province\] · \[tax\]", e.g. "Kelowna, BC · HST BC (12%)". Canada and the United States use the two-letter code. On the work order and part sale card the list is 320px wide; a long name ends in "…" and the line under it wraps, so the tax always shows.
++- **S6-R2:** Each saved address shows its name, and under it "\[City\], \[State/Province\] · \[tax\]", e.g. "Kelowna, BC · HST BC (12%)". With no tax ("Default Tax Settings") the line is "\[City\], \[State/Province\]" alone, e.g. "Kelowna, BC". Canada and the United States use the two-letter code. On the work order and part sale card the list is 320px wide; a long name ends in "…" and the line under it wraps, so the tax always shows.
+@@ -366 +366 @@
+-- **S6-N1:** An address this customer already has (same street, city and ZIP/Postal, matched as S3-N4 says) is never suggested.
++- **S6-N1:** No address of this customer (its main address or any of its saved addresses) and no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street.
+@@ -369,0 +370 @@
++- **S6-N5:** Only customers of the same organization are ever suggested.
+@@ -402 +403 @@
+-- **S7-R10:** Merging two assets of one customer keeps the destination's Ship To; it takes the merged asset's only when it has none.
++- **S7-R10:** A VIN change keeps the asset's Ship To. Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none. This holds on all three merges: Merge on the asset page, editing an asset's VIN to one another asset has, and changing the VIN on a work order.
+@@ -476 +477 @@
+-- **S9-N3:** A Ship To with no tax ("Default Tax Settings") never changes the tax.
++- **S9-N3:** A Ship To with no tax ("Default Tax Settings") has no tax of its own: picking it removes the previous Ship To's tax, and the tax falls back as in S9-R6 (toasts S9-R4, S9-R5).
+@@ -512,0 +514 @@
++- **S10-N4:** Deleting a customer removes its saved addresses: they are never suggested under "From other customers", and documents that used them keep their copies.
+@@ -531 +533 @@
+-- **S11-R2:** The Ship To block is headed "Ship To" and prints its name, street, Address 2 when filled, "City, State/Province ZIP/Postal" and the phone when filled, one per line.
++- **S11-R2:** The Ship To block is headed "Ship To" and prints its name, street, Address 2 when filled, "City, State/Province ZIP/Postal" and the phone when filled, one per line. The ZIP/Postal never breaks across lines and stays with the State/Province; a long city line wraps before the State/Province or the ZIP/Postal. The Bill To block follows the same rule.
+@@ -536 +538 @@
+-- **S11-R7:** Applies to the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo and the part sale credit.
++- **S11-R7:** Applies to the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo and the part sale credit. A $0 invoice prints it like any invoice.
+@@ -564 +566 @@
+-- **S12-R1:** Every Ship To change writes one Work Order Log entry "Ship To changed" showing "\[old\] → \[new\]", where each side is "\[name\] · \[street\] \[Address 2\] · \[City\], \[State/Province\] \[ZIP/Postal\]" or "This customer".
++- **S12-R1:** Every Ship To change writes one Work Order Log entry "Ship To changed" showing "\[old\] → \[new\]", where each side is "\[name\] · \[street\] \[Address 2\] · \[City\], \[State/Province\] \[ZIP/Postal\]" or "This customer". The log's search finds the entry by "Ship To" or a word of either address.
+@@ -567 +569 @@
+-- **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable.
++- **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable. The list has invoice rows only; credits lower the totals and show no Ship To.
+@@ -687 +689 @@
+-
++| 2026-12-07 | Chris Ward | S2-R1: the default Ship To line wraps, never cut off. S4-N1: without the permission, no tax pre-selected or saved and no hint. S6-R2: no-tax line is "\[City\], \[State/Province\]" alone. S6-N1: own addresses, the walk-in Counter Sale customer and addresses with no street are never suggested. S6-N5 added: same organization only. S7-R10: a VIN change keeps the Ship To; the rule holds on all three merges. S9-N3: an address with no tax falls back as "This customer" does (was: never changes the tax). S10-N4 added: a deleted customer's addresses are never suggested. S11-R2: the ZIP/Postal never breaks, Ship To and Bill To blocks. S11-R7: a $0 invoice prints it. S12-R1: log search. S12-R4: invoice rows only. | QA questions (Bilal), 2026-12-07. Chris ruling. |
