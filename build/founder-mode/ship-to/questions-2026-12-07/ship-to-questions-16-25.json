@@ -1,0 +1,330 @@
+[
+ {
+  "n": 16,
+  "story": "Story 6 (copying another customer's address)",
+  "title": "Another customer's address at the same place as one of this customer's",
+  "stem": "In Add Address, is another customer's address suggested when it is at the same street, city and ZIP/Postal as an address this customer already has?",
+  "options": [
+   {
+    "k": "a",
+    "t": "No, it is left out, as version 21 of the PRD and the tech plan say.",
+    "rec": true,
+    "why": "saving it would only be refused with \"Already saved as [name]\" (S3-N3, S5-R10), so offering it leads nowhere"
+   },
+   {
+    "k": "b",
+    "t": "Yes, it is suggested: version 22's S6-N1 covers only this customer's own addresses.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Version 22 S6-N1: \"No address of this customer (its main address or any of its saved addresses) and no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street.\" Version 21 S6-N1 said: \"An address this customer already has (same street, city and ZIP/Postal, matched as S3-N4 says) is never suggested.\" The tech plan (Phase 1) also leaves out a match at the same place. Example: this customer has \"Yard\" at 619 Pandosy Street, Kelowna V1Y 2K9; customer \"Velmora Freight\" has \"Same Yard\" at \"619 PANDOSY street\", V1Y2K9.",
+  "where": "PRD S6-N1 (versions 21 and 22); tech plan Phase 1",
+  "held_cases": [
+   10005654
+  ],
+  "waiting": 1,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 17,
+  "story": "Story 9 (the document's tax)",
+  "title": "The toast when the tax falls back to the customer's or the location's tax",
+  "stem": "When picking \"This customer\" (or a Ship To with no tax) moves the tax back to the customer's or the location's tax, which toast shows?",
+  "options": [
+   {
+    "k": "a",
+    "t": "\"Tax changed back to your usual tax.\" in every fallback, as answer 2 and the tech plan say; S9-R5 reworded and the \"This customer\" design picture updated.",
+    "rec": true,
+    "why": "one message for one rule, and it is what you chose in answer 2 and what the plan builds"
+   },
+   {
+    "k": "b",
+    "t": "\"Tax changed to [tax] ([rate]%).\" whenever a tax remains (S9-R4), and \"Tax changed back to your usual tax.\" only when no tax remains (S9-R5 as written).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Answer 2: \"Falls back as with \"This customer\": the customer's tax, else the location's. The toast is \"Tax changed back to your usual tax.\"\" Version 22 S9-N3: \"...the tax falls back as in S9-R6 (toasts S9-R4, S9-R5).\" S9-R5: \"If the change leaves the document with no tax, the toast reads \"Tax changed back to your usual tax.\"\" The design picture \"Tax follows the Ship To · This customer\" shows \"Tax changed to GST (5%).\" Example: a work order at \"Penticton job site\" (HST 12%), customer on Default Tax Settings, location GST 5%, $100.00 of parts: picking \"This customer\" gives $5.00 tax either way; only the toast differs.",
+  "where": "PRD S9-R4, S9-R5, S9-N3; Ship To design, page 5; tech plan section 5",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 18,
+  "story": "Story 11 (printed documents)",
+  "title": "May the city line break right before the postal code?",
+  "stem": "When \"City, State/Province ZIP/Postal\" does not fit, may it break between the State/Province and the ZIP/Postal, or must the ZIP/Postal stay on the same line as the State/Province?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The ZIP/Postal always stays on the same line as the State/Province; the line breaks only before the State/Province (\"Kelowna,\" / \"British Columbia V1X 7K5\").",
+    "rec": true,
+    "why": "S11-R2 says the ZIP/Postal \"stays with the State/Province\", and it reads best"
+   },
+   {
+    "k": "b",
+    "t": "It may also break right before the ZIP/Postal (\"Kelowna, British Columbia\" / \"V1X 7K5\"), as long as the ZIP/Postal itself is whole.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Version 22 S11-R2: \"The ZIP/Postal never breaks across lines and stays with the State/Province; a long city line wraps before the State/Province or the ZIP/Postal. The Bill To block follows the same rule.\" The two halves of that sentence can be read two ways, and a tester must know whether \"V1X 7K5\" alone on a line passes. Our tests follow (a) and are not held.",
+  "where": "PRD S11-R2; answer 14",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 19,
+  "story": "Story 9 (the document's tax)",
+  "title": "Tax when neither the customer nor the location has a tax",
+  "stem": "A document whose customer and location have no tax of their own: does the organization's default tax apply?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes, the organization's default tax applies last, as the tech plan says (and as without Ship To).",
+    "rec": true,
+    "why": "the plan says this is where today's tax lookup already ends, so Ship To changes nothing there"
+   },
+   {
+    "k": "b",
+    "t": "No: the order ends at the location's tax and the document has no tax.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "PRD S9-R3 and Key Decisions: \"a manual tax change, then the customer's Exempt tax, then the Ship To's tax, then the customer's tax, then the location's tax.\" Tech plan D4: \"... customer tax → location tax → organization default.\" Our test follows the PRD; its setup makes sure the organization has no default tax, so both readings give $100.00 with no tax.",
+  "where": "PRD S9-R3; tech plan D4",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 20,
+  "story": "Story 1 (New and Edit Customer)",
+  "title": "New Customer opened from New Work Order by a user without Customers access",
+  "stem": "A user with 'Work orders → Create & Edit' but not 'Customers → Create & Edit' can open New Customer from New Work Order or New Part Sale. What does the Ship To field do there?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The window opens as it does today and the Ship To field is hidden; S1-N1 is reworded to say so.",
+    "rec": true,
+    "why": "the plan says this path exists today, and hiding the field keeps saved addresses with 'Customers → Create & Edit' (Key Decisions)"
+   },
+   {
+    "k": "b",
+    "t": "The window must not open for that user from anywhere (S1-N1 as written).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "PRD S1-N1: \"Without 'Customers → Create & Edit', the window does not open, as today.\" Answer 12 (a): such a user cannot open New or Edit Customer, as today. Tech plan D27: \"On develop, New Customer also opens from New Work Order and New Part Sale for Work-orders editors ... so S1-N1's \"the window does not open\" doesn't hold there; hiding the field gives the outcome the PRD describes.\" The plan adds a fact answer 12 did not have.",
+  "where": "PRD S1-N1, Release day; tech plan D27",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 21,
+  "story": "Story 3 (Add Address window)",
+  "title": "Contact Phone format for New Zealand and Australia",
+  "stem": "Does Contact Phone use the app's phone format for New Zealand and Australia too?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes: the app's format for every country the app has one for (Canada, United States, New Zealand, Australia); other countries keep the digits as typed.",
+    "rec": true,
+    "why": "S3-R11 says \"the app's phone format for the country\", and the plan says the app has those four formats"
+   },
+   {
+    "k": "b",
+    "t": "No: only Canada and the United States are formatted (answer 8 as written).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Answer 8 (a): Canada and the United States use the app's phone format; other countries keep the digits as typed. Tech plan D22: \"only for the countries that helper knows (CA, US, NZ, AU); any other country gets a plain, unmasked phone field.\" The plan adds two countries answer 8 did not name.",
+  "where": "PRD S3-R11; tech plan D22",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 22,
+  "story": "Story 3 (Add Address window)",
+  "title": "A country with no State/Province list",
+  "stem": "The tech plan says every country in the app's list has a State/Province list, so the free-text State/Province of S3-R8 never shows. Is that right, and should S3-R8 stay?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes: every country has a list; S3-R8 stays as a safeguard and is not tested by hand.",
+    "rec": true,
+    "why": "a tester cannot reach a country without a list, so a manual test would always be blocked"
+   },
+   {
+    "k": "b",
+    "t": "No: some countries should have a free-text State/Province (please name one).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "PRD S3-R8: \"For a country without a list, State/Province is free text and optional.\" Tech plan D23: \"Every country in countryRegion.ts has a region list (S3-R8) ... No QA scenario for S3-R8 or S3-E1.\"",
+  "where": "PRD S3-R8; tech plan D23",
+  "held_cases": [
+   10005574
+  ],
+  "waiting": 1,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 23,
+  "story": "Story 4 (tax on a saved address)",
+  "title": "A user without 'Work orders → Create & Edit' edits a saved address that has a tax",
+  "stem": "A user with 'Customers → Create & Edit' but not 'Work orders → Create & Edit' corrects the street of a saved address whose Taxes is \"HST BC (12%)\" and saves. What happens to the tax?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The address keeps HST BC (12%); \"no tax is saved\" in S4-N1 means the user cannot set or change a tax.",
+    "rec": true,
+    "why": "removing the tax would change the tax of the next work orders without anyone choosing it"
+   },
+   {
+    "k": "b",
+    "t": "The tax is removed and the address is saved with \"Default Tax Settings\".",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Version 22 S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and no tax is saved.\" Tech plan section 5: \"the tax permission applies only when tax_id changes, so a Customers-only user can still edit an address that carries a tax\".",
+  "where": "PRD S4-N1; tech plan section 5",
+  "held_cases": [
+   10005881
+  ],
+  "waiting": 1,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 24,
+  "story": "All stories",
+  "title": "The tech plan and version 22 of the PRD",
+  "stem": "The tech plan (4 Dec) was built on version 21 of the PRD. Version 22 (7 Dec) changes rules the plan describes the earlier way. Will the plan be updated to version 22?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes: the plan is updated to version 22 before the phases that touch these rules are built.",
+    "rec": true,
+    "why": "our tests follow version 22, so a build that follows the plan as it reads today would not pass them"
+   },
+   {
+    "k": "b",
+    "t": "No: these rules stay as the plan describes (please say which).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Each of these is already answered by you; only the plan still reads the earlier way. Sales Tax report: plan \"column on invoice and credit rows\" → S12-R4 \"invoice rows only\" (answer 4). Merges: plan \"Both merge paths implement S7-R10\" → S7-R10 \"all three merges\" (answer 6). Suggestions: the plan leaves out same-location addresses, a missing ZIP/Postal and out-of-list regions → S6-N1 also leaves out the Counter Sale customer and a main address with no street (answer 10). Also new in version 22 and not in the plan's list of 179 requirements: S6-N5, S10-N4; reworded: S2-R1, S4-N1, S6-R2, S9-N3, S11-R2, S11-R7, S12-R1.",
+  "where": "Tech plan section 0 (PRD baseline version 21), Phases 1, 3, 4; PRD version 22 change log",
+  "held_cases": [],
+  "waiting": 0,
+  "area": "Ship To",
+  "pictures": []
+ },
+ {
+  "n": 25,
+  "story": "Story 7 (Ship To on the asset)",
+  "title": "Which asset is kept when a VIN is changed to another asset's VIN",
+  "stem": "When an asset's VIN is changed (in Edit Asset or on a work order) to the VIN another asset of the customer already has, which asset is kept?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The asset that already had that VIN is kept; the edited asset is merged into it.",
+    "rec": true,
+    "why": "it already holds the VIN, so its history stays where it is"
+   },
+   {
+    "k": "b",
+    "t": "The edited asset is kept; the other one is merged into it.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Version 22 S7-R10: \"Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none. This holds on all three merges: ..., editing an asset's VIN to one another asset has, and changing the VIN on a work order.\" To check that the kept asset's Ship To is not overwritten, a tester must know which asset is kept.",
+  "where": "PRD S7-R10; answer 6",
+  "held_cases": [
+   10005891
+  ],
+  "waiting": 1,
+  "area": "Ship To",
+  "pictures": []
+ }
+]

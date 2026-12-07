@@ -29,3 +29,15 @@ not shared yet).
 - Waiting: the Ship To tech plan (Dipesh Changawala) → Skill 23 sheet.
 - 7 Dec 2026 (QA lead): question page SHARED ("Done"; read back: shared with the organization; Chris Ward Editor per the QA lead).
   Atlassian connector note acknowledged ("OK").
+
+## 7 Dec 2026 (afternoon): Chris's answers, PRD v22, tech plan (QA lead: "Named set (Recommended)"; step fix "Yes, same write")
+- Chris answered 1-15 (`po-answers-CHRIS-2026-12-07.md`); PRD v22 published 14:25Z with them (`sources/PRD-DIFF-v21-to-v22-2026-12-07.txt`).
+- Tech plan (4 Dec, on PRD v21) read in full (lines 76-575 are the PRD v21 text word for word apart from 17 headings with ticket keys,
+  checked by script 7 Dec); findings `answers-2026-12-07/TECH-PLAN-FINDINGS-2026-12-07.md`.
+- Written (`answers-2026-12-07/apply_answers.py`, before/after run snapshots: 0 results anywhere; only our edits): 62 cases updated
+  (32 named set incl. all 11 held cases released; 30 Rule 135 one-field-per-step splits of my own 7 Dec morning cases), 21 new
+  (10005880-10005900), 10005574 moved to "Not runnable" (held, q22), 10005656 back to its story folder. 374 cases live.
+- Run 70: 350 (31 added, 2 removed with no results, 48 moved to the latest version).
+- Question page: questions 16-25 added (7 Dec); held on them: 10005654 (16), 10005574 (22), 10005881 (23), 10005891 (25).
+- Defects Chris asked for (answers 6, 7, 14): wait for a Ship To QA build (QA lead).
+- Skill 23 sheet: `TECH-PLAN-IMPACT-SHEET-2026-12-07.md`.

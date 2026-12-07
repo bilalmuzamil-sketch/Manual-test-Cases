@@ -40,21 +40,27 @@ READ-CONTROL ST-S7-06: - "ST-S7-6 Site" is not a saved address: nothing was save
 
 === SAMPLE for the coordinator to read in full (6 cases) ===
 
------ ST-S12-12: A new work order that starts on the default Ship To logs no Ship To change
-- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'View History Logs'.
- - Have a customer created for this test, "ST-S12-12 Shop", with a saved Ship To address "ST-S12-12 Yard" at 1212 Cawston Avenue, Kelowna, British Columbia V1Y 7E3 with no tax, set as its default Ship To.
+----- ST-S7-22: Editing a VIN onto another asset's keeps the kept asset's own Ship To
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-22 Shop", with two saved Ship To addresses, "ST-S7-22 Yard A" (722 Main Street, Vernon, British Columbia V1T 4A9) and "ST-S7-22 Yard B" (822 Main Street, Vernon, British Columbia V1T 4B9).
+ - "ST-S7-22 Shop" has two assets: "ST-S7-22 Unit A" with VIN 2FMDK3GC4ABA72201 and Ship To "ST-S7-22 Yard A", and "ST-S7-22 Unit B" with VIN 2FMDK3GC4ABA72202 and Ship To "ST-S7-22 Yard B".
 STEPS
-- Create a new work order for "ST-S12-12 Shop" with no asset (work order ST-S12-12).
- - Expand the Customer card.
- - Open the Work Order Log from the work order's menu.
+- Open asset "ST-S7-22 Unit A".
+ - Open Edit Asset.
+ - Change the VIN to "2FMDK3GC4ABA72202".
+ - Click "Save".
+ - Open the asset that remains with VIN 2FMDK3GC4ABA72202.
 Step 1:
- - Work order ST-S12-12 opens.
+ - The asset details show "Ship To: ST-S7-22 Yard A".
 Step 2:
- - The "Ship To" field reads "ST-S12-12 Yard".
+ - The Edit Asset window opens.
 Step 3:
- - The log lists the work order's creation.
- - There is no "Ship To changed" entry: the starting Ship To is not a change.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+ - The VIN reads "2FMDK3GC4ABA72202".
+Step 4:
+ - The two assets become one asset.
+Step 5:
+ - The asset details show the Ship To of the asset the app kept, as the PO's answer to question 25 names: "ST-S7-22 Yard B" if "ST-S7-22 Unit B" (the asset that already had the VIN) is kept.
+AUTOMATION: HOLD - waiting on the PO (question 25)
 
 ----- ST-D-76: Design: Printed Ship To city line keeps the postal code whole
 - Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
@@ -74,53 +80,23 @@ Step 1:
  - Unlike the attached pictures, "7K5" never stands alone on a line.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S5-22: A Counter Sale part sale makes Add Address a one-off
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Part sales → Create & Edit'.
- - Know which customer is the organization's Counter Sale customer.
- - Have an open part sale for the Counter Sale customer created for this test (part sale ST-S5-22).
-STEPS
-- Open part sale ST-S5-22.
- - Expand the Customer card.
- - Click the "Ship To" field.
- - Click "Add Address".
- - Type "ST-S5-22 Drop" in Name.
- - Type "522 Ellis Street" in Address 1.
- - Type "Kelowna" in City.
- - Type "V1Y 8D6" in ZIP/Postal Code.
- - Pick "British Columbia" in State/Province.
- - Click "Save".
-Step 1:
- - Part sale ST-S5-22 opens.
-Step 2:
- - The Customer card's expanded section shows.
-Step 3:
- - The list shows only the Counter Sale customer's row ("This customer") and "Add Address".
-Step 4:
- - The Add Address window opens with no "Save to this customer's Ship To addresses" box.
-Step 5:
- - Name shows "ST-S5-22 Drop".
-Step 6:
- - Address 1 shows "522 Ellis Street".
-Step 7:
- - City shows "Kelowna".
-Step 8:
- - ZIP/Postal Code shows "V1Y 8D6".
-Step 9:
- - State/Province shows "British Columbia".
-Step 10:
- - The field reads "ST-S5-22 Drop" and the address is a one-off row for this part sale.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
-
------ ST-S3-35: Contact Phone for a country outside Canada and the US keeps the digits as typed
+----- ST-S1-08: An address added in Edit Customer is saved with Save, not as the default
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - Have a customer created for this test, "ST-S3-35 Shop", in Canada.
+ - Have a customer created for this test, "ST-S1-8 Shop", in Canada, with no saved Ship To addresses.
 STEPS
-- Open the customer page of "ST-S3-35 Shop".
+- Open the customer page of "ST-S1-8 Shop".
  - Click "Edit Customer".
  - Click the "Ship To" field.
  - Click "Add Address".
- - Pick "Germany" in Country.
- - Type "4930123456" in Contact Phone.
+ - Type "ST-S1-8 Yard" in Name.
+ - Type "108 Orchard Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 1A8" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click "Save" in the Edit Customer window.
+ - Click "Edit Customer" again.
+ - Click the "Ship To" field.
 Step 1:
  - The customer page opens.
 Step 2:
@@ -130,91 +106,120 @@ Step 3:
 Step 4:
  - The "Add Address" window opens.
 Step 5:
- - Country reads "Germany".
+ - Name shows "ST-S1-8 Yard".
 Step 6:
- - Contact Phone reads "4930123456" exactly as typed, with no brackets, dashes or spaces added.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
-
------ ST-S12-05: A one-off Ship To change is logged like a saved one
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'View History Logs'.
- - Have a customer created for this test, "ST-S12-5 Shop", in Canada.
- - Have an Estimate work order for "ST-S12-5 Shop" created for this test whose Ship To reads "This customer" (work order ST-S12-5).
-STEPS
-- Open work order ST-S12-5.
- - Expand the Customer card.
- - Click the "Ship To" field.
- - Click "Add Address".
- - Untick "Save to this customer's Ship To addresses".
- - Type "ST-S12-5 Boat Launch" in Name.
- - Type "13211 Lakeshore Drive" in Address 1.
- - Type "Summerland" in City.
- - Type "V0H 1Z8" in ZIP/Postal Code.
- - Pick "British Columbia" in State/Province.
- - Click "Save".
- - Open the Work Order Log from the work order's menu.
-Step 1:
- - Work order ST-S12-5 opens.
-Step 2:
- - The "Ship To" field reads "This customer".
-Step 3:
- - The Ship To list opens.
-Step 4:
- - The Add Address window opens.
-Step 5:
- - The box is unticked.
-Step 6:
- - Name shows "ST-S12-5 Boat Launch".
+ - Address 1 shows "108 Orchard Road".
 Step 7:
- - Address 1 shows "13211 Lakeshore Drive".
+ - City shows "Kelowna".
 Step 8:
- - City shows "Summerland".
+ - ZIP/Postal Code shows "V1Y 1A8".
 Step 9:
- - ZIP/Postal Code shows "V0H 1Z8".
-Step 10:
  - State/Province shows "British Columbia".
+Step 10:
+ - The Add Address window closes.
+ - The Ship To field still reads "This customer".
 Step 11:
- - The field reads "ST-S12-5 Boat Launch".
+ - The window closes.
+ - The left card shows no "Ship To" line: the new address is not the default.
 Step 12:
- - A "Ship To changed" entry reads "This customer → ST-S12-5 Boat Launch · 13211 Lakeshore Drive · Summerland, British Columbia V0H 1Z8".
+ - The Edit Customer window opens.
+Step 13:
+ - "ST-S1-8 Yard" is listed with "Kelowna, BC" under it, without a check mark.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S5-12: A one-off address matching a saved address is refused
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
- - Have a customer created for this test, "ST-S5-12 Shop", in Canada, with a saved Ship To address "ST-S5-12 Yard" at 512 Ellis Street, Kelowna, British Columbia V1Y 9C5.
- - Have an Estimate work order for "ST-S5-12 Shop" created for this test (work order ST-S5-12).
+----- ST-D-79: Design: Printed Bill To city line keeps the postal code whole on invoices
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - Make sure the test location has a Remit To address set.
+ - Have a customer created for this test, "ST-D-79 Marine", with a full Canadian address on file and no saved Ship To addresses.
+ - Have a second customer created for this test, "ST-D-79 Kelowna Payer", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.
+ - Have a work order created for this test for "ST-D-79 Marine", "ST-D-79-1", with "ST-D-79 Kelowna Payer" picked in its Customer card "Bill To" field and Ship To "This customer", then invoiced.
+ - Open the attached pictures st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-legacy-four-2-billto-only.png at 100% zoom beside the screen.
 STEPS
-- Open work order ST-S5-12.
- - Expand the Customer card.
- - Click the "Ship To" field.
- - Click "Add Address".
- - Untick "Save to this customer's Ship To addresses".
- - Type "ST-S5-12 Again" in Name.
- - Type "512 ellis street" in Address 1.
- - Type "Kelowna" in City.
- - Type "V1Y9C5" in ZIP/Postal Code.
- - Pick "British Columbia" in State/Province.
- - Click "Save".
+- Open work order "ST-D-79-1"'s invoice PDF.
+ - Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.
+ - Open work order "ST-D-79-1"'s invoice PDF again.
+ - Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern.
 Step 1:
- - Work order ST-S5-12 opens.
+ - The "BILL TO" block prints "ST-D-79 Kelowna Payer", "4410 Industrial Way", then the city line.
+ - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on one line and "V1X 7K5" is never split across two lines.
+Step 2:
+ - The setting reads legacy.
+Step 3:
+ - The "BILL TO" block prints "ST-D-79 Kelowna Payer", "4410 Industrial Way", then the city line.
+ - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on one line and "V1X 7K5" is never split across two lines.
+Step 4:
+ - The setting reads modern.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S9-14: Switching to a Ship To with no tax brings back the customer's own tax
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test: "ST-S9-14 HST" at 12% and "ST-S9-14 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-14 Shop", with Taxes "ST-S9-14 PST" and two saved Ship To addresses: "ST-S9-14 Taxed Yard" (9140 Gordon Drive, Kelowna, British Columbia V1Y 9G7) with Taxes "ST-S9-14 HST", and "ST-S9-14 Plain Yard" (9240 Gordon Drive, Kelowna, British Columbia V1Y 9G8) with Taxes "Default Tax Settings".
+ - Have an Estimate work order for "ST-S9-14 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S9-14 Taxed Yard" (tax $12.00) (work order ST-S9-14).
+STEPS
+- Open work order ST-S9-14.
+ - Expand the Customer card.
+ - Pick "ST-S9-14 Plain Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-14 opens.
 Step 2:
  - The Customer card's expanded section shows.
 Step 3:
+ - The field reads "ST-S9-14 Plain Yard".
+ - A success toast reads "Tax changed back to your usual tax." and fades on its own.
+Step 4:
+ - The tax is the customer's "ST-S9-14 PST": $7.00 (7% of $100.00), and the total is $107.00 ($100.00 + $7.00).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S2-06: An address added in the Ship To window is dropped when closed without Save
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-6 Shop", in Canada, with a saved Ship To address "ST-S2-6 Yard" at 206 Lakeshore Road, Kelowna, British Columbia V1Y 3A6, set as its default Ship To.
+STEPS
+- Open the customer page of "ST-S2-6 Shop".
+ - Click "Change".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S2-6 Depot" in Name.
+ - Type "306 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 3B6" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the close X of the "Ship To" window.
+ - Confirm closing.
+ - Click "Change" again.
+ - Click the "Ship To" field.
+Step 1:
+ - The "Ship To" line shows "ST-S2-6 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
  - The Ship To list opens.
 Step 4:
- - The Add Address window opens.
+ - The "Add Address" window opens.
 Step 5:
- - The box is unticked.
+ - Name shows "ST-S2-6 Depot".
 Step 6:
- - Name shows "ST-S5-12 Again".
+ - Address 1 shows "306 Lakeshore Road".
 Step 7:
- - Address 1 shows "512 ellis street".
-Step 8:
  - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1Y 3B6".
 Step 9:
- - ZIP/Postal Code shows "V1Y9C5".
-Step 10:
  - State/Province shows "British Columbia".
+Step 10:
+ - The Add Address window closes and "ST-S2-6 Depot" is in the Ship To list.
 Step 11:
- - "Already saved as ST-S5-12 Yard" shows and the window stays open.
- - The "Ship To" field behind it is unchanged.
+ - A confirmation asks "Are you sure you want to close this dialog?".
+Step 12:
+ - The "Ship To" window closes.
+Step 13:
+ - The "Ship To" window opens.
+Step 14:
+ - The list shows "ST-S2-6 Yard" only: "ST-S2-6 Depot" was not saved.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026

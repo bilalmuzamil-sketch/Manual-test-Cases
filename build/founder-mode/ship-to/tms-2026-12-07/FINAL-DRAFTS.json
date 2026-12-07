@@ -1,12 +1,12 @@
 [
  {
   "key": "ST-S1-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005526,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "New Customer shows Ship To after Bill Invoices To with no help line",
   "preconditions": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'."
   ],
   "steps": [
    "Open Customers.",
@@ -47,12 +47,12 @@
  },
  {
   "key": "ST-S1-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005527,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "Edit Customer shows the Ship To field with its help line",
   "preconditions": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
    "Have a customer created for this test, \"ST-S1-2 Shop\", with no saved Ship To addresses."
   ],
   "steps": [
@@ -375,8 +375,8 @@
  },
  {
   "key": "ST-S1-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005532,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "An address added in Edit Customer is lost when the window is cancelled",
   "preconditions": [
@@ -388,7 +388,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S1-7 Yard\", Address 1 \"107 Orchard Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 1A7\" and State/Province \"British Columbia\".",
+   "Type \"ST-S1-7 Yard\" in Name.",
+   "Type \"107 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 1A7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click \"Cancel\" in the Edit Customer window.",
    "Confirm closing.",
@@ -423,36 +427,60 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S1-7 Yard\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Address 1 shows \"107 Orchard Road\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 1A7\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Add Address window closes.",
      "\"ST-S1-7 Yard\" is listed in the Ship To list."
     ]
    },
    {
-    "step": 7,
+    "step": 11,
     "results": [
      "A confirmation asks \"Are you sure you want to close this dialog?\"."
     ]
    },
    {
-    "step": 8,
+    "step": 12,
     "results": [
      "The Edit Customer window closes."
     ]
    },
    {
-    "step": 9,
+    "step": 13,
     "results": [
      "The Edit Customer window opens."
     ]
    },
    {
-    "step": 10,
+    "step": 14,
     "results": [
      "The list shows only \"ST-S1-7 Shop\" (\"This customer\") and \"Add Address\": \"ST-S1-7 Yard\" was not saved."
     ]
@@ -474,8 +502,8 @@
  },
  {
   "key": "ST-S1-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005533,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "An address added in Edit Customer is saved with Save, not as the default",
   "preconditions": [
@@ -487,7 +515,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S1-8 Yard\", Address 1 \"108 Orchard Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 1A8\" and State/Province \"British Columbia\".",
+   "Type \"ST-S1-8 Yard\" in Name.",
+   "Type \"108 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 1A8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click \"Save\" in the Edit Customer window.",
    "Click \"Edit Customer\" again.",
@@ -521,31 +553,55 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S1-8 Yard\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Address 1 shows \"108 Orchard Road\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 1A8\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Add Address window closes.",
      "The Ship To field still reads \"This customer\"."
     ]
    },
    {
-    "step": 7,
+    "step": 11,
     "results": [
      "The window closes.",
      "The left card shows no \"Ship To\" line: the new address is not the default."
     ]
    },
    {
-    "step": 8,
+    "step": 12,
     "results": [
      "The Edit Customer window opens."
     ]
    },
    {
-    "step": 9,
+    "step": 13,
     "results": [
      "\"ST-S1-8 Yard\" is listed with \"Kelowna, BC\" under it, without a check mark."
     ]
@@ -854,8 +910,8 @@
  },
  {
   "key": "ST-S1-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005537,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "New Customer saves a new address and its default with the customer",
   "preconditions": [
@@ -864,10 +920,16 @@
   "steps": [
    "Open Customers.",
    "Click \"New Customer\".",
-   "Fill in the customer name \"ST-S1-12 Shop\", Country \"Canada\" and every other field the window requires.",
+   "Type \"ST-S1-12 Shop\" in the customer name.",
+   "Pick \"Canada\" in Country.",
+   "Fill in every other field the window requires.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S1-12 Yard\", Address 1 \"112 Orchard Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 2A3\" and State/Province \"British Columbia\".",
+   "Type \"ST-S1-12 Yard\" in Name.",
+   "Type \"112 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 2A3\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "In the \"Ship To\" field, pick \"ST-S1-12 Yard\".",
    "Click \"Save\" in the New Customer window.",
@@ -889,47 +951,83 @@
    {
     "step": 3,
     "results": [
-     "The fields show what was typed."
+     "The customer name shows \"ST-S1-12 Shop\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The list shows the customer row with \"This customer\" under it, and \"Add Address\"."
+     "Country shows \"Canada\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Add Address\" window opens."
+     "Every required field is filled."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "The list shows the customer row with \"This customer\" under it, and \"Add Address\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Add Address window closes."
+     "The \"Add Address\" window opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The field reads \"ST-S1-12 Yard\"."
+     "Name shows \"ST-S1-12 Yard\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The window closes and customer \"ST-S1-12 Shop\" is created."
+     "Address 1 shows \"112 Orchard Road\"."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 2A3\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Add Address window closes."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The field reads \"ST-S1-12 Yard\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The window closes and customer \"ST-S1-12 Shop\" is created."
+    ]
+   },
+   {
+    "step": 16,
     "results": [
      "The left card shows a \"Ship To\" line with \"ST-S1-12 Yard\" and \"112 Orchard Road\"."
     ]
@@ -1306,13 +1404,13 @@
  },
  {
   "key": "ST-S1-17",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005542,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "Edit Customer closes at once when nothing changed",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "Have a customer created for this test, \"ST-S1-17 Shop\", in Canada."
+   "Have a customer created for this test, \"ST-S1-17 Shop\", in Canada, with Phone \"(250) 555-0117\" and Notes \"Gate code 1717\", so the window opens with a formatted phone and notes."
   ],
   "steps": [
    "Open the customer page of \"ST-S1-17 Shop\".",
@@ -1380,8 +1478,8 @@
  },
  {
   "key": "ST-S1-18",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005543,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "Edit Customer asks before closing after a change",
   "preconditions": [
@@ -1393,7 +1491,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S1-18 Yard\", Address 1 \"118 Orchard Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 2A8\" and State/Province \"British Columbia\".",
+   "Type \"ST-S1-18 Yard\" in Name.",
+   "Type \"118 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 2A8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click the close X of the Edit Customer window."
   ],
@@ -1425,17 +1527,41 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S1-18 Yard\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Add Address window closes and \"ST-S1-18 Yard\" is in the Ship To list. No other Edit Customer field was changed."
+     "Address 1 shows \"118 Orchard Road\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 2A8\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Add Address window closes and \"ST-S1-18 Yard\" is in the Ship To list. No other Edit Customer field was changed."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "A confirmation asks \"Are you sure you want to close this dialog?\": the held address counts as a change."
     ]
@@ -1581,13 +1707,13 @@
  },
  {
   "key": "ST-S1-21",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005546,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
   "title": "Edit Work Order closes at once when nothing changed",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
-   "Have an Estimate work order created for this test (work order ST-S1-21)."
+   "Have an Estimate work order created for this test whose Edit Work Order window has text in its notes, \"ST-S1-21 bring the trailer keys\" (work order ST-S1-21)."
   ],
   "steps": [
    "Open work order ST-S1-21.",
@@ -1854,10 +1980,10 @@
  },
  {
   "key": "ST-S2-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005552,
   "folder_path": "Founder Mode (September 2026) > Ship To > Default Ship To on the customer page",
-  "title": "The customer page shows the default Ship To on one line with Change",
+  "title": "The customer page shows the default Ship To as one joined line with Change",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "Have a customer created for this test, \"ST-S2-1 Shop\", with a saved Ship To address \"ST-S2-1 Yard\" at 201 Lakeshore Road, Address 2 \"Gate 4\", Kelowna, British Columbia V1Y 3A1, set as its default Ship To."
@@ -1869,7 +1995,8 @@
    {
     "step": 1,
     "results": [
-     "The left card shows \"Ship To\" with the address on one line: \"ST-S2-1 Yard\" · \"201 Lakeshore Road Gate 4\" · \"Kelowna\", the province and \"V1Y 3A1\".",
+     "The left card shows \"Ship To\" with the address as one joined line, in this order: \"ST-S2-1 Yard\" · \"201 Lakeshore Road Gate 4\" · \"Kelowna\", the province and \"V1Y 3A1\".",
+     "If the line is longer than the card it wraps inside the card: nothing is cut off and no \"…\" appears.",
      "\"Change\" shows beside the address."
     ]
    }
@@ -1891,8 +2018,8 @@
  },
  {
   "key": "ST-S2-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005553,
   "folder_path": "Founder Mode (September 2026) > Ship To > Default Ship To on the customer page",
   "title": "The customer page Ship To line leaves out an empty Address 2",
   "preconditions": [
@@ -1906,7 +2033,8 @@
    {
     "step": 1,
     "results": [
-     "The left card's \"Ship To\" line reads \"ST-S2-2 Yard\" · \"202 Lakeshore Road\" · \"Kelowna\", the province and \"V1Y 3A2\", with nothing between the street and the city."
+     "The left card's \"Ship To\" line reads \"ST-S2-2 Yard\" · \"202 Lakeshore Road\" · \"Kelowna\", the province and \"V1Y 3A2\" as one joined line, with nothing between the street and the city.",
+     "If the line is longer than the card it wraps inside the card: nothing is cut off."
     ]
    }
   ],
@@ -2089,8 +2217,8 @@
  },
  {
   "key": "ST-S2-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005557,
   "folder_path": "Founder Mode (September 2026) > Ship To > Default Ship To on the customer page",
   "title": "An address added in the Ship To window is dropped when closed without Save",
   "preconditions": [
@@ -2102,7 +2230,11 @@
    "Click \"Change\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S2-6 Depot\", Address 1 \"306 Lakeshore Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 3B6\" and State/Province \"British Columbia\".",
+   "Type \"ST-S2-6 Depot\" in Name.",
+   "Type \"306 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 3B6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click the close X of the \"Ship To\" window.",
    "Confirm closing.",
@@ -2137,35 +2269,59 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S2-6 Depot\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Add Address window closes and \"ST-S2-6 Depot\" is in the Ship To list."
+     "Address 1 shows \"306 Lakeshore Road\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A confirmation asks \"Are you sure you want to close this dialog?\"."
+     "City shows \"Kelowna\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The \"Ship To\" window closes."
+     "ZIP/Postal Code shows \"V1Y 3B6\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The \"Ship To\" window opens."
+     "State/Province shows \"British Columbia\"."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Add Address window closes and \"ST-S2-6 Depot\" is in the Ship To list."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "A confirmation asks \"Are you sure you want to close this dialog?\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The \"Ship To\" window closes."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The \"Ship To\" window opens."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "The list shows \"ST-S2-6 Yard\" only: \"ST-S2-6 Depot\" was not saved."
     ]
@@ -2187,8 +2343,8 @@
  },
  {
   "key": "ST-S2-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005558,
   "folder_path": "Founder Mode (September 2026) > Ship To > Default Ship To on the customer page",
   "title": "An address added in the Ship To window is saved but not made default",
   "preconditions": [
@@ -2200,7 +2356,11 @@
    "Click \"Change\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S2-7 Depot\", Address 1 \"307 Lakeshore Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 3B7\" and State/Province \"British Columbia\".",
+   "Type \"ST-S2-7 Depot\" in Name.",
+   "Type \"307 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 3B7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click \"Save\" in the \"Ship To\" window.",
    "Click \"Change\" again.",
@@ -2234,31 +2394,55 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S2-7 Depot\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Address 1 shows \"307 Lakeshore Road\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 3B7\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Add Address window closes.",
      "The field still reads \"ST-S2-7 Yard\"."
     ]
    },
    {
-    "step": 7,
+    "step": 11,
     "results": [
      "The window closes.",
      "The \"Ship To\" line still shows \"ST-S2-7 Yard\"."
     ]
    },
    {
-    "step": 8,
+    "step": 12,
     "results": [
      "The \"Ship To\" window opens."
     ]
    },
    {
-    "step": 9,
+    "step": 13,
     "results": [
      "\"ST-S2-7 Depot\" is listed without a check mark, and \"ST-S2-7 Yard\" keeps the check mark."
     ]
@@ -3064,8 +3248,8 @@
  },
  {
   "key": "ST-S3-09",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005573,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "State/Province for Canada is a searchable list and is required",
   "preconditions": [
@@ -3080,7 +3264,10 @@
    "Type \"alb\" in State/Province.",
    "Pick \"Alberta\".",
    "Clear State/Province.",
-   "Fill in Name \"ST-S3-9 Yard\", Address 1 \"309 Bernard Avenue\", City \"Calgary\" and ZIP/Postal Code \"T2C 4M9\".",
+   "Type \"ST-S3-9 Yard\" in Name.",
+   "Type \"309 Bernard Avenue\" in Address 1.",
+   "Type \"Calgary\" in City.",
+   "Type \"T2C 4M9\" in ZIP/Postal Code.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -3129,11 +3316,29 @@
    {
     "step": 8,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-9 Yard\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "Address 1 shows \"309 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "City shows \"Calgary\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "ZIP/Postal Code shows \"T2C 4M9\"."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "\"Required\" shows under State/Province and the window stays open: nothing is saved."
     ]
@@ -3156,8 +3361,8 @@
  },
  {
   "key": "ST-S3-10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005574,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "For a country without a list State/Province is optional free text",
   "preconditions": [
@@ -3171,7 +3376,11 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Pick \"Germany\" in Country.",
-   "Fill in Name \"ST-S3-10 Berlin\", Address 1 \"Torstrasse 10\", City \"Berlin\" and ZIP/Postal Code \"10119\", leaving State/Province empty.",
+   "Type \"ST-S3-10 Berlin\" in Name.",
+   "Type \"Torstrasse 10\" in Address 1.",
+   "Type \"Berlin\" in City.",
+   "Type \"10119\" in ZIP/Postal Code.",
+   "Leave State/Province empty.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -3208,35 +3417,59 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed; State/Province is empty."
+     "Name shows \"ST-S3-10 Berlin\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Address 1 shows \"Torstrasse 10\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City shows \"Berlin\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"10119\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The fields show what was typed; State/Province is empty."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The window closes with no error: State/Province is optional and \"10119\" is accepted with no format check.",
      "\"ST-S3-10 Berlin\" is in the Ship To list."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "automation": "AUTOMATION: HOLD - every country in the app's list has a State/Province list, so no country shows a free-text State/Province",
   "refs": "SV-13629 (S3-R8 S3-R9)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-2-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-3-new.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "every country in the app's list has a State/Province list (tech plan), waiting on the PO (question 22)",
   "basis": [
    "S3-R8",
    "S3-R9"
   ],
-  "no_manual": false
+  "no_manual": true
  },
  {
   "key": "ST-S3-11",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005575,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "ZIP/Postal Code is required for a country with no format check",
   "preconditions": [
@@ -3249,7 +3482,10 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Pick \"Germany\" in Country.",
-   "Fill in Name \"ST-S3-11 Berlin\", Address 1 \"Torstrasse 11\" and City \"Berlin\", leaving ZIP/Postal Code empty.",
+   "Type \"ST-S3-11 Berlin\" in Name.",
+   "Type \"Torstrasse 11\" in Address 1.",
+   "Type \"Berlin\" in City.",
+   "Leave ZIP/Postal Code empty.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -3286,11 +3522,29 @@
    {
     "step": 6,
     "results": [
-     "ZIP/Postal Code is empty."
+     "Name shows \"ST-S3-11 Berlin\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Address 1 shows \"Torstrasse 11\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City shows \"Berlin\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code is empty."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"Required\" shows under ZIP/Postal Code and the window stays open."
     ]
@@ -3313,8 +3567,8 @@
  },
  {
   "key": "ST-S3-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005576,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "A Canadian postal code of the wrong shape shows Enter a valid postal code",
   "preconditions": [
@@ -3326,7 +3580,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S3-12 Yard\", Address 1 \"312 Bernard Avenue\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 4R\".",
+   "Type \"ST-S3-12 Yard\" in Name.",
+   "Type \"312 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4R\" in ZIP/Postal Code.",
    "Click \"Save\".",
    "Change ZIP/Postal Code to \"V1Y 4R2\".",
    "Click \"Save\"."
@@ -3359,23 +3617,48 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed; Country reads \"Canada\"."
+     "Name shows \"ST-S3-12 Yard\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Enter a valid postal code\" shows under ZIP/Postal Code and the window stays open."
+     "Address 1 shows \"312 Bernard Avenue\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The message under ZIP/Postal Code goes away."
+     "City shows \"Kelowna\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 4R\".",
+     "The fields show what was typed; Country reads \"Canada\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Enter a valid postal code\" shows under ZIP/Postal Code and the window stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The message under ZIP/Postal Code goes away."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The window closes and \"ST-S3-12 Yard\" is in the Ship To list."
     ]
@@ -3397,8 +3680,8 @@
  },
  {
   "key": "ST-S3-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005577,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "A US ZIP of the wrong shape shows Enter a valid ZIP code",
   "preconditions": [
@@ -3411,7 +3694,11 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Pick \"United States\" in Country.",
-   "Fill in Name \"ST-S3-13 Spokane\", Address 1 \"313 Division Street\", City \"Spokane\", State/Province \"Washington\" and ZIP/Postal Code \"9920\".",
+   "Type \"ST-S3-13 Spokane\" in Name.",
+   "Type \"313 Division Street\" in Address 1.",
+   "Type \"Spokane\" in City.",
+   "Pick \"Washington\" in State/Province.",
+   "Type \"9920\" in ZIP/Postal Code.",
    "Click \"Save\".",
    "Change ZIP/Postal Code to \"99201-1234\".",
    "Click \"Save\"."
@@ -3450,23 +3737,47 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-13 Spokane\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Enter a valid ZIP code\" shows under ZIP/Postal Code and the window stays open."
+     "Address 1 shows \"313 Division Street\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "ZIP/Postal Code reads \"99201-1234\"."
+     "City shows \"Spokane\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "State/Province shows \"Washington\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "ZIP/Postal Code shows \"9920\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"Enter a valid ZIP code\" shows under ZIP/Postal Code and the window stays open."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "ZIP/Postal Code reads \"99201-1234\"."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The window closes: \"99201-1234\" is accepted.",
      "\"ST-S3-13 Spokane\" is in the Ship To list."
@@ -3632,8 +3943,8 @@
  },
  {
   "key": "ST-S3-16",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005580,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "Contact Phone is optional and formatted like the customer's phone",
   "preconditions": [
@@ -3647,7 +3958,11 @@
    "Click \"Add Address\".",
    "Type \"2505550116\" in Contact Phone.",
    "Clear Contact Phone.",
-   "Fill in Name \"ST-S3-16 Yard\", Address 1 \"316 Bernard Avenue\", City \"Kelowna\", ZIP/Postal Code \"V1Y 5B6\" and State/Province \"British Columbia\".",
+   "Type \"ST-S3-16 Yard\" in Name.",
+   "Type \"316 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 5B6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -3690,11 +4005,35 @@
    {
     "step": 7,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-16 Yard\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "Address 1 shows \"316 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 5B6\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The window closes with no error: Contact Phone is optional.",
      "\"ST-S3-16 Yard\" is in the Ship To list."
@@ -3785,8 +4124,8 @@
  },
  {
   "key": "ST-S3-18",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005582,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "A second address at the same street, city and postal code is refused",
   "preconditions": [
@@ -3798,7 +4137,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S3-18 Copy\", Address 1 \"318  BERNARD avenue\" (two spaces), City \"KELOWNA\", State/Province \"British Columbia\" and ZIP/Postal Code \"v1y5b8\".",
+   "Type \"ST-S3-18 Copy\" in Name.",
+   "Type \"318  BERNARD avenue\" in Address 1, with two spaces after \"318\".",
+   "Type \"KELOWNA\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"v1y5b8\" in ZIP/Postal Code.",
    "Click \"Save\".",
    "Change City to \"Vernon\".",
    "Click \"Save\"."
@@ -3831,23 +4174,47 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-18 Copy\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Already saved as ST-S3-18 Yard\" shows under Address 1 and the window stays open."
+     "Address 1 shows \"318  BERNARD avenue\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "City reads \"Vernon\"."
+     "City shows \"KELOWNA\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"v1y5b8\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Already saved as ST-S3-18 Yard\" shows under Address 1 and the window stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "City reads \"Vernon\"."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The window closes: with a different city it is a new address.",
      "The Ship To list shows both \"ST-S3-18 Yard\" and \"ST-S3-18 Copy\"."
@@ -3870,8 +4237,8 @@
  },
  {
   "key": "ST-S3-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005583,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "Saving the customer's own address asks to use This customer instead",
   "preconditions": [
@@ -3883,7 +4250,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S3-19 Same\", Address 1 \"319, BERNARD Avenue\", City \"kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y5B9\".",
+   "Type \"ST-S3-19 Same\" in Name.",
+   "Type \"319, BERNARD Avenue\" in Address 1.",
+   "Type \"kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y5B9\" in ZIP/Postal Code.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -3914,11 +4285,35 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-19 Same\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Address 1 shows \"319, BERNARD Avenue\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y5B9\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The window asks \"This is the customer's own address. Use This customer instead?\" with \"Keep This Address\" and \"Use This Customer\"."
     ]
@@ -3940,8 +4335,8 @@
  },
  {
   "key": "ST-S3-20",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005584,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "Keep This Address saves the customer's own address as typed",
   "preconditions": [
@@ -3953,7 +4348,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S3-20 Same\", Address 1 \"320 Bernard Avenue\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 6A1\".",
+   "Type \"ST-S3-20 Same\" in Name.",
+   "Type \"320 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6A1\" in ZIP/Postal Code.",
    "Click \"Save\".",
    "Click \"Keep This Address\"."
   ],
@@ -3985,17 +4384,41 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-20 Same\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The question \"This is the customer's own address. Use This customer instead?\" shows."
+     "Address 1 shows \"320 Bernard Avenue\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6A1\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The question \"This is the customer's own address. Use This customer instead?\" shows."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The window closes.",
      "\"ST-S3-20 Same\" is in the Ship To list."
@@ -4014,8 +4437,8 @@
  },
  {
   "key": "ST-S3-21",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005585,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
   "title": "Use This Customer sets the work order's Ship To to This customer",
   "preconditions": [
@@ -4028,7 +4451,11 @@
    "Expand the Customer card.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S3-21 Same\", Address 1 \"321 Bernard Avenue\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 6A2\".",
+   "Type \"ST-S3-21 Same\" in Name.",
+   "Type \"321 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6A2\" in ZIP/Postal Code.",
    "Click \"Save\".",
    "Click \"Use This Customer\"."
   ],
@@ -4060,17 +4487,41 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S3-21 Same\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The question \"This is the customer's own address. Use This customer instead?\" shows."
+     "Address 1 shows \"321 Bernard Avenue\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6A2\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The question \"This is the customer's own address. Use This customer instead?\" shows."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The window closes.",
      "The \"Ship To\" field reads \"This customer\".",
@@ -4838,8 +5289,8 @@
  },
  {
   "key": "ST-S4-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005598,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "An address used before with a tax brings that tax pre-selected",
   "preconditions": [
@@ -4853,7 +5304,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S4-2 Yard\", Address 1 \"402 QUARRY lane\", City \"kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"v1y7a2\"."
+   "Type \"ST-S4-2 Yard\" in Name.",
+   "Type \"402 QUARRY lane\" in Address 1.",
+   "Type \"kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"v1y7a2\" in ZIP/Postal Code."
   ],
   "expected": [
    {
@@ -4883,6 +5338,31 @@
    {
     "step": 5,
     "results": [
+     "Name shows \"ST-S4-2 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"402 QUARRY lane\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"v1y7a2\".",
      "Taxes reads \"ST-S4-2 New (12%)\", the tax of the most recently updated document at that street, city and postal code."
     ]
    }
@@ -4899,8 +5379,8 @@
  },
  {
   "key": "ST-S4-03",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005599,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "A tax already picked is not replaced by the earlier tax",
   "preconditions": [
@@ -4915,7 +5395,11 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Pick \"ST-S4-3 Picked (5%)\" in Taxes.",
-   "Fill in Name \"ST-S4-3 Yard\", Address 1 \"403 Quarry Lane\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 7A3\"."
+   "Type \"ST-S4-3 Yard\" in Name.",
+   "Type \"403 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 7A3\" in ZIP/Postal Code."
   ],
   "expected": [
    {
@@ -4951,6 +5435,31 @@
    {
     "step": 6,
     "results": [
+     "Name shows \"ST-S4-3 Yard\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Address 1 shows \"403 Quarry Lane\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 7A3\".",
      "Taxes still reads \"ST-S4-3 Picked (5%)\"."
     ]
    }
@@ -4967,8 +5476,8 @@
  },
  {
   "key": "ST-S4-04",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005600,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "The same postal code on another street shows a gray Used before hint",
   "preconditions": [
@@ -4982,7 +5491,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S4-4 Yard\", Address 1 \"1500 Water Street\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 7A4\"."
+   "Type \"ST-S4-4 Yard\" in Name.",
+   "Type \"1500 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 7A4\" in ZIP/Postal Code."
   ],
   "expected": [
    {
@@ -5012,6 +5525,31 @@
    {
     "step": 5,
     "results": [
+     "Name shows \"ST-S4-4 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"1500 Water Street\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 7A4\".",
      "A gray line under Taxes reads \"Used before in V1Y 7A4: ST-S4-4 HST (12%)\".",
      "Taxes still reads \"Default Tax Settings\": nothing was selected."
     ]
@@ -5032,8 +5570,8 @@
  },
  {
   "key": "ST-S4-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005601,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "No Used before hint shows for the tax that was pre-selected",
   "preconditions": [
@@ -5047,7 +5585,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S4-5 Yard\", Address 1 \"405 Quarry Lane\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 7A5\"."
+   "Type \"ST-S4-5 Yard\" in Name.",
+   "Type \"405 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 7A5\" in ZIP/Postal Code."
   ],
   "expected": [
    {
@@ -5077,6 +5619,31 @@
    {
     "step": 5,
     "results": [
+     "Name shows \"ST-S4-5 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"405 Quarry Lane\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 7A5\".",
      "Taxes reads \"ST-S4-5 HST (12%)\", pre-selected.",
      "No \"Used before in V1Y 7A5\" line shows under Taxes."
     ]
@@ -5232,8 +5799,8 @@
  },
  {
   "key": "ST-S4-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005604,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "Saving a tax deleted in another tab is refused",
   "preconditions": [
@@ -5246,7 +5813,11 @@
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S4-8 Yard\", Address 1 \"408 Quarry Lane\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 7A8\".",
+   "Type \"ST-S4-8 Yard\" in Name.",
+   "Type \"408 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 7A8\" in ZIP/Postal Code.",
    "Pick \"ST-S4-8 Gone (9%)\" in Taxes.",
    "In a second browser tab, open Settings → Taxes.",
    "Delete \"ST-S4-8 Gone\".",
@@ -5280,29 +5851,53 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S4-8 Yard\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Taxes reads \"ST-S4-8 Gone (9%)\"."
+     "Address 1 shows \"408 Quarry Lane\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"ST-S4-8 Gone\" is listed."
+     "City shows \"Kelowna\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The tax is deleted."
+     "State/Province shows \"British Columbia\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 7A8\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Taxes reads \"ST-S4-8 Gone (9%)\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"ST-S4-8 Gone\" is listed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The tax is deleted."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The save is refused with \"That tax no longer exists. Choose another tax.\"",
      "The Add Address window stays open."
@@ -5354,22 +5949,30 @@
  },
  {
   "key": "ST-S4-10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005606,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
-  "title": "Without Work orders Create & Edit no tax is pre-selected or hinted",
+  "title": "Without Work orders Create & Edit a used address gets no tax",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
    "Have a tax created for this test, \"ST-S4-10 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-10 Owner\", with an Estimate work order whose one-off Ship To is 410 Quarry Lane, Kelowna, British Columbia V1Y 8A1 with Taxes \"ST-S4-10 HST\".",
-   "Have another customer created for this test, \"ST-S4-10 Shop\", in Canada."
+   "Have a customer created for this test, \"ST-S4-10 Owner\", with an Estimate work order whose one-off Ship To is 410 Quarry Lane, Kelowna, British Columbia V1Y 8A1 with Taxes \"ST-S4-10 HST\", so this address has been used with a tax before.",
+   "Have another customer created for this test, \"ST-S4-10 Shop\", in Canada, with no saved Ship To addresses."
   ],
   "steps": [
    "Open the customer page of \"ST-S4-10 Shop\".",
    "Click \"Edit Customer\".",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S4-10 Yard\", Address 1 \"410 Quarry Lane\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 8A1\"."
+   "Type \"ST-S4-10 Yard\" in Name.",
+   "Type \"410 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 8A1\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field."
   ],
   "expected": [
    {
@@ -5399,21 +6002,72 @@
    {
     "step": 5,
     "results": [
-     "Taxes stays on \"Default Tax Settings\" and no \"Used before in\" line shows."
+     "Name shows \"ST-S4-10 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"410 Quarry Lane\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 8A1\".",
+     "Taxes is disabled and stays on \"Default Tax Settings\": no tax is pre-selected."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Add Address window closes."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Edit Customer window closes."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"ST-S4-10 Yard\" is listed with \"Kelowna, BC\" under its name and no tax after it: no tax was saved with the address."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
-  "refs": "SV-13630, SV-13856 (S4-N1 S4-R2 S4-R3)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13630, SV-13856 (S4-N1 S4-R2)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-3-limited.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-notes-1-new.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 7)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S4-N1",
-   "VT-SV-13856"
+   "S4-R2",
+   "S6-R2",
+   "PO-A7"
   ],
   "no_manual": false
  },
@@ -5755,8 +6409,8 @@
  },
  {
   "key": "ST-S5-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005613,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "A ticked new address is saved to the customer and used on the work order",
   "preconditions": [
@@ -5769,7 +6423,11 @@
    "Expand the Customer card.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S5-7 Yard\", Address 1 \"507 Ellis Street\", City \"Kelowna\", ZIP/Postal Code \"V1Y 9A7\" and State/Province \"British Columbia\".",
+   "Type \"ST-S5-7 Yard\" in Name.",
+   "Type \"507 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 9A7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\".",
    "Open the customer page of \"ST-S5-7 Shop\".",
    "Click \"Edit Customer\".",
@@ -5803,29 +6461,53 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S5-7 Yard\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The window closes and the \"Ship To\" field reads \"ST-S5-7 Yard\" with \"507 Ellis Street, Kelowna\" under it."
+     "Address 1 shows \"507 Ellis Street\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The customer page opens."
+     "City shows \"Kelowna\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Edit Customer window opens."
+     "ZIP/Postal Code shows \"V1Y 9A7\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The window closes and the \"Ship To\" field reads \"ST-S5-7 Yard\" with \"507 Ellis Street, Kelowna\" under it."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "\"ST-S5-7 Yard\" is listed as a saved address: it was saved at once."
     ]
@@ -5844,8 +6526,8 @@
  },
  {
   "key": "ST-S5-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005614,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "An unticked new address is a one-off for this work order only",
   "preconditions": [
@@ -5860,7 +6542,12 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Untick \"Save to this customer's Ship To addresses\".",
-   "Fill in Name \"ST-S5-8 Boat Launch\", Address 1 \"13211 Lakeshore Drive\", City \"Summerland\", ZIP/Postal Code \"V0H 1Z8\", State/Province \"British Columbia\" and Taxes \"ST-S5-8 HST (12%)\".",
+   "Type \"ST-S5-8 Boat Launch\" in Name.",
+   "Type \"13211 Lakeshore Drive\" in Address 1.",
+   "Type \"Summerland\" in City.",
+   "Type \"V0H 1Z8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Pick \"ST-S5-8 HST (12%)\" in Taxes.",
    "Click \"Save\".",
    "Click the \"Ship To\" field.",
    "Open the customer page of \"ST-S5-8 Shop\".",
@@ -5901,36 +6588,66 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S5-8 Boat Launch\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The window closes and the field reads \"ST-S5-8 Boat Launch\" with \"13211 Lakeshore Drive, Summerland\" under it."
+     "Address 1 shows \"13211 Lakeshore Drive\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "City shows \"Summerland\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V0H 1Z8\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Taxes shows \"ST-S5-8 HST (12%)\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The window closes and the field reads \"ST-S5-8 Boat Launch\" with \"13211 Lakeshore Drive, Summerland\" under it."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "Right after the \"ST-S5-8 Shop\" row, a row reads \"ST-S5-8 Boat Launch\" with \"Summerland, BC · ST-S5-8 HST (12%)\", a check mark and an edit icon.",
      "\"ST-S5-8 Yard\" follows it as a saved address."
     ]
    },
    {
-    "step": 9,
+    "step": 14,
     "results": [
      "The customer page opens."
     ]
    },
    {
-    "step": 10,
+    "step": 15,
     "results": [
      "The Edit Customer window opens."
     ]
    },
    {
-    "step": 11,
+    "step": 16,
     "results": [
      "Only \"ST-S5-8 Yard\" is listed as a saved address: \"ST-S5-8 Boat Launch\" was not saved to the customer."
     ]
@@ -6234,8 +6951,8 @@
  },
  {
   "key": "ST-S5-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005618,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "A one-off address matching a saved address is refused",
   "preconditions": [
@@ -6249,7 +6966,11 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Untick \"Save to this customer's Ship To addresses\".",
-   "Fill in Name \"ST-S5-12 Again\", Address 1 \"512 ellis street\", City \"Kelowna\", ZIP/Postal Code \"V1Y9C5\" and State/Province \"British Columbia\".",
+   "Type \"ST-S5-12 Again\" in Name.",
+   "Type \"512 ellis street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y9C5\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -6286,11 +7007,35 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S5-12 Again\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Address 1 shows \"512 ellis street\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y9C5\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "\"Already saved as ST-S5-12 Yard\" shows and the window stays open.",
      "The \"Ship To\" field behind it is unchanged."
@@ -6309,8 +7054,8 @@
  },
  {
   "key": "ST-S5-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005619,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "Typing in Ship To narrows the saved addresses by name, street or city",
   "preconditions": [
@@ -6355,19 +7100,22 @@
    {
     "step": 5,
     "results": [
-     "Only \"ST-S5-13 Quarry\" is listed among the saved addresses."
+     "Only \"ST-S5-13 Quarry\" is listed among the saved addresses.",
+     "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Only \"ST-S5-13 Quarry\" is listed: the street matched."
+     "Only \"ST-S5-13 Quarry\" is listed: the street matched.",
+     "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Only \"ST-S5-13 Ridge\" is listed: the city matched."
+     "Only \"ST-S5-13 Ridge\" is listed: the city matched.",
+     "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
     ]
    }
   ],
@@ -6718,8 +7466,8 @@
  },
  {
   "key": "ST-S5-21",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005627,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "Without Customers Create & Edit Add Address makes a one-off only",
   "preconditions": [
@@ -6732,7 +7480,11 @@
    "Expand the Customer card.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S5-21 Site\", Address 1 \"621 Ellis Street\", City \"Kelowna\", ZIP/Postal Code \"V1Y 8D5\" and State/Province \"British Columbia\".",
+   "Type \"ST-S5-21 Site\" in Name.",
+   "Type \"621 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 8D5\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\".",
    "Click the \"Ship To\" field."
   ],
@@ -6764,17 +7516,41 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S5-21 Site\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field reads \"ST-S5-21 Site\"."
+     "Address 1 shows \"621 Ellis Street\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 8D5\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The field reads \"ST-S5-21 Site\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "\"ST-S5-21 Site\" shows as the one-off row, with an edit icon.",
      "\"ST-S5-21 Yard\" still has no edit icon."
@@ -6797,8 +7573,8 @@
  },
  {
   "key": "ST-S5-22",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005628,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the work order and part sale Customer card",
   "title": "A Counter Sale part sale makes Add Address a one-off",
   "preconditions": [
@@ -6811,7 +7587,11 @@
    "Expand the Customer card.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S5-22 Drop\", Address 1 \"522 Ellis Street\", City \"Kelowna\", ZIP/Postal Code \"V1Y 8D6\" and State/Province \"British Columbia\".",
+   "Type \"ST-S5-22 Drop\" in Name.",
+   "Type \"522 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 8D6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\"."
   ],
   "expected": [
@@ -6842,11 +7622,35 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S5-22 Drop\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Address 1 shows \"522 Ellis Street\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 8D6\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The field reads \"ST-S5-22 Drop\" and the address is a one-off row for this part sale."
     ]
@@ -8711,8 +9515,8 @@
  },
  {
   "key": "ST-S6-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005654,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
   "title": "An address this customer already has is never suggested",
   "preconditions": [
@@ -8760,13 +9564,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 16)",
   "refs": "SV-13632 (S6-N1)",
   "pictures": [],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "waiting on the PO (question 16)",
   "basis": [
-   "S6-N1"
+   "S6-N1",
+   "TP-21",
+   "Q16"
   ],
   "no_manual": false
  },
@@ -8833,34 +9639,67 @@
  },
  {
   "key": "ST-S6-21",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005656,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
   "title": "A main address with a region outside its country's list is not suggested",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "This check needs a customer whose own address holds a State/Province outside its country's list, which only older data can hold."
+   "Have a customer created for this test, \"ST-S6-21 Shop\", in Canada.",
+   "Have a customer created for this test, \"ST-S6-21 Quorvane Fleet\", whose own address is 621 Pandosy Street, Kelowna, ZIP/Postal Code 99202, Country \"United States\" and State/Province \"British Columbia\" (in New Customer pick Country \"Canada\", pick State/Province \"British Columbia\", then change Country to \"United States\" and save).",
+   "Have a customer created for this test, \"ST-S6-21 Quorvane Yards\", whose own address is complete (721 Pandosy Street, Kelowna, British Columbia V1Y 2M7, Canada), so a match still shows."
   ],
   "steps": [
-   "In Add Address, type the start of that customer's name in Name."
+   "Open the customer page of \"ST-S6-21 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"quorva\" in Name and wait a moment."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "That customer's main address is not suggested."
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"ST-S6-21 Quorvane Yards\" is suggested.",
+     "\"ST-S6-21 Quorvane Fleet\" is not suggested: its State/Province is not one of its country's."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs an address saved before these checks existed; a tester cannot create one",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13632 (S6-N2)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "needs an address saved before these checks existed; a tester cannot create one",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "S6-N2"
+   "S6-N2",
+   "PO-A10",
+   "TP-02"
   ],
-  "no_manual": true
+  "no_manual": false
  },
  {
   "key": "ST-S6-22",
@@ -8965,13 +9804,13 @@
  },
  {
   "key": "ST-S6-24",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005659,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
   "title": "Another organization's customers are never suggested",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "Have access to a second organization with a customer named \"ST-S6-24 Wexmoral Other Org\".",
+   "Have a second organization you can sign in to, with a customer named \"ST-S6-24 Wexmoral Other Org\" that has a full address.",
    "In the organization under test, have a customer created for this test, \"ST-S6-24 Shop\", in Canada, and another customer \"ST-S6-24 Wexmoral Fleet\" with a full address."
   ],
   "steps": [
@@ -9014,25 +9853,28 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
-  "refs": "SV-13632, SV-13851 (S6-R6)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632, SV-13851 (S6-N5 S6-R6)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 9)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "VT-SV-13851"
+   "S6-N5",
+   "S6-R6",
+   "PO-A9"
   ],
   "no_manual": false
  },
  {
   "key": "ST-S6-25",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005660,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
   "title": "A saved address with no tax shows its city line in the list",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
-   "Have a customer created for this test, \"ST-S6-25 Shop\", with a saved Ship To address \"ST-S6-25 Yard\" at 625 Pandosy Street, Kelowna, British Columbia V1Y 2M5 with Taxes \"Default Tax Settings\".",
+   "Have a tax created for this test, \"ST-S6-25 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-25 Shop\", with two saved Ship To addresses: \"ST-S6-25 Yard\" at 625 Pandosy Street, Kelowna, British Columbia V1Y 2M5 with Taxes \"Default Tax Settings\", and \"ST-S6-25 Lake Yard\" at 725 Pandosy Street, Kelowna, British Columbia V1Y 2M6 with Taxes \"ST-S6-25 HST\".",
    "Have an Estimate work order for \"ST-S6-25 Shop\" created for this test (work order ST-S6-25)."
   ],
   "steps": [
@@ -9056,21 +9898,23 @@
    {
     "step": 3,
     "results": [
-     "\"ST-S6-25 Yard\" shows \"Kelowna, BC\" under its name, with the tax part as the PO's answer to question 13 says."
+     "\"ST-S6-25 Lake Yard\" shows \"Kelowna, BC · ST-S6-25 HST (12%)\" under its name.",
+     "\"ST-S6-25 Yard\" shows \"Kelowna, BC\" alone under its name, with no \" · \" and no tax after it."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 13)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13632 (S6-R2)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-1-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-2-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-list-1-new.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 13)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "S6-R2"
+   "S6-R2",
+   "PO-A13"
   ],
   "no_manual": false
  },
@@ -9276,8 +10120,8 @@
  },
  {
   "key": "ST-S7-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005665,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
   "title": "Add Address in Edit Asset is saved to the customer with the asset's Save",
   "preconditions": [
@@ -9289,7 +10133,11 @@
    "Open Edit Asset.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S7-5 Fort Smith Job Site\", Address 1 \"88 McDougal Road\", City \"Fort Smith\", ZIP/Postal Code \"X0E 0P0\" and State/Province \"Northwest Territories\".",
+   "Type \"ST-S7-5 Fort Smith Job Site\" in Name.",
+   "Type \"88 McDougal Road\" in Address 1.",
+   "Type \"Fort Smith\" in City.",
+   "Type \"X0E 0P0\" in ZIP/Postal Code.",
+   "Pick \"Northwest Territories\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click \"Save\" in the Edit Asset window.",
    "Open the customer page of \"ST-S7-5 Shop\".",
@@ -9324,35 +10172,59 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S7-5 Fort Smith Job Site\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field reads \"ST-S7-5 Fort Smith Job Site\"."
+     "Address 1 shows \"88 McDougal Road\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The asset details show \"Ship To: ST-S7-5 Fort Smith Job Site\"."
+     "City shows \"Fort Smith\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The customer page opens."
+     "ZIP/Postal Code shows \"X0E 0P0\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Edit Customer window opens."
+     "State/Province shows \"Northwest Territories\"."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The field reads \"ST-S7-5 Fort Smith Job Site\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The asset details show \"Ship To: ST-S7-5 Fort Smith Job Site\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "\"ST-S7-5 Fort Smith Job Site\" is a saved address of the customer."
     ]
@@ -9374,8 +10246,8 @@
  },
  {
   "key": "ST-S7-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005666,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
   "title": "Add Address in Edit Asset is dropped when the asset is not saved",
   "preconditions": [
@@ -9387,7 +10259,11 @@
    "Open Edit Asset.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S7-6 Site\", Address 1 \"706 Main Street\", City \"Vernon\", ZIP/Postal Code \"V1T 3B6\" and State/Province \"British Columbia\".",
+   "Type \"ST-S7-6 Site\" in Name.",
+   "Type \"706 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Type \"V1T 3B6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click \"Cancel\" in the Edit Asset window.",
    "Open the customer page of \"ST-S7-6 Shop\".",
@@ -9422,35 +10298,59 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S7-6 Site\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field reads \"ST-S7-6 Site\"."
+     "Address 1 shows \"706 Main Street\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The window closes (after a confirmation, if one is shown)."
+     "City shows \"Vernon\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The customer page opens."
+     "ZIP/Postal Code shows \"V1T 3B6\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Edit Customer window opens."
+     "State/Province shows \"British Columbia\"."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The field reads \"ST-S7-6 Site\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The window closes (after a confirmation, if one is shown)."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "\"ST-S7-6 Site\" is not a saved address: nothing was saved."
     ]
@@ -9472,8 +10372,8 @@
  },
  {
   "key": "ST-S7-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005667,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
   "title": "A held address in Edit Asset opens Edit Address with Delete from its edit icon",
   "preconditions": [
@@ -9485,7 +10385,11 @@
    "Open Edit Asset.",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Fill in Name \"ST-S7-7 Site\", Address 1 \"707 Main Street\", City \"Vernon\", ZIP/Postal Code \"V1T 3B7\" and State/Province \"British Columbia\".",
+   "Type \"ST-S7-7 Site\" in Name.",
+   "Type \"707 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Type \"V1T 3B7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\" in the Add Address window.",
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-S7-7 Site\"."
@@ -9518,23 +10422,47 @@
    {
     "step": 5,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S7-7 Site\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field reads \"ST-S7-7 Site\"."
+     "Address 1 shows \"707 Main Street\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"ST-S7-7 Site\" is listed with a check mark and an edit icon."
+     "City shows \"Vernon\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "ZIP/Postal Code shows \"V1T 3B7\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The field reads \"ST-S7-7 Site\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"ST-S7-7 Site\" is listed with a check mark and an edit icon."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The \"Edit Address\" window opens with a red \"Delete\" at the bottom left."
     ]
@@ -9985,28 +10913,49 @@
  },
  {
   "key": "ST-S7-14",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005674,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
-  "title": "Merging assets keeps the destination's Ship To",
+  "title": "Merge on the asset page keeps the kept asset's Ship To",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.",
    "Have a customer created for this test, \"ST-S7-14 Shop\", with two saved Ship To addresses, \"ST-S7-14 Keep Yard\" (714 Main Street, Vernon, British Columbia V1T 4A4) and \"ST-S7-14 Drop Yard\" (814 Main Street, Vernon, British Columbia V1T 4B4).",
    "\"ST-S7-14 Shop\" has two assets: \"ST-S7-14 Destination\" with Ship To \"ST-S7-14 Keep Yard\", and \"ST-S7-14 Merged\" with Ship To \"ST-S7-14 Drop Yard\"."
   ],
   "steps": [
-   "Merge asset \"ST-S7-14 Merged\" into \"ST-S7-14 Destination\" with the asset merge.",
+   "Open asset \"ST-S7-14 Merged\".",
+   "Click \"Merge\".",
+   "Pick \"ST-S7-14 Destination\" as the asset to keep.",
+   "Confirm the merge.",
    "Open asset \"ST-S7-14 Destination\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The merge completes and \"ST-S7-14 Destination\" remains."
+     "The asset page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The merge window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"ST-S7-14 Destination\" is picked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The merge completes and \"ST-S7-14 Destination\" remains."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The asset details show \"Ship To: ST-S7-14 Keep Yard\"."
     ]
@@ -10024,28 +10973,49 @@
  },
  {
   "key": "ST-S7-15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005675,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
-  "title": "Merging into an asset with no Ship To takes the merged asset's",
+  "title": "Merge into an asset with no Ship To takes the merged asset's",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.",
    "Have a customer created for this test, \"ST-S7-15 Shop\", with a saved Ship To address \"ST-S7-15 Yard\" (715 Main Street, Vernon, British Columbia V1T 4A5).",
    "\"ST-S7-15 Shop\" has two assets: \"ST-S7-15 Destination\" with no Ship To, and \"ST-S7-15 Merged\" with Ship To \"ST-S7-15 Yard\"."
   ],
   "steps": [
-   "Merge asset \"ST-S7-15 Merged\" into \"ST-S7-15 Destination\" with the asset merge.",
+   "Open asset \"ST-S7-15 Merged\".",
+   "Click \"Merge\".",
+   "Pick \"ST-S7-15 Destination\" as the asset to keep.",
+   "Confirm the merge.",
    "Open asset \"ST-S7-15 Destination\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The merge completes and \"ST-S7-15 Destination\" remains."
+     "The asset page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The merge window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"ST-S7-15 Destination\" is picked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The merge completes and \"ST-S7-15 Destination\" remains."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The asset details show \"Ship To: ST-S7-15 Yard\"."
     ]
@@ -10160,13 +11130,14 @@
  },
  {
   "key": "ST-S7-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005679,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
   "title": "Changing an asset's VIN keeps its Ship To",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
-   "Have a customer created for this test, \"ST-S7-19 Shop\", with a saved Ship To address \"ST-S7-19 Yard\" (719 Main Street, Vernon, British Columbia V1T 4A9) and an asset \"ST-S7-19 Unit\" with Ship To \"ST-S7-19 Yard\"."
+   "Have a customer created for this test, \"ST-S7-19 Shop\", with a saved Ship To address \"ST-S7-19 Yard\" (719 Main Street, Vernon, British Columbia V1T 4A9) and an asset \"ST-S7-19 Unit\" with Ship To \"ST-S7-19 Yard\".",
+   "Make sure no other asset in the organization has the VIN 1HGBH41JXMN109186, so the change does not merge assets."
   ],
   "steps": [
    "Open asset \"ST-S7-19 Unit\".",
@@ -10200,13 +11171,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
-  "refs": "SV-13633, SV-13853 (S7-R4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633, SV-13853 (S7-R10)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 6)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "VT-SV-13853"
+   "S7-R10",
+   "PO-A6"
   ],
   "no_manual": false
  },
@@ -11353,8 +12325,8 @@
  },
  {
   "key": "ST-S9-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005702,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
   "title": "A one-off address applies the tax chosen with it",
   "preconditions": [
@@ -11370,7 +12342,12 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Untick \"Save to this customer's Ship To addresses\".",
-   "Fill in Name \"ST-S9-2 Site\", Address 1 \"920 Gordon Drive\", City \"Kelowna\", ZIP/Postal Code \"V1Y 9F2\", State/Province \"British Columbia\" and Taxes \"ST-S9-2 HST (12%)\".",
+   "Type \"ST-S9-2 Site\" in Name.",
+   "Type \"920 Gordon Drive\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 9F2\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Pick \"ST-S9-2 HST (12%)\" in Taxes.",
    "Click \"Save\".",
    "Open the Finance tab."
   ],
@@ -11408,17 +12385,47 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S9-2 Site\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A toast reads \"Tax changed to ST-S9-2 HST (12%).\""
+     "Address 1 shows \"920 Gordon Drive\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 9F2\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Taxes shows \"ST-S9-2 HST (12%)\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "A toast reads \"Tax changed to ST-S9-2 HST (12%).\""
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The tax is $12.00 (12% of $100.00) and the total $112.00."
     ]
@@ -11621,10 +12628,10 @@
  },
  {
   "key": "ST-S9-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005706,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
-  "title": "A Ship To with Default Tax Settings never changes the tax",
+  "title": "A Ship To with no tax picked over This customer keeps the customer's tax",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
@@ -11654,7 +12661,8 @@
    {
     "step": 3,
     "results": [
-     "The field reads \"ST-S9-6 Yard\". No \"Tax changed\" toast shows."
+     "The field reads \"ST-S9-6 Yard\".",
+     "No \"Tax changed\" toast shows: the tax did not move."
     ]
    },
    {
@@ -11740,13 +12748,14 @@
  },
  {
   "key": "ST-S9-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005708,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
   "title": "With no tax left the toast says the tax changed back",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location that has no tax of its own.",
+   "Make sure the organization has no organization-wide default tax set, so no tax applies after the location's.",
    "Have a tax created for this test, \"ST-S9-8 HST\" at 12%.",
    "Have a customer created for this test, \"ST-S9-8 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S9-8 Yard\" (980 Gordon Drive, Kelowna, British Columbia V1Y 9F8) with Taxes \"ST-S9-8 HST\".",
    "Have an Estimate work order for \"ST-S9-8 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-8 Yard\" (tax $12.00) (work order ST-S9-8)."
@@ -12027,10 +13036,10 @@
  },
  {
   "key": "ST-S9-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005713,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
-  "title": "Switching to a Ship To with no tax after one with a tax",
+  "title": "Switching to a Ship To with no tax brings back the location tax",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
@@ -12060,28 +13069,31 @@
    {
     "step": 3,
     "results": [
-     "The field reads \"ST-S9-13 Plain Yard\"; the toast, if any, is the one the PO's answer to question 2 names."
+     "The field reads \"ST-S9-13 Plain Yard\".",
+     "A success toast reads \"Tax changed back to your usual tax.\" and fades on its own."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The tax is as the PO's answer to question 2 says: kept at $12.00 (total $112.00) or back to the location's $5.00 (total $105.00)."
+     "The Ship To's 12% tax is gone: the tax is the location's tax, $5.00 (5% of $100.00), and the total is $105.00 ($100.00 + $5.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13635 (S9-N3 S9-R3 S9-R6)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-1-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-2-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-hand-1-new.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 2)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-N3",
-   "S9-R3"
+   "S9-R6",
+   "S9-R3",
+   "PO-A2"
   ],
   "no_manual": false
  },
@@ -13271,8 +14283,8 @@
  },
  {
   "key": "ST-S11-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005727,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on printed documents",
   "title": "A modern invoice prints Bill To, Ship To and Remit Payment To boxes",
   "preconditions": [
@@ -13298,7 +14310,8 @@
     "results": [
      "The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.",
      "The Ship To box is headed \"Ship To\" and is a white box with rounded corners and a thin gray border, like the Bill To box.",
-     "The Ship To box prints, one per line: \"ST-S11-1 Yard\", \"1101 Water Street\", \"Gate 4\", a line with \"Kelowna\", the province and \"V1Y 1Z2\", then \"250-555-0111\" in the app's phone format."
+     "The Ship To box prints, one per line: \"ST-S11-1 Yard\", \"1101 Water Street\", \"Gate 4\", the city line with \"Kelowna\", the province and \"V1Y 1Z2\", then \"250-555-0111\" in the app's phone format.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1Y 1Z2\" or breaks after \"Kelowna,\"; \"British Columbia V1Y 1Z2\" always stays together on one line and \"V1Y 1Z2\" is never split across two lines."
     ]
    }
   ],
@@ -14353,46 +15366,48 @@
  },
  {
   "key": "ST-S11-23",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005749,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on printed documents",
-  "title": "A no-charge document prints the Ship To",
+  "title": "A $0 invoice prints the Ship To like any invoice",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Use a location whose invoices use the modern document design.",
    "Have a customer created for this test, \"ST-S11-23 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
    "\"ST-S11-23 Shop\" has a saved Ship To address \"ST-S11-23 Yard\" at 1123 Water Street, Kelowna, British Columbia V1Y 6Z7.",
-   "Have a No Charge work order for \"ST-S11-23 Shop\" created for this test whose Ship To is \"ST-S11-23 Yard\", completed (work order ST-S11-23)."
+   "Have a work order for \"ST-S11-23 Shop\" created for this test with one line whose part is sold at $0.00 and no other charges, whose Ship To is \"ST-S11-23 Yard\", invoiced, so the invoice total is $0.00 (work order ST-S11-23)."
   ],
   "steps": [
    "Open work order ST-S11-23's Finance tab.",
-   "Open its PDF."
+   "Open the invoice's PDF."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The no-charge document shows."
+     "The invoice shows, with a total of $0.00."
     ]
    },
    {
     "step": 2,
     "results": [
-     "A Ship To block prints \"ST-S11-23 Yard\", as the PO's answer to question 3 decides."
+     "A box headed \"Ship To\" prints \"ST-S11-23 Yard\", \"1123 Water Street\" and a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 6Z7\", one per line, as on any other invoice."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 3)",
-  "refs": "SV-13637, SV-13854 (S11-R7)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R7 S11-R2)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-estimate-2-after.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 3)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "VT-SV-13854"
+   "S11-R7",
+   "S11-R2",
+   "PO-A3"
   ],
   "no_manual": false
  },
@@ -14656,8 +15671,8 @@
  },
  {
   "key": "ST-S12-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005754,
   "folder_path": "Founder Mode (September 2026) > Ship To > Work Order Log and Sales Tax report",
   "title": "A one-off Ship To change is logged like a saved one",
   "preconditions": [
@@ -14671,7 +15686,11 @@
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
    "Untick \"Save to this customer's Ship To addresses\".",
-   "Fill in Name \"ST-S12-5 Boat Launch\", Address 1 \"13211 Lakeshore Drive\", City \"Summerland\", ZIP/Postal Code \"V0H 1Z8\" and State/Province \"British Columbia\".",
+   "Type \"ST-S12-5 Boat Launch\" in Name.",
+   "Type \"13211 Lakeshore Drive\" in Address 1.",
+   "Type \"Summerland\" in City.",
+   "Type \"V0H 1Z8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
    "Click \"Save\".",
    "Open the Work Order Log from the work order's menu."
   ],
@@ -14709,17 +15728,41 @@
    {
     "step": 6,
     "results": [
-     "The fields show what was typed."
+     "Name shows \"ST-S12-5 Boat Launch\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The field reads \"ST-S12-5 Boat Launch\"."
+     "Address 1 shows \"13211 Lakeshore Drive\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "City shows \"Summerland\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V0H 1Z8\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The field reads \"ST-S12-5 Boat Launch\"."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "A \"Ship To changed\" entry reads \"This customer → ST-S12-5 Boat Launch · 13211 Lakeshore Drive · Summerland, British Columbia V0H 1Z8\"."
     ]
@@ -14913,8 +15956,8 @@
  },
  {
   "key": "ST-S12-10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005759,
   "folder_path": "Founder Mode (September 2026) > Ship To > Work Order Log and Sales Tax report",
   "title": "The Work Order Log search finds a Ship To changed entry",
   "preconditions": [
@@ -14924,7 +15967,8 @@
   ],
   "steps": [
    "Open work order ST-S12-10's Work Order Log.",
-   "Search the log for \"Ship To\"."
+   "Type \"Ship To\" in the log's search.",
+   "Replace the search text with \"Cawston\"."
   ],
   "expected": [
    {
@@ -14936,61 +15980,70 @@
    {
     "step": 2,
     "results": [
-     "The \"Ship To changed\" entry is found."
+     "The \"Ship To changed\" entry is listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Ship To changed\" entry is still listed: \"Cawston\" is a word of its new address."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 5)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13638, SV-13852 (S12-R1)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-log-1-new.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 5)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "VT-SV-13852"
+   "S12-R1",
+   "PO-A5"
   ],
   "no_manual": false
  },
  {
   "key": "ST-S12-11",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005760,
   "folder_path": "Founder Mode (September 2026) > Ship To > Work Order Log and Sales Tax report",
-  "title": "A credit row in the Sales Tax report shows its invoice's Ship To",
+  "title": "A credit adds no Ship To row to the Sales Tax report",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a customer created for this test, \"ST-S12-11 Shop\", with a saved Ship To address \"ST-S12-11 Yard\" at 1211 Cawston Avenue, Kelowna, British Columbia V1Y 7E2.",
    "Have a work order for \"ST-S12-11 Shop\" created for this test with Ship To \"ST-S12-11 Yard\", invoiced today, with a credit issued from it today (work order ST-S12-11)."
   ],
   "steps": [
-   "Open Reports → Sales Tax with a date range that includes today.",
-   "Find the credit's row."
+   "Open work order ST-S12-11's Finance tab.",
+   "Open Reports → Sales Tax with a date range that includes today."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The invoice and its credit are listed."
+     "The work order's invoice and the credit issued from it are listed."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Its Ship To is as the PO's answer to question 4 says (\"Kelowna, British Columbia\" or blank)."
+     "The work order's invoice row reads \"Kelowna, British Columbia\" under Ship To.",
+     "No row for the credit is listed, so no credit row shows a Ship To."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13638, SV-13854 (S12-R4)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p09-report-sales-tax-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p09-report-sales-tax-1-before.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 4)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "VT-SV-13854"
+   "S12-R4",
+   "PO-A4"
   ],
   "no_manual": false
  },
@@ -16801,8 +17854,8 @@
  },
  {
   "key": "ST-S6-26",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005800,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
   "title": "A deleted customer's saved addresses are never suggested",
   "preconditions": [
@@ -16856,17 +17909,19 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 11)",
-  "refs": "SV-13632, SV-13636 (S6-R4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13636, SV-13632 (S10-N4 S6-R4)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-other-1-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-1-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-2-new.png"
   ],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 11)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
-   "ENG-SV-13636"
+   "S10-N4",
+   "S6-R4",
+   "PO-A11"
   ],
   "no_manual": false
  },
@@ -17100,12 +18155,12 @@
  },
  {
   "key": "ST-D-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005806,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: New Customer shows Ship To after Bill Invoices To",
   "preconditions": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Start on the Customers page.",
    "Open the attached pictures st-p02-customer-new-1-before.png, st-p02-customer-new-2-after.png at 100% zoom beside the screen."
@@ -17142,12 +18197,12 @@
  },
  {
   "key": "ST-D-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005807,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Edit Customer shows Ship To with its help line",
   "preconditions": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Have a customer created for this test, \"ST-D-7 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-7 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-7 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-7 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
@@ -20000,8 +21055,8 @@
  },
  {
   "key": "ST-D-58",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005858,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",
   "preconditions": [
@@ -20033,8 +21088,9 @@
     "step": 2,
     "results": [
      "Under \"ADDRESSES\" three separate white boxes with rounded corners and thin grey borders sit side by side: \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\", headed in small grey capitals.",
-     "The \"SHIP TO\" box shows \"ST-D-58 Kelowna Yard\" in bold, then \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\" and \"(250) 555-0101\", one per line.",
-     "The province and postal code stay together on one line; no text runs into the next box."
+     "The \"SHIP TO\" box shows \"ST-D-58 Kelowna Yard\" in bold, then \"4410 Industrial Way\", the city line and \"(250) 555-0101\", one per line.",
+     "No text runs into the next box.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
     ]
    },
    {
@@ -20047,7 +21103,8 @@
     "step": 4,
     "results": [
      "\"Bill To\" prints at the left, \"Ship To\" in the middle with its lines centred, \"Remit Payment To\" at the right.",
-     "The Ship To block shows the same four lines, the province and postal code together on one line."
+     "The Ship To block shows the same four lines.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
     ]
    },
    {
@@ -20141,8 +21198,8 @@
  },
  {
   "key": "ST-D-60",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005860,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Modern and legacy estimates print the current Ship To",
   "preconditions": [
@@ -20173,7 +21230,8 @@
    {
     "step": 2,
     "results": [
-     "Under \"ADDRESSES\" three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; the \"SHIP TO\" box shows \"ST-D-60 Kelowna Yard\", \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\", \"(250) 555-0101\"."
+     "Under \"ADDRESSES\" three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; the \"SHIP TO\" box shows \"ST-D-60 Kelowna Yard\", \"4410 Industrial Way\", the city line, \"(250) 555-0101\".",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
     ]
    },
    {
@@ -20185,7 +21243,8 @@
    {
     "step": 4,
     "results": [
-     "\"Bill To\" left, \"Ship To\" centred in the middle with the same four lines, \"Remit Payment To\" right."
+     "\"Bill To\" left, \"Ship To\" centred in the middle with the same four lines, \"Remit Payment To\" right.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
     ]
    },
    {
@@ -20208,8 +21267,8 @@
  },
  {
   "key": "ST-D-61",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005861,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Part sale invoice prints the Ship To box and block",
   "preconditions": [
@@ -20240,8 +21299,9 @@
    {
     "step": 2,
     "results": [
-     "Three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; \"SHIP TO\" shows \"ST-D-61 Drop Ship Location\" in bold, \"422 Macaw Avenue\" and \"Vancouver, British Columbia V6B 1A1\", with no phone line.",
-     "The \"Terms\" pill and the \"PARTS\" section follow below, unchanged."
+     "Three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; \"SHIP TO\" shows \"ST-D-61 Drop Ship Location\" in bold, \"422 Macaw Avenue\" and the city line, with no phone line.",
+     "The \"Terms\" pill and the \"PARTS\" section follow below, unchanged.",
+     "The city line either fits on one line as \"Vancouver, British Columbia V6B 1A1\" or breaks after \"Vancouver,\"; \"British Columbia V6B 1A1\" always stays together on one line and \"V6B 1A1\" is never split across two lines."
     ]
    },
    {
@@ -20253,7 +21313,8 @@
    {
     "step": 4,
     "results": [
-     "\"Bill To\" left, \"Ship To\" centred in the middle (\"ST-D-61 Drop Ship Location\", \"422 Macaw Avenue\", \"Vancouver, British Columbia V6B 1A1\"), \"Remit Payment To\" right."
+     "\"Bill To\" left, \"Ship To\" centred in the middle (\"ST-D-61 Drop Ship Location\", \"422 Macaw Avenue\", the city line), \"Remit Payment To\" right.",
+     "The city line either fits on one line as \"Vancouver, British Columbia V6B 1A1\" or breaks after \"Vancouver,\"; \"British Columbia V6B 1A1\" always stays together on one line and \"V6B 1A1\" is never split across two lines."
     ]
    },
    {
@@ -20613,12 +21674,12 @@
  },
  {
   "key": "ST-D-69",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005869,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Edit Customer with no saved addresses shows both fields on This customer",
   "preconditions": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Have a customer created for this test, \"ST-D-69 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
    "Open the attached pictures st-p10-rd-edit-customer-1-before.png, st-p10-rd-edit-customer-2-after.png at 100% zoom beside the screen."
@@ -20999,10 +22060,10 @@
  },
  {
   "key": "ST-D-76",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005876,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
-  "title": "Design: Printed Ship To city line breaks the postal code onto a new line",
+  "title": "Design: Printed Ship To city line keeps the postal code whole",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
@@ -21021,26 +22082,32 @@
    {
     "step": 1,
     "results": [
-     "In the \"SHIP TO\" box the city line prints as drawn: \"Kelowna, British Columbia V1X\" on one line and \"7K5\" alone on the next, then \"(250) 555-0101\"."
+     "The \"SHIP TO\" box prints \"ST-D-76 Kelowna Yard\", \"4410 Industrial Way\", the city line, then \"(250) 555-0101\".",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines.",
+     "Unlike the attached pictures, \"7K5\" never stands alone on a line."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 14)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13637 (S11-R2)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-manual-1-new.png"
   ],
-  "held": true,
-  "hold_reason": "Design question Q-B1 (the design pictures split the postal code; PRD S11-R2 prints \"City, State/Province ZIP/Postal\" as one line)."
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R2",
+   "PO-A14"
+  ]
  },
  {
   "key": "ST-D-77",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005877,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
-  "title": "Design: Customer page Ship To address runs over several lines",
+  "title": "Design: Customer page Ship To address wraps inside the card",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
@@ -21055,18 +22122,24 @@
    {
     "step": 1,
     "results": [
-     "Under the bold \"Ship To\" label the address runs over three lines as drawn: \"ST-D-77 Penticton job site · 2150 Dartmouth\" / \"Drive · Penticton, British Columbia\" / \"V2A 7W6\", followed by the blue \"Change\"."
+     "Under the bold \"Ship To\" label the address is one joined run of text, \"ST-D-77 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\", wrapping onto further lines inside the card as in the attached picture.",
+     "Every word shows: nothing is cut off and no \"…\" appears.",
+     "The blue \"Change\" follows the last word."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 15)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13628 (S2-R1)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-page-2-after.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-window-2-dark.png"
   ],
-  "held": true,
-  "hold_reason": "Design question Q-B2 (PRD S2-R1 says \"the address on one line\"; the design wraps it inside the card)."
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S2-R1",
+   "PO-A15"
+  ]
  },
  {
   "key": "ST-D-78",
@@ -21127,5 +22200,1459 @@
   ],
   "held": false,
   "hold_reason": null
+ },
+ {
+  "key": "ST-S4-11",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
+  "title": "Without Work orders Create & Edit no Used before hint shows under Taxes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S4-11 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S4-11 Owner\", with an Estimate work order whose one-off Ship To is 411 Quarry Lane, Kelowna, British Columbia V1Y 8A2 with Taxes \"ST-S4-11 HST\", so the postal code V1Y 8A2 has been used with a tax before.",
+   "Have another customer created for this test, \"ST-S4-11 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S4-11 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S4-11 Yard\" in Name.",
+   "Type \"911 Lakeview Drive\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 8A2\" in ZIP/Postal Code."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name shows \"ST-S4-11 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"911 Lakeview Drive\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 8A2\".",
+     "No gray \"Used before in V1Y 8A2\" line shows under Taxes.",
+     "Taxes is disabled and reads \"Default Tax Settings\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13630, SV-13856 (S4-N1 S4-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-3-limited.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S4-N1",
+   "S4-R3",
+   "PO-A7"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S4-12",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
+  "title": "Without Work orders Create & Edit editing a taxed address keeps its tax",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S4-12 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S4-12 Shop\", with a saved Ship To address \"ST-S4-12 Yard\" at 412 Quarry Lane, Kelowna, British Columbia V1Y 8A3 with Taxes \"ST-S4-12 HST\", used by no open work order, estimate or part sale."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S4-12 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon on \"ST-S4-12 Yard\".",
+   "Change Address 1 to \"414 Quarry Lane\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Edit Address\" window opens.",
+     "Taxes is disabled and reads \"ST-S4-12 HST (12%)\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 reads \"414 Quarry Lane\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Edit Address window closes."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Edit Customer window closes."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"ST-S4-12 Yard\" is listed with \"Kelowna, BC · ST-S4-12 HST (12%)\" under its name: the address kept its tax."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 23)",
+  "refs": "SV-13630 (S4-N1)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "waiting on the PO (question 23)",
+  "basis": [
+   "S4-N1",
+   "TP-61",
+   "Q23"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S1-27",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
+  "title": "Without AP/AR access Ship To sits right before Sales Representative",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data'.",
+   "Have a customer created for this test, \"ST-S1-27 Shop\", with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-27 Shop\".",
+   "Click \"Edit Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens with no \"Bill Invoices To\" field.",
+     "The \"Ship To\" field sits directly before \"Sales Representative\" and reads \"This customer\".",
+     "Under it the help line reads \"New work orders and part sales ship to this address. Existing ones don't change.\""
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R1 S1-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-edit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S1-R1",
+   "S1-R2",
+   "TP-47"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-33",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "A held address in Edit Customer already counts for the duplicate check",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-33 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-33 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-33 Yard\" in Name.",
+   "Type \"333 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-33 Copy\" in Name.",
+   "Type \"333 bernard avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y6N3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name shows \"ST-S3-33 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"333 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6N3\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Add Address window closes.",
+     "The Edit Customer window stays open: nothing is saved to the customer yet."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Ship To list opens with \"ST-S3-33 Yard\" listed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "Name shows \"ST-S3-33 Copy\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Address 1 shows \"333 bernard avenue\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y6N3\"."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"Already saved as ST-S3-33 Yard\" shows under Address 1 and the window stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N3 S3-N4)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-N3",
+   "S3-N4",
+   "TP-40"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-34",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "In New Customer an address equal to the one typed above asks about This customer",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Open Customers.",
+   "Click \"New Customer\".",
+   "Type \"ST-S3-34 Shop\" in Name.",
+   "Type \"334 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N4\" in ZIP/Postal Code.",
+   "Pick \"Canada\" in Country.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-34 Same\" in Name.",
+   "Type \"334 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N4\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The New Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Name shows \"ST-S3-34 Shop\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Address 1 shows \"334 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6N4\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Country shows \"Canada\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Name shows \"ST-S3-34 Same\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Address 1 shows \"334 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6N4\"."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R17)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-R17",
+   "TP-41"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-35",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "Contact Phone for a country outside Canada and the US keeps the digits as typed",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-35 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-35 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"Germany\" in Country.",
+   "Type \"4930123456\" in Contact Phone."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Country reads \"Germany\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Contact Phone reads \"4930123456\" exactly as typed, with no brackets, dashes or spaces added."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R11)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-R11",
+   "PO-A8"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S6-27",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
+  "title": "The walk-in Counter Sale customer is never suggested",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-27 Shop\", in Canada.",
+   "Make sure the organization's Counter Sale customer has a full address on file (street, city, province and postal code), so only the rule can keep it out.",
+   "Have a customer created for this test, \"ST-S6-27 Counterpoint Haulage\", with a full address of its own, so a match still shows."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-27 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"counte\" in Name and wait a moment."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"ST-S6-27 Counterpoint Haulage\" is suggested.",
+     "The Counter Sale customer is not suggested."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-N1)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-N1",
+   "PO-A10"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S6-28",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
+  "title": "A customer whose main address has no street is not suggested",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-28 Shop\", in Canada.",
+   "Have two other customers created for this test: \"ST-S6-28 Strelvano Fleet\", whose own address has City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 2M8\" but no Address 1, and \"ST-S6-28 Strelvano Yards\", whose own address is complete (628 Pandosy Street, Kelowna, British Columbia V1Y 2M9)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-28 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"strelv\" in Name and wait a moment."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"ST-S6-28 Strelvano Yards\" is suggested.",
+     "\"ST-S6-28 Strelvano Fleet\" is not suggested: its main address has no street."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-N1)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-N1",
+   "PO-A10"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S6-29",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
+  "title": "Left-out addresses do not use up the five suggestions",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-29 Shop\", in Canada.",
+   "Have six other customers created for this test, none with saved Ship To addresses: \"ST-S6-29 Brovander A\", whose own address has no ZIP/Postal Code, and \"ST-S6-29 Brovander B\", \"C\", \"D\", \"E\" and \"F\" (named \"ST-S6-29 Brovander B\" to \"ST-S6-29 Brovander F\"), each with a complete own address in Kelowna, British Columbia."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-29 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"brovan\" in Name and wait a moment."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Five suggestions show: \"ST-S6-29 Brovander B\", \"C\", \"D\", \"E\" and \"F\", in that order.",
+     "\"ST-S6-29 Brovander A\" is not suggested: its main address has no postal code."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R7 S6-N2)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R7",
+   "S6-N2",
+   "PO-A10",
+   "TP-23"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S7-20",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
+  "title": "Editing an asset's VIN to another asset's VIN keeps the Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have a customer created for this test, \"ST-S7-20 Shop\", with a saved Ship To address \"ST-S7-20 Yard\" (720 Main Street, Vernon, British Columbia V1T 4A7).",
+   "\"ST-S7-20 Shop\" has two assets: \"ST-S7-20 Unit A\" with VIN 2FMDK3GC4ABA72001 and no Ship To, and \"ST-S7-20 Unit B\" with VIN 2FMDK3GC4ABA72002 and Ship To \"ST-S7-20 Yard\". Whichever asset the app keeps, the rule gives \"ST-S7-20 Yard\"."
+  ],
+  "steps": [
+   "Open asset \"ST-S7-20 Unit A\".",
+   "Open Edit Asset.",
+   "Change the VIN to \"2FMDK3GC4ABA72002\".",
+   "Click \"Save\".",
+   "Open the asset that remains with VIN 2FMDK3GC4ABA72002."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The asset page opens with no Ship To in its details."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Asset window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The VIN reads \"2FMDK3GC4ABA72002\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The two assets become one asset."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The asset details show \"Ship To: ST-S7-20 Yard\": the Ship To was not cleared."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633, SV-13853 (S7-R10)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S7-R10",
+   "PO-A6"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S7-21",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
+  "title": "Changing the VIN on a work order to another asset's VIN keeps the Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S7-21 Shop\", with a saved Ship To address \"ST-S7-21 Yard\" (721 Main Street, Vernon, British Columbia V1T 4A8).",
+   "\"ST-S7-21 Shop\" has two assets: \"ST-S7-21 Unit A\" with VIN 2FMDK3GC4ABA72101 and no Ship To, and \"ST-S7-21 Unit B\" with VIN 2FMDK3GC4ABA72102 and Ship To \"ST-S7-21 Yard\". Whichever asset the app keeps, the rule gives \"ST-S7-21 Yard\".",
+   "Have an Estimate work order for \"ST-S7-21 Shop\" on \"ST-S7-21 Unit A\" created for this test (work order ST-S7-21)."
+  ],
+  "steps": [
+   "Open work order ST-S7-21.",
+   "Change the VIN in the work order's asset details to \"2FMDK3GC4ABA72102\".",
+   "Save the VIN change.",
+   "Open the asset that remains with VIN 2FMDK3GC4ABA72102."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S7-21 opens on \"ST-S7-21 Unit A\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The VIN reads \"2FMDK3GC4ABA72102\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The two assets become one asset."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The asset details show \"Ship To: ST-S7-21 Yard\": the Ship To was not cleared."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633, SV-13853 (S7-R10)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S7-R10",
+   "PO-A6"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S7-22",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
+  "title": "Editing a VIN onto another asset's keeps the kept asset's own Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have a customer created for this test, \"ST-S7-22 Shop\", with two saved Ship To addresses, \"ST-S7-22 Yard A\" (722 Main Street, Vernon, British Columbia V1T 4A9) and \"ST-S7-22 Yard B\" (822 Main Street, Vernon, British Columbia V1T 4B9).",
+   "\"ST-S7-22 Shop\" has two assets: \"ST-S7-22 Unit A\" with VIN 2FMDK3GC4ABA72201 and Ship To \"ST-S7-22 Yard A\", and \"ST-S7-22 Unit B\" with VIN 2FMDK3GC4ABA72202 and Ship To \"ST-S7-22 Yard B\"."
+  ],
+  "steps": [
+   "Open asset \"ST-S7-22 Unit A\".",
+   "Open Edit Asset.",
+   "Change the VIN to \"2FMDK3GC4ABA72202\".",
+   "Click \"Save\".",
+   "Open the asset that remains with VIN 2FMDK3GC4ABA72202."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The asset details show \"Ship To: ST-S7-22 Yard A\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Asset window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The VIN reads \"2FMDK3GC4ABA72202\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The two assets become one asset."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The asset details show the Ship To of the asset the app kept, as the PO's answer to question 25 names: \"ST-S7-22 Yard B\" if \"ST-S7-22 Unit B\" (the asset that already had the VIN) is kept."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 25)",
+  "refs": "SV-13633, SV-13853 (S7-R10)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "waiting on the PO (question 25)",
+  "basis": [
+   "S7-R10",
+   "PO-A6",
+   "Q25"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S9-14",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
+  "title": "Switching to a Ship To with no tax brings back the customer's own tax",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-S9-14 HST\" at 12% and \"ST-S9-14 PST\" at 7%.",
+   "Have a customer created for this test, \"ST-S9-14 Shop\", with Taxes \"ST-S9-14 PST\" and two saved Ship To addresses: \"ST-S9-14 Taxed Yard\" (9140 Gordon Drive, Kelowna, British Columbia V1Y 9G7) with Taxes \"ST-S9-14 HST\", and \"ST-S9-14 Plain Yard\" (9240 Gordon Drive, Kelowna, British Columbia V1Y 9G8) with Taxes \"Default Tax Settings\".",
+   "Have an Estimate work order for \"ST-S9-14 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-14 Taxed Yard\" (tax $12.00) (work order ST-S9-14)."
+  ],
+  "steps": [
+   "Open work order ST-S9-14.",
+   "Expand the Customer card.",
+   "Pick \"ST-S9-14 Plain Yard\" in the \"Ship To\" field.",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S9-14 opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Customer card's expanded section shows."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The field reads \"ST-S9-14 Plain Yard\".",
+     "A success toast reads \"Tax changed back to your usual tax.\" and fades on its own."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The tax is the customer's \"ST-S9-14 PST\": $7.00 (7% of $100.00), and the total is $107.00 ($100.00 + $7.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13635 (S9-N3 S9-R3 S9-R6)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S9-N3",
+   "S9-R6",
+   "S9-R3",
+   "PO-A2"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S11-24",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on printed documents",
+  "title": "A legacy no-charge work order document prints the Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.",
+   "Have a customer created for this test, \"ST-S11-24 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-24 Shop\" has a saved Ship To address \"ST-S11-24 Yard\" at 1124 Water Street, Kelowna, British Columbia V1Y 6Z8.",
+   "Have a No Charge work order for \"ST-S11-24 Shop\" created for this test whose Ship To is \"ST-S11-24 Yard\", completed (work order ST-S11-24)."
+  ],
+  "steps": [
+   "Open work order ST-S11-24's Finance tab.",
+   "Open its PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The no-charge work order's document shows."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A Ship To block prints \"ST-S11-24 Yard\", \"1124 Water Street\" and a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 6Z8\".",
+     "The blocks that were there before keep their places, headings and wording."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R7 S11-N3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R7",
+   "S11-N3",
+   "TP-15"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S11-25",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on printed documents",
+  "title": "A credit memo not issued from an invoice prints no Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Use a location whose invoices use the modern document design.",
+   "Have a customer created for this test, \"ST-S11-25 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-S11-25 Yard\" at 1125 Water Street, Kelowna, British Columbia V1Y 6Z9 set as its default Ship To.",
+   "Have a credit memo for \"ST-S11-25 Shop\" created for this test that is not issued from any invoice."
+  ],
+  "steps": [
+   "Open the credit memo's PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Credit To block prints \"ST-S11-25 Shop\".",
+     "No Ship To block prints, although the customer has a default Ship To: a credit with no original invoice has none."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R8)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R8",
+   "TP-17"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S11-26",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on printed documents",
+  "title": "Invoices printed together each print their own Ship To box",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Use a location whose invoices use the modern document design.",
+   "Have a customer created for this test, \"ST-S11-26 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-S11-26 Yard\" at 1126 Water Street, Kelowna, British Columbia V1Y 7A1.",
+   "Have two work orders for \"ST-S11-26 Shop\" created for this test and invoiced today: work order ST-S11-26-1 with Ship To \"This customer\", invoiced first, and work order ST-S11-26-2 with Ship To \"ST-S11-26 Yard\", invoiced second."
+  ],
+  "steps": [
+   "Open the invoices list.",
+   "Select the invoices of work orders ST-S11-26-1 and ST-S11-26-2.",
+   "Print the selected invoices as one PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Both invoices are selected."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The PDF holds both invoices.",
+     "The first invoice (ST-S11-26-1) prints no Ship To box.",
+     "The second invoice (ST-S11-26-2) prints a \"Ship To\" box with \"ST-S11-26 Yard\" and \"1126 Water Street\", a white box with rounded corners and a thin gray border, like its Bill To box."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R3 S11-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R3",
+   "S11-R7",
+   "TP-32"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S12-12",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Work Order Log and Sales Tax report",
+  "title": "A new work order that starts on the default Ship To logs no Ship To change",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'View History Logs'.",
+   "Have a customer created for this test, \"ST-S12-12 Shop\", with a saved Ship To address \"ST-S12-12 Yard\" at 1212 Cawston Avenue, Kelowna, British Columbia V1Y 7E3 with no tax, set as its default Ship To."
+  ],
+  "steps": [
+   "Create a new work order for \"ST-S12-12 Shop\" with no asset (work order ST-S12-12).",
+   "Expand the Customer card.",
+   "Open the Work Order Log from the work order's menu."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S12-12 opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Ship To\" field reads \"ST-S12-12 Yard\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The log lists the work order's creation.",
+     "There is no \"Ship To changed\" entry: the starting Ship To is not a change."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13638, SV-13634 (S12-R1 S8-R2)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S12-R1",
+   "S8-R2",
+   "TP-10"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-D-79",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on invoices",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-79 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-79 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have a work order created for this test for \"ST-D-79 Marine\", \"ST-D-79-1\", with \"ST-D-79 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\", then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-legacy-four-2-billto-only.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-79-1\"'s invoice PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open work order \"ST-D-79-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-79 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-79 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2), SV-12289",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-four-2-billto-only.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-four-2-billto-only.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R2",
+   "PO-A14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-D-80",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on estimates",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-80 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-80 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have an open work order created for this test for \"ST-D-80 Marine\", \"ST-D-80-1\", with \"ST-D-80 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\" (status Estimate or Approved, not invoiced).",
+   "Open the attached pictures st-p08-doc-modern-estimate-2-after.png, st-p08-doc-legacy-estimate-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-80-1\"'s Finance tab.",
+   "Download the estimate's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Download the estimate's PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the estimate."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-80 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-80 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2), SV-12289",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-estimate-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-estimate-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R2",
+   "PO-A14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-D-81",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on part sales",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-81 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-81 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have a part sale created for this test for \"ST-D-81 Marine\", \"ST-D-81-1\", with \"ST-D-81 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\", with one part at $40.00, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-partsale-2-after.png, st-p08-doc-legacy-partsale-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-81-1\"'s invoice PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open part sale \"ST-D-81-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-81 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"BILL TO\" block prints \"ST-D-81 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+     "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2), SV-12289",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-partsale-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-partsale-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R2",
+   "PO-A14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-D-82",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A long Ship To city line on a credit memo keeps the postal code whole",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-82 Marine\", with a full Canadian address on file and a saved Ship To address \"ST-D-82 Richelieu Yard\" (82 Rue Champlain, Saint-Jean-sur-Richelieu, Quebec J3B 6V4).",
+   "Have a work order created for this test for \"ST-D-82 Marine\", \"ST-D-82-1\", with \"ST-D-82 Richelieu Yard\" picked in its Customer card \"Ship To\" field, invoiced, with one part that can be credited.",
+   "Open the attached pictures st-p08-doc-modern-credit-2-after.png, st-p08-doc-legacy-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-82-1\"'s Finance tab.",
+   "Issue a credit for the part from the invoice's menu.",
+   "Open the credit memo's PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the invoice."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A credit memo is created."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"SHIP TO\" box prints \"ST-D-82 Richelieu Yard\", \"82 Rue Champlain\", then the city line.",
+     "The city line either fits on one line as \"Saint-Jean-sur-Richelieu, Quebec J3B 6V4\" or breaks after \"Saint-Jean-sur-Richelieu,\"; \"Quebec J3B 6V4\" always stays together on one line and \"J3B 6V4\" is never split across two lines."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2 S11-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-credit-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-credit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S11-R2",
+   "S11-R8",
+   "PO-A14"
+  ],
+  "no_manual": false
  }
 ]
