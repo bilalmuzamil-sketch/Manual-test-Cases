@@ -20,7 +20,7 @@ for iid, r in res.items():
         assert r.get('failed_steps'), f'{iid}: non-Passed needs failed_steps (Rule 132)'; head.append(r['failed_steps'])
     if st == 'failed':
         assert r.get('source') and r.get('ticket'), f'{iid}: Failed needs source + ticket line (Rules 135(8), 113)'; head.append('Fails against: ' + r['source'])
-    body = head + [('%s on the QA site sv-11638-credit-te-fedc26 (build %s), signed in as Admin.' % (r['status'].capitalize(), r['build']))] + ['- ' + x for x in r['lines']]
+    body = head + [(r.get('site_line') or ('%s on the QA site sv-11638-credit-te-fedc26 (build %s), signed in as Admin.' % (r['status'].capitalize(), r['build'])))] + ['- ' + x for x in r['lines']]
     if st == 'failed': body.append('- ' + r['ticket'])
     body.append('- Annotated screenshots attached.')
     p = {'status': ST[st], 'comment': '\n'.join(body), 'version': r['build']}

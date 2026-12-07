@@ -1,0 +1,104 @@
+{
+ "333963": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Step 1: the Active tab lists exactly the twelve standard terms - COD, Due on Receipt, Net 7, Net 15, Net 20, Net 30, Net 45, Net 50, Net 60, Net 90, Net 120, Credit Hold - and reads Active 12.",
+   "Step 2: the Inactive tab reads \"No inactive terms\" with a count of 0.",
+   "Read first, before anything on Staging touched the Credit Terms page."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-active.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-inactive.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "333993": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Step 1: the page menu beside \"New Credit Term\" opens with Audit Log.",
+   "Step 2: the Credit Terms Log has no rows and reads \"No history here. Yet.\""
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-log.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "333961": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Step 1: the Credit Terms page opened with no feature setting switched on; COD carries the Default tag.",
+   "Steps 2-3: the Audit Log has no \"Default changed\" row (it is empty).",
+   "Steps 4-6: New Customer opens with Credit Terms prefilled with COD; in the opened list COD carries the Default tag (story SV-11674 S5-R3 puts the tag in the list).",
+   "Step 7: customer \"ZZ CT STG 961 9445\" saved with a name only is created on COD, as before the release."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-active.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-log.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-961-list.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-961-saved.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "334091": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Values written down on Staging on 3 Dec 2026, read again 7 Dec after the release:",
+   "Step 1: Test-SV-11638 Customer A - Edit Customer reads Net 30 and Credit Limit 750.00 (closed without saving; the card shows no term line because the customer has no address).",
+   "Step 2: Test-SV-11638 Vendor A - Credit term Net 45, Credit limit $1,500.00.",
+   "Step 3: invoice INV-S2-43178 - Terms Net 30, Due date Jan 2, 2027 (never re-dated).",
+   "Step 4: vendor invoice Test-SV11638-A - Due date Jan 17, 2027."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-091-custA.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-091-vendor.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-091-invoice.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-091-vi.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "334092": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Test-SV-11638 COD Customer still holds COD with a credit limit of $1,000.00 - the release did not change it (S11-R11).",
+   "The customer has no address, so its card shows no credit limit line; the $1,000.00 is read from the customer record. Edit Customer was deliberately not opened: by S5-R9 it shows $0.00 and saving would store $0."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-092-cod.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "334090": {
+  "status": "Passed",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Test-SV-11638 Prepaid Customer holds the term \"Prepaid\", which the app does not know.",
+   "Step 1: work order S2-43180 Finance tab shows the invoice preview.",
+   "Step 2: with Invoice Date Oct 5, 2026 the due date reads Oct 5, 2026 - date A, the same as before the release (written down 3 Dec).",
+   "Step 3: Create Invoice creates the invoice with due date Oct 5, 2026 (kept with Charge Account); no error, no blank."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-090-date.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-090-pay.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging."
+ },
+ "334093": {
+  "status": "Blocked",
+  "build": "staging-2026-12-07",
+  "lines": [
+   "Step 1 matches: QB Unexported holds the same records as the 4 Dec capture (taken before Credit Terms reached Staging): Customers 3,867 = 3,867 with the same newest 20 rows; Journal Entries 104 = 104; Vendors 961 = 959 + 2 bills added on 4 Dec by normal Staging work (a duplicate bill number and a test vendor bill, not terms). Nothing was added by the release.",
+   "Step 2 needs QuickBooks itself (the invoice list): signing in to QuickBooks from the test browser stops at Intuit's \"I'm not a robot\" check, which needs a person. Waiting for the QA lead's signed-in QuickBooks session.",
+   "Baseline used: the QA lead's QuickBooks capture of 4 Dec 2026 (1,119 invoices; newest 20 with last-changed times)."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-093-unexported.png"
+  ],
+  "site_line": "Blocked on Staging (app.staging.shopview.com, location Staging Heavy Duty - 9919, America/Edmonton), 7 Dec 2026, signed in as Admin. Credit Terms had just reached Staging.",
+  "failed_steps": "Blocked at step 2: the QuickBooks invoice list cannot be opened yet (QuickBooks sign-in needs a person to pass its robot check)."
+ }
+}
