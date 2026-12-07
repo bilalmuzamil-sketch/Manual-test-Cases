@@ -737,3 +737,9 @@
 - *"2. I have marked the test as Skipped but I would suggest deleting that test case."* (333894, long inactive name cut off; SV-13860 Obsolete) — deleting a case is irreversible: confirm with him before deleting.
 - *"3./4. If that can successfully run on staging let it run on staging then."* — QuickBooks (14), Accounting module (8) and portal (1) stay on Staging; `run66/STAGING-READY.md` lists all 43 with what Staging needs first (Rule 126).
 - #credit-terms #rulings #rule-114 #staging → L0740
+
+## L0742 — 2026-12-07 — Deleting a TMS case: soft delete, and the run keeps a flagged row
+- QA lead 7 Dec 2026: *"Yes, Delete it"* (333894 / case 724015, long inactive name cut off; SV-13860 Obsolete). Snapshot first (`run66/recheck/case-724015-before-delete-2026-12-07.json`), then `DELETE /api/v1/cases/<id>` → **204**.
+- TMS deletes softly: `GET /cases/<id>` still answers, now with `deleted_at`; the run item stays in `/runs/<id>/items` with `case_deleted: true` (status Skipped). **Count a run's live tests with `case_deleted` false** — 360 rows, 359 live after this.
+- The deleted case is still linked at the bottom of SV-13860 (Rule 120: a deleted case is left off and reported) — ticket is Obsolete, so it was reported, not edited.
+- #tms #delete #credit-terms → L0741
