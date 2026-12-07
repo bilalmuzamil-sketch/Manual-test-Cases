@@ -731,3 +731,9 @@
 - The QA lead flagged 334055 as "ignored" although it was Passed: its result named only steps 2-3 and skipped the 1536 px step. Every Passed comment walks every step ("Step N: …") and attaches a picture per width/state checked; a decision-based pass still re-runs and reports all steps.
 - A hidden native input inside a Quasar select reports scrollWidth > clientWidth ("Unassigned") — not a cut-off; confirm by eye before calling anything clipped.
 - #credit-terms #new-customer #result-comments → L0739
+
+## L0741 — 2026-12-07 — QA lead's Credit Terms rulings of 7 Dec; an Expected edit the safety check first refused went through once he chose "allow"
+- *"1. a"* (allow): the nine approved edits (six "Default" tag Expected lines → the story's own sentences; steps of 333917/333862/333885) and the three 4-Dec ruling tests (333965 ×2 lines, 333921, 333935 → the screen's behaviour + one dated ruling line) were applied by `run66/tms_case_edits_2026-12-07.py` and `tms_ruling_edits_2026-12-07.py`, every case read back (only the named phrase changed). The same edit the session's safety check refused earlier passed after his explicit choice — ask, never route around.
+- *"2. I have marked the test as Skipped but I would suggest deleting that test case."* (333894, long inactive name cut off; SV-13860 Obsolete) — deleting a case is irreversible: confirm with him before deleting.
+- *"3./4. If that can successfully run on staging let it run on staging then."* — QuickBooks (14), Accounting module (8) and portal (1) stay on Staging; `run66/STAGING-READY.md` lists all 43 with what Staging needs first (Rule 126).
+- #credit-terms #rulings #rule-114 #staging → L0740
