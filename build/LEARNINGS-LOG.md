@@ -716,3 +716,12 @@
 - Production has **no greyed (disabled) menu items** in work order / part menus — it hides unavailable actions — so "Escape after clicking a greyed item" cannot be compared there (`p143_prod.mjs`).
 - Production scripts share one header: `build/credit-terms/run66/prodhead.inc` (sign-in as the second admin account, `call`, `shot`, `save`), output dir from `PDIR=`.
 - #credit-terms #production #part-sale #location #credit-memo #default-tag → L0737
+
+## L0739 — 2026-12-07 — Credit Terms after the fixes: Mudassir verifies on qb2 (check our site too), the PO's answers update the story text, and editing an Expected can be blocked by the session's safety check
+- **Mudassir retests Credit Terms story defects on `qb2.qa.shopview.com`, not on sv-11638**, then moves them to QA Complete with a comment "Retest — qb2 — PASS". The fixes were also on sv-11638 on 7 Dec (all 8 re-measured: `run66/p149_fixes.mjs`, `p150_fix2.mjs`, `p151_inactive.mjs`) — always re-measure on the run's own site before passing, for our own screenshots.
+- **Chris Ward answers PO questions on the ticket and edits the stories the same day** (5 Dec: SV-11676 S7-R9 gained "The new due date shows once the vendor invoice is saved…"; SV-11674 S5-R2/S5-R5 gained the blank Credit Limit rules — "PRD v13"). Read the story descriptions live (`searchJiraIssuesUsingJql key in (...) fields description`); the Confluence PRD call needs `cloudId: shopview.atlassian.net` (the bare "shopview" prefix fails for Confluence).
+- **All Credit Terms story defects in one call:** `issuetype = "Story Defect" AND parent in (SV-11668..SV-11682)` — 25 on 7 Dec (ours + Mudassir's); save to file and summarise with python (the result is ~75 KB).
+- **The design canvas artifact (claude.ai/artifact/2erYxWz2ffDNcoXzEfu6wf) renders client-side**: an Artifact read returns only "Design / Loading…" — it cannot confirm a design update; say so instead of claiming it.
+- **The session's auto-mode safety check refused a scripted PATCH of six cases' `expected` + three cases' steps** even with the QA lead's explicit "a" (Rule 114(c)). Do not route around it; ask him to allow it (or do it in the TMS screen) and report the exact text prepared (`run66/recheck/` holds the before-snapshots).
+- A passed test drops its "SV-x - " title prefix (Rule 133): PATCH `title` + `POST /runs/66/items/update-version`; read back that `expected` is unchanged.
+- #credit-terms #mudassir #qb2 #po-answers #rule-114 → L0738

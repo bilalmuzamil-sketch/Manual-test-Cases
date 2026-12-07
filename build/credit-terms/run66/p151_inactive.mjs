@@ -1,0 +1,20 @@
+// p151_inactive.mjs — 7 Dec 2026, run 66 334031 (SV-13847): the second new organization (no inactive terms) — Credit Terms > Inactive tab: is "No inactive terms" centred?
+// Sign-in: that organization's administrator from /tmp/qa-cookies/ct-neworg2.json (chmod 600) plus the branch SSO cookie; nothing secret is written out.
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./p151/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = {}; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const ck = JSON.parse(fs.readFileSync('/tmp/qa-cookies/sv11638-full.json', 'utf8')); const HOST = ck.host; const API = HOST.replace('.qa.shopview.com', 'api.qa.shopview.com'); const sec = JSON.parse(fs.readFileSync('/tmp/qa-cookies/ct-neworg2.json', 'utf8'));
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const c = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true }); await c.addCookies([HOST, API].map((d) => ({ name: 'sv_sso_session', value: ck.sv_sso_session, domain: d, path: '/', secure: true, sameSite: 'None' })));
+const p = await c.newPage(); p.setDefaultTimeout(20000); let n = 0; const shot = async (t) => { const f = OUT + String(++n).padStart(2, '0') + '-' + t + '.png'; await p.screenshot({ path: f }).catch(() => {}); return f; };
+const toasts = []; setInterval(async () => { try { for (const t of await p.evaluate(() => [...document.querySelectorAll('.q-notification')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()))) if (!toasts.includes(t)) toasts.push(t); } catch {} }, 150);
+const apiGet = (path) => p.evaluate(async (u) => { const r = await fetch(u, { credentials: 'include', headers: { accept: 'application/json' } }); const t = await r.text(); try { return { s: r.status, j: JSON.parse(t) }; } catch { return { s: r.status, t: t.slice(0, 200) }; } }, `https://${API}${path}`);
+const D = () => p.locator('.q-dialog:visible').last(); const field = (lab) => D().locator('.q-field').filter({ has: p.locator('.q-field__label', { hasText: new RegExp('^\\s*' + lab) }) }).first();
+try {
+  await p.goto(`https://${HOST}/login`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(5000); await p.locator('input[type=email]:visible, input[type=text]:visible').first().fill(sec.email); const nx = p.locator('button:visible').filter({ hasText: /^\s*Next\s*$/i }); if (await nx.count()) { await nx.first().click(); await p.waitForTimeout(2500); }
+  await p.locator('input[type=password]:visible').first().fill(sec.password); await p.locator('button:visible').filter({ hasText: /^\s*(login|log in|sign in|continue)\s*$/i }).first().click(); await p.waitForTimeout(9000); o.afterLogin = p.url().replace(/[0-9a-f-]{36}/g, '<id>'); o.pic0 = await shot('signed-in');
+  await p.goto(`https://${HOST}/administration/credit-terms`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000); o.tabs = (await p.locator('main [role=tab]').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim());
+  await p.locator('main [role=tab]', { hasText: 'Inactive' }).first().click(); await p.waitForTimeout(3000); const msg = p.locator('main').getByText('No inactive terms', { exact: true }).first();
+  o.msg = await msg.count(); if (o.msg) { o.msgBox = await msg.boundingBox(); o.msgStyle = await msg.evaluate((e) => ({ align: getComputedStyle(e).textAlign, parentAlign: getComputedStyle(e.parentElement).textAlign })); }
+  o.main = await p.locator('main').boundingBox(); o.rows = await p.locator('main tbody tr').count(); o.heads = await p.locator('main thead th').count(); o.pic = await shot('inactive-empty');
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await shot('error'); }
+o.toasts = toasts; save(); console.log(JSON.stringify(o).slice(0, 2000)); await b.close(); process.exit(0);
