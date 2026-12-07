@@ -1,0 +1,236 @@
+{
+ "333925": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/925-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/925-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/925-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/925-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT925 Net14 2174 (new, due 14 days after the invoice date, not in QuickBooks before - QuickBooks Terms list read first).",
+   "Step 1: Invoice Date Oct 5, 2026 - Due date Oct 19, 2026.",
+   "Step 2: invoice S2-43402 created (kept with Charge Account).",
+   "Step 3: not on the QB Unexported report.",
+   "Step 4: QuickBooks Terms list has ZZ CT925 Net14 2174, a standard term due in 14 days.",
+   "Step 5: the QuickBooks invoice reads terms ZZ CT925 Net14 2174, invoice date 05/10/2026, due 19/10/2026 - the same as ShopView (QuickBooks shows day/month)."
+  ]
+ },
+ "333926": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/926-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/926-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/926-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/926-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/926-5.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT926 Day10 2174 (due on day 10 of the following month).",
+   "Steps 1-2: work order 1, Invoice Date Oct 5, 2026 - Due date Nov 10, 2026; invoice S2-43405 created.",
+   "Steps 3-4: work order 2, Invoice Date Oct 28, 2026 - Due date Nov 10, 2026; invoice S2-43406 created.",
+   "Step 5: neither invoice is on QB Unexported.",
+   "Step 6: QuickBooks has ZZ CT926 Day10 2174 as a date-driven term, due on day 10.",
+   "Steps 7-8: both QuickBooks invoices read terms ZZ CT926 Day10 2174 and due 10/11/2026, matching ShopView."
+  ]
+ },
+ "333927": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/927-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/927-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/927-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/927-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Before: QuickBooks term ZZ CT927 Net14 1724 created in the sandbox as a standard term due in 20 days; the shop's own term with exactly that name is due in 14 days.",
+   "Step 1: Invoice Date Oct 5, 2026 - Due date Oct 19, 2026 (14 days, ShopView's rule).",
+   "Steps 2-3: invoice S2-43403 created and synced (not on QB Unexported).",
+   "Step 4: QuickBooks still has one ZZ CT927 Net14 1724, still due in 20 days - not changed, no second one.",
+   "Step 5: the QuickBooks invoice's due date is 19/10/2026, the date ShopView sent."
+  ]
+ },
+ "333928": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/928-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/928-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/928-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/928-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT928 Net14 5184 (new, 14 days). Vendor A = ZZ CT928 Vendor 5184 on term A (made by the Vendors import - the Public API is not switched on for Staging).",
+   "Vendor invoice A = ZZ928-5184, Invoice Date Oct 5, 2026, stored due date Oct 19, 2026.",
+   "Step 1: sent the way the shop does - receiving the purchase order with Vendor Invoice # and Invoice Date; not on QB Unexported.",
+   "Step 2: the QuickBooks bill is for ZZ CT928 Vendor 5184, terms ZZ CT928 Net14 5184, due 19/10/2026.",
+   "Step 3: QuickBooks now has ZZ CT928 Net14 5184 as a standard term due in 14 days."
+  ]
+ },
+ "333929": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/929-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/929-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/929-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/929-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/929-5.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "CT-S8-05 Customer 2174, on Net 30, put into QuickBooks by an earlier invoice.",
+   "Step 1: QuickBooks customer terms read Net 30.",
+   "Step 2: Edit Customer opens with Credit Terms Net 30.",
+   "Step 3: Net 45 chosen.",
+   "Step 4: Save - the window closes and the card reads Net 45.",
+   "Step 5: QuickBooks customer terms now read Net 45. No invoice was sent - the save itself updated QuickBooks."
+  ]
+ },
+ "333930": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-5.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/930-6.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term CT-S8-06 Net 20 2174 (20 days) and CT-S8-06 Customer 2174 on it, already in QuickBooks with that term.",
+   "Steps 1-4: Move Customers from CT-S8-06 Net 20 2174 opened with the customer ticked; Move To Net 45; toast \"1 customer moved to Net 45.\"",
+   "Step 5: QuickBooks customer terms still read CT-S8-06 Net 20 2174 - the move sent nothing.",
+   "Step 6: CT-S8-06 WO invoiced (S2-43411) on Net 45; the payment window opened.",
+   "Step 7: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.",
+   "Step 8: not on QB Unexported.",
+   "Step 9: QuickBooks customer terms now read Net 45 - the invoice sync updated them."
+  ]
+ },
+ "333931": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/931-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/931-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/931-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/931-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT931 Net14 2174, already in QuickBooks because invoice S2-43407 synced.",
+   "Steps 1-2: Deactivate - toast \"ZZ CT931 Net14 2174 deactivated\".",
+   "Step 3: QuickBooks Terms list: term A still there, unchanged (standard, 14 days), active.",
+   "Steps 4-6: Inactive tab lists term A; Reactivate - toast \"ZZ CT931 Net14 2174 reactivated\"; active again.",
+   "Step 7: QuickBooks term A unchanged."
+  ]
+ },
+ "333932": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/932-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/932-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/932-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/932-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/932-5.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term B = ZZ CT932 B Net14 6047, new, held by nobody.",
+   "Steps 1-3: Edit Credit Term opened; 14 replaced with 21; the blue information line shows below the options (\"... due 21 days after the invoice date ...\").",
+   "Step 4: green toast \"ZZ CT932 B Net14 6047 saved\".",
+   "Steps 5-7: Delete Credit Term - confirmation - toast \"ZZ CT932 B Net14 6047 deleted\".",
+   "Step 8: QuickBooks Terms list never showed term B."
+  ]
+ },
+ "333933": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/933-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/933-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/933-3.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT933 A Net14 2174 given to nobody; term B = ZZ CT933 B Net20 2174 held by the customer.",
+   "Step 1: invoice S2-43408 created with terms term B.",
+   "Step 2: not on QB Unexported.",
+   "Step 3: QuickBooks Terms list has ZZ CT933 B Net20 2174 (the QuickBooks invoice reads term B); there is no ZZ CT933 A."
+  ]
+ },
+ "333934": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/934-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/934-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/934-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/934-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Term A = ZZ CT934 A Net14 3493. Refusal used: QuickBooks names must be unique, so a sandbox supplier was made with the customer's exact name (ZZ CT934 Dup 3493).",
+   "Step 1: invoice S2-43417 created; ShopView work went on.",
+   "Step 2: QB Unexported lists it with QuickBooks' reason: \"Cannot create customer \"ZZ CT934 Dup 3493\" in QuickBooks because a Vendor with the same name already exists...\"",
+   "Step 3: cause fixed in the sandbox - supplier renamed ZZ CT934 Supplier 3493.",
+   "Step 4: Export on the QB Unexported row - it synced and left the report.",
+   "Step 5: the QuickBooks invoice shows terms ZZ CT934 A Net14 3493."
+  ]
+ },
+ "334075": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-5.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/075-6.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "CT-V10-04 Customer 2174 on Net 30, already in QuickBooks with Net 30.",
+   "Step 1: QuickBooks terms read Net 30.",
+   "Step 2: contacts import (credit term Net 45) - \"Successfully imported data\".",
+   "Step 3: the card's Credit term reads Net 45.",
+   "Step 4: QuickBooks terms still read Net 30 - the import sent nothing.",
+   "Step 5: CT-V10-04 WO invoiced (S2-43413) on Net 45.",
+   "Step 6: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.",
+   "Step 7: not on QB Unexported.",
+   "Step 8: QuickBooks terms now read Net 45 - the invoice sync updated them."
+  ]
+ },
+ "334087": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/087-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/087-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/087-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/087-4.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Location Staging Heavy Duty - 9919 (America/Edmonton), browser on the same zone, run at midday Edmonton time. QuickBooks had no Net 1200 term before (Terms list read).",
+   "CT-A-28 Customer 1917 imported with credit term Net 1200 - stored exactly as sent.",
+   "Step 1: Invoice Date Oct 5, 2026 - due date Jan 17, 2030 (date A).",
+   "Step 2: invoice S2-43404 created with due date Jan 17, 2030.",
+   "Step 3: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.",
+   "Step 4: not on QB Unexported - it exported.",
+   "Step 5: QuickBooks now has Net 1200, due in 999 days.",
+   "Step 6: the QuickBooks invoice reads terms Net 1200 and due 17/01/2030 - date A."
+  ]
+ }
+}

@@ -3,7 +3,7 @@
 import { MV } from './mvlib.mjs';
 export function SINV(s) { const m = MV(s); const p = s.page; const WP = s.where.id;
   const ok = (t, r) => { if (r.status >= 300) throw new Error(t + ' ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 240)); return r.j; };
-  const addLine = async (id) => { const cl = await m.call('/api/work-orders/canned-lines', null, 'GET'); const c = (cl.j?.data?.collection || [])[0];
+  const addLine = async (id) => { const cl = await m.call('/api/work-orders/canned-lines', null, 'GET'); const c = (cl.j?.data?.collection || []).find((x) => !x.total_parts && (x.time_estimate || 0) > 0); /* labour-only: a canned line with parts needs "Receive Parts" before Mark Reviewed */
     if (c) return ok('line', await m.call(`/api/work-orders/${id}/lines/create-from-canned-line`, { canned_line_id: c.id, status: 'authorized' }));
     for (const cid of (process.env.CANNED || '0e001bd0-a948-4efc-971d-1a29ce84e883,1de4ecc8-33d8-44d2-b3f8-252e00965dd0').split(',')) { const r = await m.call(`/api/work-orders/${id}/lines/create-from-canned-line`, { canned_line_id: cid, status: 'authorized' }); if (r.status < 300) return r.j; } /* another location's canned line (QB Location has none) */
     const nm = 'ZZAUTOTEST credit terms line'; return ok('line', await m.call('/api/work-orders/lines/create', { work_order_id: id, workOrderId: id, description: nm, complaint: nm, quantity: 1, fixed_price: 100, fixedPrice: 100, is_fixed_price: true, isFixedPrice: true, labor_hours: 0, labor_rate: 0, line_name: nm, lineName: nm, name: nm, status: 'authorized' })); };

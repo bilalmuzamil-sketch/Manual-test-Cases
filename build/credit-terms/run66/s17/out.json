@@ -1,0 +1,185 @@
+{
+ "T": "7106",
+ "A": {
+  "blankEmpty_create": {
+   "st": 201,
+   "id": "e808cb0f-56dd-4820-9987-308cd39a4760",
+   "stored": {
+    "term": "COD",
+    "limit": 0
+   }
+  },
+  "blankEmpty_change": {
+   "st": 200,
+   "stored": {
+    "term": "COD",
+    "limit": 0
+   }
+  },
+  "blankNull_create": {
+   "st": 201,
+   "id": "34907f70-b125-4be0-86b4-efcf99582e9e",
+   "stored": {
+    "term": "COD",
+    "limit": 0
+   }
+  },
+  "blankNull_change": {
+   "st": 200,
+   "stored": {
+    "term": "COD",
+    "limit": 0
+   }
+  },
+  "cod1000_create": {
+   "st": 400,
+   "err": "{\"errors\":[{\"error\":\"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"}]}",
+   "stored": null
+  },
+  "cod1000_changeFromNet30": {
+   "st": 400,
+   "err": "{\"errors\":[{\"error\":\"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"}]}",
+   "stored": {
+    "term": "Net 30",
+    "limit": 0
+   },
+   "id": "8287d31d-b977-40da-a36d-e66492d50c4f"
+  },
+  "hold1000_create": {
+   "st": 400,
+   "err": "{\"errors\":[{\"error\":\"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"}]}",
+   "stored": null
+  },
+  "hold1000_changeFromNet30": {
+   "st": 400,
+   "err": "{\"errors\":[{\"error\":\"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"}]}",
+   "stored": {
+    "term": "Net 30",
+    "limit": 0
+   },
+   "id": "b9070b26-ef8a-4f68-aaab-25486f7c76f4"
+  }
+ },
+ "B": {
+  "page": "Looks like this page took a coffee break... permanently ☕ home Back To Work Orders"
+ },
+ "C": {
+  "run": {
+   "preview": [
+    [
+     "Company_name",
+     "Address_1",
+     "Address_2",
+     "City",
+     "State_or_province",
+     "Postal_code",
+     "Credit_terms",
+     "Credit_limit",
+     "Ibs",
+     "Telephone",
+     "Email",
+     "First_name",
+     "Last_name",
+     "Contact_telephone",
+     "Mobile"
+    ],
+    [
+     ""
+    ],
+    [
+     "ZZ CT imp impBlank 7106",
+     "1 Test Street",
+     "",
+     "Calgary",
+     "AB",
+     "T2P 1A1",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "ZZ",
+     "Imp",
+     "",
+     ""
+    ],
+    [
+     "ZZ CT imp impCod1000 7106",
+     "1 Test Street",
+     "",
+     "Calgary",
+     "AB",
+     "T2P 1A1",
+     "COD",
+     "1000",
+     "",
+     "",
+     "",
+     "ZZ",
+     "Imp",
+     "",
+     ""
+    ],
+    [
+     "ZZ CT imp impHold1000 7106",
+     "1 Test Street",
+     "",
+     "Calgary",
+     "AB",
+     "T2P 1A1",
+     "Credit Hold",
+     "1000",
+     "",
+     "",
+     "",
+     "ZZ",
+     "Imp",
+     "",
+     ""
+    ],
+    [
+     "ZZ CT imp impNET30 7106",
+     "1 Test Street",
+     "",
+     "Calgary",
+     "AB",
+     "T2P 1A1",
+     "NET 30",
+     "",
+     "",
+     "",
+     "",
+     "ZZ",
+     "Imp",
+     "",
+     ""
+    ]
+   ],
+   "after": "Customer Import Preview cloud_upload Select CSV File cloud_download Download Template Submit File To do a contacts import, you need to have a csv file with following columns: company_name, address_1, address_2, state_or_province, postal_code, city, telephone, first_name, last_name, contact_telephone",
+   "toasts": [
+    "check_circle Successfully imported data Close"
+   ]
+  },
+  "impBlank": {
+   "term": "COD",
+   "limit": 0,
+   "id": "33b535e1-4d82-47ad-be07-5815c06f0726"
+  },
+  "impCod1000": {
+   "term": "COD",
+   "limit": 0,
+   "id": "8af61423-dff0-4e0e-8ce3-1b76a4469871"
+  },
+  "impHold1000": {
+   "term": "Credit Hold",
+   "limit": 0,
+   "id": "9d841f30-7acd-4b00-9537-20e7b164a8f6"
+  },
+  "impNET30": {
+   "term": "Net 30",
+   "limit": 0,
+   "id": "a277b279-c481-4a3c-962b-b3c439c4c366"
+  }
+ },
+ "done": "2026-12-07T11:13:15.765Z"
+}

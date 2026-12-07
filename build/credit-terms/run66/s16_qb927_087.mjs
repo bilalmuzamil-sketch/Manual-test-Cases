@@ -1,0 +1,13 @@
+// s16_qb927_087.mjs — 7 Dec 2026, run 66 on STAGING Heavy Duty (QuickBooks = STAGING Canada). 333927: QuickBooks already has "ZZ CT927 Net14 <T927>" as a
+// standard 20-day term (made by q25); ShopView gets a term with exactly that name due 14 days → customer → invoice dated Oct 5, 2026 (due Oct 19).
+// 334087: Contacts import of a new customer "CT-A-28 Customer <T>" with credit term "Net 1200" (matches no term) → work order → invoice dated Oct 5, 2026 (date A).
+import { stgStart } from './stglib.mjs'; import { CT } from './ctlib.mjs'; import { SINV } from './stginv.mjs'; import { IMP, CONTACT_COLS, csvOf } from './implib.mjs'; import fs from 'fs';
+const OUT = new URL('./s16/', import.meta.url).pathname; const s = await stgStart(OUT); const c = CT(s); const iv = SINV(s); const im = IMP(s, OUT); const T = String(Date.now() % 10000).padStart(4, '0'); const T927 = process.env.T927; const o = { where: s.where.name, T, T927 };
+const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const step = async (k, f) => { const r = {}; try { await f(r); } catch (e) { r.ERR = String(e).slice(0, 300); r.errPic = await s.shot(k + '-error').catch(() => ''); } o[k] = r; save(); };
+const inv = async (name, termName, date, tag, opts = {}) => { const w = await iv.readyWO(name, termName, 0, opts); const i = await iv.invoice(w.woId, date, s.shot, tag); return { wo: w, payWin: i.payWin, kept: i.chargeAccount, finDue: i.finText.match(/Due date:\s*([A-Z][a-z]{2} \d{1,2}, \d{4})/)?.[1], after: i.after.slice(0, 400), pics: [i.picBefore, i.picPay, i.picAfter] }; };
+await step('927', async (r) => { r.A = `ZZ CT927 Net14 ${T927}`; r.mk = await c.create(r.A, 'net', 14); r.inv = await inv(`ZZ CT927 Customer ${T927}`, r.A, '10/05/2026', '927'); });
+await step('087', async (r) => { r.cust = `CT-A-28 Customer ${T}`; r.imp = await im.run('contacts', csvOf(CONTACT_COLS, [{ company_name: r.cust, address_1: '28 Test Street', city: 'Calgary', state_or_province: 'AB', postal_code: 'T2P 1A1', credit_terms: 'Net 1200', credit_limit: '', first_name: 'ZZ', last_name: 'CTA28' }]), '087-import');
+  const sr = await iv.call('/api/search?q=' + encodeURIComponent(r.cust), null, 'GET'); const it = (sr.j?.data?.groups || []).flatMap((g) => g.items || []).find((x) => x.type === 'customers' && x.primary === r.cust); r.custId = it?.id;
+  if (r.custId) { const v = await iv.call('/api/customers/view/' + r.custId, null, 'GET'); r.stored = v.j?.data?.company?.credit_term; r.inv = await inv(null, null, '10/05/2026', '087', { existing: r.custId }); } });
+o.done = new Date().toISOString(); save(); console.log(JSON.stringify(o).slice(0, 3000)); await s.close(); process.exit(0);

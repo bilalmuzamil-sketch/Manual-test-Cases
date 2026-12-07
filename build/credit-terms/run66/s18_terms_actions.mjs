@@ -1,0 +1,17 @@
+// s18_terms_actions.mjs — 7 Dec 2026, run 66 on STAGING Heavy Duty: Credit Terms page actions for the QuickBooks "sends nothing" tests.
+// MODE=deact  → 333931 steps 1-2: ⋯ on term A (ZZ CT931 Net14 2174, already in QuickBooks) → Deactivate (+ its confirm) · MODE=react → steps 4-6: Inactive tab → ⋯ → Reactivate
+// MODE=932    → 333932 steps 1-7: new unused term B (Net 14) → Edit → 21 days → Save Changes → Delete Credit Term → red Delete Credit Term.
+import { stgStart } from './stglib.mjs'; import { CT } from './ctlib.mjs'; import fs from 'fs';
+const MODE = process.env.MODE; const OUT = new URL(`./s18-${MODE}/`, import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const c = CT(s); const o = { MODE, at: new Date().toISOString() };
+const toasts = []; setInterval(async () => { try { for (const t of await p.evaluate(() => [...document.querySelectorAll('.q-notification')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()))) if (!toasts.includes(t)) toasts.push(t); } catch {} }, 150);
+const dlgBtn = async (re) => { const d = p.locator('.q-dialog:visible').last(); const b = d.locator('button').filter({ hasText: re }).last(); if (await b.count()) { await b.click(); await p.waitForTimeout(3000); return true; } return false; };
+try {
+  if (MODE === 'deact') { const A = process.env.A; await c.open('Active'); o.s1 = await c.menu(A, 'Deactivate'); o.pic1 = await s.shot('deactivate-clicked'); if (o.s1?.dialog) { o.confirm = await dlgBtn(/^\s*Deactivate/); } await p.waitForTimeout(1500); o.toasts = [...toasts]; o.pic2 = await s.shot('deactivated'); await c.open('Inactive'); o.inactive = await c.names(); o.pic3 = await s.shot('inactive-tab'); }
+  if (MODE === 'react') { const A = process.env.A; toasts.length = 0; await c.open('Inactive'); o.s4 = await c.names(); o.pic4 = await s.shot('inactive-list'); o.s5 = await c.menu(A, 'Reactivate'); if (o.s5?.dialog) o.confirm = await dlgBtn(/^\s*Reactivate/); await p.waitForTimeout(1500); o.toasts = [...toasts]; await c.open('Active'); o.active = (await c.names()).includes(A); o.pic6 = await s.shot('reactivated'); }
+  if (MODE === '932') { const T = String(Date.now() % 10000).padStart(4, '0'); const B = `ZZ CT932 B Net14 ${T}`; o.B = B; o.mk = await c.create(B, 'net', 14); await c.open('Active'); toasts.length = 0;
+    o.s2 = await c.menu(B, 'Edit'); o.pic2 = await s.shot('edit-open'); const d = p.locator('.q-dialog:visible').last(); const days = d.locator('input[aria-label="Days"]'); await days.fill('21'); await p.waitForTimeout(1200); o.s3 = (await d.innerText()).replace(/\s+/g, ' ').slice(0, 400); o.pic3 = await s.shot('days-21');
+    await d.getByRole('button', { name: /Save Changes/ }).click(); await p.waitForTimeout(3000); o.s4 = [...toasts]; o.pic4 = await s.shot('saved'); toasts.length = 0;
+    await c.open('Active'); o.row = await p.evaluate((n) => [...document.querySelectorAll('main tbody tr')].map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()).find((t) => t.startsWith(n)), B);
+    o.s5 = await c.menu(B, 'Delete Credit Term'); o.pic6 = await s.shot('delete-confirm'); o.s7 = await dlgBtn(/Delete Credit Term/); await p.waitForTimeout(1500); o.s7toasts = [...toasts]; o.pic7 = await s.shot('deleted'); await c.open('Active'); o.gone = !(await c.names()).includes(B); }
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await s.shot('error'); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 2500)); await s.close(); process.exit(0);
