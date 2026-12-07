@@ -22,4 +22,4 @@ The PRD page 1044676610 was edited the same day (last modified 2026-12-07T14:25Z
 | 14 | a | Applies to both the Ship To and Bill To blocks on every printed document. Today the line breaks inside the postal code: please file it as a defect. | 10005876 |
 | 15 | a | S2-R1 will be reworded: one joined line that wraps when long. | 10005877 |
 
-Defect requests in answers 6, 7 and 14: NOT filed. Rule 62 (permission per ticket) — asked of the QA lead.
+Defect requests in answers 6, 7 and 14: NOT filed. QA lead, 7 Dec 2026: "Wait for a QA build" — file each only after QA sees it on a Ship To build (Rule 62 permission still asked per ticket then). Tracked in OUTSTANDING until then.
