@@ -1,0 +1,35 @@
+--- v22
++++ v23
+@@ -97 +97 @@
+-- **No tax lookups in this release; the shop picks from its own taxes.** Precedence on a document: a manual tax change, then the customer's Exempt tax, then the Ship To's tax, then the customer's tax, then the location's tax. **Rationale:** no paid subscription and no outside rate data; a shop knows its own taxes. **Rejected:** a tax service such as Avalara now (a follow-up); free state rate sources (too complex to keep right). Basis: owning PM, 2026-11-17 and 2026-11-20.
++- **No tax lookups in this release; the shop picks from its own taxes.** Precedence on a document: a manual tax change, then the customer's Exempt tax, then the Ship To's tax, then the customer's tax, then the location's tax, then the organization's default tax. **Rationale:** no paid subscription and no outside rate data; a shop knows its own taxes. **Rejected:** a tax service such as Avalara now (a follow-up); free state rate sources (too complex to keep right). Basis: owning PM, 2026-11-17 and 2026-11-20.
+@@ -158 +158 @@
+-- **S1-N1:** Without 'Customers → Create & Edit', the window does not open, as today.
++- **S1-N1:** Without 'Customers → Create & Edit', New Customer and Edit Customer do not open from the Customers pages, as today; where New Customer opens from New Work Order or New Part Sale, it opens as today with the Ship To field hidden.
+@@ -228 +228 @@
+-- **S3-R11:** Contact Phone is optional and uses the app's phone format for the country.
++- **S3-R11:** Contact Phone is optional and uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.
+@@ -278 +278 @@
+-- **S4-N1:** Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and no tax is saved.
++- **S4-N1:** Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.
+@@ -366 +366 @@
+-- **S6-N1:** No address of this customer (its main address or any of its saved addresses) and no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street.
++- **S6-N1:** No address of this customer (its main address or any of its saved addresses) and no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street, nor another customer's address at the same street, city and ZIP/Postal (matched as S3-N4 says) as an address this customer already has.
+@@ -403 +403 @@
+-- **S7-R10:** A VIN change keeps the asset's Ship To. Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none. This holds on all three merges: Merge on the asset page, editing an asset's VIN to one another asset has, and changing the VIN on a work order.
++- **S7-R10:** A VIN change with no merge keeps the asset's Ship To. Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none. This holds on all three merges: Merge on the asset page, editing an asset's VIN to one another asset has, and changing the VIN on a work order. When a VIN is changed to one another asset of the customer has, the asset that already had the VIN is kept and the edited asset is merged into it.
+@@ -467,3 +467,3 @@
+-- **S9-R3:** The document's tax is, in order: a manual tax change on the document, the customer's Exempt tax, the Ship To's tax, the customer's tax, the location's tax.
+-- **S9-R4:** When a Ship To change moves the document's tax, a success toast reads "Tax changed to \[tax name\] (\[rate\]%)." and fades on its own.
+-- **S9-R5:** If the change leaves the document with no tax, the toast reads "Tax changed back to your usual tax."
++- **S9-R3:** The document's tax is, in order: a manual tax change on the document, the customer's Exempt tax, the Ship To's tax, the customer's tax, then the location's tax, then the organization's default tax, as today without Ship To.
++- **S9-R4:** When a Ship To change applies that Ship To's own tax, a success toast reads "Tax changed to \[tax name\] (\[rate\]%)." and fades on its own.
++- **S9-R5:** Whenever the tax falls back (picking "This customer" or a Ship To with no tax of its own), the toast reads "Tax changed back to your usual tax."
+@@ -477 +477 @@
+-- **S9-N3:** A Ship To with no tax ("Default Tax Settings") has no tax of its own: picking it removes the previous Ship To's tax, and the tax falls back as in S9-R6 (toasts S9-R4, S9-R5).
++- **S9-N3:** A Ship To with no tax ("Default Tax Settings") has no tax of its own: picking it removes the previous Ship To's tax, and the tax falls back as in S9-R6 (toast S9-R5).
+@@ -533 +533 @@
+-- **S11-R2:** The Ship To block is headed "Ship To" and prints its name, street, Address 2 when filled, "City, State/Province ZIP/Postal" and the phone when filled, one per line. The ZIP/Postal never breaks across lines and stays with the State/Province; a long city line wraps before the State/Province or the ZIP/Postal. The Bill To block follows the same rule.
++- **S11-R2:** The Ship To block is headed "Ship To" and prints its name, street, Address 2 when filled, "City, State/Province ZIP/Postal" and the phone when filled, one per line. The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. "Kelowna," / "British Columbia V1X 7K5"). The Bill To block follows the same rule.
+@@ -689,0 +690 @@
++| 2026-12-07 | Chris Ward | S1-N1: without the permission, New Customer from New Work Order or New Part Sale opens with the Ship To field hidden. S3-R11: phone format for Canada, the United States, New Zealand and Australia; other countries keep the digits as typed. S4-N1: without the permission, no tax can be set or changed; an address keeps the tax it already has. S6-N1: another customer's address at the same place as one this customer has is never suggested. S7-R10: on a VIN change to a VIN another asset has, that asset is kept. S9-R3: the organization's default tax comes last, as today. S9-R4, S9-R5: every fallback shows "Tax changed back to your usual tax." S11-R2: a long city line breaks only before the State/Province. | QA questions 16-25 (Bilal), 2026-12-07. Chris ruling. |

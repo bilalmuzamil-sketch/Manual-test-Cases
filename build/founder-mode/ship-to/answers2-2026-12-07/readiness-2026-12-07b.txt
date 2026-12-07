@@ -1,0 +1,136 @@
+cases 16 | hard problems 0 | 'does not / never' results to read for a control 2
+READ-CONTROL ST-S3-10: - State/Province becomes a plain text box with no list and is not marked required.
+READ-CONTROL ST-S6-19: - "ST-S6-19 Velmora Freight · Same Yard" is not suggested: it is at the same street, city and ZIP/Postal as "ST-S6-19 Yard", which this customer already has.
+
+=== SAMPLE for the coordinator to read in full (6 cases) ===
+
+----- ST-S3-10: For a country without a list State/Province is optional free text
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs a country with no State/Province list; every country in the app's country list has one, so a tester cannot reach this state.
+ - The Add Address window is open from a customer's Ship To field.
+STEPS
+- Pick a country with no State/Province list in Country.
+ - Type "ST-S3-10 Site" in Name.
+ - Type "10 Main Street" in Address 1.
+ - Type "Springfield" in City.
+ - Type "10119" in ZIP/Postal Code.
+ - Click "Save".
+Step 1:
+ - State/Province becomes a plain text box with no list and is not marked required.
+Step 2:
+ - Name shows "ST-S3-10 Site".
+Step 3:
+ - Address 1 shows "10 Main Street".
+Step 4:
+ - City shows "Springfield".
+Step 5:
+ - ZIP/Postal Code shows "10119".
+Step 6:
+ - The window closes with no error: State/Province is optional and "10119" is accepted with no format check.
+ - "ST-S3-10 Site" is in the Ship To list.
+AUTOMATION: HOLD - every country in the app's list has a State/Province list, so a tester cannot reach a free-text State/Province
+
+----- ST-S12-02: A Ship To change that moves the tax also writes the tax entry
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'View History Logs'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S12-2 HST" at 12%.
+ - Have a customer created for this test, "ST-S12-2 Shop", with Taxes on "Default Tax Settings" and two saved Ship To addresses: "ST-S12-2 Penticton Site" at 1202 Cawston Avenue, Penticton, British Columbia V2A 6E2 with Taxes "ST-S12-2 HST", and "ST-S12-2 Calgary Yard" at 7220 Fisher Street SE, Calgary, Alberta T2H 2H8, with Taxes "Default Tax Settings".
+ - Have an Estimate work order for "ST-S12-2 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S12-2 Penticton Site" (work order ST-S12-2).
+STEPS
+- Open work order ST-S12-2.
+ - Expand the Customer card.
+ - Pick "ST-S12-2 Calgary Yard" in the "Ship To" field.
+ - Open the Work Order Log from the work order's menu.
+Step 1:
+ - Work order ST-S12-2 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S12-2 Penticton Site".
+Step 3:
+ - A success toast reads "Tax changed back to your usual tax."
+Step 4:
+ - A "Ship To changed" entry reads "ST-S12-2 Penticton Site · 1202 Cawston Avenue · Penticton, British Columbia V2A 6E2 → ST-S12-2 Calgary Yard · 7220 Fisher Street SE · Calgary, Alberta T2H 2H8".
+ - The same tax change entry a manual tax change writes is there too, from "ST-S12-2 HST" (12%) to the location's tax (5%).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S9-06: A Ship To with no tax picked over This customer keeps the customer's tax
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S9-6 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-6 Shop", with Taxes "ST-S9-6 PST" and a saved Ship To address "ST-S9-6 Yard" (960 Gordon Drive, Kelowna, British Columbia V1Y 9F6) with Taxes "Default Tax Settings".
+ - Have an Estimate work order for "ST-S9-6 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (work order ST-S9-6).
+STEPS
+- Open work order ST-S9-6.
+ - Expand the Customer card.
+ - Pick "ST-S9-6 Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-6 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The field reads "ST-S9-6 Yard".
+Step 4:
+ - The tax is still the customer's "ST-S9-6 PST": $7.00 on $100.00, total $107.00.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S9-15: With no customer or location tax the organization's default tax applies
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location that has no tax of its own.
+ - Have two taxes created for this test: "ST-S9-15 HST" at 12% and "ST-S9-15 GST" at 5%.
+ - Make sure the organization-wide default tax is set to "ST-S9-15 GST".
+ - Have a customer created for this test, "ST-S9-15 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S9-15 Yard" (915 Gordon Drive, Kelowna, British Columbia V1Y 9H5) with Taxes "ST-S9-15 HST".
+ - Have an Estimate work order for "ST-S9-15 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S9-15 Yard" (tax $12.00) (work order ST-S9-15).
+STEPS
+- Open work order ST-S9-15.
+ - Expand the Customer card.
+ - Pick the "ST-S9-15 Shop" row ("This customer") in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-15 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+ - The "Ship To" field reads "ST-S9-15 Yard".
+Step 3:
+ - The field reads "This customer".
+ - A success toast reads "Tax changed back to your usual tax." and fades on its own.
+Step 4:
+ - The tax is the organization's default "ST-S9-15 GST": $5.00 (5% of $100.00), and the total is $105.00 ($100.00 + $5.00).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S9-07: This customer removes the Ship To's tax and the tax falls back
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S9-7 HST" at 12%.
+ - Have a customer created for this test, "ST-S9-7 Shop", with Taxes on "Default Tax Settings", and a saved Ship To address "ST-S9-7 Yard" (9710 Gordon Drive, Kelowna, British Columbia V1Y 9F1) with Taxes "ST-S9-7 HST".
+ - Have an Estimate work order for "ST-S9-7 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S9-7 Yard" (tax $12.00) (work order ST-S9-7).
+ - The attached picture st-p05-tax-this-customer-1-new.png still shows the earlier toast "Tax changed to GST (5%)."; this test expects the toast named in Step 3.
+STEPS
+- Open work order ST-S9-7.
+ - Expand the Customer card.
+ - Pick the "ST-S9-7 Shop" row ("This customer") in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-7 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The field reads "This customer".
+ - A success toast reads "Tax changed back to your usual tax." and fades on its own.
+Step 4:
+ - The tax is the location's tax: $5.00 (5% of $100.00), total $105.00.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S1-28: New Customer from New Work Order hides Ship To without Customers access
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'.
+STEPS
+- Open Work Orders.
+ - Click "New Work Order".
+ - Click "New Customer" in the New Work Order window.
+Step 1:
+ - The work order list opens.
+Step 2:
+ - The New Work Order window opens.
+Step 3:
+ - The New Customer window opens.
+ - No "Ship To" field shows anywhere in the New Customer window.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026

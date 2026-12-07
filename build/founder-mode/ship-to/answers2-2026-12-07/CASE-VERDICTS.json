@@ -1,0 +1,3208 @@
+{
+ "prd": "Confluence 1044676610 v23 (2026-12-07T18:28:16Z, Chris Ward, 'QA questions 16-25 rulings')",
+ "answers": "Chris Ward 16-25, all (a), read 7 Dec 2026",
+ "summary": {
+  "CONFIRMED": 364,
+  "CHANGE": 10,
+  "NEW": 6
+ },
+ "live_cases_checked": 374,
+ "retire": [],
+ "cases": [
+  {
+   "tms_id": 10005526,
+   "key": "ST-S1-01",
+   "title": "New Customer shows Ship To after Bill Invoices To with no help line",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1, S1-N3, REL-2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005527,
+   "key": "ST-S1-02",
+   "title": "Edit Customer shows the Ship To field with its help line",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1, S1-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005528,
+   "key": "ST-S1-03",
+   "title": "The Ship To list in Edit Customer shows saved addresses and Add Address",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R3, S6-R1, S6-R2, S6-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005529,
+   "key": "ST-S1-04",
+   "title": "Picking a saved address in Edit Customer and saving makes it the default",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4, S2-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005530,
+   "key": "ST-S1-05",
+   "title": "Picking This customer in Edit Customer and saving clears the default",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4, S2-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005531,
+   "key": "ST-S1-06",
+   "title": "A new default changes only work orders created afterwards",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R5, S8-R2, S8-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005532,
+   "key": "ST-S1-07",
+   "title": "An address added in Edit Customer is lost when the window is cancelled",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6, S1-R7, S1-R11 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005533,
+   "key": "ST-S1-08",
+   "title": "An address added in Edit Customer is saved with Save, not as the default",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6, S1-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005534,
+   "key": "ST-S1-09",
+   "title": "An address edited in Edit Customer keeps its old details when cancelled",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6, S1-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005535,
+   "key": "ST-S1-10",
+   "title": "Deleting an address in Edit Customer and cancelling keeps the address",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6, S1-R7, S3-R15 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005536,
+   "key": "ST-S1-11",
+   "title": "Deleting an address in Edit Customer and saving removes it",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6, S3-R14 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005537,
+   "key": "ST-S1-12",
+   "title": "New Customer saves a new address and its default with the customer",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4, S1-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005538,
+   "key": "ST-S1-13",
+   "title": "Update All in Edit Customer reaches open work orders only after Save",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R8, S10-R1, S10-R4, M2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005539,
+   "key": "ST-S1-14",
+   "title": "Update All in Edit Customer is dropped when the window is cancelled",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R7, S1-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005540,
+   "key": "ST-S1-15",
+   "title": "New Customer closes at once when nothing changed",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005541,
+   "key": "ST-S1-16",
+   "title": "New Customer asks before closing after a change",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005542,
+   "key": "ST-S1-17",
+   "title": "Edit Customer closes at once when nothing changed",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005543,
+   "key": "ST-S1-18",
+   "title": "Edit Customer asks before closing after a change",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005544,
+   "key": "ST-S1-19",
+   "title": "New Work Order closes at once when nothing changed",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005545,
+   "key": "ST-S1-20",
+   "title": "New Work Order asks before closing after a change",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005546,
+   "key": "ST-S1-21",
+   "title": "Edit Work Order closes at once when nothing changed",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005547,
+   "key": "ST-S1-22",
+   "title": "Edit Work Order asks before closing after a change",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R11, REL-6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005548,
+   "key": "ST-S1-23",
+   "title": "Without Customers Create & Edit the Edit Customer window cannot be opened",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S1-N1: \"Without 'Customers → Create & Edit', New Customer and Edit Customer do not open from the Customers pages, as today; where New Customer opens from New Work Order or New Part Sale, it opens as today with the Ship To field hidden.\" (answer 20 (a)). The case now checks both windows from the Customers pages; the New Work Order / New Part Sale path is new ST-S1-28 and ST-S1-29.",
+   "parts": {
+    "title": "CHANGED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (step 1 Customers list added)",
+    "expected": "CHANGED",
+    "automation": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED (none)",
+    "folder": "CONFIRMED",
+    "held": "CONFIRMED (not held)",
+    "run": "version update in run 70"
+   },
+   "new_title": "Without Customers Create & Edit, New and Edit Customer do not open"
+  },
+  {
+   "tms_id": 10005549,
+   "key": "ST-S1-24",
+   "title": "Counter Sale's Edit Customer shows Ship To disabled on This customer",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005550,
+   "key": "ST-S1-25",
+   "title": "Saving a Ship To address on Counter Sale is refused",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-EH1, Counter (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005551,
+   "key": "ST-S1-26",
+   "title": "If saving a customer fails its new addresses are not kept",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R9, S1-EH2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005552,
+   "key": "ST-S2-01",
+   "title": "The customer page shows the default Ship To as one joined line with Change",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005553,
+   "key": "ST-S2-02",
+   "title": "The customer page Ship To line leaves out an empty Address 2",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005554,
+   "key": "ST-S2-03",
+   "title": "Change opens the Ship To window with its help line and Save",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R2, S2-R3, S2-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005555,
+   "key": "ST-S2-04",
+   "title": "Saving a new pick in the Ship To window changes the default with no toast",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005556,
+   "key": "ST-S2-05",
+   "title": "Saving This customer in the Ship To window removes the line",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R5, S2-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005557,
+   "key": "ST-S2-06",
+   "title": "An address added in the Ship To window is dropped when closed without Save",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R6, S2-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005558,
+   "key": "ST-S2-07",
+   "title": "An address added in the Ship To window is saved but not made default",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R6, S1-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005559,
+   "key": "ST-S2-08",
+   "title": "The Ship To window closes at once when nothing changed",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005560,
+   "key": "ST-S2-09",
+   "title": "The Ship To window asks before closing after a new pick",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005561,
+   "key": "ST-S2-10",
+   "title": "A customer with saved addresses but no default shows no Ship To line",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005562,
+   "key": "ST-S2-11",
+   "title": "Without Customers Create & Edit the Ship To line shows without Change",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005563,
+   "key": "ST-S2-12",
+   "title": "Counter Sale's customer page shows no Ship To line",
+   "folder": "Default Ship To on the customer page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005564,
+   "key": "ST-S2-13",
+   "title": "If saving the Ship To window fails an error toast shows",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-EH1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005565,
+   "key": "ST-S3-01",
+   "title": "Add Address shows its title, fields in order and Cancel and Save",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" The case uses a Canadian number (still the app's format) or only lists Contact Phone as a field."
+  },
+  {
+   "tms_id": 10005566,
+   "key": "ST-S3-02",
+   "title": "The x beside Address 2 clears and hides it",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005567,
+   "key": "ST-S3-03",
+   "title": "Edit Address opens with Address 2 showing and a red Delete",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1, S3-R4, S3-R14 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005568,
+   "key": "ST-S3-04",
+   "title": "Country lists Canada, then United States, then every country A to Z",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005569,
+   "key": "ST-S3-05",
+   "title": "A new address starts on the customer's country",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R19 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005570,
+   "key": "ST-S3-06",
+   "title": "A new address starts on the location's country when the customer has none",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R19 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005571,
+   "key": "ST-S3-07",
+   "title": "In New Customer a new address starts on the Country picked so far",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R19 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005572,
+   "key": "ST-S3-08",
+   "title": "Edit Address keeps an address's own country",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005573,
+   "key": "ST-S3-09",
+   "title": "State/Province for Canada is a searchable list and is required",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R7, S3-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005574,
+   "key": "ST-S3-10",
+   "title": "For a country without a list State/Province is optional free text",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CHANGE",
+   "reason": "Answer 22 (a): \"every country has a list; S3-R8 stays as a safeguard and is not tested by hand.\" PRD v23 keeps S3-R8 \"For a country without a list, State/Province is free text and optional.\" unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (no \"use another country\" instruction; says why a tester cannot reach it)",
+    "steps": "CHANGED (country-neutral values, no non-action step)",
+    "expected": "CHANGED (matches new steps)",
+    "automation": "CONFIRMED (already a not-runnable HOLD reason)",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "folder": "CONFIRMED (Not runnable by a manual tester)",
+    "held": "CHANGED hold reason: not runnable, no longer \"waiting on the PO\"",
+    "run": "stays out of run 70"
+   },
+   "new_title": "For a country without a list State/Province is optional free text"
+  },
+  {
+   "tms_id": 10005575,
+   "key": "ST-S3-11",
+   "title": "ZIP/Postal Code is required for a country with no format check",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R9, S3-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005576,
+   "key": "ST-S3-12",
+   "title": "A Canadian postal code of the wrong shape shows Enter a valid postal code",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R9, S3-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005577,
+   "key": "ST-S3-13",
+   "title": "A US ZIP of the wrong shape shows Enter a valid ZIP code",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R9, S3-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005578,
+   "key": "ST-S3-14",
+   "title": "A Canadian postal code is shown in capitals with one space",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005579,
+   "key": "ST-S3-15",
+   "title": "A nine-digit US ZIP gets a hyphen on leaving the field",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005580,
+   "key": "ST-S3-16",
+   "title": "Contact Phone is optional and formatted like the customer's phone",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" The case uses a Canadian number (still the app's format) or only lists Contact Phone as a field."
+  },
+  {
+   "tms_id": 10005581,
+   "key": "ST-S3-17",
+   "title": "Saving with every field empty shows Required under each required field",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005582,
+   "key": "ST-S3-18",
+   "title": "A second address at the same street, city and postal code is refused",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N3, S3-N4, Field-dup (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005583,
+   "key": "ST-S3-19",
+   "title": "Saving the customer's own address asks to use This customer instead",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R17, S5-N6, Own (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005584,
+   "key": "ST-S3-20",
+   "title": "Keep This Address saves the customer's own address as typed",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R18 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005585,
+   "key": "ST-S3-21",
+   "title": "Use This Customer sets the work order's Ship To to This customer",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R18 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005586,
+   "key": "ST-S3-22",
+   "title": "Add Address closes at once on X, Cancel or Escape when nothing changed",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R16, KD-FORM (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005587,
+   "key": "ST-S3-23",
+   "title": "Add Address asks before closing after a change",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R16, Close (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005588,
+   "key": "ST-S3-24",
+   "title": "A click outside Add Address never closes it",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R16, KD-FORM (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005589,
+   "key": "ST-S3-25",
+   "title": "Picking an Address 1 suggestion fills the address and an empty Name",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005590,
+   "key": "ST-S3-26",
+   "title": "An Address 1 suggestion keeps a Name that was already typed",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005591,
+   "key": "ST-S3-27",
+   "title": "In Edit Address Name offers address suggestions, not other customers",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R13, S6-R14 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005592,
+   "key": "ST-S3-28",
+   "title": "Typing in Country after a pick starts a new search",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005593,
+   "key": "ST-S3-29",
+   "title": "On a phone Add Address shows one column with full-width buttons",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005594,
+   "key": "ST-S3-30",
+   "title": "An address saved before the checks opens with State/Province empty",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-E1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005595,
+   "key": "ST-S3-31",
+   "title": "An address saved without a country opens in Canada or United States",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-E2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005596,
+   "key": "ST-S3-32",
+   "title": "The server refuses an incomplete address with its own messages",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-EH1, Server (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005597,
+   "key": "ST-S4-01",
+   "title": "Taxes lists Default Tax Settings first, then the shop's taxes with rates",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005598,
+   "key": "ST-S4-02",
+   "title": "An address used before with a tax brings that tax pre-selected",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005599,
+   "key": "ST-S4-03",
+   "title": "A tax already picked is not replaced by the earlier tax",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005600,
+   "key": "ST-S4-04",
+   "title": "The same postal code on another street shows a gray Used before hint",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R3, Hint (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005601,
+   "key": "ST-S4-05",
+   "title": "No Used before hint shows for the tax that was pre-selected",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005602,
+   "key": "ST-S4-06",
+   "title": "Without Work orders Create & Edit the Taxes field is disabled",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.\" The case checks a disabled field / no pre-selection / no hint / no tax on a new address, all still stated."
+  },
+  {
+   "tms_id": 10005603,
+   "key": "ST-S4-07",
+   "title": "A deleted tax is not listed and its address shows Default Tax Settings",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005604,
+   "key": "ST-S4-08",
+   "title": "Saving a tax deleted in another tab is refused",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-EH2, Tax-deleted (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005605,
+   "key": "ST-S4-09",
+   "title": "Setting a Ship To tax without the permission is refused",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Not runnable (server refusal); S4 Error Handling \"You need permission to change a work order's tax to set the tax on a Ship To.\" unchanged in v23."
+  },
+  {
+   "tms_id": 10005606,
+   "key": "ST-S4-10",
+   "title": "Without Work orders Create & Edit a used address gets no tax",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.\" The case checks a disabled field / no pre-selection / no hint / no tax on a new address, all still stated."
+  },
+  {
+   "tms_id": 10005607,
+   "key": "ST-S5-01",
+   "title": "The work order Customer card shows Ship To under Bill To reading This customer",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1, S5-R2, REL-1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005608,
+   "key": "ST-S5-02",
+   "title": "The part sale Customer card shows Ship To under Bill To",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1, S5-R2, REL-1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005609,
+   "key": "ST-S5-03",
+   "title": "A saved Ship To shows its name with street and city under it",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005610,
+   "key": "ST-S5-04",
+   "title": "Picking a saved address saves the Ship To at once",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005611,
+   "key": "ST-S5-05",
+   "title": "Picking the customer's own row saves This customer at once",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005612,
+   "key": "ST-S5-06",
+   "title": "Add Address on the card offers Save to this customer's Ship To addresses",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005613,
+   "key": "ST-S5-07",
+   "title": "A ticked new address is saved to the customer and used on the work order",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R5, S5-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005614,
+   "key": "ST-S5-08",
+   "title": "An unticked new address is a one-off for this work order only",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R5, S5-R6, S6-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005615,
+   "key": "ST-S5-09",
+   "title": "The one-off row's edit icon fixes the address on this work order only",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R7, S3-N5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005616,
+   "key": "ST-S5-10",
+   "title": "Editing a saved address from the card saves it at once",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R8, S5-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005617,
+   "key": "ST-S5-11",
+   "title": "Deleting a saved address from the card removes it from the customer",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R8, S5-R9, S3-R15, Delete (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005618,
+   "key": "ST-S5-12",
+   "title": "A one-off address matching a saved address is refused",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005619,
+   "key": "ST-S5-13",
+   "title": "Typing in Ship To narrows the saved addresses by name, street or city",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R11 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005620,
+   "key": "ST-S5-14",
+   "title": "Without the permission a This customer Ship To is hidden",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005621,
+   "key": "ST-S5-15",
+   "title": "Without the permission a different Ship To shows read-only with its hint",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005622,
+   "key": "ST-S5-16",
+   "title": "A Ship To equal to the customer's own address counts as not different",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N6, S5-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005623,
+   "key": "ST-S5-17",
+   "title": "In history mode a different Ship To shows read-only",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005624,
+   "key": "ST-S5-18",
+   "title": "In history mode a This customer Ship To is not shown",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005625,
+   "key": "ST-S5-19",
+   "title": "On an invoiced work order hovering Ship To shows why it cannot change",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N3, M1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005626,
+   "key": "ST-S5-20",
+   "title": "On a paid work order clicking Ship To shows the invoiced error toast",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N3, M1, T-OPEN (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005627,
+   "key": "ST-S5-21",
+   "title": "Without Customers Create & Edit Add Address makes a one-off only",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005628,
+   "key": "ST-S5-22",
+   "title": "A Counter Sale part sale makes Add Address a one-off",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N5, S1-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005629,
+   "key": "ST-S5-23",
+   "title": "Invoicing in another tab makes a Ship To change fail with the invoiced message",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-E2, M1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005630,
+   "key": "ST-S5-24",
+   "title": "After the invoice is reversed the Ship To can be changed again",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on STATE-REVERSE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005631,
+   "key": "ST-S5-25",
+   "title": "A Declined work order's Ship To can still be changed",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on T-OPEN, S5-PRE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005632,
+   "key": "ST-S5-26",
+   "title": "Part sales Create & Edit alone is enough to change a part sale's Ship To",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005633,
+   "key": "ST-S5-27",
+   "title": "Work orders Create & Edit alone is enough to change a part sale's Ship To",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005634,
+   "key": "ST-S5-28",
+   "title": "On a phone the Customer card's Ship To can be picked by tapping",
+   "folder": "Ship To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005635,
+   "key": "ST-S5-29",
+   "title": "If the Ship To save fails the field keeps its previous value",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-EH1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005636,
+   "key": "ST-S6-01",
+   "title": "The work order Ship To list shows every address with its tax",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1, S6-R2, S6-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005637,
+   "key": "ST-S6-02",
+   "title": "A long saved address name ends in dots and its tax still shows",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005638,
+   "key": "ST-S6-03",
+   "title": "Typing three letters in Name lists other customers' addresses",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R4, S6-R5, Picker (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005639,
+   "key": "ST-S6-04",
+   "title": "Fewer than three letters show no suggestions",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005640,
+   "key": "ST-S6-05",
+   "title": "Name suggestions match the start of a word in a customer's name",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005641,
+   "key": "ST-S6-06",
+   "title": "Name suggestions never search streets or cities, or this customer",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005642,
+   "key": "ST-S6-07",
+   "title": "At most five suggestions, customers A to Z, main address first",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005643,
+   "key": "ST-S6-08",
+   "title": "Each suggestion shows the customer in bold and the address in gray",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005644,
+   "key": "ST-S6-09",
+   "title": "A long suggestion cuts line 1 with dots and wraps line 2",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005645,
+   "key": "ST-S6-10",
+   "title": "Picking a saved-address suggestion fills every field and its tax",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005646,
+   "key": "ST-S6-11",
+   "title": "Picking a customer's main address uses its name and brings no tax",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R9, S6-R12 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005647,
+   "key": "ST-S6-12",
+   "title": "A copied address on a work order is a one-off and takes its tax",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005648,
+   "key": "ST-S6-13",
+   "title": "A copied address with the box ticked is saved to this customer",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005649,
+   "key": "ST-S6-14",
+   "title": "A copy in Edit Customer is held and dropped when the window is cancelled",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R10, S1-R6, S1-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005650,
+   "key": "ST-S6-15",
+   "title": "Editing a copied address never changes the other customer",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R11 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005651,
+   "key": "ST-S6-16",
+   "title": "Enter or Tab keeps the typed Name and closes the suggestions",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005652,
+   "key": "ST-S6-17",
+   "title": "Arrow keys highlight a suggestion and Enter picks it",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005653,
+   "key": "ST-S6-18",
+   "title": "Escape closes the suggestions, not the Add Address window",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005654,
+   "key": "ST-S6-19",
+   "title": "An address this customer already has is never suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CHANGE (release)",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S6-N1: \"...nor another customer's address at the same street, city and ZIP/Postal (matched as S3-N4 says) as an address this customer already has.\" (answer 16 (a)).",
+   "parts": {
+    "title": "CHANGED (says what it tests)",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (reason names the same-place match)",
+    "automation": "CHANGED (runnable line)",
+    "refs": "CHANGED (S3-N4 added)",
+    "pictures": "CONFIRMED (none)",
+    "folder": "CONFIRMED",
+    "held": "CHANGED (released)",
+    "run": "ADD to run 70"
+   },
+   "new_title": "Another customer's address at this customer's own place is not suggested"
+  },
+  {
+   "tms_id": 10005655,
+   "key": "ST-S6-20",
+   "title": "A customer whose main address has no postal code is not suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005656,
+   "key": "ST-S6-21",
+   "title": "A main address with a region outside its country's list is not suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N2, PO-A10, TP-02 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005657,
+   "key": "ST-S6-22",
+   "title": "Without Work orders Create & Edit a copied address brings no tax",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005658,
+   "key": "ST-S6-23",
+   "title": "If the suggestions cannot load, Name works as a plain text field",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-EH1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005659,
+   "key": "ST-S6-24",
+   "title": "Another organization's customers are never suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N5, S6-R6, PO-A9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005660,
+   "key": "ST-S6-25",
+   "title": "A saved address with no tax shows its city line in the list",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R2, PO-A13 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005661,
+   "key": "ST-S7-01",
+   "title": "Edit Asset shows Ship To reading This customer with its help line",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1, S7-R2, S7-R8, REL-3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005662,
+   "key": "ST-S7-02",
+   "title": "New Asset shows Ship To reading This customer with its help line",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1, S7-R2, REL-3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005663,
+   "key": "ST-S7-03",
+   "title": "The asset list names the customer's default beside This customer",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R3, S7-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005664,
+   "key": "ST-S7-04",
+   "title": "Saving an asset's Ship To shows it on the asset page after Drivetrain",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1, S7-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005665,
+   "key": "ST-S7-05",
+   "title": "Add Address in Edit Asset is saved to the customer with the asset's Save",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005666,
+   "key": "ST-S7-06",
+   "title": "Add Address in Edit Asset is dropped when the asset is not saved",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005667,
+   "key": "ST-S7-07",
+   "title": "A held address in Edit Asset opens Edit Address with Delete from its edit icon",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R6, S3-R14 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005668,
+   "key": "ST-S7-08",
+   "title": "A copied address in Edit Asset becomes the asset's Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R5, S6-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005669,
+   "key": "ST-S7-09",
+   "title": "Without Customers Create & Edit an asset's Ship To can only be picked",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005670,
+   "key": "ST-S7-10",
+   "title": "The asset's Ship To field is hidden when there is nothing to pick",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005671,
+   "key": "ST-S7-11",
+   "title": "An asset moved to another customer has no Ship To for the new customer",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005672,
+   "key": "ST-S7-12",
+   "title": "Changing an asset's Ship To never changes an existing work order",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N4, S8-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005673,
+   "key": "ST-S7-13",
+   "title": "Deleting a saved address puts its assets back on This customer",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005674,
+   "key": "ST-S7-14",
+   "title": "Merge on the asset page keeps the kept asset's Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: Merge on the asset page \"keeps the kept asset's Ship To; it takes the merged asset's only when it has none.\" The user picks the asset to keep there; unchanged."
+  },
+  {
+   "tms_id": 10005675,
+   "key": "ST-S7-15",
+   "title": "Merge into an asset with no Ship To takes the merged asset's",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: Merge on the asset page \"keeps the kept asset's Ship To; it takes the merged asset's only when it has none.\" The user picks the asset to keep there; unchanged."
+  },
+  {
+   "tms_id": 10005676,
+   "key": "ST-S7-16",
+   "title": "If the asset's save fails its new addresses are not kept",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005677,
+   "key": "ST-S7-17",
+   "title": "Pointing an asset at another customer's address is refused",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-EH1, S7-R4, Asset (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005678,
+   "key": "ST-S7-18",
+   "title": "Without Customers Create & Edit the server refuses adding an address",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005679,
+   "key": "ST-S7-19",
+   "title": "Changing an asset's VIN keeps its Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: \"A VIN change with no merge keeps the asset's Ship To.\" The case already makes sure no other asset has the new VIN."
+  },
+  {
+   "tms_id": 10005680,
+   "key": "ST-S8-01",
+   "title": "A new work order takes the asset's Ship To over the customer's default",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R1, S8-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005681,
+   "key": "ST-S8-02",
+   "title": "A new work order on an asset with no Ship To takes the customer's default",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005682,
+   "key": "ST-S8-03",
+   "title": "A new work order without an asset takes the customer's default",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005683,
+   "key": "ST-S8-04",
+   "title": "With no asset Ship To and no default a new work order is This customer",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R1, S8-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005684,
+   "key": "ST-S8-05",
+   "title": "A default Ship To filled in on a new work order brings its tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S8-R3 (\"A default filled in this way brings its tax\") unchanged; no toast asserted; S9-R4 rewording does not touch creation defaults."
+  },
+  {
+   "tms_id": 10005685,
+   "key": "ST-S8-06",
+   "title": "An asset's Ship To filled in on a new work order brings its tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005686,
+   "key": "ST-S8-07",
+   "title": "A new part sale takes the customer's default and its tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2, S8-R3, S8-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005687,
+   "key": "ST-S8-08",
+   "title": "New Work Order shows no Ship To field",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005688,
+   "key": "ST-S8-09",
+   "title": "New Part Sale shows no Ship To field",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S8-R6 \"New Work Order and New Part Sale show no Ship To; it shows on the Customer card after creation.\" unchanged."
+  },
+  {
+   "tms_id": 10005689,
+   "key": "ST-S8-10",
+   "title": "A work order made from an appointment starts on the default",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005690,
+   "key": "ST-S8-11",
+   "title": "A work order made from a due maintenance service starts on the asset's Ship To",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005691,
+   "key": "ST-S8-12",
+   "title": "A work order made from an inspection starts on the default",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005692,
+   "key": "ST-S8-13",
+   "title": "Change Customer resets the Ship To to the new customer's default and tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005693,
+   "key": "ST-S8-14",
+   "title": "Change Customer to a customer with no default resets to This customer",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4, S8-R10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005694,
+   "key": "ST-S8-15",
+   "title": "Changing only the contact keeps the Ship To and its tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005695,
+   "key": "ST-S8-16",
+   "title": "Change Customer on a part sale moved to Counter Sale resets to This customer",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005696,
+   "key": "ST-S8-17",
+   "title": "Splitting a work order copies its Ship To and tax to the new one",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R5, STATE-SPLIT (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005697,
+   "key": "ST-S8-18",
+   "title": "Splitting a part sale copies its Ship To to the new part sale",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005698,
+   "key": "ST-S8-19",
+   "title": "Reopening a paid work order copies its Ship To to the new work order",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R5, STATE-REOPEN (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005699,
+   "key": "ST-S8-20",
+   "title": "Change Customer on an invoiced work order keeps its Ship To",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N2, STATE-CHANGE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005700,
+   "key": "ST-S8-21",
+   "title": "A default whose tax was deleted brings no tax",
+   "folder": "Which Ship To a new document starts with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005701,
+   "key": "ST-S9-01",
+   "title": "Picking a saved address by hand applies its tax with a toast",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005702,
+   "key": "ST-S9-02",
+   "title": "A one-off address applies the tax chosen with it",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005703,
+   "key": "ST-S9-03",
+   "title": "A tax changed by hand on the work order stays when the Ship To changes",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4 (toast only when the Ship To's own tax is applied) and S9-N1/S9-N2 (manual tax / Exempt win): the Ship To's tax is not applied, so \"no Tax changed toast\" still holds; S9-R5 is not triggered (no fallback pick)."
+  },
+  {
+   "tms_id": 10005704,
+   "key": "ST-S9-04",
+   "title": "An exempt customer stays exempt whatever the Ship To",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4 (toast only when the Ship To's own tax is applied) and S9-N1/S9-N2 (manual tax / Exempt win): the Ship To's tax is not applied, so \"no Tax changed toast\" still holds; S9-R5 is not triggered (no fallback pick)."
+  },
+  {
+   "tms_id": 10005705,
+   "key": "ST-S9-05",
+   "title": "The Ship To's tax wins over the customer's own tax",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005706,
+   "key": "ST-S9-06",
+   "title": "A Ship To with no tax picked over This customer keeps the customer's tax",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5: \"Whenever the tax falls back (picking \"This customer\" or a Ship To with no tax of its own), the toast reads \"Tax changed back to your usual tax.\"\" against §8 \"Ship To change moved the tax\": whether a toast shows when the pick leaves the tax where it was is unclear (new question 26). The unambiguous part, S9-N3/S9-R3 (the customer's tax stays), stays here.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (toast bullet moved to new held ST-S9-16, Rule 136 split; this case keeps the tax check)",
+    "automation": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "folder": "CONFIRMED",
+    "held": "CONFIRMED (not held)",
+    "run": "version update in run 70"
+   },
+   "new_title": "A Ship To with no tax picked over This customer keeps the customer's tax"
+  },
+  {
+   "tms_id": 10005707,
+   "key": "ST-S9-07",
+   "title": "This customer removes the Ship To's tax and the tax falls back",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5: \"Whenever the tax falls back (picking \"This customer\" or a Ship To with no tax of its own), the toast reads \"Tax changed back to your usual tax.\"\" (answer 17 (a)); S9-R4 now only when the Ship To's own tax is applied.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (note that the attached picture shows the earlier toast)",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (toast)",
+    "automation": "CONFIRMED",
+    "refs": "CHANGED (S9-R5)",
+    "pictures": "CONFIRMED (kept; note added)",
+    "folder": "CONFIRMED",
+    "held": "CONFIRMED",
+    "run": "version update in run 70"
+   },
+   "new_title": "This customer removes the Ship To's tax and the tax falls back"
+  },
+  {
+   "tms_id": 10005708,
+   "key": "ST-S9-08",
+   "title": "With no tax left the toast says the tax changed back",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R3 now ends \"...then the location's tax, then the organization's default tax\" (answer 19 (a)); this case already makes sure the organization has no default tax, so the result (no tax, total $100.00) and S9-R5's toast \"Tax changed back to your usual tax.\" still hold. The organization-default step itself is proved by new ST-S9-15."
+  },
+  {
+   "tms_id": 10005709,
+   "key": "ST-S9-09",
+   "title": "A Ship To tax change moves only the balance, not the deposit",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005710,
+   "key": "ST-S9-10",
+   "title": "A tax used by an open document's Ship To cannot be deleted",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-E1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005711,
+   "key": "ST-S9-11",
+   "title": "A part sale takes the tax of a Ship To picked by hand",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005712,
+   "key": "ST-S9-12",
+   "title": "A Ship To tax rounds to the cent the same way as a hand-set tax",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005713,
+   "key": "ST-S9-13",
+   "title": "Switching to a Ship To with no tax brings back the location tax",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5: \"Whenever the tax falls back (picking \"This customer\" or a Ship To with no tax of its own), the toast reads \"Tax changed back to your usual tax.\"\" The case already expects that toast (answer 2); S9-N3 \"(toast S9-R5)\"."
+  },
+  {
+   "tms_id": 10005714,
+   "key": "ST-S10-01",
+   "title": "Editing an address one open work order uses asks to update it",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1, S10-R2, M2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005715,
+   "key": "ST-S10-02",
+   "title": "The update question counts work orders, estimates and part sales in order",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1, M2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005716,
+   "key": "ST-S10-03",
+   "title": "The update question names only the kinds present",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1, M2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005717,
+   "key": "ST-S10-04",
+   "title": "Just The Saved Address leaves open documents on their old copy",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005718,
+   "key": "ST-S10-05",
+   "title": "Update All changes every open document but never an invoiced one",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R4, S10-R2, STATE-EDIT (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005719,
+   "key": "ST-S10-06",
+   "title": "Update All moves the tax only where it was the address's old tax",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005720,
+   "key": "ST-S10-07",
+   "title": "Update All writes a Work Order Log entry on each updated work order",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R6, S12-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005721,
+   "key": "ST-S10-08",
+   "title": "Deleting a saved address leaves each document its copy as a one-off",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R7, S5-E1, STATE-DELETE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005722,
+   "key": "ST-S10-09",
+   "title": "Deleting the customer's default leaves the customer with no default",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005723,
+   "key": "ST-S10-10",
+   "title": "A document at a location the user cannot reach keeps the old address",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1, M3, S10-PRE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005724,
+   "key": "ST-S10-11",
+   "title": "When no listed document can be edited Update All is hidden",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005725,
+   "key": "ST-S10-12",
+   "title": "Editing an address no open document uses saves without asking",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005726,
+   "key": "ST-S10-13",
+   "title": "Editing a used address from a work order card asks to update",
+   "folder": "Editing or deleting a saved address that documents use",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1, S10-R4, S5-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005727,
+   "key": "ST-S11-01",
+   "title": "A modern invoice prints Bill To, Ship To and Remit Payment To boxes",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005728,
+   "key": "ST-S11-02",
+   "title": "The Ship To box leaves out an empty Address 2 and phone",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: the block still leaves out Address 2 and the phone when empty (\"Address 2 when filled ... the phone when filled\"); the new break sentence does not touch this case."
+  },
+  {
+   "tms_id": 10005729,
+   "key": "ST-S11-03",
+   "title": "With a Bill To and a Ship To the modern invoice prints a Ship To banner",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005730,
+   "key": "ST-S11-04",
+   "title": "A long Ship To banner wraps onto a second line",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005731,
+   "key": "ST-S11-05",
+   "title": "A legacy invoice adds Ship To in the middle without moving other blocks",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R6, S11-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005732,
+   "key": "ST-S11-06",
+   "title": "With a Bill To and a Ship To the legacy invoice prints a banner",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005733,
+   "key": "ST-S11-07",
+   "title": "A modern estimate prints the current Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R10, S11-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005734,
+   "key": "ST-S11-08",
+   "title": "A legacy estimate prints the Ship To in the middle",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005735,
+   "key": "ST-S11-09",
+   "title": "A modern part sale invoice prints the Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005736,
+   "key": "ST-S11-10",
+   "title": "A legacy part sale invoice prints the Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005737,
+   "key": "ST-S11-11",
+   "title": "A batch invoice prints Ship To only on the invoice that has one",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R6, S11-R7 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005738,
+   "key": "ST-S11-12",
+   "title": "A modern credit memo prints its original invoice's Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7, S11-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005739,
+   "key": "ST-S11-13",
+   "title": "A legacy credit memo prints its original invoice's Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7, S11-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005740,
+   "key": "ST-S11-14",
+   "title": "A part sale credit prints its original invoice's Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7, S11-R8 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005741,
+   "key": "ST-S11-15",
+   "title": "A re-invoiced work order prints the Ship To it had when invoiced again",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R10, STATE-INVOICE, STATE-REVERSE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005742,
+   "key": "ST-S11-16",
+   "title": "Print Work Order shows a Ship To row after Company",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005743,
+   "key": "ST-S11-17",
+   "title": "Print Work Order has no Ship To row for This customer",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R9, S11-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005744,
+   "key": "ST-S11-18",
+   "title": "A Ship To equal to the customer's address prints no block",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005745,
+   "key": "ST-S11-19",
+   "title": "A Ship To differing only in Address 2 still prints",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N2, S5-N6 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005746,
+   "key": "ST-S11-20",
+   "title": "A Ship To equal to the Bill To's address prints no block",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005747,
+   "key": "ST-S11-21",
+   "title": "A customer statement never prints a Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N4, OOS-STATEMENTS (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005748,
+   "key": "ST-S11-22",
+   "title": "A purchase order never prints a Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N4, OOS-DROPSHIP (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005749,
+   "key": "ST-S11-23",
+   "title": "A $0 invoice prints the Ship To like any invoice",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R7 \"A $0 invoice prints it like any invoice.\" unchanged; S11-R2 v23 sharpens the line break only (see answer 18); the case asserts no break position."
+  },
+  {
+   "tms_id": 10005750,
+   "key": "ST-S12-01",
+   "title": "Picking a Ship To writes a Ship To changed entry with both sides",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005751,
+   "key": "ST-S12-02",
+   "title": "A Ship To change that moves the tax also writes the tax entry",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5 (answer 17 (a)): moving from a taxed Ship To to one with no tax falls back to the location's tax, so the toast is \"Tax changed back to your usual tax.\"; S12-R2 entries unchanged.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (\"with no tax\" now the field value \"Default Tax Settings\")",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (step 3 toast)",
+    "automation": "CONFIRMED",
+    "refs": "CHANGED (S9-R5)",
+    "pictures": "CONFIRMED",
+    "folder": "CONFIRMED",
+    "held": "CONFIRMED",
+    "run": "version update in run 70"
+   },
+   "new_title": "A Ship To change that moves the tax also writes the tax entry"
+  },
+  {
+   "tms_id": 10005752,
+   "key": "ST-S12-03",
+   "title": "Change Customer resetting the Ship To writes the same log entries",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005753,
+   "key": "ST-S12-04",
+   "title": "Picking the same Ship To again writes nothing",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005754,
+   "key": "ST-S12-05",
+   "title": "A one-off Ship To change is logged like a saved one",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005755,
+   "key": "ST-S12-06",
+   "title": "The Sales Tax report shows a Ship To column right after Customer",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4, S12-N2, REL-4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005756,
+   "key": "ST-S12-07",
+   "title": "The Sales Tax report spells out a US state in Ship To",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005757,
+   "key": "ST-S12-08",
+   "title": "The Sales Tax report sorts by Ship To both ways",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005758,
+   "key": "ST-S12-09",
+   "title": "The Sales Tax report export has a Ship To column after Customer",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005759,
+   "key": "ST-S12-10",
+   "title": "The Work Order Log search finds a Ship To changed entry",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R1, PO-A5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005760,
+   "key": "ST-S12-11",
+   "title": "A credit adds no Ship To row to the Sales Tax report",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4, PO-A4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005761,
+   "key": "ST-S13-01",
+   "title": "An invoice reaches QuickBooks with the Ship To as its shipping address",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1, INT-QB (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005762,
+   "key": "ST-S13-02",
+   "title": "QuickBooks gets ShopView's own tax whatever the Ship To",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S13-R3 unchanged (QuickBooks gets ShopView's own tax); the tax order change (organization default last) does not alter which tax ShopView sends."
+  },
+  {
+   "tms_id": 10005763,
+   "key": "ST-S13-03",
+   "title": "A credit memo reaches QuickBooks with its invoice's Ship To",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005764,
+   "key": "ST-S13-04",
+   "title": "A part sale credit reaches QuickBooks with its invoice's Ship To",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005765,
+   "key": "ST-S13-05",
+   "title": "A credit refunded as a refund receipt has no shipping address",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005766,
+   "key": "ST-S13-06",
+   "title": "An invoice with This customer sends no shipping address",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005767,
+   "key": "ST-S13-07",
+   "title": "With Automated Sales Tax QuickBooks keeps ShopView's tax total",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005768,
+   "key": "ST-S13-08",
+   "title": "A Ship To where QuickBooks collects no tax keeps the total as Out of scope",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005769,
+   "key": "ST-S13-09",
+   "title": "Without QuickBooks connected an invoice with a Ship To is created as usual",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-N2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005770,
+   "key": "ST-S13-10",
+   "title": "A part sale invoice reaches QuickBooks with its Ship To",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005771,
+   "key": "ST-S13-11",
+   "title": "A failed QuickBooks sync of a Ship To invoice goes to the Unexported report",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-EH1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005772,
+   "key": "ST-S13-12",
+   "title": "Invoices made before the release are not sent to QuickBooks again",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-N3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005773,
+   "key": "ST-S14-01",
+   "title": "An invoice whose tax came from the Ship To reaches AccountingHub with it",
+   "folder": "AccountingHub",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R2, INT-AH (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005774,
+   "key": "ST-S14-02",
+   "title": "AccountingHub receives no Ship To address",
+   "folder": "AccountingHub",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1, KD-AH (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005775,
+   "key": "ST-S14-03",
+   "title": "AccountingHub manual invoices have no Ship To",
+   "folder": "AccountingHub",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-N2, OOS-AHMANUAL (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005776,
+   "key": "ST-S14-04",
+   "title": "A This customer invoice reaches AccountingHub exactly as today",
+   "folder": "AccountingHub",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-N1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005777,
+   "key": "ST-S15-01",
+   "title": "The portal invoice page adds no Ship To and its PDF shows the Ship To",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-R1, INT-PORTAL, OOS-PORTAL (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005778,
+   "key": "ST-S15-02",
+   "title": "Portal users cannot set or change a Ship To",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-N1, OOS-PORTALSET (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005779,
+   "key": "ST-S15-03",
+   "title": "The invoice data the portal reads includes the Ship To",
+   "folder": "Not runnable by a manual tester",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-R1 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005780,
+   "key": "ST-API-01",
+   "title": "Public API work order and invoice responses carry no Ship To",
+   "folder": "Public API",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-R2, INT-API (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005781,
+   "key": "ST-API-02",
+   "title": "The Public API documentation has no Ship To field",
+   "folder": "Public API",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-R2 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005782,
+   "key": "ST-API-03",
+   "title": "Updating an asset through the Public API keeps its Ship To",
+   "folder": "Public API",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S15-R3 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005783,
+   "key": "ST-API-04",
+   "title": "A work order created through the Public API takes the default and its tax",
+   "folder": "Public API",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005784,
+   "key": "ST-API-05",
+   "title": "A Public API work order on an asset takes the asset's Ship To",
+   "folder": "Public API",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R9 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005785,
+   "key": "ST-REL-01",
+   "title": "Without a Ship To an invoice prints exactly as on production",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N1, BC-UNCHANGED, GOAL-4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005786,
+   "key": "ST-REL-02",
+   "title": "Without a Ship To the work order's tax and total match production",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on BC-UNCHANGED, GOAL-4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005787,
+   "key": "ST-REL-03",
+   "title": "On release day existing work orders read This customer",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on REL-1, REL-NOMIGRATE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005788,
+   "key": "ST-REL-04",
+   "title": "On release day no customer has saved Ship To addresses",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on REL-2, REL-NOMIGRATE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005789,
+   "key": "ST-REL-05",
+   "title": "On release day the Sales Tax report's Ship To column is blank",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on REL-4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005790,
+   "key": "ST-REL-06",
+   "title": "Invoices made before the release never print a Ship To",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N4 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005791,
+   "key": "ST-REL-07",
+   "title": "In the Customer window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005792,
+   "key": "ST-REL-08",
+   "title": "In the Vendor window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005793,
+   "key": "ST-REL-09",
+   "title": "In the Location window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005794,
+   "key": "ST-REL-10",
+   "title": "In the Remit To address window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005795,
+   "key": "ST-REL-11",
+   "title": "In the Organization window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005796,
+   "key": "ST-REL-12",
+   "title": "In the IBS Remit To window typing after a country pick starts a new search",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R12, REL-5 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005797,
+   "key": "ST-REL-13",
+   "title": "Windows outside Ship To keep today's closing behavior",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on OOS-CLOSE (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005798,
+   "key": "ST-REL-14",
+   "title": "The Work Orders list shows no Ship To",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on OOS-LISTS (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005799,
+   "key": "ST-REL-15",
+   "title": "Board View and Tech View show no Ship To",
+   "folder": "Release day and what must not change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on OOS-LISTS (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005800,
+   "key": "ST-S6-26",
+   "title": "A deleted customer's saved addresses are never suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N4, S6-R4, PO-A11 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005801,
+   "key": "ST-D-01",
+   "title": "Design: Customer page shows the default Ship To line with a Change link",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005802,
+   "key": "ST-D-02",
+   "title": "Design: Customer with no default Ship To shows no Ship To line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005803,
+   "key": "ST-D-03",
+   "title": "Design: Without Customers Create & Edit the Ship To line shows with no Change",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005804,
+   "key": "ST-D-04",
+   "title": "Design: Change opens the Ship To window with the help line above the field",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005805,
+   "key": "ST-D-05",
+   "title": "Design: Ship To window asks before closing after a new pick",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005806,
+   "key": "ST-D-06",
+   "title": "Design: New Customer shows Ship To after Bill Invoices To",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005807,
+   "key": "ST-D-07",
+   "title": "Design: Edit Customer shows Ship To with its help line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005808,
+   "key": "ST-D-08",
+   "title": "Design: Edit Customer Ship To list shows rows, check mark and pencils",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005809,
+   "key": "ST-D-09",
+   "title": "Design: Counter Sale shows the Ship To field disabled on This customer",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005810,
+   "key": "ST-D-10",
+   "title": "Design: Typing a name in Add Address lists other customers' addresses",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005811,
+   "key": "ST-D-11",
+   "title": "Design: A picked suggestion fills the window and shows the Copied from line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005812,
+   "key": "ST-D-12",
+   "title": "Design: A new address held in Edit Customer is listed before Save",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005813,
+   "key": "ST-D-13",
+   "title": "Design: Add Address window shows its fields in order",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" The case uses a Canadian number (still the app's format) or only lists Contact Phone as a field."
+  },
+  {
+   "tms_id": 10005814,
+   "key": "ST-D-14",
+   "title": "Design: State/Province searches as you type and Country pins Canada and US",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005815,
+   "key": "ST-D-15",
+   "title": "Design: Taxes lists Default Tax Settings first, then the shop's taxes",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005816,
+   "key": "ST-D-16",
+   "title": "Design: Taxes is disabled without Work orders Create & Edit",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.\" The case checks a disabled field / no pre-selection / no hint / no tax on a new address, all still stated."
+  },
+  {
+   "tms_id": 10005817,
+   "key": "ST-D-17",
+   "title": "Design: Used-before hint shows in grey under Taxes",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005818,
+   "key": "ST-D-18",
+   "title": "Design: Saving empty fields shows Required in red under each one",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" The case uses a Canadian number (still the app's format) or only lists Contact Phone as a field."
+  },
+  {
+   "tms_id": 10005819,
+   "key": "ST-D-19",
+   "title": "Design: A wrong-shape Canadian postal code shows its red message",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005820,
+   "key": "ST-D-20",
+   "title": "Design: A wrong-shape US ZIP code shows its red message",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005821,
+   "key": "ST-D-21",
+   "title": "Design: A duplicate address shows Already saved as under Address 1",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005822,
+   "key": "ST-D-22",
+   "title": "Design: The customer's own address offers Keep This Address or Use This Customer",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005823,
+   "key": "ST-D-23",
+   "title": "Design: Closing Add Address with changes asks for confirmation",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005824,
+   "key": "ST-D-24",
+   "title": "Design: Edit Address shows a red Delete at the bottom left",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005825,
+   "key": "ST-D-25",
+   "title": "Design: Delete asks first, naming the address in quotes",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005826,
+   "key": "ST-D-26",
+   "title": "Design: Editing a one-off address on a work order shows no Delete",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005827,
+   "key": "ST-D-27",
+   "title": "Design: Editing an address open documents use asks Update them too",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005828,
+   "key": "ST-D-28",
+   "title": "Design: Documents the user cannot edit show a grey note and no Update All",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005829,
+   "key": "ST-D-29",
+   "title": "Design: On a phone the Ship To list and Add Address fit one column",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005830,
+   "key": "ST-D-30",
+   "title": "Design: Work order Customer card shows Ship To under Bill To with a hint line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005831,
+   "key": "ST-D-31",
+   "title": "Design: Card Ship To reading This customer has no hint line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005832,
+   "key": "ST-D-32",
+   "title": "Design: Work order Ship To list is 320 pixels wide with the tax on line 2",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005833,
+   "key": "ST-D-33",
+   "title": "Design: Long and special-character names stay inside the Ship To list and card",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005834,
+   "key": "ST-D-34",
+   "title": "Design: Work order Add Address shows the Save to customer checkbox ticked",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005835,
+   "key": "ST-D-35",
+   "title": "Design: Other customers' addresses are suggested in a work order's Add Address",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005836,
+   "key": "ST-D-36",
+   "title": "Design: A one-off Ship To sits right after the customer row with its pencil",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005837,
+   "key": "ST-D-37",
+   "title": "Design: Without Customers Create & Edit the work order list shows no pencils",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005838,
+   "key": "ST-D-38",
+   "title": "Design: Without Customers Create & Edit, Add Address has no Save checkbox",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005839,
+   "key": "ST-D-39",
+   "title": "Design: A user who cannot change it sees Ship To read only, only when set",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) Key Decisions (Permissions) unchanged; S1-N1 v23 only adds the New Work Order / New Part Sale path, which this case does not use."
+  },
+  {
+   "tms_id": 10005840,
+   "key": "ST-D-40",
+   "title": "Design: Picking a saved address updates the card and shows the tax toast",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4: \"When a Ship To change applies that Ship To's own tax, a success toast reads \"Tax changed to [tax name] ([rate]%).\" and fades on its own.\" The case picks a Ship To whose own tax is applied, so its \"Tax changed to\" toast still holds."
+  },
+  {
+   "tms_id": 10005841,
+   "key": "ST-D-41",
+   "title": "Design: Work Order Log shows Ship To changed with old and new address",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005842,
+   "key": "ST-D-42",
+   "title": "Design: Change Customer resets Ship To and logs the change",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005843,
+   "key": "ST-D-43",
+   "title": "Design: An invoiced work order shows the Ship To read only with a tooltip",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005844,
+   "key": "ST-D-44",
+   "title": "Design: Clicking an invoiced Ship To shows a red error toast",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005845,
+   "key": "ST-D-45",
+   "title": "Design: The Ship To tax shows on the work order totals",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005846,
+   "key": "ST-D-46",
+   "title": "Design: Picking This customer moves the tax back and shows the toast",
+   "folder": "Design — how it looks",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5 (answer 17 (a)): \"Tax changed back to your usual tax.\" on picking \"This customer\". The design picture \"Tax follows the Ship To · This customer\" (st-p05-tax-this-customer-1-new.png) still shows \"Tax changed to GST (5%).\"; the look is still checked against it.",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (picture line says it shows the earlier toast words)",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (toast words)",
+    "automation": "CONFIRMED",
+    "refs": "CHANGED (S9-R5)",
+    "pictures": "CONFIRMED (kept for the look; note added)",
+    "folder": "CONFIRMED (Design — how it looks)",
+    "held": "CONFIRMED",
+    "run": "version update in run 70"
+   },
+   "new_title": "Design: Picking This customer moves the tax back and shows the toast"
+  },
+  {
+   "tms_id": 10005847,
+   "key": "ST-D-47",
+   "title": "Design: A tax changed by hand stays and no tax toast shows",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4 (toast only when the Ship To's own tax is applied) and S9-N1/S9-N2 (manual tax / Exempt win): the Ship To's tax is not applied, so \"no Tax changed toast\" still holds; S9-R5 is not triggered (no fallback pick)."
+  },
+  {
+   "tms_id": 10005848,
+   "key": "ST-D-48",
+   "title": "Design: A tax-exempt customer shows no tax line whatever the Ship To",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R4 (toast only when the Ship To's own tax is applied) and S9-N1/S9-N2 (manual tax / Exempt win): the Ship To's tax is not applied, so \"no Tax changed toast\" still holds; S9-R5 is not triggered (no fallback pick)."
+  },
+  {
+   "tms_id": 10005849,
+   "key": "ST-D-49",
+   "title": "Design: Part sale Customer card shows Bill To then Ship To",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005850,
+   "key": "ST-D-50",
+   "title": "Design: Counter Sale part sale lists only the customer row and Add Address",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005851,
+   "key": "ST-D-51",
+   "title": "Design: Asset page shows Ship To after Drivetrain",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005852,
+   "key": "ST-D-52",
+   "title": "Design: Edit Asset shows Ship To above Notes with its help line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005853,
+   "key": "ST-D-53",
+   "title": "Design: New Asset shows Ship To on This customer with its help line",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005854,
+   "key": "ST-D-54",
+   "title": "Design: Asset Ship To list shows the customer default and no pencils",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005855,
+   "key": "ST-D-55",
+   "title": "Design: A held address in Edit Asset shows checked with a pencil until Save",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005856,
+   "key": "ST-D-56",
+   "title": "Design: Edit Asset hides Ship To when there is nothing to pick",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005857,
+   "key": "ST-D-57",
+   "title": "Design: Picking only, the asset list has no Add Address and no pencils",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005858,
+   "key": "ST-D-58",
+   "title": "Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005859,
+   "key": "ST-D-59",
+   "title": "Design: Customer, Bill To and Ship To print a full-width Ship To banner",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005860,
+   "key": "ST-D-60",
+   "title": "Design: Modern and legacy estimates print the current Ship To",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005861,
+   "key": "ST-D-61",
+   "title": "Design: Part sale invoice prints the Ship To box and block",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005862,
+   "key": "ST-D-62",
+   "title": "Design: Batch invoice adds the Ship To block beside Bill To",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005863,
+   "key": "ST-D-63",
+   "title": "Design: Credit memo prints Credit To and Ship To side by side",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005864,
+   "key": "ST-D-64",
+   "title": "Design: Part sale credit prints Credit To and Ship To boxes",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005865,
+   "key": "ST-D-65",
+   "title": "Design: Print Work Order shows a Ship To row after Company",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005866,
+   "key": "ST-D-66",
+   "title": "Design: Long and special-character Ship To names stay inside printed blocks",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005867,
+   "key": "ST-D-67",
+   "title": "Design: Finance tab estimate shows Ship To in the middle block",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005868,
+   "key": "ST-D-68",
+   "title": "Design: Sales Tax Collected shows a Ship To column after Customer",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005869,
+   "key": "ST-D-69",
+   "title": "Design: Edit Customer with no saved addresses shows both fields on This customer",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005870,
+   "key": "ST-D-70",
+   "title": "Design: Documents with no Ship To print as they did before",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005871,
+   "key": "ST-D-71",
+   "title": "Design: Ship To lists are readable in dark mode",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005872,
+   "key": "ST-D-72",
+   "title": "Design: Add Address and the customer card are readable in dark mode",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005873,
+   "key": "ST-D-73",
+   "title": "Design: Opening and closing the card Ship To list leaves the card in place",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005874,
+   "key": "ST-D-74",
+   "title": "Design: Long and special-character customer names stay inside the suggestions",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005875,
+   "key": "ST-D-75",
+   "title": "Design: A long Ship To city keeps the Sales Tax report columns in place",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005876,
+   "key": "ST-D-76",
+   "title": "Design: Printed Ship To city line keeps the postal code whole",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005877,
+   "key": "ST-D-77",
+   "title": "Design: Customer page Ship To address wraps inside the card",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Matched a keyword of the changed lines (Contact Phone, HST BC, wrap, phone, New Part Sale) only as data or layout; rests on no line PRD v23 changed and no answer 16-25 touches it."
+  },
+  {
+   "tms_id": 10005878,
+   "key": "ST-D-78",
+   "title": "Design: Add Address from New Customer starts on the Country picked there",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on  (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005880,
+   "key": "ST-S4-11",
+   "title": "Without Work orders Create & Edit no Used before hint shows under Taxes",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled: no tax is pre-selected (S4-R2), the S4-R3 hint does not show, and the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.\" The case checks a disabled field / no pre-selection / no hint / no tax on a new address, all still stated."
+  },
+  {
+   "tms_id": 10005881,
+   "key": "ST-S4-12",
+   "title": "Without Work orders Create & Edit editing a taxed address keeps its tax",
+   "folder": "Tax on a Ship To address",
+   "verdict": "CHANGE (release)",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S4-N1: \"...the user cannot set or change a tax; saving other changes to an address that already has a tax keeps that tax.\" (answer 23 (a)).",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CONFIRMED (already expected answer (a))",
+    "automation": "CHANGED (runnable line)",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED (none)",
+    "folder": "CONFIRMED",
+    "held": "CHANGED (released)",
+    "run": "ADD to run 70"
+   },
+   "new_title": "Without Work orders Create & Edit editing a taxed address keeps its tax"
+  },
+  {
+   "tms_id": 10005882,
+   "key": "ST-S1-27",
+   "title": "Without AP/AR access Ship To sits right before Sales Representative",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S1-R1/S1-R2 unchanged; the case signs in with 'Customers → Create & Edit' from the Customers pages, so S1-N1 v23 does not apply."
+  },
+  {
+   "tms_id": 10005883,
+   "key": "ST-S3-33",
+   "title": "A held address in Edit Customer already counts for the duplicate check",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N3, S3-N4, TP-40 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005884,
+   "key": "ST-S3-34",
+   "title": "In New Customer an address equal to the one typed above asks about This customer",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R17, TP-41 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005885,
+   "key": "ST-S3-35",
+   "title": "Contact Phone for a country outside Canada and the US keeps the digits as typed",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "CHANGE",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" (answer 21 (a)). The old title \"outside Canada and the US\" no longer describes the rule; Germany is still an \"other country\".",
+   "parts": {
+    "title": "CHANGED (Germany named; NZ/AU are now formatted)",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "expected": "CHANGED (wording)",
+    "automation": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED (none)",
+    "folder": "CONFIRMED",
+    "held": "CONFIRMED",
+    "run": "version update in run 70"
+   },
+   "new_title": "Contact Phone for Germany keeps the digits exactly as typed"
+  },
+  {
+   "tms_id": 10005886,
+   "key": "ST-S6-27",
+   "title": "The walk-in Counter Sale customer is never suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S6-N1 keeps \"no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street\" and only adds the same-place clause (answer 16); this case's part is unchanged."
+  },
+  {
+   "tms_id": 10005887,
+   "key": "ST-S6-28",
+   "title": "A customer whose main address has no street is not suggested",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S6-N1 keeps \"no address of the walk-in Counter Sale customer is ever suggested, nor a main address with no street\" and only adds the same-place clause (answer 16); this case's part is unchanged."
+  },
+  {
+   "tms_id": 10005888,
+   "key": "ST-S6-29",
+   "title": "Left-out addresses do not use up the five suggestions",
+   "folder": "The Ship To list and copying another customer's address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R7, S6-N2, PO-A10, TP-23 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005889,
+   "key": "ST-S7-20",
+   "title": "Editing an asset's VIN to another asset's VIN keeps the Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: \"A VIN change with no merge keeps the asset's Ship To. Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none... When a VIN is changed to one another asset of the customer has, the asset that already had the VIN is kept.\" The case's expected Ship To is the same whichever asset is kept, and v23 confirms it. (its \"whichever asset the app keeps\" sentence stays true; no change needed)."
+  },
+  {
+   "tms_id": 10005890,
+   "key": "ST-S7-21",
+   "title": "Changing the VIN on a work order to another asset's VIN keeps the Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: \"A VIN change with no merge keeps the asset's Ship To. Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none... When a VIN is changed to one another asset of the customer has, the asset that already had the VIN is kept.\" The case's expected Ship To is the same whichever asset is kept, and v23 confirms it. (its \"whichever asset the app keeps\" sentence stays true; no change needed)."
+  },
+  {
+   "tms_id": 10005891,
+   "key": "ST-S7-22",
+   "title": "Editing a VIN onto another asset's keeps the kept asset's own Ship To",
+   "folder": "Ship To on the asset",
+   "verdict": "CHANGE (release)",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S7-R10: \"When a VIN is changed to one another asset of the customer has, the asset that already had the VIN is kept and the edited asset is merged into it.\" and \"keeps the kept asset's Ship To\" (answer 25 (a)).",
+   "parts": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (step 5 opens the kept asset by name)",
+    "expected": "CHANGED (names the kept asset and its own Ship To)",
+    "automation": "CHANGED (runnable line)",
+    "refs": "CONFIRMED",
+    "pictures": "CONFIRMED (none)",
+    "folder": "CONFIRMED",
+    "held": "CHANGED (released)",
+    "run": "ADD to run 70"
+   },
+   "new_title": "Editing a VIN onto another asset's keeps the kept asset's own Ship To"
+  },
+  {
+   "tms_id": 10005892,
+   "key": "ST-S9-14",
+   "title": "Switching to a Ship To with no tax brings back the customer's own tax",
+   "folder": "Ship To and the document's tax",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R5: \"Whenever the tax falls back (picking \"This customer\" or a Ship To with no tax of its own), the toast reads \"Tax changed back to your usual tax.\"\" The case already expects that toast (answer 2); S9-N3 \"(toast S9-R5)\"."
+  },
+  {
+   "tms_id": 10005893,
+   "key": "ST-S11-24",
+   "title": "A legacy no-charge work order document prints the Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7, S11-N3, TP-15 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005894,
+   "key": "ST-S11-25",
+   "title": "A credit memo not issued from an invoice prints no Ship To",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R8, TP-17 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005895,
+   "key": "ST-S11-26",
+   "title": "Invoices printed together each print their own Ship To box",
+   "folder": "Ship To on printed documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R3, S11-R7, TP-32 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005896,
+   "key": "ST-S12-12",
+   "title": "A new work order that starts on the default Ship To logs no Ship To change",
+   "folder": "Work Order Log and Sales Tax report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R1, S8-R2, TP-10 (none changed in PRD v23; diff v22→v23 touches only Key Decisions tax order, S1-N1, S3-R11, S4-N1, S6-N1, S7-R10, S9-R3, S9-R4, S9-R5, S9-N3, S11-R2) and on no answer 16-25."
+  },
+  {
+   "tms_id": 10005897,
+   "key": "ST-D-79",
+   "title": "Design: Printed Bill To city line keeps the postal code whole on invoices",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005898,
+   "key": "ST-D-80",
+   "title": "Design: Printed Bill To city line keeps the postal code whole on estimates",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005899,
+   "key": "ST-D-81",
+   "title": "Design: Printed Bill To city line keeps the postal code whole on part sales",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": 10005900,
+   "key": "ST-D-82",
+   "title": "Design: A long Ship To city line on a credit memo keeps the postal code whole",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S11-R2: \"The ZIP/Postal never breaks and always stays on the same line as the State/Province; a long city line breaks only before the State/Province (e.g. \"Kelowna,\" / \"British Columbia V1X 7K5\").\" The case already allows only a break after the city's comma and keeps State/Province and ZIP/Postal together (answer 18 (a))."
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S1-28",
+   "title": "New Customer from New Work Order hides Ship To without Customers access",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "NEW",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S1-N1: \"...where New Customer opens from New Work Order or New Part Sale, it opens as today with the Ship To field hidden.\" (answer 20 (a)).",
+   "run": "ADD to run 70 after create"
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S1-29",
+   "title": "New Customer from a new part sale hides Ship To without Customers access",
+   "folder": "Ship To in New Customer and Edit Customer",
+   "verdict": "NEW",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S1-N1 (New Part Sale path), answer 20 (a).",
+   "run": "ADD to run 70 after create"
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S3-36",
+   "title": "Contact Phone for Australia uses the app's Australia phone format",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "NEW",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11: \"...uses the app's phone format for Canada, the United States, New Zealand and Australia\" (answer 21 (a)): Australia.",
+   "run": "ADD to run 70 after create"
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S3-37",
+   "title": "Contact Phone for New Zealand uses the app's New Zealand phone format",
+   "folder": "Add Address and Edit Address window",
+   "verdict": "NEW",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S3-R11 (answer 21 (a)): New Zealand.",
+   "run": "ADD to run 70 after create"
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S9-15",
+   "title": "With no customer or location tax the organization's default tax applies",
+   "folder": "Ship To and the document's tax",
+   "verdict": "NEW",
+   "reason": "PRD v23 (Confluence 1044676610, 2026-12-07T18:28Z) S9-R3: \"...then the location's tax, then the organization's default tax, as today without Ship To.\" and Key Decisions (answer 19 (a)); S9-R5 toast.",
+   "run": "ADD to run 70 after create"
+  },
+  {
+   "tms_id": null,
+   "key": "ST-S9-16",
+   "title": "Picking a Ship To with no tax when the tax does not move shows no toast",
+   "folder": "Ship To and the document's tax",
+   "verdict": "NEW (held, question 26)",
+   "reason": "Rule 136 split from 10005706: the toast part. PRD v23 S9-R5 \"Whenever the tax falls back (picking ... a Ship To with no tax of its own)\" against §8 trigger \"Ship To change moved the tax\" and the tech plan (\"tax_change is null when the document's tax didn't move\"); held until question 26 is answered.",
+   "run": "stays out of run 70 (held)"
+  }
+ ],
+ "notes": [
+  "Route labels not confirmable without a Ship To build (Rule 9 settles routes on the build): the 'New Customer' control inside New Work Order / a new part sale (ST-S1-28, ST-S1-29) and where the organization-wide default tax is set (ST-S9-15, same wording as live 10005708).",
+  "Pre-existing, not in this named set (Rule 122 amendment: ask before a full pass): 10005701, 10005704, 10005705, 10005709 start with 'Open the Finance tab' without a step that opens the work order.",
+  "Run 70 after a write: add 10005654, 10005881, 10005891 (released) and ST-S1-28, ST-S1-29, ST-S3-36, ST-S3-37, ST-S9-15; update versions of 10005548, 10005706, 10005707, 10005751, 10005846, 10005885; ST-S9-16 (held, question 26) and 10005574 (not runnable) stay out.",
+  "Gates run on DRAFTS.json (16): Bill To draft gates (title <=80/no semicolon, steps = result blocks, no angle brackets, no case ids, AUTOMATION line, pictures exist), one-field-per-step check, Rule 138 readiness (0 problems; 2 'not' results read, both have a control), Rule 141 gate: 0 failures. Output readiness-2026-12-07b.txt."
+ ],
+ "reading_coverage": {
+  "PRD v23 (sources/CONFLUENCE-1044676610-v23-read-2026-12-07.md)": "702 lines / ~59 KB, read in full",
+  "PRD-DIFF-v22-to-v23": "35 lines, read in full",
+  "LESSONS-REGISTER.md": "20 KB, read in full",
+  "RULES-61-96.md": "Rules 113, 114, 117 (core + 14th-17th), 134-138, 141, 144 read in full; RULES-41-60.md Rules 57, 58 core blocks read",
+  "PROJECT-STATE.md, po-answers-CHRIS-2026-12-07.md": "read in full",
+  "questions 1-15 and 16-25 (JSON)": "all 25 records read in full",
+  "TECH-PLAN-FINDINGS-2026-12-07.md": "read in full",
+  "TECH-PLAN-SHEET-ROWS-mapped.json and sheet-values.json (tabs 2, 3)": "all 21 rows read",
+  "Skill 23": "lines 36-83 (group, column, wording rules) read",
+  "apply_answers.py, write_tms.py gates/render": "read",
+  "Live cases (374) vs FINAL-DRAFTS (374)": "joined by draft key, 0 text mismatches (script); all 374 checked by basis code and keyword against the v23 diff; 48 candidate cases read in full"
+ }
+}
