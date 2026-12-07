@@ -1,0 +1,19 @@
+{
+ "333916": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin - on the QA lead's ruling of 7 Dec for the blank half.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-export.png"
+  ],
+  "lines": [
+   "Vendor ZZ CT916 Vendor 0988 moved from Net 30 to Net 60; its vendor invoice Z916-0988 (Oct 5, 2026) still exports with its stored due date 11-04-2026 in the Vendor Bill Export, not Dec 4 from the new term.",
+   "The other half (a vendor invoice with no stored due date exports blank) cannot occur: every vendor invoice gets a due date when it is made - Staging, production, and production's old code even for a vendor with a blank term (checked 7 Dec).",
+   "QA lead, 7 Dec 2026: pass it on that basis and retire the test, since that situation cannot occur."
+  ]
+ }
+}

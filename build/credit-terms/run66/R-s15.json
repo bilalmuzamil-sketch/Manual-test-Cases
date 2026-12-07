@@ -1,0 +1,22 @@
+{
+ "334094": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin; production (app.shopview.com, old code) compared the same hour.",
+  "failed_steps": "Blocked at step 2: IBS's copy holds the due date AND term A's name (batch invoice PDF), and the batch file holds no due date - production does the same, so whether this breaks the rule is a decision for the QA lead.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-create-batch.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-pdf-compare.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-accountinghub.png"
+  ],
+  "lines": [
+   "Step 1 (seen earlier today): AccountingHub's copy of the invoice holds the due date and no term name.",
+   "Step 2: IBS works by batches on Staging - Reports > IBS Batch Transactions > Ready To Send, tick the invoice, menu > Create Batch; two files download: batch_export.csv and a PDF of the batch's invoices.",
+   "Invoice A = S2-43450 for IBS customer ZZ CT094 IBS 1074 on the shop's own term ZZ CT925 Net14 2174, dated Oct 5, 2026, due Oct 19, 2026.",
+   "**batch_export.csv: account number, invoice number, amount and invoice date only - no due date and no term name.**",
+   "**Batch invoice PDF: Due date Oct 19, 2026 and Terms ZZ CT925 Net14 2174 - the shop's own term name reaches IBS.**",
+   "Production (old code) gives the same two files for an IBS customer: the CSV has no due date, and the PDF prints the term name (COD) and the due date.",
+   "Source: PRD Credit terms (Confluence 963346440, read 7 Dec), S8-R8: \"AccountingHub and IBS are unchanged: both receive each invoice's or vendor invoice's due date only, never the term name, so a shop's own term names never reach them.\""
+  ]
+ }
+}

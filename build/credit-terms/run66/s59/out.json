@@ -1,0 +1,33 @@
+{
+ "calls": [
+  [
+   200,
+   "/api/customers/ibs/list-payments?",
+   1565,
+   false,
+   "{\"data\":{\"collection\":[{\"id\":\"5db9bf61-f314-40e6-9623-85070e42f9f1\",\"reference_number\":\"batch123\",\"payment_date\":\"2026-09-17 19:35:54\",\"ibs_batch_id\":\"a982384d-bd37-43c3-84ec-a399a287e721\",\"payment_me"
+  ],
+  [
+   200,
+   "/api/customers/ibs/list-batches?pagination%5BsortBy%5D=date&pagination%5Bdescending%5D=true&pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000&search=",
+   3493,
+   false,
+   "{\"data\":{\"response\":[{\"id\":\"d6142f2d-a6ad-4036-8e3c-cf3b9647f0ea\",\"created_at\":\"2026-09-24 20:57:42\",\"amount\":11219.63,\"balance\":11219.63,\"status\":\"unpaid\",\"status_label\":\"Unpaid\",\"transactions\":[{\"id"
+  ],
+  [
+   200,
+   "/api/customers/ibs/list-transactions?pagination%5BsortBy%5D=date&pagination%5Bdescending%5D=true&pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000&search=",
+   11491,
+   true,
+   "{\"data\":{\"response\":{\"batch_transactions_count\":14,\"collection\":[{\"id\":\"9d076db6-060c-4573-abbf-187a33b6d9c4\",\"customer_account_id\":\"1c3a6d21-e651-438f-bfd7-beed5a0d75f1\",\"date\":\"2026-10-05 18:00:00\","
+  ]
+ ],
+ "rows": [
+  "",
+  " Today Invoice INV-S2-43437 Mud V10-04 C7 $86.99 $86.99 Unpaid",
+  " Today Invoice INV-S2-43436 Mud V10-04 C7 $86.99 $86.99 Unpaid",
+  " Today Invoice INV-S2-43413 CT-V10-04 Customer 2174 $521.93 $521.93 Unpaid"
+ ],
+ "n": 19,
+ "pic": "/home/user/Manual-test-Cases/build/credit-terms/run66/s59//01-094-list.png"
+}
