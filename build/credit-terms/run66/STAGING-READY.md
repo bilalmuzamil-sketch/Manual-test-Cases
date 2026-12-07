@@ -29,11 +29,11 @@ Done on Staging: 31 of the 43 (Passed, or Failed with SV-13889 / SV-13892, or Bl
 | Test(s) | State | What is needed / the plan |
 |---|---|---|
 | 333922, 334074 | Blocked (proved, `redate/claim.json`) | No screen changes an existing invoice's date (Staging and production code alike); SV-11676 S7-R8 calls it "existing behavior". Question to the QA lead / Chris: which screen, or retire. |
-| 334097 | Blocked (proved, `neworg/claim.json`) | Every organization gets a settings record at creation (production old code, p162). Retire, or a developer removes one test org's settings record. |
+| 334097 | RETIRED 7 Dec (QA lead) | Case 724096 soft-deleted; snapshot in recheck/. |
 | 333916 (second half) | Blocked | No vendor invoice without a stored due date exists (Staging 3,950, production 146). |
 | 333940, 333942, 334103 | Retest | PRODUCTION after the release: pre-release customers made 7 Dec on production (old code) — ZZCTPRE Cod940 4090 (COD, limit 1000), ZZCTPRE Hold942 4090 (Credit Hold, 1000), ZZCTPRE Cod103 4090 (COD, 1000). Balances made 7 Dec 13:01 UTC (p163/p164, read back p165): Cod940 — invoice S-1987 unpaid $191.75, COD, limit 1000; Hold942 — invoice S-1988 unpaid $191.75 (invoiced on Net 30, then put back to Credit Hold, limit 1000 — Credit Hold blocks Create Invoice). Location Truck Hill 1. |
 | 334017 | Retest | PRODUCTION after the release: vendors ZZCTPRE VendNET45 4090 ("NET 45") and ZZCTPRE VendNet45Inactive 4090. |
-| 333847, 333856, 333943, 334016 | Retest | Blank-term customer/vendor: no route makes one (Staging API/import/screen apply the default; production import also turned blanks into COD, p157). Needs a developer, or retire. |
+| 333847, 333856, 333943, 334016 | Retest | PRODUCTION after the release: customers ZZCTPRE Blank847/Blank856/Blank016 4090 (limit 0) and ZZCTPRE Blank943 4090 (limit 500) stored with a blank term (" ", old code, p167). Blank-term vendors: 3,980 on Staging (s52); production vendor ZZCTPRE VendBlank016 4090. |
 | 334097 (after release) | — | A production organization made 7 Dec before the release: "ZZ CT PreRelease Org 210422" — but it already has a settings record, so it does not fit. |
 
 Test-location changes on Staging (left in place, Rule 107): "ZZAUTOTEST Location Empty" has its Timezone blank (334009).

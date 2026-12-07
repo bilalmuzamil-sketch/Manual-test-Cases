@@ -1,0 +1,24 @@
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./'+process.env.PDIR+'/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = { utc: new Date().toISOString() }; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c';
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
+const lr = await ctx.request.post(API + '/api/login', { data: { username: 'bilal.muzamil+serviceadvisornoreports@shopview.com', password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const loginData = lr.status() === 200 ? (await lr.json())?.data : null;
+const fe = await ctx.request.get(API + '/api/auth/me/fe-permissions', { headers: { Accept: 'application/json' } }); const fep = fe.status() === 200 ? (await fe.json())?.data : null; o.fePerms = (fep?.fe_permissions || []).length;
+await ctx.addInitScript(([user, fep]) => { try { localStorage.setItem('user', JSON.stringify({ data: user })); if (fep) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(fep)); if (user?.token) localStorage.setItem('token', user.token); } catch (e) {} }, [loginData, fep]);
+await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(30000); let n = 0; const shot = async (t) => { const f = OUT + String(++n).padStart(2, '0') + '-' + t + '.png'; await p.screenshot({ path: f }).catch(() => {}); return f; };
+const call = (path, body, method = 'POST') => p.evaluate(async ([u, bd, m, loc]) => { const r = await fetch(u, { method: m, credentials: 'include', headers: { 'content-type': 'application/json', accept: 'application/json', 'x-location-id': loc }, body: bd ? JSON.stringify(bd) : undefined }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); } return { status: r.status, j }; }, [API + path, body, method, LOC]);
+const toasts = []; setInterval(async () => { try { for (const t of await p.evaluate(() => [...document.querySelectorAll('.q-notification')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()))) if (!toasts.includes(t)) toasts.push(t); } catch {} }, 150);
+// p167_prod_make_blank.mjs — 7 Dec 2026 (QA lead: "You make them blank, never stay blocked on anyone"): production (OLD code) stores a credit term sent as " " through
+// Edit Customer's save as-is (p166). Set the four pre-release customers made by p157 to that blank term, keeping their limits (943 = 500), and read back. For 333847,
+// 333856, 333943, 334016 after the release reaches production.
+const C = { 847: ['378b5639-8f4e-4dc6-9a99-3d5d1b67fc21', 0], 856: ['8aff54ff-119b-4942-b931-3f3b163a248e', 0], 943: ['1f183901-6d60-42d0-b0b9-e72b37c3625a', 500], '016': ['003805e6-a923-4f4c-a850-0d47808ff8c0', 0] };
+try { await p.goto(APP + '/workorders', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(5000);
+  for (const [k, [id, lim]] of Object.entries(C)) { const v = (await call('/api/customers/view/' + id, null, 'GET')).j?.data || {}; const c = v.company || v;
+    const body = { id, name: c.name, telephone: c.telephone ?? null, address_1: c.address_1 ?? '1 Test Street', city: c.city ?? 'Calgary', state_or_province: c.state_or_province ?? null, country_code: c.country_code ?? 'CA', sales_representatives: [{ side: 'primary', user_id: null }], require_po: false, shop_supplies_charge: null, min_shop_supplies_charge: null, max_shop_supplies_charge: null, pin_notes: false, notes: null, credit_term: ' ', credit_limit: lim, tax: { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false } };
+    const r = await call('/api/customers/change', body); const v2 = (await call('/api/customers/view/' + id, null, 'GET')).j?.data || {}; const c2 = v2.company || v2;
+    o[k] = { name: c.name, before: c.credit_term, change: r.status, after: JSON.stringify(c2.credit_term), limit: c2.credit_limit }; }
+  await p.goto(APP + '/customers/' + C[943][0], { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000); o.card = (await p.locator('main').innerText()).replace(/\s+/g, ' ').match(/Credit [Tt]erms?.{0,40}/)?.[0]; o.pic = await shot('943-card');
+} catch (e) { o.ERR = String(e).slice(0, 300); }
+save(); console.log(JSON.stringify(o)); await b.close(); process.exit(0);
