@@ -1,0 +1,21 @@
+{
+ "334094": {
+  "case_id": 724058,
+  "status": "Blocked",
+  "ticket": "SV-13906",
+  "ticket_status": "Open",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-pdf-compare.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs-create-batch.png"
+  ],
+  "site_line": "Blocked on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin; production compared the same hour.",
+  "head": "Blocked at step 2: what IBS receives holds the shop's own term name (batch invoice PDF) and the batch file holds no due date - question with the Product Owner in the ticket.",
+  "lines": [
+   "Step 1 passed: AccountingHub's copy holds the due date and no term name.",
+   "IBS batch for invoice S2-43450 (own term ZZ CT925 Net14 2174): the PDF prints the term and the due date; batch_export.csv has the invoice date only.",
+   "Production gives the same two files; shop-own terms only exist from this release.",
+   "Not assigned; the QA lead has the link."
+  ]
+ }
+}
