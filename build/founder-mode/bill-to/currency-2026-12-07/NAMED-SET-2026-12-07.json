@@ -1,0 +1,262 @@
+{
+ "created": "2026-12-07",
+ "new": [
+  {
+   "key": "NEW-D21",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000036,
+   "title": "A deposit from the old payer stays unused when the work order is invoiced again",
+   "preconditions": [
+    "The shop uses the customer portal, and the portal runs the release with Bill To support.",
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, reverse invoices and take deposits.",
+    "Have four customers created for this test: \"BT-S11-13 Branch One\" with \"Bill Invoices To\" saved as \"BT-S11-13 Payer One\", and \"BT-S11-13 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S11-13 Payer Two\".",
+    "Have work order BT-S11-13 for \"BT-S11-13 Branch One\", created after its default was saved (so it bills \"BT-S11-13 Payer One\"), with one labor line of $100.00, no tax and no shop supplies, Complete, with no deposit.",
+    "On its Finance tab, create a customer portal deposit link for $25.00, then click \"Create Invoice\" (the invoice is billed to \"BT-S11-13 Payer One\" for $100.00).",
+    "Then use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S11-13 Branch Two\" and confirm.",
+    "Then, in a second browser or a private window, open the deposit link and pay the $25.00 with a test card."
+   ],
+   "steps": [
+    "Open work order BT-S11-13's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"Create Invoice\".",
+    "Open the customer page of \"BT-S11-13 Payer One\".",
+    "Open its Deposits tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice billed to \"BT-S11-13 Payer One\" is listed, Total $100.00.",
+      "A $25.00 deposit from \"BT-S11-13 Payer One\" is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The invoice is removed and work order BT-S11-13 goes back to Complete.",
+      "The $25.00 deposit from \"BT-S11-13 Payer One\" is still listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A new invoice is created whose Bill To block names \"BT-S11-13 Payer Two\".",
+      "The new invoice shows Total $100.00 and Balance $100.00 ($100.00 − $0.00): the $25.00 deposit from \"BT-S11-13 Payer One\" is not applied to it.",
+      "The $25.00 deposit from \"BT-S11-13 Payer One\" is still listed on the Finance tab."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The customer page of \"BT-S11-13 Payer One\" opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The $25.00 deposit for work order BT-S11-13 is still listed, not applied to any invoice."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+   "refs": "SV-12312, SV-12313, SV-12318, SV-13232 (S10-R9 S16-R7 S11-R1)",
+   "pictures": []
+  },
+  {
+   "key": "NEW-DES-1",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000165,
+   "title": "Design: A locked long Bill To name shows the full name, then the lock reason",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have two customers created for this test: \"BT-D-84 Shop\", with an asset \"BT-D-84 Unit\", and \"BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West\" (below: the long payer).",
+    "Have work order BT-D-84 for \"BT-D-84 Shop\" on \"BT-D-84 Unit\" with the long payer picked as its Bill To, Complete and invoiced."
+   ],
+   "steps": [
+    "Open work order BT-D-84.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-D-84 opens for \"BT-D-84 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field is read-only and shows the start of the long payer's name ending in \"...\", inside the field."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A dark tooltip opens below the field.",
+      "It shows the full name \"BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West\" first, then \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+   "refs": "SV-12305, SV-12307 (S3-R10 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-long-bill-to-hover.png",
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-invoiced-tooltip.png"
+   ]
+  },
+  {
+   "key": "NEW-DES-2",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000165,
+   "title": "Design: Bill To list highlights the current Bill To in its A to Z place",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+    "Have four customers created for this test: \"BT-D-85 Shop\" (with an asset \"BT-D-85 Unit\"), \"BT-D-85 Ref Alpha\", \"BT-D-85 Ref Bravo\" and \"BT-D-85 Ref Charlie\". No other customer's name contains \"BT-D-85 Ref\".",
+    "Have an Estimate work order BT-D-85 for \"BT-D-85 Shop\" on \"BT-D-85 Unit\" with \"BT-D-85 Ref Bravo\" picked as its Bill To."
+   ],
+   "steps": [
+    "Open work order BT-D-85.",
+    "Expand the Customer card.",
+    "Click the \"Bill To\" field.",
+    "Type \"BT-D-85 Ref\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-D-85 opens for \"BT-D-85 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-D-85 Ref Bravo\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list opens with \"BT-D-85 Shop (this customer)\" first."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The list shows \"BT-D-85 Shop (this customer)\", \"BT-D-85 Ref Alpha\", \"BT-D-85 Ref Bravo\" and \"BT-D-85 Ref Charlie\", one per row, in that order.",
+      "\"BT-D-85 Ref Bravo\" stays in its A to Z place, between \"BT-D-85 Ref Alpha\" and \"BT-D-85 Ref Charlie\", and is the only highlighted row: light blue background and blue text."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+   "refs": "SV-12305 (S3-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-current-bill-to-a-z.png"
+   ]
+  },
+  {
+   "key": "NEW-DES-3",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice prints the city line, then province, comma, postal code",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.",
+    "Have a customer created for this test, \"BT-D-86 Customer\", with Address 1 \"8237 Brittney Divide\", city \"Walshhaven\", province British Columbia, postal code \"P5H 7C4\", and an asset \"BT-D-86 Unit\".",
+    "Have a customer created for this test, \"BT-D-86 Payer\", with Address 1 \"2335 Thomas Well\", city \"North Walterberg\", province Yukon, postal code \"E1P 1X4\".",
+    "Have work order BT-D-86 for \"BT-D-86 Customer\" on \"BT-D-86 Unit\" with \"BT-D-86 Payer\" picked as its Bill To, invoiced."
+   ],
+   "steps": [
+    "Open work order BT-D-86's Finance tab.",
+    "Open the invoice's PDF."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Customer block prints \"Walshhaven,\" on one line and \"British Columbia, P5H 7C4\" on the next.",
+      "The Bill To block prints \"North Walterberg,\" on one line and the province, a comma and \"E1P 1X4\" on the next.",
+      "In both blocks the province and the postal code sit together on one line."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+   "refs": "SV-12310 (S8-R3 S8-R3a)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p4-legacy-postal-together.png"
+   ]
+  },
+  {
+   "key": "NEW-DES-4",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000165,
+   "title": "Design: Modern invoice prints province and postal code with no comma between",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+    "Have a customer created for this test, \"BT-D-87 Customer\", with Address 1 \"8237 Brittney Divide\", city \"Walshhaven\", province British Columbia, postal code \"P5H 7C4\", and an asset \"BT-D-87 Unit\".",
+    "Have a customer created for this test, \"BT-D-87 Payer\", with Address 1 \"2335 Thomas Well\", city \"North Walterberg\", province Yukon, postal code \"E1P 1X4\".",
+    "Have work order BT-D-87 for \"BT-D-87 Customer\" on \"BT-D-87 Unit\" with \"BT-D-87 Payer\" picked as its Bill To, invoiced."
+   ],
+   "steps": [
+    "Open work order BT-D-87's Finance tab.",
+    "Open the invoice's PDF."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The CUSTOMER box prints \"Walshhaven,\" on one line and \"British Columbia P5H 7C4\" on the next, with no comma before the postal code.",
+      "The BILL TO box prints \"North Walterberg,\" on one line and the province followed by \"E1P 1X4\" on the next, with no comma before the postal code.",
+      "In both boxes the province and the postal code sit together on one line."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+   "refs": "SV-12310 (S8-R3 S8-R3a)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p4-modern-postal-together.png"
+   ]
+  }
+ ],
+ "add_pictures": {
+  "10005473": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-long-bill-to-hover.png"
+  ],
+  "10005474": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-phone-long-bill-to.png",
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-phone-long-bill-to-tap.png"
+  ],
+  "10005313": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p2-current-bill-to-a-z.png"
+  ],
+  "10000792": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p5-reverse-deposit-only-m7.png"
+  ],
+  "10005478": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p4-modern-postal-together.png"
+  ],
+  "10005479": [
+   "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p4-legacy-postal-together.png"
+  ]
+ }
+}

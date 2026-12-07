@@ -74,3 +74,13 @@
   without the permissions "Close" only, as built) and v24 (S7-R5b and N3 removed: no Edit Work Order screen). QA lead: "Named set (Recommended)".
   20 toast cases updated, 10005421 restored and rewritten (design version won after all), 10005327 and 10005477 removed. 0 mismatches; run 62 kept
   in step (restored case added, 20 items moved to latest, 2 removed). No open Bill To question remains. Bill To: 361 live cases.
+
+## 7 Dec 2026: currency check and named set (QA lead: "Named set (Recommended)")
+Sources: PRD v24 unchanged; SV-13232 and SV-13498 updated 2 Dec (read in full); design now 1796330709-a76b (2 Dec: long Bill To names,
+current Bill To's A to Z place, M7 picture, province/postal code row); tech plan copy still rev 4 (SV-13498 records D22 decided 2 Dec, no
+prep PR; the PowerTools copy needs a login). Details: `currency-2026-12-07/CURRENCY-CHECK-2026-12-07.md`.
+Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, before/after run snapshots: 0 results anywhere, only our edits):
+- New: 10005521 (D21: a deposit from the old payer stays unused when invoiced again), 10005522-10005525 ("Design:" locked long name tooltip,
+  highlighted current Bill To, legacy and modern province/postal code format).
+- Pictures added (and "Last checked 12/7/2026"): 10005473, 10005474, 10005313, 10000792, 10005478, 10005479.
+- Run 62 "Bill To - Execution": 366 entries (5 added, 6 moved to the latest version). Live folder: 366 cases.
