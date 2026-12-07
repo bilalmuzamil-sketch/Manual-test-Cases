@@ -84,3 +84,4 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
   highlighted current Bill To, legacy and modern province/postal code format).
 - Pictures added (and "Last checked 12/7/2026"): 10005473, 10005474, 10005313, 10000792, 10005478, 10005479.
 - Run 62 "Bill To - Execution": 366 entries (5 added, 6 moved to the latest version). Live folder: 366 cases.
+- 7 Dec 2026 (QA lead): a newer Bill To tech plan copy is "Not needed"; rev 4 stays our copy.

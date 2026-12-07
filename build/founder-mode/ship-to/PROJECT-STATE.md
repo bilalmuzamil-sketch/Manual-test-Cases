@@ -27,3 +27,5 @@ not shared yet).
   Share menu (ShopView = Viewer, Chris Ward = Editor). Held cases' lines name the question numbers 2-7, 9, 11, 13-15.
 - Rule 119 skip approved by the QA lead for the design tool's runtime files.
 - Waiting: the Ship To tech plan (Dipesh Changawala) → Skill 23 sheet.
+- 7 Dec 2026 (QA lead): question page SHARED ("Done"; read back: shared with the organization; Chris Ward Editor per the QA lead).
+  Atlassian connector note acknowledged ("OK").
