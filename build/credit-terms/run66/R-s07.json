@@ -1,0 +1,23 @@
+{
+ "334015": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479), with the Accounting module (customer status), 7 Dec 2026, signed in as Admin.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-inactive.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/015-5.png"
+  ],
+  "lines": [
+   "Term A = ZZ CT015 A 9705 (own, held by nobody). Before: Net 30 = 401 customers (number B).",
+   "Step 1: contacts import of B (\"NET 30\"), C (\"net30\") and D (term A) - \"Successfully imported data\", none refused; B and C stored as Net 30, D as ZZ CT015 A 9705.",
+   "Term A in capital letters: because term A's name was already all capitals, a second term Zz Ct015 Mixed 9705 was added and customer E imported with \"ZZ CT015 MIXED 9705\" - saved as Zz Ct015 Mixed 9705, its row counts 1.",
+   "Step 2: Net 30 reads 403 = 401 + 2 (\"NET 30\" and \"net30\" both count as Net 30); term A reads 1.",
+   "Step 3: customer B set to inactive in the Accounting module (AccountingHub customer status is_active false). The AccountingHub customer page did not load in this browser session (\"Something went wrong loading this section\"), so AccountingHub's own customer save was used.",
+   "Step 4: Net 30 still reads 403 - customers count whatever their status."
+  ]
+ }
+}
