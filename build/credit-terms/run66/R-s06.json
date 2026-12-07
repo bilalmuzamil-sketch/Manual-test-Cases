@@ -1,0 +1,56 @@
+{
+ "334096": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479), Accounting module (AccountingHub), 7 Dec 2026, signed in as Admin.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/096-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/096-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/096-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/096-4.png"
+  ],
+  "lines": [
+   "Before: AccountingHub Settings > Payment terms reads \"No payment terms\" (written down).",
+   "Term A = ZZ CT096 6143 (no term has this name).",
+   "Step 1: the New Credit Term window opened.",
+   "Step 2: the Name field shows ZZ CT096 6143.",
+   "Step 3: 14 typed in Days - the blue information line shows below the options (\"... due 14 days after the invoice date ...\").",
+   "Step 4: toast \"ZZ CT096 6143 created\".",
+   "Step 5: AccountingHub Payment terms still reads \"No payment terms\" - exactly as written down; term A does not appear."
+  ]
+ },
+ "334095": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479), Accounting module (AccountingHub), 7 Dec 2026, signed in as Admin.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/095-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/095-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/095-events.png"
+  ],
+  "lines": [
+   "Term A = ZZ CT095 Net20 6143 (20 days); customer A = ZZ CT095 Customer 6143 on term A.",
+   "Step 1-2: the menu opened; the window \"Move Customers from ZZ CT095 Net20 6143\" opened.",
+   "Step 3: Move To reads Net 45.",
+   "Step 4: toast \"1 customer moved to Net 45.\" (12:18:38 UTC).",
+   "Step 5: AccountingHub received one customer_updated for customer A at 12:18:40 UTC - the same kind (customer_updated, same contents: name, address, customer id) that an Edit Customer save sent for a comparison customer the same minute.",
+   "How it was read: AccountingHub's own record of what it received (accounting events). AccountingHub's list pages showed \"Something went wrong loading this section\" in this browser session, so the record was read through AccountingHub's own data call; the Dashboard and Settings pages work."
+  ]
+ },
+ "334094": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479), Accounting module (AccountingHub), 7 Dec 2026, signed in as Admin.",
+  "failed_steps": "Blocked at step 2: IBS is not set up on Staging (Settings > IBS: \"Integration Not Enabled\", no credentials), so there is nothing IBS received to open.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-accountinghub.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/094-ibs.png"
+  ],
+  "lines": [
+   "Invoice A = S2-43417 for ZZ CT934 Dup 3493, on the shop's own term ZZ CT934 A Net14 3493, already sent.",
+   "Step 1 (seen): AccountingHub's copy (invoice_created, 11:42 UTC) holds due_date 2026-12-21 and no term name anywhere.",
+   "**Step 2: Settings > IBS reads \"Integration Not Enabled\" and \"No credentials configured\" - IBS receives nothing on Staging.**",
+   "To finish: an IBS account (base address and client credentials) entered in Settings > IBS for this location, then send an invoice on a shop term and open what IBS received."
+  ]
+ }
+}
