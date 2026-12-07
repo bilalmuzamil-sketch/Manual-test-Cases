@@ -1,0 +1,25 @@
+# Ship To: Chris Ward's answers (question page, read 7 Dec 2026)
+
+Read with ArtifactData from https://claude.ai/artifact/6pyrhr97CW7oxBjhifnAiR (answers/u_lN27UdEKyPOrfdXGWTexdQ/log a01-a15, saved
+2026-12-07T18:00Z; raw copies in questions-2026-12-07/answers-read-2026-12-07/). QA lead, 7 Dec: "Chris has answered all the questions."
+The PRD page 1044676610 was edited the same day (last modified 2026-12-07T14:25Z) after these answers.
+
+| Q | Choice | Chris's note (verbatim) | Held case |
+|---|---|---|---|
+| 1 | a | No checkbox. A Ship To always applies its tax, default or picked by hand, as the PRD says. The epic's line will be updated. | none |
+| 2 | a | Falls back as with "This customer": the customer's tax, else the location's. The toast is "Tax changed back to your usual tax." A manual tax or an Exempt customer still wins. S9-N3 will be reworded. | 10005713 |
+| 3 | a | A $0 invoice is a normal invoice and prints the Ship To like any invoice. There is no separate no-charge document. The "package of several invoices" is the batch invoice (S11-R6), each invoice showing its own Ship To. | 10005749 |
+| 4 | c | The Sales Tax report's list has invoice rows only; credits only lower the totals. So the Ship To column shows on invoice rows only (the developer check's credit rows are wrong). S12-R4 will say so. | 10005760 |
+| 5 | a | Yes: searching "Ship To" or a word of the old or new address finds it. Searching the words "This customer" does not, and that is fine. | 10005759 |
+| 6 | a | A VIN change alone keeps the asset's Ship To. All 3 merge paths follow S7-R10: merging from the asset page, editing an asset's VIN to one that already exists, and changing the VIN on a work order. Today the asset-form path overwrites (and can clear) the kept asset's Ship To: please file it as a defect. | 10005679 |
+| 7 | a | No tax is pre-selected or saved, and the "Used before in [ZIP/Postal]" hint is hidden too. Today the hint still shows: please file it as a defect. | 10005606 |
+| 8 | a | (no note) | none |
+| 9 | a | Only customers of the same organization are ever suggested. | 10005659 |
+| 10 | a | Left out: this customer's own address and saved Ship To addresses, the walk-in Counter Sale customer, and incomplete addresses (no street, missing ZIP/Postal, or a region that does not fit the country). At most 5 show. S6-N1 will say so. | none |
+| 11 | a | (no note) | 10005800 |
+| 12 | a | (no note) | none |
+| 13 | a | (no note) | 10005660 |
+| 14 | a | Applies to both the Ship To and Bill To blocks on every printed document. Today the line breaks inside the postal code: please file it as a defect. | 10005876 |
+| 15 | a | S2-R1 will be reworded: one joined line that wraps when long. | 10005877 |
+
+Defect requests in answers 6, 7 and 14: NOT filed. Rule 62 (permission per ticket) — asked of the QA lead.
