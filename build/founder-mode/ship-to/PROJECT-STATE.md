@@ -41,3 +41,12 @@ not shared yet).
 - Question page: questions 16-25 added (7 Dec); held on them: 10005654 (16), 10005574 (22), 10005881 (23), 10005891 (25).
 - Defects Chris asked for (answers 6, 7, 14): wait for a Ship To QA build (QA lead).
 - Skill 23 sheet: `TECH-PLAN-IMPACT-SHEET-2026-12-07.md`.
+
+## 7 Dec 2026 (evening): answers 16-25, PRD v23 (QA lead: "Named set (Recommended)")
+- Chris answered 16-25, all (a); 24: "Yes. Dipesh updates the tech plan to the latest PRD version." PRD v23 (18:28Z) writes them in
+  (`sources/PRD-DIFF-v22-to-v23-2026-12-07.txt`).
+- Written (`answers2-2026-12-07/apply_answers2.py`; before/after snapshots: 0 results, only our edits): 10 updated (10005654, 10005881,
+  10005891 released; 10005548, 10005885, 10005574 not-runnable hold reason, 10005706 split, 10005707, 10005846, 10005751 usual-tax
+  toast), 6 new 10005902-10005907 (10005907 held on question 26). 380 cases live. Run 70: 358.
+- Question 26 added to the page (whether a tax toast shows when a pick leaves the tax as it was).
+- Differences sheet updated (no rows waiting on Chris).

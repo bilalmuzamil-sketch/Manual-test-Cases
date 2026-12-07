@@ -1834,20 +1834,28 @@
  },
  {
   "key": "ST-S1-23",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005548,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
-  "title": "Without Customers Create & Edit the Edit Customer window cannot be opened",
+  "title": "Without Customers Create & Edit, New and Edit Customer do not open",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'.",
    "Have a customer created for this test, \"ST-S1-23 Shop\"."
   ],
   "steps": [
+   "Open Customers.",
    "Open the customer page of \"ST-S1-23 Shop\"."
   ],
   "expected": [
    {
     "step": 1,
+    "results": [
+     "The customer list opens.",
+     "No \"New Customer\" button is offered, so New Customer cannot be opened from the customer list."
+    ]
+   },
+   {
+    "step": 2,
     "results": [
      "The customer page opens.",
      "No \"Edit Customer\" action is offered, so the window with the Ship To field cannot be opened."
@@ -1861,7 +1869,8 @@
   "hold_reason": "",
   "basis": [
    "S1-N1",
-   "KD-PERM"
+   "KD-PERM",
+   "PO-A20"
   ],
   "no_manual": false
  },
@@ -3363,106 +3372,72 @@
   "key": "ST-S3-10",
   "action": "update",
   "tms_id": 10005574,
-  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "folder_path": "Founder Mode (September 2026) > Ship To > Not runnable by a manual tester",
   "title": "For a country without a list State/Province is optional free text",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "Have a customer created for this test, \"ST-S3-10 Shop\", in Canada.",
-   "Germany is taken here as a country with no State/Province list; if the app shows a list for Germany, use another country whose State/Province is a plain text box."
+   "This check needs a country with no State/Province list; every country in the app's country list has one, so a tester cannot reach this state.",
+   "The Add Address window is open from a customer's Ship To field."
   ],
   "steps": [
-   "Open the customer page of \"ST-S3-10 Shop\".",
-   "Click \"Edit Customer\".",
-   "Click the \"Ship To\" field.",
-   "Click \"Add Address\".",
-   "Pick \"Germany\" in Country.",
-   "Type \"ST-S3-10 Berlin\" in Name.",
-   "Type \"Torstrasse 10\" in Address 1.",
-   "Type \"Berlin\" in City.",
+   "Pick a country with no State/Province list in Country.",
+   "Type \"ST-S3-10 Site\" in Name.",
+   "Type \"10 Main Street\" in Address 1.",
+   "Type \"Springfield\" in City.",
    "Type \"10119\" in ZIP/Postal Code.",
-   "Leave State/Province empty.",
    "Click \"Save\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The customer page opens."
+     "State/Province becomes a plain text box with no list and is not marked required."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Edit Customer window opens."
+     "Name shows \"ST-S3-10 Site\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Ship To list opens."
+     "Address 1 shows \"10 Main Street\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Add Address\" window opens."
+     "City shows \"Springfield\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "State/Province becomes a plain text box with no list."
+     "ZIP/Postal Code shows \"10119\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Name shows \"ST-S3-10 Berlin\"."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "Address 1 shows \"Torstrasse 10\"."
-    ]
-   },
-   {
-    "step": 8,
-    "results": [
-     "City shows \"Berlin\"."
-    ]
-   },
-   {
-    "step": 9,
-    "results": [
-     "ZIP/Postal Code shows \"10119\"."
-    ]
-   },
-   {
-    "step": 10,
-    "results": [
-     "The fields show what was typed; State/Province is empty."
-    ]
-   },
-   {
-    "step": 11,
-    "results": [
      "The window closes with no error: State/Province is optional and \"10119\" is accepted with no format check.",
-     "\"ST-S3-10 Berlin\" is in the Ship To list."
+     "\"ST-S3-10 Site\" is in the Ship To list."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - every country in the app's list has a State/Province list, so no country shows a free-text State/Province",
+  "automation": "AUTOMATION: HOLD - every country in the app's list has a State/Province list, so a tester cannot reach a free-text State/Province",
   "refs": "SV-13629 (S3-R8 S3-R9)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-2-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-3-new.png"
   ],
   "held": true,
-  "hold_reason": "every country in the app's list has a State/Province list (tech plan), waiting on the PO (question 22)",
+  "hold_reason": "every country in the app's list has a State/Province list, so a tester cannot reach a free-text State/Province; kept for the developers' own checks",
   "basis": [
    "S3-R8",
-   "S3-R9"
+   "S3-R9",
+   "PO-A22"
   ],
   "no_manual": true
  },
@@ -9518,7 +9493,7 @@
   "action": "update",
   "tms_id": 10005654,
   "folder_path": "Founder Mode (September 2026) > Ship To > The Ship To list and copying another customer's address",
-  "title": "An address this customer already has is never suggested",
+  "title": "Another customer's address at this customer's own place is not suggested",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "Have a customer created for this test, \"ST-S6-19 Shop\", in Canada, with a saved Ship To address \"ST-S6-19 Yard\" at 619 Pandosy Street, Kelowna, British Columbia V1Y 2K9.",
@@ -9560,19 +9535,20 @@
     "step": 5,
     "results": [
      "\"ST-S6-19 Velmora Freight · Other Yard\" is suggested.",
-     "\"ST-S6-19 Velmora Freight · Same Yard\" is not suggested: it matches an address this customer already has."
+     "\"ST-S6-19 Velmora Freight · Same Yard\" is not suggested: it is at the same street, city and ZIP/Postal as \"ST-S6-19 Yard\", which this customer already has."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 16)",
-  "refs": "SV-13632 (S6-N1)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-N1 S3-N4)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 16)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S6-N1",
+   "S3-N4",
    "TP-21",
-   "Q16"
+   "PO-A16"
   ],
   "no_manual": false
  },
@@ -12661,8 +12637,7 @@
    {
     "step": 3,
     "results": [
-     "The field reads \"ST-S9-6 Yard\".",
-     "No \"Tax changed\" toast shows: the tax did not move."
+     "The field reads \"ST-S9-6 Yard\"."
     ]
    },
    {
@@ -12682,14 +12657,15 @@
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S9-N3"
+   "S9-N3",
+   "S9-R3"
   ],
   "no_manual": false
  },
  {
   "key": "ST-S9-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005707,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
   "title": "This customer removes the Ship To's tax and the tax falls back",
   "preconditions": [
@@ -12697,7 +12673,8 @@
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have a tax created for this test, \"ST-S9-7 HST\" at 12%.",
    "Have a customer created for this test, \"ST-S9-7 Shop\", with Taxes on \"Default Tax Settings\", and a saved Ship To address \"ST-S9-7 Yard\" (9710 Gordon Drive, Kelowna, British Columbia V1Y 9F1) with Taxes \"ST-S9-7 HST\".",
-   "Have an Estimate work order for \"ST-S9-7 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-7 Yard\" (tax $12.00) (work order ST-S9-7)."
+   "Have an Estimate work order for \"ST-S9-7 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-7 Yard\" (tax $12.00) (work order ST-S9-7).",
+   "The attached picture st-p05-tax-this-customer-1-new.png still shows the earlier toast \"Tax changed to GST (5%).\"; this test expects the toast named in Step 3."
   ],
   "steps": [
    "Open work order ST-S9-7.",
@@ -12722,7 +12699,7 @@
     "step": 3,
     "results": [
      "The field reads \"This customer\".",
-     "A toast reads \"Tax changed to\" followed by the location's tax name and \"(5%).\""
+     "A success toast reads \"Tax changed back to your usual tax.\" and fades on its own."
     ]
    },
    {
@@ -12733,7 +12710,7 @@
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
-  "refs": "SV-13635 (S9-R6 S9-R4)",
+  "refs": "SV-13635 (S9-R6 S9-R5)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-this-customer-1-new.png",
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-pick-1-new.png"
@@ -12742,7 +12719,8 @@
   "hold_reason": "",
   "basis": [
    "S9-R6",
-   "S9-R4"
+   "S9-R5",
+   "PO-A17"
   ],
   "no_manual": false
  },
@@ -15470,15 +15448,15 @@
  },
  {
   "key": "ST-S12-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005751,
   "folder_path": "Founder Mode (September 2026) > Ship To > Work Order Log and Sales Tax report",
   "title": "A Ship To change that moves the tax also writes the tax entry",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'View History Logs'.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have a tax created for this test, \"ST-S12-2 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S12-2 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-S12-2 Penticton Site\" at 1202 Cawston Avenue, Penticton, British Columbia V2A 6E2 with Taxes \"ST-S12-2 HST\", and \"ST-S12-2 Calgary Yard\" at 7220 Fisher Street SE, Calgary, Alberta T2H 2H8, with no tax.",
+   "Have a customer created for this test, \"ST-S12-2 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-S12-2 Penticton Site\" at 1202 Cawston Avenue, Penticton, British Columbia V2A 6E2 with Taxes \"ST-S12-2 HST\", and \"ST-S12-2 Calgary Yard\" at 7220 Fisher Street SE, Calgary, Alberta T2H 2H8, with Taxes \"Default Tax Settings\".",
    "Have an Estimate work order for \"ST-S12-2 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S12-2 Penticton Site\" (work order ST-S12-2)."
   ],
   "steps": [
@@ -15503,7 +15481,7 @@
    {
     "step": 3,
     "results": [
-     "A toast says the tax changed to the location's tax (5%)."
+     "A success toast reads \"Tax changed back to your usual tax.\""
     ]
    },
    {
@@ -15515,7 +15493,7 @@
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
-  "refs": "SV-13638 (S12-R1 S12-R2)",
+  "refs": "SV-13638, SV-13635 (S12-R1 S12-R2 S9-R5)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-log-1-new.png"
   ],
@@ -15523,7 +15501,9 @@
   "hold_reason": "",
   "basis": [
    "S12-R1",
-   "S12-R2"
+   "S12-R2",
+   "S9-R5",
+   "PO-A17"
   ],
   "no_manual": false
  },
@@ -20463,8 +20443,8 @@
  },
  {
   "key": "ST-D-46",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005846,
   "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
   "title": "Design: Picking This customer moves the tax back and shows the toast",
   "preconditions": [
@@ -20474,7 +20454,7 @@
    "Have a customer created for this test, \"ST-D-46 Marine\", with a full Canadian address on file whose own Taxes setting is \"Default Tax Settings\".",
    "Give \"ST-D-46 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-46 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-46 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
    "Have a new open work order created for this test for \"ST-D-46 Marine\" after the default was set, \"ST-D-46-1\".",
-   "Open the attached picture st-p05-tax-this-customer-1-new.png at 100% zoom beside the screen."
+   "Open the attached picture st-p05-tax-this-customer-1-new.png at 100% zoom beside the screen; it still shows the earlier toast words \"Tax changed to GST (5%).\", so compare the toast's look with it and its words with Step 3."
   ],
   "steps": [
    "Open work order \"ST-D-46-1\".",
@@ -20498,12 +20478,12 @@
     "step": 3,
     "results": [
      "The card shows \"Ship To\" \"This customer\" with no hint line.",
-     "A green toast with a white check-mark icon reads \"Tax changed to GST (5%).\" with \"Close\" at its right."
+     "A green toast with a white check-mark icon reads \"Tax changed back to your usual tax.\" with \"Close\" at its right."
     ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
-  "refs": "SV-13635 (S9-R4 S9-R6)",
+  "refs": "SV-13635 (S9-R5 S9-R6)",
   "pictures": [
    "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-this-customer-1-new.png"
   ],
@@ -22298,8 +22278,8 @@
  },
  {
   "key": "ST-S4-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005881,
   "folder_path": "Founder Mode (September 2026) > Ship To > Tax on a Ship To address",
   "title": "Without Work orders Create & Edit editing a taxed address keeps its tax",
   "preconditions": [
@@ -22375,15 +22355,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 23)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13630 (S4-N1)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 23)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S4-N1",
    "TP-61",
-   "Q23"
+   "PO-A23"
   ],
   "no_manual": false
  },
@@ -22722,10 +22702,10 @@
  },
  {
   "key": "ST-S3-35",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005885,
   "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
-  "title": "Contact Phone for a country outside Canada and the US keeps the digits as typed",
+  "title": "Contact Phone for Germany keeps the digits exactly as typed",
   "preconditions": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "Have a customer created for this test, \"ST-S3-35 Shop\", in Canada."
@@ -22783,7 +22763,8 @@
   "hold_reason": "",
   "basis": [
    "S3-R11",
-   "PO-A8"
+   "PO-A8",
+   "PO-A21"
   ],
   "no_manual": false
  },
@@ -23094,8 +23075,8 @@
  },
  {
   "key": "ST-S7-22",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10005891,
   "folder_path": "Founder Mode (September 2026) > Ship To > Ship To on the asset",
   "title": "Editing a VIN onto another asset's keeps the kept asset's own Ship To",
   "preconditions": [
@@ -23108,7 +23089,7 @@
    "Open Edit Asset.",
    "Change the VIN to \"2FMDK3GC4ABA72202\".",
    "Click \"Save\".",
-   "Open the asset that remains with VIN 2FMDK3GC4ABA72202."
+   "Open asset \"ST-S7-22 Unit B\"."
   ],
   "expected": [
    {
@@ -23132,25 +23113,26 @@
    {
     "step": 4,
     "results": [
-     "The two assets become one asset."
+     "The VIN change is saved and the two assets become one asset."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The asset details show the Ship To of the asset the app kept, as the PO's answer to question 25 names: \"ST-S7-22 Yard B\" if \"ST-S7-22 Unit B\" (the asset that already had the VIN) is kept."
+     "The asset page of \"ST-S7-22 Unit B\", the asset that already had VIN 2FMDK3GC4ABA72202, opens: it is the asset kept.",
+     "Its details show \"Ship To: ST-S7-22 Yard B\": the kept asset kept its own Ship To, not \"ST-S7-22 Yard A\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 25)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
   "refs": "SV-13633, SV-13853 (S7-R10)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "waiting on the PO (question 25)",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S7-R10",
    "PO-A6",
-   "Q25"
+   "PO-A25"
   ],
   "no_manual": false
  },
@@ -23652,6 +23634,349 @@
    "S11-R2",
    "S11-R8",
    "PO-A14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S1-28",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
+  "title": "New Customer from New Work Order hides Ship To without Customers access",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click \"New Work Order\".",
+   "In the New Work Order window, open New Customer from the customer field (the option to add a new customer)."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The New Work Order window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Customer window opens.",
+     "No \"Ship To\" field shows anywhere in the New Customer window."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-N1)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S1-N1",
+   "PO-A20",
+   "TP-14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S1-29",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To in New Customer and Edit Customer",
+  "title": "New Customer from a new part sale hides Ship To without Customers access",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Part sales → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Open Parts → Part Sales.",
+   "Start a new part sale.",
+   "Click \"New Customer\" in the new part sale window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The part sale list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The new part sale window or page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Customer window opens.",
+     "No \"Ship To\" field shows anywhere in the New Customer window."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-N1)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S1-N1",
+   "PO-A20",
+   "TP-14"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-36",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "Contact Phone for Australia uses the app's Australia phone format",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-36 Shop\", in Australia, with the address 36 Harbour Street, Sydney, New South Wales 2000 and its Phone typed as 0298765432."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-36 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"0298765432\" in Contact Phone."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens.",
+     "Phone shows the customer's phone in the app's phone format for Australia; note exactly how it reads."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens with Country \"Australia\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Contact Phone reads exactly as the customer's Phone read in Step 2, with the same brackets, spaces or dashes."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R11 S3-R19)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-R11",
+   "S3-R19",
+   "PO-A21",
+   "TP-11"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-37",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "Contact Phone for New Zealand uses the app's New Zealand phone format",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-37 Shop\", in New Zealand, with the address 37 Queen Street, Auckland, Auckland 1010 and its Phone typed as 093791234."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-37 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"093791234\" in Contact Phone."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens.",
+     "Phone shows the customer's phone in the app's phone format for New Zealand; note exactly how it reads."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens with Country \"New Zealand\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Contact Phone reads exactly as the customer's Phone read in Step 2, with the same brackets, spaces or dashes."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R11 S3-R19)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-R11",
+   "S3-R19",
+   "PO-A21",
+   "TP-11"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S9-15",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
+  "title": "With no customer or location tax the organization's default tax applies",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location that has no tax of its own.",
+   "Have two taxes created for this test: \"ST-S9-15 HST\" at 12% and \"ST-S9-15 GST\" at 5%.",
+   "Make sure the organization-wide default tax is set to \"ST-S9-15 GST\".",
+   "Have a customer created for this test, \"ST-S9-15 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S9-15 Yard\" (915 Gordon Drive, Kelowna, British Columbia V1Y 9H5) with Taxes \"ST-S9-15 HST\".",
+   "Have an Estimate work order for \"ST-S9-15 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-15 Yard\" (tax $12.00) (work order ST-S9-15)."
+  ],
+  "steps": [
+   "Open work order ST-S9-15.",
+   "Expand the Customer card.",
+   "Pick the \"ST-S9-15 Shop\" row (\"This customer\") in the \"Ship To\" field.",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S9-15 opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Customer card's expanded section shows.",
+     "The \"Ship To\" field reads \"ST-S9-15 Yard\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The field reads \"This customer\".",
+     "A success toast reads \"Tax changed back to your usual tax.\" and fades on its own."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The tax is the organization's default \"ST-S9-15 GST\": $5.00 (5% of $100.00), and the total is $105.00 ($100.00 + $5.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13635 (S9-R3 S9-R5 S9-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S9-R3",
+   "S9-R5",
+   "S9-R6",
+   "KD-PREC",
+   "PO-A19",
+   "TP-05"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S9-16",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Ship To and the document's tax",
+  "title": "Picking a Ship To with no tax when the tax does not move shows no toast",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S9-16 PST\" at 7%.",
+   "Have a customer created for this test, \"ST-S9-16 Shop\", with Taxes \"ST-S9-16 PST\" and a saved Ship To address \"ST-S9-16 Yard\" (916 Gordon Drive, Kelowna, British Columbia V1Y 9H6) with Taxes \"Default Tax Settings\".",
+   "Have an Estimate work order for \"ST-S9-16 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads \"This customer\" (work order ST-S9-16)."
+  ],
+  "steps": [
+   "Open work order ST-S9-16.",
+   "Expand the Customer card.",
+   "Pick \"ST-S9-16 Yard\" in the \"Ship To\" field.",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S9-16 opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Customer card's expanded section shows.",
+     "The \"Ship To\" field reads \"This customer\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The field reads \"ST-S9-16 Yard\".",
+     "No tax toast shows: neither \"Tax changed to …\" nor \"Tax changed back to your usual tax.\""
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The tax is still the customer's \"ST-S9-16 PST\": $7.00 on $100.00, total $107.00, so the tax did not move."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 26)",
+  "refs": "SV-13635 (S9-R4 S9-R5 S9-N3)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "waiting on the PO (question 26)",
+  "basis": [
+   "S9-R4",
+   "S9-R5",
+   "S9-N3",
+   "Q26"
   ],
   "no_manual": false
  }

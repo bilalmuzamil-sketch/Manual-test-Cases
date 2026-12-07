@@ -7,3 +7,5 @@ Findings (21 rows). Read back 7 Dec 2026: group counts A 3, B 1, C 9, D 1, E 7 =
 Sources: answers-2026-12-07/TECH-PLAN-FINDINGS-2026-12-07.md (62 plan rows: 40 CONFIRM, 10 ADD, 12 DIVERGE), TECH-PLAN-SHEET-ROWS-2026-12-07.json,
 sheet-values.json / t1-t3.json (what was written). Code names and file paths in plan quotes were put in plain words ("(in plain words)").
 Group E rows are updated when Chris answers questions 16-25.
+- 7 Dec 2026 evening: updated for Chris's answers 16-25 and PRD version 23 (answers2-2026-12-07/SHEET-ROW-UPDATES.json). Groups now
+  A 4, B 6, C 10, D 1, E 0 (read back). Summary: 69 existing cases changed, 27 new; open: question 26 (10005907).
