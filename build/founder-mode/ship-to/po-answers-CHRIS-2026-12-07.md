@@ -23,3 +23,19 @@ The PRD page 1044676610 was edited the same day (last modified 2026-12-07T14:25Z
 | 15 | a | S2-R1 will be reworded: one joined line that wraps when long. | 10005877 |
 
 Defect requests in answers 6, 7 and 14: NOT filed. QA lead, 7 Dec 2026: "Wait for a QA build" — file each only after QA sees it on a Ship To build (Rule 62 permission still asked per ticket then). Tracked in OUTSTANDING until then.
+
+## Questions 16-25 (answered 7 Dec 2026, saved 21:00:16-21:00:25Z on the page; read 7 Dec; QA lead: "Questions have been answered.")
+Raw copies: questions-2026-12-07/answers-read-2026-12-07b/. PRD page 1044676610 edited again 2026-12-07T18:28Z.
+
+| Q | Choice | Chris's note (verbatim) | Held case |
+|---|---|---|---|
+| 16 | a | (no note) | 10005654 |
+| 17 | a | (no note) | none (10005707, 10005846 follow S9-R4) |
+| 18 | a | (no note) | none |
+| 19 | a | (no note) | none (10005708) |
+| 20 | a | (no note) | none (10005548) |
+| 21 | a | (no note) | none |
+| 22 | a | (no note) | 10005574 |
+| 23 | a | (no note) | 10005881 |
+| 24 | a | Yes. Dipesh updates the tech plan to the latest PRD version. | none |
+| 25 | a | (no note) | 10005891 |
