@@ -6,7 +6,7 @@ try {
   await c.open('Active'); o.activeBefore = await c.names(); o.pic0 = await s.shot('terms-before');
   const A = `ZZ CT925 Net14 ${T}`; o.A = A; o.create = await c.create(A, 'net', 14); await c.open('Active'); o.pic1 = await s.shot('termA-created'); o.hasA = (await c.names()).includes(A);
   const w = await iv.readyWO(`ZZ CT925 Customer ${T}`, A, 0); o.wo = w;
-  o.inv = await iv.invoice(w.woId, '10/05/2026', s.shot, '925');
+  o.inv = await iv.invoice(w.woId, '10/05/2026', s.shot, '925'); o.num = (o.inv.after.match(/Invoice:?\s*(INV-[A-Z0-9-]+)/) || [])[1];
   fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
   for (let i = 0; i < 6; i++) { await p.waitForTimeout(30000); o.ue = await iv.unexported(w.number || 'ZZ CT925'); if (!o.ue.mine.length && i > 1) break; }
 } catch (e) { o.ERR = String(e).slice(0, 400); o.errPic = await s.shot('error').catch(() => ''); }
