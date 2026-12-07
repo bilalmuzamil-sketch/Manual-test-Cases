@@ -1,0 +1,5 @@
+// s24_ctrl.mjs — 7 Dec 2026, positive control for 334106: Edit Customer's own save (screen) on CT-S8-05 Customer 2174 (synced, now Net 45) → Net 30, time stamped.
+import { stgStart } from './stglib.mjs'; import { MV } from './mvlib.mjs'; import { NC } from './nclib.mjs'; import fs from 'fs';
+const OUT = new URL('./s24/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const m = MV(s), n = NC(s); const B = JSON.parse(fs.readFileSync(new URL('./s15/out.json', import.meta.url), 'utf8')); const o = {};
+try { const id = B['929'].inv.wo.customerId; o.before = (await m.card(id)).term; const d = await n.openEdit(); await n.choose(d, process.env.TERM || 'Net 30'); await d.getByRole('button', { name: /^Save/ }).last().click(); await p.waitForTimeout(4000); o.after = (await m.card(id)).term; o.at = new Date().toISOString(); o.pic = await s.shot('ctrl-after'); } catch (e) { o.ERR = String(e).slice(0, 200); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await s.close(); process.exit(0);

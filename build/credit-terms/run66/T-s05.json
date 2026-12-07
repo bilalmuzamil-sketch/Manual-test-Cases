@@ -1,0 +1,26 @@
+{
+ "334106": {
+  "case_id": 10005497,
+  "status": "Failed",
+  "ticket": "SV-13892",
+  "ticket_status": "Open, assigned to Parth Fadadu; question to Chris Ward in the ticket",
+  "head": "Failed at step 4: after the Public API update the QuickBooks customer's terms still read Net 30.",
+  "source": "Story SV-11677 (Story 8, read live 7 Dec 2026), S8-R6: \"Changing a customer's term in Edit Customer or through the Public API updates the QuickBooks customer's term at once, as today.\"",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Failed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919) and its QuickBooks company STAGING Canada, 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Set up: CT-V10-05 Customer 2174 on Net 30, already in QuickBooks with terms Net 30 (step 1 read). Public API key \"ZZ CT run66 staging\" made in Settings > Open API.",
+   "Do: PATCH /api/v1/customers/{id} with credit term \"Net 45\" (step 2: accepted, 11:57 UTC); the customer page reads Net 45 (step 3).",
+   "**You see: QuickBooks customer terms still Net 30 at 11:57, 11:58, 11:59, 12:03 and 12:05 UTC; nothing for it on QB Unexported.**",
+   "**The test says: the QuickBooks customer's terms now read Net 45 - the API update itself updated QuickBooks.**",
+   "Control the same minutes: Edit Customer's save on CT-S8-05 Customer 2174 (12:04:31) reached QuickBooks by 12:04:36 - the QuickBooks link works.",
+   "Production could not be compared: its QuickBooks connection reads \"needs to be reconnected\"."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/106-0.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/106-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/106-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/106-3-control.png"
+  ]
+ }
+}
