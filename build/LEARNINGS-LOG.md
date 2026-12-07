@@ -859,3 +859,4 @@
   - **Blank-term customer** (333847, 333856, 333943, 334016): screen, import, Public API (`""`, null, `" "`) all give COD or keep the old term (s52, s53, s17). Blank-term VENDORS do exist (3,980) — only 334016's vendor half.
 - Production (old code) holds all of them, made 7 Dec (ZZCTPRE …, L0750/p157/p163/p164/p167) — run there once the release lands (check-in set).
 - #credit-terms #staging #pre-release-data #public-api → L0745, L0750
+- **(7 Dec, later) Retired run items keep their last status:** 333922, 334074, 334097 still showed "Blocked" in the run chart after their cases were soft-deleted (333894 had shown Skipped). A result `{status: 6}` with a one-line reason posts fine on a retired item and the chart then reads Skipped — do it at retirement time.
