@@ -16,3 +16,18 @@ Each ticket: Story Defect · parent = owning story · Medium · relates-to link 
 | 9 | [SV-13847](https://shopview.atlassian.net/browse/SV-13847) | Empty Inactive tab: "No inactive terms" at the left instead of centred | SV-11670 | 334031 · https://tms.shopview.com/cases/724164 | 4 Dec, standing "file as found" (Credit Terms) |
 | 10 | [SV-13859](https://shopview.atlassian.net/browse/SV-13859) | COD row menu with one item is 260 px wide; design 158 px, as wide as its one item | SV-11671 | 334034 · https://tms.shopview.com/cases/724167 | 4 Dec, standing "file as found" (Credit Terms) |
 | 11 | [SV-13860](https://shopview.atlassian.net/browse/SV-13860) | Edit Customer: a 31-character inactive term name is cut off with "..." in the Credit Terms field | SV-11674 | 333894 · https://tms.shopview.com/cases/724015 | 4 Dec, standing "file as found" (Credit Terms) |
+
+## Status read live on 7 Dec 2026
+| Ticket | Status | Developer | What happened | Test now |
+|---|---|---|---|---|
+| SV-13828 | QA Complete | Parth Fadadu | Fixed; Mudassir passed it on qb2 (6 Dec); re-measured on sv-11638 7 Dec | 334053 Passed |
+| SV-13830 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334029 Passed |
+| SV-13831 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334025 Passed |
+| SV-13832 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334027 Passed |
+| SV-13833 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334040 Passed |
+| SV-13834 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334054 Passed |
+| SV-13838 | Obsolete | Parth Fadadu | Chris: acceptable; S7-R9 updated (PRD v13) | 333915, 334012, 333923, 333924 Passed |
+| SV-13839 | Obsolete | Parth Fadadu | Chris: three lines is fine | 334037 Passed |
+| SV-13847 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334031 Passed |
+| SV-13859 | QA Complete | Parth Fadadu | Fixed; Mudassir passed (5 Dec); re-measured 7 Dec | 334034 Passed |
+| SV-13860 | Obsolete | Parth Fadadu (assigned 7 Dec) | Obsoleted by the QA lead 4 Dec; still cut off on 7 Dec; S5-R14 unchanged | 333894 Failed — question to the QA lead |
