@@ -45,14 +45,18 @@ WCE = "'Work orders → Create & Edit'"
 PV = "'Part sales → View'"
 PCE = "'Part sales → Create & Edit'"
 APAR = "'View and Manage AP/AR Data'"
-FIN = "'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"
+FIN = ("'Invoicing & payments → View'", "'Invoicing & payments → Create & Edit'", "'See Financial Data'")
 HIST = "'View History Logs'"
 STX = "'App Settings' (to reach Settings → Taxes)"
 
 
 def signin(*perms, extra=""):
-    p = list(perms)
+    p = []
+    for x in perms:
+        p += list(x) if isinstance(x, tuple) else [x]
     s = p[0] if len(p) == 1 else ", ".join(p[:-1]) + " and " + p[-1]
+    if extra.startswith(" and ") and len(p) > 1:
+        extra = "," + extra
     return f"Sign in as a user whose role has {s}{extra}."
 
 

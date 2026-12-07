@@ -246,7 +246,7 @@ c17 = [c for c in CASES if c["key"] == "ST-S1-17"][0]
 
 C("ST-S1-23", S, "Without Customers Create & Edit the Edit Customer window cannot be opened",
   [signin(CV, extra=" but not 'Customers → Create & Edit'"), "Have a customer created for this test, \"ST-S1-23 Shop\"."],
-  [("Open the customer page of \"ST-S1-23 Shop\".", ["The customer page opens.", "No \"Edit Customer\" action is offered, so the window with the Ship To field cannot be opened, as today."])],
+  [("Open the customer page of \"ST-S1-23 Shop\".", ["The customer page opens.", "No \"Edit Customer\" action is offered, so the window with the Ship To field cannot be opened."])],
   R(S, "S1-N1"), basis=["S1-N1", "KD-PERM"])
 
 C("ST-S1-24", S, "Counter Sale's Edit Customer shows Ship To disabled on This customer",

@@ -653,7 +653,7 @@ C("ST-S7-06", S, "Add Address in Edit Asset is dropped when the asset is not sav
    ("Click the \"Ship To\" field.", ["\"ST-S7-6 Site\" is not a saved address: nothing was saved."])],
   R(S, "S7-R5"), basis=["S7-R5"])
 
-C("ST-S7-07", S, "A held address in Edit Asset has an edit icon that opens Edit Address with Delete",
+C("ST-S7-07", S, "A held address in Edit Asset opens Edit Address with Delete from its edit icon",
   [P_AS, "Have a customer created for this test, \"ST-S7-7 Shop\", in Canada, with an asset \"ST-S7-7 Unit\"."],
   [("Open asset \"ST-S7-7 Unit\".", ["The asset page opens."]),
    ("Open Edit Asset.", ["The Edit Asset window opens."]),

@@ -1,0 +1,72 @@
+cases 275 | hard problems 8 | 'does not / never' results to read for a control 61
+PROBLEM ST-S1-26: not manual: …o the customer: nothing is half saved. AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automa…
+PROBLEM ST-S2-13: not manual: …toast shows and the window stays open. AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automa…
+PROBLEM ST-S5-29: not manual: … - The field keeps its previous value. AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automa…
+PROBLEM ST-S6-23: not manual: …ped text and the address can be saved. AUTOMATION: HOLD - a manual tester cannot stop the suggestions from loading; deve…
+PROBLEM ST-S7-16: not manual: … address is not saved to the customer. AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automa…
+PROBLEM ST-S13-11: not manual: …oice appears in the Unexported report. AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automa…
+PROBLEM ST-S15-03: not manual: …a the portal reads is not shown on any screen; developer or automated check…
+PROBLEM Rule 141 ST-S6-23: 1-location, 1-user, 1-timezone, 1-ref-opened, 1-screenshots (comparison: same location, same user, app and browser time zones, same as-of date, both sides opened in one sitting and screenshotted; dates: name the time zone and add a control record)
+READ-CONTROL ST-S1-08: - The left card shows no "Ship To" line: the new address is not the default.
+READ-CONTROL ST-S1-09: - The list shows "ST-S1-9 Yard"; "ST-S1-9 Yard Renamed" is not listed.
+READ-CONTROL ST-S1-10: - The Edit Address window closes and "ST-S1-10 Yard" is no longer in the Ship To list.
+READ-CONTROL ST-S1-11: - "ST-S1-11 Yard" is no longer in the list.
+READ-CONTROL ST-S1-11: - The list shows "ST-S1-11 Depot" only; "ST-S1-11 Yard" is gone.
+READ-CONTROL ST-S1-13: - The Ship To hint line still reads "113 Orchard Road, Kelowna": nothing is saved before the Edit Customer window's Save.
+READ-CONTROL ST-S1-14: - The Ship To reads "ST-S1-14 Yard" with "114 Orchard Road, Kelowna" under it: nothing changed.
+READ-CONTROL ST-S1-25: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+READ-CONTROL ST-S1-26: - "ST-S1-26 Yard" is not saved to the customer: nothing is half saved.
+READ-CONTROL ST-S2-02: - The left card's "Ship To" line reads "ST-S2-2 Yard" · "202 Lakeshore Road" · "Kelowna", the province and "V1Y 3A2", with nothing between the street and the ci
+READ-CONTROL ST-S3-01: - Address 2 is not shown; a + sits beside Address 1.
+READ-CONTROL ST-S3-09: - "Required" shows under State/Province and the window stays open: nothing is saved.
+READ-CONTROL ST-S3-21: - "ST-S3-21 Same" is not added to the Ship To list.
+READ-CONTROL ST-S3-27: - No "From other customers" heading shows, and "ST-S3-27 Spall Fleet" is not offered.
+READ-CONTROL ST-S3-32: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+READ-CONTROL ST-S4-04: - Taxes still reads "Default Tax Settings": nothing was selected.
+READ-CONTROL ST-S4-06: - Taxes is disabled on "Default Tax Settings" and does not open.
+READ-CONTROL ST-S4-07: - "ST-S4-7 Gone" is no longer listed: a tax held only by a saved address can be deleted.
+READ-CONTROL ST-S4-07: - "ST-S4-7 Gone" is not in the list.
+READ-CONTROL ST-S4-08: - The save is refused with "That tax no longer exists. Choose another tax."
+READ-CONTROL ST-S4-09: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+READ-CONTROL ST-S5-09: - "ST-S5-9 Site" is not a saved address of the customer.
+READ-CONTROL ST-S5-11: - The window closes and "ST-S5-11 Depot" is gone from the list. The field still reads "ST-S5-11 Yard".
+READ-CONTROL ST-S5-19: - A tooltip reads "This document is invoiced, so its Ship To can no longer change."
+READ-CONTROL ST-S5-20: - A red error toast reads "This document is invoiced, so its Ship To can no longer change."
+READ-CONTROL ST-S5-23: - The change is refused with "This document is invoiced, so its Ship To can no longer change."
+READ-CONTROL ST-S6-02: - No row overlaps the next one and the list does not scroll sideways.
+READ-CONTROL ST-S6-05: - Nothing is suggested: "sonix" is inside the word "Bradsonix", not at its start.
+READ-CONTROL ST-S6-06: - Nothing is suggested: streets are not searched.
+READ-CONTROL ST-S6-06: - Nothing is suggested: cities are not searched.
+READ-CONTROL ST-S6-06: - "ST-S6-6 Pelvarno Shop", the customer being edited, is not suggested.
+READ-CONTROL ST-S6-07: - "ST-S6-7 Plovric Gamma", the sixth match, is not shown.
+READ-CONTROL ST-S6-14: - "Silo Road" is not listed: nothing was saved.
+READ-CONTROL ST-S6-19: - "ST-S6-19 Velmora Freight · Same Yard" is not suggested: it matches an address this customer already has.
+READ-CONTROL ST-S6-20: - "ST-S6-20 Nozarel Fleet" is not suggested: its main address has no postal code.
+READ-CONTROL ST-S6-21: - That customer's main address is not suggested.
+READ-CONTROL ST-S6-23: - Nothing shows under Name.
+READ-CONTROL ST-S6-24: - "ST-S6-24 Wexmoral Other Org" is not suggested.
+READ-CONTROL ST-S7-06: - "ST-S7-6 Site" is not a saved address: nothing was saved.
+READ-CONTROL ST-S7-16: - The added address is not saved to the customer.
+READ-CONTROL ST-S7-17: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+READ-CONTROL ST-S7-18: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+READ-CONTROL ST-S8-14: - The "Ship To" field reads "This customer": it re-defaults from the new customer, never from the asset.
+READ-CONTROL ST-S9-10: - It is deleted: a tax held only by a saved address is not in use.
+READ-CONTROL ST-S10-01: - Under the list it reads "Invoiced documents never change."
+READ-CONTROL ST-S10-05: - The question reads "1 open estimate and 1 part sale use ST-S10-5 Yard. Update them too?"; work order ST-S10-5-3 is not listed.
+READ-CONTROL ST-S10-10: - Work order ST-S10-10-2's line ends in gray text "(you can't edit it, so it keeps the old address)". Work order ST-S10-10-1's does not.
+READ-CONTROL ST-S10-11: - "Just The Saved Address" shows; "Update All" does not.
+READ-CONTROL ST-S11-01: - The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.
+READ-CONTROL ST-S11-04: - The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap w
+READ-CONTROL ST-S11-12: - Beside the Credit To block, a Ship To block prints "ST-S11-12 Yard" and "1112 Water Street". Credit To does not move.
+READ-CONTROL ST-S11-13: - Beside the Credit To block, a Ship To block prints "ST-S11-13 Yard" and "1113 Water Street". Credit To does not move.
+READ-CONTROL ST-S11-16: - It shows the address as one line that wraps beside the "Ship To" label, with the whole name, street and city line readable and nothing cut off.
+READ-CONTROL ST-S15-03: AUTOMATION: HOLD - the data the portal reads is not shown on any screen; developer or automated check
+READ-CONTROL ST-REL-07: - The window closes; nothing was changed.
+READ-CONTROL ST-REL-08: - The window closes; nothing was changed.
+READ-CONTROL ST-REL-09: - The window closes; nothing was changed.
+READ-CONTROL ST-REL-10: - The window closes; nothing was changed.
+READ-CONTROL ST-REL-11: - The window closes; nothing was changed.
+READ-CONTROL ST-REL-12: - The window closes; nothing was changed.
+READ-CONTROL ST-S6-26: - "ST-S6-26 Gravillon Fleet · Old Yard" of the deleted customer is not suggested.
+
+=== SAMPLE for the coordinator to read in full (0 cases) ===
