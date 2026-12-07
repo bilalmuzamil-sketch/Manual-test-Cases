@@ -851,3 +851,11 @@
 - `POST https://tms.shopview.com/api/v1/cases/<id>/restore` → 200 brings a soft-deleted case back unchanged (fields equal the pre-delete snapshot) and its run item returns (`case_deleted` false, last status kept). (PATCH → 405; there is no `/history`.) **Trap: I probed this route with a live POST and it ran** — it was the approved step, but never probe a write route with the write itself; read docs/code first.
 - QA lead "A" (Rule 114(c), cases named): C724015 (restored) Expected step 2 → SV-11674 S5-R14 verbatim, SV-13860 prefix removed, run item 333894 Passed; C724058 Expected step 2 → SV-11677 S8-R8 verbatim, its IBS step/precondition gained the batch route. Script `run66/tms_align_2026-12-07.py`, before-snapshots `recheck/case-<id>-before-align-2026-12-07.json`, result `recheck/align-2026-12-07-result.json`.
 - #tms #restore #credit-terms #114c → L0742, L0754
+
+## L0756 — 2026-12-07 — Staging (new code) cannot hold the pre-release shapes by ANY write route — the 8 post-release tests run on production only
+- QA lead: *"If we can test those 8 tests on staging somehow then please do that on staging too."* Tried every route on Staging, each read back:
+  - **COD / Credit Hold keeping a $1,000 limit** (333940, 333942, 334103): New Customer/Edit Customer refuse it ("COD and Credit Hold customers can't charge to account…"); contacts import zeroes it (s17); Public API create ignores the limit, PATCH limit-only on COD keeps 0, and **PATCH term-only on a Net 30 customer that really held $1,000 (100000 cents) sets the limit to 0** (`run66/s61_pubshapes.py`, `s62_codlimit.mjs`). No existing Staging customer is COD/Hold with a limit (s07).
+  - **Vendor stored "NET 45"** (334017): Public API create and PATCH store "Net 45" (normalised); none of Staging's 9,950 vendors has an odd spelling or Net 45 (terms: blank 3,980 · Net 30 2,786 · COD 1,990 · Net 60 796 · Net 50 398; `s61/vendor-terms.json`).
+  - **Blank-term customer** (333847, 333856, 333943, 334016): screen, import, Public API (`""`, null, `" "`) all give COD or keep the old term (s52, s53, s17). Blank-term VENDORS do exist (3,980) — only 334016's vendor half.
+- Production (old code) holds all of them, made 7 Dec (ZZCTPRE …, L0750/p157/p163/p164/p167) — run there once the release lands (check-in set).
+- #credit-terms #staging #pre-release-data #public-api → L0745, L0750
