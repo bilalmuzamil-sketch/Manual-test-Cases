@@ -88,62 +88,48 @@ READ-CONTROL ST-D-75: - The headings keep their order and nothing overlaps; any 
 
 === SAMPLE for the coordinator to read in full (8 cases) ===
 
------ ST-D-18: Design: Saving empty fields shows Required in red under each one
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.
- - Use a desktop browser window 1440 pixels wide, at 100% zoom.
- - Have a customer created for this test, "ST-D-18 Marine", with a full Canadian address on file.
- - Open the attached picture st-p03-address-errors-1-new.png at 100% zoom beside the screen.
+----- ST-S1-01: New Customer shows Ship To after Bill Invoices To with no help line
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
 STEPS
-- Open "Edit Customer" for "ST-D-18 Marine".
- - Click the "Ship To" field.
- - Click "Add Address".
- - Click "Save" in the "Add Address" window.
+- Open Customers.
+ - Click "New Customer".
 Step 1:
- - "Edit Customer" opens.
+ - The customer list opens.
 Step 2:
- - The Ship To list opens.
-Step 3:
- - "Add Address" opens with empty fields.
-Step 4:
- - Name, Address 1, City and ZIP/Postal Code each get a red border, a red label and a red round "!" icon at their right.
- - State/Province gets a red border and red label.
- - A red "Required" shows directly under each of those five fields.
- - Country, Contact Phone and Taxes stay in their normal colours, and the window stays open.
+ - The New Customer window opens.
+ - A "Ship To" field sits right after "Bill Invoices To" and before "Sales Representative".
+ - The "Ship To" field reads "This customer".
+ - No help line shows under the "Ship To" field.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S9-06: A Ship To with Default Tax Settings never changes the tax
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
- - Work at a location whose own tax rate is 5%; below it is called the location's tax.
- - Have a tax created for this test, "ST-S9-6 PST" at 7%.
- - Have a customer created for this test, "ST-S9-6 Shop", with Taxes "ST-S9-6 PST" and a saved Ship To address "ST-S9-6 Yard" (960 Gordon Drive, Kelowna, British Columbia V1Y 9F6) with Taxes "Default Tax Settings".
- - Have an Estimate work order for "ST-S9-6 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (work order ST-S9-6).
+----- ST-S5-25: A Declined work order's Ship To can still be changed
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S5-25 Shop", with a saved Ship To address "ST-S5-25 Yard" at 525 Ellis Street, Kelowna, British Columbia V1Y 8E2.
+ - Have a work order for "ST-S5-25 Shop" created for this test in Declined status, whose Ship To reads "This customer" (work order ST-S5-25).
 STEPS
-- Open work order ST-S9-6.
+- Open work order ST-S5-25.
  - Expand the Customer card.
- - Pick "ST-S9-6 Yard" in the "Ship To" field.
- - Open the Finance tab.
+ - Pick "ST-S5-25 Yard" in the "Ship To" field.
 Step 1:
- - Work order ST-S9-6 opens.
+ - Work order ST-S5-25 opens.
 Step 2:
  - The Customer card's expanded section shows.
 Step 3:
- - The field reads "ST-S9-6 Yard". No "Tax changed" toast shows.
-Step 4:
- - The tax is still the customer's "ST-S9-6 PST": $7.00 on $100.00, total $107.00.
+ - The field reads "ST-S5-25 Yard": a Declined work order is Open.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S3-10: For a country without a list State/Province is optional free text
+----- ST-S6-17: Arrow keys highlight a suggestion and Enter picks it
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - Have a customer created for this test, "ST-S3-10 Shop", in Canada.
- - Germany is taken here as a country with no State/Province list; if the app shows a list for Germany, use another country whose State/Province is a plain text box.
+ - Have a customer created for this test, "ST-S6-17 Shop", in Canada.
+ - Have another customer created for this test, "ST-S6-17 Kemrado Trucking", with its own full address 617 Pandosy Street, Kelowna, British Columbia V1Y 2K7.
 STEPS
-- Open the customer page of "ST-S3-10 Shop".
+- Open the customer page of "ST-S6-17 Shop".
  - Click "Edit Customer".
  - Click the "Ship To" field.
  - Click "Add Address".
- - Pick "Germany" in Country.
- - Fill in Name "ST-S3-10 Berlin", Address 1 "Torstrasse 10", City "Berlin" and ZIP/Postal Code "10119", leaving State/Province empty.
- - Click "Save".
+ - Type "kemra" in Name and wait a moment.
+ - Press Arrow Down.
+ - Press Enter.
 Step 1:
  - The customer page opens.
 Step 2:
@@ -151,133 +137,96 @@ Step 2:
 Step 3:
  - The Ship To list opens.
 Step 4:
- - The "Add Address" window opens.
+ - The Add Address window opens.
 Step 5:
- - State/Province becomes a plain text box with no list.
+ - "ST-S6-17 Kemrado Trucking" is suggested, not highlighted.
 Step 6:
- - The fields show what was typed; State/Province is empty.
+ - "ST-S6-17 Kemrado Trucking" is highlighted.
 Step 7:
- - The window closes with no error: State/Province is optional and "10119" is accepted with no format check.
- - "ST-S3-10 Berlin" is in the Ship To list.
+ - The suggestion is picked: Name reads "ST-S6-17 Kemrado Trucking" and Address 1 reads "617 Pandosy Street".
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S12-09: The Sales Tax report export has a Ship To column after Customer
-- Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
- - Have a customer created for this test, "ST-S12-9 Shop", with a saved Ship To address "ST-S12-9 Yard" at 1209 Cawston Avenue, Kelowna, British Columbia V1Y 6E9.
- - Have a work order for "ST-S12-9 Shop" created for this test with Ship To "ST-S12-9 Yard", invoiced today (work order ST-S12-9).
+----- ST-S5-15: Without the permission a different Ship To shows read-only with its hint
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → View' but not 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S5-15 Shop", with a saved Ship To address "ST-S5-15 Yard" at 515 Ellis Street, Kelowna, British Columbia V1Y 9C8.
+ - Have an Estimate work order for "ST-S5-15 Shop" created for this test whose Ship To is "ST-S5-15 Yard" (work order ST-S5-15).
 STEPS
-- Open Reports → Sales Tax with a date range that includes today.
- - Export the report.
- - Open the exported file.
-Step 1:
- - Work order ST-S12-9's invoice is listed.
-Step 2:
- - A file downloads.
-Step 3:
- - A "Ship To" column sits right after the Customer column.
- - Work order ST-S12-9's row reads "Kelowna, British Columbia" in it.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
-
------ ST-D-14: Design: State/Province searches as you type and Country pins Canada and US
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.
- - Use a desktop browser window 1440 pixels wide, at 100% zoom.
- - Have a customer created for this test, "ST-D-14 Marine", with a full Canadian address on file in Canada.
- - Open the attached pictures st-p03-address-fields-1-new.png, st-p03-address-fields-2-new.png at 100% zoom beside the screen.
-STEPS
-- Open "Edit Customer" for "ST-D-14 Marine".
+- Open work order ST-S5-15.
+ - Expand the Customer card.
  - Click the "Ship To" field.
- - Click "Add Address".
- - Type "alb" in State/Province.
- - Click "Alberta".
- - Click the Country field.
+Step 1:
+ - Work order ST-S5-15 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S5-15 Yard" with "515 Ellis Street, Kelowna" under it.
+Step 3:
+ - No list opens: the field is read-only.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-D-28: Design: Documents the user cannot edit show a grey note and no Update All
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a customer created for this test, "ST-D-28 Marine", with a full Canadian address on file.
+ - Give "ST-D-28 Marine" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): "ST-D-28 Kelowna Yard" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes "HST BC (12%)"). (an admin does this setup).
+ - Have one open work order created for this test for "ST-D-28 Marine" with "ST-D-28 Kelowna Yard" picked in its Customer card "Ship To" field (an admin does this); note its number.
+ - Open the attached picture st-p03-address-open-docs-2-limited.png at 100% zoom beside the screen.
+STEPS
+- Open "Edit Customer" for "ST-D-28 Marine".
+ - Click the "Ship To" field.
+ - Click the pencil icon on "ST-D-28 Kelowna Yard".
+ - Change Address 1 to "1857 Kirschner Road".
+ - Click "Save" in the "Edit Address" window.
 Step 1:
  - "Edit Customer" opens.
 Step 2:
  - The Ship To list opens.
 Step 3:
- - "Add Address" opens.
+ - "Edit Address" opens.
 Step 4:
- - A list under State/Province shows one row, "Alberta".
+ - Address 1 reads "1857 Kirschner Road".
 Step 5:
- - State/Province reads "Alberta".
-Step 6:
- - The country list shows "Canada" first, with a blue check mark and highlight, then "United States".
- - A thin divider line follows, then the other countries A to Z, starting "Afghanistan", "Åland Islands", "Albania", "Algeria".
+ - The window reads "1 open work order uses ST-D-28 Kelowna Yard. Update it too?"
+ - The bullet "Work order" with its number is followed by grey "(you can't edit it, so it keeps the old address)".
+ - The only button is a grey "Just The Saved Address"; there is no "Update All".
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
 
------ ST-S5-09: The one-off row's edit icon fixes the address on this work order only
-- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
- - Have a customer created for this test, "ST-S5-9 Shop", in Canada.
- - Have an Estimate work order for "ST-S5-9 Shop" created for this test with a one-off Ship To (not saved to the customer) "ST-S5-9 Site" at 509 Ellis Street, Kelowna, British Columbia V1Y 9B9 (work order ST-S5-9).
+----- ST-D-31: Design: Card Ship To reading This customer has no hint line
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a customer created for this test, "ST-D-31 Marine", with a full Canadian address on file and no saved Ship To addresses.
+ - Have an open work order created for this test for "ST-D-31 Marine", "ST-D-31-1".
+ - Open the attached pictures st-p04-wo-oneoff-1-new.png, st-p10-rd-wo-1-before.png, st-p10-rd-wo-2-after.png, st-p04-wo-change-customer-1-new.png at 100% zoom beside the screen.
 STEPS
-- Open work order ST-S5-9.
- - Expand the Customer card.
- - Click the "Ship To" field.
- - Click the edit icon of "ST-S5-9 Site".
- - Change Address 1 to "609 Ellis Street".
+- Open work order "ST-D-31-1".
+Step 1:
+ - The Customer card shows "Bill To" "This customer", then "Ship To" "This customer".
+ - No grey hint line shows under "This customer".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S1-26: If saving a customer fails its new addresses are not kept
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs the customer's save to fail, which a tester cannot cause from the screen.
+STEPS
+- In Edit Customer, add a Ship To address "ST-S1-26 Yard" and click "Save" while the customer save fails.
+Step 1:
+ - The app's standard error toast shows and the Edit Customer window stays open.
+ - "ST-S1-26 Yard" is not saved to the customer: nothing is half saved.
+AUTOMATION: HOLD - a manual tester cannot make the save fail; developer or automated check
+
+----- ST-S7-04: Saving an asset's Ship To shows it on the asset page after Drivetrain
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-4 Shop", with an asset "ST-S7-4 Unit" and a saved Ship To address "ST-S7-4 Vernon Home Yard" (704 Main Street, Vernon, British Columbia V1T 3B4).
+STEPS
+- Open asset "ST-S7-4 Unit".
+ - Open Edit Asset.
+ - Pick "ST-S7-4 Vernon Home Yard" in the "Ship To" field.
  - Click "Save".
- - Open the customer page of "ST-S5-9 Shop".
- - Click "Edit Customer".
- - Click the "Ship To" field.
 Step 1:
- - Work order ST-S5-9 opens.
+ - The asset page opens.
 Step 2:
- - The "Ship To" field reads "ST-S5-9 Site".
+ - The "Ship To" field reads "This customer".
 Step 3:
- - The one-off row "ST-S5-9 Site" shows an edit icon.
+ - The field reads "ST-S7-4 Vernon Home Yard".
 Step 4:
- - The "Edit Address" window opens with no "Delete" button.
-Step 5:
- - Address 1 reads "609 Ellis Street".
-Step 6:
- - The window closes with no question about other documents.
- - The hint line under "ST-S5-9 Site" reads "609 Ellis Street, Kelowna".
-Step 7:
- - The customer page opens.
-Step 8:
- - The Edit Customer window opens.
-Step 9:
- - "ST-S5-9 Site" is not a saved address of the customer.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
-
------ ST-S3-31: An address saved without a country opens in Canada or United States
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - This check needs a saved Ship To address stored with no country but with a Canadian postal code, which only older data can hold.
-STEPS
-- Open that address in Edit Address.
-Step 1:
- - Country reads "Canada", the country its postal code shape shows.
-AUTOMATION: HOLD - needs an address saved before these checks existed; a tester cannot create one
-
------ ST-S1-11: Deleting an address in Edit Customer and saving removes it
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - Have a customer created for this test, "ST-S1-11 Shop", with two saved Ship To addresses used by no work order or part sale: "ST-S1-11 Yard" at 111 Orchard Road, Kelowna, British Columbia V1Y 2A2, and "ST-S1-11 Depot" at 211 Orchard Road, Kelowna, British Columbia V1Y 2B2.
-STEPS
-- Open the customer page of "ST-S1-11 Shop".
- - Click "Edit Customer".
- - Click the "Ship To" field.
- - Click the edit icon of "ST-S1-11 Yard".
- - Click "Delete".
- - Confirm the delete.
- - Click "Save" in the Edit Customer window.
- - Click "Edit Customer" again.
- - Click the "Ship To" field.
-Step 1:
- - The customer page opens.
-Step 2:
- - The Edit Customer window opens.
-Step 3:
- - The list shows "ST-S1-11 Depot" and "ST-S1-11 Yard".
-Step 4:
- - The "Edit Address" window opens.
-Step 5:
- - The delete confirmation shows.
-Step 6:
- - "ST-S1-11 Yard" is no longer in the list.
-Step 7:
  - The window closes.
-Step 8:
- - The Edit Customer window opens.
-Step 9:
- - The list shows "ST-S1-11 Depot" only; "ST-S1-11 Yard" is gone.
+ - The asset details show "Ship To: ST-S7-4 Vernon Home Yard" right after Drivetrain.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026

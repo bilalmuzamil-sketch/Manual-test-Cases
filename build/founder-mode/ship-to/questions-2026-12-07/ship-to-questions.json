@@ -1,0 +1,521 @@
+[
+ {
+  "area": "Ship To",
+  "story": "Story 4 (tax on a saved address)",
+  "title": "Is the tax on a saved address a checkbox?",
+  "stem": "Does a saved Ship To address have a tax checkbox, or does a Ship To always apply its tax?",
+  "options": [
+   {
+    "k": "a",
+    "t": "No checkbox: a Ship To always applies its tax, as the PRD's Key Decisions and Story 4 say. The epic's line can be updated when convenient.",
+    "rec": true,
+    "why": "it matches the PRD's Taxes field and the sentence \"A Ship To always applies its tax, whether it is a default or picked by hand.\""
+   },
+   {
+    "k": "b",
+    "t": "There is a checkbox, and the PRD gains a requirement saying where it is and what it does.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "The epic SV-13430 says: \"Each saved address can carry its own tax by default (checkbox); picking a Ship To by hand takes its tax.\" The PRD v21 has a \"Taxes\" field and no checkbox, and says \"A Ship To always applies its tax, whether it is a default or picked by hand.\" Our tests follow the PRD and are not held; the question is asked so the two read the same.",
+  "where": "Epic SV-13430 description; PRD Key Decisions and Story 4",
+  "waiting": 0,
+  "n": 1,
+  "key": "q01",
+  "pictures": [],
+  "held_cases": []
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 9 (the document's tax)",
+  "title": "Picking a Ship To that has no tax of its own",
+  "stem": "A work order's Ship To carries HST 12%. The user picks another Ship To that has \"Default Tax Settings\". What tax does the work order end up with?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The tax falls back as with \"This customer\" (the customer's tax, else the location's), with the toast \"Tax changed to [tax] ([rate]%).\"",
+    "rec": true,
+    "why": "the new Ship To carries no tax of its own, so the old address's tax should not stay behind"
+   },
+   {
+    "k": "b",
+    "t": "The tax stays at HST 12%, with no toast (S9-N3: an address with no tax never changes the tax).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S9-R3 orders the document's tax: a manual change, the customer's Exempt tax, the Ship To's tax, the customer's tax, the location's tax. S9-N3: \"A Ship To with no tax (\"Default Tax Settings\") never changes the tax.\" S9-R6: \"This customer\" removes the Ship To's tax and the tax falls back. Example: \"Penticton job site\" (HST 12%) changed to \"Calgary Yard\" (Default Tax Settings) on a $100.00 work order gives $12.00 tax with (b) and $5.00 (GST) with (a).",
+  "where": "PRD Story 9: S9-R3, S9-R6, S9-N3",
+  "waiting": 1,
+  "n": 2,
+  "key": "q02",
+  "pictures": [],
+  "held_cases": [
+   10005713
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 11 (printed documents)",
+  "title": "The no-charge document and a package of several invoices",
+  "stem": "Does the no-charge document print the Ship To?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes, like the invoice. A package of several invoices is the batch invoice (S11-R6), each invoice in it showing its own Ship To.",
+    "rec": true,
+    "why": "the developer verification task lists the no-charge document, and nothing in the PRD excludes it"
+   },
+   {
+    "k": "b",
+    "t": "No: the PRD's list in S11-R7 is complete and the no-charge document prints no Ship To.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S11-R7 lists where the Ship To prints: \"the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo and the part sale credit.\" The developer verification task SV-13854 also lists \"the no-charge document\" and says \"in a package of several invoices each one is styled\".",
+  "where": "PRD S11-R6, S11-R7; Jira SV-13854",
+  "waiting": 1,
+  "n": 3,
+  "key": "q03",
+  "pictures": [],
+  "held_cases": [
+   10005749
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 12 (Sales Tax report)",
+  "title": "Do credit rows on the Sales Tax report show a Ship To?",
+  "stem": "On the Sales Tax report, what does the new \"Ship To\" column show on a credit row?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The Ship To of the credit's original invoice, as the credit prints it (S11-R8).",
+    "rec": true,
+    "why": "a credit already prints its invoice's Ship To, so the report can show the same"
+   },
+   {
+    "k": "b",
+    "t": "Nothing: credit rows stay blank and only invoices show a Ship To.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S12-R4: the report's invoice list and its export gain a \"Ship To\" column of the invoice's Ship To. The developer verification task SV-13854 says the column shows a value (\"City, State/Province\") on invoice and credit rows.",
+  "where": "PRD S12-R4, S11-R8; Jira SV-13854",
+  "waiting": 1,
+  "n": 4,
+  "key": "q04",
+  "pictures": [],
+  "held_cases": [
+   10005760
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 12 (Work Order Log)",
+  "title": "Can the Work Order Log's search find a \"Ship To changed\" entry?",
+  "stem": "Should searching the Work Order Log find a \"Ship To changed\" entry?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes: searching for \"Ship To\" or a word of the address finds the entry, like other entries.",
+    "rec": true,
+    "why": "the developer verification task expects it, and other log entries can be searched"
+   },
+   {
+    "k": "b",
+    "t": "No, search is not part of this release; no test.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S12-R1 defines the \"Ship To changed\" entry. The developer verification task SV-13852 adds \"the log's search finds the entry\". The PRD does not mention searching the log.",
+  "where": "PRD S12-R1; Jira SV-13852",
+  "waiting": 1,
+  "n": 5,
+  "key": "q05",
+  "pictures": [],
+  "held_cases": [
+   10005759
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 7 (Ship To on the asset)",
+  "title": "An asset's Ship To after a VIN change, and the two merge paths",
+  "stem": "What happens to an asset's Ship To when its VIN changes, and which are the two merge paths?",
+  "options": [
+   {
+    "k": "a",
+    "t": "A VIN change keeps the asset's Ship To, and both merge paths follow S7-R10 (please name the two paths, for example merging from the asset page and merging by matching VIN).",
+    "rec": true,
+    "why": "a VIN change does not change where the asset's work goes"
+   },
+   {
+    "k": "b",
+    "t": "Something else happens on a VIN change (please say what).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S7-R10 covers merging two assets of one customer: the asset kept keeps its Ship To and takes the merged one's only when it has none. The developer verification task SV-13853 says \"a VIN change and both merge paths keep the right Ship To\". The PRD says nothing about a VIN change and names one merge rule.",
+  "where": "PRD S7-R10; Jira SV-13853",
+  "waiting": 1,
+  "n": 6,
+  "key": "q06",
+  "pictures": [],
+  "held_cases": [
+   10005679
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 4 (tax on a saved address)",
+  "title": "A user without the permission: is a tax still pre-selected or hinted?",
+  "stem": "For a user without 'Work orders → Create & Edit' (Taxes is disabled), is a tax still pre-selected or hinted in Add Address?",
+  "options": [
+   {
+    "k": "a",
+    "t": "No: no tax is pre-selected and no hint shows; Taxes stays on \"Default Tax Settings\".",
+    "rec": true,
+    "why": "otherwise a user who may not set a tax would still save one"
+   },
+   {
+    "k": "b",
+    "t": "Yes: the tax is still pre-selected (and saved) even though the user cannot change it.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled.\" S4-R2 pre-selects a tax used before at the same address; S4-R3 shows a gray \"Used before in [ZIP/Postal]: [tax]\" hint. The developer verification task SV-13856 says the field is \"disabled, with no suggestion\" for such a user.",
+  "where": "PRD S4-R2, S4-R3, S4-N1; Jira SV-13856",
+  "waiting": 1,
+  "n": 7,
+  "key": "q07",
+  "pictures": [],
+  "held_cases": [
+   10005606
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 3 (Add Address window)",
+  "title": "Contact Phone format outside Canada and the United States",
+  "stem": "How is Contact Phone formatted for a country other than Canada and the United States?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Canada and the United States use the app's phone format; other countries keep the digits as typed.",
+    "rec": true,
+    "why": "this is what both the PRD and the developer verification task describe"
+   },
+   {
+    "k": "b",
+    "t": "Other countries get a format too (please say which).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S3-R11: \"Contact Phone is optional and uses the app's phone format for the country.\" The developer verification task SV-13856: \"phone format for Canada and the United States (plain for other countries)\". Our tests follow the PRD with a Canadian number and are not held.",
+  "where": "PRD S3-R11; Jira SV-13856",
+  "waiting": 0,
+  "n": 8,
+  "key": "q08",
+  "pictures": [],
+  "held_cases": []
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 6 (copying another customer's address)",
+  "title": "Customers of another organization in \"From other customers\"",
+  "stem": "Can a customer of another organization ever appear under \"From other customers\"?",
+  "options": [
+   {
+    "k": "a",
+    "t": "No: only customers of the same organization are ever suggested.",
+    "rec": true,
+    "why": "another organization's customer data must never show"
+   },
+   {
+    "k": "b",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "The developer verification task SV-13851: \"another organization's customers never appear\" in the suggestions. Story 6 of the PRD does not say this.",
+  "where": "PRD Story 6; Jira SV-13851",
+  "waiting": 1,
+  "n": 9,
+  "key": "q09",
+  "pictures": [],
+  "held_cases": [
+   10005659
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 6 (copying another customer's address)",
+  "title": "What \"addresses at this customer's own locations\" means",
+  "stem": "Which addresses are left out of the suggestions as \"this customer's own\"?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The addresses this customer already has: its own address and its saved Ship To addresses, as S6-N1 says.",
+    "rec": true,
+    "why": "it matches S6-N1's same street, city and ZIP/Postal rule"
+   },
+   {
+    "k": "b",
+    "t": "Something more (please say what).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S6-N1: \"An address this customer already has (same street, city and ZIP/Postal ...) is never suggested.\" The developer verification task SV-13851: \"addresses at this customer's own locations and incomplete addresses are left out before counting to 5\". Our tests follow the PRD and are not held.",
+  "where": "PRD S6-N1; Jira SV-13851",
+  "waiting": 0,
+  "n": 10,
+  "key": "q10",
+  "pictures": [],
+  "held_cases": []
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 10 (saved addresses that documents use)",
+  "title": "Deleting a customer: what happens to its saved Ship To addresses?",
+  "stem": "When a customer is deleted, what happens to its saved Ship To addresses?",
+  "options": [
+   {
+    "k": "a",
+    "t": "They are removed with it and are never suggested under \"From other customers\"; documents that used them keep their copies.",
+    "rec": true,
+    "why": "a deleted customer's addresses should not be offered to other customers"
+   },
+   {
+    "k": "b",
+    "t": "Something else (please say what a user should see).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Story SV-13636's engineering note: \"deleting a customer leaves its saved Ship To addresses behind (no foreign key); they never show anywhere. Clean them up on customer delete.\" The PRD does not say what happens to saved addresses when a customer is deleted.",
+  "where": "Jira SV-13636 engineering note; PRD Stories 6 and 10",
+  "waiting": 1,
+  "n": 11,
+  "key": "q11",
+  "pictures": [],
+  "held_cases": [
+   10005800
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 1 (New and Edit Customer)",
+  "title": "The Ship To field for a user without 'Customers → Create & Edit'",
+  "stem": "Can a user without 'Customers → Create & Edit' ever open New or Edit Customer and see the Ship To field?",
+  "options": [
+   {
+    "k": "a",
+    "t": "No: such a user cannot open New or Edit Customer, as today, so the field is never seen.",
+    "rec": true,
+    "why": "this is S1-N1"
+   },
+   {
+    "k": "b",
+    "t": "Yes, there is a way they open the window (please say where), and then the field is hidden.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S1-N1: \"Without 'Customers → Create & Edit', the window does not open, as today.\" The developer verification task SV-13857 says \"the field is hidden without Customers edit\". Our tests follow the PRD and are not held.",
+  "where": "PRD S1-N1; Jira SV-13857",
+  "waiting": 0,
+  "n": 12,
+  "key": "q12",
+  "pictures": [],
+  "held_cases": []
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 6 (the Ship To list)",
+  "title": "The line under a saved address that has no tax",
+  "stem": "What shows under the name of a saved address whose Taxes is \"Default Tax Settings\"?",
+  "options": [
+   {
+    "k": "a",
+    "t": "\"Kelowna, BC\" with nothing after it (no \" · \").",
+    "rec": true,
+    "why": "an empty tax adds nothing a user needs to read"
+   },
+   {
+    "k": "b",
+    "t": "\"Kelowna, BC · Default Tax Settings\".",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S6-R2: each saved address shows \"[City], [State/Province] · [tax]\", for example \"Kelowna, BC · HST BC (12%)\". S5-R6 uses the same line for the one-off row. The PRD does not say what shows when the address has \"Default Tax Settings\".",
+  "where": "PRD S6-R2, S5-R6",
+  "waiting": 1,
+  "n": 13,
+  "key": "q13",
+  "pictures": [],
+  "held_cases": [
+   10005660
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 11 (printed documents)",
+  "title": "Printed Ship To block: the city line and the postal code",
+  "stem": "When the Ship To block's city line does not fit the block's width, what should print?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The postal code always stays whole and together with the province; the line wraps before the province or the postal code instead.",
+    "rec": true,
+    "why": "it matches S11-R2's one city line and the Bill To PRD's S8-R3a, which keeps the province and postal code together in every address block"
+   },
+   {
+    "k": "b",
+    "t": "The line may wrap anywhere, including inside the postal code, as drawn.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S11-R2 has the block print \"City, State/Province ZIP/Postal\" as one of its lines. In the design pictures of printed invoices, estimates and part sale invoices the city line is longer than the block and breaks inside the postal code: \"Kelowna, British Columbia V1X\" on one line and \"7K5\" on the next. Where the block is wider (credit memos, batch invoice) the line stays whole.",
+  "where": "PRD S11-R2 (and Bill To PRD v24 S8-R3a); Ship To design, page 8 \"Printed documents\"",
+  "pictures": [
+   {
+    "src": "img/st-p08-doc-modern-invoice-2-after.png",
+    "board": "8 · Modern invoice"
+   },
+   {
+    "src": "img/st-p08-doc-legacy-invoice-2-after.png",
+    "board": "8 · Legacy invoice"
+   }
+  ],
+  "waiting": 1,
+  "n": 14,
+  "key": "q14",
+  "held_cases": [
+   10005876
+  ]
+ },
+ {
+  "area": "Ship To",
+  "story": "Story 2 (default Ship To on the customer page)",
+  "title": "The default Ship To line on the customer page",
+  "stem": "What does \"with the address on one line\" mean on the customer page's left card?",
+  "options": [
+   {
+    "k": "a",
+    "t": "One joined run of text in that order (name · street · city line), which wraps inside the card when it is long, as drawn.",
+    "rec": true,
+    "why": "the card is narrow, and the design shows the joined text wrapping"
+   },
+   {
+    "k": "b",
+    "t": "A single line: a long address is shortened with \"…\" and the full address is shown some other way (please say how).",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Something else (please say).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S2-R1 says the card shows \"Ship To\" \"with the address on one line: name · street [Address 2] · city, State/Province ZIP/Postal\". In the design the address is one run of text joined by \" · \", but the card is narrow, so it runs over three lines (\"Penticton job site · 2150 Dartmouth\" / \"Drive · Penticton, British Columbia\" / \"V2A 7W6 Change\").",
+  "where": "PRD S2-R1; Ship To design, page 2 \"Customer page\"",
+  "pictures": [
+   {
+    "src": "img/st-p02-customer-page-2-after.png",
+    "board": "2 · Customer page"
+   }
+  ],
+  "waiting": 1,
+  "n": 15,
+  "key": "q15",
+  "held_cases": [
+   10005877
+  ]
+ }
+]
