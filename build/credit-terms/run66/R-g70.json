@@ -1,0 +1,20 @@
+{
+ "334055": {
+  "status": "Passed",
+  "build": "v26.48.1-ab5ea0b",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics3/334055-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics3/334055-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics3/334055-3.png"
+  ],
+  "lines": [
+   "Full retest, 7 Dec 2026, every step (this replaces the shorter result posted earlier today). Net 30 was made the default for new customers (Due on Receipt put back afterwards).",
+   "Step 1: Customers > New Customer opens the \"New Customer\" window.",
+   "Step 2: choosing COD makes Credit Limit read \"$ 0.00\" in grey and locks it. The box is white, not light-grey.",
+   "Step 3: hovering Credit Limit opens a dark grey box under the field reading \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"",
+   "Step 4: at 1536 x 864 the window is the same, only wider: nothing overlaps, nothing is cut off, no sideways scroll.",
+   "Why the white box passes: product owner Chris Ward on SV-13846 (https://shopview.atlassian.net/browse/SV-13846, Obsolete), 5 Dec 2026: \"confirmed: keep the app's standard disabled look (white with grey text). The value, lock and hover text are already right. I'll update the design canvas so it no longer shows a grey box.\"",
+   "QA lead, 7 Dec 2026: where the hand-drawn design and the design pack's build picture differ, the build picture rules."
+  ]
+ }
+}

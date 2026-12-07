@@ -1,0 +1,22 @@
+// p153_055.mjs — 7 Dec 2026, run 66 334055 full retest (QA lead flagged it): Net 30 made the default (Due on Receipt put back after), Customers > New Customer > COD >
+// hover Credit Limit, at 1440 px and again at 1536 x 864 (overlap / cut-off / sideways scroll checked). Boxes recorded for the pictures.
+import { qaStart } from './qalib.mjs'; import { CT } from './ctlib.mjs'; import fs from 'fs';
+process.env.TZID = 'America/Edmonton';
+const OUT = new URL('./p153/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const s = await qaStart(OUT); const p = s.page; const c = CT(s); const o = {};
+const box = async (loc) => { const b = await loc.boundingBox().catch(() => null); return b ? [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] : null; };
+const shot = async (n) => { const f = OUT + n + '.png'; await p.screenshot({ path: f }); return f; };
+try {
+  await c.open(); o.mk = await c.menu('Net 30', 'Make Default for New Customers'); o.mkc = await c.confirm('Make Default');
+  for (const [w, h] of [[1440, 900], [1536, 864]]) { const r = {}; await p.setViewportSize({ width: w, height: h });
+    await p.goto(`https://${s.HOST}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); await p.getByRole('button', { name: /New Customer/i }).first().click(); await p.waitForTimeout(4000);
+    const D = p.locator('.q-dialog:visible').last(); r.title = (await D.locator('.q-card').last().innerText()).split('\n')[0]; r.dialog = await box(D.locator('.q-card').last());
+    const tf = D.locator('.q-field').filter({ has: p.locator('.q-field__label', { hasText: /^\s*Credit Terms/ }) }).first(); const lf = D.locator('.q-field').filter({ has: p.locator('.q-field__label', { hasText: /Credit Limit/ }) }).first();
+    r.termOpen = (await tf.innerText()).replace(/\s+/g, ' '); r.pic1 = await shot(w + '-1-new-customer');
+    await tf.click(); await p.waitForTimeout(1000); let cod = p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*COD\s*$/ }).first(); for (let k = 0; k < 25 && !(await cod.count()); k++) { const mb = await p.locator('.q-menu:visible').last().boundingBox(); await p.mouse.move(mb.x + mb.width / 2, mb.y + 40); await p.mouse.wheel(0, -400); await p.waitForTimeout(300); } /* the list opens scrolled to the default and draws rows lazily */ await cod.click(); await p.waitForTimeout(800);
+    r.limit = { value: await lf.locator('input').inputValue(), disabled: await lf.locator('input').isDisabled(), cls: await lf.getAttribute('class'), box: await box(lf), style: await lf.locator('.q-field__control').first().evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor })).catch(() => null), text: await lf.locator('input').evaluate((e) => getComputedStyle(e).color) }; r.pic2 = await shot(w + '-2-cod');
+    await lf.hover(); await p.waitForTimeout(1300); const tip = p.locator('.q-tooltip:visible').last(); r.tip = { text: (await tip.innerText().catch(() => '')).replace(/\s+/g, ' '), box: await box(tip) }; r.pic3 = await shot(w + '-3-hover');
+    r.layout = await p.evaluate(() => { const d = document.querySelector('.q-dialog .q-card'); const fs = [...d.querySelectorAll('.q-field')].map((f) => f.getBoundingClientRect()); let overlap = 0; for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) { const a = fs[i], b = fs[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap++; } const cut = [...d.querySelectorAll('input, .q-field__native, .q-field__label')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => (e.value || e.innerText || '').slice(0, 30)); return { sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth, dialogScrollX: d.scrollWidth > d.clientWidth, overlap, cut }; });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(800); o['w' + w] = r; fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); }
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await shot('error'); }
+finally { try { await p.setViewportSize({ width: 1440, height: 900 }); await c.open(); o.back = await c.menu('Due on Receipt', 'Make Default for New Customers'); o.backc = await c.confirm('Make Default'); } catch (e) { o.backErr = String(e).slice(0, 160); } }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 4000)); await s.close(); process.exit(0);

@@ -725,3 +725,9 @@
 - **The session's auto-mode safety check refused a scripted PATCH of six cases' `expected` + three cases' steps** even with the QA lead's explicit "a" (Rule 114(c)). Do not route around it; ask him to allow it (or do it in the TMS screen) and report the exact text prepared (`run66/recheck/` holds the before-snapshots).
 - A passed test drops its "SV-x - " title prefix (Rule 133): PATCH `title` + `POST /runs/66/items/update-version`; read back that `expected` is unchanged.
 - #credit-terms #mudassir #qb2 #po-answers #rule-114 → L0738
+
+## L0740 — 2026-12-07 — New Customer's Credit Terms list opens scrolled to the default and draws rows lazily; a Passed result must cover every step
+- With ~190 active terms, the Credit Terms dropdown opens scrolled to the current default; COD (first) is not in the DOM until the list is scrolled up — wheel the open menu upward until the item exists (`run66/p153_055.mjs`). A locator that "times out" on COD is this, not a missing term.
+- The QA lead flagged 334055 as "ignored" although it was Passed: its result named only steps 2-3 and skipped the 1536 px step. Every Passed comment walks every step ("Step N: …") and attaches a picture per width/state checked; a decision-based pass still re-runs and reports all steps.
+- A hidden native input inside a Quasar select reports scrollWidth > clientWidth ("Unassigned") — not a cut-off; confirm by eye before calling anything clipped.
+- #credit-terms #new-customer #result-comments → L0739
