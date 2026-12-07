@@ -743,3 +743,12 @@
 - TMS deletes softly: `GET /cases/<id>` still answers, now with `deleted_at`; the run item stays in `/runs/<id>/items` with `case_deleted: true` (status Skipped). **Count a run's live tests with `case_deleted` false** — 360 rows, 359 live after this.
 - The deleted case is still linked at the bottom of SV-13860 (Rule 120: a deleted case is left off and reported) — ticket is Obsolete, so it was reported, not edited.
 - #tms #delete #credit-terms → L0741
+
+## L0743 — 2026-12-07 — Credit Terms on Staging: signing the screen in from a borrowed session, the 4 Dec QuickBooks baseline, and Intuit's robot check
+- **Staging screen with the QA lead's cookies:** the API answers 200 but the app sits on /login until localStorage `user` / `fe_permissions_wrapper` / `location` are rebuilt from `/api/iam/view-profile/`, `/api/staff/my-workplaces`, `/api/auth/me/fe-permissions` — `build/credit-terms/run66/stglib.mjs` (blocks login/logout/change-location; location Staging Heavy Duty - 9919, America/Edmonton).
+- **Staging on release day (7 Dec 09:42 UTC):** Active 12 = exactly the standard terms, COD Default, Inactive 0, Credit Terms Log "No history here. Yet." (`run66/s01/`).
+- **The QA lead's QuickBooks baseline (ChatGPT agent, 4 Dec 07:56 PKT, build v26.48.2-6dd4047, company STAGING Canada):** QB Unexported Customers 3,867 / Vendors 959 / Journal Entries 104; QuickBooks invoices 1,119 + newest 20 with Audit Log times — kept at `build/credit-terms/staging-baseline-2026-12-04/`.
+- **Intuit sign-in (accounts.intuit.com, both the Identity and the QBO company-selection addresses) shows a reCAPTCHA "We need to make sure you're not a robot" right after the e-mail step in a scripted browser.** Do not try to get past it; ask the QA lead for a signed-in QuickBooks browser session (or for a person to read the QuickBooks side). `run66/q01_qb_signin.mjs` stops at the check (QDIR=…). Credentials live only in /tmp/intuit (chmod 600).
+- ShopView's `/api/bookkeeping/integration` lists QuickBooks accounts, products/services, taxes, class/location — **not QuickBooks' Terms list**; QuickBooks-side checks need QuickBooks itself.
+- The QA lead: test the QuickBooks tests in the **CAN Staging** company, then again in **US Staging**; if one does not work, test the other first.
+- #credit-terms #staging #quickbooks #captcha → L0742

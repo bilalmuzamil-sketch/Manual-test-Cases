@@ -2,7 +2,7 @@
 // 333993 (page menu > Audit Log empty: "No history here. Yet."), 333961 steps 1-5 (COD carries Default; no "Default changed" log row; New Customer prefilled with COD).
 // Nothing is saved here; 333961's last steps (save a customer) run after these reads are captured.
 import { stgStart } from './stglib.mjs'; import fs from 'fs';
-const OUT = new URL('./s01/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const o = { utc: new Date().toISOString(), signedIn: s.signedIn };
+const OUT = new URL('./s01/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const o = { utc: new Date().toISOString(), signedIn: s.signedIn, where: s.where };
 const box = async (loc) => { const b = await loc.boundingBox().catch(() => null); return b ? [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] : null; };
 try {
   o.header = (await p.locator('header').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(-70);
