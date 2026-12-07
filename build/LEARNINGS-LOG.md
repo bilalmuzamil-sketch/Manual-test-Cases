@@ -752,3 +752,11 @@
 - ShopView's `/api/bookkeeping/integration` lists QuickBooks accounts, products/services, taxes, class/location — **not QuickBooks' Terms list**; QuickBooks-side checks need QuickBooks itself.
 - The QA lead: test the QuickBooks tests in the **CAN Staging** company, then again in **US Staging**; if one does not work, test the other first.
 - #credit-terms #staging #quickbooks #captcha → L0742
+
+## L0744 — 2026-12-07 — QuickBooks for Credit Terms on Staging: the sandbox site, one company per session, and which location goes where
+- **The companies Staging syncs to are on `sandbox.qbo.intuit.com`** (QA lead's assistant screenshot, 7 Dec): Staging Heavy Duty - 9919 → **"STAGING Canada"** (invoices S2-…, 1,142 on 7 Dec); US Location → "STAGING US" (documented by Parth/Ayesha, not proved). The plain `qbo.intuit.com` host opened differently named companies ("CAN Staging", "US staging") — check the company name and an S2- invoice before trusting a company.
+- **A handed-over Intuit session (cookie export, `run66/qblib.mjs`, cookies in /tmp/intuit) works** — no sign-in, no robot check. But **one sign-in = one live company**: when the QA lead opened the second company in his browser, the first session's cookies stopped working (QuickBooks sent the script to its sign-in page). Ask for one company at a time and for the browser to stay on it.
+- The sandbox gear menu has **no "Switch company"** — each sandbox company is reached through its own sign-in.
+- Each Staging location has its own QuickBooks connection (different charts of accounts in `/api/bookkeeping/integration` per `x-location-id`); bank accounts are not in that list, so account names cannot prove the mapping.
+- QuickBooks' top search is the "Navigate. Find transactions…" box; it opens a panel with Recent transactions and "Advanced transactions search" (QA lead's recording). In a script the input (`input[type=search][aria-label="Search"]`) is covered by an overlay — focus it directly.
+- #credit-terms #staging #quickbooks #sandbox → L0743
