@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4. Address blocks on invoices and estimates</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shopview/colors_and_type.css">
+<link rel="stylesheet" href="ds/shopview/components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.bt-doc{width:700px;height:auto;display:block;border:1px solid var(--sv-border-default);border-radius:var(--sv-radius-md);background:#fff}
+.bt-cap{margin:0;padding-left:18px;font-size:15px;line-height:22px;color:var(--sv-text-secondary)}
+.bt-cap li{margin:0 0 6px}
+.bt-row{display:flex;gap:48px;align-items:flex-start}
+.bt-fig{margin:0;width:700px;display:flex;flex-direction:column;gap:12px}
+.bt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt-name{font-size:18px;font-weight:600}
+.bt-rowt{margin:0;font-size:22px;font-weight:600}
+.bt-rules{margin:0;padding-left:22px;font-size:17px;line-height:27px;color:var(--sv-text-secondary)}
+.bt-rules li{margin:0 0 6px}
+.bt-k{color:var(--sv-text-primary);font-weight:600}
+</style>
+</helmet>
+<div data-theme="light" style="width: 3200px; min-height: 6300px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 32px; background: var(--sv-surface-canvas); font-family: var(--sv-font-ui); color: var(--sv-text-primary);">
+  <div style="display: flex; flex-direction: column; gap: 12px; max-width: 2900px;">
+    <h2 class="sv-h2" style="margin: 0;">4. Address blocks on invoices and estimates</h2>
+    <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--sv-text-secondary);">Real PDF renders through ShopView's own PDF pipeline, address area of page 1. "Production" is the latest release. "This build" is branch project/bill-to at commit a277717743d1 (rendered 2026-11-19). The layout replaces the earlier full-width Customer band. Printed documents have no phone layout, so this page has no phone board. The document design was switched between modern and legacy for the renders and set back to modern.</p>
+    <ul class="bt-rules">
+      <li><span class="bt-k">One row, at most 3 blocks, in this order:</span> Customer, Bill To, Ship To, Remit Payment To. Remit Payment To is always on the right and never moves.</li>
+      <li><span class="bt-k">Customer pays for itself:</span> unchanged. One "Bill To" block, with Remit Payment To beside it when set. On modern the two stay joined in one box exactly as today.</li>
+      <li><span class="bt-k">Paid by someone else:</span> a "Customer" block top left (name and address the work was for), then the "Bill To" payer, then Remit Payment To. On modern each is its own box.</li>
+      <li><span class="bt-k">Modern</span> shows Remit Payment To only when the location has one set. <span class="bt-k">Legacy</span> always shows it, filled with the shop's own details when none is set, and is add-only: its existing blocks are never moved, hidden or relabeled.</li>
+      <li><span class="bt-k">Legacy heading:</span> "Remit payment to" now reads "Remit Payment To".</li>
+      <li><span class="bt-k">Legacy, three blocks in the row:</span> the middle block's text is centered. The left block stays left aligned and Remit Payment To stays right aligned. The four legacy "This build" renders with three blocks were reshot for this on 2026-11-25 on newer local data (INV-S2-19339 Rockland Truck Lines billed to Prairie Rose Oilfield Services; INV-S2-19341 Bear Creek Tree Services), so their names differ from the production shot beside them.</li>
+      <li><span class="bt-k">Ship To (future, not in this release):</span> when all four would be needed, Ship To becomes a full-width banner under the row, on both designs. A Ship To identical to the customer's own address shows no block. In this release no document ever shows a banner.</li>
+    </ul>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 96px;">
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Invoice billed to someone else, Remit To set (INV-S2-17581, Buda billed to Valders)</h3>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--neutral">Production</span><span class="bt-name">Modern</span></div>
+          <img class="bt-doc" src="shots/before-p4-modern-invoice-billed-to-other.png" alt="Modern invoice in production">
+          <figcaption><ul class="bt-cap"><li>Production has no Customer block: nothing says whose truck it was.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-4-paid-by-other-remit.png" alt="Modern invoice with Customer, Bill To and Remit Payment To boxes">
+          <figcaption><ul class="bt-cap"><li>Three boxes in one row: CUSTOMER "Buda Truck Repair" with Buda's address, BILL TO "Valders Diesel &amp; Fleet Repair", REMIT PAYMENT TO "Staging Lethbridge - 4310".</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--neutral">Production</span><span class="bt-name">Legacy</span></div>
+          <img class="bt-doc" src="shots/before-p4-legacy-invoice-billed-to-other.png" alt="Legacy invoice in production">
+          <figcaption><ul class="bt-cap"><li>Bill To on the left, "Remit payment to" on the right.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Legacy</span></div>
+          <img class="bt-doc" src="shots/v6-legacy-invoice-4-paid-by-other-remit.png" alt="Legacy invoice with Customer, Bill To centered and Remit Payment To">
+          <figcaption><ul class="bt-cap"><li>Customer top left, Bill To added in the middle with its text centered, "Remit Payment To" stays on the right. Reshot 2026-11-25 on INV-S2-19339.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Province and postal code never split (INV-S2-17581, PRD v22)</h3>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Legacy</span></div>
+          <img class="bt-doc" src="shots/after-p4-legacy-postal-together.png" alt="Legacy invoice with the province and postal code together on one line">
+          <figcaption><ul class="bt-cap"><li>Customer: "Walshhaven," then "British Columbia, P5H 7C4" on one line. Bill To: "North Walterberg," then "Yukon Territory, E1P 1X4". A long address wraps before the province, never inside it (S8-R3a).</li><li>The Customer block's city line now reads like the Bill To's: city, province, postal code (S8-R3).</li><li>Rendered on the PRD v22 build, 2026-12-02. Invoices created on this branch before that build print the old Customer city line without the comma; that data exists in dev and QA only.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern</span></div>
+          <img class="bt-doc" src="shots/after-p4-modern-postal-together.png" alt="Modern invoice with the province and postal code together on one line">
+          <figcaption><ul class="bt-cap"><li>Customer: "Walshhaven," then "British Columbia P5H 7C4". Bill To: "North Walterberg," then "Yukon Territory E1P 1X4". Modern prints no comma before the postal code, as today.</li><li>The same rule covers Remit Payment To, the shop address, estimates, part sales and batch.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Invoice billed to someone else, no Remit To set (INV-S2-17581)</h3>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-3-paid-by-other-no-remit.png" alt="Modern invoice with Customer and Bill To boxes">
+          <figcaption><ul class="bt-cap"><li>Customer and Bill To only. Modern shows no Remit block when none is set, as today.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Legacy</span></div>
+          <img class="bt-doc" src="shots/v6-legacy-invoice-3-paid-by-other-no-remit.png" alt="Legacy invoice with Customer, Bill To centered and the shop's Remit Payment To">
+          <figcaption><ul class="bt-cap"><li>Legacy still fills Remit Payment To with the shop's own details, as today. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Estimate and part sale billed to someone else</h3>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--neutral">Production</span><span class="bt-name">Modern estimate</span></div>
+          <img class="bt-doc" src="shots/before-p4-modern-estimate-billed-to-other.png" alt="Modern estimate in production">
+          <figcaption><ul class="bt-cap"><li>EST-S2-17582: A &amp; J's work, billed to Buda.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern estimate</span></div>
+          <img class="bt-doc" src="shots/v5-modern-estimate-4-paid-by-other-remit.png" alt="Modern estimate with the address row">
+          <figcaption><ul class="bt-cap"><li>Same row as the invoice. An estimate prints the customer's current address.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--neutral">Production</span><span class="bt-name">Modern part sale</span></div>
+          <img class="bt-doc" src="shots/before-p4-modern-part-sale-no-vehicle.png" alt="Modern part sale in production">
+          <figcaption><ul class="bt-cap"><li>P2-256: 4 Star, billed to 7 Star.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern part sale</span></div>
+          <img class="bt-doc" src="shots/v5-modern-partsale-4-paid-by-other-remit.png" alt="Modern part sale with the address row">
+          <figcaption><ul class="bt-cap"><li>Same row. Legacy estimate, legacy part sale and batch follow the same rules; they are covered by render tests, not shown here.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Pays for itself: unchanged (INV-S2-17332, Buda)</h3>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern, Remit To set</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-2-one-party-remit.png" alt="Modern invoice that pays for itself with the joined Bill To and Remit box">
+          <figcaption><ul class="bt-cap"><li>Bill To and Remit Payment To joined in one box with a divider, exactly as today. Pixel-identical to the render before this change.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Modern, no Remit To</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-1-one-party-no-remit.png" alt="Modern invoice that pays for itself with only Bill To">
+          <figcaption><ul class="bt-cap"><li>One Bill To block, as today. Pixel-identical.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Legacy, Remit To set</span></div>
+          <img class="bt-doc" src="shots/v5-legacy-invoice-2-one-party-remit.png" alt="Legacy invoice that pays for itself">
+          <figcaption><ul class="bt-cap"><li>Unchanged except the heading now reads "Remit Payment To".</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--info">This build</span><span class="bt-name">Legacy, no Remit To</span></div>
+          <img class="bt-doc" src="shots/v5-legacy-invoice-1-one-party-no-remit.png" alt="Legacy invoice that pays for itself, shop's own Remit details">
+          <figcaption><ul class="bt-cap"><li>Remit Payment To filled with the shop's own details, as today.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <h3 class="bt-rowt">Future: Ship To (not in this release)</h3>
+      <p style="margin: 0; max-width: 2900px; font-size: 16px; line-height: 24px; color: var(--sv-text-secondary);">Ship To is a separate feature that ships after Bill To. These are real renders of this build's templates with an example Ship To passed in ("Buda Truck Repair, Yard 2 · 4410 Industrial Way (example)"), to show the room left for it. No document in this release shows them.</p>
+      <div class="bt-row">
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--warning">Future</span><span class="bt-name">Modern, all four</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-5-future-shipto-banner.png" alt="Modern invoice with Ship To as a banner under the row">
+          <figcaption><ul class="bt-cap"><li>Customer, Bill To and Remit Payment To in the row; Ship To becomes the full-width banner under it. Remit never moves.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--warning">Future</span><span class="bt-name">Legacy, all four</span></div>
+          <img class="bt-doc" src="shots/v6-legacy-invoice-5-future-shipto-banner.png" alt="Legacy invoice with Ship To as a banner under the row">
+          <figcaption><ul class="bt-cap"><li>Same rule on legacy: Ship To is the banner. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--warning">Future</span><span class="bt-name">Modern, pays for itself + Ship To</span></div>
+          <img class="bt-doc" src="shots/v5-modern-invoice-6-future-one-party-shipto-remit.png" alt="Modern invoice with the joined box and Ship To under it">
+          <figcaption><ul class="bt-cap"><li>The joined Bill To / Remit box stays as today; Ship To gets its own box under it.</li></ul></figcaption>
+        </figure>
+        <figure class="bt-fig">
+          <div class="bt-head"><span class="sv-badge sv-badge--warning">Future</span><span class="bt-name">Legacy, pays for itself + Ship To</span></div>
+          <img class="bt-doc" src="shots/v6-legacy-invoice-6-future-one-party-shipto-remit.png" alt="Legacy invoice with Bill To, Ship To centered and Remit Payment To">
+          <figcaption><ul class="bt-cap"><li>Bill To, Ship To added in the middle with its text centered, Remit Payment To on the right. Reshot 2026-11-25 on INV-S2-19341.</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3200,"height":6300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
