@@ -1,0 +1,23 @@
+// s37_916.mjs — 7 Dec 2026, run 66 on STAGING. MODE=full (Heavy Duty): 333916 — vendor A on Net 30 (Vendors import) → PO → Receive, Vendor Invoice Z916-<T>, Invoice Date
+// Oct 5, 2026 (stored due Nov 4) → Edit Vendor: Net 60, Save & Close → Reports > Export Reports: Vendor Bill, Custom Oct 1–31 2026 → read the file.
+// MODE=export (any STG_LOC): only the export, to compare the same vendor invoice from another location (334086). File + parsed rows saved in s37-<tag>/.
+import { stgStart } from './stglib.mjs'; import { PO } from './polib.mjs'; import { MV } from './mvlib.mjs'; import { NC } from './nclib.mjs'; import { IMP, csvOf } from './implib.mjs'; import fs from 'fs';
+const MODE = process.env.MODE || 'full', TAG = process.env.TAG || MODE; const OUT = new URL(`./s37-${TAG}/`, import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const po = PO(s, OUT), m = MV(s), n = NC(s), im = IMP(s, OUT); const o = { where: s.where.name, tz: s.where.tz };
+const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const exportVB = async (tag) => { await p.goto(`https://${s.HOST}/reports`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); await p.getByText(/Export Reports/i).first().click(); await p.waitForTimeout(4000);
+  await p.locator('input[aria-label="Report Name"]').first().click(); await p.waitForTimeout(1000); await p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*(check\s*)?Vendor Bill\s*$/ }).first().click(); await p.waitForTimeout(1000);
+  await p.locator('input[aria-label="Date range"]').first().click(); await p.waitForTimeout(1200); await p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*(check\s*)?Custom\s*$/ }).first().click(); await p.waitForTimeout(1500);
+  const d = p.locator('.q-dialog:visible').last(); for (const [lbl, v] of [['Start', '10/01/2026'], ['End', '10/31/2026']]) { const i = d.locator(`input[aria-label="${lbl}"]`).first(); await i.click(); await i.fill(v); await i.press('Enter').catch(() => {}); await p.waitForTimeout(600); } await p.keyboard.press('Escape').catch(() => {}); await p.waitForTimeout(500);
+  const pic = await s.shot(tag + '-export-form'); const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }).catch(() => null), d.getByRole('button', { name: /^Export$/ }).click().catch(() => {})]); await p.waitForTimeout(3000);
+  if (!dl) return { pic, dl: false, toast: (await p.locator('.q-notification').allInnerTexts().catch(() => [])).join(' | ') }; const f = OUT + tag + '-' + (dl.suggestedFilename() || 'vendor-bill.csv'); await dl.saveAs(f); return { pic, file: f }; };
+try {
+  if (MODE === 'full') { const T = String(Date.now() % 10000).padStart(4, '0'); const V = `ZZ CT916 Vendor ${T}`, INV = `Z916-${T}`; o.V = V; o.INV = INV;
+    const VCOLS = fs.readFileSync(new URL('./p70/vendors-template.csv', import.meta.url).pathname, 'utf8').split('\n')[0].trim().split(',');
+    o.vimp = (await im.run('vendors', csvOf(VCOLS, [{ name: V, address_1: '1 Test Road', city: 'Edmonton', state_or_province: 'Alberta', postal_code: 'T5J 0N3', telephone: '7805550101', credit_terms: 'Net 30' }]), '916-vendor')).toasts;
+    o.po = (await po.newPO(V, 'ZZPN916' + T))?.rows?.slice(0, 1); o.rcv = (await po.receive(V, INV, '10/05/2026', '916'))?.found; o.fin = await po.finish(INV, '10/05/2026', '916'); o.vi = await po.openVI(INV, '916'); o.head = await po.viHead(); save();
+    const sr = await m.call('/api/search?q=' + encodeURIComponent(V), null, 'GET'); const it = (sr.j?.data?.groups || []).flatMap((g) => g.items || []).find((i) => i.type === 'vendors' && i.primary === V); o.vid = it?.id;
+    await p.goto(`https://${s.HOST}/parts/vendor/${o.vid}/contacts`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); const d = await n.openEdit(); o.s1 = (await d.innerText()).replace(/\s+/g, ' ').slice(0, 80); o.pic1 = await s.shot('916-edit-vendor-open');
+    await n.choose(d, 'Net 60'); o.s2 = (await n.readF(d)).ct; o.pic2 = await s.shot('916-net60'); await p.locator('.q-dialog:visible button', { hasText: 'Save & Close' }).last().click(); await p.waitForTimeout(4000); o.s3open = await p.locator('.q-dialog:visible').count(); o.s3card = (await p.locator('body').innerText()).split('\n').map((x) => x.trim()).filter(Boolean).find((x, i, a) => /^Credit [Tt]erms?$/.test(a[i - 1] || '')); o.pic3 = await s.shot('916-vendor-saved'); save(); }
+  o.exp = await exportVB(TAG); save();
+} catch (e) { o.ERR = String(e).slice(0, 300); o.errPic = await s.shot('error').catch(() => ''); }
+save(); console.log(JSON.stringify(o).slice(0, 3000)); await s.close(); process.exit(0);

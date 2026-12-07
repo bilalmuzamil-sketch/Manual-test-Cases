@@ -1,0 +1,58 @@
+{
+ "333916": {
+  "status": "Blocked",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Blocked (one half of step 5) on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.",
+  "failed_steps": "Blocked at step 5 (second half only): no vendor invoice without a stored due date exists to check that it shows blank - none of 3,950 on Staging and none of 146 on production.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-export.png"
+  ],
+  "lines": [
+   "Vendor A = ZZ CT916 Vendor 0988 on Net 30; vendor invoice A = Z916-0988, dated Oct 5, 2026, stored due date Nov 4, 2026.",
+   "Steps 1-3: Edit Vendor opened, Net 60 chosen, Save & Close - the vendor is on Net 60.",
+   "Step 4: Reports > Export Reports > Vendor Bill, Custom Oct 1 - Oct 31, 2026 - the file downloaded (554 rows).",
+   "Step 5, first half (seen): vendor invoice A's due date reads 11-04-2026 (the stored Nov 4), not Dec 4 (Net 60).",
+   "**Step 5, second half: \"vendor invoice B ... no stored due date\" - every vendor invoice on Staging (3,950) and production (146) holds a due date, and the released code stores one on every new vendor invoice, so this record cannot be found or made; 0 blank due dates in the export.**",
+   "To finish: only if a vendor invoice without a stored due date exists somewhere (a developer can null one), or retire that half."
+  ]
+ },
+ "334086": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/916-4.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/086-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/086-compare.png"
+  ],
+  "lines": [
+   "CT-A-27 VI = vendor invoice Z916-0988 (dated Oct 5, 2026, stored due Nov 4, 2026). Locations: Staging Heavy Duty - 9919 (America/Edmonton) and DVI Test (Pacific/Fiji) - at the time of the run Edmonton was on Dec 7 and Fiji on Dec 8.",
+   "Steps 1-2: Vendor Bill export for October 2026 from Staging Heavy Duty - Z916-0988 due 11-04-2026.",
+   "Step 3: the app switched to work in DVI Test (this browser's location only, so the QA lead's own signed-in location was left unchanged).",
+   "Steps 4-5: the same export from DVI Test - Z916-0988 due 11-04-2026 again: the same due date from both locations."
+  ]
+ },
+ "333971": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Passed (Staging Heavy Duty - 9919, customer portal staging.portal.shopview.com) on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/971-1.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/971-2.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/971-3.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics6/971-4.png"
+  ],
+  "lines": [
+   "Customer A = ZZ CT925 Customer 2174 on its shop's own term ZZ CT925 Net14 2174, open invoice A = S2-43402 (Oct 5, due Oct 19, 2026).",
+   "Step 1: the statement (Print statement) has no new screen and no credit term name - it lists the invoice with its date and Due: Oct 19, 2026.",
+   "Step 2: the customer portal's own screens (Invoices list and the invoice page's portal parts) show no credit term name; the invoice list columns are Invoice, Customer, Asset, VIN, Unit, Invoice Date, Due Date, Status, Total, Balance.",
+   "Step 3: the portal shows invoice A as its invoice document, and that document prints Terms ZZ CT925 Net14 2174, as any printed invoice does (the portal has no separate document button - the invoice page is the document).",
+   "Step 4: Reports > A/R Aging Summary - columns Customer, Location, Current, 1-30, 31-60, 61-90, 91 And Over, Total; no credit term screen or column.",
+   "Source read live (PRD Credit terms, Confluence 963346440, 7 Dec 2026): \"Statements, the customer portal and A/R aging gain no new screens and show no credit term name on their own screens (an invoice document opened from the portal prints the term as any printed invoice does)\"."
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+// s35_export.mjs — 7 Dec 2026: Staging Reports page — the Export Reports entry and its form (Report Name options incl. "Vendor Bill", Date Range). Read-only.
+import { stgStart } from './stglib.mjs'; import fs from 'fs';
+const OUT = new URL('./s35/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const o = {};
+try { await p.goto(`https://${s.HOST}/reports`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000); o.links = await p.evaluate(() => [...document.querySelectorAll('a, .q-item, button')].map((a) => [a.innerText.replace(/\s+/g, ' ').trim().slice(0, 50), a.getAttribute('href')]).filter((x) => /export|bill|vendor/i.test(x.join(' ')))); o.pic1 = await s.shot('reports');
+  const ex = p.getByText(/Export Reports/i).first(); o.ex = await ex.count(); if (o.ex) { await ex.click(); await p.waitForTimeout(6000); o.url = p.url(); o.page = (await p.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 800); o.inputs = await p.evaluate(() => [...document.querySelectorAll('input')].filter((e) => e.offsetParent).map((e) => [e.getAttribute('aria-label'), e.value])); o.pic2 = await s.shot('export-reports');
+    const rn = p.locator('input[aria-label*="Report" i]').first(); if (await rn.count()) { await rn.click(); await p.waitForTimeout(1500); o.options = (await p.locator('.q-menu:visible .q-item').allInnerTexts()).map((x) => x.trim()); await p.keyboard.press('Escape'); } }
+} catch (e) { o.ERR = String(e).slice(0, 300); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 3000)); await s.close(); process.exit(0);

@@ -1,0 +1,9 @@
+// s38_portal.mjs — 7 Dec 2026, 333971 on STAGING: avatar menu → "Customer Portal" (new tab) — what opens; then the portal's invoice list for customer A if reachable.
+import { stgStart } from './stglib.mjs'; import fs from 'fs';
+const OUT = new URL('./s38/', import.meta.url).pathname; const s = await stgStart(OUT); const p = s.page; const o = { net: [] };
+p.context().on('response', async (r) => { const u = r.url(); if (/token|sso|portal/i.test(u) && r.request().method() !== 'GET') { let b = ''; try { b = (await r.text()).slice(0, 200); } catch {} o.net.push([r.status(), r.request().method(), u.replace(/token=[^&]*/, 'token=…').slice(0, 140), b.replace(/"(access_)?token"\s*:\s*"[^"]*"/g, '"token":"…"')]); } });
+try { await p.locator('header, .q-header').getByText(/^AS$/).first().click().catch(() => p.getByText('AS', { exact: true }).first().click()); await p.waitForTimeout(1500); o.menu = (await p.locator('.q-menu:visible').allInnerTexts()).join(' | ').replace(/\s+/g, ' '); o.pic1 = await s.shot('avatar-menu');
+  const cp = p.locator('.q-menu:visible').getByText(/Customer Portal/i).first(); o.hasPortal = await cp.count();
+  if (o.hasPortal) { const [tab] = await Promise.all([p.context().waitForEvent('page', { timeout: 20000 }).catch(() => null), cp.click()]); const t = tab || p; await t.waitForLoadState('domcontentloaded').catch(() => {}); await t.waitForTimeout(15000); o.url = t.url().replace(/token=[^&]*/, 'token=…').slice(0, 160); o.text = (await t.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 800); await t.screenshot({ path: OUT + '02-portal.png' }).catch(() => {}); }
+} catch (e) { o.ERR = String(e).slice(0, 300); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o).slice(0, 3000)); await s.close(); process.exit(0);
