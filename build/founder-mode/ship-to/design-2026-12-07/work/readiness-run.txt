@@ -1,0 +1,103 @@
+cases 78 | hard problems 0 | 'does not / never' results to read for a control 18
+READ-CONTROL ST-D-01: * The text stays inside the card: nothing runs over the Contacts and Assets counts below it.
+READ-CONTROL ST-D-01: * The Ship To line and "Change" keep the same order and nothing in the card overlaps or is cut off.
+READ-CONTROL ST-D-06: * The fields keep the same order and nothing in the window wraps, overlaps or is cut off.
+READ-CONTROL ST-D-13: * An "Address 2" field appears directly under Address 1, with a grey x at its right, and the + is gone.
+READ-CONTROL ST-D-27: * Under the list a small grey line reads "Invoiced documents never change."
+READ-CONTROL ST-D-29: * A full-width grey "Cancel" button sits above a full-width blue "Save" button, and nothing runs off the screen sideways.
+READ-CONTROL ST-D-30: * The hint line stays inside the card and the asset card below does not overlap it.
+READ-CONTROL ST-D-33: * The card's Ship To value stays inside the card: it wraps or ends in "…", never running past the card's right edge or over the hint line "200 Main Street, Fort
+READ-CONTROL ST-D-43: * A dark grey tooltip with white text reads exactly "This document is invoiced, so its Ship To can no longer change."
+READ-CONTROL ST-D-44: * A red toast at the bottom right, with a white warning-triangle icon, reads "This document is invoiced, so its Ship To can no longer change." and has a "Close"
+READ-CONTROL ST-D-59: * "Customer" left, "Bill To" centred in the middle, "Remit Payment To" right; under them a full-width box with a thin grey border, headed "Ship To" in bold, hol
+READ-CONTROL ST-D-62: * The Bill To block is not moved, hidden or relabelled, and the two blocks do not overlap.
+READ-CONTROL ST-D-65: * The asset details column on the right does not move into it.
+READ-CONTROL ST-D-66: * The long name and every address line stay inside the "SHIP TO" box: nothing runs into the "REMIT PAYMENT TO" box or past the page edge, and "Alberta T8L 1A2" 
+READ-CONTROL ST-D-70: * "Bill To" prints at the left and "Remit Payment To" at the right; nothing prints in the middle and no "Ship To" heading appears.
+READ-CONTROL ST-D-74: * A line 1 too long for the list ends in "…" and never runs past the list's right edge or over line 2.
+READ-CONTROL ST-D-75: * The invoice's "Ship To" cell reads "Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec", wrapped inside its own cell or shortened with "…"; it never runs i
+READ-CONTROL ST-D-75: * The headings keep their order and nothing overlaps; any sideways scrolling happens inside the table, never for the whole page.
+
+=== SAMPLE for the coordinator to read in full (3 cases) ===
+
+----- ST-D-30: Design: Work order Customer card shows Ship To under Bill To with a hint line
+* Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.
+* Use a desktop browser window 1440 pixels wide, at 100% zoom.
+* Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
+* Have a customer created for this test, "ST-D-30 Marine", with a full Canadian address on file.
+* Give "ST-D-30 Marine" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): "ST-D-30 Kelowna Yard" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes "HST BC (12%)").
+* Have an open work order created for this test for "ST-D-30 Marine", "ST-D-30-1" with "ST-D-30 Kelowna Yard" picked in its Customer card "Ship To" field.
+* Open the attached pictures st-p04-wo-card-1-before.png, st-p04-wo-card-2-after.png at 100% zoom beside the screen.
+STEPS
+1. Open work order "ST-D-30-1".
+Step 1:
+* After "Authorizer" the Customer card shows "Bill To" with "This customer", then "Ship To".
+* "Ship To" is a small grey label like "Authorizer", with the value "ST-D-30 Kelowna Yard" under it in normal text.
+* Under the value a smaller grey hint line reads "1855 Kirschner Road, Kelowna".
+* The hint line stays inside the card and the asset card below does not overlap it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-D-12: Design: A new address held in Edit Customer is listed before Save
+* Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.
+* Use a desktop browser window 1440 pixels wide, at 100% zoom.
+* Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
+* Have a customer created for this test, "ST-D-12 Marine", with a full Canadian address on file.
+* Give "ST-D-12 Marine" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): "ST-D-12 Calgary Yard" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes "GST (5%)"); "ST-D-12 Penticton job site" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes "HST BC (12%)"). Pick "ST-D-12 Penticton job site" in Edit Customer's Ship To field and save, so it is the default.
+* Open the attached picture st-p02-customer-other-3-new.png at 100% zoom beside the screen.
+STEPS
+1. Open "Edit Customer" for "ST-D-12 Marine".
+2. Click the "Ship To" field.
+3. Click "Add Address".
+4. Type "ST-D-12 Vancouver Dock" in Name.
+5. Type "422 Macaw Avenue" in Address 1.
+6. Type "Vancouver" in City.
+7. Type "V6B 1A1" in ZIP/Postal Code.
+8. Pick "British Columbia" in State/Province.
+9. Click "Save" in the "Add Address" window.
+10. Click the "Ship To" field of "Edit Customer".
+Step 1:
+* "Edit Customer" opens.
+Step 2:
+* The Ship To list opens.
+Step 3:
+* "Add Address" opens.
+Step 4:
+* Name reads "ST-D-12 Vancouver Dock".
+Step 5:
+* Address 1 is filled.
+Step 6:
+* City is filled.
+Step 7:
+* ZIP/Postal Code reads "V6B 1A1".
+Step 8:
+* State/Province reads "British Columbia".
+Step 9:
+* "Add Address" closes and "Edit Customer" stays open with its own Save not yet clicked.
+Step 10:
+* The list shows the customer row, "ST-D-12 Calgary Yard", "ST-D-12 Penticton job site" (checked), then "ST-D-12 Vancouver Dock" with grey "Vancouver, BC" and a pencil, listed last before the divider and "+ Add Address".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-D-63: Design: Credit memo prints Credit To and Ship To side by side
+* Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can issue credits.
+* Use a desktop browser window 1440 pixels wide, at 100% zoom.
+* Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
+* Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+* Have a customer created for this test, "ST-D-63 Marine", with a full Canadian address on file.
+* Give "ST-D-63 Marine" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): "ST-D-63 Kelowna Yard" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes "HST BC (12%)").
+* Have a work order created for this test for "ST-D-63 Marine", "ST-D-63-1", with "ST-D-63 Kelowna Yard" picked in its Customer card "Ship To" field, invoiced, and a credit issued from that invoice.
+* Open the attached pictures st-p08-doc-modern-credit-1-before.png, st-p08-doc-modern-credit-2-after.png, st-p08-doc-legacy-credit-1-before.png, st-p08-doc-legacy-credit-2-after.png at 100% zoom beside the screen.
+STEPS
+1. Open the credit's PDF.
+2. Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.
+3. Open the credit's PDF again.
+4. Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern.
+Step 1:
+* Under "ADDRESSES" two boxes sit side by side: "CREDIT TO" and "SHIP TO"; "SHIP TO" shows "ST-D-63 Kelowna Yard" in bold, "4410 Industrial Way", "Kelowna, British Columbia V1X 7K5", "(250) 555-0101".
+* The credit number, status and invoice number row follows below, unchanged.
+Step 2:
+* The setting reads legacy.
+Step 3:
+* "Credit To" prints at the left and "Ship To" beside it with the same four lines.
+Step 4:
+* The setting reads modern.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026

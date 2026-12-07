@@ -1,0 +1,4260 @@
+[
+ {
+  "key": "ST-D-01",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Customer page shows the default Ship To line with a Change link",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-1 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-1 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-1 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-1 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-page-1-before.png, st-p02-customer-page-2-after.png, st-p11-dark-window-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-1 Marine\".",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "After the IBS line the left card shows a bold label \"Ship To\", the same size and weight as the bold \"IBS\" label above it.",
+     "Under it the address reads \"ST-D-1 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\", in that order, with \" · \" between the name, the street and the city part.",
+     "A blue \"Change\" link follows the last word of the address.",
+     "The text stays inside the card: nothing runs over the Contacts and Assets counts below it."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To line and \"Change\" keep the same order and nothing in the card overlaps or is cut off."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13628 (S2-R1 S2-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-page-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-page-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-window-2-dark.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-02",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Customer with no default Ship To shows no Ship To line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-2 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Open the attached pictures st-p10-rd-customer-1-before.png, st-p10-rd-customer-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-2 Marine\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The left card shows Address, Phone, Credit term, Credit limit, Sales Representative, Website and IBS, then the Contacts and Assets counts.",
+     "No \"Ship To\" label and no \"Change\" link appear anywhere on the card."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13628 (S2-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-customer-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-customer-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-03",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Without Customers Create & Edit the Ship To line shows with no Change",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-3 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-3 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-3 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-3 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default. (an admin does this setup).",
+   "Open the attached picture st-p02-customer-change-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-3 Marine\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows the bold label \"Ship To\" and \"ST-D-3 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\".",
+     "No \"Change\" link shows after the address.",
+     "No edit icon shows at the top right of the card."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13628 (S2-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-3-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-04",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Change opens the Ship To window with the help line above the field",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-4 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-4 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-4 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-4 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-4 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-4 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Open the attached pictures st-p02-customer-change-1-new.png, st-p02-customer-change-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-4 Marine\".",
+   "Click \"Change\" beside the Ship To address.",
+   "Click the \"Ship To\" field in the window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows the Ship To line with \"Change\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A window titled \"Ship To\" opens with a blue X at its top right.",
+     "Above the field a grey line reads \"New work orders and part sales for ST-D-4 Marine will ship to this address. Existing ones don't change.\"",
+     "The field is labelled \"Ship To\" and reads \"ST-D-4 Penticton job site\", with a down arrow at its right.",
+     "At the bottom right are a grey \"Cancel\" button and a blue \"Save\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A list opens under the field: first \"ST-D-4 Marine\" with grey \"This customer\" under it.",
+     "Then the saved addresses: \"ST-D-4 Calgary Yard\" with grey \"Calgary, AB · GST (5%)\", \"ST-D-4 Kelowna Yard\" with grey \"Kelowna, BC · HST BC (12%)\" and \"ST-D-4 Penticton job site\" with grey \"Penticton, BC · HST BC (12%)\", each with a pencil icon at its right.",
+     "\"ST-D-4 Penticton job site\" has a blue check mark at its left, blue text and a light-blue background.",
+     "A thin divider line, then \"+ Add Address\" as the last row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13628 (S2-R2 S2-R3 S2-R4), SV-13632 (S6-R1 S6-R2 S6-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-05",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Ship To window asks before closing after a new pick",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-5 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-5 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-5 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-5 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-5 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-change-1-new.png, st-p03-address-close-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-5 Marine\".",
+   "Click \"Change\" beside the Ship To address.",
+   "Click the \"Ship To\" field.",
+   "Click \"ST-D-5 Calgary Yard\".",
+   "Click the X at the top right of the \"Ship To\" window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows the Ship To line with \"Change\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Ship To\" window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The field reads \"ST-D-5 Calgary Yard\" and the window stays open."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A second window titled \"Confirmation\" opens on top, with a blue X at its top right.",
+     "It reads \"Are you sure you want to close this dialog?\"",
+     "At its bottom right are a grey \"Cancel\" button and a blue \"Close\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13628 (S2-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-change-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-close-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-06",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: New Customer shows Ship To after Bill Invoices To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Start on the Customers page.",
+   "Open the attached pictures st-p02-customer-new-1-before.png, st-p02-customer-new-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click \"New Customer\".",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"New Customer\" window shows, in order: Name *, Phone, Address 1 (with a + at its right), City beside ZIP/Postal Code, State/Province beside Country, \"Bill Invoices To\", \"Ship To\", then Notes.",
+     "The \"Ship To\" field is full width, reads \"This customer\" and has a down arrow at its right, like \"Bill Invoices To\".",
+     "No help line shows under the \"Ship To\" field.",
+     "If a Sales Representative field shows in the window, it sits directly below \"Ship To\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The fields keep the same order and nothing in the window wraps, overlaps or is cut off."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R1 S1-N3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-new-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-new-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-07",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Customer shows Ship To with its help line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-7 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-7 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-7 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-7 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-edit-1-before.png, st-p02-customer-edit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-7 Marine\".",
+   "Click the edit icon at the top right of the customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows the Ship To line."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "In \"Edit Customer\", \"Ship To\" sits directly under \"Bill Invoices To\" and its help line, and directly above \"Sales Representative\".",
+     "The field reads \"ST-D-7 Penticton job site\".",
+     "Under it a grey line reads \"New work orders and part sales ship to this address. Existing ones don't change.\"",
+     "The help line has the same small grey style as the line under \"Bill Invoices To\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R1 S1-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-edit-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-edit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-08",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Customer Ship To list shows rows, check mark and pencils",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-8 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-8 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-8 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"); \"ST-D-8 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-8 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-8 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-8 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached picture st-p02-customer-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-8 Marine\".",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"Ship To\" field reads \"ST-D-8 Penticton job site\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list's first row is \"ST-D-8 Marine\" with grey \"This customer\" under it.",
+     "The saved addresses follow A to Z: \"ST-D-8 Calgary Yard\" (\"Calgary, AB · GST (5%)\"), \"ST-D-8 Kelowna Yard\" (\"Kelowna, BC · HST BC (12%)\"), \"ST-D-8 Penticton job site\" (\"Penticton, BC · HST BC (12%)\"), \"ST-D-8 Vernon Yard\" (\"Vernon, BC · HST BC (12%)\").",
+     "Each saved row has its name on line 1 and the grey city, two-letter province and tax on line 2, and a pencil icon at its right.",
+     "\"ST-D-8 Penticton job site\" has a blue check mark at its left, blue text on a light-blue background.",
+     "A thin divider line, then \"+ Add Address\" as the last row; the customer row has no pencil."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R3), SV-13632 (S6-R1 S6-R2 S6-R3), SV-13631 (S5-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-list-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-09",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Counter Sale shows the Ship To field disabled on This customer",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Use the organization's Counter Sale customer.",
+   "Open the attached picture st-p02-customer-counter-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for the Counter Sale customer.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"Ship To\" field is greyed out, with a lighter label and arrow than the fields around it, and reads \"This customer\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "No list opens and the field still reads \"This customer\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-counter-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-10",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Typing a name in Add Address lists other customers' addresses",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-10 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-10 Abbeyfield Harvesting\", with address 992 Villa Curve Suite 233, Smithmouth, New Brunswick E3B 1A1, and one saved Ship To address \"ST-D-10 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a third customer created for this test, \"ST-D-10 Abbeyfield Tree Service\", with address 5493 Jason Views, Kamloops, British Columbia V2C 1A1.",
+   "Open the attached pictures st-p02-customer-other-1-new.png, st-p04-wo-other-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-10 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Add Address\" window opens with an empty Name."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Under Name a list opens headed \"FROM OTHER CUSTOMERS\" in small grey capital letters.",
+     "Rows, in this order: bold \"ST-D-10 Abbeyfield Harvesting\" over grey \"992 Villa Curve Suite 233, Smithmouth, NB\"; bold \"ST-D-10 Abbeyfield Harvesting\" followed by normal-weight \" · ST-D-10 Drop Ship Location\" over grey \"422 Macaw Avenue, Vancouver, BC · Tax: HST BC (12%)\"; bold \"ST-D-10 Abbeyfield Tree Service\" over grey \"5493 Jason Views, Kamloops, BC\".",
+     "No row is highlighted.",
+     "The list sits over the fields below Name; the Name field and the window title do not move."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R4 S6-R5 S6-R7 S6-R8 S6-R13)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-other-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-11",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A picked suggestion fills the window and shows the Copied from line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-11 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-11 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-11 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p02-customer-other-2-new.png, st-p04-wo-other-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-11 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-11 Abbeyfield Harvesting · ST-D-11 Drop Ship Location\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"FROM OTHER CUSTOMERS\" list shows the row."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name reads \"ST-D-11 Drop Ship Location\".",
+     "Directly under Name a small grey line reads \"Copied from ST-D-11 Abbeyfield Harvesting. Edit anything; ST-D-11 Abbeyfield Harvesting won't change.\", with the first customer name in bold.",
+     "Address 1 \"422 Macaw Avenue\", City \"Vancouver\", ZIP/Postal Code \"V6B 1A1\", State/Province \"British Columbia\", Country \"Canada\", Taxes \"HST BC (12%)\".",
+     "Every field stays editable."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R9 S6-R12)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-other-2-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-12",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A new address held in Edit Customer is listed before Save",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-12 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-12 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-12 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-12 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-12 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached picture st-p02-customer-other-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-12 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-12 Vancouver Dock\" in Name.",
+   "Type \"422 Macaw Avenue\" in Address 1.",
+   "Type \"Vancouver\" in City.",
+   "Type \"V6B 1A1\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the \"Add Address\" window.",
+   "Click the \"Ship To\" field of \"Edit Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name reads \"ST-D-12 Vancouver Dock\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code reads \"V6B 1A1\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province reads \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Add Address\" closes and \"Edit Customer\" stays open with its own Save not yet clicked."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The list shows the customer row, \"ST-D-12 Calgary Yard\", \"ST-D-12 Penticton job site\" (checked), then \"ST-D-12 Vancouver Dock\" with grey \"Vancouver, BC\" and a pencil, listed last before the divider and \"+ Add Address\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R6)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-other-3-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-13",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Add Address window shows its fields in order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-13 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached pictures st-p03-address-add-1-new.png, st-p03-address-fields-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-13 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the + at the right of Address 1."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A window titled \"Add Address\" opens over \"Edit Customer\", with a blue X at its top right.",
+     "Fields in order: \"Name *\"; \"Address 1 *\" with a + at its right; \"City *\" beside \"ZIP/Postal Code *\"; \"State/Province *\" with a down arrow beside \"Country\", which reads \"Canada\"; \"Contact Phone\"; \"Taxes\", which reads \"Default Tax Settings\".",
+     "At the bottom right are a grey \"Cancel\" button and a blue \"Save\" button; there is no \"Delete\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "An \"Address 2\" field appears directly under Address 1, with a grey x at its right, and the + is gone."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R1 S3-R2 S3-R3 S3-R14 S3-R19)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-add-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-fields-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-14",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: State/Province searches as you type and Country pins Canada and US",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-14 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached pictures st-p03-address-fields-1-new.png, st-p03-address-fields-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-14 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"alb\" in State/Province.",
+   "Click \"Alberta\".",
+   "Click the Country field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A list under State/Province shows one row, \"Alberta\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "State/Province reads \"Alberta\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The country list shows \"Canada\" first, with a blue check mark and highlight, then \"United States\".",
+     "A thin divider line follows, then the other countries A to Z, starting \"Afghanistan\", \"Åland Islands\", \"Albania\", \"Algeria\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R5 S3-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-fields-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-fields-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-15",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Taxes lists Default Tax Settings first, then the shop's taxes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-15 Marine\", with a full Canadian address on file.",
+   "Open the attached pictures st-p03-address-tax-1-new.png, st-p03-address-tax-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-15 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the Taxes field.",
+   "Click \"GST (5%)\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with Taxes reading \"Default Tax Settings\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list's first row is \"Default Tax Settings\", in blue on a light-blue background.",
+     "The organization's taxes follow A to Z, each as name and total rate in brackets, including \"GST (5%)\" and \"HST BC (12%)\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Taxes reads \"GST (5%)\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13630 (S4-R1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-16",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Taxes is disabled without Work orders Create & Edit",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-16 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-tax-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-16 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the Taxes field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens; Taxes is greyed out, with a lighter label and arrow than Contact Phone above it, and reads \"Default Tax Settings\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "No list opens and Taxes still reads \"Default Tax Settings\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13630 (S4-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-3-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-17",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Used-before hint shows in grey under Taxes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-17 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-17 Other\", and an open work order for it whose Customer card \"Ship To\" is a one-off address \"ST-D-17 Old Dock\" at 200 Ridge Street, Iqaluit, Nunavut X0A 9Z9, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached picture st-p03-address-tax-notes-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-17 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-17 New Dock\" in Name.",
+   "Type \"1500 Water Street\" in Address 1.",
+   "Type \"Iqaluit\" in City.",
+   "Type \"X0A 9Z9\" in ZIP/Postal Code.",
+   "Pick \"Nunavut\" in State/Province."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code reads \"X0A 9Z9\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Directly under Taxes a small grey line reads \"Used before in X0A 9Z9: HST BC (12%)\".",
+     "Taxes still reads \"Default Tax Settings\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13630 (S4-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-tax-notes-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-18",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Saving empty fields shows Required in red under each one",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-18 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-errors-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-18 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click \"Save\" in the \"Add Address\" window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with empty fields."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name, Address 1, City and ZIP/Postal Code each get a red border, a red label and a red round \"!\" icon at their right.",
+     "State/Province gets a red border and red label.",
+     "A red \"Required\" shows directly under each of those five fields.",
+     "Country, Contact Phone and Taxes stay in their normal colours, and the window stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-19",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A wrong-shape Canadian postal code shows its red message",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-19 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached picture st-p03-address-errors-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-19 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-19 Shop Yard\" in Name.",
+   "Type \"1960 Spall Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 4R\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with Country \"Canada\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code reads \"V1Y 4R\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province is filled."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code gets a red border, red label and red \"!\" icon, with red \"Enter a valid postal code\" under it.",
+     "No other field is red and the window stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N2 S3-R9)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-20",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A wrong-shape US ZIP code shows its red message",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-20 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-errors-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-20 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-20 Spokane Yard\" in Name.",
+   "Type \"4410 East Trent Avenue\" in Address 1.",
+   "Type \"Spokane\" in City.",
+   "Pick \"United States\" in Country.",
+   "Pick \"Washington\" in State/Province.",
+   "Type \"9920\" in ZIP/Postal Code.",
+   "Click \"Save\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Country reads \"United States\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province reads \"Washington\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code reads \"9920\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "ZIP/Postal Code gets a red border, red label and red \"!\" icon, with red \"Enter a valid ZIP code\" under it.",
+     "The window stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N2 S3-R9)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-3-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-21",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A duplicate address shows Already saved as under Address 1",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-21 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-21 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-21 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-errors-4-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-21 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-21 Shop Yard\" in Name.",
+   "Type \"1855 kirschner road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"v1y4n7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 reads \"1855 kirschner road\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code reads \"v1y4n7\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "ZIP/Postal Code now reads \"V1Y 4N7\" (capitals, one space)."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Address 1 gets a red border, red label and red \"!\" icon, with red \"Already saved as ST-D-21 Kelowna Yard\" directly under it.",
+     "The window stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N3 S3-N4 S3-R10)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-errors-4-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-22",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: The customer's own address offers Keep This Address or Use This Customer",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-22 Marine\", with address 4100 Lakeshore Road, Apt. 12, Kelowna, British Columbia V1W 1V7.",
+   "Open the attached picture st-p03-address-own-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-22 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-22 Home\" in Name.",
+   "Type \"4100 Lakeshore Road\" in Address 1.",
+   "Click the + at the right of Address 1.",
+   "Type \"Apt. 12\" in Address 2.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1W 1V7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 2 shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Address 2 is filled."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code is filled."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "State/Province is filled."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The window keeps its title \"Add Address\" and now shows only the text \"This is the customer's own address. Use This customer instead?\"",
+     "At the bottom right are a grey \"Keep This Address\" button and a blue \"Use This Customer\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R17)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-own-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-23",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Closing Add Address with changes asks for confirmation",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-23 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-close-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-23 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-23 Dock\" in Name.",
+   "Click the X at the top right of \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name reads \"ST-D-23 Dock\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A window titled \"Confirmation\" opens on top of \"Add Address\", with a blue X at its top right.",
+     "It reads \"Are you sure you want to close this dialog?\"",
+     "At its bottom right are a grey \"Cancel\" button and a blue \"Close\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R16)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-close-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-24",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Address shows a red Delete at the bottom left",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-24 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-24 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-24 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-edit-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-24 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-24 Kelowna Yard\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A window titled \"Edit Address\" opens with the saved values: Name \"ST-D-24 Kelowna Yard\", Address 1 \"1855 Kirschner Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 4N7\", State/Province \"British Columbia\", Country \"Canada\", Contact Phone \"(250) 555 - 0142\", Taxes \"HST BC (12%)\".",
+     "A solid red \"Delete\" button with white text sits at the bottom left.",
+     "A grey \"Cancel\" and a blue \"Save\" button sit at the bottom right."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R14 S3-R11), SV-13631 (S5-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-edit-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-25",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Delete asks first, naming the address in quotes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-25 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-25 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-25 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-edit-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-25 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-25 Kelowna Yard\".",
+   "Click \"Delete\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Edit Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A window titled \"Confirmation\" opens on top, with a blue X.",
+     "It reads \"Are you sure you want to delete the Ship To address \"ST-D-25 Kelowna Yard\"? Documents that already use it keep it.\"",
+     "At its bottom right are a grey \"Cancel\" button and a red \"Delete\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R15)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-edit-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-26",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Editing a one-off address on a work order shows no Delete",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-26 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-26 Marine\", \"ST-D-26-1\" whose Customer card \"Ship To\" is a one-off address \"ST-D-26 Boat Launch\" at 13211 Lakeshore Drive, Summerland, British Columbia V0H 1Z7, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached picture st-p03-address-edit-oneoff-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-26-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click the pencil icon on \"ST-D-26 Boat Launch\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-26 Boat Launch\" with the hint line \"13211 Lakeshore Drive, Summerland\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A window titled \"Edit Address\" opens with the one-off's values.",
+     "Only a grey \"Cancel\" and a blue \"Save\" button show at the bottom right; there is no \"Delete\" and no \"Save to this customer's Ship To addresses\" checkbox."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-N5), SV-13631 (S5-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-edit-oneoff-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-27",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Editing an address open documents use asks Update them too",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-27 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-27 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-27 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have one open work order (status Approved) and two estimates created for this test for \"ST-D-27 Marine\", each with \"ST-D-27 Kelowna Yard\" picked in its Customer card \"Ship To\" field; note their numbers.",
+   "Open the attached picture st-p03-address-open-docs-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-27 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-27 Kelowna Yard\".",
+   "Change Address 1 to \"1857 Kirschner Road\".",
+   "Click \"Save\" in the \"Edit Address\" window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Edit Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Address 1 reads \"1857 Kirschner Road\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The window keeps its title \"Edit Address\" and reads \"1 open work order and 2 estimates use ST-D-27 Kelowna Yard. Update them too?\"",
+     "Under it a bulleted list: \"Work order\" followed by the work order's number, then \"Estimate\" followed by each estimate's number.",
+     "Under the list a small grey line reads \"Invoiced documents never change.\"",
+     "At the bottom right are a grey \"Just The Saved Address\" button and a blue \"Update All\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13636 (S10-R1 S10-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-open-docs-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-28",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Documents the user cannot edit show a grey note and no Update All",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-28 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-28 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-28 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have one open work order created for this test for \"ST-D-28 Marine\" with \"ST-D-28 Kelowna Yard\" picked in its Customer card \"Ship To\" field (an admin does this); note its number.",
+   "Open the attached picture st-p03-address-open-docs-2-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-28 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-28 Kelowna Yard\".",
+   "Change Address 1 to \"1857 Kirschner Road\".",
+   "Click \"Save\" in the \"Edit Address\" window."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Edit Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Address 1 reads \"1857 Kirschner Road\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The window reads \"1 open work order uses ST-D-28 Kelowna Yard. Update it too?\"",
+     "The bullet \"Work order\" with its number is followed by grey \"(you can't edit it, so it keeps the old address)\".",
+     "The only button is a grey \"Just The Saved Address\"; there is no \"Update All\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13636 (S10-N1 S10-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-open-docs-2-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-29",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: On a phone the Ship To list and Add Address fit one column",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a phone, or a desktop browser narrowed to 390 pixels wide.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-29 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-29 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-29 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-29 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-29 Marine\", \"ST-D-29-1\" with \"ST-D-29 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached picture st-p03-address-phone-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-29-1\".",
+   "Tap the \"Ship To\" field on the Customer card.",
+   "Tap \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens in the phone layout; the Customer card shows \"Ship To\" \"ST-D-29 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list opens over the card and stays inside the screen: customer row, \"ST-D-29 Calgary Yard\" and \"ST-D-29 Kelowna Yard\" (checked), each with its two lines and pencil, a divider and \"+ Add Address\".",
+     "The tax at the end of each row's second line is fully visible."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" shows one column: Name *, Address 1 * with +, City *, ZIP/Postal Code *, State/Province *, Country, Contact Phone, Taxes, each full width.",
+     "The ticked checkbox \"Save to this customer's Ship To addresses\" sits under Taxes.",
+     "A full-width grey \"Cancel\" button sits above a full-width blue \"Save\" button, and nothing runs off the screen sideways."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3 form factor), SV-13632 (S6-R2), SV-13631 (S5-R4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p03-address-phone-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-30",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Work order Customer card shows Ship To under Bill To with a hint line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-30 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-30 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-30 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-30 Marine\", \"ST-D-30-1\" with \"ST-D-30 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-card-1-before.png, st-p04-wo-card-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-30-1\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "After \"Authorizer\" the Customer card shows \"Bill To\" with \"This customer\", then \"Ship To\".",
+     "\"Ship To\" is a small grey label like \"Authorizer\", with the value \"ST-D-30 Kelowna Yard\" under it in normal text.",
+     "Under the value a smaller grey hint line reads \"1855 Kirschner Road, Kelowna\".",
+     "The hint line stays inside the card and the asset card below does not overlap it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R1 S5-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-card-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-card-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-31",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Card Ship To reading This customer has no hint line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-31 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have an open work order created for this test for \"ST-D-31 Marine\", \"ST-D-31-1\".",
+   "Open the attached pictures st-p04-wo-oneoff-1-new.png, st-p10-rd-wo-1-before.png, st-p10-rd-wo-2-after.png, st-p04-wo-change-customer-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-31-1\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Customer card shows \"Bill To\" \"This customer\", then \"Ship To\" \"This customer\".",
+     "No grey hint line shows under \"This customer\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-oneoff-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-wo-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-wo-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-change-customer-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-32",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Work order Ship To list is 320 pixels wide with the tax on line 2",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-32 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-32 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-32 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-32 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-32 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"); \"ST-D-32 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-32 Marine\", \"ST-D-32-1\" with \"ST-D-32 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached picture st-p04-wo-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-32-1\".",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-32 Kelowna Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list opens over the page, wider than the Customer card, and overlaps the Lines area without moving it.",
+     "Rows: \"ST-D-32 Marine\" with grey \"This customer\"; \"ST-D-32 Calgary Yard\", \"ST-D-32 Kelowna Yard\", \"ST-D-32 Penticton job site\", \"ST-D-32 Vernon Yard\", each with grey \"City, two-letter province · tax\" on line 2 and a pencil at the right.",
+     "\"ST-D-32 Kelowna Yard\" has the blue check mark and light-blue background.",
+     "A divider, then \"+ Add Address\" last.",
+     "The fields of the card under and above the list keep their places."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R3), SV-13632 (S6-R1 S6-R2 S6-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-list-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-33",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Long and special-character names stay inside the Ship To list and card",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Have a customer created for this test, \"ST-D-33 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-33 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-33 Northern Plains Heavy Truck and Trailer Service Yard Number Two\" (100 Main Street, Fort Saskatchewan, Alberta T8L 1A1, Taxes \"GST (5%)\"); \"ST-D-33 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" (200 Main Street, Fort Saskatchewan, Alberta T8L 1A2, Taxes \"GST (5%)\"); \"ST-D-33 A&B O'Neil [less-than sign]1[greater-than sign] & Sons\" with one double-quote character typed at the end of the name (300 Main Street, Fort Saskatchewan, Alberta T8L 1A3, Taxes \"GST (5%)\").",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Have an open work order created for this test for \"ST-D-33 Marine\", \"ST-D-33-1\" with the no-spaces address \"ST-D-33 NorthernPlains…Three\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-list-1-new.png, st-p11-dark-lists-1-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-33-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Press Escape."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card's Ship To value stays inside the card: it wraps or ends in \"…\", never running past the card's right edge or over the hint line \"200 Main Street, Fort Saskatchewan\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Each long name shows on one line ending in \"…\"; no name runs over the row below or past the list's right edge.",
+     "Line 2 of each row wraps if needed, and \"GST (5%)\" is fully visible on every row.",
+     "The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The list closes and the card looks as it did in step 1."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R2), SV-13631 (S5-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-list-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-lists-1-dark.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-34",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Work order Add Address shows the Save to customer checkbox ticked",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-34 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-34 Marine\", \"ST-D-34-1\".",
+   "Open the attached picture st-p04-wo-add-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-34-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"This customer\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with the usual fields and Taxes reading \"Default Tax Settings\".",
+     "Under Taxes a blue ticked checkbox reads \"Save to this customer's Ship To addresses\".",
+     "A grey \"Cancel\" and a blue \"Save\" button sit at the bottom right."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-add-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-35",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Other customers' addresses are suggested in a work order's Add Address",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-35 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-35 Marine\", \"ST-D-35-1\".",
+   "Have a second customer created for this test, \"ST-D-35 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-35 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p04-wo-other-1-new.png, st-p04-wo-other-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-35-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-35 Abbeyfield Harvesting · ST-D-35 Drop Ship Location\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with the ticked checkbox."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A list headed \"FROM OTHER CUSTOMERS\" opens under Name, two lines per row, the second line grey and ending \" · Tax: HST BC (12%)\" for the saved address."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The fields fill from the pick, with the grey line \"Copied from ST-D-35 Abbeyfield Harvesting. Edit anything; ST-D-35 Abbeyfield Harvesting won't change.\" under Name.",
+     "Taxes reads \"HST BC (12%)\" and the checkbox \"Save to this customer's Ship To addresses\" is still ticked."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R4 S6-R8 S6-R9 S6-R12), SV-13631 (S5-R4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-other-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-36",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A one-off Ship To sits right after the customer row with its pencil",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-36 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-36 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-36 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-36 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-36 Marine\", \"ST-D-36-1\" whose Customer card \"Ship To\" is a one-off address \"ST-D-36 Boat Launch\" at 13211 Lakeshore Drive, Summerland, British Columbia V0H 1Z7, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached pictures st-p04-wo-oneoff-2-new.png, st-p04-wo-oneoff-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-36-1\".",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-36 Boat Launch\" with the hint \"13211 Lakeshore Drive, Summerland\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Row 1 is \"ST-D-36 Marine\" with \"This customer\".",
+     "Row 2 is \"ST-D-36 Boat Launch\" with grey \"Summerland, BC · HST BC (12%)\", the blue check mark, light-blue background and a pencil.",
+     "Then \"ST-D-36 Calgary Yard\" and \"ST-D-36 Kelowna Yard\" with pencils, a divider and \"+ Add Address\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R6), SV-13632 (S6-R1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-oneoff-2-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-oneoff-3-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-37",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Without Customers Create & Edit the work order list shows no pencils",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-37 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-37 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-37 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-37 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an open work order created for this test for \"ST-D-37 Marine\", \"ST-D-37-1\".",
+   "Open the attached picture st-p04-wo-limited-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-37-1\".",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"This customer\" as an editable field."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list shows the customer row, \"ST-D-37 Calgary Yard\" and \"ST-D-37 Kelowna Yard\" with their second lines.",
+     "No row has a pencil icon.",
+     "\"+ Add Address\" shows as the last row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N4 S5-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-limited-1-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-38",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Without Customers Create & Edit, Add Address has no Save checkbox",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-38 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-38 Marine\", \"ST-D-38-1\".",
+   "Open the attached picture st-p04-wo-limited-2-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-38-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with Name, Address 1, City, ZIP/Postal Code, State/Province, Country, Contact Phone and Taxes (enabled).",
+     "There is no \"Save to this customer's Ship To addresses\" checkbox; \"Cancel\" and \"Save\" sit directly under Taxes."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-limited-2-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-39",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A user who cannot change it sees Ship To read only, only when set",
+  "preconditions": [
+   "Sign in as a user whose role has permission to open work orders but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-39 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-39 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-39 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have two open work orders created for this test for \"ST-D-39 Marine\" (an admin does this): \"ST-D-39-1\" with \"ST-D-39 Kelowna Yard\" picked in its Customer card \"Ship To\" field, and \"ST-D-39-2\" left on \"This customer\".",
+   "Open the attached picture st-p04-wo-card-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-39-1\".",
+   "Click the Ship To value on the Customer card.",
+   "Open work order \"ST-D-39-2\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-39 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\" as plain text, with no down arrow or field border."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "No list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Customer card shows Contact, Phone and Authorizer but no \"Ship To\" line at all."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-card-3-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-40",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Picking a saved address updates the card and shows the tax toast",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-40 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-40 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-40 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-40 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-40 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-40 Marine\" after the default was set, \"ST-D-40-1\"; its Ship To starts on \"ST-D-40 Penticton job site\".",
+   "Open the attached picture st-p04-wo-pick-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-40-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-40 Calgary Yard\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-40 Penticton job site\" with the hint \"2150 Dartmouth Drive, Penticton\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The card shows \"ST-D-40 Calgary Yard\" with the hint \"7220 Fisher Street SE, Calgary\".",
+     "A green toast at the bottom right, with a white check-mark icon, reads \"Tax changed to GST (5%).\" and has a \"Close\" at its right.",
+     "The toast fades on its own after a few seconds."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R3), SV-13635 (S9-R1 S9-R4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-pick-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-41",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Work Order Log shows Ship To changed with old and new address",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'View History Logs', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-41 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-41 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-41 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-41 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-41 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default. (an admin does this setup).",
+   "Have a new open work order created for this test for \"ST-D-41 Marine\" after the default was set, \"ST-D-41-1\".",
+   "Open the attached picture st-p04-wo-log-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-41-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-41 Calgary Yard\".",
+   "Open the Work Order Log from the work order's menu."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"ST-D-41 Penticton job site\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The card shows \"ST-D-41 Calgary Yard\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Work Order Log\" window lists, newest first, a row with Event \"Ship To changed\", Line \"-\" and Details: bold \"Ship To:\" then \"ST-D-41 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6 → ST-D-41 Calgary Yard · 7220 Fisher Street SE · Calgary, Alberta T2H 2H8\".",
+     "A \"Tax overridden\" row with the same date and time reads \"Taxes: HST BC → GST\" and \"Rate: 12% → 5%\", with \"Taxes:\" and \"Rate:\" in bold.",
+     "Long Details text wraps inside the Details column; the Date and Time columns stay in place."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13638 (S12-R1 S12-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-log-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-42",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Change Customer resets Ship To and logs the change",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'View History Logs', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-42 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-42 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-42 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have a second customer created for this test, \"ST-D-42 Abbeyfield Harvesting\", with no saved Ship To addresses.",
+   "Have an open work order created for this test for \"ST-D-42 Marine\", \"ST-D-42-1\" with \"ST-D-42 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-change-customer-1-new.png, st-p04-wo-change-customer-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-42-1\".",
+   "Click the Change Customer icon at the top right of the Customer card.",
+   "Pick \"ST-D-42 Abbeyfield Harvesting\" in the Customer field.",
+   "Click \"Update Customer\".",
+   "Open the Work Order Log from the work order's menu."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-42 Kelowna Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Change Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Customer field reads \"ST-D-42 Abbeyfield Harvesting\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Customer card shows \"ST-D-42 Abbeyfield Harvesting\", \"Bill To\" \"This customer\" and \"Ship To\" \"This customer\" with no hint line."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The newest rows, all with the same time, are \"Customer changed\" (\"Customer: ST-D-42 Marine → ST-D-42 Abbeyfield Harvesting\", both names as blue underlined links), \"Tax overridden\" (\"Taxes: HST BC → GST\", \"Rate: 12% → 5%\") and \"Ship To changed\" (\"Ship To: ST-D-42 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7 → This customer\")."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13634 (S8-R4), SV-13638 (S12-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-change-customer-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-change-customer-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-43",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: An invoiced work order shows the Ship To read only with a tooltip",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-43 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-43 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-43 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-43 Marine\", \"ST-D-43-1\", with \"ST-D-43 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached picture st-p04-wo-invoiced-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-43-1\".",
+   "Hover over the Ship To value on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-43 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\", as plain text with no down arrow."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A dark grey tooltip with white text reads exactly \"This document is invoiced, so its Ship To can no longer change.\"",
+     "The tooltip shows just under the Ship To value and its text is fully readable."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-invoiced-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-44",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Clicking an invoiced Ship To shows a red error toast",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-44 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-44 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-44 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-44 Marine\", \"ST-D-44-1\", with \"ST-D-44 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached picture st-p04-wo-invoiced-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-44-1\".",
+   "Click the Ship To value on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-44 Kelowna Yard\" read only."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A red toast at the bottom right, with a white warning-triangle icon, reads \"This document is invoiced, so its Ship To can no longer change.\" and has a \"Close\" at its right.",
+     "No list opens."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-invoiced-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-45",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: The Ship To tax shows on the work order totals",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-45 Marine\", with a full Canadian address on file whose own Taxes setting is \"Default Tax Settings\".",
+   "Give \"ST-D-45 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-45 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-45 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-45 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-45 Marine\" after the default was set, \"ST-D-45-1\", with one approved line whose total before tax is $20.00.",
+   "Open the attached pictures st-p05-tax-on-1-new.png, st-p05-tax-on-2-new.png, st-p05-tax-hand-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-45-1\".",
+   "Open the Finance tab.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-45 Calgary Yard\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-45 Penticton job site\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The estimate's totals read Subtotal $20.00, \"HST BC (12%)\" $2.40 (20.00 × 12%), Total $22.40."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The totals now read Subtotal $20.00, \"GST (5%)\" $1.00 (20.00 × 5%), Total $21.00, Balance $21.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13634 (S8-R2 S8-R3), SV-13635 (S9-R1 S9-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-on-2-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-hand-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-46",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Picking This customer moves the tax back and shows the toast",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-46 Marine\", with a full Canadian address on file whose own Taxes setting is \"Default Tax Settings\".",
+   "Give \"ST-D-46 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-46 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-46 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-46 Marine\" after the default was set, \"ST-D-46-1\".",
+   "Open the attached picture st-p05-tax-this-customer-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-46-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click the \"ST-D-46 Marine\" row (\"This customer\")."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-46 Penticton job site\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The card shows \"Ship To\" \"This customer\" with no hint line.",
+     "A green toast with a white check-mark icon reads \"Tax changed to GST (5%).\" with \"Close\" at its right."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13635 (S9-R4 S9-R6)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-this-customer-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-47",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A tax changed by hand stays and no tax toast shows",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-47 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-47 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-47 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-47 Marine\", \"ST-D-47-1\", with one approved line whose total before tax is $20.00, and its tax changed by hand to \"GST\" on the Finance tab.",
+   "Open the attached pictures st-p05-tax-manual-1-new.png, st-p05-tax-manual-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-47-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-47 Kelowna Yard\".",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"This customer\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The card shows \"ST-D-47 Kelowna Yard\" with its hint line.",
+     "No \"Tax changed\" toast appears."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The totals read Subtotal $20.00, \"GST (5%)\" $1.00, Total $21.00; no \"HST BC\" line shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13635 (S9-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-manual-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-manual-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-48",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A tax-exempt customer shows no tax line whatever the Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-48 Marine\", with a full Canadian address on file whose own Taxes setting is \"Exempt\".",
+   "Give \"ST-D-48 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-48 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-48 Marine\", \"ST-D-48-1\", with one approved line whose total before tax is $20.00.",
+   "Open the attached picture st-p05-tax-exempt-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-48-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-48 Kelowna Yard\".",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"This customer\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The card shows \"ST-D-48 Kelowna Yard\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The totals read Subtotal $20.00 and Total $20.00 with no tax line between them."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13635 (S9-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-exempt-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-49",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Part sale Customer card shows Bill To then Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-49 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-49 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-49 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have an open part sale created for this test for \"ST-D-49 Marine\", \"ST-D-49-1\", with \"ST-D-49 Drop Ship Location\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p06-ps-card-1-before.png, st-p06-ps-card-2-after.png, st-p06-ps-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-49-1\".",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "After \"Authorizer\" the card shows \"Bill To\" \"This customer\", then \"Ship To\" \"ST-D-49 Drop Ship Location\" with the grey hint \"422 Macaw Avenue, Vancouver\".",
+     "The Add Asset card below starts after the hint line, with no overlap."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A list opens under the field, wider than the card: \"ST-D-49 Marine\" with \"This customer\"; \"ST-D-49 Drop Ship Location\" with grey \"Vancouver, BC · HST BC (12%)\", checked, highlighted and with a pencil; a divider; \"+ Add Address\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R1 S5-R2 S5-R3), SV-13632 (S6-R1 S6-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p06-ps-card-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p06-ps-card-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p06-ps-list-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-50",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Counter Sale part sale lists only the customer row and Add Address",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have an open part sale created for this test for the organization's Counter Sale customer, \"ST-D-50-1\".",
+   "Open the attached pictures st-p06-ps-counter-1-new.png, st-p06-ps-counter-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-50-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Bill To\" \"This customer\" and \"Ship To\" \"This customer\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list shows only the Counter Sale customer's row with \"This customer\" (checked), a divider and \"+ Add Address\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with no \"Save to this customer's Ship To addresses\" checkbox; \"Cancel\" and \"Save\" sit directly under Taxes."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-N5), SV-13627 (S1-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p06-ps-counter-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p06-ps-counter-2-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-51",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Asset page shows Ship To after Drivetrain",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-51 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-51 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-51 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an asset created for this test for \"ST-D-51 Marine\", unit \"ST-D-51-A\", with \"ST-D-51 Vernon Yard\" picked in Edit Asset's \"Ship To\" field (an admin does this).",
+   "Open the attached pictures st-p07-asset-page-1-before.png, st-p07-asset-page-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the asset page of unit \"ST-D-51-A\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "In the asset details, directly after \"Drivetrain:\", a line shows bold \"Ship To:\" followed by \"ST-D-51 Vernon Yard\".",
+     "A long value wraps under itself inside the details card; \"Fault Codes Lookup\" stays below it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-page-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-page-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-52",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Asset shows Ship To above Notes with its help line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-52 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-52 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-52 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an asset created for this test for \"ST-D-52 Marine\", unit \"ST-D-52-A\", with \"ST-D-52 Vernon Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p07-asset-edit-1-before.png, st-p07-asset-edit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the asset page of unit \"ST-D-52-A\".",
+   "Click the edit icon on the asset details card."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The asset details show \"Ship To: ST-D-52 Vernon Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Edit Asset\" shows a full-width \"Ship To\" field after the Licence Plate and Color row and before Notes, reading \"ST-D-52 Vernon Yard\".",
+     "Under it a grey line reads \"New work orders and part sales with this asset ship to this address. Existing ones don't change.\"",
+     "The red \"Delete\" and blue \"Save\" buttons stay at the bottom."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R1 S7-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-edit-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-edit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-53",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: New Asset shows Ship To on This customer with its help line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can create assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-53 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p07-asset-new-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-53 Marine\".",
+   "Open the Assets tab.",
+   "Click \"New Asset\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The asset list shows."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"New Asset\" shows a full-width \"Ship To\" field after Licence Plate and Color, reading \"This customer\", with the grey help line \"New work orders and part sales with this asset ship to this address. Existing ones don't change.\" under it, then Notes and \"Save\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R1 S7-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-new-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-54",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Asset Ship To list shows the customer default and no pencils",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-54 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-54 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-54 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-54 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-54 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). Pick \"ST-D-54 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have an asset created for this test for \"ST-D-54 Marine\", unit \"ST-D-54-A\", with \"ST-D-54 Vernon Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p07-asset-list-1-new.png, st-p11-dark-lists-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-54-A\".",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Asset\" shows \"Ship To\" \"ST-D-54 Vernon Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list's first row is \"ST-D-54 Marine\" with grey \"This customer · ST-D-54 Penticton job site\" under it.",
+     "Then \"ST-D-54 Calgary Yard\", \"ST-D-54 Penticton job site\" and \"ST-D-54 Vernon Yard\" (checked, highlighted) with their grey second lines and no pencil icons.",
+     "A divider, then \"+ Add Address\" last; the list is as wide as the field."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R3 S7-R6), SV-13632 (S6-R1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-list-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-lists-2-dark.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-55",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A held address in Edit Asset shows checked with a pencil until Save",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-55 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-55 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-55 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an asset created for this test for \"ST-D-55 Marine\", unit \"ST-D-55-A\".",
+   "Open the attached pictures st-p07-asset-add-1-new.png, st-p07-asset-add-2-new.png, st-p07-asset-add-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-55-A\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-55 Fort Smith Job Site\" in Name.",
+   "Type \"88 McDougal Road\" in Address 1.",
+   "Type \"Fort Smith\" in City.",
+   "Type \"X0E 0P0\" in ZIP/Postal Code.",
+   "Pick \"Northwest Territories\" in State/Province.",
+   "Click \"Save\" in the \"Add Address\" window.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Asset\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens with no \"Save to this customer's Ship To addresses\" checkbox."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Name is filled."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Address 1 is filled."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "City is filled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "ZIP/Postal Code reads \"X0E 0P0\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province reads \"Northwest Territories\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Add Address\" closes and the \"Ship To\" field of \"Edit Asset\" reads \"ST-D-55 Fort Smith Job Site\", with the help line under it."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The list shows the customer row and \"ST-D-55 Vernon Yard\" with no pencil, then \"ST-D-55 Fort Smith Job Site\" with grey \"Fort Smith, NT\", the blue check mark and a pencil, last before the divider and \"+ Add Address\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R5 S7-R6)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-add-1-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-add-2-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-add-3-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-56",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Asset hides Ship To when there is nothing to pick",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-56 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have an asset created for this test for \"ST-D-56 Marine\", unit \"ST-D-56-A\", with no Ship To.",
+   "Open the attached picture st-p07-asset-hidden-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-56-A\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Asset\" shows the Licence Plate and Color row followed directly by Notes; there is no \"Ship To\" field and no Ship To help line."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-hidden-1-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-57",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Picking only, the asset list has no Add Address and no pencils",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-57 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-57 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-57 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-57 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an asset created for this test for \"ST-D-57 Marine\", unit \"ST-D-57-A\", with \"ST-D-57 Vernon Yard\" picked in its \"Ship To\" field (an admin does this).",
+   "Open the attached picture st-p07-asset-pick-only-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-57-A\".",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Asset\" shows \"Ship To\" \"ST-D-57 Vernon Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list shows the customer row, \"ST-D-57 Calgary Yard\" and \"ST-D-57 Vernon Yard\" (checked).",
+     "No row has a pencil, and there is no divider and no \"+ Add Address\" row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13633 (S7-R1a S7-N2), SV-13632 (S6-N4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p07-asset-pick-only-1-limited.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-58",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-58 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-58 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-58 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location has a Remit To address set.",
+   "Have a work order created for this test for \"ST-D-58 Marine\", \"ST-D-58-1\", with \"ST-D-58 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-invoice-1-before.png, st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-1-before.png, st-p08-doc-legacy-invoice-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-58-1\"'s Finance tab.",
+   "Open the invoice's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open work order \"ST-D-58-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the invoice."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Under \"ADDRESSES\" three separate white boxes with rounded corners and thin grey borders sit side by side: \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\", headed in small grey capitals.",
+     "The \"SHIP TO\" box shows \"ST-D-58 Kelowna Yard\" in bold, then \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\" and \"(250) 555-0101\", one per line.",
+     "The province and postal code stay together on one line; no text runs into the next box."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Bill To\" prints at the left, \"Ship To\" in the middle with its lines centred, \"Remit Payment To\" at the right.",
+     "The Ship To block shows the same four lines, the province and postal code together on one line."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R1 S11-R2 S11-R3 S11-R4 S11-R6 S11-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-59",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Customer, Bill To and Ship To print a full-width Ship To banner",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-59 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-59 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-59 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location has a Remit To address set.",
+   "Have a second customer created for this test, \"ST-D-59 Payer\", with a full address on file.",
+   "Have a work order created for this test for \"ST-D-59 Marine\", \"ST-D-59-1\", with \"ST-D-59 Payer\" picked as its Bill To and \"ST-D-59 Kelowna Yard\" picked in its Customer card \"Ship To\" field, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-four-1-before.png, st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-modern-four-3-billto-shipto.png, st-p08-doc-legacy-four-1-before.png, st-p08-doc-legacy-four-2-billto-only.png, st-p08-doc-legacy-four-3-billto-shipto.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-59-1\"'s Finance tab.",
+   "Open the invoice's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open work order \"ST-D-59-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the invoice."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The three boxes \"CUSTOMER\", \"BILL TO\" and \"REMIT PAYMENT TO\" print side by side.",
+     "Under them a full-width rounded box headed \"SHIP TO\" shows one line: \"ST-D-59 Kelowna Yard · 4410 Industrial Way · Kelowna, British Columbia V1X 7K5 · (250) 555-0101\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Customer\" left, \"Bill To\" centred in the middle, \"Remit Payment To\" right; under them a full-width box with a thin grey border, headed \"Ship To\" in bold, holding the same text, wrapping onto a second line only if it does not fit on one."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R1 S11-R5)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-four-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-four-2-billto-only.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-four-3-billto-shipto.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-four-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-four-2-billto-only.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-four-3-billto-shipto.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-60",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Modern and legacy estimates print the current Ship To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-60 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-60 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-60 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location has a Remit To address set.",
+   "Have an open work order created for this test for \"ST-D-60 Marine\", \"ST-D-60-1\" with \"ST-D-60 Kelowna Yard\" picked in its Customer card \"Ship To\" field (status Estimate or Approved, not invoiced).",
+   "Open the attached pictures st-p08-doc-modern-estimate-1-before.png, st-p08-doc-modern-estimate-2-after.png, st-p08-doc-legacy-estimate-1-before.png, st-p08-doc-legacy-estimate-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-60-1\"'s Finance tab.",
+   "Download the estimate's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Download the estimate's PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the estimate."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Under \"ADDRESSES\" three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; the \"SHIP TO\" box shows \"ST-D-60 Kelowna Yard\", \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\", \"(250) 555-0101\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Bill To\" left, \"Ship To\" centred in the middle with the same four lines, \"Remit Payment To\" right."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2 S11-R3 S11-R6 S11-R7 S11-R10)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-estimate-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-estimate-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-estimate-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-estimate-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-61",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Part sale invoice prints the Ship To box and block",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-61 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-61 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-61 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a part sale created for this test for \"ST-D-61 Marine\", \"ST-D-61-1\", with one part at $40.00 and \"ST-D-61 Drop Ship Location\" picked in its Customer card \"Ship To\" field, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-partsale-1-before.png, st-p08-doc-modern-partsale-2-after.png, st-p08-doc-legacy-partsale-1-before.png, st-p08-doc-legacy-partsale-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-61-1\"'s Finance tab.",
+   "Open the invoice's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open part sale \"ST-D-61-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab shows the invoice."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; \"SHIP TO\" shows \"ST-D-61 Drop Ship Location\" in bold, \"422 Macaw Avenue\" and \"Vancouver, British Columbia V6B 1A1\", with no phone line.",
+     "The \"Terms\" pill and the \"PARTS\" section follow below, unchanged."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Bill To\" left, \"Ship To\" centred in the middle (\"ST-D-61 Drop Ship Location\", \"422 Macaw Avenue\", \"Vancouver, British Columbia V6B 1A1\"), \"Remit Payment To\" right."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2 S11-R7)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-partsale-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-partsale-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-partsale-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-partsale-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-62",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Batch invoice adds the Ship To block beside Bill To",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can create batch invoices.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-62 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-62 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-62 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Have a batch invoice created for this test for \"ST-D-62 Marine\" from a work order whose Customer card \"Ship To\" was \"ST-D-62 Kelowna Yard\" before invoicing.",
+   "Open the attached pictures st-p08-doc-batch-1-before.png, st-p08-doc-batch-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the batch invoice's PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Bill To\" prints at the left and \"Ship To\" beside it, with \"ST-D-62 Kelowna Yard\", \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\" and \"(250) 555-0101\" one per line.",
+     "The Bill To block is not moved, hidden or relabelled, and the two blocks do not overlap."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R6 S11-R7 S11-N3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-batch-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-batch-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-63",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Credit memo prints Credit To and Ship To side by side",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can issue credits.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-63 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-63 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-63 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-63 Marine\", \"ST-D-63-1\", with \"ST-D-63 Kelowna Yard\" picked in its Customer card \"Ship To\" field, invoiced, and a credit issued from that invoice.",
+   "Open the attached pictures st-p08-doc-modern-credit-1-before.png, st-p08-doc-modern-credit-2-after.png, st-p08-doc-legacy-credit-1-before.png, st-p08-doc-legacy-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the credit's PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open the credit's PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Under \"ADDRESSES\" two boxes sit side by side: \"CREDIT TO\" and \"SHIP TO\"; \"SHIP TO\" shows \"ST-D-63 Kelowna Yard\" in bold, \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\", \"(250) 555-0101\".",
+     "The credit number, status and invoice number row follows below, unchanged."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Credit To\" prints at the left and \"Ship To\" beside it with the same four lines."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R7 S11-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-credit-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-credit-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-credit-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-credit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-64",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Part sale credit prints Credit To and Ship To boxes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can issue credits.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-64 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-64 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-64 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a part sale created for this test for \"ST-D-64 Marine\" with \"ST-D-64 Drop Ship Location\" picked in its Customer card \"Ship To\" field, invoiced, and a part sale credit issued from that invoice.",
+   "Open the attached pictures st-p08-doc-partsale-credit-1-before.png, st-p08-doc-partsale-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the part sale credit's PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Under \"ADDRESSES\" two boxes: \"CREDIT TO\" and \"SHIP TO\"; \"SHIP TO\" shows \"ST-D-64 Drop Ship Location\" in bold, \"422 Macaw Avenue\", \"Vancouver, British Columbia V6B 1A1\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R7 S11-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-partsale-credit-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-partsale-credit-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-65",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Print Work Order shows a Ship To row after Company",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-65 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-65 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-65 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-65 Marine\", \"ST-D-65-1\" with \"ST-D-65 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p08-doc-print-wo-1-before.png, st-p08-doc-print-wo-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-65-1\".",
+   "Click \"Print Work Order\" in the work order's menu."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-65 Kelowna Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Directly after \"Company:\" a row reads bold \"Ship To:\" followed by the address on one line: \"ST-D-65 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7\".",
+     "When it is too long for the column it wraps under itself beside the label, not under \"Ship To:\".",
+     "The asset details column on the right does not move into it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R9)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-print-wo-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-print-wo-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-66",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Long and special-character Ship To names stay inside printed blocks",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-66 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-66 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-66 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" (200 Industrial Way Building 7 Rear Gate, Fort Saskatchewan, Alberta T8L 1A2, Taxes \"GST (5%)\"); \"ST-D-66 A&B O'Neil [less-than sign]1[greater-than sign] & Sons Yard\" with one double-quote character typed at the end (300 Main Street, Fort Saskatchewan, Alberta T8L 1A3, Taxes \"GST (5%)\").",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Have two work orders created for this test for \"ST-D-66 Marine\": \"ST-D-66-1\" with the no-spaces address picked in its Customer card \"Ship To\" field, and \"ST-D-66-2\" with the special-character address picked; invoice both.",
+   "Open the attached pictures st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-66-1\"'s invoice PDF.",
+   "Open work order \"ST-D-66-2\"'s invoice PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open work order \"ST-D-66-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The long name and every address line stay inside the \"SHIP TO\" box: nothing runs into the \"REMIT PAYMENT TO\" box or past the page edge, and \"Alberta T8L 1A2\" stays together on one line."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"SHIP TO\" box shows the name exactly as saved: &, ', [less-than sign], [greater-than sign] and the double quote appear as typed, not as codes."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The centred Ship To block stays between \"Bill To\" and \"Remit Payment To\" without overlapping either."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R2 S11-R3 S11-R6)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-67",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Finance tab estimate shows Ship To in the middle block",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-67 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-67 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-67 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\").",
+   "Have an open work order created for this test for \"ST-D-67 Marine\", \"ST-D-67-1\" with \"ST-D-67 Calgary Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-pick-2-new.png, st-p05-tax-manual-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-67-1\".",
+   "Open the Finance tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" \"ST-D-67 Calgary Yard\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The estimate on screen shows \"Bill To\" at the left, \"Ship To\" in the middle and \"Remit Payment To\" at the right.",
+     "The middle block reads \"ST-D-67 Calgary Yard\", \"7220 Fisher Street SE\", \"Calgary, Alberta T2H 2H8\", with its lines centred."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-R6 S11-R10)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-pick-2-new.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-manual-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-68",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Sales Tax Collected shows a Ship To column after Customer",
+  "preconditions": [
+   "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can open reports.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-68 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-68 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-68 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\").",
+   "Have a work order created for this test for \"ST-D-68 Marine\", \"ST-D-68-1\", with \"ST-D-68 Calgary Yard\" picked in its Customer card \"Ship To\" field, then invoiced and paid in full this month, and at least one other invoice paid this month with no Ship To.",
+   "Open the attached pictures st-p09-report-sales-tax-1-before.png, st-p09-report-sales-tax-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open Reports > Sales Tax Collected.",
+   "Set Date Range to \"This month\".",
+   "Click the \"Ship To\" column heading."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The report opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The headings read Invoice Status, Invoice Created Date, Invoice Paid Date, Invoice Number, Customer, \"Ship To\", Labor Total, Parts Total, Shop Supply Total, Invoice Subtotal, Taxes, Invoice Total.",
+     "The row of invoice \"ST-D-68-1\" shows \"Calgary, Alberta\" under \"Ship To\"; invoices with no Ship To show it blank.",
+     "Note the Total at the bottom right."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The rows re-order by Ship To; the headings and columns keep their places, and the Total at the bottom right is unchanged."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13638 (S12-R4 S12-N2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p09-report-sales-tax-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p09-report-sales-tax-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-69",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Edit Customer with no saved addresses shows both fields on This customer",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-69 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Open the attached pictures st-p10-rd-edit-customer-1-before.png, st-p10-rd-edit-customer-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-69 Marine\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "After the Credit Terms and Credit Limit row, \"Bill Invoices To\" reads \"This customer\" with its grey help line, then \"Ship To\" reads \"This customer\" with the grey help line \"New work orders and part sales ship to this address. Existing ones don't change.\"",
+     "Sales Representative, Default Labor Rate and the rest of the window follow in their usual order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13627 (S1-R1 S1-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-edit-customer-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-edit-customer-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-70",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Documents with no Ship To print as they did before",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-70 Marine\", with a full Canadian address on file.",
+   "Have a work order created for this test for \"ST-D-70 Marine\", \"ST-D-70-1\", left on Ship To \"This customer\", then invoiced.",
+   "Open the attached pictures st-p10-rd-docs-1-before.png, st-p10-rd-docs-2-after.png, st-p10-rd-docs-3-before.png, st-p10-rd-docs-4-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-70-1\"'s invoice PDF.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open work order \"ST-D-70-1\"'s invoice PDF again.",
+   "Set the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Under \"ADDRESSES\" one joined box with two halves, \"BILL TO\" and \"REMIT PAYMENT TO\", separated by a thin line; no \"SHIP TO\" box or banner prints."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The setting reads legacy."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Bill To\" prints at the left and \"Remit Payment To\" at the right; nothing prints in the middle and no \"Ship To\" heading appears."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The setting reads modern."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13637 (S11-N1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-docs-1-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-docs-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-docs-3-before.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p10-rd-docs-4-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-71",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Ship To lists are readable in dark mode",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the app is set to dark mode for your user.",
+   "Have a customer created for this test, \"ST-D-71 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-71 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-71 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-71 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-71 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-71 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have an open work order created for this test for \"ST-D-71 Marine\", \"ST-D-71-1\" with \"ST-D-71 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Have an asset created for this test for \"ST-D-71 Marine\", unit \"ST-D-71-A\", with \"ST-D-71 Calgary Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p11-dark-lists-1-dark.png, st-p11-dark-lists-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-71-1\".",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Open \"Edit Asset\" for unit \"ST-D-71-A\".",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The page shows dark backgrounds with light text."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list has a dark background; names are white and second lines light grey, all readable.",
+     "The current row \"ST-D-71 Kelowna Yard\" shows blue text and a blue check mark on a slightly lighter band; pencils are light grey."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Edit Asset\" shows dark fields with light text."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The asset list shows the customer row \"This customer · ST-D-71 Penticton job site\" and the saved rows in readable light text, \"ST-D-71 Calgary Yard\" in blue with its check mark, then \"+ Add Address\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R1 S6-R2 S6-R3), SV-13633 (S7-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-lists-1-dark.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-lists-2-dark.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-72",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Add Address and the customer card are readable in dark mode",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the app is set to dark mode for your user.",
+   "Have a customer created for this test, \"ST-D-72 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-72 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-72 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-72 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a second customer created for this test, \"ST-D-72 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-72 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p11-dark-window-1-dark.png, st-p11-dark-window-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-72 Marine\".",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-72 Abbeyfield Harvesting · ST-D-72 Drop Ship Location\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows \"Ship To\" and \"ST-D-72 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\" in light text, with a blue \"Change\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Edit Customer\" opens with dark fields."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"FROM OTHER CUSTOMERS\" list opens, readable on its dark background."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The grey line \"Copied from ST-D-72 Abbeyfield Harvesting. Edit anything; ST-D-72 Abbeyfield Harvesting won't change.\" shows under Name, with the first customer name in bold light grey, readable against the dark window.",
+     "Field labels and values are light and readable; \"Cancel\" grey, \"Save\" blue."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R12), SV-13628 (S2-R1 S2-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-window-1-dark.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-window-2-dark.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-73",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Opening and closing the card Ship To list leaves the card in place",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-73 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-73 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-73 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-73 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-73 Marine\", \"ST-D-73-1\" with \"ST-D-73 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-card-2-after.png, st-p04-wo-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-73-1\".",
+   "Take a screenshot of the Customer card.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Press Escape."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The card shows Contact, Phone, Authorizer, \"Bill To\", \"Ship To\" \"ST-D-73 Kelowna Yard\" and the hint \"1855 Kirschner Road, Kelowna\", then the asset card."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The screenshot is saved."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The list opens over the page; the labels \"Bill To\" and \"Ship To\", the hint line and the asset card stay at the same positions as in the screenshot."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list closes and the card matches the screenshot exactly."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13631 (S5-R1 S5-R2 S5-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-card-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p04-wo-list-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-74",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Long and special-character customer names stay inside the suggestions",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Have a customer created for this test, \"ST-D-74 Marine\", with a full Canadian address on file.",
+   "Have three customers created for this test: \"ST-D-74 Zephyrvale Northern Plains Heavy Truck and Trailer Repair Services West\"; \"ST-D-74 ZephyrvaleNorthernPlainsHeavyTruckAndTrailerRepairServicesEast\"; \"ST-D-74 Zephyrvale A&B O'Neil [less-than sign]1[greater-than sign] & Sons\" with one double-quote character typed at the end. Give each a full address at 100 Main Street, Fort Saskatchewan, Alberta, with different postal codes T8L 1B1, T8L 1B2, T8L 1B3.",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Open the attached picture st-p02-customer-other-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-74 Marine\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"zephyrvale\" in Name."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Edit Customer\" opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Address\" opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"FROM OTHER CUSTOMERS\" list shows the three customers A to Z.",
+     "A line 1 too long for the list ends in \"…\" and never runs past the list's right edge or over line 2.",
+     "Each line 2 (\"100 Main Street, Fort Saskatchewan, AB\") is fully readable and wraps if needed.",
+     "The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13632 (S6-R7 S6-R8)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-other-1-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-75",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: A long Ship To city keeps the Sales Tax report columns in place",
+  "preconditions": [
+   "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can open reports.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-75 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-75 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-75 River Yard\" (1 River Road, Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec J0L 2B0, Taxes \"GST (5%)\").",
+   "Have a work order created for this test for \"ST-D-75 Marine\" with \"ST-D-75 River Yard\" picked in its Customer card \"Ship To\" field, then invoiced and paid in full this month.",
+   "Open the attached picture st-p09-report-sales-tax-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open Reports > Sales Tax Collected.",
+   "Set Date Range to \"This month\".",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The report opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice's \"Ship To\" cell reads \"Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec\", wrapped inside its own cell or shortened with \"…\"; it never runs into the \"Labor Total\" column.",
+     "Every column heading through \"Invoice Total\" stays visible and in place."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The headings keep their order and nothing overlaps; any sideways scrolling happens inside the table, never for the whole page."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13638 (S12-R4)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p09-report-sales-tax-2-after.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "ST-D-76",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Printed Ship To city line breaks the postal code onto a new line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "Have a customer created for this test, \"ST-D-76 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-76 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-76 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location has a Remit To address set.",
+   "Have a work order created for this test for \"ST-D-76 Marine\", \"ST-D-76-1\", with \"ST-D-76 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-2-after.png, st-p05-tax-manual-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-76-1\"'s invoice PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "In the \"SHIP TO\" box the city line prints as drawn: \"Kelowna, British Columbia V1X\" on one line and \"7K5\" alone on the next, then \"(250) 555-0101\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (design question)",
+  "refs": "SV-13637 (S11-R2)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-modern-invoice-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p08-doc-legacy-invoice-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p05-tax-manual-1-new.png"
+  ],
+  "held": true,
+  "hold_reason": "Design question Q-B1 (the design pictures split the postal code; PRD S11-R2 prints \"City, State/Province ZIP/Postal\" as one line)."
+ },
+ {
+  "key": "ST-D-77",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Customer page Ship To address runs over several lines",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-77 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-77 Marine\" these saved Ship To addresses (Edit Customer > Ship To > Add Address, then Save): \"ST-D-77 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-77 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-page-2-after.png, st-p11-dark-window-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-77 Marine\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Under the bold \"Ship To\" label the address runs over three lines as drawn: \"ST-D-77 Penticton job site · 2150 Dartmouth\" / \"Drive · Penticton, British Columbia\" / \"V2A 7W6\", followed by the blue \"Change\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (design question)",
+  "refs": "SV-13628 (S2-R1)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-page-2-after.png",
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p11-dark-window-2-dark.png"
+  ],
+  "held": true,
+  "hold_reason": "Design question Q-B2 (PRD S2-R1 says \"the address on one line\"; the design wraps it inside the card)."
+ },
+ {
+  "key": "ST-D-78",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Design — how it looks",
+  "title": "Design: Add Address from New Customer starts on the Country picked there",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Start on the Customers page.",
+   "Open the attached picture st-p02-customer-new-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click \"New Customer\".",
+   "Type \"ST-D-78 Lakeshore Supply\" in Name.",
+   "Pick \"United States\" in Country.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"New Customer\" opens with Country \"Canada\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Name reads \"ST-D-78 Lakeshore Supply\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Country reads \"United States\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Ship To list opens with \"ST-D-78 Lakeshore Supply\" and \"This customer\" first, then the divider and \"+ Add Address\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Add Address\" opens over \"New Customer\" with Country reading \"United States\".",
+     "The other fields are empty and Taxes reads \"Default Tax Settings\"; grey \"Cancel\" and blue \"Save\" sit at the bottom right."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+  "refs": "SV-13629 (S3-R19), SV-13627 (S1-R3)",
+  "pictures": [
+   "build/founder-mode/ship-to/design-2026-12-07/shots/st-p02-customer-new-3-new.png"
+  ],
+  "held": false,
+  "hold_reason": null
+ }
+]
