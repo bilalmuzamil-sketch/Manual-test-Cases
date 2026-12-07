@@ -1,0 +1,43 @@
+{
+ "claim": "A customer whose stored credit term is \"NET 30\" shows \"Net 30\" on its customer card on Staging (with the Credit Terms release); the story says the card shows the stored text \"NET 30\". Production (before the release) shows \"NET 30\".",
+ "title": "Customer Card Shows \"Net 30\" for a Customer Stored as \"NET 30\"",
+ "sides": {
+  "test": {
+   "environment": "staging",
+   "build": "v26.48.2-6004479",
+   "location": "ZZAUTOTEST Location Empty",
+   "location_tz": "Asia/Karachi",
+   "browser_tz": "Asia/Karachi",
+   "app_tz_setting": "Asia/Karachi",
+   "session_tz": "Asia/Karachi",
+   "observed_on": "2026-12-07",
+   "screenshots": [
+    "staging-card.png"
+   ]
+  },
+  "reference": {
+   "environment": "production",
+   "build": "production (pre-release)",
+   "location": "ZZAUTOTEST Location Empty",
+   "location_tz": "Asia/Karachi",
+   "browser_tz": "Asia/Karachi",
+   "app_tz_setting": "Asia/Karachi",
+   "session_tz": "Asia/Karachi",
+   "observed_on": "2026-12-07",
+   "screenshots": [
+    "production-card.png"
+   ]
+  }
+ },
+ "contradicting_statements": [],
+ "disprove_attempt": "DISPROVE.md",
+ "jira_search": {
+  "jql": "project = SV AND (text ~ \"NET 30\" OR summary ~ \"credit term card\" OR summary ~ \"stored\") AND updated >= -30d",
+  "date": "2026-12-07",
+  "read_every_result": true
+ },
+ "latest_results_read": [
+  "333970",
+  "334077"
+ ]
+}

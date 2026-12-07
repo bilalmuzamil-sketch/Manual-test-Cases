@@ -1,0 +1,47 @@
+{
+ "333970": {
+  "case_id": 724098,
+  "status": "Failed",
+  "ticket": "SV-13889",
+  "ticket_status": "Open, assigned to Parth Fadadu",
+  "head": "Failed at step 2: the customer card shows \"Net 30\", not the stored text \"NET 30\".",
+  "source": "Story SV-11680 (Story 11, read live 7 Dec 2026), S11-E2: \"Customers whose stored term has an odd spelling (for example \"NET 30\") keep that stored text; they count under the matching term on the page and show their stored text on the card.\" Acceptance criterion: \"their card shows \"NET 30\" (S11-E2).\"",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Failed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Set up: customer A = C44601 1790968807095, stored before the release as \"NET 30\" (the record still holds \"NET 30\").",
+   "Do: open customer A's customer page (Customers, then the name).",
+   "**You see: Credit term reads \"Net 30\".**",
+   "**The test says: the card reads \"NET 30\", the stored text.**",
+   "Production (old code, 7 Dec 2026): a customer stored as \"NET 30\" shows \"NET 30\" on its card - the release changed what the card shows.",
+   "Step 1 is fine: the Net 30 row counts 398 = 367 customers stored as Net 30 + all 31 stored as NET 30."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics5/970-02.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics5/970-03-prod.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics5/970-01.png"
+  ]
+ },
+ "334077": {
+  "case_id": 10005502,
+  "status": "Failed",
+  "ticket": "SV-13889",
+  "ticket_status": "Open, assigned to Parth Fadadu",
+  "head": "Failed at step 3: after the save the card shows \"Net 30\", not the stored text \"NET 30\".",
+  "source": "Story SV-11680 (Story 11, read live 7 Dec 2026), S11-E2: \"Customers whose stored term has an odd spelling (for example \"NET 30\") keep that stored text; they count under the matching term on the page and show their stored text on the card.\"",
+  "build": "staging v26.48.2-6004479",
+  "site_line": "Failed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919), 7 Dec 2026, signed in as Admin.",
+  "lines": [
+   "Set up: CT-V10-10 Customer = C44601 1790972167424, stored before the release as \"NET 30\".",
+   "Do: Edit Customer, replace the phone with (403) 555-0544, Save.",
+   "**You see: the window closes, the new phone shows, but Credit term reads \"Net 30\".**",
+   "**The test says: the card still reads \"NET 30\", the stored text.**",
+   "The save itself kept the stored text: the record still holds \"NET 30\" after the save - only the card shows it differently.",
+   "Production (old code, 7 Dec 2026): a customer stored as \"NET 30\" shows \"NET 30\" on its card."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics5/077-01.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics5/970-03-prod.png"
+  ]
+ }
+}

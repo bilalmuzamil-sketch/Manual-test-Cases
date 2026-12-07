@@ -16,6 +16,7 @@ Each ticket: Story Defect · parent = owning story · Medium · relates-to link 
 | 9 | [SV-13847](https://shopview.atlassian.net/browse/SV-13847) | Empty Inactive tab: "No inactive terms" at the left instead of centred | SV-11670 | 334031 · https://tms.shopview.com/cases/724164 | 4 Dec, standing "file as found" (Credit Terms) |
 | 10 | [SV-13859](https://shopview.atlassian.net/browse/SV-13859) | COD row menu with one item is 260 px wide; design 158 px, as wide as its one item | SV-11671 | 334034 · https://tms.shopview.com/cases/724167 | 4 Dec, standing "file as found" (Credit Terms) |
 | 11 | [SV-13860](https://shopview.atlassian.net/browse/SV-13860) | Edit Customer: a 31-character inactive term name is cut off with "..." in the Credit Terms field | SV-11674 | 333894 · https://tms.shopview.com/cases/724015 | 4 Dec, standing "file as found" (Credit Terms) |
+| 12 | [SV-13889](https://shopview.atlassian.net/browse/SV-13889) | Customer card shows "Net 30" for a customer stored as "NET 30" (S11-E2: card shows the stored text) — Staging; production shows "NET 30" (Rule 143 gate PASS, `run66/cmp-net30/`) | SV-11680 | 333970 · https://tms.shopview.com/cases/724098 ; 334077 · https://tms.shopview.com/cases/10005502 | 7 Dec, standing "file as found" (Credit Terms); assigned Parth |
 
 ## Status read live on 7 Dec 2026
 | Ticket | Status | Developer | What happened | Test now |

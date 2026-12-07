@@ -14,7 +14,7 @@ for iid, r in plan.items():
     st = r['status'].lower(); assert st in ST and r.get('pictures') and r.get('head')
     L = f"https://shopview.atlassian.net/browse/{r['ticket']}"
     body = [f'Follow the status here {L}', r['head']] + (['Fails against: ' + r['source']] if st == 'failed' else []) + \
-           [f"{r['status']} on the QA site sv-11638-credit-te-fedc26 (build {r['build']}), signed in as {r.get('who', 'Admin')}."] + ['- ' + x for x in r['lines']] + \
+           [r.get('site_line') or f"{r['status']} on the QA site sv-11638-credit-te-fedc26 (build {r['build']}), signed in as {r.get('who', 'Admin')}."] + ['- ' + x for x in r['lines']] + \
            [f"- Ticket: {r['ticket']} {L} ({r.get('ticket_status', 'Open')}).", '- Annotated screenshots attached.']
     j = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': ST[st], 'comment': '\n'.join(body), 'version': r['build'], 'defects': r['ticket']}), f'{B}/run-items/{iid}/results'])
     if 'id' not in j: print('FAILED', iid, j); continue
