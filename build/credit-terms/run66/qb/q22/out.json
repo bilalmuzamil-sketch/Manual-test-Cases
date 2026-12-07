@@ -1,0 +1,126 @@
+{
+ "reqs": [
+  [
+   "GET",
+   "https://appcenter.intuit.com/connect/oauth2?client_id=…&scope=com.intuit.quickbooks.accounting+openid+profile+email+phone+address&redirect_uri=https%3A%2F%2Fapp.staging.shopview.com%2Fquickbooks-auth-code&response_type=c",
+   ""
+  ],
+  [
+   "GET",
+   "https://appcenter.intuit.com/connect/oauth2?client_id=…&scope=com.intuit.quickbooks.accounting%20openid%20profile%20email%20phone%20address&redirect_uri=https%3A%2F%2Fapp.staging.shopview.com%2Fquickbooks-auth-code&respo",
+   ""
+  ],
+  [
+   "GET",
+   "https://appcenter.intuit.com/app/connect/oauth2?client_id=…&scope=com.intuit.quickbooks.accounting%20openid%20profile%20email%20phone%20address&redirect_uri=https%3A%2F%2Fapp.staging.shopview.com%2Fquickbooks-auth-code&r",
+   ""
+  ],
+  [
+   "POST",
+   "https://appconnections-aws.api.intuit.com/api/v2/connections/preauthorizations",
+   "{\"client_id\":\"ABv21EE3PltqzsZt5579C3TD5XVXnhe5t1ZCuscGKHRUapMjb2\",\"scope\":\"com.intuit.quickbooks.accounting openid profile email phone address\",\"redirect_uri\":\"https://app.staging.shopview.com/quickbooks-auth-code\",\"response_type\":\"code\",\"state\":\"HYDYL\",\"code_challenge\":null,\"code_challenge_method\":null}"
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/i",
+   "{\"timestamp\":\"2026-12-07T10:55:49.370Z\",\"integrations\":{\"Segment.io\":true,\"Actions Amplitude\":{\"session_id\":1796640950419}},\"type\":\"identify\",\"userId\":\"13328b447e8186d4f4ea41ccb78d94059b2\",\"traits\":{\"event_sender_asset_id\":\"7569442666011501649\",\"event_sender_name\":\"web-shell\",\"page_track_seq_num\":1,\"platform\":\"web\",\"event\":\"unknown:unknown\",\"env\":\"prod\",\"pseudonym_id\":\"13328b447e8186d4f4ea41ccb78d"
+  ],
+  [
+   "POST",
+   "https://authz-decision.api.intuit.com/v2/authorize",
+   "{\"action\":{\"id\":\"read\"},\"resource\":{\"id\":\"irn:intuit:uxfabric:webApplication\"}}"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"level\":\"info\",\"message\":\"Shell - successfully initialized RUM module\",\"component\":\"IntuitLoggingSDK\",\"env\":\"prod\",\"eventType\":\"LOGGING\",\"oilProps\":{\"timestamp\":1796640949155,\"destination\":[\"Intuit.shell.appfhostedshell\",\"Intuit.app.devtools.developerappsconnectionexperience\"]},\"msgProps\":{\"isShellLog\":true},\"appProps\":null,\"context\":{\"pluginId\":\"\",\"widgetId\":\"\",\"widgetInstanceId\":\"\",\"consumingW"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"name\":\"SHELL_LOAD\",\"measures\":{\"tt\":1312,\"st\":1796640947844,\"et\":1796640949156},\"appProps\":{},\"context\":{\"pluginId\":\"web-shell\",\"widgetId\":\"\",\"widgetInstanceId\":\"\",\"consumingWidgetInstanceId\":\"\",\"sandboxType\":\"\",\"widgetVersion\":\"\",\"consumingPluginId\":\"\",\"consumingWidgetId\":\"\",\"namespace\":\"\",\"appExpId\":\"developer-apps-connection-experience\",\"route\":\"/app/connect/oauth2\",\"url\":\"https://appcenter."
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/t",
+   "{\"timestamp\":\"2026-12-07T10:55:51.316Z\",\"integrations\":{\"Segment.io\":true,\"Actions Amplitude\":{\"session_id\":1796640950419}},\"event\":\"landing screen:goto\",\"type\":\"track\",\"properties\":{\"org\":\"sbseg\",\"purpose\":\"prod\",\"scope\":\"c2qb\",\"scope_area\":\"apps\",\"screen\":\"connect/oauth2/companyselection\",\"action\":\"goto\",\"object\":\"landing screen\",\"objectDetail\":\"REALMSELECTION\",\"undefined\":\"ABv21EE3PltqzsZt5579C"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"level\":\"info\",\"message\":\"Verify AAL 25 Response: true userAuthId: 9411836234041608; channel: c2qb; region: US; clientId: ABv21EE3PltqzsZt5579C3TD5XVXnhe5t1ZCuscGKHRUapMjb2;\",\"component\":\"IntuitLoggingSDK\",\"env\":\"prod\",\"eventType\":\"LOGGING\",\"oilProps\":{\"timestamp\":1796640951305,\"destination\":[\"Intuit.app.devtools.developerappsconnectionexperience\"]},\"msgProps\":null,\"appProps\":null,\"context\":{\"pl"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"id\":\"33a02557-6e37-4b32-b87c-830f829a4e82\",\"name\":\"Profile\",\"totalTime\":338,\"measures\":{\"xtt\":338},\"details\":[],\"measureStartTimes\":{\"xtt\":\"2026-12-07T10:55:50.964Z\"},\"appProps\":{},\"context\":{\"pluginId\":\"developer-apps-subscription-ui\",\"widgetId\":\"developer-apps-subscription-ui/landing\",\"widgetInstanceId\":\"developer-apps-subscription-ui:developer-apps-subscription-ui/landing@1.0.0:332\",\"consumi"
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/t",
+   "{\"timestamp\":\"2026-12-07T10:55:52.973Z\",\"integrations\":{\"Segment.io\":true,\"Actions Amplitude\":{\"session_id\":1796640950419}},\"event\":\"company select:viewed\",\"type\":\"track\",\"properties\":{\"org\":\"sbseg\",\"purpose\":\"prod\",\"scope\":\"c2qb\",\"scope_area\":\"apps\",\"screen\":\"realm picker\",\"action\":\"viewed\",\"object\":\"company select\",\"app_id\":\"djQuMTo6OGQzYmJlYTI3Yg:29f379b9-71d3-44e0-9342-4403e19c5a7d\",\"app_dbid\""
+  ],
+  [
+   "POST",
+   "https://rum.api.intuit.com/v1/trace",
+   "{\"resourceSpans\":[{\"resource\":{\"attributes\":[{\"key\":\"service.name\",\"value\":{\"stringValue\":\"intuit.app.devtools.developerappsconnectionexperience\"}}],\"droppedAttributesCount\":0},\"instrumentationLibrarySpans\":[{\"spans\":[{\"traceId\":\"8AGDHWSXwHPinyxagkO8QQ==\",\"spanId\":\"VqSsCaq7TL4=\",\"name\":\"SHELL_LOAD_SEQUENCE_CI\",\"kind\":3,\"startTimeUnixNano\":1796640949150000000,\"endTimeUnixNano\":1796640949237000000,\""
+  ],
+  [
+   "POST",
+   "https://v4.api.intuit.com/graphql",
+   "{\"query\":\"query connectedApps($filter : String) {\\n                                            user {\\n                                             appConnections (filterBy:$filter) {\\n                                               edges{    \\n                                                 node {\\n                                                   id\\n                                            "
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/t",
+   "{\"timestamp\":\"2026-12-07T10:56:05.191Z\",\"integrations\":{\"Segment.io\":true,\"Actions Amplitude\":{\"session_id\":1796640950419}},\"event\":\"company:selected\",\"type\":\"track\",\"properties\":{\"org\":\"sbseg\",\"purpose\":\"prod\",\"scope\":\"c2qb\",\"scope_area\":\"apps\",\"screen\":\"realm picker\",\"action\":\"selected\",\"object\":\"company\",\"uiAction\":\"clicked\",\"uiObject\":\"dropdown item\",\"uiObjectDetail\":\"STAGING Canada\",\"uiAccess"
+  ],
+  [
+   "POST",
+   "https://appconnections-aws.api.intuit.com/api/v2/connections/preauthorizations",
+   "{\"client_id\":\"ABv21EE3PltqzsZt5579C3TD5XVXnhe5t1ZCuscGKHRUapMjb2\",\"scope\":\"com.intuit.quickbooks.accounting openid profile email phone address\",\"redirect_uri\":\"https://app.staging.shopview.com/quickbooks-auth-code\",\"response_type\":\"code\",\"state\":\"HYDYL\",\"locale\":\"en-ca\",\"realm_id\":\"9341456794918254\",\"firm_id\":\"\"}"
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/t",
+   "{\"timestamp\":\"2026-12-07T10:56:07.829Z\",\"integrations\":{\"Segment.io\":true,\"Adobe Analytics\":{\"visitorId\":\"358B4862C042DDBC-40000A08927B0173\"},\"Actions Amplitude\":{\"session_id\":1796640950419}},\"event\":\"company:select submitted\",\"type\":\"track\",\"properties\":{\"org\":\"sbseg\",\"purpose\":\"prod\",\"scope\":\"c2qb\",\"scope_area\":\"apps\",\"screen\":\"realm picker\",\"action\":\"select submitted\",\"object\":\"company\",\"uiActi"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"level\":\"info\",\"message\":\"Application service response is ok\",\"component\":\"IntuitLoggingSDK\",\"env\":\"prod\",\"eventType\":\"LOGGING\",\"oilProps\":{\"timestamp\":1796640952955,\"destination\":[\"Intuit.app.devtools.developerappsconnectionexperience\"]},\"msgProps\":{\"request\":{},\"response\":{},\"data\":{\"data\":{\"user\":{\"allApplications\":{\"edges\":[{\"node\":{\"id\":\"djQuMTo6OGQzYmJlYTI3Yg:29f379b9-71d3-44e0-9342-4403e1"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"id\":\"c10039c5-e41e-493d-ad61-44de754e6947\",\"name\":\"GetAppData_CompanySelection\",\"totalTime\":964,\"measures\":{\"success\":964},\"details\":[],\"measureStartTimes\":{\"success\":\"2026-12-07T10:55:51.993Z\"},\"degraded\":false,\"outcome\":\"success\",\"appProps\":{},\"context\":{\"pluginId\":\"developer-apps-subscription-ui\",\"widgetId\":\"developer-apps-subscription-ui/company-selection\",\"widgetInstanceId\":\"developer-apps"
+  ],
+  [
+   "POST",
+   "https://eventbus.intuit.com/v2/segment/sbseg-qbo-clickstream/t",
+   "{\"timestamp\":\"2026-12-07T10:56:09.994Z\",\"integrations\":{\"Segment.io\":true,\"Adobe Analytics\":{\"visitorId\":\"358B4862C042DDBC-40000A08927B0173\"},\"Actions Amplitude\":{\"session_id\":1796640950419}},\"event\":\"auth consent:viewed\",\"type\":\"track\",\"properties\":{\"org\":\"sbseg\",\"purpose\":\"prod\",\"scope\":\"c2qb\",\"scope_area\":\"apps\",\"screen\":\"reconnect\",\"action\":\"viewed\",\"object\":\"auth consent\",\"objectDetail\":\"reco"
+  ],
+  [
+   "POST",
+   "https://rum.api.intuit.com/v1/trace",
+   "{\"resourceSpans\":[{\"resource\":{\"attributes\":[{\"key\":\"service.name\",\"value\":{\"stringValue\":\"intuit.app.devtools.developerappsconnectionexperience\"}}],\"droppedAttributesCount\":0},\"instrumentationLibrarySpans\":[{\"spans\":[{\"traceId\":\"tPbcH5RBvOe95TELvJdgmw==\",\"spanId\":\"4rjOUISy4FU=\",\"name\":\"CompanySelected_CompanySelection\",\"kind\":3,\"startTimeUnixNano\":1796640965178999800,\"endTimeUnixNano\":17966409651"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"level\":\"info\",\"message\":\"Calling application service: properties.credentials.oauth2.clientId='ABv21EE3PltqzsZt5579C3TD5XVXnhe5t1ZCuscGKHRUapMjb2', undefined\",\"component\":\"IntuitLoggingSDK\",\"env\":\"prod\",\"eventType\":\"LOGGING\",\"oilProps\":{\"timestamp\":1796640969459,\"destination\":[\"Intuit.app.devtools.developerappsconnectionexperience\"]},\"msgProps\":null,\"appProps\":null,\"context\":{\"pluginId\":\"develop"
+  ],
+  [
+   "POST",
+   "https://logging.api.intuit.com/v2/log/message",
+   "[{\"id\":\"24f3825e-39f5-44b6-84b4-8ae4326adb6e\",\"name\":\"widget-render::developer-apps-subscription-ui/reconnect\",\"totalTime\":575,\"measures\":{\"request-start-to-widget-first-display\":575,\"request-start-to-widget-ready\":575,\"end\":575},\"details\":[],\"measureStartTimes\":{\"request-start-to-widget-first-display\":\"2026-12-07T10:56:08.892Z\",\"request-start-to-widget-ready\":\"2026-12-07T10:56:08.892Z\",\"end\":\"202"
+  ]
+ ],
+ "pic1": "/home/user/Manual-test-Cases/build/credit-terms/run66/qb/q22//01-picked.png",
+ "after": {
+  "url": "https://appcenter.intuit.com/app/reconnect/oauth2?client_id=…&scope=com.intuit.quickbooks.accounting%20openid%20profile%20email%20phone%20address&redirect_uri=https%3A%2F%2Fapp.staging.shopview.com%2Fquickbooks-auth-code&response_type=code&state=HYDYL&locale=en-ca&realm_id=9341456794918254",
+  "text": "Welcome, Bilal (Not You?) Assign new admin for staging in STAGING Canada ? staging can only connect to one admin’s email address at a time. By assiging a new admin, Bilal Shared will replace damjan.shopview@gmail.com as the admin. damjan.shopview@gmail.com 's settings won't be saved. CURRENT ADMIN damjan.shopview@gmail.com NEW ADMIN Bilal Shared bilal.muzamil@shopview.com By selecting Assign admin, you allow staging to view and update your QuickBooks Online data, as explained below No thanks Assign admin Your relationship to staging and its use of your data are also subject to staging’s terms and privacy statement. Disconnect staging anytime from your apps overview page. ©2026 Intuit Inc. Al"
+ },
+ "pic2": "/home/user/Manual-test-Cases/build/credit-terms/run66/qb/q22//02-after-next.png",
+ "realm": "9341456794918254"
+}
