@@ -1,0 +1,220 @@
+cases 83 | hard problems 0 | 'does not / never' results to read for a control 38
+READ-CONTROL ST-S2-01: - If the line is longer than the card it wraps inside the card: nothing is cut off and no "…" appears.
+READ-CONTROL ST-S2-02: - The left card's "Ship To" line reads "ST-S2-2 Yard" · "202 Lakeshore Road" · "Kelowna", the province and "V1Y 3A2" as one joined line, with nothing between th
+READ-CONTROL ST-S2-02: - If the line is longer than the card it wraps inside the card: nothing is cut off.
+READ-CONTROL ST-S6-19: - "ST-S6-19 Velmora Freight · Same Yard" is not suggested: it matches an address this customer already has.
+READ-CONTROL ST-S6-21: - "ST-S6-21 Quorvane Fleet" is not suggested: its State/Province is not one of its country's.
+READ-CONTROL ST-S6-24: - "ST-S6-24 Wexmoral Other Org" is not suggested.
+READ-CONTROL ST-S9-13: - The Ship To's 12% tax is gone: the tax is the location's tax, $5.00 (5% of $100.00), and the total is $105.00 ($100.00 + $5.00).
+READ-CONTROL ST-S11-01: - The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.
+READ-CONTROL ST-S11-01: - The city line either fits on one line as "Kelowna, British Columbia V1Y 1Z2" or breaks after "Kelowna,"; "British Columbia V1Y 1Z2" always stays together on o
+READ-CONTROL ST-S6-26: - "ST-S6-26 Gravillon Fleet · Old Yard" of the deleted customer is not suggested.
+READ-CONTROL ST-D-06: - The fields keep the same order and nothing in the window wraps, overlaps or is cut off.
+READ-CONTROL ST-D-58: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-58: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-60: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-60: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-61: - The city line either fits on one line as "Vancouver, British Columbia V6B 1A1" or breaks after "Vancouver,"; "British Columbia V6B 1A1" always stays together 
+READ-CONTROL ST-D-61: - The city line either fits on one line as "Vancouver, British Columbia V6B 1A1" or breaks after "Vancouver,"; "British Columbia V6B 1A1" always stays together 
+READ-CONTROL ST-D-76: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-76: - Unlike the attached pictures, "7K5" never stands alone on a line.
+READ-CONTROL ST-D-77: - Every word shows: nothing is cut off and no "…" appears.
+READ-CONTROL ST-S3-33: - The Edit Customer window stays open: nothing is saved to the customer yet.
+READ-CONTROL ST-S6-27: - The Counter Sale customer is not suggested.
+READ-CONTROL ST-S6-28: - "ST-S6-28 Strelvano Fleet" is not suggested: its main address has no street.
+READ-CONTROL ST-S6-29: - "ST-S6-29 Brovander A" is not suggested: its main address has no postal code.
+READ-CONTROL ST-S12-12: - There is no "Ship To changed" entry: the starting Ship To is not a change.
+READ-CONTROL ST-D-79: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-79: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-80: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-80: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-81: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-81: - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on o
+READ-CONTROL ST-D-82: - The city line either fits on one line as "Saint-Jean-sur-Richelieu, Quebec J3B 6V4" or breaks after "Saint-Jean-sur-Richelieu,"; "Quebec J3B 6V4" always stays
+READ-CONTROL ST-S1-08: - The left card shows no "Ship To" line: the new address is not the default.
+READ-CONTROL ST-S3-09: - "Required" shows under State/Province and the window stays open: nothing is saved.
+READ-CONTROL ST-S3-21: - "ST-S3-21 Same" is not added to the Ship To list.
+READ-CONTROL ST-S4-04: - Taxes still reads "Default Tax Settings": nothing was selected.
+READ-CONTROL ST-S4-08: - The save is refused with "That tax no longer exists. Choose another tax."
+READ-CONTROL ST-S7-06: - "ST-S7-6 Site" is not a saved address: nothing was saved.
+
+=== SAMPLE for the coordinator to read in full (6 cases) ===
+
+----- ST-S12-12: A new work order that starts on the default Ship To logs no Ship To change
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'View History Logs'.
+ - Have a customer created for this test, "ST-S12-12 Shop", with a saved Ship To address "ST-S12-12 Yard" at 1212 Cawston Avenue, Kelowna, British Columbia V1Y 7E3 with no tax, set as its default Ship To.
+STEPS
+- Create a new work order for "ST-S12-12 Shop" with no asset (work order ST-S12-12).
+ - Expand the Customer card.
+ - Open the Work Order Log from the work order's menu.
+Step 1:
+ - Work order ST-S12-12 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S12-12 Yard".
+Step 3:
+ - The log lists the work order's creation.
+ - There is no "Ship To changed" entry: the starting Ship To is not a change.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-D-76: Design: Printed Ship To city line keeps the postal code whole
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - Have a customer created for this test, "ST-D-76 Marine", with a full Canadian address on file.
+ - Give "ST-D-76 Marine" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): "ST-D-76 Kelowna Yard" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes "HST BC (12%)").
+ - Make sure the test location has a Remit To address set.
+ - Have a work order created for this test for "ST-D-76 Marine", "ST-D-76-1", with "ST-D-76 Kelowna Yard" picked in its Customer card "Ship To" field and then invoiced.
+ - Open the attached pictures st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-2-after.png, st-p05-tax-manual-1-new.png at 100% zoom beside the screen.
+STEPS
+- Open work order "ST-D-76-1"'s invoice PDF.
+Step 1:
+ - The "SHIP TO" box prints "ST-D-76 Kelowna Yard", "4410 Industrial Way", the city line, then "(250) 555-0101".
+ - The city line either fits on one line as "Kelowna, British Columbia V1X 7K5" or breaks after "Kelowna,"; "British Columbia V1X 7K5" always stays together on one line and "V1X 7K5" is never split across two lines.
+ - Unlike the attached pictures, "7K5" never stands alone on a line.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S5-22: A Counter Sale part sale makes Add Address a one-off
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Part sales → Create & Edit'.
+ - Know which customer is the organization's Counter Sale customer.
+ - Have an open part sale for the Counter Sale customer created for this test (part sale ST-S5-22).
+STEPS
+- Open part sale ST-S5-22.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S5-22 Drop" in Name.
+ - Type "522 Ellis Street" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 8D6" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save".
+Step 1:
+ - Part sale ST-S5-22 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The list shows only the Counter Sale customer's row ("This customer") and "Add Address".
+Step 4:
+ - The Add Address window opens with no "Save to this customer's Ship To addresses" box.
+Step 5:
+ - Name shows "ST-S5-22 Drop".
+Step 6:
+ - Address 1 shows "522 Ellis Street".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1Y 8D6".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S5-22 Drop" and the address is a one-off row for this part sale.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S3-35: Contact Phone for a country outside Canada and the US keeps the digits as typed
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-35 Shop", in Canada.
+STEPS
+- Open the customer page of "ST-S3-35 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Pick "Germany" in Country.
+ - Type "4930123456" in Contact Phone.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Country reads "Germany".
+Step 6:
+ - Contact Phone reads "4930123456" exactly as typed, with no brackets, dashes or spaces added.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S12-05: A one-off Ship To change is logged like a saved one
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'View History Logs'.
+ - Have a customer created for this test, "ST-S12-5 Shop", in Canada.
+ - Have an Estimate work order for "ST-S12-5 Shop" created for this test whose Ship To reads "This customer" (work order ST-S12-5).
+STEPS
+- Open work order ST-S12-5.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Untick "Save to this customer's Ship To addresses".
+ - Type "ST-S12-5 Boat Launch" in Name.
+ - Type "13211 Lakeshore Drive" in Address 1.
+ - Type "Summerland" in City.
+ - Type "V0H 1Z8" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save".
+ - Open the Work Order Log from the work order's menu.
+Step 1:
+ - Work order ST-S12-5 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - The box is unticked.
+Step 6:
+ - Name shows "ST-S12-5 Boat Launch".
+Step 7:
+ - Address 1 shows "13211 Lakeshore Drive".
+Step 8:
+ - City shows "Summerland".
+Step 9:
+ - ZIP/Postal Code shows "V0H 1Z8".
+Step 10:
+ - State/Province shows "British Columbia".
+Step 11:
+ - The field reads "ST-S12-5 Boat Launch".
+Step 12:
+ - A "Ship To changed" entry reads "This customer → ST-S12-5 Boat Launch · 13211 Lakeshore Drive · Summerland, British Columbia V0H 1Z8".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+
+----- ST-S5-12: A one-off address matching a saved address is refused
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S5-12 Shop", in Canada, with a saved Ship To address "ST-S5-12 Yard" at 512 Ellis Street, Kelowna, British Columbia V1Y 9C5.
+ - Have an Estimate work order for "ST-S5-12 Shop" created for this test (work order ST-S5-12).
+STEPS
+- Open work order ST-S5-12.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Untick "Save to this customer's Ship To addresses".
+ - Type "ST-S5-12 Again" in Name.
+ - Type "512 ellis street" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y9C5" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save".
+Step 1:
+ - Work order ST-S5-12 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - The box is unticked.
+Step 6:
+ - Name shows "ST-S5-12 Again".
+Step 7:
+ - Address 1 shows "512 ellis street".
+Step 8:
+ - City shows "Kelowna".
+Step 9:
+ - ZIP/Postal Code shows "V1Y9C5".
+Step 10:
+ - State/Province shows "British Columbia".
+Step 11:
+ - "Already saved as ST-S5-12 Yard" shows and the window stays open.
+ - The "Ship To" field behind it is unchanged.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
