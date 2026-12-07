@@ -1,0 +1,16 @@
+{
+ "334093": {
+  "status": "Passed",
+  "build": "staging v26.48.2-6004479",
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics4/stg-093-unexported.png"
+  ],
+  "site_line": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919) and its QuickBooks company STAGING Canada, 7 Dec 2026. Before: 4 Dec capture on v26.48.2-6dd4047 (before Credit Terms); after: v26.48.2-6004479.",
+  "lines": [
+   "Step 1: QB Unexported holds the same records as before the release: Customers 3,867 = 3,867 and Journal Entries 104 = 104, none of the 60 baseline rows changed; Vendors 959 -> 961 = two NEW bills received on 4 Dec (NCL-VI-MX93S4J6K0 and 123123123 - new bill numbers from receiving parts, not existing records re-sent).",
+   "Step 2: QuickBooks invoice list (read by the QA lead's assistant on 7 Dec, 15:00 PKT): all 20 captured invoices kept their last-changed dates - nothing was re-sent or changed. The total went 1,119 -> 1,142; the audit log accounts for it as 28 new invoices minus 5 deleted, all new invoice numbers (S2-43180 ... S2-43196, P2-2582 ... P2-2584).",
+   "S2-43180 (deleted 2:23 PM, re-created 2:51 PM PKT): the 2:51 PM invoice was created on purpose by test 334090 (Prepaid customer, dated Oct 5, kept with Charge Account). The 2:23 PM create-and-delete matches closing the payment window without paying, which takes a new invoice back off (known behaviour) - not the release.",
+   "Baselines used: the QA lead's QuickBooks capture of 4 Dec 2026 and the assistant's re-read of 7 Dec 2026 (results shared by the QA lead)."
+  ]
+ }
+}

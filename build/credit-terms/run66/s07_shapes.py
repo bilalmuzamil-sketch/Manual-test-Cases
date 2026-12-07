@@ -5,7 +5,7 @@ import json, subprocess, os, collections
 c = json.load(open('/tmp/qa-cookies/staging-full.json')); ck = '; '.join(f'{k}={v}' for k, v in c.items()); LOC = 'b3c8c820-f815-4cf1-8938-10956c5ee71a'
 def g(u):
     h = ['-H', 'Accept: application/json', '-H', 'Cookie: ' + ck, '-H', 'Origin: https://app.staging.shopview.com', '-H', 'x-location-id: ' + LOC]
-    s = subprocess.run(['curl', '-s', '--max-time', '90'] + h + ['https://api.staging.shopview.com' + u], capture_output=True, text=True).stdout
+    s = subprocess.run(['curl', '-g', '-s', '--max-time', '90'] + h + ['https://api.staging.shopview.com' + u], capture_output=True, text=True).stdout
     try: return json.loads(s)
     except Exception: return {'raw': s[:200]}
 out = {'customers': {}, 'vendors': {}}
