@@ -1,0 +1,6 @@
+// s65_106_prep.mjs — 8 Dec 2026, 334106 re-test prep (SV-13892 Ready for Production, Mudassir verified 09:37 UTC): CT-V10-05 Customer 2174 back to Net 30 with Edit Customer's
+// own save call (POST /api/customers/change — the call the window sends; proven to reach QuickBooks 7 Dec, s25), so the test starts from "Net 30 in ShopView and QuickBooks".
+import { stgStart } from './stglib.mjs'; import { MV } from './mvlib.mjs'; import fs from 'fs';
+const OUT = new URL('./s65/', import.meta.url).pathname; const s = await stgStart(OUT); const m = MV(s); const o = { at: new Date().toISOString() }; const ID = 'b97bc9c8-fa92-4d40-b3ca-ee1d90e74bd3';
+try { o.build = await s.page.evaluate(() => document.querySelector('meta[name=app-version]')?.content || null); o.before = (await m.card(ID)).term; const r = await m.change(ID, 'CT-V10-05 Customer 2174', 'Net 30', 0); o.st = r.status; o.err = r.status >= 300 ? JSON.stringify(r.j).slice(0, 200) : undefined; o.after = (await m.card(ID)).term; o.pic = await s.shot('106-card-net30'); o.savedAt = new Date().toISOString(); } catch (e) { o.ERR = String(e).slice(0, 200); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await s.close(); process.exit(0);
