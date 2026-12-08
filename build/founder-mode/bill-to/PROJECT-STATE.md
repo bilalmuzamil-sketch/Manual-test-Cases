@@ -85,3 +85,14 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
 - Pictures added (and "Last checked 12/7/2026"): 10005473, 10005474, 10005313, 10000792, 10005478, 10005479.
 - Run 62 "Bill To - Execution": 366 entries (5 added, 6 moved to the latest version). Live folder: 366 cases.
 - 7 Dec 2026 (QA lead): a newer Bill To tech plan copy is "Not needed"; rev 4 stays our copy.
+
+## 8 Dec 2026: Nikola Milosevic's 5 questions answered by Chris Ward in Slack, PRD v26 (QA lead: "Named set (Recommended)")
+- Thread recorded in `slack-2026-12-08/NIKOLA-CHRIS-THREAD-2026-12-08.md` (read-only). PRD v26 (7 Dec 20:35Z) writes in D8 (first three
+  names A to Z, then "and N more") and M7 ("Reverse the payment that applied it before reversing." + "Open Payments"); the internal-payer
+  refusal, no Credit Hold warning and the Change link are Slack-only (Change link already S1-R2).
+- Written (`slack-2026-12-08/apply_slack.py`): 10000792, 10005480 rewritten (new M7; old design picture labelled out of date);
+  new 10005909 (deposit stays when its payment is deleted), 10005910 (D8 with four dependents), 10005911 and 10005912 (internal-payer
+  refusal; HOLD until Internal Work Orders ships, like Story 15), 10005913 and 10005914 (Credit Hold shows no warning). Vladimir's 25
+  cases unchanged. Live folder: 372. Run 62: 370 (4 added, 2 moved to the latest version).
+- Question sheet: questions 29 (D8 name order for 2-3 customers) and 30 (which Bill To uses block making a customer internal) added
+  8 Dec in pink, rows 31-32 (QA lead: "Add both (Recommended)").
