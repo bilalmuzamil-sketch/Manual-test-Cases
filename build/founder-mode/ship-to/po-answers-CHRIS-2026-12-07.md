@@ -52,3 +52,9 @@ Ship To PRD page edited 2026-12-08T13:07Z (version 24).
 |---|---|---|
 | 27 | a | A held address (added, not saved until the window's Save) counts and is checked when it is added; a one-off address may use any Name. PRD v25 S3-N6; SV-13629 updated. The local build already works this way. |
 At reading, the PRD page still showed last modified 2026-12-08T13:07Z (v24); v25 to be confirmed before its cases are written.
+
+## 8 Dec 2026: question 28 (read 8 Dec; raw copy questions-2026-12-07/answers-read-2026-12-08c/ for 1-27)
+| Q | Choice | Note | Saved by |
+|---|---|---|---|
+| 28 | a | (no note) | page account u_hlrk6pURDDfAp1g9DMgXyw, 2026-12-08T14:45:34Z (a different account from answers 1-27; the page gives no names; the QA lead confirmed "Chris has answered question 28") |
+PRD unchanged (v25, 13:42Z).

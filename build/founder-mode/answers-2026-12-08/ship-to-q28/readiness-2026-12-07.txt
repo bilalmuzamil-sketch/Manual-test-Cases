@@ -1,0 +1,111 @@
+cases 2 | hard problems 0 | 'does not / never' results to read for a control 4
+READ-CONTROL ST-S3-44: - The Ship To list opens and "ST-S3-44 Yard" is no longer listed.
+READ-CONTROL ST-S3-44: - No "Name already used" message shows: deleting "ST-S3-44 Yard" freed its Name, although Edit Customer is not saved yet.
+READ-CONTROL ST-S3-45: - The Ship To list shows "ST-S3-45 Old Yard", and "ST-S3-45 Yard" is no longer listed.
+READ-CONTROL ST-S3-45: - No "Name already used" message shows: renaming the saved address freed the Name, although Edit Customer is not saved yet.
+
+=== SAMPLE for the coordinator to read in full (2 cases) ===
+
+----- ST-S3-45: Renaming a saved address frees its old Name for a new one before Save
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-45 Shop", in Canada, with one saved Ship To address "ST-S3-45 Yard" at 345 Bernard Avenue, Kelowna, British Columbia V1Y 6P5.
+STEPS
+- Open the customer page of "ST-S3-45 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click the pencil icon on "ST-S3-45 Yard".
+ - Change Name to "ST-S3-45 Old Yard".
+ - Click "Save" in the Edit Address window.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-45 Yard" in Name.
+ - Type "4345 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1W 1Y3" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens with "ST-S3-45 Yard" listed.
+Step 4:
+ - The "Edit Address" window opens for "ST-S3-45 Yard".
+Step 5:
+ - Name shows "ST-S3-45 Old Yard".
+Step 6:
+ - The Edit Address window closes and the Edit Customer window stays open.
+Step 7:
+ - The Ship To list shows "ST-S3-45 Old Yard", and "ST-S3-45 Yard" is no longer listed.
+Step 8:
+ - The "Add Address" window opens.
+Step 9:
+ - Name shows "ST-S3-45 Yard".
+Step 10:
+ - Address 1 shows "4345 Lakeshore Road".
+Step 11:
+ - City shows "Kelowna".
+Step 12:
+ - State/Province shows "British Columbia".
+Step 13:
+ - ZIP/Postal Code shows "V1W 1Y3".
+Step 14:
+ - No "Name already used" message shows: renaming the saved address freed the Name, although Edit Customer is not saved yet.
+ - The Add Address window closes and the Edit Customer window stays open.
+Step 15:
+ - The list shows "ST-S3-45 Old Yard" and "ST-S3-45 Yard", each once.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S3-44: Deleting a saved address frees its Name for a new one before Save
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-44 Shop", in Canada, with one saved Ship To address "ST-S3-44 Yard" at 344 Bernard Avenue, Kelowna, British Columbia V1Y 6P4.
+STEPS
+- Open the customer page of "ST-S3-44 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click the pencil icon on "ST-S3-44 Yard".
+ - Click "Delete".
+ - Click "Delete" in the Confirmation window.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-44 Yard" in Name.
+ - Type "4344 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1W 1Y2" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens with "ST-S3-44 Yard" listed.
+Step 4:
+ - The "Edit Address" window opens for "ST-S3-44 Yard".
+Step 5:
+ - A "Confirmation" window opens asking to delete the Ship To address "ST-S3-44 Yard".
+Step 6:
+ - The Edit Address window closes and the Edit Customer window stays open.
+Step 7:
+ - The Ship To list opens and "ST-S3-44 Yard" is no longer listed.
+Step 8:
+ - The "Add Address" window opens.
+Step 9:
+ - Name shows "ST-S3-44 Yard".
+Step 10:
+ - Address 1 shows "4344 Lakeshore Road".
+Step 11:
+ - City shows "Kelowna".
+Step 12:
+ - State/Province shows "British Columbia".
+Step 13:
+ - ZIP/Postal Code shows "V1W 1Y2".
+Step 14:
+ - No "Name already used" message shows: deleting "ST-S3-44 Yard" freed its Name, although Edit Customer is not saved yet.
+ - The Add Address window closes and the Edit Customer window stays open.
+Step 15:
+ - The list shows "ST-S3-44 Yard" once, with "4344 Lakeshore Road" under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
