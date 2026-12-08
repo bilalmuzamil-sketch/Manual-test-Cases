@@ -1,0 +1,542 @@
+[
+ {
+  "key": "ST-S3-40",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "A second address held in Edit Customer with the same Name is refused",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-40 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-40 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-40 Yard\" in Name.",
+   "Type \"340 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6P0\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-40 Yard\" in Name.",
+   "Type \"4340 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X8\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-40 Lake Yard\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name shows \"ST-S3-40 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"340 Bernard Avenue\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1Y 6P0\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Add Address window closes.",
+     "The Edit Customer window stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Ship To list opens with \"ST-S3-40 Yard\" listed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "Name shows \"ST-S3-40 Yard\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Address 1 shows \"4340 Lakeshore Road\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "ZIP/Postal Code shows \"V1W 1X8\"."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"Name already used\" shows under Name: the address held above already has the Name \"ST-S3-40 Yard\", although Edit Customer is not saved yet.",
+     "The Add Address window stays open."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "Name shows \"ST-S3-40 Lake Yard\"."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "The Add Address window closes and the Edit Customer window stays open."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "The list shows \"ST-S3-40 Yard\" and \"ST-S3-40 Lake Yard\", and \"ST-S3-40 Yard\" is listed once."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+  "refs": "SV-13629, SV-13627 (S3-N6 S1-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-N6",
+   "S1-R6",
+   "Q27-a"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-41",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "An address held in Edit Customer with a saved address's Name is refused",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-41 Shop\", in Canada, with a saved Ship To address \"ST-S3-41 Yard\" at 341 Bernard Avenue, Kelowna, British Columbia V1Y 6P1."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-41 Shop\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-41 Yard\" in Name.",
+   "Type \"4341 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X6\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-41 Lake Yard\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The customer page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Customer window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens with \"ST-S3-41 Yard\" listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Add Address\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name shows \"ST-S3-41 Yard\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"4341 Lakeshore Road\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1W 1X6\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Name already used\" shows under Name: the saved address already has the Name \"ST-S3-41 Yard\". The check comes now, not at the Edit Customer window's Save.",
+     "The Add Address window stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Name shows \"ST-S3-41 Lake Yard\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Add Address window closes and the Edit Customer window stays open."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The list shows \"ST-S3-41 Yard\" and \"ST-S3-41 Lake Yard\", and \"ST-S3-41 Yard\" is listed once."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+  "refs": "SV-13629, SV-13627 (S3-N6 S1-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-N6",
+   "S1-R6",
+   "Q27-a"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-42",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "A one-off address may use a Name a saved address already has",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-42 Shop\", in Canada, with a saved Ship To address \"ST-S3-42 Yard\" at 342 Bernard Avenue, Kelowna, British Columbia V1Y 6P2, and no default Ship To.",
+   "Have an Estimate work order for \"ST-S3-42 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S3-42)."
+  ],
+  "steps": [
+   "Open work order ST-S3-42.",
+   "Expand the Customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-S3-42 Yard\" in Name.",
+   "Type \"4342 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X7\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Expand the Customer card, if it is collapsed.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Work order ST-S3-42 opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Customer card's expanded section shows and the \"Ship To\" field reads \"This customer\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Ship To list opens with \"ST-S3-42 Yard\" listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Add Address window opens with \"Save to this customer's Ship To addresses\" ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The box is unticked."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Name shows \"ST-S3-42 Yard\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Address 1 shows \"4342 Lakeshore Road\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "City shows \"Kelowna\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "ZIP/Postal Code shows \"V1W 1X7\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The window closes with no \"Name already used\" message: a one-off address may use any Name.",
+     "The \"Ship To\" field reads \"ST-S3-42 Yard\" with \"4342 Lakeshore Road, Kelowna\" under it, the one-off's street, not the saved address's 342 Bernard Avenue."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Work order ST-S3-42 opens again."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The \"Ship To\" field still reads \"ST-S3-42 Yard\" with \"4342 Lakeshore Road, Kelowna\" under it: the one-off is saved on this work order."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Right after the \"ST-S3-42 Shop\" row, a row reads \"ST-S3-42 Yard\" with \"Kelowna, BC\", a check mark and an edit icon: the one-off for this work order.",
+     "The saved address \"ST-S3-42 Yard\" follows it without a check mark, and is listed once as a saved address."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+  "refs": "SV-13629, SV-13631 (S3-N6 S5-R5 S5-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-N6",
+   "S5-R5",
+   "S5-R6",
+   "S6-R2",
+   "Q27-a"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "ST-S3-43",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "Founder Mode (September 2026) > Ship To > Add Address and Edit Address window",
+  "title": "An address held in Edit Asset with a saved address's Name is refused",
+  "preconditions": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "Have a customer created for this test, \"ST-S3-43 Shop\", in Canada, with an asset \"ST-S3-43 Unit\" and a saved Ship To address \"ST-S3-43 Site\" at 343 Main Street, Vernon, British Columbia V1T 3C3."
+  ],
+  "steps": [
+   "Open asset \"ST-S3-43 Unit\".",
+   "Open Edit Asset.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-43 Site\" in Name.",
+   "Type \"443 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3C4\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-43 North Site\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The asset page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Asset window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The list shows the customer row, \"ST-S3-43 Site\" and \"Add Address\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Add Address window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Name shows \"ST-S3-43 Site\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Address 1 shows \"443 Main Street\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "City shows \"Vernon\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "State/Province shows \"British Columbia\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "ZIP/Postal Code shows \"V1T 3C4\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Name already used\" shows under Name: the saved address already has the Name \"ST-S3-43 Site\". The check comes now, not at the Edit Asset window's Save.",
+     "The Add Address window stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Name shows \"ST-S3-43 North Site\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Add Address window closes and the \"Ship To\" field reads \"ST-S3-43 North Site\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The list shows \"ST-S3-43 Site\" and \"ST-S3-43 North Site\", and \"ST-S3-43 Site\" is listed once."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+  "refs": "SV-13629, SV-13633 (S3-N6 S7-R5)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S3-N6",
+   "S7-R5",
+   "Q27-a"
+  ],
+  "no_manual": false
+ }
+]
