@@ -1,0 +1,218 @@
+cases 4 | hard problems 0 | 'does not / never' results to read for a control 1
+READ-CONTROL ST-S3-40: - "Name already used" shows under Name: the address held above already has the Name "ST-S3-40 Yard", although Edit Customer is not saved yet.
+
+=== SAMPLE for the coordinator to read in full (4 cases) ===
+
+----- ST-S3-42: A one-off address may use a Name a saved address already has
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-42 Shop", in Canada, with a saved Ship To address "ST-S3-42 Yard" at 342 Bernard Avenue, Kelowna, British Columbia V1Y 6P2, and no default Ship To.
+ - Have an Estimate work order for "ST-S3-42 Shop" created for this test whose Ship To reads "This customer" (work order ST-S3-42).
+STEPS
+- Open work order ST-S3-42.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Untick "Save to this customer's Ship To addresses".
+ - Type "ST-S3-42 Yard" in Name.
+ - Type "4342 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1W 1X7" in ZIP/Postal Code.
+ - Click "Save".
+ - Reload the page.
+ - Expand the Customer card, if it is collapsed.
+ - Click the "Ship To" field.
+Step 1:
+ - Work order ST-S3-42 opens.
+Step 2:
+ - The Customer card's expanded section shows and the "Ship To" field reads "This customer".
+Step 3:
+ - The Ship To list opens with "ST-S3-42 Yard" listed.
+Step 4:
+ - The Add Address window opens with "Save to this customer's Ship To addresses" ticked.
+Step 5:
+ - The box is unticked.
+Step 6:
+ - Name shows "ST-S3-42 Yard".
+Step 7:
+ - Address 1 shows "4342 Lakeshore Road".
+Step 8:
+ - City shows "Kelowna".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - ZIP/Postal Code shows "V1W 1X7".
+Step 11:
+ - The window closes with no "Name already used" message: a one-off address may use any Name.
+ - The "Ship To" field reads "ST-S3-42 Yard" with "4342 Lakeshore Road, Kelowna" under it, the one-off's street, not the saved address's 342 Bernard Avenue.
+Step 12:
+ - Work order ST-S3-42 opens again.
+Step 13:
+ - The "Ship To" field still reads "ST-S3-42 Yard" with "4342 Lakeshore Road, Kelowna" under it: the one-off is saved on this work order.
+Step 14:
+ - Right after the "ST-S3-42 Shop" row, a row reads "ST-S3-42 Yard" with "Kelowna, BC", a check mark and an edit icon: the one-off for this work order.
+ - The saved address "ST-S3-42 Yard" follows it without a check mark, and is listed once as a saved address.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S3-43: An address held in Edit Asset with a saved address's Name is refused
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S3-43 Shop", in Canada, with an asset "ST-S3-43 Unit" and a saved Ship To address "ST-S3-43 Site" at 343 Main Street, Vernon, British Columbia V1T 3C3.
+STEPS
+- Open asset "ST-S3-43 Unit".
+ - Open Edit Asset.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-43 Site" in Name.
+ - Type "443 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1T 3C4" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Change Name to "ST-S3-43 North Site".
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The list shows the customer row, "ST-S3-43 Site" and "Add Address".
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S3-43 Site".
+Step 6:
+ - Address 1 shows "443 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1T 3C4".
+Step 10:
+ - "Name already used" shows under Name: the saved address already has the Name "ST-S3-43 Site". The check comes now, not at the Edit Asset window's Save.
+ - The Add Address window stays open.
+Step 11:
+ - Name shows "ST-S3-43 North Site".
+Step 12:
+ - The Add Address window closes and the "Ship To" field reads "ST-S3-43 North Site".
+Step 13:
+ - The list shows "ST-S3-43 Site" and "ST-S3-43 North Site", and "ST-S3-43 Site" is listed once.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S3-40: A second address held in Edit Customer with the same Name is refused
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-40 Shop", in Canada, with no saved Ship To addresses.
+STEPS
+- Open the customer page of "ST-S3-40 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-40 Yard" in Name.
+ - Type "340 Bernard Avenue" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 6P0" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-40 Yard" in Name.
+ - Type "4340 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1W 1X8" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Change Name to "ST-S3-40 Lake Yard".
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S3-40 Yard".
+Step 6:
+ - Address 1 shows "340 Bernard Avenue".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 6P0".
+Step 10:
+ - The Add Address window closes.
+ - The Edit Customer window stays open.
+Step 11:
+ - The Ship To list opens with "ST-S3-40 Yard" listed.
+Step 12:
+ - The "Add Address" window opens.
+Step 13:
+ - Name shows "ST-S3-40 Yard".
+Step 14:
+ - Address 1 shows "4340 Lakeshore Road".
+Step 15:
+ - City shows "Kelowna".
+Step 16:
+ - State/Province shows "British Columbia".
+Step 17:
+ - ZIP/Postal Code shows "V1W 1X8".
+Step 18:
+ - "Name already used" shows under Name: the address held above already has the Name "ST-S3-40 Yard", although Edit Customer is not saved yet.
+ - The Add Address window stays open.
+Step 19:
+ - Name shows "ST-S3-40 Lake Yard".
+Step 20:
+ - The Add Address window closes and the Edit Customer window stays open.
+Step 21:
+ - The list shows "ST-S3-40 Yard" and "ST-S3-40 Lake Yard", and "ST-S3-40 Yard" is listed once.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S3-41: An address held in Edit Customer with a saved address's Name is refused
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-41 Shop", in Canada, with a saved Ship To address "ST-S3-41 Yard" at 341 Bernard Avenue, Kelowna, British Columbia V1Y 6P1.
+STEPS
+- Open the customer page of "ST-S3-41 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S3-41 Yard" in Name.
+ - Type "4341 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1W 1X6" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Change Name to "ST-S3-41 Lake Yard".
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens with "ST-S3-41 Yard" listed.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S3-41 Yard".
+Step 6:
+ - Address 1 shows "4341 Lakeshore Road".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1W 1X6".
+Step 10:
+ - "Name already used" shows under Name: the saved address already has the Name "ST-S3-41 Yard". The check comes now, not at the Edit Customer window's Save.
+ - The Add Address window stays open.
+Step 11:
+ - Name shows "ST-S3-41 Lake Yard".
+Step 12:
+ - The Add Address window closes and the Edit Customer window stays open.
+Step 13:
+ - The list shows "ST-S3-41 Yard" and "ST-S3-41 Lake Yard", and "ST-S3-41 Yard" is listed once.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
