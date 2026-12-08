@@ -58,3 +58,6 @@ not shared yet).
 - Question 27 added and answered (a) the same day: a held address counts when it is added, a one-off may use any Name ("PRD v25
   S3-N6; SV-13629 updated"). At reading the PRD page still showed v24: confirm v25, then write its 2-3 cases.
 - Differences sheet: finding 13 now A (partly) + B (partly), risk Medium; rows 12, 14 updated; nothing waiting on Chris.
+- 8 Dec 2026 (later): PRD v25 (13:42Z) adds answer 27 to S3-N6; all 387 cases checked, none changed. New 10005925-10005928 ("Name
+  already used" for held addresses in Edit Customer and Edit Asset; a one-off may reuse a Name). 391 cases; run 70: 370 (snapshots: 0
+  results, only our additions). Question 28 added to the page (held delete/rename and the Name), no case held.
