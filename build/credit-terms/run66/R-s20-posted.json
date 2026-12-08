@@ -1,0 +1,24 @@
+{
+ "result": {
+  "id": 85918,
+  "run_item_id": 334106,
+  "run_id": 66,
+  "case_id": 10005497,
+  "status": 1,
+  "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919 \u2192 QuickBooks STAGING Canada), 8 Dec 2026 \u2014 verified by Mudassir Qamar after the fix for SV-13892; recorded here on the QA lead's decision.\n- Mudassir changed the customer's credit term through the Public API to Net 45 (09:37 UTC): the QuickBooks customer's Terms read Net 45.\n- He changed it again to Net 15 (09:40 UTC): QuickBooks read Net 15 within about 30 seconds.\n- No invoice was sent for it: the QuickBooks open balance did not change.\n- His note: https://shopview.atlassian.net/browse/SV-13892?focusedCommentId=83073\n- Ticket SV-13892 https://shopview.atlassian.net/browse/SV-13892 (Ready for Production).\n- No screenshots: this result rests on Mudassir's written check; I did not see QuickBooks myself this time (sign-ins had expired).",
+  "elapsed_seconds": null,
+  "version": "staging (8 Dec 2026)",
+  "defects": null,
+  "source": "api",
+  "created_by": 4,
+  "api_key_id": 15,
+  "created_at": "2026-12-08T10:24:12+00:00",
+  "case_version_no": 6,
+  "attachments": []
+ },
+ "title_now": "Staging - Changing a customer's term through the API updates QuickBooks at once",
+ "others_unchanged": true,
+ "update_version": {
+  "updated": 1
+ }
+}
