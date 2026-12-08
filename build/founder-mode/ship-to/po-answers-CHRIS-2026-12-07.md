@@ -39,3 +39,10 @@ Raw copies: questions-2026-12-07/answers-read-2026-12-07b/. PRD page 1044676610 
 | 23 | a | (no note) | 10005881 |
 | 24 | a | Yes. Dipesh updates the tech plan to the latest PRD version. | none |
 | 25 | a | (no note) | 10005891 |
+
+## 8 Dec 2026: question 26, and answer 4 changed (read 8 Dec; raw copies questions-2026-12-07/answers-read-2026-12-08b/)
+| Q | Choice | Chris's note (verbatim) |
+|---|---|---|
+| 26 | a | No toast when the tax stays the same. The toast shows only when the document's tax changes. PRD v24: S9-R4 and S9-R5 reworded, new S9-N4. Also new S9-N5: Change Customer shows no tax toast, even when the tax changes. |
+| 4 (changed, a04b, replaces 4 (c)) | b | Updated 8 Dec (replaces the earlier answer). The list keeps its rows as today: invoice rows, plus the row for an earlier invoice with a credit applied or reversed in the period (SV-11116). That credit row shows a blank Ship To. PRD v24 S12-R4. |
+Ship To PRD page edited 2026-12-08T13:07Z (version 24).
