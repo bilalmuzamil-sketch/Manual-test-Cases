@@ -1,0 +1,111 @@
+cases 8 | hard problems 0 | 'does not / never' results to read for a control 4
+READ-CONTROL NEW-S11-14: - That payment is no longer listed.
+READ-CONTROL NEW-S11-14: - The invoice shows Balance $100.00: nothing is applied to it.
+READ-CONTROL NEW-S12-11: - "BT-S12-11 Delta Branch" is not named in the message.
+READ-CONTROL NEW-S7-33: - Nothing in it mentions work orders billed to "BT-S7-33 Payer".
+
+=== SAMPLE for the coordinator to read in full (4 cases) ===
+
+----- NEW-S7-30: Putting a payer on Credit Hold in Edit Customer shows no warning
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S7-30 Branch" and "BT-S7-30 Payer", both on the COD credit term.
+ - Have a work order for "BT-S7-30 Branch" in Complete with one completed labor line, whose "Bill To" was picked as "BT-S7-30 Payer" (work order BT-S7-30), so the payer has a work order billed to it.
+STEPS
+- Open the customer page of "BT-S7-30 Payer".
+ - Click "Edit Customer".
+ - Change Credit Terms to Credit Hold.
+ - Click "Save".
+ - Open work order BT-S7-30.
+Step 1:
+ - The customer page of "BT-S7-30 Payer" opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - Credit Terms shows Credit Hold.
+Step 4:
+ - The window closes and the payer is saved on Credit Hold.
+ - No warning, confirmation or message about work orders billed to "BT-S7-30 Payer" shows.
+Step 5:
+ - Work order BT-S7-30 shows the banner "Cannot invoice. The Bill To customer, BT-S7-30 Payer, is on Credit Hold" with a "Change Bill To" button, so the hold took effect.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- NEW-S12-11: Delete Customer names the first three dependents A to Z and how many more
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Have a customer created for this test, "BT-S12-11 Payer", with no work orders, part sales, assets or contacts, and not the Bill To on any work order or part sale, so only the default can stop the delete.
+ - Have four customers created for this test, in this order, each with "Bill Invoices To" saved as "BT-S12-11 Payer": "BT-S12-11 Delta Branch", "BT-S12-11 Bravo Branch", "BT-S12-11 Alpha Branch", "BT-S12-11 Charlie Branch" (created out of A to Z order, so the order of names can be checked).
+ - No other customer has "BT-S12-11 Payer" as its default.
+ - The attached picture after-p6-blocked.png shows the window with one customer; the message for four customers is in the results below.
+STEPS
+- Open the customer page of "BT-S12-11 Payer".
+ - Click "Edit Customer".
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "BT-S12-11 Delta Branch" in the "Delete Customer" window.
+Step 1:
+ - The card shows a "Pays for" counter showing 4.
+Step 2:
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+ - A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-11 Alpha Branch, BT-S12-11 Bravo Branch, BT-S12-11 Charlie Branch and 1 more. Remove it from those customers first."
+ - "BT-S12-11 Delta Branch" is not named in the message.
+ - The window lists all four customers as links, in this order: "BT-S12-11 Alpha Branch", "BT-S12-11 Bravo Branch", "BT-S12-11 Charlie Branch", "BT-S12-11 Delta Branch".
+ - The window has "Cancel" and "Remove As Default Bill To" buttons.
+Step 5:
+ - The customer page of "BT-S12-11 Delta Branch" opens, showing "Bill Invoices To" with "BT-S12-11 Payer".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- UPD-10000792: Reverse with only a deposit applied warns and opens the payer's Payments
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Two customers exist that no other test uses, "BT-S11-5 Branch" and "BT-S11-5 Payer".
+ - A work order for "BT-S11-5 Branch", called work order BT-S11-5, has "BT-S11-5 Payer" picked as "Bill To", was invoiced for $100.00 and has a $30.00 deposit taken under "BT-S11-5 Payer" applied to the invoice. No other payment or credit is applied.
+ - The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message ("Reverse the deposit before reversing.") and an "OPEN DEPOSITS" button. Use it only for the window's layout; the words and buttons to expect are in the results below.
+STEPS
+- Open work order BT-S11-5's Finance tab.
+ - Click "Reverse" on the invoice.
+ - Click "CLOSE".
+ - Click "Reverse" on the invoice again.
+ - Click "OPEN PAYMENTS".
+Step 1:
+ - The invoice shows Balance $70.00 ($100.00 − $30.00).
+Step 2:
+ - A "Warning" window opens reading "This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing."
+ - Its buttons are "OPEN PAYMENTS" and "CLOSE", side by side, in capitals. There is no "OPEN DEPOSITS" button.
+Step 3:
+ - The window closes; the invoice is still listed and work order BT-S11-5 is still Invoiced.
+Step 4:
+ - The "Warning" window opens again with the same message and buttons.
+Step 5:
+ - The Payments tab of "BT-S11-5 Payer" opens.
+ - It lists the payment that applied the $30.00 deposit to work order BT-S11-5's invoice.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- NEW-S7-33: Moving a payer to Credit Hold with Move Customers shows no warning
+- Sign in as a user whose role has 'Settings → Finance', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have a credit term created for this test on the Credit Terms page, "BT-S7-33 Term" (due 30 days after the invoice date).
+ - Have two customers created for this test: "BT-S7-33 Branch" on COD, and "BT-S7-33 Payer" on "BT-S7-33 Term" with a credit limit of $500.00. "BT-S7-33 Payer" is the only customer on "BT-S7-33 Term".
+ - Have a work order for "BT-S7-33 Branch" in Complete with one completed labor line, whose "Bill To" was picked as "BT-S7-33 Payer" (work order BT-S7-33), so the payer has a work order billed to it.
+ - Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab.
+STEPS
+- Click the "⋯" at the right of the "BT-S7-33 Term" row.
+ - Click "Move Customers".
+ - Choose "Credit Hold" in "Move To".
+ - Click "Move 1 Customer".
+ - Click "Set Limits To $0 And Move".
+ - Open work order BT-S7-33.
+Step 1:
+ - The menu opens, holding "Move Customers".
+Step 2:
+ - A window titled "Move Customers from BT-S7-33 Term" opens, listing "BT-S7-33 Payer".
+Step 3:
+ - The line "Their credit limit will be set to $0." shows.
+Step 4:
+ - A confirmation titled "Set 1 customer's credit limit to $0?" opens.
+ - Nothing in it mentions work orders billed to "BT-S7-33 Payer".
+Step 5:
+ - The toast "1 customer moved to Credit Hold." shows.
+ - No warning, confirmation or message about work orders billed to "BT-S7-33 Payer" shows.
+Step 6:
+ - Work order BT-S7-33 shows the banner "Cannot invoice. The Bill To customer, BT-S7-33 Payer, is on Credit Hold" with a "Change Bill To" button, so the move took effect.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
