@@ -61,3 +61,6 @@ not shared yet).
 - 8 Dec 2026 (later): PRD v25 (13:42Z) adds answer 27 to S3-N6; all 387 cases checked, none changed. New 10005925-10005928 ("Name
   already used" for held addresses in Edit Customer and Edit Asset; a one-off may reuse a Name). 391 cases; run 70: 370 (snapshots: 0
   results, only our additions). Question 28 added to the page (held delete/rename and the Name), no case held.
+- 8 Dec 2026 (evening): question 28 answered (a) (a held delete or rename frees the Name before Save); PRD unchanged (v25). New
+  10005929 (delete, then reuse the Name) and 10005930 (rename, then reuse the Name). 393 cases; run 70: 372 (snapshots: 0 results,
+  only our additions). No question open.
