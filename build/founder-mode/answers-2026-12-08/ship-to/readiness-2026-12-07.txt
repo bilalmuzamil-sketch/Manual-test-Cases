@@ -1,0 +1,180 @@
+cases 14 | hard problems 0 | 'does not / never' results to read for a control 1
+READ-CONTROL ST-S3-32: AUTOMATION: HOLD - the screen never sends this; only a request from outside the app reaches the refusal
+
+=== SAMPLE for the coordinator to read in full (6 cases) ===
+
+----- ST-S9-16: Picking a Ship To with no tax when the tax does not move shows no toast
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S9-16 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-16 Shop", with Taxes "ST-S9-16 PST" and a saved Ship To address "ST-S9-16 Yard" (916 Gordon Drive, Kelowna, British Columbia V1Y 9H6) with Taxes "Default Tax Settings".
+ - Have an Estimate work order for "ST-S9-16 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (work order ST-S9-16).
+STEPS
+- Open work order ST-S9-16.
+ - Expand the Customer card.
+ - Pick "ST-S9-16 Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-16 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-S9-16 Yard".
+ - No tax toast shows: neither "Tax changed to …" nor "Tax changed back to your usual tax."
+Step 4:
+ - The tax is still the customer's "ST-S9-16 PST": $7.00 on $100.00, total $107.00, so the tax did not move.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S9-05: The Ship To's tax wins over the customer's own tax
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test: "ST-S9-5 HST" at 12% and "ST-S9-5 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-5 Shop", with Taxes "ST-S9-5 PST" and a saved Ship To address "ST-S9-5 Yard" (950 Gordon Drive, Kelowna, British Columbia V1Y 9F5) with Taxes "ST-S9-5 HST".
+ - Have an Estimate work order for "ST-S9-5 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (work order ST-S9-5).
+STEPS
+- Open work order ST-S9-5.
+ - Open the Finance tab.
+ - Expand the Customer card.
+ - Pick "ST-S9-5 Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-5 opens.
+Step 2:
+ - The tax is "ST-S9-5 PST": $7.00 on $100.00, total $107.00.
+Step 3:
+ - The "Ship To" field reads "This customer".
+Step 4:
+ - A toast reads "Tax changed to ST-S9-5 HST (12%)."
+Step 5:
+ - The tax is $12.00 (12% of $100.00), total $112.00.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S6-30: A copied address whose Name this customer already uses is refused
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S6-30 Shop", in Canada, with a saved Ship To address "ST-S6-30 Grain Yard" at 630 Ellis Street, Kelowna, British Columbia V1Y 1Z3.
+ - Have another customer created for this test, "ST-S6-30 Dravelle Farms", with a saved Ship To address with the same Name, "ST-S6-30 Grain Yard", at 730 Pandosy Street, Kelowna, British Columbia V1Y 2K3.
+ - Have an Estimate work order for "ST-S6-30 Shop" created for this test (work order ST-S6-30).
+STEPS
+- Open work order ST-S6-30.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S6-30 Drav" in Name and wait a moment.
+ - Click the suggestion "ST-S6-30 Dravelle Farms · ST-S6-30 Grain Yard".
+ - Click "Save".
+ - Change Name to "ST-S6-30 Pandosy Yard".
+ - Click "Save".
+Step 1:
+ - Work order ST-S6-30 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens with "Save to this customer's Ship To addresses" ticked.
+Step 5:
+ - "ST-S6-30 Dravelle Farms · ST-S6-30 Grain Yard" is suggested under "From other customers".
+Step 6:
+ - Name reads "ST-S6-30 Grain Yard" and Address 1 reads "730 Pandosy Street".
+Step 7:
+ - "Name already used" shows under Name: this customer already has "ST-S6-30 Grain Yard".
+ - The window stays open.
+Step 8:
+ - Name shows "ST-S6-30 Pandosy Yard".
+Step 9:
+ - The window closes and the "Ship To" field reads "ST-S6-30 Pandosy Yard" with "730 Pandosy Street, Kelowna" under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S9-09: A Ship To tax change moves only the balance, not the deposit
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S9-9 HST" at 12%.
+ - Have a customer created for this test, "ST-S9-9 Shop", with Taxes on "Default Tax Settings", and a saved Ship To address "ST-S9-9 Yard" (9910 Gordon Drive, Kelowna, British Columbia V1Y 9F1) with Taxes "ST-S9-9 HST".
+ - Have an Estimate work order for "ST-S9-9 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (tax $5.00, total $105.00), with a $50.00 deposit taken (work order ST-S9-9).
+STEPS
+- Open work order ST-S9-9.
+ - Open the Finance tab.
+ - Expand the Customer card.
+ - Pick "ST-S9-9 Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-9 opens.
+Step 2:
+ - The total is $105.00, the deposit $50.00 and the balance $55.00 ($105.00 − $50.00).
+Step 3:
+ - The "Ship To" field reads "This customer".
+Step 4:
+ - A toast reads "Tax changed to ST-S9-9 HST (12%)."
+Step 5:
+ - The total is $112.00 ($100.00 + $12.00).
+ - The deposit is still $50.00.
+ - The balance is $62.00 ($112.00 − $50.00).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S3-38: A new saved address with a Name the customer already uses is refused
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S3-38 Shop", in Canada, with a saved Ship To address "ST-S3-38 Yard" at 338 Bernard Avenue, Kelowna, British Columbia V1Y 6N8.
+ - Have an Estimate work order for "ST-S3-38 Shop" created for this test (work order ST-S3-38).
+STEPS
+- Open work order ST-S3-38.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "st-s3-38  YARD" in Name, with two spaces after "st-s3-38".
+ - Type "4338 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1W 1X4" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save".
+ - Change Name to "ST-S3-38 Lake Yard".
+ - Click "Save".
+Step 1:
+ - Work order ST-S3-38 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The Ship To list opens with "ST-S3-38 Yard" listed.
+Step 4:
+ - The Add Address window opens with "Save to this customer's Ship To addresses" ticked.
+Step 5:
+ - Name shows "st-s3-38  YARD".
+Step 6:
+ - Address 1 shows "4338 Lakeshore Road".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1W 1X4".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - "Name already used" shows under Name: capitals and extra spaces are ignored, so the Name matches "ST-S3-38 Yard".
+ - The window stays open.
+Step 11:
+ - Name shows "ST-S3-38 Lake Yard".
+Step 12:
+ - The window closes and the "Ship To" field reads "ST-S3-38 Lake Yard" with "4338 Lakeshore Road, Kelowna" under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
+
+----- ST-S9-17: Picking a Ship To with the document's own tax shows no tax toast
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S9-17 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-17 Shop", with Taxes "ST-S9-17 PST" and a saved Ship To address "ST-S9-17 Yard" (917 Gordon Drive, Kelowna, British Columbia V1Y 9H7) with Taxes "ST-S9-17 PST", the same tax as the customer's.
+ - Have an Estimate work order for "ST-S9-17 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads "This customer" (work order ST-S9-17).
+STEPS
+- Open work order ST-S9-17.
+ - Expand the Customer card.
+ - Pick "ST-S9-17 Yard" in the "Ship To" field.
+ - Open the Finance tab.
+Step 1:
+ - Work order ST-S9-17 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-S9-17 Yard".
+ - No tax toast shows: neither "Tax changed to …" nor "Tax changed back to your usual tax."
+Step 4:
+ - The tax is still "ST-S9-17 PST": $7.00 on $100.00, total $107.00, so the document's tax stayed the same.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026
