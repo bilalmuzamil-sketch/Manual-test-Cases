@@ -1,0 +1,524 @@
+{
+ "created": "2026-12-08",
+ "schema": "currency-2026-12-07/NAMED-SET-2026-12-07.json \"new\" entries (+ owner_format, per_part/source)",
+ "new": [
+  {
+   "key": "UPD-10000792",
+   "action": "update",
+   "tms_id": 10000792,
+   "section_id": 10000036,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Reverse with only a deposit applied warns and opens the payer's Payments",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.",
+    "Two customers exist that no other test uses, \"BT-S11-5 Branch\" and \"BT-S11-5 Payer\".",
+    "A work order for \"BT-S11-5 Branch\", called work order BT-S11-5, has \"BT-S11-5 Payer\" picked as \"Bill To\", was invoiced for $100.00 and has a $30.00 deposit taken under \"BT-S11-5 Payer\" applied to the invoice. No other payment or credit is applied.",
+    "The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message (\"Reverse the deposit before reversing.\") and an \"OPEN DEPOSITS\" button. Use it only for the window's layout; the words and buttons to expect are in the results below."
+   ],
+   "steps": [
+    "Open work order BT-S11-5's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"CLOSE\".",
+    "Click \"Reverse\" on the invoice again.",
+    "Click \"OPEN PAYMENTS\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $70.00 ($100.00 − $30.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing.\"",
+      "Its buttons are \"OPEN PAYMENTS\" and \"CLOSE\", side by side, in capitals. There is no \"OPEN DEPOSITS\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window closes; the invoice is still listed and work order BT-S11-5 is still Invoiced."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Warning\" window opens again with the same message and buttons."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Payments tab of \"BT-S11-5 Payer\" opens.",
+      "It lists the payment that applied the $30.00 deposit to work order BT-S11-5's invoice."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12313 (S11-R5a S11-R6 S11-N1 M7)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p5-reverse-deposit-only-m7.png"
+   ],
+   "per_part": {
+    "title": "CHANGED (Payments, not Deposits)",
+    "preconditions": "CHANGED (\"No other payment\"; outdated-picture line added)",
+    "steps": "CHANGED (step 5 button)",
+    "results": "CHANGED (steps 2 and 5, v26 M7 and S11-R5a)",
+    "pictures": "CONFIRMED kept, named as outdated",
+    "refs": "CHANGED (S11-R6 added: capitals and Payments tab)",
+    "automation": "CHANGED (Last checked 12/8/2026)",
+    "sources": "PRD v26 S11-R5a, M7, S11-R6; Slack answer 5"
+   }
+  },
+  {
+   "key": "UPD-10005480",
+   "action": "update",
+   "tms_id": 10005480,
+   "section_id": 10000036,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Without AP/AR access the deposit reverse warning offers only Close",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'See Financial Data' and 'Customers → View' and can reverse invoices, but not 'View and Manage AP/AR Data' (if no such role exists, create one for this test).",
+    "Have two customers created for this test, \"BT-S11-11 Branch\" and \"BT-S11-11 Payer\".",
+    "Have a work order for \"BT-S11-11 Branch\" with \"BT-S11-11 Payer\" picked as \"Bill To\", invoiced for $100.00, with a $30.00 deposit taken under \"BT-S11-11 Payer\" applied to the invoice and no other payment or credit, set up by an Admin (work order BT-S11-11).",
+    "The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message (\"Reverse the deposit before reversing.\") and an \"OPEN DEPOSITS\" button. Use it only for the window's layout; the words and buttons to expect are in the results below."
+   ],
+   "steps": [
+    "Open work order BT-S11-11's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"CLOSE\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $70.00 ($100.00 − $30.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-11 Payer applied. Reverse the payment that applied it before reversing.\"",
+      "Its only button is \"CLOSE\": there is no \"OPEN PAYMENTS\" button and no \"OPEN DEPOSITS\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window closes; the invoice is still listed and work order BT-S11-11 is still Invoiced."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12313 (S11-R5a S11-R7 M7)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p5-reverse-deposit-only-m7.png"
+   ],
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (\"no other payment\"; outdated-picture line added)",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 2, v26 M7; button the user lacks is OPEN PAYMENTS)",
+    "pictures": "CHANGED (design picture attached, named as outdated: Rule 117 16th amendment)",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (Last checked 12/8/2026)",
+    "sources": "PRD v26 S11-R5a, S11-R7, M7; Slack answer 5"
+   }
+  },
+  {
+   "key": "NEW-S11-14",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000036,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Deleting the payment that applied a deposit keeps the deposit on the payer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can delete payments and reverse invoices.",
+    "Have two customers created for this test, \"BT-S11-14 Branch\" and \"BT-S11-14 Payer\".",
+    "Have work order BT-S11-14 for \"BT-S11-14 Branch\" with \"BT-S11-14 Payer\" picked as \"Bill To\", invoiced for $100.00, with a $30.00 deposit taken under \"BT-S11-14 Payer\" applied to the invoice and no other payment or credit.",
+    "The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message (\"Reverse the deposit before reversing.\") and an \"OPEN DEPOSITS\" button. Use it only for the window's layout; the words and buttons to expect are in the results below."
+   ],
+   "steps": [
+    "Open work order BT-S11-14's Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Click \"OPEN PAYMENTS\".",
+    "Delete the payment that applied the $30.00 deposit to work order BT-S11-14's invoice.",
+    "Open the Deposits tab of \"BT-S11-14 Payer\".",
+    "Open work order BT-S11-14's Finance tab.",
+    "Click \"Reverse\" on the invoice."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice shows Balance $70.00 ($100.00 − $30.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-14 Payer applied. Reverse the payment that applied it before reversing.\", with \"OPEN PAYMENTS\" and \"CLOSE\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Payments tab of \"BT-S11-14 Payer\" opens and lists the payment that applied the $30.00 deposit."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "That payment is no longer listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The $30.00 deposit for work order BT-S11-14 is listed on \"BT-S11-14 Payer\"'s Deposits tab: it stayed on the payer's account."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The invoice shows Balance $100.00: nothing is applied to it."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "No \"Warning\" window opens. The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-14 is Complete."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12313 (S11-R5a S11-R1 M7)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-12-07/files/project/shots/after-p5-reverse-deposit-only-m7.png",
+    "build/founder-mode/bill-to/design-2026-12-01/files/project/shots/after-p5-reverse-open-payments-landing.png"
+   ],
+   "source": "PRD v26 S11-R5a: \"Reversing that payment leaves the deposit on the Bill To's account.\"; S11-R1; Slack answer 5 (\"The deposit stays on the payer's account.\")"
+  },
+  {
+   "key": "NEW-S12-11",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000037,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Delete Customer names the first three dependents A to Z and how many more",
+   "preconditions": [
+    "Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).",
+    "Have a customer created for this test, \"BT-S12-11 Payer\", with no work orders, part sales, assets or contacts, and not the Bill To on any work order or part sale, so only the default can stop the delete.",
+    "Have four customers created for this test, in this order, each with \"Bill Invoices To\" saved as \"BT-S12-11 Payer\": \"BT-S12-11 Delta Branch\", \"BT-S12-11 Bravo Branch\", \"BT-S12-11 Alpha Branch\", \"BT-S12-11 Charlie Branch\" (created out of A to Z order, so the order of names can be checked).",
+    "No other customer has \"BT-S12-11 Payer\" as its default.",
+    "The attached picture after-p6-blocked.png shows the window with one customer; the message for four customers is in the results below."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S12-11 Payer\".",
+    "Click \"Edit Customer\".",
+    "Click \"Delete\".",
+    "Click \"Delete\" in the \"Confirmation\" window.",
+    "Click \"BT-S12-11 Delta Branch\" in the \"Delete Customer\" window."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows a \"Pays for\" counter showing 4."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens and \"Delete\" is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Confirmation\" window asks \"Are you sure you want to delete this company?\" with \"Cancel\" and \"Delete\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A window titled \"Delete Customer\" opens reading \"This customer is the default Bill To for BT-S12-11 Alpha Branch, BT-S12-11 Bravo Branch, BT-S12-11 Charlie Branch and 1 more. Remove it from those customers first.\"",
+      "\"BT-S12-11 Delta Branch\" is not named in the message.",
+      "The window lists all four customers as links, in this order: \"BT-S12-11 Alpha Branch\", \"BT-S12-11 Bravo Branch\", \"BT-S12-11 Charlie Branch\", \"BT-S12-11 Delta Branch\".",
+      "The window has \"Cancel\" and \"Remove As Default Bill To\" buttons."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The customer page of \"BT-S12-11 Delta Branch\" opens, showing \"Bill Invoices To\" with \"BT-S12-11 Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12314 (S12-R1 S12-R2 S12-R3 D8)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p6-blocked.png"
+   ],
+   "source": "PRD v26 §8 D8: Three or fewer: \"This customer is the default Bill To for [names, comma separated]. Remove it from [that customer / those customers] first.\" More than three: \"This customer is the default Bill To for [first three names, comma separated] and [N] more. Remove it from those customers first.\" The three named are the first three A to Z by customer name, the same order as the window's links. Slack answer 4."
+  },
+  {
+   "key": "NEW-S15-8",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000049,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Making a payer internal is refused while it is another customer's default",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+    "Have a customer created for this test, \"BT-S15-8 Payer\", billable (not internal), and not the Bill To on any work order or part sale.",
+    "Have a customer created for this test, \"BT-S15-8 Branch\", with \"Bill Invoices To\" saved as \"BT-S15-8 Payer\", so the payer is another customer's default."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-8 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Open the customer page of \"BT-S15-8 Payer\" again.",
+    "Click \"Edit Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows a \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The save is refused with the message \"BT-S15-8 Payer is the Bill To for other customers or open work orders. Remove it as their Bill To before making it internal.\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The page opens and still shows the \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked: the customer was not made internal."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)",
+   "refs": "SV-12317 (S15-R4)",
+   "pictures": [],
+   "source": "Slack 8 Dec, answer 1 (Chris Ward): \"A as built. Refuse with the message; it's rare and the message tells them exactly what to fix.\" Message as built: \"[Name] is the Bill To for other customers or open work orders. Remove it as their Bill To before making it internal.\" (not in PRD v26) PRD v26 S15-R4 (unchanged): \"An internal customer is never offered or accepted as a Bill To.\""
+  },
+  {
+   "key": "NEW-S15-9",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000049,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Making a payer internal is refused while it bills an open work order",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S15-9 Fleet\" (billable, bills itself, with an asset \"BT-S15-9 Unit\") and \"BT-S15-9 Payer\" (billable, not internal, and no customer's saved default).",
+    "Have an Estimate work order for \"BT-S15-9 Fleet\" on \"BT-S15-9 Unit\" whose \"Bill To\" was picked as \"BT-S15-9 Payer\" (work order BT-S15-9)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-9 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Open work order BT-S15-9.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S15-9 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The save is refused with the message \"BT-S15-9 Payer is the Bill To for other customers or open work orders. Remove it as their Bill To before making it internal.\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S15-9 opens for \"BT-S15-9 Fleet\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field still reads \"BT-S15-9 Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)",
+   "refs": "SV-12317 (S15-R4)",
+   "pictures": [],
+   "source": "Slack 8 Dec, answer 1 (Chris Ward): \"A as built. Refuse with the message; it's rare and the message tells them exactly what to fix.\" Message as built: \"[Name] is the Bill To for other customers or open work orders. Remove it as their Bill To before making it internal.\" (not in PRD v26) PRD v26 S15-R4 (unchanged): \"An internal customer is never offered or accepted as a Bill To.\""
+  },
+  {
+   "key": "NEW-S7-30",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Putting a payer on Credit Hold in Edit Customer shows no warning",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have two customers created for this test, \"BT-S7-30 Branch\" and \"BT-S7-30 Payer\", both on the COD credit term.",
+    "Have a work order for \"BT-S7-30 Branch\" in Complete with one completed labor line, whose \"Bill To\" was picked as \"BT-S7-30 Payer\" (work order BT-S7-30), so the payer has a work order billed to it."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S7-30 Payer\".",
+    "Click \"Edit Customer\".",
+    "Change Credit Terms to Credit Hold.",
+    "Click \"Save\".",
+    "Open work order BT-S7-30."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S7-30 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Credit Terms shows Credit Hold."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the payer is saved on Credit Hold.",
+      "No warning, confirmation or message about work orders billed to \"BT-S7-30 Payer\" shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S7-30 shows the banner \"Cannot invoice. The Bill To customer, BT-S7-30 Payer, is on Credit Hold\" with a \"Change Bill To\" button, so the hold took effect."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12309 (S7-R6 M2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-finance.png"
+   ],
+   "source": "Slack 8 Dec, answer 3 (Chris Ward): \"A, no warning. Same as Credit Hold today, and the banner on each work order explains it.\" (PRD v26 silent) PRD v26 S7-R6, M2 (control)."
+  },
+  {
+   "key": "NEW-S7-33",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Moving a payer to Credit Hold with Move Customers shows no warning",
+   "preconditions": [
+    "Sign in as a user whose role has 'Settings → Finance', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have a credit term created for this test on the Credit Terms page, \"BT-S7-33 Term\" (due 30 days after the invoice date).",
+    "Have two customers created for this test: \"BT-S7-33 Branch\" on COD, and \"BT-S7-33 Payer\" on \"BT-S7-33 Term\" with a credit limit of $500.00. \"BT-S7-33 Payer\" is the only customer on \"BT-S7-33 Term\".",
+    "Have a work order for \"BT-S7-33 Branch\" in Complete with one completed labor line, whose \"Bill To\" was picked as \"BT-S7-33 Payer\" (work order BT-S7-33), so the payer has a work order billed to it.",
+    "Start on the Credit Terms page (Settings, then \"Credit Terms\" in the Finance group), Active tab."
+   ],
+   "steps": [
+    "Click the \"⋯\" at the right of the \"BT-S7-33 Term\" row.",
+    "Click \"Move Customers\".",
+    "Choose \"Credit Hold\" in \"Move To\".",
+    "Click \"Move 1 Customer\".",
+    "Click \"Set Limits To $0 And Move\".",
+    "Open work order BT-S7-33."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The menu opens, holding \"Move Customers\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A window titled \"Move Customers from BT-S7-33 Term\" opens, listing \"BT-S7-33 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The line \"Their credit limit will be set to $0.\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation titled \"Set 1 customer's credit limit to $0?\" opens.",
+      "Nothing in it mentions work orders billed to \"BT-S7-33 Payer\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The toast \"1 customer moved to Credit Hold.\" shows.",
+      "No warning, confirmation or message about work orders billed to \"BT-S7-33 Payer\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Work order BT-S7-33 shows the banner \"Cannot invoice. The Bill To customer, BT-S7-33 Payer, is on Credit Hold\" with a \"Change Bill To\" button, so the move took effect."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/8/2026",
+   "refs": "SV-12309, SV-11638 (S7-R6 M2)",
+   "pictures": [
+    "build/founder-mode/bill-to/design-2026-11-09/files/project/shots/after-p3-credit-hold-finance.png"
+   ],
+   "source": "Slack 8 Dec, answer 3 (Chris Ward): \"A, no warning. Same as Credit Hold today, and the banner on each work order explains it.\" (PRD v26 silent) PRD v26 S7-R6, M2 (control). Move Customers route and its own $0 confirmation: facts from the Credit Terms suite's live cases (route only)."
+  }
+ ]
+}

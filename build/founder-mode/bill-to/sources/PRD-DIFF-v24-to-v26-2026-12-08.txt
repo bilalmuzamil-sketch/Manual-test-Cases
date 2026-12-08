@@ -1,0 +1,14 @@
+516c516
+< - **S11-R5a:** When the invoice is billed to someone else and only deposits are applied to it (no payment), the window reads M7 with "Open Deposits" beside "Close"; "Open Deposits" opens the Deposits tab of the invoice's Bill To. With a payment applied, it reads M6 (S11-R6). S11-R7 applies to both buttons.
+---
+> - **S11-R5a:** When the invoice is billed to someone else and only deposits are applied to it (no payment), the window reads M7 with "Open Payments" beside "Close"; "Open Payments" opens the Payments tab of the invoice's Bill To. Reversing that payment leaves the deposit on the Bill To's account. With a payment applied, it reads M6 (S11-R6). S11-R7 applies to both buttons.
+788c788
+< | M7 | Reverse an invoice billed to someone else that has only deposits applied | "This invoice has a deposit from \[Bill To\] applied. Reverse the deposit before reversing." | "Warning" window with "Open Deposits" and "Close" |
+---
+> | M7 | Reverse an invoice billed to someone else that has only deposits applied | "This invoice has a deposit from \[Bill To\] applied. Reverse the payment that applied it before reversing." | "Warning" window with "Open Payments" and "Close" |
+791c791
+< | D8 | Delete a customer that is someone's default | "This customer is the default Bill To for \[names, comma separated\]. Remove it from \[that customer / those customers\] first." | "Delete Customer" window with links, "Cancel", "Remove As Default Bill To" |
+---
+> | D8 | Delete a customer that is someone's default | Three or fewer: "This customer is the default Bill To for \[names, comma separated\]. Remove it from \[that customer / those customers\] first."More than three: "This customer is the default Bill To for \[first three names, comma separated\] and \[N\] more. Remove it from those customers first." The three named are the first three A to Z by customer name, the same order as the window's links. \[N\] is the number not named. Example: "This customer is the default Bill To for A, B, C and 77 more. Remove it from those customers first." | "Delete Customer" window with links, "Cancel", "Remove As Default Bill To" |
+819a820
+> | 2026-12-07 | Chris Ward | D8: with more than three dependent customers, the message names the first three A to Z by customer name (the window's link order), then "and \[N\] more"; the window still links every one. S11-R5a and message M7: the message says to reverse the payment that applied the deposit, and "Open Payments" replaces "Open Deposits". v25, v26. | Developer questions on the build, 2026-12-07. Chris ruling. |
