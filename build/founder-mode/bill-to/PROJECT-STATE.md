@@ -96,3 +96,9 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
   cases unchanged. Live folder: 372. Run 62: 370 (4 added, 2 moved to the latest version).
 - Question sheet: questions 29 (D8 name order for 2-3 customers) and 30 (which Bill To uses block making a customer internal) added
   8 Dec in pink, rows 31-32 (QA lead: "Add both (Recommended)").
+
+## 8 Dec 2026 (afternoon): sheet answers 29, 30 and PRD v27 (QA lead: "Named set + 4 fixes (Recommended)")
+- Written (`answers-2026-12-08/bill-to/apply.py`; snapshots: 0 results; only our edits): 10000795, 10001739 (D8 A to Z), 10005911,
+  10005912 (message I1, S15-R6; still HOLD with Story 15) rewritten; new 10005922 (D8 three customers A to Z) and two internal-payer cases
+  (open part sale refused; invoiced work order allowed; HOLD with Story 15). 375 cases. Run 62: 371.
+- Questions 29 and 30 answered and acted on; nothing open on the Bill To sheet.

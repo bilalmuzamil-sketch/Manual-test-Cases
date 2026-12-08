@@ -50,3 +50,11 @@ not shared yet).
   toast), 6 new 10005902-10005907 (10005907 held on question 26). 380 cases live. Run 70: 358.
 - Question 26 added to the page (whether a tax toast shows when a pick leaves the tax as it was).
 - Differences sheet updated (no rows waiting on Chris).
+
+## 8 Dec 2026: answers 26, changed 4, PRD v24 (QA lead: "Named set + 4 fixes (Recommended)"; question 27 "Add it")
+- Written (`answers-2026-12-08/ship-to/apply.py`; before/after snapshots: 0 results; only our edits; the other run holding Ship To cases is
+  the nightly run, not ours): 7 updated (10005907 released; 10005760 credit row with a blank Ship To; 10005596; 10005701, 10005704,
+  10005705, 10005709 given their missing first step), 7 new 10005915-10005921. 387 cases. Run 70: 366.
+- Question 27 added and answered (a) the same day: a held address counts when it is added, a one-off may use any Name ("PRD v25
+  S3-N6; SV-13629 updated"). At reading the PRD page still showed v24: confirm v25, then write its 2-3 cases.
+- Differences sheet: finding 13 now A (partly) + B (partly), risk Medium; rows 12, 14 updated; nothing waiting on Chris.
