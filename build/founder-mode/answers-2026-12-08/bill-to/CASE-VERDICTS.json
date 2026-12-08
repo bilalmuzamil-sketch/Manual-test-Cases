@@ -1,0 +1,3094 @@
+{
+ "created": "2026-12-08",
+ "summary": {
+  "cases_checked": 372,
+  "by_owner_and_verdict": {
+   "ours (user 4) / CONFIRMED": 343,
+   "Vladimir Tomovic (user 2) / CONFIRMED": 25,
+   "ours (user 4) / CHANGE": 4,
+   "ours (new) / NEW": 3
+  },
+  "updates": [
+   10000795,
+   10001739,
+   10005911,
+   10005912
+  ],
+  "new_cases": [
+   "NEW-S12-12",
+   "NEW-S15-10",
+   "NEW-S15-11"
+  ],
+  "retire": [],
+  "sources": {
+   "prd": "Confluence 1003585538 v27, 2026-12-08T13:12:12Z, Chris Ward, 'Bilal QA 29-30: D8 order, internal payer refusal'",
+   "answers": "slack-2026-12-08/NIKOLA-CHRIS-THREAD-2026-12-08.md, sheet answers 29 and 30"
+  },
+  "vladimir_cases": "25 cases by Vladimir Tomovic (user 2): all CONFIRMED; none uses D8 with two or three names, S15-R6 or I1, so none changes and his format is untouched.",
+  "hold": "Story 15 dependency unchanged in v27 (\"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\"), so 10005911, 10005912 and the two new S15 cases keep the HOLD line.",
+  "run_62": "after a write: add NEW-S12-12 (runnable); NEW-S15-10 and NEW-S15-11 are HOLD like 10005911/10005912 (run membership as those two); version update for 10000795 and 10001739 (and 10005911/10005912 if they are in the run).",
+  "folder_note": "re-stamp 12/08/2026 after the write (Rule 140)."
+ },
+ "verdicts": [
+  {
+   "tms_id": 10000628,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Bill Invoices To lists this customer first and narrows as you type",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4 S1-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000629,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Saving (this customer) clears the default and the payer's Pays for counter",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N1 S1-N4 S1-R5 S1-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000630,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "A changed default applies only to work orders and part sales created afterwards",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R6 S3-R6 S3-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000631,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "The Pays for counter, tooltip and window list the customers billed to it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R10 S1-R7 S1-R8 S1-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000634,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "A long Pays for list scrolls inside its window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000635,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "A customer that bills itself shows no Bill Invoices To line on its page",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N1 S2-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000636,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Without AP/AR Data access the Bill Invoices To line shows without Change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000637,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Without Customers Create & Edit the Bill Invoices To line shows without Change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000638,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "The Counter Sale customer's page offers no way to set Bill Invoices To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N1 S1-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000641,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "A new work order bills the payer, not the payer's own default (one hop)",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-E1 S3-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001726,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Long and unusual names stay inside the customer card and its two windows",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S1-R10 S1-R2 S1-R4 S1-R7 S1-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000904,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "At phone width the customer page shows Bill Invoices To, Change and Pays for",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-E1 S1-R1 S1-R2 S1-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000626,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "The customer page shows Bill Invoices To with Change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S1-R2 S1-R3 S1-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005311,
+   "owner": "ours (user 4)",
+   "section_id": 10000026,
+   "title": "Counter Sale is never offered in the Bill Invoices To window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000642,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "New Customer offers Bill Invoices To and saves the pick with the window's Save",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S2-N2 S2-R1 S2-R2 S2-R4 S2-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000644,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N1 S1-R1 S2-R1 S2-R2 S2-R3 S2-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000649,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "New Customer hides an empty Address 2 behind a + and the x clears and hides it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R6 S2-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000650,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Removing Address 2 in Edit Customer saves nothing until Save",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R7 S2-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000652,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Edit Customer shows Address 2 when only Address 2 holds a value",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000653,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Without AP/AR Data access New Customer has no Bill Invoices To field",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000654,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Without AP/AR Data access Edit Customer hides the field and keeps the default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N2 S2-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000655,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Neither customer window offers Counter Sale in Bill Invoices To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N5 S2-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001729,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "New Customer: fields stay put when Address 2 or the list opens",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R1 S2-R4 S2-R6 S2-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005312,
+   "owner": "ours (user 4)",
+   "section_id": 10000027,
+   "title": "Counter Sale's Edit Customer window has no Bill Invoices To field",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000657,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Work order Bill To saves a picked payer at once and resets with this customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1 S3-R2 S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000658,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Part sale Bill To saves a picked payer at once and resets with this customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1 S3-R2 S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000659,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A work order billed to someone else shows the payer's name in Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R2 S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000660,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "The Bill To list starts with this customer, sorts A to Z and narrows by typing",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3 S3-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000661,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "The Bill To list shows at most the first 50 matching customers, A to Z",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000666,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "New Work Order and New Part Sale show no Bill To and start billed to the default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6 S3-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000668,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A new work order and part sale for a customer with no default bill it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000671,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Splitting a work order copies its Bill To to the new work order",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000672,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Splitting a part sale copies its Bill To to the new part sale",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000673,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Reopening a paid work order copies its Bill To to the new work order",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000674,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A Counter Sale work order and part sale can bill any other customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3 S3-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000677,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Without Work orders Create & Edit the Bill To is read-only or hidden",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000679,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Part sales Create & Edit alone is enough to change a part sale's Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000680,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Work orders Create & Edit alone is enough to change a part sale's Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000681,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Without either Create & Edit right a part sale's Bill To is read-only or hidden",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000682,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "In history mode the Bill To is read-only with no lock message",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000684,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A Declined work order's Bill To can still be changed",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000685,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "On a phone the work order Details show the same Bill To field, set by tapping",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1 S3-R2 S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000686,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "Long and unusual Bill To names stay inside the card and the list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005313,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "The current Bill To keeps its A to Z place in the Bill To list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005314,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A work order made from a due maintenance service starts billed to the default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005472,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A current Bill To outside the first 50 matches is listed second",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005473,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "A long Bill To name ends in \"...\" and hovering shows the full name",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005474,
+   "owner": "ours (user 4)",
+   "section_id": 10000028,
+   "title": "On a phone, tapping a long Bill To name shows the full name",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N1 S3-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000687,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "Authorizer shows the customer's contacts first, then the payer's",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R1 S4-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000688,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "A payer's contact saved as Authorizer prints as the authorizer on the estimate",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000689,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "A new Bill To clears a payer's contact as Authorizer but keeps the customer's",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N2 S4-R1 S4-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000690,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "Change Customer clears an Authorizer who is a contact of a Bill To that stays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R5 S6-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000691,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "Authorizer has one line per contact until someone else pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N1 S4-R1 S4-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000693,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "A contact of a customer that is no longer the Bill To is refused as Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000694,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "On a phone the Authorizer list shows the payer's contacts with its name",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R1 S4-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005171,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000029,
+   "title": "On a part sale, Authorizer lists the customer's then the payer's contacts",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R1 S4-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005172,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000029,
+   "title": "A Bill To contact saved as Authorizer prints as the authorizer on the invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10001733,
+   "owner": "ours (user 4)",
+   "section_id": 10000029,
+   "title": "Long and unusual names stay inside the Authorizer list and the deposit toast",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R2 S5-R4 S5-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000695,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-R1 S5-R2 S5-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000697,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "After the invoice is reversed the Bill To unlocks and can be changed",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-R1 S5-R1a S5-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000698,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "An invoiced part sale's Bill To is locked and its toast offers Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-R1 S5-R2 S5-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000699,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A Paid work order's Bill To is locked like an invoiced one",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-R1 S5-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000700,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-R4 S5-R5 S5-R6 S5-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000704,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "On a part sale the deposit message says part sale",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-R4 S5-R5 S5-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000705,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Deposit message counts only unreversed deposits, and reversing all unlocks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-R4 S5-R7 S5-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000713,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A user who cannot change the Bill To gets the Invoiced toast with only Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-N3 S5-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000714,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A user who cannot change the Bill To gets the deposit toast with only Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-N3 S5-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000715,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A Bill To change after invoicing in another tab is refused and the field locks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-E1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000716,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "A Bill To change after a deposit in another tab is refused and the field locks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-E2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000717,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "An invoiced work order that also holds a deposit shows the Invoiced message",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-E3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000718,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "On a phone, tapping a deposit-locked Bill To shows the toast without any hover",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-N2 S5-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000709,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000710,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000711,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000712,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005315,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without both Invoicing View and See Financial Data the toast shows only Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S5-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005316,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M1 S5-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005317,
+   "owner": "ours (user 4)",
+   "section_id": 10000030,
+   "title": "An invoiced self-billed work order moved to a new customer names the old one",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R2 S5-R1a S6-N1 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000719,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Change Customer moves a self-billed work order to the new customer's default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000721,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "A Bill To from the old customer's default follows to the new customer's default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000722,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Change Customer on an invoiced work order: the invoice keeps the old payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1a S6-N1 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000723,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Change Customer keeps a Bill To that was picked on purpose",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000725,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "With a deposit held, Change Customer goes through when the Bill To stays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R2 S6-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000727,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "After Change Customer and Reverse, invoicing again bills the new customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N1 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000728,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Invoiced, picked Bill To: Change Customer keeps the payer on both invoices",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N1 S6-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005173,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000031,
+   "title": "With a deposit held, a contact-only Change Customer goes through",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005174,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000031,
+   "title": "Change Customer on a part sale moves a default Bill To to the new default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005318,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Change Customer to a customer with no default keeps the work order self-billed",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005319,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "A Bill To from the old default goes to a new customer that has no default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005320,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Changing to the customer that was the picked Bill To makes it self-billed",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-E1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005321,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "With a deposit held, Change Customer is refused when the Bill To would change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005322,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Invoiced self-billed work order stays self-billed after Change Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N1 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005323,
+   "owner": "ours (user 4)",
+   "section_id": 10000031,
+   "title": "Change Customer on a part sale keeps a Bill To picked on purpose",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000729,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A new invoice prints the payer's details and the due date from its credit term",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1 S7-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000730,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Later changes to the payer do not change an existing invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-E1 S7-R1 S7-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000732,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Changing the Bill To does not change the work order's total",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000733,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The payer's PO is required setting refuses an invoice with an empty Customer PO",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000734,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The customer's own PO is required setting does not apply when someone else pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000735,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The Over Limit badge measures the payer, and invoicing adds no warning",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R11 S7-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000736,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "An over-limit customer shows no Over Limit badge when its payer is under limit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R11 S7-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000737,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R11 S7-R6 S7-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000738,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R6 S7-R7 S7-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000739,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Change Bill To opens the Bill To list, and picking the customer clears the hold",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R6 S7-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000740,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "On a phone, Change Bill To opens the Details at the Bill To list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R11 S7-R6 S7-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000742,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Create Invoice on a page opened before the payer's Credit Hold is refused",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R10 S7-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000745,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The customer's own Credit Hold does not block an invoice billed to someone else",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000746,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A self-billed customer on Credit Hold keeps its own Credit Hold messages",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000747,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Without Work orders Create & Edit the payer's hold banner has no Change Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000748,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N2 S7-N4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000752,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A self-billed invoice keeps the phone it was created with",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000959,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "An invoice from before the Bill To release prints the customer's current phone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000751,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The modern invoice's Bill To block prints the payer's name, address and phone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000750,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "New Work Order's Credit Hold prompt names a default Bill To on Credit Hold",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on N1 S7-R5a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000922,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "New Work Order's over-limit prompt names a default Bill To over its limit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on N2 S7-R5a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001735,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "The Credit Hold banner keeps long or unusual payer names inside it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005324,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "On the legacy design the invoice's Bill To block prints no phone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005325,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Invoiced and billed to a payer: no banner for the customer's own Credit Hold",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N1 S7-N4 S7-R11; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005326,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Create Invoice for selected work orders shows the payer's Credit Hold tooltip",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005328,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "New Part Sale shows no prompt when the default Bill To is on Credit Hold",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6 S7-R5a S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005329,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Create Invoice on an old page bills the Bill To picked in another tab",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R3 S7-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005330,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Create Invoice on an old page is refused after the customer changed elsewhere",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005331,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Invoiced work order's Over Limit badge keeps describing the invoice's payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1a S6-R1 S7-R11; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000881,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A self-billed customer on Credit Hold is refused an invoice with its own message",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005475,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A part sale's Credit Hold badge describes its payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-N1 S7-R11; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005476,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "A part sale's Over Limit badge measures its payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R11 S7-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005913,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Putting a payer on Credit Hold in Edit Customer shows no warning",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005914,
+   "owner": "ours (user 4)",
+   "section_id": 10000032,
+   "title": "Moving a payer to Credit Hold with Move Customers shows no warning",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M2 S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000753,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "An invoice billed to someone else prints Customer, Bill To and Remit boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1 S8-R1 S8-R2 S8-R3 S8-R4 S8-R5 S8-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000755,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "An estimate billed to someone else prints Customer, Bill To and Remit boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2 S8-R5 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000758,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "The Customer block drops missing address parts and prints the name alone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000762,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "A part sale invoice with a vehicle prints no unit or model in the Customer box",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 S8-R5 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000763,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R5 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000764,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "A batch invoice gives only the invoice billed to someone else a Customer block",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R6 S8-R7 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000766,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "A self-billed invoice keeps one joined Bill To and Remit box",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R1 S8-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001759,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "An invoice keeps its saved customer name and address after a rename",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-E1 S8-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005175,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000033,
+   "title": "A self-billed invoice keeps one Bill To block after Change Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S6-N1 S8-N1 S8-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005176,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000033,
+   "title": "A payer with the same name as the customer still gets a separate Customer block",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10000926,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Modern prints no Remit Payment To box when the location has no Remit To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000935,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "A batch invoice prints no Remit Payment To when the location has no Remit To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000767,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "An invoice created before the release prints no Customer block after it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001762,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Design: Long and special-character names stay inside their address blocks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2 S8-R3 S8-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005333,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy invoice billed to someone else prints Customer, centered Bill To, Remit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1 S8-R1 S8-R2 S8-R3 S8-R4 S8-R6 S8-R7 S8-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005334,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy estimate billed to someone else prints Customer, centered Bill To, Remit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R2 S8-R6 S8-R7 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005335,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "An estimate's Customer block shows the customer's current address",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005336,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy part sale invoice with a vehicle prints the Customer block without unit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 S8-R6 S8-R7 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005337,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy part sale invoice without a vehicle prints the three address blocks",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R6 S8-R7 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005338,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "On legacy a Customer block moves no existing block and Remit stays in place",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N3 S8-R1 S8-R6 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005339,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy fills Remit Payment To with the shop's details when no Remit To is set",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R6 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005478,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Modern invoice keeps province and postal code together in every block",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3 S8-R3a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005479,
+   "owner": "ours (user 4)",
+   "section_id": 10000033,
+   "title": "Legacy invoice keeps province and postal code together in every block",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3 S8-R3a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000768,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "The send window lists the Bill To's contacts and ticks its Billing contact",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N2 S9-R1 S9-R2 S9-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000769,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "With no Billing contact the first Bill To contact A to Z with an email is ticked",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N2 S9-R1 S9-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000770,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "Extra recipients and For Customer attachments are sent only when chosen",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R2 S9-R3 S9-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000771,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "With no Bill To contact email, nothing is ticked and a typed address gets it",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R2 S9-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000773,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "A self-billed invoice's send window lists the customer's own contacts",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005177,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000034,
+   "title": "A Billing contact with no email is skipped for the first contact with an email",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N2 S9-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005178,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000034,
+   "title": "A part sale invoice's send window ticks the Bill To's first contact A to Z",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R1 S9-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005179,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000034,
+   "title": "The send window never shows the customer's contacts while it loads",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005180,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000034,
+   "title": "Self-billed send window ticks the same contacts on staging and production",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10001738,
+   "owner": "ours (user 4)",
+   "section_id": 10000034,
+   "title": "Design: Long and special-character contact names stay in their send window rows",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000774,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "An invoice billed to the payer sits on the payer's tab, A/R Aging and statement",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N2 S10-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000777,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "A deposit lands on the account of the Bill To at the time it is taken",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R2 S5-R4 S5-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000778,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "A credit for a returned part on a part sale goes to the Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000779,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "One payment from the payer settles its invoices for two different customers",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R4 S10-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000780,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "Paying an invoice that moved to another payer is refused with an error toast",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M3 S10-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000781,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "The payer's Invoices tab Customer column keeps the name saved on the invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S10-R6 S10-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000782,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "No Customer column on an Invoices tab with no invoice billed for someone else",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S10-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000784,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "A credit from an invoice billed to the payer lowers the customer's sales",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000785,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "Payments and credits applied before the release stay as they were",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001737,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "Design: Long names stay inside the Invoices tab cells and the payment toast",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M3 S10-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005341,
+   "owner": "ours (user 4)",
+   "section_id": 10000035,
+   "title": "A payment after Change Customer on a self-billed invoice lands on the original",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R4 S6-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000786,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse removes the invoice and reopens the work order to Complete",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000787,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "After Reverse the Bill To unlocks and invoicing again bills the new payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R2 S11-R3 S11-R4 S5-R1 S5-R8 S7-R2 S7-R3 S7-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000789,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R5 S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000790,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse on a partly paid bill-to invoice names the payer with Open Payments",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M6 S11-N1 S11-R5 S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000791,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "A deposit under the wrong payer is reversed and taken again under the new one",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R2 S11-E1 S5-R4 S5-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000792,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse with only a deposit applied warns and opens the payer's Payments",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M7 S11-N1 S11-R5a S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000793,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse is refused once a credit issued from the invoice has been used",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005181,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000036,
+   "title": "Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005182,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000036,
+   "title": "Without Customers View the Reverse warning shows M6 with Close only",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005340,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse removes an invoice whose credit was never used, and voids the credit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-N1 S11-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005480,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Without AP/AR access the deposit reverse warning offers only Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M7 S11-R5a S11-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005481,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Reverse with a deposit and a payment applied shows the paid warning",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M6 S11-R5 S11-R5a S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005521,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "A deposit from the old payer stays unused when the work order is invoiced again",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R9 S11-R1 S16-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005909,
+   "owner": "ours (user 4)",
+   "section_id": 10000036,
+   "title": "Deleting the payment that applied a deposit keeps the deposit on the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M7 S11-R1 S11-R5a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000794,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Deleting a customer that is a default opens Delete Customer, and Cancel keeps it",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with one customer (\"that customer\"); order does not arise; v27 D8 unchanged for it."
+  },
+  {
+   "tms_id": 10000795,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Remove As Default Bill To clears both defaults and returns to the Confirmation",
+   "verdict": "CHANGE",
+   "reason": "Two dependents: the case accepted either order; v27 D8 and answer 29 make the names A to Z, the order of the window's links.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (creation order Zulu before Alpha; picture line added)",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 4: A to Z order of the message and the links; \"either order\" removed)",
+    "pictures": "CONFIRMED (kept; the one-customer picture is named as such)",
+    "refs": "CONFIRMED (D8 already listed)",
+    "automation": "CHANGED (Last checked 12/8/2026)",
+    "sources": "PRD v27 D8; sheet answer 29"
+   },
+   "source": "Sheet answer 29 (a), Chris Ward, 8 Dec: \"A to Z by customer name, the same order as the window's links, for any number of customers.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) D8: \"Three or fewer: ... The names are A to Z by customer name, the same order as the window's links.\""
+  },
+  {
+   "tms_id": 10000800,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "After Remove As Default Bill To, deleting again removes the payer",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with one customer; unchanged."
+  },
+  {
+   "tms_id": 10000802,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "A customer that is the Bill To on a work order cannot be deleted",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000803,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "A customer that is the Bill To on a part sale cannot be deleted",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000804,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "A payer on a work order gets the work order refusal before Delete Customer",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with one customer (after the work order refusal, S12-R8); unchanged in v27."
+  },
+  {
+   "tms_id": 10000805,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Without AP/AR Data, Delete Customer has no Remove As Default Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with one customer; S12-N1 unchanged in v27."
+  },
+  {
+   "tms_id": 10000806,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Without Customers Create & Edit, Delete Customer has no Remove button",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with one customer; S12-N1 unchanged in v27."
+  },
+  {
+   "tms_id": 10005185,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000037,
+   "title": "A payer with a contact gets the contact refusal before Delete Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir Tomovic's case (user 2, his format kept): D8 with one customer after the contact refusal; unchanged in v27."
+  },
+  {
+   "tms_id": 10001739,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Design: Long and special-character names stay inside the Delete Customer windows",
+   "verdict": "CHANGE",
+   "reason": "Three dependents: the case checked only that all three are named; v27 D8 and answer 29 make them A to Z.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (creation order stated, so A to Z differs from it)",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 4: names A to Z and links in the same order)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED (D8 listed)",
+    "automation": "CHANGED (Last checked 12/8/2026)",
+    "sources": "PRD v27 D8; sheet answer 29"
+   },
+   "source": "Sheet answer 29 (a), Chris Ward, 8 Dec: \"A to Z by customer name, the same order as the window's links, for any number of customers.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) D8: \"Three or fewer: ... The names are A to Z by customer name, the same order as the window's links.\""
+  },
+  {
+   "tms_id": 10005910,
+   "owner": "ours (user 4)",
+   "section_id": 10000037,
+   "title": "Delete Customer names the first three dependents A to Z and how many more",
+   "verdict": "CONFIRMED",
+   "reason": "D8 with four customers; already expects the first three A to Z and \"and 1 more\" (v26); v27 keeps that wording."
+  },
+  {
+   "tms_id": 10000807,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Changing a work order's Bill To adds a Bill To changed entry with both links",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1 S13-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000809,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Changing a part sale's Bill To adds a Bill To changed entry to its log",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1 S13-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000810,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Change Customer that moves the Bill To to the new default adds a log entry",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R3 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000811,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Plain Change Customer on a self-billed work order logs only the customer change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000812,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Without Customers View the Bill To changed entry shows the names without links",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005186,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000038,
+   "title": "Change Customer to a customer with a default adds a Bill To changed entry",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R3 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10001741,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Long and unusual customer names stay inside the Work Order Log Details cell",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1 S13-R2 S3-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005342,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Picking the current Bill To again adds no Bill To changed entry",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005343,
+   "owner": "ours (user 4)",
+   "section_id": 10000038,
+   "title": "Change Customer on an invoiced bill-to work order logs its Bill To change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R3 S5-R1a S6-N1 S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000813,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The asset Work Orders tab lists every owner's work orders at this location",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1 S14-R2 S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000816,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The Customer chip lists customers and Bill Tos A to Z and filters by either",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R3 S14-R4 S14-R5 S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000819,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The Customer chip offers search only once it has more than 8 options",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000823,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The Customer filter resets when another asset is opened",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R4 S14-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000824,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "Adding Imported to the Status filter disables and clears the Customer filter",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000825,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The Bill To column shows even before the rows that bill someone else load",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001742,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "Design: Long names stay in their asset tab cells and nothing moves sideways",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-N1 S14-R2 S14-R3 S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005344,
+   "owner": "ours (user 4)",
+   "section_id": 10000039,
+   "title": "The Customer filter is not remembered when you come back to the same asset",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000832,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "The payer's portal contact can pay its invoice and sees no other job",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-R1 S16-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000838,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R2 S16-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000839,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "A self-billed customer's portal contact sees Pay and no Billed to line",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005188,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000040,
+   "title": "The payer's portal contact pays several invoices, including one for other work",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-R1 S16-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10000833,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "The customer's contact sees bill-to invoices read-only and pays only its own",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-R2 S16-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000834,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "The invoice created email goes to the payer's portal contact, not the customer's",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000837,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "A deposit link paid after the Bill To changed is refused and records nothing",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on G3 S16-R6 S16-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005345,
+   "owner": "ours (user 4)",
+   "section_id": 10000040,
+   "title": "A deposit link paid after Change Customer on an invoiced work order goes through",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S16-R6 S16-R7 S5-R1a S6-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000841,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "A linked payer's invoices reach its QuickBooks customer, even after a rename",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R1 S17-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000842,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "An unlinked payer is linked to the QuickBooks customer with its exact name",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R2 S17-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000843,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "An invoice billed to a name twin is not sent and waits on the Unexported report",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on Q1 S17-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000844,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "Reverse deletes the QuickBooks invoice and the new one goes to the new payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R4 S17-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000845,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "Without QuickBooks, invoicing a work order billed to a payer works as usual",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000847,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "A self-billed invoice reaches QuickBooks under its own linked customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005189,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000041,
+   "title": "For a QuickBooks name twin, its own invoice and payment still sync",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R4 S17-R4a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10000846,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "An invoice sent to QuickBooks before the release is not sent again",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001745,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "The Unexported report keeps a long QuickBooks customer name inside its row",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on Q1 S17-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005346,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "A payment on a held invoice waits on Unexported and is sent with the invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R4 S17-R4b; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005347,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "A payment that also pays another invoice waits on Unexported as a whole",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S17-R4a S17-R4b; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005348,
+   "owner": "ours (user 4)",
+   "section_id": 10000041,
+   "title": "A held invoice marked as exported leaves its payment with a new reason",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on Q3 S17-R4b; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000852,
+   "owner": "ours (user 4)",
+   "section_id": 10000042,
+   "title": "A self-billed invoice reaches AccountingHub on its own customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S18-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005190,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000042,
+   "title": "A credit from a payer's invoice reaches AccountingHub under the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S18-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10000848,
+   "owner": "ours (user 4)",
+   "section_id": 10000042,
+   "title": "A bill-to invoice reaches AccountingHub and its AR aging under the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S18-R1 S18-R2 S18-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000850,
+   "owner": "ours (user 4)",
+   "section_id": 10000042,
+   "title": "Reverse keeps the AccountingHub reversal and the new invoice arrives as new",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S18-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000851,
+   "owner": "ours (user 4)",
+   "section_id": 10000042,
+   "title": "A deposit, invoice and payment reach AccountingHub under the payer's account",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S18-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000853,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "An estimate and invoice billed to a payer use the payer's IBS account and batch",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R1 S19-R1a S19-R2 S19-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000855,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "An invoice to a payer without IBS skips IBS, even if the customer has IBS",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R2 S19-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000856,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "The payer's new IBS number reaches the estimate but not the existing invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N4 S19-R1a S19-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000858,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "The invoice CSV shows the payer's current name and the saved term and customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N1 S19-R5 S19-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10001756,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "Invoice CSV export keeps long and unusual customer names whole in their cells",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R5 S19-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000857,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "An invoice created before the release reads the customer's current IBS account",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000860,
+   "owner": "ours (user 4)",
+   "section_id": 10000043,
+   "title": "Invoices from before the release export as before, plus a blank Service Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N1 S19-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000861,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "Public API work orders and invoices add the Bill To and keep the customer fields",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000864,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "Public API lists filter by Bill To and refuse a malformed id",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R7 S19-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000866,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "The Public API per-customer invoice list stays by the customer the work was for",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000868,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "The Public API changelog announces the Bill To addition",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000869,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "Public API refuses an invoice when the Bill To is on Credit Hold or needs a PO",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R10 S7-N1 S7-N2 S7-R10 S7-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000871,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "Public API cannot set a work order's Bill To or read a customer's saved default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005349,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "A work order created through the Public API starts billed to the saved default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R7 S3-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005350,
+   "owner": "ours (user 4)",
+   "section_id": 10000044,
+   "title": "The Public API accepts a Bill To contact as authorizer and refuses others",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N3 S4-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000873,
+   "owner": "ours (user 4)",
+   "section_id": 10000045,
+   "title": "The payer's balance matches on its Invoices tab, A/R Aging and statement",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N2 S10-R1 S10-R6 S10-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000874,
+   "owner": "ours (user 4)",
+   "section_id": 10000045,
+   "title": "A payer's part payment lowers its balance on every screen, not the customer's",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1 S10-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000875,
+   "owner": "ours (user 4)",
+   "section_id": 10000045,
+   "title": "A deposit taken under the payer lowers what the payer owes on every screen",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1 S10-R2 S10-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000876,
+   "owner": "ours (user 4)",
+   "section_id": 10000045,
+   "title": "Sales by Customer counts a payer-billed invoice as the work customer's sale",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289, SV-13231 (OOS-REPORTS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005183,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000045,
+   "title": "Sales by Rep credits a payer-billed invoice to the work customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289, SV-13231 (OOS-REPORTS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005184,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000045,
+   "title": "Reversing and invoicing a new payer moves the balance off the old payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1 S11-R1 S11-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005332,
+   "owner": "ours (user 4)",
+   "section_id": 10000045,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12309 (GOAL-HISTORY); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005191,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000046,
+   "title": "On release day an asset's Work Orders tab adds the earlier owner's work orders",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1 S14-R2 S14-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005192,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000046,
+   "title": "On release day Edit Customer shows Bill Invoices To and hides an empty Address 2",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R1 S2-R6 S2-R7 S2-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005193,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000046,
+   "title": "On release day the invoice CSV gains a last Service Customer column",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-N1 S19-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005194,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000046,
+   "title": "After release an invoice keeps its saved phone and an older one prints the new",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10000877,
+   "owner": "ours (user 4)",
+   "section_id": 10000046,
+   "title": "On release day existing work orders and part sales show Bill To This customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1 S3-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000878,
+   "owner": "ours (user 4)",
+   "section_id": 10000046,
+   "title": "On release day older invoices keep their totals, balances and documents",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S8-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000880,
+   "owner": "ours (user 4)",
+   "section_id": 10000046,
+   "title": "A credit on an invoice from before the release lowers that customer's sales",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (RELEASE-CREDITS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005484,
+   "owner": "ours (user 4)",
+   "section_id": 10000046,
+   "title": "On release day a payment after Change Customer settles the original's invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R4 S6-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000882,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "The truck and its history stay with the customer when someone else pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (REGRESSION-TRUCK); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000883,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "Tax follows the customer: a tax-exempt Bill To is still charged tax",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000884,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "Estimate emails still go to the customer's contacts when someone else pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (REGRESSION-ESTIMATEEMAIL); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000885,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "A credit with no invoice stays on the one customer it is added to",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (REGRESSION-STANDALONECREDIT); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000886,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "The Work Orders list, Board View and Tech View show no Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (REGRESSION-LISTS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000887,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "An imported historical invoice has no Bill To and keeps its imported values",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000888,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "New Work Order and New Part Sale add no Bill To field, a default still applies",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R6 S3-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000889,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "A self-billed work order invoices with one Bill To block and the same totals",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S7-R3 S8-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005195,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000047,
+   "title": "Sales reports still name the customer the work was for when someone else pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289 (REGRESSION-SALESREPORTS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses. Owner's format kept (Rule 143)."
+  },
+  {
+   "tms_id": 10005351,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289, SV-12310 (GOALS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005352,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "The Customers list, asset Invoices tab and a contact page load with Bill To data",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289, SV-13235 (NFR-003); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005353,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "Sales by Representative names the customer the work was for when another pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on SV-12289, SV-13231 (OOS-REPORTS); PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005354,
+   "owner": "ours (user 4)",
+   "section_id": 10000047,
+   "title": "The purchase order, statement and reminder send windows match production",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10000826,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "An internal work order shows no Bill To field, while a billable work order does",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R1; unchanged in v27; its internal customer is a Bill To nowhere, so S15-R6 does not refuse its setup."
+  },
+  {
+   "tms_id": 10000827,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "No Charge hides the Bill To, and converting back drops the picked payer",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R1 to R3; unchanged; setup makes no Bill To internal."
+  },
+  {
+   "tms_id": 10000828,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "Converting a No Charge work order back to billable starts from the default",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R2, R3; unchanged."
+  },
+  {
+   "tms_id": 10000829,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "Changing to an internal customer removes the Bill To, even one picked by hand",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R1, R2: changing the work order to an internal customer, not making a payer internal; unchanged."
+  },
+  {
+   "tms_id": 10000830,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "An internal customer is never offered in the Bill To list",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R4 (internal customer never offered); unchanged in v27; HOLD (Story 15) kept."
+  },
+  {
+   "tms_id": 10000831,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "Billing a payer does not make a billable work order internal",
+   "verdict": "CONFIRMED",
+   "reason": "S15-R5; unchanged."
+  },
+  {
+   "tms_id": 10005187,
+   "owner": "Vladimir Tomovic (user 2)",
+   "section_id": 10000049,
+   "title": "Bill Invoices To in Edit Customer never offers an internal customer",
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir Tomovic's case (user 2, his format kept): S15-R4 in Edit Customer; unchanged in v27; HOLD kept."
+  },
+  {
+   "tms_id": 10005911,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "Making a payer internal is refused while it is another customer's default",
+   "verdict": "CHANGE",
+   "reason": "Expects the as-built message from Slack answer 1; v27 adds I1 with new wording (\"...or for open work orders or part sales...\") and S15-R6.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 4: message I1 of v27 as an error toast, and \"the customer is not saved\")",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CHANGED (S15-R6 and I1 added)",
+    "automation": "CONFIRMED (HOLD: Story 15 still ships with Internal Work Orders in v27)",
+    "sources": "PRD v27 S15-R6, I1; sheet answer 30"
+   },
+   "source": "Sheet answer 30 (a), Chris Ward, 8 Dec: \"Refused while it is someone's saved default Bill To, or the Bill To on an open work order or open part sale. Allowed when it is the Bill To only on invoiced work orders, since each invoice keeps its Bill To.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) S15-R6: \"Making a customer internal is refused with I1 while it is another customer's saved default Bill To, or the Bill To on an open work order or open part sale. Being the Bill To only on invoiced work orders does not block it; each invoice keeps its Bill To.\" I1: \"[Name] is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\" (Standard error toast; the customer is not saved.)"
+  },
+  {
+   "tms_id": 10005912,
+   "owner": "ours (user 4)",
+   "section_id": 10000049,
+   "title": "Making a payer internal is refused while it bills an open work order",
+   "verdict": "CHANGE",
+   "reason": "Same as 10005911: I1 wording and S15-R6.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 4: message I1 of v27 as an error toast, and \"the customer is not saved\")",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CHANGED (S15-R6 and I1 added)",
+    "automation": "CONFIRMED (HOLD: Story 15 still ships with Internal Work Orders in v27)",
+    "sources": "PRD v27 S15-R6, I1; sheet answer 30"
+   },
+   "source": "Sheet answer 30 (a), Chris Ward, 8 Dec: \"Refused while it is someone's saved default Bill To, or the Bill To on an open work order or open part sale. Allowed when it is the Bill To only on invoiced work orders, since each invoice keeps its Bill To.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) S15-R6: \"Making a customer internal is refused with I1 while it is another customer's saved default Bill To, or the Bill To on an open work order or open part sale. Being the Bill To only on invoiced work orders does not block it; each invoice keeps its Bill To.\" I1: \"[Name] is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\" (Standard error toast; the customer is not saved.)"
+  },
+  {
+   "tms_id": 10005355,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: New Customer shows Bill Invoices To in its place, reading This customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N2 S2-R1 S2-R2 S2-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005356,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: New Customer Bill Invoices To list shows the typed name first",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005357,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Typing in Bill Invoices To narrows the list, this customer stays first",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R4 S2-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005358,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Edit Customer shows the saved Bill Invoices To and its help line",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-R1 S2-R2 S2-R3 S2-R7 S2-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005359,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Edit Customer list keeps the current pick in its A to Z place",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R5 S2-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005360,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Counter Sale customer's Edit Customer has no Bill Invoices To field",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005361,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Customer card shows the Bill Invoices To line with Change under IBS",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S1-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005362,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: A customer that bills itself shows no Bill Invoices To line",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N1 S1-N4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005363,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill Invoices To window shows its help line, field and Save",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R2 S1-R3 S1-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005364,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Pays for counter sits beside Contacts and Assets with a blue number",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005365,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Pays for tooltip reads Customers billed to this customer by default",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005366,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Pays for window lists each customer as a link with Close",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R10 S1-R9; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005367,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: New Customer has no Bill Invoices To field without AP/AR access",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S2-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005368,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Card shows Bill Invoices To without Change for a user without AP/AR",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N2 S2-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005369,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Customer page on a phone shows Bill Invoices To and Change",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S1-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005370,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Payer's page on a phone shows its own Bill Invoices To and Pays for",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R1 S1-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005371,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Work order Customer card shows Bill To This customer under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1 S3-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005372,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To search keeps this customer first and never shows an empty list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N5 S3-R3 S3-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005373,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Picking a Bill To saves at once with no message",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R2 S3-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005374,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Authorizer list shows each contact's customer on a second line",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-R1 S4-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005375,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Authorizer list has one line per contact when the customer pays",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S4-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005376,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Part sale Customer card shows Bill To under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005377,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: New Work Order window has no Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005378,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Work order on a phone shows Bill To under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005379,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Work Order Log shows Bill To changed with both customers as links",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S13-R1 S13-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005380,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Invoiced Bill To shows the Invoiced tooltip",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005381,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R2 S5-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005382,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Deposit-held Bill To shows the deposit tooltip",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R4 S5-R7 S6-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005383,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R5 S5-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005384,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Deposit toast has no Open Deposits for a user without AP/AR",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-N1 S5-N2 S5-N3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005385,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Tapping a deposit-held Bill To on a phone shows the toast",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N3 S5-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005386,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Credit Hold banner and pill show on the work order",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R11 S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005387,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Change Bill To opens the card's Bill To list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3 S7-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005388,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern invoice billed to someone else prints three boxes in one row",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1 S8-R1 S8-R2 S8-R4 S8-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005389,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R1 S8-R2 S8-R3 S8-R4 S8-R6 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005390,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern invoice billed to someone else with no Remit To prints two boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R1 S8-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005391,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice with no Remit To fills Remit Payment To with the shop",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R6 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005392,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern estimate billed to someone else prints the same three boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R10 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005393,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern part sale invoice billed to someone else prints the three boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005394,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy estimate billed to someone else follows the legacy row",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R6 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005395,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy part sale invoice billed to someone else follows the legacy row",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R4 S8-R6 S8-R8; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005396,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern invoice that pays for itself keeps one joined Bill To box",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005397,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern invoice paying for itself with no Remit To prints one Bill To box",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005398,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice that pays for itself reads Remit Payment To",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-N3 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005399,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice that pays for itself with no Remit To shows the shop",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-N1 S8-R6 S8-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005400,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To box prints a long payer name with its IBS number inside",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S19-R3 S7-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005401,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Payer's Invoices tab shows the Customer column after No.",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R1 S10-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005402,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Customer column is hidden when no row is billed for someone else",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S10-N2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005403,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: New Customer Payment window keeps its columns for the payer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005404,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Sending invoice lists the Bill To's Billing contact ticked",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S9-R1 S9-R2 S9-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005405,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Reversing a paid invoice billed to someone else shows the Warning window",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R5 S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005406,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Reverse on a paid invoice that bills itself shows Open Payments",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R5 S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005407,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Open Payments lands on the Bill To's Payments tab",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005408,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: On a phone the reverse Warning window stacks its buttons",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S11-R5 S11-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005409,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Delete Customer window names the customer that bills to it",
+   "verdict": "CONFIRMED",
+   "reason": "Design: D8 with one customer; unchanged."
+  },
+  {
+   "tms_id": 10005410,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Remove as default Bill To asks its question with Cancel and Remove",
+   "verdict": "CONFIRMED",
+   "reason": "Design: the removal confirmation (second D8 row), one customer; unchanged in v27."
+  },
+  {
+   "tms_id": 10005411,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: After Remove the Confirmation shows again and Pays for is gone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-N4 S12-R5 S12-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005412,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Asset Work Orders tab shows the Customer chip between Status and New",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1 S14-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005413,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Customer chip panel lists All customers and each customer A to Z",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R2 S14-R3 S14-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005414,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Picking one customer in the chip shows 1 selected and narrows the list",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005415,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Asset tab toolbar stays on one line at 1600 with a search",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005416,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Asset tab shows a Bill To column right after Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005417,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Asset tab shows no Bill To column when every row bills itself",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005418,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Sorting the asset Work Orders tab keeps the Bill To column in place",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R1 S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005419,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To lock tooltip sits next to the Bill To value",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-R1; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005421,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To lock toasts carry a Close button",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S5-N1 S5-R2; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005422,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill Invoices To window has Cancel before Save",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005423,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Remove as default Bill To shows Cancel before Remove",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S12-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005425,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: With a Bill To column the asset table scrolls sideways at 1440",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005426,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To list is drawn wider than the card",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005427,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill Invoices To list opening upward runs over the top bar",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005428,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Work order Credit Hold banner sits under the tab bar",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005429,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Credit Hold banner shows on the work order Finance tab",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005430,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Credit Hold banner and Change Bill To on a phone",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S7-R6 S7-R7; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005431,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Customer column goes when Open only hides the only such invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S10-N1 S10-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005432,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To column goes when the filter leaves only self-billed rows",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R4 S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005482,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: With a Bill To column the asset page never scrolls sideways",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S14-R6; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005483,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: The upward Bill Invoices To list can be read and clicked to its top",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S1-R4 S1-R5; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005522,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: A locked long Bill To name shows the full name, then the lock reason",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on M4 S3-R10; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005523,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Bill To list highlights the current Bill To in its A to Z place",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S3-R3; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005524,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Legacy invoice prints the city line, then province, comma, postal code",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3 S8-R3a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": 10005525,
+   "owner": "ours (user 4)",
+   "section_id": 10000165,
+   "title": "Design: Modern invoice prints province and postal code with no comma between",
+   "verdict": "CONFIRMED",
+   "reason": "Rests on S8-R3 S8-R3a; PRD v27 changes only D8's order for three or fewer names and adds S15-R6 and I1, none of which this case uses."
+  },
+  {
+   "tms_id": null,
+   "owner": "ours (new)",
+   "section_id": 10000037,
+   "title": "Delete Customer names all three dependents A to Z when there are three",
+   "verdict": "NEW",
+   "key": "NEW-S12-12",
+   "reason": "Sheet answer 29 (a), Chris Ward, 8 Dec: \"A to Z by customer name, the same order as the window's links, for any number of customers.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) D8: \"Three or fewer: ... The names are A to Z by customer name, the same order as the window's links.\" Three is the largest count that names everyone (\"Three or fewer\")."
+  },
+  {
+   "tms_id": null,
+   "owner": "ours (new)",
+   "section_id": 10000049,
+   "title": "Making a payer internal is refused while it bills an open part sale",
+   "verdict": "NEW",
+   "key": "NEW-S15-10",
+   "reason": "Sheet answer 30 (a), Chris Ward, 8 Dec: \"Refused while it is someone's saved default Bill To, or the Bill To on an open work order or open part sale. Allowed when it is the Bill To only on invoiced work orders, since each invoice keeps its Bill To.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) S15-R6: \"Making a customer internal is refused with I1 while it is another customer's saved default Bill To, or the Bill To on an open work order or open part sale. Being the Bill To only on invoiced work orders does not block it; each invoice keeps its Bill To.\" I1: \"[Name] is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\" (Standard error toast; the customer is not saved.) No case covered an open part sale."
+  },
+  {
+   "tms_id": null,
+   "owner": "ours (new)",
+   "section_id": 10000049,
+   "title": "A payer billed only on an invoiced work order can be made internal",
+   "verdict": "NEW",
+   "key": "NEW-S15-11",
+   "reason": "Sheet answer 30 (a), Chris Ward, 8 Dec: \"Refused while it is someone's saved default Bill To, or the Bill To on an open work order or open part sale. Allowed when it is the Bill To only on invoiced work orders, since each invoice keeps its Bill To.\" PRD v27 (Confluence 1003585538, 2026-12-08T13:12Z, Chris Ward) S15-R6: \"Making a customer internal is refused with I1 while it is another customer's saved default Bill To, or the Bill To on an open work order or open part sale. Being the Bill To only on invoiced work orders does not block it; each invoice keeps its Bill To.\" I1: \"[Name] is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\" (Standard error toast; the customer is not saved.) Bill To PRD v27 S5-R1a: \"While Invoiced, the field shows the invoice's Bill To...\" No case covered the allowed case."
+  }
+ ],
+ "reading_coverage": {
+  "WORKER-BRIEF.md (incl. token charter)": "141 lines, 11,107 bytes, 100%",
+  "LESSONS-REGISTER.md": "20,081 bytes, 100% (L-01 to L-23)",
+  "RULES-61-96.md": "Rules 113, 114 (lines 2391-2544), 117 amendments 14-17 (2947-3034), 134-138 (3582-3691), 141 (3724-3746), 143-144 (3765-3799) read in full",
+  "RULES-41-60.md": "Rules 57 and 58 in full (lines 1295-1726)",
+  "skills/23-TECH-PLAN-VS-PRD-SHEET.md": "8,298 bytes, 100%",
+  "PRD v27 (sources/CONFLUENCE-1003585538-v27-read-2026-12-08.md)": "825 lines, 66,936-char body, lines 1-825 read, 100%",
+  "PRD-DIFF-v26-to-v27-2026-12-08.txt": "10 lines, 100%",
+  "bill-to/PROJECT-STATE.md, slack-2026-12-08/NIKOLA-CHRIS-THREAD-2026-12-08.md": "11,766 and 2,474 bytes, 100%",
+  "slack-2026-12-08 DRAFTS.json, CASE-VERDICTS.json, QUESTIONS.md": "schema and the 8 drafts' fields read; QUESTIONS.md read",
+  "Live cases (bill-to/tms-live-2026-12-08b.json, 372)": "all 372 dumped to plain text; every case checked by script for D8, the D8 message, S15 and 'internal'; 21 topic cases read in full (all D8 message cases, all S15 cases incl. Vladimir's 10005185 and 10005187)"
+ },
+ "draft_gates": "work/gates.py: titles <=80 and no semicolons, steps = result blocks, AUTOMATION last, no angle brackets, no case ids, no bundled steps, no blame words: 0 problems. tester_readiness_check.py on the drafts: 0 hard problems; every 'not / no' result read and has a visible control (work/readiness-2026-12-08.txt)."
+}

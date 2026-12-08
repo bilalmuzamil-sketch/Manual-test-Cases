@@ -1,0 +1,23 @@
+244a245
+> - **S3-N6:** A Name that another saved address of this customer already has shows "Name already used" under Name and is not saved. Matching ignores capitals and extra spaces (S3-N4).
+253c254
+< - The server refuses the same rules with "Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.", "Choose a country.", "Choose a State/Province in the chosen country.", "Enter a valid ZIP code", "Enter a valid postal code" and "Already saved as \[name\]"; the message shows in the window in red and the window stays open.
+---
+> - The server refuses the same rules with "Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.", "Choose a country.", "Choose a State/Province in the chosen country.", "Enter a valid ZIP code", "Enter a valid postal code", "Already saved as \[name\]" and "Name already used"; the message shows in the window in red and the window stays open.
+468,469c469,470
+< - **S9-R4:** When a Ship To change applies that Ship To's own tax, a success toast reads "Tax changed to \[tax name\] (\[rate\]%)." and fades on its own.
+< - **S9-R5:** Whenever the tax falls back (picking "This customer" or a Ship To with no tax of its own), the toast reads "Tax changed back to your usual tax."
+---
+> - **S9-R4:** When a Ship To change applies that Ship To's own tax and the document's tax changes, a success toast reads "Tax changed to \[tax name\] (\[rate\]%)." and fades on its own.
+> - **S9-R5:** When the tax falls back (picking "This customer" or a Ship To with no tax of its own) and the document's tax changes, the toast reads "Tax changed back to your usual tax."
+477a479,480
+> - **S9-N4:** A Ship To change that leaves the document's tax the same shows no toast.
+> - **S9-N5:** Change Customer resetting the Ship To (S8-R4) shows no toast, even when the tax changes; the Work Order Log records it (S12-R3).
+569c572
+< - **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable. The list has invoice rows only; credits lower the totals and show no Ship To.
+---
+> - **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable. The list keeps its rows as today: invoice rows, and the row for an earlier invoice with a credit applied or reversed in the period. That credit row shows a blank Ship To.
+671a675
+> | Field | Saved address name already used by another of this customer's saved addresses | "Name already used" | Under Name; also a server refusal |
+690a695
+> | 2026-12-08 | Chris Ward | S3-N6 added: two saved addresses of one customer cannot share a Name ("Name already used"); section 8 row added. S9-R4, S9-R5: the toast shows only when the document's tax changes. S9-N4, S9-N5 added: no toast when the tax stays the same, and none on Change Customer. S12-R4: the credit rows stay, with a blank Ship To. | Tech plan questions (Dipesh), 2026-12-08. Chris ruling. |

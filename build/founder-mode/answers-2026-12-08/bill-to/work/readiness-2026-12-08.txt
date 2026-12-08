@@ -1,0 +1,66 @@
+cases 7 | hard problems 0 | 'does not / never' results to read for a control 4
+READ-CONTROL UPD-10001739: - The "Remove as default Bill To" window reads "Remove BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest as the default Bill To for 3 customers? Ope
+READ-CONTROL UPD-10005911: - The customer is not saved.
+READ-CONTROL UPD-10005912: - The customer is not saved.
+READ-CONTROL NEW-S15-10: - The customer is not saved.
+
+=== SAMPLE for the coordinator to read in full (2 cases) ===
+
+----- NEW-S15-10: Making a payer internal is refused while it bills an open part sale
+- Use a build that has Internal Work Orders (internal customers and No Charge work orders).
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Part sales → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-10 Fleet" (billable, bills itself) and "BT-S15-10 Payer" (billable, not internal, no customer's saved default, and not the Bill To on any work order).
+ - Have an open part sale for "BT-S15-10 Fleet" whose "Bill To" was picked as "BT-S15-10 Payer" (part sale BT-S15-10).
+STEPS
+- Open the customer page of "BT-S15-10 Payer".
+ - Click "Edit Customer".
+ - Tick "Internal customer".
+ - Click "Save".
+ - Open part sale BT-S15-10.
+ - Expand the Customer card.
+Step 1:
+ - The customer page of "BT-S15-10 Payer" opens.
+Step 2:
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+ - "Internal customer" is ticked.
+Step 4:
+ - An error toast reads "BT-S15-10 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal."
+ - The customer is not saved.
+Step 5:
+ - Part sale BT-S15-10 opens for "BT-S15-10 Fleet".
+Step 6:
+ - The "Bill To" field still reads "BT-S15-10 Payer".
+AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)
+
+----- NEW-S15-11: A payer billed only on an invoiced work order can be made internal
+- Use a build that has Internal Work Orders (internal customers and No Charge work orders).
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-11 Fleet" (billable, bills itself, with an asset "BT-S15-11 Unit") and "BT-S15-11 Payer" (billable, not internal, no customer's saved default).
+ - Have a work order for "BT-S15-11 Fleet" on "BT-S15-11 Unit" whose "Bill To" was picked as "BT-S15-11 Payer", then invoiced (work order BT-S15-11). "BT-S15-11 Payer" is the Bill To on no other work order or part sale.
+STEPS
+- Open the customer page of "BT-S15-11 Payer".
+ - Click "Edit Customer".
+ - Tick "Internal customer".
+ - Click "Save".
+ - Click "Edit Customer".
+ - Click "Cancel".
+ - Open work order BT-S15-11.
+ - Expand the Customer card.
+Step 1:
+ - The customer page of "BT-S15-11 Payer" opens.
+Step 2:
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+ - "Internal customer" is ticked.
+Step 4:
+ - The window closes and no error toast shows: the customer is saved.
+Step 5:
+ - Edit Customer opens with "Internal customer" ticked: the customer is now internal.
+Step 6:
+ - The window closes.
+Step 7:
+ - Work order BT-S15-11 opens for "BT-S15-11 Fleet", invoiced.
+Step 8:
+ - The "Bill To" field reads "BT-S15-11 Payer": the invoice keeps its Bill To.
+AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)
