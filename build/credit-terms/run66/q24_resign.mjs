@@ -1,7 +1,7 @@
 // q24_resign.mjs — 7 Dec 2026: STAGING Canada (9341456794918254) asks the remembered account to sign in again. Click the remembered account; if a password box shows,
 // type the QA lead's Intuit password (given by him, /tmp/intuit/creds.json — never printed or committed). STOP at any robot check / one-time code (never bypassed).
 import { qbStart } from './qblib.mjs'; import fs from 'fs';
-const ID = process.env.CID || '9341456794918254'; const OUT = new URL('./qb/q24/', import.meta.url).pathname; const q = await qbStart(OUT, 'stgcan'); const p = q.page; const o = {};
+const ID = process.env.CID || '9341456794918254'; const OUT = new URL('./qb/'+(process.env.QDIR||'q24')+'/', import.meta.url).pathname; const q = await qbStart(OUT, process.env.WHICH || 'stgcan'); const p = q.page; const o = {};
 const cr = JSON.parse(fs.readFileSync('/tmp/intuit/creds.json', 'utf8')); const PW = cr.password || cr.pass || cr.pw;
 const state = async (tag) => { const t = await q.text(); const r = { url: p.url().replace(/[?#].*/, '').slice(0, 100), text: t.slice(0, 300), captcha: /robot|captcha/i.test(t) || (await p.locator('iframe[src*="recaptcha"]').count()) > 0, code: /verification code|enter the code|one-time|we sent a code/i.test(t), pw: await p.locator('input[type=password]:visible').count() }; r.pic = await q.shot(tag); return r; };
 try { await p.goto(`https://sandbox.qbo.intuit.com/login?deeplinkcompanyid=${ID}`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); o.s1 = await state('signin');
