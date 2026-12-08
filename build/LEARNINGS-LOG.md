@@ -860,3 +860,10 @@
 - Production (old code) holds all of them, made 7 Dec (ZZCTPRE …, L0750/p157/p163/p164/p167) — run there once the release lands (check-in set).
 - #credit-terms #staging #pre-release-data #public-api → L0745, L0750
 - **(7 Dec, later) Retired run items keep their last status:** 333922, 334074, 334097 still showed "Blocked" in the run chart after their cases were soft-deleted (333894 had shown Skipped). A result `{status: 6}` with a one-line reason posts fine on a retired item and the chart then reads Skipped — do it at retirement time.
+
+## L0757 — 2026-12-08 — Credit Terms run 66: SV-13889 re-test on Staging; TMS run-item list; QA-passed comment through the MCP
+- **SV-13889** moved to Ready for QA 8 Dec (~05:44 UTC merge, ~06:01 UTC build); Staging's `meta[name=app-version]` read **v26.48.2-96ac993**. 333970 (Net 30 row 413 = 383 "Net 30" + 30 "NET 30"; card "NET 30") and 334077 (Edit Customer, phone only, Save → card still "NET 30", record "NET 30") Passed. Scripts `run66/s63_net30_retest.mjs`, `s64_net30_row.mjs`.
+- **TMS:** a single run item is NOT at `/runs/66/items/<id>` (404 "Not Found"); list them with `GET /runs/66/items?per_page=100&page=N` (360 items in 4 pages) and read `current_status`.
+- **Jira "→ QA Status: Passed" without jira.sh creds:** the Atlassian MCP does it — `uploadAttachmentToJiraIssue` phase 1 per picture, run its curl to get `data.id`, then ONE `addOrEditJiraIssueComment` (contentFormat html, `inlineFileId` + `inlineFileCollection` + `inlineFileName`) — no phase 2 (it would duplicate). `post_qa_passed.py` needs `/tmp/atlassian` creds, absent after a container restart.
+- Trap: a "Net 30" row lookup with `locator.filter({hasText: /^\s*Net 30\b/})` timed out (the row's text node starts elsewhere); find the index with `innerText` in `page.evaluate`, then `.nth(i)`.
+- #credit-terms #staging #tms #jira-comment #sv-13889 → L0754, L0756, L0572
