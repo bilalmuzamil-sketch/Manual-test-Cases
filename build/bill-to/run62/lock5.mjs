@@ -1,6 +1,6 @@
 // lock5.mjs — 9 Dec 2026, Bill To run 62 section 05: readers for the locked Bill To field, shared by s05 (admin) and s05r (restricted roles).
 export const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
-export const BT = (q) => q.locator('label').filter({ hasText: /^\s*Bill To/ }).first();
+export const BT = (q) => q.locator('label').filter({ hasText: /^\s*Bill To/ }).or(q.locator('xpath=//*[normalize-space(text())="Bill To"]/parent::*')).first(); /* label when editable; the caption's block when shown as plain text (no Work orders Create & Edit) */
 export const toastLoc = (q) => q.locator('.q-notification:visible').last();
 export async function fieldState(q) { const f = BT(q); const txt = norm(await f.innerText().catch(() => '')); const inp = f.locator('input').first();
   return { text: txt, arrow: txt.includes('arrow_drop_down'), readonlyAttr: await inp.getAttribute('readonly').catch(() => null), cls: (await f.getAttribute('class').catch(() => '')).split(' ').filter((c) => /readonly|disable/.test(c)) }; }

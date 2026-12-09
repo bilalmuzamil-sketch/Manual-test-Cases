@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: without AP/AR Data access the deposit toast has no Open Deposits → Verified/Passed (Screenshot 3)
+- Signed in as a test user with Work orders Create & Edit and Customers View but without View and Manage AP/AR Data (read back from the user's permissions before the test)
+- Step 1: work order BT-S5-10 opens for "BT-S5-10 Customer" → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S5-10 Payer", read-only (no drop-down arrow) → Verified/Passed (Screenshot 2)
+- Step 3: a red error toast shows "This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."; its only button is "Close" (no "Open Deposits"); no customer list opens → Verified/Passed (Screenshot 3)
+- Step 4: 5 seconds after it appeared the toast is still showing → Verified/Passed (Screenshot 4)
+- Step 5: about 10 seconds after it appeared the toast has faded away by itself → Verified/Passed (Screenshot 5)

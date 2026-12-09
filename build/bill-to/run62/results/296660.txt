@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a user who cannot change the Bill To gets the Invoiced toast with only Close → Verified/Passed (Screenshot 3)
+- Signed in as a test user whose role cannot create or edit work orders but has Invoicing & payments View and See Financial Data (read back from the user's permissions before the test)
+- Step 1: work order BT-S5-12 opens with status Invoiced → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S5-12 Payer", read-only (plain text, no drop-down arrow) → Verified/Passed (Screenshot 2)
+- Step 3: a red error toast shows "Invoiced. Reverse the invoice to change who's billed."; its only button is "Close" (no "Go To Invoice"); no customer list opens → Verified/Passed (Screenshot 3)
