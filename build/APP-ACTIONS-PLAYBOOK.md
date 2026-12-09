@@ -140,6 +140,21 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   goes in `/tmp/qbo/cookies.json` (chmod 600, never committed); `build/bill-to-bv/qbo/qlib.mjs` launches Chrome through the bridge with them and
   `https://sandbox.qbo.intuit.com/app/homepage` opens signed in. Dismiss the cookie banner ("I Understand"). Find an invoice by number in the top
   search bar; the Invoices list hides anything older than its default "Last 3 months" date filter. Labels: `build/OBSERVED-UI-LABELS-qb1.md`.
+- **🆕🆕 QA LEAD'S QUICKBOOKS ACCESS GUIDE (9 Dec 2026, his words condensed; follow it before any QuickBooks look):**
+  **Staging** — ShopView https://app.staging.shopview.com/ ; QuickBooks https://qbo.intuit.com/ (regular sign-in, NOT the sandbox). Staging
+  Heavy Duty - 9919 → company **"STAGING Canada"** (verified by him). Any other staging location: confirm whether it is "STAGING Canada" or
+  "STAGING US" before testing — do not assume the same mapping. **QA** — https://sandbox.qbo.intuit.com/ ; match the ShopView host AND the
+  selected location's configured country: qb → QA US / QA CA · qb1 → QA 1 US / QA 1 CA · qb2 → QA 2 US / QA 2 CA (US company for a US
+  location, CA for a Canadian one; check the country in ShopView, the location name can mislead). A ticket's own QA branch may have no
+  QuickBooks; use the QB-enabled host from the QA handoff. **Verify before testing:** sign in to ShopView and Intuit with the authorized
+  accounts; if Intuit opens a company automatically, Settings → Switch Company to the right one; if it is not listed, report the access gap —
+  never substitute another company. Settings → Integrations → QuickBooks "Connected" proves a connection, not which company. If unsure, match
+  an already-exported test record (document number, date, amount) in QuickBooks; never disconnect, reconnect or export a new record just to
+  identify the company. Before running any case, report: ShopView host, selected location, QuickBooks company, and whether the link was
+  documented or independently verified.
+  **Sign-in from this cloud machine (9 Dec 2026, evening):** Intuit refused it twice with "Need help signing in? … submit an account recovery
+  request" — once after a text code alone, once after the password (persistent profile, regular qbo.intuit.com). Treat that page as Intuit's
+  account protection: STOP trying (repeated attempts can lock the account) and ask the QA lead to approve the device or hand over a session.
 - **🆕 WHICH QUICKBOOKS COMPANY, AND HOW TO SIGN IN (9 Dec 2026; facts from Confluence 924123137 v3 "QuickBooks QA Environments
   (qb, qb1, qb2)" and another session's notes on branch `claude/heic-upload-iphone-test-sz7h5p`).** qb → "QA CA" / "QA US"; qb1 → "QA 1 CA" /
   "QA 1 US"; qb2 → "QA 2 CA" / "QA 2 US" — CA or US to match the ShopView location used (qb1's Fort Worth Fleet Center → "QA 1 US"). Staging

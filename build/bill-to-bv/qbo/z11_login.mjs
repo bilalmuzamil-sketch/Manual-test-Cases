@@ -4,14 +4,16 @@
 // selection link and lists the companies offered. Nothing in QuickBooks is changed. Page dumps go to z11/ (git-ignored: they show the email).
 import fs from 'fs'; import { createRequire } from 'module';
 const require = createRequire('/home/user/Manual-test-Cases/'); const { chromium } = require('playwright');
-const U = 'https://accounts.intuit.com/app/sign-in?app_group=QBO&asset_alias=Intuit.devx.devx&app_environment=prod&iux_redirect_reason=SELECT_QBO_REALM&start_screen_hint=CompanySelection';
-const OUT = 'z11'; fs.mkdirSync(OUT, { recursive: true });
+// QA lead 9 Dec 2026: staging -> https://qbo.intuit.com/ (regular sign-in, company STAGING Canada for Staging Heavy Duty - 9919); QA -> sandbox.
+const U = process.env.QB_START || 'https://accounts.intuit.com/app/sign-in?app_group=QBO&asset_alias=Intuit.devx.devx&app_environment=prod&iux_redirect_reason=SELECT_QBO_REALM&start_screen_hint=CompanySelection';
+const OUT = process.env.QB_OUT || 'z11'; fs.mkdirSync(OUT, { recursive: true });
 const log = (...a) => { const s = a.join(' ').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, '<email>'); console.log(s); fs.appendFileSync(OUT + '/log.txt', new Date().toISOString() + ' ' + s + '\n'); };
 const PW = fs.readFileSync('/tmp/intuit/pw', 'utf8').trim();
 const PORT = fs.readFileSync('/tmp/atlassian/bridge-port.txt', 'utf8').trim();
 const ctx = await chromium.launchPersistentContext('/tmp/qbo-profile', { executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome', headless: true,
   proxy: { server: `http://127.0.0.1:${PORT}` }, args: ['--no-sandbox', '--ignore-certificate-errors', '--disable-blink-features=AutomationControlled'],
   viewport: { width: 1600, height: 1000 }, ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
+try { await ctx.addCookies(JSON.parse(fs.readFileSync('/tmp/qbo/cookies.json', 'utf8')).filter(c => /did|kdid|ivid|iux_passkey|account_chooser|_abck|bm_|ak_bmsc/.test(c.name))); } catch (e) {}
 const page = ctx.pages()[0] || await ctx.newPage(); let n = 0;
 const shot = async name => { const f = `${OUT}/${String(++n).padStart(2, '0')}-${name}`; await page.screenshot({ path: f + '.png' }); const t = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' '); fs.writeFileSync(f + '.txt', page.url() + '\n' + t); return t; };
 await page.goto(U, { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.waitForTimeout(8000);
