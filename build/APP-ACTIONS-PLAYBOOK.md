@@ -3286,3 +3286,30 @@ rather than making the next person re-derive this — `verify_toggle.py` prints 
   from its `Contacts` tab → `New Contact`; contacts import = `Select CSV File` → `Submit File` → preview → `Import Contacts`, and a
   `credit_terms` text the app doesn't know (e.g. "Prepaid") is stored as typed; on a work order's `Finance` tab type the
   `Invoice Date`, press Enter and wait ~2 s before `Create Invoice`, or the invoice takes today's date.
+
+## §T — SIGN-IN AND QUICKBOOKS SCRIPTS FROM THE TEST-EXECUTION SESSION (QA lead, 9 Dec 2026)
+
+QA lead, 9 Dec 2026: the scripts behind `build/SIGN-IN-QUICK-GUIDE.md` are on another session's branch,
+**`claude/test-execution-defects-cdrjsq`**, committed 9 Dec 2026. Facts and tools only — they bring no rules into this session.
+
+| Script on that branch | What it does | Copy in this branch |
+|---|---|---|
+| `build/testing-tools/signin_check.mjs` | Which ShopView sign-ins work now (Staging, qb, qb1, qb2; `EXTRA=sv12345` adds a branch) | `build/testing-tools/signin_check.mjs` |
+| `build/testing-tools/qb_link_map.mjs` | Every location: country · linked to QuickBooks? · newest invoices · company by the QA lead's rule | `build/testing-tools/qb_link_map.mjs` |
+| `build/bill-to/b05_qb_pick.mjs` | Picks a QuickBooks company from the chooser (no password typed) and searches its customers | `build/bill-to-bv/qbo/from-test-exec/b05_qb_pick.mjs` |
+| `build/bill-to/b14_qb_host_invoices.mjs` | `HOST=qbo|sandbox`, `PICK=<company>`, `PFX=<invoice prefixes>` → invoice numbers + amounts | `build/bill-to-bv/qbo/from-test-exec/b14_qb_host_invoices.mjs` |
+| `build/credit-terms/run66/qblib.mjs` (helper the two above import) | Opens QuickBooks with the saved session (`/tmp/intuit/qb-<can|us>.json`), blocks QuickBooks' sign-out requests so the session lives | `build/bill-to-bv/qbo/from-test-exec/qblib.mjs` (imports pointed at `./qblib.mjs`) |
+
+**Fetch the latest copies** (they may have changed since 9 Dec):
+```
+git fetch origin claude/test-execution-defects-cdrjsq
+B=origin/claude/test-execution-defects-cdrjsq
+git show $B:build/testing-tools/signin_check.mjs        > build/testing-tools/signin_check.mjs
+git show $B:build/testing-tools/qb_link_map.mjs         > build/testing-tools/qb_link_map.mjs
+git show $B:build/bill-to/b05_qb_pick.mjs               > build/bill-to-bv/qbo/from-test-exec/b05_qb_pick.mjs
+git show $B:build/bill-to/b14_qb_host_invoices.mjs      > build/bill-to-bv/qbo/from-test-exec/b14_qb_host_invoices.mjs
+git show $B:build/credit-terms/run66/qblib.mjs          > build/bill-to-bv/qbo/from-test-exec/qblib.mjs
+sed -i "s#'../credit-terms/run66/qblib.mjs'#'./qblib.mjs'#" build/bill-to-bv/qbo/from-test-exec/b0*.mjs build/bill-to-bv/qbo/from-test-exec/b1*.mjs
+```
+Before committing a refreshed copy: read it, run `python3 build/testing-tools/scan_secrets.py --staged`, and check nothing in `build/rules/`,
+`CLAUDE.md` or `build/skills/` changed (`git diff --cached --stat -- build/rules CLAUDE.md build/skills` must be empty).
