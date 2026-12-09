@@ -114,4 +114,4 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 | Invoice UI Refresh · Invoice Design Selection · Printer Friendly WO · Digital Inspections V2 | `build/invoice-ui-refresh/`, `build/invoice-design-selection/`, `build/printer-friendly-wo/`, `build/digital-inspections-v2/` (each `PROJECT-STATE.md`) | invoices, printing, inspections |
 | I am about to test the A/R & A/P aging reports (SV-11315, sv11315, TestRail group 90418, run 557) | `build/aging-reports/PROJECT-STATE.md` · L0619 |
 | write a test result comment (any status) | `build/skills/RESULT-COMMENT-FORMAT.md` (Rule 148, approved 9 Dec 2026; L0764) |
-| test Bill To (TMS run 62, QA site qb1) | `build/bill-to/PROJECT-STATE.md`, L0767 |
+| test Bill To (TMS run 62, QA site qb1) | `build/bill-to/PROJECT-STATE.md`, L0767, L0768 (QuickBooks company QA 1 CA, company chooser route) |

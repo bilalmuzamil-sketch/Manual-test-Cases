@@ -931,3 +931,10 @@
 - Jira: epic SV-12289 Ready for Development; all 19 stories (SV-12303…12321) **Open** ⇒ Rule 112 applies to any failure until they move.
 - His QuickBooks cookie export (company 9341457694439760, "Fort Worth Fleet") went to the Intuit "Let's get you in to QuickBooks" page even with all 78 cookies (incl. Akamai `_abck/bm_*`) and the deeplink — unlike the 7 Dec export that worked. Not retried; ask for a fresh export when the QuickBooks tests come up.
 - State: `build/bill-to/PROJECT-STATE.md`. #bill-to #tms #qa-site #quickbooks → L0758, L0719
+
+## L0768 — 2026-12-09 — Bill To: qb1 Fort Worth Fleet Center syncs to QuickBooks company "QA 1 CA" (9341457601009222), found by matching customer names
+- The QA lead's Intuit login reaches six sandbox companies: QA 1 CA (9341457601009222) · QA 1 US (9341457601040853) · QA 2 CA (9341457601005884) · QA 2 US (9341457600987037) · Sandbox Company US f5a8 (9341457694439760) · STAGING Canada (9341456794918254). His cookie export had opened "Sandbox Company US f5a8" — **not** the one qb1 uses.
+- Proof: 8 of 8 sample names from qb1's Fort Worth QuickBooks customer list (`GET /api/bookkeeping/integration`, `x-location-id` Fort Worth — no realm id in the reply) are on QA 1 CA's Customers list; QA 2 CA 6/8, STAGING Canada 4/8, the US companies 0/8. The QA site name and the company name line up (qb1 ↔ QA 1).
+- Route (no password typed, ALLOWSIGNIN=1): `sandbox.qbo.intuit.com/login?deeplinkcompanyid=<bad id>` shows the **"Choose your company"** list → click the name. `build/bill-to/b05_qb_pick.mjs` (PICK=, WHICH=, NAMES=) saves the session per company as `/tmp/intuit/qb-billto-<name>.json`; working one copied to `/tmp/intuit/qb-billto.json`.
+- Traps: a cookie file whose session has been used elsewhere goes to "Let's get you in to QuickBooks" — chain from the **newest saved** session file instead; `/app/switchCompany` answers "not authorized"; on the Customers page the **list's own** search box is `input[placeholder="Search"]` (last visible) — the top bar search does not filter the list.
+- #bill-to #quickbooks #company-chooser → L0767, L0746, L0758
