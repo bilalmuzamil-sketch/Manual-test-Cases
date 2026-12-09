@@ -4388,3 +4388,31 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     **THE NAME IS NOW `Test-<QA branch code> <what it is>`**, e.g. "Test-SV-11638 Customer A"; compact where a field is short
     (a 21-character vendor invoice number: "Test-SV11638-A"). This replaces "ZZAUTOTEST <code>" in (a)–(c) above. Records made
     before 2026-12-03 keep their ZZAUTOTEST names. ⛔ SUPERSEDED, kept dated: the "ZZAUTOTEST <QA branch code>" form of 2026-12-03 morning.
+
+123. **ALWAYS STAY UNBLOCKED — THE QA LEAD'S FULL AUTHORITY COVERS WHATEVER IT TAKES ON THE TEST SYSTEMS (QA lead, 2026-12-09).** Verbatim:
+    *"Keep yourself unblocked and give it whatever it takes to keep you unblocked and you have mu aauthority for everything you need
+    to do to stay always unblocked, make it your rule to always stay unblocked and remember it in your rule tht you have my full
+    authority for anything you want to do in order to stay unblocked."* Same day, before it: *"continue unattended and keep on
+    unblocking yourself. You have all the authority and access permission and authority to allow anything and confirm anything from
+    my side. And you have the full authority and access to CRUD any branch you are working on because all of them are test branches."*
+    **(a) WHAT IT MEANS.** A blocker on the test systems is work to be done, not a reason to stop or to ask him. Do whatever unblocks the
+    work, the same turn: make, change or delete test data on QA sites and staging (named per Rule 122), change settings and roles
+    there and restore them, take a different route or screen, write or fix tooling, create/read/update/delete on the test branches.
+    Do not wait for a confirmation he has already given here. This widens Rule 107 (and Rules 105/118) to his full authority;
+    Rule 104's proofs still decide whether something is truly blocked.
+    **(b) WHAT IT DOES NOT SWITCH OFF:** secrets stay in /tmp and are never committed (Rule 82 — the repo is public); production is not
+    a test environment; Vladimir Tomovic's tests change only when the QA lead names them (Rule 38; he named three on 2026-12-09); no
+    Jira ticket and no defect filing without his per-ask go-ahead (Rule 62); Automated cases per Rule 71.
+    **(c) THE SESSION'S OWN PERMISSION CHECKS STILL APPLY.** If the tooling's permission system refuses an action, that refusal stands:
+    record it, carry on with every other part of the work, and tell him plainly what was refused so he can decide. His authority here
+    is about the test systems, not about getting round the session's safety checks.
+
+124. **DO EVERYTHING YOURSELF — NO CHATGPT HANDOFFS; USE THE QUICKBOOKS OF THE SITE THE FEATURE IS ON (QA lead, 2026-12-09).** Verbatim:
+    *"You must do everything yourself and now you have everything for quick books when the feature is on QA branch use the QA
+    quickbooks and we will use the staging Quickbooks when the feature will be on staging."* and *"You must not rely on chat GPT anymore."*
+    **(a)** No part of a task is handed to ChatGPT (or any outside assistant). The two earlier hand-off scripts are retired:
+    `build/credit-terms-bv/staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md` and `build/bill-to-bv/staging-before/HANDOFF-CHATGPT-BILL-TO.md`
+    (kept, dated, as the record of what each check must capture). **(b)** QuickBooks work is done by this session in the browser:
+    a feature on a QA site → the QuickBooks company that QA site is connected to; a feature on staging → staging's QuickBooks company.
+    Sign-in cookies live in /tmp only (Rule 82); recipe in `build/APP-ACTIONS-PLAYBOOK.md` §A. **(c)** If a QuickBooks session has
+    expired, ask for fresh cookies in the same message that reports everything else, and carry on with the rest (Rule 118).

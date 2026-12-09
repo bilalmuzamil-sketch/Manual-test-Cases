@@ -1,0 +1,18 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+DUMP 01-old-vin-typed
+OLD DLG New Asset close Contact * Test-SV-12289 Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save
+OLD ASSETS Assets 2 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (2) Notes Invoices Payments Deposits Fees & Discounts (0) search Search Enroll in Schedule New Asset Year arrow_drop_up Make arrow_drop_up Model arrow_drop_up Type arrow_drop_up Licence Plate arrow_drop_up Unit
+DUMP 02-old-assets
+ASSET OPTS ["check 2020 TEST-SV-12289 BT-REL-5 UNIT B Unit: TEST-SV-12289 BT-REL-5 UNIT B VIN/Serial #: TESTSV12289REL5B","check 2020 TEST-SV-12289 BT-REL-5 UNIT Unit: TEST-SV-12289 BT-REL-5 UNIT VIN/Serial #: TESTSV12289REL05"]
+OLD WO {"url":"https://app.staging.shopview.com/workorders/860e6c32-4000-487b-ad08-08b5f19d8b1d/lines","number":"S2-43594"}
+DUMP 03-new-vin-typed
+WARN N 1 Warning! close The VIN/Serial # you are trying to choose, TESTSV12289REL5B, already exists for another customer. Customer: Test-SV-12289 BT-REL-5 Old Owner Year: 2020 Make: Model: Unit number: TEST-SV-12289 BT-REL-5 UNIT B Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add T ["close","Change VIN/Serial #","Add To Customer"]
+DUMP 04-new-owner-warning
+AFTER 1st ["close","Change VIN/Serial #","Are You Sure?"]
+NEW OWNER ASSETS Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search Enroll in Schedule New Asset Year arrow_drop_up Make arrow_drop_up Model arrow_drop_up Type arrow_drop_up Licence Plate arrow_drop_up Unit arr
+DUMP 05-new-owner-assets
+ASSET OPTS ["check 2020 TEST-SV-12289 BT-REL-5 UNIT B Unit: TEST-SV-12289 BT-REL-5 UNIT B VIN/Serial #: TESTSV12289REL5B"]
+NEW WO {"url":"https://app.staging.shopview.com/workorders/4b2c713c-b420-484b-929b-5898bf746179/lines","number":"S2-43596"}
+ASSET WO TAB 2020 TEST-SV-12289 BT-REL-5 UNIT B edit_note Year: 2020 VIN/Serial #: TESTSV12289REL5B content_copy Licence Plate: Type: Unit: TEST-SV-12289 BT-REL-5 UNIT B Color: Engine: Trim: Drivetrain: Valid VIN Required Test-SV-12289 BT-REL-5 New Owner swap_horiz Address Phone (403) 555 - 0316 Preferred Contact edit_note Test-SV-12289 Contact Phone (403) 555 - 0316 Email Compliance No compliance records add Add record Work Orders Invoices Notes Inspections Maintenance search Search Status keyboard_arrow_down New On Site arrow_drop_up Status arrow_drop_up Number arrow_drop_up Customer arrow_drop_up Asset arrow_drop_up Unit arrow_drop_up VIN/Serial # arrow_drop_up Progress Lead Technician arrow_drop_up Total Price arrow_drop_up Created On arrow_drop_up Days Open arrow_drop_up location_on Approved S2-43596 Test-SV-12289 BT-REL-5 New Owner Unknown Asset TEST-SV-12289 BT-REL-5 UNIT B TESTSV12289REL5B co
+DUMP 06-asset-work-orders-tab-from-new-owner
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

@@ -528,3 +528,8 @@ Rule count 116 → **117**.
 - **2026-12-03 — Rule 122 amended (QA lead: "Test-{{Branchcode}}", then "Test- replaces ZZAUTOTEST", code "SV-11638"):** records are
   named "Test-<QA branch code> …"; dated amendment notes added to Rules 6 and 107; CLAUDE.md §1 `ZZAUTOTEST` → `Test-<code>` in the
   Rule 6 and Rule 107(c) bullets (+2 bytes); index row 122 updated. Earlier ZZAUTOTEST records keep their names.
+- **2026-12-09 — Rules 123 and 124 added (QA lead, verbatim in the rule texts):** 123 "always stay unblocked — full authority" (on the
+  test systems; the session's own permission checks and the named holds still stand); 124 "do everything yourself, no ChatGPT;
+  QuickBooks of the site the feature is on". Rule count 122 → **124**. Index rows added in CLAUDE.md §2; §1 unchanged (at its byte cap).
+  Same day, Rule 38: the QA lead named three Vladimir tests to change (10005191, 10005193, 10005194 — "Change these 3 only", asked
+  under Rule 63); recorded here, Rule 38 text unchanged.

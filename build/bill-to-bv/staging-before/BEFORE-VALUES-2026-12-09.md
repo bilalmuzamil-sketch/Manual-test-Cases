@@ -36,3 +36,21 @@ staging records are listed above for the QA lead.
 window was confirmed by the first, faulty run); every invoice made today sits in QB Unexported with the QuickBooks error above.
 Tools: `lib.mjs` (sign-in, location guard), `common.mjs` (customer / work order / invoice / export helpers), `p*.mjs` (each run),
 `texts.py` + `tms_write.py` (the TMS write).
+
+## Addendum, 9 Dec 2026 (evening) — QA lead's follow-up orders ("do everything yourself"; no ChatGPT, Rule 124)
+
+- **BT-REL-11 (10000846):** its invoice S2-43583 was sent again from Reports → QB Unexported with that row's "Export" button
+  (`p24_export.mjs`, evidence `p24/`); the row left the report (Customers tab 3877 → 3876). Its QuickBooks copy is still to be read
+  in staging's QuickBooks company — the QuickBooks sign-in we hold expired, and staging's company is not yet confirmed (see the report).
+  Test updated: precondition says it was re-sent; hold reason says the QuickBooks copy is still to be read (`write-log-fix-846-857.jsonl`).
+- **BT-S19-4 (10000857):** kept on hold with its reason: staging is not connected to IBS (QA lead: "Keep it blocked with the reason why").
+- **Vladimir Tomovic's three (10005191, 10005193, 10005194):** QA lead, asked under Rule 63: "Change these 3 only". Moved to staging with
+  their before values (`vlad3.py`, `write-log-vlad3.jsonl`, all read back equal, run 62 moved). Rule 38 stands for his other tests.
+- **BT-REL-5 (10005191), different serial (QA lead: "Use a different serial /vin number"):** new asset VIN/Serial # TESTSV12289REL5B
+  (unit "TEST-SV-12289 BT-REL-5 UNIT B") on "Test-SV-12289 BT-REL-5 Old Owner" with work order S2-43594 (line $50.00), then the same asset
+  added to "Test-SV-12289 BT-REL-5 New Owner" through the duplicate-serial window's "Add To Customer" (it needs two clicks: the button
+  turns into "Are You Sure?"), New Owner work order S2-43596 ($57.75). Before screenshot of the asset's Work Orders tab opened from the
+  New Owner: `BT-REL-5-asset-work-orders-before.png` (lists only S2-43596), taken 2026-12-09 18:03 UTC (`p25_rel5b.mjs`, `p25/`).
+  The first asset TESTSV12289REL05 and its work order S2-43589 stay on the Old Owner, unused by the test.
+- **Staging build moved to v26.48.3-12d4bd9 during the evening; Bill To still not on it** (`p26/`). **Credit Terms IS on staging now**
+  (Settings → Credit Terms lists 34 active terms; `../../credit-terms-bv/staging-before/b20/`).
