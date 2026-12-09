@@ -5,6 +5,18 @@ production before writing the case; if {M}'s behaviour contradicts the PRD's own
 with options (1) follow {M} and ignore the PRD requirement, (2) PO question: PRD requirement vs what {M} does on production, with a recommendation.
 
 ## Step 1: is there a "should work like" in the sources of C723990?
+**Corrected 9 Dec 2026 (QA lead: "maybe find something for work like Payment Methods"): YES.** The first search looked for
+"work like" / "Payments" and missed these PRD v16 sentences:
+- Key decisions, Permissions: "Viewing and using the Credit Terms page (the list, New Credit Term, Edit, Make Default, Deactivate,
+  Reactivate, Delete) is governed by 'Settings → Finance', the same permission as Payment Methods. Move Customers additionally needs
+  'Customers → Create & Edit' and 'View and Manage AP/AR Data' ... a user with 'Settings → Finance' who lacks either sees "Move
+  Customers" greyed with the reason, and the server refuses the move."
+- S1-N1: "If the user does not have the 'Settings → Finance' setting, they do not see "Credit Terms" under Settings, and opening the
+  page's address directly does not show the page (same behavior as Payment Methods)."
+- SV-11670 comments, 9 Dec 2026 08:05-08:17Z, Mudassir Qamar (QA): "On staging, a user with only 'Settings → Finance' gets "Access
+  restricted" on Credit Terms, the same as on Payment Methods (S1-N1 ...)". Question to Chris Ward open; SV-14049 closed as Obsolete.
+(The older text below records the first, incomplete search.)
+
 Case C723990 (https://tms.shopview.com/cases/723990), "With only Settings Finance, Move Customers is greyed with the reason", refs SV-11671, SV-11673.
 Searched, 9 Dec 2026:
 - PRD Confluence 963346440 v12 (what the case was written from) and the live v16 (7 Dec 2026, Chris Ward, "S8-R8 (SV-13906)"; copy
@@ -38,3 +50,30 @@ Nothing observed yet; nothing inferred.
 - So the case would expect: <observed-derived steps/results>.
 Options: 1) follow Payment Methods and ignore S4-N1; 2) PO question: S4-N1 vs what Payment Methods does on production (recommended
 unless the two agree); 3) follow S4-N1 (the more specific rule) and hold the case until the PO answers.
+
+## Step 2 result (9 Dec 2026, production app.shopview.com, test org; signed in as the QA lead, Admin)
+Observed (read-only):
+- Settings → Finance → Payment Methods: tabs "Customer Payments" / "Vendor Payments", a "New Payment Method" button, a list of methods.
+  No "⋯" row menu. Each removable row has a red delete icon (hover: "Remove payment method"). The built-in "Charge Account" row has
+  no delete icon at all (hidden, not greyed, no reason on hover).
+- Screen-side permission trim only (server role still Admin, so this shows what the screen does, not what the server allows):
+  without settingsFinance → Payment Methods is not shown (sent to /workorders); with only settingsFinance, or without
+  customersCreateAndEdit and seeApArData → Payment Methods looks the same as for Admin.
+- Credit Terms is not on production yet (its address shows no Credit Terms page).
+NOT observed: Payment Methods as a real user whose role has Settings → Finance without the customer permissions. Making one needs a
+temporary role change on a production user; the session's auto-mode safety check refused it, and it was not attempted another way.
+Production unchanged (checked: no test role, the tech test account still Technician).
+
+## The question this produces (draft for the QA lead; not sent anywhere)
+- The PRD (S4-N1, Key decisions) says: a user with Settings → Finance but without Customers → Create & Edit or AP/AR opens Credit Terms,
+  and "Move Customers" shows greyed with the hover reason. C723990 tests exactly this.
+- The PRD also says Credit Terms uses "the same permission as Payment Methods" and behaves the same way (S1-N1).
+- Payment Methods: on production it never greys an action with a reason; an action that can't be used is simply not shown. On staging
+  (QA, 9 Dec) a user with only Settings → Finance gets "Access restricted" on Payment Methods and on Credit Terms.
+- If we follow Payment Methods, C723990's user may not reach the page at all, or would see no "Move Customers", instead of the greyed item.
+Options:
+1. Follow Payment Methods: rewrite C723990 to expect the page closed / the item hidden; ignore S4-N1.
+2. (Recommended) Add to the Credit Terms PO sheet: S4-N1 (page opens, item greyed with reason) vs "same as Payment Methods" (no greyed
+   items; Finance-only users get "Access restricted" on staging). Ask which one the case follows. Note Mudassir already asked Chris the
+   page-access half on SV-11670 today; ours adds the Move Customers half. Keep C723990 as it is until answered.
+3. Follow S4-N1 (the specific rule) and treat "same as Payment Methods" as being about Settings → Finance only; no question.
