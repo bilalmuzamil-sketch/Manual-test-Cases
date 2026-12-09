@@ -13,6 +13,16 @@ Worked example posted on C723990 (run 66 item 333871, result 88442 with the Note
 7. **Every verdict has an annotated screenshot.** Banner starts `Screenshot N:`, file named `Screenshot-N-<what>.png`, attached in number order. `annotate_v2.py --scale 2` takes coordinates in image pixels (CSS × 2).
 8. Post with `build/credit-terms/run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics in order>` (posts the text exactly; TMS cannot edit a result).
 
+9. **Rule 149:** a finding outside the steps is its OWN result ("Extra check, not part of the test steps."), never only a Note. If the requirement contradicts itself, ask the QA lead first (both quotes, options, my recommendation). "Same as <existing page>" = the author's intent, quoted. A Passed result that rests on a reason says it in the first line: "Passed (…), because …".
+
+## Extra check (Rule 149 — posted on C723990 as its own result)
+```
+Passed (tested on Staging, 9 Dec 2026), because the requirement says Credit Terms should work the same as Payment Methods, and it does. Extra check, not part of the test steps.
+- A user with only "Settings" and "Finance" turned on ("App Settings" off) tries to open Credit Terms and sees "Access restricted" → Failed (Screenshots 9, 10)
+- The same user tries to open Payment Methods and also sees "Access restricted", so both pages work the same way → Passed (Screenshot 11)
+- The requirement says Credit Terms should have the "same behavior as Payment Methods" (Story 1, S1-N1), so this is how it should work → Passed (Screenshots 9, 10, 11)
+```
+
 ## Passed (as posted on C723990)
 ```
 Passed (tested on Staging, 9 Dec 2026).

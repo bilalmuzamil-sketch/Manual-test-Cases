@@ -918,3 +918,9 @@
 - Re-posted as result 88442 with "Note:" + Screenshots 9-11 (`run66/pics10/Screenshot-9..11-note-*.png`, text `run66/R-s26-comment.txt`). Rule 148 4th amendment + template updated.
 - Lesson: a finding that changes how the TITLE reads (its literal "only" did not hold) is part of the result, not a side question.
 - #results #rule-148 #note → L0764
+
+## L0766 — 2026-12-09 — Rule 149: an extra finding is its own result; a self-contradicting requirement is put to the QA lead first; "behave like <existing page>" = author's intent; a pass says why in line 1
+- C723990's "only Settings → Finance" finding (App Settings off ⇒ "Access restricted" on Credit Terms AND Payment Methods) was first folded into the main result as a Note. His rulings, same day: it is a SEPARATE result; before deciding Passed on "same behavior as Payment Methods" (SV-11670 S1-N1) when the acceptance check ("a user with 'Settings → Finance' … opens the Credit Terms page") is not met, ASK him with both quotes + options + recommendation; never call such a sentence "maybe an older app-wide rule" — it is the PRD author's intent; every line "→ Passed/Failed (Screenshot N)"; a Passed-for-a-reason says why in its first line.
+- I first recommended Failed (reading S1-N1 as about users WITHOUT Finance); after his guidance the recommendation became Passed, and he approved it.
+- Posted: main result 88443 (8 screenshots) and extra-check result 88444 (Screenshots 9-11) on run 66 item 333871. Texts `run66/R-s25-comment.txt`, `run66/R-s27-extra.txt`. Rule 149 + template `build/skills/RESULT-COMMENT-FORMAT.md` updated.
+- #results #rule-149 #prd-contradiction → L0765, L0764
