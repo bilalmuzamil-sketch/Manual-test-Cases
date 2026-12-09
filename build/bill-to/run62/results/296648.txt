@@ -1,0 +1,15 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a contact of a customer that is no longer the Bill To is refused as Authorizer → Verified/Passed (Screenshots 6, 8)
+- Step 1: in the first tab "Bill To" reads "BT-S4-6 Payer" and Authorizer is empty → Verified/Passed (Screenshot 1)
+- Step 2: "BT-S4-6 Bert" is offered with "BT-S4-6 Payer" on its second line → Verified/Passed (Screenshot 2)
+- Step 3: the second tab shows work order BT-S4-6 → Verified/Passed (Screenshot 3)
+- Step 4: there "Bill To" reads "BT-S4-6 Payer" → Verified/Passed (Screenshot 3)
+- Step 5: the Bill To list opens in the second tab → Verified/Passed (Screenshot 4)
+- Step 6: in the second tab "Bill To" reads "BT-S4-6 Other" → Verified/Passed (Screenshot 4)
+- Step 7: back in the first tab (not reloaded) the Authorizer list is still open with Bert in it → Verified/Passed (Screenshot 5)
+- Step 8: picking "BT-S4-6 Bert" is refused: Authorizer does not show Bert → Verified/Passed (Screenshot 6)
+- Step 9: after reloading the first tab the work order opens again → Verified/Passed (Screenshot 7)
+- Step 10: "Bill To" reads "BT-S4-6 Other" and Authorizer is empty, not Bert → Verified/Passed (Screenshot 8)
+
+Note:
+- No message was seen when the pick was refused; the test only asks that Bert is not saved. (Screenshot 6)

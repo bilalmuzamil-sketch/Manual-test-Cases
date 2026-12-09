@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: Authorizer shows the customer's contacts first, then the payer's → Verified/Passed (Screenshots 3, 4)
+- Step 1: work order BT-S4-1 opens for "BT-S4-1 Customer" → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S4-1 Payer" → Verified/Passed (Screenshot 2)
+- Step 3: the list starts with "No authorizer" on one line, then "BT-S4-1 Abe" and "BT-S4-1 Anna", each with "BT-S4-1 Customer" on a second line → Verified/Passed (Screenshot 3)
+- Step 4: "BT-S4-1 Bea" and "BT-S4-1 Bert" come last, each with "BT-S4-1 Payer" on a second line → Verified/Passed (Screenshot 4)
+
+Note:
+- Each customer's contacts are listed A to Z (Abe before Anna, Bea before Bert); the test lists them in another order but does not ask for an order within a customer. (Screenshot 3)
