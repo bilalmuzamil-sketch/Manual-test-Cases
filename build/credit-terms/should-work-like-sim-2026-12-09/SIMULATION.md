@@ -77,3 +77,25 @@ Options:
    items; Finance-only users get "Access restricted" on staging). Ask which one the case follows. Note Mudassir already asked Chris the
    page-access half on SV-11670 today; ours adds the Move Customers half. Keep C723990 as it is until answered.
 3. Follow S4-N1 (the specific rule) and treat "same as Payment Methods" as being about Settings → Finance only; no question.
+
+## Step 2 finished (9 Dec 2026, later): a real limited user on production
+QA lead's instruction (9 Dec): use the tech test account; for new permissions give all, save, then remove all but the required, save;
+put things back afterwards. The account's own role is the system role "Technician" (160+ staff), so the steps were applied to a spare
+custom role with no users ("ZZAUTOTEST No Customers View"), which was assigned to the tech account. Logs (no secrets):
+prod-run-finance-wo-customers-view-2026-12-09.log and prod-run-finance-only-2026-12-09.log.
+- B. Role = Settings → Finance + Work Orders View + Customers View; no Customers → Create & Edit, no AP/AR (C723990's user):
+  lands on Work Orders; Payment Methods opens with every action (10 delete icons, hover "Remove payment method", "New Payment Method"),
+  no "Access restricted", no refused calls.
+- A. Role = Settings → Finance only (Mudassir's staging test): lands on the user's own Timesheets; Payment Methods opens with every
+  action, no "Access restricted", no refused calls.
+- Afterwards (both runs, verified by read-back): the tech account back on "Technician" with no other difference; the spare role back to
+  its original 22 permissions and toggles.
+
+## Result of the simulation
+- Payment Methods has no action that needs a permission beyond Settings → Finance, so it has nothing that is greyed or hidden for a
+  missing permission. The only action it never offers (deleting the built-in "Charge Account") is hidden.
+- The shared part agrees: a Settings → Finance user opens the page, as S4-N1 and the Permissions decision say.
+- S4-N1's greyed "Move Customers" with its reason has no counterpart in Payment Methods, so Payment Methods neither confirms nor
+  contradicts it. Under the proposed process: no contradiction, so no question; C723990 stays as written (S4-N1).
+- Side finding for the QA lead (not for us to post): on production a Settings → Finance-only user DOES open Payment Methods. That differs from
+  Mudassir's staging finding on SV-11670 ("Access restricted" on Payment Methods and Credit Terms), which is open with Chris.

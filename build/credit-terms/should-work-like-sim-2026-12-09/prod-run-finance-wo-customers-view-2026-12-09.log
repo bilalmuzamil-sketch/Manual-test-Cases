@@ -1,0 +1,19 @@
+admin login 200
+save ALL permissions 200 46 {'seeFinancialData': True, 'seeApArData': True, 'viewHistoryLogs': True}
+save required only 200 ['customersView', 'settingsFinance', 'woFullViewMode', 'workOrdersView'] {'seeFinancialData': False, 'seeApArData': False, 'viewHistoryLogs': False}
+assign role to tech account 201 {'data': {'id': 'a1d7fb4a-8d44-4557-bb7e-cb7d2b0c6acb', 'name': 'Technician 1', 'hasEmailUpdate': False, 'clockableChang
+tech login 200
+tech fe-permissions ['customersView', 'settingsFinance', 'woFullViewMode', 'workOrdersView'] {'seeFinancialData': False, 'seeApArData': False, 'viewHistoryLogs': False}
+BROWSER B:
+== landing URL https://app.shopview.com/workorders | Access restricted: false | delete icons: 0 | New Payment Method: 0
+finance menu: none
+api errors: none
+== pm URL https://app.shopview.com/administration/payment-methods | Access restricted: false | delete icons: 10 | New Payment Method: 1
+finance menu: FINANCE / payments / Payment Methods / Payment Methods / Customer Payments / Vendor Payments / search / 
+api errors: none
+hover delete: Remove payment method
+delete control {"disabled":false}
+
+restore tech account to Technician 201
+restore ZZ role 200 True True
+tech account diff vs before {}
