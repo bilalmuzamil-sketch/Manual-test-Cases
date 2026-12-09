@@ -37,7 +37,7 @@ Signing in to qb1 needs the sign-in cookie on the parent domain (`SSO_GATE_DOMAI
 
 Throwaway records made and deleted this pass (Rule 107/122): customers "Test-SV-12289 Payer" and "Test-SV-12289 Branch" — both deleted, confirmed gone (q14).
 
-## QuickBooks Online sandbox (connected to qb1, location Fort Worth Fleet Center)
+## QuickBooks Online sandbox — labels read in "Sandbox Company US f5a8" (⛔ corrected 9 Dec 2026: that company is linked to no ShopView location; qb1 Fort Worth Fleet Center is Canadian → "QA 1 CA", see `build/SIGN-IN-QUICK-GUIDE.md`; the screens and labels are the same in every QuickBooks company)
 
 | Where | What is on screen | Evidence |
 |---|---|---|

@@ -131,6 +131,7 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
 ---
 
 ## A. Auth & session
+- **🆕🆕 START WITH `build/SIGN-IN-QUICK-GUIDE.md` (9 Dec 2026)** — ShopView and QuickBooks sign-in for QA sites and Staging, which QuickBooks company each location uses (proved where possible), and how to keep a QuickBooks session alive (block its sign-out requests; newest saved session only; never type the Intuit password).
 - **🆕 qb1 (and any QA site behind the auth.qa.shopview.com gate) NEEDS THE SIGN-IN COOKIE ON THE PARENT DOMAIN (measured 9 Dec 2026, Bill To, build v26.48.3-eb29626).**
   With `sv_sso_session` set host-only on `qb1.qa.shopview.com` + `qb1api.qa.shopview.com` (what `qa-branch-boot.mjs` does), the site redirects
   to `auth.qa.shopview.com` and on to Google sign-in ("no DEV MODE Admin button after 30s"). With the same cookie on `.qa.shopview.com`,
@@ -163,7 +164,7 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   account protection: STOP trying (repeated attempts can lock the account) and ask the QA lead to approve the device or hand over a session.
 - **🆕 WHICH QUICKBOOKS COMPANY, AND HOW TO SIGN IN (9 Dec 2026; facts from Confluence 924123137 v3 "QuickBooks QA Environments
   (qb, qb1, qb2)" and another session's notes on branch `claude/heic-upload-iphone-test-sz7h5p`).** qb → "QA CA" / "QA US"; qb1 → "QA 1 CA" /
-  "QA 1 US"; qb2 → "QA 2 CA" / "QA 2 US" — CA or US to match the ShopView location used (qb1's Fort Worth Fleet Center → "QA 1 US"). Staging
+  "QA 1 US"; qb2 → "QA 2 CA" / "QA 2 US" — CA or US to match the ShopView location used (⛔ corrected 9 Dec 2026: qb1's Fort Worth Fleet Center is a CANADIAN location → "QA 1 CA"; see `build/SIGN-IN-QUICK-GUIDE.md`). Staging
   has its own companies (not on that page; staging's mapping is Canadian). QA lead's entry link for the QA companies (9 Dec 2026):
   `https://accounts.intuit.com/app/sign-in?app_group=QBO&asset_alias=Intuit.devx.devx&app_environment=prod&iux_redirect_reason=SELECT_QBO_REALM&start_screen_hint=CompanySelection`.
   Sign-in that works from this machine: the remembered Intuit account → "Enter your Intuit password" OR "Text a code" (to the QA lead's phone);
