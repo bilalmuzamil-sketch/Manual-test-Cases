@@ -1,0 +1,1771 @@
+{
+ "created": "2026-12-09",
+ "worker": "D",
+ "scope": "live cases the engineering tech plan rev 4 affects (its decisions, details or stale lines touch what the case expects), checked against PRD v27, the 30 tickets read 9 Dec, the design 1796737277-68ef text, and the plan",
+ "rows": [
+  {
+   "tms_id": 10000697,
+   "title": "After the invoice is reversed the Bill To unlocks and can be changed",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-01",
+    "TP-32"
+   ],
+   "reason": "Locked field shows the invoice's Bill To while Invoiced and the work order's after Reverse; the case already says so. The plan's D23 (invoice's Bill To while Invoiced; log and Change Customer use the work order's own value) agrees with PRD v27 S5-R1a.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D23 L460; Phase 3 L680",
+    "PRD v27 S5-R1a, S6-R1, S6-N1, S13-R3",
+    "SV-13230 check 5"
+   ]
+  },
+  {
+   "tms_id": 10000722,
+   "title": "Change Customer on an invoiced work order: the invoice keeps the old payer",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-01",
+    "TP-32"
+   ],
+   "reason": "Locked field shows the invoice's Bill To while Invoiced and the work order's after Reverse; the case already says so. The plan's D23 (invoice's Bill To while Invoiced; log and Change Customer use the work order's own value) agrees with PRD v27 S5-R1a.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D23 L460; Phase 3 L680",
+    "PRD v27 S5-R1a, S6-R1, S6-N1, S13-R3",
+    "SV-13230 check 5"
+   ]
+  },
+  {
+   "tms_id": 10005343,
+   "title": "Change Customer on an invoiced bill-to work order logs its Bill To change",
+   "owner": "ours",
+   "folder": "Work Order Log",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-01",
+    "TP-32"
+   ],
+   "reason": "Locked field shows the invoice's Bill To while Invoiced and the work order's after Reverse; the case already says so. The plan's D23 (invoice's Bill To while Invoiced; log and Change Customer use the work order's own value) agrees with PRD v27 S5-R1a.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D23 L460; Phase 3 L680",
+    "PRD v27 S5-R1a, S6-R1, S6-N1, S13-R3",
+    "SV-13230 check 5"
+   ]
+  },
+  {
+   "tms_id": 10005331,
+   "title": "Invoiced work order's Over Limit badge keeps describing the invoice's payer",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-01",
+    "TP-03"
+   ],
+   "reason": "Over Limit badge on an invoiced work order keeps describing the invoice's payer after Change Customer: follows plan D18 (receivable fields read the invoice's receivable) where PRD v27 is silent on this sequence; consistent with S7-R11 and S5-R1a.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439; §5 L520",
+    "PRD v27 S7-R11, S5-R1a"
+   ]
+  },
+  {
+   "tms_id": 10005317,
+   "title": "An invoiced self-billed work order moved to a new customer names the old one",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-02"
+   ],
+   "reason": "Self-billed invoice then Change Customer: the locked field names the old customer, never \"This customer\". Plan D23 reads the invoice's empty Bill To as \"self\" (NULL = self); PRD v22 S5-R1a, from sheet question 21, says the former customer's name. Case follows the PRD.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D23 L460",
+    "PRD v27 S5-R1a (v22)",
+    "Question 21 answer (2 Dec): \"(a) X's name ... A developer adjusts tech plan D23\""
+   ]
+  },
+  {
+   "tms_id": 10005341,
+   "title": "A payment after Change Customer on a self-billed invoice lands on the original",
+   "owner": "ours",
+   "folder": "Receivables follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-04"
+   ],
+   "reason": "Payment after Change Customer on a self-billed invoice settles on the original customer's account: the plan's D18 side effect, made release-day item 9 by PRD v22 (question 26). Cases follow it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439",
+    "PRD v27 Release day item 9, S10-R4",
+    "Question 26 answer (2 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005484,
+   "title": "On release day a payment after Change Customer settles the original's invoice",
+   "owner": "ours",
+   "folder": "Release day",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-04"
+   ],
+   "reason": "Payment after Change Customer on a self-billed invoice settles on the original customer's account: the plan's D18 side effect, made release-day item 9 by PRD v22 (question 26). Cases follow it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439",
+    "PRD v27 Release day item 9, S10-R4",
+    "Question 26 answer (2 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005345,
+   "title": "A deposit link paid after Change Customer on an invoiced work order goes through",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-05"
+   ],
+   "reason": "Deposit link check: on an invoiced work order the invoice's Bill To counts (accepted after Change Customer); on an open work order a Bill To change refuses with G3. Plan D18/D19 and PRD v22 S16-R7 (question 27) agree.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439, D19 L440; Phase 6 L793-794",
+    "PRD v27 S16-R6, S16-R7, G3",
+    "Question 27 answer",
+    "SV-13232 check 5"
+   ]
+  },
+  {
+   "tms_id": 10000837,
+   "title": "A deposit link paid after the Bill To changed is refused and records nothing",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-05"
+   ],
+   "reason": "Deposit link check: on an invoiced work order the invoice's Bill To counts (accepted after Change Customer); on an open work order a Bill To change refuses with G3. Plan D18/D19 and PRD v22 S16-R7 (question 27) agree.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439, D19 L440; Phase 6 L793-794",
+    "PRD v27 S16-R6, S16-R7, G3",
+    "Question 27 answer",
+    "SV-13232 check 5"
+   ]
+  },
+  {
+   "tms_id": 10005521,
+   "title": "A deposit from the old payer stays unused when the work order is invoiced again",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-05",
+    "TP-18"
+   ],
+   "reason": "Deposit taken under the old payer stays held and is not applied when invoiced again: plan D21 detail, PRD silent on auto-apply (S10-R9 related). Written 7 Dec from the plan and SV-13232.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D21 L447-451; §7 item 13 L899",
+    "PRD v27 S10-R9, Key decision \"Deposits lock the Bill To\"",
+    "SV-13232 check 6"
+   ]
+  },
+  {
+   "tms_id": 10005346,
+   "title": "A payment on a held invoice waits on Unexported and is sent with the invoice",
+   "owner": "ours",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-06"
+   ],
+   "reason": "Payment on a held QuickBooks invoice waits on the Unexported report (Q2) and, once the invoice is marked as exported, stays with Q3. Plan left this open (Q11, engineering leaning (b)); PRD chose (b) on 27 Nov (S17-R4b) and v21 added Q2, v22 added Q3 (question 23). Cases follow the PRD.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L5, L30; §1 Q11 L353; §3 D17 L434-438; Phase 6 L796",
+    "PRD v27 S17-R4b, Q2, Q3",
+    "Question 23 answer"
+   ]
+  },
+  {
+   "tms_id": 10005347,
+   "title": "A payment that also pays another invoice waits on Unexported as a whole",
+   "owner": "ours",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-06"
+   ],
+   "reason": "Payment on a held QuickBooks invoice waits on the Unexported report (Q2) and, once the invoice is marked as exported, stays with Q3. Plan left this open (Q11, engineering leaning (b)); PRD chose (b) on 27 Nov (S17-R4b) and v21 added Q2, v22 added Q3 (question 23). Cases follow the PRD.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L5, L30; §1 Q11 L353; §3 D17 L434-438; Phase 6 L796",
+    "PRD v27 S17-R4b, Q2, Q3",
+    "Question 23 answer"
+   ]
+  },
+  {
+   "tms_id": 10005348,
+   "title": "A held invoice marked as exported leaves its payment with a new reason",
+   "owner": "ours",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-06"
+   ],
+   "reason": "Payment on a held QuickBooks invoice waits on the Unexported report (Q2) and, once the invoice is marked as exported, stays with Q3. Plan left this open (Q11, engineering leaning (b)); PRD chose (b) on 27 Nov (S17-R4b) and v21 added Q2, v22 added Q3 (question 23). Cases follow the PRD.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L5, L30; §1 Q11 L353; §3 D17 L434-438; Phase 6 L796",
+    "PRD v27 S17-R4b, Q2, Q3",
+    "Question 23 answer"
+   ]
+  },
+  {
+   "tms_id": 10005189,
+   "title": "For a QuickBooks name twin, its own invoice and payment still sync",
+   "owner": "Vladimir Tomovic",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-06",
+    "TP-07"
+   ],
+   "reason": "Name-twin's own invoice and payment still sync as today (EQB094 path): plan D17 limits the Q1 refusal to invoices billed to someone else; PRD v16 S17-R4/R4a. Vladimir's case, his format kept.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D17 L432",
+    "PRD v27 S17-R4, S17-R4a"
+   ]
+  },
+  {
+   "tms_id": 10000843,
+   "title": "An invoice billed to a name twin is not sent and waits on the Unexported report",
+   "owner": "ours",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-07",
+    "TP-08"
+   ],
+   "reason": "Invoice billed to a name twin waits on Unexported with Q1, and the row names the Bill To as its customer. The second point is a plan detail PRD v27 does not mention (UnexportedItemCustomerNameFetcher joins on the receivable); the case already follows the plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D17 L432; Phase 6 L795-797",
+    "PRD v27 S17-R4, Q1"
+   ]
+  },
+  {
+   "tms_id": 10000847,
+   "title": "A self-billed invoice reaches QuickBooks under its own linked customer",
+   "owner": "ours",
+   "folder": "QuickBooks sync",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-07"
+   ],
+   "reason": "Self-billed invoice syncs under its own linked customer, as today: plan D17 keeps every other caller on today's path; PRD v27 S17-R1, S17-R4a.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D17 L432",
+    "PRD v27 S17-R1, S17-R4a"
+   ]
+  },
+  {
+   "tms_id": 10000750,
+   "title": "New Work Order's Credit Hold prompt names a default Bill To on Credit Hold",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-09"
+   ],
+   "reason": "New Work Order prompts name the default Bill To (N1, N2). The plan says the prompt copy stays unchanged; PRD v21 (Chris Ward ruling, 30 Nov) added N1 and N2. Cases quote N1/N2 word for word.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 4 L731",
+    "PRD v27 S7-R5a, N1, N2 (v21)"
+   ]
+  },
+  {
+   "tms_id": 10000922,
+   "title": "New Work Order's over-limit prompt names a default Bill To over its limit",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-09"
+   ],
+   "reason": "New Work Order prompts name the default Bill To (N1, N2). The plan says the prompt copy stays unchanged; PRD v21 (Chris Ward ruling, 30 Nov) added N1 and N2. Cases quote N1/N2 word for word.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 4 L731",
+    "PRD v27 S7-R5a, N1, N2 (v21)"
+   ]
+  },
+  {
+   "tms_id": 10005328,
+   "title": "New Part Sale shows no prompt when the default Bill To is on Credit Hold",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-11"
+   ],
+   "reason": "New Part Sale shows no prompt: plan says the part sale create dialog has no such prompts; PRD S7-R5a covers New Work Order only. Case follows the plan where the PRD is silent.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 4 L731",
+    "PRD v27 S7-R5a, S3-R6"
+   ]
+  },
+  {
+   "tms_id": 10000748,
+   "title": "Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-12"
+   ],
+   "reason": "Once invoiced, the banner reads as today and only for the invoice's Bill To; the customer's own Credit Hold shows nothing when someone else is billed. Plan: 'M2 when Bill To on hold and not invoiced, else today's text'; PRD v22 S7-N4 (question 2).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-N4 L179; Phase 4 L728",
+    "PRD v27 S7-N4",
+    "Question 2 answer"
+   ]
+  },
+  {
+   "tms_id": 10005325,
+   "title": "Invoiced and billed to a payer: no banner for the customer's own Credit Hold",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-12"
+   ],
+   "reason": "Once invoiced, the banner reads as today and only for the invoice's Bill To; the customer's own Credit Hold shows nothing when someone else is billed. Plan: 'M2 when Bill To on hold and not invoiced, else today's text'; PRD v22 S7-N4 (question 2).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-N4 L179; Phase 4 L728",
+    "PRD v27 S7-N4",
+    "Question 2 answer"
+   ]
+  },
+  {
+   "tms_id": 10000737,
+   "title": "Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-13"
+   ],
+   "reason": "Banner under the tab bar above the lines (part sales: Finance tab). Plan's §1 copy says 'page header' (PRD v18); PRD v22 S7-R6 (question 13) says as drawn. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-R6 L170",
+    "PRD v27 S7-R6",
+    "Question 13 answer"
+   ]
+  },
+  {
+   "tms_id": 10000738,
+   "title": "Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-13"
+   ],
+   "reason": "Banner under the tab bar above the lines (part sales: Finance tab). Plan's §1 copy says 'page header' (PRD v18); PRD v22 S7-R6 (question 13) says as drawn. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-R6 L170",
+    "PRD v27 S7-R6",
+    "Question 13 answer"
+   ]
+  },
+  {
+   "tms_id": 10000740,
+   "title": "On a phone, Change Bill To opens the Details at the Bill To list",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-13"
+   ],
+   "reason": "Banner under the tab bar above the lines (part sales: Finance tab). Plan's §1 copy says 'page header' (PRD v18); PRD v22 S7-R6 (question 13) says as drawn. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-R6 L170",
+    "PRD v27 S7-R6",
+    "Question 13 answer"
+   ]
+  },
+  {
+   "tms_id": 10005475,
+   "title": "A part sale's Credit Hold badge describes its payer",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-14"
+   ],
+   "reason": "Part sale Credit Hold and Over Limit badges describe the payer. Plan §1 says 'The work order's ... badges' (v18); PRD v22 S7-R11 says work order or part sale (question 3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-R11 L175; Phase 4 L735",
+    "PRD v27 S7-R11",
+    "Question 3 answer"
+   ]
+  },
+  {
+   "tms_id": 10005476,
+   "title": "A part sale's Over Limit badge measures its payer",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-14"
+   ],
+   "reason": "Part sale Credit Hold and Over Limit badges describe the payer. Plan §1 says 'The work order's ... badges' (v18); PRD v22 S7-R11 says work order or part sale (question 3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S7-R11 L175; Phase 4 L735",
+    "PRD v27 S7-R11",
+    "Question 3 answer"
+   ]
+  },
+  {
+   "tms_id": 10000742,
+   "title": "Create Invoice on a page opened before the payer's Credit Hold is refused",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-15"
+   ],
+   "reason": "A server refusal shows exactly one M2 toast: plan detail (handlesBadRequestLocally), also in SV-13231; PRD S7-R9 silent on a second toast. Case already checks 'no second error toast'.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 4 L729",
+    "PRD v27 S7-R9, S7-R10, M2",
+    "SV-13231 check 2"
+   ]
+  },
+  {
+   "tms_id": 10005326,
+   "title": "Create Invoice for selected work orders shows the payer's Credit Hold tooltip",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-16"
+   ],
+   "reason": "M2 tooltip on Create Invoice in the bar for selected work orders: plan names BulkActionBar and InvoiceActionBar; PRD S7-R8 says 'The Create Invoice action'. Case follows the plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 4 L727",
+    "PRD v27 S7-R8, M2"
+   ]
+  },
+  {
+   "tms_id": 10005329,
+   "title": "Create Invoice on an old page bills the Bill To picked in another tab",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-17"
+   ],
+   "reason": "Stale page: Create Invoice bills the current Bill To with no reload message; a customer change elsewhere is refused as today. Plan D20 (rev 4); PRD silent.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D20 L441-446; §5 L527; Phase 4 L715",
+    "PRD v27 S7-R1, S7-R9, S11-R3",
+    "SV-13231 check 7"
+   ]
+  },
+  {
+   "tms_id": 10005330,
+   "title": "Create Invoice on an old page is refused after the customer changed elsewhere",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-17"
+   ],
+   "reason": "Stale page: Create Invoice bills the current Bill To with no reload message; a customer change elsewhere is refused as today. Plan D20 (rev 4); PRD silent.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D20 L441-446; §5 L527; Phase 4 L715",
+    "PRD v27 S7-R1, S7-R9, S11-R3",
+    "SV-13231 check 7"
+   ]
+  },
+  {
+   "tms_id": 10000700,
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-20"
+   ],
+   "reason": "Change Customer stays enabled while a deposit is held and refuses only when the Bill To would change: plan Phase 3 removes the disable, FYI 'contact-only change becomes allowed'; PRD S6-R3; design page 2. Behaviour cases are right; whether this is a release-day change is the new question 31 (held draft NEW-D3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L692; §1 FYI L355; §5 L528",
+    "PRD v27 S6-R3, Release day list",
+    "Design BillJob \"Change Customer enabled\"",
+    "SV-13230 check 6"
+   ]
+  },
+  {
+   "tms_id": 10000725,
+   "title": "With a deposit held, Change Customer goes through when the Bill To stays",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-20"
+   ],
+   "reason": "Change Customer stays enabled while a deposit is held and refuses only when the Bill To would change: plan Phase 3 removes the disable, FYI 'contact-only change becomes allowed'; PRD S6-R3; design page 2. Behaviour cases are right; whether this is a release-day change is the new question 31 (held draft NEW-D3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L692; §1 FYI L355; §5 L528",
+    "PRD v27 S6-R3, Release day list",
+    "Design BillJob \"Change Customer enabled\"",
+    "SV-13230 check 6"
+   ]
+  },
+  {
+   "tms_id": 10005173,
+   "title": "With a deposit held, a contact-only Change Customer goes through",
+   "owner": "Vladimir Tomovic",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-20"
+   ],
+   "reason": "Change Customer stays enabled while a deposit is held and refuses only when the Bill To would change: plan Phase 3 removes the disable, FYI 'contact-only change becomes allowed'; PRD S6-R3; design page 2. Behaviour cases are right; whether this is a release-day change is the new question 31 (held draft NEW-D3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L692; §1 FYI L355; §5 L528",
+    "PRD v27 S6-R3, Release day list",
+    "Design BillJob \"Change Customer enabled\"",
+    "SV-13230 check 6"
+   ]
+  },
+  {
+   "tms_id": 10005321,
+   "title": "With a deposit held, Change Customer is refused when the Bill To would change",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-20"
+   ],
+   "reason": "Change Customer stays enabled while a deposit is held and refuses only when the Bill To would change: plan Phase 3 removes the disable, FYI 'contact-only change becomes allowed'; PRD S6-R3; design page 2. Behaviour cases are right; whether this is a release-day change is the new question 31 (held draft NEW-D3).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L692; §1 FYI L355; §5 L528",
+    "PRD v27 S6-R3, Release day list",
+    "Design BillJob \"Change Customer enabled\"",
+    "SV-13230 check 6"
+   ]
+  },
+  {
+   "tms_id": 10000719,
+   "title": "Change Customer moves a self-billed work order to the new customer's default",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-21"
+   ],
+   "reason": "Open self-billed document follows the new customer's default; an invoiced self-billed document stays self-billed. Plan D2 and Phase 1 tests say this two ways; PRD v19 S6-R1/S6-N1 (Chris Ward ruling 27 Nov) settles it and the cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D2 L403; Phase 1 L615",
+    "PRD v27 S6-R1, S6-N1"
+   ]
+  },
+  {
+   "tms_id": 10005322,
+   "title": "Invoiced self-billed work order stays self-billed after Change Customer",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-21"
+   ],
+   "reason": "Open self-billed document follows the new customer's default; an invoiced self-billed document stays self-billed. Plan D2 and Phase 1 tests say this two ways; PRD v19 S6-R1/S6-N1 (Chris Ward ruling 27 Nov) settles it and the cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D2 L403; Phase 1 L615",
+    "PRD v27 S6-R1, S6-N1"
+   ]
+  },
+  {
+   "tms_id": 10000727,
+   "title": "After Change Customer and Reverse, invoicing again bills the new customer",
+   "owner": "ours",
+   "folder": "Change Customer with a Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-21"
+   ],
+   "reason": "Open self-billed document follows the new customer's default; an invoiced self-billed document stays self-billed. Plan D2 and Phase 1 tests say this two ways; PRD v19 S6-R1/S6-N1 (Chris Ward ruling 27 Nov) settles it and the cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D2 L403; Phase 1 L615",
+    "PRD v27 S6-R1, S6-N1"
+   ]
+  },
+  {
+   "tms_id": 10005175,
+   "title": "A self-billed invoice keeps one Bill To block after Change Customer",
+   "owner": "Vladimir Tomovic",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-21"
+   ],
+   "reason": "Open self-billed document follows the new customer's default; an invoiced self-billed document stays self-billed. Plan D2 and Phase 1 tests say this two ways; PRD v19 S6-R1/S6-N1 (Chris Ward ruling 27 Nov) settles it and the cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D2 L403; Phase 1 L615",
+    "PRD v27 S6-R1, S6-N1"
+   ]
+  },
+  {
+   "tms_id": 10000626,
+   "title": "The customer page shows Bill Invoices To with Change",
+   "owner": "ours",
+   "folder": "Saved default Bill To on the customer page",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-22"
+   ],
+   "reason": "Bill Invoices To window has Cancel and Save. Plan §1 copy (v18) lists Save only; PRD v22 S1-R4 (question 6). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S1-R4 L82",
+    "PRD v27 S1-R4",
+    "Question 6 answer"
+   ]
+  },
+  {
+   "tms_id": 10000644,
+   "title": "Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save",
+   "owner": "ours",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-22"
+   ],
+   "reason": "Bill Invoices To window has Cancel and Save. Plan §1 copy (v18) lists Save only; PRD v22 S1-R4 (question 6). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S1-R4 L82",
+    "PRD v27 S1-R4",
+    "Question 6 answer"
+   ]
+  },
+  {
+   "tms_id": 10005313,
+   "title": "The current Bill To keeps its A to Z place in the Bill To list",
+   "owner": "ours",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-23"
+   ],
+   "reason": "Current Bill To in its A to Z place, listed second only when outside the first 50. Plan: 'current pick highlighted or pinned second'; PRD v22 S3-R3 (question 4) narrows it. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L650; §1 S3-R3 L114",
+    "PRD v27 S3-R3",
+    "Question 4 answer"
+   ]
+  },
+  {
+   "tms_id": 10005472,
+   "title": "A current Bill To outside the first 50 matches is listed second",
+   "owner": "ours",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-23"
+   ],
+   "reason": "Current Bill To in its A to Z place, listed second only when outside the first 50. Plan: 'current pick highlighted or pinned second'; PRD v22 S3-R3 (question 4) narrows it. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L650; §1 S3-R3 L114",
+    "PRD v27 S3-R3",
+    "Question 4 answer"
+   ]
+  },
+  {
+   "tms_id": 10000739,
+   "title": "Change Bill To opens the Bill To list, and picking the customer clears the hold",
+   "owner": "ours",
+   "folder": "Invoicing to the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-23"
+   ],
+   "reason": "Current Bill To in its A to Z place, listed second only when outside the first 50. Plan: 'current pick highlighted or pinned second'; PRD v22 S3-R3 (question 4) narrows it. Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L650; §1 S3-R3 L114",
+    "PRD v27 S3-R3",
+    "Question 4 answer"
+   ]
+  },
+  {
+   "tms_id": 10000709,
+   "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10000710,
+   "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10000711,
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10000712,
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10005315,
+   "title": "Without both Invoicing View and See Financial Data the toast shows only Close",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10005316,
+   "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
+   "owner": "ours",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-24"
+   ],
+   "reason": "The toast button needs both permissions. Plan §1 (v18) 'Without X and Y'; PRD v22 'Unless the user has both' (question 1, as built). Cases follow v22.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-N1 L146, S5-N2 L147; Phase 3 L692",
+    "PRD v27 S5-N1, S5-N2",
+    "Question 1 answer"
+   ]
+  },
+  {
+   "tms_id": 10000794,
+   "title": "Deleting a customer that is a default opens Delete Customer, and Cancel keeps it",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25"
+   ],
+   "reason": "D8 names at most the first three dependents A to Z, then 'and N more'. Plan Phase 2 builds D8 from the v18 text ('names comma-separated'); PRD v25-v27 (Slack answer 4, question 29). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L643",
+    "PRD v27 §8 D8",
+    "Slack 8 Dec answer 4; question 29 answer"
+   ]
+  },
+  {
+   "tms_id": 10005910,
+   "title": "Delete Customer names the first three dependents A to Z and how many more",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25"
+   ],
+   "reason": "D8 names at most the first three dependents A to Z, then 'and N more'. Plan Phase 2 builds D8 from the v18 text ('names comma-separated'); PRD v25-v27 (Slack answer 4, question 29). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L643",
+    "PRD v27 §8 D8",
+    "Slack 8 Dec answer 4; question 29 answer"
+   ]
+  },
+  {
+   "tms_id": 10005922,
+   "title": "Delete Customer names all three dependents A to Z when there are three",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25"
+   ],
+   "reason": "D8 names at most the first three dependents A to Z, then 'and N more'. Plan Phase 2 builds D8 from the v18 text ('names comma-separated'); PRD v25-v27 (Slack answer 4, question 29). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L643",
+    "PRD v27 §8 D8",
+    "Slack 8 Dec answer 4; question 29 answer"
+   ]
+  },
+  {
+   "tms_id": 10001739,
+   "title": "Design: Long and special-character names stay inside the Delete Customer windows",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25"
+   ],
+   "reason": "D8 names at most the first three dependents A to Z, then 'and N more'. Plan Phase 2 builds D8 from the v18 text ('names comma-separated'); PRD v25-v27 (Slack answer 4, question 29). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L643",
+    "PRD v27 §8 D8",
+    "Slack 8 Dec answer 4; question 29 answer"
+   ]
+  },
+  {
+   "tms_id": 10000795,
+   "title": "Remove As Default Bill To clears both defaults and returns to the Confirmation",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25",
+    "TP-26",
+    "TP-27"
+   ],
+   "reason": "Remove confirmation reads Cancel then Remove (plan §1 v18 had Remove, Cancel; PRD v22, question 7), and after Remove the delete Confirmation shows again (plan 'success reopens DeleteDialog'; PRD S12-R6 silent on how; design page 6 shows it). Cases follow PRD and plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S12-R4 L240; Phase 2 L655",
+    "PRD v27 S12-R4, S12-R6, D8",
+    "Question 7 answer",
+    "Design DeletePayer \"After Remove\""
+   ]
+  },
+  {
+   "tms_id": 10000800,
+   "title": "After Remove As Default Bill To, deleting again removes the payer",
+   "owner": "ours",
+   "folder": "Deleting a customer that pays for others",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-25",
+    "TP-26",
+    "TP-27"
+   ],
+   "reason": "Remove confirmation reads Cancel then Remove (plan §1 v18 had Remove, Cancel; PRD v22, question 7), and after Remove the delete Confirmation shows again (plan 'success reopens DeleteDialog'; PRD S12-R6 silent on how; design page 6 shows it). Cases follow PRD and plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S12-R4 L240; Phase 2 L655",
+    "PRD v27 S12-R4, S12-R6, D8",
+    "Question 7 answer",
+    "Design DeletePayer \"After Remove\""
+   ]
+  },
+  {
+   "tms_id": 10000792,
+   "title": "Reverse with only a deposit applied warns and opens the payer's Payments",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-28"
+   ],
+   "reason": "Reverse with only a deposit applied shows M7 with OPEN PAYMENTS (v26); with a payment too, M6. Plan's InvoiceWarningDialog has only M6/today's text. Settled by question 24 (v22) and Slack answer 5 (v26). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768",
+    "PRD v27 S11-R5, S11-R5a, S11-R6, S11-R7, M6, M7",
+    "Question 24 answer; Slack 8 Dec answer 5"
+   ]
+  },
+  {
+   "tms_id": 10005480,
+   "title": "Without AP/AR access the deposit reverse warning offers only Close",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-28"
+   ],
+   "reason": "Reverse with only a deposit applied shows M7 with OPEN PAYMENTS (v26); with a payment too, M6. Plan's InvoiceWarningDialog has only M6/today's text. Settled by question 24 (v22) and Slack answer 5 (v26). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768",
+    "PRD v27 S11-R5, S11-R5a, S11-R6, S11-R7, M6, M7",
+    "Question 24 answer; Slack 8 Dec answer 5"
+   ]
+  },
+  {
+   "tms_id": 10005481,
+   "title": "Reverse with a deposit and a payment applied shows the paid warning",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-28"
+   ],
+   "reason": "Reverse with only a deposit applied shows M7 with OPEN PAYMENTS (v26); with a payment too, M6. Plan's InvoiceWarningDialog has only M6/today's text. Settled by question 24 (v22) and Slack answer 5 (v26). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768",
+    "PRD v27 S11-R5, S11-R5a, S11-R6, S11-R7, M6, M7",
+    "Question 24 answer; Slack 8 Dec answer 5"
+   ]
+  },
+  {
+   "tms_id": 10005909,
+   "title": "Deleting the payment that applied a deposit keeps the deposit on the payer",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-28"
+   ],
+   "reason": "Reverse with only a deposit applied shows M7 with OPEN PAYMENTS (v26); with a payment too, M6. Plan's InvoiceWarningDialog has only M6/today's text. Settled by question 24 (v22) and Slack answer 5 (v26). Cases follow v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768",
+    "PRD v27 S11-R5, S11-R5a, S11-R6, S11-R7, M6, M7",
+    "Question 24 answer; Slack 8 Dec answer 5"
+   ]
+  },
+  {
+   "tms_id": 10000789,
+   "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-29"
+   ],
+   "reason": "Warning window buttons in capitals, Open Payments to the Bill To's Payments tab: plan ('Open Payments (uppercase)', Accepted 12) says the same as PRD S11-R6. Design capital-letter difference is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768; §1 Accepted 12 L367",
+    "PRD v27 S11-R5, S11-R6, S11-R7"
+   ]
+  },
+  {
+   "tms_id": 10000790,
+   "title": "Reverse on a partly paid bill-to invoice names the payer with Open Payments",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-29"
+   ],
+   "reason": "Warning window buttons in capitals, Open Payments to the Bill To's Payments tab: plan ('Open Payments (uppercase)', Accepted 12) says the same as PRD S11-R6. Design capital-letter difference is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768; §1 Accepted 12 L367",
+    "PRD v27 S11-R5, S11-R6, S11-R7"
+   ]
+  },
+  {
+   "tms_id": 10005181,
+   "title": "Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only",
+   "owner": "Vladimir Tomovic",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-29"
+   ],
+   "reason": "Warning window buttons in capitals, Open Payments to the Bill To's Payments tab: plan ('Open Payments (uppercase)', Accepted 12) says the same as PRD S11-R6. Design capital-letter difference is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768; §1 Accepted 12 L367",
+    "PRD v27 S11-R5, S11-R6, S11-R7"
+   ]
+  },
+  {
+   "tms_id": 10005182,
+   "title": "Without Customers View the Reverse warning shows M6 with Close only",
+   "owner": "Vladimir Tomovic",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-29"
+   ],
+   "reason": "Warning window buttons in capitals, Open Payments to the Bill To's Payments tab: plan ('Open Payments (uppercase)', Accepted 12) says the same as PRD S11-R6. Design capital-letter difference is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L768; §1 Accepted 12 L367",
+    "PRD v27 S11-R5, S11-R6, S11-R7"
+   ]
+  },
+  {
+   "tms_id": 10005314,
+   "title": "A work order made from a due maintenance service starts billed to the default",
+   "owner": "ours",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-30"
+   ],
+   "reason": "A work order made from a due maintenance service, or created through the Public API, starts billed to the default: plan L678 names Maintenance, inspection and Public API create; PRD S3-R6 is general. The inspection path has no case (route not in any source; listed as a gap).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L678",
+    "PRD v27 S3-R6"
+   ]
+  },
+  {
+   "tms_id": 10005349,
+   "title": "A work order created through the Public API starts billed to the saved default",
+   "owner": "ours",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-30"
+   ],
+   "reason": "A work order made from a due maintenance service, or created through the Public API, starts billed to the default: plan L678 names Maintenance, inspection and Public API create; PRD S3-R6 is general. The inspection path has no case (route not in any source; listed as a gap).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L678",
+    "PRD v27 S3-R6"
+   ]
+  },
+  {
+   "tms_id": 10005342,
+   "title": "Picking the current Bill To again adds no Bill To changed entry",
+   "owner": "ours",
+   "folder": "Work Order Log",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-31"
+   ],
+   "reason": "Re-picking the current Bill To is a no-op with no log entry: plan Phase 1 code; PRD S13-R1 silent.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 1 L601",
+    "PRD v27 S13-R1"
+   ]
+  },
+  {
+   "tms_id": 10005176,
+   "title": "A payer with the same name as the customer still gets a separate Customer block",
+   "owner": "Vladimir Tomovic",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-33"
+   ],
+   "reason": "A payer with the same name still gets its own Customer block (decided by id): plan §1 Accepted 4 (PRD review, Product accepted); PRD S8-R2 silent on names. Vladimir's case, format kept.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 Accepted 4 L359",
+    "PRD v27 S8-R2"
+   ]
+  },
+  {
+   "tms_id": 10000876,
+   "title": "Sales by Customer counts a payer-billed invoice as the work customer's sale",
+   "owner": "ours",
+   "folder": "Totals and balances follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-34"
+   ],
+   "reason": "Sales by Customer and Sales by Representative name the customer the work was for: plan D3 switches both to the saved service customer name; PRD Out of Scope says the same. Note for the coordinator: 10000876/10005195 and 10005183/10005353 overlap.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L721",
+    "PRD v27 §2 Out of Scope \"Report columns for Bill To\"",
+    "SV-13231 check 10"
+   ]
+  },
+  {
+   "tms_id": 10005183,
+   "title": "Sales by Rep credits a payer-billed invoice to the work customer",
+   "owner": "Vladimir Tomovic",
+   "folder": "Totals and balances follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-34"
+   ],
+   "reason": "Sales by Customer and Sales by Representative name the customer the work was for: plan D3 switches both to the saved service customer name; PRD Out of Scope says the same. Note for the coordinator: 10000876/10005195 and 10005183/10005353 overlap.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L721",
+    "PRD v27 §2 Out of Scope \"Report columns for Bill To\"",
+    "SV-13231 check 10"
+   ]
+  },
+  {
+   "tms_id": 10005195,
+   "title": "Sales reports still name the customer the work was for when someone else pays",
+   "owner": "Vladimir Tomovic",
+   "folder": "What must not change",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-34"
+   ],
+   "reason": "Sales by Customer and Sales by Representative name the customer the work was for: plan D3 switches both to the saved service customer name; PRD Out of Scope says the same. Note for the coordinator: 10000876/10005195 and 10005183/10005353 overlap.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L721",
+    "PRD v27 §2 Out of Scope \"Report columns for Bill To\"",
+    "SV-13231 check 10"
+   ]
+  },
+  {
+   "tms_id": 10005353,
+   "title": "Sales by Representative names the customer the work was for when another pays",
+   "owner": "ours",
+   "folder": "What must not change",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-34"
+   ],
+   "reason": "Sales by Customer and Sales by Representative name the customer the work was for: plan D3 switches both to the saved service customer name; PRD Out of Scope says the same. Note for the coordinator: 10000876/10005195 and 10005183/10005353 overlap.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L721",
+    "PRD v27 §2 Out of Scope \"Report columns for Bill To\"",
+    "SV-13231 check 10"
+   ]
+  },
+  {
+   "tms_id": 10005332,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "owner": "ours",
+   "folder": "Totals and balances follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-35"
+   ],
+   "reason": "Asset Invoices tab 'Customer' names the customer the work was for: plan D3 and Phase 4 (VehicleInvoices.vue), PRD silent. Both cases are right; they test the same thing (titles identical) and the coordinator may retire one with the QA lead's go-ahead.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L733; §7 item 12 L898",
+    "PRD v27 §3 Goals (history stays with the customer)",
+    "SV-13231 check 9"
+   ]
+  },
+  {
+   "tms_id": 10005351,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "owner": "ours",
+   "folder": "What must not change",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-35"
+   ],
+   "reason": "Asset Invoices tab 'Customer' names the customer the work was for: plan D3 and Phase 4 (VehicleInvoices.vue), PRD silent. Both cases are right; they test the same thing (titles identical) and the coordinator may retire one with the QA lead's go-ahead.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D3 L404; Phase 4 L733; §7 item 12 L898",
+    "PRD v27 §3 Goals (history stays with the customer)",
+    "SV-13231 check 9"
+   ]
+  },
+  {
+   "tms_id": 10000781,
+   "title": "The payer's Invoices tab Customer column keeps the name saved on the invoice",
+   "owner": "ours",
+   "folder": "Receivables follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-36"
+   ],
+   "reason": "Payer's Invoices tab 'Customer' column right after No., shown regardless of search, blank on self-billed rows. Plan L767 position and L526/L760 'ignores search, follows Open only'; PRD S10-R6, S10-R7, S10-N1. Question 20 withdrawn 1 Dec because the plan answers it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §5 L526; Phase 5 L760, L767",
+    "PRD v27 S10-R6, S10-R7, S10-N1",
+    "Withdrawn sheet question 20 (1 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000782,
+   "title": "No Customer column on an Invoices tab with no invoice billed for someone else",
+   "owner": "ours",
+   "folder": "Receivables follow the Bill To",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-36"
+   ],
+   "reason": "Payer's Invoices tab 'Customer' column right after No., shown regardless of search, blank on self-billed rows. Plan L767 position and L526/L760 'ignores search, follows Open only'; PRD S10-R6, S10-R7, S10-N1. Question 20 withdrawn 1 Dec because the plan answers it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §5 L526; Phase 5 L760, L767",
+    "PRD v27 S10-R6, S10-R7, S10-N1",
+    "Withdrawn sheet question 20 (1 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000816,
+   "title": "The Customer chip lists customers and Bill Tos A to Z and filters by either",
+   "owner": "ours",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-37"
+   ],
+   "reason": "Asset tab 'Bill To' column right after Customer, decided on the whole (filtered) list. Plan D9 and Phase 7; PRD S14-R6. Question 17 withdrawn 1 Dec because the plan answers it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D9 L410; Phase 7 L826, L836",
+    "PRD v27 S14-R4, S14-R6",
+    "Withdrawn sheet question 17 (1 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000825,
+   "title": "The Bill To column shows even before the rows that bill someone else load",
+   "owner": "ours",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-37"
+   ],
+   "reason": "Asset tab 'Bill To' column right after Customer, decided on the whole (filtered) list. Plan D9 and Phase 7; PRD S14-R6. Question 17 withdrawn 1 Dec because the plan answers it.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D9 L410; Phase 7 L826, L836",
+    "PRD v27 S14-R4, S14-R6",
+    "Withdrawn sheet question 17 (1 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005344,
+   "title": "The Customer filter is not remembered when you come back to the same asset",
+   "owner": "ours",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-38"
+   ],
+   "reason": "Customer filter not remembered even on the same asset: plan D9 (local state, kept out of account persistence); PRD S14-R7 says it resets when another asset opens.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D9 L410; Phase 7 L836",
+    "PRD v27 S14-R7"
+   ]
+  },
+  {
+   "tms_id": 10000642,
+   "title": "New Customer offers Bill Invoices To and saves the pick with the window's Save",
+   "owner": "ours",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-39"
+   ],
+   "reason": "New Customer field position: the case already accepts both layouts (after Credit Limit when Credit Limit and Sales Representative show, else right after Country), which matches PRD S2-R2's conditional wording. Plan and SV-13229 say 'after Country'; the design and the Credit Terms PRD put Credit Terms and Credit Limit in New Customer. Raised as question 32 (PRD clear, so not held).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L653",
+    "PRD v27 S2-R2",
+    "SV-13229 check 2",
+    "Design DefaultBillTo \"Bill Invoices To, empty\"",
+    "Credit Terms PRD 963346440 (live 9 Dec) Overview"
+   ]
+  },
+  {
+   "tms_id": 10001729,
+   "title": "New Customer: fields stay put when Address 2 or the list opens",
+   "owner": "ours",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-39"
+   ],
+   "reason": "New Customer field position: the case already accepts both layouts (after Credit Limit when Credit Limit and Sales Representative show, else right after Country), which matches PRD S2-R2's conditional wording. Plan and SV-13229 say 'after Country'; the design and the Credit Terms PRD put Credit Terms and Credit Limit in New Customer. Raised as question 32 (PRD clear, so not held).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L653",
+    "PRD v27 S2-R2",
+    "SV-13229 check 2",
+    "Design DefaultBillTo \"Bill Invoices To, empty\"",
+    "Credit Terms PRD 963346440 (live 9 Dec) Overview"
+   ]
+  },
+  {
+   "tms_id": 10000869,
+   "title": "Public API refuses an invoice when the Bill To is on Credit Hold or needs a PO",
+   "owner": "ours",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-41"
+   ],
+   "reason": "Held correctly: Public API invoice create is switched off (plan FYI accepted by Product 24 Nov; Phase 4 'route still disabled'), so a refusal proves nothing about S19-R10. Raised as question 33 (PRD still states the refusal).",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 FYI L355; Phase 4 L718",
+    "PRD v27 §2 Integrations \"Public API\", S19-R10"
+   ]
+  },
+  {
+   "tms_id": 10000861,
+   "title": "Public API work orders and invoices add the Bill To and keep the customer fields",
+   "owner": "ours",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-42"
+   ],
+   "reason": "Public API 'bill_to_company_id' is never empty (the customer's own id when self-billed) and the Bill To filter also returns that customer's self-billed records: plan details, PRD silent. Cases follow the plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §5 L531; Phase 7 L829-830",
+    "PRD v27 S19-R7, S19-R8",
+    "SV-13234 check 3"
+   ]
+  },
+  {
+   "tms_id": 10000864,
+   "title": "Public API lists filter by Bill To and refuse a malformed id",
+   "owner": "ours",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-42"
+   ],
+   "reason": "Public API 'bill_to_company_id' is never empty (the customer's own id when self-billed) and the Bill To filter also returns that customer's self-billed records: plan details, PRD silent. Cases follow the plan.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §5 L531; Phase 7 L829-830",
+    "PRD v27 S19-R7, S19-R8",
+    "SV-13234 check 3"
+   ]
+  },
+  {
+   "tms_id": 10005350,
+   "title": "The Public API accepts a Bill To contact as authorizer and refuses others",
+   "owner": "ours",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-43"
+   ],
+   "reason": "Public API authorizer update accepts a Bill To contact and refuses others: plan Phase 3 (shared with Public API PATCH); PRD S4-R3/S4-N3 speak of the screen only.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L681",
+    "PRD v27 S4-R3, S4-N3"
+   ]
+  },
+  {
+   "tms_id": 10000832,
+   "title": "The payer's portal contact can pay its invoice and sees no other job",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-44"
+   ],
+   "reason": "Portal cases need the portal app's Bill To release (S16-R1 to R6): plan D10 widened the dependency; PRD v19 adopted it ('ships S16-R1 to S16-R6'). Preconditions already require the portal release.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D10 L411-423",
+    "PRD v27 Story 16 Release dependency",
+    "SV-13233 check 8"
+   ]
+  },
+  {
+   "tms_id": 10000833,
+   "title": "The customer's contact sees bill-to invoices read-only and pays only its own",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-44"
+   ],
+   "reason": "Portal cases need the portal app's Bill To release (S16-R1 to R6): plan D10 widened the dependency; PRD v19 adopted it ('ships S16-R1 to S16-R6'). Preconditions already require the portal release.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D10 L411-423",
+    "PRD v27 Story 16 Release dependency",
+    "SV-13233 check 8"
+   ]
+  },
+  {
+   "tms_id": 10000834,
+   "title": "The invoice created email goes to the payer's portal contact, not the customer's",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-44"
+   ],
+   "reason": "Portal cases need the portal app's Bill To release (S16-R1 to R6): plan D10 widened the dependency; PRD v19 adopted it ('ships S16-R1 to S16-R6'). Preconditions already require the portal release.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D10 L411-423",
+    "PRD v27 Story 16 Release dependency",
+    "SV-13233 check 8"
+   ]
+  },
+  {
+   "tms_id": 10000839,
+   "title": "A self-billed customer's portal contact sees Pay and no Billed to line",
+   "owner": "ours",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-44"
+   ],
+   "reason": "Portal cases need the portal app's Bill To release (S16-R1 to R6): plan D10 widened the dependency; PRD v19 adopted it ('ships S16-R1 to S16-R6'). Preconditions already require the portal release.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D10 L411-423",
+    "PRD v27 Story 16 Release dependency",
+    "SV-13233 check 8"
+   ]
+  },
+  {
+   "tms_id": 10005188,
+   "title": "The payer's portal contact pays several invoices, including one for other work",
+   "owner": "Vladimir Tomovic",
+   "folder": "Customer portal",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-44"
+   ],
+   "reason": "Portal cases need the portal app's Bill To release (S16-R1 to R6): plan D10 widened the dependency; PRD v19 adopted it ('ships S16-R1 to S16-R6'). Preconditions already require the portal release.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D10 L411-423",
+    "PRD v27 Story 16 Release dependency",
+    "SV-13233 check 8"
+   ]
+  },
+  {
+   "tms_id": 10000848,
+   "title": "A bill-to invoice reaches AccountingHub and its AR aging under the payer",
+   "owner": "ours",
+   "folder": "AccountingHub",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-45"
+   ],
+   "reason": "AccountingHub names the Bill To as customer: plan D5 (hub firstOrCreate by shopview_id) is now written into PRD S18-R2 ('The tech plan confirms ...'); the story SV-12320 still has the older line. Case follows v27.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D5 L406; §1 L355, L358",
+    "PRD v27 S18-R1, S18-R2, S18-R3"
+   ]
+  },
+  {
+   "tms_id": 10005340,
+   "title": "Reverse removes an invoice whose credit was never used, and voids the credit",
+   "owner": "ours",
+   "folder": "Reverse and invoice again",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-46"
+   ],
+   "reason": "Reverse voids an unused credit, as today: plan FYI 'Reverse auto-voids open credits' (Product: fine); PRD S11-R1 'as today'.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 FYI L355",
+    "PRD v27 S11-R1, S11-N1"
+   ]
+  },
+  {
+   "tms_id": 10005354,
+   "title": "The purchase order, statement and reminder send windows match production",
+   "owner": "ours",
+   "folder": "What must not change",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-47"
+   ],
+   "reason": "Send windows for purchase orders, statements and reminders unchanged (side-by-side with production): plan Phase 5 'SendEmailDialog.vue is not changed'; PRD silent.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 5 L770",
+    "PRD v27 S9-N1"
+   ]
+  },
+  {
+   "tms_id": 10005352,
+   "title": "The Customers list, asset Invoices tab and a contact page load with Bill To data",
+   "owner": "ours",
+   "folder": "What must not change",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-48"
+   ],
+   "reason": "Customers list, asset Invoices tab and contact page load with Bill To data: plan D22 / Phase 0 / Phase 8; PRD silent. SV-13498 (9 Dec) now ships the strips as their own PR in the release before Bill To; the manual check is unchanged and the rollback half stays developer-only.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D22 L452-459; Phase 0 L540-552; Phase 8 L857; §7 item 12 L898",
+    "SV-13498 (updated 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000826,
+   "title": "An internal work order shows no Bill To field, while a billable work order does",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10000827,
+   "title": "No Charge hides the Bill To, and converting back drops the picked payer",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10000828,
+   "title": "Converting a No Charge work order back to billable starts from the default",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10000829,
+   "title": "Changing to an internal customer removes the Bill To, even one picked by hand",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10000830,
+   "title": "An internal customer is never offered in the Bill To list",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10000831,
+   "title": "Billing a payer does not make a billable work order internal",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005187,
+   "title": "Bill Invoices To in Edit Customer never offers an internal customer",
+   "owner": "Vladimir Tomovic",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005911,
+   "title": "Making a payer internal is refused while it is another customer's default",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005912,
+   "title": "Making a payer internal is refused while it bills an open work order",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005923,
+   "title": "Making a payer internal is refused while it bills an open part sale",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005924,
+   "title": "A payer billed only on an invoiced work order can be made internal",
+   "owner": "ours",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-51"
+   ],
+   "reason": "Against the plan these are right: Phase 9 hooks (hide, reset, back to default, internal never offered) match S15-R1..R5, and S15-R6/I1 (PRD v27, question 30, Slack answer 1) is newer than the plan. The hold line (Story 15 vs Internal Work Orders in 26.50.0 on 10 Dec) is worker A's decision; the plan's own condition (L33, L871: SV-11665 on develop when Phase 8 is done) points the same way as PRD Story 15.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §0 L33; Phase 9 L867-874; §5 L512",
+    "PRD v27 Story 15 Dependency, S15-R1..R6, I1",
+    "Question 30 answer; Slack 8 Dec answer 1",
+    "SV-13236"
+   ]
+  },
+  {
+   "tms_id": 10005355,
+   "title": "Design: New Customer shows Bill Invoices To in its place, reading This customer",
+   "owner": "ours",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-39",
+    "TP-36",
+    "TP-37"
+   ],
+   "reason": "Design cases that carry plan-settled details (New Customer field place; Customer column with Open only; Bill To column after filtering). Plan dimension CONFIRMED; the full design verdict is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L653; §5 L526; §3 D9 L410",
+    "PRD v27 S2-R2, S10-N1, S14-R6"
+   ]
+  },
+  {
+   "tms_id": 10005431,
+   "title": "Design: Customer column goes when Open only hides the only such invoice",
+   "owner": "ours",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-39",
+    "TP-36",
+    "TP-37"
+   ],
+   "reason": "Design cases that carry plan-settled details (New Customer field place; Customer column with Open only; Bill To column after filtering). Plan dimension CONFIRMED; the full design verdict is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L653; §5 L526; §3 D9 L410",
+    "PRD v27 S2-R2, S10-N1, S14-R6"
+   ]
+  },
+  {
+   "tms_id": 10005432,
+   "title": "Design: Bill To column goes when the filter leaves only self-billed rows",
+   "owner": "ours",
+   "folder": "Design — how it looks",
+   "verdict": "CONFIRMED",
+   "findings": [
+    "TP-39",
+    "TP-36",
+    "TP-37"
+   ],
+   "reason": "Design cases that carry plan-settled details (New Customer field place; Customer column with Open only; Bill To column after filtering). Plan dimension CONFIRMED; the full design verdict is worker C's.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 2 L653; §5 L526; §3 D9 L410",
+    "PRD v27 S2-R2, S10-N1, S14-R6"
+   ]
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D1",
+   "title": "Deposits from two payers lock the Bill To and open the larger payer's Deposits",
+   "verdict": "NEW",
+   "findings": [
+    "TP-19"
+   ],
+   "reason": "No case reaches deposits from two customers (S5-R6 largest share, S5-R7 '[N] customers'); the plan's D18/D21 path makes it reachable by hand with the portal.",
+   "source_places": [
+    "PRD v27 S5-R6, S5-R7, M1",
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §3 D18 L439, D21 L447-451; §5 L520"
+   ]
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D2",
+   "title": "Two payers holding equal deposits: Open Deposits opens the first A to Z",
+   "verdict": "NEW",
+   "findings": [
+    "TP-19"
+   ],
+   "reason": "PRD v27 S5-R6 tie rule (v19) has no case; the plan has no tie rule.",
+   "source_places": [
+    "PRD v27 S5-R6",
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) §1 S5-R6 L143; §5 L520"
+   ]
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D3",
+   "title": "On release day Change Customer stays available while a deposit is held",
+   "verdict": "NEW (held)",
+   "findings": [
+    "TP-20"
+   ],
+   "reason": "Held on proposed question 31: the plan's visible change is not on PRD v27's release-day list.",
+   "source_places": [
+    "tech plan rev 4 (TECH-PLAN-Bill-To-2026-12-09.md) Phase 3 L692; §1 FYI L355",
+    "PRD v27 S6-R3, Release day"
+   ]
+  }
+ ]
+}

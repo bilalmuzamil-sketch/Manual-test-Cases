@@ -1,402 +1,432 @@
-# Design text inventory
+# Design text inventory - Bill To design 1796737277-68ef (9 Dec 2026)
 
-Files read: 9 · distinct on-screen texts: 424 · already in a case: 35 · to classify: 389 board texts + 0 design-system library texts no board was seen showing
+Tool: `build/testing-tools/design_text_inventory.py --design design-current/project --cases _c_cases --owner 4` (375 live cases as snapshots). Files read: 9 (8 boards + canvas.json). Distinct texts: 424. Classes: OUT-OF-SCOPE 265, COVERED 155, DATA 3, CASE-NEEDED 1, UNCLASSIFIED 0.
 
-## 1 · Board texts no case mentions — classify every row
+The boards hold only captions, labels and picture frames; the on-screen words of the 150 pictures are inventoried screen by screen in `DESIGN-VISUAL-INVENTORY-2026-12-09.md`.
 
-| # | Text | First seen | Class | Reason |
+| # | Text | First seen | Class | Case ids / reason |
 |---|---|---|---|---|
-| 0 | Production (v26.45.2.1) | design-current/project/AssetTab.dc.html:36 |  |  |
-| 1 | Asset Work Orders tab in production | design-current/project/AssetTab.dc.html:37 |  |  |
-| 2 | Only the current owner's work: S2-16988. Toolbar: Search, Status, New. | design-current/project/AssetTab.dc.html:38 |  |  |
-| 3 | This build | design-current/project/AssetTab.dc.html:41 |  |  |
-| 4 | Whole history | design-current/project/AssetTab.dc.html:41 |  |  |
-| 5 | Asset Work Orders tab with the whole history | design-current/project/AssetTab.dc.html:42 |  |  |
-| 6 | No row here bills someone else, so there is no "Bill To" column (see the S2-17579 asset below). Rechecked after the tech | design-current/project/AssetTab.dc.html:43 |  |  |
-| 7 | New chip between Status and New: "Customer: All customers". Search and Status shift left to make room; New stays at the  | design-current/project/AssetTab.dc.html:43 |  |  |
-| 8 | New, no before exists | design-current/project/AssetTab.dc.html:46 |  |  |
-| 9 | Customer chip open | design-current/project/AssetTab.dc.html:46 |  |  |
-| 10 | "All customers" ticked, then "All customers are included. Pick one or more to narrow.", then each customer on the asset' | design-current/project/AssetTab.dc.html:48 |  |  |
-| 11 | Search shows only with more than 8 options. | design-current/project/AssetTab.dc.html:48 |  |  |
-| 12 | 7. Asset Work Orders tab | design-current/project/AssetTab.dc.html:5 |  |  |
-| 13 | One customer picked | design-current/project/AssetTab.dc.html:51 |  |  |
-| 14 | Quartzsite picked in the Customer chip | design-current/project/AssetTab.dc.html:52 |  |  |
-| 15 | Quartzsite ticked: "1 selected", and the chip reads "Customer: Quartzsite Truc...". | design-current/project/AssetTab.dc.html:53 |  |  |
-| 16 | Customer filter applied | design-current/project/AssetTab.dc.html:57 |  |  |
-| 17 | Only S2-16988. A work order matches when a picked customer is its customer or its Bill To. | design-current/project/AssetTab.dc.html:58 |  |  |
-| 18 | 1600 wide, search "S2-16" | design-current/project/AssetTab.dc.html:63 |  |  |
-| 19 | Asset tab at 1600 with search in production | design-current/project/AssetTab.dc.html:64 |  |  |
-| 20 | One match from the current owner, S2-16988. | design-current/project/AssetTab.dc.html:65 |  |  |
-| 21 | Searching the whole history finds Kolosov's S2-16894 as well. The search box, Status, Customer chip and New sit on one l | design-current/project/AssetTab.dc.html:70 |  |  |
-| 22 | Asset page on a phone in production | design-current/project/AssetTab.dc.html:74 |  |  |
-| 23 | The asset card comes first on a phone. | design-current/project/AssetTab.dc.html:75 |  |  |
-| 24 | Same order as production. | design-current/project/AssetTab.dc.html:80 |  |  |
-| 25 | Bill To column (asset of S2-17579, unit 854, Buda Truck Repair) | design-current/project/AssetTab.dc.html:84 |  |  |
-| 26 | Work Orders tab, top | design-current/project/AssetTab.dc.html:87 |  |  |
-| 27 | Asset Work Orders tab with a Bill To column | design-current/project/AssetTab.dc.html:88 |  |  |
-| 28 | A "Bill To" column sits right after Customer because a loaded row bills someone else. S2-17579 reads "Buda Truck Repair" | design-current/project/AssetTab.dc.html:89 |  |  |
-| 29 | Self-billed rows leave the Bill To cell blank. Oldest first, as today. | design-current/project/AssetTab.dc.html:89 |  |  |
-| 30 | At 1440 the extra column pushes the last columns past the right edge; the table scrolls sideways. | design-current/project/AssetTab.dc.html:89 |  |  |
-| 31 | Work Orders tab, scrolled | design-current/project/AssetTab.dc.html:92 |  |  |
-| 32 | Asset Work Orders tab scrolled to the last rows | design-current/project/AssetTab.dc.html:93 |  |  |
-| 33 | The last two rows, S2-17579 (Approved) and S2-17581 (Paid), both read "Valders Diesel & Fleet Repair" under Bill To. | design-current/project/AssetTab.dc.html:94 |  |  |
-| 34 | When no loaded row bills someone else the column is not shown at all. | design-current/project/AssetTab.dc.html:94 |  |  |
-| 35 | S2-17579 in production | design-current/project/BillJob.dc.html:100 |  |  |
-| 36 | Nothing says who pays. | design-current/project/BillJob.dc.html:101 |  |  |
-| 37 | S2-17579 with Bill To Valders | design-current/project/BillJob.dc.html:105 |  |  |
-| 38 | "Bill To" reads "Valders Diesel & Fleet Repair". Nothing is added to the card's header or the work order header. | design-current/project/BillJob.dc.html:106 |  |  |
-| 39 | Authorizer list (S2-17577) | design-current/project/BillJob.dc.html:109 |  |  |
-| 40 | Authorizer list in production | design-current/project/BillJob.dc.html:110 |  |  |
-| 41 | S2-17577 is Desert Edge billed to 7 Star. Production lists Desert Edge's contacts only, one line each. | design-current/project/BillJob.dc.html:111 |  |  |
-| 42 | Authorizer list, top | design-current/project/BillJob.dc.html:114 |  |  |
-| 43 | Authorizer list with customer names | design-current/project/BillJob.dc.html:115 |  |  |
-| 44 | "No authorizer", then the customer's contacts, each with "Desert Edge Truck Service & Repair" on a second line. | design-current/project/BillJob.dc.html:116 |  |  |
-| 45 | Authorizer list, bottom | design-current/project/BillJob.dc.html:119 |  |  |
-| 46 | Authorizer list scrolled to the Bill To contact | design-current/project/BillJob.dc.html:120 |  |  |
-| 47 | The Bill To's contacts come last: "Jaime Johnson", "7 Star Truck Repair". | design-current/project/BillJob.dc.html:121 |  |  |
-| 48 | When the customer pays for itself the list is exactly today's, with no second line. | design-current/project/BillJob.dc.html:121 |  |  |
-| 49 | Change Customer while a deposit is held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit) | design-current/project/BillJob.dc.html:126 |  |  |
-| 50 | S2-17577 in production with the Change Customer button | design-current/project/BillJob.dc.html:130 |  |  |
-| 51 | The Change Customer button (two arrows at the top right of the customer card) is enabled. The "Over Limit" pill is produ | design-current/project/BillJob.dc.html:131 |  |  |
-| 52 | The same production board as page 3's deposit row. | design-current/project/BillJob.dc.html:131 |  |  |
-| 53 | Change Customer enabled | design-current/project/BillJob.dc.html:134 |  |  |
-| 54 | S2-17577 with the Change Customer button enabled | design-current/project/BillJob.dc.html:135 |  |  |
-| 55 | The Change Customer button stays enabled while the deposit is held, as in production. The deposit no longer greys it out | design-current/project/BillJob.dc.html:136 |  |  |
-| 56 | The server refuses Change Customer only when the change would change the Bill To; picking a customer that keeps "7 Star  | design-current/project/BillJob.dc.html:136 |  |  |
-| 57 | New after the tech review. The refusal was not shot: it needs a real Change Customer attempt. | design-current/project/BillJob.dc.html:136 |  |  |
-| 58 | Work Order Log, part sale, New Work Order | design-current/project/BillJob.dc.html:141 |  |  |
-| 59 | Work Order Log in production | design-current/project/BillJob.dc.html:145 |  |  |
-| 60 | Work Order Log with Bill To changed rows | design-current/project/BillJob.dc.html:150 |  |  |
-| 61 | Event "Bill To changed". Details: "Bill To:" old customer, arrow, new customer, each a link (for example "Buda Truck Rep | design-current/project/BillJob.dc.html:151 |  |  |
-| 62 | Part sale P2-256 | design-current/project/BillJob.dc.html:154 |  |  |
-| 63 | Part sale P2-256 in production | design-current/project/BillJob.dc.html:155 |  |  |
-| 64 | 4 Star Truck Repair card: Contact, Phone, Authorizer. | design-current/project/BillJob.dc.html:156 |  |  |
-| 65 | Part sale P2-256 with Bill To 7 Star | design-current/project/BillJob.dc.html:160 |  |  |
-| 66 | The same "Bill To" field, here "7 Star Truck Repair". | design-current/project/BillJob.dc.html:161 |  |  |
-| 67 | New Work Order in production | design-current/project/BillJob.dc.html:165 |  |  |
-| 68 | Buda Truck Repair and its CV515 picked. | design-current/project/BillJob.dc.html:166 |  |  |
-| 69 | New Work Order, unchanged | design-current/project/BillJob.dc.html:169 |  |  |
-| 70 | The window is pixel-identical to production. No Bill To here; Buda's saved default applies quietly when the work order i | design-current/project/BillJob.dc.html:171 |  |  |
-| 71 | S2-17579 details on a phone in production | design-current/project/BillJob.dc.html:180 |  |  |
-| 72 | Details shown. | design-current/project/BillJob.dc.html:181 |  |  |
-| 73 | S2-17579 details on a phone with Bill To | design-current/project/BillJob.dc.html:185 |  |  |
-| 74 | The same card, with "Bill To" "Valders Diesel & Fleet Repair" under Authorizer. Nothing phone-only. | design-current/project/BillJob.dc.html:186 |  |  |
-| 75 | Work order page, Customer card. Left to right: pick a Bill To on a work order that bills itself (S2-15937, Buda), a work | design-current/project/BillJob.dc.html:32 |  |  |
-| 76 | Pick a Bill To (S2-15937, Buda Truck Repair bills itself) | design-current/project/BillJob.dc.html:36 |  |  |
-| 77 | S2-15937 customer card in production | design-current/project/BillJob.dc.html:40 |  |  |
-| 78 | Contact, Phone, Authorizer. No Bill To. | design-current/project/BillJob.dc.html:41 |  |  |
-| 79 | S2-15937 card with Bill To This customer | design-current/project/BillJob.dc.html:45 |  |  |
-| 80 | "Bill To" under Authorizer reads "This customer". | design-current/project/BillJob.dc.html:46 |  |  |
-| 81 | The work order was created before Buda had a default, so it bills Buda. | design-current/project/BillJob.dc.html:46 |  |  |
-| 82 | 2. Bill a work order or part sale to someone else | design-current/project/BillJob.dc.html:5 |  |  |
-| 83 | The list holds the first 50 customers A to Z; typing narrows it. | design-current/project/BillJob.dc.html:51 |  |  |
-| 84 | Reshot after the tech review (the list used to come in database order). | design-current/project/BillJob.dc.html:51 |  |  |
-| 85 | Bill To searching Vald | design-current/project/BillJob.dc.html:55 |  |  |
-| 86 | Reshot after the tech review. | design-current/project/BillJob.dc.html:56 |  |  |
-| 87 | No match | design-current/project/BillJob.dc.html:59 |  |  |
-| 88 | Bill To with no matching customer | design-current/project/BillJob.dc.html:60 |  |  |
-| 89 | Rechecked after the tech review: unchanged. | design-current/project/BillJob.dc.html:61 |  |  |
-| 90 | Bill To Valders picked | design-current/project/BillJob.dc.html:65 |  |  |
-| 91 | Picking "Valders Diesel & Fleet Repair" saves at once. The card shows "Bill To" "Valders Diesel & Fleet Re", cut at the  | design-current/project/BillJob.dc.html:66 |  |  |
-| 92 | Shot before PRD v22. A name too long for the field now ends in "..." with the full name on hover or tap: see "Long Bill  | design-current/project/BillJob.dc.html:66 |  |  |
-| 93 | Reverted after the shot. | design-current/project/BillJob.dc.html:66 |  |  |
-| 94 | Long Bill To names, and the current Bill To's place in the list (S2-17578, Buda; PRD v22) | design-current/project/BillJob.dc.html:71 |  |  |
-| 95 | Long name, hover | design-current/project/BillJob.dc.html:74 |  |  |
-| 96 | Long Bill To name cut with an ellipsis and the full name in a tooltip | design-current/project/BillJob.dc.html:75 |  |  |
-| 97 | Bill To "Helena-West Helena Heavy Duty Truck & Equipment Repair" ends in "..." in the field: "Helena-West Helena H...". | design-current/project/BillJob.dc.html:76 |  |  |
-| 98 | Hovering shows the full name (S3-R10). On a locked field the same tooltip shows the full name first, then the lock reaso | design-current/project/BillJob.dc.html:76 |  |  |
-| 99 | The long-name customer was set for the shot; S2-17578 was set back to Aberdeen Truck Repair after. | design-current/project/BillJob.dc.html:76 |  |  |
-| 100 | Long Bill To name on a phone ending in an ellipsis | design-current/project/BillJob.dc.html:80 |  |  |
-| 101 | The same field on a phone: "Helena-West Helena Heavy Duty Truck & Eq...". | design-current/project/BillJob.dc.html:81 |  |  |
-| 102 | Full Bill To name shown on tap | design-current/project/BillJob.dc.html:85 |  |  |
-| 103 | A tap shows the full name; it never depends on a hover. On an editable field the tap also opens the list, which shows th | design-current/project/BillJob.dc.html:86 |  |  |
-| 104 | Bill To list with the current Bill To in its alphabetical place | design-current/project/BillJob.dc.html:90 |  |  |
-| 105 | A current Bill To outside the first 50 matches is listed second instead, as on page 3's "Change Bill To" (Valders). | design-current/project/BillJob.dc.html:91 |  |  |
-| 106 | Billed to someone else, and the Authorizer list | design-current/project/BillJob.dc.html:96 |  |  |
-| 107 | Deposit toast on a phone for mary.moore | design-current/project/Blocked.dc.html:103 |  |  |
-| 108 | Details open, the Bill To field tapped (it sits below the fold, under the toast). The same toast, "Close" only. A tap ne | design-current/project/Blocked.dc.html:104 |  |  |
-| 109 | Bill To on Credit Hold (S2-17579, Buda billed to Valders) | design-current/project/Blocked.dc.html:109 |  |  |
-| 110 | S2-17579 in production with the payer on Credit Hold | design-current/project/Blocked.dc.html:113 |  |  |
-| 111 | Production checks only Buda, which is on COD, so no banner. | design-current/project/Blocked.dc.html:114 |  |  |
-| 112 | Credit Hold banner naming the Bill To | design-current/project/Blocked.dc.html:118 |  |  |
-| 113 | Banner: "Cannot invoice. The Bill To customer, Valders Diesel & Fleet Repair, is on Credit Hold", with "Change Bill To". | design-current/project/Blocked.dc.html:119 |  |  |
-| 114 | The work order header shows a "Credit Hold" pill. | design-current/project/Blocked.dc.html:119 |  |  |
-| 115 | Finance tab in production | design-current/project/Blocked.dc.html:123 |  |  |
-| 116 | No banner. Create Invoice is greyed here only because no line is complete yet. | design-current/project/Blocked.dc.html:124 |  |  |
-| 117 | Finance tab with the banner and Create Invoice disabled | design-current/project/Blocked.dc.html:128 |  |  |
-| 118 | The same banner on Finance. Create Invoice is greyed here because no line is complete; the Credit Hold tooltip on it was | design-current/project/Blocked.dc.html:129 |  |  |
-| 119 | The toolbar (Customer PO, icons, Add Deposit, Create Invoice) sits where it does in production. | design-current/project/Blocked.dc.html:129 |  |  |
-| 120 | "Change Bill To" opens and focuses the card's Bill To field, so the page scrolls to it. | design-current/project/Blocked.dc.html:134 |  |  |
-| 121 | Counter Sale is never offered, and phone | design-current/project/Blocked.dc.html:139 |  |  |
-| 122 | Counter Sale not offered | design-current/project/Blocked.dc.html:142 |  |  |
-| 123 | Searching the Counter Sale customer finds nothing | design-current/project/Blocked.dc.html:143 |  |  |
-| 124 | S2-17579 on a phone in production | design-current/project/Blocked.dc.html:148 |  |  |
-| 125 | S2-17579 on a phone with Credit Hold | design-current/project/Blocked.dc.html:153 |  |  |
-| 126 | The "Credit Hold" pill shows in the phone header, and the banner "Cannot invoice. The Bill To customer, Valders Diesel & | design-current/project/Blocked.dc.html:154 |  |  |
-| 127 | Change Bill To on a phone opens Details and the Bill To list | design-current/project/Blocked.dc.html:158 |  |  |
-| 128 | New after the tech review (it used to target the card hidden behind Details, so nothing visible happened). Closed withou | design-current/project/Blocked.dc.html:159 |  |  |
-| 129 | Left to right: an invoiced work order, a work order holding a deposit, a Bill To on Credit Hold, Counter Sale, then phon | design-current/project/Blocked.dc.html:30 |  |  |
-| 130 | Invoiced (S2-17581, Buda billed to Valders, Paid) | design-current/project/Blocked.dc.html:34 |  |  |
-| 131 | Invoiced card | design-current/project/Blocked.dc.html:37 |  |  |
-| 132 | S2-17581 in production | design-current/project/Blocked.dc.html:38 |  |  |
-| 133 | No Bill To on the card. | design-current/project/Blocked.dc.html:39 |  |  |
-| 134 | S2-17581 with read-only Bill To | design-current/project/Blocked.dc.html:43 |  |  |
-| 135 | "Bill To" "Valders Diesel & Fleet Repair", read-only. | design-current/project/Blocked.dc.html:44 |  |  |
-| 136 | Tooltip: "Invoiced. Reverse the invoice to change who's billed." | design-current/project/Blocked.dc.html:49 |  |  |
-| 137 | No tooltip and no toast in history mode. | design-current/project/Blocked.dc.html:49 |  |  |
-| 138 | 3. When the Bill To is blocked | design-current/project/Blocked.dc.html:5 |  |  |
-| 139 | Invoiced toast with Go To Invoice | design-current/project/Blocked.dc.html:53 |  |  |
-| 140 | Error toast with the same words and "Go To Invoice" and "Close". "Go To Invoice" opens the Finance tab; it never reverse | design-current/project/Blocked.dc.html:54 |  |  |
-| 141 | Anyone who can see the field gets the toast. "Go To Invoice" shows only for users who can open the Finance tab; others g | design-current/project/Blocked.dc.html:54 |  |  |
-| 142 | Rechecked after the tech review: pixel-identical to the earlier shot, so not replaced. Rechecked again on the PRD v22 bu | design-current/project/Blocked.dc.html:54 |  |  |
-| 143 | Deposit held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit) | design-current/project/Blocked.dc.html:59 |  |  |
-| 144 | S2-17577 in production | design-current/project/Blocked.dc.html:63 |  |  |
-| 145 | No Bill To on the card. The "Over Limit" pill is production's credit check; not Bill To. | design-current/project/Blocked.dc.html:64 |  |  |
-| 146 | S2-17577 with read-only Bill To | design-current/project/Blocked.dc.html:68 |  |  |
-| 147 | "Bill To" "7 Star Truck Repair", read-only while the deposit is held. | design-current/project/Blocked.dc.html:69 |  |  |
-| 148 | The Change Customer button (two arrows at the top right of the customer card) stays enabled. The server refuses Change C | design-current/project/Blocked.dc.html:69 |  |  |
-| 149 | Tooltip: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take the d | design-current/project/Blocked.dc.html:74 |  |  |
-| 150 | Deposit toast with Open Deposits | design-current/project/Blocked.dc.html:78 |  |  |
-| 151 | Error toast with the same words, "Open Deposits" and "Close". "Open Deposits" opens the Deposits tab of the customer hol | design-current/project/Blocked.dc.html:79 |  |  |
-| 152 | Shot as admin, who can open Deposits. The hover tooltip also shows at the bottom left because the pointer is still on th | design-current/project/Blocked.dc.html:79 |  |  |
-| 153 | Deposit held, a user without "View and Manage AP/AR Data" (mary.moore, Foreman, S2-17577) | design-current/project/Blocked.dc.html:84 |  |  |
-| 154 | Card (admin) | design-current/project/Blocked.dc.html:87 |  |  |
-| 155 | S2-17577 as mary.moore with the Bill To shown read-only | design-current/project/Blocked.dc.html:93 |  |  |
-| 156 | She sees "Bill To" "7 Star Truck Repair" because someone else pays. | design-current/project/Blocked.dc.html:94 |  |  |
-| 157 | Accuracy check: the top bar shows her role's menu (no Dashboard, no Reports, a wider search box) and "Staging Heavy Duty | design-current/project/Blocked.dc.html:94 |  |  |
-| 158 | Deposit toast with only Close for mary.moore | design-current/project/Blocked.dc.html:98 |  |  |
-| 159 | Error toast: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take t | design-current/project/Blocked.dc.html:99 |  |  |
-| 160 | No "Open Deposits": she cannot open a customer's Deposits tab. The tooltip with the same words shows at the bottom left  | design-current/project/Blocked.dc.html:99 |  |  |
-| 161 | Buda customer page in production | design-current/project/DefaultBillTo.dc.html:100 |  |  |
-| 162 | The card ends with IBS, then Contacts and Assets. | design-current/project/DefaultBillTo.dc.html:101 |  |  |
-| 163 | Buda customer page with Bill Invoices To line | design-current/project/DefaultBillTo.dc.html:105 |  |  |
-| 164 | Under IBS: "Bill Invoices To", "A & J Truck & Trailer Repair", and "Change". | design-current/project/DefaultBillTo.dc.html:106 |  |  |
-| 165 | The line shows only when another customer is saved. A customer that bills itself shows nothing here. | design-current/project/DefaultBillTo.dc.html:106 |  |  |
-| 166 | Buttons "Cancel" and "Save". | design-current/project/DefaultBillTo.dc.html:111 |  |  |
-| 167 | Change, open | design-current/project/DefaultBillTo.dc.html:114 |  |  |
-| 168 | Bill Invoices To window with the list open | design-current/project/DefaultBillTo.dc.html:115 |  |  |
-| 169 | The payer (A & J Truck & Trailer Repair) | design-current/project/DefaultBillTo.dc.html:121 |  |  |
-| 170 | A and J customer page in production | design-current/project/DefaultBillTo.dc.html:125 |  |  |
-| 171 | Contacts and Assets only. | design-current/project/DefaultBillTo.dc.html:126 |  |  |
-| 172 | A and J customer page with Pays for 1 | design-current/project/DefaultBillTo.dc.html:130 |  |  |
-| 173 | "Pays for" 1 sits beside Contacts and Assets. Hidden when the count is 0. | design-current/project/DefaultBillTo.dc.html:131 |  |  |
-| 174 | A & J has its own default, so it also shows "Bill Invoices To", "Mayfield Heights Truck Centre", "Change". New work orde | design-current/project/DefaultBillTo.dc.html:131 |  |  |
-| 175 | A and J pays for window | design-current/project/DefaultBillTo.dc.html:140 |  |  |
-| 176 | Window "A & J Truck & Trailer Repair pays for": "These customers bill new work orders and part sales to A & J Truck & Tr | design-current/project/DefaultBillTo.dc.html:141 |  |  |
-| 177 | Each customer is a link to its page ("Buda Truck Repair"). Button "Close". | design-current/project/DefaultBillTo.dc.html:141 |  |  |
-| 178 | A user without "View and Manage AP/AR Data" (mary.moore, Foreman) | design-current/project/DefaultBillTo.dc.html:146 |  |  |
-| 179 | New Customer for a Foreman in production | design-current/project/DefaultBillTo.dc.html:150 |  |  |
-| 180 | Her location is Staging Lethbridge - 4310; customers are shared across the organization. | design-current/project/DefaultBillTo.dc.html:151 |  |  |
-| 181 | No "Bill Invoices To" field; the window closes up around it. | design-current/project/DefaultBillTo.dc.html:156 |  |  |
-| 182 | Buda page for a Foreman in production | design-current/project/DefaultBillTo.dc.html:160 |  |  |
-| 183 | The customer card as her role sees it today. | design-current/project/DefaultBillTo.dc.html:161 |  |  |
-| 184 | She still sees "Bill Invoices To", "A & J Truck & Trailer Repair", with no "Change". | design-current/project/DefaultBillTo.dc.html:166 |  |  |
-| 185 | Edit Customer for a Foreman in production | design-current/project/DefaultBillTo.dc.html:172 |  |  |
-| 186 | Shot 1440 x 1300. | design-current/project/DefaultBillTo.dc.html:173 |  |  |
-| 187 | No "Bill Invoices To" field and no help line. The saved default is untouched when she saves. | design-current/project/DefaultBillTo.dc.html:178 |  |  |
-| 188 | Buda page on a phone in production | design-current/project/DefaultBillTo.dc.html:182 |  |  |
-| 189 | The same "Bill Invoices To" line with "Change", under IBS. Nothing phone-only. | design-current/project/DefaultBillTo.dc.html:188 |  |  |
-| 190 | Customers. Left to right: New Customer, Edit Customer, the customer card, the payer's "Pays for" list, a user without "V | design-current/project/DefaultBillTo.dc.html:30 |  |  |
-| 191 | New Customer window in production | design-current/project/DefaultBillTo.dc.html:38 |  |  |
-| 192 | Bill Invoices To, empty | design-current/project/DefaultBillTo.dc.html:42 |  |  |
-| 193 | New Customer with the Bill Invoices To field reading This customer | design-current/project/DefaultBillTo.dc.html:43 |  |  |
-| 194 | "Bill Invoices To" sits after Credit Terms and Credit Limit and before Sales Representative. It reads "This customer". | design-current/project/DefaultBillTo.dc.html:44 |  |  |
-| 195 | No help line under it in New Customer. | design-current/project/DefaultBillTo.dc.html:44 |  |  |
-| 196 | The list holds the first 50 customers A to Z; typing narrows it. Reshot after the tech review. | design-current/project/DefaultBillTo.dc.html:49 |  |  |
-| 197 | 1. Set a customer's default Bill To | design-current/project/DefaultBillTo.dc.html:5 |  |  |
-| 198 | Bill Invoices To searching A and J | design-current/project/DefaultBillTo.dc.html:53 |  |  |
-| 199 | A and J picked in Bill Invoices To | design-current/project/DefaultBillTo.dc.html:58 |  |  |
-| 200 | "A & J Truck & Trailer Repair" picked. It saves with Save, right after the customer is created. Not saved here. | design-current/project/DefaultBillTo.dc.html:59 |  |  |
-| 201 | Edit Customer (Buda Truck Repair) | design-current/project/DefaultBillTo.dc.html:64 |  |  |
-| 202 | Edit Customer in production | design-current/project/DefaultBillTo.dc.html:68 |  |  |
-| 203 | No Bill To field. Shot 1440 x 1300 so the whole window shows. | design-current/project/DefaultBillTo.dc.html:69 |  |  |
-| 204 | Edit Customer with Bill Invoices To A and J | design-current/project/DefaultBillTo.dc.html:73 |  |  |
-| 205 | "Bill Invoices To" shows the saved default, "A & J Truck & Trailer Repair". | design-current/project/DefaultBillTo.dc.html:74 |  |  |
-| 206 | Address 2 has a value, so it shows, with an x to clear it. | design-current/project/DefaultBillTo.dc.html:74 |  |  |
-| 207 | Edit Customer Bill Invoices To list open | design-current/project/DefaultBillTo.dc.html:78 |  |  |
-| 208 | Edit Customer Bill Invoices To searching Vald | design-current/project/DefaultBillTo.dc.html:83 |  |  |
-| 209 | New, no before needed | design-current/project/DefaultBillTo.dc.html:89 |  |  |
-| 210 | Edit Customer, Counter Sale customer | design-current/project/DefaultBillTo.dc.html:89 |  |  |
-| 211 | Edit Customer on the Counter Sale customer with no Bill Invoices To field | design-current/project/DefaultBillTo.dc.html:90 |  |  |
-| 212 | The customer card (Buda Truck Repair) | design-current/project/DefaultBillTo.dc.html:96 |  |  |
-| 213 | Edit Customer, Delete | design-current/project/DeletePayer.dc.html:34 |  |  |
-| 214 | Edit Customer for Murrieta in production | design-current/project/DeletePayer.dc.html:35 |  |  |
-| 215 | Delete is available. | design-current/project/DeletePayer.dc.html:36 |  |  |
-| 216 | Murrieta's card shows "Pays for" 1. Delete is still available; the check happens on delete. | design-current/project/DeletePayer.dc.html:41 |  |  |
-| 217 | Delete confirmation in production | design-current/project/DeletePayer.dc.html:45 |  |  |
-| 218 | 6. Deleting a customer that pays for others | design-current/project/DeletePayer.dc.html:5 |  |  |
-| 219 | The same confirmation, unchanged. | design-current/project/DeletePayer.dc.html:51 |  |  |
-| 220 | Delete Customer refused | design-current/project/DeletePayer.dc.html:54 |  |  |
-| 221 | Delete Customer window naming the dependent customer | design-current/project/DeletePayer.dc.html:55 |  |  |
-| 222 | Window "Delete Customer": "This customer is the default Bill To for Valders Diesel & Fleet Repair. Remove it from that c | design-current/project/DeletePayer.dc.html:56 |  |  |
-| 223 | Buttons "Cancel" and "Remove As Default Bill To" (app buttons render in Title Case). | design-current/project/DeletePayer.dc.html:56 |  |  |
-| 224 | Remove as default Bill To confirmation | design-current/project/DeletePayer.dc.html:62 |  |  |
-| 225 | "Remove as default Bill To": "Remove Murrieta Diesel Repair as the default Bill To for 1 customer? Open work orders keep | design-current/project/DeletePayer.dc.html:63 |  |  |
-| 226 | Back on the delete confirmation after Remove | design-current/project/DeletePayer.dc.html:67 |  |  |
-| 227 | The default is cleared and the user is back on the delete "Confirmation"; the user deletes again from there (not clicked | design-current/project/DeletePayer.dc.html:68 |  |  |
-| 228 | Fixed after these shots: the customer page now refreshes when the default is removed, so "Pays for" 1 disappears at once | design-current/project/DeletePayer.dc.html:68 |  |  |
-| 229 | Murrieta page after the default was removed | design-current/project/DeletePayer.dc.html:72 |  |  |
-| 230 | Reloaded: no "Pays for" counter. Valders now bills itself for new work. | design-current/project/DeletePayer.dc.html:73 |  |  |
-| 231 | Delete confirmation on a phone in production | design-current/project/DeletePayer.dc.html:77 |  |  |
-| 232 | Confirmation on a phone. | design-current/project/DeletePayer.dc.html:78 |  |  |
-| 233 | Sending invoice to the Bill To contact | design-current/project/GettingPaid.dc.html:103 |  |  |
-| 234 | Lists the Bill To's contacts and ticks "George Thomas" (Valders): its Billing contact, else its first. | design-current/project/GettingPaid.dc.html:104 |  |  |
-| 235 | "Include 'For Customer' Attachments in email" starts unticked, as today. | design-current/project/GettingPaid.dc.html:104 |  |  |
-| 236 | The customer portal could not be shot. | design-current/project/GettingPaid.dc.html:109 |  |  |
-| 237 | A and J invoices on a phone in production | design-current/project/GettingPaid.dc.html:115 |  |  |
-| 238 | The customer card comes first on a phone; the tab is below. | design-current/project/GettingPaid.dc.html:116 |  |  |
-| 239 | Same order as production. Nothing phone-only. | design-current/project/GettingPaid.dc.html:121 |  |  |
-| 240 | Reversing a paid invoice (S2-17581, Buda billed to Valders, Paid) | design-current/project/GettingPaid.dc.html:126 |  |  |
-| 241 | Production (same window) | design-current/project/GettingPaid.dc.html:129 |  |  |
-| 242 | Reverse, paid | design-current/project/GettingPaid.dc.html:129 |  |  |
-| 243 | Reverse on a paid invoice with only Close | design-current/project/GettingPaid.dc.html:130 |  |  |
-| 244 | "This invoice has been paid, please delete payment before reversing." with "Close" only. Nothing says who paid or where  | design-current/project/GettingPaid.dc.html:131 |  |  |
-| 245 | Reverse, billed to someone else | design-current/project/GettingPaid.dc.html:134 |  |  |
-| 246 | Reverse names the payer and offers Open Payments | design-current/project/GettingPaid.dc.html:135 |  |  |
-| 247 | M6: "This invoice has been paid by Valders Diesel & Fleet Repair. Delete the payment before reversing." | design-current/project/GettingPaid.dc.html:136 |  |  |
-| 248 | "Open Payments" and "Close". Users without View and Manage AP/AR Data or Customers view get "Close" only. | design-current/project/GettingPaid.dc.html:136 |  |  |
-| 249 | Valders Payments tab | design-current/project/GettingPaid.dc.html:140 |  |  |
-| 250 | Opens the Payments tab of the Bill To, Valders Diesel & Fleet Repair, where the Nov 2, 2026 payment of $464.10 can be de | design-current/project/GettingPaid.dc.html:141 |  |  |
-| 251 | Reverse, pays for itself (S2-17510) | design-current/project/GettingPaid.dc.html:144 |  |  |
-| 252 | Reverse on a self-billed paid invoice | design-current/project/GettingPaid.dc.html:145 |  |  |
-| 253 | Today's message, word for word, plus "Open Payments", which opens the customer's own Payments tab. | design-current/project/GettingPaid.dc.html:146 |  |  |
-| 254 | Reverse on a phone | design-current/project/GettingPaid.dc.html:150 |  |  |
-| 255 | Same window; the buttons stack full width. | design-current/project/GettingPaid.dc.html:151 |  |  |
-| 256 | Reverse, deposit only (M7) | design-current/project/GettingPaid.dc.html:154 |  |  |
-| 257 | Reverse with only a deposit applied names the Bill To and offers Open Deposits | design-current/project/GettingPaid.dc.html:155 |  |  |
-| 258 | M7: "This invoice has a deposit from Valders Diesel & Fleet Repair applied. Reverse the deposit before reversing." with  | design-current/project/GettingPaid.dc.html:156 |  |  |
-| 259 | "Open Deposits" opens the Deposits tab of the invoice's Bill To. Same permissions as "Open Payments". With a payment als | design-current/project/GettingPaid.dc.html:156 |  |  |
-| 260 | A & J, Invoices | design-current/project/GettingPaid.dc.html:37 |  |  |
-| 261 | A and J invoices in production | design-current/project/GettingPaid.dc.html:38 |  |  |
-| 262 | Date, Type, No., Memo, Total, Balance, Status, Action. Nothing says whose work each invoice was. | design-current/project/GettingPaid.dc.html:39 |  |  |
-| 263 | A and J invoices with the Customer column | design-current/project/GettingPaid.dc.html:43 |  |  |
-| 264 | New column after No.: header "Customer", naming the customer the work was for. Renamed from "Service For" in Fabian's re | design-current/project/GettingPaid.dc.html:44 |  |  |
-| 265 | The column is hidden when no row on the tab is billed for someone else. | design-current/project/GettingPaid.dc.html:44 |  |  |
-| 266 | Valders, Open only off | design-current/project/GettingPaid.dc.html:47 |  |  |
-| 267 | Valders invoices in production | design-current/project/GettingPaid.dc.html:48 |  |  |
-| 268 | S2-17581 listed with no Customer column. | design-current/project/GettingPaid.dc.html:49 |  |  |
-| 269 | 5. Getting paid | design-current/project/GettingPaid.dc.html:5 |  |  |
-| 270 | Valders invoices with Customer Buda | design-current/project/GettingPaid.dc.html:53 |  |  |
-| 271 | S2-17581, Customer "Buda Truck Repair", Paid. | design-current/project/GettingPaid.dc.html:54 |  |  |
-| 272 | Payment limited to the Bill To | design-current/project/GettingPaid.dc.html:59 |  |  |
-| 273 | Rows picked | design-current/project/GettingPaid.dc.html:62 |  |  |
-| 274 | A and J rows selected in production | design-current/project/GettingPaid.dc.html:63 |  |  |
-| 275 | Both invoices ticked; New Payment turns on. | design-current/project/GettingPaid.dc.html:64 |  |  |
-| 276 | The same, with the Customer column. | design-current/project/GettingPaid.dc.html:69 |  |  |
-| 277 | New Customer Payment in production | design-current/project/GettingPaid.dc.html:73 |  |  |
-| 278 | The payment window. | design-current/project/GettingPaid.dc.html:74 |  |  |
-| 279 | The window is unchanged: S2-17362 and S2-17513, Payment amount $1,679.02. One payment covers several of the payer's invo | design-current/project/GettingPaid.dc.html:79 |  |  |
-| 280 | A payment applied to another customer's invoice is refused by the server; that refusal has no screen here. | design-current/project/GettingPaid.dc.html:79 |  |  |
-| 281 | Orchard City, Invoices | design-current/project/GettingPaid.dc.html:82 |  |  |
-| 282 | Orchard City invoices in production | design-current/project/GettingPaid.dc.html:83 |  |  |
-| 283 | S2-17513 was Orchard City's work but is not on its tab, so it cannot be paid from Orchard City's side. | design-current/project/GettingPaid.dc.html:89 |  |  |
-| 284 | Invoice email, the portal, phone | design-current/project/GettingPaid.dc.html:94 |  |  |
-| 285 | Sending invoice (S2-17581) | design-current/project/GettingPaid.dc.html:97 |  |  |
-| 286 | Sending invoice in production | design-current/project/GettingPaid.dc.html:98 |  |  |
-| 287 | Lists Buda's contact, "Wendy Lopez", ticked. | design-current/project/GettingPaid.dc.html:99 |  |  |
-| 288 | Bill To: design file | design-current/project/Main.dc.html:22 |  |  |
-| 289 | 1 Set a customer's default Bill To | design-current/project/Main.dc.html:29 |  |  |
-| 290 | (26 boards): New Customer and Edit Customer field (lists A to Z), no field on the Counter Sale customer, the customer ca | design-current/project/Main.dc.html:29 |  |  |
-| 291 | 2 Bill a work order or part sale to someone else | design-current/project/Main.dc.html:30 |  |  |
-| 292 | (21 boards): the Customer card Bill To field (A to Z, first 50), the Authorizer list, Change Customer enabled while a de | design-current/project/Main.dc.html:30 |  |  |
-| 293 | 3 When the Bill To is blocked | design-current/project/Main.dc.html:31 |  |  |
-| 294 | (21 boards): invoiced lock, deposits lock (toast for everyone, the button only for users allowed to use it, shown as adm | design-current/project/Main.dc.html:31 |  |  |
-| 295 | 4 Address blocks on invoices and estimates | design-current/project/Main.dc.html:32 |  |  |
-| 296 | (18 boards, real PDF renders 2026-11-19): Customer, Bill To and Remit Payment To in one row on modern and legacy, with a | design-current/project/Main.dc.html:32 |  |  |
-| 297 | 5 Getting paid | design-current/project/Main.dc.html:33 |  |  |
-| 298 | (15 boards): the payer's Invoices tab with the "Customer" column, the payment window, invoice email recipients, the cust | design-current/project/Main.dc.html:33 |  |  |
-| 299 | 6 Deleting a customer that pays for others | design-current/project/Main.dc.html:34 |  |  |
-| 300 | (10 boards): the refusal, the confirm, the result, phone. | design-current/project/Main.dc.html:34 |  |  |
-| 301 | 7 Asset Work Orders tab | design-current/project/Main.dc.html:35 |  |  |
-| 302 | What the boards are | design-current/project/Main.dc.html:39 |  |  |
-| 303 | the latest release tag, v26.45.2.1, run from a separate checkout. | design-current/project/Main.dc.html:41 |  |  |
-| 304 | the Bill To build after the tech review fixes, uncommitted on branch project/bill-to, snapshot lock_snapshot_20261106_15 | design-current/project/Main.dc.html:42 |  |  |
-| 305 | a screen production does not have, or one where production's screen is already on the page. | design-current/project/Main.dc.html:43 |  |  |
-| 306 | Production was not re-run for the review reshoot. New boards that pair with production reuse an existing production boar | design-current/project/Main.dc.html:44 |  |  |
-| 307 | Desktop boards are 1440 wide (one list board is 1600 wide); phone boards are 390 wide. | design-current/project/Main.dc.html:45 |  |  |
-| 308 | What is not shown | design-current/project/Main.dc.html:48 |  |  |
-| 309 | Bill To design: cover | design-current/project/Main.dc.html:5 |  |  |
-| 310 | Customer portal ("Billed to", Pay only for the Bill To, the "invoice created" email, the deposit link check): the portal | design-current/project/Main.dc.html:50 |  |  |
-| 311 | QuickBooks, AccountingHub, the IBS batch export, the invoice CSV export and the Public API: no screens; covered in the P | design-current/project/Main.dc.html:51 |  |  |
-| 312 | AccountingHub: invoices billed to someone else reach AccountingHub under the Bill To, in the same format as today (PRD S | design-current/project/Main.dc.html:52 |  |  |
-| 313 | Change Customer with a Bill To, its refusal while a deposit is held, and Reverse then invoice again: they change data an | design-current/project/Main.dc.html:53 |  |  |
-| 314 | The send window for invoice email (page 5) was rechecked after the tech review and looks the same for S2-17581, so it wa | design-current/project/Main.dc.html:54 |  |  |
-| 315 | Internal and No Charge work orders: they wait on Internal Work Orders (SV-11665). | design-current/project/Main.dc.html:55 |  |  |
-| 316 | Credit Terms and Split Representatives changes are in the same build. They are not Bill To and are not described here; t | design-current/project/Main.dc.html:57 |  |  |
-| 317 | Estimate and part sale billed to someone else | design-current/project/ServiceFor.dc.html:103 |  |  |
-| 318 | Modern estimate in production | design-current/project/ServiceFor.dc.html:107 |  |  |
-| 319 | EST-S2-17582: A & J's work, billed to Buda. | design-current/project/ServiceFor.dc.html:108 |  |  |
-| 320 | Modern estimate with the address row | design-current/project/ServiceFor.dc.html:112 |  |  |
-| 321 | Same row as the invoice. An estimate prints the customer's current address. | design-current/project/ServiceFor.dc.html:113 |  |  |
-| 322 | Modern part sale in production | design-current/project/ServiceFor.dc.html:117 |  |  |
-| 323 | P2-256: 4 Star, billed to 7 Star. | design-current/project/ServiceFor.dc.html:118 |  |  |
-| 324 | Modern part sale with the address row | design-current/project/ServiceFor.dc.html:122 |  |  |
-| 325 | Same row. Legacy estimate, legacy part sale and batch follow the same rules; they are covered by render tests, not shown | design-current/project/ServiceFor.dc.html:123 |  |  |
-| 326 | Pays for itself: unchanged (INV-S2-17332, Buda) | design-current/project/ServiceFor.dc.html:129 |  |  |
-| 327 | Modern, Remit To set | design-current/project/ServiceFor.dc.html:132 |  |  |
-| 328 | Modern invoice that pays for itself with the joined Bill To and Remit box | design-current/project/ServiceFor.dc.html:133 |  |  |
-| 329 | Modern, no Remit To | design-current/project/ServiceFor.dc.html:137 |  |  |
-| 330 | Modern invoice that pays for itself with only Bill To | design-current/project/ServiceFor.dc.html:138 |  |  |
-| 331 | One Bill To block, as today. Pixel-identical. | design-current/project/ServiceFor.dc.html:139 |  |  |
-| 332 | Legacy, Remit To set | design-current/project/ServiceFor.dc.html:142 |  |  |
-| 333 | Unchanged except the heading now reads "Remit Payment To". | design-current/project/ServiceFor.dc.html:144 |  |  |
-| 334 | Legacy, no Remit To | design-current/project/ServiceFor.dc.html:147 |  |  |
-| 335 | Legacy invoice that pays for itself, shop's own Remit details | design-current/project/ServiceFor.dc.html:148 |  |  |
-| 336 | Remit Payment To filled with the shop's own details, as today. | design-current/project/ServiceFor.dc.html:149 |  |  |
-| 337 | Modern, all four | design-current/project/ServiceFor.dc.html:159 |  |  |
-| 338 | Modern invoice with Ship To as a banner under the row | design-current/project/ServiceFor.dc.html:160 |  |  |
-| 339 | Customer, Bill To and Remit Payment To in the row; Ship To becomes the full-width banner under it. Remit never moves. | design-current/project/ServiceFor.dc.html:161 |  |  |
-| 340 | Legacy, all four | design-current/project/ServiceFor.dc.html:164 |  |  |
-| 341 | Legacy invoice with Ship To as a banner under the row | design-current/project/ServiceFor.dc.html:165 |  |  |
-| 342 | Same rule on legacy: Ship To is the banner. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339. | design-current/project/ServiceFor.dc.html:166 |  |  |
-| 343 | Modern, pays for itself + Ship To | design-current/project/ServiceFor.dc.html:169 |  |  |
-| 344 | Modern invoice with the joined box and Ship To under it | design-current/project/ServiceFor.dc.html:170 |  |  |
-| 345 | The joined Bill To / Remit box stays as today; Ship To gets its own box under it. | design-current/project/ServiceFor.dc.html:171 |  |  |
-| 346 | Legacy, pays for itself + Ship To | design-current/project/ServiceFor.dc.html:174 |  |  |
-| 347 | Legacy invoice with Bill To, Ship To centered and Remit Payment To | design-current/project/ServiceFor.dc.html:175 |  |  |
-| 348 | Bill To, Ship To added in the middle with its text centered, Remit Payment To on the right. Reshot 2026-11-25 on INV-S2- | design-current/project/ServiceFor.dc.html:176 |  |  |
-| 349 | Customer, Bill To, Ship To, Remit Payment To. Remit Payment To is always on the right and never moves. | design-current/project/ServiceFor.dc.html:33 |  |  |
-| 350 | Customer pays for itself: | design-current/project/ServiceFor.dc.html:34 |  |  |
-| 351 | unchanged. One "Bill To" block, with Remit Payment To beside it when set. On modern the two stay joined in one box exact | design-current/project/ServiceFor.dc.html:34 |  |  |
-| 352 | Paid by someone else: | design-current/project/ServiceFor.dc.html:35 |  |  |
-| 353 | a "Customer" block top left (name and address the work was for), then the "Bill To" payer, then Remit Payment To. On mod | design-current/project/ServiceFor.dc.html:35 |  |  |
-| 354 | shows Remit Payment To only when the location has one set. | design-current/project/ServiceFor.dc.html:36 |  |  |
-| 355 | always shows it, filled with the shop's own details when none is set, and is add-only: its existing blocks are never mov | design-current/project/ServiceFor.dc.html:36 |  |  |
-| 356 | Legacy heading: | design-current/project/ServiceFor.dc.html:37 |  |  |
-| 357 | "Remit payment to" now reads "Remit Payment To". | design-current/project/ServiceFor.dc.html:37 |  |  |
-| 358 | Legacy, three blocks in the row: | design-current/project/ServiceFor.dc.html:38 |  |  |
-| 359 | Invoice billed to someone else, Remit To set (INV-S2-17581, Buda billed to Valders) | design-current/project/ServiceFor.dc.html:45 |  |  |
-| 360 | Modern invoice in production | design-current/project/ServiceFor.dc.html:49 |  |  |
-| 361 | 4. Address blocks on invoices and estimates | design-current/project/ServiceFor.dc.html:5 |  |  |
-| 362 | Production has no Customer block: nothing says whose truck it was. | design-current/project/ServiceFor.dc.html:50 |  |  |
-| 363 | Modern invoice with Customer, Bill To and Remit Payment To boxes | design-current/project/ServiceFor.dc.html:54 |  |  |
-| 364 | Three boxes in one row: CUSTOMER "Buda Truck Repair" with Buda's address, BILL TO "Valders Diesel & Fleet Repair", REMIT | design-current/project/ServiceFor.dc.html:55 |  |  |
-| 365 | Legacy invoice in production | design-current/project/ServiceFor.dc.html:59 |  |  |
-| 366 | Bill To on the left, "Remit payment to" on the right. | design-current/project/ServiceFor.dc.html:60 |  |  |
-| 367 | Legacy invoice with Customer, Bill To centered and Remit Payment To | design-current/project/ServiceFor.dc.html:64 |  |  |
-| 368 | Customer top left, Bill To added in the middle with its text centered, "Remit Payment To" stays on the right. Reshot 202 | design-current/project/ServiceFor.dc.html:65 |  |  |
-| 369 | Province and postal code never split (INV-S2-17581, PRD v22) | design-current/project/ServiceFor.dc.html:71 |  |  |
-| 370 | Legacy invoice with the province and postal code together on one line | design-current/project/ServiceFor.dc.html:75 |  |  |
-| 371 | Customer: "Walshhaven," then "British Columbia, P5H 7C4" on one line. Bill To: "North Walterberg," then "Yukon Territory | design-current/project/ServiceFor.dc.html:76 |  |  |
-| 372 | The Customer block's city line now reads like the Bill To's: city, province, postal code (S8-R3). | design-current/project/ServiceFor.dc.html:76 |  |  |
-| 373 | Modern invoice with the province and postal code together on one line | design-current/project/ServiceFor.dc.html:80 |  |  |
-| 374 | Customer: "Walshhaven," then "British Columbia P5H 7C4". Bill To: "North Walterberg," then "Yukon Territory E1P 1X4". Mo | design-current/project/ServiceFor.dc.html:81 |  |  |
-| 375 | The same rule covers Remit Payment To, the shop address, estimates, part sales and batch. | design-current/project/ServiceFor.dc.html:81 |  |  |
-| 376 | Invoice billed to someone else, no Remit To set (INV-S2-17581) | design-current/project/ServiceFor.dc.html:87 |  |  |
-| 377 | Modern invoice with Customer and Bill To boxes | design-current/project/ServiceFor.dc.html:91 |  |  |
-| 378 | Customer and Bill To only. Modern shows no Remit block when none is set, as today. | design-current/project/ServiceFor.dc.html:92 |  |  |
-| 379 | Legacy invoice with Customer, Bill To centered and the shop's Remit Payment To | design-current/project/ServiceFor.dc.html:96 |  |  |
-| 380 | Legacy still fills Remit Payment To with the shop's own details, as today. Bill To in the middle is centered. Reshot 202 | design-current/project/ServiceFor.dc.html:97 |  |  |
-| 381 | Deleting a customer that pays for others | design-current/project/canvas.json:101 |  |  |
-| 382 | Shopview Design System | design-current/project/canvas.json:125 |  |  |
-| 383 | Set a customer's default Bill To | design-current/project/canvas.json:61 |  |  |
-| 384 | Bill a work order or part sale to someone else | design-current/project/canvas.json:69 |  |  |
-| 385 | Bill To design | design-current/project/canvas.json:7 |  |  |
-| 386 | When the Bill To is blocked | design-current/project/canvas.json:77 |  |  |
-| 387 | Address blocks on invoices and estimates | design-current/project/canvas.json:85 |  |  |
-| 388 | Getting paid | design-current/project/canvas.json:93 |  |  |
-
-## 2 · Design-system library texts no board was seen showing — classify per group (for example OUT-OF-SCOPE: component not used by this feature), and move any row a board does show into section 1
-
-| # | Text | File:line | Class |
-|---|---|---|---|
+| 0 | Production (v26.45.2.1) | AssetTab.dc.html:36 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 1 | Asset Work Orders tab in production | AssetTab.dc.html:37 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 2 | Only the current owner's work: S2-16988. Toolbar: Search, Status, New. | AssetTab.dc.html:38 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 3 | This build | AssetTab.dc.html:41 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 4 | Whole history | AssetTab.dc.html:41 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 5 | Asset Work Orders tab with the whole history | AssetTab.dc.html:42 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 6 | No row here bills someone else, so there is no "Bill To" column (see the S2-17579 asset below). Rechecked after the tech review: pixel-identical, not replaced. | AssetTab.dc.html:43 | COVERED | 10005417 |
+| 7 | New chip between Status and New: "Customer: All customers". Search and Status shift left to make room; New stays at the right edge. The chip is the only additio | AssetTab.dc.html:43 | COVERED | 10005412 |
+| 8 | New, no before exists | AssetTab.dc.html:46 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 9 | Customer chip open | AssetTab.dc.html:46 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 10 | "All customers" ticked, then "All customers are included. Pick one or more to narrow.", then each customer on the asset's work orders, as customer or Bill To, A | AssetTab.dc.html:48 | COVERED | 10005413, 10000816 |
+| 11 | Search shows only with more than 8 options. | AssetTab.dc.html:48 | COVERED | 10000819 |
+| 12 | 7. Asset Work Orders tab | AssetTab.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 13 | One customer picked | AssetTab.dc.html:51 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 14 | Quartzsite picked in the Customer chip | AssetTab.dc.html:52 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 15 | Quartzsite ticked: "1 selected", and the chip reads "Customer: Quartzsite Truc...". | AssetTab.dc.html:53 | COVERED | 10005414 |
+| 16 | Customer filter applied | AssetTab.dc.html:57 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 17 | Only S2-16988. A work order matches when a picked customer is its customer or its Bill To. | AssetTab.dc.html:58 | COVERED | 10000816, 10005414 |
+| 18 | 1600 wide, search "S2-16" | AssetTab.dc.html:63 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 19 | Asset tab at 1600 with search in production | AssetTab.dc.html:64 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 20 | One match from the current owner, S2-16988. | AssetTab.dc.html:65 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 21 | Searching the whole history finds Kolosov's S2-16894 as well. The search box, Status, Customer chip and New sit on one line at 1600; nothing wraps. | AssetTab.dc.html:70 | COVERED | 10005415 |
+| 22 | Asset page on a phone in production | AssetTab.dc.html:74 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 23 | The asset card comes first on a phone. | AssetTab.dc.html:75 | OUT-OF-SCOPE | Asset page on a phone: after picture is byte-identical to production (md5 da2bcd09...), nothing Bill To is visible (ruling V58, 9 Nov 2026, kept). |
+| 24 | Same order as production. | AssetTab.dc.html:80 | OUT-OF-SCOPE | Same as row 23: phone asset page unchanged. |
+| 25 | Bill To column (asset of S2-17579, unit 854, Buda Truck Repair) | AssetTab.dc.html:84 | DATA | Sample record data of the design's test data (work order numbers, customer names, amounts). |
+| 26 | Work Orders tab, top | AssetTab.dc.html:87 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 27 | Asset Work Orders tab with a Bill To column | AssetTab.dc.html:88 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 28 | A "Bill To" column sits right after Customer because a loaded row bills someone else. S2-17579 reads "Buda Truck Repair", "Valders Diesel & Fleet Repair". | AssetTab.dc.html:89 | COVERED | 10005416 |
+| 29 | Self-billed rows leave the Bill To cell blank. Oldest first, as today. | AssetTab.dc.html:89 | COVERED | 10005416 |
+| 30 | At 1440 the extra column pushes the last columns past the right edge; the table scrolls sideways. | AssetTab.dc.html:89 | COVERED | 10005425, 10005482 - sideways scroll inside the table accepted by Chris Ward, sheet answer 10 (2 Dec 2026) |
+| 31 | Work Orders tab, scrolled | AssetTab.dc.html:92 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 32 | Asset Work Orders tab scrolled to the last rows | AssetTab.dc.html:93 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 33 | The last two rows, S2-17579 (Approved) and S2-17581 (Paid), both read "Valders Diesel & Fleet Repair" under Bill To. | AssetTab.dc.html:94 | COVERED | 10005416 - record names are DATA |
+| 34 | When no loaded row bills someone else the column is not shown at all. | AssetTab.dc.html:94 | COVERED | 10000825, 10005417 - caption says "loaded row"; PRD v27 S14-R6 says "not only those loaded so far" - settled by the PRD (question 14 withdrawn 1 Dec 2026 as answered by PRD v21); cases follow the PRD |
+| 35 | S2-17579 in production | BillJob.dc.html:100 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 36 | Nothing says who pays. | BillJob.dc.html:101 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 37 | S2-17579 with Bill To Valders | BillJob.dc.html:105 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 38 | "Bill To" reads "Valders Diesel & Fleet Repair". Nothing is added to the card's header or the work order header. | BillJob.dc.html:106 | COVERED | 10005373, 10000659 |
+| 39 | Authorizer list (S2-17577) | BillJob.dc.html:109 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 40 | Authorizer list in production | BillJob.dc.html:110 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 41 | S2-17577 is Desert Edge billed to 7 Star. Production lists Desert Edge's contacts only, one line each. | BillJob.dc.html:111 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 42 | Authorizer list, top | BillJob.dc.html:114 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 43 | Authorizer list with customer names | BillJob.dc.html:115 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 44 | "No authorizer", then the customer's contacts, each with "Desert Edge Truck Service & Repair" on a second line. | BillJob.dc.html:116 | COVERED | 10005374 |
+| 45 | Authorizer list, bottom | BillJob.dc.html:119 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 46 | Authorizer list scrolled to the Bill To contact | BillJob.dc.html:120 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 47 | The Bill To's contacts come last: "Jaime Johnson", "7 Star Truck Repair". | BillJob.dc.html:121 | COVERED | 10005374 |
+| 48 | When the customer pays for itself the list is exactly today's, with no second line. | BillJob.dc.html:121 | COVERED | 10005375, 10000691 |
+| 49 | Change Customer while a deposit is held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit) | BillJob.dc.html:126 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 50 | S2-17577 in production with the Change Customer button | BillJob.dc.html:130 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 51 | The Change Customer button (two arrows at the top right of the customer card) is enabled. The "Over Limit" pill is production's credit check; not Bill To. | BillJob.dc.html:131 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 52 | The same production board as page 3's deposit row. | BillJob.dc.html:131 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 53 | Change Customer enabled | BillJob.dc.html:134 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 54 | S2-17577 with the Change Customer button enabled | BillJob.dc.html:135 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 55 | The Change Customer button stays enabled while the deposit is held, as in production. The deposit no longer greys it out. | BillJob.dc.html:136 | COVERED | 10005382, 10000725 - the Change Customer icon itself is production's control (look OUT-OF-SCOPE, ruling V26 9 Nov 2026); 10005382 checks it is still shown |
+| 56 | The server refuses Change Customer only when the change would change the Bill To; picking a customer that keeps "7 Star Truck Repair" as Bill To goes through. | BillJob.dc.html:136 | COVERED | 10005321, 10000725 |
+| 57 | New after the tech review. The refusal was not shot: it needs a real Change Customer attempt. | BillJob.dc.html:136 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 58 | Work Order Log, part sale, New Work Order | BillJob.dc.html:141 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 59 | Work Order Log in production | BillJob.dc.html:145 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 60 | Work Order Log with Bill To changed rows | BillJob.dc.html:150 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 61 | Event "Bill To changed". Details: "Bill To:" old customer, arrow, new customer, each a link (for example "Buda Truck Repair" to "Valders Diesel & Fleet Repair") | BillJob.dc.html:151 | COVERED | 10005379, 10000807 |
+| 62 | Part sale P2-256 | BillJob.dc.html:154 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 63 | Part sale P2-256 in production | BillJob.dc.html:155 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 64 | 4 Star Truck Repair card: Contact, Phone, Authorizer. | BillJob.dc.html:156 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 65 | Part sale P2-256 with Bill To 7 Star | BillJob.dc.html:160 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 66 | The same "Bill To" field, here "7 Star Truck Repair". | BillJob.dc.html:161 | COVERED | 10005376 |
+| 67 | New Work Order in production | BillJob.dc.html:165 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 68 | Buda Truck Repair and its CV515 picked. | BillJob.dc.html:166 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 69 | New Work Order, unchanged | BillJob.dc.html:169 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 70 | The window is pixel-identical to production. No Bill To here; Buda's saved default applies quietly when the work order is created. | BillJob.dc.html:171 | COVERED | 10005377, 10000666 |
+| 71 | S2-17579 details on a phone in production | BillJob.dc.html:180 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 72 | Details shown. | BillJob.dc.html:181 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 73 | S2-17579 details on a phone with Bill To | BillJob.dc.html:185 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 74 | The same card, with "Bill To" "Valders Diesel & Fleet Repair" under Authorizer. Nothing phone-only. | BillJob.dc.html:186 | COVERED | 10005378 |
+| 75 | Work order page, Customer card. Left to right: pick a Bill To on a work order that bills itself (S2-15937, Buda), a work order billed to someone else (S2-17579, | BillJob.dc.html:32 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 76 | Pick a Bill To (S2-15937, Buda Truck Repair bills itself) | BillJob.dc.html:36 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 77 | S2-15937 customer card in production | BillJob.dc.html:40 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 78 | Contact, Phone, Authorizer. No Bill To. | BillJob.dc.html:41 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 79 | S2-15937 card with Bill To This customer | BillJob.dc.html:45 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 80 | "Bill To" under Authorizer reads "This customer". | BillJob.dc.html:46 | COVERED | 10005371 |
+| 81 | The work order was created before Buda had a default, so it bills Buda. | BillJob.dc.html:46 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 82 | 2. Bill a work order or part sale to someone else | BillJob.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 83 | The list holds the first 50 customers A to Z; typing narrows it. | BillJob.dc.html:51 | COVERED | 10000661, 10000660 |
+| 84 | Reshot after the tech review (the list used to come in database order). | BillJob.dc.html:51 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 85 | Bill To searching Vald | BillJob.dc.html:55 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 86 | Reshot after the tech review. | BillJob.dc.html:56 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 87 | No match | BillJob.dc.html:59 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 88 | Bill To with no matching customer | BillJob.dc.html:60 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 89 | Rechecked after the tech review: unchanged. | BillJob.dc.html:61 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 90 | Bill To Valders picked | BillJob.dc.html:65 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 91 | Picking "Valders Diesel & Fleet Repair" saves at once. The card shows "Bill To" "Valders Diesel & Fleet Re", cut at the card's width. | BillJob.dc.html:66 | COVERED | 10005373, 10005473 - the cut name without "..." is superseded by PRD v22 S3-R10 and the design's own note (row 92) |
+| 92 | Shot before PRD v22. A name too long for the field now ends in "..." with the full name on hover or tap: see "Long Bill To names" below. | BillJob.dc.html:66 | COVERED | 10005473 |
+| 93 | Reverted after the shot. | BillJob.dc.html:66 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 94 | Long Bill To names, and the current Bill To's place in the list (S2-17578, Buda; PRD v22) | BillJob.dc.html:71 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 95 | Long name, hover | BillJob.dc.html:74 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 96 | Long Bill To name cut with an ellipsis and the full name in a tooltip | BillJob.dc.html:75 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 97 | Bill To "Helena-West Helena Heavy Duty Truck & Equipment Repair" ends in "..." in the field: "Helena-West Helena H...". | BillJob.dc.html:76 | COVERED | 10005473 |
+| 98 | Hovering shows the full name (S3-R10). On a locked field the same tooltip shows the full name first, then the lock reason. | BillJob.dc.html:76 | COVERED | 10005473, 10005522 |
+| 99 | The long-name customer was set for the shot; S2-17578 was set back to Aberdeen Truck Repair after. | BillJob.dc.html:76 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 100 | Long Bill To name on a phone ending in an ellipsis | BillJob.dc.html:80 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 101 | The same field on a phone: "Helena-West Helena Heavy Duty Truck & Eq...". | BillJob.dc.html:81 | COVERED | 10005474 |
+| 102 | Full Bill To name shown on tap | BillJob.dc.html:85 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 103 | A tap shows the full name; it never depends on a hover. On an editable field the tap also opens the list, which shows the full name. | BillJob.dc.html:86 | COVERED | 10005474, 10000685 |
+| 104 | Bill To list with the current Bill To in its alphabetical place | BillJob.dc.html:90 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 105 | A current Bill To outside the first 50 matches is listed second instead, as on page 3's "Change Bill To" (Valders). | BillJob.dc.html:91 | COVERED | 10005472 |
+| 106 | Billed to someone else, and the Authorizer list | BillJob.dc.html:96 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 107 | Deposit toast on a phone for mary.moore | Blocked.dc.html:103 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 108 | Details open, the Bill To field tapped (it sits below the fold, under the toast). The same toast, "Close" only. A tap never depends on a hover. | Blocked.dc.html:104 | COVERED | 10005385, 10000718 |
+| 109 | Bill To on Credit Hold (S2-17579, Buda billed to Valders) | Blocked.dc.html:109 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 110 | S2-17579 in production with the payer on Credit Hold | Blocked.dc.html:113 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 111 | Production checks only Buda, which is on COD, so no banner. | Blocked.dc.html:114 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 112 | Credit Hold banner naming the Bill To | Blocked.dc.html:118 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 113 | Banner: "Cannot invoice. The Bill To customer, Valders Diesel & Fleet Repair, is on Credit Hold", with "Change Bill To". | Blocked.dc.html:119 | COVERED | 10005386 |
+| 114 | The work order header shows a "Credit Hold" pill. | Blocked.dc.html:119 | COVERED | 10005386 |
+| 115 | Finance tab in production | Blocked.dc.html:123 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 116 | No banner. Create Invoice is greyed here only because no line is complete yet. | Blocked.dc.html:124 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 117 | Finance tab with the banner and Create Invoice disabled | Blocked.dc.html:128 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 118 | The same banner on Finance. Create Invoice is greyed here because no line is complete; the Credit Hold tooltip on it was not shot. | Blocked.dc.html:129 | COVERED | 10000737 - Create Invoice tooltip M2 is not drawn (design-silent); the behaviour case quotes the PRD |
+| 119 | The toolbar (Customer PO, icons, Add Deposit, Create Invoice) sits where it does in production. | Blocked.dc.html:129 | COVERED | 10005429 |
+| 120 | "Change Bill To" opens and focuses the card's Bill To field, so the page scrolls to it. | Blocked.dc.html:134 | COVERED | 10005387 |
+| 121 | Counter Sale is never offered, and phone | Blocked.dc.html:139 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 122 | Counter Sale not offered | Blocked.dc.html:142 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 123 | Searching the Counter Sale customer finds nothing | Blocked.dc.html:143 | COVERED | 10005372 |
+| 124 | S2-17579 on a phone in production | Blocked.dc.html:148 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 125 | S2-17579 on a phone with Credit Hold | Blocked.dc.html:153 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 126 | The "Credit Hold" pill shows in the phone header, and the banner "Cannot invoice. The Bill To customer, Valders Diesel & Fleet Repair, is on Credit Hold" with " | Blocked.dc.html:154 | COVERED | 10005430 |
+| 127 | Change Bill To on a phone opens Details and the Bill To list | Blocked.dc.html:158 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 128 | New after the tech review (it used to target the card hidden behind Details, so nothing visible happened). Closed without saving. | Blocked.dc.html:159 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 129 | Left to right: an invoiced work order, a work order holding a deposit, a Bill To on Credit Hold, Counter Sale, then phone. Before: production v26.45.2.1. After: | Blocked.dc.html:30 | COVERED | 10005384, 10000682, 10000713 - board intro; its behaviour sentences: toast for everyone, button only with permission, no lock message in history mode |
+| 130 | Invoiced (S2-17581, Buda billed to Valders, Paid) | Blocked.dc.html:34 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 131 | Invoiced card | Blocked.dc.html:37 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 132 | S2-17581 in production | Blocked.dc.html:38 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 133 | No Bill To on the card. | Blocked.dc.html:39 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 134 | S2-17581 with read-only Bill To | Blocked.dc.html:43 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 135 | "Bill To" "Valders Diesel & Fleet Repair", read-only. | Blocked.dc.html:44 | COVERED | 10005380 |
+| 136 | Tooltip: "Invoiced. Reverse the invoice to change who's billed." | Blocked.dc.html:49 | COVERED | 10005380 |
+| 137 | No tooltip and no toast in history mode. | Blocked.dc.html:49 | COVERED | 10000682 |
+| 138 | 3. When the Bill To is blocked | Blocked.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 139 | Invoiced toast with Go To Invoice | Blocked.dc.html:53 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 140 | Error toast with the same words and "Go To Invoice" and "Close". "Go To Invoice" opens the Finance tab; it never reverses anything. | Blocked.dc.html:54 | COVERED | 10005381 |
+| 141 | Anyone who can see the field gets the toast. "Go To Invoice" shows only for users who can open the Finance tab; others get the message and "Close" only. | Blocked.dc.html:54 | COVERED | 10000713, 10005315, 10005421 |
+| 142 | Rechecked after the tech review: pixel-identical to the earlier shot, so not replaced. Rechecked again on the PRD v22 build (2026-12-02): the same "Go To Invoic | Blocked.dc.html:54 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 143 | Deposit held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit) | Blocked.dc.html:59 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 144 | S2-17577 in production | Blocked.dc.html:63 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 145 | No Bill To on the card. The "Over Limit" pill is production's credit check; not Bill To. | Blocked.dc.html:64 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 146 | S2-17577 with read-only Bill To | Blocked.dc.html:68 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 147 | "Bill To" "7 Star Truck Repair", read-only while the deposit is held. | Blocked.dc.html:69 | COVERED | 10005382 |
+| 148 | The Change Customer button (two arrows at the top right of the customer card) stays enabled. The server refuses Change Customer only when it would change the Bi | Blocked.dc.html:69 | COVERED | 10005382, 10005321 |
+| 149 | Tooltip: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take the deposit again under the new Bill To." | Blocked.dc.html:74 | COVERED | 10005382 |
+| 150 | Deposit toast with Open Deposits | Blocked.dc.html:78 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 151 | Error toast with the same words, "Open Deposits" and "Close". "Open Deposits" opens the Deposits tab of the customer holding the largest share. | Blocked.dc.html:79 | COVERED | 10005383, 10000700 |
+| 152 | Shot as admin, who can open Deposits. The hover tooltip also shows at the bottom left because the pointer is still on the field. Reshot after the tech review. | Blocked.dc.html:79 | OUT-OF-SCOPE | Shot note. The tooltip's place at the bottom left of the window is the open design-vs-library point in QUESTIONS-C.md question 2; the tooltip words are COVERED 10005382. |
+| 153 | Deposit held, a user without "View and Manage AP/AR Data" (mary.moore, Foreman, S2-17577) | Blocked.dc.html:84 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 154 | Card (admin) | Blocked.dc.html:87 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 155 | S2-17577 as mary.moore with the Bill To shown read-only | Blocked.dc.html:93 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 156 | She sees "Bill To" "7 Star Truck Repair" because someone else pays. | Blocked.dc.html:94 | COVERED | 10005384, 10000677 |
+| 157 | Accuracy check: the top bar shows her role's menu (no Dashboard, no Reports, a wider search box) and "Staging Heavy Duty - 9919". Her only location is Staging L | Blocked.dc.html:94 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 158 | Deposit toast with only Close for mary.moore | Blocked.dc.html:98 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 159 | Error toast: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take the deposit again under the new Bill To." | Blocked.dc.html:99 | COVERED | 10005384 |
+| 160 | No "Open Deposits": she cannot open a customer's Deposits tab. The tooltip with the same words shows at the bottom left because the pointer is still on the fiel | Blocked.dc.html:99 | COVERED | 10005384 - tooltip place: QUESTIONS-C.md question 2 |
+| 161 | Buda customer page in production | DefaultBillTo.dc.html:100 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 162 | The card ends with IBS, then Contacts and Assets. | DefaultBillTo.dc.html:101 | COVERED | 10005362 - production card shown as the look of a customer that bills itself |
+| 163 | Buda customer page with Bill Invoices To line | DefaultBillTo.dc.html:105 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 164 | Under IBS: "Bill Invoices To", "A & J Truck & Trailer Repair", and "Change". | DefaultBillTo.dc.html:106 | COVERED | 10005361 |
+| 165 | The line shows only when another customer is saved. A customer that bills itself shows nothing here. | DefaultBillTo.dc.html:106 | COVERED | 10005362, 10000635 |
+| 166 | Buttons "Cancel" and "Save". | DefaultBillTo.dc.html:111 | COVERED | 10005422, 10005363 |
+| 167 | Change, open | DefaultBillTo.dc.html:114 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 168 | Bill Invoices To window with the list open | DefaultBillTo.dc.html:115 | COVERED | 10005427, 10005483 |
+| 169 | The payer (A & J Truck & Trailer Repair) | DefaultBillTo.dc.html:121 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 170 | A and J customer page in production | DefaultBillTo.dc.html:125 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 171 | Contacts and Assets only. | DefaultBillTo.dc.html:126 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 172 | A and J customer page with Pays for 1 | DefaultBillTo.dc.html:130 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 173 | "Pays for" 1 sits beside Contacts and Assets. Hidden when the count is 0. | DefaultBillTo.dc.html:131 | COVERED | 10005364, 10005411 |
+| 174 | A & J has its own default, so it also shows "Bill Invoices To", "Mayfield Heights Truck Centre", "Change". New work orders for Buda still bill A & J, one hop on | DefaultBillTo.dc.html:131 | COVERED | 10000641, 10005370 |
+| 175 | A and J pays for window | DefaultBillTo.dc.html:140 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 176 | Window "A & J Truck & Trailer Repair pays for": "These customers bill new work orders and part sales to A & J Truck & Trailer Repair by default." | DefaultBillTo.dc.html:141 | COVERED | 10005366 |
+| 177 | Each customer is a link to its page ("Buda Truck Repair"). Button "Close". | DefaultBillTo.dc.html:141 | COVERED | 10005366 |
+| 178 | A user without "View and Manage AP/AR Data" (mary.moore, Foreman) | DefaultBillTo.dc.html:146 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 179 | New Customer for a Foreman in production | DefaultBillTo.dc.html:150 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 180 | Her location is Staging Lethbridge - 4310; customers are shared across the organization. | DefaultBillTo.dc.html:151 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 181 | No "Bill Invoices To" field; the window closes up around it. | DefaultBillTo.dc.html:156 | COVERED | 10005367 |
+| 182 | Buda page for a Foreman in production | DefaultBillTo.dc.html:160 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 183 | The customer card as her role sees it today. | DefaultBillTo.dc.html:161 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 184 | She still sees "Bill Invoices To", "A & J Truck & Trailer Repair", with no "Change". | DefaultBillTo.dc.html:166 | COVERED | 10005368 |
+| 185 | Edit Customer for a Foreman in production | DefaultBillTo.dc.html:172 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 186 | Shot 1440 x 1300. | DefaultBillTo.dc.html:173 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 187 | No "Bill Invoices To" field and no help line. The saved default is untouched when she saves. | DefaultBillTo.dc.html:178 | COVERED | 10005368, 10000654 |
+| 188 | Buda page on a phone in production | DefaultBillTo.dc.html:182 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 189 | The same "Bill Invoices To" line with "Change", under IBS. Nothing phone-only. | DefaultBillTo.dc.html:188 | COVERED | 10005369 |
+| 190 | Customers. Left to right: New Customer, Edit Customer, the customer card, the payer's "Pays for" list, a user without "View and Manage AP/AR Data", then phone.  | DefaultBillTo.dc.html:30 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 191 | New Customer window in production | DefaultBillTo.dc.html:38 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 192 | Bill Invoices To, empty | DefaultBillTo.dc.html:42 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 193 | New Customer with the Bill Invoices To field reading This customer | DefaultBillTo.dc.html:43 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 194 | "Bill Invoices To" sits after Credit Terms and Credit Limit and before Sales Representative. It reads "This customer". | DefaultBillTo.dc.html:44 | COVERED | 10005355 |
+| 195 | No help line under it in New Customer. | DefaultBillTo.dc.html:44 | COVERED | 10005355 |
+| 196 | The list holds the first 50 customers A to Z; typing narrows it. Reshot after the tech review. | DefaultBillTo.dc.html:49 | COVERED | 10005356, 10000642 |
+| 197 | 1. Set a customer's default Bill To | DefaultBillTo.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 198 | Bill Invoices To searching A and J | DefaultBillTo.dc.html:53 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 199 | A and J picked in Bill Invoices To | DefaultBillTo.dc.html:58 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 200 | "A & J Truck & Trailer Repair" picked. It saves with Save, right after the customer is created. Not saved here. | DefaultBillTo.dc.html:59 | COVERED | 10005357 |
+| 201 | Edit Customer (Buda Truck Repair) | DefaultBillTo.dc.html:64 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 202 | Edit Customer in production | DefaultBillTo.dc.html:68 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 203 | No Bill To field. Shot 1440 x 1300 so the whole window shows. | DefaultBillTo.dc.html:69 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 204 | Edit Customer with Bill Invoices To A and J | DefaultBillTo.dc.html:73 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 205 | "Bill Invoices To" shows the saved default, "A & J Truck & Trailer Repair". | DefaultBillTo.dc.html:74 | COVERED | 10005358 |
+| 206 | Address 2 has a value, so it shows, with an x to clear it. | DefaultBillTo.dc.html:74 | COVERED | 10005358 |
+| 207 | Edit Customer Bill Invoices To list open | DefaultBillTo.dc.html:78 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 208 | Edit Customer Bill Invoices To searching Vald | DefaultBillTo.dc.html:83 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 209 | New, no before needed | DefaultBillTo.dc.html:89 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 210 | Edit Customer, Counter Sale customer | DefaultBillTo.dc.html:89 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 211 | Edit Customer on the Counter Sale customer with no Bill Invoices To field | DefaultBillTo.dc.html:90 | COVERED | 10005360, 10005312 |
+| 212 | The customer card (Buda Truck Repair) | DefaultBillTo.dc.html:96 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 213 | Edit Customer, Delete | DeletePayer.dc.html:34 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 214 | Edit Customer for Murrieta in production | DeletePayer.dc.html:35 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 215 | Delete is available. | DeletePayer.dc.html:36 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 216 | Murrieta's card shows "Pays for" 1. Delete is still available; the check happens on delete. | DeletePayer.dc.html:41 | COVERED | 10005409 |
+| 217 | Delete confirmation in production | DeletePayer.dc.html:45 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 218 | 6. Deleting a customer that pays for others | DeletePayer.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 219 | The same confirmation, unchanged. | DeletePayer.dc.html:51 | COVERED | 10005409 |
+| 220 | Delete Customer refused | DeletePayer.dc.html:54 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 221 | Delete Customer window naming the dependent customer | DeletePayer.dc.html:55 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 222 | Window "Delete Customer": "This customer is the default Bill To for Valders Diesel & Fleet Repair. Remove it from that customer first." Each dependent customer  | DeletePayer.dc.html:56 | COVERED | 10005409, 10000794 |
+| 223 | Buttons "Cancel" and "Remove As Default Bill To" (app buttons render in Title Case). | DeletePayer.dc.html:56 | COVERED | 10005409 |
+| 224 | Remove as default Bill To confirmation | DeletePayer.dc.html:62 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 225 | "Remove as default Bill To": "Remove Murrieta Diesel Repair as the default Bill To for 1 customer? Open work orders keep their Bill To." Buttons "Cancel" and "R | DeletePayer.dc.html:63 | COVERED | 10005410, 10005423 |
+| 226 | Back on the delete confirmation after Remove | DeletePayer.dc.html:67 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 227 | The default is cleared and the user is back on the delete "Confirmation"; the user deletes again from there (not clicked here). | DeletePayer.dc.html:68 | COVERED | 10005411, 10000795 |
+| 228 | Fixed after these shots: the customer page now refreshes when the default is removed, so "Pays for" 1 disappears at once. | DeletePayer.dc.html:68 | COVERED | 10005411 |
+| 229 | Murrieta page after the default was removed | DeletePayer.dc.html:72 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 230 | Reloaded: no "Pays for" counter. Valders now bills itself for new work. | DeletePayer.dc.html:73 | COVERED | 10005411 |
+| 231 | Delete confirmation on a phone in production | DeletePayer.dc.html:77 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 232 | Confirmation on a phone. | DeletePayer.dc.html:78 | OUT-OF-SCOPE | Phone delete confirmation is production's unchanged window; Story 12 is desktop only by rule (ruling BT-S04 / V52, 9 Nov 2026, kept). |
+| 233 | Sending invoice to the Bill To contact | GettingPaid.dc.html:103 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 234 | Lists the Bill To's contacts and ticks "George Thomas" (Valders): its Billing contact, else its first. | GettingPaid.dc.html:104 | COVERED | 10005404, 10000768, 10000769 |
+| 235 | "Include 'For Customer' Attachments in email" starts unticked, as today. | GettingPaid.dc.html:104 | COVERED | 10005404, 10000770 |
+| 236 | The customer portal could not be shot. | GettingPaid.dc.html:109 | OUT-OF-SCOPE | Portal placeholder: "Not shown" note, not a product screen (the portal is not drawn; Story 16 behaviour is in the Customer portal cases 10000832-10000839, 10005188, 10005345). |
+| 237 | A and J invoices on a phone in production | GettingPaid.dc.html:115 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 238 | The customer card comes first on a phone; the tab is below. | GettingPaid.dc.html:116 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 239 | Same order as production. Nothing phone-only. | GettingPaid.dc.html:121 | COVERED | 10005370 |
+| 240 | Reversing a paid invoice (S2-17581, Buda billed to Valders, Paid) | GettingPaid.dc.html:126 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 241 | Production (same window) | GettingPaid.dc.html:129 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 242 | Reverse, paid | GettingPaid.dc.html:129 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 243 | Reverse on a paid invoice with only Close | GettingPaid.dc.html:130 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 244 | "This invoice has been paid, please delete payment before reversing." with "Close" only. Nothing says who paid or where the payment is. | GettingPaid.dc.html:131 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 245 | Reverse, billed to someone else | GettingPaid.dc.html:134 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 246 | Reverse names the payer and offers Open Payments | GettingPaid.dc.html:135 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 247 | M6: "This invoice has been paid by Valders Diesel & Fleet Repair. Delete the payment before reversing." | GettingPaid.dc.html:136 | COVERED | 10005405 |
+| 248 | "Open Payments" and "Close". Users without View and Manage AP/AR Data or Customers view get "Close" only. | GettingPaid.dc.html:136 | COVERED | 10005405, 10005181, 10005182 |
+| 249 | Valders Payments tab | GettingPaid.dc.html:140 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 250 | Opens the Payments tab of the Bill To, Valders Diesel & Fleet Repair, where the Nov 2, 2026 payment of $464.10 can be deleted. | GettingPaid.dc.html:141 | COVERED | 10005407 |
+| 251 | Reverse, pays for itself (S2-17510) | GettingPaid.dc.html:144 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 252 | Reverse on a self-billed paid invoice | GettingPaid.dc.html:145 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 253 | Today's message, word for word, plus "Open Payments", which opens the customer's own Payments tab. | GettingPaid.dc.html:146 | COVERED | 10005406, 10000789 |
+| 254 | Reverse on a phone | GettingPaid.dc.html:150 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 255 | Same window; the buttons stack full width. | GettingPaid.dc.html:151 | COVERED | 10005408 |
+| 256 | Reverse, deposit only (M7) | GettingPaid.dc.html:154 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 257 | Reverse with only a deposit applied names the Bill To and offers Open Deposits | GettingPaid.dc.html:155 | COVERED | 10000792, 10005480 - the design row shows the M7 window as built on 2 Dec ("Reverse the deposit before reversing.", "Open Deposits"); PRD v26/v27 M7 and S11-R5a replaced both after Chris Ward's ruling (Slack 8 Dec 2026, answer 5; PRD change log 7 Dec). Cases follow the PRD and name the picture as out of date (PO-RULED). |
+| 258 | M7: "This invoice has a deposit from Valders Diesel & Fleet Repair applied. Reverse the deposit before reversing." with "Open Deposits" and "Close" (S11-R5a). | GettingPaid.dc.html:156 | COVERED | 10000792, 10005480 - the design row shows the M7 window as built on 2 Dec ("Reverse the deposit before reversing.", "Open Deposits"); PRD v26/v27 M7 and S11-R5a replaced both after Chris Ward's ruling (Slack 8 Dec 2026, answer 5; PRD change log 7 Dec). Cases follow the PRD and name the picture as out of date (PO-RULED). |
+| 259 | "Open Deposits" opens the Deposits tab of the invoice's Bill To. Same permissions as "Open Payments". With a payment also applied, M6 shows instead. | GettingPaid.dc.html:156 | COVERED | 10000792, 10005480 - the design row shows the M7 window as built on 2 Dec ("Reverse the deposit before reversing.", "Open Deposits"); PRD v26/v27 M7 and S11-R5a replaced both after Chris Ward's ruling (Slack 8 Dec 2026, answer 5; PRD change log 7 Dec). Cases follow the PRD and name the picture as out of date (PO-RULED). |
+| 260 | A & J, Invoices | GettingPaid.dc.html:37 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 261 | A and J invoices in production | GettingPaid.dc.html:38 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 262 | Date, Type, No., Memo, Total, Balance, Status, Action. Nothing says whose work each invoice was. | GettingPaid.dc.html:39 | COVERED | 10005402 - production headings Date, Type, No., Memo, Total, Balance, Status, Action are the expected headings when no row is billed for someone else |
+| 263 | A and J invoices with the Customer column | GettingPaid.dc.html:43 | COVERED | 10005401 |
+| 264 | New column after No.: header "Customer", naming the customer the work was for. Renamed from "Service For" in Fabian's review; reshot 2026-11-16. | GettingPaid.dc.html:44 | COVERED | 10005401, 10000781 - the caption and PRD v27 S10-R6 say "Customer"; the current pictures read "Service For": QUESTIONS-C.md question 1 |
+| 265 | The column is hidden when no row on the tab is billed for someone else. | GettingPaid.dc.html:44 | COVERED | 10005402, 10000782 |
+| 266 | Valders, Open only off | GettingPaid.dc.html:47 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 267 | Valders invoices in production | GettingPaid.dc.html:48 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 268 | S2-17581 listed with no Customer column. | GettingPaid.dc.html:49 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 269 | 5. Getting paid | GettingPaid.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 270 | Valders invoices with Customer Buda | GettingPaid.dc.html:53 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 271 | S2-17581, Customer "Buda Truck Repair", Paid. | GettingPaid.dc.html:54 | COVERED | 10005431 |
+| 272 | Payment limited to the Bill To | GettingPaid.dc.html:59 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 273 | Rows picked | GettingPaid.dc.html:62 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 274 | A and J rows selected in production | GettingPaid.dc.html:63 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 275 | Both invoices ticked; New Payment turns on. | GettingPaid.dc.html:64 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 276 | The same, with the Customer column. | GettingPaid.dc.html:69 | COVERED | 10005403 |
+| 277 | New Customer Payment in production | GettingPaid.dc.html:73 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 278 | The payment window. | GettingPaid.dc.html:74 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 279 | The window is unchanged: S2-17362 and S2-17513, Payment amount $1,679.02. One payment covers several of the payer's invoices across the customers it pays for. | GettingPaid.dc.html:79 | COVERED | 10005403, 10000779 |
+| 280 | A payment applied to another customer's invoice is refused by the server; that refusal has no screen here. | GettingPaid.dc.html:79 | COVERED | 10000780 - refusal not drawn (design-silent) |
+| 281 | Orchard City, Invoices | GettingPaid.dc.html:82 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 282 | Orchard City invoices in production | GettingPaid.dc.html:83 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 283 | S2-17513 was Orchard City's work but is not on its tab, so it cannot be paid from Orchard City's side. | GettingPaid.dc.html:89 | COVERED | 10005402, 10000774 |
+| 284 | Invoice email, the portal, phone | GettingPaid.dc.html:94 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 285 | Sending invoice (S2-17581) | GettingPaid.dc.html:97 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 286 | Sending invoice in production | GettingPaid.dc.html:98 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 287 | Lists Buda's contact, "Wendy Lopez", ticked. | GettingPaid.dc.html:99 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 288 | Bill To: design file | Main.dc.html:22 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 289 | 1 Set a customer's default Bill To | Main.dc.html:29 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 290 | (26 boards): New Customer and Edit Customer field (lists A to Z), no field on the Counter Sale customer, the customer card line with Change, the "Pays for" coun | Main.dc.html:29 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 291 | 2 Bill a work order or part sale to someone else | Main.dc.html:30 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 292 | (21 boards): the Customer card Bill To field (A to Z, first 50), the Authorizer list, Change Customer enabled while a deposit is held, the Work Order Log, the p | Main.dc.html:30 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 293 | 3 When the Bill To is blocked | Main.dc.html:31 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 294 | (21 boards): invoiced lock, deposits lock (toast for everyone, the button only for users allowed to use it, shown as admin and as mary.moore), Credit Hold on th | Main.dc.html:31 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 295 | 4 Address blocks on invoices and estimates | Main.dc.html:32 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 296 | (18 boards, real PDF renders 2026-11-19): Customer, Bill To and Remit Payment To in one row on modern and legacy, with and without a Remit To, the estimate and  | Main.dc.html:32 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 297 | 5 Getting paid | Main.dc.html:33 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 298 | (15 boards): the payer's Invoices tab with the "Customer" column, the payment window, invoice email recipients, the customer portal note, phone. | Main.dc.html:33 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 299 | 6 Deleting a customer that pays for others | Main.dc.html:34 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 300 | (10 boards): the refusal, the confirm, the result, phone. | Main.dc.html:34 | OUT-OF-SCOPE | Cover index of a page; every board of that page is classified row by row in the visual inventory. |
+| 301 | 7 Asset Work Orders tab | Main.dc.html:35 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 302 | What the boards are | Main.dc.html:39 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 303 | the latest release tag, v26.45.2.1, run from a separate checkout. | Main.dc.html:41 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 304 | the Bill To build after the tech review fixes, uncommitted on branch project/bill-to, snapshot lock_snapshot_20261106_155048 (base commit 551fa20901c7). Boards  | Main.dc.html:42 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 305 | a screen production does not have, or one where production's screen is already on the page. | Main.dc.html:43 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 306 | Production was not re-run for the review reshoot. New boards that pair with production reuse an existing production board, and say so. | Main.dc.html:44 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 307 | Desktop boards are 1440 wide (one list board is 1600 wide); phone boards are 390 wide. | Main.dc.html:45 | OUT-OF-SCOPE | Cover note on board widths (1440, 1600, 390); the design cases use these widths (see the visual inventory, section D). |
+| 308 | What is not shown | Main.dc.html:48 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 309 | Bill To design: cover | Main.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 310 | Customer portal ("Billed to", Pay only for the Bill To, the "invoice created" email, the deposit link check): the portal app does not run locally. | Main.dc.html:50 | OUT-OF-SCOPE | Not drawn: portal (Story 16 behaviour cases 10000832-10000839 quote the PRD). |
+| 311 | QuickBooks, AccountingHub, the IBS batch export, the invoice CSV export and the Public API: no screens; covered in the PRD. | Main.dc.html:51 | OUT-OF-SCOPE | Not drawn: no screens (Stories 17-19 behaviour cases quote the PRD). |
+| 312 | AccountingHub: invoices billed to someone else reach AccountingHub under the Bill To, in the same format as today (PRD Story 18); there is no screen for it. | Main.dc.html:52 | COVERED | 10000848, 10000851 - no screen; Story 18 behaviour cases |
+| 313 | Change Customer with a Bill To, its refusal while a deposit is held, and Reverse then invoice again: they change data and add no new screen. | Main.dc.html:53 | OUT-OF-SCOPE | Not drawn: data-only flows (Stories 6, 11 behaviour cases). |
+| 314 | The send window for invoice email (page 5) was rechecked after the tech review and looks the same for S2-17581, so it was not reshot. | Main.dc.html:54 | OUT-OF-SCOPE | Design author's note about how or when the picture was taken (reshoot, accuracy check, data set up for the shot); no product behaviour. |
+| 315 | Internal and No Charge work orders: they wait on Internal Work Orders (SV-11665). | Main.dc.html:55 | OUT-OF-SCOPE | Internal and No Charge work orders wait on Internal Work Orders (Story 15; folder "Held on Internal Work Orders - 26.50.0", worker A's scope). |
+| 316 | Credit Terms and Split Representatives changes are in the same build. They are not Bill To and are not described here; they show only where they sit on a Bill T | Main.dc.html:57 | OUT-OF-SCOPE | Credit Terms and Split Representatives fields seen in the pictures belong to other features (Bill To PRD Out of Scope). |
+| 317 | Estimate and part sale billed to someone else | ServiceFor.dc.html:103 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 318 | Modern estimate in production | ServiceFor.dc.html:107 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 319 | EST-S2-17582: A & J's work, billed to Buda. | ServiceFor.dc.html:108 | DATA | Sample record data of the design's test data (work order numbers, customer names, amounts). |
+| 320 | Modern estimate with the address row | ServiceFor.dc.html:112 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 321 | Same row as the invoice. An estimate prints the customer's current address. | ServiceFor.dc.html:113 | COVERED | 10005392, 10005335 |
+| 322 | Modern part sale in production | ServiceFor.dc.html:117 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 323 | P2-256: 4 Star, billed to 7 Star. | ServiceFor.dc.html:118 | DATA | Sample record data of the design's test data (work order numbers, customer names, amounts). |
+| 324 | Modern part sale with the address row | ServiceFor.dc.html:122 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 325 | Same row. Legacy estimate, legacy part sale and batch follow the same rules; they are covered by render tests, not shown here. | ServiceFor.dc.html:123 | COVERED | 10005394, 10005395, 10000764 |
+| 326 | Pays for itself: unchanged (INV-S2-17332, Buda) | ServiceFor.dc.html:129 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 327 | Modern, Remit To set | ServiceFor.dc.html:132 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 328 | Modern invoice that pays for itself with the joined Bill To and Remit box | ServiceFor.dc.html:133 | COVERED | 10005396 |
+| 329 | Modern, no Remit To | ServiceFor.dc.html:137 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 330 | Modern invoice that pays for itself with only Bill To | ServiceFor.dc.html:138 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 331 | One Bill To block, as today. Pixel-identical. | ServiceFor.dc.html:139 | COVERED | 10005397 |
+| 332 | Legacy, Remit To set | ServiceFor.dc.html:142 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 333 | Unchanged except the heading now reads "Remit Payment To". | ServiceFor.dc.html:144 | COVERED | 10005398 |
+| 334 | Legacy, no Remit To | ServiceFor.dc.html:147 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 335 | Legacy invoice that pays for itself, shop's own Remit details | ServiceFor.dc.html:148 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 336 | Remit Payment To filled with the shop's own details, as today. | ServiceFor.dc.html:149 | COVERED | 10005399 |
+| 337 | Modern, all four | ServiceFor.dc.html:159 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 338 | Modern invoice with Ship To as a banner under the row | ServiceFor.dc.html:160 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 339 | Customer, Bill To and Remit Payment To in the row; Ship To becomes the full-width banner under it. Remit never moves. | ServiceFor.dc.html:161 | OUT-OF-SCOPE | Ship To is a later release; PRD v27 S8-R9: "In this release no document prints a Ship To." The future renders are not this release's look. |
+| 340 | Legacy, all four | ServiceFor.dc.html:164 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 341 | Legacy invoice with Ship To as a banner under the row | ServiceFor.dc.html:165 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 342 | Same rule on legacy: Ship To is the banner. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339. | ServiceFor.dc.html:166 | OUT-OF-SCOPE | Ship To is a later release; PRD v27 S8-R9: "In this release no document prints a Ship To." The future renders are not this release's look. |
+| 343 | Modern, pays for itself + Ship To | ServiceFor.dc.html:169 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 344 | Modern invoice with the joined box and Ship To under it | ServiceFor.dc.html:170 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 345 | The joined Bill To / Remit box stays as today; Ship To gets its own box under it. | ServiceFor.dc.html:171 | OUT-OF-SCOPE | Ship To is a later release; PRD v27 S8-R9: "In this release no document prints a Ship To." The future renders are not this release's look. |
+| 346 | Legacy, pays for itself + Ship To | ServiceFor.dc.html:174 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 347 | Legacy invoice with Bill To, Ship To centered and Remit Payment To | ServiceFor.dc.html:175 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 348 | Bill To, Ship To added in the middle with its text centered, Remit Payment To on the right. Reshot 2026-11-25 on INV-S2-19341. | ServiceFor.dc.html:176 | OUT-OF-SCOPE | Ship To is a later release; PRD v27 S8-R9: "In this release no document prints a Ship To." The future renders are not this release's look. |
+| 349 | Customer, Bill To, Ship To, Remit Payment To. Remit Payment To is always on the right and never moves. | ServiceFor.dc.html:33 | COVERED | 10005388, 10000753 |
+| 350 | Customer pays for itself: | ServiceFor.dc.html:34 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 351 | unchanged. One "Bill To" block, with Remit Payment To beside it when set. On modern the two stay joined in one box exactly as today. | ServiceFor.dc.html:34 | COVERED | 10005396, 10005397, 10000766 |
+| 352 | Paid by someone else: | ServiceFor.dc.html:35 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 353 | a "Customer" block top left (name and address the work was for), then the "Bill To" payer, then Remit Payment To. On modern each is its own box. | ServiceFor.dc.html:35 | COVERED | 10005388, 10005389 |
+| 354 | shows Remit Payment To only when the location has one set. | ServiceFor.dc.html:36 | COVERED | 10005390, 10000926 |
+| 355 | always shows it, filled with the shop's own details when none is set, and is add-only: its existing blocks are never moved, hidden or relabeled. | ServiceFor.dc.html:36 | COVERED | 10005391, 10005338, 10005339 |
+| 356 | Legacy heading: | ServiceFor.dc.html:37 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 357 | "Remit payment to" now reads "Remit Payment To". | ServiceFor.dc.html:37 | COVERED | 10005398 |
+| 358 | Legacy, three blocks in the row: | ServiceFor.dc.html:38 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 359 | Invoice billed to someone else, Remit To set (INV-S2-17581, Buda billed to Valders) | ServiceFor.dc.html:45 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 360 | Modern invoice in production | ServiceFor.dc.html:49 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 361 | 4. Address blocks on invoices and estimates | ServiceFor.dc.html:5 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 362 | Production has no Customer block: nothing says whose truck it was. | ServiceFor.dc.html:50 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 363 | Modern invoice with Customer, Bill To and Remit Payment To boxes | ServiceFor.dc.html:54 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 364 | Three boxes in one row: CUSTOMER "Buda Truck Repair" with Buda's address, BILL TO "Valders Diesel & Fleet Repair", REMIT PAYMENT TO "Staging Lethbridge - 4310". | ServiceFor.dc.html:55 | COVERED | 10005388 |
+| 365 | Legacy invoice in production | ServiceFor.dc.html:59 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 366 | Bill To on the left, "Remit payment to" on the right. | ServiceFor.dc.html:60 | OUT-OF-SCOPE | Describes the production (before) picture: today's screen, unchanged by Bill To; used only as the before-comparison in the cases that attach it. |
+| 367 | Legacy invoice with Customer, Bill To centered and Remit Payment To | ServiceFor.dc.html:64 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 368 | Customer top left, Bill To added in the middle with its text centered, "Remit Payment To" stays on the right. Reshot 2026-11-25 on INV-S2-19339. | ServiceFor.dc.html:65 | COVERED | 10005389, 10005333 |
+| 369 | Province and postal code never split (INV-S2-17581, PRD v22) | ServiceFor.dc.html:71 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 370 | Legacy invoice with the province and postal code together on one line | ServiceFor.dc.html:75 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 371 | Customer: "Walshhaven," then "British Columbia, P5H 7C4" on one line. Bill To: "North Walterberg," then "Yukon Territory, E1P 1X4". A long address wraps before  | ServiceFor.dc.html:76 | COVERED | 10005524, 10005479 |
+| 372 | The Customer block's city line now reads like the Bill To's: city, province, postal code (S8-R3). | ServiceFor.dc.html:76 | COVERED | 10005524, 10005389 |
+| 373 | Modern invoice with the province and postal code together on one line | ServiceFor.dc.html:80 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 374 | Customer: "Walshhaven," then "British Columbia P5H 7C4". Bill To: "North Walterberg," then "Yukon Territory E1P 1X4". Modern prints no comma before the postal c | ServiceFor.dc.html:81 | COVERED | 10005525, 10005478 |
+| 375 | The same rule covers Remit Payment To, the shop address, estimates, part sales and batch. | ServiceFor.dc.html:81 | CASE-NEEDED | Remit Payment To is COVERED by 10005478/10005479; estimates, part sale invoices and the batch invoice have no province-and-postal-code case: new drafts NEW-D-88, NEW-D-89, NEW-D-90 (PRD v27 S8-R3a, S8-R8). "The shop address" part differs from the design's own modern pictures (the shop header prints "Calgary, Alberta" and "T2C 4M5" on two lines): QUESTIONS-C.md question 3. |
+| 376 | Invoice billed to someone else, no Remit To set (INV-S2-17581) | ServiceFor.dc.html:87 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 377 | Modern invoice with Customer and Bill To boxes | ServiceFor.dc.html:91 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 378 | Customer and Bill To only. Modern shows no Remit block when none is set, as today. | ServiceFor.dc.html:92 | COVERED | 10005390 |
+| 379 | Legacy invoice with Customer, Bill To centered and the shop's Remit Payment To | ServiceFor.dc.html:96 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 380 | Legacy still fills Remit Payment To with the shop's own details, as today. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339. | ServiceFor.dc.html:97 | COVERED | 10005391 |
+| 381 | Deleting a customer that pays for others | canvas.json:101 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 382 | Shopview Design System | canvas.json:125 | OUT-OF-SCOPE | Name of the design-system library the boards use; its always/never sentences are classified in the visual inventory, section E. |
+| 383 | Set a customer's default Bill To | canvas.json:61 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 384 | Bill a work order or part sale to someone else | canvas.json:69 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 385 | Bill To design | canvas.json:7 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 386 | When the Bill To is blocked | canvas.json:77 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 387 | Address blocks on invoices and estimates | canvas.json:85 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 388 | Getting paid | canvas.json:93 | OUT-OF-SCOPE | Board frame text (frame label, picture alt text, section heading or page title), not a word the product shows on screen; the screen it names is classified in the visual inventory. |
+| 389 | Work Orders tab | AssetTab.dc.html:36 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 390 | Work Order Log | BillJob.dc.html:144 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 391 | New Work Order | BillJob.dc.html:164 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 392 | Customer card | BillJob.dc.html:39 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 393 | This customer | BillJob.dc.html:44 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 394 | Bill To list open | BillJob.dc.html:50 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 395 | Phone, tap | BillJob.dc.html:84 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 396 | Current Bill To in its A to Z place | BillJob.dc.html:89 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 397 | Change Bill To | Blocked.dc.html:132 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 398 | Change Bill To opens the card's Bill To list | Blocked.dc.html:133 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 399 | No banner. | Blocked.dc.html:149 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 400 | Phone, Change Bill To | Blocked.dc.html:157 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 401 | Invoiced tooltip | Blocked.dc.html:48 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 402 | Deposit tooltip | Blocked.dc.html:73 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 403 | Bill Invoices To line | DefaultBillTo.dc.html:104 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 404 | Bill Invoices To window | DefaultBillTo.dc.html:110 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 405 | Pays for counter | DefaultBillTo.dc.html:129 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 406 | Pays for tooltip | DefaultBillTo.dc.html:135 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 407 | Pays for list | DefaultBillTo.dc.html:139 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 408 | New Customer | DefaultBillTo.dc.html:34 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 409 | Bill Invoices To list open | DefaultBillTo.dc.html:48 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 410 | Edit Customer | DefaultBillTo.dc.html:67 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 411 | Saved default | DefaultBillTo.dc.html:72 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 412 | Customer page | DefaultBillTo.dc.html:99 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 413 | Remove as default Bill To | DeletePayer.dc.html:61 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 414 | After Remove | DeletePayer.dc.html:66 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 415 | Not shown | GettingPaid.dc.html:107 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 416 | Customer portal | GettingPaid.dc.html:107 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 417 | Open Payments | GettingPaid.dc.html:139 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 418 | The payer's Invoices tab | GettingPaid.dc.html:34 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 419 | New Customer Payment | GettingPaid.dc.html:72 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 420 | Modern estimate | ServiceFor.dc.html:106 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 421 | Modern part sale | ServiceFor.dc.html:116 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 422 | Legacy invoice that pays for itself | ServiceFor.dc.html:143 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |
+| 423 | Asset Work Orders tab | canvas.json:109 | COVERED | already named in a live case (tool match); frame label of a picture whose screen is classified in the visual inventory |

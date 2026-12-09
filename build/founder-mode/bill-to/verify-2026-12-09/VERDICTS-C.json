@@ -1,0 +1,773 @@
+{
+ "created": "2026-12-09, worker C",
+ "scope": "the 82 cases in \"Design — how it looks\" (folder 10000165) + new design cases",
+ "counts": {
+  "CONFIRMED": 74,
+  "CHANGE": 8,
+  "NEW": 3
+ },
+ "rows": [
+  {
+   "tms_id": 10005355,
+   "title": "Design: New Customer shows Bill Invoices To in its place, reading This customer",
+   "verdict": "CONFIRMED",
+   "reason": "Field reads \"This customer\", sits after Credit Limit and before Sales Representative, no help line in New Customer, empty Address 2 behind +; 1536 px step. The \"else under State/Province and Country\" branch rests on tech plan rev 4 Phase 2 (\"after Country (New - no Credit Terms there today)\"), PRD silent.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-R1, S2-R2, S2-N2, S2-R6; design 1796737277-68ef DefaultBillTo \"Bill Invoices To, empty\" (after-p1-new-customer-field-empty.png); tech plan rev 4 Phase 2 CustomerDialog.vue row",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005356,
+   "title": "Design: New Customer Bill Invoices To list shows the typed name first",
+   "verdict": "CONFIRMED",
+   "reason": "First row \"[name typed so far] (this customer)\" highlighted, then A to Z, list over the fields below: matches PRD and picture.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-R4, S3-R3 (A to Z); design 1796737277-68ef DefaultBillTo \"Open\" (after-p1-new-customer-field-open.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005357,
+   "title": "Design: Typing in Bill Invoices To narrows the list, this customer stays first",
+   "verdict": "CONFIRMED",
+   "reason": "(this customer) stays first while typing; pick shows in full; nothing saved until Save.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-R4, S2-R5; design 1796737277-68ef DefaultBillTo \"Searching\", \"Picked\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005358,
+   "title": "Design: Edit Customer shows the saved Bill Invoices To and its help line",
+   "verdict": "CONFIRMED",
+   "reason": "Help line text is verbatim v27 S2-R3; Address 2 with x (S2-R7/R8); field place S2-R2.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-R1, S2-R2, S2-R3, S2-R7, S2-R8; design 1796737277-68ef DefaultBillTo \"Saved default\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005359,
+   "title": "Design: Edit Customer list keeps the current pick in its A to Z place",
+   "verdict": "CONFIRMED",
+   "reason": "Current pick highlighted in its A to Z place, (this customer) first.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R5, S3-R3 (\"The current Bill To sits in its A to Z place\"); design 1796737277-68ef DefaultBillTo \"Open\", \"Searching\" (Edit Customer)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005360,
+   "title": "Design: Counter Sale customer's Edit Customer has no Bill Invoices To field",
+   "verdict": "CONFIRMED",
+   "reason": "No field on Counter Sale; window closes up (Credit Terms/Limit then Sales Representative in the picture).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-N3, S2-N1; design 1796737277-68ef DefaultBillTo \"Edit Customer, Counter Sale customer\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005361,
+   "title": "Design: Customer card shows the Bill Invoices To line with Change under IBS",
+   "verdict": "CONFIRMED",
+   "reason": "Line under IBS: bold label, name, blue Change on its own line; counters below.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R1, S1-R2; design 1796737277-68ef DefaultBillTo \"Bill Invoices To line\" (after-p1-buda-page.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005362,
+   "title": "Design: A customer that bills itself shows no Bill Invoices To line",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billing customer: no line, no Change, no Pays for; counters follow IBS.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-N1, S1-N4; design 1796737277-68ef DefaultBillTo caption \"A customer that bills itself shows nothing here.\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005363,
+   "title": "Design: Bill Invoices To window shows its help line, field and Save",
+   "verdict": "CONFIRMED",
+   "reason": "Window title, x, help line verbatim v27 S1-R3, one field, Save; Cancel is checked by 10005422.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R2, S1-R3, S1-R4; design 1796737277-68ef DefaultBillTo \"Change\" (after-p1-buda-change-dialog.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005364,
+   "title": "Design: Pays for counter sits beside Contacts and Assets with a blue number",
+   "verdict": "CONFIRMED",
+   "reason": "Third counter \"Pays for\" with the count, blue number.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R7; design 1796737277-68ef DefaultBillTo \"Pays for counter\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005365,
+   "title": "Design: Pays for tooltip reads Customers billed to this customer by default",
+   "verdict": "CONFIRMED",
+   "reason": "Tooltip text verbatim v27 S1-R8; placed under the counter as drawn.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R8, section 8 \"Pays for\"; design 1796737277-68ef DefaultBillTo \"Tooltip\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005366,
+   "title": "Design: Pays for window lists each customer as a link with Close",
+   "verdict": "CONFIRMED",
+   "reason": "Window title \"[customer] pays for\", line verbatim, links, Close.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R9, S1-R10; design 1796737277-68ef DefaultBillTo \"Pays for list\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005367,
+   "title": "Design: New Customer has no Bill Invoices To field without AP/AR access",
+   "verdict": "CONFIRMED",
+   "reason": "Without AP/AR: no field, window closes up.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S2-N1; design 1796737277-68ef DefaultBillTo mary.moore \"New Customer\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005368,
+   "title": "Design: Card shows Bill Invoices To without Change for a user without AP/AR",
+   "verdict": "CONFIRMED",
+   "reason": "Line shown without Change; Edit Customer without the field.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-N2, S2-N1; design 1796737277-68ef DefaultBillTo mary.moore \"Customer page\", \"Edit Customer\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005369,
+   "title": "Design: Customer page on a phone shows Bill Invoices To and Change",
+   "verdict": "CONFIRMED",
+   "reason": "Phone: label under IBS, name and Change on one line.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R1, S1-R2; design 1796737277-68ef DefaultBillTo \"Phone\" (after-p1-phone-buda-page.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005370,
+   "title": "Design: Payer's page on a phone shows its own Bill Invoices To and Pays for",
+   "verdict": "CONFIRMED",
+   "reason": "Payer on a phone: its own Bill Invoices To line and Pays for 1 (one hop).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R1, S1-R7, S1-E1; design 1796737277-68ef DefaultBillTo \"Pays for counter\", GettingPaid \"Phone\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005371,
+   "title": "Design: Work order Customer card shows Bill To This customer under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Bill To under Authorizer reading \"This customer\", above IBS#, no border at rest.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R1, S3-R2; tech plan rev 4 Phase 3 (Bill To block \"after Authorizer phone, before IBS#\"); design 1796737277-68ef BillJob \"This customer\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005372,
+   "title": "Design: Bill To search keeps this customer first and never shows an empty list",
+   "verdict": "CHANGE",
+   "reason": "Step 4 typed only the first word of the Counter Sale name, which can match other customers and fail the step for the wrong reason (L-15). Now types the full name with a precondition that no other customer name contains it. Expected results unchanged.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R3 (\"except Counter Sale\"), S3-R4, S1-N5; design 1796737277-68ef Blocked \"Counter Sale not offered\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005373,
+   "title": "Design: Picking a Bill To saves at once with no message",
+   "verdict": "CONFIRMED",
+   "reason": "Pick saves at once with no message; nothing added to headers. The picture's cut name (no \"...\") is older than S3-R10 but this case uses a short name.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R2, S3-R5; design 1796737277-68ef BillJob \"Picked\", \"S2-17579\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005374,
+   "title": "Design: Authorizer list shows each contact's customer on a second line",
+   "verdict": "CONFIRMED",
+   "reason": "No authorizer, customer's contacts then the Bill To's, each with its customer on a second line.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S4-R1, S4-R2; design 1796737277-68ef BillJob \"Authorizer list, top/bottom\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005375,
+   "title": "Design: Authorizer list has one line per contact when the customer pays",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billing: exactly today's list, one line each.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S4-N1; design 1796737277-68ef BillJob caption \"When the customer pays for itself the list is exactly today's\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005376,
+   "title": "Design: Part sale Customer card shows Bill To under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Part sale card shows Bill To under Authorizer, same style.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R1; design 1796737277-68ef BillJob \"Part sale P2-256\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005377,
+   "title": "Design: New Work Order window has no Bill To",
+   "verdict": "CONFIRMED",
+   "reason": "New Work Order unchanged, no Bill To.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R8; design 1796737277-68ef BillJob \"New Work Order, unchanged\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005378,
+   "title": "Design: Work order on a phone shows Bill To under Authorizer",
+   "verdict": "CONFIRMED",
+   "reason": "Phone card shows Bill To under Authorizer.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R1, Story 3 form factor; design 1796737277-68ef BillJob phone \"S2-17579\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005379,
+   "title": "Design: Work Order Log shows Bill To changed with both customers as links",
+   "verdict": "CONFIRMED",
+   "reason": "Log entry \"Bill To changed\", Details \"Bill To:\" old -> new as links.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S13-R1, S13-R2; design 1796737277-68ef BillJob \"Work Order Log\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005380,
+   "title": "Design: Invoiced Bill To shows the Invoiced tooltip",
+   "verdict": "CONFIRMED",
+   "reason": "Invoiced field read-only; tooltip M4 verbatim. Tooltip place is not asserted here (see 10005419 and QUESTIONS-C question 2).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-R1, section 8 M4; design 1796737277-68ef Blocked \"Read-only\", \"Hover\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005381,
+   "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
+   "verdict": "CONFIRMED",
+   "reason": "Click shows red toast with M4, \"Go To Invoice\" and \"Close\"; Go To Invoice opens the Finance tab, nothing reversed.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-R2, S5-R3, section 8 intro (v23: \"show their action button and \"Close\"\"); design 1796737277-68ef Blocked \"Click\" (invoiced)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005382,
+   "title": "Design: Deposit-held Bill To shows the deposit tooltip",
+   "verdict": "CONFIRMED",
+   "reason": "Deposit-held field read-only with M1 tooltip; Change Customer icon still shown.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-R4, S5-R7, S6-R3, section 8 M1; design 1796737277-68ef Blocked \"Read-only\", \"Hover\" (deposit)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005383,
+   "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+   "verdict": "CONFIRMED",
+   "reason": "Toast with M1, \"Open Deposits\" and \"Close\"; opens the payer's Deposits tab (largest share).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-R5, S5-R6, section 8 intro; design 1796737277-68ef Blocked \"Click\" (deposit)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005384,
+   "title": "Design: Deposit toast has no Open Deposits for a user without AP/AR",
+   "verdict": "CONFIRMED",
+   "reason": "Without AP/AR the M1 toast has \"Close\" only.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-N2, S5-N3, section 8 intro (\"a user without the button's permissions sees \"Close\" only\"); design 1796737277-68ef Blocked mary.moore \"Click\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005385,
+   "title": "Design: Tapping a deposit-held Bill To on a phone shows the toast",
+   "verdict": "CONFIRMED",
+   "reason": "Phone tap shows the same toast, Close only, no hover needed.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S5-R5, S5-N3, Story 5 form factor; design 1796737277-68ef Blocked \"Phone, tap\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005386,
+   "title": "Design: Credit Hold banner and pill show on the work order",
+   "verdict": "CONFIRMED",
+   "reason": "Banner text M2 (no full stop), place under the tab bar above the lines, Credit Hold pill describes the Bill To.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R6 (v22 place), S7-R11, section 8 M2; design 1796737277-68ef Blocked \"Banner\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005387,
+   "title": "Design: Change Bill To opens the card's Bill To list",
+   "verdict": "CONFIRMED",
+   "reason": "Change Bill To scrolls to and opens the card's Bill To list with (this customer) first.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R7, S3-R3; design 1796737277-68ef Blocked \"Change Bill To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005388,
+   "title": "Design: Modern invoice billed to someone else prints three boxes in one row",
+   "verdict": "CONFIRMED",
+   "reason": "Modern three boxes in one row, headings, Customer box with no phone or vehicle, asset strip below. The picture splits \"British / Columbia\" (made before S8-R3a); this case does not check line breaks (10005525, 10005478 do).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R1, S8-R2, S8-R4, S8-R5, S8-R9, S7-R1; design 1796737277-68ef ServiceFor \"This build Modern\" (v5-modern-invoice-4-paid-by-other-remit.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005389,
+   "title": "Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit",
+   "verdict": "CHANGE",
+   "reason": "Its last bullet expects the Customer and Bill To address lines in the same format, but the attached picture (25 Nov) shows the Customer block without the comma and the Bill To postal code split over two lines, the state the 2 Dec design row \"Province and postal code never split\" fixed. Picture added, note added, bullet rewritten to S8-R3/S8-R3a.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3, S8-R3a, S8-R6, S8-R7, S7-R1, S8-R4; design 1796737277-68ef ServiceFor \"Province and postal code never split\" (after-p4-legacy-postal-together.png)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005390,
+   "title": "Design: Modern invoice billed to someone else with no Remit To prints two boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Modern, no Remit To: two boxes, no Remit box.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R5, S8-R1; design 1796737277-68ef ServiceFor \"no Remit To set\" modern",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005391,
+   "title": "Design: Legacy invoice with no Remit To fills Remit Payment To with the shop",
+   "verdict": "CONFIRMED",
+   "reason": "Legacy, no Remit To: Remit Payment To filled with the shop's details; alignment left/centre/right. Picture's postal split is not checked here.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R6, S8-R7; design 1796737277-68ef ServiceFor \"no Remit To set\" legacy",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005392,
+   "title": "Design: Modern estimate billed to someone else prints the same three boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Modern estimate: same three boxes; Customer address as on the customer page now.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R8, S8-R10; design 1796737277-68ef ServiceFor \"Modern estimate\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005393,
+   "title": "Design: Modern part sale invoice billed to someone else prints the three boxes",
+   "verdict": "CONFIRMED",
+   "reason": "Modern part sale invoice: three boxes, no asset strip, Terms pill and PARTS follow.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R8, S8-R4; design 1796737277-68ef ServiceFor \"Modern part sale\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005394,
+   "title": "Design: Legacy estimate billed to someone else follows the legacy row",
+   "verdict": "CONFIRMED",
+   "reason": "Legacy estimate follows the legacy row (design: \"covered by render tests, not shown\"); no phone in Customer or Bill To.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R6, S8-R8, S7-R1, S8-R4; design 1796737277-68ef ServiceFor caption \"Legacy estimate, legacy part sale and batch follow the same rules\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005395,
+   "title": "Design: Legacy part sale invoice billed to someone else follows the legacy row",
+   "verdict": "CONFIRMED",
+   "reason": "Legacy part sale with a vehicle: legacy row, no unit/year/make/model in the Customer block.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R6, S8-R8, S8-R4; design 1796737277-68ef ServiceFor same caption",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005396,
+   "title": "Design: Modern invoice that pays for itself keeps one joined Bill To box",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed modern with Remit To: one joined box with a divider, no Customer box.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-N1; design 1796737277-68ef ServiceFor \"Modern, Remit To set\" (pays for itself)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005397,
+   "title": "Design: Modern invoice paying for itself with no Remit To prints one Bill To box",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed modern, no Remit To: one Bill To box.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-N1, S8-R5; design 1796737277-68ef ServiceFor \"Modern, no Remit To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005398,
+   "title": "Design: Legacy invoice that pays for itself reads Remit Payment To",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed legacy: heading reads \"Remit Payment To\"; no Customer block.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-N1, S8-N3, S8-R7; design 1796737277-68ef ServiceFor \"Legacy, Remit To set\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005399,
+   "title": "Design: Legacy invoice that pays for itself with no Remit To shows the shop",
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed legacy, no Remit To: shop's own details.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-N1, S8-R6, S8-R7; design 1796737277-68ef ServiceFor \"Legacy, no Remit To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005400,
+   "title": "Design: Bill To box prints a long payer name with its IBS number inside",
+   "verdict": "CONFIRMED",
+   "reason": "Long no-space and special-character payer names with \"(IBS#: number)\" stay inside the BILL TO box (checklist line 9 stress data).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R1, S19-R3; skill 21 section 6d line 9; design 1796737277-68ef ServiceFor modern row",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005401,
+   "title": "Design: Payer's Invoices tab shows the Customer column after No.",
+   "verdict": "CHANGE",
+   "reason": "Expects heading \"Customer\" \"as in the picture\", but the current pictures (changed after 1 Dec) read \"Service For\". PRD v27 S10-R6 and the board caption both say \"Customer\", so the case keeps \"Customer\" and gains a note; it no longer points at the picture for the heading words.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S10-R6, S10-N1; design 1796737277-68ef GettingPaid caption \"header \"Customer\" ... Renamed from \"Service For\"\"; pictures after-p5-aj-invoices.png, after-p5-valders-invoices-all.png",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005402,
+   "title": "Design: Customer column is hidden when no row is billed for someone else",
+   "verdict": "CONFIRMED",
+   "reason": "No Customer column when no row is billed for someone else; the customer's own tab does not list the invoice.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S10-N1, S10-N2; design 1796737277-68ef GettingPaid \"Orchard City, Invoices\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005403,
+   "title": "Design: New Customer Payment window keeps its columns for the payer",
+   "verdict": "CONFIRMED",
+   "reason": "New Customer Payment window unchanged for the payer; totals both. (Its row picture shows the out-of-date \"Service For\" heading, which this case does not check.)",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S10-R4; design 1796737277-68ef GettingPaid \"New Customer Payment\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005404,
+   "title": "Design: Sending invoice lists the Bill To's Billing contact ticked",
+   "verdict": "CONFIRMED",
+   "reason": "Send window lists the Bill To's Billing contact ticked; attachments box unticked.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S9-R1, S9-R2, S9-R4; design 1796737277-68ef GettingPaid \"Sending invoice (S2-17581)\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005405,
+   "title": "Design: Reversing a paid invoice billed to someone else shows the Warning window",
+   "verdict": "CHANGE",
+   "reason": "Results expect capitals (PRD v27 S11-R6) while the attached picture shows \"Open Payments\" and \"Close\" in title case; a note now tells the tester which to follow. Settled 1 Dec 2026 (question 18 withdrawn as answered by the PRD); no new question.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S11-R5, S11-R6, section 8 M6; tech plan rev 4 (\"Open Payments\" (uppercase), accepted item 12); design 1796737277-68ef GettingPaid \"Reverse, billed to someone else\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005406,
+   "title": "Design: Reverse on a paid invoice that bills itself shows Open Payments",
+   "verdict": "CHANGE",
+   "reason": "Same picture-letter-case note as 10005405.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S11-R5, S11-R6; design 1796737277-68ef GettingPaid \"Reverse, pays for itself (S2-17510)\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005407,
+   "title": "Design: Open Payments lands on the Bill To's Payments tab",
+   "verdict": "CONFIRMED",
+   "reason": "Open Payments lands on the Bill To's Payments tab with its columns.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S11-R6; design 1796737277-68ef GettingPaid \"Open Payments\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005408,
+   "title": "Design: On a phone the reverse Warning window stacks its buttons",
+   "verdict": "CHANGE",
+   "reason": "Same picture-letter-case note as 10005405 (phone, stacked buttons).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S11-R5, S11-R6; design 1796737277-68ef GettingPaid \"Phone\" (reverse)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005409,
+   "title": "Design: Delete Customer window names the customer that bills to it",
+   "verdict": "CONFIRMED",
+   "reason": "Delete Customer window: D8 text for one dependent (v27 A to Z rule has one name), link, Cancel then Remove As Default Bill To.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S12-R1, S12-R2, S12-R3, S12-R8, section 8 D8; design 1796737277-68ef DeletePayer \"Delete Customer refused\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005410,
+   "title": "Design: Remove as default Bill To asks its question with Cancel and Remove",
+   "verdict": "CONFIRMED",
+   "reason": "Confirmation title and D8 confirm text; Cancel and Remove.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S12-R4, section 8 D8 confirm; design 1796737277-68ef DeletePayer \"Remove as default Bill To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005411,
+   "title": "Design: After Remove the Confirmation shows again and Pays for is gone",
+   "verdict": "CONFIRMED",
+   "reason": "Back on Confirmation; Pays for gone; dependent shows no line.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S12-R5, S12-R6, S1-N4; design 1796737277-68ef DeletePayer \"After Remove\", \"Result\" and caption \"Fixed after these shots\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005412,
+   "title": "Design: Asset Work Orders tab shows the Customer chip between Status and New",
+   "verdict": "CONFIRMED",
+   "reason": "Whole history; toolbar Search, Status, Customer chip, New on one line; 1536 step.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R1, S14-R2; design 1796737277-68ef AssetTab \"Whole history\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005413,
+   "title": "Design: Customer chip panel lists All customers and each customer A to Z",
+   "verdict": "CONFIRMED",
+   "reason": "Chip panel: All customers ticked, help text, customers A to Z, no search under 9 options.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R2, S14-R3, S14-R5; design 1796737277-68ef AssetTab \"Customer chip open\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005414,
+   "title": "Design: Picking one customer in the chip shows 1 selected and narrows the list",
+   "verdict": "CONFIRMED",
+   "reason": "One picked: \"1 selected\", chip light blue with \"...\"; list narrows.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R4; design 1796737277-68ef AssetTab \"One customer picked\", \"Applied\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005415,
+   "title": "Design: Asset tab toolbar stays on one line at 1600 with a search",
+   "verdict": "CONFIRMED",
+   "reason": "At 1600 with search the toolbar stays on one line.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R1; design 1796737277-68ef AssetTab \"1600 wide, search\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005416,
+   "title": "Design: Asset tab shows a Bill To column right after Customer",
+   "verdict": "CONFIRMED",
+   "reason": "Bill To column right after Customer; blank on self-billed rows.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R6; design 1796737277-68ef AssetTab \"Work Orders tab, top/scrolled\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005417,
+   "title": "Design: Asset tab shows no Bill To column when every row bills itself",
+   "verdict": "CONFIRMED",
+   "reason": "No Bill To column when every row bills itself.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R6; design 1796737277-68ef AssetTab \"Whole history\" caption",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005418,
+   "title": "Design: Sorting the asset Work Orders tab keeps the Bill To column in place",
+   "verdict": "CONFIRMED",
+   "reason": "Sorting keeps the Bill To column and the headings in place (checklist line 10).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R1, S14-R6; skill 21 section 6d line 10; design 1796737277-68ef AssetTab",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005419,
+   "title": "Design: Bill To lock tooltip sits next to the Bill To value",
+   "verdict": "CONFIRMED",
+   "reason": "Lock tooltip next to the value with an arrow, not from the window's left edge: rests on the design library tooltip rule that closed question 11 (12 Nov 2026). The newest design picture (2 Dec, long-name hover) again draws a tooltip from the window's left edge with no arrow: QUESTIONS-C question 2. Kept as is (not held) until answered.",
+   "source_places": "design library Shopview Design System components.css TOOLTIP (\"a tooltip above the trigger carries an arrow\"; .sv-tt-pop placements); design 1796737277-68ef BillJob \"Long name, hover\", Blocked \"Hover\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005421,
+   "title": "Design: Bill To lock toasts carry a Close button",
+   "verdict": "CONFIRMED",
+   "reason": "Invoiced toast shows Go To Invoice then Close (design version released 2 Dec when PRD v23 adopted it).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) section 8 intro (v23); design 1796737277-68ef Blocked \"Click\" (invoiced)",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005422,
+   "title": "Design: Bill Invoices To window has Cancel before Save",
+   "verdict": "CONFIRMED",
+   "reason": "Cancel (grey) then Save (blue).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R4 (v22 lists Cancel); design 1796737277-68ef DefaultBillTo \"Change\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005423,
+   "title": "Design: Remove as default Bill To shows Cancel before Remove",
+   "verdict": "CONFIRMED",
+   "reason": "Cancel then Remove.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S12-R4 (v22 order); design 1796737277-68ef DeletePayer \"Remove as default Bill To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005425,
+   "title": "Design: With a Bill To column the asset table scrolls sideways at 1440",
+   "verdict": "CONFIRMED",
+   "reason": "With a Bill To column the table scrolls sideways at 1440 (accepted by Chris Ward, sheet answer 10, 2 Dec 2026).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R6; sheet answer 10 (CHRIS-ANSWERS-2026-12-02.md); design 1796737277-68ef AssetTab \"Work Orders tab, top\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005426,
+   "title": "Design: Bill To list is drawn wider than the card",
+   "verdict": "CONFIRMED",
+   "reason": "Bill To list drawn wider than the card (released on sheet answer 12: \"As drawn\").",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R3; sheet answer 12; design 1796737277-68ef BillJob \"Open\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005427,
+   "title": "Design: Bill Invoices To list opening upward runs over the top bar",
+   "verdict": "CONFIRMED",
+   "reason": "Upward list over the top bar (released on sheet answer 12).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R4; sheet answer 12; design 1796737277-68ef DefaultBillTo \"Change, open\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005428,
+   "title": "Design: Work order Credit Hold banner sits under the tab bar",
+   "verdict": "CONFIRMED",
+   "reason": "Banner under the tab bar, not in the page header (PRD v22 S7-R6 reworded to the design).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R6; sheet answer 13; design 1796737277-68ef Blocked \"Banner\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005429,
+   "title": "Design: Credit Hold banner shows on the work order Finance tab",
+   "verdict": "CHANGE",
+   "reason": "Its picture's on-screen estimate still prints the old full-width \"SERVICE FOR\" strip that design page 4 says was replaced; a note tells the tester to ignore the document and compare banner, pill and toolbar only.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R6, S7-R11, S8-R1/S8-R2; design 1796737277-68ef Blocked \"This build Finance\" (after-p3-credit-hold-finance.png); ServiceFor intro \"The layout replaces the earlier full-width Customer band.\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005430,
+   "title": "Design: Credit Hold banner and Change Bill To on a phone",
+   "verdict": "CONFIRMED",
+   "reason": "Phone: pill in the summary card, banner wraps above the first line; Change Bill To opens details and the list.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S7-R6, S7-R7; design 1796737277-68ef Blocked \"Phone\", \"Phone, Change Bill To\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005431,
+   "title": "Design: Customer column goes when Open only hides the only such invoice",
+   "verdict": "CHANGE",
+   "reason": "Same \"Service For\" picture note as 10005401; behaviour (column goes when Open only hides the only such invoice) unchanged.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S10-R6, S10-N1; tech plan rev 4 section 5 has_service_customer_rows; design 1796737277-68ef GettingPaid pictures",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005432,
+   "title": "Design: Bill To column goes when the filter leaves only self-billed rows",
+   "verdict": "CONFIRMED",
+   "reason": "Bill To column goes when the Customer filter leaves only self-billed rows (tech plan D9 settled question 17).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R4, S14-R6; tech plan rev 4 D9; design 1796737277-68ef AssetTab",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005482,
+   "title": "Design: With a Bill To column the asset page never scrolls sideways",
+   "verdict": "CONFIRMED",
+   "reason": "Page never scrolls sideways; only the table does (sheet answer 10: \"Check that the page itself never scrolls sideways\").",
+   "source_places": "sheet answer 10; PRD v27 (Confluence 1003585538, 8 Dec 2026) S14-R6; design 1796737277-68ef AssetTab",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005483,
+   "title": "Design: The upward Bill Invoices To list can be read and clicked to its top",
+   "verdict": "CONFIRMED",
+   "reason": "Upward list readable and clickable to its top (sheet answer 12: \"Check that the whole list is readable and clickable\").",
+   "source_places": "sheet answer 12; PRD v27 (Confluence 1003585538, 8 Dec 2026) S1-R4, S1-R5; design 1796737277-68ef DefaultBillTo \"Change, open\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005522,
+   "title": "Design: A locked long Bill To name shows the full name, then the lock reason",
+   "verdict": "CONFIRMED",
+   "reason": "Locked long name: \"...\" in the field, tooltip with the full name first, then M4 (design note; PRD S3-R10 silent on locked fields, no conflict).",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R10, S5-R1, M4; design 1796737277-68ef BillJob caption \"On a locked field the same tooltip shows the full name first, then the lock reason.\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005523,
+   "title": "Design: Bill To list highlights the current Bill To in its A to Z place",
+   "verdict": "CONFIRMED",
+   "reason": "Current Bill To highlighted in its A to Z place.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S3-R3; design 1796737277-68ef BillJob \"Current Bill To in its A to Z place\"",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005524,
+   "title": "Design: Legacy invoice prints the city line, then province, comma, postal code",
+   "verdict": "CONFIRMED",
+   "reason": "Legacy: city line, then province, comma, postal code together.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3, S8-R3a; design 1796737277-68ef ServiceFor \"Province and postal code never split\" legacy",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": 10005525,
+   "title": "Design: Modern invoice prints province and postal code with no comma between",
+   "verdict": "CONFIRMED",
+   "reason": "Modern: province and postal code together, no comma.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3, S8-R3a; design 1796737277-68ef ServiceFor same row, modern",
+   "owner": "ours (created_by 4)",
+   "checked_against": "PRD v27; Jira SV-12289 + 19 stories + 11 tasks read 9 Dec; tech plan rev 4; design 1796737277-68ef (8 boards, canvas, 150 pictures)"
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D-88",
+   "title": null,
+   "verdict": "NEW",
+   "reason": "Province and postal code rule (PRD v27 S8-R3a) had cases for invoices only; S8-R8 applies the layout to the estimate, part sale invoice and batch invoice, and the design note says the rule covers them. See DRAFTS-C.json.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3a, S8-R8; design 1796737277-68ef ServiceFor \"Province and postal code never split\""
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D-89",
+   "title": null,
+   "verdict": "NEW",
+   "reason": "Province and postal code rule (PRD v27 S8-R3a) had cases for invoices only; S8-R8 applies the layout to the estimate, part sale invoice and batch invoice, and the design note says the rule covers them. See DRAFTS-C.json.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3a, S8-R8; design 1796737277-68ef ServiceFor \"Province and postal code never split\""
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-D-90",
+   "title": null,
+   "verdict": "NEW",
+   "reason": "Province and postal code rule (PRD v27 S8-R3a) had cases for invoices only; S8-R8 applies the layout to the estimate, part sale invoice and batch invoice, and the design note says the rule covers them. See DRAFTS-C.json.",
+   "source_places": "PRD v27 (Confluence 1003585538, 8 Dec 2026) S8-R3a, S8-R8; design 1796737277-68ef ServiceFor \"Province and postal code never split\""
+  }
+ ]
+}
