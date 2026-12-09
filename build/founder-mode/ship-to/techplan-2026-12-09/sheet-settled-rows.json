@@ -1,0 +1,68 @@
+[
+ [
+  "E. Waiting on Chris Ward's answer",
+  "22",
+  "Which countries get the phone format in the Ship To window",
+  "Add Address with Country \"Australia\" and Contact Phone \"0298765432\": the PRD and D22 format it as an Australian number; the Phase 6 tests expect the digits as typed.",
+  "PRD version 23 to 26 S3-R11: \"Contact Phone is optional and uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\"",
+  "Phase 6 tests (8 Dec plan): \"phone masked for CA/US and not for another country\"; decision D22: \"CA, US, NZ, AU\". Developer check SV-13856: \"phone format for Canada and the United States (plain for other countries)\".",
+  "Waiting on Chris Ward: question 29 on the Ship To question page (9 Dec 2026).",
+  "Cases follow the PRD (Australia and New Zealand formatted); nothing held.",
+  "Cases would expect New Zealand and Australia numbers kept as typed, so the agreed format would be reported as a bug."
+ ],
+ [
+  "D. Same meaning in both, or our own test case needed correcting",
+  "23",
+  "Several changes held in Edit Customer saved in the order made",
+  "Edit Customer: add \"North Yard\", delete \"Yard\", rename \"North Yard\" to \"Yard\", then Save: one address \"Yard\" at the new street is saved, with no \"Name already used\".",
+  "PRD version 26 S3-N6: \"The window's list as it stands is what counts: a held delete or rename frees the old Name at once, and Save applies it before the new address.\"",
+  "D36: held changes \"travel as an append-only list: one op per user action, in the order the user made them\"; \"add North Yard, delete Yard, rename North Yard to Yard\" saves.",
+  "Answer 28 (a), 8 Dec 2026, written into PRD version 26; the plan builds the same thing.",
+  "Covered.",
+  "Covered."
+ ],
+ [
+  "C. The tech plan covered a detail the PRD did not mention; our cases follow it",
+  "24",
+  "An address added and then edited or deleted in Edit Asset",
+  "Edit Asset: Add Address \"Site\" at 723 Main Street, edit it to 823 Main Street, Save: the customer has one \"Site\" at 823 Main Street. Added and then deleted: nothing is saved.",
+  "S7-R5: \"Add Address\" holds a new address and \"both are saved only with the asset's Save.\" (silent on an edit or delete before Save)",
+  "D36: in the asset window \"an edit folds into its held create and a delete drops it, and the asset save sends the held addresses as they stand at Save\".",
+  "Not asked; the plan gives the detail the PRD does not state.",
+  "No case would check an address edited or deleted before the asset's Save.",
+  "Covered."
+ ],
+ [
+  "C. The tech plan covered a detail the PRD did not mention; our cases follow it",
+  "25",
+  "The Customers list once a customer has a default Ship To",
+  "A customer with a default Ship To \"Yard\": the Customers list opens and searching its name finds it.",
+  "Silent (a release-order point).",
+  "D32 and Phase 0 (SV-13940, merged 8 Dec 2026): the Customers list must drop the new default Ship To column, or it \"fails for an organization as soon as one of its customers has a default Ship To\".",
+  "Not asked; SV-13940 ships a release before Ship To.",
+  "No case would open the Customers list with a default Ship To.",
+  "Covered."
+ ],
+ [
+  "D. Same meaning in both, or our own test case needed correcting",
+  "26",
+  "Fixing the street of a one-off Ship To",
+  "A work order whose one-off Ship To carries PST 7%: changing only its street shows no tax message, and the tax stays $7.00 on $100.00.",
+  "S9-N4: \"A Ship To change that leaves the document's tax the same shows no toast.\"",
+  "D33: \"Editing a one-off (edit_one_off) shows a message only when its tax change moves the document's tax; fixing its street shows nothing.\"",
+  "Answer 26 (a), 8 Dec 2026 (PRD version 24 S9-N4); the plan names the one-off case.",
+  "Covered by S9-N4 in general; no case for the one-off street fix.",
+  "Covered."
+ ],
+ [
+  "C. The tech plan covered a detail the PRD did not mention; our cases follow it",
+  "27",
+  "A city of several words on the printed Ship To banner",
+  "Ship To city \"Lake Country & Oyama Okanagan Centre\" on a four-block invoice: the banner wraps, and the city stays on one line and prints \"&\".",
+  "S11-R5: the banner prints \"name · street · city line · phone ... on one line unless it is too long, then wrapping onto a second.\" S11-R2: the city line breaks only before the State/Province.",
+  "D34: the four-block banner keeps the city whole (\"the banner never breaks inside a city name\"); a city holding \"&\" or \"<\" prints escaped.",
+  "Not asked; the plan gives the detail the PRD does not state.",
+  "No case for a city of several words on the banner.",
+  "Covered."
+ ]
+]

@@ -1,0 +1,68 @@
+[
+ [
+  "22",
+  "Which countries get the phone format in the Ship To window",
+  "Phase 6 tests (8 Dec plan): \"phone masked for CA/US and not for another country\"; decision D22: \"CA, US, NZ, AU\". Developer check SV-13856: \"phone format for Canada and the United States (plain for other countries)\".",
+  "PRD version 23 to 26 S3-R11: \"Contact Phone is optional and uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\"",
+  "Waiting on Chris Ward: question 29 on the Ship To question page (9 Dec 2026).",
+  "None: 10005904 (Australia) and 10005905 (New Zealand) follow the PRD; nothing held.",
+  "Developer checks passing a build that leaves New Zealand and Australia numbers unformatted.",
+  "Low",
+  "Two parts of the tech plan read differently"
+ ],
+ [
+  "23",
+  "Several changes held in Edit Customer saved in the order made",
+  "D36: held changes \"travel as an append-only list: one op per user action, in the order the user made them\"; \"add North Yard, delete Yard, rename North Yard to Yard\" saves.",
+  "PRD version 26 S3-N6: \"The window's list as it stands is what counts: a held delete or rename frees the old Name at once, and Save applies it before the new address.\"",
+  "Answer 28 (a), 8 Dec 2026, written into PRD version 26; the plan builds the same thing.",
+  "10005929 and 10005930 rewritten (the window's Save and a reopen added); new 10005931.",
+  "A save refused with \"Name already used\", or a second address saved, when the user freed the Name first.",
+  "Medium",
+  "Tech plan gives the detail a tester needs"
+ ],
+ [
+  "24",
+  "An address added and then edited or deleted in Edit Asset",
+  "D36: in the asset window \"an edit folds into its held create and a delete drops it, and the asset save sends the held addresses as they stand at Save\".",
+  "S7-R5: \"Add Address\" holds a new address and \"both are saved only with the asset's Save.\" (silent on an edit or delete before Save)",
+  "Not asked; the plan gives the detail the PRD does not state.",
+  "New 10005932 (edited: saved once, as edited) and 10005933 (deleted: not saved).",
+  "A deleted address saved anyway, or an edited one saved twice.",
+  "Medium",
+  "Tech plan covers a detail the PRD did not mention yet"
+ ],
+ [
+  "25",
+  "The Customers list once a customer has a default Ship To",
+  "D32 and Phase 0 (SV-13940, merged 8 Dec 2026): the Customers list must drop the new default Ship To column, or it \"fails for an organization as soon as one of its customers has a default Ship To\".",
+  "Silent (a release-order point).",
+  "Not asked; SV-13940 ships a release before Ship To.",
+  "New 10005934 (the list and its search open with such a customer).",
+  "The whole Customers list failing for a shop.",
+  "High",
+  "Tech plan covers a detail the PRD did not mention yet"
+ ],
+ [
+  "26",
+  "Fixing the street of a one-off Ship To",
+  "D33: \"Editing a one-off (edit_one_off) shows a message only when its tax change moves the document's tax; fixing its street shows nothing.\"",
+  "S9-N4: \"A Ship To change that leaves the document's tax the same shows no toast.\"",
+  "Answer 26 (a), 8 Dec 2026 (PRD version 24 S9-N4); the plan names the one-off case.",
+  "New 10005935.",
+  "A tax message shown when nothing about the tax changed.",
+  "Low",
+  "Tech plan gives the detail a tester needs"
+ ],
+ [
+  "27",
+  "A city of several words on the printed Ship To banner",
+  "D34: the four-block banner keeps the city whole (\"the banner never breaks inside a city name\"); a city holding \"&\" or \"<\" prints escaped.",
+  "S11-R5: the banner prints \"name · street · city line · phone ... on one line unless it is too long, then wrapping onto a second.\" S11-R2: the city line breaks only before the State/Province.",
+  "Not asked; the plan gives the detail the PRD does not state.",
+  "New 10005936.",
+  "A city split across two lines, or printed with \"&amp;\", on customers' invoices.",
+  "Low",
+  "Tech plan covers a detail the PRD did not mention yet"
+ ]
+]

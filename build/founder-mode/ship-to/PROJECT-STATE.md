@@ -71,3 +71,11 @@ not shared yet).
 - The Verify Phase tasks were rewritten on 8 Dec to PRD v26; SV-13940 (Phase 0) is new. Compared in techplan-2026-12-09/FINDINGS-2026-12-09.md:
   4-5 new cases and 2 changed (10005929, 10005930) proposed; one wording difference (SV-13856 phone format) for the sheet. Nothing written yet.
 - QA lead, 9 Dec: "Wait for the plan file". Nothing is written to TMS until the updated plan is read in full; then the 6 items above plus anything from the plan go in one pass.
+- 9 Dec 2026 (later): the QA lead uploaded the updated plan (8 Dec, PRD v25). Read in full (unchanged lines read 7 Dec; every changed line
+  today). QA lead: "Write the 8 (Recommended)", "Add it (Recommended)". Written (techplan-2026-12-09/apply.py; snapshots before/after:
+  0 results, only our edits): 10005929, 10005930 rewritten (Save and reopen added); new 10005931 (held changes in order), 10005932 and
+  10005933 (asset: edited / deleted before Save), 10005934 (Customers list with a default Ship To), 10005935 (one-off street, no toast),
+  10005936 (banner city of several words). 399 cases; run 70: 378. Folder currency note re-stamped 12/09/2026.
+- Question 29 (phone format countries; plan Phase 6 tests and SV-13856 vs PRD S3-R11) added to the question page; nothing held.
+- Differences sheet: rows 22-27 on Findings and the settled tab (groups now A 4, B 7, C 13, D 3, E 1), Summary updated.
+- PowerTools: an svpt API key reaches /api/v1/test-plans; no API route found for md-viewer pages. Key kept in /tmp only.

@@ -13,6 +13,99 @@ READ-CONTROL ST-S11-27: - The banner wraps onto a second line, and "Lake Country
 
 === SAMPLE for the coordinator to read in full (6 cases) ===
 
+----- ST-S11-27: A Ship To banner prints a city of several words whole and as typed
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Use a location whose invoices use the modern document design.
+ - Have a customer created for this test, "ST-S11-27 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-27 Shop" has a saved Ship To address "ST-S11-27 Okanagan Lakeshore Heavy Equipment Marshalling Yard" at 11027 Okanagan Valley Industrial Park Boulevard Northeast, City "Lake Country & Oyama Okanagan Centre", British Columbia V4V 2A7, Contact Phone 250-555-0127.
+ - Have another customer created for this test, "ST-S11-27 Payer", with a full address.
+ - Have a work order for "ST-S11-27 Shop" created for this test billed to "ST-S11-27 Payer", whose Ship To is that address, invoiced (work order ST-S11-27).
+STEPS
+- Open work order ST-S11-27's Finance tab.
+ - Open the invoice's PDF.
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it.
+ - The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines.
+ - The city prints exactly as typed, with "&" (not "&amp;").
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
+----- ST-S7-23: An address added and then edited in Edit Asset is saved once, as edited
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-23 Shop", in Canada, with an asset "ST-S7-23 Unit" and no saved Ship To addresses.
+STEPS
+- Open asset "ST-S7-23 Unit".
+ - Open Edit Asset.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-23 Site" in Name.
+ - Type "723 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Type "V1T 3B3" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-23 Site".
+ - Change Address 1 to "823 Main Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Save" in the Edit Asset window.
+ - Open the customer page of "ST-S7-23 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-23 Site".
+Step 6:
+ - Address 1 shows "723 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - ZIP/Postal Code shows "V1T 3B3".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S7-23 Site".
+Step 11:
+ - "ST-S7-23 Site" is listed with a check mark and an edit icon.
+Step 12:
+ - The "Edit Address" window opens for "ST-S7-23 Site".
+Step 13:
+ - Address 1 shows "823 Main Street".
+Step 14:
+ - The Edit Address window closes and the field still reads "ST-S7-23 Site".
+Step 15:
+ - The Edit Asset window closes with no error.
+Step 16:
+ - The customer page opens.
+Step 17:
+ - The Edit Customer window opens.
+Step 18:
+ - The list shows "ST-S7-23 Site" once, at "823 Main Street", and nothing at "723 Main Street".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
+----- ST-REL-16: The Customers list opens and searches with a customer that has a default Ship To
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-REL-16 Shop", whose default Ship To is its saved address "ST-REL-16 Yard" (1016 Water Street, Kelowna, British Columbia V1Y 1Z6).
+STEPS
+- Open the Customers list.
+ - Type "ST-REL-16" in the search box.
+ - Click "ST-REL-16 Shop".
+Step 1:
+ - The Customers list loads and shows customers, with no error message.
+Step 2:
+ - The list shows "ST-REL-16 Shop", with no error message.
+Step 3:
+ - The customer page of "ST-REL-16 Shop" opens and its left card shows "Ship To" with "ST-REL-16 Yard".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
 ----- ST-S7-24: An address added and then deleted in Edit Asset is not saved
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
  - Have a customer created for this test, "ST-S7-24 Shop", in Canada, with an asset "ST-S7-24 Unit" and no saved Ship To addresses.
@@ -73,22 +166,34 @@ Step 18:
  - "ST-S7-24 Site" is not listed: the customer has no saved Ship To address.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
 
------ ST-S11-27: A Ship To banner prints a city of several words whole and as typed
+----- ST-S9-20: Fixing the street of a one-off Ship To shows no tax toast
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
- - Use a location whose invoices use the modern document design.
- - Have a customer created for this test, "ST-S11-27 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
- - "ST-S11-27 Shop" has a saved Ship To address "ST-S11-27 Okanagan Lakeshore Heavy Equipment Marshalling Yard" at 11027 Okanagan Valley Industrial Park Boulevard Northeast, City "Lake Country & Oyama Okanagan Centre", British Columbia V4V 2A7, Contact Phone 250-555-0127.
- - Have another customer created for this test, "ST-S11-27 Payer", with a full address.
- - Have a work order for "ST-S11-27 Shop" created for this test billed to "ST-S11-27 Payer", whose Ship To is that address, invoiced (work order ST-S11-27).
+ - Have a tax created for this test, "ST-S9-20 PST" at 7%.
+ - Have a customer created for this test, "ST-S9-20 Shop", in Canada, with Taxes "Default Tax Settings".
+ - Have an Estimate work order for "ST-S9-20 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is a one-off address (not saved to the customer) "ST-S9-20 Site" at 920 Ellis Street, Kelowna, British Columbia V1Y 9C2 with Taxes "ST-S9-20 PST" (work order ST-S9-20).
 STEPS
-- Open work order ST-S11-27's Finance tab.
- - Open the invoice's PDF.
+- Open work order ST-S9-20.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S9-20 Site".
+ - Change Address 1 to "1920 Ellis Street".
+ - Click "Save".
+ - Open the Finance tab.
 Step 1:
- - The invoice shows.
+ - Work order ST-S9-20 opens.
 Step 2:
- - The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it.
- - The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines.
- - The city prints exactly as typed, with "&" (not "&amp;").
+ - The "Ship To" field reads "ST-S9-20 Site".
+Step 3:
+ - The one-off row "ST-S9-20 Site" shows an edit icon.
+Step 4:
+ - The "Edit Address" window opens with Taxes "ST-S9-20 PST".
+Step 5:
+ - Address 1 reads "1920 Ellis Street".
+Step 6:
+ - The window closes.
+ - No tax toast shows: neither "Tax changed to …" nor "Tax changed back to your usual tax."
+Step 7:
+ - The tax is still "ST-S9-20 PST": $7.00 on $100.00, total $107.00.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
 
 ----- ST-S3-46: Add, delete, then rename to the freed Name in Edit Customer all save together
@@ -159,140 +264,4 @@ Step 20:
  - The Edit Customer window opens.
 Step 21:
  - The list shows one address, "ST-S3-46 Yard", with "4346 Lakeshore Road" under it, and nothing at "346 Bernard Avenue".
-AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
-
------ ST-S7-23: An address added and then edited in Edit Asset is saved once, as edited
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
- - Have a customer created for this test, "ST-S7-23 Shop", in Canada, with an asset "ST-S7-23 Unit" and no saved Ship To addresses.
-STEPS
-- Open asset "ST-S7-23 Unit".
- - Open Edit Asset.
- - Click the "Ship To" field.
- - Click "Add Address".
- - Type "ST-S7-23 Site" in Name.
- - Type "723 Main Street" in Address 1.
- - Type "Vernon" in City.
- - Type "V1T 3B3" in ZIP/Postal Code.
- - Pick "British Columbia" in State/Province.
- - Click "Save" in the Add Address window.
- - Click the "Ship To" field.
- - Click the edit icon of "ST-S7-23 Site".
- - Change Address 1 to "823 Main Street".
- - Click "Save" in the Edit Address window.
- - Click "Save" in the Edit Asset window.
- - Open the customer page of "ST-S7-23 Shop".
- - Click "Edit Customer".
- - Click the "Ship To" field.
-Step 1:
- - The asset page opens.
-Step 2:
- - The Edit Asset window opens.
-Step 3:
- - The Ship To list opens.
-Step 4:
- - The Add Address window opens.
-Step 5:
- - Name shows "ST-S7-23 Site".
-Step 6:
- - Address 1 shows "723 Main Street".
-Step 7:
- - City shows "Vernon".
-Step 8:
- - ZIP/Postal Code shows "V1T 3B3".
-Step 9:
- - State/Province shows "British Columbia".
-Step 10:
- - The field reads "ST-S7-23 Site".
-Step 11:
- - "ST-S7-23 Site" is listed with a check mark and an edit icon.
-Step 12:
- - The "Edit Address" window opens for "ST-S7-23 Site".
-Step 13:
- - Address 1 shows "823 Main Street".
-Step 14:
- - The Edit Address window closes and the field still reads "ST-S7-23 Site".
-Step 15:
- - The Edit Asset window closes with no error.
-Step 16:
- - The customer page opens.
-Step 17:
- - The Edit Customer window opens.
-Step 18:
- - The list shows "ST-S7-23 Site" once, at "823 Main Street", and nothing at "723 Main Street".
-AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
-
------ ST-S3-45: Renaming a saved address frees its old Name for a new address that Save keeps
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - Have a customer created for this test, "ST-S3-45 Shop", in Canada, with one saved Ship To address "ST-S3-45 Yard" at 345 Bernard Avenue, Kelowna, British Columbia V1Y 6P5.
-STEPS
-- Open the customer page of "ST-S3-45 Shop".
- - Click "Edit Customer".
- - Click the "Ship To" field.
- - Click the pencil icon on "ST-S3-45 Yard".
- - Change Name to "ST-S3-45 Old Yard".
- - Click "Save" in the Edit Address window.
- - Click the "Ship To" field.
- - Click "Add Address".
- - Type "ST-S3-45 Yard" in Name.
- - Type "4345 Lakeshore Road" in Address 1.
- - Type "Kelowna" in City.
- - Pick "British Columbia" in State/Province.
- - Type "V1W 1Y3" in ZIP/Postal Code.
- - Click "Save" in the Add Address window.
- - Click the "Ship To" field.
- - Click "Save" in the Edit Customer window.
- - Click "Edit Customer".
- - Click the "Ship To" field.
-Step 1:
- - The customer page opens.
-Step 2:
- - The Edit Customer window opens.
-Step 3:
- - The Ship To list opens with "ST-S3-45 Yard" listed.
-Step 4:
- - The "Edit Address" window opens for "ST-S3-45 Yard".
-Step 5:
- - Name shows "ST-S3-45 Old Yard".
-Step 6:
- - The Edit Address window closes and the Edit Customer window stays open.
-Step 7:
- - The Ship To list shows "ST-S3-45 Old Yard", and "ST-S3-45 Yard" is no longer listed.
-Step 8:
- - The "Add Address" window opens.
-Step 9:
- - Name shows "ST-S3-45 Yard".
-Step 10:
- - Address 1 shows "4345 Lakeshore Road".
-Step 11:
- - City shows "Kelowna".
-Step 12:
- - State/Province shows "British Columbia".
-Step 13:
- - ZIP/Postal Code shows "V1W 1Y3".
-Step 14:
- - No "Name already used" message shows: renaming the saved address freed the Name, although Edit Customer is not saved yet.
- - The Add Address window closes and the Edit Customer window stays open.
-Step 15:
- - The list shows "ST-S3-45 Old Yard" and "ST-S3-45 Yard", each once.
-Step 16:
- - The Edit Customer window closes with no error and no "Name already used" message.
-Step 17:
- - The Edit Customer window opens.
-Step 18:
- - The list shows "ST-S3-45 Old Yard" at "345 Bernard Avenue" and "ST-S3-45 Yard" at "4345 Lakeshore Road", each once.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
-
------ ST-REL-16: The Customers list opens and searches with a customer that has a default Ship To
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - Have a customer created for this test, "ST-REL-16 Shop", whose default Ship To is its saved address "ST-REL-16 Yard" (1016 Water Street, Kelowna, British Columbia V1Y 1Z6).
-STEPS
-- Open the Customers list.
- - Type "ST-REL-16" in the search box.
- - Click "ST-REL-16 Shop".
-Step 1:
- - The Customers list loads and shows customers, with no error message.
-Step 2:
- - The list shows "ST-REL-16 Shop", with no error message.
-Step 3:
- - The customer page of "ST-REL-16 Shop" opens and its left card shows "Ship To" with "ST-REL-16 Yard".
 AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
