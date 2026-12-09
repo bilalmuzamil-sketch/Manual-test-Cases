@@ -3305,6 +3305,34 @@ When the WO completion settings are permissive (Work Orders settings tab: Requir
 ### Session resilience — recover after a container reprovision (budget-friendly)
 `/tmp` is ephemeral: the MITM bridge, cookies, `state.json`, and every `/tmp/<slug>/` harness script are **gone** after a reprovision, and the local git checkout may be sitting on **another session's commit**. Recover cheaply: (1) `git fetch origin <branch>` then `git reset --hard origin/<branch>` — restores committed evidence + any committed scripts (git is the only durable store; commit evidence as you go so this works). (2) Restart the bridge (`node build/testing-tools/staging-bridge.mjs`), read its `BRIDGE_LISTENING` port into `bridgeport.txt`. (3) Rebuild `api.mjs` / `lib.mjs` from this playbook (they carry no secrets). (4) **Re-request fresh cookies from the user** — secrets are never committed and ~24h-lived. To recover a **deleted/edited Jira comment id**, re-fetch `getJiraIssue fields=["comment"]` before updating — an `addCommentToJiraIssue` update to a stale id returns `Can not find a comment for the id`.
 
+
+### T.12 Sign-in + QuickBooks scripts: where they live and how to fetch them (added 2026-12-09)
+
+These were made by another session on branch **`claude/test-execution-defects-cdrjsq`** and committed on 9 Dec 2026 (commit `7c5df9e4b`). On the QA lead's go-ahead they were **copied onto this branch the same day**:
+
+- `build/testing-tools/signin_check.mjs`
+- `build/testing-tools/qb_link_map.mjs`
+- `build/testing-tools/qa-branch-boot.mjs`
+- `build/testing-tools/ensure_bridge.sh`
+- `build/bill-to/b05_qb_pick.mjs`
+- `build/bill-to/b14_qb_host_invoices.mjs`
+- `build/credit-terms/run66/qblib.mjs` (the two QuickBooks scripts import it)
+
+They are **tools only**:
+- The copies carry a one-line header saying where they came from.
+- Their references to the other session's rule numbers were reworded into plain words.
+- **Nothing in this session's rule book changed.**
+- `ensure_bridge.sh` uses `build/atlassian-login/bridge.mjs`, which is already here and is identical on both branches.
+
+**To get a newer version from that branch** (the fetch is slow; let it run in the background):
+
+```
+git fetch origin claude/test-execution-defects-cdrjsq
+git show origin/claude/test-execution-defects-cdrjsq:build/testing-tools/signin_check.mjs > build/testing-tools/signin_check.mjs
+# same pattern for the other six paths above; then re-add the header line and reword any "Rule NN" mentions
+```
+
+How to use them: **§BH** (the sign-in quick guide and the QuickBooks company map).
 ## §U — HOW TO UNBLOCK YOURSELF: the ladder, in order (the standing skill, not one project's trick)
 
 ### U.00 💰 THE COST CHECK — pick the harness before you build it (Standing Rule 63)
@@ -6579,7 +6607,7 @@ Hand-added open entry: Reports > Timesheet Activities (/reports/punch-clock-acti
 
 QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and QA sign in whenever needed … so that the next time we do not have to waste time."* **Facts only (Standing Rule 98).**
 
-> **This branch does NOT have the scripts named below.** `signin_check.mjs`, `qb_link_map.mjs`, `qa-branch-boot.mjs`, `ensure_bridge.sh` and `build/bill-to/b05_qb_pick.mjs` / `b14_qb_host_invoices.mjs` came from another session's branch. `staging-admin.mjs` is the only one here. To find the others, run `git log --all --oneline -- '*signin_check*'` after fetching the other `claude/*` branches. Otherwise use the plain recipes in §1, which need no script.
+> **The scripts named below were copied onto this branch on 9 Dec 2026** from `claude/test-execution-defects-cdrjsq`. Where they live and how to refresh them: **§T.12**.
 
 ### 0 · The two checks to run first (when the scripts are available)
 - `node build/testing-tools/signin_check.mjs /tmp/qa-cookies/<x>-sso.txt` — shows which ShopView sign-ins work right now: Staging, qb, qb1 and qb2. Set `EXTRA=sv12345` to add a branch. Exit 0 means the Staging admin sign-in works.
