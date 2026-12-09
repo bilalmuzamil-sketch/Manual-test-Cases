@@ -5,7 +5,7 @@ https://claude.ai/artifact/G5nFhfM4Uj98tPf4SXTNfY, each backed by the ShopView c
 
 - Deliverable (private artifact, share from its menu): https://claude.ai/artifact/GjSHg4MXmtaGvLBiRcLQQi
 - Source of truth: ShopView/shopview at commit edb936b1b932b21fd527ac06e24d0794bb911964
-- 66 questions (Tester 1 = 52, Tester 2 = 14), 168 code citations; every quote re-checked against its cited lines: 0 mismatches.
+- 66 questions (Tester 1 = Sanja, 53; Tester 2 = Vedrana, 13), 168 code citations; every quote re-checked against its cited lines: 0 mismatches.
 - Code quotes are deliberately NOT committed here: this repo is public and the ShopView repo is private. The page holds them.
 
 ## Tally
@@ -92,3 +92,9 @@ https://claude.ai/artifact/G5nFhfM4Uj98tPf4SXTNfY, each backed by the ShopView c
 
 - Our onboarding page says 'When a part is added, stock goes down'; the code takes stock out on Pick (A-parts-4). The page needs a one-line fix.
 - 15 'Looks like a bug' items are NOT filed. Search Jira first (Rule 93) before any are raised.
+
+## Personal 'works as designed' sheets (9 Dec 2026)
+
+- Sanja (Tester 1), 20 answers: https://claude.ai/artifact/S1oV7erLjPW7QDBq4ZWcbK
+- Vedrana (Tester 2), 8 answers: https://claude.ai/artifact/TCAo7tJ4yyxqdpF6pRNEWw
+- Built from `personal-template.html`. Both thank the tester and say plainly that in an ideal world these could work better. Both are signed by Bilal.
