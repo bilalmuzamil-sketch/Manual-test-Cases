@@ -102,3 +102,9 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
   10005912 (message I1, S15-R6; still HOLD with Story 15) rewritten; new 10005922 (D8 three customers A to Z) and two internal-payer cases
   (open part sale refused; invoiced work order allowed; HOLD with Story 15). 375 cases. Run 62: 371.
 - Questions 29 and 30 answered and acted on; nothing open on the Bill To sheet.
+
+## 9 Dec 2026: run 62 checked against the library (QA lead: "check if in TMS the run for Bill to have all the test cases from the Bill to library")
+- Library (folder 10000025, whole subtree) 375 cases; run 62 had 371; nothing in the run outside the library.
+- Missing: 10005911, 10005912, 10005923, 10005924 (Story 15 internal-payer cases, HOLD until Internal Work Orders ships). The 8 Dec
+  scripts left HOLD cases out of the run, unlike every earlier Bill To pass (21 HOLD cases, 7 of them Story 15, were already in run 62).
+- Fixed: the 4 added (run62-fix-2026-12-09/; snapshots before/after: 0 results anywhere, only run 62's total changed). Run 62 = 375 = library.
