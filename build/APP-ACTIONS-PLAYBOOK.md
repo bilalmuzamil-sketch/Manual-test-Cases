@@ -140,6 +140,12 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   goes in `/tmp/qbo/cookies.json` (chmod 600, never committed); `build/bill-to-bv/qbo/qlib.mjs` launches Chrome through the bridge with them and
   `https://sandbox.qbo.intuit.com/app/homepage` opens signed in. Dismiss the cookie banner ("I Understand"). Find an invoice by number in the top
   search bar; the Invoices list hides anything older than its default "Last 3 months" date filter. Labels: `build/OBSERVED-UI-LABELS-qb1.md`.
+- **🆕 QuickBooks cookie sessions do not always carry over (9 Dec 2026, evening).** The first cookie export worked for about 45 minutes, then
+  expired; a second fresh export was refused at once (QuickBooks answers the home page with a sign-out, `iux_redirect_reason=401`), even with
+  every cookie from the export. Treat a cookie hand-over as short-lived and use it straight away. **Staging and the Bill To test site use
+  DIFFERENT QuickBooks companies:** staging's mapping names Canadian accounts ("(Bank) Chequing", Accounts Receivable id 32, Inventory Asset
+  id 85; read from Settings → QuickBooks / `GET /api/bookkeeping/integration`), while the company the qb1 cookies opened is "Sandbox Company
+  US f5a8" (US accounts: Checking, Mastercard). The same Intuit login reaches several companies (three company ids appear in its cookies).
 - **Quick-login (admin/tech):** `POST /api/quick-login {key:'admin'|'tech'}` → 200 + a fresh
   `PHPSESSID`. Gated by valid session cookies. Prefer quick-login SSO over raw-cookie API (raw
   can 409). Both `{key:'admin'}` and `{key:'tech'}` return 200 on staging (tech-403 is fixed;

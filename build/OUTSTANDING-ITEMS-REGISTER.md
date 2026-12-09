@@ -11,6 +11,9 @@
 - Item 1: done — the invoice was sent to QuickBooks again from the "not sent" report and left it. Still to do: read its QuickBooks copy.
 - Item 2: kept on hold with its reason (staging has no IBS connection), as he asked.
 - Items 3–4: done — he said "Change these 3 only"; all three now run on staging, and the moved asset was set up with a new serial number.
+- **UPDATE (later the same evening):** the second QuickBooks cookie set is refused by QuickBooks from here (it signs the session out at
+  once), and staging turns out to use a different QuickBooks company (Canadian accounts) from the Bill To test site's (US sandbox). Still needed:
+  a working sign-in to STAGING's company — see the 9 Dec evening report for the two ways.
 - **NEW ASK A — a QuickBooks sign-in.** The QuickBooks sign-in he sent has expired (QuickBooks now asks to log in). For the Bill To test
   that needs its QuickBooks copy read before Bill To reaches staging, I need a fresh sign-in to the QuickBooks company that STAGING is
   connected to (and to say whether it is the same company as the Bill To test site's). Without it, that one test cannot get its
