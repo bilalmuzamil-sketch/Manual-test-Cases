@@ -3336,12 +3336,33 @@ the owner to re-share the artefact with public/link access, or to hand over the 
 > equipped about staging sign in and QA sign in whenever needed … so that the next time we do not have
 > to waste time."*
 
-**⚠️ TOOLS NAMED BELOW — which exist in THIS copy (checked 2026-12-09):** `qa-branch-boot.mjs`,
-`ensure_bridge.sh`, `staging-admin.mjs` are **present**. **`signin_check.mjs`, `qb_link_map.mjs`,
-`build/bill-to/b05_qb_pick.mjs`, `build/bill-to/b14_qb_host_invoices.mjs` are ABSENT from this copy** —
-they live in another session's copy — found on **`origin/claude/build-verification-setup-aieu36`** and
-**`origin/claude/test-execution-defects-cdrjsq`** (2026-12-09). Use them as a description of what to do,
-not as commands that will run here, until they are brought in.
+**TOOLS NAMED BELOW — all present in THIS copy since 2026-12-09.** `qa-branch-boot.mjs`,
+`ensure_bridge.sh`, `staging-admin.mjs` were already here. **The other four were copied in on
+2026-12-09, byte-identical, from another session's branch `origin/claude/test-execution-defects-cdrjsq`**
+(commits `7c5df9e4b` and `770914de6`, both 2026-12-09), with the QA lead's go-ahead — **together with the
+helper `build/credit-terms/run66/qblib.mjs`, which `b05` and `b14` cannot run without.** To fetch them
+again (for example after that session updates them):
+
+```
+git fetch origin claude/test-execution-defects-cdrjsq
+git checkout origin/claude/test-execution-defects-cdrjsq -- \
+  build/testing-tools/signin_check.mjs build/testing-tools/qb_link_map.mjs \
+  build/bill-to/b05_qb_pick.mjs build/bill-to/b14_qb_host_invoices.mjs \
+  build/credit-terms/run66/qblib.mjs
+```
+
+**Four facts about them before you run one:**
+- **`b05` and `b14` write their output INSIDE the repo** — `build/bill-to/b05-<company>/` and
+  `b14-<host>-<company>/`: an `out.json` plus screenshots. **QuickBooks pages show the QA lead's name and
+  email, and this repo is PUBLIC.** `b14` redacts the page TEXT it saves; **`b05` does not**, and **neither
+  redacts its screenshots.** Those folders are in `.gitignore` in this copy — **never force-add them**.
+- **`qblib.mjs` launches Chromium with certificate errors ignored** (`--ignore-certificate-errors`,
+  `ignoreHTTPSErrors`) — the same pattern as the §A MITM bridge — and loads Playwright from the fixed
+  path `/opt/node22/lib/node_modules/playwright/index.js` (present in this container on 2026-12-09).
+- **`signin_check.mjs`'s failure message cites a rule number from another copy's rule book.** Read it as a
+  fact only — *give the QA lead the sign-in address* — never as a rule for this session (Rule 114).
+- **They are copies, not ours to reshape.** They were copied unchanged; if they need changing for this
+  lane, that is a change to propose, not to make in passing.
 
 ### T.0 · The two first commands (in the copy that has them, ~1–3 minutes)
 
