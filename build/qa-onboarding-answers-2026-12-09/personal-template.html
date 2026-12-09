@@ -1,79 +1,41 @@
 <title>Answers for __NAME__</title>
-<meta name="claude:search" content="A personal answer sheet for a new QA engineer, explaining the ShopView behaviours they asked about that work as designed today. Each card shows their question, why the app behaves that way, and the code lines behind it, grouped by the stops of the vehicle journey. An onboarding FAQ and reply letter.">
+<meta name="claude:search" content="A short personal note answering a new QA engineer's onboarding questions about ShopView, covering the behaviours that work as intended today. Each question is shown with a plain answer, grouped by the stop of the vehicle journey where it came up. A letter-style Q&amp;A.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5c5c58,#a3a39e);--plane:light-dark(#eeeeeb,#22221f);--line:light-dark(#d8d8d4,#3a3a36);--yel:#ffe600;--ok:light-dark(#2f7d4a,#6fcf8f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#1a1a1a,#ededea);--mute:light-dark(#5c5c58,#a3a39e);--line:light-dark(#e2e2de,#34342f);--yel:#ffe600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
-a{color:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.top{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
-h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
-.letter p{margin:0 0 12px;max-width:64ch;font-size:17px}
-.sig{font-weight:600}
-.meta{color:var(--mute);font-size:14px}
-.route{background:var(--plane);border-radius:10px;padding:18px 18px 8px}
-.route h2{font-size:15px;margin:0 0 10px;font-weight:600}
-.stopr{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding-bottom:12px}
-.stopr::before{content:"";position:absolute;left:13px;top:26px;bottom:-2px;width:3px;background:var(--yel)}
-.stopr:last-child::before{display:none}
-.stn{width:28px;height:28px;border-radius:50%;background:var(--yel);color:#111;display:grid;place-items:center;font-weight:700;font-size:13px;position:relative;z-index:1}
-.stopr.none .stn{background:var(--line);color:var(--mute)}
-.stopr.none span.n{color:var(--mute)}
-.stopr a{font-weight:600;font-size:15px;text-decoration:none}
-.stopr a:hover{text-decoration:underline}
-.dots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--ok);display:block}
-.stop h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.01em;margin:0 0 16px;line-height:1.15}
-.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.card{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.lab{font-size:13px;color:var(--mute);margin:0}
-.q{margin:0;font-style:italic;font-size:15px;white-space:pre-wrap;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Hanken Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding-block:clamp(32px,6vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px;padding-bottom:10px;border-bottom:4px solid var(--yel);display:inline-block}
+p{margin:0 0 14px}
+.sig{font-weight:600;margin-top:20px}
+h2{font-size:20px;margin:44px 0 6px;line-height:1.3}
+ol{margin:0;padding-left:1.3em}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+.q{color:var(--mute);font-style:italic;margin:0 0 6px}
 .a{margin:0}
-.ev{font-size:14px;margin:0;padding:0;list-style:none;display:grid;gap:4px}
-.ev a{text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.ev a:hover{border-color:var(--ink)}
-details{font-size:14px}
-summary{cursor:pointer;color:var(--mute)}
-pre{overflow-x:auto;background:var(--plane);padding:8px 10px;border-radius:6px;margin:6px 0 0;font:13px/1.45 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.close{background:var(--plane);border-radius:10px;padding:18px 20px;max-width:80ch}
-.close p{margin:0 0 8px}.close p:last-child{margin:0}
+.end{margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
 </style>
 
-<header class="band"><div class="wrap top">
-  <div class="letter">
-    <h1>Answers for __NAME__</h1>
+<main>
+  <h1>Answers for __NAME__</h1>
 __LETTER__
-    <p class="sig">Bilal</p>
-    <p class="meta">I checked these against the current ShopView code on 9 December 2026. Staging can be a build behind or ahead, so if the app ever does something different from what I've written, tell me.</p>
-  </div>
-  <nav class="route" aria-label="Your answers by stop"><h2>Where your questions came up on the route</h2><div id="route"></div></nav>
-</div></header>
-
-<main id="main"></main>
-
-<section class="band"><div class="wrap"><div class="close">
+  <p class="sig">Bilal</p>
+  <div id="qa"></div>
+  <div class="end">
 __CLOSE__
-</div></div></section>
+  </div>
+</main>
 
 <script>
 {
 const DATA=__DATA__;
-const SHA="edb936b1b932b21fd527ac06e24d0794bb911964";
 const STOPS=[["customer","Customer and vehicle"],["wo","Open a work order"],["lines","Add labor lines"],["parts","Add parts"],["dvi","Inspect the vehicle"],["approve","Approve and do the work"],["invoice","Complete and invoice"],["pay","Take payment"],["after","Reports and Accounting"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
-document.getElementById("route").innerHTML=STOPS.map(([id,name],i)=>{const k=DATA.filter(x=>x.stop===id).length;return `<div class="stopr${k?"":" none"}"><span class="stn">${i+1}</span><div>${k?`<a href="#s-${id}">${esc(name)}</a><span class="dots">${"<i></i>".repeat(k)}</span>`:`<span class="n">${esc(name)}</span>`}</div></div>`}).join("");
-const card=x=>{
-  const ev=x.ev.map(e=>{const f=e.p.split("/").pop();const L=e.s===e.e?`L${e.s}`:`L${e.s}-L${e.e}`;return `<li><a href="https://github.com/ShopView/shopview/blob/${SHA}/${esc(e.p)}#${L}" title="${esc(e.p)}">${esc(f)} · line ${e.s===e.e?e.s:e.s+"–"+e.e}</a></li>`}).join("");
-  const code=x.ev.map(e=>`<pre><span class="lab">${esc(e.p)}:${e.s}</span>\n${esc(e.t)}</pre>`).join("");
-  const tk=x.tk?`<p class="lab">Related ticket: <a href="https://shopview.atlassian.net/browse/${esc(x.tk)}">${esc(x.tk)}</a></p>`:"";
-  return `<article class="card"><p class="q">“${esc(x.q)}”</p><p class="a">${esc(x.a)}</p>${tk}<div><p class="lab" style="margin-bottom:4px">Where it is in the code</p><ul class="ev">${ev}</ul></div><details><summary>Show me the code</summary>${code}</details></article>`};
-document.getElementById("main").innerHTML=STOPS.map(([id,name],i)=>{const qs=DATA.filter(x=>x.stop===id);if(!qs.length)return "";return `<section class="band stop" id="s-${id}" style="padding-block:clamp(16px,2.5vw,32px)"><div class="wrap"><h2>${i+1}. ${esc(name)}</h2><div class="cards">${qs.map(card).join("")}</div></div></section>`}).join("");
+document.getElementById("qa").innerHTML=STOPS.map(([id,name])=>{const qs=DATA.filter(x=>x.stop===id);if(!qs.length)return "";return `<h2>${esc(name)}</h2><ol>${qs.map(x=>`<li><p class="q">“${esc(x.q)}”</p><p class="a">${esc(x.a)}</p></li>`).join("")}</ol>`}).join("");
 }
 </script>

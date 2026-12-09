@@ -105,3 +105,9 @@ https://claude.ai/artifact/G5nFhfM4Uj98tPf4SXTNfY, each backed by the ShopView c
 - All 66 answers were rewritten first person in plain, conversational English (`answers-in-bilals-voice.py`). The facts and the code links are unchanged.
 - The colour labels now read: Works as intended / Good catch, worth a ticket / One for the product owner / You're right, our page was wrong / Staging test data / Needs a closer look.
 - Each personal sheet opens with its own letter that names that person's specific catches and links to the main page.
+
+## Version 3 (9 Dec 2026): no mention of the code; one simple file each
+
+- QA lead's rulings, verbatim: "do not mention as if I have seen the code" and "keep each ones file simple, I need to address each of them separately."
+- Removed every code reference from all three pages: links, quotes, "in the code" wording and test mentions. The answers now state the app's behaviour plainly. The code evidence stays in this session's working files and in version 1 of the main artifact.
+- Sanja's and Vedrana's sheets are now a single plain letter plus a numbered Q&A list. They have no link to the combined page and no colours or graphics. The other questions are to be handled "separately".

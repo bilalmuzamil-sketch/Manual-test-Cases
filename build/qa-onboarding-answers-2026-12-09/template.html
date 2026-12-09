@@ -1,5 +1,5 @@
 <title>Answers for Sanja and Vedrana</title>
-<meta name="claude:search" content="Answers to the questions two new QA engineers left while following one vehicle through ShopView, from customer to paid invoice. Each answer is colour-coded (works as intended, worth a ticket, question for the product owner, staging data) and links to the ShopView code behind it. Filter by person, colour or text. A Q&amp;A sheet and onboarding FAQ.">
+<meta name="claude:search" content="Answers to the questions two new QA engineers left while following one vehicle through ShopView, from customer to paid invoice. Each answer is colour-coded (works as intended, worth a ticket, question for the product owner, staging data). Filter by person, colour or text. A Q&amp;A sheet and onboarding FAQ.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -68,16 +68,16 @@ pre{overflow-x:auto;background:var(--plane);padding:8px 10px;border-radius:6px;m
   <div>
     <h1>Answers to your first-week questions</h1>
     <p class="lede">Sanja, Vedrana, thank you both.</p>
-    <p class="lede">Between you, you left <b id="nq"></b> questions on <i>Follow one vehicle through the shop</i>, and plenty of them made me look twice. I've answered every one below. For each answer I've linked where it lives in the ShopView code, so you can see it for yourselves rather than take my word for it.</p>
+    <p class="lede">Between you, you left <b id="nq"></b> questions on <i>Follow one vehicle through the shop</i>, and plenty of them made me look twice. I've answered every one below.</p>
     <p class="lede"><b>Bilal</b></p>
-    <p class="meta">I checked these against the current ShopView code on 9 December 2026. Staging can be a build behind or ahead, so if the app ever does something different from what I've written, tell me.</p>
+    <p class="meta">Staging can be a build behind or ahead, so if the app ever does something different from what I've written, tell me.</p>
     <div class="key" id="key" aria-label="Filter by verdict"></div>
   </div>
   <nav class="route" aria-label="Questions by stop"><h2>Your questions along the route, one dot each</h2><div id="route"></div></nav>
 </div></header>
 
 <section class="band" style="padding-block:0 24px"><div class="wrap"><div class="note">
-  <p><b>A quick guide to the colours.</b> Green means the app does it on purpose, so there's nothing to raise, even where it could be nicer. Red means you've found something worth a ticket: have a quick search in Jira first, and if nobody has raised it, write it up with steps and screenshots at Medium priority. Blue is a question for the product owner; bring those to our catch-up and I'll take them forward. Amber means I couldn't settle it from our code (usually the ShopCoach AI), so a screenshot or a short recording will help. Grey is just staging test data.</p>
+  <p><b>A quick guide to the colours.</b> Green means the app does it on purpose, so there's nothing to raise, even where it could be nicer. Red means you've found something worth a ticket: have a quick search in Jira first, and if nobody has raised it, write it up with steps and screenshots at Medium priority. Blue is a question for the product owner; bring those to our catch-up and I'll take them forward. Amber means I'm not sure yet (it's often the ShopCoach AI), so a screenshot or a short recording will help. Grey is just staging test data.</p>
 </div></div></section>
 
 <div class="bar band" style="padding-block:10px"><div class="wrap">
@@ -92,9 +92,8 @@ pre{overflow-x:auto;background:var(--plane);padding:8px 10px;border-radius:6px;m
 <script>
 {
 const DATA=__DATA__;
-const SHA="edb936b1b932b21fd527ac06e24d0794bb911964";
 const STOPS=[["customer","Customer and vehicle"],["wo","Open a work order"],["lines","Add labor lines"],["parts","Add parts"],["dvi","Inspect the vehicle"],["approve","Approve and do the work"],["invoice","Complete and invoice"],["pay","Take payment"],["after","Reports and Accounting"]];
-const V=[["Works as designed","--v-ok","Works as intended"],["Looks like a bug","--v-bug","Good catch, worth a ticket"],["Product decision","--v-po","One for the product owner"],["Our onboarding page is wrong","--v-page","You're right, our page was wrong"],["Staging data / environment","--v-env","Staging test data"],["Couldn't confirm from code","--v-unk","Needs a closer look"]];
+const V=[["Works as designed","--v-ok","Works as intended"],["Looks like a bug","--v-bug","Good catch, worth a ticket"],["Product decision","--v-po","One for the product owner"],["Our onboarding page is wrong","--v-page","You're right, our page was wrong"],["Staging data / environment","--v-env","Staging test data"],["Unclear","--v-unk","Needs a closer look"]];
 const lab=v=>(V.find(x=>x[0]===v)||V[0])[2];
 const vc=v=>`var(${(V.find(x=>x[0]===v)||V[0])[1]})`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
@@ -104,10 +103,8 @@ document.getElementById("nq").textContent=DATA.length;
 document.getElementById("key").innerHTML=V.map(([n,c,d])=>{const k=DATA.filter(x=>x.v===n).length;return k?`<button data-v="${esc(n)}" aria-pressed="false" style="--c:var(${c})"><span class="dot"></span><b>${k}</b><span><b>${esc(d)}</b></span></button>`:""}).join("");
 document.getElementById("route").innerHTML=STOPS.map(([id,name],i)=>{const qs=DATA.filter(x=>x.stop===id);return `<div class="stopr"><span class="stn">${i+1}</span><div><a href="#s-${id}">${esc(name)}</a> <span class="count">${qs.length}</span><div class="dots">${qs.map(x=>`<i style="--c:${vc(x.v)}" title="${esc(lab(x.v))}"></i>`).join("")}</div></div></div>`}).join("");
 const card=x=>{
-  const ev=x.ev.map(e=>{const f=e.p.split("/").pop();const L=e.s===e.e?`L${e.s}`:`L${e.s}-L${e.e}`;return `<li><a href="https://github.com/ShopView/shopview/blob/${SHA}/${esc(e.p)}#${L}" title="${esc(e.p)}">${esc(f)} · line ${e.s===e.e?e.s:e.s+"–"+e.e}</a></li>`}).join("");
-  const code=x.ev.map(e=>`<pre><span class="count">${esc(e.p)}:${e.s}</span>\n${esc(e.t)}</pre>`).join("");
   const tk=x.tk?`<div class="tk">Related ticket: <a href="https://shopview.atlassian.net/browse/${esc(x.tk)}">${esc(x.tk)}</a></div>`:"";
-  return `<article class="card" style="--c:${vc(x.v)}"><div class="head"><span class="pill">${esc(lab(x.v))}</span><span class="who">${who[x.who]}</span></div><p class="q">“${esc(x.q)}”</p><p class="a">${esc(x.a)}</p>${tk}<div><div class="count" style="margin-bottom:4px">Where it is in the code</div><ul class="ev">${ev}</ul></div><details><summary>Show me the code</summary>${code}</details></article>`};
+  return `<article class="card" style="--c:${vc(x.v)}"><div class="head"><span class="pill">${esc(lab(x.v))}</span><span class="who">${who[x.who]}</span></div><p class="q">“${esc(x.q)}”</p><p class="a">${esc(x.a)}</p>${tk}</article>`};
 const render=()=>{
   const t=st.q.trim().toLowerCase();
   const f=DATA.filter(x=>(!st.v||x.v===st.v)&&(!st.who||x.who===st.who)&&(!t||(x.q+" "+x.a).toLowerCase().includes(t)));
