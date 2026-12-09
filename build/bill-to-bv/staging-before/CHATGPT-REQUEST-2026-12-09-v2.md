@@ -3,6 +3,7 @@
 QA lead, 9 Dec 2026: give ChatGPT what it needs, say what it must send back, and cover EVERY test that needs testing after the feature
 reaches staging — miss no test that needs anything taken from staging before the feature arrives. Claude takes every ShopView value itself;
 ChatGPT is asked only for what Claude cannot reach (QuickBooks, because Intuit refuses sign-in from Claude's machine).
+QA lead, 9 Dec 2026: "For chat GPT you wil give me everything related to Quick books ONLY for other things related to the shop view app you will do that part by yourself" — so this request holds QuickBooks steps only; Claude checks staging's ShopView version and every ShopView value itself.
 Coverage was checked by reading every Bill To test (385) and every Credit Terms test fresh on 9 Dec 2026 for release / production wording.
 
 ---
@@ -76,7 +77,7 @@ END
 Later, for JOB D:
 ```
 CHATGPT-RESULT-BILL-TO-AFTER
-Captured at: <date time zone>   Staging ShopView version (page source meta "app-version"): <version>
+Captured at: <date time zone>
 Company check: S2-42835 <found? amount>
 Invoices with number S2-43583: <n>
 Invoice: number | customer | date | total | balance/status
