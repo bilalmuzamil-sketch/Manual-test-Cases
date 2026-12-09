@@ -4416,3 +4416,9 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     a feature on a QA site → the QuickBooks company that QA site is connected to; a feature on staging → staging's QuickBooks company.
     Sign-in cookies live in /tmp only (Rule 82); recipe in `build/APP-ACTIONS-PLAYBOOK.md` §A. **(c)** If a QuickBooks session has
     expired, ask for fresh cookies in the same message that reports everything else, and carry on with the rest (Rule 118).
+    **AMENDMENT 2026-12-09 (QA lead, same evening, verbatim):** *"For what you need to take from staging for that one test you menion YOU
+    MUST take it and anything that you need from chat GPT give me the request for chat GPT and I will paste it there and once chat gpt
+    responds I will give it back to you."* So: take everything reachable yourself; only what you cannot reach (e.g. a QuickBooks company when
+    Intuit refuses this machine's sign-in) goes to ChatGPT as a written REQUEST handed to the QA lead, with the exact block to send back.
+    He pastes it and returns the answer; you write it into the tests. First worked example:
+    `build/bill-to-bv/staging-before/CHATGPT-REQUEST-2026-12-09.md`.
