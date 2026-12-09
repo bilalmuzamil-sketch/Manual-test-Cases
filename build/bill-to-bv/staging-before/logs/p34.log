@@ -98,3 +98,37 @@ DUMP 14-reg13-worklist-row
 FAIL reg13rem customer row not in Maintenance reminders
 DUMP 15-FAIL-reg13rem
 LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+VENDOR CONTACT LABELS ["First name","Last name","Title","Department","Email","Telephone"] ["close","Save"]
+DUMP 01-reg13-vendor-contact-filled
+DUMP 02-reg13-vendor-contacts
+FAIL reg13vendor vendor contact not listed
+DUMP 03-FAIL-reg13vendor
+DUMP 04-reg13-po-page
+PO {"url":"https://app.staging.shopview.com/order/35e47c2e-d3ac-4749-bea3-1eb529d53317","row":"- I2-1652 Test-SV-12289 BT-R... Ordered Today Admin Shopview $10.00 - Receive","number":"I2-1652"}
+FAIL reg13po locator.innerText: Error: strict mode violation: locator('main') resolved to 2 elements:
+DUMP 05-FAIL-reg13po
+MAINT TAB TEXT Maintenance This unit is not on a maintenance schedule Enroll in Schedule
+ENROL DLG Enroll in a schedule close TEST-SV-12289 BT-REG-13 UNIT · 2020 · Test-SV-12289 BT-REG-13 Customer Schedule arrow_drop_down Send preventive maintenance notifications info_outline Cancel Enroll ["Schedule"] ["close","Cancel","Enroll"]
+DUMP 06-reg13-enrol-dialog
+SCHEDULES ["3sta Lines from Staging Heavy Duty - 9919","A1 Lines from Staging Heavy Duty - 9919","a12 Lines from Staging Heavy Duty - 9919","a12 (Copy) Lines from Staging Heavy Duty - 9919","A123 Lines from Staging Heavy Duty - 9919","comp1 Lines from Staging Heavy Duty - 9919","comp2 Lines from Staging Heavy Duty - 9919","CVIP Lines from Staging Lethbridge - 4310","Milos testing Lines from Staging Heavy Duty - 9919","MR Annual Safety Lines from Staging Heavy Duty - 9919","MR Annual Service Lines from Staging Heavy Duty - 9919","MR Brakes Lines from Staging Heavy Duty - 9919","MR Check 183C Schedule Lines from Staging Heavy Duty - 9919","MR Compliance Lines from Staging Heavy Duty - 9919","MR Covers Chain Lines from Staging Heavy Duty - 9919","MR Days 1800 check Lines from Staging Heavy Duty - 9919","MR Days Interval Lines from Staging Heavy Duty - 9919","MR Draft 183 Other Location Schedule Lines from Staging Heavy Duty - 9919","MR Dump Truck Lines from Staging Heavy Duty - 9919","MR Emissions Lines from Staging Heavy Duty - 9919","MR Engine Hours Lines from Staging Heavy Duty - 9919","MR Fixed Dates Lines from Staging Heavy Duty - 9919","MR Forklift Lines from Staging Heavy Duty - 9919","MR Generator Lines from Staging Heavy Duty - 9919","MR Heavy Duty Highway Tractor and Trailer Preventive Maintenance Program Lines from Staging Heavy Duty - 9919","MR helper reading history Lines from Staging Heavy Duty - 9919","MR Highway Tractor Lines from Staging Heavy Duty - 9919","MR Light Duty Lines from Staging Heavy Duty - 9919","MR Long Names Heavy Duty Tractor and Trailer PM Program Lines from Staging Heavy Duty - 9919","MR Monthly Check Lines from Staging Heavy Duty - 9919"]
+ENROL PICKED 3sta Lines from Staging Heavy Duty - 9919 Enroll in a schedule close TEST-SV-12289 BT-REG-13 UNIT · 2020 · Test-SV-12289 BT-REG-13 Customer Schedule arrow_drop_down Send preventive maintenance notifications info_outline Services on this schedule info_outline Service Last service (optional) 300k Needs mileage reading event Last service date Cancel Enroll
+DUMP 07-reg13-enrol-picked
+CONFIRM Enroll disabled false
+DUMP 08-reg13-asset-maintenance-after
+ENROLLED true
+ROWS 1 TEST-SV-12289 BT-REG-13 UNIT 2020 Test-SV-12289 BT-REG-13 Customer 300k Staging Heavy Duty - 9919 Jun 9, 2027 Calendar · needs mileage reading – Create work order more_vert
+DUMP 09-reg13-worklist-row
+CONTACT CARD Test-SV-12289 BT-REG-13 Customer TEST-SV-12289 BT-REG-13 UNIT · 2020 · 300k (403) 555 - 0513 Company telephone Call test-sv12289-bt-reg-13-customer@example.com Test-SV-12289 BT-REG-13 Contact · Not sent yet Send reminder Change contact ["Send reminder","Change contact"]
+DUMP 10-reg13-worklist-contact-card
+DUMP 11-reg13-reminder-email-window
+EMAIL WINDOW reg13-reminder closed: true buttons: ["close","Send Email"] ticks: [["true","Test-SV-12289 BT-REG-13 Contact test-sv12289-bt-reg-13-customer@example.com"]]
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+VENDOR CONTACT LABELS ["First name","Last name","Title","Department","Email","Telephone"] ["close","Save"]
+DEPT OPTS ["check Preferred","check Billing","check Accounting"]
+DUMP 01-reg13-vendor-contact-filled
+DUMP 02-reg13-vendor-contacts
+DUMP 03-reg13-po-email-window
+EMAIL WINDOW reg13-po closed: true buttons: ["close","Send Email"] ticks: [["true","Test-SV-12289 BT-REG-13 Vendor Contact test-sv12289-bt-reg-13-vendor@example.com"]]
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
