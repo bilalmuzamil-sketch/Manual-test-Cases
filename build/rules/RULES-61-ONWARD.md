@@ -5419,3 +5419,11 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 
 - "Step N" is the SAME N in the test's Steps section and in its Expected Results — never renumbered, merged or split; read both live before writing.
 - Every verdict ends with **"(Screenshot N)"** (or "Screenshots N, M"). Each picture's banner starts **"Screenshot N:"** and its file is named **`Screenshot-N-<what>.png`**, attached in number order, so a reader can match bullet → picture by number.
+
+## RULE 148 — THIRD AMENDMENT 2026-12-09: A STEP THAT DOES NOT MEET ITS EXPECTED RESULT SAYS "→ Failed (Screenshot N)" — THE SAME SHAPE AS A PASSED STEP
+
+**His words:** *"for the failed test cases, I need to know if a test case is failed then for which steps it is failed, such steps should say the same as --> Failed (Screenshots 1, 2, 3, 4, 5). So we can easily know which step has failed that test case and refer to the related screenshot, so make sure that everything is super clear when reading the results. The results should be human friendly always."*
+
+- Every step bullet ends with its own verdict and screenshot(s): **"→ Verified/Passed (Screenshot N)"** or **"→ Failed (Screenshot N)"** (or "→ Blocked (…) (Screenshot N)"). A failed step also says in a few plain words what happened instead.
+- The first line of a Failed result names the failed step(s) with their screenshots (keeps Rules 132/135: failing step first): e.g. **"Failed at Step 4 (Screenshot 7)."**
+- A step that failed but was accepted by a decision still reads **"→ Failed"**, followed by whose decision and its date — never relabelled as passed.
