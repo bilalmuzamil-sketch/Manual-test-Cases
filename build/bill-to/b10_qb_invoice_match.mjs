@@ -10,6 +10,6 @@ try { await p.goto('https://sandbox.qbo.intuit.com/login?deeplinkcompanyid=1', {
   fs.writeFileSync(`/tmp/intuit/qb-billto-${slug}.json`, JSON.stringify({ company: PICK, companyId: o.cid, cookies: dict })); fs.chmodSync(`/tmp/intuit/qb-billto-${slug}.json`, 0o600);
   await p.goto('https://sandbox.qbo.intuit.com/app/invoices', { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(18000);
   const t = await q.text(); o.numbers = [...new Set((t.match(/\b(S3|P3|S12289|S2|S\d|P\d)-\d{2,6}\b/g) || []))].slice(0, 40); o.prefixes = [...new Set(o.numbers.map(n => n.split('-')[0]))];
-  o.snip = t.replace(/bilal[^ ]*|Bilal/gi,'<name>').slice(0, 900); o.pic = await q.shot('invoices'); o.rows = [...t.matchAll(/\b((?:S3|P3|S12289)-\d{2,6})\b(.{0,120}?)\$([\d,]+\.\d\d)/g)].slice(0, 15).map(m => [m[1], m[3]]);
+  o.snip = t.replace(/Welcome, [^!]*!/g,'Welcome, <name>!').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'<email>').slice(0, 900); o.pic = await q.shot('invoices'); o.rows = [...t.matchAll(/\b((?:S3|P3|S12289)-\d{2,6})\b(.{0,120}?)\$([\d,]+\.\d\d)/g)].slice(0, 15).map(m => [m[1], m[3]]);
 } catch (e) { o.ERR = String(e).slice(0, 200); }
 fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await q.close(); process.exit(0);
