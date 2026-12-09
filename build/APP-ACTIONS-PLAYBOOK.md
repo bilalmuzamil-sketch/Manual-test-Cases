@@ -141,8 +141,14 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   `https://sandbox.qbo.intuit.com/app/homepage` opens signed in. Dismiss the cookie banner ("I Understand"). Find an invoice by number in the top
   search bar; the Invoices list hides anything older than its default "Last 3 months" date filter. Labels: `build/OBSERVED-UI-LABELS-qb1.md`.
 - **🆕🆕 QA LEAD'S QUICKBOOKS ACCESS GUIDE (9 Dec 2026, his words condensed; follow it before any QuickBooks look):**
-  **Staging** — ShopView https://app.staging.shopview.com/ ; QuickBooks https://qbo.intuit.com/ (regular sign-in, NOT the sandbox). Staging
-  Heavy Duty - 9919 → company **"STAGING Canada"** (verified by him). Any other staging location: confirm whether it is "STAGING Canada" or
+  **Staging — CORRECTED by the QA lead the same evening (his words):** *"For ShopView Staging Heavy Duty - 9919, sign in at
+  https://sandbox.qbo.intuit.com/ and select STAGING Canada. Before testing, match an already-exported ShopView transaction by document
+  number, date, and amount. For another location, verify its company separately. The login URL or company name alone does not prove the
+  connection."* Evidence he cites: Jira SV-11116 comments 82621 (Parth: 9919 connects to the STAGING Canada sandbox) and 82670 (Ayesha
+  verified transactions there). ⛔ SUPERSEDED, kept dated: "QuickBooks https://qbo.intuit.com/ (regular sign-in, NOT the sandbox)".
+  Measured 9 Dec 2026: the company that opens by default for this Intuit login is **"CAN Staging"** (sandbox; its invoices are numbered
+  S333-/SV01-/PV01-/S747-, none S2-), so it is NOT 9919's company. Staging "QB Location" is Canadian (shop code MQ123, numbers SMQ1-/SMQ123-),
+  its company not yet verified. Staging Any other staging location: confirm whether it is "STAGING Canada" or
   "STAGING US" before testing — do not assume the same mapping. **QA** — https://sandbox.qbo.intuit.com/ ; match the ShopView host AND the
   selected location's configured country: qb → QA US / QA CA · qb1 → QA 1 US / QA 1 CA · qb2 → QA 2 US / QA 2 CA (US company for a US
   location, CA for a Canadian one; check the country in ShopView, the location name can mislead). A ticket's own QA branch may have no
