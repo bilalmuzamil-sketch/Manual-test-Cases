@@ -58,3 +58,9 @@ At reading, the PRD page still showed last modified 2026-12-08T13:07Z (v24); v25
 |---|---|---|---|
 | 28 | a | (no note) | page account u_hlrk6pURDDfAp1g9DMgXyw, 2026-12-08T14:45:34Z (a different account from answers 1-27; the page gives no names; the QA lead confirmed "Chris has answered question 28") |
 PRD unchanged (v25, 13:42Z).
+
+## 9 Dec 2026: question 29 (read 9 Dec; raw copy questions-2026-12-07/answers-read-2026-12-09/)
+| # | Choice | Note (verbatim) | Saved |
+|---|---|---|---|
+| 29 | a | "Same call as question 21: Canada, the United States, New Zealand and Australia get the app's phone format; any other country keeps the digits as typed. PRD S3-R11 stays as written. Dipesh brings the tech plan's Phase 6 tests in line, and the SV-13856 developer check is corrected to name all four countries." | page account u_lN27UdEKyPOrfdXGWTexdQ, 2026-12-09T12:30:00Z |
+Effect: no case change (10005904, 10005905 already follow S3-R11). Sheet row 22 moved to group A.

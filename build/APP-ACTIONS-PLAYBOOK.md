@@ -1168,6 +1168,12 @@ with `sv_sso_session` and `cf_clearance` **byte-identical** to the set that was 
     `build/gap-rootcause-2026-07-31/REVERSE-DIFF-2026-07-31.md`.
 
 ## K. PRODUCTION access & fix-verification (SV-8721, proven 2026-07-29)
+- **PRODUCTION TECHNICIAN / LIMITED-PERMISSION SUBJECT — QA lead's instruction, 9 Dec 2026:** on production, when a case needs a
+  technician or a user with particular permissions, use the QA lead's tech test account **`bilal.muzamil+tech@shopview.com`**
+  (password from the QA lead; kept in `/tmp` only, never in the repo). It is active and confirmed, so it can sign in directly.
+  **New permissions needed:** change that account's permissions: first give ALL permissions and save, then remove every permission
+  except the ones required and save. **A different role needed:** first reset that role (Reset to Template) and save, then assign it.
+  Its own role is the system role "Technician" (shared by 160+ staff in the test org): put it back on Technician when done.
 One indexed block for verifying a bug fix on PRODUCTION (`app.shopview.com` / `api.shopview.com`).
 Terse entries; where the full detail already lives elsewhere in this playbook, this points there
 (consolidated, not duplicated). All proven live 2026-07-27→29 on the SV-8721 5-decimal side project.

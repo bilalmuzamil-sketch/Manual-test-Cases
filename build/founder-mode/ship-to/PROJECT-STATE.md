@@ -79,3 +79,4 @@ not shared yet).
 - Question 29 (phone format countries; plan Phase 6 tests and SV-13856 vs PRD S3-R11) added to the question page; nothing held.
 - Differences sheet: rows 22-27 on Findings and the settled tab (groups now A 4, B 7, C 13, D 3, E 1), Summary updated.
 - PowerTools: an svpt API key reaches /api/v1/test-plans; no API route found for md-viewer pages. Key kept in /tmp only.
+- 9 Dec 2026: question 29 answered (a); S3-R11 stands; no case change; sheet row 22 now group A; nothing waiting on Chris.
