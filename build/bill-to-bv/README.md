@@ -1,4 +1,4 @@
-# Bill To — build verification on QA site qb1 (prepared 9 Dec 2026; NOT started — waiting for the QA lead's go-ahead)
+# Bill To — build verification on QA site qb1 (DONE 9 Dec 2026, build v26.48.3-eb29626)
 
 **Order (QA lead, 9 Dec 2026):** "here is the QA account for Bill to and now we need to build verify the test cases for Bill to in TMS:
 https://qb1.qa.shopview.com/login … Just prepare and don't start now, start when I give you a go ahead."
@@ -22,4 +22,21 @@ https://qb1.qa.shopview.com/login … Just prepare and don't start now, start wh
 release-day tests "Yes, in this pass (Recommended)" (switch the 12 to staging per Rule 121, make Test-SV-12289 records there, write the
 before values in; QuickBooks / IBS / AccountingHub sides to ChatGPT); tests that get results during the pass: "No, update anyway"
 (no results guard this time; Vladimir's 25 still never changed — Rule 38).
-**Waiting for:** the go-ahead to start.
+**Go-ahead given 9 Dec 2026** ("Go Ahead, and be fast…"; later "Continue un attended", and full authority to unblock).
+
+## Result (9 Dec 2026)
+- Folder now holds **385 tests** (the source-check session on `claude/slack-session-setup-7v5itm` added 11, deleted duplicate 10005351 and
+  released the 10 Internal Work Orders tests during the day; its write record: `build/founder-mode/bill-to/verify-2026-12-09/WRITE-RECORD-2026-12-09.md`
+  on that branch). Run 62 = 385.
+- **351 ours written** in two guarded rounds + 3 small fixes (`apply/write-log-round1.jsonl` 303, `apply/write-log-round2.jsonl` 51 — 3 of them
+  re-writes to add the AccountingHub hold —, `apply/write-log-fix3.jsonl` 3); every write read back equal; run 62 moved to the new versions each time.
+  Round 1 skipped 37 that the source-check session had changed after my first read; round 2 planned them from a fresh read.
+- Final read-back (`apply/final_check.py`, `tms/bodies-final-2026-12-09.json`): all 351 carry the qb1 line — 310 "Last checked", 41 "Partly checked"
+  (what was not seen is named in the line). Markers: READY 327; HOLD customer portal 10; HOLD not manually testable (Public API) 7; HOLD
+  AccountingHub 4; HOLD Public API invoice creation 1; HOLD waiting on the PO 1; Not available (production comparison) 1.
+- Gates on the 351 (`apply/gates-final.txt`): **0 READY tests flagged**; the 11 flagged are HOLD tests (portal / Public API).
+- Not touched: Vladimir's 25 (Rule 38) and the 9 release-day tests the staging worker wrote (`staging-before/BEFORE-VALUES-2026-12-09.md`).
+- Labels seen: `build/OBSERVED-UI-LABELS-qb1.md` (qb1 + QuickBooks sandbox). Evidence `probe/q01`–`q21`, `qbo/z01`–`z04`.
+- Settings changed and restored on qb1: Internal Work Orders switched on to read its labels, then off again (q19, final state read back off).
+  Throwaway customers "Test-SV-12289 Payer" / "Test-SV-12289 Branch" made and deleted (q12–q14).
+

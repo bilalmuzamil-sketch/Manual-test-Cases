@@ -7,6 +7,26 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-09 — Bill To: what is waiting on you after the build check on the Bill To test site
+
+1. **One release-day invoice never reached QuickBooks on staging.** The "before" invoice made for the "sent before the release is not sent
+   again" test sits on the QuickBooks "not sent" report with a QuickBooks error, like every invoice staging made that day. Until it reaches
+   QuickBooks, that test cannot be run after the release. Options: (a) you or a developer press Export on it once staging's QuickBooks link
+   works — then the test stands as written; (b) we make a new "before" invoice later — costs a repeat of the setup. If nothing is done, the test
+   cannot be run on release day. My recommendation: (a). The helper that set it up tried Export once and was not allowed; I did not retry.
+2. **Staging is not connected to IBS**, so the release-day test about the IBS number on invoices cannot be checked after the release. Options:
+   connect IBS on staging, or keep the test on hold. Recommendation: connect it before Bill To reaches staging.
+3. **Three of Vladimir's release-day tests still say "production".** We never change his tests. Options: you or he switches them to staging;
+   or they stay as they are. Their staging records are already made (one is unfinished — see 4).
+4. **One of those (asset moved to a new owner) is half set up**: the asset could not be added to the new owner on staging (it warns that the
+   serial number is already used and does not add it). Someone has to add it by hand and make the new owner's work order before Bill To arrives.
+5. **The customer portal tests (10) cannot run on the Bill To test site** — the portal is reached only on staging; they are on hold for staging.
+6. **The Accounting module is not switched on for the Bill To test site**, so its 4 tests are on hold. Switch it on there, or run them later on staging.
+
+---REFERENCE--- TMS folder 10000025. Item 1: C10000846. Item 2: C10000857. Items 3–4: C10005191, C10005193, C10005194. Item 5: portal folder
+10000040 + C10005937, C10005938. Item 6: C10000848, C10000850, C10000851, C10000852. Detail: `build/bill-to-bv/README.md`,
+`build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md`.
+
 ## 2026-09-17 — the search test data: three things you already decided, recorded so nobody asks again
 
 **Nothing on this page needs anything from you.** It is here because a decision that lives only in one

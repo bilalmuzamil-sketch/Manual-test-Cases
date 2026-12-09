@@ -11,6 +11,7 @@ WOS = 'type its number in the search box at the top of the page and click its ro
 QBC = 'in QuickBooks, Customer Hub in the left menu, then Customers & leads; type the name in Search and click it'
 QBS = 'the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.")'
 STEP = [
+ (r'^Use a build that has Internal Work Orders \(internal customers and No Charge work orders\)\.$', lambda m: f'Internal Work Orders is turned on ({SET}; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").'),
  (r'^Open Customers\.$', lambda m: 'Click Customers in the top menu.'),
  (r'^Open the CSV file\.$', lambda m: "Open the downloaded CSV file from your browser's downloads list."),
  (r'^Open the credits of "(.+?)"( again)? on its customer page\.$', lambda m: f'Open the customer page of "{m[1]}"{m[2] or ""} ({CUST}), then click the Invoices tab (the "Issue Credit" button is there).'),
@@ -62,7 +63,6 @@ UNSEEN = [
  (r'"Remove as default Bill To"', 'the "Remove as default Bill To" window'),
  (r'OPEN PAYMENTS|Open Payments|OPEN DEPOSITS|Open Deposits|Go To Invoice|Reverse the deposit', 'the window that stops Reverse while payments or deposits are on the invoice'),
  (r'Change Bill To', 'the Credit Hold banner and its "Change Bill To" button'),
- (r'Convert to No Charge|Convert to Billable', 'the line menu items "Convert to No Charge" and "Convert to Billable"'),
  (r'Move Customers|Move 1 Customer', 'the Move Customers window'),
  (r'due maintenance service', 'a due maintenance service and the way a work order is made from it'),
  (r'On production', 'the production side of the comparison (this pass checked the QA site only)'),
@@ -96,7 +96,10 @@ def plan_case(k, c):
     m = re.search(r'<p>(AUTOMATION:[^<]*)</p>\s*$', e); assert m, k
     old = html.unescape(m.group(1)); new = old
     api = bool(re.search(r'Public API key|Public API documentation', ps))
+    ah = 'AccountingHub' in blob
+    if ah: unseen.append('AccountingHub (the Accounting module is not switched on for this test site)')
     if portal: new = PORTAL
+    elif ah and (old.startswith('AUTOMATION: Not available') or old == 'AUTOMATION: READY'): new = 'AUTOMATION: HOLD - the Accounting module (AccountingHub) is not switched on for this test site'
     elif api and old.startswith('AUTOMATION: Not available'): new = 'AUTOMATION: HOLD - not manually testable (developer/automated check only)'
     elif re.search(r'On production', st) and old.startswith('AUTOMATION: Not available'): new = 'AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026'
     elif old.startswith('AUTOMATION: Not available on Build to test Yet'): new = 'AUTOMATION: READY'

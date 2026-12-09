@@ -1,0 +1,13 @@
+ROW WORKFLOW Require Approval for New Lines When on, new work order lines require approval. When off, they are auto-approved STATE false
+AFTER TOGGLE Which customers are your own company? close Work orders for these customers are internal: no prices and no invoice; parts cost posts to the expense account of their category when you use QuickBooks or AccountingHub. Nothing is picked for you: your location is not always a customer, and the names can differ. Pick one or more, or do it later from the customer page. Customers arrow_drop_down You can flag more customers later from Edit Customer. You can change this any time: Customers > Edit Customer > Internal customer. Do This Later Save
+01-first-enable https://qb1.qa.shopview.com/administration/settings 545
+FAIL on locator.click: Timeout 12000ms exceeded.
+02-FAIL-on https://qb1.qa.shopview.com/administration/settings 545
+EC INTERNAL absent
+03-edit-customer-iwo-on https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders 546
+MORE N 10
+MENU 0 ["Audit Log","Timesheets (0)","Add Work Order Fee / Discount","Print Work Order","Delete Work Order"]
+MENU 1 ["Add Labor Fee / Discount"]
+MENU 2 ["Add Labor Fee / Discount"]
+04-wo-lines-iwo-on https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2957
+FINAL STATE false

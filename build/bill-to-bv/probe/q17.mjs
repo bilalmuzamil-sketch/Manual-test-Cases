@@ -1,0 +1,8 @@
+// Read only: Settings -> Work Orders tab (Internal Work Orders setting and its state); Edit Customer "Internal customer" field.
+import { start } from './lib.mjs';
+const OUT = 'q17'; const { page, dump, step, go, r } = await start(OUT, '/administration/settings');
+const T = s => (s || '').replace(/\s+/g, ' ').trim();
+await step('wosettings', async () => { await go('/administration/settings'); await page.waitForTimeout(2000); await page.locator('.q-tab').filter({ hasText: /^Work Orders$/ }).first().click({ force: true }); await page.waitForTimeout(2500); const t = T(await dump('settings-work-orders', true)); const i = t.indexOf('Internal Work Orders'); console.log('IWO', i >= 0 ? t.slice(i, i + 500) : 'absent');
+  const tg = page.locator('.q-toggle').filter({ has: page.locator('xpath=ancestor::*[contains(., "Internal Work Orders")][1]') }); console.log('TOGGLES', JSON.stringify(await page.locator('.q-toggle').evaluateAll(es => es.map(e => [e.getAttribute('aria-checked'), (e.closest('.row,.setting,div')?.innerText || '').replace(/\s+/g, ' ').slice(0, 80)])))); });
+await step('editcust', async () => { await go('/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders'); await page.waitForTimeout(2000); await page.locator('i:visible').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2500); const t = T((await page.locator('.q-dialog:visible').allInnerTexts()).join('|')); const i = t.indexOf('Internal'); console.log('EC INTERNAL', i >= 0 ? t.slice(i - 20, i + 250) : 'absent'); await dump('edit-customer'); await page.keyboard.press('Escape'); });
+await r.browser.close();
