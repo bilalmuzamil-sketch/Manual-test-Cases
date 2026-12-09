@@ -169,5 +169,5 @@ newest picture (question A).
 ## G. Counts
 
 84 screen/state rows (A): COVERED 77 (8 of them carry a CHANGE, 1 a CASE-NEEDED gap now drafted), OUT-OF-SCOPE 6, plus the 45 before
-pictures (V84). 20 element rows (B): 13 match, 3 differ and are closed (Warning capitals, M7, Invoices heading), 1 differs and is open
-(tooltip place, question A), 3 not drawn. 17 library sentences (E) classified. Unclassified 0. Open questions: 2 (QUESTIONS-C.md A, B).
+pictures (V84). 19 element rows (B): 13 match, 3 differ and are closed (Warning capitals, M7, Invoices heading), 1 differs and is open
+(tooltip place, question A), 2 not drawn. 17 library sentences (E) classified. Unclassified 0. Open questions: 2 (QUESTIONS-C.md A, B).
