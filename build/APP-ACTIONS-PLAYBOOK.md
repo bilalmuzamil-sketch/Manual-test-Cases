@@ -3339,8 +3339,9 @@ the owner to re-share the artefact with public/link access, or to hand over the 
 **⚠️ TOOLS NAMED BELOW — which exist in THIS copy (checked 2026-12-09):** `qa-branch-boot.mjs`,
 `ensure_bridge.sh`, `staging-admin.mjs` are **present**. **`signin_check.mjs`, `qb_link_map.mjs`,
 `build/bill-to/b05_qb_pick.mjs`, `build/bill-to/b14_qb_host_invoices.mjs` are ABSENT from this copy** —
-they live in another session's copy. Use them as a description of what to do, not as commands that will
-run here, until they are brought in.
+they live in another session's copy — found on **`origin/claude/build-verification-setup-aieu36`** and
+**`origin/claude/test-execution-defects-cdrjsq`** (2026-12-09). Use them as a description of what to do,
+not as commands that will run here, until they are brought in.
 
 ### T.0 · The two first commands (in the copy that has them, ~1–3 minutes)
 
