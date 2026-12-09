@@ -1,0 +1,7 @@
+Blocked at Step 5 (Screenshot 5) — tested on the QA site qb1, 9 Dec 2026.
+- Steps 1 to 3: in the second tab Change Customer moves work order BT-S7-28 to "BT-S7-28 New" → Verified/Passed (Screenshots 1, 2, 3)
+- Step 4: the first tab still shows the Finance tab with "Create Invoice" → Verified/Passed (Screenshot 4)
+- **Step 5: clicking "Create Invoice" on the old page is not refused - the invoice INV-S12289-19945 is created and the payment window opens → Blocked (Screenshot 5)**
+- Step 6: after reload the work order is Invoiced; the invoice is billed to "BT-S7-28 New", the customer the work order now has (Screenshot 6).
+- Why Blocked and not Failed: this test cites the tech plan, rule D20. The tech plan itself is behind a Google sign-in I cannot open. The only readable statement of D20, in Jira SV-13231 (https://shopview.atlassian.net/browse/SV-13231, Board Backlog), says: "A Bill To change while Create Invoice runs: the invoice and its balance land on the current Bill To's account (tests cover the re-lock, tech plan D20)." That is what happened here, so the build may be right and the test's "refused" may be wrong.
+- Waiting for the QA lead (asked 9 Dec 2026): a copy of tech plan D20, or his decision. No ticket raised.

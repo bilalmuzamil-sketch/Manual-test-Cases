@@ -1,0 +1,7 @@
+Blocked at Step 6 (Screenshot 4) — tested on the QA site qb1, 9 Dec 2026.
+- Steps 1 to 4: the payer "BT-S7-19 Payer" is put on Credit Hold and saved → Verified/Passed (Screenshots 1, 2)
+- Step 5: work order BT-S7-19-3 (Complete) shows "Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold" → Verified/Passed (Screenshot 3)
+- **Step 6: work order BT-S7-19-1 is Invoiced and shows no Credit Hold banner at all - not "This customer is on Credit Hold!" - and no "Change Bill To" → Blocked (Screenshot 4)**
+- The live site today shows no Credit Hold banner on an invoiced work order either, while a Complete one shows it (Screenshots 5, 6).
+- Why Blocked and not Failed: PRD v28 S7-N4 says "Once invoiced, the banner reads as today and shows only when the invoice's Bill To is on Credit Hold". "As today" means no banner on an invoiced work order; "shows only when the invoice's Bill To is on Credit Hold" (and the 2 Dec change note "an invoiced banner follows the invoice's Bill To") reads as the banner showing here. Same question as test 296711.
+- Waiting for the QA lead's decision (asked 9 Dec 2026). No ticket raised.

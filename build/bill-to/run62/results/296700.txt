@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: the customer's own Credit Hold does not block an invoice billed to someone else → Verified/Passed (Screenshots 3, 4, 5)
+- Step 1: work order BT-S7-17-2 (bills itself) shows the banner "This customer is on Credit Hold!" → Verified/Passed (Screenshot 1)
+- Step 2: work order BT-S7-17-1 (billed to "BT-S7-17 Payer") shows neither that banner nor a banner starting "Cannot invoice. The Bill To customer" → Verified/Passed (Screenshot 2)
+- Step 3: "Create Invoice" is enabled → Verified/Passed (Screenshot 3)
+- Step 4: the invoice INV-S12289-19932 is created and listed on the Finance tab → Verified/Passed (Screenshot 4)
+- Step 5: the PDF the print icon opens has a "Bill To" block naming "BT-S7-17 Payer" → Verified/Passed (Screenshot 5)
