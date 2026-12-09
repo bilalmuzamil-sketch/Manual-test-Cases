@@ -2,9 +2,10 @@
 SHARED BY THE QA LEAD ON 2026-12-09, saved VERBATIM below the line (his text, not edited).
 Read it as FACTS about sign-in and QuickBooks (Rule 114: facts may be shared, rules may not).
 Notes added by this session (2026-12-09), outside his text:
-  * NOT IN THIS COPY YET: build/testing-tools/signin_check.mjs, build/testing-tools/qb_link_map.mjs,
-    build/bill-to/b05_qb_pick.mjs, build/bill-to/b14_qb_host_invoices.mjs. They were written by
-    another session; check `git ls-remote` / another branch for them before relying on them here.
+  * The four tools it names (signin_check.mjs, qb_link_map.mjs, build/bill-to/b05_qb_pick.mjs,
+    build/bill-to/b14_qb_host_invoices.mjs) and their helper build/credit-terms/run66/qblib.mjs were
+    COPIED into this branch on 2026-12-09 from claude/test-execution-defects-cdrjsq (commit 7c5df9e4).
+    How to fetch them again: build/APP-ACTIONS-PLAYBOOK.md §T.
   * IN THIS COPY: build/testing-tools/qa-branch-boot.mjs (bootOrigin), staging-admin.mjs, ensure_bridge.sh.
   * "Rule 138", "L0758", "L0746" below are another copy's numbering. The instructions in this note come
     from the QA lead himself, and are followed as his instructions, not as that copy's rules.

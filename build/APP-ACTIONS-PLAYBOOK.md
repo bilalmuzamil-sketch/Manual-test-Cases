@@ -3320,3 +3320,33 @@ the owner to re-share the artefact with public/link access, or to hand over the 
 
 **Worked example, including what the sign-in wall looks like:**
 `build/what-why/BLOCKED-design-artifact-2026-10-13.md` + `build/what-why/design-2026-10-13/`.
+
+## §T — SIGN-IN AND QUICKBOOKS TOOLS: where they come from and how to fetch them (2026-12-09)
+
+**The guide:** `build/QUICKBOOKS-AND-SIGN-IN-GUIDE-2026-12-09.md` (the QA lead's note, verbatim).
+**Where the tools were written:** another session's branch **`claude/test-execution-defects-cdrjsq`**,
+commit `7c5df9e4` (2026-12-09). **Copied into this branch on 2026-12-09, unchanged**, so they run here:
+
+| File | What it does |
+|---|---|
+| `build/testing-tools/signin_check.mjs` | Which ShopView sign-ins work right now (Staging, qb, qb1, qb2; `EXTRA=sv12345` adds a branch). Exit 0 = Staging admin works |
+| `build/testing-tools/qb_link_map.mjs` | Every location: country · linked to QuickBooks? · newest invoices |
+| `build/bill-to/b05_qb_pick.mjs` | Picks a QuickBooks company from "Choose your company" (`PICK=`), searches its Customers list |
+| `build/bill-to/b14_qb_host_invoices.mjs` | Lists invoices by prefix on either QuickBooks host (`HOST=qbo\|sandbox`, `PICK=`, `WHICH=`, `PFX=`) |
+| `build/credit-terms/run66/qblib.mjs` | Helper the two QuickBooks scripts import (starts a browser from the saved Intuit session; never signs in) |
+
+**To fetch them again from that branch** (a shallow clone has only its own branch, so fetch first):
+```
+git fetch --depth=1 origin claude/test-execution-defects-cdrjsq:refs/remotes/origin/claude/test-execution-defects-cdrjsq
+git show origin/claude/test-execution-defects-cdrjsq:build/testing-tools/signin_check.mjs > build/testing-tools/signin_check.mjs
+# same for qb_link_map.mjs, build/bill-to/b05_qb_pick.mjs, build/bill-to/b14_qb_host_invoices.mjs,
+# build/credit-terms/run66/qblib.mjs
+```
+**Traps:**
+- **Proven here 2026-12-09:** `signin_check.mjs` with a dummy cookie read the live API hosts (qb → sv13884api ·
+  qb1 → sv12289api · qb2 → sv13102api) and refused every sign-in (401), exit 1 — the expected answer for a dead cookie.
+- `qb_link_map.mjs` calls `change-location` for each workplace it reads, so the signed-in user's current
+  location on that site moves. It writes nothing to QuickBooks or TestRail.
+- The QuickBooks scripts write their output folders (`b05-*`, `b14-*`) INSIDE `build/bill-to/`. QuickBooks
+  pages show the QA lead's name and email — **never `git add` those folders** (public repo, Rule 82).
+- Messages printed by these tools mention "Rule 138" — that is another copy's numbering; read it as a fact.
