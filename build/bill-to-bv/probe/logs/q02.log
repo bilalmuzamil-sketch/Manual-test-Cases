@@ -1,0 +1,17 @@
+no DEV MODE "Admin" button on qb1 after 30s — STOP
+WOBTN ["Search","Assigned to me","Asset on Site keyboard_arrow_down","","Create Work Order","location_on","content_copy"]
+FIRST WO S3-19771
+WOURL https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines
+01-work-order https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2928
+02-customer-card-expanded https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2957
+CARD LABELS [] | aria []
+BILLTO FIELD 0
+WOMENU ["Audit Log","Timesheets (0)","Add Work Order Fee / Discount","Print Work Order","Delete Work Order"]
+AUDIT DLG "Work Order Log search Search close Event User Line Details Date arrow_drop_up Time Part deleted Christina Lee Perform - Sunrise PM inspection Deleted: 112630N1 - Aliquam cumque numquam culpa. Dicta er"
+03-audit-log https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 4608
+04-finance https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/finance 2876
+FINBTN ["more_vert","get_app","email","print","settings","Add Deposit","Request IBS Approval","Create Invoice"]
+FAIL partsale locator.click: Timeout 12000ms exceeded.
+05-FAIL-partsale https://qb1.qa.shopview.com/parts/part-sales?status=estimate&status=approved 2399
+FAIL asset locator.click: Timeout 12000ms exceeded.
+06-FAIL-asset https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/vehicles 1665

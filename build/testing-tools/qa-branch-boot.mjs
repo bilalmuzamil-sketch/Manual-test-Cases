@@ -98,6 +98,10 @@ export async function bootOrigin({ app, apiHost, ssoFile, label = app, route = '
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, ignoreHTTPSErrors: true });
   // host-only on BOTH hosts, never a leading dot / parent domain (trap 2)
   await ctx.addCookies([{ ...sso, domain: APIH }, { ...sso, domain: APPH }]);
+  // 2026-12-09 (qb1): some QA sites sit behind the auth.qa.shopview.com gate, which only sees the cookie on the PARENT domain.
+  // Opt in with SSO_GATE_DOMAIN=.qa.shopview.com; without it nothing changes (host-only, trap 2). Measured: qb1 host-only ->
+  // Google sign-in; parent-domain -> qb1 /login with the DEV MODE quick-login panel.
+  if (process.env.SSO_GATE_DOMAIN) await ctx.addCookies([{ ...sso, domain: process.env.SSO_GATE_DOMAIN }]);
 
   const page = await ctx.newPage();
   page.setDefaultTimeout(60000);
