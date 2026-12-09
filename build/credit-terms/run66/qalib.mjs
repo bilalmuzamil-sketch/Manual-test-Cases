@@ -1,7 +1,7 @@
 // qalib.mjs — 4 Dec 2026: browser on the QA site sv-11638-credit-te-fedc26 with the QA lead's cookies (/tmp/qa-cookies/sv11638-full.json), through the local bridge.
 // Cookies are host-only on the app host and on any API host the page calls (learned on first load). Sign-in / sign-out / location-change calls are blocked.
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
-export async function qaStart(OUT) { fs.mkdirSync(OUT, { recursive: true }); const c = JSON.parse(fs.readFileSync('/tmp/qa-cookies/sv11638-full.json', 'utf8')); const HOST = c.host;
+export async function qaStart(OUT) { fs.mkdirSync(OUT, { recursive: true }); const c = JSON.parse(fs.readFileSync(process.env.QAFILE || '/tmp/qa-cookies/sv11638-full.json', 'utf8') /* 9 Dec: QAFILE picks another QA site (Bill To: /tmp/qa-cookies/qb1-full.json) */); const HOST = c.host;
   const browser = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: Number(process.env.DPR || 1), timezoneId: process.env.TZID || 'Asia/Karachi', ignoreHTTPSErrors: true, acceptDownloads: true /* TZID: run the browser on the location's zone (Rule 125: browser and location must match) */ });
   const add = async (domain) => ctx.addCookies((process.env.CK || 'sv_sso_session,PHPSESSID').split(',').filter((n) => c[n]).map((name) => ({ name, value: c[name], domain, path: '/', secure: true, sameSite: 'None' })));

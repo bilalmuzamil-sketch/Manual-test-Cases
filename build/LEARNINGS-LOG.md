@@ -924,3 +924,10 @@
 - I first recommended Failed (reading S1-N1 as about users WITHOUT Finance); after his guidance the recommendation became Passed, and he approved it.
 - Posted: main result 88443 (8 screenshots) and extra-check result 88444 (Screenshots 9-11) on run 66 item 333871. Texts `run66/R-s25-comment.txt`, `run66/R-s27-extra.txt`. Rule 149 + template `build/skills/RESULT-COMMENT-FORMAT.md` updated.
 - #results #rule-149 #prd-contradiction → L0765, L0764
+
+## L0767 — 2026-12-09 — Bill To (TMS run 62) prep: QA site qb1 via QAFILE, stories all Open, QuickBooks cookie set did not open the company
+- QA lead 9 Dec: Bill To testing on **qb1.qa.shopview.com** (cookies sv_sso_session/PHPSESSID/cf_clearance → `/tmp/qa-cookies/qb1-full.json` with `host`); `qalib.mjs` now takes `QAFILE=` (default unchanged). Signed in as admin@shopview.com (administrator, 43 perms), build v26.48.3-eb29626, API host sv12289api.qa.shopview.com, locations South Dallas Service Center + Fort Worth Fleet Center.
+- TMS: open run **62 "Bill To - Execution"**, 384 tests (5 pages of 100 — the first read stopped at 300), cases folder 10000025. Finding the run: `GET /projects/1/runs?per_page=100`; sections: `GET /projects/1/sections/tree`.
+- Jira: epic SV-12289 Ready for Development; all 19 stories (SV-12303…12321) **Open** ⇒ Rule 112 applies to any failure until they move.
+- His QuickBooks cookie export (company 9341457694439760, "Fort Worth Fleet") went to the Intuit "Let's get you in to QuickBooks" page even with all 78 cookies (incl. Akamai `_abck/bm_*`) and the deeplink — unlike the 7 Dec export that worked. Not retried; ask for a fresh export when the QuickBooks tests come up.
+- State: `build/bill-to/PROJECT-STATE.md`. #bill-to #tms #qa-site #quickbooks → L0758, L0719
