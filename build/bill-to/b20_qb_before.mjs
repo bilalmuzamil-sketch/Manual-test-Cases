@@ -1,0 +1,19 @@
+// b20_qb_before.mjs — 9 Dec 2026 (QA lead: take every "before" value from QuickBooks AND ShopView before Bill To reaches Staging). Read-only.
+// Staging's QuickBooks company is the sandbox "STAGING Canada" (cid 9341456794918254; holds Staging Heavy Duty's S2-… invoices — b10/b14).
+// For each before-release invoice number (NUMS) it searches the Invoices list, counts rows with that exact number, reads customer + amount,
+// opens the invoice and keeps its page text (customer, total, any "last modified"/history line). Pictures go to the scratchpad only (QuickBooks
+// screens are never committed); facts (no names of people, no emails) to b20/out.json.
+import { qbStart } from '../credit-terms/run66/qblib.mjs'; import fs from 'fs';
+const HOST = 'https://sandbox.qbo.intuit.com'; const PICK = 'STAGING Canada'; const OUT = process.env.PICS || '/tmp/claude-0/-home-user-Manual-test-Cases/126e0959-4bca-54ed-8b95-71a191ca38d1/scratchpad/b20/'; process.env.ALLOWSIGNIN = '1';
+const NUMS = (process.env.NUMS || 'S2-43583').split(','); const red = (t) => t.replace(/Welcome, [^!]*!/g, 'Welcome, <name>!').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>');
+const q = await qbStart(OUT, process.env.WHICH || 'billto-staging-canada'); const p = q.page; const o = { at: new Date().toISOString(), PICK, found: {} };
+try { await p.goto(`${HOST}/login?deeplinkcompanyid=1`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); o.chooser = red(await q.text()).match(/QuickBooks Online (.*?) Use a different account/)?.[1] || null;
+  if (o.chooser) { await p.getByText(PICK, { exact: true }).first().click(); await p.waitForURL(/qbo\.intuit\.com\/app/, { timeout: 90000 }).catch(() => {}); await p.waitForTimeout(12000); }
+  const ck = await p.context().cookies(); o.cid = ck.find((c) => c.name === 'qbo.currentcompanyid')?.value; o.company = (red(await q.text()).match(/Skip to Main Content (.{0,40}?) (B|C) Create/) || [])[1]; o.url = p.url().replace(/\?.*/, '');
+  if (o.cid !== '9341456794918254') throw new Error('not STAGING Canada: ' + o.cid + ' ' + o.company);
+  for (const n of NUMS) { await p.goto(`${HOST}/app/invoices`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); const s = p.locator('main input[placeholder*="earch"]:visible, [role=main] input[placeholder*="earch"]:visible, input[placeholder*="earch"]:visible:not(#vendor-search-handler)').first(); const inputs = await p.locator('input[placeholder]:visible').evaluateAll((es) => es.map((e) => e.placeholder + '|' + (e.id || '')).slice(0, 8)); const r = { search: await s.count(), inputs };
+    if (r.search) { await s.fill(n.split('-')[1]); await p.keyboard.press('Enter'); await p.waitForTimeout(8000); } const t = red(await q.text()); r.rows = [...t.matchAll(/(\d\d\/\d\d\/\d\d) ([A-Z]{1,3}\d*-\d{1,6}) (.{1,60}?) (-?\$[\d,]+\.\d\d)/g)].filter((m) => m[2] === n).map((m) => ({ date: m[1], num: m[2], customer: m[3], amount: m[4] })); r.count = r.rows.length; r.pic = await q.shot(n + '-list');
+    if (r.count) { const link = p.getByText(n, { exact: true }).first(); await link.click().catch(() => {}); await p.waitForTimeout(12000); const it = red(await q.text()); r.invoice = { url: p.url().replace(/\?.*/, '').replace(/txnId=\d+/, ''), txn: (p.url().match(/txnId=(\d+)/) || [])[1], text: it.slice(0, 1400), modified: (it.match(/(Last modified|Modified|Created).{0,80}/i) || [])[0] }; r.pic2 = await q.shot(n + '-invoice'); }
+    o.found[n] = r; fs.mkdirSync('b20', { recursive: true }); fs.writeFileSync('b20/out.json', JSON.stringify(o, null, 1)); console.log(n, JSON.stringify(r).slice(0, 400)); }
+} catch (e) { o.ERR = String(e).slice(0, 300); }
+fs.mkdirSync('b20', { recursive: true }); fs.writeFileSync('b20/out.json', JSON.stringify(o, null, 1)); console.log('END', o.cid, o.company, o.ERR || ''); await q.close(); process.exit(0);
