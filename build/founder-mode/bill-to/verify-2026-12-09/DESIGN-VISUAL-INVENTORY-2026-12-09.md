@@ -2,7 +2,7 @@
 
 Rule 126 / skill 21 §4b. The design is 8 boards of captions around **150 real screenshots and PDF renders** (131 placed on boards, 19
 files in `shots/` that no board shows). The look is read from the pictures: every one of the 150 was viewed (139 at half size in 2x2
-contact sheets with the file name under each, `_c_montage/m00-m34.png`, orph1-2; the ones a verdict turns on were viewed or cropped at
+contact sheets with the file name under each (rebuild them with `python3 _c_tools/make_montages.py`; not kept, 30 MB); the ones a verdict turns on were viewed or cropped at
 full size: `after-p2-long-bill-to-hover.png`, `after-p4-legacy-estimate-billed-to-other.png`, the Invoices tab headings
 (`_c_montage/crop-headers.png`, current vs 1 Dec copy) and the reverse window buttons (`_c_montage/c3.png`).
 `design_visual_inventory.py` was not run: it renders component boards (and caches under /tmp, which this worker may not touch); these
