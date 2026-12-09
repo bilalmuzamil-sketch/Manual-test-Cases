@@ -31,3 +31,9 @@ sheet-values-2026-12-09.json. The TMS and Google Sheets writes themselves had fi
 - PRD and tech plan differences sheet 1HC8SYjbSGHTqBeLKRlhmIhRFfmFEJh26nbuZgTwrfiE: Summary A1:B16; settled tab 51 rows (A5:I55),
   totals row 57; Findings 50 rows (A4:I53), TP-29, TP-34 and TP-46 same meaning (Summary only). Read back: row ids complete on both tabs.
   The sheet is the record of its values (the local JSON copy was lost in the restart).
+
+## Rule 142 check after everything (fresh snapshot, compared with held-folder-2026-12-09/results-snapshot-after.json)
+- results-snapshot-after-all-2026-12-09.json: 385 cases, 29 runs, 7,314 run entries, 0 results anywhere.
+- Entries gone: 9, all 10005351 (the deleted duplicate): run 62 and the nightly runs 63, 64, 65, 67, 68, 69, 71, 72. Every one was
+  untested, unassigned and had no result, so deleting the case removed nobody's result, status, comment or assignee.
+- Entries added: 11, all in run 62 (10005937-10005947). Nothing else changed.
