@@ -1,0 +1,1331 @@
+{
+ "made": "2026-12-09, worker B, read only",
+ "scope_folders": [
+  "API - Public API Bill To on work orders and invoices",
+  "AccountingHub",
+  "Customer portal",
+  "Customer, Bill To and Remit Payment To on invoices and estimates",
+  "IBS and invoice export",
+  "Invoice email to the Bill To",
+  "Invoicing to the Bill To",
+  "QuickBooks sync",
+  "Receivables follow the Bill To",
+  "Reverse and invoice again",
+  "Totals and balances follow the Bill To"
+ ],
+ "cases_in_scope": 139,
+ "counts": {
+  "CONFIRMED": 131,
+  "CHANGE": 8,
+  "NEW": 5
+ },
+ "sources": "PRD Confluence 1003585538 v27 (2026-12-08); Jira SV-12289 + 19 stories + 10 tasks read 2026-12-09; tech plan rev 4; design 1796737277-68ef (VF/design-current); Chris answers 2 Dec; Slack thread 8 Dec",
+ "not_drafted_on_purpose": [
+  "S10-R9 / M5 (payment using another customer's deposit or credit) and AccountingHub-sent payments: the payment window offers only the paying customer's own deposits and credits, so a manual tester cannot force it (NO-MANUAL since 9 Nov); developer check only.",
+  "S7-R10 (any capitalization of Credit Hold) and S16-E1 (charge-then-refund window): not reachable by hand.",
+  "Portal webhook payload and the deposit-check endpoint (SV-13233), AccountingHub contracts gate, CodedError keys, whole-row readers (D22): developer-only."
+ ],
+ "rows": [
+  {
+   "tms_id": 10000861,
+   "title": "Public API work orders and invoices add the Bill To and keep the customer fields",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "bill_to_company_id on WO and invoice; customer fields unchanged; existing bill_to block names the Bill To.",
+   "source_places": "PRD v27 S19-R7; SV-13234; tech plan Phase 7 'effective, never null'"
+  },
+  {
+   "tms_id": 10000864,
+   "title": "Public API lists filter by Bill To and refuse a malformed id",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Bill To filter on both lists; malformed id refused (400).",
+   "source_places": "PRD v27 S19-R8; SV-13234 'a bad id → 400'"
+  },
+  {
+   "tms_id": 10000866,
+   "title": "The Public API per-customer invoice list stays by the customer the work was for",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Per-customer invoice list stays by the customer.",
+   "source_places": "PRD v27 S19-R7"
+  },
+  {
+   "tms_id": 10000868,
+   "title": "The Public API changelog announces the Bill To addition",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Changelog entry.",
+   "source_places": "PRD v27 S19-R9; SV-13234"
+  },
+  {
+   "tms_id": 10000869,
+   "title": "Public API refuses an invoice when the Bill To is on Credit Hold or needs a PO",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD: Public API invoice create is switched off today; refusal on payer's Credit Hold / PO.",
+   "source_places": "PRD v27 S19-R10, Integrations; tech plan FYI (24 Nov)"
+  },
+  {
+   "tms_id": 10000871,
+   "title": "Public API cannot set a work order's Bill To or read a customer's saved default",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Public API cannot set Bill To or read the saved default.",
+   "source_places": "PRD v27 S19-N3, Out of Scope"
+  },
+  {
+   "tms_id": 10005349,
+   "title": "A work order created through the Public API starts billed to the saved default",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Public API work order create applies the saved default.",
+   "source_places": "PRD v27 S3-R6, S19-R7; tech plan Phase 3 ServiceWorkOrderOpener 'covers ... Public API WO create'"
+  },
+  {
+   "tms_id": 10005350,
+   "title": "The Public API accepts a Bill To contact as authorizer and refuses others",
+   "folder": "API - Public API Bill To on work orders and invoices",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Public API authorizer accepts a Bill To contact, refuses others.",
+   "source_places": "PRD v27 S4-R3, S4-N3; tech plan Phase 3 WorkOrderAuthorizerChanger 'shared with Public API PATCH'"
+  },
+  {
+   "tms_id": 10000852,
+   "title": "A self-billed invoice reaches AccountingHub on its own customer",
+   "folder": "AccountingHub",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed invoice reaches AccountingHub on its own customer.",
+   "source_places": "PRD v27 S18-N1"
+  },
+  {
+   "tms_id": 10005190,
+   "title": "A credit from a payer's invoice reaches AccountingHub under the payer",
+   "folder": "AccountingHub",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: credit reaches AccountingHub under the payer. Format kept.",
+   "source_places": "PRD v27 S18-R5"
+  },
+  {
+   "tms_id": 10000848,
+   "title": "A bill-to invoice reaches AccountingHub and its AR aging under the payer",
+   "folder": "AccountingHub",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Bill-to invoice and AR aging under the payer in AccountingHub.",
+   "source_places": "PRD v27 S18-R1..R3, Integrations; design Main 'What is not shown' (v4 event note gone, now matches PRD)"
+  },
+  {
+   "tms_id": 10000850,
+   "title": "Reverse keeps the AccountingHub reversal and the new invoice arrives as new",
+   "folder": "AccountingHub",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Reverse keeps the AccountingHub reversal; re-issue arrives as new.",
+   "source_places": "PRD v27 S18-R4, Key Decisions 'Invoiced means locked'"
+  },
+  {
+   "tms_id": 10000851,
+   "title": "A deposit, invoice and payment reach AccountingHub under the payer's account",
+   "folder": "AccountingHub",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Old step 3 was conditional ('also using the deposit if the invoice does not already show it applied'); tech plan D21 auto-apply.",
+   "source_places": "PRD v27 S18-R1, S18-R5; tech plan rev 4 D21; Rule 135"
+  },
+  {
+   "tms_id": 10000832,
+   "title": "The payer's portal contact can pay its invoice and sees no other job",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer's portal contact sees and can pay; not the customer's other jobs or assets.",
+   "source_places": "PRD v27 S16-R1, S16-R5, Story 16 release dependency"
+  },
+  {
+   "tms_id": 10000838,
+   "title": "A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Deposit link with Bill To unchanged lands on the payer.",
+   "source_places": "PRD v27 S16-R6, S10-R2"
+  },
+  {
+   "tms_id": 10000839,
+   "title": "A self-billed customer's portal contact sees Pay and no Billed to line",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed portal unchanged.",
+   "source_places": "PRD v27 S16-N1"
+  },
+  {
+   "tms_id": 10005188,
+   "title": "The payer's portal contact pays several invoices, including one for other work",
+   "folder": "Customer portal",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: pay several includes only what the viewer's customer owes. Format kept.",
+   "source_places": "PRD v27 S16-R4, S16-R1"
+  },
+  {
+   "tms_id": 10000833,
+   "title": "The customer's contact sees bill-to invoices read-only and pays only its own",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Customer's contact sees 'Billed to [Bill To]' read-only; stress names.",
+   "source_places": "PRD v27 S16-R2, S16-R4, section 8 Portal; LESSONS L-21"
+  },
+  {
+   "tms_id": 10000834,
+   "title": "The invoice created email goes to the payer's portal contact, not the customer's",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Invoice created email only to the payer's portal contacts.",
+   "source_places": "PRD v27 S16-R3"
+  },
+  {
+   "tms_id": 10000837,
+   "title": "A deposit link paid after the Bill To changed is refused and records nothing",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "G3 refusal after Bill To change; nothing recorded.",
+   "source_places": "PRD v27 S16-R6, S16-R7, G3"
+  },
+  {
+   "tms_id": 10005345,
+   "title": "A deposit link paid after Change Customer on an invoiced work order goes through",
+   "folder": "Customer portal",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Invoiced WO: link accepted because the invoice's Bill To did not change.",
+   "source_places": "PRD v27 S16-R7 (v22), S5-R1a, S6-R1; Chris answer 19; SV-13232"
+  },
+  {
+   "tms_id": 10000753,
+   "title": "An invoice billed to someone else prints Customer, Bill To and Remit boxes",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Modern three boxes, Customer address lines, no phone/unit, Remit rightmost, no Ship To.",
+   "source_places": "PRD v27 S8-R1..R5, S8-R9, S7-R1; design ServiceFor 'This build Modern'"
+  },
+  {
+   "tms_id": 10000755,
+   "title": "An estimate billed to someone else prints Customer, Bill To and Remit boxes",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Modern estimate prints the three boxes.",
+   "source_places": "PRD v27 S8-R2, S8-R5, S8-R8"
+  },
+  {
+   "tms_id": 10000758,
+   "title": "The Customer block drops missing address parts and prints the name alone",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Missing address parts drop out; name alone with no address.",
+   "source_places": "PRD v27 S8-R3"
+  },
+  {
+   "tms_id": 10000762,
+   "title": "A part sale invoice with a vehicle prints no unit or model in the Customer box",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part sale invoice with vehicle: no unit/model in Customer box.",
+   "source_places": "PRD v27 S8-R4, S8-R5, S8-R8"
+  },
+  {
+   "tms_id": 10000763,
+   "title": "A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part sale invoice without vehicle prints the three boxes.",
+   "source_places": "PRD v27 S8-R5, S8-R8"
+  },
+  {
+   "tms_id": 10000764,
+   "title": "A batch invoice gives only the invoice billed to someone else a Customer block",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Batch invoice: Customer block only on the bill-to page, middle centered, 'Remit Payment To' heading.",
+   "source_places": "PRD v27 S8-R6 (v18 centering), S8-R7, S8-R8, S8-N1"
+  },
+  {
+   "tms_id": 10000766,
+   "title": "A self-billed invoice keeps one joined Bill To and Remit box",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed modern keeps joined Bill To/Remit box with divider, with bill-to contrast.",
+   "source_places": "PRD v27 S8-N1, S8-R1, S8-R5; design ServiceFor 'Pays for itself: unchanged'"
+  },
+  {
+   "tms_id": 10001759,
+   "title": "An invoice keeps its saved customer name and address after a rename",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Invoice keeps saved customer name/address after rename and after Change Customer.",
+   "source_places": "PRD v27 S8-R10, S7-E1"
+  },
+  {
+   "tms_id": 10005175,
+   "title": "A self-billed invoice keeps one Bill To block after Change Customer",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case (our format since 1 Dec): self-billed invoice keeps one Bill To block after Change Customer. Format kept (Rule 143).",
+   "source_places": "PRD v27 S8-R10, S8-N1, S6-N1"
+  },
+  {
+   "tms_id": 10005176,
+   "title": "A payer with the same name as the customer still gets a separate Customer block",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: same name still gets a Customer block (by customer, not name). Format kept.",
+   "source_places": "PRD v27 S8-R2; tech plan Accepted 4"
+  },
+  {
+   "tms_id": 10000926,
+   "title": "Modern prints no Remit Payment To box when the location has no Remit To",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Modern: no Remit box when the location has no Remit To.",
+   "source_places": "PRD v27 S8-R5, S8-N1"
+  },
+  {
+   "tms_id": 10000935,
+   "title": "A batch invoice prints no Remit Payment To when the location has no Remit To",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Batch: no Remit Payment To when none is set.",
+   "source_places": "PRD v27 S8-R8, S8-N1"
+  },
+  {
+   "tms_id": 10000767,
+   "title": "An invoice created before the release prints no Customer block after it",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD (production after release): pre-release invoice prints no Customer block; Rule 141 conditions named.",
+   "source_places": "PRD v27 S8-N2; Rule 141"
+  },
+  {
+   "tms_id": 10001762,
+   "title": "Design: Long and special-character names stay inside their address blocks",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Design: stress names stay inside the blocks on modern and legacy (L-21). Look case placed in this folder; C owns the design folder.",
+   "source_places": "PRD v27 S8-R2, S8-R3, S8-R6, S8-R3a; LESSONS L-21"
+  },
+  {
+   "tms_id": 10005333,
+   "title": "Legacy invoice billed to someone else prints Customer, centered Bill To, Remit",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy three blocks, middle centered, heading, no phone, no unit.",
+   "source_places": "PRD v27 S8-R1..R4, S8-R6, S8-R7, S8-R9, S7-R1; design ServiceFor 'This build Legacy'"
+  },
+  {
+   "tms_id": 10005334,
+   "title": "Legacy estimate billed to someone else prints Customer, centered Bill To, Remit",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy estimate three blocks, middle centered.",
+   "source_places": "PRD v27 S8-R2, S8-R6, S8-R7, S8-R8"
+  },
+  {
+   "tms_id": 10005335,
+   "title": "An estimate's Customer block shows the customer's current address",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Estimate prints the customer's current address.",
+   "source_places": "PRD v27 S8-R10 ('An estimate prints them as they are now')"
+  },
+  {
+   "tms_id": 10005336,
+   "title": "Legacy part sale invoice with a vehicle prints the Customer block without unit",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy part sale invoice with vehicle, no unit in Customer block.",
+   "source_places": "PRD v27 S8-R4, S8-R6..R8"
+  },
+  {
+   "tms_id": 10005337,
+   "title": "Legacy part sale invoice without a vehicle prints the three address blocks",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy part sale invoice without vehicle, three blocks.",
+   "source_places": "PRD v27 S8-R6..R8"
+  },
+  {
+   "tms_id": 10005338,
+   "title": "On legacy a Customer block moves no existing block and Remit stays in place",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy add-only: no existing block moved; Remit in place.",
+   "source_places": "PRD v27 S8-N3, S8-R1, S8-R6, S8-R7"
+  },
+  {
+   "tms_id": 10005339,
+   "title": "Legacy fills Remit Payment To with the shop's details when no Remit To is set",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy fills Remit with shop details when none set, both self and bill-to.",
+   "source_places": "PRD v27 S8-R6, S8-R7, S8-N1; design ServiceFor 'no Remit To set'"
+  },
+  {
+   "tms_id": 10005478,
+   "title": "Modern invoice keeps province and postal code together in every block",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Modern: province and postal code never split, in every block.",
+   "source_places": "PRD v27 S8-R3a, S8-R3; design ServiceFor 'Province and postal code never split'"
+  },
+  {
+   "tms_id": 10005479,
+   "title": "Legacy invoice keeps province and postal code together in every block",
+   "folder": "Customer, Bill To and Remit Payment To on invoices and estimates",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy: province and postal code never split.",
+   "source_places": "PRD v27 S8-R3a, S8-R3; design ServiceFor legacy postal board"
+  },
+  {
+   "tms_id": 10000853,
+   "title": "An estimate and invoice billed to a payer use the payer's IBS account and batch",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer's IBS remit-to on estimate and invoice, IBS# after the name, payer's batch.",
+   "source_places": "PRD v27 S19-R1, S19-R1a, S19-R2, S19-R3"
+  },
+  {
+   "tms_id": 10000855,
+   "title": "An invoice to a payer without IBS skips IBS, even if the customer has IBS",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer without IBS: invoice skips IBS, with self-billed control.",
+   "source_places": "PRD v27 S19-R2, S19-R4"
+  },
+  {
+   "tms_id": 10000856,
+   "title": "The payer's new IBS number reaches the estimate but not the existing invoice",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "New IBS number reaches the estimate, not the existing invoice.",
+   "source_places": "PRD v27 S19-N4, S19-R1a, S19-R3"
+  },
+  {
+   "tms_id": 10000858,
+   "title": "The invoice CSV shows the payer's current name and the saved term and customer",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "CSV: Customer = payer's current name, Terms saved, Service Customer saved name, blank when self.",
+   "source_places": "PRD v27 S19-R5, S19-R6, S19-N1; SV-13234"
+  },
+  {
+   "tms_id": 10001756,
+   "title": "Invoice CSV export keeps long and unusual customer names whole in their cells",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "CSV keeps long/special names whole (L-21).",
+   "source_places": "PRD v27 S19-R5, S19-R6; LESSONS L-21"
+  },
+  {
+   "tms_id": 10000857,
+   "title": "An invoice created before the release reads the customer's current IBS account",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD (production after release): pre-release invoice reads current IBS; Rule 141 conditions named.",
+   "source_places": "PRD v27 S19-N4; Rule 141"
+  },
+  {
+   "tms_id": 10000860,
+   "title": "Invoices from before the release export as before, plus a blank Service Customer",
+   "folder": "IBS and invoice export",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD (production after release): pre-release export unchanged plus blank Service Customer; Rule 141.",
+   "source_places": "PRD v27 S19-N2, S19-N1, Release day item 5; Rule 141"
+  },
+  {
+   "tms_id": 10000768,
+   "title": "The send window lists the Bill To's contacts and ticks its Billing contact",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Billing contact pre-ticked; payer's contacts only; For Customer unticked.",
+   "source_places": "PRD v27 S9-R1, S9-R2, S9-R4, S9-N2; design GettingPaid 'Sending invoice'"
+  },
+  {
+   "tms_id": 10000769,
+   "title": "With no Billing contact the first Bill To contact A to Z with an email is ticked",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "No Billing contact: first A to Z with email ticked.",
+   "source_places": "PRD v27 S9-R2, S9-N2"
+  },
+  {
+   "tms_id": 10000770,
+   "title": "Extra recipients and For Customer attachments are sent only when chosen",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Extra recipients and For Customer attachments only when chosen.",
+   "source_places": "PRD v27 S9-R3, S9-R4"
+  },
+  {
+   "tms_id": 10000771,
+   "title": "With no Bill To contact email, nothing is ticked and a typed address gets it",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "No contact email: nothing ticked; typed address receives it.",
+   "source_places": "PRD v27 S9-R2, S9-R3"
+  },
+  {
+   "tms_id": 10000773,
+   "title": "A self-billed invoice's send window lists the customer's own contacts",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed send window lists the customer's own contacts.",
+   "source_places": "PRD v27 S9-N1"
+  },
+  {
+   "tms_id": 10005177,
+   "title": "A Billing contact with no email is skipped for the first contact with an email",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: Billing contact with no email is skipped. Format kept.",
+   "source_places": "PRD v27 S9-R2, S9-N2"
+  },
+  {
+   "tms_id": 10005178,
+   "title": "A part sale invoice's send window ticks the Bill To's first contact A to Z",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: part sale invoice send window. Format kept.",
+   "source_places": "PRD v27 S9-R1, S9-R2"
+  },
+  {
+   "tms_id": 10005179,
+   "title": "The send window never shows the customer's contacts while it loads",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: HOLD, loading instant cannot be judged by eye. Format kept.",
+   "source_places": "PRD v27 S9-R5; Rule 114"
+  },
+  {
+   "tms_id": 10005180,
+   "title": "Self-billed send window ticks the same contacts on staging and production",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: self-billed unchanged, production vs staging under same conditions (Rule 141). Format kept.",
+   "source_places": "PRD v27 S9-N1; Rule 141"
+  },
+  {
+   "tms_id": 10001738,
+   "title": "Design: Long and special-character contact names stay in their send window rows",
+   "folder": "Invoice email to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Design: long/special contact names stay in their rows (L-21).",
+   "source_places": "PRD v27 S9-R1; LESSONS L-21"
+  },
+  {
+   "tms_id": 10000729,
+   "title": "A new invoice prints the payer's details and the due date from its credit term",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer's name/address/phone and the payer's term due date match S7-R1, S7-R2 (modern layout, so the phone prints).",
+   "source_places": "PRD v27 S7-R1, S7-R2; SV-12309; design ServiceFor modern boards"
+  },
+  {
+   "tms_id": 10000730,
+   "title": "Later changes to the payer do not change an existing invoice",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Later name/address/phone/term changes leave the invoice as created.",
+   "source_places": "PRD v27 S7-E1, S7-R1, S7-R2, S8-R10"
+  },
+  {
+   "tms_id": 10000732,
+   "title": "Changing the Bill To does not change the work order's total",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Total and tax follow the customer, not the payer.",
+   "source_places": "PRD v27 S7-R3, Key Decisions 'Two customers, split by job'"
+  },
+  {
+   "tms_id": 10000733,
+   "title": "The payer's PO is required setting refuses an invoice with an empty Customer PO",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer's PO is required refuses with today's text.",
+   "source_places": "PRD v27 S7-R4; SV-13231"
+  },
+  {
+   "tms_id": 10000734,
+   "title": "The customer's own PO is required setting does not apply when someone else pays",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Customer's own PO rule does not apply when someone else pays, with self-billed control.",
+   "source_places": "PRD v27 S7-R4; tech plan Accepted 6"
+  },
+  {
+   "tms_id": 10000735,
+   "title": "The Over Limit badge measures the payer, and invoicing adds no warning",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Over Limit badge measures the payer; no new warning at invoice creation.",
+   "source_places": "PRD v27 S7-R5, S7-R11; tech plan Q3"
+  },
+  {
+   "tms_id": 10000736,
+   "title": "An over-limit customer shows no Over Limit badge when its payer is under limit",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Badge follows the payer's limit, with self-billed control.",
+   "source_places": "PRD v27 S7-R5, S7-R11"
+  },
+  {
+   "tms_id": 10000737,
+   "title": "Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "M2 banner placement (under the tab bar, above the lines/document), Credit Hold badge, disabled Create Invoice with M2 tooltip.",
+   "source_places": "PRD v27 S7-R6 (v22 placement), S7-R8, S7-R11, section 8 M2; design Blocked 'Banner', 'Finance'"
+  },
+  {
+   "tms_id": 10000738,
+   "title": "Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part sale banner on Finance tab, M2 tooltip, Change Bill To focuses the field.",
+   "source_places": "PRD v27 S7-R6, S7-R7, S7-R8"
+  },
+  {
+   "tms_id": 10000739,
+   "title": "Change Bill To opens the Bill To list, and picking the customer clears the hold",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Change Bill To opens the list with (this customer) first and the current Bill To highlighted; self-billed clears the hold.",
+   "source_places": "PRD v27 S7-R7, S3-R3, S3-R5; design Blocked 'Change Bill To'"
+  },
+  {
+   "tms_id": 10000740,
+   "title": "On a phone, Change Bill To opens the Details at the Bill To list",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Phone: Change Bill To opens Details at the Bill To list.",
+   "source_places": "PRD v27 S7-R7; design Blocked 'Phone, Change Bill To'"
+  },
+  {
+   "tms_id": 10000742,
+   "title": "Create Invoice on a page opened before the payer's Credit Hold is refused",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Stale page: one M2 error toast with Change Bill To, no invoice.",
+   "source_places": "PRD v27 S7-R9, S7-R10; SV-13231 'one error toast ... not two'"
+  },
+  {
+   "tms_id": 10000745,
+   "title": "The customer's own Credit Hold does not block an invoice billed to someone else",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Customer's own Credit Hold does not block when someone else pays, with self-billed control banner.",
+   "source_places": "PRD v27 S7-N1, S7-N2"
+  },
+  {
+   "tms_id": 10000746,
+   "title": "A self-billed customer on Credit Hold keeps its own Credit Hold messages",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed Credit Hold reads and blocks as today, no Change Bill To.",
+   "source_places": "PRD v27 S7-N2"
+  },
+  {
+   "tms_id": 10000747,
+   "title": "Without Work orders Create & Edit the payer's hold banner has no Change Bill To",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Without permission, M2 banner without button, field read-only.",
+   "source_places": "PRD v27 S7-N3, S3-N1"
+  },
+  {
+   "tms_id": 10000748,
+   "title": "Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Once invoiced, banner as today only when the invoice's Bill To is on hold, with open-WO control.",
+   "source_places": "PRD v27 S7-N4 (v22)"
+  },
+  {
+   "tms_id": 10000752,
+   "title": "A self-billed invoice keeps the phone it was created with",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed invoice keeps its saved phone.",
+   "source_places": "PRD v27 S7-R1a; tech plan Q5"
+  },
+  {
+   "tms_id": 10000959,
+   "title": "An invoice from before the Bill To release prints the customer's current phone",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Pre-release invoice prints the current phone (needs an invoice made before the Bill To build reached the test site).",
+   "source_places": "PRD v27 S7-R1a, Release day item 6"
+  },
+  {
+   "tms_id": 10000751,
+   "title": "The modern invoice's Bill To block prints the payer's name, address and phone",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Modern Bill To block prints payer's name, address and phone.",
+   "source_places": "PRD v27 S7-R1; design ServiceFor 'This build Modern'"
+  },
+  {
+   "tms_id": 10000750,
+   "title": "New Work Order's Credit Hold prompt names a default Bill To on Credit Hold",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Rule 136 split and Rule 135 fix: three independent checks with conditional steps ('click New Work Order again first if the window closed'). Expected wording unchanged.",
+   "source_places": "PRD v27 S7-R5a, section 8 N1; Rules 135, 136"
+  },
+  {
+   "tms_id": 10000922,
+   "title": "New Work Order's over-limit prompt names a default Bill To over its limit",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Rule 136 split and Rule 135 fix, as 10000750. Expected wording unchanged.",
+   "source_places": "PRD v27 S7-R5a, section 8 N2; Rules 135, 136"
+  },
+  {
+   "tms_id": 10001735,
+   "title": "The Credit Hold banner keeps long or unusual payer names inside it",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Stress names in the M2 banner and layout before/after (L-21).",
+   "source_places": "PRD v27 S7-R6, M2; LESSONS L-21; skill 21 §6d lines 9-10"
+  },
+  {
+   "tms_id": 10005324,
+   "title": "On the legacy design the invoice's Bill To block prints no phone",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Legacy Bill To block prints no phone.",
+   "source_places": "PRD v27 S7-R1 (v19 'The legacy design's Bill To block prints the same lines as today, with no phone')"
+  },
+  {
+   "tms_id": 10005325,
+   "title": "Invoiced and billed to a payer: no banner for the customer's own Credit Hold",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Invoiced bill-to WO: no banner or badge for the customer's own hold, with self-billed control.",
+   "source_places": "PRD v27 S7-N4, S7-N1, S7-R11"
+  },
+  {
+   "tms_id": 10005326,
+   "title": "Create Invoice for selected work orders shows the payer's Credit Hold tooltip",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Bulk-selection Create Invoice carries the M2 tooltip.",
+   "source_places": "PRD v27 S7-R8; tech plan Phase 4 BulkActionBar"
+  },
+  {
+   "tms_id": 10005328,
+   "title": "New Part Sale shows no prompt when the default Bill To is on Credit Hold",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "New Part Sale has no prompts; banner appears on Finance tab.",
+   "source_places": "PRD v27 S7-R5a (New Work Order only), S3-R6, S7-R6; tech plan Phase 4 'The part sale create dialog has no such prompts'"
+  },
+  {
+   "tms_id": 10005329,
+   "title": "Create Invoice on an old page bills the Bill To picked in another tab",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Stale page invoices the current Bill To, no reload message.",
+   "source_places": "PRD v27 S7-R1, S11-R3; tech plan D20; SV-13231"
+  },
+  {
+   "tms_id": 10005330,
+   "title": "Create Invoice on an old page is refused after the customer changed elsewhere",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Refs named S7-R9 (Credit Hold); this refusal is the customer-changed refusal kept 'as today' by tech plan D20.",
+   "source_places": "Tech plan rev 4 D20; PRD v27 silent"
+  },
+  {
+   "tms_id": 10005331,
+   "title": "Invoiced work order's Over Limit badge keeps describing the invoice's payer",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Invoiced WO's Over Limit badge keeps the invoice's payer after Change Customer.",
+   "source_places": "PRD v27 S7-R11, S5-R1a, S6-R1; tech plan D18"
+  },
+  {
+   "tms_id": 10000881,
+   "title": "A self-billed customer on Credit Hold is refused an invoice with its own message",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed customer put on hold in another tab: today's refusal text, no Change Bill To.",
+   "source_places": "PRD v27 S7-N2, S7-R10; Key Decisions 'checked on the server'"
+  },
+  {
+   "tms_id": 10005475,
+   "title": "A part sale's Credit Hold badge describes its payer",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part sale Credit Hold badge follows the payer.",
+   "source_places": "PRD v27 S7-R11 (v22 'work order or part sale'); Chris answer 3"
+  },
+  {
+   "tms_id": 10005476,
+   "title": "A part sale's Over Limit badge measures its payer",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part sale Over Limit badge follows the payer.",
+   "source_places": "PRD v27 S7-R11, S7-R5"
+  },
+  {
+   "tms_id": 10005913,
+   "title": "Putting a payer on Credit Hold in Edit Customer shows no warning",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Edit Customer Credit Hold on a payer shows no warning; banner as control.",
+   "source_places": "Chris Ward, Slack 8 Dec 2026, answer 3; PRD v27 S7-R6"
+  },
+  {
+   "tms_id": 10005914,
+   "title": "Moving a payer to Credit Hold with Move Customers shows no warning",
+   "folder": "Invoicing to the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Move Customers to Credit Hold shows no warning; banner as control.",
+   "source_places": "Chris Ward, Slack 8 Dec 2026, answer 3; PRD v27 S7-R6"
+  },
+  {
+   "tms_id": 10000841,
+   "title": "A linked payer's invoices reach its QuickBooks customer, even after a rename",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Step 9 'Invoice part sale BT-S17-1.' names no control; duplicate permission line.",
+   "source_places": "PRD v27 S17-R1, S17-R2; Rules 114, 117"
+  },
+  {
+   "tms_id": 10000842,
+   "title": "An unlinked payer is linked to the QuickBooks customer with its exact name",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Unlinked payer linked by exact name; link holds after rename.",
+   "source_places": "PRD v27 S17-R3, S17-R2"
+  },
+  {
+   "tms_id": 10000843,
+   "title": "An invoice billed to a name twin is not sent and waits on the Unexported report",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Name twin: invoice not sent, Q1 on Unexported, row names the Bill To.",
+   "source_places": "PRD v27 S17-R4, Q1; tech plan Phase 6 UnexportedItemCustomerNameFetcher"
+  },
+  {
+   "tms_id": 10000844,
+   "title": "Reverse deletes the QuickBooks invoice and the new one goes to the new payer",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Reverse deletes the QuickBooks invoice; re-issue goes to the new payer with the same number.",
+   "source_places": "PRD v27 S17-R5, S11-R4"
+  },
+  {
+   "tms_id": 10000845,
+   "title": "Without QuickBooks, invoicing a work order billed to a payer works as usual",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "No QuickBooks: invoicing works; payer's tab Customer column.",
+   "source_places": "PRD v27 S17-N1, S10-R6"
+  },
+  {
+   "tms_id": 10000847,
+   "title": "A self-billed invoice reaches QuickBooks under its own linked customer",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed invoice reaches its own linked QB customer.",
+   "source_places": "PRD v27 S17-R1, S18-N1 pattern"
+  },
+  {
+   "tms_id": 10005189,
+   "title": "For a QuickBooks name twin, its own invoice and payment still sync",
+   "folder": "QuickBooks sync",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: name twin's own invoice and payment still sync. Format kept.",
+   "source_places": "PRD v27 S17-R4a; SV-13233; tech plan D17"
+  },
+  {
+   "tms_id": 10000846,
+   "title": "An invoice sent to QuickBooks before the release is not sent again",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD (production after release): pre-release invoice not re-sent; Rule 141 conditions named.",
+   "source_places": "PRD v27 S17-N2; Rule 141"
+  },
+  {
+   "tms_id": 10001745,
+   "title": "The Unexported report keeps a long QuickBooks customer name inside its row",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Long QB name stays in its Unexported cell (L-21).",
+   "source_places": "PRD v27 S17-R4, Q1; LESSONS L-21"
+  },
+  {
+   "tms_id": 10005346,
+   "title": "A payment on a held invoice waits on Unexported and is sent with the invoice",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payment on a held invoice waits with Q2 and is sent with the invoice.",
+   "source_places": "PRD v27 S17-R4b, Q1, Q2"
+  },
+  {
+   "tms_id": 10005347,
+   "title": "A payment that also pays another invoice waits on Unexported as a whole",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Precondition points at 'the other name-twin cases' (Rule 137: no case mentions another); how-to written in.",
+   "source_places": "PRD v27 S17-R4b; Rules 114, 137"
+  },
+  {
+   "tms_id": 10005348,
+   "title": "A held invoice marked as exported leaves its payment with a new reason",
+   "folder": "QuickBooks sync",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Precondition '(reached as for the other name-twin cases)' gives the tester no how-to (Rules 114, 137).",
+   "source_places": "PRD v27 S17-R4b, Q3; Rules 114, 137"
+  },
+  {
+   "tms_id": 10000774,
+   "title": "An invoice billed to the payer sits on the payer's tab, A/R Aging and statement",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Receivable on payer's tab, A/R Aging and statement; not on the customer's tab.",
+   "source_places": "PRD v27 S10-R1, S10-N2; design GettingPaid 'Orchard City'"
+  },
+  {
+   "tms_id": 10000777,
+   "title": "A deposit lands on the account of the Bill To at the time it is taken",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Deposit lands on the Bill To at the time it is taken; M1 tooltip.",
+   "source_places": "PRD v27 S10-R2, S5-R4, S5-R7"
+  },
+  {
+   "tms_id": 10000778,
+   "title": "A credit for a returned part on a part sale goes to the Bill To",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Returned-parts credit on a part sale goes to the Bill To.",
+   "source_places": "PRD v27 S10-R3"
+  },
+  {
+   "tms_id": 10000779,
+   "title": "One payment from the payer settles its invoices for two different customers",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "One payment covers the payer's invoices across customers.",
+   "source_places": "PRD v27 S10-R4, S10-R6; design GettingPaid 'New Customer Payment'"
+  },
+  {
+   "tms_id": 10000780,
+   "title": "Paying an invoice that moved to another payer is refused with an error toast",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "M3 standard toast, caption, 3-second fade, nothing recorded.",
+   "source_places": "PRD v27 S10-R5, M3, section 8 preamble, Story 10 Error Handling"
+  },
+  {
+   "tms_id": 10000781,
+   "title": "The payer's Invoices tab Customer column keeps the name saved on the invoice",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Customer column after No., saved name, blank on own rows, stays after search.",
+   "source_places": "PRD v27 S10-R6, S10-R7, S10-N1; design GettingPaid 'This build A & J, Invoices'"
+  },
+  {
+   "tms_id": 10000782,
+   "title": "No Customer column on an Invoices tab with no invoice billed for someone else",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "No Customer column when no row is for someone else.",
+   "source_places": "PRD v27 S10-N1, S10-N2"
+  },
+  {
+   "tms_id": 10000784,
+   "title": "A credit from an invoice billed to the payer lowers the customer's sales",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Credit on a bill-to invoice reduces the customer's sales.",
+   "source_places": "PRD v27 S10-R8; tech plan D8"
+  },
+  {
+   "tms_id": 10000785,
+   "title": "Payments and credits applied before the release stay as they were",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "HOLD (production after release): pre-release payments/credits unchanged; Rule 141 conditions named.",
+   "source_places": "PRD v27 S10-N3, Release day; Rule 141"
+  },
+  {
+   "tms_id": 10001737,
+   "title": "Design: Long names stay inside the Invoices tab cells and the payment toast",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Design: long and special names in Invoices tab cells and M3 toast (L-21).",
+   "source_places": "PRD v27 S10-R6, M3; LESSONS L-21"
+  },
+  {
+   "tms_id": 10005341,
+   "title": "A payment after Change Customer on a self-billed invoice lands on the original",
+   "folder": "Receivables follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed payment after Change Customer lands on the original customer (release-day item).",
+   "source_places": "PRD v27 S10-R4, Release day item 9, S6-N1; tech plan D18"
+  },
+  {
+   "tms_id": 10000786,
+   "title": "Reverse removes the invoice and reopens the work order to Complete",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Reverse works as today for self-billed and bill-to; Bill To field shows the WO's Bill To after Reverse.",
+   "source_places": "PRD v27 S11-R1, S5-R1a"
+  },
+  {
+   "tms_id": 10000787,
+   "title": "After Reverse the Bill To unlocks and invoicing again bills the new payer",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "After Reverse: unlock, new payer's PO rule and term, same invoice number.",
+   "source_places": "PRD v27 S11-R2..R4, S7-R2, S7-R4, S5-R1, S5-R8"
+  },
+  {
+   "tms_id": 10000789,
+   "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Self-billed paid: today's message plus OPEN PAYMENTS in capitals to own Payments tab.",
+   "source_places": "PRD v27 S11-R5, S11-R6; design GettingPaid 'Reverse, pays for itself'"
+  },
+  {
+   "tms_id": 10000790,
+   "title": "Reverse on a partly paid bill-to invoice names the payer with Open Payments",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "M6 with OPEN PAYMENTS to the payer's Payments tab; reverse after deleting payment.",
+   "source_places": "PRD v27 S11-R5, S11-R6, S11-N1, section 8 M6; design GettingPaid 'Reverse, billed to someone else'"
+  },
+  {
+   "tms_id": 10000791,
+   "title": "A deposit under the wrong payer is reversed and taken again under the new one",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Deposit under the wrong payer: reverse and retake under new payer; M1 texts.",
+   "source_places": "PRD v27 S11-E1, S5-R4, S5-R8, S10-R2, section 8 M1"
+  },
+  {
+   "tms_id": 10000792,
+   "title": "Reverse with only a deposit applied warns and opens the payer's Payments",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "M7 text and OPEN PAYMENTS (v26), outdated picture labelled.",
+   "source_places": "PRD v27 S11-R5a, S11-R6, section 8 M7; Slack 8 Dec answer 5"
+  },
+  {
+   "tms_id": 10000793,
+   "title": "Reverse is refused once a credit issued from the invoice has been used",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Reverse refused once a credit from the invoice has been used ('as today').",
+   "source_places": "PRD v27 S11-N1, State by action 'Reverse the invoice'"
+  },
+  {
+   "tms_id": 10005181,
+   "title": "Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only",
+   "folder": "Reverse and invoice again",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: without AP/AR, M6 with CLOSE only. Format kept.",
+   "source_places": "PRD v27 S11-R7, M6"
+  },
+  {
+   "tms_id": 10005182,
+   "title": "Without Customers View the Reverse warning shows M6 with Close only",
+   "folder": "Reverse and invoice again",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: without Customers view, M6 with CLOSE only. Format kept.",
+   "source_places": "PRD v27 S11-R7, M6"
+  },
+  {
+   "tms_id": 10005340,
+   "title": "Reverse removes an invoice whose credit was never used, and voids the credit",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Reverse voids an unused credit from the invoice.",
+   "source_places": "PRD v27 S11-R1; tech plan FYI 'Reverse auto-voids open credits' (confirmed by Product 24 Nov)"
+  },
+  {
+   "tms_id": 10005480,
+   "title": "Without AP/AR access the deposit reverse warning offers only Close",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "M7 without AP/AR: CLOSE only.",
+   "source_places": "PRD v27 S11-R5a, S11-R7, M7"
+  },
+  {
+   "tms_id": 10005481,
+   "title": "Reverse with a deposit and a payment applied shows the paid warning",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Deposit and payment applied: M6, not M7.",
+   "source_places": "PRD v27 S11-R5a ('With a payment applied, it reads M6')"
+  },
+  {
+   "tms_id": 10005521,
+   "title": "A deposit from the old payer stays unused when the work order is invoiced again",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "D21: old payer's deposit stays held, not applied on re-invoice (portal deposit link route).",
+   "source_places": "SV-13232 check 6; tech plan D21; PRD v27 S10-R9, S16-R7"
+  },
+  {
+   "tms_id": 10005909,
+   "title": "Deleting the payment that applied a deposit keeps the deposit on the payer",
+   "folder": "Reverse and invoice again",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Deleting the payment that applied the deposit leaves the deposit on the payer.",
+   "source_places": "PRD v27 S11-R5a ('Reversing that payment leaves the deposit on the Bill To's account')"
+  },
+  {
+   "tms_id": 10000873,
+   "title": "The payer's balance matches on its Invoices tab, A/R Aging and statement",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Payer balance agrees on Invoices tab, A/R Aging and statement (Rule 116 parity).",
+   "source_places": "PRD v27 S10-R1, S10-R6, S10-R7, S10-N2; Rule 116"
+  },
+  {
+   "tms_id": 10000874,
+   "title": "A payer's part payment lowers its balance on every screen, not the customer's",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Part payment lowers the payer's balance everywhere, not the customer's.",
+   "source_places": "PRD v27 S10-R1, S10-R4; Rule 116"
+  },
+  {
+   "tms_id": 10000875,
+   "title": "A deposit taken under the payer lowers what the payer owes on every screen",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "Old step 4 was conditional ('If the deposit is not already applied, apply it'); tech plan D21 says invoice creation auto-applies the deposit.",
+   "source_places": "PRD v27 S10-R1, S10-R2, S10-R9; tech plan rev 4 D21; Rule 135"
+  },
+  {
+   "tms_id": 10000876,
+   "title": "Sales by Customer counts a payer-billed invoice as the work customer's sale",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Sales by Customer counts the bill-to invoice as the work customer's sale.",
+   "source_places": "PRD v27 Out of Scope 'Report columns for Bill To ... sales reports name the customer the work was for'; tech plan D3; SV-13231. Note: overlaps 10005195 (What must not change)."
+  },
+  {
+   "tms_id": 10005183,
+   "title": "Sales by Rep credits a payer-billed invoice to the work customer",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: Sales by Rep labels the bill-to sale with the work customer. Format kept. Note: overlaps 10005353 (What must not change).",
+   "source_places": "PRD v27 Out of Scope (report columns); tech plan D3; SV-13231"
+  },
+  {
+   "tms_id": 10005184,
+   "title": "Reversing and invoicing a new payer moves the balance off the old payer",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Vladimir's case: reverse and re-invoice moves the balance to the new payer. Format kept.",
+   "source_places": "PRD v27 S10-R1, S11-R1, S11-R3; Rule 116"
+  },
+  {
+   "tms_id": 10005332,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "folder": "Totals and balances follow the Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Asset Invoices tab names the work customer. Note: same title as 10005351 (What must not change, scope A); this one also has a self-billed control row. Coordinator to keep one.",
+   "source_places": "SV-13231 'The asset Invoices tab Customer column still names the customer the work was for'; tech plan D3, Phase 4 VehicleInvoices.vue"
+  },
+  {
+   "tms_id": null,
+   "draft_key": "NEW-S7-34",
+   "title": "New Work Order's Credit Hold prompt reads as before when there is no default",
+   "folder": "Invoicing to the Bill To",
+   "created_by": null,
+   "verdict": "NEW",
+   "reason": "Rule 136 part 2 of 10000750 (no default: prompt as today).",
+   "source_places": "PRD v27 S7-R5a"
+  },
+  {
+   "tms_id": null,
+   "draft_key": "NEW-S7-35",
+   "title": "No Credit Hold prompt when only the customer is on hold, not its default",
+   "folder": "Invoicing to the Bill To",
+   "created_by": null,
+   "verdict": "NEW",
+   "reason": "Rule 136 part 3 of 10000750.",
+   "source_places": "PRD v27 S7-R5a, S3-R6"
+  },
+  {
+   "tms_id": null,
+   "draft_key": "NEW-S7-36",
+   "title": "New Work Order's over-limit prompt reads as before when there is no default",
+   "folder": "Invoicing to the Bill To",
+   "created_by": null,
+   "verdict": "NEW",
+   "reason": "Rule 136 part 2 of 10000922.",
+   "source_places": "PRD v27 S7-R5a"
+  },
+  {
+   "tms_id": null,
+   "draft_key": "NEW-S7-37",
+   "title": "No over-limit prompt when only the customer is over its limit, not its default",
+   "folder": "Invoicing to the Bill To",
+   "created_by": null,
+   "verdict": "NEW",
+   "reason": "Rule 136 part 3 of 10000922.",
+   "source_places": "PRD v27 S7-R5a, S3-R6"
+  },
+  {
+   "tms_id": null,
+   "draft_key": "NEW-S10-11",
+   "title": "After Change Customer, a payment on a bill-to invoice lands on its payer",
+   "folder": "Receivables follow the Bill To",
+   "created_by": null,
+   "verdict": "NEW",
+   "reason": "Gap: SV-13232 check (payment after Change Customer on an invoiced bill-to work order lands on the invoice's Bill To); only the self-billed variant (10005341) existed.",
+   "source_places": "SV-13232; PRD v27 S10-R1, S10-R4, S5-R1a, S6-N1; tech plan D18"
+  }
+ ]
+}

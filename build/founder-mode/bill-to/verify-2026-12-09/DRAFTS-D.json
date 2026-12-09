@@ -1,0 +1,220 @@
+{
+ "created": "2026-12-09",
+ "worker": "D",
+ "schema": "as build/founder-mode/bill-to/slack-2026-12-08/DRAFTS.json: key, action, tms_id or folder_path, section_id, owner_format, title, preconditions, steps, expected [{step, results}], automation, refs, pictures, held, hold_reason, basis, per_part",
+ "note": "Every plan-affected live case was checked and found CONFIRMED (VERDICTS-D.json), so there are no 'update' drafts. Three 'create' drafts: two coverage gaps the plan check exposed (TP-19) and one case held on a new PO question (TP-20).",
+ "new": [
+  {
+   "key": "NEW-D1",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Deposits from two payers lock the Bill To and open the larger payer's Deposits",
+   "preconditions": [
+    "The shop uses the customer portal, and the portal runs the release with Bill To support. A test card is available for a portal payment.",
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, reverse invoices and take deposits.",
+    "Have four customers created for this test: \"BT-S5-24 Branch One\" with \"Bill Invoices To\" saved as \"BT-S5-24 Payer One\", and \"BT-S5-24 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S5-24 Payer Two\".",
+    "Have work order BT-S5-24 for \"BT-S5-24 Branch One\", created after its default was saved (so it bills \"BT-S5-24 Payer One\"), with one labor line of $100.00, no tax and no shop supplies, Complete, with no deposit.",
+    "On its Finance tab, create a customer portal deposit link for $25.00, then click \"Create Invoice\" (the invoice is billed to \"BT-S5-24 Payer One\").",
+    "Then use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-24 Branch Two\" and confirm. Its Bill To moves to \"BT-S5-24 Payer Two\"; the invoice keeps \"BT-S5-24 Payer One\".",
+    "Then, in a second browser or a private window, open the deposit link and pay the $25.00 with the test card. It is recorded as a deposit from \"BT-S5-24 Payer One\".",
+    "Then click \"Reverse\" on the invoice, so work order BT-S5-24 is back in Complete, billed to \"BT-S5-24 Payer Two\", and still holds the $25.00 deposit from \"BT-S5-24 Payer One\".",
+    "Then, on its Finance tab, take a $40.00 deposit with \"Add Deposit\". It is taken under \"BT-S5-24 Payer Two\".",
+    "The attached pictures show the message for one deposit from one customer. The words for two customers are in the results below."
+   ],
+   "steps": [
+    "Open work order BT-S5-24's Finance tab.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-24 is for \"BT-S5-24 Branch Two\", status Complete, with no invoice.",
+      "Two deposits are listed: $25.00 from \"BT-S5-24 Payer One\" and $40.00 from \"BT-S5-24 Payer Two\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-24 Payer Two\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has $65.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To.\" ($25.00 + $40.00 = $65.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with an \"Open Deposits\" button and a \"Close\" button. No customer list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Deposits tab of \"BT-S5-24 Payer Two\" opens and lists its $40.00 deposit for work order BT-S5-24.",
+      "\"BT-S5-24 Payer Two\" holds the larger share ($40.00 of $65.00); \"BT-S5-24 Payer One\" holds $25.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-R4 S5-R5 S5-R6 S5-R7 M1), SV-12312 (S10-R2), SV-12318 (S16-R7)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-toast.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Coverage gap found by the tech plan check (TP-19): no live case reaches deposits from two customers, so S5-R6 (largest share), S5-R7 ('[N] customers') and M1's several-customers wording are untested. PRD v27 Story 5 S5-R4..S5-R7 and section 8 M1 ('[customer] reads \"[N] customers\"'). The only way a tester can make a work order hold deposits from two customers is the path the tech plan names (rev 4, D21 L449: 'Invoiced, Change Customer (Q9), gateway deposit on the invoice's receivable (D18), Reverse'); D18 L439 (a gateway deposit on an invoiced work order lands on the invoice's Bill To); D21 L450 ('Deposits on any other account stay HELD, and the msg M1 lock already shows them'); L520 largest_holder_company_id. PRD S16-R7 (v22) and question 27: a deposit link paid after Change Customer on an invoiced work order is accepted. Setup copies live case 10005521 (7 Dec). The folder is worker A's: coordinator to de-duplicate if worker A drafts the same check.",
+   "per_part": {
+    "all": "NEW"
+   }
+  },
+  {
+   "key": "NEW-D2",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Two payers holding equal deposits: Open Deposits opens the first A to Z",
+   "preconditions": [
+    "The shop uses the customer portal, and the portal runs the release with Bill To support. A test card is available for a portal payment.",
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, reverse invoices and take deposits.",
+    "Have four customers created for this test: \"BT-S5-25 Branch One\" with \"Bill Invoices To\" saved as \"BT-S5-25 Zulu Payer\", and \"BT-S5-25 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S5-25 Alpha Payer\".",
+    "Have work order BT-S5-25 for \"BT-S5-25 Branch One\", created after its default was saved (so it bills \"BT-S5-25 Zulu Payer\"), with one labor line of $100.00, no tax and no shop supplies, Complete, with no deposit.",
+    "On its Finance tab, create a customer portal deposit link for $25.00, then click \"Create Invoice\" (the invoice is billed to \"BT-S5-25 Zulu Payer\").",
+    "Then use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-25 Branch Two\" and confirm. Its Bill To moves to \"BT-S5-25 Alpha Payer\"; the invoice keeps \"BT-S5-25 Zulu Payer\".",
+    "Then, in a second browser or a private window, open the deposit link and pay the $25.00 with the test card. It is recorded as a deposit from \"BT-S5-25 Zulu Payer\".",
+    "Then click \"Reverse\" on the invoice, so work order BT-S5-25 is back in Complete, billed to \"BT-S5-25 Alpha Payer\", and still holds the $25.00 deposit from \"BT-S5-25 Zulu Payer\".",
+    "Then, on its Finance tab, take a $25.00 deposit with \"Add Deposit\". It is taken under \"BT-S5-25 Alpha Payer\".",
+    "The attached pictures show the message for one deposit from one customer. The words for two customers are in the results below."
+   ],
+   "steps": [
+    "Open work order BT-S5-25's Finance tab.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-25 is for \"BT-S5-25 Branch Two\", status Complete, with no invoice.",
+      "Two deposits are listed: $25.00 from \"BT-S5-25 Zulu Payer\" and $25.00 from \"BT-S5-25 Alpha Payer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-25 Alpha Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has $50.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To.\" ($25.00 + $25.00 = $50.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with an \"Open Deposits\" button and a \"Close\" button. No customer list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Deposits tab of \"BT-S5-25 Alpha Payer\" opens and lists its $25.00 deposit for work order BT-S5-25.",
+      "Both customers hold $25.00, so the first of them A to Z opens: \"BT-S5-25 Alpha Payer\" before \"BT-S5-25 Zulu Payer\", although Zulu's deposit was taken first."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-R4 S5-R5 S5-R6 S5-R7 M1), SV-12312 (S10-R2), SV-12318 (S16-R7)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-toast.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Coverage gap TP-19: the tie rule in PRD v27 S5-R6 'On a tie, it opens the first of those customers A to Z.' (added v19, 27 Nov) has no case, and tech plan rev 4 names only the largest holder (L143 copy of S5-R6 without the tie sentence; L520 largest_holder_company_id). The case follows the PRD. Same setup path as NEW-D1 (plan D18 L439, D21 L447-451; PRD S16-R7 v22, question 27). Payer names chosen so A to Z differs from the order the deposits were taken.",
+   "per_part": {
+    "all": "NEW"
+   }
+  },
+  {
+   "key": "NEW-D3",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
+   "section_id": 10000046,
+   "owner_format": "ours (Bill To shape)",
+   "title": "On release day Change Customer stays available while a deposit is held",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', on the production test account at \"Location A\", right after the Bill To release.",
+    "Customer \"BT-REL-13 Solo\" exists on production, bills itself, has no saved \"Bill Invoices To\", and has two contacts, \"BT-REL-13 Contact 1\" and \"BT-REL-13 Contact 2\".",
+    "Work order BT-REL-13, for \"BT-REL-13 Solo\" with contact \"BT-REL-13 Contact 1\", was created before the release, is Approved, and holds one $10.00 deposit taken on its Finance tab before the release, not reversed.",
+    "The attached pictures show a work order billed to someone else; this test uses a work order that bills itself."
+   ],
+   "steps": [
+    "Open work order BT-REL-13's Finance tab.",
+    "Expand the Customer card.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick contact \"BT-REL-13 Contact 2\", keeping \"BT-REL-13 Solo\" as the customer.",
+    "Confirm the change."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-REL-13 is for \"BT-REL-13 Solo\", status Approved, and its Finance tab lists the $10.00 deposit, not reversed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Bill To\" reads \"This customer\" and is read-only.",
+      "The \"Change Customer\" button is shown and enabled, not greyed out."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The customer picker opens with \"BT-REL-13 Solo\" picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"BT-REL-13 Contact 2\" is picked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The change goes through with no error. The Customer card shows contact \"BT-REL-13 Contact 2\", and \"Bill To\" still reads \"This customer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the product owner's answer about Change Customer while a deposit is held, then runs on production after the Bill To release against a work order made before it",
+   "refs": "SV-12308 (S6-R3), SV-12289 (Release day)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p3-deposits-card.png"
+   ],
+   "held": true,
+   "hold_reason": "PO question proposed as sheet question 31 (QUESTIONS-D.md, TP-20): the tech plan makes Change Customer usable on every work order that holds a deposit (today it is greyed out), a change every shop can see that PRD v27's release-day list does not name. Release only if the PO answers (a); delete the draft if (b).",
+   "basis": "Tech plan rev 4 Phase 3 L692 'remove :disable=\"hasDeposits\" on Change Customer and its tooltip (CustomerCard.vue:519-523) (S6-R3)'; §1 FYI L355 'Change Customer contact-only change becomes allowed' (Product: 'FYIs all fine as stated', 24 Nov). PRD v27 S6-R3 'The existing deposit block on Change Customer applies only when the change would change the Bill To.' and Release day 'These are the only changes a shop can see on release day' (9 items, this is not one). Design page 2 BillJob, 'Change Customer enabled': 'The deposit no longer greys it out.' Same shape as Vladimir's 10005173 (staging), here on pre-release production data. Held per Rule 144 item 2 and Rule 58 until the PO says whether this is an intended release-day change.",
+   "per_part": {
+    "all": "NEW (held)"
+   }
+  }
+ ]
+}
