@@ -18,8 +18,12 @@ change it there. It has two steps, and the expected results are fixed (do not re
   same QuickBooks customer and for the same total as noted before the release: no second copy, and it was not changed on release day."
 
 **The record (made for this check on 9 Dec 2026, read back from the ShopView screen):**
-- Customer **"{{CUST}}"**
-- Work order **{{WO}}**, invoice **{{INV}}**, invoice date {{DATE}}, total **{{TOTAL}}** (including GST).
+- Customer **"Test-SV-12289 BT-REL-11 Customer"**
+- Work order **S2-43583**, invoice **INV-S2-43583**, invoice date Dec 9, 2026, total **$115.50** (including GST).
+- ⚠ On 9 Dec 2026 (~17:00 UTC) this invoice had **not** reached QuickBooks: ShopView's Reports → "QB Unexported" → Customers tab
+  listed "Today · Invoice · Create · S2-43583 · Test-SV-12289 BT-REL-11 Customer" with the error "An application error has occurred
+  while processing your request : System Failure Error: {0}." Pressing that row's Export was not done (it writes to QuickBooks;
+  the QA lead decides). So Part A step 3 will probably find no invoice: record that and stop, as step 3 says.
 
 **Where.**
 - ShopView staging, signed in as an Admin, at the location **"Staging Heavy Duty - 9919"** (the location name shows at the top
@@ -35,17 +39,17 @@ settings or the connection.
 ## Part A — now, before the release reaches staging
 
 1. **Check the version.** Open https://app.staging.shopview.com and look in the page source for `<meta name="app-version" ...>`.
-   On 9 Dec 2026 it was **{{MARKER}}** (no Bill To yet). Write down what you see. If the Customers → customer page of any customer
+   On 9 Dec 2026 it was **v26.48.3-a6f7622** (no Bill To yet). Write down what you see. If the Customers → customer page of any customer
    shows a "Bill Invoices To" item, Bill To has already arrived: stop and tell the QA lead.
-2. **ShopView, Finance tab.** Top search box → type **{{WO}}** → open the work order → **Finance** tab. Write down the invoice
-   number, the name under "BILL TO" and the "Total" in the summary. Screenshot the tab. They should read {{INV}},
-   "{{CUST}}" and {{TOTAL}}; if not, write down what you see.
+2. **ShopView, Finance tab.** Top search box → type **S2-43583** → open the work order → **Finance** tab. Write down the invoice
+   number, the name under "BILL TO" and the "Total" in the summary. Screenshot the tab. They should read INV-S2-43583,
+   "Test-SV-12289 BT-REL-11 Customer" and $115.50; if not, write down what you see.
 3. **QuickBooks, the invoice.** Sales → Invoices (or Sales → All sales filtered to Invoices); Date = All dates; search for
-   **{{INVNUM_QB}}** (try the full number {{INV}} and, if nothing is found, the number without the "INV-" start). Write down: how many
+   **INV-S2-43583** (try the full number INV-S2-43583 and, if nothing is found, the number without the "INV-" start). Write down: how many
    invoices match that number, and for each: number, customer name, invoice date, amount, status, and the last-changed date and time
    (open the invoice → the history / audit trail or "Last modified", if shown). Screenshot the search result and the open invoice.
    - If QuickBooks has **no** such invoice: in ShopView open Reports (top menu) → "QB Unexported" (under ACCOUNTING) and look for
-     {{INV}} on the Customers tab; write down its row (Date, Type, No., Customer, Error) or "not listed". Then stop Part A and tell
+     INV-S2-43583 on the Customers tab; write down its row (Date, Type, No., Customer, Error) or "not listed". Then stop Part A and tell
      the QA lead — the check needs the invoice to be in QuickBooks before the release.
 4. Note the date, time and time zone of the capture.
 5. **Keep everything from Part A** (in this chat) — Part B compares against it. Also send the QA lead this block, filled in,
@@ -55,7 +59,7 @@ settings or the connection.
 QB-BILL-TO-BEFORE-CAPTURE
 Captured at: <YYYY-MM-DD HH:MM, time zone>
 ShopView staging version seen: <version>
-ShopView Finance tab of {{WO}}: invoice <no.> | Bill To <name> | Total <amount>
+ShopView Finance tab of S2-43583: invoice <no.> | Bill To <name> | Total <amount>
 QuickBooks company: <name>
 QuickBooks search used: <what you typed>
 QuickBooks invoices with that number: <n>
@@ -84,9 +88,9 @@ END
 QB-BILL-TO-RELEASE-CHECK-RESULT
 Part A captured at: <date time zone> | version <before>
 Part B captured at: <date time zone> | version <after>
-Step 1 (ShopView Finance tab of {{WO}}) — <Passed / Failed / Blocked>
+Step 1 (ShopView Finance tab of S2-43583) — <Passed / Failed / Blocked>
   Before: invoice <no.> | Bill To <name> | Total <amount>    After: invoice <no.> | Bill To <name> | Total <amount>
-Step 2 (QuickBooks invoice {{INV}}) — <Passed / Failed / Blocked>
+Step 2 (QuickBooks invoice INV-S2-43583) — <Passed / Failed / Blocked>
   Before: <n> match(es) | customer <name> | amount <amount> | last changed <date time>
   After:  <n> match(es) | customer <name> | amount <amount> | last changed <date time>
 Problems or doubts: <or "none">

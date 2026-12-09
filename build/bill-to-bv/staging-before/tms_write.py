@@ -23,6 +23,7 @@ t = TMS(); mode = sys.argv[1]
 if mode == 'plan':
     plan = {}
     for k, items in PRE.items():
+        if os.environ.get('ONLY') and str(k) not in os.environ['ONLY'].split(','): continue
         c = t.case(k)
         if c['created_by'] == 2 or c['updated_by'] == 2:
             print(k, 'SKIP: Vladimir Tomovic (TMS user 2) - never changed'); continue
