@@ -1,0 +1,14 @@
+payer CONF 1
+payer AFTER CONFIRM Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down New work orders and part sales bill to this customer. Existing ones don't change. Sales Representative Unassigned arrow_drop_down Default Labor Rate arrow_drop_down % Default Shop Supplies of labor $ Min $ Max Notes Website IBS Taxes Default Tax Settings arrow_drop_down PO is required Delete Save | Delete Customer close This customer is the default Bill To for Test-SV-12289 Branch. Remove it from that customer first. Test-SV-12289 Branch Cancel Remove As Default Bill To https://qb1.qa.shopview.com/customers/54714a25-6ee9-426d-a131-1fd533d4039b/work-orders
+01-payer-after-confirm https://qb1.qa.shopview.com/customers/54714a25-6ee9-426d-a131-1fd533d4039b/work-orders 714
+HAS REMOVE true
+FAIL payer-blocked locator.click: Timeout 12000ms exceeded.
+02-FAIL-payer-blocked https://qb1.qa.shopview.com/customers/54714a25-6ee9-426d-a131-1fd533d4039b/work-orders 714
+branch CONF 1
+branch AFTER CONFIRM  https://qb1.qa.shopview.com/customers
+03-branch-after-confirm https://qb1.qa.shopview.com/customers 3208
+payer2 CONF 1
+payer2 AFTER CONFIRM  https://qb1.qa.shopview.com/customers
+04-payer2-after-confirm https://qb1.qa.shopview.com/customers 3208
+LEFT Test-SV-12289 Payer 0
+LEFT Test-SV-12289 Branch 0

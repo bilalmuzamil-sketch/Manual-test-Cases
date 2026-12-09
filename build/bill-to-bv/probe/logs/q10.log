@@ -1,0 +1,17 @@
+FIN MENU ["Reverse","Issue Credit"]
+01-finance-menu https://qb1.qa.shopview.com/workorders/1c29140b-3bff-4dc3-a30f-41e83d6815ec/finance 20
+MORE N 2
+WO MORE N 1
+WO MENU1 ["Audit Log","Timesheets (0)","Print Work Order"]
+02-cust-invoices https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/invoices 851
+OPENONLY 1
+PRINT TIP ["Print statement"]
+EC TITLE Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code St
+DEL N 1
+DEL DLG Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province Manitoba arrow_drop_down Country Canada arrow_drop_down Credit Terms Net 60 arrow_drop_down $ Credit Limit Bill Invoices To All City Movers arrow_drop_down New work orders and part sales bill to this customer. Existing ones don't change. Sales Representative Unassigned arrow_drop_down Default Labor Rate arrow_drop_down % Default Shop Supplies of labor $ Min $ Max Notes Website IBS Taxes Default Tax Settings arrow_drop_down PO is required Delete Save
+03-delete-confirmation https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders 546
+CANCEL N 0
+STILL THERE https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders Abbey Custom Harvesting edit_note Address 445 Yoder Locks Ap
+04-credit-terms https://qb1.qa.shopview.com/administration/credit-terms 1668
+FAIL credit-terms locator.click: Timeout 12000ms exceeded.
+05-FAIL-credit-terms https://qb1.qa.shopview.com/administration/credit-terms 1668

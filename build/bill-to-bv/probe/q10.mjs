@@ -1,0 +1,22 @@
+// Read only: invoiced WO menu (Reverse window, cancelled), line menu (Convert to No Charge), Edit Customer -> Delete -> Confirmation window (CANCELLED),
+// Credit Terms row menu, customer Invoices tab (Open only, print tooltip). Every window is cancelled; nothing saved or deleted.
+import { start } from './lib.mjs';
+const OUT = 'q10'; const { page, dump, step, go, r } = await start(OUT, '/customers');
+const T = s => (s || '').replace(/\s+/g, ' ').trim();
+const pop = async () => T((await page.locator('.q-menu:visible, .q-dialog:visible').allInnerTexts()).join(' | ')).slice(0, 700);
+const items = async () => JSON.stringify((await page.locator('.q-menu:visible .q-item').allInnerTexts()).map(T));
+const esc = async () => { for (let i = 0; i < 3; i++) { await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(400); } };
+const cancel = async () => { const c = page.locator('.q-dialog:visible button').filter({ hasText: /^(cancel|close)$/i }); if (await c.count()) await c.last().click({ force: true }); else await esc(); await page.waitForTimeout(800); };
+const IWO = '/workorders/1c29140b-3bff-4dc3-a30f-41e83d6815ec';
+await step('inv-menu', async () => { await go(IWO + '/finance'); await page.waitForTimeout(2000); await page.locator('main button:visible').filter({ hasText: /^more_vert$/ }).last().click({ force: true }); await page.waitForTimeout(1000); console.log('FIN MENU', await items()); await dump('finance-menu');
+  const rv = page.locator('.q-menu:visible .q-item').filter({ hasText: /^Reverse/ }); if (await rv.count()) { await rv.first().click({ force: true }); await page.waitForTimeout(2000); console.log('REVERSE DLG', await pop()); await dump('reverse-window'); await cancel(); } else await esc();
+  const top = page.locator('main button:visible').filter({ hasText: /^more_vert$/ }); console.log('MORE N', await top.count()); });
+await step('wo-menu', async () => { await go(IWO + '/lines'); await page.waitForTimeout(2000); const b = page.locator('main button:visible').filter({ hasText: /^more_vert$/ }); console.log('WO MORE N', await b.count()); await b.first().click({ force: true }); await page.waitForTimeout(1000); console.log('WO MENU1', await items()); await esc();
+  if (await b.count() > 1) { await b.nth(1).click({ force: true }); await page.waitForTimeout(1000); console.log('LINE MENU', await items()); await dump('line-menu'); await esc(); } });
+await step('print-stmt', async () => { await go('/customers/f51d990c-2cbf-41fe-bd97-317696504074/invoices'); await page.waitForTimeout(2500); await dump('cust-invoices', true); console.log('OPENONLY', await page.locator('main').getByText(/^open only$/i).count());
+  const p = page.locator('main button:visible').filter({ hasText: /^print$/ }).first(); await p.hover({ force: true }); await page.waitForTimeout(1200); console.log('PRINT TIP', JSON.stringify(await page.locator('.q-tooltip:visible').allInnerTexts())); });
+await step('del-confirm', async () => { await go('/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders'); await page.waitForTimeout(2000); await page.locator('main i:visible, i:visible').filter({ hasText: /^edit_note$/ }).first().click({ force: true }); await page.waitForTimeout(2500); console.log('EC TITLE', T((await page.locator('.q-dialog:visible').allInnerTexts()).join('|')).slice(0, 80));
+  const d = page.locator('.q-dialog:visible button').filter({ hasText: /^delete$/i }).first(); console.log('DEL N', await d.count()); await d.click({ force: true }); await page.waitForTimeout(2000); const t = await pop(); console.log('DEL DLG', t); await dump('delete-confirmation');
+  const c = page.locator('.q-dialog:visible').last().locator('button').filter({ hasText: /^cancel$/i }); console.log('CANCEL N', await c.count()); if (await c.count()) await c.first().click({ force: true }); else await page.keyboard.press('Escape'); await page.waitForTimeout(1500); await esc(); await go('/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders'); console.log('STILL THERE', page.url(), T(await page.locator('main').innerText()).slice(0, 60)); });
+await step('credit-terms', async () => { await go('/administration/credit-terms'); await page.waitForTimeout(2500); await dump('credit-terms', true); const b = page.locator('main button:visible').filter({ hasText: /^more_vert$/ }).first(); await b.click({ force: true }); await page.waitForTimeout(1000); console.log('CT MENU', await items()); await esc(); });
+await r.browser.close();

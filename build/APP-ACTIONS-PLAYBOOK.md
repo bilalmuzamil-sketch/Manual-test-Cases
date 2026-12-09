@@ -131,6 +131,15 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
 ---
 
 ## A. Auth & session
+- **🆕 qb1 (and any QA site behind the auth.qa.shopview.com gate) NEEDS THE SIGN-IN COOKIE ON THE PARENT DOMAIN (measured 9 Dec 2026, Bill To, build v26.48.3-eb29626).**
+  With `sv_sso_session` set host-only on `qb1.qa.shopview.com` + `qb1api.qa.shopview.com` (what `qa-branch-boot.mjs` does), the site redirects
+  to `auth.qa.shopview.com` and on to Google sign-in ("no DEV MODE Admin button after 30s"). With the same cookie on `.qa.shopview.com`,
+  `/login` shows "DEV MODE — QUICK LOGIN" with Admin and Tech. Use `SSO_GATE_DOMAIN=.qa.shopview.com node build/testing-tools/qa-branch-boot.mjs …`
+  (opt-in; without it nothing changes and trap 2 still holds for sites that 409 on a parent-domain cookie). Evidence: `build/bill-to-bv/probe/q01`–`q16`.
+- **🆕 QuickBooks Online sandbox from a probe (9 Dec 2026):** the browser cookie export (domain `.intuit.com`, plus `sandbox.qbo.intuit.com`)
+  goes in `/tmp/qbo/cookies.json` (chmod 600, never committed); `build/bill-to-bv/qbo/qlib.mjs` launches Chrome through the bridge with them and
+  `https://sandbox.qbo.intuit.com/app/homepage` opens signed in. Dismiss the cookie banner ("I Understand"). Find an invoice by number in the top
+  search bar; the Invoices list hides anything older than its default "Last 3 months" date filter. Labels: `build/OBSERVED-UI-LABELS-qb1.md`.
 - **Quick-login (admin/tech):** `POST /api/quick-login {key:'admin'|'tech'}` → 200 + a fresh
   `PHPSESSID`. Gated by valid session cookies. Prefer quick-login SSO over raw-cookie API (raw
   can 409). Both `{key:'admin'}` and `{key:'tech'}` return 200 on staging (tech-403 is fixed;
