@@ -1,0 +1,120 @@
+cases 40 | hard problems 0 | 'does not / never' results to read for a control 9
+READ-CONTROL UPD-10000705: - The $10.00 deposit shows as reversed; the $15.50 deposit does not.
+READ-CONTROL NEW-S7-34: - Its text does not contain "The Bill To customer".
+READ-CONTROL UPD-10000922: - A confirmation reads "Are you sure you want to open a new work order? The Bill To customer, BT-S7-11 Over Payer, is over their credit limit.", although "BT-S7
+READ-CONTROL NEW-S7-36: - Its text does not contain "The Bill To customer".
+READ-CONTROL UPD-10005348: - Work order BT-S17-11's invoice is no longer listed.
+READ-CONTROL UPD-10005348: - The $100.00 payment is still listed, not sent, with the reason "Invoice [the number you noted] was marked as exported, so this payment is not sent automatical
+READ-CONTROL UPD-10005401: - The Customer text stays on one line and does not overlap Memo.
+READ-CONTROL UPD-10005431: - Only work order BT-D-78-2's invoice is listed and the Customer column is gone again: the headings are back where they are in your screenshot.
+READ-CONTROL UPD-10005372: - Only the "(this customer)" row shows: the Counter Sale customer is not offered.
+
+=== SAMPLE for the coordinator to read in full (4 cases) ===
+
+----- UPD-10005429: Design: Credit Hold banner shows on the work order Finance tab
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a new customer for this test, "BT-D-76 Payer", on the Credit Hold credit term.
+ - Have a new open work order for this test for "BT-D-76 Customer" with "BT-D-76 Payer" picked as its Bill To.
+ - Open the attached pictures after-p3-credit-hold-finance.png, before-p3-credit-hold-finance.png at 100% zoom beside the screen.
+ - The estimate in the attached after picture still prints an older full-width "SERVICE FOR" strip under its addresses. That document layout was replaced and is not part of this test: compare only the banner, the "Credit Hold" pill and the Finance toolbar.
+STEPS
+- Open the work order.
+ - Click the Finance tab.
+Step 1:
+ - The Credit Hold pill shows.
+Step 2:
+ - The same pink banner with "Change Bill To" shows under the Finance toolbar, as in the picture.
+ - The toolbar (Customer PO, icons, Add Deposit, Create Invoice) keeps its place.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
+----- UPD-10005347: A payment that also pays another invoice waits on Unexported as a whole
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments and open reports.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.
+ - Three customers exist that no other test uses: "BT-S17-10 Fleet", the customer the work is for; "BT-S17-10 Owner", linked to the QuickBooks customer "BT-S17-10 Twin Fleet"; and "BT-S17-10 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-10 Twin Fleet", invoice one work order for it so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-10 Owner". Then create the second customer, "BT-S17-10 Twin Fleet".
+ - Work order BT-S17-10-1, for "BT-S17-10 Fleet", billed to "BT-S17-10 Twin Fleet", was invoiced for $100.00 and is held on the Unexported report.
+ - Work order BT-S17-10-2, for "BT-S17-10 Twin Fleet", billing itself, was invoiced for $80.00 and is in QuickBooks.
+STEPS
+- Open the Invoices tab of "BT-S17-10 Twin Fleet".
+ - Tick work order BT-S17-10-1's invoice.
+ - Tick work order BT-S17-10-2's invoice.
+ - Click "New Payment".
+ - Submit a payment of $180.00 with any payment method.
+ - Open the Unexported report.
+ - In QuickBooks, open the customer "BT-S17-10 Twin Fleet" and its transactions.
+Step 1:
+ - Both invoices are listed; work order BT-S17-10-1's row reads "BT-S17-10 Fleet" under "Customer".
+Step 2:
+ - Work order BT-S17-10-1's invoice is ticked.
+Step 3:
+ - Work order BT-S17-10-2's invoice is ticked.
+Step 4:
+ - The "New Customer Payment" window lists both invoices and "Payment amount" reads $180.00 ($100.00 + $80.00).
+Step 5:
+ - The payment is recorded and both invoices show Balance $0.00.
+Step 6:
+ - The $180.00 payment is listed once, as a whole, with the reason "Waiting for invoice [work order BT-S17-10-1's invoice number] to be sent to QuickBooks. It is sent once that invoice is."
+ - Work order BT-S17-10-1's invoice is listed with the reason "QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer."
+Step 7:
+ - The transactions show work order BT-S17-10-2's $80.00 invoice, still unpaid there, and no part of the $180.00 payment.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
+----- UPD-10005322: Invoiced self-billed work order stays self-billed after Change Customer
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse the invoice), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data'.
+ - Have three customers created for this test: "BT-S6-14 Old", "BT-S6-14 New With Default" and "BT-S6-14 Default Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-14 Default Payer" on "BT-S6-14 New With Default"; "BT-S6-14 Old" has none.
+ - Have a work order for "BT-S6-14 Old" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S6-14).
+STEPS
+- Open work order BT-S6-14.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "BT-S6-14 New With Default".
+ - Confirm the change.
+ - Open the Finance tab.
+ - Click "Reverse" on the invoice.
+ - Confirm the reverse.
+ - Expand the Customer card.
+ - Click "Create Invoice".
+ - Open the new invoice's printed document.
+Step 1:
+ - Work order BT-S6-14 opens for "BT-S6-14 Old" with status Invoiced.
+Step 2:
+ - The customer picker opens.
+Step 3:
+ - "BT-S6-14 New With Default" is picked.
+Step 4:
+ - The work order's customer is "BT-S6-14 New With Default".
+Step 5:
+ - The invoice's "Bill To" block still names "BT-S6-14 Old".
+Step 6:
+ - A window asks you to confirm the reverse.
+Step 7:
+ - The invoice is removed and work order BT-S6-14 is back in Complete.
+Step 8:
+ - "Bill To" reads "This customer", not "BT-S6-14 Default Payer".
+Step 9:
+ - A new invoice is created.
+Step 10:
+ - The new invoice's "Bill To" block names "BT-S6-14 New With Default", not "BT-S6-14 Default Payer".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
+
+----- UPD-10005372: Design: Bill To search keeps this customer first and never shows an empty list
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a new open work order for this test for "BT-D-18 Customer" (an Estimate is fine), billing "BT-D-18 Customer" itself.
+ - Know the Counter Sale customer's full name (the system customer walk-ins are invoiced to), and make sure no other customer's name contains it.
+ - Start on the work order page.
+ - Open the attached pictures after-p2-wo-billto-search.png, after-p2-wo-billto-no-match.png, after-p3-counter-sale-not-offered.png at 100% zoom beside the screen.
+STEPS
+- Click the Bill To field on the customer card.
+ - Type part of another customer's name (for example Vald).
+ - Replace the text with zzqx.
+ - Replace the text with the Counter Sale customer's full name.
+Step 1:
+ - The list opens.
+Step 2:
+ - The "(this customer)" row is first, then the matching customers A to Z, in a list under the field.
+Step 3:
+ - Only the "(this customer)" row shows; no "no results" message.
+Step 4:
+ - Only the "(this customer)" row shows: the Counter Sale customer is not offered.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026
