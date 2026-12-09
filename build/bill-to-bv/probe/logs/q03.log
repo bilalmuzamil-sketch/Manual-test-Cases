@@ -1,0 +1,17 @@
+WO ARIA ["AI","0%","Approved","Add labor fee or discount","Edit tech story","Drag to reorder part","Edit part","Part context menu","In stock"]
+FAIL wo-card locator.hover: Timeout 12000ms exceeded.
+01-FAIL-wo-card https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2909
+02-create-work-order https://qb1.qa.shopview.com/workorders?tab=work_orders 92
+NWO New Work Order close Customer arrow_drop_down Add Asset arrow_drop_down Add Asset Here? Save
+NWO BTN ["close","Add","Save"]
+CUSTS BTN ["search Search","New Customer"]
+NEWCUST N 0
+FAIL custpage locator.click: Timeout 12000ms exceeded.
+03-FAIL-custpage https://qb1.qa.shopview.com/customers 3208
+04-cust-work-orders https://qb1.qa.shopview.com/workorders?tab=work_orders 6131
+REPORTS Skip to main content ShopHub expand_more Dashboard Work Orders Schedule Customers Parts Reports search Search customers, work orders, parts... Ctrl K timer Clock In notifications Fort Worth Fleet Center AS LABOR schedule Timesheet Activities PERFORMANCE description Sales percent Technician Efficiency query_stats Advisor Analysis engineering Shop Efficiency loop Work In Progress groups Technician Utilization groups_2 Sales By Customer badge Sales By Representative PARTS inventory_2 Parts Velocity sell Inventory Value FINANCE payments Sales Tax Collected ACCOUNTS RECEIVABLE article A/R Aging Summary list_alt A/R Aging Detail library_books A/R Aging Collection ACCOUNTS PAYABLE article A/P Aging Summary list_alt A/P Aging Detail library_books A/P Unpaid Invoices ACCOUNTING paid IBS Batches warning QB Unexported download Export Reports COMMUNICATIONS chat Notes alarm Reminders Timesheet Activities calendar_today Date Range: This month keyboard_arrow_down person Filter by Staff keyboard_arrow_down download New Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up Dec 07 2026 Jackie Torres S3-19801 Diagnose Blind Spot Warning Message. 10:15 AM Active warning Forgotten 48.37 Not counted 48.37 Not counted 0.00 Not counted N/A N/A Dec 07 2
+05-reports https://qb1.qa.shopview.com/reports/punch-clock-activities 6263
+QBSET info 15 mappings point to QuickBooks items that no longer exist. Syncs that use them may fail. Review QuickBooks Updating from QuickBooks… refresh Refresh From QuickBooks Advanced mapping check_circle Deposit sync enabled ShopView Accounts QuickBooks Accounts Account Receivable swap_horiz Select Account (Expense) Professional Fees arrow_drop_down Inventory Asset swap_horiz Select Account Deleted In QuickBooks (ID 368) arrow_drop_down This no longer exists in QuickBooks. Pick a replacement. Received Payments swap_horiz Select Account (Expense) Commissions And Fees arrow_drop_down Refunds Paid From swap_horiz Select Account arrow_drop_down Pick the bank account refunds are paid from. Cost of Parts swap_horiz Select Account Deleted In QuickBooks (ID 139) arrow_drop_down This no longer exists in QuickBooks. Pick a replacement. Cost of Goods (tax) swap_horiz Select Account Deleted In QuickBoo
+06-quickbooks-settings https://qb1.qa.shopview.com/administration/QuickBooks 4576
+PS BTN ["search Search","Status: Estimate, +1 keyboard_arrow_down cancel","cancel","New Part Sale"]
+07-part-sales https://qb1.qa.shopview.com/parts/part-sales?status=estimate&status=approved 2303

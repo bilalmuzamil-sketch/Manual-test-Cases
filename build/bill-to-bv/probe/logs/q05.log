@@ -1,0 +1,16 @@
+FAIL wo-card locator.hover: Timeout 12000ms exceeded.
+01-FAIL-wo-card https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2909
+EDIT TIP []
+CHANGE DLG Bill Invoices To close New work orders and part sales for Abbey Custom Harvesting will be billed to this customer. Existing ones don't change. Bill Invoices To All City Movers arrow_drop_down Cancel Save
+CHANGE BTN ["close","Cancel","Save"]
+02-bill-invoices-to-change https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders 205
+FAIL custcard locator.click: Timeout 12000ms exceeded.
+03-FAIL-custcard https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders 1107
+NC N 0
+FAIL newcust locator.click: Timeout 12000ms exceeded.
+04-FAIL-newcust https://qb1.qa.shopview.com/customers 3208
+IWO https://qb1.qa.shopview.com/workorders/1c29140b-3bff-4dc3-a30f-41e83d6815ec/lines
+05-invoiced-finance https://qb1.qa.shopview.com/workorders/1c29140b-3bff-4dc3-a30f-41e83d6815ec/finance 1925
+IFIN BTN ["more_vert","get_app","email","print","settings","New Payment"]
+EMAIL DLG Sending invoice close Include 'For Customer' Attachments in email You're about to send invoice to selected contacts: Ruth Allen ruth.allen@staging.shopview.local Rachel Evans rachel.evans2@staging.shopview.local Optional Emails (Comma Separated) Hello, Please find your attached invoice for work order: S12289-19850. Email Content Best regards, Admin ShopView Iron Ridge Truck & Trailer Repair 235-453-3367 Include your email to BCC Send Email
+06-email https://qb1.qa.shopview.com/workorders/1c29140b-3bff-4dc3-a30f-41e83d6815ec/finance 454

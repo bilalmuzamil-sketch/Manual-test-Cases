@@ -1,0 +1,13 @@
+NC N 1 "New customer"
+NC DLG New Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down Sales Representative Unassigned arrow_drop_down Notes Website IBS Save
+01-new-customer https://qb1.qa.shopview.com/customers 304
+NC BIT 1
+NC BIT OPTS New customer (this customer) Abbey Custom Harvesting Abbott & Sons Well Drilling Abbott Paving Abbott Transport Ltd. Abbott Tree Service Abernathy Oilfield Construction Abilene Cattle Company Access G
+FAIL payer locator.fill: Timeout 12000ms exceeded.
+02-FAIL-payer https://qb1.qa.shopview.com/customers 3208
+03-assets-tab https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/vehicles 1665
+ROW 2009 Freightliner M2 NLY-7890 UC7SNFJMPDMEDB4CR content_copy 685 13,173 May 7, 2026
+ASSET URL https://qb1.qa.shopview.com/customers/vehicle/01e3f81a-a922-45ae-9778-17a0e9ffaa30/work-orders?companyId=f51d990c-2cbf-41fe-bd97-317696504074
+04-asset-work-orders https://qb1.qa.shopview.com/customers/vehicle/01e3f81a-a922-45ae-9778-17a0e9ffaa30/work-orders?companyId=f51d990c-2cbf-41fe-bd97-317696504074 1129
+AWO Skip to main content ShopHub expand_more Dashboard Work Orders Schedule Customers Parts Reports search Search customers, work orders, parts... Ctrl K timer Clock In notifications Fort Worth Fleet Center AS 2009 Freightliner M2 edit_note Year: 2009 VIN/Serial #: UC7SNFJMPDMEDB4CR content_copy Licence Plate: NLY-7890 Type: Unit: Color: Mileage: 13,173 Eng. Hr.: 685 Engine: MBE 4000 Trim: - Drivetrain: 4x2 Fault Code Service Temporarily Unavailable Abbey Custom Harvesting Address 445 Yoder Locks Apt. 960 Ricehaven Phone 630-364-2390 Preferred Contact edit_note Ryan Murphy Phone 494-918-4174 Email
+CHIP N 0

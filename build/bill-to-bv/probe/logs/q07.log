@@ -1,0 +1,20 @@
+SWAP TIP []
+BT FIELD N 1
+BT TIP []
+01-billto-hover https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 2957
+BT CLICK Abilene Cattle Company (this customer) Abbey Custom Harvesting Abbott & Sons Well Drilling Abbott Paving Abbott Transport Ltd. Abbott Tree Service Abernathy Oilfield Construction Access Grounds Management Acme Furniture Delivery Acorn Tree Specialists Acres West Feed Supply Adair Paving & Grading Adair Pump Rentals Addison Wrecking Co. Adirondack Forest Products Adirondack Petroleum Carriers Advance Relocation Services Agricultural Earthworks Ltd. Ainsworth Demolition Ainsworth Tank Lines Aitken Logging Ltd. Albemarle Charter Services Albright Concrete Albright Fencing Contractors Alderwood Moving Co. Alford Rail Contractors Algoma Truck Lines Algonquin Passenger Transport All City Movers Al
+02-billto-click https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 719
+AU N 1
+AU CLICK No authorizer Linda Carter
+03-authorizer-click https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 26
+SWAP CLICK Change Customer close Updating the customer will change the account and contact on this work order. Existing notes, assets, and lines stay on the work order; only the customer and contact are updated. Customer Abilene Cattle Company arrow_drop_down Contact Linda Carter arrow_drop_down Cancel Update Customer
+SWAP BTN ["close","Cancel","Update Customer"]
+04-change-customer https://qb1.qa.shopview.com/workorders/071381d6-e63b-49a1-818e-3b9c3d2942aa/lines 311
+EDIT ARIA null
+EDIT TIP []
+PAYER URL https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders
+05-payer-page https://qb1.qa.shopview.com/customers/f51d990c-2cbf-41fe-bd97-317696504074/work-orders 1107
+PAYS none
+NC N 0
+FAIL newcust locator.click: Timeout 12000ms exceeded.
+06-FAIL-newcust https://qb1.qa.shopview.com/customers 3208
