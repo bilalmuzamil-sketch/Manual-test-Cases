@@ -1,0 +1,16 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a Bill To change made after a deposit was taken in another tab is refused and the field locks → Verified/Passed (Screenshots 10, 11)
+- Step 1: in the first tab "Bill To" reads "BT-S5-15 Payer" → Verified/Passed (Screenshot 1)
+- Step 2: the second tab shows work order BT-S5-15 → Verified/Passed (Screenshot 2)
+- Step 3: the Finance tab shows "Add Deposit" → Verified/Passed (Screenshot 3)
+- Step 4: the "Create Deposit" window opens → Verified/Passed (Screenshot 4)
+- Step 5: a payment method is picked → Verified/Passed (Screenshot 5)
+- Step 6: "Deposit Amount" reads 10.00 → Verified/Passed (Screenshot 6)
+- Step 7: "Record Deposit" closes the window and the $10.00 deposit is recorded from "BT-S5-15 Payer" → Verified/Passed (Screenshot 7)
+- Step 8: the first tab, not reloaded, still shows the "Bill To" field as it was (with its drop-down arrow) → Verified/Passed (Screenshot 8)
+- Step 9: the Bill To list opens, because the first tab has not refreshed → Verified/Passed (Screenshot 9)
+- Step 10: picking "BT-S5-15 Other" is refused with the red error toast "This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." with "Open Deposits" and "Close"; the field turns read-only and still reads "BT-S5-15 Payer" → Verified/Passed (Screenshot 10)
+- Step 11: the tooltip reads "This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified/Passed (Screenshot 11)
+
+Note:
+- The toast in Screenshot 10 is from a repeat of the same steps (deposit reversed, the two-tab steps done again): the first run read the toast but took its picture too late. In the repeat the toast stayed on screen about 12.8 seconds.
