@@ -5412,3 +5412,10 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 - First bullet: the test TITLE's own claim, in its own words (e.g. *"With only Settings → Finance, Move Customers is greyed with the reason"*), ending with its verdict.
 - Then **one bullet per expected-result line, none skipped**, each starting **"Step N:"**, the expected result simplified into plain words, then **"→ Verified/Passed"** — or the real outcome where it differs (e.g. **"→ Not met (…what happens…) — passed on the QA lead's decision of <date>"**, **"→ Failed"**, **"→ Blocked (…why…)"**).
 - Nothing else. Pictures for every bullet (unchanged).
+
+## RULE 148 — SECOND AMENDMENT 2026-12-09: THE STEP NUMBER MATCHES BOTH THE STEPS AND THE EXPECTED RESULTS, AND EVERY VERDICT NAMES ITS SCREENSHOT
+
+**His words:** *"when you say → Verified/Passed for any step make sure: 1. This step number exactly related to the step # in the expected results and Steps # in Steps section. 2. Also after → Verified/Passed it also should say (Annotated screenshot attached with the screenshot number reference so that someone can directly look at the related screenshot by identifying it for that passed/verified steps from the screenshots too)"*
+
+- "Step N" is the SAME N in the test's Steps section and in its Expected Results — never renumbered, merged or split; read both live before writing.
+- Every verdict ends with **"(Screenshot N)"** (or "Screenshots N, M"). Each picture's banner starts **"Screenshot N:"** and its file is named **`Screenshot-N-<what>.png`**, attached in number order, so a reader can match bullet → picture by number.
