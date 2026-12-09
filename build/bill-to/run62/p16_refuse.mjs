@@ -1,0 +1,10 @@
+// p16_refuse.mjs — 9 Dec 2026: 296685 again — picture taken 0.7 s after "Update Customer" so the refusal toast (fades in ~3 s) is in it. Read back after.
+import { session, view } from './btapi.mjs'; import { ui } from './btui.mjs'; import fs from 'fs';
+const S = JSON.parse(fs.readFileSync('seed06.json')); const a = await session(); const u = await ui(); const p = u.p; const o = {};
+await u.openJob(`/workorders/${S['S6-13'].id}`); await p.waitForTimeout(1500); await p.locator('text=BT-S6-13 Old').first().hover(); await p.waitForTimeout(800); await p.locator('[data-test-id=customer_card_change_action]').first().click(); await p.waitForTimeout(2500);
+const d = p.locator('.q-dialog:visible').last(); const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await p.waitForTimeout(1500); await cf.locator('input').fill('BT-S6-13 New'); await p.waitForTimeout(2500); await p.locator('.q-menu:visible .q-item').filter({ hasText: 'BT-S6-13 New' }).first().click(); await p.waitForTimeout(2000);
+const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await p.waitForTimeout(2000); const op = p.locator('.q-menu:visible .q-item').first(); if (await op.count()) { await op.click(); await p.waitForTimeout(1500); } }
+await d.getByRole('button', { name: /update customer/i }).click(); await p.waitForTimeout(700); await p.screenshot({ path: 'ev/296685/Screenshot-5-after.png' }); const t = p.locator('.q-notification:visible').last(); const b = await t.boundingBox().catch(() => null);
+o.toast = (await p.locator('.q-notification:visible').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ')); const w = await view(a, S['S6-13'].id); o.after = { company: w.company_name, bill: w.bill_to_company_name };
+const M = JSON.parse(fs.readFileSync('ev/296685/marks.json')); const m5 = M.find((x) => x.n === 5); if (b) m5.marks.push({ b: [b.x * 2, b.y * 2, b.width * 2, b.height * 2].map(Math.round), kind: 'good', text: 'Error toast - the change is refused' }); fs.writeFileSync('ev/296685/marks.json', JSON.stringify(M, null, 1));
+console.log(JSON.stringify(o)); await u.close(); process.exit(0);

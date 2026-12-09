@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: with a deposit held, Change Customer is refused when the Bill To would change → Verified/Passed (Screenshot 5)
+- Step 1: work order BT-S6-13 opens for "BT-S6-13 Old" → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "This Customer" and Change Customer (the two arrows) is enabled → Verified/Passed (Screenshot 2)
+- Step 3: the Change Customer window opens with the customer picker → Verified/Passed (Screenshot 3)
+- Step 4: "BT-S6-13 New" is picked → Verified/Passed (Screenshot 4)
+- Step 5: "Update Customer" is refused with red error messages: "Customer cannot be changed because this work order has deposits. Please delete all deposits first. Please try to resolve this." and "Error updating customer"; the window stays open, and the work order still belongs to "BT-S6-13 Old" with "Bill To" reading "This Customer" (read back from the saved work order) → Verified/Passed (Screenshot 5)
+
+Note:
+- Two error toasts show at once (the deposit message and a general "Error updating customer"); the test asks only for an error message. (Screenshot 5)
