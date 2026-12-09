@@ -5402,3 +5402,13 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 7. When the QA lead asks to see a result before it is posted, give him the exact text and the pictures and post only on his go-ahead.
 
 **Tool:** `build/credit-terms/run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics…>` posts the text exactly (TMS cannot edit a result, so a corrected result is a NEW result on top). Learning L0762.
+
+## RULE 148 — AMENDMENT 2026-12-09 (same day): EVERY EXPECTED RESULT IS ITS OWN BULLET, NAMED BY STEP NUMBER, AND ENDS WITH ITS VERDICT ("Verified/Passed")
+
+**His words:** *"With everything that passed you must say it like this --> Verified/Passed and make sure nothing is missed which was in the expected behavior to be mentioned as a bullet point and simplified in the statement and must say --> Passed or whatever the status is and it should also mention what that result is for from the step number in the expected result."* — and, about the first draft: *"where is the main thing which is there in the title of the test?"*
+
+**Shape (every status):**
+- First line: the overall status + where and when.
+- First bullet: the test TITLE's own claim, in its own words (e.g. *"With only Settings → Finance, Move Customers is greyed with the reason"*), ending with its verdict.
+- Then **one bullet per expected-result line, none skipped**, each starting **"Step N:"**, the expected result simplified into plain words, then **"→ Verified/Passed"** — or the real outcome where it differs (e.g. **"→ Not met (…what happens…) — passed on the QA lead's decision of <date>"**, **"→ Failed"**, **"→ Blocked (…why…)"**).
+- Nothing else. Pictures for every bullet (unchanged).
