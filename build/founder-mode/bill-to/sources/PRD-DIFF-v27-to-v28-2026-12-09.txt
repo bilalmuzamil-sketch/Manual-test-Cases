@@ -1,0 +1,24 @@
+1c1
+< <!-- Confluence page 1003585538 "Bill To" | version 27 | last modified 2026-12-08T13:12:12.061Z | author Chris Ward | version message "Bilal QA 29-30: D8 order, internal payer refusal" | read 2026-12-08 via Atlassian MCP getConfluenceContent (markdown, full) | body below is verbatim -->
+---
+> <!-- Confluence page 1003585538 "Bill To" | version 28 | last modified 2026-12-09 (read "4 minutes ago") | author Chris Ward | change-history row 2026-12-09 "QA questions 31 to 35 (Bilal)" | read 2026-12-09 via Atlassian Rovo getConfluencePage (markdown, full) | body below is verbatim -->
+40c40
+< - **Public API:** Bill To is added alongside existing fields. On an invoice billed to someone else, the invoice's existing "bill\_to" block names the Bill To, as the printed invoice does. Creating an invoice for a Bill To on Credit Hold is refused (Story 19).
+---
+> - **Public API:** Bill To is added alongside existing fields. On an invoice billed to someone else, the invoice's existing "bill\_to" block names the Bill To, as the printed invoice does. Creating an invoice through the Public API stays switched off, as today (Story 19).
+54a55
+> - Change Customer is no longer grayed out on a work order that holds a deposit. It is refused only when the change would change the Bill To, so changing only the contact works (S6-R3).
+116c117
+< - **The Public API is additive.** Its existing Credit Hold and Customer PO checks on invoice creation read the Bill To, as the app does. *Basis:* D4, D5, D10.
+---
+> - **The Public API is additive.** Creating an invoice through it stays switched off, as today; its Credit Hold and Customer PO checks read the Bill To, as the app does. *Basis:* D4, D5, D10.
+419c420
+< - **S8-R3a:** In every address block, on both designs, the province or state and the postal or ZIP code stay together on one line; a long address wraps before them, never inside them.
+---
+> - **S8-R3a:** In every address-row block (S8-R1), on both designs, the province or state and the postal or ZIP code stay together on one line; a long address wraps before them, never inside them. The shop's own address at the top of the document is unchanged.
+767c768
+< - **S19-R10:** Creating an invoice through the Public API for a Bill To on Credit Hold is refused.
+---
+> - **S19-R10:** Creating an invoice through the Public API stays switched off, as today. When it is switched on, it refuses a Bill To on Credit Hold, as the app does.
+825a827
+> | 2026-12-09 | Chris Ward | Release day: Change Customer is no longer grayed out while a deposit is held (S6-R3), now ten changes. S19-R10, section 2 Public API line and Key Decision "The Public API is additive": creating an invoice through the Public API stays switched off, as today. S8-R3a: covers the address-row blocks only; the shop's own address is unchanged. v28. | QA questions 31 to 35 (Bilal), 2026-12-09. Chris ruling. Questions 32 and 34 needed no PRD change. |
