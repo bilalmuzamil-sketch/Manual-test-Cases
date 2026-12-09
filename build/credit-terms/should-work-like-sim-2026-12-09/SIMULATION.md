@@ -99,3 +99,16 @@ prod-run-finance-wo-customers-view-2026-12-09.log and prod-run-finance-only-2026
   contradicts it. Under the proposed process: no contradiction, so no question; C723990 stays as written (S4-N1).
 - Side finding for the QA lead (not for us to post): on production a Settings → Finance-only user DOES open Payment Methods. That differs from
   Mudassir's staging finding on SV-11670 ("Access restricted" on Payment Methods and Credit Terms), which is open with Chris.
+
+## Staging check (QA lead, 9 Dec: "Check the same on staging, I believe then staging is behaving differently")
+- BLOCKED: app.staging.shopview.com / api.staging.shopview.com sign-in is Google sign-in only. POST /api/login with the production
+  credentials answers 401 {"error":"sso_required"} and auth.staging.shopview.com redirects to accounts.google.com (hd=shopview.com).
+  No script can sign in; it needs cookies from a browser already signed in to staging (sv_sso_session, cf_clearance, PHPSESSID).
+- What Mudassir recorded on staging (facts, his words):
+  - SV-14049 (9 Dec 08:05Z, closed Obsolete 08:06Z): "Env: Staging ... Log in as a user whose only setting is Settings → Finance.
+    Open Settings → Finance → Credit Terms ... Actual: "Access restricted". ... Found by: QA automation, PR #4884."
+  - SV-11670 comment (08:11Z): "On staging, a user with only 'Settings → Finance' gets "Access restricted" on Credit Terms, the same as
+    on Payment Methods". Question to Chris open.
+- Production, same day (above): a Settings → Finance-only user lands on its own Timesheets and opens Payment Methods normally.
+- To compare like for like on staging (Rule 141): the same user setup (Settings → Finance only, and the C723990 user), the same pages
+  (Payment Methods, then Credit Terms), opened in one sitting, screenshots of both environments.
