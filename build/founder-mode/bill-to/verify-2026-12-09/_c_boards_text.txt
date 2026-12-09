@@ -1,0 +1,586 @@
+#### AssetTab.dc.html (49 lines)
+7. Asset Work Orders tab
+7. Asset Work Orders tab
+Asset "shop heavy", opened from its current owner, Quartzsite Truck Service & Repair. It had an earlier owner, Kolosov's Diesel Repair. Left to right: the default view, the Customer chip open, one customer picked, applied, a 1600px board with search filled, then phone. Last row: the asset of S2-17579 (2024 INTERNATIONAL CV515, unit 854, Buda Truck Repair), where two work orders bill someone else, to show the "Bill To" column added after the tech review. Before: production v26.45.2.1. After: the locked Bill To build.
+Production (v26.45.2.1) Work Orders tab
+[IMG shots/before-p7-asset-work-orders.png]
+Only the current owner's work: S2-16988. Toolbar: Search, Status, New.
+This build Whole history
+[IMG shots/after-p7-asset-work-orders.png]
+Every work order on the asset at this location, for every owner and payer, oldest first as today: Kolosov's work orders now appear too.
+No row here bills someone else, so there is no "Bill To" column (see the S2-17579 asset below). Rechecked after the tech review: pixel-identical, not replaced.
+New chip between Status and New: "Customer: All customers". Search and Status shift left to make room; New stays at the right edge. The chip is the only addition and nothing wraps.
+Release-day change: old owners' jobs appear on this tab.
+New, no before exists Customer chip open
+[IMG shots/after-p7-asset-customer-open.png]
+"All customers" ticked, then "All customers are included. Pick one or more to narrow.", then each customer on the asset's work orders, as customer or Bill To, A to Z: "Kolosov's Diesel Repair", "Quartzsite Truck Service & Repair".
+Search shows only with more than 8 options.
+New, no before exists One customer picked
+[IMG shots/after-p7-asset-customer-picked-open.png]
+Quartzsite ticked: "1 selected", and the chip reads "Customer: Quartzsite Truc...".
+New, no before exists Applied
+[IMG shots/after-p7-asset-customer-applied.png]
+Only S2-16988. A work order matches when a picked customer is its customer or its Bill To.
+Production (v26.45.2.1) 1600 wide, search "S2-16"
+[IMG shots/before-p7-asset-work-orders-1600-search.png]
+One match from the current owner, S2-16988.
+This build 1600 wide, search "S2-16"
+[IMG shots/after-p7-asset-work-orders-1600-search.png]
+Searching the whole history finds Kolosov's S2-16894 as well. The search box, Status, Customer chip and New sit on one line at 1600; nothing wraps.
+Production (v26.45.2.1) Phone
+[IMG shots/before-p7-phone-asset-work-orders.png]
+The asset card comes first on a phone.
+This build Phone
+[IMG shots/after-p7-phone-asset-work-orders.png]
+Same order as production.
+Bill To column (asset of S2-17579, unit 854, Buda Truck Repair)
+This build Work Orders tab, top
+[IMG shots/after-p7-asset854-work-orders.png]
+A "Bill To" column sits right after Customer because a loaded row bills someone else. S2-17579 reads "Buda Truck Repair", "Valders Diesel & Fleet Repair".
+Self-billed rows leave the Bill To cell blank. Oldest first, as today.
+At 1440 the extra column pushes the last columns past the right edge; the table scrolls sideways.
+No production board for this asset: production was not re-run for this update. Production's tab has no Bill To column on any asset (see the "shop heavy" before board above).
+Accuracy check: top bar identical to production; the tab toolbar differs from production only by the Customer chip (this build) and the Invoices count, which is this asset's data.
+This build Work Orders tab, scrolled
+[IMG shots/after-p7-asset854-work-orders-bottom.png]
+The last two rows, S2-17579 (Approved) and S2-17581 (Paid), both read "Valders Diesel & Fleet Repair" under Bill To.
+When no loaded row bills someone else the column is not shown at all.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### BillJob.dc.html (105 lines)
+2. Bill a work order or part sale to someone else
+2. Bill a work order or part sale to someone else
+Work order page, Customer card. Left to right: pick a Bill To on a work order that bills itself (S2-15937, Buda), a work order billed to someone else (S2-17579, Buda billed to Valders), the Authorizer list, Change Customer while a deposit is held (S2-17577), the Work Order Log, a part sale, New Work Order, then phone. Before: production v26.45.2.1. After: the locked Bill To build.
+Pick a Bill To (S2-15937, Buda Truck Repair bills itself)
+Production (v26.45.2.1) Customer card
+[IMG shots/before-p2-wo-self-card.png]
+Contact, Phone, Authorizer. No Bill To.
+This build This customer
+[IMG shots/after-p2-wo-self-card.png]
+"Bill To" under Authorizer reads "This customer".
+The work order was created before Buda had a default, so it bills Buda.
+This build Open
+[IMG shots/after-p2-wo-billto-open.png]
+First option: "Buda Truck Repair (this customer)", then customers A to Z: "4 Star Truck Repair", "7 Star Truck Repair", "A & J Truck & Trailer Repair", "Aberdeen Diesel Services LLC" and on. Never Counter Sale.
+The list holds the first 50 customers A to Z; typing narrows it.
+Reshot after the tech review (the list used to come in database order).
+This build Searching
+[IMG shots/after-p2-wo-billto-search.png]
+Typing "Vald": "Buda Truck Repair (this customer)", then A to Z "Uvalde Estates Truck Centre", "Valders Diesel & Fleet Repair".
+Reshot after the tech review.
+This build No match
+[IMG shots/after-p2-wo-billto-no-match.png]
+Typing "zzqx": only "Buda Truck Repair (this customer)" stays. The "(this customer)" option is always listed, so the list is never empty.
+Rechecked after the tech review: unchanged.
+This build Picked
+[IMG shots/after-p2-wo-billto-picked.png]
+Picking "Valders Diesel & Fleet Repair" saves at once. The card shows "Bill To" "Valders Diesel & Fleet Re", cut at the card's width.
+Shot before PRD v22. A name too long for the field now ends in "..." with the full name on hover or tap: see "Long Bill To names" below.
+Reverted after the shot.
+Long Bill To names, and the current Bill To's place in the list (S2-17578, Buda; PRD v22)
+This build Long name, hover
+[IMG shots/after-p2-long-bill-to-hover.png]
+Bill To "Helena-West Helena Heavy Duty Truck & Equipment Repair" ends in "..." in the field: "Helena-West Helena H...".
+Hovering shows the full name (S3-R10). On a locked field the same tooltip shows the full name first, then the lock reason.
+The long-name customer was set for the shot; S2-17578 was set back to Aberdeen Truck Repair after.
+This build Phone
+[IMG shots/after-p2-phone-long-bill-to.png]
+The same field on a phone: "Helena-West Helena Heavy Duty Truck & Eq...".
+This build Phone, tap
+[IMG shots/after-p2-phone-long-bill-to-tap.png]
+A tap shows the full name; it never depends on a hover. On an editable field the tap also opens the list, which shows the full name.
+This build Current Bill To in its A to Z place
+[IMG shots/after-p2-current-bill-to-a-z.png]
+Billed to "Aberdeen Truck Repair": the list opens with "Buda Truck Repair (this customer)", then A to Z, and "Aberdeen Truck Repair" sits highlighted in its own place, right after "Aberdeen Diesel Services LLC" (S3-R3).
+A current Bill To outside the first 50 matches is listed second instead, as on page 3's "Change Bill To" (Valders).
+Billed to someone else, and the Authorizer list
+Production (v26.45.2.1) S2-17579
+[IMG shots/before-p2-wo79-card.png]
+Nothing says who pays.
+This build S2-17579
+[IMG shots/after-p2-wo79-card.png]
+"Bill To" reads "Valders Diesel & Fleet Repair". Nothing is added to the card's header or the work order header.
+Production (v26.45.2.1) Authorizer list (S2-17577)
+[IMG shots/before-p2-authorizer-open.png]
+S2-17577 is Desert Edge billed to 7 Star. Production lists Desert Edge's contacts only, one line each.
+The "Over Limit" pill in the header is production's credit check; this build's Credit Terms work skips it for COD.
+This build Authorizer list, top
+[IMG shots/after-p2-authorizer-open.png]
+"No authorizer", then the customer's contacts, each with "Desert Edge Truck Service & Repair" on a second line.
+This build Authorizer list, bottom
+[IMG shots/after-p2-authorizer-open-scrolled.png]
+The Bill To's contacts come last: "Jaime Johnson", "7 Star Truck Repair".
+When the customer pays for itself the list is exactly today's, with no second line.
+Change Customer while a deposit is held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit)
+Production (v26.45.2.1) Card
+[IMG shots/before-p3-deposits-card.png]
+The Change Customer button (two arrows at the top right of the customer card) is enabled. The "Over Limit" pill is production's credit check; not Bill To.
+The same production board as page 3's deposit row.
+This build Change Customer enabled
+[IMG shots/after-p2-wo77-change-customer.png]
+The Change Customer button stays enabled while the deposit is held, as in production. The deposit no longer greys it out.
+The server refuses Change Customer only when the change would change the Bill To; picking a customer that keeps "7 Star Truck Repair" as Bill To goes through.
+New after the tech review. The refusal was not shot: it needs a real Change Customer attempt.
+Work Order Log, part sale, New Work Order
+Production (v26.45.2.1) Work Order Log
+[IMG shots/before-p2-wo-log.png]
+The "Bill To changed" rows exist only because this build wrote them into the shared data. Production reads them as "Customer:" changes. Production itself never writes them.
+This build Work Order Log
+[IMG shots/after-p2-wo-log.png]
+Event "Bill To changed". Details: "Bill To:" old customer, arrow, new customer, each a link (for example "Buda Truck Repair" to "Valders Diesel & Fleet Repair").
+These rows come from earlier testing on this work order.
+Production (v26.45.2.1) Part sale P2-256
+[IMG shots/before-p2-part-sale-card.png]
+4 Star Truck Repair card: Contact, Phone, Authorizer.
+This build Part sale P2-256
+[IMG shots/after-p2-part-sale-card.png]
+The same "Bill To" field, here "7 Star Truck Repair".
+The parts table columns differ from production (Quantity, Requested At, Fees & Discounts). That comes from newer develop work under this build, not Bill To.
+Production (v26.45.2.1) New Work Order
+[IMG shots/before-p2-new-work-order.png]
+Buda Truck Repair and its CV515 picked.
+This build New Work Order, unchanged
+[IMG shots/after-p2-new-work-order.png]
+The window is pixel-identical to production. No Bill To here; Buda's saved default applies quietly when the work order is created.
+Accuracy check: the Work Orders list toolbar behind the window is spaced differently (tabs and Search sit further left). That comes from release fixes newer than this build's base, not Bill To.
+Phone
+Production (v26.45.2.1) S2-17579
+[IMG shots/before-p2-phone-wo79-card.png]
+Details shown.
+This build S2-17579
+[IMG shots/after-p2-phone-wo79-card.png]
+The same card, with "Bill To" "Valders Diesel & Fleet Repair" under Authorizer. Nothing phone-only.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### Blocked.dc.html (86 lines)
+3. When the Bill To is blocked
+3. When the Bill To is blocked
+Left to right: an invoiced work order, a work order holding a deposit, a Bill To on Credit Hold, Counter Sale, then phone. Before: production v26.45.2.1. After: the locked Bill To build. For the Credit Hold row, Valders was put on Credit Hold on both stacks for the shots and set back to COD after. After the tech review: clicking or tapping a locked Bill To shows its message as an error toast for anyone who can see the field; the button in the toast ("Open Deposits" or "Go To Invoice") shows only for users allowed to use it; history mode shows no lock message. The deposit row and the mary.moore row were reshot on the build after the review.
+Invoiced (S2-17581, Buda billed to Valders, Paid)
+Production (v26.45.2.1) Invoiced card
+[IMG shots/before-p3-invoiced-card.png]
+No Bill To on the card.
+This build Read-only
+[IMG shots/after-p3-invoiced-card.png]
+"Bill To" "Valders Diesel & Fleet Repair", read-only.
+This build Hover
+[IMG shots/after-p3-invoiced-tooltip.png]
+Tooltip: "Invoiced. Reverse the invoice to change who's billed."
+No tooltip and no toast in history mode.
+This build Click
+[IMG shots/after-p3-invoiced-toast.png]
+Error toast with the same words and "Go To Invoice" and "Close". "Go To Invoice" opens the Finance tab; it never reverses anything.
+Anyone who can see the field gets the toast. "Go To Invoice" shows only for users who can open the Finance tab; others get the message and "Close" only.
+Rechecked after the tech review: pixel-identical to the earlier shot, so not replaced. Rechecked again on the PRD v22 build (2026-12-02): the same "Go To Invoice" and "Close".
+Deposit held (S2-17577, Desert Edge billed to 7 Star, $10.00 deposit)
+Production (v26.45.2.1) Card
+[IMG shots/before-p3-deposits-card.png]
+No Bill To on the card. The "Over Limit" pill is production's credit check; not Bill To.
+This build Read-only
+[IMG shots/after-p3-deposits-card.png]
+"Bill To" "7 Star Truck Repair", read-only while the deposit is held.
+The Change Customer button (two arrows at the top right of the customer card) stays enabled. The server refuses Change Customer only when it would change the Bill To.
+Reshot after the tech review.
+This build Hover
+[IMG shots/after-p3-deposits-tooltip.png]
+Tooltip: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+This build Click
+[IMG shots/after-p3-deposits-toast.png]
+Error toast with the same words, "Open Deposits" and "Close". "Open Deposits" opens the Deposits tab of the customer holding the largest share.
+Shot as admin, who can open Deposits. The hover tooltip also shows at the bottom left because the pointer is still on the field. Reshot after the tech review.
+Deposit held, a user without "View and Manage AP/AR Data" (mary.moore, Foreman, S2-17577)
+Production (v26.45.2.1) Card (admin)
+[IMG shots/before-p3-deposits-card.png]
+The same production board as the row above: production has no Bill To, so there is nothing to tap. No production board was shot as mary.moore for this work order.
+This build Card
+[IMG shots/after-p3-mary-deposits-card.png]
+She sees "Bill To" "7 Star Truck Repair" because someone else pays.
+Accuracy check: the top bar shows her role's menu (no Dashboard, no Reports, a wider search box) and "Staging Heavy Duty - 9919". Her only location is Staging Lethbridge - 4310, so for these shots her staff location was moved to Staging Heavy Duty - 9919 and moved back after. Not Bill To.
+This build Click
+[IMG shots/after-p3-mary-deposits-toast.png]
+Error toast: "This work order has a $10.00 deposit from 7 Star Truck Repair. Reverse it, change the Bill To, then take the deposit again under the new Bill To." with "Close" only.
+No "Open Deposits": she cannot open a customer's Deposits tab. The tooltip with the same words shows at the bottom left because the pointer is still on the field.
+This build Phone, tap
+[IMG shots/after-p3-mary-phone-deposits-toast.png]
+Details open, the Bill To field tapped (it sits below the fold, under the toast). The same toast, "Close" only. A tap never depends on a hover.
+Bill To on Credit Hold (S2-17579, Buda billed to Valders)
+Production (v26.45.2.1) Lines
+[IMG shots/before-p3-credit-hold-banner.png]
+Production checks only Buda, which is on COD, so no banner.
+This build Banner
+[IMG shots/after-p3-credit-hold-banner.png]
+Banner: "Cannot invoice. The Bill To customer, Valders Diesel & Fleet Repair, is on Credit Hold", with "Change Bill To".
+The work order header shows a "Credit Hold" pill.
+Production (v26.45.2.1) Finance
+[IMG shots/before-p3-credit-hold-finance.png]
+No banner. Create Invoice is greyed here only because no line is complete yet.
+This build Finance
+[IMG shots/after-p3-credit-hold-finance.png]
+The same banner on Finance. Create Invoice is greyed here because no line is complete; the Credit Hold tooltip on it was not shot.
+The toolbar (Customer PO, icons, Add Deposit, Create Invoice) sits where it does in production.
+This build Change Bill To
+[IMG shots/after-p3-credit-hold-change-bill-to.png]
+"Change Bill To" opens and focuses the card's Bill To field, so the page scrolls to it.
+The list: "Buda Truck Repair (this customer)" first, then the current Bill To "Valders Diesel & Fleet Repair" highlighted, then customers A to Z ("4 Star Truck Repair", "7 Star Truck Repair", "A & J Truck & Trailer Repair"). Reshot after the tech review.
+Counter Sale is never offered, and phone
+New, no before exists Counter Sale not offered
+[IMG shots/after-p3-counter-sale-not-offered.png]
+In this data the Counter Sale customer is named "Gennadiy's Mobile Truck Repair". Typing "Gennadiy" in Bill To leaves only "Buda Truck Repair (this customer)".
+Production (v26.45.2.1) Phone
+[IMG shots/before-p3-phone-credit-hold.png]
+No banner.
+This build Phone
+[IMG shots/after-p3-phone-credit-hold.png]
+The "Credit Hold" pill shows in the phone header, and the banner "Cannot invoice. The Bill To customer, Valders Diesel & Fleet Repair, is on Credit Hold" with "Change Bill To" sits above the lines.
+This build Phone, Change Bill To
+[IMG shots/after-p3-phone-credit-hold-change-bill-to.png]
+Tapping "Change Bill To" opens the phone Details, scrolls to the Bill To field and opens its list: "Buda Truck Repair (this customer)", "Valders Diesel & Fleet Repair" highlighted, then customers A to Z.
+New after the tech review (it used to target the card hidden behind Details, so nothing visible happened). Closed without saving.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### DefaultBillTo.dc.html (100 lines)
+1. Set a customer's default Bill To
+1. Set a customer's default Bill To
+Customers. Left to right: New Customer, Edit Customer, the customer card, the payer's "Pays for" list, a user without "View and Manage AP/AR Data", then phone. Before: production v26.45.2.1. After: the locked Bill To build. Credit Terms, Credit Limit and the + beside Sales Representative come from the Credit Terms and Split Representatives work in the same build; they are context, not Bill To.
+New Customer
+Production (v26.45.2.1) New Customer
+[IMG shots/before-p1-new-customer.png]
+No Bill To field. The red "Oooops! An error occurred" toast and the empty list behind are the production code reading this build's data copy; they are not part of the window.
+This build Bill Invoices To, empty
+[IMG shots/after-p1-new-customer-field-empty.png]
+"Bill Invoices To" sits after Credit Terms and Credit Limit and before Sales Representative. It reads "This customer".
+No help line under it in New Customer.
+This build Open
+[IMG shots/after-p1-new-customer-field-open.png]
+Name typed: "Lone Star Fleet Services". The first option reads "Lone Star Fleet Services (this customer)", then customers A to Z: "4 Star Truck Repair", "7 Star Truck Repair", "A & J Truck & Trailer Repair", "Aberdeen Diesel Services LLC".
+The list holds the first 50 customers A to Z; typing narrows it. Reshot after the tech review.
+This build Searching
+[IMG shots/after-p1-new-customer-field-search.png]
+Typing "A & J" narrows the list. The "(this customer)" option stays first.
+This build Picked
+[IMG shots/after-p1-new-customer-field-picked.png]
+"A & J Truck & Trailer Repair" picked. It saves with Save, right after the customer is created. Not saved here.
+Edit Customer (Buda Truck Repair)
+Production (v26.45.2.1) Edit Customer
+[IMG shots/before-p1-edit-customer-buda.png]
+No Bill To field. Shot 1440 x 1300 so the whole window shows.
+This build Saved default
+[IMG shots/after-p1-edit-customer-buda.png]
+"Bill Invoices To" shows the saved default, "A & J Truck & Trailer Repair".
+Help line, Edit Customer only: "New work orders and part sales bill to this customer. Existing ones don't change."
+Address 2 has a value, so it shows, with an x to clear it.
+This build Open
+[IMG shots/after-p1-edit-customer-buda-open.png]
+The list opens with "Buda Truck Repair (this customer)" first, then customers A to Z. The current pick, "A & J Truck & Trailer Repair", is highlighted in its A to Z place. Picking "(this customer)" and saving clears the default.
+Reshot after the tech review. Buda's saved default had been cleared in the build's data before this reshoot; it was set back to A & J for these shots and cleared again after.
+This build Searching
+[IMG shots/after-p1-edit-customer-buda-search.png]
+Typing "Vald": "Buda Truck Repair (this customer)", then "Uvalde Estates Truck Centre" and "Valders Diesel & Fleet Repair", A to Z. Closed without saving.
+New, no before needed Edit Customer, Counter Sale customer
+[IMG shots/after-p1-edit-customer-counter-sale.png]
+In this data the Counter Sale customer is named "Gennadiy's Mobile Truck Repair". Its Edit Customer window has no "Bill Invoices To" field and no help line: Credit Terms and Credit Limit are followed directly by Sales Representative.
+No before board: production has no "Bill Invoices To" field on any customer, so production's window for this customer matches the production Edit Customer board above. Shot 1440 x 1300.
+The customer card (Buda Truck Repair)
+Production (v26.45.2.1) Customer page
+[IMG shots/before-p1-buda-page.png]
+The card ends with IBS, then Contacts and Assets.
+This build Bill Invoices To line
+[IMG shots/after-p1-buda-page.png]
+Under IBS: "Bill Invoices To", "A & J Truck & Trailer Repair", and "Change".
+The line shows only when another customer is saved. A customer that bills itself shows nothing here.
+This build Change
+[IMG shots/after-p1-buda-change-dialog.png]
+Window "Bill Invoices To": "New work orders and part sales for Buda Truck Repair will be billed to this customer. Existing ones don't change."
+Buttons "Cancel" and "Save".
+This build Change, open
+[IMG shots/after-p1-buda-change-dialog-open.png]
+The list opens above the field when there is no room below: "Buda Truck Repair (this customer)" first, then customers A to Z, the current pick "A & J Truck & Trailer Repair" highlighted. Closed without saving. Reshot after the tech review.
+The payer (A & J Truck & Trailer Repair)
+Production (v26.45.2.1) Customer page
+[IMG shots/before-p1-aj-page.png]
+Contacts and Assets only.
+This build Pays for counter
+[IMG shots/after-p1-aj-page.png]
+"Pays for" 1 sits beside Contacts and Assets. Hidden when the count is 0.
+A & J has its own default, so it also shows "Bill Invoices To", "Mayfield Heights Truck Centre", "Change". New work orders for Buda still bill A & J, one hop only.
+This build Tooltip
+[IMG shots/after-p1-aj-pays-for-tooltip.png]
+Tooltip: "Customers billed to this customer by default".
+This build Pays for list
+[IMG shots/after-p1-aj-pays-for-dialog.png]
+Window "A & J Truck & Trailer Repair pays for": "These customers bill new work orders and part sales to A & J Truck & Trailer Repair by default."
+Each customer is a link to its page ("Buda Truck Repair"). Button "Close".
+Customers are listed A to Z, and a long list scrolls inside the window. A & J pays for one customer, so this window looks the same after the tech review; not reshot.
+A user without "View and Manage AP/AR Data" (mary.moore, Foreman)
+Production (v26.45.2.1) New Customer
+[IMG shots/before-p1-mary-new-customer.png]
+Her location is Staging Lethbridge - 4310; customers are shared across the organization.
+This build New Customer
+[IMG shots/after-p1-mary-new-customer.png]
+No "Bill Invoices To" field; the window closes up around it.
+Production (v26.45.2.1) Customer page
+[IMG shots/before-p1-mary-buda-page.png]
+The customer card as her role sees it today.
+This build Customer page
+[IMG shots/after-p1-mary-buda-page.png]
+She still sees "Bill Invoices To", "A & J Truck & Trailer Repair", with no "Change".
+Production (v26.45.2.1) Edit Customer
+[IMG shots/before-p1-mary-edit-customer-buda.png]
+Shot 1440 x 1300.
+This build Edit Customer
+[IMG shots/after-p1-mary-edit-customer-buda.png]
+No "Bill Invoices To" field and no help line. The saved default is untouched when she saves.
+Production (v26.45.2.1) Phone
+[IMG shots/before-p1-phone-buda-page.png]
+390 wide.
+This build Phone
+[IMG shots/after-p1-phone-buda-page.png]
+The same "Bill Invoices To" line with "Change", under IBS. Nothing phone-only.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### DeletePayer.dc.html (38 lines)
+6. Deleting a customer that pays for others
+6. Deleting a customer that pays for others
+Customers, Edit Customer, Delete. A customer with work orders, assets or contacts cannot be deleted at all, as today, so this flow uses Murrieta Diesel Repair, which has none. For the shots Murrieta was saved as Valders Diesel & Fleet Repair's default Bill To; "Remove as default Bill To" then cleared it, which is also the original state. Murrieta was never deleted. Before: production v26.45.2.1. After: the locked Bill To build.
+Production (v26.45.2.1) Edit Customer, Delete
+[IMG shots/before-p6-edit-bottom.png]
+Delete is available.
+This build Edit Customer, Delete
+[IMG shots/after-p6-edit-bottom.png]
+Murrieta's card shows "Pays for" 1. Delete is still available; the check happens on delete.
+Production (v26.45.2.1) Confirmation
+[IMG shots/before-p6-delete-first.png]
+"Confirmation": "Are you sure you want to delete this company?" with "Cancel" and "Delete". Confirming would delete it; not clicked.
+This build Confirmation
+[IMG shots/after-p6-delete-first.png]
+The same confirmation, unchanged.
+New, no before exists Delete Customer refused
+[IMG shots/after-p6-blocked.png]
+Window "Delete Customer": "This customer is the default Bill To for Valders Diesel & Fleet Repair. Remove it from that customer first." Each dependent customer is a link.
+Buttons "Cancel" and "Remove As Default Bill To" (app buttons render in Title Case).
+New, no before exists Remove as default Bill To
+[IMG shots/after-p6-remove-confirm.png]
+"Remove as default Bill To": "Remove Murrieta Diesel Repair as the default Bill To for 1 customer? Open work orders keep their Bill To." Buttons "Cancel" and "Remove".
+New, no before exists After Remove
+[IMG shots/after-p6-remove-result.png]
+The default is cleared and the user is back on the delete "Confirmation"; the user deletes again from there (not clicked here).
+Fixed after these shots: the customer page now refreshes when the default is removed, so "Pays for" 1 disappears at once.
+New, no before exists Result
+[IMG shots/after-p6-del-after-remove.png]
+Reloaded: no "Pays for" counter. Valders now bills itself for new work.
+Production (v26.45.2.1) Phone
+[IMG shots/before-p6-phone-delete-first.png]
+Confirmation on a phone.
+This build Phone
+[IMG shots/after-p6-phone-delete-first.png]
+The default had already been removed, so this shows the plain confirmation, same as production.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### GettingPaid.dc.html (80 lines)
+5. Getting paid
+5. Getting paid
+Customer page, Invoices tab, then the payment window, then the invoice email, then the portal and phone, then reversing a paid invoice. A & J Truck & Trailer Repair is the payer for S2-17513 (Orchard City's work) and S2-17362 (Phillipsburg's work). Before: production v26.45.2.1. After: the locked Bill To build. Both ran on the same data, and the receivables in that data were already posted to the payer by this build, so production lists them on the payer too; production itself would post them to the customer.
+The payer's Invoices tab
+Production (v26.45.2.1) A & J, Invoices
+[IMG shots/before-p5-aj-invoices.png]
+Date, Type, No., Memo, Total, Balance, Status, Action. Nothing says whose work each invoice was.
+This build A & J, Invoices
+[IMG shots/after-p5-aj-invoices.png]
+New column after No.: header "Customer", naming the customer the work was for. Renamed from "Service For" in Fabian's review; reshot 2026-11-16.
+The column is hidden when no row on the tab is billed for someone else.
+Production (v26.45.2.1) Valders, Open only off
+[IMG shots/before-p5-valders-invoices-all.png]
+S2-17581 listed with no Customer column.
+This build Valders, Open only off
+[IMG shots/after-p5-valders-invoices-all.png]
+S2-17581, Customer "Buda Truck Repair", Paid.
+Payment limited to the Bill To
+Production (v26.45.2.1) Rows picked
+[IMG shots/before-p5-aj-rows-selected.png]
+Both invoices ticked; New Payment turns on.
+This build Rows picked
+[IMG shots/after-p5-aj-rows-selected.png]
+The same, with the Customer column.
+Production (v26.45.2.1) New Customer Payment
+[IMG shots/before-p5-aj-new-payment.png]
+The payment window.
+This build New Customer Payment
+[IMG shots/after-p5-aj-new-payment.png]
+The window is unchanged: S2-17362 and S2-17513, Payment amount $1,679.02. One payment covers several of the payer's invoices across the customers it pays for.
+A payment applied to another customer's invoice is refused by the server; that refusal has no screen here.
+Production (v26.45.2.1) Orchard City, Invoices
+[IMG shots/before-p5-orchard-invoices.png]
+Empty on this data.
+This build Orchard City, Invoices
+[IMG shots/after-p5-orchard-invoices.png]
+S2-17513 was Orchard City's work but is not on its tab, so it cannot be paid from Orchard City's side.
+Invoice email, the portal, phone
+Production (v26.45.2.1) Sending invoice (S2-17581)
+[IMG shots/before-p5-invoice-email.png]
+Lists Buda's contact, "Wendy Lopez", ticked.
+This build Sending invoice (S2-17581)
+[IMG shots/after-p5-invoice-email.png]
+Lists the Bill To's contacts and ticks "George Thomas" (Valders): its Billing contact, else its first.
+"Include 'For Customer' Attachments in email" starts unticked, as today.
+Not shown Customer portal
+The customer portal could not be shot.
+The portal is a separate app and does not run on this machine. Its Bill To changes ("Billed to [Bill To]" where Pay would be, Pay only for the Bill To, paying several invoices at once only for the viewer's own customer, the "invoice created" email to the Bill To's portal contacts, and the deposit link check) are built but have not been run live. They are covered in the PRD.
+Production (v26.45.2.1) Phone
+[IMG shots/before-p5-phone-aj-invoices.png]
+The customer card comes first on a phone; the tab is below.
+This build Phone
+[IMG shots/after-p5-phone-aj-invoices.png]
+Same order as production. Nothing phone-only.
+Reversing a paid invoice (S2-17581, Buda billed to Valders, Paid)
+Production (same window) Reverse, paid
+[IMG shots/before-p5-reverse-paid-bill-to.png]
+"This invoice has been paid, please delete payment before reversing." with "Close" only. Nothing says who paid or where the payment is.
+Shot on the Bill To build with this change taken out; production shows the same window.
+This build Reverse, billed to someone else
+[IMG shots/after-p5-reverse-paid-bill-to.png]
+M6: "This invoice has been paid by Valders Diesel & Fleet Repair. Delete the payment before reversing."
+"Open Payments" and "Close". Users without View and Manage AP/AR Data or Customers view get "Close" only.
+This build Open Payments
+[IMG shots/after-p5-reverse-open-payments-landing.png]
+Opens the Payments tab of the Bill To, Valders Diesel & Fleet Repair, where the Nov 2, 2026 payment of $464.10 can be deleted.
+This build Reverse, pays for itself (S2-17510)
+[IMG shots/after-p5-reverse-paid-self.png]
+Today's message, word for word, plus "Open Payments", which opens the customer's own Payments tab.
+This build Phone
+[IMG shots/after-p5-phone-reverse-paid-bill-to.png]
+Same window; the buttons stack full width.
+This build Reverse, deposit only (M7)
+[IMG shots/after-p5-reverse-deposit-only-m7.png]
+M7: "This invoice has a deposit from Valders Diesel & Fleet Repair applied. Reverse the deposit before reversing." with "Open Deposits" and "Close" (S11-R5a).
+"Open Deposits" opens the Deposits tab of the invoice's Bill To. Same permissions as "Open Payments". With a payment also applied, M6 shows instead.
+Accuracy check: no invoice in this data has only a deposit applied, so for this shot the browser was told S2-17581's one payment was a deposit. The window, its words and buttons are the live build; the data was not changed.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### Main.dc.html (30 lines)
+Bill To design: cover
+Bill To: design file
+Bill To lets a work order or part sale bill one customer while the work stays with another. Every picture in this file is a real screenshot or a real PDF render, never a drawing. Before boards are production code; after boards are the locked Bill To build. Both ran against the same copy of the same data, so the same records appear on both sides.
+Pages
+1 Set a customer's default Bill To (26 boards): New Customer and Edit Customer field (lists A to Z), no field on the Counter Sale customer, the customer card line with Change, the "Pays for" counter and list, a user without AP/AR, phone.
+2 Bill a work order or part sale to someone else (21 boards): the Customer card Bill To field (A to Z, first 50), the Authorizer list, Change Customer enabled while a deposit is held, the Work Order Log, the part sale card, New Work Order unchanged, phone.
+3 When the Bill To is blocked (21 boards): invoiced lock, deposits lock (toast for everyone, the button only for users allowed to use it, shown as admin and as mary.moore), Credit Hold on the Bill To with "Change Bill To" on desktop and phone, Counter Sale not offered.
+4 Address blocks on invoices and estimates (18 boards, real PDF renders 2026-11-19): Customer, Bill To and Remit Payment To in one row on modern and legacy, with and without a Remit To, the estimate and part sale, invoices that pay for themselves (unchanged), and the future Ship To cases.
+5 Getting paid (15 boards): the payer's Invoices tab with the "Customer" column, the payment window, invoice email recipients, the customer portal note, phone.
+6 Deleting a customer that pays for others (10 boards): the refusal, the confirm, the result, phone.
+7 Asset Work Orders tab (11 boards): whole history at this location by default, the Customer chip open, one customer picked, a 1600px board with search filled, phone, and the "Bill To" column on the asset of S2-17579.
+What the boards are
+Production (v26.45.2.1) the latest release tag, v26.45.2.1, run from a separate checkout.
+This build the Bill To build after the tech review fixes, uncommitted on branch project/bill-to, snapshot lock_snapshot_20261106_155048 (base commit 551fa20901c7). Boards whose behavior changed in the review were reshot on it and say "Reshot after the tech review" or "New after the tech review"; the other after boards are from the earlier snapshot, lock_snapshot_20261106_113444, and still match the build.
+New, no before exists or New, no before needed a screen production does not have, or one where production's screen is already on the page.
+Production was not re-run for the review reshoot. New boards that pair with production reuse an existing production board, and say so.
+Desktop boards are 1440 wide (one list board is 1600 wide); phone boards are 390 wide.
+Example data: Buda Truck Repair bills A & J Truck & Trailer Repair by default; A & J pays for Buda; S2-17579 and S2-17581 are Buda billed to Valders Diesel & Fleet Repair; S2-17577 is Desert Edge billed to 7 Star and holds a $10.00 deposit; P2-256 is 4 Star billed to 7 Star. In this data the Counter Sale customer is named "Gennadiy's Mobile Truck Repair". Buda's saved default was found cleared in the build's data at the review reshoot; it was set back to A & J only while page 1 was reshot.
+What is not shown
+Customer portal ("Billed to", Pay only for the Bill To, the "invoice created" email, the deposit link check): the portal app does not run locally.
+QuickBooks, AccountingHub, the IBS batch export, the invoice CSV export and the Public API: no screens; covered in the PRD.
+AccountingHub: invoices billed to someone else reach AccountingHub under the Bill To, in the same format as today (PRD Story 18); there is no screen for it.
+Change Customer with a Bill To, its refusal while a deposit is held, and Reverse then invoice again: they change data and add no new screen.
+The send window for invoice email (page 5) was rechecked after the tech review and looks the same for S2-17581, so it was not reshot.
+Internal and No Charge work orders: they wait on Internal Work Orders (SV-11665).
+Global search inside a list: the local search index is empty on both stacks, so the 1600px search board uses the asset tab's own search.
+Credit Terms and Split Representatives changes are in the same build. They are not Bill To and are not described here; they show only where they sit on a Bill To screen (Credit Terms and Credit Limit in the customer windows, the + beside Sales Representative, "Unassigned" in place of "N/A").
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+#### ServiceFor.dc.html (83 lines)
+4. Address blocks on invoices and estimates
+4. Address blocks on invoices and estimates
+Real PDF renders through ShopView's own PDF pipeline, address area of page 1. "Production" is the latest release. "This build" is branch project/bill-to at commit a277717743d1 (rendered 2026-11-19). The layout replaces the earlier full-width Customer band. Printed documents have no phone layout, so this page has no phone board. The document design was switched between modern and legacy for the renders and set back to modern.
+One row, at most 3 blocks, in this order: Customer, Bill To, Ship To, Remit Payment To. Remit Payment To is always on the right and never moves.
+Customer pays for itself: unchanged. One "Bill To" block, with Remit Payment To beside it when set. On modern the two stay joined in one box exactly as today.
+Paid by someone else: a "Customer" block top left (name and address the work was for), then the "Bill To" payer, then Remit Payment To. On modern each is its own box.
+Modern shows Remit Payment To only when the location has one set. Legacy always shows it, filled with the shop's own details when none is set, and is add-only: its existing blocks are never moved, hidden or relabeled.
+Legacy heading: "Remit payment to" now reads "Remit Payment To".
+Legacy, three blocks in the row: the middle block's text is centered. The left block stays left aligned and Remit Payment To stays right aligned. The four legacy "This build" renders with three blocks were reshot for this on 2026-11-25 on newer local data (INV-S2-19339 Rockland Truck Lines billed to Prairie Rose Oilfield Services; INV-S2-19341 Bear Creek Tree Services), so their names differ from the production shot beside them.
+Ship To (future, not in this release): when all four would be needed, Ship To becomes a full-width banner under the row, on both designs. A Ship To identical to the customer's own address shows no block. In this release no document ever shows a banner.
+Invoice billed to someone else, Remit To set (INV-S2-17581, Buda billed to Valders)
+Production Modern
+[IMG shots/before-p4-modern-invoice-billed-to-other.png]
+Production has no Customer block: nothing says whose truck it was.
+This build Modern
+[IMG shots/v5-modern-invoice-4-paid-by-other-remit.png]
+Three boxes in one row: CUSTOMER "Buda Truck Repair" with Buda's address, BILL TO "Valders Diesel & Fleet Repair", REMIT PAYMENT TO "Staging Lethbridge - 4310".
+Production Legacy
+[IMG shots/before-p4-legacy-invoice-billed-to-other.png]
+Bill To on the left, "Remit payment to" on the right.
+This build Legacy
+[IMG shots/v6-legacy-invoice-4-paid-by-other-remit.png]
+Customer top left, Bill To added in the middle with its text centered, "Remit Payment To" stays on the right. Reshot 2026-11-25 on INV-S2-19339.
+Province and postal code never split (INV-S2-17581, PRD v22)
+This build Legacy
+[IMG shots/after-p4-legacy-postal-together.png]
+Customer: "Walshhaven," then "British Columbia, P5H 7C4" on one line. Bill To: "North Walterberg," then "Yukon Territory, E1P 1X4". A long address wraps before the province, never inside it (S8-R3a).
+The Customer block's city line now reads like the Bill To's: city, province, postal code (S8-R3).
+Rendered on the PRD v22 build, 2026-12-02. Invoices created on this branch before that build print the old Customer city line without the comma; that data exists in dev and QA only.
+This build Modern
+[IMG shots/after-p4-modern-postal-together.png]
+Customer: "Walshhaven," then "British Columbia P5H 7C4". Bill To: "North Walterberg," then "Yukon Territory E1P 1X4". Modern prints no comma before the postal code, as today.
+The same rule covers Remit Payment To, the shop address, estimates, part sales and batch.
+Invoice billed to someone else, no Remit To set (INV-S2-17581)
+This build Modern
+[IMG shots/v5-modern-invoice-3-paid-by-other-no-remit.png]
+Customer and Bill To only. Modern shows no Remit block when none is set, as today.
+This build Legacy
+[IMG shots/v6-legacy-invoice-3-paid-by-other-no-remit.png]
+Legacy still fills Remit Payment To with the shop's own details, as today. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339.
+Estimate and part sale billed to someone else
+Production Modern estimate
+[IMG shots/before-p4-modern-estimate-billed-to-other.png]
+EST-S2-17582: A & J's work, billed to Buda.
+This build Modern estimate
+[IMG shots/v5-modern-estimate-4-paid-by-other-remit.png]
+Same row as the invoice. An estimate prints the customer's current address.
+Production Modern part sale
+[IMG shots/before-p4-modern-part-sale-no-vehicle.png]
+P2-256: 4 Star, billed to 7 Star.
+This build Modern part sale
+[IMG shots/v5-modern-partsale-4-paid-by-other-remit.png]
+Same row. Legacy estimate, legacy part sale and batch follow the same rules; they are covered by render tests, not shown here.
+Pays for itself: unchanged (INV-S2-17332, Buda)
+This build Modern, Remit To set
+[IMG shots/v5-modern-invoice-2-one-party-remit.png]
+Bill To and Remit Payment To joined in one box with a divider, exactly as today. Pixel-identical to the render before this change.
+This build Modern, no Remit To
+[IMG shots/v5-modern-invoice-1-one-party-no-remit.png]
+One Bill To block, as today. Pixel-identical.
+This build Legacy, Remit To set
+[IMG shots/v5-legacy-invoice-2-one-party-remit.png]
+Unchanged except the heading now reads "Remit Payment To".
+This build Legacy, no Remit To
+[IMG shots/v5-legacy-invoice-1-one-party-no-remit.png]
+Remit Payment To filled with the shop's own details, as today.
+Future: Ship To (not in this release)
+Ship To is a separate feature that ships after Bill To. These are real renders of this build's templates with an example Ship To passed in ("Buda Truck Repair, Yard 2 · 4410 Industrial Way (example)"), to show the room left for it. No document in this release shows them.
+Future Modern, all four
+[IMG shots/v5-modern-invoice-5-future-shipto-banner.png]
+Customer, Bill To and Remit Payment To in the row; Ship To becomes the full-width banner under it. Remit never moves.
+Future Legacy, all four
+[IMG shots/v6-legacy-invoice-5-future-shipto-banner.png]
+Same rule on legacy: Ship To is the banner. Bill To in the middle is centered. Reshot 2026-11-25 on INV-S2-19339.
+Future Modern, pays for itself + Ship To
+[IMG shots/v5-modern-invoice-6-future-one-party-shipto-remit.png]
+The joined Bill To / Remit box stays as today; Ship To gets its own box under it.
+Future Legacy, pays for itself + Ship To
+[IMG shots/v6-legacy-invoice-6-future-one-party-shipto-remit.png]
+Bill To, Ship To added in the middle with its text centered, Remit Payment To on the right. Reshot 2026-11-25 on INV-S2-19341.
+class Component extends DCLogic {
+renderVals() { return {}; }
+}

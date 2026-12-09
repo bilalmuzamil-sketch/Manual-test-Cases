@@ -1,0 +1,89 @@
+73: ## 1. Requirements (extracted from PRD)
+75: The PRD's own stable IDs are used as requirement IDs (`S<story>-R<n>` functional, `-N<n>` negative, `-E<n>` edge). Each is tagged with its story's Jira key. Text is verbatim from PRD v18. Messages M1–M6, D3, D8, G3, Q1 and the help/tooltip copy are in PRD §8 and are part of the requirements by reference. **Naming:** in this plan a PRD message is written `msg D3`, `msg D8`, `msg Q1`, `msg G3`; a bare `D<n>` is a plan decision (Section 3) and a bare `Q<n>` a clarification question (table below). NFRs come after.
+77: **Story 1 — Saved default Bill To on the customer page (SV-12303)**
+81: - `S1-R3` (SV-12303): The window shows the help line "New work orders and part sales for [customer] will be billed to this customer. Existing ones don't change."
+82: - `S1-R4` (SV-12303): The window has a searchable "Bill Invoices To" field and a "Save" button.
+83: - `S1-R5` (SV-12303): The field's first option is "[customer] (this customer)"; picking it and saving clears the default.
+87: - `S1-R9` (SV-12303): Clicking the counter opens a window titled "[customer] pays for", listing each customer A to Z as a link to its page; a long list scrolls inside the window.
+88: - `S1-R10` (SV-12303): The window shows the line "These customers bill new work orders and part sales to [customer] by default." and a "Close" button.
+96: **Story 2 — Bill Invoices To in New Customer and Edit Customer (SV-12304)**
+101: - `S2-R4` (SV-12304): In New Customer, the first option reads "[name typed so far] (this customer)", or "New customer (this customer)" before a name is typed.
+110: **Story 3 — Bill To on the work order and part sale Customer card (SV-12305)**
+114: - `S3-R3` (SV-12305): Typing searches every customer in the organization except Counter Sale, A to Z, showing the first 50 matches; the first option is always "[customer] (this customer)".
+125: **Story 4 — Authorizer list when someone else pays (SV-12306)**
+136: **Story 5 — Locked Bill To: invoiced and deposits (SV-12307)**
+143: - `S5-R6` (SV-12307): "Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits.
+144: - `S5-R7` (SV-12307): M1 names the total not reversed and the customer it was taken from, or "[N] customers" when there are several.
+146: - `S5-N1` (SV-12307): Without 'Invoicing & payments → View' and 'See Financial Data', the M4 toast shows with no button.
+147: - `S5-N2` (SV-12307): Without 'View and Manage AP/AR Data' and 'Customers → View', the M1 toast shows with no button.
+153: **Story 6 — Change Customer with a Bill To (SV-12308)**
+155: - `S6-R1` (SV-12308): If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer. _(Q9: applies in every status; the invoice itself never changes.)_
+161: **Story 7 — Invoicing to the Bill To (SV-12309)**
+163: - `S7-R1` (SV-12309): The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created.
+169: - `S7-R5a` (SV-12309): New Work Order's over-limit and Credit Hold prompts check the customer's saved default Bill To when one is set, else the customer.
+170: - `S7-R6` (SV-12309): If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a "Change Bill To" button (work orders: page header; part sales: Finance tab).
+175: - `S7-R11` (SV-12309): The work order's Credit Hold and Over Limit badges describe the Bill To.
+179: - `S7-N4` (SV-12309): Once invoiced, the banner reads as today.
+182: **Story 8 — Customer, Bill To and Remit Payment To on invoices and estimates (SV-12310)**
+198: **Story 9 — Invoice email to the Bill To (SV-12311)**
+208: **Story 10 — Receivables follow the Bill To (SV-12312)**
+223: **Story 11 — Reverse and invoice again (SV-12313)**
+235: **Story 12 — Deleting a customer that pays for others (SV-12314)**
+240: - `S12-R4` (SV-12314): "Remove As Default Bill To" asks to confirm, in a window titled "Remove as default Bill To" with "Remove" and "Cancel".
+247: **Story 13 — Work Order Log (SV-12315)**
+255: **Story 14 — Asset Work Orders tab: whole history and Customer filter (SV-12316)**
+266: **Story 15 — Internal and No Charge work orders (SV-12317)**
+275: **Story 16 — Customer portal (SV-12318)**
+278: - `S16-R2` (SV-12318): The customer's portal contacts see the invoice read-only, with "Billed to [Bill To]" where Pay would be.
+283: - `S16-R7` (SV-12318): If the work order's Bill To has changed since, paying the link is refused with G3 before any card is charged; no deposit is recorded.
+287: **Story 17 — QuickBooks sync (SV-12319)**
+293: - `S17-R4a` (SV-12319): Every other document sent to QuickBooks for that customer (an invoice billed to its own customer, payments, deposits, credits, refunds) syncs exactly as today. Changing that for every document is a separate change (SV-13226).
+298: **Story 18 — AccountingHub (SV-12320)**
+307: **Story 19 — IBS, invoice export and Public API (SV-12321)**
+312: - `S19-R3` (SV-12321): The remit-to, the "(IBS#: [number])" after the Bill To's name and the IBS batch read the saved number.
+316: - `S19-R7` (SV-12321): The Public API adds the Bill To to work orders and invoices. The customer fields keep identifying the customer the work was for; the invoice's existing "bill_to" block names the Bill To, as the printed invoice does. The per-customer invoice list stays by the customer the work was for; a payer's invoices are listed with the Bill To filter (S19-R8).
+325: ### Non-functional requirements
+327: | ID | Requirement | Origin |
+328: |---|---|---|
+329: | NFR-001 | Every new read and write is tenant-scoped: organization for customers/defaults/options, workplace for work orders; every id from a request (Bill To, default, filter ids) is resolved scoped (`MapEntity IN_CURRENT_*` / `MapId` + scoped lookup) — a foreign id is a 404, never a cross-tenant read | analysis |
+330: | NFR-002 | Every new list is bounded and indexed: Bill To options ≤ 50 A–Z on `c__organization_id_name_idx`; Pays-for on new `c__organization_id_default_bill_to_company_id_idx`; asset customer options and `has_bill_to_rows` scoped by `vehicle_id` + workplace; OR filter refused without `vehicle_id` (D16). **Exception:** the Pays-for list and the msg D8 names are full lists (the PRD wants all of them, scrolling), bounded by one organization's customers and served by the index | analysis |
+331: | NFR-003 | Schema changes are additive, nullable, no backfill, no FK, `ALGORITHM=INSTANT`; the previous release keeps working on the migrated schema and on rows the new code writes (§8), including the three whole-row (`t.*`) readers that would 500 on a raw BINARY(16) value (D22, Phase 0) | AGENTS.md rollback rule |
+332: | NFR-004 | Bill To change, invoice creation, deposit creation and Change Customer serialize on the work-order row lock (WO → account order) so S5-E1/E2 and invoice-vs-change races resolve deterministically | analysis |
+333: | NFR-005 | Authorization is enforced on the server for every new endpoint: default Bill To needs Customers Create & Edit **and** View and Manage AP/AR (new voter, D6); WO Bill To change needs WO Create & Edit (WO) or Part sales / WO Create & Edit (part sale); options/reads need the matching view permission | PRD §4 Permissions + analysis |
+334: | NFR-006 | Every user-facing refusal is HTTP 400 or 409 (the SPA never toasts 422); coded errors use the existing `CodedError` envelope (D12). **Exception:** msg G3 on the portal deposit endpoints is 422, because the caller is the portal app, not the SPA | analysis (FE interceptor) |
+335: | NFR-007 | `bill_to_company_id == company_id` (possible after a rollback) is always read as "self" (`NULLIF`) | analysis (rollback) |
+336: | NFR-008 | AccountingHub contract: `invoice_created` stays v3; schema prose documents that `customer` is the Bill To; contracts package PATCH bump | AGENTS.md contracts rule + D5 |
+338: ### Clarifications & PRD comment outcomes
+340: | Question | Asked via | Answer |
+341: |---|---|---|
+342: | Intake: anything the PRD won't say? | intake | "Nothing to add — plan as written." Product questions go to the PRD, engineering questions to the developer. |
+343: | Q1 Plan basis: finish the existing `SV-12289-bill-to` branch or plan from scratch? | user | From scratch on develop; the branch is a demo build (D1). |
+344: | Q7 Delivery shape | user | One branch, one commit per phase, one PR; ships whole (D11). |
+345: | Q2 QuickBooks msg Q1 scope (S17-R4) — today a same-name QB customer linked to another SV customer is posted to with warning EQB094 | Confluence comment (round 1) | **Answered 2026-11-24 (Chris Ward): the alternative.** Refuse only invoices billed to someone else; everything else as today. General fix split out to SV-13226 (D17). |
+346: | Q3 "Over Credit warning" (S7-R5) + New Work Order prompts | Confluence comment | Answered 2026-11-24: OK as proposed — "Over limit" badge measures the Bill To, no new invoice-time warning; New WO prompts check the saved default Bill To when set, else the customer. |
+347: | Q4 Billing contact (S9-R2) | Confluence comment | Answered 2026-11-24: OK — Department = Billing; no new control. |
+348: | Q5 Saved phone on every new invoice (S7-R1) | Confluence comment | Answered 2026-11-24: OK — every post-release invoice saves the phone, self-billed included; older invoices print the current phone. |
+349: | Q6 Estimate IBS remit-to + CSV names (S19) | Confluence comment | Answered 2026-11-24: OK to both — estimate uses the current Bill To's IBS; CSV "Customer" = Bill To current name, "Service Customer" = saved name. |
+350: | Q8 Story 15 sequencing (Internal WOs SV-11665 not on develop) | Confluence comment (rerouted to Product by the developer) | Answered 2026-11-24: OK — ships with Bill To if SV-11665 is on develop by then; else deferred to ship with or right after it, and Bill To ships without it. |
+351: | Q9 Change Customer on an invoiced WO billed to the old customer's default (S6-R1 vs S6-N1) | Confluence comment (added as point 7 by edit, 2026-11-24) | Answered 2026-11-24: OK — Story 6 rules apply in every status; the invoice itself never changes. |
+352: | Q10 Portal deposit link: Bill To changed in the seconds between the pre-charge check and the charge (S16-R7, msg G3) | Confluence reply (follow-up) | Answered 2026-11-24 (Chris Ward): OK, window accepted; written into the PRD as S16-E1 (v17); Story 16 release dependency now lists S16-R6. Authorize-then-capture is a portal follow-up. |
+353: | Q11 QuickBooks payment for a bill-to invoice held on Unexported (S17-R4 vs S17-R4a). Payment sync finds the QuickBooks customer by name (`Phase2PaymentBuilder` / `LegacyPaymentBuilder` `getOneByName`) and skips invoices missing from QuickBooks. So the payment posts **unapplied to the same-name QuickBooks customer that is linked to another ShopView customer**: the money lands exactly where msg Q1 refused the invoice | Confluence comment (to post, rev 4) | **Open.** Options: (a) accept, as S17-R4a reads ("payments … sync exactly as today"), and document it beside msg Q1; (b) also hold the payment on the Unexported report while its invoice is held for msg Q1, and send it once the invoice goes. Engineering leans (b): QuickBooks would otherwise carry cash on the wrong customer. Phase 6's QuickBooks rows wait for the answer |
+354: | Q12 Locked Bill To field on an Invoiced work order whose Bill To moved after Change Customer (S5-R1 vs S6-N1 + Q9): which name does the field show? | Confluence comment (FYI, posted with Q11) | **Carried as assumption (D23):** while Invoiced, the field shows the invoice's Bill To, which is who msg M4 ("Reverse the invoice to change who's billed") describes. After Reverse it shows the work order's Bill To, which invoicing again bills (S6-N1). Product can overrule in its reply |
+355: | FYI (no answer needed): Public API invoice create is disabled today; Reverse auto-voids open credits; Change Customer contact-only change becomes allowed; New Customer has no Credit Terms/Limit/Sales Rep; AccountingHub `firstOrCreate` confirmed | Confluence comment | Confirmed 2026-11-24: "FYIs all fine as stated." |
+356: | PRD review Accepted 1 — AccountingHub keeps format; customer = Bill To | prd-review | Accepted by Product 2026-11-19; confirmed in code (hub `firstOrCreate` by `shopview_id`) |
+357: | Accepted 2 — Bill To ships alone; Credit Terms (SV-11638) / Split Reps (SV-10890) separate | prd-review | Accepted |
+358: | Accepted 3 — Public API `bill_to` names the Bill To; per-customer list stays by customer | prd-review | Accepted |
+359: | Accepted 4 — Customer block shows whenever Bill To is a different customer, even same name | prd-review | Accepted (by id, not name) |
+360: | Accepted 5 — Invoices tab "Customer" column uses saved name | prd-review | Accepted |
+361: | Accepted 6 — "PO is required" checked on Create Invoice as today | prd-review | Accepted |
+362: | Accepted 7 — reversed old-style deposits never lock or count in M1 | prd-review | Accepted (non-reversed legacy deposits DO count — D15) |
+363: | Accepted 8 — asset "Bill To" column decided on whole list | prd-review | Accepted |
+364: | Accepted 9 — error states (standard toast; field keeps list; chip "All customers"; Pays for closes) | prd-review | Accepted |
+365: | Accepted 10 — email pre-tick order | prd-review | Accepted ("Billing" = Department = Billing, Q4) |
+366: | Accepted 11 — AccountingHub payments checked for M5 as today | prd-review | Accepted (subclassed errors keep `RefusalMapper`) |
+367: | Accepted 12 — "Remove As Default Bill To" label; Reverse Warning capitals | prd-review | Accepted |
+369: ### Additions (not in the PRD)
+371: None. The plan covers the PRD plus Product's recorded answers only. Checked against the scope rule on 2026-11-24: D6 (server-side AP/AR check) is authorization on the new paths; D18's self-billed side effect is how S10-R4/S10-R5 are built (a payment on an invoice lands on the account that owes it, otherwise M3 would refuse it); the SV-12051 follow-up tickets are the repo's legacy-code rule. None of these is an addition. Rev 4 additions were checked the same way on 2026-11-27, and none is an addition:
+372: - D21 is how S10-R9 ("a payment can use only deposits and credits held by the paying customer") applies to auto-applied deposits.
+373: - D22 keeps NFR-003 (the rollback rule).
+374: - D23 reads S5-R1 through msg M4's own text (Q12 FYI).

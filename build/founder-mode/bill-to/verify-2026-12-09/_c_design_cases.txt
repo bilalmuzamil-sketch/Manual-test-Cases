@@ -1,0 +1,2033 @@
+====================================================================================================
+10005355 | Design: New Customer shows Bill Invoices To in its place, reading This customer | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-R1 S2-R2 S2-N2 S2-R6)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Start on the Customers page.
+- Open the attached pictures after-p1-new-customer-field-empty.png, before-p1-new-customer.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-new-customer-field-empty.png
+[IMG after-p1-new-customer-field-empty.png]
+before-p1-new-customer.png
+[IMG before-p1-new-customer.png]
+--STEPS--
+- Click New Customer.
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- A full-width field labelled "Bill Invoices To" shows, reading "This customer", with a down arrow at its right like the other dropdown fields.
+- If Credit Limit shows in the window, Bill Invoices To sits directly under it; if it does not, Bill Invoices To sits directly under the State/Province and Country row.
+- If Sales Representative shows in the window, Bill Invoices To sits directly above it.
+- No help line shows under the field.
+- Address 1 has a + at its right and no Address 2 field shows.
+Step 2:
+- The fields keep the same order and nothing in the window wraps, overlaps or is cut off.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005356 | Design: New Customer Bill Invoices To list shows the typed name first | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have at least 5 other customers in the organization, so the list has rows to order.
+- Start on the Customers page.
+- Open the attached picture after-p1-new-customer-field-open.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-new-customer-field-open.png
+[IMG after-p1-new-customer-field-open.png]
+--STEPS--
+- Click New Customer.
+- Type a new customer name in Name (for example Lone Star Fleet Services).
+- Click the Bill Invoices To field.
+--EXP--
+Step 1:
+- The New Customer window opens.
+Step 2:
+- The name shows in Name.
+Step 3:
+- A list opens under the field, over the fields below it.
+- The first row reads the typed name followed by "(this customer)", in blue text on a light blue background, as in the picture.
+- The next rows are other customers in A to Z order, in black text on white.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005357 | Design: Typing in Bill Invoices To narrows the list, this customer stays first | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-R4 S2-R5)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have another customer for this test, "BT-D-3 A & J Truck & Trailer Repair".
+- Start on the Customers page.
+- Open the attached pictures after-p1-new-customer-field-search.png, after-p1-new-customer-field-picked.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-new-customer-field-search.png
+[IMG after-p1-new-customer-field-search.png]
+after-p1-new-customer-field-picked.png
+[IMG after-p1-new-customer-field-picked.png]
+--STEPS--
+- Click New Customer.
+- Type a new customer name in Name.
+- Click the Bill Invoices To field.
+- Type "BT-D-3 A & J".
+- Click that customer in the list.
+--EXP--
+Step 1:
+- The New Customer window opens.
+Step 2:
+- The name shows in Name.
+Step 3:
+- The list opens.
+Step 4:
+- Only two rows remain: the "(this customer)" row first, then the matching customer.
+Step 5:
+- The list closes and Bill Invoices To shows "BT-D-3 A & J Truck & Trailer Repair" in full, as in the picture.
+- The window stays open: nothing is saved until Save.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005358 | Design: Edit Customer shows the saved Bill Invoices To and its help line | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-R1 S2-R2 S2-R3 S2-R7 S2-R8)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-4 Payer".
+- Have a new customer for this test, "BT-D-4 Customer", with Address 2 filled in (for example Apt. 891) and "BT-D-4 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-4 Customer"'s page.
+- Open the attached pictures after-p1-edit-customer-buda.png, before-p1-edit-customer-buda.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-edit-customer-buda.png
+[IMG after-p1-edit-customer-buda.png]
+before-p1-edit-customer-buda.png
+[IMG before-p1-edit-customer-buda.png]
+--STEPS--
+- Click the edit icon on "BT-D-4 Customer"'s card.
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- Bill Invoices To shows "BT-D-4 Payer".
+- If Credit Limit shows, Bill Invoices To sits directly under it; if Sales Representative shows, Bill Invoices To sits directly above it.
+- Directly under the field, in small grey text: "New work orders and part sales bill to this customer. Existing ones don't change."
+- Address 2 shows with its value and an x at its right.
+Step 2:
+- The field, its help line and the x stay in place and nothing wraps or overlaps.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005359 | Design: Edit Customer list keeps the current pick in its A to Z place | by 4 | v1 | upd 2026-12-01 | refs SV-12303, SV-12304 (S1-R5 S2-R1)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-5 Payer".
+- Have a new customer for this test, "BT-D-5 Branch", with "BT-D-5 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-5 Branch"'s page.
+- Open the attached pictures after-p1-edit-customer-buda-open.png, after-p1-edit-customer-buda-search.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-edit-customer-buda-open.png
+[IMG after-p1-edit-customer-buda-open.png]
+after-p1-edit-customer-buda-search.png
+[IMG after-p1-edit-customer-buda-search.png]
+--STEPS--
+- Click the edit icon on "BT-D-5 Branch"'s card.
+- Click the Bill Invoices To field.
+- Type part of another customer's name (for example Vald).
+--EXP--
+Step 1:
+- Edit Customer opens.
+Step 2:
+- The list opens with "BT-D-5 Branch" followed by "(this customer)" as the first row.
+- The other customers follow A to Z; "BT-D-5 Payer" is highlighted (blue text, light blue background) in its own A to Z place, not moved to the top.
+Step 3:
+- The "(this customer)" row stays first and the matching customers follow A to Z.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005360 | Design: Counter Sale customer's Edit Customer has no Bill Invoices To field | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-N3)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Start on the Counter Sale customer's page (the system customer walk-ins are invoiced to).
+- Open the attached picture after-p1-edit-customer-counter-sale.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-edit-customer-counter-sale.png
+[IMG after-p1-edit-customer-counter-sale.png]
+--STEPS--
+- Click the edit icon on the customer card.
+--EXP--
+Step 1:
+- No Bill Invoices To field and no help line show.
+- The field before where Bill Invoices To would sit is followed directly by the next field, with no empty gap, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005361 | Design: Customer card shows the Bill Invoices To line with Change under IBS | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R1 S1-R2)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-7 Payer".
+- Have a new customer for this test, "BT-D-7 Branch", with "BT-D-7 Payer" saved as its Bill Invoices To.
+- Open the attached pictures after-p1-buda-page.png, before-p1-buda-page.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-buda-page.png
+[IMG after-p1-buda-page.png]
+before-p1-buda-page.png
+[IMG before-p1-buda-page.png]
+--STEPS--
+- Open "BT-D-7 Branch"'s page.
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- Under IBS on the left card: the bold label "Bill Invoices To" (same style as Address and Phone), "BT-D-7 Payer" under it, and a blue "Change" on its own line under the name.
+- The divider and the Contacts and Assets counters follow below it.
+Step 2:
+- The line keeps the same three rows and nothing overlaps.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005362 | Design: A customer that bills itself shows no Bill Invoices To line | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-N1 S1-N4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-8 Customer", with no saved Bill Invoices To and that no other customer bills by default.
+- Open the attached pictures before-p1-buda-page.png, after-p5-orchard-invoices.png at 100% zoom beside the screen.
+Attached pictures
+before-p1-buda-page.png
+[IMG before-p1-buda-page.png]
+after-p5-orchard-invoices.png
+[IMG after-p5-orchard-invoices.png]
+--STEPS--
+- Open "BT-D-8 Customer"'s page.
+--EXP--
+Step 1:
+- The card ends with IBS, then the divider and the Contacts and Assets counters, as in the pictures.
+- No "Bill Invoices To" line, no "Change" and no "Pays for" counter show.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005363 | Design: Bill Invoices To window shows its help line, field and Save | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R2 S1-R3 S1-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-9 Payer".
+- Have a new customer for this test, "BT-D-9 Branch", with "BT-D-9 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-9 Branch"'s page.
+- Open the attached picture after-p1-buda-change-dialog.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-buda-change-dialog.png
+[IMG after-p1-buda-change-dialog.png]
+--STEPS--
+- Click Change under Bill Invoices To.
+--EXP--
+Step 1:
+- A small window opens with the title "Bill Invoices To" and an x at its top right.
+- Its grey help line reads "New work orders and part sales for BT-D-9 Branch will be billed to this customer. Existing ones don't change.".
+- One full-width field labelled "Bill Invoices To" shows "BT-D-9 Payer" with a down arrow.
+- A blue "Save" button sits at the bottom right.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005364 | Design: Pays for counter sits beside Contacts and Assets with a blue number | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R7)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-10 Payer".
+- Have a new customer for this test, "BT-D-10 Branch", with "BT-D-10 Payer" saved as its Bill Invoices To, so "BT-D-10 Payer" pays for one customer.
+- Open the attached pictures after-p1-aj-page.png, before-p1-aj-page.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-aj-page.png
+[IMG after-p1-aj-page.png]
+before-p1-aj-page.png
+[IMG before-p1-aj-page.png]
+--STEPS--
+- Open "BT-D-10 Payer"'s page.
+--EXP--
+Step 1:
+- The counters row shows three counters: Contacts, Assets and "Pays for".
+- The Pays for number reads 1 and is blue; the other two numbers are black.
+- The three counters fit on one row inside the card.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005365 | Design: Pays for tooltip reads Customers billed to this customer by default | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R8)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-11 Payer".
+- Have a new customer for this test, "BT-D-11 Branch", with "BT-D-11 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-11 Payer"'s page.
+- Open the attached picture after-p1-aj-pays-for-tooltip.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-aj-pays-for-tooltip.png
+[IMG after-p1-aj-pays-for-tooltip.png]
+--STEPS--
+- Hover over the Pays for counter.
+--EXP--
+Step 1:
+- A dark grey tooltip with white text reads exactly "Customers billed to this customer by default".
+- It shows directly under the Pays for counter, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005366 | Design: Pays for window lists each customer as a link with Close | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R9 S1-R10)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-12 Payer".
+- Have a new customer for this test, "BT-D-12 Branch", with "BT-D-12 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-12 Payer"'s page.
+- Open the attached picture after-p1-aj-pays-for-dialog.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-aj-pays-for-dialog.png
+[IMG after-p1-aj-pays-for-dialog.png]
+--STEPS--
+- Click the Pays for counter.
+--EXP--
+Step 1:
+- A window opens titled "BT-D-12 Payer pays for", with an x at the top right.
+- Its grey line reads "These customers bill new work orders and part sales to BT-D-12 Payer by default."
+- "BT-D-12 Branch" shows as an underlined blue link in a bulleted list.
+- A grey "Close" button sits at the bottom right.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005367 | Design: New Customer has no Bill Invoices To field without AP/AR access | by 4 | v1 | upd 2026-12-01 | refs SV-12304 (S2-N1)
+--PRE--
+- Sign in as a user whose role has 'Customers → Create & Edit' but not 'View and Manage AP/AR Data' (for example the Foreman role), at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Start on the Customers page.
+- Open the attached pictures after-p1-mary-new-customer.png, before-p1-mary-new-customer.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-mary-new-customer.png
+[IMG after-p1-mary-new-customer.png]
+before-p1-mary-new-customer.png
+[IMG before-p1-mary-new-customer.png]
+--STEPS--
+- Click New Customer.
+--EXP--
+Step 1:
+- The window has no Bill Invoices To field.
+- The field that would come before it is followed directly by the field that would come after it, with no empty gap, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005368 | Design: Card shows Bill Invoices To without Change for a user without AP/AR | by 4 | v1 | upd 2026-12-01 | refs SV-12303, SV-12304 (S1-N2 S2-N1)
+--PRE--
+- Sign in as a user whose role has 'Customers → Create & Edit' but not 'View and Manage AP/AR Data' (for example the Foreman role), at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have (set up by an Admin) a new customer for this test, "BT-D-14 Payer", and a new customer for this test, "BT-D-14 Branch", with "BT-D-14 Payer" saved as its Bill Invoices To.
+- Open the attached pictures after-p1-mary-buda-page.png, after-p1-mary-edit-customer-buda.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-mary-buda-page.png
+[IMG after-p1-mary-buda-page.png]
+after-p1-mary-edit-customer-buda.png
+[IMG after-p1-mary-edit-customer-buda.png]
+--STEPS--
+- Open "BT-D-14 Branch"'s page.
+- Click the edit icon on "BT-D-14 Branch"'s card.
+--EXP--
+Step 1:
+- Under IBS the card shows "Bill Invoices To" and "BT-D-14 Payer", with no "Change".
+Step 2:
+- Edit Customer opens with no Bill Invoices To field and no help line.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005369 | Design: Customer page on a phone shows Bill Invoices To and Change | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R1 S1-R2)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Customers → View'.
+- Have a new customer for this test, "BT-D-15 Payer".
+- Have a new customer for this test, "BT-D-15 Branch", with "BT-D-15 Payer" saved as its Bill Invoices To.
+- Open the attached pictures after-p1-phone-buda-page.png, before-p1-phone-buda-page.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-phone-buda-page.png
+[IMG after-p1-phone-buda-page.png]
+before-p1-phone-buda-page.png
+[IMG before-p1-phone-buda-page.png]
+--STEPS--
+- Open "BT-D-15 Branch"'s page.
+--EXP--
+Step 1:
+- The card shows the bold label "Bill Invoices To" under IBS.
+- "BT-D-15 Payer" and a blue "Change" sit on one line under it, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005370 | Design: Payer's page on a phone shows its own Bill Invoices To and Pays for | by 4 | v1 | upd 2026-12-01 | refs SV-12303 (S1-R1 S1-R7)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Customers → View'.
+- Have a new customer for this test, "BT-D-16 Head Office".
+- Have a new customer for this test, "BT-D-16 Payer", with "BT-D-16 Head Office" saved as its Bill Invoices To.
+- Have a new customer for this test, "BT-D-16 Branch", with "BT-D-16 Payer" saved as its Bill Invoices To, so "BT-D-16 Payer" pays for one customer.
+- Open the attached pictures after-p5-phone-aj-invoices.png, after-p1-aj-page.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-phone-aj-invoices.png
+[IMG after-p5-phone-aj-invoices.png]
+after-p1-aj-page.png
+[IMG after-p1-aj-page.png]
+--STEPS--
+- Open "BT-D-16 Payer"'s page.
+--EXP--
+Step 1:
+- The card shows "Bill Invoices To" with "BT-D-16 Head Office" and "Change" on one line, as in the phone picture.
+- The counters show Contacts, Assets and "Pays for" with a blue 1, as in the desktop picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005371 | Design: Work order Customer card shows Bill To This customer under Authorizer | by 4 | v1 | upd 2026-12-01 | refs SV-12305 (S3-R1 S3-R2)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-17 Customer", with no saved Bill Invoices To.
+- Have a new open work order for this test for "BT-D-17 Customer" (an Estimate is fine), billing "BT-D-17 Customer" itself.
+- Open the attached pictures after-p2-wo-self-card.png, before-p2-wo-self-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-wo-self-card.png
+[IMG after-p2-wo-self-card.png]
+before-p2-wo-self-card.png
+[IMG before-p2-wo-self-card.png]
+--STEPS--
+- Open the work order.
+--EXP--
+Step 1:
+- The customer card shows, in order: Contact, Phone, Authorizer, Bill To.
+- If the card shows IBS#, Bill To sits directly above it.
+- Bill To has a small grey label and the value "This customer" under it, in the same label and value sizes as the rows above it, with no border, arrow or button at rest.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005372 | Design: Bill To search keeps this customer first and never shows an empty list | by 4 | v1 | upd 2026-12-01 | refs SV-12305, SV-12303 (S3-R3 S3-R4 S1-N5)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new open work order for this test for "BT-D-18 Customer" (an Estimate is fine), billing "BT-D-18 Customer" itself.
+- Start on the work order page.
+- Open the attached pictures after-p2-wo-billto-search.png, after-p2-wo-billto-no-match.png, after-p3-counter-sale-not-offered.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-wo-billto-search.png
+[IMG after-p2-wo-billto-search.png]
+after-p2-wo-billto-no-match.png
+[IMG after-p2-wo-billto-no-match.png]
+after-p3-counter-sale-not-offered.png
+[IMG after-p3-counter-sale-not-offered.png]
+--STEPS--
+- Click the Bill To field on the customer card.
+- Type part of another customer's name (for example Vald).
+- Replace the text with zzqx.
+- Replace the text with the first word of the Counter Sale customer's name.
+--EXP--
+Step 1:
+- The list opens.
+Step 2:
+- The "(this customer)" row is first, then the matching customers A to Z, in a list under the field.
+Step 3:
+- Only the "(this customer)" row shows; no "no results" message.
+Step 4:
+- Only the "(this customer)" row shows: the Counter Sale customer is not offered.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005373 | Design: Picking a Bill To saves at once with no message | by 4 | v1 | upd 2026-12-01 | refs SV-12305 (S3-R2 S3-R5)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-19 Payer".
+- Have a new open work order for this test for "BT-D-19 Customer" (an Estimate is fine), billing "BT-D-19 Customer" itself.
+- Start on the work order page.
+- Open the attached pictures after-p2-wo-billto-picked.png, after-p2-wo79-card.png, before-p2-wo79-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-wo-billto-picked.png
+[IMG after-p2-wo-billto-picked.png]
+after-p2-wo79-card.png
+[IMG after-p2-wo79-card.png]
+before-p2-wo79-card.png
+[IMG before-p2-wo79-card.png]
+--STEPS--
+- Click the Bill To field on the customer card.
+- Click "BT-D-19 Payer" in the list.
+--EXP--
+Step 1:
+- The list opens.
+Step 2:
+- The list closes with no message and no toast.
+- Bill To shows "BT-D-19 Payer" in the card's value style.
+- Nothing is added to the work order header or the customer card header.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005374 | Design: Authorizer list shows each contact's customer on a second line | by 4 | v1 | upd 2026-12-01 | refs SV-12306 (S4-R1 S4-R2)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-20 Customer", with two authorizer contacts.
+- Have a new customer for this test, "BT-D-20 Payer", with one authorizer contact.
+- Have a new open work order for this test for "BT-D-20 Customer" with "BT-D-20 Payer" picked as its Bill To.
+- Start on the work order page.
+- Open the attached pictures after-p2-authorizer-open.png, after-p2-authorizer-open-scrolled.png, before-p2-authorizer-open.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-authorizer-open.png
+[IMG after-p2-authorizer-open.png]
+after-p2-authorizer-open-scrolled.png
+[IMG after-p2-authorizer-open-scrolled.png]
+before-p2-authorizer-open.png
+[IMG before-p2-authorizer-open.png]
+--STEPS--
+- Click the Authorizer field on the customer card.
+- Scroll to the bottom of the list.
+--EXP--
+Step 1:
+- The list starts with "No authorizer" on one line.
+- "BT-D-20 Customer"'s contacts follow, each with the contact's name and, on a second line in smaller grey text, "BT-D-20 Customer".
+Step 2:
+- "BT-D-20 Payer"'s contact comes last, with "BT-D-20 Payer" on its second line.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005375 | Design: Authorizer list has one line per contact when the customer pays | by 4 | v1 | upd 2026-12-01 | refs SV-12306 (S4-N1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-21 Customer", with two authorizer contacts.
+- Have a new open work order for this test for "BT-D-21 Customer" (an Estimate is fine), billing "BT-D-21 Customer" itself.
+- Start on the work order page.
+- Open the attached picture before-p2-authorizer-open.png at 100% zoom beside the screen.
+Attached pictures
+before-p2-authorizer-open.png
+[IMG before-p2-authorizer-open.png]
+--STEPS--
+- Click the Authorizer field on the customer card.
+--EXP--
+Step 1:
+- The list shows "No authorizer" and "BT-D-21 Customer"'s contacts, each on one line, with no customer name under them, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005376 | Design: Part sale Customer card shows Bill To under Authorizer | by 4 | v1 | upd 2026-12-01 | refs SV-12305 (S3-R1)
+--PRE--
+- Sign in as a user whose role has 'Part sales → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-22 Payer".
+- Have a new open part sale for this test for "BT-D-22 Customer" with "BT-D-22 Payer" picked as its Bill To.
+- Open the attached pictures after-p2-part-sale-card.png, before-p2-part-sale-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-part-sale-card.png
+[IMG after-p2-part-sale-card.png]
+before-p2-part-sale-card.png
+[IMG before-p2-part-sale-card.png]
+--STEPS--
+- Open the part sale.
+--EXP--
+Step 1:
+- The part sale's customer card shows Contact, Phone, Authorizer, then "Bill To" with "BT-D-22 Payer", with the same grey label above the value as on a work order.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005377 | Design: New Work Order window has no Bill To | by 4 | v1 | upd 2026-12-01 | refs SV-12305 (S3-R8)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-23 Payer".
+- Have a new customer for this test, "BT-D-23 Branch", with "BT-D-23 Payer" saved as its Bill Invoices To, and with an asset.
+- Start on the Work Orders page.
+- Open the attached pictures after-p2-new-work-order.png, before-p2-new-work-order.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-new-work-order.png
+[IMG after-p2-new-work-order.png]
+before-p2-new-work-order.png
+[IMG before-p2-new-work-order.png]
+--STEPS--
+- Click Create Work Order.
+- Pick "BT-D-23 Branch" in Customer.
+--EXP--
+Step 1:
+- The New Work Order window opens with Customer, Asset, Asset Here?, View open work orders and Save.
+Step 2:
+- No Bill To field appears; the window has the same fields and layout as in the attached pictures.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005378 | Design: Work order on a phone shows Bill To under Authorizer | by 4 | v1 | upd 2026-12-01 | refs SV-12305 (S3-R1)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Work orders → Create & Edit'.
+- Have a new customer for this test, "BT-D-24 Payer".
+- Have a new open work order for this test for "BT-D-24 Customer" with "BT-D-24 Payer" picked as its Bill To.
+- Open the attached pictures after-p2-phone-wo79-card.png, before-p2-phone-wo79-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-phone-wo79-card.png
+[IMG after-p2-phone-wo79-card.png]
+before-p2-phone-wo79-card.png
+[IMG before-p2-phone-wo79-card.png]
+--STEPS--
+- Open the work order.
+- Tap Show Details.
+--EXP--
+Step 1:
+- The work order opens in the phone layout.
+Step 2:
+- The customer card shows Authorizer, then "Bill To" with "BT-D-24 Payer", as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005379 | Design: Work Order Log shows Bill To changed with both customers as links | by 4 | v1 | upd 2026-12-01 | refs SV-12315 (S13-R1 S13-R2)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'View History Logs', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-25 Payer".
+- Have a new open work order for this test for "BT-D-25 Customer" (an Estimate is fine), billing "BT-D-25 Customer" itself.
+- Open the attached pictures after-p2-wo-log.png, before-p2-wo-log.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-wo-log.png
+[IMG after-p2-wo-log.png]
+before-p2-wo-log.png
+[IMG before-p2-wo-log.png]
+--STEPS--
+- Open the work order.
+- Pick "BT-D-25 Payer" as the Bill To on the customer card.
+- Open the Work Order Log from the work order's menu.
+--EXP--
+Step 1:
+- The work order opens.
+Step 2:
+- Bill To shows "BT-D-25 Payer".
+Step 3:
+- The newest row reads Event "Bill To changed".
+- Its Details read "Bill To:" in bold, then "BT-D-25 Customer", an arrow, then "BT-D-25 Payer"; each name is an underlined blue link, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005380 | Design: Invoiced Bill To shows the Invoiced tooltip | by 4 | v1 | upd 2026-12-01 | refs SV-12307 (S5-R1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-26 Payer".
+- Have a new work order for this test for "BT-D-26 Customer", billed to "BT-D-26 Payer", invoiced.
+- Open the attached pictures after-p3-invoiced-card.png, after-p3-invoiced-tooltip.png, before-p3-invoiced-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-invoiced-card.png
+[IMG after-p3-invoiced-card.png]
+after-p3-invoiced-tooltip.png
+[IMG after-p3-invoiced-tooltip.png]
+before-p3-invoiced-card.png
+[IMG before-p3-invoiced-card.png]
+--STEPS--
+- Open the work order.
+- Hover over the Bill To value.
+--EXP--
+Step 1:
+- Bill To shows "BT-D-26 Payer"; at rest it looks like an editable Bill To.
+Step 2:
+- A dark grey tooltip reads exactly "Invoiced. Reverse the invoice to change who's billed."
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005381 | Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice | by 4 | v3 | upd 2026-12-02 | refs SV-12307 (S5-R2 S5-R3)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-27 Payer".
+- Have a new work order for this test for "BT-D-27 Customer", billed to "BT-D-27 Payer", invoiced.
+- Start on the work order page.
+- Open the attached picture after-p3-invoiced-toast.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-invoiced-toast.png
+[IMG after-p3-invoiced-toast.png]
+--STEPS--
+- Click the Bill To value.
+- Click Go To Invoice in the toast.
+--EXP--
+Step 1:
+- A red error toast shows at the bottom right with a warning triangle and the white text "Invoiced. Reverse the invoice to change who's billed."
+- A white "Go To Invoice" button shows in the toast.
+- The toast shows "Go To Invoice" and a "Close" button, as in the attached picture. 
+Step 2:
+- The work order's Finance tab opens and the invoice is still there: nothing was reversed.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005382 | Design: Deposit-held Bill To shows the deposit tooltip | by 4 | v1 | upd 2026-12-01 | refs SV-12307, SV-12308 (S5-R4 S5-R7 S6-R3)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-28 Payer".
+- Have a new open work order for this test for "BT-D-28 Customer", billed to "BT-D-28 Payer", holding one $10.00 deposit taken after "BT-D-28 Payer" was picked.
+- Open the attached pictures after-p3-deposits-card.png, after-p3-deposits-tooltip.png, before-p3-deposits-card.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-deposits-card.png
+[IMG after-p3-deposits-card.png]
+after-p3-deposits-tooltip.png
+[IMG after-p3-deposits-tooltip.png]
+before-p3-deposits-card.png
+[IMG before-p3-deposits-card.png]
+--STEPS--
+- Open the work order.
+- Hover over the Bill To value.
+--EXP--
+Step 1:
+- Bill To shows "BT-D-28 Payer"; at rest it looks like an editable Bill To.
+- The Change Customer icon (two arrows at the top right of the card) is still shown.
+Step 2:
+- A dark grey tooltip reads "This work order has a $10.00 deposit from BT-D-28 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.".
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005383 | Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits | by 4 | v3 | upd 2026-12-02 | refs SV-12307 (S5-R5 S5-R6)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-29 Payer".
+- Have a new open work order for this test for "BT-D-29 Customer", billed to "BT-D-29 Payer", holding one $10.00 deposit taken after "BT-D-29 Payer" was picked.
+- Start on the work order page.
+- Open the attached picture after-p3-deposits-toast.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-deposits-toast.png
+[IMG after-p3-deposits-toast.png]
+--STEPS--
+- Click the Bill To value.
+- Click Open Deposits in the toast.
+--EXP--
+Step 1:
+- A red error toast shows at the bottom right with a warning triangle and the deposit message, wrapped over several lines inside the toast.
+- A white "Open Deposits" button shows in the toast.
+- The toast shows "Open Deposits" and a "Close" button, as in the attached picture. 
+Step 2:
+- "BT-D-29 Payer"'s Deposits tab opens.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005384 | Design: Deposit toast has no Open Deposits for a user without AP/AR | by 4 | v2 | upd 2026-12-02 | refs SV-12305, SV-12307 (S3-N1 S5-N2 S5-N3)
+--PRE--
+- Sign in as a user without 'View and Manage AP/AR Data' (for example the Foreman role), at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have (set up by an Admin) a new customer for this test, "BT-D-30 Payer", and a new open work order for this test for "BT-D-30 Customer", billed to "BT-D-30 Payer", holding one $10.00 deposit.
+- Open the attached pictures after-p3-mary-deposits-card.png, after-p3-mary-deposits-toast.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-mary-deposits-card.png
+[IMG after-p3-mary-deposits-card.png]
+after-p3-mary-deposits-toast.png
+[IMG after-p3-mary-deposits-toast.png]
+--STEPS--
+- Open the work order.
+- Click the Bill To value.
+--EXP--
+Step 1:
+- The customer card shows "Bill To" with "BT-D-30 Payer".
+Step 2:
+- A red error toast shows the deposit message.
+- No "Open Deposits" button shows; the toast's only button is "Close".
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005385 | Design: Tapping a deposit-held Bill To on a phone shows the toast | by 4 | v2 | upd 2026-12-02 | refs SV-12307 (S5-R5 S5-N3)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in as a user without 'View and Manage AP/AR Data', at the test location.
+- Have (set up by an Admin) a new customer for this test, "BT-D-31 Payer", and a new open work order for this test for "BT-D-31 Customer", billed to "BT-D-31 Payer", holding one $10.00 deposit.
+- Open the attached picture after-p3-mary-phone-deposits-toast.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-mary-phone-deposits-toast.png
+[IMG after-p3-mary-phone-deposits-toast.png]
+--STEPS--
+- Open the work order.
+- Tap Show Details.
+- Tap the Bill To value.
+--EXP--
+Step 1:
+- The work order opens.
+Step 2:
+- The customer card shows Bill To.
+Step 3:
+- A red toast spanning the screen width shows the deposit message, with no Open Deposits button and a "Close" button; no hover was needed.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005386 | Design: Credit Hold banner and pill show on the work order | by 4 | v2 | upd 2026-12-02 | refs SV-12309 (S7-R6 S7-R11)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-32 Payer", on the Credit Hold credit term.
+- Have a new customer for this test, "BT-D-32 Customer", on the COD credit term.
+- Have a new open work order for this test for "BT-D-32 Customer" with "BT-D-32 Payer" picked as its Bill To.
+- Open the attached pictures after-p3-credit-hold-banner.png, before-p3-credit-hold-banner.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-credit-hold-banner.png
+[IMG after-p3-credit-hold-banner.png]
+before-p3-credit-hold-banner.png
+[IMG before-p3-credit-hold-banner.png]
+--STEPS--
+- Open the work order.
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- A red-outlined "Credit Hold" pill shows beside the status pill under the work order number.
+- A full-width pink banner with red text sits under the tab bar, above the lines table, and reads "Cannot invoice. The Bill To customer, BT-D-32 Payer, is on Credit Hold" with no full stop.
+- A red "Change Bill To" sits at the banner's bottom right.
+Step 2:
+- The banner text stays on one line and nothing overlaps.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005387 | Design: Change Bill To opens the card's Bill To list | by 4 | v1 | upd 2026-12-01 | refs SV-12305, SV-12309 (S3-R3 S7-R7)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-33 Payer", on the Credit Hold credit term.
+- Have a new open work order for this test for "BT-D-33 Customer" with "BT-D-33 Payer" picked as its Bill To.
+- Start on the work order page.
+- Open the attached picture after-p3-credit-hold-change-bill-to.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-credit-hold-change-bill-to.png
+[IMG after-p3-credit-hold-change-bill-to.png]
+--STEPS--
+- Click Change Bill To in the banner.
+--EXP--
+Step 1:
+- The page scrolls to the customer card.
+- The Bill To field is focused with its list open.
+- The row with "BT-D-33 Customer" followed by "(this customer)" is first.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005388 | Design: Modern invoice billed to someone else prints three boxes in one row | by 4 | v1 | upd 2026-12-01 | refs SV-12310, SV-12309 (S8-R1 S8-R2 S8-R4 S8-R5 S7-R1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-34 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-34 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-34 Customer", with an asset, billed to "BT-D-34 Payer", invoiced.
+- Start on the work order's page.
+- Open the attached pictures v5-modern-invoice-4-paid-by-other-remit.png, before-p4-modern-invoice-billed-to-other.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+[IMG v5-modern-invoice-4-paid-by-other-remit.png]
+before-p4-modern-invoice-billed-to-other.png
+[IMG before-p4-modern-invoice-billed-to-other.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- Under the label "ADDRESSES", three white boxes with rounded corners and a thin gray border sit side by side in one row, the same width each, as in the picture.
+- Left to right their headings read "CUSTOMER", "BILL TO" and "REMIT PAYMENT TO", in capitals; the name in each box is bold and all text is left aligned.
+- The CUSTOMER box prints "BT-D-34 Customer" and its address line by line, with no phone and no unit, year, make or model.
+- The BILL TO box prints "BT-D-34 Payer", address and phone.
+- The REMIT PAYMENT TO box is the rightmost and shows the location's Remit To details.
+- The asset strip prints below the row, and nothing prints between the row and the asset strip.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005389 | Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit | by 4 | v1 | upd 2026-12-01 | refs SV-12310, SV-12309 (S8-R2 S8-R3 S8-R4 S8-R6 S8-R7 S7-R1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-35 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-35 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-35 Customer" billed to "BT-D-35 Payer", invoiced.
+- Start on the work order's page.
+- Open the attached pictures v6-legacy-invoice-4-paid-by-other-remit.png, before-p4-legacy-invoice-billed-to-other.png at 100% zoom beside the screen.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+[IMG v6-legacy-invoice-4-paid-by-other-remit.png]
+before-p4-legacy-invoice-billed-to-other.png
+[IMG before-p4-legacy-invoice-billed-to-other.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The address row has three blocks with no boxes around them, as in the picture: "Customer" on the left, "Bill To" in the middle and "Remit Payment To" on the right.
+- The headings are bold and in title case ("Customer", "Bill To", "Remit Payment To").
+- The Customer block's text is left aligned, the Bill To block's text is centered and the Remit Payment To block's text is right aligned.
+- Neither the Customer block nor the Bill To block prints a phone; the Remit Payment To block prints the location's Remit To details.
+- The Customer block's last address line has the same format as the Bill To block's last address line (city, province or state, then postal or ZIP code, with the same commas).
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005390 | Design: Modern invoice billed to someone else with no Remit To prints two boxes | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R5 S8-R1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has no Remit To set.
+- Have a new customer for this test, "BT-D-36 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-36 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-36 Customer" billed to "BT-D-36 Payer", invoiced.
+- Start on the work order's page.
+- Open the attached picture v5-modern-invoice-3-paid-by-other-no-remit.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-invoice-3-paid-by-other-no-remit.png
+[IMG v5-modern-invoice-3-paid-by-other-no-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The row holds two separate boxes, "CUSTOMER" on the left and "BILL TO" on the right, each about half the row's width, as in the picture.
+- No "REMIT PAYMENT TO" box prints.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005391 | Design: Legacy invoice with no Remit To fills Remit Payment To with the shop | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R6 S8-R7)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has no Remit To set.
+- Have a new customer for this test, "BT-D-37 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-37 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-37 Customer" billed to "BT-D-37 Payer", invoiced.
+- Start on the work order's page.
+- Open the attached picture v6-legacy-invoice-3-paid-by-other-no-remit.png at 100% zoom beside the screen.
+Attached pictures
+v6-legacy-invoice-3-paid-by-other-no-remit.png
+[IMG v6-legacy-invoice-3-paid-by-other-no-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The row reads "Customer" (left aligned), "Bill To" (centered) and "Remit Payment To" (right aligned), as in the picture.
+- The Remit Payment To block shows the shop's own name, address and phone.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005392 | Design: Modern estimate billed to someone else prints the same three boxes | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R8 S8-R10)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-38 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-38 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-38 Customer" billed to "BT-D-38 Payer", in Approved, so it has an estimate.
+- Start on the work order's page.
+- Open the attached pictures v5-modern-estimate-4-paid-by-other-remit.png, before-p4-modern-estimate-billed-to-other.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-estimate-4-paid-by-other-remit.png
+[IMG v5-modern-estimate-4-paid-by-other-remit.png]
+before-p4-modern-estimate-billed-to-other.png
+[IMG before-p4-modern-estimate-billed-to-other.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the estimate.
+Step 2:
+- The header reads "Estimate:" with the estimate number.
+- The row holds the same three boxes as an invoice: "CUSTOMER" with "BT-D-38 Customer" and the address shown on "BT-D-38 Customer"'s page today, "BILL TO" with "BT-D-38 Payer", and "REMIT PAYMENT TO" rightmost, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005393 | Design: Modern part sale invoice billed to someone else prints the three boxes | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R8 S8-R4)
+--PRE--
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-39 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-39 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new part sale for this test for "BT-D-39 Customer", with no vehicle, billed to "BT-D-39 Payer", invoiced.
+- Start on the part sale's page.
+- Open the attached pictures v5-modern-partsale-4-paid-by-other-remit.png, before-p4-modern-part-sale-no-vehicle.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-partsale-4-paid-by-other-remit.png
+[IMG v5-modern-partsale-4-paid-by-other-remit.png]
+before-p4-modern-part-sale-no-vehicle.png
+[IMG before-p4-modern-part-sale-no-vehicle.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The row holds three boxes, "CUSTOMER" with "BT-D-39 Customer", "BILL TO" with "BT-D-39 Payer" and "REMIT PAYMENT TO" rightmost, as in the picture.
+- No asset strip prints; the Terms pill and the PARTS section follow the row.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005394 | Design: Legacy estimate billed to someone else follows the legacy row | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R6 S8-R8)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-40 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-40 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new work order for this test for "BT-D-40 Customer" billed to "BT-D-40 Payer", in Approved, so it has an estimate.
+- Start on the work order's page.
+- Open the attached picture v6-legacy-invoice-4-paid-by-other-remit.png at 100% zoom beside the screen.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+[IMG v6-legacy-invoice-4-paid-by-other-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the estimate.
+Step 2:
+- The row reads "Customer" with "BT-D-40 Customer" (left aligned), "Bill To" with "BT-D-40 Payer" (centered) and "Remit Payment To" (right aligned), the same arrangement as the attached legacy invoice picture.
+- No phone prints in the Customer or Bill To block.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005395 | Design: Legacy part sale invoice billed to someone else follows the legacy row | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-R6 S8-R8 S8-R4)
+--PRE--
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-66 Payer", with a phone and a full address on file.
+- Have a new customer for this test, "BT-D-66 Customer", the customer the work is for, with a phone and a full address on file (street, Address 2, city, province or state, postal or ZIP code).
+- Have a new part sale for this test for "BT-D-66 Customer", with a vehicle that has a unit, year, make and model, billed to "BT-D-66 Payer", invoiced.
+- Start on the part sale's page.
+- Open the attached picture v6-legacy-invoice-4-paid-by-other-remit.png at 100% zoom beside the screen.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+[IMG v6-legacy-invoice-4-paid-by-other-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The row reads "Customer" with "BT-D-66 Customer" (left aligned), "Bill To" with "BT-D-66 Payer" (centered) and "Remit Payment To" (right aligned), the same arrangement as the attached legacy invoice picture.
+- The Customer block prints no unit, year, make or model of the vehicle.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005396 | Design: Modern invoice that pays for itself keeps one joined Bill To box | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-N1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-41 Customer", with no saved Bill Invoices To and a phone and full address on file.
+- Have a new work order for this test for "BT-D-41 Customer", billing "BT-D-41 Customer" itself, invoiced.
+- Start on the work order's page.
+- Open the attached picture v5-modern-invoice-2-one-party-remit.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+[IMG v5-modern-invoice-2-one-party-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- One box spans the row, split by a vertical divider: "BILL TO" with "BT-D-41 Customer", address and phone on the left, "REMIT PAYMENT TO" on the right, as in the picture.
+- No "CUSTOMER" box prints.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005397 | Design: Modern invoice paying for itself with no Remit To prints one Bill To box | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-N1 S8-R5)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Make sure the test location has no Remit To set.
+- Have a new customer for this test, "BT-D-42 Customer", with no saved Bill Invoices To and a phone and full address on file.
+- Have a new work order for this test for "BT-D-42 Customer", billing "BT-D-42 Customer" itself, invoiced.
+- Start on the work order's page.
+- Open the attached picture v5-modern-invoice-1-one-party-no-remit.png at 100% zoom beside the screen.
+Attached pictures
+v5-modern-invoice-1-one-party-no-remit.png
+[IMG v5-modern-invoice-1-one-party-no-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- One "BILL TO" box spans the row with "BT-D-42 Customer", address and phone, as in the picture.
+- No "CUSTOMER" box and no "REMIT PAYMENT TO" box print.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005398 | Design: Legacy invoice that pays for itself reads Remit Payment To | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-N1 S8-N3 S8-R7)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has a Remit To set.
+- Have a new customer for this test, "BT-D-43 Customer", with no saved Bill Invoices To and a phone and full address on file.
+- Have a new work order for this test for "BT-D-43 Customer", billing "BT-D-43 Customer" itself, invoiced.
+- Start on the work order's page.
+- Open the attached picture v5-legacy-invoice-2-one-party-remit.png at 100% zoom beside the screen.
+Attached pictures
+v5-legacy-invoice-2-one-party-remit.png
+[IMG v5-legacy-invoice-2-one-party-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- "Bill To" with "BT-D-43 Customer" and address (no phone) sits on the left, left aligned; "Remit Payment To" with the location's Remit To details sits on the right, right aligned, as in the picture.
+- The right heading reads "Remit Payment To" with capital P and T, not "Remit payment to".
+- No "Customer" block prints.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005399 | Design: Legacy invoice that pays for itself with no Remit To shows the shop | by 4 | v1 | upd 2026-12-01 | refs SV-12310 (S8-N1 S8-R6 S8-R7)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the legacy layout.
+- Make sure the test location has no Remit To set.
+- Have a new customer for this test, "BT-D-44 Customer", with no saved Bill Invoices To and a full address on file.
+- Have a new work order for this test for "BT-D-44 Customer", billing "BT-D-44 Customer" itself, invoiced.
+- Start on the work order's page.
+- Open the attached picture v5-legacy-invoice-1-one-party-no-remit.png at 100% zoom beside the screen.
+Attached pictures
+v5-legacy-invoice-1-one-party-no-remit.png
+[IMG v5-legacy-invoice-1-one-party-no-remit.png]
+--STEPS--
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- "Bill To" with "BT-D-44 Customer" sits on the left; "Remit Payment To" on the right shows the shop's own name, address and phone, as in the picture.
+- No "Customer" block prints.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005400 | Design: Bill To box prints a long payer name with its IBS number inside | by 4 | v1 | upd 2026-12-01 | refs SV-12309, SV-12321 (S7-R1 S19-R3)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Make sure the organization's document design setting is the modern layout.
+- Use a test location that uses IBS.
+- Have a new customer for this test, "BT-D-45 Customer", the customer the work is for, with its own IBS account number.
+- Have a new customer for this test named BT-D-45-NorthernPlainsHeavyTruckandTrailerRepairServicesWest (below: the long-name payer; no spaces, more than 50 characters), with a different IBS account number; if the name field stops before the end, use the longest name it takes.
+- Have a new customer for this test named exactly BT-D-45 A&B "Fleet" O'Neil [less-than sign]Parts[greater-than sign] & Sons (below: the symbols payer; its name holds each of the characters & " ' [less-than sign] [greater-than sign]), with an IBS account number.
+- Have a new work order for this test, work order BT-D-45-1, for "BT-D-45 Customer", billed to the long-name payer, invoiced.
+- Have a new work order for this test, work order BT-D-45-2, for "BT-D-45 Customer", billed to the symbols payer, invoiced.
+- Open the attached picture v5-modern-invoice-4-paid-by-other-remit.png at 100% zoom beside the screen.
+- Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+[IMG v5-modern-invoice-4-paid-by-other-remit.png]
+--STEPS--
+- Open work order BT-D-45-1.
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+- Open work order BT-D-45-2.
+- Click the Finance tab.
+- Click the print icon on the Finance tab.
+--EXP--
+Step 1:
+- Work order BT-D-45-1 opens for "BT-D-45 Customer".
+Step 2:
+- The Finance tab shows the invoice.
+Step 3:
+- The BILL TO box shows the long-name payer's name followed by "(IBS#: " and the long-name payer's IBS number and ")", then the long-name payer's address and phone.
+- The name and IBS number stay inside the BILL TO box: no part of them runs into the CUSTOMER or REMIT PAYMENT TO box or past the page edge; long text wraps inside the box.
+Step 4:
+- Work order BT-D-45-2 opens for "BT-D-45 Customer".
+Step 5:
+- The Finance tab shows the invoice.
+Step 6:
+- The BILL TO box shows the symbols payer's name followed by "(IBS#: " and the symbols payer's IBS number and ")".
+- The symbols payer's name shows exactly as saved: & " ' [less-than sign] [greater-than sign] appear as typed, not as other characters or codes.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005401 | Design: Payer's Invoices tab shows the Customer column after No. | by 4 | v1 | upd 2026-12-01 | refs SV-12312 (S10-R1 S10-R6)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-46 Payer".
+- Have two new customers for this test, "BT-D-46 Customer" and "BT-D-46 Customer Two".
+- Have two new invoiced, unpaid work orders for this test, billed to "BT-D-46 Payer": one for "BT-D-46 Customer", one for "BT-D-46 Customer Two".
+- Open the attached pictures after-p5-aj-invoices.png, before-p5-aj-invoices.png, after-p5-valders-invoices-all.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-aj-invoices.png
+[IMG after-p5-aj-invoices.png]
+before-p5-aj-invoices.png
+[IMG before-p5-aj-invoices.png]
+after-p5-valders-invoices-all.png
+[IMG after-p5-valders-invoices-all.png]
+--STEPS--
+- Open "BT-D-46 Payer"'s page.
+- Click the Invoices tab.
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- The page opens.
+Step 2:
+- The column headings read Date, Type, No., Customer, Memo, Total, Balance, Status, Action, in that order, as in the picture.
+- The Customer cells name "BT-D-46 Customer" and "BT-D-46 Customer Two" in plain black text, not links.
+Step 3:
+- The Customer text stays on one line and does not overlap Memo.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005402 | Design: Customer column is hidden when no row is billed for someone else | by 4 | v1 | upd 2026-12-01 | refs SV-12312 (S10-N1 S10-N2)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-47 Payer".
+- Have a new customer for this test, "BT-D-47 Customer", whose only invoice is billed to "BT-D-47 Payer".
+- Open the attached pictures after-p5-orchard-invoices.png, before-p5-orchard-invoices.png, before-p5-aj-invoices.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-orchard-invoices.png
+[IMG after-p5-orchard-invoices.png]
+before-p5-orchard-invoices.png
+[IMG before-p5-orchard-invoices.png]
+before-p5-aj-invoices.png
+[IMG before-p5-aj-invoices.png]
+--STEPS--
+- Open "BT-D-47 Payer"'s page.
+- Click the Invoices tab.
+- Open "BT-D-47 Customer"'s page.
+- Click the Invoices tab.
+--EXP--
+Step 1:
+- "BT-D-47 Payer"'s page opens.
+Step 2:
+- The invoice for "BT-D-47 Customer"'s work is listed, with "BT-D-47 Customer" under the Customer column.
+Step 3:
+- "BT-D-47 Customer"'s page opens.
+Step 4:
+- "BT-D-47 Customer"'s Invoices tab does not list that invoice.
+- There is no Customer column; the headings are Date, Type, No., Memo, Total, Balance, Status, Action, as in the before picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005403 | Design: New Customer Payment window keeps its columns for the payer | by 4 | v1 | upd 2026-12-01 | refs SV-12312 (S10-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can take payments, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-48 Payer".
+- Have two new invoiced, unpaid work orders for this test, billed to "BT-D-48 Payer": one for "BT-D-48 Customer", one for "BT-D-48 Customer Two".
+- Start on "BT-D-48 Payer"'s Invoices tab.
+- Open the attached pictures after-p5-aj-rows-selected.png, after-p5-aj-new-payment.png, before-p5-aj-new-payment.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-aj-rows-selected.png
+[IMG after-p5-aj-rows-selected.png]
+after-p5-aj-new-payment.png
+[IMG after-p5-aj-new-payment.png]
+before-p5-aj-new-payment.png
+[IMG before-p5-aj-new-payment.png]
+--STEPS--
+- Tick both invoices.
+- Click New Payment.
+--EXP--
+Step 1:
+- The Totals selected row shows and New Payment turns solid blue, as in the picture.
+Step 2:
+- The New Customer Payment window lists both invoices with the columns No., Date, Due, Balance and Payment, with no Customer column, as in the pictures.
+- Payment amount totals both balances.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005404 | Design: Sending invoice lists the Bill To's Billing contact ticked | by 4 | v1 | upd 2026-12-01 | refs SV-12311 (S9-R1 S9-R2 S9-R4)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-49 Payer", with one contact whose Department is Billing and who has an email address.
+- Have a new customer for this test, "BT-D-49 Customer", with its own contact that has an email address.
+- Have a new work order for this test for "BT-D-49 Customer" billed to "BT-D-49 Payer", invoiced.
+- Start on the work order's Finance tab.
+- Open the attached pictures after-p5-invoice-email.png, before-p5-invoice-email.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-invoice-email.png
+[IMG after-p5-invoice-email.png]
+before-p5-invoice-email.png
+[IMG before-p5-invoice-email.png]
+--STEPS--
+- Click the email icon.
+--EXP--
+Step 1:
+- The Sending invoice window lists "BT-D-49 Payer"'s Billing contact (name and email) ticked; "BT-D-49 Customer"'s contact is not listed.
+- "Include 'For Customer' Attachments in email" is unticked, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005405 | Design: Reversing a paid invoice billed to someone else shows the Warning window | by 4 | v1 | upd 2026-12-01 | refs SV-12313 (S11-R5 S11-R6)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-50 Payer".
+- Have a new work order for this test for "BT-D-50 Customer" billed to "BT-D-50 Payer", invoiced and paid in full by "BT-D-50 Payer".
+- Start on the work order's Finance tab.
+- Open the attached pictures after-p5-reverse-paid-bill-to.png, before-p5-reverse-paid-bill-to.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-reverse-paid-bill-to.png
+[IMG after-p5-reverse-paid-bill-to.png]
+before-p5-reverse-paid-bill-to.png
+[IMG before-p5-reverse-paid-bill-to.png]
+--STEPS--
+- Click Reverse on the invoice.
+--EXP--
+Step 1:
+- A window opens in the middle of the screen with the title "Warning" and an x at its top right, as in the picture.
+- Its text reads "This invoice has been paid by BT-D-50 Payer. Delete the payment before reversing.".
+- Two buttons sit on one line at the bottom right: a filled blue button reading "OPEN PAYMENTS" on the left, beside an outlined button reading "CLOSE" on the right.
+- Both buttons read in capitals.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005406 | Design: Reverse on a paid invoice that bills itself shows Open Payments | by 4 | v1 | upd 2026-12-01 | refs SV-12313 (S11-R5 S11-R6)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-51 Customer", with no saved Bill Invoices To.
+- Have a new work order for this test for "BT-D-51 Customer", billing "BT-D-51 Customer" itself, invoiced and paid in full.
+- Start on the work order's Finance tab.
+- Open the attached picture after-p5-reverse-paid-self.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-reverse-paid-self.png
+[IMG after-p5-reverse-paid-self.png]
+--STEPS--
+- Click Reverse on the invoice.
+--EXP--
+Step 1:
+- A "Warning" window opens reading "This invoice has been paid, please delete payment before reversing."
+- "OPEN PAYMENTS" (filled blue) sits beside "CLOSE" (outlined) on one line at the bottom right, as in the picture, both in capitals.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005407 | Design: Open Payments lands on the Bill To's Payments tab | by 4 | v1 | upd 2026-12-01 | refs SV-12313 (S11-R6)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-52 Payer".
+- Have a new work order for this test for "BT-D-52 Customer" billed to "BT-D-52 Payer", invoiced and paid in full by "BT-D-52 Payer".
+- Start on the work order's Finance tab.
+- Open the attached picture after-p5-reverse-open-payments-landing.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-reverse-open-payments-landing.png
+[IMG after-p5-reverse-open-payments-landing.png]
+--STEPS--
+- Click Reverse on the invoice.
+- Click OPEN PAYMENTS.
+--EXP--
+Step 1:
+- The "Warning" window opens.
+Step 2:
+- "BT-D-52 Payer"'s page opens with its Payments tab selected (blue), as in the picture.
+- The payment for the invoice is listed with the columns Date, Type, No., Memo, Amount, Status, Action and a red delete icon in Action.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005408 | Design: On a phone the reverse Warning window stacks its buttons | by 4 | v1 | upd 2026-12-01 | refs SV-12313 (S11-R5 S11-R6)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+- Have a new customer for this test, "BT-D-53 Payer".
+- Have a new work order for this test for "BT-D-53 Customer" billed to "BT-D-53 Payer", invoiced and paid in full by "BT-D-53 Payer".
+- Start on the work order's Finance tab.
+- Open the attached picture after-p5-phone-reverse-paid-bill-to.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-phone-reverse-paid-bill-to.png
+[IMG after-p5-phone-reverse-paid-bill-to.png]
+--STEPS--
+- Tap Reverse on the invoice.
+--EXP--
+Step 1:
+- The "Warning" window shows the message naming "BT-D-53 Payer".
+- The two buttons stack full width: OPEN PAYMENTS (filled) on top, CLOSE (outlined) below, as in the picture.
+- Both buttons read in capitals.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005409 | Design: Delete Customer window names the customer that bills to it | by 4 | v1 | upd 2026-12-01 | refs SV-12314 (S12-R1 S12-R2 S12-R3 S12-R8)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-54 Payer", with no work orders, part sales, assets or contacts, so only the Bill To rule can stop the delete.
+- Have a new customer for this test, "BT-D-54 Branch", with "BT-D-54 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-54 Payer"'s page.
+- Open the attached pictures after-p6-edit-bottom.png, after-p6-delete-first.png, after-p6-blocked.png at 100% zoom beside the screen.
+Attached pictures
+after-p6-edit-bottom.png
+[IMG after-p6-edit-bottom.png]
+after-p6-delete-first.png
+[IMG after-p6-delete-first.png]
+after-p6-blocked.png
+[IMG after-p6-blocked.png]
+--STEPS--
+- Click the edit icon.
+- Click Delete.
+- Click Delete in the Confirmation window.
+--EXP--
+Step 1:
+- Edit Customer opens; Delete is offered, as in the picture.
+Step 2:
+- The Confirmation window asks "Are you sure you want to delete this company?" with Cancel and Delete.
+Step 3:
+- A "Delete Customer" window opens on top, its title row on a yellow background, as in the picture.
+- It reads "This customer is the default Bill To for BT-D-54 Branch. Remove it from that customer first.", with "BT-D-54 Branch" as an underlined blue link in a bulleted list.
+- Its buttons read "Cancel" (grey) then "Remove As Default Bill To" (blue), at the bottom right.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005410 | Design: Remove as default Bill To asks its question with Cancel and Remove | by 4 | v2 | upd 2026-12-02 | refs SV-12314 (S12-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-55 Payer", with no work orders, part sales, assets or contacts.
+- Have a new customer for this test, "BT-D-55 Branch", with "BT-D-55 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-55 Payer"'s Edit Customer window.
+- Open the attached picture after-p6-remove-confirm.png at 100% zoom beside the screen.
+Attached pictures
+after-p6-remove-confirm.png
+[IMG after-p6-remove-confirm.png]
+--STEPS--
+- Click Delete.
+- Click Delete in the Confirmation window.
+- Click Remove As Default Bill To.
+--EXP--
+Step 1:
+- The Confirmation window opens.
+Step 2:
+- The Delete Customer window opens.
+Step 3:
+- A window titled "Remove as default Bill To" opens on top.
+- It reads "Remove BT-D-55 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To.".
+- It has a "Cancel" button and a "Remove" button.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005411 | Design: After Remove the Confirmation shows again and Pays for is gone | by 4 | v1 | upd 2026-12-01 | refs SV-12314, SV-12303 (S12-R5 S12-R6 S1-N4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-56 Payer", with no work orders, part sales, assets or contacts.
+- Have a new customer for this test, "BT-D-56 Branch", with "BT-D-56 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-56 Payer"'s Edit Customer window.
+- Open the attached pictures after-p6-remove-result.png, after-p6-del-after-remove.png at 100% zoom beside the screen.
+Attached pictures
+after-p6-remove-result.png
+[IMG after-p6-remove-result.png]
+after-p6-del-after-remove.png
+[IMG after-p6-del-after-remove.png]
+--STEPS--
+- Click Delete.
+- Click Delete in the Confirmation window.
+- Click Remove As Default Bill To.
+- Click Remove.
+- Click Cancel in the Confirmation window.
+- Close Edit Customer.
+- Open "BT-D-56 Branch"'s page.
+--EXP--
+Step 1:
+- The Confirmation window opens.
+Step 2:
+- The Delete Customer window opens.
+Step 3:
+- The Remove as default Bill To window opens.
+Step 4:
+- The window closes and the delete Confirmation window shows again, as in the picture.
+Step 5:
+- The Confirmation closes; "BT-D-56 Payer" is not deleted.
+Step 6:
+- "BT-D-56 Payer"'s card shows only Contacts and Assets: no Pays for counter, as in the picture.
+Step 7:
+- "BT-D-56 Branch"'s page shows no Bill Invoices To line.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005412 | Design: Asset Work Orders tab shows the Customer chip between Status and New | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R1 S14-R2)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new asset for this test, "BT-D-57 Unit", whose work orders at the test location belong to two customers: an earlier owner, "BT-D-57 Earlier Owner", and the current owner, "BT-D-57 Owner".
+- Open the attached pictures after-p7-asset-work-orders.png, before-p7-asset-work-orders.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset-work-orders.png
+[IMG after-p7-asset-work-orders.png]
+before-p7-asset-work-orders.png
+[IMG before-p7-asset-work-orders.png]
+--STEPS--
+- Open the page of asset "BT-D-57 Unit".
+- Resize the browser window to 1536 pixels wide.
+--EXP--
+Step 1:
+- The Work Orders tab lists both owners' work orders, oldest first.
+- The toolbar reads Search, Status, a chip with a building icon reading "Customer: All customers" with a down arrow, then New at the right edge, on one line, as in the picture.
+Step 2:
+- The toolbar stays on one line and nothing wraps.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005413 | Design: Customer chip panel lists All customers and each customer A to Z | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R2 S14-R3 S14-R5)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new asset for this test, "BT-D-58 Unit", with work orders at the test location for two customers, "BT-D-58 Alder Fleet" and "BT-D-58 Zinnia Fleet".
+- Start on the Work Orders tab of asset "BT-D-58 Unit".
+- Open the attached picture after-p7-asset-customer-open.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset-customer-open.png
+[IMG after-p7-asset-customer-open.png]
+--STEPS--
+- Click the Customer chip.
+--EXP--
+Step 1:
+- A panel opens under the chip: "All customers" ticked first, a divider, the grey line "All customers are included. Pick one or more to narrow.", then each customer A to Z with an empty tick box, as in the picture.
+- No search box shows (fewer than 9 options).
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005414 | Design: Picking one customer in the chip shows 1 selected and narrows the list | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R4)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new asset for this test, "BT-D-59 Unit", with work orders at the test location for "BT-D-59 Customer" and "BT-D-59 Customer Two".
+- Start on the Work Orders tab of asset "BT-D-59 Unit".
+- Open the attached pictures after-p7-asset-customer-picked-open.png, after-p7-asset-customer-applied.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset-customer-picked-open.png
+[IMG after-p7-asset-customer-picked-open.png]
+after-p7-asset-customer-applied.png
+[IMG after-p7-asset-customer-applied.png]
+--STEPS--
+- Click the Customer chip.
+- Tick "BT-D-59 Customer".
+- Click outside the panel.
+--EXP--
+Step 1:
+- The panel opens.
+Step 2:
+- "All customers" is unticked with "1 selected" at its right; "BT-D-59 Customer" is ticked.
+- The chip turns light blue with blue text "Customer: " and "BT-D-59 Customer", cut with "..." when long, as in the picture.
+Step 3:
+- The panel closes; only "BT-D-59 Customer"'s work orders are listed and the chip stays light blue.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005415 | Design: Asset tab toolbar stays on one line at 1600 with a search | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R1)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1600 pixels wide, at 100% zoom.
+- Have a new asset for this test, "BT-D-60 Unit", with work orders at the test location for two customers, "BT-D-60 Customer" and "BT-D-60 Customer Two", whose work order numbers share the same first five characters.
+- Start on the Work Orders tab of asset "BT-D-60 Unit".
+- Open the attached pictures after-p7-asset-work-orders-1600-search.png, before-p7-asset-work-orders-1600-search.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset-work-orders-1600-search.png
+[IMG after-p7-asset-work-orders-1600-search.png]
+before-p7-asset-work-orders-1600-search.png
+[IMG before-p7-asset-work-orders-1600-search.png]
+--STEPS--
+- Type the shared first five characters in the tab's Search.
+--EXP--
+Step 1:
+- The matching work orders of both customers are listed.
+- The search box, Status, the Customer chip and New sit on one line; nothing wraps, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005416 | Design: Asset tab shows a Bill To column right after Customer | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-61 Payer".
+- Have a new asset for this test, "BT-D-61 Unit", of "BT-D-61 Customer" with one work order at the test location billed to "BT-D-61 Payer" and two work orders billing "BT-D-61 Customer" itself.
+- Open the attached pictures after-p7-asset854-work-orders.png, after-p7-asset854-work-orders-bottom.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset854-work-orders.png
+[IMG after-p7-asset854-work-orders.png]
+after-p7-asset854-work-orders-bottom.png
+[IMG after-p7-asset854-work-orders-bottom.png]
+--STEPS--
+- Open the page of asset "BT-D-61 Unit".
+--EXP--
+Step 1:
+- A "Bill To" column sits right after Customer, as in the picture.
+- It shows "BT-D-61 Payer" on the work order billed to "BT-D-61 Payer" and is blank on the self-billed rows.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005417 | Design: Asset tab shows no Bill To column when every row bills itself | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new asset for this test, "BT-D-62 Unit", whose work orders at the test location are all for "BT-D-62 Customer" and all bill "BT-D-62 Customer" itself.
+- Open the attached picture after-p7-asset-work-orders.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset-work-orders.png
+[IMG after-p7-asset-work-orders.png]
+--STEPS--
+- Open the page of asset "BT-D-62 Unit".
+--EXP--
+Step 1:
+- The Work Orders tab has no Bill To column; Customer is followed by Asset, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005418 | Design: Sorting the asset Work Orders tab keeps the Bill To column in place | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R1 S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-63 Owner", the asset's owner, and a new customer for this test, "BT-D-63 Payer", a payer.
+- Have a new asset for this test, "BT-D-63 Unit", owned by "BT-D-63 Owner", with three work orders at the test location: work order BT-D-63-1 billed to "BT-D-63 Payer", then work order BT-D-63-2 and work order BT-D-63-3 billing "BT-D-63 Owner", so a sort changes the order.
+- Start on the Work Orders tab of asset "BT-D-63 Unit".
+- Open the attached picture after-p7-asset854-work-orders.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset854-work-orders.png
+[IMG after-p7-asset854-work-orders.png]
+--STEPS--
+- Take a screenshot of the page.
+- Click the work order number column header.
+- Click the same header again.
+--EXP--
+Step 1:
+- A "Bill To" column shows after Customer: work order BT-D-63-1 reads "BT-D-63 Payer", work orders BT-D-63-2 and BT-D-63-3 are blank.
+- You have a picture of where each heading sits.
+Step 2:
+- The rows are in work order number order.
+- The Bill To column still shows, with "BT-D-63 Payer" on work order BT-D-63-1.
+- Every column heading is in the same place as in your screenshot: none moved left or right.
+Step 3:
+- The rows are in the reverse order.
+- Every column heading is in the same place as in your screenshot.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005419 | Design: Bill To lock tooltip sits next to the Bill To value | by 4 | v1 | upd 2026-12-01 | refs SV-12307 (S5-R1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-64 Payer".
+- Have a new work order for this test for "BT-D-64 Customer", billed to "BT-D-64 Payer", invoiced.
+- Start on the work order page.
+--STEPS--
+- Hover over the Bill To value.
+--EXP--
+Step 1:
+- The tooltip appears right next to the Bill To value (above, below, left or right of it), with a small arrow pointing at the value and a small gap.
+- The tooltip does not start at the browser window's left edge.
+- The tooltip is no wider than about a quarter of the window.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005421 | Design: Bill To lock toasts carry a Close button | by 4 | v2 | upd 2026-12-02 | refs SV-12307 (S5-R2 S5-N1)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location (the last two make "Go To Invoice" show).
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have two new customers for this test, "BT-D-68 Customer" and "BT-D-68 Payer".
+- Have a new work order for this test for "BT-D-68 Customer", billed to "BT-D-68 Payer", invoiced.
+- Open the attached pictures after-p3-invoiced-toast.png, after-p3-deposits-toast.png, after-p3-mary-deposits-toast.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-invoiced-toast.png
+[IMG after-p3-invoiced-toast.png]
+after-p3-deposits-toast.png
+[IMG after-p3-deposits-toast.png]
+after-p3-mary-deposits-toast.png
+[IMG after-p3-mary-deposits-toast.png]
+--STEPS--
+- Open the work order.
+- Click the Bill To value.
+--EXP--
+Step 1:
+- The work order opens.
+Step 2:
+- The red toast shows "Go To Invoice" and, after it, a white "Close" button, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005422 | Design: Bill Invoices To window has Cancel before Save | by 4 | v2 | upd 2026-12-02 | refs SV-12303 (S1-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-69 Payer".
+- Have a new customer for this test, "BT-D-69 Branch", with "BT-D-69 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-69 Branch"'s page.
+- Open the attached picture after-p1-buda-change-dialog.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-buda-change-dialog.png
+[IMG after-p1-buda-change-dialog.png]
+--STEPS--
+- Click Change under Bill Invoices To.
+--EXP--
+Step 1:
+- The window's buttons read "Cancel" (grey) then "Save" (blue), left to right, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005423 | Design: Remove as default Bill To shows Cancel before Remove | by 4 | v2 | upd 2026-12-02 | refs SV-12314 (S12-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' and can delete customers, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-70 Payer", with no work orders, part sales, assets or contacts.
+- Have a new customer for this test, "BT-D-70 Branch", with "BT-D-70 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-70 Payer"'s Edit Customer window.
+- Open the attached picture after-p6-remove-confirm.png at 100% zoom beside the screen.
+Attached pictures
+after-p6-remove-confirm.png
+[IMG after-p6-remove-confirm.png]
+--STEPS--
+- Click Delete.
+- Click Delete in the Confirmation window.
+- Click Remove As Default Bill To.
+--EXP--
+Step 1:
+- The Confirmation window opens.
+Step 2:
+- The Delete Customer window opens.
+Step 3:
+- The buttons read "Cancel" (grey) then "Remove" (blue), left to right, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005425 | Design: With a Bill To column the asset table scrolls sideways at 1440 | by 4 | v2 | upd 2026-12-02 | refs SV-12316 (S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-72 Payer".
+- Have a new asset for this test, "BT-D-72 Unit", of "BT-D-72 Customer" with one work order at the test location billed to "BT-D-72 Payer".
+- Open the attached picture after-p7-asset854-work-orders.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset854-work-orders.png
+[IMG after-p7-asset854-work-orders.png]
+--STEPS--
+- Open the page of asset "BT-D-72 Unit".
+- Scroll the Work Orders table to its right end.
+--EXP--
+Step 1:
+- A "Bill To" column shows after Customer, and the last columns run past the table's right edge (the Total Price header shows only its first letter), as in the picture.
+Step 2:
+- The table scrolls sideways inside itself and the "Total Price" header shows in full.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005426 | Design: Bill To list is drawn wider than the card | by 4 | v2 | upd 2026-12-02 | refs SV-12305 (S3-R3)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new open work order for this test for "BT-D-73 Customer" (an Estimate is fine), billing "BT-D-73 Customer" itself, and at least 10 other customers in the organization.
+- Start on the work order page.
+- Open the attached picture after-p2-wo-billto-open.png at 100% zoom beside the screen.
+Attached pictures
+after-p2-wo-billto-open.png
+[IMG after-p2-wo-billto-open.png]
+--STEPS--
+- Click the Bill To field on the customer card.
+--EXP--
+Step 1:
+- The field shows a border, "This customer" selected and an up arrow.
+- The list is drawn wider than the card and covers the edge of the lines table, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005427 | Design: Bill Invoices To list opening upward runs over the top bar | by 4 | v2 | upd 2026-12-02 | refs SV-12303 (S1-R4)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide and 900 pixels tall, at 100% zoom.
+- Have a new customer for this test, "BT-D-74 Payer".
+- Have a new customer for this test, "BT-D-74 Branch", with "BT-D-74 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-74 Branch"'s page.
+- Open the attached pictures after-p1-buda-change-dialog-open.png, after-p3-credit-hold-change-bill-to.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-buda-change-dialog-open.png
+[IMG after-p1-buda-change-dialog-open.png]
+after-p3-credit-hold-change-bill-to.png
+[IMG after-p3-credit-hold-change-bill-to.png]
+--STEPS--
+- Click Change under Bill Invoices To.
+- Click the Bill Invoices To field.
+--EXP--
+Step 1:
+- The window opens.
+Step 2:
+- The list opens above the field and reaches the top of the browser window, covering part of the app's top bar, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005428 | Design: Work order Credit Hold banner sits under the tab bar | by 4 | v2 | upd 2026-12-02 | refs SV-12309 (S7-R6)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-75 Payer", on the Credit Hold credit term.
+- Have a new open work order for this test for "BT-D-75 Customer" with "BT-D-75 Payer" picked as its Bill To.
+- Open the attached picture after-p3-credit-hold-banner.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-credit-hold-banner.png
+[IMG after-p3-credit-hold-banner.png]
+--STEPS--
+- Open the work order.
+--EXP--
+Step 1:
+- The Credit Hold banner sits under the Lines / Parts / Notes / Stats / Finance tab bar, above the lines table, not in the page header, as in the picture.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005429 | Design: Credit Hold banner shows on the work order Finance tab | by 4 | v2 | upd 2026-12-02 | refs SV-12309 (S7-R6)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-76 Payer", on the Credit Hold credit term.
+- Have a new open work order for this test for "BT-D-76 Customer" with "BT-D-76 Payer" picked as its Bill To.
+- Open the attached pictures after-p3-credit-hold-finance.png, before-p3-credit-hold-finance.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-credit-hold-finance.png
+[IMG after-p3-credit-hold-finance.png]
+before-p3-credit-hold-finance.png
+[IMG before-p3-credit-hold-finance.png]
+--STEPS--
+- Open the work order.
+- Click the Finance tab.
+--EXP--
+Step 1:
+- The Credit Hold pill shows.
+Step 2:
+- The same pink banner with "Change Bill To" shows under the Finance toolbar, as in the picture.
+- The toolbar (Customer PO, icons, Add Deposit, Create Invoice) keeps its place.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005430 | Design: Credit Hold banner and Change Bill To on a phone | by 4 | v2 | upd 2026-12-02 | refs SV-12309 (S7-R6 S7-R7)
+--PRE--
+- Use a phone, or a browser window 390 pixels wide, signed in at the test location as a user whose role has 'Work orders → Create & Edit'.
+- Have a new customer for this test, "BT-D-77 Payer", on the Credit Hold credit term.
+- Have a new open work order for this test for "BT-D-77 Customer" with "BT-D-77 Payer" picked as its Bill To.
+- Open the attached pictures after-p3-phone-credit-hold.png, after-p3-phone-credit-hold-change-bill-to.png, before-p3-phone-credit-hold.png at 100% zoom beside the screen.
+Attached pictures
+after-p3-phone-credit-hold.png
+[IMG after-p3-phone-credit-hold.png]
+after-p3-phone-credit-hold-change-bill-to.png
+[IMG after-p3-phone-credit-hold-change-bill-to.png]
+before-p3-phone-credit-hold.png
+[IMG before-p3-phone-credit-hold.png]
+--STEPS--
+- Open the work order.
+- Tap Change Bill To in the banner.
+--EXP--
+Step 1:
+- A red-outlined "Credit Hold" pill shows in the summary card.
+- The pink banner sits above the first line, its text wrapping over two lines, with "Change Bill To" at its bottom right, as in the picture.
+Step 2:
+- The work order details open, scroll to the customer card and the Bill To list opens.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005431 | Design: Customer column goes when Open only hides the only such invoice | by 4 | v1 | upd 2026-12-01 | refs SV-12312 (S10-R6 S10-N1)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-78 Payer".
+- Have a new work order for this test, work order BT-D-78-1, for "BT-D-78 Customer", billed to "BT-D-78 Payer", invoiced and paid in full, so it is not open.
+- Have a new work order for this test, work order BT-D-78-2, for "BT-D-78 Payer", billing "BT-D-78 Payer" itself, invoiced and unpaid.
+- Start on "BT-D-78 Payer"'s Invoices tab with "Open only" switched on.
+- Open the attached pictures after-p5-aj-invoices.png, after-p5-valders-invoices-all.png at 100% zoom beside the screen.
+Attached pictures
+after-p5-aj-invoices.png
+[IMG after-p5-aj-invoices.png]
+after-p5-valders-invoices-all.png
+[IMG after-p5-valders-invoices-all.png]
+--STEPS--
+- Take a screenshot of the page.
+- Switch "Open only" off.
+- Switch "Open only" on.
+--EXP--
+Step 1:
+- Only work order BT-D-78-2's invoice is listed and there is no Customer column; Memo follows No.
+- You have a picture of where each heading sits.
+Step 2:
+- Work order BT-D-78-1's invoice is listed too, with "BT-D-78 Customer" under a Customer column right after No.; Memo and the later headings move right to make room.
+Step 3:
+- Only work order BT-D-78-2's invoice is listed and the Customer column is gone again: the headings are back where they are in your screenshot.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005432 | Design: Bill To column goes when the filter leaves only self-billed rows | by 4 | v1 | upd 2026-12-01 | refs SV-12316 (S14-R4 S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-79 Owner", the asset's current owner; "BT-D-79 Payer", a payer; and "BT-D-79 Earlier Owner", the asset's earlier owner.
+- Have a new asset for this test, "BT-D-79 Unit", now owned by "BT-D-79 Owner", that earlier belonged to "BT-D-79 Earlier Owner", with work order BT-D-79-1 for "BT-D-79 Earlier Owner" billing itself (made while "BT-D-79 Earlier Owner" owned it) and work order BT-D-79-2 for "BT-D-79 Owner" billed to "BT-D-79 Payer", both at the test location.
+- Start on the Work Orders tab of asset "BT-D-79 Unit".
+- Open the attached pictures after-p7-asset854-work-orders.png, after-p7-asset-customer-applied.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset854-work-orders.png
+[IMG after-p7-asset854-work-orders.png]
+after-p7-asset-customer-applied.png
+[IMG after-p7-asset-customer-applied.png]
+--STEPS--
+- Take a screenshot of the page.
+- Click the Customer chip.
+- Tick "BT-D-79 Earlier Owner".
+- Click outside the panel.
+--EXP--
+Step 1:
+- Work orders BT-D-79-1 and BT-D-79-2 are listed; a Bill To column reads "BT-D-79 Payer" on work order BT-D-79-2 and is blank on work order BT-D-79-1.
+- You have a picture of where each heading sits.
+Step 2:
+- The panel opens.
+Step 3:
+- "BT-D-79 Earlier Owner" is ticked.
+Step 4:
+- Only work order BT-D-79-1 is listed.
+- The Bill To column is gone, and the headings after Customer move left to close the gap.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026
+====================================================================================================
+10005482 | Design: With a Bill To column the asset page never scrolls sideways | by 4 | v1 | upd 2026-12-02 | refs SV-12316 (S14-R6)
+--PRE--
+- Sign in as a user whose role can view assets and their work orders, at the test location.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have a new customer for this test, "BT-D-82 Payer".
+- Have a new asset for this test, "BT-D-82 Unit", of "BT-D-82 Customer", with one work order at the test location billed to "BT-D-82 Payer", so the Bill To column shows.
+- Open the attached picture after-p7-asset854-work-orders.png at 100% zoom beside the screen.
+Attached pictures
+after-p7-asset854-work-orders.png
+[IMG after-p7-asset854-work-orders.png]
+--STEPS--
+- Open the Work Orders tab of asset "BT-D-82 Unit".
+- Scroll the Work Orders table to its right end.
+- Hold Shift and turn the mouse wheel with the pointer over the page header.
+--EXP--
+Step 1:
+- A "Bill To" column shows after Customer.
+- The browser window has no sideways scroll bar for the page itself; only the table may have one.
+Step 2:
+- The table's last columns come into view inside the table.
+- The page header, the asset details and the toolbar (Search, Status, the Customer chip and New) stay where they were.
+Step 3:
+- The page does not move sideways: the page header and the left edge of the page stay where they were.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005483 | Design: The upward Bill Invoices To list can be read and clicked to its top | by 4 | v1 | upd 2026-12-02 | refs SV-12303 (S1-R4 S1-R5)
+--PRE--
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.
+- Use a desktop browser window 1440 pixels wide and 900 pixels tall, at 100% zoom.
+- Have a new customer for this test, "BT-D-83 Payer".
+- Have a new customer for this test, "BT-D-83 Branch", with "BT-D-83 Payer" saved as its Bill Invoices To.
+- Start on "BT-D-83 Branch"'s page.
+- Open the attached picture after-p1-buda-change-dialog-open.png at 100% zoom beside the screen.
+Attached pictures
+after-p1-buda-change-dialog-open.png
+[IMG after-p1-buda-change-dialog-open.png]
+--STEPS--
+- Click Change under Bill Invoices To.
+- Click the Bill Invoices To field.
+- Scroll the list to its top.
+- Click the row "BT-D-83 Branch (this customer)".
+--EXP--
+Step 1:
+- The Bill Invoices To window opens.
+Step 2:
+- The list opens above the field, as in the picture.
+Step 3:
+- The first row, "BT-D-83 Branch (this customer)", is fully visible: no part of it is hidden under the app's top bar or cut off by the top of the browser window.
+- Every row from the first to the last can be read.
+Step 4:
+- The list closes and the field reads "BT-D-83 Branch (this customer)": the top row took the click.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/2/2026
+====================================================================================================
+10005522 | Design: A locked long Bill To name shows the full name, then the lock reason | by 4 | v1 | upd 2026-12-07 | refs SV-12305, SV-12307 (S3-R10 M4)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have two customers created for this test: "BT-D-84 Shop", with an asset "BT-D-84 Unit", and "BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long payer).
+- Have work order BT-D-84 for "BT-D-84 Shop" on "BT-D-84 Unit" with the long payer picked as its Bill To, Complete and invoiced.
+Attached pictures
+after-p2-long-bill-to-hover.png
+[IMG after-p2-long-bill-to-hover.png]
+after-p3-invoiced-tooltip.png
+[IMG after-p3-invoiced-tooltip.png]
+--STEPS--
+- Open work order BT-D-84.
+- Expand the Customer card.
+- Hover over the "Bill To" field.
+--EXP--
+Step 1:
+- Work order BT-D-84 opens for "BT-D-84 Shop".
+Step 2:
+- The "Bill To" field is read-only and shows the start of the long payer's name ending in "...", inside the field.
+Step 3:
+- A dark tooltip opens below the field.
+- It shows the full name "BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West" first, then "Invoiced. Reverse the invoice to change who's billed."
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+====================================================================================================
+10005523 | Design: Bill To list highlights the current Bill To in its A to Z place | by 4 | v1 | upd 2026-12-07 | refs SV-12305 (S3-R3)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+- Use a desktop browser window 1440 pixels wide, at 100% zoom.
+- Have four customers created for this test: "BT-D-85 Shop" (with an asset "BT-D-85 Unit"), "BT-D-85 Ref Alpha", "BT-D-85 Ref Bravo" and "BT-D-85 Ref Charlie". No other customer's name contains "BT-D-85 Ref".
+- Have an Estimate work order BT-D-85 for "BT-D-85 Shop" on "BT-D-85 Unit" with "BT-D-85 Ref Bravo" picked as its Bill To.
+Attached pictures
+after-p2-current-bill-to-a-z.png
+[IMG after-p2-current-bill-to-a-z.png]
+--STEPS--
+- Open work order BT-D-85.
+- Expand the Customer card.
+- Click the "Bill To" field.
+- Type "BT-D-85 Ref".
+--EXP--
+Step 1:
+- Work order BT-D-85 opens for "BT-D-85 Shop".
+Step 2:
+- The "Bill To" field reads "BT-D-85 Ref Bravo".
+Step 3:
+- The list opens with "BT-D-85 Shop (this customer)" first.
+Step 4:
+- The list shows "BT-D-85 Shop (this customer)", "BT-D-85 Ref Alpha", "BT-D-85 Ref Bravo" and "BT-D-85 Ref Charlie", one per row, in that order.
+- "BT-D-85 Ref Bravo" stays in its A to Z place, between "BT-D-85 Ref Alpha" and "BT-D-85 Ref Charlie", and is the only highlighted row: light blue background and blue text.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+====================================================================================================
+10005524 | Design: Legacy invoice prints the city line, then province, comma, postal code | by 4 | v1 | upd 2026-12-07 | refs SV-12310 (S8-R3 S8-R3a)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+- Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+- Have a customer created for this test, "BT-D-86 Customer", with Address 1 "8237 Brittney Divide", city "Walshhaven", province British Columbia, postal code "P5H 7C4", and an asset "BT-D-86 Unit".
+- Have a customer created for this test, "BT-D-86 Payer", with Address 1 "2335 Thomas Well", city "North Walterberg", province Yukon, postal code "E1P 1X4".
+- Have work order BT-D-86 for "BT-D-86 Customer" on "BT-D-86 Unit" with "BT-D-86 Payer" picked as its Bill To, invoiced.
+Attached pictures
+after-p4-legacy-postal-together.png
+[IMG after-p4-legacy-postal-together.png]
+--STEPS--
+- Open work order BT-D-86's Finance tab.
+- Open the invoice's PDF.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The Customer block prints "Walshhaven," on one line and "British Columbia, P5H 7C4" on the next.
+- The Bill To block prints "North Walterberg," on one line and the province, a comma and "E1P 1X4" on the next.
+- In both blocks the province and the postal code sit together on one line.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026
+====================================================================================================
+10005525 | Design: Modern invoice prints province and postal code with no comma between | by 4 | v1 | upd 2026-12-07 | refs SV-12310 (S8-R3 S8-R3a)
+--PRE--
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+- Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+- Have a customer created for this test, "BT-D-87 Customer", with Address 1 "8237 Brittney Divide", city "Walshhaven", province British Columbia, postal code "P5H 7C4", and an asset "BT-D-87 Unit".
+- Have a customer created for this test, "BT-D-87 Payer", with Address 1 "2335 Thomas Well", city "North Walterberg", province Yukon, postal code "E1P 1X4".
+- Have work order BT-D-87 for "BT-D-87 Customer" on "BT-D-87 Unit" with "BT-D-87 Payer" picked as its Bill To, invoiced.
+Attached pictures
+after-p4-modern-postal-together.png
+[IMG after-p4-modern-postal-together.png]
+--STEPS--
+- Open work order BT-D-87's Finance tab.
+- Open the invoice's PDF.
+--EXP--
+Step 1:
+- The Finance tab shows the invoice.
+Step 2:
+- The CUSTOMER box prints "Walshhaven," on one line and "British Columbia P5H 7C4" on the next, with no comma before the postal code.
+- The BILL TO box prints "North Walterberg," on one line and the province followed by "E1P 1X4" on the next, with no comma before the postal code.
+- In both boxes the province and the postal code sit together on one line.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026

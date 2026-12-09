@@ -1,0 +1,429 @@
+156: ## Acceptance Criteria
+158: * Every requirement above (S3-R1 onward) behaves exactly as written.
+162: * Error: Picking Counter Sale through any path is refused with "Counter Sale can't be the Bill To for another customer."
+163: * Error: If the save fails, the app's standard error toast shows and the field keeps its previous value.
+164: * Error: If a search fails, the app's standard error toast shows and the list keeps its previous options.
+166: ## Messages (exact text)
+168: * D3: "Counter Sale can't be the Bill To for another customer." (Counter Sale picked as a Bill To or default; Standard error toast)
+169: * D3: "Counter Sale always bills itself." (A default saved on Counter Sale; Standard error toast)
+171: ## UI/UX
+173: [Bill To design file, page 2: Bill a work order or part sale to someone else](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+175: ## SV-12306 — Bill To - Authorizer list when someone else pays
+176: Type: Story · Status: Open · Updated: 2026-12-01T10:22:51.749-0500
+178: ## Summary
+180: As a service writer, I want the payer's contacts in the Authorizer list, so that the payer can approve the work it pays for.
+182: ## Context
+184: * Prerequisite: The Bill To differs from the customer.
+185: * Prerequisite: The user can change the authorizer, as today.
+186: * Form factor: Mobile-optimized: the same Customer card on phones.
+187: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+189: ## Requirements
+197: ## Acceptance Criteria
+199: * Every requirement above (S4-R1 onward) behaves exactly as written.
+204: ## UI/UX
+206: [Bill To design file, page 2: Bill a work order or part sale to someone else](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+208: ## SV-12307 — Bill To - Locked Bill To: invoiced and deposits
+209: Type: Story · Status: Open · Updated: 2026-12-01T10:22:52.714-0500
+211: ## Summary
+213: As a service writer, I want to know why I can't change the Bill To and where to fix it, so that I can correct it without support.
+215: ## Context
+217: * Prerequisite: The work order or part sale is Invoiced, or holds deposits not reversed.
+218: * Form factor: Mobile-optimized: tap does what click does; no hover-only message.
+219: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+221: ## Requirements
+228 DIFF S5-R6: JIRA="Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits.
+      PRD ="Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits. On a tie, it opens the first of those customers A to Z.
+232: ## Acceptance Criteria
+234: * Every requirement above (S5-R1 onward) behaves exactly as written.
+235 DIFF S5-N1: JIRA=Without 'Invoicing & payments → View' and 'See Financial Data', the M4 toast shows with no button.
+      PRD =Unless the user has both 'Invoicing & payments → View' and 'See Financial Data', the M4 toast shows with no button.
+236 DIFF S5-N2: JIRA=Without 'View and Manage AP/AR Data' and 'Customers → View', the M1 toast shows with no button.
+      PRD =Unless the user has both 'View and Manage AP/AR Data' and 'Customers → View', the M1 toast shows with no button.
+242: ## Messages (exact text)
+244: * M1: "This work order has a \[$amount\] deposit from \[customer\]. Reverse it, change the Bill To, then take the deposit again under the new Bill To." (Change the Bill To while one deposit is held; Field tooltip; on click, error toast with "Open Deposits")
+245: * M1: "This work order has \[$total\] in deposits from \[customer\]. Reverse them, change the Bill To, then take the deposits again under the new Bill To." (Same, several deposits; Same as above)
+246: * M1: \[customer\] reads "\[N\] customers" (Deposits from more than one customer; Same as above)
+247: * M1: "work order" reads "part sale" (On a part sale; Same as above)
+248: * M4: "Invoiced. Reverse the invoice to change who's billed." (Change the Bill To on an Invoiced document; Field tooltip; on click, error toast with "Go To Invoice")
+250: ## UI/UX
+252: [Bill To design file, page 3: When the Bill To is blocked](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+254: ## SV-12308 — Bill To - Change Customer with a Bill To
+255: Type: Story · Status: Open · Updated: 2026-12-01T10:22:53.699-0500
+257: ## Summary
+259: As a service writer, I want Change Customer to do the obvious thing with the Bill To, so that I don't have to re-pick the payer.
+261: ## Context
+263: * Prerequisite: Change Customer is available, as today.
+264: * Form factor: Mobile-optimized: no new controls.
+265: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+267: ## Requirements
+269 DIFF S6-R1: JIRA=If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer.
+      PRD =If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer. On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1).
+273: ## Acceptance Criteria
+275: * Every requirement above (S6-R1 onward) behaves exactly as written.
+276 DIFF S6-N1: JIRA=On an Invoiced document, the invoice keeps its Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
+      PRD =Story 6's rules apply in every status, Invoiced included, but an issued invoice never changes: it keeps its Bill To. Invoicing again after Reverse bills the work order's Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
+279: ## UI/UX
+281: No screen change.
+283: ## SV-12309 — Bill To - Invoicing to the Bill To
+284: Type: Story · Status: Open · Updated: 2026-12-01T10:22:54.981-0500
+286: ## Summary
+288: As an office manager, I want the invoice to use the payer's terms, credit and PO rules, so that what I collect matches what the payer agreed.
+290: ## Context
+292: * Prerequisite: The work order or part sale is Open and the user can create invoices, as today.
+293: * Form factor: Mobile-optimized: the banner and the Create Invoice action keep today's phone layout.
+294: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+296: ## Requirements
+298 DIFF S7-R1: JIRA=The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created.
+      PRD =The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created. The legacy design's Bill To block prints the same lines as today, with no phone.
+302 DIFF S7-R5: JIRA=The Over Credit warning measures the Bill To's limit against everything the Bill To owes; it never blocks.
+      PRD =The work order's "Over limit" badge (S7-R11) measures the Bill To's limit against everything the Bill To owes; it never blocks. No new warning appears at invoice creation.
+303 DIFF S7-R6: JIRA=If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a "Change Bill To" button (work orders: page header; part sales: Finance tab).
+      PRD =If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a "Change Bill To" button (work orders: where today's Credit Hold banner shows, under the tab bar, above the lines or the document; part sales: Finance tab).
+308 DIFF S7-R11: JIRA=The work order's Credit Hold and Over Limit badges describe the Bill To.
+      PRD =The Credit Hold and Over Limit badges of a work order or part sale describe the Bill To.
+310: ## Acceptance Criteria
+312: * Every requirement above (S7-R1 onward) behaves exactly as written.
+316 DIFF S7-N4: JIRA=Once invoiced, the banner reads as today.
+      PRD =Once invoiced, the banner reads as today and shows only when the invoice's Bill To is on Credit Hold; the customer's own Credit Hold shows nothing when someone else is billed.
+319: ## Messages (exact text)
+321: * M2: "Cannot invoice. The Bill To customer, \[Bill To\], is on Credit Hold" (Create Invoice when the Bill To is on Credit Hold; Banner with "Change Bill To"; Create Invoice tooltip; error toast with "Change Bill To")
+323: ## UI/UX
+325: [Bill To design file, page 3: When the Bill To is blocked](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+327: ## SV-12310 — Bill To - Customer, Bill To and Remit Payment To on invoices and estimates
+328: Type: Story · Status: Open · Updated: 2026-12-01T10:22:55.927-0500
+330: ## Summary
+332: As a payer's accounts clerk, I want the document to say whose truck the work was for, so that I can match it to my records.
+334: ## Context
+336: * Prerequisite: The Customer block: the document's Bill To differs from its customer.
+337: * Prerequisite: The "Remit Payment To" heading (S8-R7): every legacy document and batch invoice.
+338: * Form factor: Desktop only by rule: printed and PDF documents.
+339: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+341: ## Requirements
+348 DIFF S8-R6: JIRA=Legacy design: the Customer block prints top left, the Bill To in the middle and Remit Payment To on the right. Remit Payment To always prints, filled with the shop's own details when no Remit To is set, as today.
+      PRD =Legacy design: the Customer block prints top left, the Bill To in the middle and Remit Payment To on the right. Remit Payment To always prints, filled with the shop's own details when no Remit To is set, as today. On legacy documents and the batch invoice, when the row has three blocks, the middle block's text is centered; the left block stays left aligned and Remit Payment To stays right aligned.
+354: ## Acceptance Criteria
+356: * Every requirement above (S8-R1 onward) behaves exactly as written.
+361: ## UI/UX
+363: [Bill To design file, page 4: Address blocks on invoices and estimates](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd#page-p4)
+365: ## SV-12311 — Bill To - Invoice email to the Bill To
+366: Type: Story · Status: Open · Updated: 2026-12-01T10:22:56.961-0500
+368: ## Summary
+370: As an office manager, I want the invoice email to go to the payer's billing contact, so that the right person gets the bill.
+372: ## Context
+374: * Prerequisite: The invoice's Bill To differs from its customer.
+375: * Form factor: Desktop only by rule: the send window is an office action.
+376: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+378: ## Requirements
+381 DIFF S9-R2: JIRA=It pre-ticks the Bill To's contact marked Billing that has an email address, else its first contact A to Z by name that has one. If no contact has an email address, nothing is pre-ticked.
+      PRD =It pre-ticks the Bill To's contact whose Department is Billing that has an email address, else its first contact A to Z by name that has one. If no contact has an email address, nothing is pre-ticked.
+386: ## Acceptance Criteria
+388: * Every requirement above (S9-R1 onward) behaves exactly as written.
+391: ## UI/UX
+393: [Bill To design file, page 5: Getting paid](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+395: ## SV-12312 — Bill To - Receivables follow the Bill To
+396: Type: Story · Status: Open · Updated: 2026-12-01T10:22:57.966-0500
+398: ## Summary
+400: As an office manager, I want what is owed, paid and deposited to sit on the payer's account, so that statements and collections are right.
+402: ## Context
+404: * Prerequisite: An invoice or deposit exists on a document billed to someone else.
+405: * Form factor: Desktop only by rule: customer finance tabs.
+406: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+408: ## Requirements
+420: ## Acceptance Criteria
+422: * Every requirement above (S10-R1 onward) behaves exactly as written.
+426: * Error: M3 and M5 show as an error toast and no payment is recorded.
+428: ## Messages (exact text)
+430: * M3: "This payment can only be applied to invoices billed to \[customer\]." (Payment applied to another customer's invoice; Standard error toast)
+431: * M5: "This payment can only use deposits and credits held by \[customer\]." (Payment uses a deposit or credit held by another customer; Standard error toast)
+433: ## UI/UX
+435: [Bill To design file, page 5: Getting paid](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+437: ## SV-12313 — Bill To - Reverse and invoice again
+438: Type: Story · Status: Open · Updated: 2026-12-01T10:22:58.764-0500
+440: ## Summary
+442: As an office manager, I want to fix a wrong Bill To by reversing and re-invoicing, so that the invoice and the books match.
+444: ## Context
+446: * Prerequisite: The invoice has no payment, deposit or credit applied, as today.
+447: * Form factor: Desktop only by rule: Reverse is a Finance tab action.
+448: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+450: ## Requirements
+460: ## Acceptance Criteria
+462: * Every requirement above (S11-R1 onward) behaves exactly as written.
+466: ## Messages (exact text)
+468: * M1: "This work order has a \[$amount\] deposit from \[customer\]. Reverse it, change the Bill To, then take the deposit again under the new Bill To." (Change the Bill To while one deposit is held; Field tooltip; on click, error toast with "Open Deposits")
+469: * M1: "This work order has \[$total\] in deposits from \[customer\]. Reverse them, change the Bill To, then take the deposits again under the new Bill To." (Same, several deposits; Same as above)
+470: * M1: \[customer\] reads "\[N\] customers" (Deposits from more than one customer; Same as above)
+471: * M1: "work order" reads "part sale" (On a part sale; Same as above)
+472: * M6: "This invoice has been paid by \[Bill To\]. Delete the payment before reversing." (Reverse a paid or partly paid invoice billed to someone else; "Warning" window with "Open Payments" and "Close")
+474: ## UI/UX
+476: Design: [https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd) (Bill To design file, page 5: Getting paid, row "Reversing a paid invoice")
+478: ## SV-12314 — Bill To - Deleting a customer that pays for others
+479: Type: Story · Status: Open · Updated: 2026-12-07T15:35:52.740-0500
+481: ## Summary
+483: As an office manager, I want to know which customers depend on a payer before deleting it, so that I don't break their billing.
+485: ## Context
+487: * Prerequisite: The user can delete customers, as today.
+488: * Form factor: Desktop only by rule: Edit Customer is a settings window.
+489: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+491: ## Requirements
+496 DIFF S12-R4: JIRA="Remove As Default Bill To" asks to confirm, in a window titled "Remove as default Bill To" with "Remove" and "Cancel".
+      PRD ="Remove As Default Bill To" asks to confirm, in a window titled "Remove as default Bill To" with "Cancel" and "Remove".
+502: ## Acceptance Criteria
+504: * Every requirement above (S12-R1 onward) behaves exactly as written.
+506: * Error: If removing the defaults fails, the app's standard error toast shows and the confirmation stays open.
+508: ## Messages (exact text)
+510: * D8: "This customer is the default Bill To for \[names, comma separated\]. Remove it from \[that customer / those customers\] first." With more than three: "This customer is the default Bill To for \[first three names, comma separated\] and \[N\] more. Remove it from those customers first." The three named are the first three A to Z by customer name, the same order as the window's links. The window still links every dependent customer. (Delete a customer that is someone's default; "Delete Customer" window with links, "Cancel", "Remove As Default Bill To")
+511: * D8: "Remove \[customer\] as the default Bill To for \[N\] \[customer / customers\]? Open work orders keep their Bill To." (Confirm removal; Confirmation with "Remove", "Cancel")
+512 DIFF S12-R7: JIRA="Company with a work order cannot be deleted." (Delete a customer that is a Bill To on any work order; Standard error toast (today's message))
+      PRD =A customer that is the Bill To on any work order or part sale cannot be deleted, with today's message "Company with a work order cannot be deleted."
+514: ## UI/UX
+516: [Bill To design file, page 6: Deleting a customer that pays for others](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+518: ## SV-12315 — Bill To - Work Order Log
+519: Type: Story · Status: Open · Updated: 2026-12-01T10:23:00.491-0500
+521: ## Summary
+523: As a manager, I want every Bill To change logged, so that I can see who changed who pays.
+525: ## Context
+527: * Prerequisite: 'View History Logs', as today.
+528: * Form factor: Desktop only by rule: the log is a detailed history view.
+529: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+531: ## Requirements
+537: ## Acceptance Criteria
+539: * Every requirement above (S13-R1 onward) behaves exactly as written.
+543: ## UI/UX
+545: [Bill To design file, page 2: Bill a work order or part sale to someone else](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+547: ## SV-12316 — Bill To - Asset Work Orders tab: whole history and Customer filter
+548: Type: Story · Status: Open · Updated: 2026-12-01T10:23:01.357-0500
+550: ## Summary
+552: As a fleet manager, I want an asset's work orders across every owner and payer, filterable by customer, so that I can see work done for company x, y and z.
+554: ## Context
+556: * Prerequisite: The user can view the asset's work orders, as today.
+557: * Form factor: Desktop only by rule: a detailed list view.
+558: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+560: ## Requirements
+570: ## Acceptance Criteria
+572: * Every requirement above (S14-R1 onward) behaves exactly as written.
+574: * Error: If the Customer filter's options cannot load, the app's standard error toast shows and the chip offers only "All customers".
+576: ## UI/UX
+578: [Bill To design file, page 7: Asset Work Orders tab](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+580: ## SV-12317 — Bill To - Internal and No Charge work orders
+581: Type: Story · Status: Open · Updated: 2026-12-01T10:23:02.291-0500
+583: ## Summary
+585: As a service writer, I want internal and no-charge work orders to have no Bill To, so that nothing is owed by anyone.
+587: ## Context
+589: * Dependency: applies when Internal Work Orders (SV-11665) ships; rules from its PRD (Confluence 942243841).
+590: * Form factor: Mobile-optimized: no new controls.
+591: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+593: ## Requirements
+601: ## Acceptance Criteria
+603: * Every requirement above (S15-R1 onward) behaves exactly as written.
+606: ## UI/UX
+608: No screen change.
+610: ## SV-12318 — Bill To - Customer portal
+611: Type: Story · Status: Open · Updated: 2026-12-01T10:23:03.153-0500
+613: ## Summary
+615: As a payer's contact, I want to see and pay the invoices billed to me, so that I can settle them online.
+617: ## Context
+619: * Prerequisite: The shop uses the customer portal.
+620: * Trigger: When an invoice billed to someone else is created in Story 7: Invoicing to the Bill To (S7-R1).
+621: * Dependency: the customer portal app ships S16-R2 to S16-R4 and runs ShopView's deposit check before it charges a card for a deposit link, showing the G3 message verbatim. ShopView also refuses to record such a deposit with G3.
+622: * Form factor: Mobile-optimized: the portal's existing responsive pages; no new controls.
+623: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+625: ## Requirements
+633 DIFF S16-R7: JIRA=If the work order's Bill To has changed since, paying the link is refused with G3 before any card is charged; no deposit is recorded.
+      PRD =If who owes the work order has changed since (while Invoiced, the invoice's Bill To; otherwise the work order's Bill To), paying the link is refused with G3 before any card is charged; no deposit is recorded.
+635: ## Acceptance Criteria
+637: * Every requirement above (S16-R1 onward) behaves exactly as written.
+640: ## Messages (exact text)
+642: * Portal: "Billed to \[Bill To\]" (Customer's contact views an invoice billed to someone else; In place of Pay)
+643: * G3: "This work order is now billed to another customer. Contact the shop." (Customer portal: a deposit link is paid after the work order's Bill To changed; Portal payment error; no card is charged)
+645: ## UI/UX
+647: [Bill To design file, page 5: Getting paid; the portal is not shot](https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd)
+649: ## SV-12319 — Bill To - QuickBooks sync
+650: Type: Story · Status: Open · Updated: 2026-12-01T10:23:04.208-0500
+652: ## Summary
+654: As an owner, I want QuickBooks to show the invoice under the payer, so that QuickBooks receivables match ShopView.
+656: ## Context
+658: * Prerequisite: The QuickBooks Online integration is connected.
+659: * Trigger: When an invoice is created in Story 7: Invoicing to the Bill To (S7-R1), or reversed and re-issued in Story 11: Reverse and invoice again (S11-R1, S11-R4).
+660: * Dependency: tested in an Intuit sandbox company before release.
+661: * Form factor: Desktop only by rule: no screen.
+662: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+664: ## Requirements
+669 DIFF S17-R4: JIRA=If that QuickBooks customer is already linked to another ShopView customer, the invoice is not sent and appears on the Unexported report with Q1.
+      PRD =If that QuickBooks customer is already linked to another ShopView customer, an invoice billed to someone else is not sent and appears on the Unexported report with Q1.
+672: ## Acceptance Criteria
+674: * Every requirement above (S17-R1 onward) behaves exactly as written.
+677: * Error: A failed sync follows today's failure path (the Unexported report).
+679: ## Messages (exact text)
+681: * Q1: "QuickBooks customer \[name\] is already linked to another ShopView customer." (QuickBooks: same-name customer linked to another ShopView customer; Unexported report reason; invoice not sent)
+683: ## UI/UX
+685: No screen change.
+687: ## SV-12320 — Bill To - AccountingHub
+688: Type: Story · Status: Open · Updated: 2026-12-01T10:23:05.067-0500
+690: ## Summary
+692: As an owner, I want AccountingHub to show the invoice on the customer who owes it, so that it matches QuickBooks and the payments against it.
+694: ## Context
+696: * Trigger: When an invoice is created in Story 7: Invoicing to the Bill To (S7-R1), or reversed in Story 11: Reverse and invoice again (S11-R1).
+697: * Form factor: Desktop only by rule: no screen in ShopView.
+698: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+700: ## Requirements
+703 DIFF S18-R2: JIRA=What AccountingHub receives keeps its current format; on an invoice billed to someone else, the customer it names is the Bill To. The AccountingHub owner confirms AccountingHub handles this before release.
+      PRD =What AccountingHub receives keeps its current format; on an invoice billed to someone else, the customer it names is the Bill To. The tech plan confirms AccountingHub creates or finds the Bill To from that customer.
+708: ## Acceptance Criteria
+710: * Every requirement above (S18-R1 onward) behaves exactly as written.
+713: ## UI/UX
+715: No screen change.
+717: ## SV-12321 — Bill To - IBS, invoice export and Public API
+718: Type: Story · Status: Open · Updated: 2026-12-01T10:23:05.856-0500
+720: ## Summary
+722: As an owner, I want IBS, the invoice export and our API users to see the payer correctly, so that downstream systems stay right.
+724: ## Context
+726: * Trigger: When an invoice is created in Story 7: Invoicing to the Bill To (S7-R1).
+727: * Form factor: Desktop only by rule: exports and integrations.
+728: * Full rules, terminology and key decisions: [Bill To PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+730: ## Requirements
+736 DIFF S19-R5: JIRA=In the invoice CSV export, "Customer" is the Bill To and "Terms" is the term saved on the invoice.
+      PRD =In the invoice CSV export, "Customer" is the Bill To's current name and "Terms" is the term saved on the invoice.
+737 DIFF S19-R6: JIRA=The export's last column, "Service Customer", names the customer the work was for when someone else is billed.
+      PRD =The export's last column, "Service Customer", names the customer the work was for when someone else is billed, using the name saved on the invoice, as the Invoices tab does (S10-R6).
+738 DIFF S19-R7: JIRA=The Public API adds the Bill To to work orders and invoices. The customer fields keep identifying the customer the work was for; the invoice's existing "bill_to" block names the Bill To, as the printed invoice does. The per-customer invoice list stays by the customer the work was for; a payer's invoices are listed with the Bill To filter (S19-R8).
+      PRD =The Public API adds the Bill To to work orders and invoices. The customer fields keep identifying the customer the work was for; the invoice's existing "bill\_to" block names the Bill To, as the printed invoice does. The per-customer invoice list stays by the customer the work was for; a payer's invoices are listed with the Bill To filter (S19-R8).
+743: ## Acceptance Criteria
+745: * Every requirement above (S19-R1 onward) behaves exactly as written.
+751: ## UI/UX
+753: No screen change.
+755: ## SV-13228 — Bill To verification — Phase 1: database and core rules
+756: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:06.792-0500
+758: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+760: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+761: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 1
+762: * **Covers:** NFR-003, NFR-007 (foundation for every story)
+764: ## Checks
+766: * Migrations run; `doctrine:migrations:diff` reports no changes.
+767: * The three new columns are nullable, added INSTANT, with their indexes and no foreign keys.
+768: * Unit tests cover every Bill To rule on the work order (locked when invoiced first, then deposits, then Counter Sale) and the Change Customer matrix.
+769: * A row whose Bill To equals its customer reads as "this customer".
+770: * Smoke test: no 500s.
+774: ## SV-13229 — Bill To verification — Phase 2: customer default Bill To, Address 2, deleting a payer
+775: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:07.689-0500
+777: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+779: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+780: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 2
+781: * **Covers:** S1-\*, S2-\*, S12-\*, NFR-001, NFR-002, NFR-005, NFR-006
+783: ## Checks
+785: Log in as admin unless a check says tech. The browser console shows no red errors.
+787: * Edit Customer: set "Bill Invoices To" → the customer page shows the line and "Change"; the payer shows "Pays for 1" with its tooltip and list.
+788: * New Customer: the field sits after Country, "(this customer)" first; Address 2 opens with + and closes with x.
+789: * As tech (no AP/AR): field hidden, line visible, no "Change". Counter Sale: no field, never offered.
+790: * Counter Sale messages (D3) show exactly as in the PRD.
+791: * Delete a customer that is someone's default → "Delete Customer" window with links → "Remove As Default Bill To" → delete succeeds. A customer that is the Bill To on a work order → "Company with a work order cannot be deleted."
+792: * Saving the default through the API without AP/AR → 403.
+796: ## SV-13230 — Bill To verification — Phase 3: Bill To on the work order and part sale
+797: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:08.423-0500
+799: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+801: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+802: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 3
+803: * **Covers:** S3-\*, S4-\*, S5-\*, S6-\*, S7-R5 (badge), S13-\*, NFR-001, NFR-002, NFR-004, NFR-005, NFR-006
+805: ## Checks
+807: Log in as admin unless a check says tech. The browser console shows no red errors.
+809: * A new work order and part sale for a customer with a default start billed to the payer. Split and reopen keep the Bill To.
+810: * Customer card: pick, search and clear the Bill To; it saves at once.
+811: * The Authorizer list shows the payer's contacts with the company name as a second line.
+812: * Take a deposit → field locked with the M1 tooltip; click → toast with "Open Deposits". Invoice → M4 with "Go To Invoice". Buttons hidden without permission.
+813: * An invoiced work order whose Bill To moved after Change Customer: the locked field names the invoice's Bill To; after Reverse it shows the work order's Bill To (tech plan D23, pending Product confirmation).
+814: * Change Customer: a default Bill To follows; a picked one stays; Change Customer is allowed with deposits when the Bill To doesn't change.
+815: * The Work Order Log shows "Bill To changed" with links.
+816: * The "Over limit" badge measures the Bill To.
+817: * As tech: read-only. Phone width 390: the card is in Details.
+821: ## SV-13231 — Bill To verification — Phase 4: invoicing and printed documents
+822: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:09.321-0500
+824: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+826: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+827: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 4
+828: * **Covers:** S7-\*, S8-\*, S19-R2, S19-R10, NFR-001, NFR-004, NFR-006
+830: ## Checks
+832: Log in as admin unless a check says tech. The browser console shows no red errors.
+834: * Bill To on Credit Hold → the banner and Create Invoice show M2; "Change Bill To" focuses the field (desktop and phone).
+835: * Create Invoice refused with M2 shows one error toast with "Change Bill To", not two.
+836: * The customer itself on Credit Hold but billed elsewhere → invoices.
+837: * PO required on the Bill To → "Customer PO is required."
+838: * New Work Order for a customer whose default Bill To is on Credit Hold or over its limit → the prompt shows; edit mode uses the work order's Bill To.
+839: * Invoice terms and due date come from the Bill To; the phone is saved on every new invoice, self-billed included.
+840: * A Bill To change while Create Invoice runs: the invoice and its balance land on the current Bill To's account (tests cover the re-lock, tech plan D20).
+841: * Modern and legacy PDF, part sale invoice and batch print show Customer / Bill To / Remit Payment To. On legacy documents and the batch invoice, the middle of three blocks is centered (S8-R6, PRD v18). A self-billed invoice looks exactly as today.
+842: * The asset Invoices tab "Customer" column still names the customer the work was for on a bill-to invoice.
+843: * Sales by Customer and Sales by Rep label bill-to invoices with the service customer.
+847: ## SV-13232 — Bill To verification — Phase 5: getting paid
+848: Type: Task · Status: Board Backlog · Updated: 2026-12-02T08:52:29.170-0500
+850: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+852: * **PRD:** [Bill To (v19)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+853: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 5
+854: * **Covers:** S9-\*, S10-\*, S11-\*, S18-R5, NFR-001, NFR-004, NFR-006
+856: ## Checks
+858: Log in as admin unless a check says tech. The browser console shows no red errors.
+860: * The payer's Invoices tab lists the invoice with a "Customer" column; the service customer's tab doesn't.
+861: * Deposits, payments and credits land on the payer's account; M3 and M5 show when paying another customer's document.
+862: * Send invoice → the payer's contacts; the Billing contact (Department = Billing) is pre-ticked, else the first A to Z with an email.
+863: * Reverse a paid bill-to invoice → M6 and "Open Payments" → the payer's Payments tab.
+864: * Change Customer on an invoiced bill-to work order, then take a payment and pay a portal deposit link created before the change → the payment lands on the invoice's Bill To account; the link is accepted, because while invoiced the invoice's Bill To counts and it did not change; the deposit is recorded on that Bill To's account (S10-R4, S16-R7, PRD v22).
+865: * Reverse, change the Bill To, invoice again while the work order still holds a deposit taken under the old payer: that deposit stays held and is not applied to the new invoice (tech plan D21).
+869: ## SV-13233 — Bill To verification — Phase 6: portal, QuickBooks, AccountingHub, IBS
+870: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:11.105-0500
+872: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+874: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+875: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 6
+876: * **Covers:** S16-\*, S17-\*, S18-\*, S19-R1..R4, S19-R1a, S19-N4, NFR-001, NFR-008
+878: ## Checks
+880: * Portal API: the Bill To's contacts see and can pay the invoice; the customer's contacts see it read-only; the webhook carries the Bill To.
+881: * Deposit check endpoint: 200 when the Bill To matches, 422 with G3 when it changed; recording the deposit refuses the same case with G3 (S16-E1: the rare charge-then-refund window is accepted).
+882: * QuickBooks: the invoice goes to the Bill To. An unlinked Bill To whose name matches a QuickBooks customer linked to someone else → the invoice is on the Unexported report with Q1. A self-billed invoice, payment, deposit, credit or refund in the same case still posts with today's warning (S17-R4a).
+883: * QuickBooks: a payment on a bill-to invoice held with Q1 behaves as Product decides (tech plan Q11; proposal: it waits on the Unexported report with its invoice).
+884: * Intuit sandbox run done (release dependency).
+885: * AccountingHub (joint stack): the invoice and its payment show under the Bill To; the contracts gate passes.
+886: * IBS: the invoice, the batch and the estimate use the Bill To's IBS account; old invoices read the current account.
+887: * Release item: the portal app ships S16-R1 to R6 and the call to the deposit check. The portal reads invoices straight from the database, so showing the invoice to the Bill To's contacts (S16-R1, S16-R5) is portal work too. Confirm with the portal owner.
+891: ## SV-13234 — Bill To verification — Phase 7: asset tab, invoice export, Public API
+892: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:12.072-0500
+894: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+896: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+897: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 7
+898: * **Covers:** S14-\*, S19-R5..R9, S19-N1..N3, NFR-001, NFR-002
+900: ## Checks
+902: Log in as admin. The browser console shows no red errors.
+904: * The asset Work Orders tab shows the whole history across owners; the Customer chip matches customer or Bill To; the "Bill To" column shows only when some row has one; switching asset resets the filter; Imported disables the chip.
+905: * Invoice CSV: "Customer" = the Bill To's current name, last column "Service Customer" = the name saved on the invoice (blank when self).
+906: * Public API: work order and invoice show `bill_to_company_id`; the filter works; a bad id → 400; the changelog entry is present.
+910: ## SV-13235 — Bill To verification — Phase 8: hardening and regression
+911: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:12.858-0500
+913: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+915: * **PRD:** [Bill To (v19)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+916: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 8
+917: * **Covers:** NFR-001 … NFR-008, regression across every story
+919: ## Checks
+921: * Release-day view of a shop that never uses Bill To: every document, total, balance and report is unchanged except the eight PRD release-day items.
+922: * The Customers list, the asset Invoices tab and the contact view load with Bill To rows (no 500s).
+923: * Malformed input on every new endpoint → 400, never 500; another shop's ids → 404.
+924: * The plan's rollback runbook (section 8) still matches the code: payments from the payer's page, held deposits, QuickBooks Unexported items, and the Phase 0 prep PR.
+925: * Full quality gates pass; the E2E coverage pass is done before the PR.
+926: * Follow-up refactor tickets are filed (SV-12051 family).
+930: ## SV-13236 — Bill To verification — Story 15: Internal and No Charge (only if SV-11665 is on develop)
+931: Type: Task · Status: Board Backlog · Updated: 2026-12-01T10:23:13.552-0500
+933: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+935: * **PRD:** [Bill To (v18)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+936: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 9
+937: * **Covers:** S15-\*
+938: * **Condition (PRD Story 15 dependency):** Story 15 ships with Bill To only if Internal Work Orders (SV-11665) is on develop when Bill To is built. Otherwise this ticket moves to ship with or right after Internal Work Orders, and Bill To ships without it.
+940: ## Checks
+942: Log in as admin. The browser console shows no red errors.
+944: * Internal and No Charge work orders show no Bill To.
+945: * Converting to No Charge or to an internal customer resets the Bill To; back to billable starts from the saved default.
+946: * An internal customer is never offered or accepted as a Bill To.
+950: ## SV-13498 — Bill To verification — Phase 0: whole-row reader strips (in the feature PR)
+951: Type: Task · Status: Code Review · Updated: 2026-12-09T08:43:19.510-0500
+953: Verify this part of Bill To after it is implemented. Fix any bug found, then mark this ticket Done. When every Bill To verification ticket is Done, the feature is ready for QA.
+955: * **PRD:** [Bill To (v21)](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1003585538/Bill+To)
+956: * **Tech plan:** [Bill To (Tech Plan)](https://powertools.shopview.com/md-viewer/3a093aac-9213-4b97-ab37-a2048172f44f), Phase 0 (decision D22)
+957: * **Covers:** the Customers list, the asset Invoices tab and the contact view keep working on rows that carry the new Bill To columns
+958: * **Timing:** ships as its own PR in the release before Bill To (decided 2026-12-09, replacing the 2026-12-02 "no prep PR" choice). Customers list: this ticket, [PR #4905](https://github.com/ShopView/shopview/pull/4905). Asset Invoices tab and contact view: SV-10890 Phase 0 (#4674), same release.
+960: ## Checks
+962: * The Customers list, the asset Invoices tab and the contact view leave out the two new Bill To columns; their responses are unchanged.
+963: * Those three pages load with Bill To rows (also checked in Phase 8).
