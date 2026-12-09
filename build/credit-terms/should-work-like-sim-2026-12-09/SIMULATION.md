@@ -112,3 +112,17 @@ prod-run-finance-wo-customers-view-2026-12-09.log and prod-run-finance-only-2026
 - Production, same day (above): a Settings → Finance-only user lands on its own Timesheets and opens Payment Methods normally.
 - To compare like for like on staging (Rule 141): the same user setup (Settings → Finance only, and the C723990 user), the same pages
   (Payment Methods, then Credit Terms), opened in one sitting, screenshots of both environments.
+
+## Staging check done (9 Dec 2026, staging build v26.48.3-89a02ec; QA lead's cookies, kept in /tmp only)
+Same method as production: the staging tech user (tech@shopview.com, Technician; bilal.muzamil+tech does not exist on staging) was given
+the spare role "ZZAUTOTEST No Financial Data" (0 users), set with the QA lead's steps (all permissions, save; only the required, save);
+quick-login as tech; pages opened in one sitting; then quick-login admin, tech back to Technician, role back to its original 24
+permissions, toggles and view mode, read back each time (tech diff {} after every run). Logs: staging-run-A/B/C-2026-12-09.log.
+| Run | Role makeup | Lands on | Payment Methods | Credit Terms | "Move Customers" (Net 30 row) |
+|---|---|---|---|---|---|
+| B | Settings → Finance + Work Orders View + Customers View (C723990's user) | Work Orders | opens, every action | opens | greyed; hover "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers." |
+| A | Settings → Finance only | Timesheets | opens, every action | opens | same as B |
+| C | Mudassir's automation role "ZZ CT FinOnly" makeup: App Settings + Finance + history logs, no view mode | Locations | opens, every action | opens | same as B |
+No "Access restricted" and no refused calls in any run. So staging behaves like production today, and C723990's steps 1-2 match
+staging exactly. Mudassir's "Access restricted" (SV-14049, QA automation, PR #4884) did not reproduce with his role's makeup;
+the cause is not known from here (his automation run, an earlier build, or something about that user). Reported to the QA lead only.

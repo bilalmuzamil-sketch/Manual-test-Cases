@@ -1,0 +1,25 @@
+ZZ role before ZZAUTOTEST No Financial Data 24 {'seeFinancialData': False, 'seeApArData': True, 'viewHistoryLogs': True} | tech role before Technician
+save ALL 200 62 {'seeFinancialData': True, 'seeApArData': True, 'viewHistoryLogs': True}
+save required 200 ['settingsFinance', 'woFullViewMode'] {'seeFinancialData': False, 'seeApArData': False, 'viewHistoryLogs': False}
+assign to tech 201 {'data': {'id': 'd2cb20a6-90a8-4884-ac50-022ff2fb9313', 'name': 'Tech ShopView', 'hasEmailUpdate': F
+quick-login tech 200
+tech fe-permissions 200 ['settingsFinance', 'woFullViewMode']
+BROWSER A:
+== landing URL https://app.staging.shopview.com/timesheets | Access restricted: false | delete icons: 0 | New Payment Method: 0 | New Credit Term: 0
+finance menu: none
+api errors: none
+== pm URL https://app.staging.shopview.com/administration/payment-methods | Access restricted: false | delete icons: 15 | New Payment Method: 1 | New Credit Term: 0
+finance menu: FINANCE / payments / Payment Methods / schedule / Credit Terms / Payment Methods / Customer Payments / Vendor Payments / searc
+api errors: none
+== ct URL https://app.staging.shopview.com/administration/credit-terms | Access restricted: false | delete icons: 0 | New Payment Method: 0 | New Credit Term: 1
+finance menu: FINANCE / payments / Payment Methods / schedule / Credit Terms / Credit Terms / more_horiz / add / New Credit Term / Active / 34 / I
+api errors: none
+menu items: check_circle / Make Default for New Customers / person / Move Customers / archive / Deactivate
+Move Customers hover: You need Customers → Create & Edit and View and Manage AP/AR Data to move customers.
+Move Customers item: {"cls":"q-item q-item-type row no-wrap disabled","aria":"true"}
+
+quick-login admin 200
+admin check 200 administrator
+restore tech role 201
+restore ZZ role 200 True True
+tech diff vs before {}
