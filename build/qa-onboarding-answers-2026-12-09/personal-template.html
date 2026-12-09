@@ -4,12 +4,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, but personal: a reply note from the QA lead to one new colleague
-   IDEA the onboarding route again: their answers sit on the stops where they asked them
-   PICTURE the nine-stop route with a marker for each answered question, the stops with none greyed
-   COLOUR white ground, black ink, concrete planes, safety yellow on the route, one green for "works as designed"
-   TYPE Hanken Grotesk, JetBrains Mono only for code quotes
-   LAYOUT laptop: letter left, route right; phone: letter, route, then the answers in one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5c5c58,#a3a39e);--plane:light-dark(#eeeeeb,#22221f);--line:light-dark(#d8d8d4,#3a3a36);--yel:#ffe600;--ok:light-dark(#2f7d4a,#6fcf8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -40,7 +34,7 @@ h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 @media(min-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .lab{font-size:13px;color:var(--mute);margin:0}
-.q{margin:0;font-style:italic;font-size:15px;white-space:pre-wrap}
+.q{margin:0;font-style:italic;font-size:15px;white-space:pre-wrap;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
 .a{margin:0}
 .ev{font-size:14px;margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .ev a{text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -55,20 +49,17 @@ pre{overflow-x:auto;background:var(--plane);padding:8px 10px;border-radius:6px;m
 <header class="band"><div class="wrap top">
   <div class="letter">
     <h1>Answers for __NAME__</h1>
-    <p>Hi __NAME__,</p>
-    <p>Thank you for working through the whole vehicle journey so carefully and writing down everything that surprised you. You left __TOTAL__ questions, and they are exactly the kind we hope a fresh pair of eyes will ask.</p>
-    <p>This sheet covers the <b>__N__</b> that turned out to be things ShopView does on purpose today. No doubt, in an ideal world many of them would work better or be clearer, and your notes are useful input for that. For each one I've explained why it behaves this way and linked the part of the ShopView code that does it, so you know what to expect when you test. Your other questions, the possible bugs and the points for the product owner, are on a separate list.</p>
+__LETTER__
     <p class="sig">Bilal</p>
-    <p class="meta">Checked against the current ShopView code on 9 December 2026. Staging can run a slightly older or newer build, so if the app ever behaves differently from what's written here, let me know.</p>
+    <p class="meta">I checked these against the current ShopView code on 9 December 2026. Staging can be a build behind or ahead, so if the app ever does something different from what I've written, tell me.</p>
   </div>
-  <nav class="route" aria-label="Your answers by stop"><h2>Your answers, by stop on the journey</h2><div id="route"></div></nav>
+  <nav class="route" aria-label="Your answers by stop"><h2>Where your questions came up on the route</h2><div id="route"></div></nav>
 </div></header>
 
 <main id="main"></main>
 
 <section class="band"><div class="wrap"><div class="close">
-  <p><b>If you still think one of these should change</b>, that's a fair view to hold. Bring it to our catch-up and we'll take it to the product owner as an improvement idea. It just isn't a bug to raise, because the app is doing what it was built to do.</p>
-  <p>Thanks again, and keep the questions coming.</p>
+__CLOSE__
 </div></div></section>
 
 <script>
@@ -82,7 +73,7 @@ const card=x=>{
   const ev=x.ev.map(e=>{const f=e.p.split("/").pop();const L=e.s===e.e?`L${e.s}`:`L${e.s}-L${e.e}`;return `<li><a href="https://github.com/ShopView/shopview/blob/${SHA}/${esc(e.p)}#${L}" title="${esc(e.p)}">${esc(f)} · line ${e.s===e.e?e.s:e.s+"–"+e.e}</a></li>`}).join("");
   const code=x.ev.map(e=>`<pre><span class="lab">${esc(e.p)}:${e.s}</span>\n${esc(e.t)}</pre>`).join("");
   const tk=x.tk?`<p class="lab">Related ticket: <a href="https://shopview.atlassian.net/browse/${esc(x.tk)}">${esc(x.tk)}</a></p>`:"";
-  return `<article class="card"><p class="lab">You asked</p><p class="q">“${esc(x.q)}”</p><p class="lab">Why it works this way</p><p class="a">${esc(x.a)}</p>${tk}<div><p class="lab" style="margin-bottom:4px">Where this is in the code</p><ul class="ev">${ev}</ul></div><details><summary>Show the code lines</summary>${code}</details></article>`};
+  return `<article class="card"><p class="q">“${esc(x.q)}”</p><p class="a">${esc(x.a)}</p>${tk}<div><p class="lab" style="margin-bottom:4px">Where it is in the code</p><ul class="ev">${ev}</ul></div><details><summary>Show me the code</summary>${code}</details></article>`};
 document.getElementById("main").innerHTML=STOPS.map(([id,name],i)=>{const qs=DATA.filter(x=>x.stop===id);if(!qs.length)return "";return `<section class="band stop" id="s-${id}" style="padding-block:clamp(16px,2.5vw,32px)"><div class="wrap"><h2>${i+1}. ${esc(name)}</h2><div class="cards">${qs.map(card).join("")}</div></div></section>`}).join("");
 }
 </script>

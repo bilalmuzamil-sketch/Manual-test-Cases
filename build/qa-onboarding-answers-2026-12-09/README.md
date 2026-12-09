@@ -98,3 +98,10 @@ https://claude.ai/artifact/G5nFhfM4Uj98tPf4SXTNfY, each backed by the ShopView c
 - Sanja (Tester 1), 20 answers: https://claude.ai/artifact/S1oV7erLjPW7QDBq4ZWcbK
 - Vedrana (Tester 2), 8 answers: https://claude.ai/artifact/TCAo7tJ4yyxqdpF6pRNEWw
 - Built from `personal-template.html`. Both thank the tester and say plainly that in an ideal world these could work better. Both are signed by Bilal.
+
+## Version 2 (9 Dec 2026): names added, rewritten in Bilal's voice
+
+- The main page now names Sanja and Vedrana (filter "Both / Sanja / Vedrana", cards say "Sanja asked") and opens with a note signed by Bilal.
+- All 66 answers were rewritten first person in plain, conversational English (`answers-in-bilals-voice.py`). The facts and the code links are unchanged.
+- The colour labels now read: Works as intended / Good catch, worth a ticket / One for the product owner / You're right, our page was wrong / Staging test data / Needs a closer look.
+- Each personal sheet opens with its own letter that names that person's specific catches and links to the main page.
