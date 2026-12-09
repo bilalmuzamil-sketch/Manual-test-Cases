@@ -9,7 +9,8 @@ const open = async (k) => { await u.openJob(`/workorders/${S[k].id}`); await p.w
 const ciState = async () => ({ count: await ci().count(), disabled: await ci().evaluate((e) => e.disabled || e.getAttribute('aria-disabled') === 'true').catch(() => null), po: await po().inputValue().catch(() => null) });
 const hover = async () => { const bb = await ci().boundingBox(); if (bb) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(1200); } return norm(await p.locator('.q-tooltip:visible').first().innerText().catch(() => '')); };
 const create = async () => { await ci().click(); await p.waitForTimeout(2500); const toasts = await p.locator('.q-notification:visible').allInnerTexts().catch(() => []); return toasts.map(norm); };
-async function T(item, fn) { u.test(item); try { await fn(); } catch (e) { F(item, 'ERR', String(e).slice(0, 400)); await snap('error', [], 'error state'); } console.log(item, 'done'); }
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+async function T(item, fn) { if (ONLY.length && !ONLY.includes(String(item))) return; u.test(item); try { await fn(); } catch (e) { F(item, 'ERR', String(e).slice(0, 400)); await snap('error', [], 'error state'); } console.log(item, 'done'); }
 await T(296691, async () => {
   await open('S7-6'); F(296691, 1, norm(await p.locator('main .q-card').nth(1).innerText().catch(() => '')).slice(0, 80)); await snap('open', [{ loc: p.locator('main .q-card').nth(1), text: 'BT-S7-6 Branch' }], 'Work order BT-S7-6');
   await fin(); F(296691, 2, await ciState()); const tip = await hover(); F(296691, 3, { tip, ...(await ciState()), status: (await view(a, S['S7-6'].id)).status });

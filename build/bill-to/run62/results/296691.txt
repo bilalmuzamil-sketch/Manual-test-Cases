@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: the payer's "PO is required" setting refuses an invoice with an empty Customer PO → Verified/Passed (Screenshots 2, 4)
+- Step 1: work order BT-S7-6 opens for "BT-S7-6 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: Customer PO is empty → Verified/Passed (Screenshot 2)
+- Step 3: the invoice is refused: "Create Invoice" is greyed out and shows "Customer PO is required."; no invoice is created and the work order stays Complete → Verified/Passed (Screenshot 2)
+- Step 4: Customer PO shows "BT-S7-6 PO 1001" and "Create Invoice" becomes available → Verified/Passed (Screenshot 3)
+- Step 5: the invoice INV-S12289-19916 is created and listed on the Finance tab, with Customer PO "BT-S7-6 PO 1001" → Verified/Passed (Screenshot 4)
