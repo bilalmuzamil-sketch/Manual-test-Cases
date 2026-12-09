@@ -2,20 +2,6 @@ cases 2 | hard problems 0 | 'does not / never' results to read for a control 0
 
 === SAMPLE for the coordinator to read in full (2 cases) ===
 
------ Q34-10005419: Design: Bill To lock tooltip opens under the field with no arrow
-- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
- - Use a desktop browser window 1440 pixels wide, at 100% zoom.
- - Have a new customer for this test, "BT-D-64 Payer".
- - Have a new work order for this test for "BT-D-64 Customer", billed to "BT-D-64 Payer", invoiced.
- - Start on the work order's page (type its number in the search box at the top of the page and click its row in the results).
-STEPS
-- Hover over the "Bill To" field on the work order's Customer card.
-Step 1:
- - A dark grey box with white text opens just under the "Bill To" field, as in the attached picture.
- - The box has no arrow pointing at the field.
- - The whole box is inside the browser window. The Customer card is at the left of the page, so the box starts at the window's left edge.
-AUTOMATION: READY
-
 ----- Q31-10005947: On release day Change Customer stays available while a deposit is held
 - Sign in as a user whose role has 'Work orders → Create & Edit', on the production test account at "Location A", right after the Bill To release.
  - Customer "BT-REL-13 Solo" exists on production, bills itself, has no saved "Bill Invoices To", and has two contacts, "BT-REL-13 Contact 1" and "BT-REL-13 Contact 2".
@@ -41,3 +27,17 @@ Step 4:
 Step 5:
  - The change goes through with no error. The Customer card shows contact "BT-REL-13 Contact 2", and "Bill To" still reads "This customer".
 AUTOMATION: HOLD - runs on production after the Bill To release, against a work order made before it
+
+----- Q34-10005419: Design: Bill To lock tooltip opens under the field with no arrow
+- Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a new customer for this test, "BT-D-64 Payer".
+ - Have a new work order for this test for "BT-D-64 Customer", billed to "BT-D-64 Payer", invoiced.
+ - Start on the work order's page (type its number in the search box at the top of the page and click its row in the results).
+STEPS
+- Hover over the "Bill To" field on the work order's Customer card.
+Step 1:
+ - A dark grey box with white text opens just under the "Bill To" field, as in the attached picture.
+ - The box has no arrow pointing at the field.
+ - The whole box is inside the browser window. The Customer card is at the left of the page, so the box starts at the window's left edge.
+AUTOMATION: READY

@@ -131,3 +131,13 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
 - Rule 129: `ticket_sweep.py` 0 unhandled (SV-12314 and SV-13498 re-read; prd_version_handled 27).
 - Rule 130: `DESIGN-DIVERGENCE-REGISTER.json` up to date: BT-D01..D13 closed; BT-N1..N7 added; N2 and N3 SENT as questions 34 and 35;
   unsent 0.
+
+## 9 Dec 2026 (evening): questions 31-35 answered by Chris Ward, PRD v28 (QA lead: "Named set of 3 (Recommended)")
+- 31 (a), 32 (a), 33 (a), 34 (c), 35 (a); PRD v28 published the same day (6 changed lines, all from the answers). Record:
+  `answers-2026-12-09/CHRIS-ANSWERS-31-35-2026-12-09.md`; all 385 live cases scanned (`scan-v28-q34.json`).
+- 10005947 released; 10005419 rewritten to the app's tooltip (under the field, no arrow); 10000869 dropped from this release:
+  out of run 62, in new folder 10000191 "Not in this release - Public API invoice create switched off" (a delete was tried first and
+  undone: it dropped an assignee from 4 closed runs; see the answers record). TMS lesson: deleting a case removes its entries from
+  EVERY run, closed ones too, so read the before-snapshot for assigned entries before any delete.
+- Run 62: 384 = library minus the dropped folder. Sheets updated (differences sheet TP-20, TP-39, TP-41, totals, summary).
+- Nothing is open on the Bill To question sheet. Chris will correct SV-13229 ("after Country"); the ticket sweep flags it when it changes.
