@@ -131,6 +131,7 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
 ---
 
 ## A. Auth & session
+- **🆕 START HERE FOR SIGN-IN AND QUICKBOOKS (QA lead, 2026-12-09):** `build/QUICKBOOKS-AND-SIGN-IN-GUIDE-2026-12-09.md` — one `sv_sso_session` opens Staging and every `*.qa.shopview.com` site; which QuickBooks company (sandbox host) each location uses; how to switch company. Facts dated 9 Dec 2026 — re-measure before relying on a row.
 - **Quick-login (admin/tech):** `POST /api/quick-login {key:'admin'|'tech'}` → 200 + a fresh
   `PHPSESSID`. Gated by valid session cookies. Prefer quick-login SSO over raw-cookie API (raw
   can 409). Both `{key:'admin'}` and `{key:'tech'}` return 200 on staging (tech-403 is fixed;
