@@ -1,0 +1,2301 @@
+{
+ "worker": "A",
+ "date": "2026-12-09",
+ "scope": [
+  "Saved default Bill To on the customer page",
+  "Bill Invoices To in New Customer and Edit Customer",
+  "Bill To on the work order and part sale Customer card",
+  "Authorizer list when someone else pays",
+  "Change Customer with a Bill To",
+  "Locked Bill To - invoiced and deposits",
+  "Deleting a customer that pays for others",
+  "Asset Work Orders tab - whole history and Customer filter",
+  "Work Order Log",
+  "Held on Internal Work Orders - 26.50.0",
+  "What must not change",
+  "Release day"
+ ],
+ "counts": {
+  "CONFIRMED": 130,
+  "CHANGE": 24,
+  "NEW": 2
+ },
+ "rows": [
+  {
+   "tms_id": 10000626,
+   "title": "The customer page shows Bill Invoices To with Change",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R1, S1-R2, S1-R3, S1-R4",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000628,
+   "title": "Bill Invoices To lists this customer first and narrows as you type",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R4, S1-R5",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000629,
+   "title": "Saving (this customer) clears the default and the payer's Pays for counter",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R5, S1-R7, S1-N1, S1-N4",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000630,
+   "title": "A changed default applies only to work orders and part sales created afterwards",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: steps CHANGED (steps 8 and 11 each did a whole New Work Order / New Part Sale form; now one field or button per step, Rule 135); results CHANGED (one result block per new step; expectations unchanged) | basis: PRD v27 S1-R6 \"Saving applies only to work orders and part sales created afterwards.\"; S3-R8; wording of the form steps from case 10000666 of the same suite.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R6, S3-R6, S3-R8",
+    "Jira SV-12303, SV-12305 (read 9 Dec)",
+    "design p1 DefaultBillTo; design p2 BillJob",
+    "tech plan rev 4 Phase 2, 3",
+    "PRD v27 S1-R6, S3-R6, S3-R8; SV-12303, SV-12305; design p1 and p2"
+   ]
+  },
+  {
+   "tms_id": 10000631,
+   "title": "The Pays for counter, tooltip and window list the customers billed to it",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R7, S1-R8, S1-R9, S1-R10",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000634,
+   "title": "A long Pays for list scrolls inside its window",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R9",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000635,
+   "title": "A customer that bills itself shows no Bill Invoices To line on its page",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-N1, S2-R1",
+    "Jira SV-12303, SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000636,
+   "title": "Without AP/AR Data access the Bill Invoices To line shows without Change",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-N2",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000637,
+   "title": "Without Customers Create & Edit the Bill Invoices To line shows without Change",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-N2",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000638,
+   "title": "The Counter Sale customer's page offers no way to set Bill Invoices To",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-N3, S1-N1",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000641,
+   "title": "A new work order bills the payer, not the payer's own default (one hop)",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: steps CHANGED (step 3 filled the whole New Work Order form; split into pick customer, pick asset, save, Rule 135); results CHANGED (one block per new step) | basis: PRD v27 S1-E1 \"One hop only: if the payer has its own default, new work orders still bill the payer, not the payer's default.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-E1, S3-R6",
+    "Jira SV-12303, SV-12305 (read 9 Dec)",
+    "design p1 DefaultBillTo; design p2 BillJob",
+    "tech plan rev 4 Phase 2, 3",
+    "PRD v27 S1-E1, S3-R6, S3-R8; SV-12303, SV-12305"
+   ]
+  },
+  {
+   "tms_id": 10000904,
+   "title": "At phone width the customer page shows Bill Invoices To, Change and Pays for",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R1, S1-R2, S1-R7, S1-E1",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10001726,
+   "title": "Long and unusual names stay inside the customer card and its two windows",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-R1, S1-R2, S1-R4, S1-R7, S1-R9, S1-R10",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005311,
+   "title": "Counter Sale is never offered in the Bill Invoices To window",
+   "folder": "Saved default Bill To on the customer page",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S1-N5",
+    "Jira SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000642,
+   "title": "New Customer offers Bill Invoices To and saves the pick with the window's Save",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Step 7 \"Fill in any other fields New Customer requires\" kept as one conditional step: no source names the required fields (Rule 135 point 3). \"Right after Country\" when Credit Limit and Sales Representative are absent rests on SV-13229 and tech plan Phase 2.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R1, S2-R2, S2-R4, S2-R5, S2-N2, S1-R1",
+    "Jira SV-12304, SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000644,
+   "title": "Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Step 10 (current pick in its A to Z place, highlighted) rests on the design page 1 \"Change, open\" pictures and S3-R3 v22 wording.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R1, S2-R2, S2-R3, S2-R5, S1-R1, S1-N1",
+    "Jira SV-12304, SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000649,
+   "title": "New Customer hides an empty Address 2 behind a + and the x clears and hides it",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R6, S2-R7",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000650,
+   "title": "Removing Address 2 in Edit Customer saves nothing until Save",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R7, S2-R8",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000652,
+   "title": "Edit Customer shows Address 2 when only Address 2 holds a value",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R8",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000653,
+   "title": "Without AP/AR Data access New Customer has no Bill Invoices To field",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-N1",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000654,
+   "title": "Without AP/AR Data access Edit Customer hides the field and keeps the default",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-N1, S1-N2",
+    "Jira SV-12304, SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000655,
+   "title": "Neither customer window offers Counter Sale in Bill Invoices To",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R4, S1-N5",
+    "Jira SV-12304, SV-12303 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10001729,
+   "title": "New Customer: fields stay put when Address 2 or the list opens",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R1, S2-R4, S2-R6, S2-R7",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005312,
+   "title": "Counter Sale's Edit Customer window has no Bill Invoices To field",
+   "folder": "Bill Invoices To in New Customer and Edit Customer",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-N3",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000657,
+   "title": "Work order Bill To saves a picked payer at once and resets with this customer",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R1, S3-R2, S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000658,
+   "title": "Part sale Bill To saves a picked payer at once and resets with this customer",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R1, S3-R2, S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000659,
+   "title": "A work order billed to someone else shows the payer's name in Bill To",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R3 v22: current Bill To in its A to Z place (or second when outside the first 50); the result only asserts it is listed and highlighted, true in both cases.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R2, S3-R3",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000660,
+   "title": "The Bill To list starts with this customer, sorts A to Z and narrows by typing",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R3/S3-R4: every customer in the organization (second location), Counter Sale excluded, no-match shows only \"(this customer)\".",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R3, S3-R4",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000661,
+   "title": "The Bill To list shows at most the first 50 matching customers, A to Z",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R3 first 50 matches.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R3",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000666,
+   "title": "New Work Order and New Part Sale show no Bill To and start billed to the default",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R6, S3-R8",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000668,
+   "title": "A new work order and part sale for a customer with no default bill it",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: steps CHANGED (steps 2 and 5 filled whole forms; one action per step, Rule 135); results CHANGED (one block per new step) | basis: PRD v27 S3-R6 \"A new work order or part sale starts billed to the customer's saved default, if any, else the customer itself.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R6",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S3-R6, S3-R8; SV-12305"
+   ]
+  },
+  {
+   "tms_id": 10000671,
+   "title": "Splitting a work order copies its Bill To to the new work order",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: The split step is a multi-click flow whose labels no source names (setup file and playbook disagree: \"Split Work Order\" vs bulk menu \"Split work order\"); kept as one step so no label is guessed (Rule 135 point 3).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R7",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000672,
+   "title": "Splitting a part sale copies its Bill To to the new part sale",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Split step kept as one action for the same reason as the work order split case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R7",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000673,
+   "title": "Reopening a paid work order copies its Bill To to the new work order",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Reopen step kept as one action: no source names its label.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R7",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000674,
+   "title": "A Counter Sale work order and part sale can bill any other customer",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R9, S3-R3",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000677,
+   "title": "Without Work orders Create & Edit the Bill To is read-only or hidden",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-N1",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000679,
+   "title": "Part sales Create & Edit alone is enough to change a part sale's Bill To",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000680,
+   "title": "Work orders Create & Edit alone is enough to change a part sale's Bill To",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000681,
+   "title": "Without either Create & Edit right a part sale's Bill To is read-only or hidden",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-N1",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000682,
+   "title": "In history mode the Bill To is read-only with no lock message",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: \"Open ... in history mode on its earlier version\" kept as one step: no source names the history control.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-N2",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000684,
+   "title": "A Declined work order's Bill To can still be changed",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000685,
+   "title": "On a phone the work order Details show the same Bill To field, set by tapping",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R1, S3-R2, S3-R5",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000686,
+   "title": "Long and unusual Bill To names stay inside the card and the list",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: results CHANGED (steps 2, 4, 12 and 14: a name too long for the field now ends in \"...\", PRD v22 S3-R10; the case was written on v21 and only said the name stays inside the card); pictures CHANGED (added the 2 Dec design pictures of a long Bill To name, desktop and phone); refs CHANGED (S3-R10 added) | basis: PRD v27 S3-R10 \"A Bill To name too long for the field ends in \"...\", and the full name shows on hover or tap.\" (added in v22; this case was last written on v21).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R2",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S3-R2, S3-R10; design p2 row \"Long Bill To names\" (BillJob.dc.html)"
+   ]
+  },
+  {
+   "tms_id": 10005313,
+   "title": "The current Bill To keeps its A to Z place in the Bill To list",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R3 v22 and Chris answer 4: current Bill To in its A to Z place.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R3",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005314,
+   "title": "A work order made from a due maintenance service starts billed to the default",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R6",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005472,
+   "title": "A current Bill To outside the first 50 matches is listed second",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R3 v22: current Bill To outside the first 50 is listed second.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R3",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005473,
+   "title": "A long Bill To name ends in \"...\" and hovering shows the full name",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R10 v22, design p2 \"Long Bill To names\".",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R10",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005474,
+   "title": "On a phone, tapping a long Bill To name shows the full name",
+   "folder": "Bill To on the work order and part sale Customer card",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S3-R10 v22 tap shows full name; S3-N1 read-only.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R10, S3-N1",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000687,
+   "title": "Authorizer shows the customer's contacts first, then the payer's",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R1, S4-R2",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000688,
+   "title": "A payer's contact saved as Authorizer prints as the authorizer on the estimate",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R3",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000689,
+   "title": "A new Bill To clears a payer's contact as Authorizer but keeps the customer's",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R4, S4-N2, S4-R1",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000690,
+   "title": "Change Customer clears an Authorizer who is a contact of a Bill To that stays",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: \"(and its asset if asked)\" is a conditional sub-action of the same pick; kept.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R5, S6-R2",
+    "Jira SV-12306, SV-12308 (read 9 Dec)",
+    "design p2 BillJob; no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000691,
+   "title": "Authorizer has one line per contact until someone else pays",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-N1, S4-R1, S4-R2",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000693,
+   "title": "A contact of a customer that is no longer the Bill To is refused as Authorizer",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-N3",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000694,
+   "title": "On a phone the Authorizer list shows the payer's contacts with its name",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R1, S4-R2",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10001733,
+   "title": "Long and unusual names stay inside the Authorizer list and the deposit toast",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R2, S5-R4, S5-R5",
+    "Jira SV-12306, SV-12307 (read 9 Dec)",
+    "design p2 BillJob; design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005171,
+   "title": "On a part sale, Authorizer lists the customer's then the payer's contacts",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R1, S4-R2",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005172,
+   "title": "A Bill To contact saved as Authorizer prints as the authorizer on the invoice",
+   "folder": "Authorizer list when someone else pays",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S4-R3",
+    "Jira SV-12306 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000719,
+   "title": "Change Customer moves a self-billed work order to the new customer's default",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000721,
+   "title": "A Bill To from the old customer's default follows to the new customer's default",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000722,
+   "title": "Change Customer on an invoiced work order: the invoice keeps the old payer",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S6-R1 + S5-R1a + Chris answer 13 (2 Dec): locked field shows the invoice's Bill To, after Reverse the work order's. Sign-in says \"can create invoices and reverse invoices\" in words; runnable as written.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-N1, S6-R1, S5-R1a",
+    "Jira SV-12308, SV-12307 (read 9 Dec)",
+    "design p3 Blocked; no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000723,
+   "title": "Change Customer keeps a Bill To that was picked on purpose",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R2",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000725,
+   "title": "With a deposit held, Change Customer goes through when the Bill To stays",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S6-R3 and tech plan Phase 3 (Change Customer no longer disabled by deposits).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R3, S6-R2",
+    "Jira SV-12308, SV-12307 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000727,
+   "title": "After Change Customer and Reverse, invoicing again bills the new customer",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (exact permissions in the sign-in line; customer and work order bullets in the suite's plain wording, same records); steps CHANGED (Reverse split into click and confirm); results CHANGED (one block per new step; expectations unchanged) | basis: PRD v27 S6-N1 \"A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-N1, S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S6-N1, S6-R1, S11-R1; Key Decisions \"Change Customer never makes a self-billed document bill the old customer\""
+   ]
+  },
+  {
+   "tms_id": 10000728,
+   "title": "Invoiced, picked Bill To: Change Customer keeps the payer on both invoices",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S8-R10: invoice keeps the Customer block it was created with. Sign-in names create and reverse rights in words; runnable.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-N1, S6-R2",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005173,
+   "title": "With a deposit held, a contact-only Change Customer goes through",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case; S6-R3 plus tech plan FYI \"Change Customer contact-only change becomes allowed\".",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R3",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005174,
+   "title": "Change Customer on a part sale moves a default Bill To to the new default",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005318,
+   "title": "Change Customer to a customer with no default keeps the work order self-billed",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005319,
+   "title": "A Bill To from the old default goes to a new customer that has no default",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005320,
+   "title": "Changing to the customer that was the picked Bill To makes it self-billed",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-E1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005321,
+   "title": "With a deposit held, Change Customer is refused when the Bill To would change",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R3",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005322,
+   "title": "Invoiced self-billed work order stays self-billed after Change Customer",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (exact permissions in the sign-in line); steps CHANGED (Reverse split into click and confirm); results CHANGED (one block per new step) | basis: PRD v27 S6-R1 \"...On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1).\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R1, S6-N1",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S6-R1 (\"On an Invoiced document, a self-billed Bill To stays self-billed instead\"), S6-N1"
+   ]
+  },
+  {
+   "tms_id": 10005323,
+   "title": "Change Customer on a part sale keeps a Bill To picked on purpose",
+   "folder": "Change Customer with a Bill To",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S6-R2",
+    "Jira SV-12308 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000695,
+   "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Toast buttons \"Go To Invoice\" and \"Close\" and the 10 second fade match PRD v27 section 8 (v23).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R1, S5-R2, S5-R3, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000697,
+   "title": "After the invoice is reversed the Bill To unlocks and can be changed",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (sign-in names 'Work orders → Delete', the permission Reverse needs; Rule 117 17th amendment); steps CHANGED (step 5 \"Reverse the invoice\" split into click Reverse and confirm, as in the suite's other Reverse cases); results CHANGED (one block per new step) | basis: PRD v27 S5-R8 \"After the invoice is reversed, or all deposits are reversed, the field unlocks.\" Route for Reverse (three-dot menu, Reverse, confirm; gated by Work Orders Delete) from build/APP-ACTIONS-PLAYBOOK.md.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R8, S5-R1, S5-R1a, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S5-R8, S5-R1, S5-R1a, S11-R2, M4; playbook \"Reverse an invoice\" (route only)"
+   ]
+  },
+  {
+   "tms_id": 10000698,
+   "title": "An invoiced part sale's Bill To is locked and its toast offers Go To Invoice",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R1, S5-R2, S5-R3, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000699,
+   "title": "A Paid work order's Bill To is locked like an invoiced one",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R1, S5-R2, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000700,
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Section 8 v23 toast with \"Open Deposits\" and \"Close\"; S5-R6 single holder.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R4, S5-R5, S5-R6, S5-R7, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000704,
+   "title": "On a part sale the deposit message says part sale",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R4, S5-R5, S5-R7, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000705,
+   "title": "Deposit message counts only unreversed deposits, and reversing all unlocks",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (sign-in now names the Finance tab permissions the steps need; Rule 117 17th amendment) | basis: PRD v27 M1 rows \"This work order has a [$amount] deposit from [customer]...\" / \"This work order has [$total] in deposits from [customer]...\"; S5-R8.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R7, S5-R8, S5-R4, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S5-R4, S5-R7, S5-R8, M1 (one and several deposits); playbook: Finance tab needs Invoicing & payments View and See Financial Data"
+   ]
+  },
+  {
+   "tms_id": 10000709,
+   "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N1 v22: button needs both permissions.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N1, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000710,
+   "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N1 v22: button needs both permissions.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N1, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000711,
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N2 v22 and section 8 fade after 10 seconds.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N2, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000712,
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N2 v22.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N2, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000713,
+   "title": "A user who cannot change the Bill To gets the Invoiced toast with only Close",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N3, S5-R1, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000714,
+   "title": "A user who cannot change the Bill To gets the deposit toast with only Close",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N3, S5-R4, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000715,
+   "title": "A Bill To change after invoicing in another tab is refused and the field locks",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (sign-in names 'Invoicing & payments → Create & Edit', which Create Invoice in step 4 needs) | basis: PRD v27 S5-E1 \"If the document is invoiced while the page is open, a change is refused with M4 and the field refreshes to its locked state.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-E1, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S5-E1, M4, section 8 (toast with action button and Close); playbook \"Create invoice\" permission"
+   ]
+  },
+  {
+   "tms_id": 10000716,
+   "title": "A Bill To change after a deposit in another tab is refused and the field locks",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (sign-in names the Finance tab and Add Deposit permissions the steps need); steps CHANGED (step 4 filled the whole deposit form; now Add Deposit, payment method, amount, Submit Deposit, Rule 135); results CHANGED (one block per new step) | basis: PRD v27 S5-E2 \"If a deposit is taken while the page is open, a change is refused with M1 and its button, and the field refreshes.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-E2, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S5-E2, M1; playbook \"Deposits\" (Create Deposit window labels, route only)"
+   ]
+  },
+  {
+   "tms_id": 10000717,
+   "title": "An invoiced work order that also holds a deposit shows the Invoiced message",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-E3, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000718,
+   "title": "On a phone, tapping a deposit-locked Bill To shows the toast without any hover",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R5, S5-N2, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005315,
+   "title": "Without both Invoicing View and See Financial Data the toast shows only Close",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N1 v22.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N1, M4",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005316,
+   "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-N2 v22.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-N2, M1",
+    "Jira SV-12307 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005317,
+   "title": "An invoiced self-billed work order moved to a new customer names the old one",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S5-R1a v22: an invoice that bills the former customer shows its name, never \"This customer\" (step 5). \"(and its asset if asked)\" kept.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S5-R1a, S3-R2, S6-R1, S6-N1",
+    "Jira SV-12307, SV-12308 (read 9 Dec)",
+    "design p2 BillJob; design p3 Blocked; no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000794,
+   "title": "Deleting a customer that is a default opens Delete Customer, and Cancel keeps it",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-R1..R3, D8 single name.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R1, S12-R2, S12-R3, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000795,
+   "title": "Remove As Default Bill To clears both defaults and returns to the Confirmation",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: D8 v27: names A to Z for three or fewer; Remove window \"Cancel\" then \"Remove\" (v22).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R2, S12-R4, S12-R5, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000800,
+   "title": "After Remove As Default Bill To, deleting again removes the payer",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-R6.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R4, S12-R5, S12-R6, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000802,
+   "title": "A customer that is the Bill To on a work order cannot be deleted",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-R7 and section 8 (standard error toast, \"Please try to resolve this.\", 3 seconds).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R7",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000803,
+   "title": "A customer that is the Bill To on a part sale cannot be deleted",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Same as the work order variant.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R7",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000804,
+   "title": "A payer on a work order gets the work order refusal before Delete Customer",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-R8 ordering then S12-R1.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R7, S12-R8, S12-R1",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000805,
+   "title": "Without AP/AR Data, Delete Customer has no Remove As Default Bill To",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-N1.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-N1, S12-R2",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000806,
+   "title": "Without Customers Create & Edit, Delete Customer has no Remove button",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S12-N1.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-N1, S12-R2",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10001739,
+   "title": "Design: Long and special-character names stay inside the Delete Customer windows",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: D8 v27 A to Z order for three names.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R2, S12-R4, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005185,
+   "title": "A payer with a contact gets the contact refusal before Delete Customer",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case, his format kept (Rule 143). Step 6 deletes a contact in one step; format change would need the QA lead (Rule 143 point 2); runnable as written.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R8, S12-R1",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005910,
+   "title": "Delete Customer names the first three dependents A to Z and how many more",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: D8 v26 (first three A to Z and \"and N more\").",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R1, S12-R2, S12-R3, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005922,
+   "title": "Delete Customer names all three dependents A to Z when there are three",
+   "folder": "Deleting a customer that pays for others",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: D8 v27 (three or fewer, A to Z).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S12-R1, S12-R2, S12-R3, D8",
+    "Jira SV-12314 (read 9 Dec)",
+    "design p6 DeletePayer",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10000813,
+   "title": "The asset Work Orders tab lists every owner's work orders at this location",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R1, S14-R2, S14-R6",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000816,
+   "title": "The Customer chip lists customers and Bill Tos A to Z and filters by either",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-R3/R4: options include a customer that is only a Bill To; matches customer or Bill To.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R3, S14-R4, S14-R5, S14-R6",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000819,
+   "title": "The Customer chip offers search only once it has more than 8 options",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-R5 more than 8 options.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R5",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000823,
+   "title": "The Customer filter resets when another asset is opened",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-R7.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R7, S14-R4",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000824,
+   "title": "Adding Imported to the Status filter disables and clears the Customer filter",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-N1.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-N1",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000825,
+   "title": "The Bill To column shows even before the rows that bill someone else load",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-R6 v21 wording \"not only those loaded so far\".",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R6",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10001742,
+   "title": "Design: Long names stay in their asset tab cells and nothing moves sideways",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R2, S14-R3, S14-R6, S14-N1",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10005344,
+   "title": "The Customer filter is not remembered when you come back to the same asset",
+   "folder": "Asset Work Orders tab - whole history and Customer filter",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S14-R7 (tech plan D9: chip is local state, resets).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R7",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10000807,
+   "title": "Changing a work order's Bill To adds a Bill To changed entry with both links",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-R1/R2.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R1, S13-R2",
+    "Jira SV-12315 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000809,
+   "title": "Changing a part sale's Bill To adds a Bill To changed entry to its log",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R1, S13-R2",
+    "Jira SV-12315 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000810,
+   "title": "Change Customer that moves the Bill To to the new default adds a log entry",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-R3.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R3, S6-R1",
+    "Jira SV-12315, SV-12308 (read 9 Dec)",
+    "design p2 BillJob; no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000811,
+   "title": "Plain Change Customer on a self-billed work order logs only the customer change",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-N1.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-N1",
+    "Jira SV-12315 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000812,
+   "title": "Without Customers View the Bill To changed entry shows the names without links",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-N2.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-N2",
+    "Jira SV-12315 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10001741,
+   "title": "Long and unusual customer names stay inside the Work Order Log Details cell",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-R2 with S3-R10.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R1, S13-R2, S3-R10",
+    "Jira SV-12315, SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005186,
+   "title": "Change Customer to a customer with a default adds a Bill To changed entry",
+   "folder": "Work Order Log",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case; S13-R3.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R3, S6-R1",
+    "Jira SV-12315, SV-12308 (read 9 Dec)",
+    "design p2 BillJob; no screen change (PRD)",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005342,
+   "title": "Picking the current Bill To again adds no Bill To changed entry",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S13-R1 (a no-op pick is not a change; tech plan changeBillTo returns no change).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R1",
+    "Jira SV-12315 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10005343,
+   "title": "Change Customer on an invoiced bill-to work order logs its Bill To change",
+   "folder": "Work Order Log",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (sign-in adds 'Customers → View': without it the log names show without links, S13-N2, so the step 6 result could not pass) | basis: PRD v27 S13-N2 \"Without 'Customers → View', the names show without links.\" The case expects links.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S13-R3, S6-R1, S6-N1, S5-R1a",
+    "Jira SV-12315, SV-12308, SV-12307 (read 9 Dec)",
+    "design p2 BillJob; design p3 Blocked; no screen change (PRD)",
+    "tech plan rev 4 Phase 3",
+    "PRD v27 S13-R3, S13-N2, S6-N1, S5-R1a"
+   ]
+  },
+  {
+   "tms_id": 10000826,
+   "title": "An internal work order shows no Bill To field, while a billable work order does",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R1",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000827,
+   "title": "No Charge hides the Bill To, and converting back drops the picked payer",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R1, S15-R2, S15-R3",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000828,
+   "title": "Converting a No Charge work order back to billable starts from the default",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R2, S15-R3",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000829,
+   "title": "Changing to an internal customer removes the Bill To, even one picked by hand",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R1, S15-R2",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000830,
+   "title": "An internal customer is never offered in the Bill To list",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R4",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000831,
+   "title": "Billing a payer does not make a billable work order internal",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R5",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10005187,
+   "title": "Bill Invoices To in Edit Customer never offers an internal customer",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 2,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (only words changed in Vladimir Tomovic's case: the HOLD line, Rule 143) | basis: Same as the other Story 15 cases. Owner: Vladimir Tomovic (created_by 2): Rule 123 permission from the QA lead needed before the edit; format kept (Rule 143).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R4, S2-R1",
+    "Jira SV-12317, SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo; no screen change (PRD)",
+    "tech plan rev 4 Phase 2, 9",
+    "as the other Story 15 cases"
+   ]
+  },
+  {
+   "tms_id": 10005911,
+   "title": "Making a payer internal is refused while it is another customer's default",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R6, I1, S15-R4",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10005912,
+   "title": "Making a payer internal is refused while it bills an open work order",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R6, I1, S15-R4",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10005923,
+   "title": "Making a payer internal is refused while it bills an open part sale",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R6, I1",
+    "Jira SV-12317 (read 9 Dec)",
+    "no screen change (PRD)",
+    "tech plan rev 4 Phase 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10005924,
+   "title": "A payer billed only on an invoiced work order can be made internal",
+   "folder": "Held on Internal Work Orders - 26.50.0",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: CHANGED (HOLD released: Story 15 is no longer deferred, see basis) | basis: PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S15-R6, S5-R1a",
+    "Jira SV-12317, SV-12307 (read 9 Dec)",
+    "design p3 Blocked; no screen change (PRD)",
+    "tech plan rev 4 Phase 3, 9",
+    "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   ]
+  },
+  {
+   "tms_id": 10000882,
+   "title": "The truck and its history stay with the customer when someone else pays",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 REGRESSION-TRUCK (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000883,
+   "title": "Tax follows the customer: a tax-exempt Bill To is still charged tax",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Key Decisions \"Known limitation: tax follows the customer\"; S7-R3.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S7-R3",
+    "Jira SV-12309 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 4"
+   ]
+  },
+  {
+   "tms_id": 10000884,
+   "title": "Estimate emails still go to the customer's contacts when someone else pays",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Out of Scope \"Estimate emails and approval links: unchanged\".",
+   "source_places": [
+    "PRD v27 REGRESSION-ESTIMATEEMAIL (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000885,
+   "title": "A credit with no invoice stays on the one customer it is added to",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Step 2 says \"the way credits with no invoice are added today\": no source or playbook names that route, so it is left as written; runnable by a tester who knows ShopView. Out of Scope \"Standalone credits... Unchanged: one customer, as today.\"",
+   "source_places": [
+    "PRD v27 REGRESSION-STANDALONECREDIT (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000886,
+   "title": "The Work Orders list, Board View and Tech View show no Bill To",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Out of Scope \"Work Orders list, Board View and Tech View. No Bill To on these screens.\"",
+   "source_places": [
+    "PRD v27 REGRESSION-LISTS (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10000887,
+   "title": "An imported historical invoice has no Bill To and keeps its imported values",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Out of Scope \"Historical imports and AccountingHub manual invoices. No Bill To; unchanged.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S10-N1",
+    "Jira SV-12289 (read 9 Dec)",
+    "design p5 GettingPaid",
+    "tech plan rev 4 Phase 5"
+   ]
+  },
+  {
+   "tms_id": 10000888,
+   "title": "New Work Order and New Part Sale add no Bill To field, a default still applies",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R6, S3-R8",
+    "Jira SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000889,
+   "title": "A self-billed work order invoices with one Bill To block and the same totals",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S8-N1, S10-N1, S7-R3",
+    "Jira SV-12310, SV-12312 (read 9 Dec)",
+    "design p3 Blocked; design p4 ServiceFor; design p5 GettingPaid",
+    "tech plan rev 4 Phase 4, 5"
+   ]
+  },
+  {
+   "tms_id": 10005195,
+   "title": "Sales reports still name the customer the work was for when someone else pays",
+   "folder": "What must not change",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case; SV-13231 and tech plan D3.",
+   "source_places": [
+    "PRD v27 REGRESSION-SALESREPORTS (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005351,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Tech plan D3 (asset Invoices tab \"Customer\" column reads the service customer); SV-13231.",
+   "source_places": [
+    "PRD v27 GOALS (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289, SV-12310 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005352,
+   "title": "The Customers list, asset Invoices tab and a contact page load with Bill To data",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: SV-13498 (updated 9 Dec: the reader strips ship as their own PR one release before Bill To) changes nothing a tester sees; still covered.",
+   "source_places": [
+    "PRD v27 NFR-003 (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289, SV-13235 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005353,
+   "title": "Sales by Representative names the customer the work was for when another pays",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: SV-13231 check \"Sales by Customer and Sales by Rep label bill-to invoices with the service customer\"; tech plan D3.",
+   "source_places": [
+    "PRD v27 OOS-REPORTS (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289, SV-13231 (read 9 Dec)"
+   ]
+  },
+  {
+   "tms_id": 10005354,
+   "title": "The purchase order, statement and reminder send windows match production",
+   "folder": "What must not change",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: S9-N1 and tech plan \"SendEmailDialog.vue is not changed (shared with POs, statements, reminders)\"; Rule 141 conditions present.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S9-N1",
+    "Jira SV-12289, SV-12311 (read 9 Dec)",
+    "design p5 GettingPaid",
+    "tech plan rev 4 Phase 5"
+   ]
+  },
+  {
+   "tms_id": 10000877,
+   "title": "On release day existing work orders and part sales show Bill To This customer",
+   "folder": "Release day",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Release day item 2; Rule 141 conditions present.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S3-R1, S3-R2",
+    "Jira SV-12289, SV-12305 (read 9 Dec)",
+    "design p2 BillJob",
+    "tech plan rev 4 Phase 3"
+   ]
+  },
+  {
+   "tms_id": 10000878,
+   "title": "On release day older invoices keep their totals, balances and documents",
+   "folder": "Release day",
+   "created_by": 4,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Note: Release day; S8-N2, S8-R7 heading difference noted; Rule 141 conditions present.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S8-N2, S10-N1",
+    "Jira SV-12289, SV-12310, SV-12312 (read 9 Dec)",
+    "design p4 ServiceFor; design p5 GettingPaid",
+    "tech plan rev 4 Phase 4, 5"
+   ]
+  },
+  {
+   "tms_id": 10000880,
+   "title": "A credit on an invoice from before the release lowers that customer's sales",
+   "folder": "Release day",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: steps CHANGED (step 3 said \"the way credits from an invoice are issued today\"; now the route a tester follows, one action per step); results CHANGED (one block per new step; the $40.00 and sales results unchanged) | basis: PRD v27 Release day: \"Credits on invoices created before release keep today's revenue attribution.\"",
+   "source_places": [
+    "PRD v27 RELEASE-CREDITS (Release day / Goals / Out of Scope sections)",
+    "Jira SV-12289 (read 9 Dec)",
+    "PRD v27 Release day \"Credits on invoices created before release keep today's revenue attribution.\"; Key Decisions (credit revenue); playbook \"Issue credit\" (route only)"
+   ]
+  },
+  {
+   "tms_id": 10005191,
+   "title": "On release day an asset's Work Orders tab adds the earlier owner's work orders",
+   "folder": "Release day",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case. Rule 141 identical conditions present.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S14-R1, S14-R2, S14-R3",
+    "Jira SV-12316 (read 9 Dec)",
+    "design p7 AssetTab",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10005192,
+   "title": "On release day Edit Customer shows Bill Invoices To and hides an empty Address 2",
+   "folder": "Release day",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case. Release day items 3 and 4.",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S2-R1, S2-R6, S2-R7, S2-R8",
+    "Jira SV-12304 (read 9 Dec)",
+    "design p1 DefaultBillTo",
+    "tech plan rev 4 Phase 2"
+   ]
+  },
+  {
+   "tms_id": 10005193,
+   "title": "On release day the invoice CSV gains a last Service Customer column",
+   "folder": "Release day",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case. Release day item 5; S19-R6, S19-N1. Export step kept in his format (Rule 143).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S19-R6, S19-N1",
+    "Jira SV-12321 (read 9 Dec)",
+    "no screen",
+    "tech plan rev 4 Phase 7"
+   ]
+  },
+  {
+   "tms_id": 10005194,
+   "title": "After release an invoice keeps its saved phone and an older one prints the new",
+   "folder": "Release day",
+   "created_by": 2,
+   "verdict": "CONFIRMED",
+   "reason": "Read top to bottom against PRD v27, every Bill To ticket (read 9 Dec), the current design (1796737277-68ef; boards for this story unchanged since the case was written) and tech plan rev 4: title, preconditions, steps, results, pictures, refs and marker all still match; one action per step; sign-in names the permissions used. Owner Vladimir Tomovic: format kept. Note: Vladimir Tomovic's case. S7-R1a (legacy prints no phone, so modern is set: S7-R1 v19).",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S7-R1a",
+    "Jira SV-12309 (read 9 Dec)",
+    "design p3 Blocked",
+    "tech plan rev 4 Phase 4"
+   ]
+  },
+  {
+   "tms_id": 10005484,
+   "title": "On release day a payment after Change Customer settles the original's invoice",
+   "folder": "Release day",
+   "created_by": 4,
+   "verdict": "CHANGE",
+   "reason": "CHANGE: preconditions CHANGED (exact permission for taking a payment); steps CHANGED (step 6 recorded a whole payment in one step; now New Payment, method, amount, Make Payment); results CHANGED (one block per new step; result unchanged) | basis: PRD v27 Release day: \"A payment on an invoice its own customer owes now settles it on that customer's account even after Change Customer moved the work order to someone else.\"",
+   "source_places": [
+    "PRD v27 (Confluence 1003585538, 8 Dec) S10-R4, S6-N1",
+    "Jira SV-12312, SV-12308 (read 9 Dec)",
+    "design p5 GettingPaid; no screen change (PRD)",
+    "tech plan rev 4 Phase 3, 5",
+    "PRD v27 Release day item 9, S10-R4; playbook \"Create a payment\" (route only)"
+   ]
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-S5-22",
+   "title": "Deposits from two customers lock the Bill To and open the larger holder",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "NEW",
+   "reason": "NEW (gap): no case covered deposits from more than one customer. PRD v27 S5-R7 \"M1 names the total not reversed and the customer it was taken from, or \"[N] customers\" when there are several.\"; M1 row \"Deposits from more than one customer: [customer] reads \"[N] customers\"\"; S5-R6 \"Open Deposits\" opens the Deposits tab of the customer holding the largest share of the deposits.\" Setup route as in case 10005521 (SV-13232 check, tech plan D18/D21).",
+   "source_places": [
+    "PRD v27 S5-R5, S5-R6, S5-R7, M1 rows; S16-R7",
+    "Jira SV-12307, SV-12318, SV-13232 (read 9 Dec)",
+    "design p3 Blocked (deposit tooltip and toast pictures)",
+    "tech plan rev 4 D15, D18, D21, Phase 3"
+   ]
+  },
+  {
+   "tms_id": null,
+   "key": "NEW-S5-23",
+   "title": "On a tie between deposit holders Open Deposits opens the first A to Z",
+   "folder": "Locked Bill To - invoiced and deposits",
+   "verdict": "NEW",
+   "reason": "NEW (gap): PRD v27 S5-R6 \"On a tie, it opens the first of those customers A to Z.\" (added in v19), never tested.",
+   "source_places": [
+    "PRD v27 S5-R5, S5-R6, S5-R7, M1 rows; S16-R7",
+    "Jira SV-12307, SV-12318, SV-13232 (read 9 Dec)",
+    "design p3 Blocked (deposit tooltip and toast pictures)",
+    "tech plan rev 4 D15, D18, D21, Phase 3"
+   ]
+  }
+ ],
+ "reading_coverage": [
+  {
+   "file": "build/founder-mode/bill-to/sources/CONFLUENCE-1003585538-v27-read-2026-12-08.md",
+   "size": "67,267 B",
+   "lines": "1-825",
+   "coverage": "100%"
+  },
+  {
+   "file": "build/founder-mode/bill-to/sources/JIRA-SV-12289-tickets-2026-12-09.md",
+   "size": "63,957 B",
+   "lines": "1-965",
+   "coverage": "100%"
+  },
+  {
+   "file": "build/founder-mode/bill-to/sources/TECH-PLAN-Bill-To-2026-12-09.md",
+   "size": "158,467 B",
+   "lines": "1-1163",
+   "coverage": "100% (lines 961-1110, the 191-row traceability table, read through a script that printed every row grouped by its file list)"
+  },
+  {
+   "file": "verify-2026-12-09/tms-live-2026-12-09.json (scope A)",
+   "size": "154 of 375 cases",
+   "lines": "every field of every scope-A case rendered to text",
+   "coverage": "100% of scope A; whole export searched by script for coverage gaps"
+  },
+  {
+   "file": "design-current/project/*.dc.html, canvas.json",
+   "size": "8 boards",
+   "lines": "byte-compared with earlier copies; DefaultBillTo, DeletePayer, AssetTab identical to 9 Nov copy, BillJob/Blocked/GettingPaid/ServiceFor/canvas identical to 7 Dec copy",
+   "coverage": "compared 100%; board text read as needed for scope A (full design gates are worker C)"
+  },
+  {
+   "file": "build/LESSONS-REGISTER.md",
+   "size": "20,081 B",
+   "lines": "1-31",
+   "coverage": "100%"
+  },
+  {
+   "file": "build/rules/RULES-41-60.md",
+   "size": "185,091 B",
+   "lines": "1295-1726 (Rules 57, 58)",
+   "coverage": "100% of the named rules"
+  },
+  {
+   "file": "build/rules/RULES-61-96.md",
+   "size": "369,468 B",
+   "lines": "2391-2545 (113, 114), 2947-3034 (117 14th-17th), 3129-3200 (122, 123, 124 head), 3322-3376 (126), 3419-3494 (129, 130), 3570-3691 (133-138), 3724-3746 (141), 3765-3800 (143, 144)",
+   "coverage": "100% of the named rules (Rule 124 read to its head only: design gates are worker C)"
+  },
+  {
+   "file": "build/skills/IDEAL-TEST-CASE-STANDARD.md",
+   "size": "17,885 B",
+   "lines": "1-181",
+   "coverage": "100%"
+  },
+  {
+   "file": "bill-to/PROJECT-STATE.md, INTAKE-2026-11-09.md, po-answers-2026-12-02/CHRIS-ANSWERS-2026-12-02.md, slack-2026-12-08/NIKOLA-CHRIS-THREAD-2026-12-08.md",
+   "size": "13.0+2.2+4.8+2.5 KB",
+   "lines": "all",
+   "coverage": "100%"
+  },
+  {
+   "file": "bill-to/DESIGN-DIVERGENCE-REGISTER.json",
+   "size": "27,276 B",
+   "lines": "all keys and rows printed",
+   "coverage": "100%"
+  },
+  {
+   "file": "bill-to/currency-2026-12-07/CURRENCY-CHECK-2026-12-07.md",
+   "size": "3,063 B",
+   "lines": "1-29",
+   "coverage": "100%"
+  },
+  {
+   "file": "bill-to/BILL-TO-SETUP-FILE.md",
+   "size": "328,634 B",
+   "lines": "1-58 (sections 1-3) and the scope-A recipes S3-15..S3-17, S3-27, S3-28",
+   "coverage": "PARTIAL: section 4 (lines 58-4273) is the 9 Nov per-case name map generated from the v0.5 library, superseded by the live case text; not read line by line. Needs the QA lead's OK under Rule 119, or a re-read."
+  },
+  {
+   "file": "build/APP-ACTIONS-PLAYBOOK.md",
+   "size": "large",
+   "lines": "1700-1712, 1845-1870, 2100-2112 (routes for split, invoice, reverse, credit, payment, deposit)",
+   "coverage": "targeted, route facts only"
+  }
+ ]
+}

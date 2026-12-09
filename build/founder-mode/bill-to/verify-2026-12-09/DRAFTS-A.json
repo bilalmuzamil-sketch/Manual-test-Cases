@@ -1,0 +1,2332 @@
+{
+ "created": "2026-12-09 (worker A, Bill To full source verification)",
+ "schema": "as slack-2026-12-08/DRAFTS.json; per_part = Rule 134 record; pictures = file names under design-current/project/shots (already attached unless per_part says added)",
+ "new": [
+  {
+   "key": "UPD-10000630",
+   "action": "update",
+   "tms_id": 10000630,
+   "section_id": 10000026,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Saved default Bill To on the customer page",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A changed default applies only to work orders and part sales created afterwards",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S1-4 Branch\", \"BT-S1-4 Payer One\" and \"BT-S1-4 Payer Two\". \"BT-S1-4 Branch\" has an asset, \"BT-S1-4 Unit\".",
+    "Have \"Bill Invoices To\" saved as \"BT-S1-4 Payer One\" on \"BT-S1-4 Branch\".",
+    "Have an Estimate work order for \"BT-S1-4 Branch\" on \"BT-S1-4 Unit\", created while that default was saved, so its Bill To is \"BT-S1-4 Payer One\" (work order BT-S1-4)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S1-4 Branch\".",
+    "Click \"Change\" beside \"Bill Invoices To\".",
+    "In the \"Bill Invoices To\" field, pick \"BT-S1-4 Payer Two\".",
+    "Click \"Save\".",
+    "Open work order BT-S1-4.",
+    "Expand the Customer card.",
+    "Click \"New Work Order\".",
+    "Pick \"BT-S1-4 Branch\" as the customer.",
+    "Pick \"BT-S1-4 Unit\" as the asset.",
+    "Save the new work order.",
+    "Expand the new work order's Customer card.",
+    "Click \"New Part Sale\".",
+    "Pick \"BT-S1-4 Branch\" as the customer.",
+    "Save the new part sale.",
+    "Expand the new part sale's Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The left card shows \"Bill Invoices To\" with \"BT-S1-4 Payer One\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill Invoices To\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The field shows \"BT-S1-4 Payer Two\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the card shows \"Bill Invoices To\" with \"BT-S1-4 Payer Two\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S1-4 opens for \"BT-S1-4 Branch\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field on work order BT-S1-4 still reads \"BT-S1-4 Payer One\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The New Work Order window opens with no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"BT-S1-4 Branch\" is picked."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The window shows \"BT-S1-4 Branch\" and \"BT-S1-4 Unit\" picked, and no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The new work order opens for \"BT-S1-4 Branch\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S1-4 Payer Two\"."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The New Part Sale window opens with no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "\"BT-S1-4 Branch\" is picked, and the window shows no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The new part sale opens for \"BT-S1-4 Branch\"."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S1-4 Payer Two\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12303, SV-12305 (S1-R6 S3-R6 S3-R8)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p1-buda-page.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-part-sale-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S1-R6 \"Saving applies only to work orders and part sales created afterwards.\"; S3-R8; wording of the form steps from case 10000666 of the same suite.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (steps 8 and 11 each did a whole New Work Order / New Part Sale form; now one field or button per step, Rule 135)",
+    "results": "CHANGED (one result block per new step; expectations unchanged)",
+    "pictures": "CONFIRMED kept",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (Last checked 12/9/2026)",
+    "sources": "PRD v27 S1-R6, S3-R6, S3-R8; SV-12303, SV-12305; design p1 and p2"
+   }
+  },
+  {
+   "key": "UPD-10000641",
+   "action": "update",
+   "tms_id": 10000641,
+   "section_id": 10000026,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Saved default Bill To on the customer page",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A new work order bills the payer, not the payer's own default (one hop)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S1-11 Parent\", \"BT-S1-11 Payer\" and \"BT-S1-11 Branch\".",
+    "Have \"Bill Invoices To\" saved as \"BT-S1-11 Parent\" on \"BT-S1-11 Payer\", and as \"BT-S1-11 Payer\" on \"BT-S1-11 Branch\"; \"BT-S1-11 Branch\" has an asset, \"BT-S1-11 Unit\"."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S1-11 Payer\".",
+    "Click \"New Work Order\".",
+    "Pick \"BT-S1-11 Branch\" as the customer.",
+    "Pick \"BT-S1-11 Unit\" as the asset.",
+    "Save the new work order.",
+    "Expand the new work order's Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows \"Bill Invoices To\" with \"BT-S1-11 Parent\" and a \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-S1-11 Branch\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"BT-S1-11 Unit\" is picked, and the window shows no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The new work order opens for \"BT-S1-11 Branch\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S1-11 Payer\", not \"BT-S1-11 Parent\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12303, SV-12305 (S1-E1 S3-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p1-aj-page.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S1-E1 \"One hop only: if the payer has its own default, new work orders still bill the payer, not the payer's default.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (step 3 filled the whole New Work Order form; split into pick customer, pick asset, save, Rule 135)",
+    "results": "CHANGED (one block per new step)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S1-E1, S3-R6, S3-R8; SV-12303, SV-12305"
+   }
+  },
+  {
+   "key": "UPD-10000668",
+   "action": "update",
+   "tms_id": 10000668,
+   "section_id": 10000028,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A new work order and part sale for a customer with no default bill it",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+    "Have a customer created for this test, \"BT-S3-7 Solo\", with no saved \"Bill Invoices To\" and an asset, \"BT-S3-7 Unit\"."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S3-7 Solo\" as the customer.",
+    "Pick \"BT-S3-7 Unit\" as the asset.",
+    "Save the new work order.",
+    "Expand the new work order's Customer card.",
+    "Click \"New Part Sale\".",
+    "Pick \"BT-S3-7 Solo\" as the customer.",
+    "Save the new part sale.",
+    "Expand the new part sale's Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S3-7 Solo\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window shows \"BT-S3-7 Solo\" and \"BT-S3-7 Unit\" picked, and no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The new work order opens for \"BT-S3-7 Solo\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Bill To\" field under Authorizer reads \"This customer\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The New Part Sale window opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"BT-S3-7 Solo\" is picked, and the window shows no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The new part sale opens for \"BT-S3-7 Solo\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The \"Bill To\" field under Authorizer reads \"This customer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12305 (S3-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-self-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S3-R6 \"A new work order or part sale starts billed to the customer's saved default, if any, else the customer itself.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (steps 2 and 5 filled whole forms; one action per step, Rule 135)",
+    "results": "CHANGED (one block per new step)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S3-R6, S3-R8; SV-12305"
+   }
+  },
+  {
+   "key": "UPD-10000686",
+   "action": "update",
+   "tms_id": 10000686,
+   "section_id": 10000028,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Bill To on the work order and part sale Customer card",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Long and unusual Bill To names stay inside the card and the list",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Use a desktop browser window 1440 pixels wide at 100% zoom.",
+    "Have four customers created for this test: \"BT-S3-19 Shop\", \"BT-S3-19 Northern Plains Heavy Truck and Trailer Repair Services West\" (below: the long payer), \"BT-S3-19-NorthernPlainsHeavyTruckandTrailerRepairServicesWest\" (no spaces; below: the unbroken payer), and \"BT-S3-19 Odd\" followed by the five characters & ' \" [less-than sign] [greater-than sign] separated by spaces (below: the odd payer). If a name field stops before the end of a name, use the longest name it takes.",
+    "Have three Estimate work orders for \"BT-S3-19 Shop\", each with one labor line: work order BT-S3-19-1 billed to the long payer, work order BT-S3-19-2 billed to the unbroken payer, work order BT-S3-19-3 billed to the odd payer.",
+    "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters."
+   ],
+   "steps": [
+    "Open work order BT-S3-19-1.",
+    "Expand the Customer card.",
+    "Open work order BT-S3-19-2.",
+    "Expand the Customer card.",
+    "Open work order BT-S3-19-3.",
+    "Expand the Customer card.",
+    "Take a screenshot of the page.",
+    "In the \"Bill To\" field, type \"BT-S3-19\".",
+    "Click outside the list.",
+    "Set the browser window to 390 pixels wide.",
+    "Open work order BT-S3-19-1.",
+    "Tap to open its \"Details\".",
+    "Open work order BT-S3-19-2.",
+    "Tap to open its \"Details\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S3-19-1 opens for \"BT-S3-19 Shop\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field shows the start of the long payer's name ending in \"...\". The name stays inside the field: no part of it runs past the card into the page beside it."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S3-19-2 opens for \"BT-S3-19 Shop\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Bill To\" field shows the start of the unbroken payer's name ending in \"...\", and it stays inside the field: no part of it runs past the card."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S3-19-3 opens for \"BT-S3-19 Shop\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The odd payer's name shows its five special characters exactly as typed, not changed into other characters or codes."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "You have a picture of the card and the lines table."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The list opens. Each of the four names sits inside its own row, no row covers the one under it, and every row's text can be read.",
+      "The card's rows and the lines table's headings are where they are in your screenshot."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The list closes, the \"Bill To\" field still shows the odd payer's name, and the card's rows and the table's headings are where they are in your screenshot."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The page switches to the phone layout."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Work order BT-S3-19-1 opens in the phone layout."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Customer card in Details shows \"Bill To\" with the start of the long payer's name ending in \"...\"; no part of it runs past the right edge of the screen."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "Work order BT-S3-19-2 opens in the phone layout."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The unbroken payer's name ends in \"...\" and stays inside the card; no part of it runs past the right edge of the screen."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12305 (S3-R2 S3-R10)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-billto-picked.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-billto-open.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-phone-wo79-card.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-long-bill-to-hover.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-phone-long-bill-to.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S3-R10 \"A Bill To name too long for the field ends in \"...\", and the full name shows on hover or tap.\" (added in v22; this case was last written on v21).",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (steps 2, 4, 12 and 14: a name too long for the field now ends in \"...\", PRD v22 S3-R10; the case was written on v21 and only said the name stays inside the card)",
+    "pictures": "CHANGED (added the 2 Dec design pictures of a long Bill To name, desktop and phone)",
+    "refs": "CHANGED (S3-R10 added)",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S3-R2, S3-R10; design p2 row \"Long Bill To names\" (BillJob.dc.html)"
+   }
+  },
+  {
+   "key": "UPD-10000697",
+   "action": "update",
+   "tms_id": 10000697,
+   "section_id": 10000030,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "owner_format": "ours (Bill To shape)",
+   "title": "After the invoice is reversed the Bill To unlocks and can be changed",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse an invoice), 'Invoicing & payments → View' and 'See Financial Data'.",
+    "Have three customers created for this test: \"BT-S5-18 Customer\" (with an asset), \"BT-S5-18 Payer\" and \"BT-S5-18 Other\".",
+    "Have an Invoiced (not paid) work order for \"BT-S5-18 Customer\", billed to \"BT-S5-18 Payer\", with no payment, deposit or credit applied (so Reverse is allowed) (work order BT-S5-18)."
+   ],
+   "steps": [
+    "Open work order BT-S5-18.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Open the Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Confirm the reverse.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S5-18 Other\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-18 opens with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-18 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A window asks you to confirm the reverse."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The invoice is removed and work order BT-S5-18's status is Complete."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "No toast shows; the Bill To list opens with \"BT-S5-18 Customer (this customer)\" first."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Bill To\" reads \"BT-S5-18 Other\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-R8 S5-R1 S5-R1a M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-invoiced-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-billto-open.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S5-R8 \"After the invoice is reversed, or all deposits are reversed, the field unlocks.\" Route for Reverse (three-dot menu, Reverse, confirm; gated by Work Orders Delete) from build/APP-ACTIONS-PLAYBOOK.md.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (sign-in names 'Work orders → Delete', the permission Reverse needs; Rule 117 17th amendment)",
+    "steps": "CHANGED (step 5 \"Reverse the invoice\" split into click Reverse and confirm, as in the suite's other Reverse cases)",
+    "results": "CHANGED (one block per new step)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S5-R8, S5-R1, S5-R1a, S11-R2, M4; playbook \"Reverse an invoice\" (route only)"
+   }
+  },
+  {
+   "key": "UPD-10000705",
+   "action": "update",
+   "tms_id": 10000705,
+   "section_id": 10000030,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Deposit message counts only unreversed deposits, and reversing all unlocks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data', 'Customers → View', 'Invoicing & payments → View' and 'See Financial Data' (to open the Finance tab), and can reverse deposits.",
+    "Have three customers created for this test: \"BT-S5-5 Customer\" (with an asset), \"BT-S5-5 Payer\" and \"BT-S5-5 Other\".",
+    "Have an Approved work order for \"BT-S5-5 Customer\", billed to \"BT-S5-5 Payer\", holding two deposits taken on its Finance tab after the payer was picked: $10.00 and $15.50, neither reversed (work order BT-S5-5)."
+   ],
+   "steps": [
+    "Open work order BT-S5-5.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Open the Finance tab.",
+    "Reverse the $10.00 deposit.",
+    "Hover over the \"Bill To\" field.",
+    "Reverse the $15.50 deposit.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S5-5 Other\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-5 opens for \"BT-S5-5 Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-5 Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has $25.50 in deposits from BT-S5-5 Payer. Reverse them, change the Bill To, then take the deposits again under the new Bill To.\" ($10.00 + $15.50 = $25.50)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Finance tab lists both deposits."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The $10.00 deposit shows as reversed; the $15.50 deposit does not."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The tooltip now reads \"This work order has a $15.50 deposit from BT-S5-5 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" ($25.50 − $10.00 = $15.50)."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The $15.50 deposit shows as reversed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "No toast shows; the Bill To list opens with \"BT-S5-5 Customer (this customer)\" first."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Bill To\" reads \"BT-S5-5 Other\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-R7 S5-R8 S5-R4 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-billto-open.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 M1 rows \"This work order has a [$amount] deposit from [customer]...\" / \"This work order has [$total] in deposits from [customer]...\"; S5-R8.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (sign-in now names the Finance tab permissions the steps need; Rule 117 17th amendment)",
+    "steps": "CONFIRMED (deposit reverse kept as one row action: no source names its labels)",
+    "results": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S5-R4, S5-R7, S5-R8, M1 (one and several deposits); playbook: Finance tab needs Invoicing & payments View and See Financial Data"
+   }
+  },
+  {
+   "key": "UPD-10000715",
+   "action": "update",
+   "tms_id": 10000715,
+   "section_id": 10000030,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A Bill To change after invoicing in another tab is refused and the field locks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data'.",
+    "Have three customers created for this test: \"BT-S5-14 Customer\" (with an asset), \"BT-S5-14 Payer\" and \"BT-S5-14 Other\".",
+    "Have a Complete work order for \"BT-S5-14 Customer\", billed to \"BT-S5-14 Payer\", ready to invoice (work order BT-S5-14).",
+    "Open work order BT-S5-14 in two browser tabs."
+   ],
+   "steps": [
+    "In the first tab, expand the Customer card.",
+    "Switch to the second tab.",
+    "Open the Finance tab.",
+    "Click \"Create Invoice\".",
+    "Switch to the first tab without reloading it.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S5-14 Other\".",
+    "Hover over the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-14 Payer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The second tab shows work order BT-S5-14."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Finance tab shows \"Create Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The invoice is created and work order BT-S5-14's status is Invoiced."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The first tab still shows the \"Bill To\" field as it was."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Bill To list opens, because the first tab has not refreshed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The change is refused with an error toast \"Invoiced. Reverse the invoice to change who's billed.\" with \"Go To Invoice\" and \"Close\", and the field refreshes to its locked state, still reading \"BT-S5-14 Payer\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-E1 M4)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-invoiced-toast.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-invoiced-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S5-E1 \"If the document is invoiced while the page is open, a change is refused with M4 and the field refreshes to its locked state.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (sign-in names 'Invoicing & payments → Create & Edit', which Create Invoice in step 4 needs)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S5-E1, M4, section 8 (toast with action button and Close); playbook \"Create invoice\" permission"
+   }
+  },
+  {
+   "key": "UPD-10000716",
+   "action": "update",
+   "tms_id": 10000716,
+   "section_id": 10000030,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A Bill To change after a deposit in another tab is refused and the field locks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data', 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Add Deposit) and 'See Financial Data'.",
+    "Have three customers created for this test: \"BT-S5-15 Customer\" (with an asset), \"BT-S5-15 Payer\" and \"BT-S5-15 Other\".",
+    "Have an Approved work order for \"BT-S5-15 Customer\", billed to \"BT-S5-15 Payer\", with no deposits (work order BT-S5-15).",
+    "Open work order BT-S5-15 in two browser tabs."
+   ],
+   "steps": [
+    "In the first tab, expand the Customer card.",
+    "Switch to the second tab.",
+    "Open the Finance tab.",
+    "Click \"Add Deposit\".",
+    "In the \"Create Deposit\" window, pick any \"Payment Method\".",
+    "Enter 10.00 in \"Deposit Amount\".",
+    "Click \"Submit Deposit\".",
+    "Switch to the first tab without reloading it.",
+    "Click the \"Bill To\" field.",
+    "Pick \"BT-S5-15 Other\".",
+    "Hover over the \"Bill To\" field."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-15 Payer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The second tab shows work order BT-S5-15."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Finance tab shows \"Add Deposit\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Create Deposit\" window opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A payment method is picked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Deposit Amount\" reads 10.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes and the Finance tab lists the $10.00 deposit."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The first tab still shows the \"Bill To\" field as it was."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Bill To list opens, because the first tab has not refreshed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The change is refused with \"This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" and its \"Open Deposits\" button; the field refreshes, still reading \"BT-S5-15 Payer\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The tooltip reads \"This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307 (S5-E2 M1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-toast.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S5-E2 \"If a deposit is taken while the page is open, a change is refused with M1 and its button, and the field refreshes.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (sign-in names the Finance tab and Add Deposit permissions the steps need)",
+    "steps": "CHANGED (step 4 filled the whole deposit form; now Add Deposit, payment method, amount, Submit Deposit, Rule 135)",
+    "results": "CHANGED (one block per new step)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S5-E2, M1; playbook \"Deposits\" (Create Deposit window labels, route only)"
+   }
+  },
+  {
+   "key": "UPD-10000727",
+   "action": "update",
+   "tms_id": 10000727,
+   "section_id": 10000031,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Change Customer with a Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "After Change Customer and Reverse, invoicing again bills the new customer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse the invoice), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data', at the test location.",
+    "Have two customers created for this test, \"BT-S6-16 Old\" and \"BT-S6-16 New\", both billing themselves (no saved \"Bill Invoices To\").",
+    "Have a work order for \"BT-S6-16 Old\" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S6-16)."
+   ],
+   "steps": [
+    "Open work order BT-S6-16.",
+    "Click Change Customer (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S6-16 New\".",
+    "Confirm the change.",
+    "Open the Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Confirm the reverse.",
+    "Click Create Invoice."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S6-16 opens for \"BT-S6-16 Old\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The customer picker opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-S6-16 New\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The work order's customer is \"BT-S6-16 New\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The existing invoice's Bill To block still names \"BT-S6-16 Old\": the invoice keeps its Bill To."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A window asks you to confirm the reverse."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The invoice is removed and work order BT-S6-16 goes back to Complete."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The new invoice's Bill To block names \"BT-S6-16 New\": invoicing again bills the new customer."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12308 (S6-N1 S6-R1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/v5-modern-invoice-2-one-party-remit.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S6-N1 \"A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (exact permissions in the sign-in line; customer and work order bullets in the suite's plain wording, same records)",
+    "steps": "CHANGED (Reverse split into click and confirm)",
+    "results": "CHANGED (one block per new step; expectations unchanged)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S6-N1, S6-R1, S11-R1; Key Decisions \"Change Customer never makes a self-billed document bill the old customer\""
+   }
+  },
+  {
+   "key": "UPD-10005322",
+   "action": "update",
+   "tms_id": 10005322,
+   "section_id": 10000031,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Change Customer with a Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Invoiced self-billed work order stays self-billed after Change Customer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse the invoice), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data'.",
+    "Have three customers created for this test: \"BT-S6-14 Old\", \"BT-S6-14 New With Default\" and \"BT-S6-14 Default Payer\".",
+    "Have \"Bill Invoices To\" saved as \"BT-S6-14 Default Payer\" on \"BT-S6-14 New With Default\"; \"BT-S6-14 Old\" has none.",
+    "Have a work order for \"BT-S6-14 Old\" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S6-14)."
+   ],
+   "steps": [
+    "Open work order BT-S6-14.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S6-14 New With Default\".",
+    "Confirm the change.",
+    "Open the Finance tab.",
+    "Click \"Reverse\" on the invoice.",
+    "Confirm the reverse.",
+    "Expand the Customer card.",
+    "Click \"Create Invoice\".",
+    "Open the new invoice's printed document."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S6-14 opens for \"BT-S6-14 Old\" with status Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The customer picker opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-S6-14 New With Default\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The work order's customer is \"BT-S6-14 New With Default\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The invoice's \"Bill To\" block still names \"BT-S6-14 Old\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A window asks you to confirm the reverse."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The invoice is removed and work order BT-S6-14 is back in Complete."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Bill To\" reads \"This customer\", not \"BT-S6-14 Default Payer\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A new invoice is created."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The new invoice's \"Bill To\" block names \"BT-S6-14 New With Default\", not \"BT-S6-14 Default Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12308 (S6-R1 S6-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-self-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S6-R1 \"...On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1).\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (exact permissions in the sign-in line)",
+    "steps": "CHANGED (Reverse split into click and confirm)",
+    "results": "CHANGED (one block per new step)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S6-R1 (\"On an Invoiced document, a self-billed Bill To stays self-billed instead\"), S6-N1"
+   }
+  },
+  {
+   "key": "UPD-10005343",
+   "action": "update",
+   "tms_id": 10005343,
+   "section_id": 10000038,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Work Order Log",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Change Customer on an invoiced bill-to work order logs its Bill To change",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (needed for the names to show as links).",
+    "Four customers exist that no other test uses: \"BT-S13-9 Branch One\" with \"Bill Invoices To\" saved as \"BT-S13-9 Payer One\", and \"BT-S13-9 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S13-9 Payer Two\".",
+    "Work order BT-S13-9 for \"BT-S13-9 Branch One\", created after its default was saved (so it bills \"BT-S13-9 Payer One\"), is Invoiced, with no deposit, payment or credit."
+   ],
+   "steps": [
+    "Open work order BT-S13-9.",
+    "Expand its Customer card.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S13-9 Branch Two\".",
+    "Confirm the change.",
+    "Open the Work Order Log from the work order's menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S13-9 opens, Invoiced."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S13-9 Payer One\" and is locked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Change Customer window opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"BT-S13-9 Branch Two\" is picked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The work order's customer is \"BT-S13-9 Branch Two\", and the locked \"Bill To\" field still reads \"BT-S13-9 Payer One\", the invoice's Bill To."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The log shows the customer change from \"BT-S13-9 Branch One\" to \"BT-S13-9 Branch Two\".",
+      "It also shows a \"Bill To changed\" entry from \"BT-S13-9 Payer One\" to \"BT-S13-9 Payer Two\", each a link."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12315, SV-12308, SV-12307 (S13-R3 S6-R1 S6-N1 S5-R1a)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-log.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S13-N2 \"Without 'Customers → View', the names show without links.\" The case expects links.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (sign-in adds 'Customers → View': without it the log names show without links, S13-N2, so the step 6 result could not pass)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED",
+    "sources": "PRD v27 S13-R3, S13-N2, S6-N1, S5-R1a"
+   }
+  },
+  {
+   "key": "UPD-10000880",
+   "action": "update",
+   "tms_id": 10000880,
+   "section_id": 10000046,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A credit on an invoice from before the release lowers that customer's sales",
+   "preconditions": [
+    "Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can issue credits and open reports, on the production test account at \"Location A\", right after the Bill To release.",
+    "Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the credit issued today cannot fall on another day.",
+    "Customer \"BT-REL-3 Fleet\" exists on production. Work order BT-REL-3 for it was invoiced before the release for two parts: \"BT-REL-3 Part One\" at $260.00 and \"BT-REL-3 Part Two\" at $40.00 ($300.00 before tax), and is not paid.",
+    "\"BT-REL-3 Fleet\" has no other sales today, so its sales figure for today comes only from this credit."
+   ],
+   "steps": [
+    "Open the shop's sales report that lists sales by customer, for today.",
+    "Open work order BT-REL-3's Finance tab.",
+    "Click the invoice's three-dot menu.",
+    "Click \"Issue Credit\".",
+    "Under \"Parts to return\", tick \"BT-REL-3 Part Two\" only.",
+    "Pick \"Store Credit\" as the outcome.",
+    "Save the credit.",
+    "Open the same sales report for today again."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The report opens; note the sales of \"BT-REL-3 Fleet\" for today ($0.00 if it has no line)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Finance tab shows the invoice."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The menu shows \"Issue Credit\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The credit window opens and lists \"BT-REL-3 Part One\" and \"BT-REL-3 Part Two\" under \"Parts to return\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Only \"BT-REL-3 Part Two\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Store Credit\" is picked."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes and a credit of $40.00 is issued on the invoice."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The sales of \"BT-REL-3 Fleet\" for today are $40.00 lower than in step 1 ($0.00 − $40.00 = −$40.00 when step 1 showed no line). No other customer's line moved."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - runs on production after the Bill To release, against an invoice made before it",
+   "refs": "SV-12289 (RELEASE-CREDITS)",
+   "pictures": [],
+   "held": true,
+   "hold_reason": "runs on production after the Bill To release, against an invoice made before it",
+   "basis": "PRD v27 Release day: \"Credits on invoices created before release keep today's revenue attribution.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (step 3 said \"the way credits from an invoice are issued today\"; now the route a tester follows, one action per step)",
+    "results": "CHANGED (one block per new step; the $40.00 and sales results unchanged)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CONFIRMED (HOLD, runs on production after the release)",
+    "sources": "PRD v27 Release day \"Credits on invoices created before release keep today's revenue attribution.\"; Key Decisions (credit revenue); playbook \"Issue credit\" (route only)"
+   }
+  },
+  {
+   "key": "UPD-10005484",
+   "action": "update",
+   "tms_id": 10005484,
+   "section_id": 10000046,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
+   "owner_format": "ours (Bill To shape)",
+   "title": "On release day a payment after Change Customer settles the original's invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed to take a payment) and 'See Financial Data', on the production test account at \"Location A\", right after the Bill To release.",
+    "Customers \"BT-REL-12 Original\" and \"BT-REL-12 New\" exist on production, each billing itself.",
+    "Work order BT-REL-12, for \"BT-REL-12 Original\", was invoiced for $100.00 before the release, billing itself, with nothing paid on it."
+   ],
+   "steps": [
+    "Open work order BT-REL-12.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-REL-12 New\".",
+    "Confirm the change.",
+    "Open the Finance tab.",
+    "Click \"New Payment\".",
+    "Pick any payment method.",
+    "Enter 100.00 as the payment amount.",
+    "Click \"Make Payment\".",
+    "Open the Payments tab of \"BT-REL-12 Original\".",
+    "Open the Payments tab of \"BT-REL-12 New\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-REL-12 opens, Invoiced, for \"BT-REL-12 Original\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Change Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-REL-12 New\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Customer card shows \"BT-REL-12 New\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Finance tab shows the $100.00 invoice with Balance $100.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The payment window opens for the invoice."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A payment method is picked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The amount reads 100.00."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The payment is recorded with no error, and the invoice shows Balance $0.00 ($100.00 − $100.00)."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The $100.00 payment for work order BT-REL-12's invoice is listed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "No payment for work order BT-REL-12's invoice is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - runs on production after the Bill To release, against an invoice made before it",
+   "refs": "SV-12312, SV-12308 (S10-R4 S6-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png"
+   ],
+   "held": true,
+   "hold_reason": "runs on production after the Bill To release, against an invoice made before it",
+   "basis": "PRD v27 Release day: \"A payment on an invoice its own customer owes now settles it on that customer's account even after Change Customer moved the work order to someone else.\"",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (exact permission for taking a payment)",
+    "steps": "CHANGED (step 6 recorded a whole payment in one step; now New Payment, method, amount, Make Payment)",
+    "results": "CHANGED (one block per new step; result unchanged)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CONFIRMED (HOLD, production after the release)",
+    "sources": "PRD v27 Release day item 9, S10-R4; playbook \"Create a payment\" (route only)"
+   }
+  },
+  {
+   "key": "UPD-10000826",
+   "action": "update",
+   "tms_id": 10000826,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "An internal work order shows no Bill To field, while a billable work order does",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a customer created for this test, \"BT-S15-1 Internal Shop\", flagged as an internal customer (Edit Customer, then Internal customer), with an asset \"BT-S15-1 Shop Truck\".",
+    "Have a billable customer created for this test, \"BT-S15-1 Fleet\", that bills itself and has an asset \"BT-S15-1 Unit\".",
+    "Have an Estimate work order for \"BT-S15-1 Internal Shop\" on \"BT-S15-1 Shop Truck\" (work order BT-S15-1-1), and an Estimate work order for \"BT-S15-1 Fleet\" on \"BT-S15-1 Unit\" (work order BT-S15-1-2), so the field can be seen on a billable work order."
+   ],
+   "steps": [
+    "Open work order BT-S15-1-2.",
+    "Expand its Customer card.",
+    "Open work order BT-S15-1-1.",
+    "Expand its Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-1-2 opens for \"BT-S15-1 Fleet\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Customer card shows a \"Bill To\" field under Authorizer, reading \"This customer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S15-1-1 opens for \"BT-S15-1 Internal Shop\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Customer card shows Authorizer, and no \"Bill To\" field."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-self-card.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p2-wo-self-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10000827",
+   "action": "update",
+   "tms_id": 10000827,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "No Charge hides the Bill To, and converting back drops the picked payer",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S15-2 Fleet\", with no saved \"Bill Invoices To\" and an asset \"BT-S15-2 Unit\", and \"BT-S15-2 Payer\".",
+    "Have an Approved work order for \"BT-S15-2 Fleet\" on \"BT-S15-2 Unit\" whose \"Bill To\" was picked by hand as \"BT-S15-2 Payer\", holding no deposit (work order BT-S15-2)."
+   ],
+   "steps": [
+    "Open work order BT-S15-2.",
+    "Expand the Customer card.",
+    "Convert work order BT-S15-2 with \"Convert to No Charge\".",
+    "Expand the Customer card.",
+    "Convert work order BT-S15-2 back with \"Convert to Billable\".",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-2 opens for \"BT-S15-2 Fleet\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-2 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S15-2 is No Charge."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Customer card shows Authorizer, and no \"Bill To\" field."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S15-2 is billable again."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field shows again and reads \"This customer\"; \"BT-S15-2 Payer\" did not come back."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R1 S15-R2 S15-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p2-wo-self-card.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-self-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10000828",
+   "action": "update",
+   "tms_id": 10000828,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Converting a No Charge work order back to billable starts from the default",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S15-3 Branch\" (with an asset \"BT-S15-3 Unit\"), \"BT-S15-3 Parent\" and \"BT-S15-3 Other Payer\"; \"BT-S15-3 Branch\" has \"Bill Invoices To\" saved as \"BT-S15-3 Parent\".",
+    "Have an Approved work order for \"BT-S15-3 Branch\" on \"BT-S15-3 Unit\" whose \"Bill To\" was picked by hand as \"BT-S15-3 Other Payer\", holding no deposit (work order BT-S15-3)."
+   ],
+   "steps": [
+    "Open work order BT-S15-3.",
+    "Expand the Customer card.",
+    "Convert work order BT-S15-3 with \"Convert to No Charge\".",
+    "Convert work order BT-S15-3 back with \"Convert to Billable\".",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-3 opens for \"BT-S15-3 Branch\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-3 Other Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S15-3 is No Charge."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Work order BT-S15-3 is billable again."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-3 Parent\", not \"BT-S15-3 Other Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R2 S15-R3)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10000829",
+   "action": "update",
+   "tms_id": 10000829,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Changing to an internal customer removes the Bill To, even one picked by hand",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S15-4 Fleet\" (billable, with an asset \"BT-S15-4 Unit\"), \"BT-S15-4 Payer\" and \"BT-S15-4 Internal Shop\", flagged as an internal customer (Edit Customer, then Internal customer).",
+    "Have an Approved work order for \"BT-S15-4 Fleet\" on \"BT-S15-4 Unit\" whose \"Bill To\" was picked by hand as \"BT-S15-4 Payer\", holding no deposit (work order BT-S15-4)."
+   ],
+   "steps": [
+    "Open work order BT-S15-4.",
+    "Expand the Customer card.",
+    "Click Change Customer (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S15-4 Internal Shop\".",
+    "Confirm the change.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-4 opens for \"BT-S15-4 Fleet\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-4 Payer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The customer picker opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"BT-S15-4 Internal Shop\" is picked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The work order's customer is \"BT-S15-4 Internal Shop\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Customer card names \"BT-S15-4 Internal Shop\" as the customer and shows Authorizer, and no \"Bill To\" field."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R1 S15-R2)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p2-wo-self-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10000830",
+   "action": "update",
+   "tms_id": 10000830,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "An internal customer is never offered in the Bill To list",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have three customers created for this test: \"BT-S15-5 Fleet\" (billable, bills itself, with an asset \"BT-S15-5 Unit\"), \"BT-S15-5 Payer\" (billable) and \"BT-S15-5 Internal Shop\", flagged as an internal customer (Edit Customer, then Internal customer). No other customer's name contains \"BT-S15-5\".",
+    "Have an Estimate work order for \"BT-S15-5 Fleet\" on \"BT-S15-5 Unit\" that bills itself (work order BT-S15-5)."
+   ],
+   "steps": [
+    "Open work order BT-S15-5.",
+    "Expand the Customer card.",
+    "In the \"Bill To\" field, type \"BT-S15-5\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-5 opens for \"BT-S15-5 Fleet\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field under Authorizer reads \"This customer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list shows \"BT-S15-5 Fleet (this customer)\" first and includes \"BT-S15-5 Payer\".",
+      "\"BT-S15-5 Internal Shop\" is not listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R4)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo-billto-search.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10000831",
+   "action": "update",
+   "tms_id": 10000831,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Billing a payer does not make a billable work order internal",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two billable customers created for this test: \"BT-S15-6 Fleet\", which bills itself and has an asset \"BT-S15-6 Unit\", and \"BT-S15-6 Payer\".",
+    "Have an Approved work order for \"BT-S15-6 Fleet\" on \"BT-S15-6 Unit\" that bills itself and holds no deposit (work order BT-S15-6)."
+   ],
+   "steps": [
+    "Open work order BT-S15-6.",
+    "Expand the Customer card.",
+    "In the \"Bill To\" field, pick \"BT-S15-6 Payer\".",
+    "Reload the page.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S15-6 opens for \"BT-S15-6 Fleet\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"This customer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-6 Payer\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Work order BT-S15-6 opens again."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Bill To\" field still shows and reads \"BT-S15-6 Payer\", so work order BT-S15-6 is still billable (an internal work order shows no \"Bill To\" field), and \"BT-S15-6 Fleet\" is still its customer."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R5)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10005911",
+   "action": "update",
+   "tms_id": 10005911,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Making a payer internal is refused while it is another customer's default",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+    "Have a customer created for this test, \"BT-S15-8 Payer\", billable (not internal), and not the Bill To on any work order or part sale.",
+    "Have a customer created for this test, \"BT-S15-8 Branch\", with \"Bill Invoices To\" saved as \"BT-S15-8 Payer\", so the payer is another customer's default."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-8 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Open the customer page of \"BT-S15-8 Payer\" again.",
+    "Click \"Edit Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The card shows a \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast reads \"BT-S15-8 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\"",
+      "The customer is not saved."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The page opens and still shows the \"Pays for\" counter showing 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked: the customer was not made internal."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R6 I1 S15-R4)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10005912",
+   "action": "update",
+   "tms_id": 10005912,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Making a payer internal is refused while it bills an open work order",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S15-9 Fleet\" (billable, bills itself, with an asset \"BT-S15-9 Unit\") and \"BT-S15-9 Payer\" (billable, not internal, and no customer's saved default).",
+    "Have an Estimate work order for \"BT-S15-9 Fleet\" on \"BT-S15-9 Unit\" whose \"Bill To\" was picked as \"BT-S15-9 Payer\" (work order BT-S15-9)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-9 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Open work order BT-S15-9.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S15-9 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast reads \"BT-S15-9 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\"",
+      "The customer is not saved."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Work order BT-S15-9 opens for \"BT-S15-9 Fleet\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field still reads \"BT-S15-9 Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R6 I1 S15-R4)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10005923",
+   "action": "update",
+   "tms_id": 10005923,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "Making a payer internal is refused while it bills an open part sale",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Part sales → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S15-10 Fleet\" (billable, bills itself) and \"BT-S15-10 Payer\" (billable, not internal, no customer's saved default, and not the Bill To on any work order).",
+    "Have an open part sale for \"BT-S15-10 Fleet\" whose \"Bill To\" was picked as \"BT-S15-10 Payer\" (part sale BT-S15-10)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-10 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Open part sale BT-S15-10.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S15-10 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast reads \"BT-S15-10 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal.\"",
+      "The customer is not saved."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Part sale BT-S15-10 opens for \"BT-S15-10 Fleet\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Bill To\" field still reads \"BT-S15-10 Payer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317 (S15-R6 I1)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10005924",
+   "action": "update",
+   "tms_id": 10005924,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "ours (Bill To shape)",
+   "title": "A payer billed only on an invoiced work order can be made internal",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S15-11 Fleet\" (billable, bills itself, with an asset \"BT-S15-11 Unit\") and \"BT-S15-11 Payer\" (billable, not internal, no customer's saved default).",
+    "Have a work order for \"BT-S15-11 Fleet\" on \"BT-S15-11 Unit\" whose \"Bill To\" was picked as \"BT-S15-11 Payer\", then invoiced (work order BT-S15-11). \"BT-S15-11 Payer\" is the Bill To on no other work order or part sale."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-11 Payer\".",
+    "Click \"Edit Customer\".",
+    "Tick \"Internal customer\".",
+    "Click \"Save\".",
+    "Click \"Edit Customer\".",
+    "Click \"Cancel\".",
+    "Open work order BT-S15-11.",
+    "Expand the Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S15-11 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" not ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Internal customer\" is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and no error toast shows: the customer is saved."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Edit Customer opens with \"Internal customer\" ticked: the customer is now internal."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Work order BT-S15-11 opens for \"BT-S15-11 Fleet\", invoiced."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S15-11 Payer\": the invoice keeps its Bill To."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317, SV-12307 (S15-R6 S5-R1a)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 Story 15 Dependency: \"If Internal Work Orders is in when Bill To is built, this story ships with Bill To. If not, it is deferred...\" Internal Work Orders ships on its own in 26.50.0 on 10 Dec 2026, before Bill To (SV-13498: Bill To ships in a later release), and Bill To's developer is building S15-R6/I1 into the Bill To build (Chris Ward, sheet answer 30, 8 Dec), so the deferral branch no longer applies: Story 15 ships with Bill To and these cases run on the Bill To build like any other case.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED (the \"Use a build that has Internal Work Orders\" line still applies; any build from release 26.50.0 has it)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED against PRD v27 Story 15 (S15-R1..R6, I1)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (HOLD released: Story 15 is no longer deferred, see basis)",
+    "sources": "PRD v27 Story 15 Dependency; SV-13236 condition; tech plan Q8 and Phase 9; Slack #release-comms-26-50-0 (IWO ships 10 Dec 2026)"
+   },
+   "recommend_section_id": 10000049,
+   "recommend_note": "Move back from \"Held on Internal Work Orders - 26.50.0\" (10000190) to \"Internal and No Charge work orders\" (10000049) once 26.50.0 is out, if the QA lead agrees (his 9 Dec folder rule)."
+  },
+  {
+   "key": "UPD-10005187",
+   "action": "update",
+   "tms_id": 10005187,
+   "section_id": 10000190,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Held on Internal Work Orders - 26.50.0",
+   "owner_format": "Vladimir Tomovic (his format kept, Rule 143)",
+   "title": "Bill Invoices To in Edit Customer never offers an internal customer",
+   "preconditions": [
+    "Use a build that has Internal Work Orders (internal customers and No Charge work orders).",
+    "Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+    "Have three customers created for this test: \"BT-S15-7 Fleet\" (billable, bills itself), \"BT-S15-7 Payer\" (billable) and \"BT-S15-7 Internal Shop\", flagged as an internal customer (Edit Customer, then Internal customer). No other customer's name contains \"BT-S15-7\"."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S15-7 Fleet\".",
+    "Open its Edit Customer window.",
+    "In the \"Bill Invoices To\" field, type \"BT-S15-7\".",
+    "Close the window without saving."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The window shows the \"Bill Invoices To\" field reading \"This customer\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-S15-7 Payer\" is listed and \"BT-S15-7 Internal Shop\" is not."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12317, SV-12304 (S15-R4 S2-R1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p1-edit-customer-buda-search.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Same as the other Story 15 cases. Owner: Vladimir Tomovic (created_by 2): Rule 123 permission from the QA lead needed before the edit; format kept (Rule 143).",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (only words changed in Vladimir Tomovic's case: the HOLD line, Rule 143)",
+    "sources": "as the other Story 15 cases"
+   },
+   "recommend_section_id": 10000049,
+   "needs_permission": "Rule 123 (case created by Vladimir Tomovic)"
+  },
+  {
+   "key": "NEW-S5-22",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Deposits from two customers lock the Bill To and open the larger holder",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "The shop uses the customer portal, and the portal runs the release with Bill To support.",
+    "Have four customers created for this test: \"BT-S5-22 Branch One\" with \"Bill Invoices To\" saved as \"BT-S5-22 Alder Payer\", and \"BT-S5-22 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S5-22 Zinnia Payer\".",
+    "Have work order BT-S5-22 for \"BT-S5-22 Branch One\", created after its default was saved (so it bills \"BT-S5-22 Alder Payer\"), with one labor line of $100.00, Complete, with no deposit. Set it up as an Admin in this order:",
+    "On its Finance tab, create a customer portal deposit link for $25.00, then click \"Create Invoice\".",
+    "Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-22 Branch Two\" and confirm, so its \"Bill To\" moves to \"BT-S5-22 Zinnia Payer\" while the invoice still bills \"BT-S5-22 Alder Payer\".",
+    "In a second browser or a private window, open the deposit link and pay the $25.00 with a test card: the deposit is recorded from \"BT-S5-22 Alder Payer\", who owes the invoice.",
+    "On the Finance tab, click \"Reverse\" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from \"BT-S5-22 Alder Payer\" still held.",
+    "On the Finance tab, take a $40.00 deposit with \"Add Deposit\" and \"Submit Deposit\": it is recorded from \"BT-S5-22 Zinnia Payer\", the Bill To now."
+   ],
+   "steps": [
+    "Open work order BT-S5-22.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-22 opens for \"BT-S5-22 Branch Two\" with status Complete."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-22 Zinnia Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has $65.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To.\" ($25.00 + $40.00 = $65.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with \"Open Deposits\" and \"Close\". No customer list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Deposits tab of \"BT-S5-22 Zinnia Payer\" opens, the customer holding the larger share ($40.00 of $65.00), and lists the $40.00 deposit for work order BT-S5-22."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307, SV-12318 (S5-R4 S5-R5 S5-R6 S5-R7 M1 S16-R7)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-toast.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "NEW (gap): no case covered deposits from more than one customer. PRD v27 S5-R7 \"M1 names the total not reversed and the customer it was taken from, or \"[N] customers\" when there are several.\"; M1 row \"Deposits from more than one customer: [customer] reads \"[N] customers\"\"; S5-R6 \"Open Deposits\" opens the Deposits tab of the customer holding the largest share of the deposits.\" Setup route as in case 10005521 (SV-13232 check, tech plan D18/D21)."
+  },
+  {
+   "key": "NEW-S5-23",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Locked Bill To - invoiced and deposits",
+   "section_id": 10000030,
+   "owner_format": "ours (Bill To shape)",
+   "title": "On a tie between deposit holders Open Deposits opens the first A to Z",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.",
+    "The shop uses the customer portal, and the portal runs the release with Bill To support.",
+    "Have four customers created for this test: \"BT-S5-23 Branch One\" with \"Bill Invoices To\" saved as \"BT-S5-23 Alder Payer\", and \"BT-S5-23 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S5-23 Zinnia Payer\".",
+    "Have work order BT-S5-23 for \"BT-S5-23 Branch One\", created after its default was saved (so it bills \"BT-S5-23 Alder Payer\"), with one labor line of $100.00, Complete, with no deposit. Set it up as an Admin in this order:",
+    "On its Finance tab, create a customer portal deposit link for $25.00, then click \"Create Invoice\".",
+    "Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-23 Branch Two\" and confirm, so its \"Bill To\" moves to \"BT-S5-23 Zinnia Payer\" while the invoice still bills \"BT-S5-23 Alder Payer\".",
+    "In a second browser or a private window, open the deposit link and pay the $25.00 with a test card: the deposit is recorded from \"BT-S5-23 Alder Payer\", who owes the invoice.",
+    "On the Finance tab, click \"Reverse\" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from \"BT-S5-23 Alder Payer\" still held.",
+    "On the Finance tab, take a $25.00 deposit with \"Add Deposit\" and \"Submit Deposit\": it is recorded from \"BT-S5-23 Zinnia Payer\", the Bill To now."
+   ],
+   "steps": [
+    "Open work order BT-S5-23.",
+    "Expand the Customer card.",
+    "Hover over the \"Bill To\" field.",
+    "Click the \"Bill To\" field.",
+    "Click \"Open Deposits\" in the toast."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S5-23 opens for \"BT-S5-23 Branch Two\" with status Complete."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S5-23 Zinnia Payer\" and is read-only."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"This work order has $50.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To.\" ($25.00 + $25.00 = $50.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An error toast shows the same words with \"Open Deposits\" and \"Close\". No customer list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Deposits tab of \"BT-S5-23 Alder Payer\" opens: both customers hold $25.00, and \"BT-S5-23 Alder Payer\" comes first A to Z, although \"BT-S5-23 Zinnia Payer\" is the current Bill To.",
+      "It lists the $25.00 deposit for work order BT-S5-23."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12307, SV-12318 (S5-R5 S5-R6 S5-R7 M1 S16-R7)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-toast.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "NEW (gap): PRD v27 S5-R6 \"On a tie, it opens the first of those customers A to Z.\" (added in v19), never tested."
+  }
+ ]
+}

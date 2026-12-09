@@ -1,0 +1,375 @@
+10000861 API - Public API B | Public API work orders and invoices add the Bill To and keep the customer fields
+10000864 API - Public API B | Public API lists filter by Bill To and refuse a malformed id
+10000866 API - Public API B | The Public API per-customer invoice list stays by the customer the work was for
+10000868 API - Public API B | The Public API changelog announces the Bill To addition
+10000869 API - Public API B | Public API refuses an invoice when the Bill To is on Credit Hold or needs a PO
+10000871 API - Public API B | Public API cannot set a work order's Bill To or read a customer's saved default
+10005349 API - Public API B | A work order created through the Public API starts billed to the saved default
+10005350 API - Public API B | The Public API accepts a Bill To contact as authorizer and refuses others
+10000848 AccountingHub | A bill-to invoice reaches AccountingHub and its AR aging under the payer
+10000850 AccountingHub | Reverse keeps the AccountingHub reversal and the new invoice arrives as new
+10000851 AccountingHub | A deposit, invoice and payment reach AccountingHub under the payer's account
+10000852 AccountingHub | A self-billed invoice reaches AccountingHub on its own customer
+10005190 AccountingHub | A credit from a payer's invoice reaches AccountingHub under the payer
+10000813 Asset Work Orders  | The asset Work Orders tab lists every owner's work orders at this location
+10000816 Asset Work Orders  | The Customer chip lists customers and Bill Tos A to Z and filters by either
+10000819 Asset Work Orders  | The Customer chip offers search only once it has more than 8 options
+10000823 Asset Work Orders  | The Customer filter resets when another asset is opened
+10000824 Asset Work Orders  | Adding Imported to the Status filter disables and clears the Customer filter
+10000825 Asset Work Orders  | The Bill To column shows even before the rows that bill someone else load
+10001742 Asset Work Orders  | Design: Long names stay in their asset tab cells and nothing moves sideways
+10005344 Asset Work Orders  | The Customer filter is not remembered when you come back to the same asset
+10000687 Authorizer list wh | Authorizer shows the customer's contacts first, then the payer's
+10000688 Authorizer list wh | A payer's contact saved as Authorizer prints as the authorizer on the estimate
+10000689 Authorizer list wh | A new Bill To clears a payer's contact as Authorizer but keeps the customer's
+10000690 Authorizer list wh | Change Customer clears an Authorizer who is a contact of a Bill To that stays
+10000691 Authorizer list wh | Authorizer has one line per contact until someone else pays
+10000693 Authorizer list wh | A contact of a customer that is no longer the Bill To is refused as Authorizer
+10000694 Authorizer list wh | On a phone the Authorizer list shows the payer's contacts with its name
+10001733 Authorizer list wh | Long and unusual names stay inside the Authorizer list and the deposit toast
+10005171 Authorizer list wh | On a part sale, Authorizer lists the customer's then the payer's contacts
+10005172 Authorizer list wh | A Bill To contact saved as Authorizer prints as the authorizer on the invoice
+10000642 Bill Invoices To i | New Customer offers Bill Invoices To and saves the pick with the window's Save
+10000644 Bill Invoices To i | Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save
+10000649 Bill Invoices To i | New Customer hides an empty Address 2 behind a + and the x clears and hides it
+10000650 Bill Invoices To i | Removing Address 2 in Edit Customer saves nothing until Save
+10000652 Bill Invoices To i | Edit Customer shows Address 2 when only Address 2 holds a value
+10000653 Bill Invoices To i | Without AP/AR Data access New Customer has no Bill Invoices To field
+10000654 Bill Invoices To i | Without AP/AR Data access Edit Customer hides the field and keeps the default
+10000655 Bill Invoices To i | Neither customer window offers Counter Sale in Bill Invoices To
+10001729 Bill Invoices To i | New Customer: fields stay put when Address 2 or the list opens
+10005312 Bill Invoices To i | Counter Sale's Edit Customer window has no Bill Invoices To field
+10000657 Bill To on the wor | Work order Bill To saves a picked payer at once and resets with this customer
+10000658 Bill To on the wor | Part sale Bill To saves a picked payer at once and resets with this customer
+10000659 Bill To on the wor | A work order billed to someone else shows the payer's name in Bill To
+10000660 Bill To on the wor | The Bill To list starts with this customer, sorts A to Z and narrows by typing
+10000661 Bill To on the wor | The Bill To list shows at most the first 50 matching customers, A to Z
+10000666 Bill To on the wor | New Work Order and New Part Sale show no Bill To and start billed to the default
+10000668 Bill To on the wor | A new work order and part sale for a customer with no default bill it
+10000671 Bill To on the wor | Splitting a work order copies its Bill To to the new work order
+10000672 Bill To on the wor | Splitting a part sale copies its Bill To to the new part sale
+10000673 Bill To on the wor | Reopening a paid work order copies its Bill To to the new work order
+10000674 Bill To on the wor | A Counter Sale work order and part sale can bill any other customer
+10000677 Bill To on the wor | Without Work orders Create & Edit the Bill To is read-only or hidden
+10000679 Bill To on the wor | Part sales Create & Edit alone is enough to change a part sale's Bill To
+10000680 Bill To on the wor | Work orders Create & Edit alone is enough to change a part sale's Bill To
+10000681 Bill To on the wor | Without either Create & Edit right a part sale's Bill To is read-only or hidden
+10000682 Bill To on the wor | In history mode the Bill To is read-only with no lock message
+10000684 Bill To on the wor | A Declined work order's Bill To can still be changed
+10000685 Bill To on the wor | On a phone the work order Details show the same Bill To field, set by tapping
+10000686 Bill To on the wor | Long and unusual Bill To names stay inside the card and the list
+10005313 Bill To on the wor | The current Bill To keeps its A to Z place in the Bill To list
+10005314 Bill To on the wor | A work order made from a due maintenance service starts billed to the default
+10005472 Bill To on the wor | A current Bill To outside the first 50 matches is listed second
+10005473 Bill To on the wor | A long Bill To name ends in "..." and hovering shows the full name
+10005474 Bill To on the wor | On a phone, tapping a long Bill To name shows the full name
+10000719 Change Customer wi | Change Customer moves a self-billed work order to the new customer's default
+10000721 Change Customer wi | A Bill To from the old customer's default follows to the new customer's default
+10000722 Change Customer wi | Change Customer on an invoiced work order: the invoice keeps the old payer
+10000723 Change Customer wi | Change Customer keeps a Bill To that was picked on purpose
+10000725 Change Customer wi | With a deposit held, Change Customer goes through when the Bill To stays
+10000727 Change Customer wi | After Change Customer and Reverse, invoicing again bills the new customer
+10000728 Change Customer wi | Invoiced, picked Bill To: Change Customer keeps the payer on both invoices
+10005173 Change Customer wi | With a deposit held, a contact-only Change Customer goes through
+10005174 Change Customer wi | Change Customer on a part sale moves a default Bill To to the new default
+10005318 Change Customer wi | Change Customer to a customer with no default keeps the work order self-billed
+10005319 Change Customer wi | A Bill To from the old default goes to a new customer that has no default
+10005320 Change Customer wi | Changing to the customer that was the picked Bill To makes it self-billed
+10005321 Change Customer wi | With a deposit held, Change Customer is refused when the Bill To would change
+10005322 Change Customer wi | Invoiced self-billed work order stays self-billed after Change Customer
+10005323 Change Customer wi | Change Customer on a part sale keeps a Bill To picked on purpose
+10000832 Customer portal | The payer's portal contact can pay its invoice and sees no other job
+10000833 Customer portal | The customer's contact sees bill-to invoices read-only and pays only its own
+10000834 Customer portal | The invoice created email goes to the payer's portal contact, not the customer's
+10000837 Customer portal | A deposit link paid after the Bill To changed is refused and records nothing
+10000838 Customer portal | A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab
+10000839 Customer portal | A self-billed customer's portal contact sees Pay and no Billed to line
+10005188 Customer portal | The payer's portal contact pays several invoices, including one for other work
+10005345 Customer portal | A deposit link paid after Change Customer on an invoiced work order goes through
+10000753 Customer, Bill To  | An invoice billed to someone else prints Customer, Bill To and Remit boxes
+10000755 Customer, Bill To  | An estimate billed to someone else prints Customer, Bill To and Remit boxes
+10000758 Customer, Bill To  | The Customer block drops missing address parts and prints the name alone
+10000762 Customer, Bill To  | A part sale invoice with a vehicle prints no unit or model in the Customer box
+10000763 Customer, Bill To  | A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes
+10000764 Customer, Bill To  | A batch invoice gives only the invoice billed to someone else a Customer block
+10000766 Customer, Bill To  | A self-billed invoice keeps one joined Bill To and Remit box
+10000767 Customer, Bill To  | An invoice created before the release prints no Customer block after it
+10000926 Customer, Bill To  | Modern prints no Remit Payment To box when the location has no Remit To
+10000935 Customer, Bill To  | A batch invoice prints no Remit Payment To when the location has no Remit To
+10001759 Customer, Bill To  | An invoice keeps its saved customer name and address after a rename
+10001762 Customer, Bill To  | Design: Long and special-character names stay inside their address blocks
+10005175 Customer, Bill To  | A self-billed invoice keeps one Bill To block after Change Customer
+10005176 Customer, Bill To  | A payer with the same name as the customer still gets a separate Customer block
+10005333 Customer, Bill To  | Legacy invoice billed to someone else prints Customer, centered Bill To, Remit
+10005334 Customer, Bill To  | Legacy estimate billed to someone else prints Customer, centered Bill To, Remit
+10005335 Customer, Bill To  | An estimate's Customer block shows the customer's current address
+10005336 Customer, Bill To  | Legacy part sale invoice with a vehicle prints the Customer block without unit
+10005337 Customer, Bill To  | Legacy part sale invoice without a vehicle prints the three address blocks
+10005338 Customer, Bill To  | On legacy a Customer block moves no existing block and Remit stays in place
+10005339 Customer, Bill To  | Legacy fills Remit Payment To with the shop's details when no Remit To is set
+10005478 Customer, Bill To  | Modern invoice keeps province and postal code together in every block
+10005479 Customer, Bill To  | Legacy invoice keeps province and postal code together in every block
+10000794 Deleting a custome | Deleting a customer that is a default opens Delete Customer, and Cancel keeps it
+10000795 Deleting a custome | Remove As Default Bill To clears both defaults and returns to the Confirmation
+10000800 Deleting a custome | After Remove As Default Bill To, deleting again removes the payer
+10000802 Deleting a custome | A customer that is the Bill To on a work order cannot be deleted
+10000803 Deleting a custome | A customer that is the Bill To on a part sale cannot be deleted
+10000804 Deleting a custome | A payer on a work order gets the work order refusal before Delete Customer
+10000805 Deleting a custome | Without AP/AR Data, Delete Customer has no Remove As Default Bill To
+10000806 Deleting a custome | Without Customers Create & Edit, Delete Customer has no Remove button
+10001739 Deleting a custome | Design: Long and special-character names stay inside the Delete Customer windows
+10005185 Deleting a custome | A payer with a contact gets the contact refusal before Delete Customer
+10005910 Deleting a custome | Delete Customer names the first three dependents A to Z and how many more
+10005922 Deleting a custome | Delete Customer names all three dependents A to Z when there are three
+10005355 Design — how it lo | Design: New Customer shows Bill Invoices To in its place, reading This customer
+10005356 Design — how it lo | Design: New Customer Bill Invoices To list shows the typed name first
+10005357 Design — how it lo | Design: Typing in Bill Invoices To narrows the list, this customer stays first
+10005358 Design — how it lo | Design: Edit Customer shows the saved Bill Invoices To and its help line
+10005359 Design — how it lo | Design: Edit Customer list keeps the current pick in its A to Z place
+10005360 Design — how it lo | Design: Counter Sale customer's Edit Customer has no Bill Invoices To field
+10005361 Design — how it lo | Design: Customer card shows the Bill Invoices To line with Change under IBS
+10005362 Design — how it lo | Design: A customer that bills itself shows no Bill Invoices To line
+10005363 Design — how it lo | Design: Bill Invoices To window shows its help line, field and Save
+10005364 Design — how it lo | Design: Pays for counter sits beside Contacts and Assets with a blue number
+10005365 Design — how it lo | Design: Pays for tooltip reads Customers billed to this customer by default
+10005366 Design — how it lo | Design: Pays for window lists each customer as a link with Close
+10005367 Design — how it lo | Design: New Customer has no Bill Invoices To field without AP/AR access
+10005368 Design — how it lo | Design: Card shows Bill Invoices To without Change for a user without AP/AR
+10005369 Design — how it lo | Design: Customer page on a phone shows Bill Invoices To and Change
+10005370 Design — how it lo | Design: Payer's page on a phone shows its own Bill Invoices To and Pays for
+10005371 Design — how it lo | Design: Work order Customer card shows Bill To This customer under Authorizer
+10005372 Design — how it lo | Design: Bill To search keeps this customer first and never shows an empty list
+10005373 Design — how it lo | Design: Picking a Bill To saves at once with no message
+10005374 Design — how it lo | Design: Authorizer list shows each contact's customer on a second line
+10005375 Design — how it lo | Design: Authorizer list has one line per contact when the customer pays
+10005376 Design — how it lo | Design: Part sale Customer card shows Bill To under Authorizer
+10005377 Design — how it lo | Design: New Work Order window has no Bill To
+10005378 Design — how it lo | Design: Work order on a phone shows Bill To under Authorizer
+10005379 Design — how it lo | Design: Work Order Log shows Bill To changed with both customers as links
+10005380 Design — how it lo | Design: Invoiced Bill To shows the Invoiced tooltip
+10005381 Design — how it lo | Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice
+10005382 Design — how it lo | Design: Deposit-held Bill To shows the deposit tooltip
+10005383 Design — how it lo | Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits
+10005384 Design — how it lo | Design: Deposit toast has no Open Deposits for a user without AP/AR
+10005385 Design — how it lo | Design: Tapping a deposit-held Bill To on a phone shows the toast
+10005386 Design — how it lo | Design: Credit Hold banner and pill show on the work order
+10005387 Design — how it lo | Design: Change Bill To opens the card's Bill To list
+10005388 Design — how it lo | Design: Modern invoice billed to someone else prints three boxes in one row
+10005389 Design — how it lo | Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit
+10005390 Design — how it lo | Design: Modern invoice billed to someone else with no Remit To prints two boxes
+10005391 Design — how it lo | Design: Legacy invoice with no Remit To fills Remit Payment To with the shop
+10005392 Design — how it lo | Design: Modern estimate billed to someone else prints the same three boxes
+10005393 Design — how it lo | Design: Modern part sale invoice billed to someone else prints the three boxes
+10005394 Design — how it lo | Design: Legacy estimate billed to someone else follows the legacy row
+10005395 Design — how it lo | Design: Legacy part sale invoice billed to someone else follows the legacy row
+10005396 Design — how it lo | Design: Modern invoice that pays for itself keeps one joined Bill To box
+10005397 Design — how it lo | Design: Modern invoice paying for itself with no Remit To prints one Bill To box
+10005398 Design — how it lo | Design: Legacy invoice that pays for itself reads Remit Payment To
+10005399 Design — how it lo | Design: Legacy invoice that pays for itself with no Remit To shows the shop
+10005400 Design — how it lo | Design: Bill To box prints a long payer name with its IBS number inside
+10005401 Design — how it lo | Design: Payer's Invoices tab shows the Customer column after No.
+10005402 Design — how it lo | Design: Customer column is hidden when no row is billed for someone else
+10005403 Design — how it lo | Design: New Customer Payment window keeps its columns for the payer
+10005404 Design — how it lo | Design: Sending invoice lists the Bill To's Billing contact ticked
+10005405 Design — how it lo | Design: Reversing a paid invoice billed to someone else shows the Warning window
+10005406 Design — how it lo | Design: Reverse on a paid invoice that bills itself shows Open Payments
+10005407 Design — how it lo | Design: Open Payments lands on the Bill To's Payments tab
+10005408 Design — how it lo | Design: On a phone the reverse Warning window stacks its buttons
+10005409 Design — how it lo | Design: Delete Customer window names the customer that bills to it
+10005410 Design — how it lo | Design: Remove as default Bill To asks its question with Cancel and Remove
+10005411 Design — how it lo | Design: After Remove the Confirmation shows again and Pays for is gone
+10005412 Design — how it lo | Design: Asset Work Orders tab shows the Customer chip between Status and New
+10005413 Design — how it lo | Design: Customer chip panel lists All customers and each customer A to Z
+10005414 Design — how it lo | Design: Picking one customer in the chip shows 1 selected and narrows the list
+10005415 Design — how it lo | Design: Asset tab toolbar stays on one line at 1600 with a search
+10005416 Design — how it lo | Design: Asset tab shows a Bill To column right after Customer
+10005417 Design — how it lo | Design: Asset tab shows no Bill To column when every row bills itself
+10005418 Design — how it lo | Design: Sorting the asset Work Orders tab keeps the Bill To column in place
+10005419 Design — how it lo | Design: Bill To lock tooltip sits next to the Bill To value
+10005421 Design — how it lo | Design: Bill To lock toasts carry a Close button
+10005422 Design — how it lo | Design: Bill Invoices To window has Cancel before Save
+10005423 Design — how it lo | Design: Remove as default Bill To shows Cancel before Remove
+10005425 Design — how it lo | Design: With a Bill To column the asset table scrolls sideways at 1440
+10005426 Design — how it lo | Design: Bill To list is drawn wider than the card
+10005427 Design — how it lo | Design: Bill Invoices To list opening upward runs over the top bar
+10005428 Design — how it lo | Design: Work order Credit Hold banner sits under the tab bar
+10005429 Design — how it lo | Design: Credit Hold banner shows on the work order Finance tab
+10005430 Design — how it lo | Design: Credit Hold banner and Change Bill To on a phone
+10005431 Design — how it lo | Design: Customer column goes when Open only hides the only such invoice
+10005432 Design — how it lo | Design: Bill To column goes when the filter leaves only self-billed rows
+10005482 Design — how it lo | Design: With a Bill To column the asset page never scrolls sideways
+10005483 Design — how it lo | Design: The upward Bill Invoices To list can be read and clicked to its top
+10005522 Design — how it lo | Design: A locked long Bill To name shows the full name, then the lock reason
+10005523 Design — how it lo | Design: Bill To list highlights the current Bill To in its A to Z place
+10005524 Design — how it lo | Design: Legacy invoice prints the city line, then province, comma, postal code
+10005525 Design — how it lo | Design: Modern invoice prints province and postal code with no comma between
+10000826 Held on Internal W | An internal work order shows no Bill To field, while a billable work order does
+10000827 Held on Internal W | No Charge hides the Bill To, and converting back drops the picked payer
+10000828 Held on Internal W | Converting a No Charge work order back to billable starts from the default
+10000829 Held on Internal W | Changing to an internal customer removes the Bill To, even one picked by hand
+10000830 Held on Internal W | An internal customer is never offered in the Bill To list
+10000831 Held on Internal W | Billing a payer does not make a billable work order internal
+10005187 Held on Internal W | Bill Invoices To in Edit Customer never offers an internal customer
+10005911 Held on Internal W | Making a payer internal is refused while it is another customer's default
+10005912 Held on Internal W | Making a payer internal is refused while it bills an open work order
+10005923 Held on Internal W | Making a payer internal is refused while it bills an open part sale
+10005924 Held on Internal W | A payer billed only on an invoiced work order can be made internal
+10000853 IBS and invoice ex | An estimate and invoice billed to a payer use the payer's IBS account and batch
+10000855 IBS and invoice ex | An invoice to a payer without IBS skips IBS, even if the customer has IBS
+10000856 IBS and invoice ex | The payer's new IBS number reaches the estimate but not the existing invoice
+10000857 IBS and invoice ex | An invoice created before the release reads the customer's current IBS account
+10000858 IBS and invoice ex | The invoice CSV shows the payer's current name and the saved term and customer
+10000860 IBS and invoice ex | Invoices from before the release export as before, plus a blank Service Customer
+10001756 IBS and invoice ex | Invoice CSV export keeps long and unusual customer names whole in their cells
+10000768 Invoice email to t | The send window lists the Bill To's contacts and ticks its Billing contact
+10000769 Invoice email to t | With no Billing contact the first Bill To contact A to Z with an email is ticked
+10000770 Invoice email to t | Extra recipients and For Customer attachments are sent only when chosen
+10000771 Invoice email to t | With no Bill To contact email, nothing is ticked and a typed address gets it
+10000773 Invoice email to t | A self-billed invoice's send window lists the customer's own contacts
+10001738 Invoice email to t | Design: Long and special-character contact names stay in their send window rows
+10005177 Invoice email to t | A Billing contact with no email is skipped for the first contact with an email
+10005178 Invoice email to t | A part sale invoice's send window ticks the Bill To's first contact A to Z
+10005179 Invoice email to t | The send window never shows the customer's contacts while it loads
+10005180 Invoice email to t | Self-billed send window ticks the same contacts on staging and production
+10000729 Invoicing to the B | A new invoice prints the payer's details and the due date from its credit term
+10000730 Invoicing to the B | Later changes to the payer do not change an existing invoice
+10000732 Invoicing to the B | Changing the Bill To does not change the work order's total
+10000733 Invoicing to the B | The payer's PO is required setting refuses an invoice with an empty Customer PO
+10000734 Invoicing to the B | The customer's own PO is required setting does not apply when someone else pays
+10000735 Invoicing to the B | The Over Limit badge measures the payer, and invoicing adds no warning
+10000736 Invoicing to the B | An over-limit customer shows no Over Limit badge when its payer is under limit
+10000737 Invoicing to the B | Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice
+10000738 Invoicing to the B | Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice
+10000739 Invoicing to the B | Change Bill To opens the Bill To list, and picking the customer clears the hold
+10000740 Invoicing to the B | On a phone, Change Bill To opens the Details at the Bill To list
+10000742 Invoicing to the B | Create Invoice on a page opened before the payer's Credit Hold is refused
+10000745 Invoicing to the B | The customer's own Credit Hold does not block an invoice billed to someone else
+10000746 Invoicing to the B | A self-billed customer on Credit Hold keeps its own Credit Hold messages
+10000747 Invoicing to the B | Without Work orders Create & Edit the payer's hold banner has no Change Bill To
+10000748 Invoicing to the B | Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner
+10000750 Invoicing to the B | New Work Order's Credit Hold prompt names a default Bill To on Credit Hold
+10000751 Invoicing to the B | The modern invoice's Bill To block prints the payer's name, address and phone
+10000752 Invoicing to the B | A self-billed invoice keeps the phone it was created with
+10000881 Invoicing to the B | A self-billed customer on Credit Hold is refused an invoice with its own message
+10000922 Invoicing to the B | New Work Order's over-limit prompt names a default Bill To over its limit
+10000959 Invoicing to the B | An invoice from before the Bill To release prints the customer's current phone
+10001735 Invoicing to the B | The Credit Hold banner keeps long or unusual payer names inside it
+10005324 Invoicing to the B | On the legacy design the invoice's Bill To block prints no phone
+10005325 Invoicing to the B | Invoiced and billed to a payer: no banner for the customer's own Credit Hold
+10005326 Invoicing to the B | Create Invoice for selected work orders shows the payer's Credit Hold tooltip
+10005328 Invoicing to the B | New Part Sale shows no prompt when the default Bill To is on Credit Hold
+10005329 Invoicing to the B | Create Invoice on an old page bills the Bill To picked in another tab
+10005330 Invoicing to the B | Create Invoice on an old page is refused after the customer changed elsewhere
+10005331 Invoicing to the B | Invoiced work order's Over Limit badge keeps describing the invoice's payer
+10005475 Invoicing to the B | A part sale's Credit Hold badge describes its payer
+10005476 Invoicing to the B | A part sale's Over Limit badge measures its payer
+10005913 Invoicing to the B | Putting a payer on Credit Hold in Edit Customer shows no warning
+10005914 Invoicing to the B | Moving a payer to Credit Hold with Move Customers shows no warning
+10000695 Locked Bill To - i | An invoiced work order's Bill To is locked and its toast offers Go To Invoice
+10000697 Locked Bill To - i | After the invoice is reversed the Bill To unlocks and can be changed
+10000698 Locked Bill To - i | An invoiced part sale's Bill To is locked and its toast offers Go To Invoice
+10000699 Locked Bill To - i | A Paid work order's Bill To is locked like an invoiced one
+10000700 Locked Bill To - i | A held deposit locks the Bill To and Open Deposits opens the payer's Deposits
+10000704 Locked Bill To - i | On a part sale the deposit message says part sale
+10000705 Locked Bill To - i | Deposit message counts only unreversed deposits, and reversing all unlocks
+10000709 Locked Bill To - i | Without See Financial Data the Invoiced toast has no Go To Invoice
+10000710 Locked Bill To - i | Without Invoicing & payments View the Invoiced toast has no Go To Invoice
+10000711 Locked Bill To - i | Without AP/AR Data access the deposit toast has no Open Deposits
+10000712 Locked Bill To - i | Without Customers View the deposit toast has no Open Deposits
+10000713 Locked Bill To - i | A user who cannot change the Bill To gets the Invoiced toast with only Close
+10000714 Locked Bill To - i | A user who cannot change the Bill To gets the deposit toast with only Close
+10000715 Locked Bill To - i | A Bill To change after invoicing in another tab is refused and the field locks
+10000716 Locked Bill To - i | A Bill To change after a deposit in another tab is refused and the field locks
+10000717 Locked Bill To - i | An invoiced work order that also holds a deposit shows the Invoiced message
+10000718 Locked Bill To - i | On a phone, tapping a deposit-locked Bill To shows the toast without any hover
+10005315 Locked Bill To - i | Without both Invoicing View and See Financial Data the toast shows only Close
+10005316 Locked Bill To - i | Without both AP/AR Data and Customers View the deposit toast shows only Close
+10005317 Locked Bill To - i | An invoiced self-billed work order moved to a new customer names the old one
+10000841 QuickBooks sync | A linked payer's invoices reach its QuickBooks customer, even after a rename
+10000842 QuickBooks sync | An unlinked payer is linked to the QuickBooks customer with its exact name
+10000843 QuickBooks sync | An invoice billed to a name twin is not sent and waits on the Unexported report
+10000844 QuickBooks sync | Reverse deletes the QuickBooks invoice and the new one goes to the new payer
+10000845 QuickBooks sync | Without QuickBooks, invoicing a work order billed to a payer works as usual
+10000846 QuickBooks sync | An invoice sent to QuickBooks before the release is not sent again
+10000847 QuickBooks sync | A self-billed invoice reaches QuickBooks under its own linked customer
+10001745 QuickBooks sync | The Unexported report keeps a long QuickBooks customer name inside its row
+10005189 QuickBooks sync | For a QuickBooks name twin, its own invoice and payment still sync
+10005346 QuickBooks sync | A payment on a held invoice waits on Unexported and is sent with the invoice
+10005347 QuickBooks sync | A payment that also pays another invoice waits on Unexported as a whole
+10005348 QuickBooks sync | A held invoice marked as exported leaves its payment with a new reason
+10000774 Receivables follow | An invoice billed to the payer sits on the payer's tab, A/R Aging and statement
+10000777 Receivables follow | A deposit lands on the account of the Bill To at the time it is taken
+10000778 Receivables follow | A credit for a returned part on a part sale goes to the Bill To
+10000779 Receivables follow | One payment from the payer settles its invoices for two different customers
+10000780 Receivables follow | Paying an invoice that moved to another payer is refused with an error toast
+10000781 Receivables follow | The payer's Invoices tab Customer column keeps the name saved on the invoice
+10000782 Receivables follow | No Customer column on an Invoices tab with no invoice billed for someone else
+10000784 Receivables follow | A credit from an invoice billed to the payer lowers the customer's sales
+10000785 Receivables follow | Payments and credits applied before the release stay as they were
+10001737 Receivables follow | Design: Long names stay inside the Invoices tab cells and the payment toast
+10005341 Receivables follow | A payment after Change Customer on a self-billed invoice lands on the original
+10000877 Release day | On release day existing work orders and part sales show Bill To This customer
+10000878 Release day | On release day older invoices keep their totals, balances and documents
+10000880 Release day | A credit on an invoice from before the release lowers that customer's sales
+10005191 Release day | On release day an asset's Work Orders tab adds the earlier owner's work orders
+10005192 Release day | On release day Edit Customer shows Bill Invoices To and hides an empty Address 2
+10005193 Release day | On release day the invoice CSV gains a last Service Customer column
+10005194 Release day | After release an invoice keeps its saved phone and an older one prints the new
+10005484 Release day | On release day a payment after Change Customer settles the original's invoice
+10000786 Reverse and invoic | Reverse removes the invoice and reopens the work order to Complete
+10000787 Reverse and invoic | After Reverse the Bill To unlocks and invoicing again bills the new payer
+10000789 Reverse and invoic | Reverse on a paid self-billed invoice shows the paid warning and Open Payments
+10000790 Reverse and invoic | Reverse on a partly paid bill-to invoice names the payer with Open Payments
+10000791 Reverse and invoic | A deposit under the wrong payer is reversed and taken again under the new one
+10000792 Reverse and invoic | Reverse with only a deposit applied warns and opens the payer's Payments
+10000793 Reverse and invoic | Reverse is refused once a credit issued from the invoice has been used
+10005181 Reverse and invoic | Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only
+10005182 Reverse and invoic | Without Customers View the Reverse warning shows M6 with Close only
+10005340 Reverse and invoic | Reverse removes an invoice whose credit was never used, and voids the credit
+10005480 Reverse and invoic | Without AP/AR access the deposit reverse warning offers only Close
+10005481 Reverse and invoic | Reverse with a deposit and a payment applied shows the paid warning
+10005521 Reverse and invoic | A deposit from the old payer stays unused when the work order is invoiced again
+10005909 Reverse and invoic | Deleting the payment that applied a deposit keeps the deposit on the payer
+10000626 Saved default Bill | The customer page shows Bill Invoices To with Change
+10000628 Saved default Bill | Bill Invoices To lists this customer first and narrows as you type
+10000629 Saved default Bill | Saving (this customer) clears the default and the payer's Pays for counter
+10000630 Saved default Bill | A changed default applies only to work orders and part sales created afterwards
+10000631 Saved default Bill | The Pays for counter, tooltip and window list the customers billed to it
+10000634 Saved default Bill | A long Pays for list scrolls inside its window
+10000635 Saved default Bill | A customer that bills itself shows no Bill Invoices To line on its page
+10000636 Saved default Bill | Without AP/AR Data access the Bill Invoices To line shows without Change
+10000637 Saved default Bill | Without Customers Create & Edit the Bill Invoices To line shows without Change
+10000638 Saved default Bill | The Counter Sale customer's page offers no way to set Bill Invoices To
+10000641 Saved default Bill | A new work order bills the payer, not the payer's own default (one hop)
+10000904 Saved default Bill | At phone width the customer page shows Bill Invoices To, Change and Pays for
+10001726 Saved default Bill | Long and unusual names stay inside the customer card and its two windows
+10005311 Saved default Bill | Counter Sale is never offered in the Bill Invoices To window
+10000873 Totals and balance | The payer's balance matches on its Invoices tab, A/R Aging and statement
+10000874 Totals and balance | A payer's part payment lowers its balance on every screen, not the customer's
+10000875 Totals and balance | A deposit taken under the payer lowers what the payer owes on every screen
+10000876 Totals and balance | Sales by Customer counts a payer-billed invoice as the work customer's sale
+10005183 Totals and balance | Sales by Rep credits a payer-billed invoice to the work customer
+10005184 Totals and balance | Reversing and invoicing a new payer moves the balance off the old payer
+10005332 Totals and balance | The asset's Invoices tab names the customer the work was for, not the payer
+10000882 What must not chan | The truck and its history stay with the customer when someone else pays
+10000883 What must not chan | Tax follows the customer: a tax-exempt Bill To is still charged tax
+10000884 What must not chan | Estimate emails still go to the customer's contacts when someone else pays
+10000885 What must not chan | A credit with no invoice stays on the one customer it is added to
+10000886 What must not chan | The Work Orders list, Board View and Tech View show no Bill To
+10000887 What must not chan | An imported historical invoice has no Bill To and keeps its imported values
+10000888 What must not chan | New Work Order and New Part Sale add no Bill To field, a default still applies
+10000889 What must not chan | A self-billed work order invoices with one Bill To block and the same totals
+10005195 What must not chan | Sales reports still name the customer the work was for when someone else pays
+10005351 What must not chan | The asset's Invoices tab names the customer the work was for, not the payer
+10005352 What must not chan | The Customers list, asset Invoices tab and a contact page load with Bill To data
+10005353 What must not chan | Sales by Representative names the customer the work was for when another pays
+10005354 What must not chan | The purchase order, statement and reminder send windows match production
+10000807 Work Order Log | Changing a work order's Bill To adds a Bill To changed entry with both links
+10000809 Work Order Log | Changing a part sale's Bill To adds a Bill To changed entry to its log
+10000810 Work Order Log | Change Customer that moves the Bill To to the new default adds a log entry
+10000811 Work Order Log | Plain Change Customer on a self-billed work order logs only the customer change
+10000812 Work Order Log | Without Customers View the Bill To changed entry shows the names without links
+10001741 Work Order Log | Long and unusual customer names stay inside the Work Order Log Details cell
+10005186 Work Order Log | Change Customer to a customer with a default adds a Bill To changed entry
+10005342 Work Order Log | Picking the current Bill To again adds no Bill To changed entry
+10005343 Work Order Log | Change Customer on an invoiced bill-to work order logs its Bill To change

@@ -1,0 +1,981 @@
+{
+ "created": "2026-12-09, worker B (scope B), read only, nothing written to TMS",
+ "schema": "slack-2026-12-08/DRAFTS.json 'new' list + per_part (Rule 134) on updates",
+ "new": [
+  {
+   "key": "UPD-10000750",
+   "action": "update",
+   "tms_id": 10000750,
+   "section_id": 10000032,
+   "owner_format": "ours (Bill To shape)",
+   "title": "New Work Order's Credit Hold prompt names a default Bill To on Credit Hold",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S7-10 Hold Payer\" on the Credit Hold credit term, and \"BT-S7-10 Branch\" on the COD credit term with \"Bill Invoices To\" saved as \"BT-S7-10 Hold Payer\".",
+    "Have an asset for \"BT-S7-10 Branch\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-10 Branch\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Cancel the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-10 Branch\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation reads \"Are you sure you want to open a new work order? The Bill To customer, BT-S7-10 Hold Payer, is on Credit Hold and the work order will not be able to be invoiced.\", although \"BT-S7-10 Branch\" is on COD."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The confirmation closes and no work order is created for \"BT-S7-10 Branch\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309 (S7-R5a N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a and message N1. Split under Rule 136: the old case held three independent checks and its steps 6 and 10 carried a condition (\"click New Work Order again first if the window closed\"), against Rule 135; the other two checks are now NEW-S7-34 and NEW-S7-35.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (only the two records this check uses; starting screen)",
+    "steps": "CHANGED (steps 1-5 of the N1 check only, no conditional step)",
+    "results": "CONFIRMED wording for the N1 check (old steps 6-9)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S7-R5a, section 8 N1; design BillJob 'New Work Order, unchanged'"
+   }
+  },
+  {
+   "key": "NEW-S7-34",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "New Work Order's Credit Hold prompt reads as before when there is no default",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a customer created for this test, \"BT-S7-34 Self Hold\", on the Credit Hold credit term with no saved \"Bill Invoices To\".",
+    "Have an asset for \"BT-S7-34 Self Hold\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-34 Self Hold\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Cancel the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-34 Self Hold\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A Credit Hold confirmation shows about the customer itself, worded as before this release.",
+      "Its text does not contain \"The Bill To customer\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The confirmation closes and no work order is created for \"BT-S7-34 Self Hold\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309 (S7-R5a)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a: \"When they check the saved default Bill To, they name it (N1, N2); otherwise they read as today.\" Part 2 of the Rule 136 split of 10000750."
+  },
+  {
+   "key": "NEW-S7-35",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "No Credit Hold prompt when only the customer is on hold, not its default",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have two customers created for this test: \"BT-S7-35 Good Payer\" on the COD credit term, and \"BT-S7-35 Held Branch\" on the Credit Hold credit term with \"Bill Invoices To\" saved as \"BT-S7-35 Good Payer\".",
+    "Have an asset for \"BT-S7-35 Held Branch\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-35 Held Branch\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Expand the new work order's Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-35 Held Branch\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "No Credit Hold confirmation shows, although \"BT-S7-35 Held Branch\" is on Credit Hold.",
+      "The new work order opens for \"BT-S7-35 Held Branch\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S7-35 Good Payer\", the saved default the prompt checked."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309, SV-12305 (S7-R5a S3-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a: \"New Work Order's over-limit and Credit Hold prompts check the customer's saved default Bill To when one is set, else the customer.\"; S3-R6. Part 3 of the Rule 136 split of 10000750; the work order opening is the visible control (L-15)."
+  },
+  {
+   "key": "UPD-10000922",
+   "action": "update",
+   "tms_id": 10000922,
+   "section_id": 10000032,
+   "owner_format": "ours (Bill To shape)",
+   "title": "New Work Order's over-limit prompt names a default Bill To over its limit",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.",
+    "Have a customer created for this test, \"BT-S7-11 Over Payer\", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own.",
+    "Have a customer created for this test, \"BT-S7-11 Branch\", with no credit limit and nothing owed, whose \"Bill Invoices To\" is saved as \"BT-S7-11 Over Payer\".",
+    "Have an asset for \"BT-S7-11 Branch\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-11 Branch\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Cancel the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-11 Branch\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation reads \"Are you sure you want to open a new work order? The Bill To customer, BT-S7-11 Over Payer, is over their credit limit.\", although \"BT-S7-11 Branch\" owes nothing."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The confirmation closes and no work order is created for \"BT-S7-11 Branch\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309 (S7-R5a N2)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a and message N2. Split under Rule 136 (three independent checks, conditional steps 6 and 10 against Rule 135); the other checks are NEW-S7-36 and NEW-S7-37.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (only the records this check uses; starting screen)",
+    "steps": "CHANGED (N2 check only)",
+    "results": "CONFIRMED wording (old steps 6-9)",
+    "pictures": "CONFIRMED",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S7-R5a, section 8 N2"
+   }
+  },
+  {
+   "key": "NEW-S7-36",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "New Work Order's over-limit prompt reads as before when there is no default",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.",
+    "Have a customer created for this test, \"BT-S7-36 Self Over\", with no saved \"Bill Invoices To\", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own.",
+    "Have an asset for \"BT-S7-36 Self Over\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-36 Self Over\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Cancel the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-36 Self Over\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation reads \"Are you sure you want to open a new work order? This customer is over their credit limit.\"",
+      "Its text does not contain \"The Bill To customer\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The confirmation closes and no work order is created for \"BT-S7-36 Self Over\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309 (S7-R5a)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a (\"otherwise they read as today\"); the prompt text is the one 10000922 already carried for this check. Part 2 of the Rule 136 split of 10000922."
+  },
+  {
+   "key": "NEW-S7-37",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000032,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Invoicing to the Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "No over-limit prompt when only the customer is over its limit, not its default",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit'.",
+    "Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.",
+    "Have a customer created for this test, \"BT-S7-37 Good Payer\", on the term with a $500.00 credit limit, owing nothing.",
+    "Have a customer created for this test, \"BT-S7-37 Over Branch\", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own, whose \"Bill Invoices To\" is saved as \"BT-S7-37 Good Payer\".",
+    "Have an asset for \"BT-S7-37 Over Branch\".",
+    "Start on the Work Orders list."
+   ],
+   "steps": [
+    "Click \"New Work Order\".",
+    "Pick \"BT-S7-37 Over Branch\" as the customer.",
+    "Pick its asset.",
+    "Submit the window to open the work order.",
+    "Expand the new work order's Customer card."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The New Work Order window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-37 Over Branch\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The asset is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "No over-limit confirmation shows, although \"BT-S7-37 Over Branch\" owes $400.00 against its $100.00 limit: its default Bill To owes $0.00 against a $500.00 limit.",
+      "The new work order opens for \"BT-S7-37 Over Branch\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Bill To\" field reads \"BT-S7-37 Good Payer\", the saved default the prompt checked."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309, SV-12305 (S7-R5a S3-R6)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-new-work-order.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo79-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S7-R5a; S3-R6. Part 3 of the Rule 136 split of 10000922; the work order opening is the visible control."
+  },
+  {
+   "key": "UPD-10005330",
+   "action": "update",
+   "tms_id": 10005330,
+   "section_id": 10000032,
+   "owner_format": "ours (Bill To shape)",
+   "title": "Create Invoice on an old page is refused after the customer changed elsewhere",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "Have two customers created for this test, \"BT-S7-28 Old\" and \"BT-S7-28 New\", both on COD, neither with a saved \"Bill Invoices To\".",
+    "Have a work order for \"BT-S7-28 Old\" in Complete, ready to invoice, billing itself (work order BT-S7-28).",
+    "Open work order BT-S7-28 on its Finance tab in a first browser tab, and work order BT-S7-28 in a second browser tab."
+   ],
+   "steps": [
+    "In the second tab, click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S7-28 New\".",
+    "Confirm the change.",
+    "Switch to the first tab without reloading it.",
+    "Click \"Create Invoice\".",
+    "Reload the first tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer picker opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"BT-S7-28 New\" is picked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The second tab shows \"BT-S7-28 New\" as the customer."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The first tab still shows the Finance tab with \"Create Invoice\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The invoice is refused with an error message, as before this release."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Finance tab lists no invoice for work order BT-S7-28."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12309 (tech plan D20)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Tech plan rev 4 D20: \"The customer-changed refusal stays as today.\" The old refs named S7-R9, which is the Credit Hold refusal (M2), not this one; PRD v27 is silent on a customer change between page load and Create Invoice, so the plan detail is the source.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CONFIRMED",
+    "results": "CHANGED (step 5 says 'as before this release', the plan's 'as today')",
+    "pictures": "CONFIRMED",
+    "refs": "CHANGED (S7-R9 to tech plan D20)",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "Tech plan rev 4 D20"
+   }
+  },
+  {
+   "key": "UPD-10000841",
+   "action": "update",
+   "tms_id": 10000841,
+   "section_id": 10000041,
+   "owner_format": "ours (Bill To shape)",
+   "title": "A linked payer's invoices reach its QuickBooks customer, even after a rename",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.",
+    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.",
+    "The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.",
+    "Two customers exist that no other test uses: \"BT-S17-1 Fleet\", the customer the work is for, not linked to QuickBooks, and \"BT-S17-1 Payer\", linked to the QuickBooks customer \"BT-S17-1 Payer\". Before the test, note which QuickBooks customer record that is (for example its id in the QuickBooks page address).",
+    "Work order BT-S17-1, for \"BT-S17-1 Fleet\", is Complete and ready to invoice, billed to \"BT-S17-1 Payer\".",
+    "A part sale for \"BT-S17-1 Fleet\" (part sale BT-S17-1) is ready to invoice, billed to \"BT-S17-1 Payer\" (picked on its Customer card)."
+   ],
+   "steps": [
+    "Open the customer page of \"BT-S17-1 Payer\".",
+    "Click \"Edit Customer\".",
+    "Change its name to \"BT-S17-1 Payer Renamed\".",
+    "Click \"Save\".",
+    "Open work order BT-S17-1's Finance tab.",
+    "Click \"Create Invoice\".",
+    "In QuickBooks, open the invoice with work order BT-S17-1's invoice number.",
+    "Open part sale BT-S17-1's Finance tab.",
+    "Click \"Create Invoice\".",
+    "In QuickBooks, open the invoice with part sale BT-S17-1's invoice number.",
+    "In QuickBooks, search customers for \"BT-S17-1 Payer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The customer page of \"BT-S17-1 Payer\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The name field reads \"BT-S17-1 Payer Renamed\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the customer page shows \"BT-S17-1 Payer Renamed\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Finance tab shows \"Create Invoice\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The invoice is created; note its total."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The QuickBooks invoice is on the same QuickBooks customer record the payer was linked to (the one noted before the test), whatever it is named now, and not on \"BT-S17-1 Fleet\". Its total equals the ShopView invoice total noted in step 6."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Finance tab shows \"Create Invoice\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Part sale BT-S17-1's invoice is created."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The QuickBooks invoice is on that same QuickBooks customer record, not on \"BT-S17-1 Fleet\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Only that one customer record matches: no new QuickBooks customer was made."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12319 (S17-R1 S17-R2)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "PRD v27 S17-R1, S17-R2. Step 9 was \"Invoice part sale BT-S17-1.\", which names no control; now the button. The duplicate permission line is folded into the sign-in line.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (duplicate 'Customers → Create & Edit' line removed)",
+    "steps": "CHANGED (step 9 names the Create Invoice button)",
+    "results": "CHANGED (step 8 result names the button it shows)",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CONFIRMED",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S17-R1, S17-R2"
+   }
+  },
+  {
+   "key": "UPD-10005347",
+   "action": "update",
+   "tms_id": 10005347,
+   "section_id": 10000041,
+   "owner_format": "ours (Bill To shape)",
+   "title": "A payment that also pays another invoice waits on Unexported as a whole",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments and open reports.",
+    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.",
+    "Three customers exist that no other test uses: \"BT-S17-10 Fleet\", the customer the work is for; \"BT-S17-10 Owner\", linked to the QuickBooks customer \"BT-S17-10 Twin Fleet\"; and \"BT-S17-10 Twin Fleet\", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named \"BT-S17-10 Twin Fleet\", invoice one work order for it so it links to the QuickBooks customer of that name, then rename it in ShopView to \"BT-S17-10 Owner\". Then create the second customer, \"BT-S17-10 Twin Fleet\".",
+    "Work order BT-S17-10-1, for \"BT-S17-10 Fleet\", billed to \"BT-S17-10 Twin Fleet\", was invoiced for $100.00 and is held on the Unexported report.",
+    "Work order BT-S17-10-2, for \"BT-S17-10 Twin Fleet\", billing itself, was invoiced for $80.00 and is in QuickBooks."
+   ],
+   "steps": [
+    "Open the Invoices tab of \"BT-S17-10 Twin Fleet\".",
+    "Tick work order BT-S17-10-1's invoice.",
+    "Tick work order BT-S17-10-2's invoice.",
+    "Click \"New Payment\".",
+    "Submit a payment of $180.00 with any payment method.",
+    "Open the Unexported report.",
+    "In QuickBooks, open the customer \"BT-S17-10 Twin Fleet\" and its transactions."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Both invoices are listed; work order BT-S17-10-1's row reads \"BT-S17-10 Fleet\" under \"Customer\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Work order BT-S17-10-1's invoice is ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S17-10-2's invoice is ticked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"New Customer Payment\" window lists both invoices and \"Payment amount\" reads $180.00 ($100.00 + $80.00)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The payment is recorded and both invoices show Balance $0.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The $180.00 payment is listed once, as a whole, with the reason \"Waiting for invoice [work order BT-S17-10-1's invoice number] to be sent to QuickBooks. It is sent once that invoice is.\"",
+      "Work order BT-S17-10-1's invoice is listed with the reason \"QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The transactions show work order BT-S17-10-2's $80.00 invoice, still unpaid there, and no part of the $180.00 payment."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12319 (S17-R4b S17-R4a Q1 Q2)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Rule 137 / Rule 114: the precondition said \"reached as for the other name-twin cases\", pointing the tester at other cases; it now holds the full how-to. Expected unchanged against PRD v27 S17-R4b (\"A payment that also pays other invoices waits as a whole.\"), Q1, Q2.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (full how-to, no mention of other cases)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED (step 6 split into two bullets)",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CHANGED (Q1 Q2 added)",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S17-R4, S17-R4a, S17-R4b, section 8 Q1, Q2"
+   }
+  },
+  {
+   "key": "UPD-10005348",
+   "action": "update",
+   "tms_id": 10005348,
+   "section_id": 10000041,
+   "owner_format": "ours (Bill To shape)",
+   "title": "A held invoice marked as exported leaves its payment with a new reason",
+   "preconditions": [
+    "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data' and can open reports and export invoices.",
+    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.",
+    "Three customers exist that no other test uses: \"BT-S17-11 Fleet\", the customer the work is for; \"BT-S17-11 Owner\", linked to the QuickBooks customer \"BT-S17-11 Twin Fleet\"; and \"BT-S17-11 Twin Fleet\", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named \"BT-S17-11 Twin Fleet\", invoice one work order for it so it links to the QuickBooks customer of that name, then rename it in ShopView to \"BT-S17-11 Owner\". Then create the second customer, \"BT-S17-11 Twin Fleet\".",
+    "Work order BT-S17-11, for \"BT-S17-11 Fleet\", billed to \"BT-S17-11 Twin Fleet\", was invoiced for $100.00 and paid in full by \"BT-S17-11 Twin Fleet\"; both the invoice and the payment are on the Unexported report."
+   ],
+   "steps": [
+    "Open the Unexported report.",
+    "Mark work order BT-S17-11's invoice as exported.",
+    "Reload the Unexported report.",
+    "In QuickBooks, open the customer \"BT-S17-11 Twin Fleet\" and its transactions."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S17-11's invoice is listed with the reason \"QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer.\" Note its invoice number.",
+      "The $100.00 payment is listed with the reason \"Waiting for invoice [the number you noted] to be sent to QuickBooks. It is sent once that invoice is.\""
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The invoice is marked as exported."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order BT-S17-11's invoice is no longer listed.",
+      "The $100.00 payment is still listed, not sent, with the reason \"Invoice [the number you noted] was marked as exported, so this payment is not sent automatically. Export it or mark it as exported.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The transactions show neither work order BT-S17-11's invoice nor the $100.00 payment."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12319 (S17-R4b Q1 Q2 Q3)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Rule 137 / Rule 114: the precondition said only \"(reached as for the other name-twin cases)\", so a tester could not set up the name twin from this case alone; the how-to is now written in. Expected unchanged against PRD v27 S17-R4b, Q1, Q2, Q3.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (full how-to)",
+    "steps": "CONFIRMED",
+    "results": "CONFIRMED",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CHANGED (Q1 Q2 added)",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S17-R4b, section 8 Q1-Q3"
+   }
+  },
+  {
+   "key": "UPD-10000875",
+   "action": "update",
+   "tms_id": 10000875,
+   "section_id": 10000045,
+   "owner_format": "ours (Bill To shape)",
+   "title": "A deposit taken under the payer lowers what the payer owes on every screen",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.",
+    "Work on \"Location A\", and create every record below while on \"Location A\", so the reports include them.",
+    "Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice cannot fall on another day.",
+    "Have two customers created for this test, \"BT-TOT-3 Branch\" and \"BT-TOT-3 Payer\", with no other invoice, payment, deposit or credit.",
+    "Have a work order for \"BT-TOT-3 Branch\" with \"BT-TOT-3 Payer\" picked as \"Bill To\", in Complete with one part line and no tax, fees or shop supplies, total $210.00, holding one $50.00 deposit taken on its Finance tab after that Bill To was picked (work order BT-TOT-3)."
+   ],
+   "steps": [
+    "Open the Deposits tab of \"BT-TOT-3 Payer\".",
+    "Open work order BT-TOT-3's Finance tab.",
+    "Click \"Create Invoice\".",
+    "Open the Invoices tab of \"BT-TOT-3 Payer\".",
+    "Open the A/R Aging report for today.",
+    "Open the statement of \"BT-TOT-3 Payer\" with today as its end date."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The $50.00 deposit for work order BT-TOT-3 is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Finance tab shows \"Create Invoice\" and the $50.00 deposit."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "An invoice for $210.00 is created.",
+      "The $50.00 deposit shows applied to it and its balance reads $160.00 ($210.00 − $50.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Work order BT-TOT-3's invoice shows Total $210.00 and Balance $160.00 ($210.00 − $50.00), with \"Customer\" reading \"BT-TOT-3 Branch\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The row of \"BT-TOT-3 Payer\" shows $160.00 ($210.00 − $50.00); \"BT-TOT-3 Branch\" has no row, or a row with $0.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The statement shows a balance of $160.00 ($210.00 − $50.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12312 (S10-R2 S10-R9 S10-R1, tech plan D21)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-deposits-tooltip.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p5-aj-invoices.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Old step 4 (\"If the $50.00 deposit is not already applied to the invoice, apply it\") was a conditional step (Rule 135). Tech plan rev 4 D21: creating the invoice auto-applies the work order's active deposits (\"AutoApplyDepositsService ... takes every active deposit on the work order\"; the fix keeps only those on the invoice's own account), so the deposit applies at Create Invoice. PRD v27 S10-R2, S10-R9, S10-R1.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CHANGED (time-zone line added for the 'today' reports, Rule 141 point 2)",
+    "steps": "CHANGED (conditional step removed)",
+    "results": "CHANGED (step 3 holds the applied deposit)",
+    "pictures": "CONFIRMED",
+    "refs": "CHANGED (tech plan D21 added)",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S10-R1, S10-R2, S10-R9; tech plan rev 4 D21"
+   }
+  },
+  {
+   "key": "UPD-10000851",
+   "action": "update",
+   "tms_id": 10000851,
+   "section_id": 10000042,
+   "owner_format": "ours (Bill To shape)",
+   "title": "A deposit, invoice and payment reach AccountingHub under the payer's account",
+   "preconditions": [
+    "Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and take payments.",
+    "The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.",
+    "Two customers exist that no other test uses: \"BT-S18-3 Fleet\", the customer the work is for, and \"BT-S18-3 Payer\", which owes nothing else.",
+    "Work order BT-S18-3, for \"BT-S18-3 Fleet\", is Complete and ready to invoice, billed to \"BT-S18-3 Payer\", with a single part line at $210.00 and no tax, fees or shop supplies, and a $50.00 deposit taken on its Finance tab after the Bill To was picked (so it is held by \"BT-S18-3 Payer\")."
+   ],
+   "steps": [
+    "Open work order BT-S18-3's Finance tab.",
+    "Click \"Create Invoice\".",
+    "Record a payment of $160.00 from \"BT-S18-3 Payer\" on the invoice.",
+    "In AccountingHub, open the account of \"BT-S18-3 Payer\".",
+    "In AccountingHub, look for the account of \"BT-S18-3 Fleet\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Finance tab shows the $50.00 deposit."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The invoice is created for $210.00 with the $50.00 deposit applied, Balance $160.00 ($210.00 − $50.00)."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The payment is recorded and the invoice is paid ($50.00 deposit + $160.00 payment = $210.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The account shows the $50.00 deposit, the $210.00 invoice and the $160.00 payment."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"BT-S18-3 Fleet\" has no account, or its account shows none of these three."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12320 (S18-R5 S18-R1, tech plan D21)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": "Old step 3 carried a condition (\"also using the $50.00 deposit if the invoice does not already show it applied\"). Tech plan rev 4 D21: creating the invoice auto-applies the active deposits on the invoice's account, so the deposit applies at Create Invoice. PRD v27 S18-R5, S18-R1.",
+   "per_part": {
+    "title": "CONFIRMED",
+    "preconditions": "CONFIRMED",
+    "steps": "CHANGED (condition removed from step 3)",
+    "results": "CHANGED (step 2 holds the applied deposit)",
+    "pictures": "CONFIRMED (none)",
+    "refs": "CHANGED (S18-R1, tech plan D21)",
+    "automation": "CHANGED (12/9/2026)",
+    "sources": "PRD v27 S18-R1, S18-R5; tech plan rev 4 D21"
+   }
+  },
+  {
+   "key": "NEW-S10-11",
+   "action": "create",
+   "tms_id": null,
+   "section_id": 10000035,
+   "folder_path": "Founder Mode (September 2026) > Bill To > Receivables follow the Bill To",
+   "owner_format": "ours (Bill To shape)",
+   "title": "After Change Customer, a payment on a bill-to invoice lands on its payer",
+   "preconditions": [
+    "Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments.",
+    "Have four customers created for this test: \"BT-S10-11 Branch One\" with \"Bill Invoices To\" saved as \"BT-S10-11 Payer One\", and \"BT-S10-11 Branch Two\" with \"Bill Invoices To\" saved as \"BT-S10-11 Payer Two\". None has any invoice or payment.",
+    "Have work order BT-S10-11 for \"BT-S10-11 Branch One\", created after its default was saved (so it bills \"BT-S10-11 Payer One\"), invoiced for $100.00, with nothing paid."
+   ],
+   "steps": [
+    "Open work order BT-S10-11.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick \"BT-S10-11 Branch Two\".",
+    "Confirm the change.",
+    "Open the Finance tab.",
+    "Record a payment of $100.00 on the invoice, the way a payment is recorded from the invoice today.",
+    "Open the Payments tab of \"BT-S10-11 Payer One\".",
+    "Open the Payments tab of \"BT-S10-11 Payer Two\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-S10-11 opens, Invoiced, for \"BT-S10-11 Branch One\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Change Customer window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"BT-S10-11 Branch Two\" is picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Customer card shows \"BT-S10-11 Branch Two\" as the customer.",
+      "The locked \"Bill To\" field still reads \"BT-S10-11 Payer One\", the invoice's Bill To."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Finance tab shows the $100.00 invoice with Balance $100.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The payment is recorded with no error message, and the invoice shows Balance $0.00 ($100.00 − $100.00)."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The $100.00 payment for work order BT-S10-11's invoice is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "No payment for work order BT-S10-11's invoice is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/9/2026",
+   "refs": "SV-12312, SV-12308, SV-13232 (S10-R1 S10-R4 S5-R1a S6-N1)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p3-invoiced-card.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": "No case covered it. SV-13232 (Phase 5 check, updated 2 Dec): \"Change Customer on an invoiced bill-to work order, then take a payment ... the payment lands on the invoice's Bill To account\". PRD v27 S10-R1 (\"The invoice's receivable posts to the Bill To's account\"), S10-R4 (\"A payment settles only invoices owed by the paying customer\"), S5-R1a, S6-N1 (\"an issued invoice never changes: it keeps its Bill To\"); tech plan D18 (once invoiced, every receivable read, the invoice page's payment account included, uses the invoice's receivable). 10005341 covers only the self-billed case. Step 8 is the negative check; step 7 is its control."
+  }
+ ]
+}
