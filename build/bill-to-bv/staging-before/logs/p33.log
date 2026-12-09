@@ -1,0 +1,15 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CONTACT LABELS ["First name","Last name","Title","Email","Telephone","Mobile"] ["close","Save"]
+DUMP 01-new-contact-dialog
+INV TAB URL https://app.staging.shopview.com/customers/88312f26-eb91-4e26-b47b-e569f53af17d/invoices BTNS ["edit_note","Add Contact","search Search","get_app","email","print","Issue Credit","New Payment"] ARIA ["Search","Download statement","Email statement","Print statement","Issue Credit","New payment"]
+DUMP 02-rel2-invoices-tab
+TABS ["Work Orders (1)","Part Sales","Contacts (1)","Assets (1)","Notes","Invoices (1)","Payments","Deposits","Fees & Discounts (0)"]
+HOME URL https://app.staging.shopview.com/workorders?tab=work_orders TABS ["All","Estimates","Work Orders","Completed"]
+DUMP 03-home-maintenance
+/parts/orders -> https://app.staging.shopview.com/parts/orders BTNS ["search Search","width_normal","New PO","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive","Receive"]
+DUMP 04-orders
+/parts/vendors -> https://app.staging.shopview.com/parts/vendors BTNS ["search Search","New Vendor"]
+DUMP 05-vendors
+FIN BTNS ["more_vert","get_app","email","print","settings","Add Deposit","Create Invoice"] ARIA ["Download","Send email","Print","Settings","Create invoice"]
+DUMP 06-wo-finance
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

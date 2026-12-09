@@ -1,0 +1,17 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CUSTOMER r2Rel13Customer Test-SV-12289 BT-REL-13 Solo https://app.staging.shopview.com/customers/2e890567-d9c7-4412-bc9e-2e38c4f9cd7e/work-orders
+FAIL rel13 locator.click: Timeout 15000ms exceeded.
+DUMP 01-FAIL-rel13
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CONTACT Test-SV-12289 BT-REL-13 Contact 1 test-sv12289-bt-rel-13-c1@example.com
+CONTACT Test-SV-12289 BT-REL-13 Contact 2 test-sv12289-bt-rel-13-c2@example.com
+ASSET CONTACT OPTS ["check Test-SV-12289 BT-REL-13 Contact 2","check Test-SV-12289 BT-REL-13 Contact 1"]
+REL13 CARD swap_horiz Test-SV-12289 BT-REL-13 Solo Contact Test-SV-12289 BT-REL-13 Contact 1 arrow_drop_down Phone (403) 555 - 0413 Authorizer None arrow_drop_down
+DEPOSIT DLG Create Deposit close event Deposit Date Payment Method arrow_drop_down $ Deposit Amount Reference Number Memo Cancel Collect In Portal Record Deposit ["Deposit Date","Payment Method","Deposit Amount","Reference Number","Memo"] ["close","Cancel","Collect In Portal","Record Deposit"]
+PAY METHODS ["check EFT","check Visa","check Cash","check E-transfer","check STG QA pm 164331 (delete me)","check 123","check Gift card","check Amex","check Check","check Debit","check Payroll deduction","check Mastercard","check Applied credit","check Exmerce"]
+DUMP 01-rel13-deposit-filled
+AFTER DEPOSIT 0 check_circle A deposit was created Close
+DUMP 02-rel13-finance-after-deposit
+REL13 {"n":"S2-43599","status":"Approved","card":"swap_horiz Test-SV-12289 BT-REL-13 Solo Contact Test-SV-12289 BT-REL-13 Contact 1 arrow_drop_down Phone (403) 555 - 0413 Authorizer None arrow_drop_down","st":{"disabled":true,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--flat q-btn--round text-primary disabled q-btn--dense card-action-btn","tabindex":"-1"},"tip":"Cannot change customer while deposits exist"}
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
