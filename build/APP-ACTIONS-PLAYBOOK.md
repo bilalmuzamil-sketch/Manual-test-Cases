@@ -16,6 +16,8 @@
 > attempts / dead-ends), per "Keeping this current" at the bottom. This is Standing
 > Rule 27 in `CLAUDE.md`. **NO SECRETS EVER** — cookie NAMES only, never values.
 
+> ## 🔑 SIGNING IN TO STAGING OR A QA SITE (ShopView + QuickBooks)? → part 056 "SIGN-IN QUICK GUIDE" below; run `node build/testing-tools/signin_check.mjs <sso file>` first (9 Dec 2026).
+
 > ## 🔴 THIS REPOSITORY IS **PUBLIC** — READ BEFORE WRITING ANYTHING TO DISK
 >
 > `bilalmuzamil-sketch/Manual-test-Cases` is `"private": false`. **Everything committed
@@ -490,8 +492,10 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   - Account access (impersonation) on the Work Orders QA branch — route found in the app code (2026-10-09)
 
 ## QUICKBOOKS — the QA lead's sandbox companies and which ShopView site each one serves (proven 2026-12-09)
-→ part `build/kb/APP-ACTIONS-PLAYBOOK/056-quickbooks-sandbox-companies-which-site.md` (3 KB)
-  - QA 1 CA (9341457601009222) = qb1 Fort Worth Fleet Center; company chooser route; name-match method
+→ part `build/kb/APP-ACTIONS-PLAYBOOK/056-quickbooks-sandbox-companies-which-site.md` (9 KB)
+  - SIGN-IN QUICK GUIDE — QA sites and Staging, ShopView and QuickBooks: `signin_check.mjs` + `qb_link_map.mjs`; ONE sv_sso_session opens Staging AND every QA site (lifetime < ~2.5 days)
+  - QuickBooks: sandbox host serves QA sites AND Staging (STAGING Canada); regular qbo.intuit.com companies are not Staging's; newest session file; company chooser route
+  - Location → company table: qb1 Fort Worth → QA 1 CA · qb2 US 2 Location → QA 2 US · qb2 South Dallas → QA 2 CA · Staging Heavy Duty → STAGING Canada
   - Work order editing and the Parts pages' filters — confirmed by the QA lead (9 Oct 2026)
   - WO Board / Tech View suite — rerun on ANY environment in one command (2026-10-09)
   - Schedule drop-time on production vs QA, by location time zone (measured 12 Oct 2026, Rule 121)

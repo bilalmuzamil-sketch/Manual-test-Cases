@@ -116,3 +116,4 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 | write a test result comment (any status) | `build/skills/RESULT-COMMENT-FORMAT.md` (Rule 148, approved 9 Dec 2026; L0764) |
 | test Bill To (TMS run 62, QA site qb1) | `build/bill-to/PROJECT-STATE.md`, L0767, L0768 (QuickBooks company QA 1 CA, company chooser route) |
 | find which QuickBooks company a ShopView site syncs to / QuickBooks accounts | playbook part `build/kb/APP-ACTIONS-PLAYBOOK/056-quickbooks-sandbox-companies-which-site.md`, L0768, L0746 |
+| sign in to Staging or a QA site (ShopView or QuickBooks) — which cookie, which host, is it still alive | playbook part `build/kb/APP-ACTIONS-PLAYBOOK/056-quickbooks-sandbox-companies-which-site.md` (SIGN-IN QUICK GUIDE), `build/testing-tools/signin_check.mjs`, `build/testing-tools/qb_link_map.mjs`, L0770 |
