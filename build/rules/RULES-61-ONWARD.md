@@ -5371,3 +5371,19 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 - The QA lead may still keep a specific question for the PO when only the PO can say what was intended (he kept SV-13896 on 7 Dec under option B) — that is his call per ticket, never mine.
 
 **The miss that made it:** SV-13896 / SV-13897 / SV-13898 were raised to Chris the same hour; production behaved the same for all three. SV-13897 and SV-13898 were closed Obsolete with a comment ("production behaves the same — not a defect"); SV-13896 kept for Chris by the QA lead. It is Rule 140's check "caused by this work (production differs)" applied to PO questions as well as defects. Learning L0750.
+
+## RULE 147 — A DEFECT FILED ON STAGING FOR SOMETHING WE ALREADY TESTED ON THE QA BRANCH SAYS, IN ONE OR TWO PLAIN SENTENCES, WHY IT WAS NOT REPORTED ON THE QA BRANCH (QA lead 2026-12-09, permanent)
+
+**His words (9 Dec 2026, Credit Terms run 66, after the C723990 Staging re-test):** *"Also we can now have a question from the production team that why was this issue not reported in the QA branch and now we are reporting this on Staging. For any bug which we report on Staging and not on QA, we need to add a reason for that in the defect we create in staging IF we have previously tested the same on the QA branch. Make it a rule, the reason/explaination should not be defensive and should be short and concise."*
+
+**When it applies:** a defect is created against Staging **and** the same behaviour (same test case, or the same requirement/screen) was tested earlier on a QA branch. Read the test's results/run history and our evidence folders to know — never guess (Rule 12). A defect that was never testable on the QA branch (Rule 144: feature or data not there) also gets the line, stating that plainly. A defect seen first on Staging with no earlier QA-branch test needs nothing.
+
+**What to write:** a short heading **`Why it was not reported on the QA branch`** placed in the ticket after Environment and before Sources, carrying **one or two plain, factual sentences** — the concrete difference, nothing more. Examples of the shape:
+- *"The QA branch had no customers stored before the release, so this could only be seen on Staging's older data."*
+- *"On the QA branch the test person's role also had App Settings on; Staging was tested with Finance alone."*
+- *"The QA branch was on build v26.48.1; this appears from Staging build v26.48.3."*
+- *"QuickBooks is not connected on the QA branch."*
+
+**Not defensive, not long:** no apology, no blame, no "as expected", no "we did test it", no history of the run, no rule numbers, no developer details. State the difference (data · role/permission · build · integration · environment setting · path not available) and stop. If the honest answer is that our QA-branch test missed it, say exactly that in one sentence ("The QA-branch test did not cover a role without App Settings.").
+
+**Carried by:** skill 06 (ticket layout) — the heading sits between Environment and Sources; Rule 62/113's per-ticket permission and Rule 140/143/146's gates are unchanged. Learning L0761.

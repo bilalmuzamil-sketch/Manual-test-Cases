@@ -717,6 +717,13 @@ replaced the entire page**. I saw an empty screen and called it an empty box.
 
 ---
 
+### 6-b. 🛑 A STAGING DEFECT FOR SOMETHING ALREADY TESTED ON THE QA BRANCH CARRIES "Why it was not reported on the QA branch" (Rule 147, QA lead 2026-12-09)
+
+Only when the same test / requirement was tested earlier on a QA branch (read its results — never guess). Heading after Environment, before Sources;
+**one or two plain factual sentences** naming the difference (data · role/permission · build · integration · setting · not available there). Not defensive:
+no apology, no blame, no "we did test it", no run history. Example: *"On the QA branch the test person's role also had App Settings on; Staging was tested
+with Finance alone."* Full text: `build/rules/RULES-61-ONWARD.md` rule 147.
+
 ### 7. 🛑 THE TICKET ENDS WITH THE TEST CASE LINK, BELOW SOURCES (Rule 120, QA lead 2026-10-09)
 
 *"OK One rule: Always put the test case link at the bottom of the ticket. Make it a permanent rule"* — and,

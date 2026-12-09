@@ -886,3 +886,9 @@
 - Scripts `run66/s66_finonly.mjs` (STRICT=1 turns every other toggle off; ODIR/ROLE/EMAIL/LAST env), `s68_finstrict_urls.mjs`, `s69_role_appsettings.mjs` (ADD=1/0). Trap: `rolelib.createRole` with a NEW name on Staging's 48-role list said "saved" but created nothing (`editRole` could not find the row) — reuse an existing ZZ role or confirm by `GET /api/organizations/<org>/roles`. Staff create on Staging: `POST /api/iam/create` 201; enrolment answered 400 (already enrolled through create).
 - Role "ZZ CT FinOnly" is left at Settings + Finance + App Settings (no cleanup, Rule 107).
 - #credit-terms #staging #permissions #switch-user #session → L0679, L0454, L0758
+
+## L0761 — 2026-12-09 — QA lead: Rule 147 — a Staging defect for something already tested on the QA branch says, briefly and without defending, why it was not reported there
+- His words: *"we can now have a question from the production team that why was this issue not reported in the QA branch and now we are reporting this on Staging … add a reason for that in the defect we create in staging IF we have previously tested the same on the QA branch … should not be defensive and should be short and concise."*
+- Recorded as RULE 147 (`build/rules/RULES-61-ONWARD.md`), CLAUDE.md index row, skill 06 §6-b: heading "Why it was not reported on the QA branch" after Environment, before Sources; one or two factual sentences naming the difference.
+- Trigger case: C723990 passed on the QA site sv-11638 (4/7 Dec, role from the Service Manager template) and the outside report came from Staging with a narrower role (App Settings off) — the kind of difference the line states (L0760).
+- #rules #defects #staging #qa-branch → L0760
