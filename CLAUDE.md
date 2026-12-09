@@ -5867,6 +5867,7 @@ management for ShopView **"Custom Roles and Permissions"**, plus related
 regression / bug-fix re-testing.
 
 ## Durable key facts (detail → runbook)
+- **SIGN-IN + QUICKBOOKS MAP (9 Dec 2026) — read build/APP-ACTIONS-PLAYBOOK.md §BH before any Staging/QA/QuickBooks sign-in:** one live `sv_sso_session` opens Staging AND every `*.qa.shopview.com` site (lasts under ~2.5 days); QA hostnames qb/qb1/qb2 serve whatever branch is deployed (`sv<branch>api.qa.shopview.com`); QuickBooks for QA sites AND Staging is the **sandbox** host (Staging Heavy Duty → "STAGING Canada"); which company a location uses follows the QA lead's country rule — prove it by matching an already-exported invoice, never by exporting a new one.
 - **Staging topology:** `app.staging.shopview.com` = SPA frontend;
   `api.staging.shopview.com` = Symfony JSON backend.
 - **PRODUCTION access & fix-verification (app.shopview.com, prod test org 72b2cc90…):** see

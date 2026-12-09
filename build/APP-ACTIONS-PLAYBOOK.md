@@ -6574,3 +6574,78 @@ Hand-added open entry: Reports > Timesheet Activities (/reports/punch-clock-acti
 - Today's report is read "as of this moment" (D20); any other day (earlier or later) to the end of that day. A document dated today but timed later shows up on today's report only once that time passes.
 - Playwright's Chromium tz data puts America/Edmonton at UTC-7; this machine and the server use UTC-6. Around local midnight the chip and the server disagree by a day - pick a browser timezone with the server's offset for boundary checks.
 - Test-ids: `filter_chip_asOfDate`, calendar `filter_single_date_asOfDate` (day buttons have aria-label "31 December 2026", arrows "Next month"/"Next year"), `filter_chip_pastDue` + `filter_option_pastDue_1-30`, `filter_chip_locationIds` + `filter_clear_selection_locationIds` + `filter_option_locationIds_<id>`, `filter_chip_clear_locationIds`, empty state `empty_state_clear_filters`, export `btn_dropdown_arsum_export` -> `action_arsum_export_pdf|csv`, drill-down `link_arsum_party_<customerId>` / `link_apsum_party_<vendorId>`, location switch `profile_menu_button` -> `select_location`.
+
+## §BH SIGN-IN QUICK GUIDE + QUICKBOOKS SANDBOX MAP — QA sites, Staging, ShopView and QuickBooks (given by the QA lead 2026-12-09; proven live by another session that day)
+
+QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and QA sign in whenever needed … so that the next time we do not have to waste time."* **Facts only (Standing Rule 98).**
+
+> **This branch does NOT have the scripts named below.** `signin_check.mjs`, `qb_link_map.mjs`, `qa-branch-boot.mjs`, `ensure_bridge.sh` and `build/bill-to/b05_qb_pick.mjs` / `b14_qb_host_invoices.mjs` came from another session's branch. `staging-admin.mjs` is the only one here. To find the others, run `git log --all --oneline -- '*signin_check*'` after fetching the other `claude/*` branches. Otherwise use the plain recipes in §1, which need no script.
+
+### 0 · The two checks to run first (when the scripts are available)
+- `node build/testing-tools/signin_check.mjs /tmp/qa-cookies/<x>-sso.txt` — shows which ShopView sign-ins work right now: Staging, qb, qb1 and qb2. Set `EXTRA=sv12345` to add a branch. Exit 0 means the Staging admin sign-in works.
+- `node build/testing-tools/qb_link_map.mjs /tmp/qa-cookies/<x>-sso.txt` — for every location: its country, whether it is linked to QuickBooks, its newest invoices, and which company it uses under the QA lead's rule.
+- `<x>-sso.txt` holds one line, `sv_sso_session=…`. Keep it in `/tmp` only with `chmod 600`, and never commit it.
+
+### 1 · ShopView sign-in — ONE cookie opens everything
+- **Any live `sv_sso_session` cookie opens Staging AND every `*.qa.shopview.com` site** through the dev quick-login. A cookie exported from a QA site works on Staging, and one exported from Staging works on the QA sites. Measured 9 Dec: Staging admin had 62 permissions and tech 6; qb, qb1 and qb2 admin had 43 and tech 6.
+- **No `PHPSESSID` or `cf_clearance` is needed.** With no cookie at all, the answer is 401.
+- **The cookie lives under ~2.5 days.** A 7 Dec 03:44 export was dead (401) on 9 Dec, while the 9 Dec 08:20 export was still alive at 19:30.
+- **When the cookie dies, ask the QA lead for a fresh export of just the `sv_sso_session` value.** Give him the address to export from: https://app.staging.shopview.com/login or https://qb1.qa.shopview.com/login.
+- **Script (API) sign-in:** `POST https://<api>/api/quick-login {"key":"admin"|"tech"}` with `Cookie: sv_sso_session=…` → a `PHPSESSID` comes back in Set-Cookie. Send both cookies on every later call. For Staging, `build/testing-tools/staging-admin.mjs` does this (`login()`, `changeLocation()`, `api()`).
+- **Browser (UI) sign-in:** seed the cookie(s), then navigate (the boot2 pattern). A sleeping QA site can take ~2 minutes to wake (qb took 123 s); that is not a failure.
+- **A QA hostname serves whichever branch is currently deployed on it, and its API host is `sv<branch>api.qa.shopview.com`** (no dot before `api`).
+  - On 9 Dec: **qb → sv13884api · qb1 → sv12289api · qb2 → sv13102api**.
+  - Always read this fresh; never trust it from memory.
+  - A branch numbers its new invoices **S<branch>-… / P<branch>-…**, so an invoice prefix in QuickBooks tells you which branch sent it.
+- **QA sites are copies of Staging data with renamed locations, but the location IDs are the same.**
+  - `b3c8c820` = Staging "Heavy Duty - 9919" = "South Dallas Service Center" on the QA sites.
+  - `f8a8b802` = Staging "Lethbridge - 4310" = "Fort Worth Fleet Center" on the QA sites.
+  - Their old invoices (S2-…, S3-…) carry Staging's numbers.
+- **Judge which role you are signed in as by `template_slug` plus the permission count, never by `role.name`** (§A).
+
+### 2 · QuickBooks sign-in — two hosts, one Intuit login (the QA lead's)
+
+| Host | Companies his login reaches | Used by |
+|---|---|---|
+| **`sandbox.qbo.intuit.com`** (sandbox) | QA 1 CA · QA 1 US · QA 2 CA · QA 2 US · Sandbox Company US f5a8 · **STAGING Canada** | **QA sites AND Staging** |
+| `qbo.intuit.com` (regular) | CAN Staging · US staging | **Not Staging today.** Their invoices (S333-, SV01-, S747-, PV01-, S1-2xxx, P1-…) exist on no Staging location (all 9 were paged on 9 Dec), so they belong to some other ShopView environment. Not needed for QA or Staging testing. |
+
+- **Staging uses the SANDBOX, measured 9 Dec.** Staging Heavy Duty's invoices are in the sandbox company "STAGING Canada", not in either regular company.
+- **Session:** the QA lead's exported cookies (`/tmp/intuit/*.json`, `chmod 600`). Never type a password, never retry an Intuit password, and never bypass a CAPTCHA.
+- **Always start from the NEWEST saved session** (`ls -t /tmp/intuit/*.json | head -1`). Using a company moves his session on, so an older file lands on "Let's get you in to QuickBooks". The newest file works for both hosts.
+- **To switch company:** open `https://<host>/login?deeplinkcompanyid=1` (a deliberately invalid id). It shows "Choose your company"; click the name. The sandbox gear menu has no "Switch company", and `/app/switchCompany` answers "not authorized".
+- **Customers list:** use the list's own search box, `input[placeholder="Search"]` (the last visible one). The search in the top bar does not filter the list.
+- **QuickBooks pages show the QA lead's name and email.** Never commit their screenshots or raw text (this repo is public); redact `Welcome, …!` and email addresses.
+
+### 3 · Which QuickBooks company each location uses (9 Dec 2026)
+
+**The QA lead's rule (9 Dec 2026): apply it first, then prove it.**
+- **QA sites:** `qb` → QA US / QA CA · `qb1` → QA 1 US / QA 1 CA · `qb2` → QA 2 US / QA 2 CA.
+  - US or CA is chosen by the location's real country: `country_code` from `/api/staff/my-workplaces`.
+  - **The location name misleads**: "Fort Worth" and "South Dallas" are **CA**.
+- **Never assume a ticket's own QA branch has QuickBooks.** Use the QuickBooks-enabled hostname named in the handoff.
+- **Staging:** Heavy Duty - 9919 → STAGING Canada. For any other Staging location, confirm first; never assume.
+- **If the wrong company is open, switch.** If the company isn't listed, report the access gap; never substitute another company.
+- **"Connected" proves a connection exists, not which company it is.**
+- **If unsure, match an ALREADY-exported record (number + date + amount).**
+  - Never disconnect, reconnect or export a new record just to find out.
+  - Customer names alone are weak evidence, because Intuit sample names repeat across companies.
+- **Before running any case, report:** hostname · location · QuickBooks company · whether that company is documented or independently verified.
+
+| Site · location (id) | Country | Linked? | QuickBooks company | How sure |
+|---|---|---|---|---|
+| **qb1** · Fort Worth Fleet Center (`f8a8b802`) | CA | yes | **QA 1 CA** (9341457601009222) | Rule + data: its distinctive customers (A & J Truck & Trailer Repair, Aberdeen Diesel Services LLC) have invoices S11401-17580…83 in QA 1 CA, from an earlier qb1 branch. **No current qb1 invoice has been exported yet**; the first QuickBooks sync test will prove it. |
+| qb1 · South Dallas Service Center (`b3c8c820`) | CA | no | — | |
+| **qb2** · US 2 Location (`14af58f0`) | US | yes | **QA 2 US** (9341457600987037) | **Proved:** P13102-436 $100.00 and S13102-19852 $135.00 are in QA 2 US |
+| **qb2** · South Dallas Service Center (`b3c8c820`) | CA | yes | **QA 2 CA** (9341457601005884) | **Proved:** S13102-17727 $1,956.21 is in QA 2 CA |
+| qb2 · US Location (`a04fc593`) | US | no (it was linked before: P13102-435 $22.22 is in QA 2 US) | — | |
+| qb2 · Fort Worth Fleet Center | CA | no | — | |
+| qb · both locations | CA | **no** — nothing was linked on qb (branch sv13884) on 9 Dec | — | |
+| **Staging** · Heavy Duty - 9919 (`b3c8c820`) | CA | yes (1,207 customers) | **STAGING Canada** (sandbox, 9341456794918254) | **Proved:** S2-42835 $316.05 (SBR E2E CO-MX3AXACBP19) and P2-2515 $105.00 match |
+| Staging · QB Location (`25a0d576`) | CA | yes (51) | **not found** in any of the 8 companies (its invoices are SMQ123-…) | Unproved; a company his login doesn't reach |
+| Staging · US Location (`41369a91`) | US | yes (35, Intuit US sample names) | **not found**: the current S4-43189… is in no company; STAGING Canada holds only the old S4-6, S4-28 and P4-7 | Unproved |
+| Staging · Las Goku (`de7760ad`) | US | yes (42) | probably **QA 2 US** (same distinctive customers: +ZZAUTOTEST QA11839 Plus, =1+1, 4 Star Truck Repair); no invoices to match | Names only |
+| Staging · Lethbridge - 4310, DVI Test, ZZAUTOTEST locations | — | no | — | |
+| QuickBooks "Sandbox Company US f5a8" (9341457694439760) | — | — | Linked to nothing seen (no invoices); his developer sandbox | |
+
+**Re-measure before relying on any row older than a week.** Branches get redeployed onto the QA hostnames, and links change.
