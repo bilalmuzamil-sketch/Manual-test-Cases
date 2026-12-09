@@ -1,0 +1,50 @@
+# Test result comment format (Rule 148, approved by the QA lead 9 Dec 2026)
+
+Every result (Passed, Failed, Blocked, Retest) is written this way. It must be clear to a layman or a manual QA tester on one read.
+Worked example posted on C723990 (run 66 item 333871, result 88441) — the QA lead's words: "Perfect".
+
+## Rules of the shape
+1. **First line** = overall status + where and when. Failed: `Failed at Step(s) N (Screenshot(s) N).` Passed on a decision: `Passed on the QA lead's decision of <date>. Step(s) N failed (Screenshot(s) N).`
+2. **First bullet** = the test TITLE's own claim, in its own words, with its verdict and screenshots.
+3. **One bullet per expected-result line — none skipped.** `Step N:` uses the SAME N as the test's Steps section and Expected Results (read both live).
+4. Each step bullet = the expected result simplified + `→ Verified/Passed (Screenshot N)` or `→ Failed (Screenshot N)` with what happened instead in a few words. A failure that was accepted still reads `→ Failed`, then `Accepted by the QA lead on <date>.`
+5. Failed results also carry `Fails against:` (the source sentence quoted, which step) and `Ticket:` (link + live status, or "held") — Rules 135(8), 123, 141.
+6. Nothing outside what the test checks. Layman words. Run `plain_check.py` first.
+7. **Every verdict has an annotated screenshot.** Banner starts `Screenshot N:`, file named `Screenshot-N-<what>.png`, attached in number order. `annotate_v2.py --scale 2` takes coordinates in image pixels (CSS × 2).
+8. Post with `build/credit-terms/run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics in order>` (posts the text exactly; TMS cannot edit a result).
+
+## Passed (as posted on C723990)
+```
+Passed (tested on Staging, 9 Dec 2026).
+- Title: with only Settings → Finance (no customer editing, no AP/AR access), "Move Customers" is greyed out with the reason → Verified/Passed (Screenshots 1, 2, 3, 4, 5)
+- Step 1: on the Net 30 row, "Move Customers" is greyed out; "Make Default for New Customers" and "Deactivate" can be used → Verified/Passed (Screenshot 5)
+- Step 2: hovering "Move Customers" shows "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers." → Verified/Passed (Screenshot 5)
+- Step 3: clicking "Move Customers" does nothing; no window opens → Verified/Passed (Screenshot 6)
+- Step 4: pressing Escape should close the menu, but it stays open → Failed (Screenshot 7). Accepted by the QA lead on 7 Dec 2026, so the test is still Passed.
+- Step 5: on a term with no customers, "Move Customers" is greyed out too → Verified/Passed (Screenshot 8)
+- Step 6: there the hover shows the same permission reason, not "No customers are on this term" → Verified/Passed (Screenshot 8)
+```
+
+## Failed — two steps failed, not accepted (approved sample)
+```
+Failed at Steps 4 and 6 (Screenshots 7, 8).
+- Title: <title claim> → Failed at Step 6 (Screenshot 8)
+- Step 1: <expected, simplified> → Verified/Passed (Screenshot 5)
+- Step 2: <expected, simplified> → Verified/Passed (Screenshot 5)
+- Step 3: <expected, simplified> → Verified/Passed (Screenshot 6)
+- Step 4: pressing Escape should close the menu, but it stays open → Failed (Screenshot 7)
+- Step 5: <expected, simplified> → Verified/Passed (Screenshot 8)
+- Step 6: the hover should show the permission reason, but it shows "No customers are on this term" → Failed (Screenshot 8)
+- Fails against: <story, rule id>: "<source sentence>" (Step 4), and <story, rule id>: "<source sentence>" (Step 6)
+- Ticket: <KEY> (<link>), status <live status>. Follow its status before re-testing Steps 4 and 6.
+```
+
+## Passed on the QA lead's decision — two steps failed, accepted (approved sample)
+```
+Passed on the QA lead's decision of <date>. Steps 4 and 6 failed (Screenshots 7, 8).
+- Title: <title claim> → Failed at Step 6, accepted (Screenshot 8)
+- Step 1 … Step 3, Step 5: → Verified/Passed (Screenshot N)  [each written out in full]
+- Step 4: <expected>, but <what happens> → Failed (Screenshot 7). Accepted by the QA lead on <date>.
+- Step 6: <expected>, but <what happens> → Failed (Screenshot 8). Accepted by the QA lead on <date>.
+- Why it is Passed: the QA lead decided on <date> that these two differences are acceptable.
+```

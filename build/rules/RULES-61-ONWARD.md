@@ -5427,3 +5427,5 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 - Every step bullet ends with its own verdict and screenshot(s): **"→ Verified/Passed (Screenshot N)"** or **"→ Failed (Screenshot N)"** (or "→ Blocked (…) (Screenshot N)"). A failed step also says in a few plain words what happened instead.
 - The first line of a Failed result names the failed step(s) with their screenshots (keeps Rules 132/135: failing step first): e.g. **"Failed at Step 4 (Screenshot 7)."**
 - A step that failed but was accepted by a decision still reads **"→ Failed"**, followed by whose decision and its date — never relabelled as passed.
+
+**Rule 148 — template (2026-12-09):** the approved shape, the posted example and his two failed-step samples are in `build/skills/RESULT-COMMENT-FORMAT.md` (L0764).

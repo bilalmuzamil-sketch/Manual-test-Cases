@@ -906,3 +906,9 @@
 - `annotate_v2.py --scale 2` takes box coordinates in IMAGE pixels (CSS × 2): CSS boxes landed at half size in the first pass of `pics9/`. Fixed with `/tmp`-style helper doubling the CSS boxes.
 - Proof pictures for C723990: `run66/pics9/1-8` (role Settings/Finance/App Settings on, Customers Create & Edit off, AP/AR off; page opens; steps 1-2; 3; 4; 5-6), script `run66/s70_871_proof.mjs`. Draft result `run66/R-s24-draft.txt` held for the QA lead's go-ahead.
 - #rules #results #credit-terms #annotate → L0762, L0760
+
+## L0764 — 2026-12-09 — QA lead approved the result-comment format ("Perfect") — template in build/skills/RESULT-COMMENT-FORMAT.md; C723990 posted with it
+- After four refinements the same day (Rule 148 + three amendments) he approved the shape: status line → title claim → one "Step N:" bullet per expected result (same N as Steps and Expected) → "→ Verified/Passed (Screenshot N)" or "→ Failed (Screenshot N)" with what happened instead; an accepted failure still reads "Failed" + "Accepted by the QA lead on <date>"; Failed results add "Fails against:" and "Ticket:". Every verdict has a numbered annotated screenshot (banner "Screenshot N:", file `Screenshot-N-…png`, attached in order).
+- Posted on C723990 / run 66 item 333871: result 88441, 8 screenshots (`run66/pics10/`, text `run66/R-s25-comment.txt`). He asked: "Also save it as learning".
+- The template with the posted Passed example and his two approved samples (two failed steps not accepted / accepted): `build/skills/RESULT-COMMENT-FORMAT.md`. Use it for every result from now on.
+- #results #rule-148 #tms #format → L0762, L0763
