@@ -7,5 +7,9 @@
 - **QuickBooks (pre-run report, QA lead rule 9 Dec):** hostname **qb1.qa.shopview.com** · location **Fort Worth Fleet Center** (country **CA**, New Brunswick) · company **QA 1 CA** (9341457601009222, sandbox host) · link **documented** (his rule qb1 + CA ⇒ QA 1 CA) **and supported by data** (distinctive customers A & J Truck & Trailer Repair / Aberdeen Diesel Services LLC with invoices S11401-17580…83 in QA 1 CA) — **not yet proved by an exported record**: none of qb1's current invoices is in QuickBooks; the QuickBooks sync tests will prove it. South Dallas Service Center (CA, Quebec) not connected. Working session `/tmp/intuit/qb-billto.json`. L0768, L0769.
 - **Staging:** session renewed by quick-login works (customer-portal tests run on Staging only).
 
+## Standing orders (QA lead, 9 Dec 2026)
+- Test in General scope, no requirement re-read; create defects as needed (stories Open), compare with production where it applies; QuickBooks tests LAST; screenshots ALWAYS annotated in TMS and tickets; post every new story defect in Slack thread https://shopview.slack.com/archives/C0CMD090CSH/p1796847075296729 as him (plain line, ticket + story link). Record: `DEFECTS-FILED.md`.
+
 ## Status
 - 9 Dec 2026 ~17:50 UTC — prepared; **waiting for the QA lead's go-ahead** (his words: "Just prepare and wait for my go ahead to start"). Open with him: scope (Rule 110), source re-read (Rule 81), stories Open (Rule 112), QuickBooks session.
+- 9 Dec 2026 ~21:30 UTC — testing started on his go-ahead. Section 1: 12 of 14 posted (9 Passed, 3 Failed → SV-14072/SV-14073); 296604, 296605 wait for the role batch. Section 2: 8 of 10 posted (6 Passed, 2 Failed → SV-14072); 296617, 296618 wait for the role batch. Scripts `run62/s01a.mjs`, `s01b.mjs`, `s02.mjs`; evidence `run62/ev/<item>/`.

@@ -1,0 +1,21 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a changed default applies only to work orders and part sales created afterwards → Verified/Passed (Screenshots 7, 12, 16)
+- Step 1: the card of "BT-S1-4 Branch" shows "Bill Invoices To" with "BT-S1-4 Payer One" → Verified/Passed (Screenshot 1)
+- Step 2: "Change" opens the "Bill Invoices To" window → Verified/Passed (Screenshot 2)
+- Step 3: the field shows "BT-S1-4 Payer Two" after picking it → Verified/Passed (Screenshot 3)
+- Step 4: after Save the window closes and the card shows "Bill Invoices To" with "BT-S1-4 Payer Two" → Verified/Passed (Screenshot 4)
+- Step 5: searching the work order's number in the top search opens work order S12289-19852 (the "BT-S1-4" work order) for "BT-S1-4 Branch" → Verified/Passed (Screenshots 5, 6)
+- Step 6: its "Bill To" still reads "BT-S1-4 Payer One" → Verified/Passed (Screenshot 7)
+- Step 7: the New Work Order window shows only Customer and Asset, no "Bill To" field → Verified/Passed (Screenshot 8)
+- Step 8: "BT-S1-4 Branch" is picked → Verified/Passed (Screenshot 9)
+- Step 9: "BT-S1-4 Branch" and the asset "BT-S1-4 Unit" are picked, and there is no "Bill To" field → Verified/Passed (Screenshot 10)
+- Step 10: the new work order opens for "BT-S1-4 Branch" → Verified/Passed (Screenshot 11)
+- Step 11: its "Bill To" reads "BT-S1-4 Payer Two" → Verified/Passed (Screenshot 12)
+- Step 12: the New Part Sale window shows Customer and Asset only, no "Bill To" field → Verified/Passed (Screenshot 13)
+- Step 13: "BT-S1-4 Branch" is picked and there is no "Bill To" field → Verified/Passed (Screenshot 14)
+- Step 14: the new part sale opens for "BT-S1-4 Branch" → Verified/Passed (Screenshot 15)
+- Step 15: its "Bill To" reads "BT-S1-4 Payer Two" → Verified/Passed (Screenshot 16)
+
+Note:
+- On the Work Orders page the button is labelled "Create Work Order"; it opens the same "New Work Order" window. (Screenshot 8)
+- An asset saved with no make shows nothing in the Asset field once picked, so the test's asset was made with a year and make (2020 WESTERN STAR). (Screenshot 10)

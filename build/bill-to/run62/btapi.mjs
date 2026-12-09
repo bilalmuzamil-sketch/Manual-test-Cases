@@ -20,3 +20,13 @@ export async function customer(s, name, billToCompany = null, extra = {}) {
   if (billToCompany) { const c = await s.call('/api/customers/change', { ...base(name, extra), id: out.id, default_bill_to_company_id: billToCompany, tax: { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null }); out.billTo = c.status; if (c.status >= 300) out.billToErr = JSON.stringify(c.j).slice(0, 300); }
   return out;
 }
+// contact + asset (vehicle) + work order, the same calls the app makes (recipe: credit-terms/run66/invlib.mjs)
+export async function asset(s, company_id, unit) {
+  const ct = await s.call('/api/contacts/create', { company_id, first_name: 'ZZ', last_name: 'BillTo' }); const contact_id = ct.j?.data?.contact_id;
+  const v = await s.call('/api/vehicles/create', { company_id, customer_id: contact_id, unit: unit || 'ZZ' + (Date.now() % 1e5), vin: 'ZZBT' + (Date.now() % 1e9), year: 2020, vehicle_maker_id: '0464fbc6-ee61-4546-8ad7-4f49626c07a3' }); /* make WESTERN STAR + year so the asset field can display it (an asset with no make shows blank once picked) */ return { contact_id, vehicle_id: v.j?.data?.vehicle_id || v.j?.data?.id, st: [ct.status, v.status] };
+}
+export async function workOrder(s, company_id, vehicle_id, contact_id, workplace = FW) {
+  const w = await s.call('/api/work-orders/create', { company_id, vehicle_id, workplace_id: workplace, start_date: new Date().toISOString().slice(0, 10), is_vehicle_here: true, mileage: 1000 }); const id = w.j?.data?.work_order_id;
+  if (id && contact_id) await s.call('/api/work-orders/change-contact', { work_order_id: id, vehicle_id, contact_id, update_vehicle: true });
+  const view = id ? await s.call('/api/work-orders/view/' + id) : null; return { id, status: w.status, err: id ? undefined : JSON.stringify(w.j).slice(0, 200), number: view?.j?.data?.number || view?.j?.data?.work_order?.number, view: view?.j?.data };
+}

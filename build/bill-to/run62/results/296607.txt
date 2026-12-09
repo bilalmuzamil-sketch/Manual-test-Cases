@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a new work order bills the payer, not the payer's own default (one hop only) → Verified/Passed (Screenshot 6)
+- Step 1: the page of "BT-S1-11 Payer" shows "Bill Invoices To" with "BT-S1-11 Parent" and a "Pays for" counter of 1 → Verified/Passed (Screenshot 1)
+- Step 2: "New Work Order" opens the New Work Order window → Verified/Passed (Screenshot 2)
+- Step 3: "BT-S1-11 Branch" is picked → Verified/Passed (Screenshot 3)
+- Step 4: "BT-S1-11 Unit" is picked and the window shows no "Bill To" field → Verified/Passed (Screenshot 4)
+- Step 5: the new work order opens for "BT-S1-11 Branch" → Verified/Passed (Screenshot 5)
+- Step 6: its "Bill To" reads "BT-S1-11 Payer", not "BT-S1-11 Parent" → Verified/Passed (Screenshot 6)
+
+Note:
+- "New Work Order" on a customer's page is greyed out when that customer has no asset. "BT-S1-11 Payer" was given an asset so the button could be used. (Screenshot 2)
