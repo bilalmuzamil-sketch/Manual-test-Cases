@@ -1,0 +1,1174 @@
+{
+ "title": "Bill To – PRD and tech plan differences and how each was settled (9 Dec 2026)",
+ "skill": "build/skills/23-TECH-PLAN-VS-PRD-SHEET.md (copy the frozen sample 1zK3Hgzo_w_S3dyzIA8gvHlHnCD4Vux28_02BQ_TVJHM; never edit it)",
+ "status": "Draft rows only; nothing written to Google. Groups A/B/C/D as skill 23; rows waiting on the PO say so in Group.",
+ "tab1_summary": [
+  [
+   "What this sheet answers",
+   "Where the engineering tech plan for Bill To (rev 4, 24/27 Nov 2026, written on PRD version 18) and the PRD (version 27, 8 Dec 2026) describe Bill To differently, how Chris Ward settled each difference, and what it meant for our test cases. A PRD and a tech plan are written at different times and for different readers, so differences are expected."
+  ],
+  [
+   "Test case link pattern",
+   "https://tms.shopview.com/cases/NUMBER"
+  ],
+  [
+   "Differences found",
+   "53 read; 50 on this sheet. 3 had the same meaning in both and are only counted here: Reverse warning buttons in capitals, sales reports naming the customer the work was for, Reverse voiding an unused credit."
+  ],
+  [
+   "Questions asked and answered",
+   "Settled earlier in writing: sheet questions 1, 2, 3, 4, 6, 7, 13, 21, 22, 23, 24, 26, 27, 28, 29, 30; Slack answers of 8 Dec (1, 4, 5); PRD versions 16-27. New questions proposed 9 Dec: 31, 32, 33."
+  ],
+  [
+   "Test cases corrected in this pass",
+   "None needed: the 107 cases the plan touches were already on the agreed side (passes of 1, 2, 7 and 8 Dec)."
+  ],
+  [
+   "Test cases added in this pass",
+   "Drafted, not yet in TMS: two for deposits from two payers (largest share, tie) and one release-day case held on question 31."
+  ],
+  [
+   "Risk",
+   "High 8 (TP-04, TP-05, TP-06, TP-07, TP-17, TP-18, TP-44, TP-45) · Medium 17 · Low 25. The High rows concern money, receivables and integrations."
+  ],
+  [
+   "Rows most likely to find real defects",
+   "Where the plan documents the built behaviour and Chris chose the PRD: TP-02 (a self-billed invoice read as 'this customer'), TP-09 (prompt words unchanged), TP-19 (no tie rule), TP-23 ('pinned second'), TP-28 (no deposit-only message)."
+  ],
+  [
+   "Damage avoided",
+   "(1) A build that puts money on the other customer's account passing our old cases (TP-04, TP-05, TP-17, TP-18). (2) A correct build reported as a bug (TP-04 release-day payment, TP-07 narrowed QuickBooks refusal, TP-22 to TP-26 as-drawn buttons and words)."
+  ],
+  [
+   "Still open",
+   "Questions 31 (Change Customer while a deposit is held: a release-day change?), 32 (New Customer field place), 33 (Public API invoice create switched off)."
+  ],
+  [
+   "Groups (rows)",
+   "A: 6, A (partly): 1, A (pending): 1, B: 15, B (partly): 1, C: 23, D: 2, Waiting on the PO (question 31): 1, Waiting on the PO (question 33): 1"
+  ],
+  [
+   "Evidence",
+   "build/founder-mode/bill-to/verify-2026-12-09/TECH-PLAN-FINDINGS.md (every row with both texts word for word), VERDICTS-D.json, DRAFTS-D.json, QUESTIONS-D.md"
+  ],
+  [
+   "Question sheet",
+   "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+  ]
+ ],
+ "tab2_how_settled": [
+  {
+   "Group": "B",
+   "Finding": "TP-01",
+   "Topic": "Locked Bill To on an invoiced work order",
+   "Example: what a tester does and sees": "Work order for Branch One billed to Payer One is invoiced; Change Customer moves it to Branch Two (default Payer Two). The locked Bill To still reads Payer One; after Reverse it reads Payer Two.",
+   "What the PRD said": "S5-R1a: while Invoiced the field shows the invoice's Bill To; after Reverse, the work order's (added 27 Nov).",
+   "What the tech plan said": "The field shows the invoice's Bill To while invoiced and the work order's after Reverse (decision D23).",
+   "How Chris Ward settled it": "Chris wrote it into the PRD on 27 Nov (S5-R1a), from the engineers' sign-off follow-up.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case for this sequence; a tester could have expected Payer Two.",
+   "If our cases had used only the tech plan": "Same as the PRD now says."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-02",
+   "Topic": "Self-billed invoice moved to a new customer: what the locked field reads",
+   "Example: what a tester does and sees": "Work order for Old Fleet bills itself and is invoiced; Change Customer to New Fleet. The locked Bill To reads \"Old Fleet\", not \"This customer\".",
+   "What the PRD said": "S5-R1a: an invoice that bills the work order's former customer shows that customer's name, never \"This customer\" (version 22).",
+   "What the tech plan said": "The invoice's empty Bill To is read as \"this customer\", which would show \"This customer\" (now meaning New Fleet).",
+   "How Chris Ward settled it": "Question 21 (2 Dec): Chris chose the former customer's name; a developer adjusts the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No rule for this; either reading could have been tested.",
+   "If our cases had used only the tech plan": "The field would read \"This customer\" and point at a customer who does not owe the invoice."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-03",
+   "Topic": "Badges after Change Customer on an invoiced work order",
+   "Example: what a tester does and sees": "Old Payer owes $400.00 against a $100.00 limit on the invoiced work order; after Change Customer to New (payer under limit) the header still shows \"Over Limit\".",
+   "What the PRD said": "S7-R11: badges describe the Bill To (silent about an invoiced work order after Change Customer).",
+   "What the tech plan said": "Once invoiced, every balance and limit figure reads the invoice's payer, not the work order's current Bill To (decision D18).",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case for this sequence.",
+   "If our cases had used only the tech plan": "Badge keeps describing the payer who owes the invoice."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-04",
+   "Topic": "Payment after Change Customer on a self-billed invoice",
+   "Example: what a tester does and sees": "Invoice of $100.00 for Original Fleet (self-billed); Change Customer to New Fleet; a $100.00 payment from the invoice lands on Original Fleet's Payments tab.",
+   "What the PRD said": "Release-day item 9 (version 22); before that the list did not mention it.",
+   "What the tech plan said": "A side effect of the change: the payment goes to the customer who owes the invoice (decision D18).",
+   "How Chris Ward settled it": "Question 26 (2 Dec): intended; it became the 9th release-day change (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A correct build would have been reported as a bug (a change not on the release-day list).",
+   "If our cases had used only the tech plan": "Same as the PRD now says."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-05",
+   "Topic": "Deposit link paid after Change Customer on an invoiced work order",
+   "Example: what a tester does and sees": "A $25.00 deposit link made while Payer One is the Bill To; invoice created; Change Customer moves the work order's Bill To to Payer Two; the link is paid and accepted, and the deposit lands on Payer One.",
+   "What the PRD said": "S16-R7 (version 22): while Invoiced, the invoice's Bill To counts. Version 18: the link is refused when the work order's Bill To has changed.",
+   "What the tech plan said": "While invoiced, the check compares the invoice's payer (decisions D18, D19).",
+   "How Chris Ward settled it": "Question 27 (2 Dec): accept the payment; written into S16-R7 (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "The test would have expected a refusal and failed a correct build.",
+   "If our cases had used only the tech plan": "Same as the PRD now says."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-06",
+   "Topic": "QuickBooks: payment on an invoice held on the Unexported report",
+   "Example: what a tester does and sees": "Invoice billed to Twin Fleet is held (the QuickBooks customer of that name is linked to someone else); its $100.00 payment waits beside it with \"Waiting for invoice ... to be sent to QuickBooks\".",
+   "What the PRD said": "S17-R4b (27 Nov), Q2 (version 21), Q3 (version 22). Version 18: payments sync as today.",
+   "What the tech plan said": "Left open for Product (question Q11); engineering suggested holding the payment with its invoice.",
+   "How Chris Ward settled it": "Chris chose to hold the payment (27 Nov), gave its reason text Q2 (version 21) and, after question 23, Q3 for an invoice marked as exported (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case for the waiting payment; QuickBooks would show cash on a customer that does not owe it.",
+   "If our cases had used only the tech plan": "No reason text for the tester to check."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-07",
+   "Topic": "QuickBooks: refusal only for invoices billed to someone else",
+   "Example: what a tester does and sees": "Twin Fleet's own invoice still reaches QuickBooks as today, while an invoice billed to Twin Fleet for another customer's work waits on the Unexported report.",
+   "What the PRD said": "S17-R4 and S17-R4a (version 16). Version 15: the same-name refusal applied to every document.",
+   "What the tech plan said": "Refuse only invoices billed to someone else; everything else as today (decision D17).",
+   "How Chris Ward settled it": "Product chose this on 24 Nov (version 16).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Follows the agreed behaviour (already in version 16).",
+   "If our cases had used only the tech plan": "Same as the PRD now says."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-08",
+   "Topic": "Unexported report names the Bill To",
+   "Example: what a tester does and sees": "The held invoice's row on the Unexported report names \"Twin Fleet\" (the payer), not the customer the work was for.",
+   "What the PRD said": "Silent.",
+   "What the tech plan said": "The report's customer name is the invoice's payer.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No check of the row's customer.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-09",
+   "Topic": "New Work Order prompts name the default Bill To",
+   "Example: what a tester does and sees": "Branch on COD has a default Bill To on Credit Hold: New Work Order asks \"... The Bill To customer, Hold Payer, is on Credit Hold and the work order will not be able to be invoiced.\"",
+   "What the PRD said": "S7-R5a with N1 and N2 (version 21): the prompts name the default Bill To.",
+   "What the tech plan said": "The prompts check the default Bill To; their words stay as today.",
+   "How Chris Ward settled it": "Chris wrote N1 and N2 on 30 Nov (version 21).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Today's words would have been expected, naming no payer.",
+   "If our cases had used only the tech plan": "Today's words would be expected, naming no payer."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-10",
+   "Topic": "Edit Work Order Credit Hold prompt",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "Version 22 added a prompt for saving Edit Work Order (S7-R5b, N3); version 24 removed it: no screen opens Edit Work Order.",
+   "What the tech plan said": "The Edit Work Order prompt uses the work order's payer.",
+   "How Chris Ward settled it": "Questions 22 and 28: Chris said to drop the test (version 24).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case (as now).",
+   "If our cases had used only the tech plan": "A case for a screen that cannot be reached."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-11",
+   "Topic": "New Part Sale shows no prompt",
+   "Example: what a tester does and sees": "Branch's default Bill To is on Credit Hold; New Part Sale opens with no prompt, and the part sale shows the Credit Hold banner.",
+   "What the PRD said": "S7-R5a names New Work Order only.",
+   "What the tech plan said": "The part sale window has no such prompts.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-12",
+   "Topic": "Credit Hold banner once invoiced",
+   "Example: what a tester does and sees": "Invoiced work order billed to Payer; Payer put on Credit Hold: the banner reads \"This customer is on Credit Hold!\". The customer's own Credit Hold shows nothing.",
+   "What the PRD said": "S7-N4 (version 22): shows only when the invoice's Bill To is on hold. Version 18: reads as today.",
+   "What the tech plan said": "Bill To message only before invoicing; today's text after.",
+   "How Chris Ward settled it": "Question 2 (2 Dec): nothing for the customer's own hold; today's banner when the invoice's payer is on hold (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Unclear which customer's hold shows.",
+   "If our cases had used only the tech plan": "Today's banner for the customer itself might be expected."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-13",
+   "Topic": "Where the Credit Hold banner sits",
+   "Example: what a tester does and sees": "The banner sits under the work order's tab bar, above the lines; on a part sale, on the Finance tab.",
+   "What the PRD said": "S7-R6 (version 22): under the tab bar. Version 18: \"page header\".",
+   "What the tech plan said": "Version 18 wording (page header).",
+   "How Chris Ward settled it": "Question 13: as drawn, under the tab bar (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A tester could fail a correct build looking at the header.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-14",
+   "Topic": "Badges on a part sale",
+   "Example: what a tester does and sees": "A part sale billed to a payer on Credit Hold shows the \"Credit Hold\" badge although its customer is on COD.",
+   "What the PRD said": "S7-R11 (version 22): work order or part sale. Version 18: \"The work order's\" badges.",
+   "What the tech plan said": "Version 18 wording.",
+   "How Chris Ward settled it": "Question 3: the payer, on part sales too (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No part sale case.",
+   "If our cases had used only the tech plan": "No part sale case."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-15",
+   "Topic": "One toast when the server refuses",
+   "Example: what a tester does and sees": "Payer put on Credit Hold in another tab; Create Invoice on the old page shows one error toast with \"Change Bill To\", not two.",
+   "What the PRD said": "S7-R9: an error toast with \"Change Bill To\" (silent on a second toast).",
+   "What the tech plan said": "A second, standard error toast is suppressed.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A double toast could pass.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-16",
+   "Topic": "Credit Hold tooltip on the bar for selected work orders",
+   "Example: what a tester does and sees": "Tick the work order on the Work Orders list: \"Create Invoice\" in the selection bar is disabled with \"Cannot invoice. The Bill To customer, Payer, is on Credit Hold\".",
+   "What the PRD said": "S7-R8: \"The Create Invoice action\".",
+   "What the tech plan said": "Names every place Create Invoice appears, the selection bar included.",
+   "How Chris Ward settled it": "PRD silent on which bars; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Only the work order page would be checked.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-17",
+   "Topic": "A page opened before the Bill To changed",
+   "Example: what a tester does and sees": "Tab 2 picks Second Payer; tab 1 (not reloaded) clicks Create Invoice: the invoice names Second Payer and no reload message shows.",
+   "What the PRD said": "Silent.",
+   "What the tech plan said": "No new refusal; the current Bill To is invoiced. A customer change elsewhere is refused as today (decision D20).",
+   "How Chris Ward settled it": "PRD silent; our cases follow the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case; an invoice to the other payer could pass.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-18",
+   "Topic": "Invoicing again does not use another payer's deposit",
+   "Example: what a tester does and sees": "After Reverse and a new Bill To, the $25.00 deposit from the old payer stays on the work order and is not applied to the new $100.00 invoice.",
+   "What the PRD said": "Deposits never move between customers; payments use only the payer's own deposits.",
+   "What the tech plan said": "Only deposits on the invoice's own account are applied (decision D21).",
+   "How Chris Ward settled it": "PRD silent on automatic use; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-19",
+   "Topic": "Open Deposits with deposits from two customers, and a tie",
+   "Example: what a tester does and sees": "Work order holds $25.00 from Payer One and $40.00 from Payer Two: the lock reads \"$65.00 in deposits from 2 customers\" and Open Deposits opens Payer Two; with $25.00 each it opens the first A to Z.",
+   "What the PRD said": "S5-R6: the largest share; on a tie, the first A to Z (version 19). S5-R7: \"[N] customers\".",
+   "What the tech plan said": "The largest holder only; no tie rule.",
+   "How Chris Ward settled it": "Chris added the tie rule on 27 Nov (version 19). Our cases follow the PRD.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No tie rule to test.",
+   "If our cases had used only the tech plan": "No tie rule to test."
+  },
+  {
+   "Group": "Waiting on the PO (question 31)",
+   "Finding": "TP-20",
+   "Topic": "Change Customer while a deposit is held",
+   "Example: what a tester does and sees": "A work order that bills itself holds a $10.00 deposit: Change Customer is now usable, and a contact-only change goes through. Today the button is greyed out.",
+   "What the PRD said": "S6-R3: the deposit block applies only when the Bill To would change. The release-day list (nine changes) does not include it.",
+   "What the tech plan said": "The button is no longer greyed out while a deposit is held.",
+   "How Chris Ward settled it": "Waiting on Chris Ward (question 31).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Behaviour follows S6-R3; whether every shop is told is open.",
+   "If our cases had used only the tech plan": "Same behaviour."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-21",
+   "Topic": "Change Customer on a document that bills itself",
+   "Example: what a tester does and sees": "Open work order for Old (bills itself); Change Customer to New, whose default is Default Payer: Bill To becomes Default Payer. If the work order was invoiced, it stays self-billed.",
+   "What the PRD said": "S6-R1 (version 19): open documents follow the new customer's default; an invoiced self-billed document stays self-billed.",
+   "What the tech plan said": "Two parts of the plan say it differently (\"stay self-billed\" and \"same rules in every status\").",
+   "How Chris Ward settled it": "Chris ruled on 27 Nov (version 19).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Unclear for invoiced documents.",
+   "If our cases had used only the tech plan": "Either reading could be tested."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-22",
+   "Topic": "Bill Invoices To window buttons",
+   "Example: what a tester does and sees": "The window shows \"Cancel\" and \"Save\".",
+   "What the PRD said": "S1-R4 (version 22): \"Cancel\" and \"Save\". Version 18: a \"Save\" button.",
+   "What the tech plan said": "Version 18 wording.",
+   "How Chris Ward settled it": "Question 6: keep Cancel and Save, as drawn (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A correct build failed for showing Cancel.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "A",
+   "Finding": "TP-23",
+   "Topic": "Where the current Bill To sits in the list",
+   "Example: what a tester does and sees": "Billed to Ref Zulu Payer: the list shows Ref Alpha, Ref Bravo, Ref Charlie, then Ref Zulu Payer in its A to Z place; outside the first 50 matches it is listed second.",
+   "What the PRD said": "S3-R3 (version 22): its A to Z place, second only when outside the first 50.",
+   "What the tech plan said": "Highlighted or pinned second.",
+   "How Chris Ward settled it": "Question 4: as the spec (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No rule for where the current Bill To sits.",
+   "If our cases had used only the tech plan": "Either place would pass."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-24",
+   "Topic": "Toast button needs both permissions",
+   "Example: what a tester does and sees": "A user with Invoicing & payments View but no See Financial Data clicks the locked field: the toast has \"Close\" only.",
+   "What the PRD said": "S5-N1/S5-N2 (version 22): unless the user has both. Version 18: \"Without X and Y\".",
+   "What the tech plan said": "Version 18 wording.",
+   "How Chris Ward settled it": "Question 1: the button needs both permissions, as built (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A user missing one permission could see the button and pass.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-25",
+   "Topic": "Names in the Delete Customer message",
+   "Example: what a tester does and sees": "Four customers bill Payer by default: \"This customer is the default Bill To for Alpha Branch, Bravo Branch, Charlie Branch and 1 more. Remove it from those customers first.\"",
+   "What the PRD said": "D8 (version 27): first three A to Z, then \"and N more\". Version 18: every name, comma separated.",
+   "What the tech plan said": "Every name, comma separated.",
+   "How Chris Ward settled it": "Developers built at most three; Chris agreed (8 Dec) and set A to Z (question 29, version 27).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Every name would be expected; a correct build reported as a bug.",
+   "If our cases had used only the tech plan": "Every name would be expected."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-26",
+   "Topic": "Remove confirmation button order",
+   "Example: what a tester does and sees": "\"Remove as default Bill To\" window: \"Cancel\" then \"Remove\".",
+   "What the PRD said": "S12-R4 (version 22): \"Cancel\" and \"Remove\". Version 18: \"Remove\" and \"Cancel\".",
+   "What the tech plan said": "Version 18 order.",
+   "How Chris Ward settled it": "Question 7: as drawn (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "The other order expected.",
+   "If our cases had used only the tech plan": "The other order expected."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-27",
+   "Topic": "After Remove, the delete confirmation shows again",
+   "Example: what a tester does and sees": "After \"Remove\", the \"Are you sure you want to delete this company?\" window shows again; \"Delete\" then deletes the payer.",
+   "What the PRD said": "\"The user then deletes the customer again.\"",
+   "What the tech plan said": "The delete confirmation reopens by itself.",
+   "How Chris Ward settled it": "PRD silent on how; our cases follow the plan and the design.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A tester would not know where to go next.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "A (partly)",
+   "Finding": "TP-28",
+   "Topic": "Reverse with only a deposit applied (a message of its own)",
+   "Example: what a tester does and sees": "Invoice $100.00 with a $30.00 deposit applied: Reverse shows \"This invoice has a deposit from Payer applied. Reverse the payment that applied it before reversing.\" with \"OPEN PAYMENTS\".",
+   "What the PRD said": "S11-R5a and M7 (version 22, wording version 26).",
+   "What the tech plan said": "Only the paid message or today's text.",
+   "How Chris Ward settled it": "Question 24: a message of its own (version 22).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "The paid message or today's refusal would have been expected.",
+   "If our cases had used only the tech plan": "The paid message would be expected."
+  },
+  {
+   "Group": "B (partly)",
+   "Finding": "TP-28",
+   "Topic": "Reverse with only a deposit applied (wording as built)",
+   "Example: what a tester does and sees": "Same as above: \"Open Payments\" opens the payer's Payments tab.",
+   "What the PRD said": "M7 (version 26). Version 22 said \"Reverse the deposit\" with \"Open Deposits\".",
+   "What the tech plan said": "—",
+   "How Chris Ward settled it": "Developers asked on 8 Dec; Chris changed it to \"Reverse the payment that applied it\" and \"Open Payments\" (version 26).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A correct build failed for the newer words.",
+   "If our cases had used only the tech plan": "—"
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-30",
+   "Topic": "New work orders from maintenance, inspections and the Public API start billed to the default",
+   "Example: what a tester does and sees": "A due maintenance service on Branch's asset makes a work order whose Bill To reads Payer.",
+   "What the PRD said": "S3-R6: a new work order starts billed to the default (no list of ways it is made).",
+   "What the tech plan said": "Names maintenance, inspections and the Public API.",
+   "How Chris Ward settled it": "PRD silent on the paths; our cases follow the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Only New Work Order would be tested.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-31",
+   "Topic": "Picking the current Bill To again",
+   "Example: what a tester does and sees": "Payer is already the Bill To; picking Payer again adds no \"Bill To changed\" log entry.",
+   "What the PRD said": "Each Bill To change adds a log entry (silent on a repeat pick).",
+   "What the tech plan said": "A repeat pick changes nothing.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-32",
+   "Topic": "Log entry for Change Customer on an invoiced work order",
+   "Example: what a tester does and sees": "Invoiced work order billed to Payer One; Change Customer to Branch Two: the log shows \"Bill To changed\" from Payer One to Payer Two while the locked field still reads Payer One.",
+   "What the PRD said": "Silent for invoiced work orders.",
+   "What the tech plan said": "The log uses the work order's own Bill To.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-33",
+   "Topic": "Same-name payer still gets a Customer block",
+   "Example: what a tester does and sees": "Customer and payer both named \"Twin Fleet\": the invoice prints a Customer block and a Bill To block.",
+   "What the PRD said": "S8-R2 (silent on names).",
+   "What the tech plan said": "Decided by which customer, not by name; Product accepted in the PRD review.",
+   "How Chris Ward settled it": "Product accepted (PRD review).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-35",
+   "Topic": "Asset Invoices tab names the customer the work was for",
+   "Example: what a tester does and sees": "Branch's asset, invoice billed to Payer: the asset's Invoices tab \"Customer\" column reads Branch.",
+   "What the PRD said": "Silent (goal: history stays with the customer).",
+   "What the tech plan said": "The column keeps the customer the work was for.",
+   "How Chris Ward settled it": "PRD silent; our cases follow the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-36",
+   "Topic": "Payer's Invoices tab Customer column: place and Open only",
+   "Example: what a tester does and sees": "Payer's tab with Open only on hides the only paid invoice billed for others: the Customer column disappears; with it off, the column shows right after No.",
+   "What the PRD said": "Hidden when no row, before any search, is billed for someone else.",
+   "What the tech plan said": "Ignores the search, follows Open only; sits after No.",
+   "How Chris Ward settled it": "Question 20 withdrawn on 1 Dec because the plan answers it; our cases follow the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Unclear what happens with Open only.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-37",
+   "Topic": "Asset tab Bill To column: place and filters",
+   "Example: what a tester does and sees": "Filter the asset tab to a customer whose work orders bill themselves: the Bill To column goes; it sits right after Customer.",
+   "What the PRD said": "Shows when any work order in the list bills someone else.",
+   "What the tech plan said": "Decided on the whole filtered list; placed after Customer.",
+   "How Chris Ward settled it": "Question 17 withdrawn on 1 Dec because the plan answers it.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Unclear with filters.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-38",
+   "Topic": "Customer filter is not remembered",
+   "Example: what a tester does and sees": "Pick Previous Owner in the chip, leave, come back to the same asset: the chip reads \"Customer: All customers\".",
+   "What the PRD said": "Resets when another asset is opened.",
+   "What the tech plan said": "Never saved, so it resets on any return.",
+   "How Chris Ward settled it": "PRD silent on returning to the same asset; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "A (pending)",
+   "Finding": "TP-39",
+   "Topic": "New Customer: where Bill Invoices To sits",
+   "Example: what a tester does and sees": "New Customer with Credit Terms and Credit Limit shown: Bill Invoices To sits after Credit Limit, before Sales Representative.",
+   "What the PRD said": "After Credit Limit and before Sales Representative, when those fields are present.",
+   "What the tech plan said": "After Country (New Customer had no Credit Terms when the plan was written).",
+   "How Chris Ward settled it": "Question 32 asked (9 Dec); our case follows the PRD meanwhile.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Follows the PRD.",
+   "If our cases had used only the tech plan": "After Country would be expected."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-40",
+   "Topic": "Address 2 shows when filled in automatically",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "S2-R8: shows when it holds a value.",
+   "What the tech plan said": "Also shows when filled in automatically.",
+   "How Chris Ward settled it": "No case: no source says what fills it in.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "—",
+   "If our cases had used only the tech plan": "—"
+  },
+  {
+   "Group": "Waiting on the PO (question 33)",
+   "Finding": "TP-41",
+   "Topic": "Public API: invoice for a Bill To on Credit Hold",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "Creating an invoice through the Public API for a Bill To on Credit Hold is refused.",
+   "What the tech plan said": "The Public API's create-invoice request is switched off today and stays off (Product: fine, 24 Nov).",
+   "How Chris Ward settled it": "Question 33 asked (9 Dec).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "A refusal would pass for a different reason.",
+   "If our cases had used only the tech plan": "—"
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-42",
+   "Topic": "Public API Bill To on self-billed records and the filter",
+   "Example: what a tester does and sees": "Self-billed work order: the response's Bill To id is the customer's own id. Filter by Payer: Payer's own self-billed records are listed too.",
+   "What the PRD said": "S19-R7, S19-R8 (silent on self-billed).",
+   "What the tech plan said": "Never empty; the filter includes self-billed records.",
+   "How Chris Ward settled it": "PRD silent; our cases follow the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Unclear expectations.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-43",
+   "Topic": "Public API authorizer from the payer",
+   "Example: what a tester does and sees": "Setting the payer's contact as authorizer through the Public API is accepted; another customer's contact is refused.",
+   "What the PRD said": "S4-R3, S4-N3 (screen).",
+   "What the tech plan said": "The same rule applies to the Public API.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-44",
+   "Topic": "Portal app's part of the release",
+   "Example: what a tester does and sees": "Payer's portal contact sees and pays the invoice billed to it.",
+   "What the PRD said": "Story 16 release dependency (27 Nov): S16-R1 to R6. Version 18: S16-R2 to R4 and R6.",
+   "What the tech plan said": "The portal reads invoices directly, so S16-R1 and R5 need the portal app too.",
+   "How Chris Ward settled it": "Chris widened it to S16-R1 to R6 (27 Nov).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Portal tests could have been run on a release without the portal change.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-45",
+   "Topic": "AccountingHub finds or creates the payer",
+   "Example: what a tester does and sees": "A $210.00 invoice billed to Payer shows in AccountingHub under Payer.",
+   "What the PRD said": "S18-R2: the tech plan confirms AccountingHub creates or finds the Bill To. The story still says the AccountingHub owner confirms.",
+   "What the tech plan said": "AccountingHub already finds or creates the customer it is sent.",
+   "How Chris Ward settled it": "The PRD records the plan's confirmation (S18-R2).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Follows the agreed behaviour.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-47",
+   "Topic": "Other send windows unchanged",
+   "Example: what a tester does and sees": "Purchase order, statement and reminder email windows look the same as on production.",
+   "What the PRD said": "Silent.",
+   "What the tech plan said": "The shared send window is not changed.",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-48",
+   "Topic": "Pages that list Bill To data still load",
+   "Example: what a tester does and sees": "Customers list, the asset's Invoices tab and a contact page open normally with Bill To data present.",
+   "What the PRD said": "Silent.",
+   "What the tech plan said": "Three pages needed a fix so they do not fail on the new data; it ships one release earlier (decided 9 Dec).",
+   "How Chris Ward settled it": "PRD silent; our case follows the plan.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No case.",
+   "If our cases had used only the tech plan": "Same."
+  },
+  {
+   "Group": "D",
+   "Finding": "TP-49",
+   "Topic": "How many release-day changes",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "Nine changes (version 22).",
+   "What the tech plan said": "Six (written on version 18).",
+   "How Chris Ward settled it": "Chris added items in versions 19 and 22.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "Six changes, as the plan says; three would have gone untested.",
+   "If our cases had used only the tech plan": "Three changes untested."
+  },
+  {
+   "Group": "D",
+   "Finding": "TP-50",
+   "Topic": "Plan status",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "Ready for development (27 Nov).",
+   "What the tech plan said": "Not ready: two open items.",
+   "How Chris Ward settled it": "Both closed (27 Nov PRD; 9 Dec decision).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "—",
+   "If our cases had used only the tech plan": "—"
+  },
+  {
+   "Group": "B",
+   "Finding": "TP-51",
+   "Topic": "Internal Work Orders and the internal-payer refusal",
+   "Example: what a tester does and sees": "Making Payer internal while it is someone's default is refused with \"Payer is the Bill To for other customers or for open work orders or part sales. ...\"",
+   "What the PRD said": "S15-R6 and I1 (version 27).",
+   "What the tech plan said": "The internal-customer rules wait for Internal Work Orders; no refusal for making a payer internal.",
+   "How Chris Ward settled it": "Built first by the developers; Chris widened it to open part sales (question 30, version 27).",
+   "If our cases had used only the PRD the plan was written on (version 18)": "No refusal case.",
+   "If our cases had used only the tech plan": "No refusal case."
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-52",
+   "Topic": "Credit Hold banner in history mode",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "S3-N2 (field only).",
+   "What the tech plan said": "The banner knows when it is in history mode (no behaviour stated).",
+   "How Chris Ward settled it": "No case: no behaviour stated.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "—",
+   "If our cases had used only the tech plan": "—"
+  },
+  {
+   "Group": "C",
+   "Finding": "TP-53",
+   "Topic": "Old-style deposits lock the Bill To",
+   "Example: what a tester does and sees": "—",
+   "What the PRD said": "Deposits not reversed lock the Bill To (silent on old-style).",
+   "What the tech plan said": "Old-style deposits lock it and count in the message.",
+   "How Chris Ward settled it": "No manual case: old-style deposits cannot be created any more.",
+   "If our cases had used only the PRD the plan was written on (version 18)": "—",
+   "If our cases had used only the tech plan": "—"
+  }
+ ],
+ "tab3_findings": [
+  {
+   "#": "TP-01",
+   "Topic": "Locked Bill To on an invoiced work order",
+   "What the tech plan said": "The field shows the invoice's Bill To while invoiced and the work order's after Reverse (decision D23).",
+   "What the PRD or other sources said": "S5-R1a: while Invoiced the field shows the invoice's Bill To; after Reverse, the work order's (added 27 Nov).",
+   "How it was settled": "Chris wrote it into the PRD on 27 Nov (S5-R1a), from the engineers' sign-off follow-up.",
+   "What we changed in the test cases": "Covered by 10000697, 10000722, 10005331, 10005343 (no change in this pass).",
+   "What the update protects against": "A correct build reported as a bug, or the field naming someone who does not owe the invoice passing unnoticed.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-02",
+   "Topic": "Self-billed invoice moved to a new customer: what the locked field reads",
+   "What the tech plan said": "The invoice's empty Bill To is read as \"this customer\", which would show \"This customer\" (now meaning New Fleet).",
+   "What the PRD or other sources said": "S5-R1a: an invoice that bills the work order's former customer shows that customer's name, never \"This customer\" (version 22).",
+   "How it was settled": "Question 21 (2 Dec): Chris chose the former customer's name; a developer adjusts the plan.",
+   "What we changed in the test cases": "Covered by 10005317 (added 1 Dec, rewritten 2 Dec).",
+   "What the update protects against": "A build naming the customer who does not owe the invoice passing.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan describes it differently from the PRD"
+  },
+  {
+   "#": "TP-03",
+   "Topic": "Badges after Change Customer on an invoiced work order",
+   "What the tech plan said": "Once invoiced, every balance and limit figure reads the invoice's payer, not the work order's current Bill To (decision D18).",
+   "What the PRD or other sources said": "S7-R11: badges describe the Bill To (silent about an invoiced work order after Change Customer).",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005331.",
+   "What the update protects against": "A badge describing the other payer passing unnoticed.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-04",
+   "Topic": "Payment after Change Customer on a self-billed invoice",
+   "What the tech plan said": "A side effect of the change: the payment goes to the customer who owes the invoice (decision D18).",
+   "What the PRD or other sources said": "Release-day item 9 (version 22); before that the list did not mention it.",
+   "How it was settled": "Question 26 (2 Dec): intended; it became the 9th release-day change (version 22).",
+   "What we changed in the test cases": "Covered by 10005341 and 10005484 (release day).",
+   "What the update protects against": "Money recorded on another customer's account passing unnoticed, or a correct build reported as a bug.",
+   "Risk": "High",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-05",
+   "Topic": "Deposit link paid after Change Customer on an invoiced work order",
+   "What the tech plan said": "While invoiced, the check compares the invoice's payer (decisions D18, D19).",
+   "What the PRD or other sources said": "S16-R7 (version 22): while Invoiced, the invoice's Bill To counts. Version 18: the link is refused when the work order's Bill To has changed.",
+   "How it was settled": "Question 27 (2 Dec): accept the payment; written into S16-R7 (version 22).",
+   "What we changed in the test cases": "Covered by 10005345, 10000837, 10005521.",
+   "What the update protects against": "A correct build reported as a bug, or a card charged for the other payer.",
+   "Risk": "High",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-06",
+   "Topic": "QuickBooks: payment on an invoice held on the Unexported report",
+   "What the tech plan said": "Left open for Product (question Q11); engineering suggested holding the payment with its invoice.",
+   "What the PRD or other sources said": "S17-R4b (27 Nov), Q2 (version 21), Q3 (version 22). Version 18: payments sync as today.",
+   "How it was settled": "Chris chose to hold the payment (27 Nov), gave its reason text Q2 (version 21) and, after question 23, Q3 for an invoice marked as exported (version 22).",
+   "What we changed in the test cases": "Covered by 10005346, 10005347, 10005348, 10005189.",
+   "What the update protects against": "A payment posted to the other QuickBooks customer passing unnoticed.",
+   "Risk": "High",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-07",
+   "Topic": "QuickBooks: refusal only for invoices billed to someone else",
+   "What the tech plan said": "Refuse only invoices billed to someone else; everything else as today (decision D17).",
+   "What the PRD or other sources said": "S17-R4 and S17-R4a (version 16). Version 15: the same-name refusal applied to every document.",
+   "How it was settled": "Product chose this on 24 Nov (version 16).",
+   "What we changed in the test cases": "Covered by 10000843, 10005189, 10000847.",
+   "What the update protects against": "A correct build reported as a bug on every self-billed QuickBooks sync.",
+   "Risk": "High",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-08",
+   "Topic": "Unexported report names the Bill To",
+   "What the tech plan said": "The report's customer name is the invoice's payer.",
+   "What the PRD or other sources said": "Silent.",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10000843 (step 3).",
+   "What the update protects against": "Staff chasing the other customer for the held invoice.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-09",
+   "Topic": "New Work Order prompts name the default Bill To",
+   "What the tech plan said": "The prompts check the default Bill To; their words stay as today.",
+   "What the PRD or other sources said": "S7-R5a with N1 and N2 (version 21): the prompts name the default Bill To.",
+   "How it was settled": "Chris wrote N1 and N2 on 30 Nov (version 21).",
+   "What we changed in the test cases": "Covered by 10000750, 10000922.",
+   "What the update protects against": "A prompt that does not say who is on hold passing.",
+   "Risk": "Medium",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-10",
+   "Topic": "Edit Work Order Credit Hold prompt",
+   "What the tech plan said": "The Edit Work Order prompt uses the work order's payer.",
+   "What the PRD or other sources said": "Version 22 added a prompt for saving Edit Work Order (S7-R5b, N3); version 24 removed it: no screen opens Edit Work Order.",
+   "How it was settled": "Questions 22 and 28: Chris said to drop the test (version 24).",
+   "What we changed in the test cases": "Two held cases were removed on 2 Dec (10005327, 10005477).",
+   "What the update protects against": "A test no tester can run.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-11",
+   "Topic": "New Part Sale shows no prompt",
+   "What the tech plan said": "The part sale window has no such prompts.",
+   "What the PRD or other sources said": "S7-R5a names New Work Order only.",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005328.",
+   "What the update protects against": "An unexpected prompt going unnoticed.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-12",
+   "Topic": "Credit Hold banner once invoiced",
+   "What the tech plan said": "Bill To message only before invoicing; today's text after.",
+   "What the PRD or other sources said": "S7-N4 (version 22): shows only when the invoice's Bill To is on hold. Version 18: reads as today.",
+   "How it was settled": "Question 2 (2 Dec): nothing for the customer's own hold; today's banner when the invoice's payer is on hold (version 22).",
+   "What we changed in the test cases": "Covered by 10000748, 10005325.",
+   "What the update protects against": "A banner for the other customer passing.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan's rule covers more than the PRD's wording did"
+  },
+  {
+   "#": "TP-13",
+   "Topic": "Where the Credit Hold banner sits",
+   "What the tech plan said": "Version 18 wording (page header).",
+   "What the PRD or other sources said": "S7-R6 (version 22): under the tab bar. Version 18: \"page header\".",
+   "How it was settled": "Question 13: as drawn, under the tab bar (version 22).",
+   "What we changed in the test cases": "Covered by 10000737, 10000738, 10000740.",
+   "What the update protects against": "A correct build reported as a bug.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-14",
+   "Topic": "Badges on a part sale",
+   "What the tech plan said": "Version 18 wording.",
+   "What the PRD or other sources said": "S7-R11 (version 22): work order or part sale. Version 18: \"The work order's\" badges.",
+   "How it was settled": "Question 3: the payer, on part sales too (version 22).",
+   "What we changed in the test cases": "Covered by 10005475, 10005476 (added 2 Dec).",
+   "What the update protects against": "A badge for the other customer on part sales passing.",
+   "Risk": "Medium",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-15",
+   "Topic": "One toast when the server refuses",
+   "What the tech plan said": "A second, standard error toast is suppressed.",
+   "What the PRD or other sources said": "S7-R9: an error toast with \"Change Bill To\" (silent on a second toast).",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10000742.",
+   "What the update protects against": "Two toasts passing unnoticed.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-16",
+   "Topic": "Credit Hold tooltip on the bar for selected work orders",
+   "What the tech plan said": "Names every place Create Invoice appears, the selection bar included.",
+   "What the PRD or other sources said": "S7-R8: \"The Create Invoice action\".",
+   "How it was settled": "PRD silent on which bars; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005326.",
+   "What the update protects against": "An invoice created for a payer on hold from the list passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-17",
+   "Topic": "A page opened before the Bill To changed",
+   "What the tech plan said": "No new refusal; the current Bill To is invoiced. A customer change elsewhere is refused as today (decision D20).",
+   "What the PRD or other sources said": "Silent.",
+   "How it was settled": "PRD silent; our cases follow the plan.",
+   "What we changed in the test cases": "Covered by 10005329, 10005330.",
+   "What the update protects against": "An invoice billed to the other payer passing unnoticed.",
+   "Risk": "High",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-18",
+   "Topic": "Invoicing again does not use another payer's deposit",
+   "What the tech plan said": "Only deposits on the invoice's own account are applied (decision D21).",
+   "What the PRD or other sources said": "Deposits never move between customers; payments use only the payer's own deposits.",
+   "How it was settled": "PRD silent on automatic use; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005521 (added 7 Dec).",
+   "What the update protects against": "One payer's money settling another payer's invoice.",
+   "Risk": "High",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-19",
+   "Topic": "Open Deposits with deposits from two customers, and a tie",
+   "What the tech plan said": "The largest holder only; no tie rule.",
+   "What the PRD or other sources said": "S5-R6: the largest share; on a tie, the first A to Z (version 19). S5-R7: \"[N] customers\".",
+   "How it was settled": "Chris added the tie rule on 27 Nov (version 19). Our cases follow the PRD.",
+   "What we changed in the test cases": "Two new cases drafted 9 Dec (not yet in TMS): deposits from two payers, and a tie.",
+   "What the update protects against": "The other customer's Deposits tab opening unnoticed.",
+   "Risk": "Medium",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-20",
+   "Topic": "Change Customer while a deposit is held",
+   "What the tech plan said": "The button is no longer greyed out while a deposit is held.",
+   "What the PRD or other sources said": "S6-R3: the deposit block applies only when the Bill To would change. The release-day list (nine changes) does not include it.",
+   "How it was settled": "Waiting on Chris Ward (question 31).",
+   "What we changed in the test cases": "Behaviour covered by 10000700, 10000725, 10005173, 10005321; a release-day case is drafted and held.",
+   "What the update protects against": "A change every shop sees on release day going unannounced.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-21",
+   "Topic": "Change Customer on a document that bills itself",
+   "What the tech plan said": "Two parts of the plan say it differently (\"stay self-billed\" and \"same rules in every status\").",
+   "What the PRD or other sources said": "S6-R1 (version 19): open documents follow the new customer's default; an invoiced self-billed document stays self-billed.",
+   "How it was settled": "Chris ruled on 27 Nov (version 19).",
+   "What we changed in the test cases": "Covered by 10000719, 10005322, 10000727, 10005175.",
+   "What the update protects against": "A payer the PO did not choose passing after Change Customer.",
+   "Risk": "Medium",
+   "Kind of difference": "two parts of the tech plan describe it differently"
+  },
+  {
+   "#": "TP-22",
+   "Topic": "Bill Invoices To window buttons",
+   "What the tech plan said": "Version 18 wording.",
+   "What the PRD or other sources said": "S1-R4 (version 22): \"Cancel\" and \"Save\". Version 18: a \"Save\" button.",
+   "How it was settled": "Question 6: keep Cancel and Save, as drawn (version 22).",
+   "What we changed in the test cases": "Covered by 10000626, 10000644.",
+   "What the update protects against": "A correct build reported as a bug.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-23",
+   "Topic": "Where the current Bill To sits in the list",
+   "What the tech plan said": "Highlighted or pinned second.",
+   "What the PRD or other sources said": "S3-R3 (version 22): its A to Z place, second only when outside the first 50.",
+   "How it was settled": "Question 4: as the spec (version 22).",
+   "What we changed in the test cases": "Covered by 10005313, 10005472, 10000739.",
+   "What the update protects against": "A list order that hides the current payer passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan describes it differently from the PRD"
+  },
+  {
+   "#": "TP-24",
+   "Topic": "Toast button needs both permissions",
+   "What the tech plan said": "Version 18 wording.",
+   "What the PRD or other sources said": "S5-N1/S5-N2 (version 22): unless the user has both. Version 18: \"Without X and Y\".",
+   "How it was settled": "Question 1: the button needs both permissions, as built (version 22).",
+   "What we changed in the test cases": "Covered by 10000709, 10000710, 10000711, 10000712, 10005315, 10005316.",
+   "What the update protects against": "A button shown to a user who cannot use it passing.",
+   "Risk": "Medium",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-25",
+   "Topic": "Names in the Delete Customer message",
+   "What the tech plan said": "Every name, comma separated.",
+   "What the PRD or other sources said": "D8 (version 27): first three A to Z, then \"and N more\". Version 18: every name, comma separated.",
+   "How it was settled": "Developers built at most three; Chris agreed (8 Dec) and set A to Z (question 29, version 27).",
+   "What we changed in the test cases": "Covered by 10000794, 10000795, 10005910, 10005922, 10001739.",
+   "What the update protects against": "A correct build reported as a bug.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-26",
+   "Topic": "Remove confirmation button order",
+   "What the tech plan said": "Version 18 order.",
+   "What the PRD or other sources said": "S12-R4 (version 22): \"Cancel\" and \"Remove\". Version 18: \"Remove\" and \"Cancel\".",
+   "How it was settled": "Question 7: as drawn (version 22).",
+   "What we changed in the test cases": "Covered by 10000795, 10000800.",
+   "What the update protects against": "A correct build reported as a bug.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-27",
+   "Topic": "After Remove, the delete confirmation shows again",
+   "What the tech plan said": "The delete confirmation reopens by itself.",
+   "What the PRD or other sources said": "\"The user then deletes the customer again.\"",
+   "How it was settled": "PRD silent on how; our cases follow the plan and the design.",
+   "What we changed in the test cases": "Covered by 10000795, 10000800.",
+   "What the update protects against": "A broken flow passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-28",
+   "Topic": "Reverse with only a deposit applied (a message of its own)",
+   "What the tech plan said": "Only the paid message or today's text.",
+   "What the PRD or other sources said": "S11-R5a and M7 (version 22, wording version 26).",
+   "How it was settled": "Question 24: a message of its own (version 22).",
+   "What we changed in the test cases": "Covered by 10000792, 10005480, 10005481, 10005909.",
+   "What the update protects against": "A misleading message passing.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan describes it differently from the PRD"
+  },
+  {
+   "#": "TP-30",
+   "Topic": "New work orders from maintenance, inspections and the Public API start billed to the default",
+   "What the tech plan said": "Names maintenance, inspections and the Public API.",
+   "What the PRD or other sources said": "S3-R6: a new work order starts billed to the default (no list of ways it is made).",
+   "How it was settled": "PRD silent on the paths; our cases follow the plan.",
+   "What we changed in the test cases": "Covered by 10005314, 10005349; no case yet for inspections (steps unknown).",
+   "What the update protects against": "Work orders from other paths billing the customer instead of the payer.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-31",
+   "Topic": "Picking the current Bill To again",
+   "What the tech plan said": "A repeat pick changes nothing.",
+   "What the PRD or other sources said": "Each Bill To change adds a log entry (silent on a repeat pick).",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005342.",
+   "What the update protects against": "Noise entries in the log passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-32",
+   "Topic": "Log entry for Change Customer on an invoiced work order",
+   "What the tech plan said": "The log uses the work order's own Bill To.",
+   "What the PRD or other sources said": "Silent for invoiced work orders.",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005343.",
+   "What the update protects against": "A missing log entry passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-33",
+   "Topic": "Same-name payer still gets a Customer block",
+   "What the tech plan said": "Decided by which customer, not by name; Product accepted in the PRD review.",
+   "What the PRD or other sources said": "S8-R2 (silent on names).",
+   "How it was settled": "Product accepted (PRD review).",
+   "What we changed in the test cases": "Covered by 10005176.",
+   "What the update protects against": "A missing Customer block passing.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-35",
+   "Topic": "Asset Invoices tab names the customer the work was for",
+   "What the tech plan said": "The column keeps the customer the work was for.",
+   "What the PRD or other sources said": "Silent (goal: history stays with the customer).",
+   "How it was settled": "PRD silent; our cases follow the plan.",
+   "What we changed in the test cases": "Covered by 10005332 and 10005351.",
+   "What the update protects against": "The truck's history showing the payer.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-36",
+   "Topic": "Payer's Invoices tab Customer column: place and Open only",
+   "What the tech plan said": "Ignores the search, follows Open only; sits after No.",
+   "What the PRD or other sources said": "Hidden when no row, before any search, is billed for someone else.",
+   "How it was settled": "Question 20 withdrawn on 1 Dec because the plan answers it; our cases follow the plan.",
+   "What we changed in the test cases": "Covered by 10000781, 10000782, 10005431.",
+   "What the update protects against": "A jumping column passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-37",
+   "Topic": "Asset tab Bill To column: place and filters",
+   "What the tech plan said": "Decided on the whole filtered list; placed after Customer.",
+   "What the PRD or other sources said": "Shows when any work order in the list bills someone else.",
+   "How it was settled": "Question 17 withdrawn on 1 Dec because the plan answers it.",
+   "What we changed in the test cases": "Covered by 10000816, 10000825, 10005432.",
+   "What the update protects against": "A column shown or hidden unexpectedly passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-38",
+   "Topic": "Customer filter is not remembered",
+   "What the tech plan said": "Never saved, so it resets on any return.",
+   "What the PRD or other sources said": "Resets when another asset is opened.",
+   "How it was settled": "PRD silent on returning to the same asset; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005344.",
+   "What the update protects against": "A remembered filter hiding work orders passing.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-39",
+   "Topic": "New Customer: where Bill Invoices To sits",
+   "What the tech plan said": "After Country (New Customer had no Credit Terms when the plan was written).",
+   "What the PRD or other sources said": "After Credit Limit and before Sales Representative, when those fields are present.",
+   "How it was settled": "Question 32 asked (9 Dec); our case follows the PRD meanwhile.",
+   "What we changed in the test cases": "The New Customer case accepts both layouts as the PRD wording allows; no change.",
+   "What the update protects against": "A field in the other place passing, or a correct build reported.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-40",
+   "Topic": "Address 2 shows when filled in automatically",
+   "What the tech plan said": "Also shows when filled in automatically.",
+   "What the PRD or other sources said": "S2-R8: shows when it holds a value.",
+   "How it was settled": "No case: no source says what fills it in.",
+   "What we changed in the test cases": "None (listed for the developers).",
+   "What the update protects against": "—",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-41",
+   "Topic": "Public API: invoice for a Bill To on Credit Hold",
+   "What the tech plan said": "The Public API's create-invoice request is switched off today and stays off (Product: fine, 24 Nov).",
+   "What the PRD or other sources said": "Creating an invoice through the Public API for a Bill To on Credit Hold is refused.",
+   "How it was settled": "Question 33 asked (9 Dec).",
+   "What we changed in the test cases": "The Public API refusal case stays on hold.",
+   "What the update protects against": "A test that passes for a different reason.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan describes it differently from the PRD"
+  },
+  {
+   "#": "TP-42",
+   "Topic": "Public API Bill To on self-billed records and the filter",
+   "What the tech plan said": "Never empty; the filter includes self-billed records.",
+   "What the PRD or other sources said": "S19-R7, S19-R8 (silent on self-billed).",
+   "How it was settled": "PRD silent; our cases follow the plan.",
+   "What we changed in the test cases": "Covered by 10000861, 10000864.",
+   "What the update protects against": "Integrations getting empty or partial lists.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan gives the detail a tester needs"
+  },
+  {
+   "#": "TP-43",
+   "Topic": "Public API authorizer from the payer",
+   "What the tech plan said": "The same rule applies to the Public API.",
+   "What the PRD or other sources said": "S4-R3, S4-N3 (screen).",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005350.",
+   "What the update protects against": "The Public API accepting a stranger as authorizer.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-44",
+   "Topic": "Portal app's part of the release",
+   "What the tech plan said": "The portal reads invoices directly, so S16-R1 and R5 need the portal app too.",
+   "What the PRD or other sources said": "Story 16 release dependency (27 Nov): S16-R1 to R6. Version 18: S16-R2 to R4 and R6.",
+   "How it was settled": "Chris widened it to S16-R1 to R6 (27 Nov).",
+   "What we changed in the test cases": "Covered by 10000832, 10000833, 10000834, 10000839, 10005188 (they require the portal release).",
+   "What the update protects against": "Payers unable to see or pay their invoices.",
+   "Risk": "High",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-45",
+   "Topic": "AccountingHub finds or creates the payer",
+   "What the tech plan said": "AccountingHub already finds or creates the customer it is sent.",
+   "What the PRD or other sources said": "S18-R2: the tech plan confirms AccountingHub creates or finds the Bill To. The story still says the AccountingHub owner confirms.",
+   "How it was settled": "The PRD records the plan's confirmation (S18-R2).",
+   "What we changed in the test cases": "Covered by 10000848.",
+   "What the update protects against": "Receivables in AccountingHub under the customer who does not owe them.",
+   "Risk": "High",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-47",
+   "Topic": "Other send windows unchanged",
+   "What the tech plan said": "The shared send window is not changed.",
+   "What the PRD or other sources said": "Silent.",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005354.",
+   "What the update protects against": "An unexpected change to other emails.",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-48",
+   "Topic": "Pages that list Bill To data still load",
+   "What the tech plan said": "Three pages needed a fix so they do not fail on the new data; it ships one release earlier (decided 9 Dec).",
+   "What the PRD or other sources said": "Silent.",
+   "How it was settled": "PRD silent; our case follows the plan.",
+   "What we changed in the test cases": "Covered by 10005352.",
+   "What the update protects against": "Pages failing to load after release.",
+   "Risk": "Medium",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-49",
+   "Topic": "How many release-day changes",
+   "What the tech plan said": "Six (written on version 18).",
+   "What the PRD or other sources said": "Nine changes (version 22).",
+   "How it was settled": "Chris added items in versions 19 and 22.",
+   "What we changed in the test cases": "Release-day folder follows the PRD.",
+   "What the update protects against": "Missing release-day checks.",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-50",
+   "Topic": "Plan status",
+   "What the tech plan said": "Not ready: two open items.",
+   "What the PRD or other sources said": "Ready for development (27 Nov).",
+   "How it was settled": "Both closed (27 Nov PRD; 9 Dec decision).",
+   "What we changed in the test cases": "None.",
+   "What the update protects against": "—",
+   "Risk": "Low",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-51",
+   "Topic": "Internal Work Orders and the internal-payer refusal",
+   "What the tech plan said": "The internal-customer rules wait for Internal Work Orders; no refusal for making a payer internal.",
+   "What the PRD or other sources said": "S15-R6 and I1 (version 27).",
+   "How it was settled": "Built first by the developers; Chris widened it to open part sales (question 30, version 27).",
+   "What we changed in the test cases": "Covered by 10005911, 10005912, 10005923, 10005924 (held with Story 15).",
+   "What the update protects against": "A payer made internal while it still owes invoices.",
+   "Risk": "Medium",
+   "Kind of difference": "documents written at different times"
+  },
+  {
+   "#": "TP-52",
+   "Topic": "Credit Hold banner in history mode",
+   "What the tech plan said": "The banner knows when it is in history mode (no behaviour stated).",
+   "What the PRD or other sources said": "S3-N2 (field only).",
+   "How it was settled": "No case: no behaviour stated.",
+   "What we changed in the test cases": "None.",
+   "What the update protects against": "—",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  },
+  {
+   "#": "TP-53",
+   "Topic": "Old-style deposits lock the Bill To",
+   "What the tech plan said": "Old-style deposits lock it and count in the message.",
+   "What the PRD or other sources said": "Deposits not reversed lock the Bill To (silent on old-style).",
+   "How it was settled": "No manual case: old-style deposits cannot be created any more.",
+   "What we changed in the test cases": "None (developer check).",
+   "What the update protects against": "—",
+   "Risk": "Low",
+   "Kind of difference": "tech plan covers a detail the PRD did not mention yet"
+  }
+ ]
+}

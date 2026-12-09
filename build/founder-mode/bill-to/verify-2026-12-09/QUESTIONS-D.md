@@ -36,7 +36,7 @@ cannot until the request is switched on, which is the point of the question); (f
   - Design page 2 ("Change Customer while a deposit is held"): "The Change Customer button stays enabled while the deposit is held, as in
     production. The deposit no longer greys it out."
   - Our tests follow the spec for the behaviour (S6-R3) and run now: 10000700, 10000725, 10005173, 10005321. One release-day test
-    (draft NEW-D3, "On release day Change Customer stays available while a deposit is held") is held until you answer.
+    ("On release day Change Customer stays available while a deposit is held", not yet in TMS) is held until you answer.
 - **Where we found it:** PRD Story 6 (SV-12308) S6-R3 and §2 Release day; tech plan Phase 3 and §1 FYI; design
   https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd page 2.
 
@@ -95,7 +95,7 @@ cannot until the request is switched on, which is the point of the question); (f
 | TP-12 | Invoiced banner "reads as today" | Sheet question 2 (PRD v22 S7-N4) |
 | TP-13 | Banner "page header" | Sheet question 13 (PRD v22 S7-R6) |
 | TP-14 | Badges "work order's" only | Sheet question 3 (PRD v22 S7-R11) |
-| TP-19 | No tie rule for Open Deposits | PRD v19 S5-R6 (Chris ruling 27 Nov); new cases NEW-D1, NEW-D2 |
+| TP-19 | No tie rule for Open Deposits | PRD v19 S5-R6 (Chris ruling 27 Nov); new cases drafted by worker A (NEW-S5-22, NEW-S5-23) |
 | TP-20 | Change Customer enabled with a deposit, not on the release-day list | **New question 31** |
 | TP-21 | D2 vs Phase 1 tests on self-billed Change Customer | PRD v19 S6-R1 (Chris ruling 27 Nov) |
 | TP-22 | Bill Invoices To window: Save only | Sheet question 6 (PRD v22 S1-R4) |

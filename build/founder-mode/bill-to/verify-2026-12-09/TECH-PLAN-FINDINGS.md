@@ -59,7 +59,7 @@ Plan lines are `L<n>` in `TECH-PLAN-Bill-To-2026-12-09.md`; PRD places are v27.
 | TP-16 | M2 tooltip on the bar for selected work orders | Phase 4 L727: "`WorkOrderNavBar.vue` (:415), `BulkActionBar.vue` (:360), `InvoiceActionBar.vue` ... tooltip via the helper" | S7-R8: "The Create Invoice action is disabled with M2 as its tooltip." | ADD · C | Case follows the plan | 10005326 · CONFIRMED | Low |
 | TP-17 | A stale page invoices the current Bill To; a customer change elsewhere is refused as today | D20 L441: "No new "Bill To changed, reload" refusal at invoice creation ... A stale page simply invoices the current Bill To"; L446: "The customer-changed refusal stays as today." | Silent | ADD · C | Case follows the plan | 10005329, 10005330 · CONFIRMED | High |
 | TP-18 | Invoicing draws only deposits on the invoice's account | D21 L447-450: "Deposit auto-apply draws only deposits on the invoice's own account ... Deposits on any other account stay HELD" | S10-R9 (payments only); key decision "A deposit belongs to the Bill To it was taken under and never moves between customers." | ADD · C | Case follows the plan (SV-13232 check 6) | 10005521 · CONFIRMED | High |
-| TP-19 | Open Deposits with deposits from two customers; tie | §1 S5-R6 L143: ""Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits." §5 L520 `largest_holder_company_id`; D21 L450 (other accounts' deposits stay held and M1 shows them) | S5-R6: "... On a tie, it opens the first of those customers A to Z." S5-R7 / M1: "[customer] reads "[N] customers"" | DIVERGE (plan lacks the tie) · A | PRD v19 (Chris ruling 27 Nov). **Coverage gap: no live case reaches deposits from two customers.** | **NEW-D1, NEW-D2** (drafted) | Medium |
+| TP-19 | Open Deposits with deposits from two customers; tie | §1 S5-R6 L143: ""Open Deposits" opens the Deposits tab of the customer holding the largest share of the deposits." §5 L520 `largest_holder_company_id`; D21 L450 (other accounts' deposits stay held and M1 shows them) | S5-R6: "... On a tie, it opens the first of those customers A to Z." S5-R7 / M1: "[customer] reads "[N] customers"" | DIVERGE (plan lacks the tie) · A | PRD v19 (Chris ruling 27 Nov). **Coverage gap: no live case reaches deposits from two customers.** | new: worker A's NEW-S5-22, NEW-S5-23 (my NEW-D1, NEW-D2 are duplicates, not to be created) | Medium |
 | TP-20 | Change Customer while a deposit is held | Phase 3 L692: "remove `:disable="hasDeposits"` on Change Customer and its tooltip (`CustomerCard.vue:519-523`) (S6-R3)"; §1 L355: "Change Customer contact-only change becomes allowed" (Product: "FYIs all fine as stated.") | S6-R3: "The existing deposit block on Change Customer applies only when the change would change the Bill To." Release day: "These are the only changes a shop can see on release day:" (nine; not this) | DIVERGE (release-day list) · open | **New question 31** (QUESTIONS-D.md). Behaviour cases follow S6-R3 | 10000700, 10000725, 10005173, 10005321 · CONFIRMED; **NEW-D3** held | Medium |
 | TP-21 | Change Customer on a self-billed document | D2 L403: "Self-billed documents stay self-billed across Change Customer for free (S6-N1)."; Phase 1 L615: "`moveToCustomer` matrix (... invoiced — same rules in every status, Q9)" | S6-R1: "... it follows to the new customer's saved default, else the new customer. On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1)." | DIVERGE (two plan parts differ) · A | PRD v19 (Chris ruling 27 Nov) | 10000719, 10005322, 10000727, 10005175 · CONFIRMED | Medium |
 | TP-22 | Bill Invoices To window buttons | §1 S1-R4 L82: "The window has a searchable "Bill Invoices To" field and a "Save" button." | S1-R4: "... and "Cancel" and "Save" buttons." | DIVERGE · B | Sheet question 6: "(a) Keep Cancel and Save, as drawn." PRD v22 | 10000626, 10000644 · CONFIRMED | Low |
@@ -106,8 +106,9 @@ waiting on the PO 2 (TP-20, TP-41).
 - **107 live cases** carry behaviour this plan decides, details or once described differently (VERDICTS-D.json): **107 CONFIRMED**, 0 CHANGE,
   0 RETIRE. The 1 Dec pass (built on the plan digest), the 2 Dec answers, and the 7-8 Dec passes had already moved every one of them to the
   settled side; each was re-read in full against PRD v27, the plan and the 9 Dec tickets. 10 are Vladimir Tomovic's (format untouched).
-- **NEW: 3 drafts** (DRAFTS-D.json): NEW-D1 and NEW-D2 (TP-19: deposits from two payers, largest share and tie; reachable only through the
-  path the plan describes, with the portal) and NEW-D3 (TP-20, held on question 31).
+- **NEW: 1 draft to create** (DRAFTS-D.json): NEW-D3 (TP-20, release day, held on question 31). TP-19's two missing cases (deposits from
+  two payers: largest share and tie, reachable only through the path the plan describes, with the portal) were drafted by worker A as
+  NEW-S5-22 and NEW-S5-23; my NEW-D1 and NEW-D2 are the same checks and are kept in DRAFTS-D.json under "duplicates_not_to_create" only.
 - No update drafts are needed for the plan. Worker A owns the hold line of the 11 Story 15 cases (TP-51).
 
 ## 5. Behaviour only a developer can see (listed, not drafted)
@@ -135,8 +136,12 @@ endpoint 200 / 422 / 422 for unknown work orders · D22 whole-row reader strips 
 - **Duplicates:** 10005332 (Totals and balances) and 10005351 (What must not change) have the same title and test the same plan detail (TP-35);
   10000876 / 10005195 (Sales by Customer) and 10005183 / 10005353 (Sales by Representative) overlap (TP-34). Retiring one of each pair needs the
   QA lead's go-ahead (Rule 134 item 4; 10005183 and 10005195 are Vladimir's, Rule 123).
-- **NEW-D1 and NEW-D2 sit in worker A's folder** ("Locked Bill To - invoiced and deposits"); de-duplicate if worker A drafts the same check.
+- **Deposit-holder cases:** worker A's NEW-S5-22 / NEW-S5-23 and my NEW-D1 / NEW-D2 are the same two checks; create worker A's only.
 - **Jira stories are older than the PRD** in the places listed under TP-05, 07, 12, 13, 14, 22, 24, 26, 44, 45 (and S7-R5, S9-R2, S19-R5/R6);
   the PRD is newer and wins (Chris Ward, 30 Nov Loom: "the PRD wins"). Workers A and B own those stories.
 - **Story 15 hold (TP-51):** both the PRD's Story 15 dependency and the plan's Phase 9 condition ship Story 15 with Bill To when Internal Work
   Orders is on develop while Bill To is built; with 26.50.0 on 10 Dec that condition will be met. Worker A decides the hold line.
+- **Other workers' CHANGE verdicts on plan-affected cases** (format and runnability, behaviour unchanged) take precedence over my CONFIRMED on
+  the plan dimension: worker A 10000697, 10000727, 10005322, 10005343, 10005484 and the 11 Story 15 cases (hold released); worker B 10000750,
+  10000922 (Rule 136 splits), 10005330 (refs: the customer-changed refusal kept as today by plan D20, as TP-17 says), 10005347, 10005348;
+  worker C 10005431. None of them changes an expectation the plan settles.

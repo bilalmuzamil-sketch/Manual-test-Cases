@@ -2,8 +2,76 @@
  "created": "2026-12-09",
  "worker": "D",
  "schema": "as build/founder-mode/bill-to/slack-2026-12-08/DRAFTS.json: key, action, tms_id or folder_path, section_id, owner_format, title, preconditions, steps, expected [{step, results}], automation, refs, pictures, held, hold_reason, basis, per_part",
- "note": "Every plan-affected live case was checked and found CONFIRMED (VERDICTS-D.json), so there are no 'update' drafts. Three 'create' drafts: two coverage gaps the plan check exposed (TP-19) and one case held on a new PO question (TP-20).",
+ "note": "Every plan-affected live case was checked and found CONFIRMED (VERDICTS-D.json), so there are no 'update' drafts. One 'create' draft: NEW-D3, a release-day case held on new question 31 (TP-20). The two deposit cases this check found missing (TP-19: deposits from two payers, largest share and tie) were also drafted by worker A as NEW-S5-22 and NEW-S5-23; mine are kept under 'duplicates_not_to_create' for reference only.",
  "new": [
+  {
+   "key": "NEW-D3",
+   "action": "create",
+   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
+   "section_id": 10000046,
+   "owner_format": "ours (Bill To shape)",
+   "title": "On release day Change Customer stays available while a deposit is held",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', on the production test account at \"Location A\", right after the Bill To release.",
+    "Customer \"BT-REL-13 Solo\" exists on production, bills itself, has no saved \"Bill Invoices To\", and has two contacts, \"BT-REL-13 Contact 1\" and \"BT-REL-13 Contact 2\".",
+    "Work order BT-REL-13, for \"BT-REL-13 Solo\" with contact \"BT-REL-13 Contact 1\", was created before the release, is Approved, and holds one $10.00 deposit taken on its Finance tab before the release, not reversed.",
+    "The attached pictures show a work order billed to someone else; this test uses a work order that bills itself."
+   ],
+   "steps": [
+    "Open work order BT-REL-13's Finance tab.",
+    "Expand the Customer card.",
+    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+    "Pick contact \"BT-REL-13 Contact 2\", keeping \"BT-REL-13 Solo\" as the customer.",
+    "Confirm the change."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Work order BT-REL-13 is for \"BT-REL-13 Solo\", status Approved, and its Finance tab lists the $10.00 deposit, not reversed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Bill To\" reads \"This customer\" and is read-only.",
+      "The \"Change Customer\" button is shown and enabled, not greyed out."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The customer picker opens with \"BT-REL-13 Solo\" picked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"BT-REL-13 Contact 2\" is picked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The change goes through with no error. The Customer card shows contact \"BT-REL-13 Contact 2\", and \"Bill To\" still reads \"This customer\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the product owner's answer about Change Customer while a deposit is held, then runs on production after the Bill To release against a work order made before it",
+   "refs": "SV-12308 (S6-R3), SV-12289 (Release day)",
+   "pictures": [
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
+    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p3-deposits-card.png"
+   ],
+   "held": true,
+   "hold_reason": "PO question proposed as sheet question 31 (QUESTIONS-D.md, TP-20): the tech plan makes Change Customer usable on every work order that holds a deposit (today it is greyed out), a change every shop can see that PRD v27's release-day list does not name. Release only if the PO answers (a); delete the draft if (b).",
+   "basis": "Tech plan rev 4 Phase 3 L692 'remove :disable=\"hasDeposits\" on Change Customer and its tooltip (CustomerCard.vue:519-523) (S6-R3)'; §1 FYI L355 'Change Customer contact-only change becomes allowed' (Product: 'FYIs all fine as stated', 24 Nov). PRD v27 S6-R3 'The existing deposit block on Change Customer applies only when the change would change the Bill To.' and Release day 'These are the only changes a shop can see on release day' (9 items, this is not one). Design page 2 BillJob, 'Change Customer enabled': 'The deposit no longer greys it out.' Same shape as Vladimir's 10005173 (staging), here on pre-release production data. Held per Rule 144 item 2 and Rule 58 until the PO says whether this is an intended release-day change.",
+   "per_part": {
+    "all": "NEW (held)"
+   }
+  }
+ ],
+ "duplicates_not_to_create": [
   {
    "key": "NEW-D1",
    "action": "create",
@@ -75,7 +143,8 @@
    "basis": "Coverage gap found by the tech plan check (TP-19): no live case reaches deposits from two customers, so S5-R6 (largest share), S5-R7 ('[N] customers') and M1's several-customers wording are untested. PRD v27 Story 5 S5-R4..S5-R7 and section 8 M1 ('[customer] reads \"[N] customers\"'). The only way a tester can make a work order hold deposits from two customers is the path the tech plan names (rev 4, D21 L449: 'Invoiced, Change Customer (Q9), gateway deposit on the invoice's receivable (D18), Reverse'); D18 L439 (a gateway deposit on an invoiced work order lands on the invoice's Bill To); D21 L450 ('Deposits on any other account stay HELD, and the msg M1 lock already shows them'); L520 largest_holder_company_id. PRD S16-R7 (v22) and question 27: a deposit link paid after Change Customer on an invoiced work order is accepted. Setup copies live case 10005521 (7 Dec). The folder is worker A's: coordinator to de-duplicate if worker A drafts the same check.",
    "per_part": {
     "all": "NEW"
-   }
+   },
+   "duplicate_of": "worker A NEW-S5-22 (DRAFTS-A.json), same check in the same folder; keep worker A's draft and do not create this one"
   },
   {
    "key": "NEW-D2",
@@ -148,73 +217,8 @@
    "basis": "Coverage gap TP-19: the tie rule in PRD v27 S5-R6 'On a tie, it opens the first of those customers A to Z.' (added v19, 27 Nov) has no case, and tech plan rev 4 names only the largest holder (L143 copy of S5-R6 without the tie sentence; L520 largest_holder_company_id). The case follows the PRD. Same setup path as NEW-D1 (plan D18 L439, D21 L447-451; PRD S16-R7 v22, question 27). Payer names chosen so A to Z differs from the order the deposits were taken.",
    "per_part": {
     "all": "NEW"
-   }
-  },
-  {
-   "key": "NEW-D3",
-   "action": "create",
-   "folder_path": "Founder Mode (September 2026) > Bill To > Release day",
-   "section_id": 10000046,
-   "owner_format": "ours (Bill To shape)",
-   "title": "On release day Change Customer stays available while a deposit is held",
-   "preconditions": [
-    "Sign in as a user whose role has 'Work orders → Create & Edit', on the production test account at \"Location A\", right after the Bill To release.",
-    "Customer \"BT-REL-13 Solo\" exists on production, bills itself, has no saved \"Bill Invoices To\", and has two contacts, \"BT-REL-13 Contact 1\" and \"BT-REL-13 Contact 2\".",
-    "Work order BT-REL-13, for \"BT-REL-13 Solo\" with contact \"BT-REL-13 Contact 1\", was created before the release, is Approved, and holds one $10.00 deposit taken on its Finance tab before the release, not reversed.",
-    "The attached pictures show a work order billed to someone else; this test uses a work order that bills itself."
-   ],
-   "steps": [
-    "Open work order BT-REL-13's Finance tab.",
-    "Expand the Customer card.",
-    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "Pick contact \"BT-REL-13 Contact 2\", keeping \"BT-REL-13 Solo\" as the customer.",
-    "Confirm the change."
-   ],
-   "expected": [
-    {
-     "step": 1,
-     "results": [
-      "Work order BT-REL-13 is for \"BT-REL-13 Solo\", status Approved, and its Finance tab lists the $10.00 deposit, not reversed."
-     ]
-    },
-    {
-     "step": 2,
-     "results": [
-      "\"Bill To\" reads \"This customer\" and is read-only.",
-      "The \"Change Customer\" button is shown and enabled, not greyed out."
-     ]
-    },
-    {
-     "step": 3,
-     "results": [
-      "The customer picker opens with \"BT-REL-13 Solo\" picked."
-     ]
-    },
-    {
-     "step": 4,
-     "results": [
-      "\"BT-REL-13 Contact 2\" is picked."
-     ]
-    },
-    {
-     "step": 5,
-     "results": [
-      "The change goes through with no error. The Customer card shows contact \"BT-REL-13 Contact 2\", and \"Bill To\" still reads \"This customer\"."
-     ]
-    }
-   ],
-   "automation": "AUTOMATION: HOLD - waiting on the product owner's answer about Change Customer while a deposit is held, then runs on production after the Bill To release against a work order made before it",
-   "refs": "SV-12308 (S6-R3), SV-12289 (Release day)",
-   "pictures": [
-    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/after-p2-wo77-change-customer.png",
-    "build/founder-mode/bill-to/verify-2026-12-09/design-current/project/shots/before-p3-deposits-card.png"
-   ],
-   "held": true,
-   "hold_reason": "PO question proposed as sheet question 31 (QUESTIONS-D.md, TP-20): the tech plan makes Change Customer usable on every work order that holds a deposit (today it is greyed out), a change every shop can see that PRD v27's release-day list does not name. Release only if the PO answers (a); delete the draft if (b).",
-   "basis": "Tech plan rev 4 Phase 3 L692 'remove :disable=\"hasDeposits\" on Change Customer and its tooltip (CustomerCard.vue:519-523) (S6-R3)'; §1 FYI L355 'Change Customer contact-only change becomes allowed' (Product: 'FYIs all fine as stated', 24 Nov). PRD v27 S6-R3 'The existing deposit block on Change Customer applies only when the change would change the Bill To.' and Release day 'These are the only changes a shop can see on release day' (9 items, this is not one). Design page 2 BillJob, 'Change Customer enabled': 'The deposit no longer greys it out.' Same shape as Vladimir's 10005173 (staging), here on pre-release production data. Held per Rule 144 item 2 and Rule 58 until the PO says whether this is an intended release-day change.",
-   "per_part": {
-    "all": "NEW (held)"
-   }
+   },
+   "duplicate_of": "worker A NEW-S5-23 (DRAFTS-A.json), same check in the same folder; keep worker A's draft and do not create this one"
   }
  ]
 }
