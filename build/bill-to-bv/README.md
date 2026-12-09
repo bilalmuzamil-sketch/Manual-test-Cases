@@ -17,3 +17,9 @@ https://qb1.qa.shopview.com/login … Just prepare and don't start now, start wh
 - Writing session's last state (facts only, branch `claude/slack-session-setup-7v5itm`, `build/founder-mode/bill-to/PROJECT-STATE.md`):
   PRD Confluence 1003585538 **v27** (8 Dec), tech plan rev 4, design 1796330709-a76b, no open PO question.
 - This lane has never build-verified Bill To.
+
+**QA lead's answers (9 Dec 2026, before the go-ahead):** documents "Without (Recommended)"; setup "Say what must exist (Recommended)";
+release-day tests "Yes, in this pass (Recommended)" (switch the 12 to staging per Rule 121, make Test-SV-12289 records there, write the
+before values in; QuickBooks / IBS / AccountingHub sides to ChatGPT); tests that get results during the pass: "No, update anyway"
+(no results guard this time; Vladimir's 25 still never changed — Rule 38).
+**Waiting for:** the go-ahead to start.
