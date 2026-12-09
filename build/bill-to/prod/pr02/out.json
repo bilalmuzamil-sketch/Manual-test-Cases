@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-09T23:11:49.561Z",
+ "login": 200,
+ "version": "v26.48.3-f182ef9",
+ "customer": {
+  "id": "54aacdb6-c089-494c-be24-9cf77fe1289c",
+  "name": "Ali Raza Hamid"
+ },
+ "0-before": {
+  "inv": {
+   "banner": null,
+   "status": "Complete"
+  },
+  "comp": {
+   "banner": null,
+   "status": "Complete"
+  }
+ },
+ "hold": {
+  "before": {
+   "ct": "COD",
+   "cl": "0.00",
+   "clDisabled": false
+  },
+  "ok": true,
+  "after": {
+   "ct": "Credit Hold",
+   "cl": "0.00",
+   "clDisabled": false
+  },
+  "open": 0
+ },
+ "1-on-hold": {
+  "inv": {
+   "banner": null,
+   "status": "Complete"
+  },
+  "comp": {
+   "banner": "This customer is on Credit Hold!",
+   "status": "Complete"
+  }
+ },
+ "restore": {
+  "before": {
+   "ct": "Credit Hold",
+   "cl": "0.00",
+   "clDisabled": false
+  },
+  "ok": true,
+  "after": {
+   "ct": "COD",
+   "cl": "0.00",
+   "clDisabled": false
+  },
+  "open": 0
+ },
+ "readBack": [
+  "\"credit_term\":\"COD\"",
+  "\"credit_limit\":0"
+ ]
+}

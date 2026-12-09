@@ -1,0 +1,6 @@
+Blocked at Step 1 (Screenshot 1) — tested on the QA site qb1, 9 Dec 2026.
+- **Step 1: work order BT-S7-23-2 (bills itself, Invoiced, its customer "BT-S7-23 Branch" read back on the Credit Hold credit term) shows no "This customer is on Credit Hold!" banner → Blocked (Screenshot 1)**
+- Step 2: work order BT-S7-23-1 (billed to "BT-S7-23 Payer", on COD) shows status Invoiced, no Credit Hold banner of either kind and no "Credit Hold" badge → Verified/Passed (Screenshot 2)
+- The live site today does the same: an invoiced work order shows no Credit Hold banner when its customer is on Credit Hold, while a Complete work order of the same customer does (Screenshots 3, 4). So this is not something the Bill To work broke.
+- Why Blocked and not Failed: the PRD (v28) S7-N4 says "Once invoiced, the banner reads as today and shows only when the invoice's Bill To is on Credit Hold". "As today" means no banner on an invoiced work order; "shows only when the invoice's Bill To is on Credit Hold" can be read as the banner now showing on an invoiced work order. The two halves point different ways for Step 1.
+- Waiting for the QA lead's decision (asked 9 Dec 2026). No ticket raised.

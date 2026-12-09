@@ -1,0 +1,7 @@
+Failed at Step 2 (Screenshot 2).
+- Title: on a phone, "Change Bill To" opens the Details at the Bill To list → Failed: Details open but the list does not (Step 2)
+- Step 1: the phone header shows the "Credit Hold" badge and the banner "Cannot invoice. The Bill To customer, BT-S7-14 Payer, is on Credit Hold" with "Change Bill To" → Verified/Passed (Screenshot 1)
+- **Step 2: tapping "Change Bill To" opens the work order details and focuses the "Bill To" field, but its list stays closed → Failed (Screenshot 2)**
+- Step 3: "Bill To" still reads "BT-S7-14 Payer" → Verified/Passed (Screenshot 3)
+- Fails against: PRD Bill To v28, S7-R7: ""Change Bill To" opens and focuses the Customer card's Bill To field; on a phone it first opens the work order details." and the Bill To design file, page 3, board "Change Bill To": the list opens with "(this customer)" first and the current Bill To highlighted.
+- Ticket: SV-14077 (https://shopview.atlassian.net/browse/SV-14077), status Open. Follow its status before re-testing.
