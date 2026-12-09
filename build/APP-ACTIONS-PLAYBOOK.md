@@ -3245,7 +3245,8 @@ The Atlassian and Atlassian_Rovo connectors return and write descriptions as Mar
 > Recorded as given by the QA lead on 9 Dec 2026 ("Also note this maybe it will be helpful for you in the future"), word for word below.
 > **Check before use in this copy:** `build/testing-tools/signin_check.mjs`, `build/testing-tools/qb_link_map.mjs`,
 > `build/bill-to/b05_qb_pick.mjs` and `build/bill-to/b14_qb_host_invoices.mjs` are NOT in this repository copy (checked 9 Dec 2026);
-> they belong to another session's work. Fetch them from that branch when needed, or rebuild them from the descriptions below.
+> they are on branch `origin/claude/test-execution-defects-cdrjsq` (another session's, commit 7c5df9e4b, 9 Dec 2026). Fetch them with
+> `git show origin/claude/test-execution-defects-cdrjsq:<path> > <path>` when needed (tools and facts only, never its rules: Rule 118).
 > `qa-branch-boot.mjs`, `ensure_bridge.sh` and `staging-admin.mjs` ARE here. Table rows older than a week must be re-measured.
 
 ### QUICKBOOKS — the QA lead's sandbox companies and which ShopView site each one serves (proven 2026-12-09)
