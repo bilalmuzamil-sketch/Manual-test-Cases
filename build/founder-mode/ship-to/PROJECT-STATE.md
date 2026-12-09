@@ -64,3 +64,9 @@ not shared yet).
 - 8 Dec 2026 (evening): question 28 answered (a) (a held delete or rename frees the Name before Save); PRD unchanged (v25). New
   10005929 (delete, then reuse the Name) and 10005930 (rename, then reuse the Name). 393 cases; run 70: 372 (snapshots: 0 results,
   only our additions). No question open.
+
+## 9 Dec 2026: updated tech plan link, PRD v26, Verify Phase tasks
+- The plan link (PowerTools md-viewer 3bb84292…) needs a ShopView Google sign-in; not read. Waiting on the QA lead for the .md file.
+- PRD v26 (8 Dec 15:23Z) only writes in answer 28 (S3-N6). Saved with its diff.
+- The Verify Phase tasks were rewritten on 8 Dec to PRD v26; SV-13940 (Phase 0) is new. Compared in techplan-2026-12-09/FINDINGS-2026-12-09.md:
+  4-5 new cases and 2 changed (10005929, 10005930) proposed; one wording difference (SV-13856 phone format) for the sheet. Nothing written yet.

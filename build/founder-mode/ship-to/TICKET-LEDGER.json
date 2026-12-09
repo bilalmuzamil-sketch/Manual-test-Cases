@@ -1,13 +1,13 @@
 {
  "project": "Ship To",
  "epic": "SV-13430",
- "swept": "2026-12-07",
- "prd_version_handled": "23",
+ "swept": "2026-12-09",
+ "prd_version_handled": 26,
  "query": "key in (SV-13430) OR parent = SV-13430 OR parent in (SV-13627..SV-13641); plus linked SV-2353, SV-5196, SV-5402, SV-5610, SV-7825, SV-12289, SV-13523",
  "tickets": [
   {
    "ticket": "SV-13430",
-   "updated": "2026-12-01T13:10:56.498-0500",
+   "updated": "2026-12-08T08:51:03.203-0500",
    "summary": "Ship To",
    "type": "Epic",
    "status": "Ready for Development",
@@ -29,7 +29,7 @@
     "ST-REL-15",
     "ST-S5-24"
    ],
-   "note": "Epic description says each saved address carries its tax \"by default (checkbox)\"; PRD v21 has no checkbox (a Ship To always applies its tax). Question 1. Cases follow the PRD."
+   "note": "Epic description says each saved address carries its tax \"by default (checkbox)\"; PRD v21 has no checkbox (a Ship To always applies its tax). Question 1. Cases follow the PRD. | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13627",
@@ -101,7 +101,7 @@
   },
   {
    "ticket": "SV-13629",
-   "updated": "2026-12-04T10:14:40.392-0500",
+   "updated": "2026-12-08T10:23:09.908-0500",
    "summary": "Ship To - Add Address and Edit Address window",
    "type": "Story",
    "status": "Open",
@@ -152,7 +152,7 @@
     "ST-S6-10",
     "ST-S7-07"
    ],
-   "note": "Story text identical to its PRD story (all requirement and error lines compared by script)."
+   "note": "Story text identical to its PRD story (all requirement and error lines compared by script). | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13630",
@@ -503,7 +503,7 @@
   },
   {
    "ticket": "SV-13851",
-   "updated": "2026-12-04T10:14:07.479-0500",
+   "updated": "2026-12-08T10:08:10.922-0500",
    "summary": "Ship To - Verify Phase 1 - Address book, region list and address matching",
    "type": "Task",
    "status": "Board Backlog",
@@ -511,11 +511,11 @@
    "draft_keys": [
     "ST-S6-24"
    ],
-   "note": "Backend checks quoting tech plan Phase 1; checks agree with the PRD except: other organizations' customers never suggested (question 9) and \"addresses at this customer's own locations\" left out (question 10). Short-code State/Province stored as full name is not visible except through the log and report texts, which the cases already assert."
+   "note": "Backend checks quoting tech plan Phase 1; checks agree with the PRD except: other organizations' customers never suggested (question 9) and \"addresses at this customer's own locations\" left out (question 10). Short-code State/Province stored as full name is not visible except through the log and report texts, which the cases already assert. | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13852",
-   "updated": "2026-12-04T10:14:17.381-0500",
+   "updated": "2026-12-08T10:09:13.321-0500",
    "summary": "Ship To - Verify Phase 2 - The document's Ship To, its tax, the starting Ship To and the Work Order Log",
    "type": "Task",
    "status": "Board Backlog",
@@ -524,11 +524,11 @@
     "ST-S12-10",
     "ST-S8-16"
    ],
-   "note": "Agrees with the PRD (Counter Sale case added: ST-S8-16; tax held only by a saved address can be deleted: ST-S4-07, ST-S9-10) except \"the log's search finds the entry\", not in the PRD (question 5, ST-S12-10 held)."
+   "note": "Agrees with the PRD (Counter Sale case added: ST-S8-16; tax held only by a saved address can be deleted: ST-S4-07, ST-S9-10) except \"the log's search finds the entry\", not in the PRD (question 5, ST-S12-10 held). | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13853",
-   "updated": "2026-12-04T10:14:26.228-0500",
+   "updated": "2026-12-08T10:09:14.492-0500",
    "summary": "Ship To - Verify Phase 3 - Customer and asset saves, and editing addresses that documents use",
    "type": "Task",
    "status": "Board Backlog",
@@ -536,11 +536,11 @@
    "draft_keys": [
     "ST-S7-19"
    ],
-   "note": "Agrees with the PRD except \"a VIN change and both merge paths keep the right Ship To\" (question 6, ST-S7-19 held)."
+   "note": "Agrees with the PRD except \"a VIN change and both merge paths keep the right Ship To\" (question 6, ST-S7-19 held). | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13854",
-   "updated": "2026-12-04T10:14:32.772-0500",
+   "updated": "2026-12-08T10:08:47.267-0500",
    "summary": "Ship To - Verify Phase 4 - Invoice copy, printed documents, QuickBooks, Sales Tax report and customer portal",
    "type": "Task",
    "status": "Board Backlog",
@@ -550,7 +550,7 @@
     "ST-S11-23",
     "ST-S12-11"
    ],
-   "note": "Adds \"the no-charge document\" to the printed documents and \"invoice and credit rows\" in the Sales Tax report (questions 3 and 4; ST-S11-23 and ST-S12-11 held). Reverse and re-invoice carries the current Ship To: ST-S11-15."
+   "note": "Adds \"the no-charge document\" to the printed documents and \"invoice and credit rows\" in the Sales Tax report (questions 3 and 4; ST-S11-23 and ST-S12-11 held). Reverse and re-invoice carries the current Ship To: ST-S11-15. | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13855",
@@ -564,7 +564,7 @@
   },
   {
    "ticket": "SV-13856",
-   "updated": "2026-12-04T10:14:44.230-0500",
+   "updated": "2026-12-08T10:08:56.834-0500",
    "summary": "Ship To - Verify Phase 6 - Add/Edit Address window, Ship To picker and other-customer suggestions",
    "type": "Task",
    "status": "Board Backlog",
@@ -572,27 +572,27 @@
    "draft_keys": [
     "ST-S4-10"
    ],
-   "note": "Agrees with the PRD except: Taxes \"disabled, with no suggestion\" without the permission (question 7, ST-S4-10 held) and Contact Phone \"plain for other countries\" (question 8, cases follow the PRD)."
+   "note": "Agrees with the PRD except: Taxes \"disabled, with no suggestion\" without the permission (question 7, ST-S4-10 held) and Contact Phone \"plain for other countries\" (question 8, cases follow the PRD). | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13857",
-   "updated": "2026-12-04T10:14:52.964-0500",
+   "updated": "2026-12-08T10:09:07.118-0500",
    "summary": "Ship To - Verify Phase 7 - Customer card, customer windows, customer page and asset",
    "type": "Task",
    "status": "Board Backlog",
    "outcome": "ASKED",
    "draft_keys": [],
-   "note": "Agrees with the PRD except \"the field is hidden without Customers edit\" in New/Edit Customer, where the PRD says the window does not open (question 12; ST-S1-23 follows S1-N1)."
+   "note": "Agrees with the PRD except \"the field is hidden without Customers edit\" in New/Edit Customer, where the PRD says the window does not open (question 12; ST-S1-23 follows S1-N1). | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-13858",
-   "updated": "2026-12-04T10:14:55.607-0500",
+   "updated": "2026-12-08T10:09:12.069-0500",
    "summary": "Ship To - Verify Phase 8 - Work Order Log, Sales Tax report and Print Work Order",
    "type": "Task",
    "status": "Board Backlog",
    "outcome": "COVERED",
    "draft_keys": [],
-   "note": "Work Order Log, Sales Tax report, Print Work Order: agrees with the PRD."
+   "note": "Work Order Log, Sales Tax report, Print Work Order: agrees with the PRD. | 9 Dec: checklist rewritten 8 Dec to PRD v26; see techplan-2026-12-09/FINDINGS-2026-12-09.md"
   },
   {
    "ticket": "SV-2353",
@@ -665,6 +665,16 @@
     "ST-REL-13"
    ],
    "note": "Follow-up ticket for the other ~130 windows; this PRD keeps them as today: ST-REL-13."
+  },
+  {
+   "ticket": "SV-13940",
+   "updated": "2026-12-08T07:18:08.285-0500",
+   "summary": "Ship To - Phase 0 - Customers list prep (release before Ship To)",
+   "type": "Task",
+   "status": "Ready for Production",
+   "outcome": "NEW-CASES",
+   "draft_keys": [],
+   "note": "9 Dec: a server-only prep change; Dipesh tested it himself. Its user-visible effect (Customers list opens with a default Ship To) is proposed as a new case, waiting on the QA lead (FINDINGS row 1)."
   }
  ]
 }
