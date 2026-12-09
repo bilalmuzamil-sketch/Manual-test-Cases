@@ -1,0 +1,22 @@
+{
+ "333871": {
+  "status": "Passed",
+  "build": "staging v26.48.3-52e9803",
+  "site_line": "Passed on Staging (app.staging.shopview.com, build v26.48.3-52e9803), Staging Heavy Duty - 9919, 9 Dec 2026 - re-tested after an outside report that a user with only Settings -> Finance saw \"Access restricted\".",
+  "lines": [
+   "Set up: new staff member \"ZZAUTOTEST CT FinOnly\" on custom role \"ZZ CT FinOnly\" (from the Service Manager template: Settings and Finance on, Customers -> Create & Edit off, View and Manage AP/AR Data off); viewed as that person.",
+   "Settings > Credit Terms (under Finance) opens the Credit Terms page - no \"Access restricted\".",
+   "Steps 1-3: on Net 30, \"Move Customers\" is greyed while \"Make Default for New Customers\" and \"Deactivate\" are available; its hover reads \"You need Customers -> Create & Edit and View and Manage AP/AR Data to move customers.\"; clicking it opens nothing.",
+   "Step 4: Escape still does not close the menu - passed on the QA lead's 7 Dec decision (the story only says a blocked item keeps the menu open).",
+   "Steps 5-6: on term A (ZZ CT096 6143, no customers) \"Move Customers\" is greyed with the same permission reason, not the no-customers reason.",
+   "About the outside report: with a role that has ONLY Settings and Finance on (App Settings off), Credit Terms shows \"Access restricted\" - and so does Payment Methods, the existing page beside it. With App Settings on too, both open. Put to the QA lead as a question; no ticket."
+  ],
+  "pictures": [
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics8/871-page-opens.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics8/871-net30-menu.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics8/871-termA-menu.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics8/871-finance-only-credit-terms.png",
+   "/home/user/Manual-test-Cases/build/credit-terms/run66/pics8/871-finance-only-payment-methods.png"
+  ]
+ }
+}
