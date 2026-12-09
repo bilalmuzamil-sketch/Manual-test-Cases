@@ -1,0 +1,15 @@
+Passed on Staging, 9 Dec 2026.
+
+Why it passed:
+- The test asks for a user who can open Settings and Finance, but cannot edit customers and cannot see AP/AR data. I tested with a user set up exactly like that.
+- This user can open the Credit Terms page (Settings > Credit Terms).
+- On the Net 30 row and on a term with no customers, "Move Customers" is greyed out.
+- Hovering it says: "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+- Clicking the greyed "Move Customers" does nothing.
+- "Make Default for New Customers" and "Deactivate" can still be used.
+
+One step does not match:
+- Step 4: pressing Escape does not close the menu. The QA lead decided on 7 Dec 2026 to pass this, because the requirement only says a greyed item keeps the menu open.
+
+Note:
+- If the user has only Settings and Finance and nothing else (App Settings turned off), Credit Terms shows "Access restricted". The existing Payment Methods page does the same. Waiting for the QA lead's decision on this.

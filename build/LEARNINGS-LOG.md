@@ -892,3 +892,9 @@
 - Recorded as RULE 147 (`build/rules/RULES-61-ONWARD.md`), CLAUDE.md index row, skill 06 §6-b: heading "Why it was not reported on the QA branch" after Environment, before Sources; one or two factual sentences naming the difference.
 - Trigger case: C723990 passed on the QA site sv-11638 (4/7 Dec, role from the Service Manager template) and the outside report came from Staging with a narrower role (App Settings off) — the kind of difference the line states (L0760).
 - #rules #defects #staging #qa-branch → L0760
+
+## L0762 — 2026-12-09 — QA lead: a result must say WHY it passed so a layman / manual tester gets it by reading once (C723990)
+- He could not see why C723990 (run 66 item 333871) was Passed: the comment opened with site/build/report details and buried the reason, the role's make-up and a step that did NOT match (step 4, passed on his 7 Dec decision). His words: *"First I need to know clearly why it was marked as passed … I want the results to be simple and human understandable just by reading them by a layman or a manual QA tester."* (Rule 122 already asks for this — applied it badly.)
+- Shape that he can read: **"Passed on <env>, <date>."** → **"Why it passed:"** (who the test person is in plain words, then what they see, one fact per line, the app's own words quoted) → **"One step does not match:"** (if any, and whose decision passed it) → **"Note:"** (side findings, open questions). No staff/role/record names, no template names, no build strings, no tool words, no ids.
+- TMS cannot edit a result (PATCH/PUT `/results/<id>` → 404, no OpenAPI); the clearer comment went on as a NEW Passed result 88439 with the same 5 pictures. Tool `run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics…>` posts the comment text exactly. Run `plain_check.py` on the comment first.
+- #tms #results #plain-language #rule-122 → L0760
