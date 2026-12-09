@@ -6,7 +6,7 @@ P = '../prod/pr01/'
 CASES = {296675: (3, 'S6-7', 'BT-S6-7 Old'), 296678: (2, 'S6-16', 'BT-S6-16 Old'), 296679: (3, 'S6-6', 'BT-S6-6 Old'), 296686: (2, 'S6-14', 'BT-S6-14 Old'), 296672: (3, 'S5-21', 'BT-S5-21 Old'), 296717: (2, 'S7-29', 'BT-S7-29 Old')}
 for it in map(int, sys.argv[1:]):
     step, k, cust = CASES[it]; d = f'ev/{it}/'; M = json.load(open(d + 'marks.json'))
-    card = next((m for m in M if m['tag'] in ('card', 'open')), None); first = next((m for m in M if m['tag'] == 'open'), M[0])
+    card = next((m for m in M if m['tag'] == 'card'), None); first = next((m for m in M if m['tag'] == 'open'), M[0])
     keep = [first] + ([card] if card and card is not first else [])
     for m in keep:
         if m['tag'] == 'card' or len(keep) == 1: m['marks'] = [x for x in m['marks'] if x.get('b')][:1]; m['marks'].append({'b': [40, 820, 480, 560], 'kind': 'bad', 'text': 'Invoiced - no Change Customer button (two arrows) on the card'})

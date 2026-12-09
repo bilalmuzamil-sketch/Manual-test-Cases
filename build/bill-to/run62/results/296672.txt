@@ -1,0 +1,6 @@
+Blocked at Step 3 (Screenshot 2) — tested on the QA site qb1, 9 Dec 2026.
+- **Step 3: the test needs Change Customer (the two arrows on the Customer card) on work order BT-S5-21, which is Invoiced. The app does not offer Change Customer on an invoiced work order: the button is not on the card and no menu has it → Blocked (Screenshot 2)**
+- Production today behaves the same: invoiced work order S1-764 has no Change Customer button, while Complete work order S1-1787 has it (Screenshots 3, 4)
+- The PRD (v28) reads both ways: its summary table says Change Customer on an invoiced document is "As today; the invoice keeps its Bill To", and Story 6 says "Change Customer is available, as today" — but S6-N1 says "Story 6's rules apply in every status, Invoiced included" and S5-R1a speaks of an invoice whose Bill To stays "even if Change Customer has since moved the work order's Bill To".
+- Waiting for the QA lead's decision (asked 9 Dec 2026): if Change Customer is meant to stay unavailable on invoiced documents, this test's preconditions need to start from a Complete work order; if it is meant to be available, this becomes a finding. No ticket raised.
+- Steps 1 to 2 were done: the work order opens for "BT-S5-21 Old" with status Invoiced, and "Bill To" reads "This Customer", read-only (Screenshots 1, 2).
