@@ -1,5 +1,7 @@
 # Request for ChatGPT — 9 Dec 2026 (only what Claude cannot reach: Intuit blocks sign-in from Claude's machine)
 
+⛔ SUPERSEDED 9 Dec 2026 (evening) by `CHATGPT-REQUEST-2026-12-09-v2.md` — kept as the record of what was first asked.
+
 QA lead, 9 Dec 2026: "anything that you need from chat GPT give me the request for chat GPT and I will paste it there and once chat gpt
 responds I will give it back to you." Everything ShopView-side is already taken by Claude. Copy everything between the two lines.
 
