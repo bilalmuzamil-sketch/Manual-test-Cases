@@ -14,6 +14,8 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
   const card = () => p.locator('.q-card').filter({ hasText: 'Credit term' }).first();
   const dlg = () => p.locator('.q-dialog:visible').last();
   const menuItems = () => p.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+  // open a work order / part sale page; a job with no lines pops the 'New Line' window (existing behaviour) — close it
+  const openJob = async (path) => { await s.go(path); await p.waitForTimeout(3500); for (let i = 0; i < 2; i++) { const nl = p.locator('.q-dialog:visible').filter({ hasText: /New Line|New Part|Add Part/ }); if (await nl.count()) { await nl.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await p.waitForTimeout(1000); } } };
   const body = async () => norm(await p.locator('body').innerText().catch(() => ''));
-  return { s, p, test, snap, box, custPage, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir };
+  return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir };
 }

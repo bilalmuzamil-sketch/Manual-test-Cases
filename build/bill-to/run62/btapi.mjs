@@ -30,3 +30,7 @@ export async function workOrder(s, company_id, vehicle_id, contact_id, workplace
   if (id && contact_id) await s.call('/api/work-orders/change-contact', { work_order_id: id, vehicle_id, contact_id, update_vehicle: true });
   const view = id ? await s.call('/api/work-orders/view/' + id) : null; return { id, status: w.status, err: id ? undefined : JSON.stringify(w.j).slice(0, 200), number: view?.j?.data?.number || view?.j?.data?.work_order?.number, view: view?.j?.data };
 }
+// part sale (the app's call: POST /api/part-sales with the customer's contact as customer_id) and the Bill To change used by work orders AND part sales
+export async function partSale(s, company_id, contact_id) { const r = await s.call('/api/part-sales', { customer_id: contact_id, contact_id: null, vehicle_id: null, mileage: null, engine_hours: null, licence_plate: null, vin: null, company_id }); const d0 = r.j?.data; const d = Array.isArray(d0) ? d0[0] || {} : d0 || {}; return { status: r.status, id: d.work_order_id || d.id || d.part_sale_id, raw: d.work_order_id || d.id ? undefined : JSON.stringify(r.j).slice(0, 300) }; }
+export async function billTo(s, work_order_id, bill_to_company_id) { const r = await s.call('/api/work-orders/change-bill-to', { work_order_id, bill_to_company_id }); return r.status; }
+export async function contact(s, company_id, last = 'BillTo') { const ct = await s.call('/api/contacts/create', { company_id, first_name: 'ZZ', last_name: last }); return ct.j?.data?.contact_id; }

@@ -1,0 +1,14 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a picked payer saves at once on the work order and "(this customer)" resets it → Verified/Passed (Screenshots 4, 6, 7, 9)
+- Step 1: work order BT-S3-1 opens for "BT-S3-1 Shop" → Verified/Passed (Screenshot 1)
+- Step 2: the Customer card shows Contact, Phone, Authorizer, then "Bill To" reading "This Customer" under Authorizer → Verified/Passed (Screenshot 2)
+- Step 3: the list opens with "BT-S3-1 Shop (this customer)" first → Verified/Passed (Screenshot 3)
+- Step 4: picking "BT-S3-1 Payer" closes the list and the field reads it, with no Save button; the header still shows "BT-S3-1 Shop" → Verified/Passed (Screenshot 4)
+- Step 5: after a reload the work order opens again → Verified/Passed (Screenshot 5)
+- Step 6: "Bill To" still reads "BT-S3-1 Payer" → Verified/Passed (Screenshot 6)
+- Step 7: picking "BT-S3-1 Shop (this customer)" makes the field read "This Customer" → Verified/Passed (Screenshot 7)
+- Step 8: after a reload the work order opens again → Verified/Passed (Screenshot 8)
+- Step 9: "Bill To" still reads "This Customer" → Verified/Passed (Screenshot 9)
+
+Note:
+- The card shows no "IBS#" line because this test customer has no IBS number, so "above IBS#" could not be seen. (Screenshot 2)
