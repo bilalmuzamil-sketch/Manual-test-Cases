@@ -5429,3 +5429,11 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 - A step that failed but was accepted by a decision still reads **"→ Failed"**, followed by whose decision and its date — never relabelled as passed.
 
 **Rule 148 — template (2026-12-09):** the approved shape, the posted example and his two failed-step samples are in `build/skills/RESULT-COMMENT-FORMAT.md` (L0764).
+
+## RULE 148 — FOURTH AMENDMENT 2026-12-09: A SENSITIVE FINDING IS NEVER LEFT OUT — IT GOES IN A "Note:" SECTION, WITH ITS OWN SCREENSHOTS
+
+**His words (after the C723990 result was posted without it):** *"You missed a sensitive part which you must never miss for any test case result and must add with the screenshot: Something like this Note: - If the user has only Settings and Finance and nothing else (App Settings turned off), Credit Terms shows "Access restricted". The existing Payment Methods page does the same."*
+
+- ⛔ Narrows clause 4 ("nothing outside what the test checks"): anything found while running the test that changes how its title or a step can be read — the literal wording of the title not holding, a condition the test does not state but the result depends on (here: App Settings), an edge where the same behaviour fails, the existing page behaving the same — is **sensitive** and goes **at the end, under "Note:"**, in one or two plain bullets, each ending with its screenshot numbers.
+- The Note's pictures continue the numbering (`Screenshot 9: Note - …`).
+- Before posting any result, ask: *"Did I see anything during this test that a reader of the title would want to know?"* If yes, it is a Note. Open questions raised with the QA lead about the test are also summarised there.

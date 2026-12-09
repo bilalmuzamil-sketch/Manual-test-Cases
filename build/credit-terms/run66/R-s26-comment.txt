@@ -1,0 +1,11 @@
+Passed (tested on Staging, 9 Dec 2026).
+- Title: with only Settings → Finance (no customer editing, no AP/AR access), "Move Customers" is greyed out with the reason → Verified/Passed (Screenshots 1, 2, 3, 4, 5)
+- Step 1: on the Net 30 row, "Move Customers" is greyed out; "Make Default for New Customers" and "Deactivate" can be used → Verified/Passed (Screenshot 5)
+- Step 2: hovering "Move Customers" shows "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers." → Verified/Passed (Screenshot 5)
+- Step 3: clicking "Move Customers" does nothing; no window opens → Verified/Passed (Screenshot 6)
+- Step 4: pressing Escape should close the menu, but it stays open → Failed (Screenshot 7). Accepted by the QA lead on 7 Dec 2026, so the test is still Passed.
+- Step 5: on a term with no customers, "Move Customers" is greyed out too → Verified/Passed (Screenshot 8)
+- Step 6: there the hover shows the same permission reason, not "No customers are on this term" → Verified/Passed (Screenshot 8)
+
+Note:
+- If the user has only Settings and Finance and nothing else (App Settings turned off), Credit Terms shows "Access restricted". The existing Payment Methods page does the same. (Screenshots 9, 10, 11)

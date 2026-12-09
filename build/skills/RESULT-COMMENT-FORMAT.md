@@ -1,7 +1,7 @@
 # Test result comment format (Rule 148, approved by the QA lead 9 Dec 2026)
 
 Every result (Passed, Failed, Blocked, Retest) is written this way. It must be clear to a layman or a manual QA tester on one read.
-Worked example posted on C723990 (run 66 item 333871, result 88441) — the QA lead's words: "Perfect".
+Worked example posted on C723990 (run 66 item 333871, result 88442 with the Note, 11 screenshots) — the QA lead's words: "Perfect", then the Note was added at his instruction.
 
 ## Rules of the shape
 1. **First line** = overall status + where and when. Failed: `Failed at Step(s) N (Screenshot(s) N).` Passed on a decision: `Passed on the QA lead's decision of <date>. Step(s) N failed (Screenshot(s) N).`
@@ -9,7 +9,7 @@ Worked example posted on C723990 (run 66 item 333871, result 88441) — the QA l
 3. **One bullet per expected-result line — none skipped.** `Step N:` uses the SAME N as the test's Steps section and Expected Results (read both live).
 4. Each step bullet = the expected result simplified + `→ Verified/Passed (Screenshot N)` or `→ Failed (Screenshot N)` with what happened instead in a few words. A failure that was accepted still reads `→ Failed`, then `Accepted by the QA lead on <date>.`
 5. Failed results also carry `Fails against:` (the source sentence quoted, which step) and `Ticket:` (link + live status, or "held") — Rules 135(8), 123, 141.
-6. Nothing outside what the test checks. Layman words. Run `plain_check.py` first.
+6. Layman words. Run `plain_check.py` first. **A sensitive finding is NEVER left out (4th amendment):** anything seen while testing that changes how the title or a step can be read (the title not holding literally, a hidden condition, the existing page doing the same) goes at the end under `Note:` with its own screenshots (numbering continues). Ask before posting: "did I see anything a reader of the title would want to know?"
 7. **Every verdict has an annotated screenshot.** Banner starts `Screenshot N:`, file named `Screenshot-N-<what>.png`, attached in number order. `annotate_v2.py --scale 2` takes coordinates in image pixels (CSS × 2).
 8. Post with `build/credit-terms/run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics in order>` (posts the text exactly; TMS cannot edit a result).
 
@@ -23,6 +23,9 @@ Passed (tested on Staging, 9 Dec 2026).
 - Step 4: pressing Escape should close the menu, but it stays open → Failed (Screenshot 7). Accepted by the QA lead on 7 Dec 2026, so the test is still Passed.
 - Step 5: on a term with no customers, "Move Customers" is greyed out too → Verified/Passed (Screenshot 8)
 - Step 6: there the hover shows the same permission reason, not "No customers are on this term" → Verified/Passed (Screenshot 8)
+
+Note:
+- If the user has only Settings and Finance and nothing else (App Settings turned off), Credit Terms shows "Access restricted". The existing Payment Methods page does the same. (Screenshots 9, 10, 11)
 ```
 
 ## Failed — two steps failed, not accepted (approved sample)

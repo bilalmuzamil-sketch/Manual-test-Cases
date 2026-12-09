@@ -912,3 +912,9 @@
 - Posted on C723990 / run 66 item 333871: result 88441, 8 screenshots (`run66/pics10/`, text `run66/R-s25-comment.txt`). He asked: "Also save it as learning".
 - The template with the posted Passed example and his two approved samples (two failed steps not accepted / accepted): `build/skills/RESULT-COMMENT-FORMAT.md`. Use it for every result from now on.
 - #results #rule-148 #tms #format → L0762, L0763
+
+## L0765 — 2026-12-09 — QA lead: a sensitive finding must never be missed from a result — "Note:" with its own screenshots (Rule 148, 4th amendment)
+- I posted C723990's approved result (88441) without the App Settings finding because Rule 148 said "nothing outside what the test checks". His correction: *"You missed a sensitive part which you must never miss for any test case result and must add with the screenshot"* — the finding: with only Settings + Finance (App Settings off) Credit Terms shows "Access restricted", and so does Payment Methods.
+- Re-posted as result 88442 with "Note:" + Screenshots 9-11 (`run66/pics10/Screenshot-9..11-note-*.png`, text `run66/R-s26-comment.txt`). Rule 148 4th amendment + template updated.
+- Lesson: a finding that changes how the TITLE reads (its literal "only" did not hold) is part of the result, not a side question.
+- #results #rule-148 #note → L0764
