@@ -108,3 +108,10 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
 - Missing: 10005911, 10005912, 10005923, 10005924 (Story 15 internal-payer cases, HOLD until Internal Work Orders ships). The 8 Dec
   scripts left HOLD cases out of the run, unlike every earlier Bill To pass (21 HOLD cases, 7 of them Story 15, were already in run 62).
 - Fixed: the 4 added (run62-fix-2026-12-09/; snapshots before/after: 0 results anywhere, only run 62's total changed). Run 62 = 375 = library.
+- 9 Dec 2026 (QA lead: held cases held on another feature go in "Held on {Feature Name - Release}"): new folder 10000190 "Held on
+  Internal Work Orders - 26.50.0" (Internal Work Orders ships in 26.50.0 on 10 Dec, #release-comms-26-50-0); 11 cases moved: 10000826-831,
+  10005911, 10005912, 10005923, 10005924 and Vladimir's 10005187 (QA lead: "Yes, move it"). Snapshots: 0 results; only the moves.
+  TMS limit: run entries show the folder of the saved case version, and a move makes no new version (re-adding and refreshing did not help),
+  so run 62 shows these 11 under the old folder until each case's next real edit (their hold line is being rechecked in the full pass).
+- 9 Dec 2026: QA lead "Full pass (Recommended)" Bill To source verification (V1: we update the cases). Inputs in verify-2026-12-09/; four
+  read-only workers (A customer side, B invoicing side, C design cases + gates, D tech plan rev 4 vs PRD v27). Every change goes into run 62.

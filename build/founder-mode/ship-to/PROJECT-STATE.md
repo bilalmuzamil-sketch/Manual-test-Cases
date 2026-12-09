@@ -80,3 +80,5 @@ not shared yet).
 - Differences sheet: rows 22-27 on Findings and the settled tab (groups now A 4, B 7, C 13, D 3, E 1), Summary updated.
 - PowerTools: an svpt API key reaches /api/v1/test-plans; no API route found for md-viewer pages. Key kept in /tmp only.
 - 9 Dec 2026: question 29 answered (a); S3-R11 stands; no case change; sheet row 22 now group A; nothing waiting on Chris.
+- 9 Dec 2026 (QA lead "Yes"): run 70 now holds all 399 library cases (21 held/not-runnable added; snapshots: 0 results). 10005574 shows its
+  old folder in the run (moved to "Not runnable" after it was created; TMS shows the folder of the saved version until the next real edit).
