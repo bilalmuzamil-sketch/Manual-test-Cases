@@ -5387,3 +5387,18 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 **Not defensive, not long:** no apology, no blame, no "as expected", no "we did test it", no history of the run, no rule numbers, no developer details. State the difference (data · role/permission · build · integration · environment setting · path not available) and stop. If the honest answer is that our QA-branch test missed it, say exactly that in one sentence ("The QA-branch test did not cover a role without App Settings.").
 
 **Carried by:** skill 06 (ticket layout) — the heading sits between Environment and Sources; Rule 62/113's per-ticket permission and Rule 140/143/146's gates are unchanged. Learning L0761.
+
+## RULE 148 — EVERY TEST RESULT STATES, IN PLAIN BULLETS, WHETHER WHAT THE TEST WAS MEANT TO CHECK HOLDS — READ FROM ITS TITLE AND EXPECTED RESULTS — AND EVERY CLAIM IS PROVED BY AN ANNOTATED SCREENSHOT; THE DRAFT GOES TO THE QA LEAD BEFORE IT IS POSTED WHEN HE ASKS FOR IT (QA lead 2026-12-09, permanent)
+
+**His words (9 Dec 2026, Credit Terms run 66, C723990):** *"IN results we simply need to know if what this test was meant to check has passed or not, if yes then state simply in bullet point why and if it failed then state the same way and if it is retest or blocked or whatever status it is getting state simply the same way"* — then *"Make it a rule. … See what the test title and the expected results say. In your test results you need to address the core which by reading the test a human would understand as to what to expect from the result if that has to be declared as passed and that needs to be added as a bullet point to simply say the state of the test, and should be understandable by a layman or a manual QA tester. … every result must always have the annotated screenshot to substantiate what you are saying in your result as a proof that you are not false positively OR false negatively marking the test results."*
+
+**How every result is written (Passed, Failed, Blocked, Retest — any status):**
+1. **Read the test first** — its TITLE and its EXPECTED RESULTS, live. The **core** is what a person reading the test would expect to be true for it to pass. Write it as the first bullet, in plain words, using the test's own terms (not a paraphrase that drops or adds a condition — Rule 137).
+2. **First line: the status + where and when** — e.g. *"Passed (tested on Staging, 9 Dec 2026)."*
+3. **Then one plain bullet per expected result**, saying what was actually seen against it (the app's own words quoted), with the step number in brackets. A step that does not match says so plainly and names the decision it rests on (whose, which date) — or, for a Failed/Blocked/Retest, it is the bold failing step (Rules 132/135).
+4. **Nothing outside what the test checks.** Side findings, open questions and environment notes go to the QA lead, not into the result.
+5. **Layman words only** — no staff/role/record/template names, no build strings, no ids, no tool words; run `plain_check.py` on the text first.
+6. **Every claim is proved by an annotated screenshot attached to the result** — one picture per claim where one picture cannot carry two; the box and the side note point at exactly what the bullet says (Rules 130/138: always attach). A result with a claim no picture shows is not finished — take the picture. This is the guard against a false pass AND a false fail.
+7. When the QA lead asks to see a result before it is posted, give him the exact text and the pictures and post only on his go-ahead.
+
+**Tool:** `build/credit-terms/run66/tms_plain_result.py <item> <status> <comment.txt> <version> <pics…>` posts the text exactly (TMS cannot edit a result, so a corrected result is a NEW result on top). Learning L0762.

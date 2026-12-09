@@ -1,0 +1,8 @@
+Passed (tested on Staging, 9 Dec 2026).
+- What this test checks: a user who can open Settings → Finance, but cannot edit customers and cannot see AP/AR data, sees "Move Customers" greyed out with the reason why. This holds.
+- The test user: Settings and Finance on; Customers "Create & Edit" off; "View and Manage AP/AR Data" off. App Settings is also on, because every Settings page needs it to open.
+- Step 1: on the Net 30 row, "Move Customers" is greyed out; "Make Default for New Customers" and "Deactivate" can be used.
+- Step 2: hovering "Move Customers" shows: "You need Customers → Create & Edit and View and Manage AP/AR Data to move customers."
+- Step 3: clicking it does nothing; no window opens.
+- Step 4: pressing Escape does not close the menu while the pointer is still on "Move Customers" (it closes once the pointer is moved away). The test expects it to close. The QA lead decided on 7 Dec 2026 to accept this, because the requirement only says a greyed item keeps the menu open.
+- Steps 5-6: on a term with no customers, "Move Customers" is greyed out too, and the hover shows the same permission reason, not "No customers are on this term".
