@@ -32,7 +32,30 @@ F[10005947] = dict(
   steps=[("Open work order BT-REL-13's Finance tab.", "Open work order BT-REL-13's Finance tab " + SEARCH % W13['number'] + '.')],
   exp=[])
 
-# ---- 10005354 BT-REG-13 ---- (REG13 below)
+# ---- 10005354 BT-REG-13 ----
+V, PO, CU, WO, AS = R['r2Reg13Vendor'], R['r2Reg13PO'], R['r2Reg13Customer'], R['r2Reg13WO'], R['r2Reg13Asset']
+SHOT = {'po': 'BT-REG-13-purchase-order-email-window-before.png', 'st': 'BT-REG-13-statement-email-window-before.png', 'rem': 'BT-REG-13-reminder-email-window-before.png'}
+F[10005354] = dict(
+  pre=[SIGN % "'Customers → View' and 'View and Manage AP/AR Data', and it can send purchase orders, statements and maintenance reminders",
+       'Vendor "BT-REG-13 Vendor" is the staging vendor "%s". Its one contact is "%s" (%s). PO BT-REG-13 is its purchase order %s (one part, 1616-12-12, $10.00), made %s.' % (V['name'], V['contact']['name'], V['contact']['email'], PO['number'], WHEN),
+       'Customer "BT-REG-13 Customer" is the staging customer "%s". Its one contact is "%s" (%s). Its one unpaid invoice is %s (work order %s, total $%s), made %s. Its asset "TEST-SV-12289 BT-REG-13 UNIT" is enrolled in the maintenance schedule "3sta" (service "300k", due Jun 9, 2027), so it has a maintenance reminder to send.' % (CU['name'], CU['contact'], 'test-sv12289-bt-reg-13-customer@example.com', WO['invoice'], WO['number'], WO['total'], WHEN),
+       'The before-release screenshots (below: the before-release screenshots) were taken %s, by the same user, at the same location you use now; each window was opened and closed without sending. They are in %s: "%s" (the purchase order\'s email window), "%s" (the statement email window) and "%s" (the reminder email window), each with a .txt file holding the window\'s text. In each, the one contact is listed and ticked.' % (WHEN, FOLDER, SHOT['po'], SHOT['st'], SHOT['rem']),
+       'Since then, no contact of the vendor or the customer was added, changed or removed, the invoice was not paid, and the asset is still on its schedule.',
+       SAME, SIDE],
+  steps_full=['Open the before-release screenshot of PO BT-REG-13\'s email window, "%s".' % SHOT['po'],
+       'Close the before-release screenshot.',
+       'On staging, open PO BT-REG-13\'s email window (Parts in the top menu, then Purchase Orders, click %s in the list, then the envelope icon "Send Email").' % PO['number'],
+       'Close the window without sending (the cross at its top right).',
+       'Open the before-release screenshot of the statement email window of "BT-REG-13 Customer", "%s".' % SHOT['st'],
+       'Close the before-release screenshot.',
+       'On staging, open the statement email window of "BT-REG-13 Customer" (Customers in the top menu, click "%s" (type it in Search if it is not listed), its Invoices tab, then the envelope icon "Email statement").' % CU['name'],
+       'Close the window without sending (the cross at its top right).',
+       'Open the before-release screenshot of the reminder email window of "BT-REG-13 Customer", "%s".' % SHOT['rem'],
+       'Close the before-release screenshot.',
+       'On staging, open the reminder email window of "BT-REG-13 Customer" (Customers in the top menu, the "Maintenance reminders" tab, type BT-REG-13 in Search; if "No reminders match" shows, click "Clear all filters"; in the row of "%s" click the phone button under Actions, then "Send reminder").' % CU['name']],
+  exp=[('as the production screenshot from step 1', 'as the before-release screenshot from step 1'),
+       ('matches the production screenshot from step 5', 'matches the before-release screenshot from step 5'),
+       ('matches the production screenshot from step 9', 'matches the before-release screenshot from step 9')])
 
 def build(c, f):
     out = {}
@@ -68,7 +91,7 @@ for k in only:
     if c2['version_no'] != v0 or c2['created_by'] == 2:
         log.write(json.dumps({'case': k, 'op': 'update', 'http': None, 'result': 'skipped: changed since read', 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}) + '\n'); print(k, 'SKIP changed'); continue
     code, d = t.update_case(k, f); g = t.case(k)
-    ok = all(g[x] == f[x] for x in f) and g['title'] == c['title'] and all(g[x] == c[x] for x in ('preconditions', 'steps', 'expected') if x not in f)
+    ok = all(html.unescape(g[x]) == html.unescape(f[x]) for x in f) and g['title'] == c['title'] and all(g[x] == c[x] for x in ('preconditions', 'steps', 'expected') if x not in f)
     rec = dict(case=k, op='update', fields=sorted(f), http=code, version_before=v0, version_after=g['version_no'], readback='OK' if ok else 'DIFF', at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), why='Rule 121 round 2, 9 Dec 2026 evening')
     log.write(json.dumps(rec) + '\n'); print(rec)
     if ok: done.append(k)

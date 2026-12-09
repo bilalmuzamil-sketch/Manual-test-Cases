@@ -54,3 +54,30 @@ Tools: `lib.mjs` (sign-in, location guard), `common.mjs` (customer / work order 
   The first asset TESTSV12289REL05 and its work order S2-43589 stay on the Old Owner, unused by the test.
 - **Staging build moved to v26.48.3-12d4bd9 during the evening; Bill To still not on it** (`p26/`). **Credit Terms IS on staging now**
   (Settings → Credit Terms lists 34 active terms; `../../credit-terms-bv/staging-before/b20/`).
+
+## Round 2 (9 Dec 2026, evening)
+
+Staging build **v26.48.3-12d4bd9**, checked at the start (`p32/`, 19:58 UTC) and at the end (`p35/`, 20:47 UTC): **Bill To still not on staging**
+("Bill Invoices To" absent on a customer page, no "Bill To" on a work order card). Shared Admin at **Staging Heavy Duty - 9919** throughout
+(another session moved it to "Staging Lethbridge - 4310" once before the start; the lib put it back; it ends on 9919). Records: `records-round2.json`;
+run script `p34_round2.mjs` (dumps in `p34/`); survey `p33_survey.mjs`. **No email was sent**: every email window was closed with its cross.
+Contact email addresses are example.com test addresses.
+
+| Test (TMS) | Record | Before value (9 Dec 2026, staging) | Evidence |
+|---|---|---|---|
+| 10005947 BT-REL-13 | Customer "Test-SV-12289 BT-REL-13 Solo", (403) 555 - 0413, bills itself (no "Bill Invoices To" on this build); contacts "Test-SV-12289 BT-REL-13 Contact 1" (test-sv12289-bt-rel-13-c1@example.com), "Test-SV-12289 BT-REL-13 Contact 2" (…-c2@example.com) | Work order **S2-43599** (asset "TEST-SV-12289 BT-REL-13 UNIT"), contact Contact 1, status **Approved** (one line, Line Approved, $50.00), estimate EST-S2-43599; deposit via Finance tab → Add Deposit → Create Deposit: Payment Method Cash, Deposit Amount 10.00, Reference Number Test-SV12289-REL13, Memo "Test-SV-12289 BT-REL-13 deposit" → Record Deposit ("A deposit was created"); Finance tab lists "(Deposit) Dec 9, 2026 - Cash $10.00". Customer card: "Change Customer" (two arrows) **disabled**, tip "Cannot change customer while deposits exist" | `BT-REL-13-customer-card-before.png` + `.txt`, `BT-REL-13-finance-tab-before.png`, `p34/02-rel13-finance-after-deposit.png` |
+| 10005180 BT-S9-10 *(Vladimir's — not written)* | Customer "Test-SV-12289 BT-S9-10 Solo", (403) 555 - 0910, bills itself; contacts added in this order: "Zack Young BT-S9-10" (test-sv12289-bt-s9-10-zack@example.com), then "Bella Baker BT-S9-10" (…-bella@example.com) | Work order **S2-43600** (asset contact Zack Young), invoiced: **INV-S2-43600**, Dec 9, 2026, total **$63.00**, unpaid. Invoice email window (Finance tab → envelope "Send Email"), title "Sending invoice": lists Bella Baker BT-S9-10 first (**not ticked**), Zack Young BT-S9-10 second (**ticked**) | `BT-S9-10-invoice-email-window-before.png` + `.txt` |
+| 10005354 BT-REG-13 | Vendor "Test-SV-12289 BT-REG-13 Vendor" (Taxes "E2E FM GST 5", Credit term COD), contact "Test-SV-12289 BT-REG-13 Vendor Contact" (test-sv12289-bt-reg-13-vendor@example.com; Title "Test-SV-12289 Parts", Department Preferred) | Purchase order **I2-1652** (Parts → Purchase Orders; one part 1616-12-12, qty 1, $10.00, Ordered). Email window (envelope "Send Email" on the order), title "Sending Purchase Order": the vendor contact listed and ticked; body "Please find your attached purchase order I-1652." | `BT-REG-13-purchase-order-email-window-before.png` + `.txt` |
+| 10005354 BT-REG-13 | Customer "Test-SV-12289 BT-REG-13 Customer", (403) 555 - 0513; contact "Test-SV-12289 BT-REG-13 Contact" (test-sv12289-bt-reg-13-customer@example.com) | Work order **S2-43601** invoiced: **INV-S2-43601**, Dec 9, 2026, total **$73.50**, unpaid. Statement window (customer → Invoices tab → envelope "Email statement"), title "Sending statement": the contact listed and ticked | `BT-REG-13-statement-email-window-before.png` + `.txt`, `p34/` invoices-tab dump |
+| 10005354 BT-REG-13 | Asset "TEST-SV-12289 BT-REG-13 UNIT" enrolled (asset → Maintenance tab → "Enroll in Schedule") in schedule **"3sta"** (service "300k", At 300,000 mileage · Every 6 months, due Jun 9, 2027, "Calendar · needs mileage reading") | Reminder window (Customers → "Maintenance reminders" → Search "BT-REG-13" → "Clear all filters" (the default tiles hide a Jun 2027 due date) → the row's phone button → "Send reminder"), title "Sending Maintenance reminder": the contact listed and ticked; table Unit / Service / Status = TEST-SV-12289 BT-REG-13 UNIT / 300k / Coming up | `BT-REG-13-reminder-email-window-before.png` + `.txt`, `p34/10-reg13-worklist-contact-card.png` |
+
+Where the windows open was found in the staging code (develop at `12d4bd9`, finding aid only) and confirmed on screen: "reminder" on this build
+is the **maintenance reminder** (the only reminder email window in the app; there is no payment-reminder window).
+
+Leftovers on staging (throwaway, all named Test-SV-12289): none extra — the first BT-REG-13 run's work order S2-43601 was reused after its
+New Line window picked a canned title; the vendor's first save failed on the required Taxes field and was redone.
+
+**TMS (write log `write-log-round2.jsonl`, writer `round2_tms.py`):**
+- **10005947** — preconditions (plus "Attached pictures" kept byte for byte), step 1's click route, AUTOMATION line → HOLD (staging before/after). v3 → **v4**, HTTP 200, read back equal; run 62 moved to v4.
+- **10005354** — preconditions and steps rewritten (before = the three saved screenshots, after = staging once Bill To arrives); in Expected only "the production screenshot" → "the before-release screenshot" (steps 3, 7, 11) and the AUTOMATION line. v2 → **v3**, HTTP 200; read back equal after HTML unescaping (TMS stores "@" as `&#64;`); run 62 moved to v3. Title and the earlier "Partly checked … production side" line left as they were.
+- **10005180** — created by Vladimir Tomovic (TMS user 2): **not written** (Rule 38); its staging records are above for the QA lead.
