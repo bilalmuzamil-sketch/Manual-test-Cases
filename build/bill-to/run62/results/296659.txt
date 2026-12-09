@@ -1,0 +1,15 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: the deposit message counts only deposits not reversed, and reversing all of them unlocks the field → Verified/Passed (Screenshots 3, 8, 11, 12)
+- Step 1: work order BT-S5-5 opens for "BT-S5-5 Customer" → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S5-5 Payer" as plain text with no drop-down arrow (read-only) → Verified/Passed (Screenshot 2)
+- Step 3: the tooltip reads "This work order has $25.50 in deposits from BT-S5-5 Payer. Reverse them, change the Bill To, then take the deposits again under the new Bill To." → Verified/Passed (Screenshot 3)
+- Step 4: the Finance tab lists both deposits ($10.00 and $15.50, under Payments) → Verified/Passed (Screenshot 5)
+- Step 5: the $10.00 deposit is reversed; only the $15.50 deposit is still held ("Deposits held: $15.50") → Verified/Passed (Screenshots 6, 7)
+- Step 6: the tooltip now reads "This work order has a $15.50 deposit from BT-S5-5 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified/Passed (Screenshot 8)
+- Step 7: the $15.50 deposit is reversed; no deposit is held any more → Verified/Passed (Screenshots 9, 10)
+- Step 8: no toast shows; the Bill To list opens with "BT-S5-5 Customer (this customer)" first → Verified/Passed (Screenshot 11)
+- Step 9: "Bill To" reads "BT-S5-5 Other" (saved) → Verified/Passed (Screenshot 12)
+
+Note:
+- The Finance tab has no way to reverse a deposit. Each deposit was reversed from the payer's page, Deposits tab, with the red trash icon (its tooltip says "Reverse"), then "Reverse" in the Confirmation window. That tab shows only open deposits, so a reversed deposit drops off the list. (Screenshots 6, 7, 9, 10)
+- The toast in Screenshot 4 comes from one extra click on the locked field before step 4; it is the same deposit message.

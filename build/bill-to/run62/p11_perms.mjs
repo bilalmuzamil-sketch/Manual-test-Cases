@@ -1,0 +1,7 @@
+// p11_perms.mjs — 9 Dec 2026: the real permission list of each section-5 test user (switch-user, read fe-permissions, exit). Output p11/out.json.
+import { roleSession } from './btrole.mjs'; import fs from 'fs';
+const R = await roleSession(); const o = {}; fs.mkdirSync('p11', { recursive: true });
+for (const e of ['nosfd', 'noinvview', 'nocustview', 'noaparcust', 'noapar', 'nojobedit']) { const em = `zz.bt.${e}@qa.shopview.local`; const r = await R.s.call('/api/staff?limit=50&search=' + encodeURIComponent(em)); const row = (r.j?.data?.collection || r.j?.data || []).find((x) => String(x.email).toLowerCase() === em);
+  if (!row) { o[e] = 'no staff'; continue; } await R.s.call('/api/exit-switch-user', {}); const sw = await R.s.call('/api/switch-user', { user_id: row.id }); const fe = (await R.s.call('/api/auth/me/fe-permissions')).j?.data; await R.s.call('/api/exit-switch-user', {});
+  const names = (fe?.fe_permissions || []).map((x) => x.name || x.slug || x); o[e] = { sw: sw.status, role: row.role_name || row.role?.name, n: names.length, cross: fe?.cross_toggles, has: Object.fromEntries(['invoicingPaymentsView', 'invoicingPaymentsCreateAndEdit', 'seeFinancialData', 'customersView', 'customersCreateAndEdit', 'workOrdersCreateAndEdit', 'woCreateAndEdit', 'partSalesView'].map((k) => [k, names.includes(k)])), inv: names.filter((x) => /invoic|customer|financ|workOrder|wo[A-Z]/i.test(x)) }; }
+fs.writeFileSync('p11/out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 5000)); await R.close(); process.exit(0);

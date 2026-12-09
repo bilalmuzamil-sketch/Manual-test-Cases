@@ -1,0 +1,29 @@
+{
+ "ps": {
+  "status": 200,
+  "id": "2f2d56c8-9b74-4657-aeaf-6ab209234261"
+ },
+ "bt": 200,
+ "st": [
+  201,
+  "{\"data\":{\"work_order_id\":\"2f2d56c8-9b74-4657-aeaf-6ab209234261\",\"message\":\"Status changed.\"}}"
+ ],
+ "fin": "BT-P09 Customer Contact ZZ BillTo arrow_drop_down Phone Authorizer None arrow_drop_down Bill To BT-P09 Payer arrow_drop_down Add Asset Asset arrow_drop_down Add Save Financial Info edit_note Item Cost Parts $0.00 Subtotal $0.00 GST $0.00 Total $0.00 Balance $0.00 Parts (0) Notes Stats Finance Customer PO event Invoice Date get_app email print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Invoice: INV-P12289-448 Invoice date: Dec 9, 2026 Due date: Dec 9, 2026 ADDRESSES CUSTOMER BT-P09 Customer 1 Test Street Calgary BILL TO BT-P09 Payer 1 Test Street Calgary Terms COD PARTS SUMMARY Parts $0.00 Subtotal $0.00 GST (5%) $0.00 Total $0.00 Quod ad nisi ea molestias vitae accusamus. Itaque qui accusamus et et voluptate numquam odio. CUSTOMER SIGNATURE PRINTED NAME DATE DEMO-990650926 Powe",
+ "ci": 1,
+ "dis": false,
+ "dlg": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment Amount to credit: $ Payment amount: $0.00 Make Payment",
+ "reqs": [
+  {
+   "u": "/api/work-orders/invoices/estimate",
+   "b": "{\"work_order_id\":\"2f2d56c8-9b74-4657-aeaf-6ab209234261\",\"type\":\"html\",\"isEstimate\":0,\"includeDeclined\":0,\"issueDate\":\"2026-12-09T21:51:47+00:00\",\"dueDate\":\"2026-12-09T21:51:47+00:00\",\"historyEvent\":null}"
+  },
+  {
+   "u": "/api/invoices/create",
+   "b": "{\"invoice_number\":\"P12289-448\",\"due_date\":\"2026-12-09T21:51:47+00:00\",\"discount\":0,\"cost\":\"0.00\",\"customer_id\":\"399b3f92-80dd-452b-8274-1a8961aedb0a\",\"company_id\":\"2d8e4faa-a7cc-4c39-8afe-86e6e34ffd37\",\"work_order_id\":\"2f2d56c8-9b74-4657-aeaf-6ab209234261\",\"work_place_id\":\"f8a8b802-7780-4b16-bf10-343caeb616b2\",\"work_order_part_cost\":\"0.00\",\"work_order_labour_cost\":\"0.00\",\"time_estimate\":\"0.00\",\"include_declined\":false,\"created_on\":\"2026-12-09T21:51:47+00:00\",\"tax\":{\"id\":\"819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b\",\"name\":\"GST\",\"isEnabledLabor\":true,\"isEnabledParts\":true,\"isEnabledShopSupplies\":true,\"isDefault\":true,\"isDeletable\":false,\"rates\":[{\"id\":\"f98f5826-14d7-475e-8d1b-3fc10bf400bc\",\"name\":\"GST\",\"percentage\":5,\"amount\":0}],\"rateTotal\":5,\"amountTotal\":0}}"
+  },
+  {
+   "u": "/g/collect?v=2&tid=G-CMYCXL13C9&gtm=45je6c80h1v9250300735za200zd9250300735xf1&_p=1796853102363&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=340633701.1796853077&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x900&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CHeadlessChrome%3B158.0.8127.36&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=3&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1796853076&sct=1&seg=1&dl=https%3A%2F%2Fqb1.qa.shopview.com%2Fparts%2Fpart-sale%2F2f2d56c8-9b74-4657-aeaf-6ab209234261%2Ffinance&dt=Part%20Sale%20%7C%20ShopView&uid=c11edf44-40cc-4370-b5a0-f8a5be331cdb&en=invoice_create&_ee=1&ep.debug_mode=true&ep.page_type=work_orders&ep.element_type=button&ep.element_location=action_bar&ep.element_label=create_invoice&_et=11736&tfd=17629"
+  }
+ ],
+ "status": "Paid"
+}

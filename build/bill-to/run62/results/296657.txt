@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: a held deposit locks the Bill To and Open Deposits opens the payer's Deposits → Verified/Passed (Screenshots 3, 4, 7)
+- Step 1: work order BT-S5-4 opens for "BT-S5-4 Customer" → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S5-4 Payer" as plain text with no drop-down arrow (read-only); Change Customer (the two arrows) is still shown and enabled → Verified/Passed (Screenshot 2)
+- Step 3: the tooltip reads "This work order has a $10.00 deposit from BT-S5-4 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified/Passed (Screenshot 3)
+- Step 4: a red error toast shows the same words with two buttons, "Open Deposits" and "Close"; no customer list opens → Verified/Passed (Screenshot 4)
+- Step 5: about 10 seconds later, with nothing clicked, the toast has gone → Verified/Passed (Screenshot 5)
+- Step 6: clicking the field again shows the same toast → Verified/Passed (Screenshot 6)
+- Step 7: "Open Deposits" opens the Deposits tab of "BT-S5-4 Payer", listing the $10.00 deposit for this work order (Held) → Verified/Passed (Screenshot 7)

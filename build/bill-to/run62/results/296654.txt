@@ -1,0 +1,13 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: after the invoice is reversed the Bill To unlocks and can be changed → Verified/Passed (Screenshots 8, 9, 10)
+- Step 1: work order BT-S5-18 opens with status Invoiced → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S5-18 Payer" as plain text with no drop-down arrow (read-only) → Verified/Passed (Screenshot 2)
+- Step 3: the tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified/Passed (Screenshot 3)
+- Step 4: the Finance tab shows the invoice → Verified/Passed (Screenshot 5)
+- Step 5: the invoice's three dots offer "Reverse"; the Warning window asks to confirm ("This action will re-open and undo the invoice…") → Verified/Passed (Screenshots 6, 7)
+- Step 6: the invoice is removed and the status is Complete → Verified/Passed (Screenshot 8)
+- Step 7: no toast shows; the Bill To list opens with "BT-S5-18 Customer (this customer)" first → Verified/Passed (Screenshot 9)
+- Step 8: "Bill To" reads "BT-S5-18 Other" (saved) → Verified/Passed (Screenshot 10)
+
+Note:
+- Step 4 shows a toast before the Finance tab only because this run also clicked the locked field once (Screenshot 4); it is the same Invoiced toast.
