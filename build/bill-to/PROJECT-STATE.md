@@ -8,7 +8,10 @@
 - **Staging:** session renewed by quick-login works (customer-portal tests run on Staging only).
 
 ## Standing orders (QA lead, 9 Dec 2026)
-- Test in General scope, no requirement re-read; create defects as needed (stories Open), compare with production where it applies; QuickBooks tests LAST; screenshots ALWAYS annotated in TMS and tickets; post every new story defect in Slack thread https://shopview.slack.com/archives/C0CMD090CSH/p1796847075296729 as him (plain line, ticket + story link). Record: `DEFECTS-FILED.md`.
+- Test in General scope, no requirement re-read; create defects as needed (stories Open), compare with production where it applies; QuickBooks tests LAST; screenshots ALWAYS annotated in TMS and tickets; Slack thread https://shopview.slack.com/archives/C0CMD090CSH/p1796847075296729 (for Chris to prioritise): **(9 Dec, later order)** post a story defect there only when 100% sure — wait about an hour after filing and re-check it (PRD + production) first; never post then correct (noise). Messages sent through the Slack connection carry Slack's own "Sent using Claude" label, which he does not want — so put the verified defects in a **draft** in that thread (`slack_send_message_draft`, one draft per channel at a time; gather all verified ones in it) for him to send as himself. When in doubt, check production too. Keep withdrawing (Close → OBSOLETE, comment why) any own ticket proved wrong — he approved that practice. Record: `DEFECTS-FILED.md`.
+
+## Source note (9 Dec 2026)
+- The cases follow PRD **v21** (30 Nov). The PRD is now **v28** (Chris Ward, 9 Dec 17:20 UTC; v22–v28 changed S1-R4 Cancel, S3-R3 list place, S3-R10 long names, S5, S6-R3 Change Customer not greyed with a deposit, S7, S8-R3a, S11-R5a, S12-R4/D8, S15-R6, S16-R7, S17-R4a/b, S19-R10 …). Before failing a step or filing a ticket, read the v28 section (copy in /tmp/claude-0/prd-billto-v28.md; never committed). A case that disagrees with v28 is reported, its Expected is not changed (Rule 114).
 
 ## Status
 - 9 Dec 2026 ~17:50 UTC — prepared; **waiting for the QA lead's go-ahead** (his words: "Just prepare and wait for my go ahead to start"). Open with him: scope (Rule 110), source re-read (Rule 81), stories Open (Rule 112), QuickBooks session.
