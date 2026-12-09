@@ -1,0 +1,68 @@
+// s01a.mjs — 9 Dec 2026, Bill To run 62 section 01 (customer-only tests): 296610 S1-1, 296598 S1-2, 296599 S1-3, 296601 S1-5, 296602 S1-6, 296603 S1-7,
+// 296606 Counter Sale page, 296611 S1-16. Seeds through the app's own calls (btapi.mjs), walks each test's steps on qb1 and captures one picture per step
+// with the elements it is about boxed (marks.json → annotate.py). Facts per step go to ev/<item>/facts.json. ONLY=<item,item> runs a subset.
+import { session, customer } from './btapi.mjs'; import { ui } from './btui.mjs'; import fs from 'fs';
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const run = (i) => !ONLY.length || ONLY.includes(String(i));
+const a = await session(); const u = await ui(); const { p, snap, custPage, dlg, menuItems, body, norm } = u; const COUNTER = { id: '67a3a7f6-7f47-4ffd-a062-dd4354396b81', name: 'Bowline Energy Services' };
+const seeded = fs.existsSync('seed01.json') ? JSON.parse(fs.readFileSync('seed01.json', 'utf8')) : {};
+const C = async (name, payerName) => { if (seeded[name]) return seeded[name]; const r = await customer(a, name, payerName ? seeded[payerName]?.id : null); if (r.status !== 201) throw new Error('seed ' + name + ' ' + JSON.stringify(r)); seeded[name] = { id: r.id }; fs.writeFileSync('seed01.json', JSON.stringify(seeded, null, 1)); return seeded[name]; };
+const bitLine = () => p.locator('text=Bill Invoices To').first(); const change = () => p.getByText('Change', { exact: true }).first();
+const paysFor = () => p.locator('text=/Pays for/').first(); const counters = () => p.locator('text=/^\\s*(Contacts|Assets)\\s*$/');
+const leftCard = async () => norm(await p.locator('main').innerText().catch(() => '')).slice(0, 600);
+const facts = {}; const F = (item, step, v) => { (facts[item] ||= {})[step] = v; fs.writeFileSync(`ev/${item}/facts.json`, JSON.stringify(facts[item], null, 1)); };
+async function T(item, fn) { if (!run(item)) return; u.test(item); try { await fn(); } catch (e) { F(item, 'ERR', String(e).slice(0, 300)); await snap('error', [], 'error state'); } console.log(item, 'done', JSON.stringify(facts[item] || {}).slice(0, 300)); }
+
+await T(296610, async () => { await C('BT-S1-1 Payer'); const b = await C('BT-S1-1 Branch', 'BT-S1-1 Payer');
+  await custPage(b.id); F(296610, 1, await leftCard()); await snap('branch-card', [{ loc: bitLine(), kind: 'bad', text: 'Bill Invoices To sits above Sales Representative, not under IBS' }, { loc: change(), text: 'Change beside the name' }, { loc: p.locator('text=IBS').first(), kind: 'bad', text: 'IBS is lower down - the line should sit under it' }, { loc: counters(), text: 'Contacts and Assets counters below it' }], 'BT-S1-1 Branch - Bill Invoices To with Change, under IBS');
+  await change().click(); await p.waitForTimeout(1500); F(296610, 2, norm(await dlg().innerText())); await snap('change-window', [{ loc: dlg().locator('text=Bill Invoices To').first(), text: 'Window titled Bill Invoices To' }, { loc: dlg().locator('text=/New work orders and part sales/'), text: 'The explanation line' }, { loc: dlg().locator('label').filter({ hasText: 'Bill Invoices To' }), text: 'Field shows BT-S1-1 Payer' }, { loc: dlg().getByRole('button', { name: /cancel/i }), text: 'Cancel' }, { loc: dlg().getByRole('button', { name: /^save$/i }), text: 'Save' }], 'The Bill Invoices To window');
+  await p.keyboard.press('Escape'); });
+
+await T(296598, async () => { await C('BT-S1-2 Payer'); await C('BT-S1-2 Zephyrine Fleet'); const b = await C('BT-S1-2 Branch', 'BT-S1-2 Payer');
+  await custPage(b.id); F(296598, 1, await leftCard()); await snap('branch-card', [{ loc: bitLine(), text: 'Bill Invoices To - BT-S1-2 Payer' }, { loc: change(), text: 'Change' }], 'BT-S1-2 Branch card');
+  await change().click(); await p.waitForTimeout(1500); F(296598, 2, norm(await dlg().innerText())); await snap('window', [{ loc: dlg(), text: 'The Bill Invoices To window is open' }], 'Bill Invoices To window opens');
+  const fld = dlg().locator('label').filter({ hasText: 'Bill Invoices To' }).first(); await fld.click(); await p.waitForTimeout(1800); const l3 = await menuItems(); F(296598, 3, l3.slice(0, 12)); await snap('list-open', [{ loc: p.locator('.q-menu:visible .q-item').first(), text: 'First option: BT-S1-2 Branch (this customer)' }, { loc: p.locator('.q-menu:visible .q-item').nth(1), kind: 'bad', text: 'BT-S1-2 Payer (the current pick) is pinned second, before Abbey - not in A to Z order' }, { loc: p.locator('.q-menu:visible .q-item').nth(2), text: 'A to Z only starts here' }], 'The list when the field is clicked');
+  const inp = dlg().locator('input').first(); await inp.fill('BT-S1-2'); await p.waitForTimeout(2200); const l4 = await menuItems(); const act = await p.locator('.q-menu:visible .q-item--active, .q-menu:visible .q-manual-focusable--focused, .q-menu:visible [aria-selected=true]').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+  F(296598, 4, { list: l4, highlighted: act }); await snap('typed-bt', [{ loc: p.locator('.q-menu:visible .q-item').first(), text: '(this customer) stays first' }, { loc: p.locator('.q-menu:visible .q-item').filter({ hasText: /^BT-S1-2 Payer/ }), text: 'BT-S1-2 Payer listed - highlighted as current pick?' }], 'After typing BT-S1-2');
+  await inp.fill('Zephyrine'); await p.waitForTimeout(2200); const l5 = await menuItems(); F(296598, 5, l5); await snap('typed-zeph', [{ loc: p.locator('.q-menu:visible .q-item').first(), text: '(this customer) first' }, { loc: p.locator('.q-menu:visible .q-item').filter({ hasText: 'Zephyrine' }), text: 'Only the Zephyrine customer follows' }], 'After replacing the text with Zephyrine');
+  await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); });
+
+await T(296599, async () => { const py = await C('BT-S1-3 Payer'); const b = await C('BT-S1-3 Branch', 'BT-S1-3 Payer');
+  await custPage(py.id); F(296599, 1, await leftCard()); await snap('payer-card', [{ loc: paysFor(), text: 'Pays for counter shows 1' }, { loc: counters(), text: 'beside Contacts and Assets' }], 'BT-S1-3 Payer before the change');
+  await custPage(b.id); F(296599, 2, await leftCard()); await snap('branch-card', [{ loc: bitLine(), text: 'Bill Invoices To - BT-S1-3 Payer' }, { loc: change(), text: 'Change' }], 'BT-S1-3 Branch card');
+  await change().click(); await p.waitForTimeout(1500); F(296599, 3, norm(await dlg().innerText())); await snap('window', [{ loc: dlg().locator('label').filter({ hasText: 'Bill Invoices To' }), text: 'Field shows BT-S1-3 Payer' }], 'Bill Invoices To window');
+  await dlg().locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await p.waitForTimeout(1500); await p.locator('.q-menu:visible .q-item').filter({ hasText: '(this customer)' }).first().click(); await p.waitForTimeout(800);
+  F(296599, 4, norm(await dlg().innerText())); await snap('picked-self', [{ loc: dlg().locator('label').filter({ hasText: 'Bill Invoices To' }), text: 'Field shows BT-S1-3 Branch (this customer)' }], 'This customer picked');
+  await dlg().getByRole('button', { name: /^save$/i }).click(); await p.waitForTimeout(3000); F(296599, 5, { dialogOpen: await p.locator('.q-dialog:visible').count(), card: await leftCard() });
+  await snap('branch-after', [{ loc: counters(), text: 'Contacts and Assets still show' }, { loc: p.locator('text=IBS').first(), text: 'No Bill Invoices To line or Change any more' }], 'BT-S1-3 Branch after Save');
+  await custPage(py.id); F(296599, 6, await leftCard()); await snap('payer-after', [{ loc: counters(), text: 'Contacts and Assets, and no Pays for counter' }], 'BT-S1-3 Payer after the change'); });
+
+await T(296601, async () => { const py = await C('BT-S1-5 Payer'); await C('BT-S1-5 Zulu Branch', 'BT-S1-5 Payer'); await C('BT-S1-5 Alpha Branch', 'BT-S1-5 Payer');
+  await custPage(py.id); F(296601, 1, await leftCard()); await snap('payer-card', [{ loc: paysFor(), text: 'Pays for shows 2' }, { loc: counters(), text: 'beside Contacts and Assets' }], 'BT-S1-5 Payer');
+  await paysFor().hover(); await p.waitForTimeout(1500); const tip = norm(await p.locator('.q-tooltip:visible').innerText().catch(() => '')); F(296601, 2, tip); await snap('tooltip', [{ loc: p.locator('.q-tooltip:visible'), text: 'Tooltip: Customers billed to this customer by default' }], 'Hovering the Pays for counter');
+  await paysFor().click(); await p.waitForTimeout(1500); const d3 = norm(await dlg().innerText()); const links = await dlg().locator('a').evaluateAll((es) => es.map((e) => e.innerText.trim())); F(296601, 3, { text: d3, links });
+  await snap('pays-for-window', [{ loc: dlg().locator('text=/pays for/').first(), text: 'Title: BT-S1-5 Payer pays for' }, { loc: dlg().locator('a').first(), text: 'Alpha Branch first (A to Z), a link' }, { loc: dlg().locator('a').nth(1), text: 'Zulu Branch second, a link' }, { loc: dlg().locator('text=/These customers bill/'), text: 'The explanation line' }, { loc: dlg().getByRole('button', { name: /close/i }), text: 'Close button' }], 'The Pays for window');
+  await dlg().getByRole('button', { name: /close/i }).click(); await p.waitForTimeout(1200); F(296601, 4, { dialogs: await p.locator('.q-dialog:visible').count(), url: p.url() }); await snap('closed', [{ loc: p.locator('text=BT-S1-5 Payer').first(), text: 'Window closed, still on BT-S1-5 Payer' }], 'After Close');
+  await paysFor().click(); await p.waitForTimeout(1500); F(296601, 5, norm(await dlg().innerText())); await snap('again', [{ loc: dlg(), text: 'The same window opens again' }], 'Pays for clicked again');
+  await dlg().locator('a').filter({ hasText: 'BT-S1-5 Alpha Branch' }).first().click(); await p.waitForTimeout(3000); F(296601, 6, { url: p.url(), card: await leftCard() }); await snap('alpha-page', [{ loc: p.locator('text=BT-S1-5 Alpha Branch').first(), text: 'The page of BT-S1-5 Alpha Branch opened' }], 'After clicking Alpha Branch'); });
+
+await T(296602, async () => { const py = await C('BT-S1-6 Payer'); for (let i = 1; i <= 22; i++) await C(`BT-S1-6 Branch ${String(i).padStart(2, '0')}`, 'BT-S1-6 Payer');
+  await custPage(py.id); F(296602, 1, await leftCard()); await snap('payer-card', [{ loc: paysFor(), text: 'Pays for shows the number of branches' }], 'BT-S1-6 Payer');
+  await paysFor().click(); await p.waitForTimeout(1500); const lk = await dlg().locator('a').evaluateAll((es) => es.map((e) => e.innerText.trim())); F(296602, 2, lk); await snap('window-top', [{ loc: dlg().locator('a').first(), text: 'Branch 01 at the top' }, { loc: dlg().locator('text=/pays for/').first(), text: 'Title showing' }, { loc: dlg().getByRole('button', { name: /close/i }), text: 'Close showing' }], 'Pays for window, top of the list');
+  const sy0 = await p.evaluate(() => window.scrollY); const lst = dlg().locator('a').last(); await lst.scrollIntoViewIfNeeded(); await p.mouse.wheel(0, 3000); await p.waitForTimeout(1200);
+  const inView = await lst.evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }); const cb = await dlg().getByRole('button', { name: /close/i }).isVisible();
+  F(296602, 3, { pageScrollBefore: sy0, pageScrollAfter: await p.evaluate(() => window.scrollY), lastVisible: inView, last: lk[lk.length - 1], closeVisible: cb }); await snap('window-end', [{ loc: lst, text: 'Last branch shows at the end' }, { loc: dlg().getByRole('button', { name: /close/i }), text: 'Close can still be clicked' }], 'Scrolled to the end inside the window');
+  await p.keyboard.press('Escape'); });
+
+await T(296603, async () => { const so = await C('BT-S1-7 Solo'); await custPage(so.id); F(296603, 1, await leftCard()); await snap('solo-card', [{ loc: counters(), text: 'Contacts and Assets counters' }, { loc: p.locator('text=IBS').first(), text: 'No Bill Invoices To line and no Change' }], 'BT-S1-7 Solo card');
+  await p.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await p.waitForTimeout(2000); const fld = dlg().locator('label').filter({ hasText: 'Bill Invoices To' }).first(); F(296603, 2, norm(await fld.innerText().catch(() => '')));
+  await snap('edit-customer', [{ loc: fld, text: 'Bill Invoices To field reads This customer' }], 'Edit Customer window'); await p.keyboard.press('Escape'); });
+
+await T(296606, async () => { await custPage(COUNTER.id); F(296606, 1, await leftCard()); await snap('counter-sale-card', [{ loc: counters(), text: 'Contacts and Assets counters' }, { loc: p.locator('text=IBS').first(), text: 'No Bill Invoices To line and no Change' }], `Counter Sale customer (${COUNTER.name})`); });
+
+await T(296611, async () => { await C('BT-S1-16 Payer'); const b = await C('BT-S1-16 Branch', 'BT-S1-16 Payer');
+  await custPage(b.id); F(296611, 1, await leftCard()); await snap('branch-card', [{ loc: bitLine(), text: 'Bill Invoices To - BT-S1-16 Payer' }, { loc: change(), text: 'Change' }], 'BT-S1-16 Branch card');
+  await change().click(); await p.waitForTimeout(1500); F(296611, 2, norm(await dlg().innerText())); await snap('window', [{ loc: dlg(), text: 'Bill Invoices To window open' }], 'Bill Invoices To window');
+  await dlg().locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await p.waitForTimeout(1000); await dlg().locator('input').first().fill(COUNTER.name); await p.waitForTimeout(2200); const l = await menuItems(); F(296611, 3, l);
+  await snap('typed-counter', [{ loc: p.locator('.q-menu:visible .q-item').first(), text: 'BT-S1-16 Branch (this customer) still first' }, { loc: p.locator('.q-menu:visible'), text: `${COUNTER.name} (Counter Sale) is not in the list` }], `Typed the Counter Sale customer's name`); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); });
+
+await u.close(); process.exit(0);

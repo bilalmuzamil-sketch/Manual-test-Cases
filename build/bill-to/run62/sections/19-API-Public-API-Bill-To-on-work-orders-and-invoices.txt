@@ -1,0 +1,145 @@
+### item 296830 · case 10000861 · Public API work orders and invoices add the Bill To and keep the customer fields
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests.
+ - Three customers exist that no other test uses: "BT-S19-7 Branch", "BT-S19-7 Payer" and "BT-S19-7 Solo". Note each one's id (from the Public API customer request or the customer page address).
+ - Work order BT-S19-7a for "BT-S19-7 Branch" is invoiced while billed to "BT-S19-7 Payer".
+ - Work order BT-S19-7b for "BT-S19-7 Solo" is in Estimate and bills itself.
+STEPS:
+- Send the Public API request for a single work order, for work order BT-S19-7a.
+ - Send the Public API request for a single invoice, for work order BT-S19-7a's invoice.
+ - Send the Public API request for a single work order, for work order BT-S19-7b.
+EXPECTED:
+Step 1:
+
+ - The response is 200. "bill_to_company_id" holds the id of "BT-S19-7 Payer"; the existing customer fields hold the id and name of "BT-S19-7 Branch".
+Step 2:
+
+ - The response is 200. "bill_to_company_id" holds the id of "BT-S19-7 Payer", the invoice's existing "bill_to" block names "BT-S19-7 Payer", and the existing customer fields name "BT-S19-7 Branch".
+Step 3:
+
+ - The response is 200. "bill_to_company_id" holds the id of "BT-S19-7 Solo", the same customer as the customer fields.
+
+### item 296831 · case 10000864 · Public API lists filter by Bill To and refuse a malformed id
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests.
+ - Two customers exist that no other test uses: "BT-S19-8 Branch" and "BT-S19-8 Payer". Note the id of "BT-S19-8 Payer".
+ - Work order BT-S19-8a for "BT-S19-8 Branch" is invoiced while billed to "BT-S19-8 Payer".
+ - Work order BT-S19-8b for "BT-S19-8 Branch" is invoiced and bills itself, so the filter has a same-customer row to leave out.
+ - Work order BT-S19-8c for "BT-S19-8 Payer" is invoiced and bills itself, so a record whose Bill To is the payer itself is in reach of the filter.
+STEPS:
+- Send the Public API work order list request with the Bill To filter (as named in the documentation) set to the id of "BT-S19-8 Payer".
+ - Send the Public API invoice list request with the Bill To filter set to the id of "BT-S19-8 Payer".
+ - Send the work order list request with the Bill To filter set to "abc".
+ - Send the invoice list request with the Bill To filter set to "abc".
+EXPECTED:
+Step 1:
+
+ - The response is 200. Work order BT-S19-8a is in the list; work order BT-S19-8b, although for the same customer, is not.
+ - Work order BT-S19-8c, which bills "BT-S19-8 Payer" itself, is in the list too.
+Step 2:
+
+ - The response is 200. Work order BT-S19-8a's invoice is in the list; work order BT-S19-8b's invoice is not.
+ - Work order BT-S19-8c's invoice is in the list too.
+Step 3:
+
+ - The response is 400 and holds no list of work orders.
+Step 4:
+
+ - The response is 400 and holds no list of invoices.
+
+### item 296832 · case 10000866 · The Public API per-customer invoice list stays by the customer the work was for
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests.
+ - Two customers exist that no other test uses: "BT-S19-9 Branch" and "BT-S19-9 Payer". Note both ids.
+ - Work order BT-S19-9a for "BT-S19-9 Branch" is invoiced while billed to "BT-S19-9 Payer".
+ - Work order BT-S19-9b for "BT-S19-9 Branch" is invoiced and bills itself.
+ - Work order BT-S19-9c for "BT-S19-9 Payer" is invoiced and bills itself, so the payer's own list has a row.
+STEPS:
+- Send the Public API invoice list request filtered by customer (the existing customer filter, no Bill To filter) with the id of "BT-S19-9 Branch".
+ - Send the same request with the id of "BT-S19-9 Payer".
+EXPECTED:
+Step 1:
+
+ - The response is 200. The invoices of work order BT-S19-9a and work order BT-S19-9b are both listed, although BT-S19-9a is billed to "BT-S19-9 Payer".
+Step 2:
+
+ - The response is 200. Work order BT-S19-9c's invoice is listed; work order BT-S19-9a's invoice is not (the payer's invoices are listed with the Bill To filter instead).
+
+### item 296833 · case 10000868 · The Public API changelog announces the Bill To addition
+PRE:
+- You can open the Public API documentation and its changelog.
+STEPS:
+- Open the Public API changelog.
+EXPECTED:
+Step 1:
+
+ - Among the newest entries, an entry announces the Bill To added to work orders and invoices and the optional Bill To filter on the work order and invoice lists.
+
+### item 296835 · case 10000871 · Public API cannot set a work order's Bill To or read a customer's saved default
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests.
+ - Three customers exist that no other test uses: "BT-S19-11 Branch", "BT-S19-11 Payer" and "BT-S19-11 Other". Note their ids.
+ - "BT-S19-11 Branch" has "Bill Invoices To" saved as "BT-S19-11 Payer" (set in Edit Customer in ShopView).
+ - Work order BT-S19-11 for "BT-S19-11 Branch" is in Estimate, billed to "BT-S19-11 Payer".
+ - The documentation lists a request that updates a work order. If it does not, skip steps 1 and 2 and say so in the result comment.
+STEPS:
+- Send the Public API work order update request for work order BT-S19-11 with "bill_to_company_id" set to the id of "BT-S19-11 Other".
+ - Send the Public API request for a single work order, for work order BT-S19-11.
+ - Send the Public API request for a single customer, for "BT-S19-11 Branch".
+EXPECTED:
+Step 1:
+
+ - The Bill To is not set: the request is refused, or it succeeds without changing the Bill To.
+Step 2:
+
+ - "bill_to_company_id" still holds the id of "BT-S19-11 Payer", and the customer fields still name "BT-S19-11 Branch".
+Step 3:
+
+ - The response is 200 and holds "BT-S19-11 Branch" with its name. No field in it holds the id or name of "BT-S19-11 Payer", the saved default.
+
+### item 296836 · case 10005349 · A work order created through the Public API starts billed to the saved default
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests. The documentation lists a request that creates a work order.
+ - Two customers exist that no other test uses: "BT-S19-12 Branch", with an asset "BT-S19-12 Unit" and "Bill Invoices To" saved as "BT-S19-12 Payer" (set in Edit Customer in ShopView), and "BT-S19-12 Payer". Note both ids.
+STEPS:
+- Send the Public API create-work-order request for "BT-S19-12 Branch" on "BT-S19-12 Unit".
+ - Send the Public API request for a single work order, for the new work order.
+ - In ShopView, open the new work order.
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - The work order is created and the response returns its id.
+Step 2:
+
+ - "bill_to_company_id" holds the id of "BT-S19-12 Payer", and the customer fields name "BT-S19-12 Branch".
+Step 3:
+
+ - The new work order opens for "BT-S19-12 Branch".
+Step 4:
+
+ - The "Bill To" field reads "BT-S19-12 Payer".
+
+### item 296837 · case 10005350 · The Public API accepts a Bill To contact as authorizer and refuses others
+PRE:
+- You have a Public API key for the organization, the Public API documentation, and a REST client (for example Postman) to send requests. The documentation lists a request that updates a work order's authorizer.
+ - Three customers exist that no other test uses, each with one authorizer contact: "BT-S19-13 Branch" (contact "BT-S19-13 Branch Contact"), "BT-S19-13 Payer" (contact "BT-S19-13 Payer Contact") and "BT-S19-13 Other" (contact "BT-S19-13 Other Contact"). Note the contacts' ids.
+ - Work order BT-S19-13 for "BT-S19-13 Branch" is in Estimate, billed to "BT-S19-13 Payer", with no authorizer.
+STEPS:
+- Send the work order update request for work order BT-S19-13 with the authorizer set to "BT-S19-13 Payer Contact".
+ - Send the Public API request for a single work order, for work order BT-S19-13.
+ - Send the work order update request for work order BT-S19-13 with the authorizer set to "BT-S19-13 Other Contact".
+ - Send the Public API request for a single work order, for work order BT-S19-13.
+EXPECTED:
+Step 1:
+
+ - The request is accepted.
+Step 2:
+
+ - The authorizer is "BT-S19-13 Payer Contact".
+Step 3:
+
+ - The request is refused with an error response.
+Step 4:
+
+ - The authorizer is still "BT-S19-13 Payer Contact".

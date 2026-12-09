@@ -1,0 +1,375 @@
+### item 296643 · case 10000687 · Authorizer shows the customer's contacts first, then the payer's
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S4-1 Customer" (with an asset), whose contacts "BT-S4-1 Anna" and "BT-S4-1 Abe" can be picked as Authorizer, and "BT-S4-1 Payer", whose contacts "BT-S4-1 Bert" and "BT-S4-1 Bea" can be picked as Authorizer.
+ - Have an Estimate work order for "BT-S4-1 Customer" with "Bill To" set to "BT-S4-1 Payer" on its Customer card and no Authorizer (work order BT-S4-1).
+Attached pictures
+after-p2-authorizer-open.png
+
+after-p2-authorizer-open-scrolled.png
+
+before-p2-authorizer-open.png
+STEPS:
+- Open work order BT-S4-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Authorizer" field.
+ - Scroll to the bottom of the list.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-1 opens for "BT-S4-1 Customer".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "BT-S4-1 Payer".
+Step 3:
+
+ - The list starts with "No authorizer" on one line, followed by "BT-S4-1 Anna" and "BT-S4-1 Abe", each with "BT-S4-1 Customer" on a second line.
+Step 4:
+
+ - "BT-S4-1 Bert" and "BT-S4-1 Bea" come last, after both of the customer's contacts, each with "BT-S4-1 Payer" on a second line.
+
+### item 296644 · case 10000688 · A payer's contact saved as Authorizer prints as the authorizer on the estimate
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S4-2 Customer" (with an asset) and "BT-S4-2 Payer", whose contact "BT-S4-2 Bert" can be picked as Authorizer.
+ - Have an Estimate work order for "BT-S4-2 Customer" with "Bill To" set to "BT-S4-2 Payer", at least one line (so the estimate has something to print) and no Authorizer (work order BT-S4-2).
+Attached pictures
+after-p2-authorizer-open-scrolled.png
+STEPS:
+- Open work order BT-S4-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Authorizer" field.
+ - Pick "BT-S4-2 Bert".
+ - Reload the page.
+ - Expand the Customer card.
+ - Open the Finance tab.
+ - Open the estimate's print preview (PDF).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-2 opens for "BT-S4-2 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S4-2 Payer".
+Step 3:
+
+ - "BT-S4-2 Bert" is in the list with "BT-S4-2 Payer" on its second line.
+Step 4:
+
+ - Authorizer shows "BT-S4-2 Bert".
+Step 5:
+
+ - Work order BT-S4-2 opens again.
+Step 6:
+
+ - Authorizer still shows "BT-S4-2 Bert" and "Bill To" still reads "BT-S4-2 Payer".
+Step 7:
+
+ - The Finance tab shows the estimate.
+Step 8:
+
+ - The estimate shows "BT-S4-2 Bert" as its authorizer.
+
+### item 296645 · case 10000689 · A new Bill To clears a payer's contact as Authorizer but keeps the customer's
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S4-3 Customer" (with an asset), whose contact "BT-S4-3 Anna" can be picked as Authorizer; "BT-S4-3 Payer", whose contact "BT-S4-3 Bert" can be picked as Authorizer; and "BT-S4-3 Other", with no contacts.
+ - Have an Estimate work order for "BT-S4-3 Customer" with "Bill To" set to "BT-S4-3 Payer" and "BT-S4-3 Bert" saved as Authorizer (work order BT-S4-3).
+Attached pictures
+after-p2-authorizer-open-scrolled.png
+
+after-p2-wo-billto-open.png
+STEPS:
+- Open work order BT-S4-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S4-3 Other".
+ - Click the "Authorizer" field.
+ - Pick "BT-S4-3 Anna".
+ - Click the "Bill To" field.
+ - Pick "BT-S4-3 Payer".
+ - Reload the page.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-3 opens for "BT-S4-3 Customer".
+Step 2:
+
+ - Authorizer shows "BT-S4-3 Bert" and "Bill To" reads "BT-S4-3 Payer".
+Step 3:
+
+ - The Bill To list opens.
+Step 4:
+
+ - "Bill To" reads "BT-S4-3 Other". The Authorizer field no longer shows "BT-S4-3 Bert" (it is empty). No message about the Authorizer shows.
+Step 5:
+
+ - The list shows "No authorizer" and "BT-S4-3 Anna" with "BT-S4-3 Customer" on its second line; "BT-S4-3 Bert" is no longer in the list.
+Step 6:
+
+ - Authorizer shows "BT-S4-3 Anna".
+Step 7:
+
+ - The Bill To list opens.
+Step 8:
+
+ - "Bill To" reads "BT-S4-3 Payer" and Authorizer still shows "BT-S4-3 Anna".
+Step 9:
+
+ - Work order BT-S4-3 opens again.
+Step 10:
+
+ - "Bill To" reads "BT-S4-3 Payer" and Authorizer shows "BT-S4-3 Anna".
+
+### item 296646 · case 10000690 · Change Customer clears an Authorizer who is a contact of a Bill To that stays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S4-4 Customer" (with an asset), "BT-S4-4 Payer", whose contact "BT-S4-4 Bert" can be picked as Authorizer, and "BT-S4-4 New Customer" (with an asset). Neither "BT-S4-4 Customer" nor "BT-S4-4 New Customer" has a saved "Bill Invoices To".
+ - Have an Estimate work order for "BT-S4-4 Customer" whose "Bill To" was set to "BT-S4-4 Payer" by picking it on the Customer card, with "BT-S4-4 Bert" saved as Authorizer (work order BT-S4-4).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-authorizer-open-scrolled.png
+STEPS:
+- Open work order BT-S4-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click Change Customer (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S4-4 New Customer" in the Customer field (and its asset if asked).
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-4 opens for "BT-S4-4 Customer".
+Step 2:
+
+ - Authorizer shows "BT-S4-4 Bert" and "Bill To" reads "BT-S4-4 Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S4-4 New Customer" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S4-4 New Customer". "Bill To" still reads "BT-S4-4 Payer". The Authorizer field no longer shows "BT-S4-4 Bert" (it is empty).
+
+### item 296647 · case 10000691 · Authorizer has one line per contact until someone else pays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S4-5 Solo" (with an asset, no saved "Bill Invoices To"), whose contacts "BT-S4-5 Anna" and "BT-S4-5 Abe" can be picked as Authorizer, and "BT-S4-5 Payer", whose contact "BT-S4-5 Bert" can be picked as Authorizer.
+ - Have an Estimate work order for "BT-S4-5 Solo" that bills itself (work order BT-S4-5).
+Attached pictures
+before-p2-authorizer-open.png
+
+after-p2-authorizer-open.png
+
+after-p2-authorizer-open-scrolled.png
+STEPS:
+- Open work order BT-S4-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Authorizer" field.
+ - Press Escape to close the list.
+ - Click the "Bill To" field.
+ - Pick "BT-S4-5 Payer".
+ - Click the "Authorizer" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-5 opens for "BT-S4-5 Solo".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The list shows "No authorizer", then "BT-S4-5 Anna" and "BT-S4-5 Abe", each on one line with no customer name under it. "BT-S4-5 Bert" is not in the list.
+Step 4:
+
+ - The list closes.
+Step 5:
+
+ - The Bill To list opens.
+Step 6:
+
+ - "Bill To" reads "BT-S4-5 Payer".
+Step 7:
+
+ - "BT-S4-5 Anna" and "BT-S4-5 Abe" now show "BT-S4-5 Solo" on a second line, and "BT-S4-5 Bert" comes last with "BT-S4-5 Payer" on its second line.
+
+### item 296648 · case 10000693 · A contact of a customer that is no longer the Bill To is refused as Authorizer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S4-6 Customer" (with an asset), "BT-S4-6 Payer", whose contact "BT-S4-6 Bert" can be picked as Authorizer, and "BT-S4-6 Other".
+ - Have an Estimate work order for "BT-S4-6 Customer" with "Bill To" set to "BT-S4-6 Payer" and no Authorizer (work order BT-S4-6).
+ - Open work order BT-S4-6 in two browser tabs.
+Attached pictures
+after-p2-authorizer-open-scrolled.png
+STEPS:
+- In the first tab, expand the Customer card.
+ - In the first tab, click the "Authorizer" field.
+ - Switch to the second tab.
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S4-6 Other".
+ - Switch to the first tab without reloading it.
+ - Pick "BT-S4-6 Bert" in the Authorizer list.
+ - Reload the first tab.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - The "Bill To" field reads "BT-S4-6 Payer" and Authorizer is empty.
+Step 2:
+
+ - "BT-S4-6 Bert" is offered, with "BT-S4-6 Payer" on its second line.
+Step 3:
+
+ - The second tab shows work order BT-S4-6.
+Step 4:
+
+ - The "Bill To" field reads "BT-S4-6 Payer".
+Step 5:
+
+ - The Bill To list opens.
+Step 6:
+
+ - In the second tab, "Bill To" reads "BT-S4-6 Other".
+Step 7:
+
+ - The Authorizer list is still open with "BT-S4-6 Bert" in it.
+Step 8:
+
+ - The pick is refused: Authorizer does not show "BT-S4-6 Bert".
+Step 9:
+
+ - Work order BT-S4-6 opens again.
+Step 10:
+
+ - "Bill To" reads "BT-S4-6 Other" and the Authorizer field is empty, not "BT-S4-6 Bert".
+
+### item 296649 · case 10000694 · On a phone the Authorizer list shows the payer's contacts with its name
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have two customers created for this test: "BT-S4-7 Customer" (with an asset), whose contact "BT-S4-7 Anna" can be picked as Authorizer, and "BT-S4-7 Payer", whose contact "BT-S4-7 Bert" can be picked as Authorizer.
+ - Have an Estimate work order for "BT-S4-7 Customer" with "Bill To" set to "BT-S4-7 Payer" (work order BT-S4-7).
+Attached pictures
+after-p2-authorizer-open.png
+
+after-p2-authorizer-open-scrolled.png
+
+after-p2-phone-wo79-card.png
+STEPS:
+- Open work order BT-S4-7 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the work order Details.
+ - Tap the "Authorizer" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-7 opens in the phone layout.
+Step 2:
+
+ - The Customer card shows "Bill To" reading "BT-S4-7 Payer" under Authorizer.
+Step 3:
+
+ - The list shows "No authorizer", then "BT-S4-7 Anna" with "BT-S4-7 Customer" on a second line, then "BT-S4-7 Bert" with "BT-S4-7 Payer" on a second line.
+
+### item 296650 · case 10005171 · On a part sale, Authorizer lists the customer's then the payer's contacts
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit'.
+ - Have two customers created for this test: "BT-S4-9 Customer", whose contact "BT-S4-9 Anna" can be picked as Authorizer, and "BT-S4-9 Payer", whose contact "BT-S4-9 Bert" can be picked as Authorizer.
+ - Have an open part sale for "BT-S4-9 Customer" with "Bill To" set to "BT-S4-9 Payer" on its Customer card and no Authorizer (part sale BT-S4-9).
+Attached pictures
+after-p2-authorizer-open.png
+
+after-p2-authorizer-open-scrolled.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S4-9.
+ - Expand the Customer card.
+ - Click the "Authorizer" field.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S4-9 opens for "BT-S4-9 Customer".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "BT-S4-9 Payer".
+Step 3:
+
+ - The list starts with "No authorizer", then "BT-S4-9 Anna" with "BT-S4-9 Customer" on a second line, then "BT-S4-9 Bert" with "BT-S4-9 Payer" on a second line.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296651 · case 10005172 · A Bill To contact saved as Authorizer prints as the authorizer on the invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have two customers created for this test: "BT-S4-10 Customer" (with an asset) and "BT-S4-10 Payer", whose contact "BT-S4-10 Bert" can be picked as Authorizer.
+ - Have an Invoiced work order for "BT-S4-10 Customer", billed to "BT-S4-10 Payer", with "BT-S4-10 Bert" picked as Authorizer on the Customer card before the invoice was created (work order BT-S4-10).
+Attached pictures
+after-p2-authorizer-open-scrolled.png
+STEPS:
+- Open work order BT-S4-10.
+ - Expand the Customer card.
+ - Open the Finance tab.
+ - Open the invoice's print preview (PDF).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-10 opens with status Invoiced.
+Step 2:
+
+ - Authorizer shows "BT-S4-10 Bert" and "Bill To" reads "BT-S4-10 Payer".
+Step 3:
+
+ - The Finance tab shows the invoice.
+Step 4:
+
+ - The invoice shows "BT-S4-10 Bert" as its authorizer.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296652 · case 10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have a customer created for this test named "BT-S4-8 Northern Plains Heavy Truck and Trailer Repair Services West" (with an asset); its contact "Maximilianbartholomewjohnsonwilliams BT-S4-8" (a first name of 36 letters with no spaces) can be picked as Authorizer.
+ - Have a second customer created for this test, the payer, named exactly: BT-S4-8 O'Neil & "Fleet" [less-than sign] [greater-than sign] NorthernPlainsHeavyTruckandTrailerRepairServicesWest. Its contact "BT-S4-8 Bert" can be picked as Authorizer. If a name field stops before the end of a name, use the longest name it takes. If the customer form refuses any of & " ' [less-than sign] [greater-than sign], leave that character out and name it in the result comment.
+ - Have an Approved work order for the first customer, billed to the payer, holding one $10.00 deposit taken on its Finance tab after the payer was picked (work order BT-S4-8).
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p2-authorizer-open.png
+
+after-p2-authorizer-open-scrolled.png
+
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+STEPS:
+- Open work order BT-S4-8 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Authorizer" field.
+ - Press Escape to close the list.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S4-8 opens for the first customer.
+Step 2:
+
+ - The "Bill To" field shows the payer's name with & " ' [less-than sign] [greater-than sign] exactly as typed, not turned into other characters or codes, and the name stays inside the card.
+Step 3:
+
+ - The list opens without moving the Customer card or the page sideways. It shows "No authorizer", then the long-named contact with the first customer's name on its second line, then "BT-S4-8 Bert" with the payer's name on its second line.
+ - Each contact's name and second line stay inside its own row and inside the list: no text covers the next row or runs past the list's edge, and the payer's & " ' [less-than sign] [greater-than sign] show as typed.
+Step 4:
+
+ - The list closes and the card is where it was.
+Step 5:
+
+ - The tooltip shows the deposit message with $10.00 and the payer's name, its characters as typed; the whole message stays inside the tooltip's box and on the screen.
+Step 6:
+
+ - An error toast shows the same message with "Open Deposits"; the message stays inside the toast, covers no button, and every button in the toast is fully visible.

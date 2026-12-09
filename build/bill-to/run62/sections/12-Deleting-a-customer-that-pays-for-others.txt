@@ -1,0 +1,512 @@
+### item 296771 · case 10000794 · Deleting a customer that is a default opens Delete Customer, and Cancel keeps it
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S12-1 Payer" and "BT-S12-1 Branch". "BT-S12-1 Payer" has no work orders, part sales, assets or contacts of its own and is not the Bill To on any work order or part sale, so only the default can stop the delete.
+ - "BT-S12-1 Branch" has "Bill Invoices To" saved as "BT-S12-1 Payer", and no other customer has "BT-S12-1 Payer" as its default.
+Attached pictures
+after-p6-edit-bottom.png
+
+after-p6-delete-first.png
+
+after-p6-blocked.png
+
+before-p6-delete-first.png
+STEPS:
+- Open the customer page of "BT-S12-1 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "Cancel" in the "Delete Customer" window.
+ - Open the customer page of "BT-S12-1 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of "BT-S12-1 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 1.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-1 Branch. Remove it from that customer first."
+ - "BT-S12-1 Branch" shows as a link, and the window has "Cancel" and "Remove As Default Bill To" buttons.
+Step 5:
+
+ - The "Delete Customer" window closes.
+Step 6:
+
+ - The page of "BT-S12-1 Payer" opens (it was not deleted) and still shows "Pays for" 1.
+Step 7:
+
+ - The card still shows "Bill Invoices To" with "BT-S12-1 Payer".
+
+### item 296772 · case 10000795 · Remove As Default Bill To clears both defaults and returns to the Confirmation
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Three customers exist that no other test uses, created in this order: "BT-S12-2 Payer", then "BT-S12-2 Zulu Branch", then "BT-S12-2 Alpha Branch" (Zulu before Alpha, so the A to Z order of the names can be checked). "BT-S12-2 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+ - Both branches have "Bill Invoices To" saved as "BT-S12-2 Payer", and no other customer has "BT-S12-2 Payer" as its default.
+ - The attached picture after-p6-blocked.png shows the window with one customer; the message for two customers is in the results below.
+Attached pictures
+after-p6-blocked.png
+
+after-p6-remove-confirm.png
+
+after-p6-remove-result.png
+
+after-p6-del-after-remove.png
+STEPS:
+- Open the customer page of "BT-S12-2 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "Remove As Default Bill To".
+ - Click "Remove".
+ - Click "Cancel" in the "Confirmation" window.
+ - Open the customer page of "BT-S12-2 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of "BT-S12-2 Alpha Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of "BT-S12-2 Zulu Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 2.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The "Delete Customer" window reads "This customer is the default Bill To for BT-S12-2 Alpha Branch, BT-S12-2 Zulu Branch. Remove it from those customers first.": Alpha before Zulu, A to Z.
+ - The window lists the two customers as links in the same order: "BT-S12-2 Alpha Branch", then "BT-S12-2 Zulu Branch".
+Step 5:
+
+ - A window titled "Remove as default Bill To" reads "Remove BT-S12-2 Payer as the default Bill To for 2 customers? Open work orders keep their Bill To." with the buttons "Cancel" and "Remove", in that order from left to right.
+Step 6:
+
+ - The window closes and the delete "Confirmation" window ("Are you sure you want to delete this company?") shows again.
+Step 7:
+
+ - The "Confirmation" window closes.
+Step 8:
+
+ - The page of "BT-S12-2 Payer" opens (not deleted); its card shows the Contacts and Assets counters and no "Pays for" counter.
+Step 9:
+
+ - The card shows its Contacts and Assets counters and no "Bill Invoices To" line.
+Step 10:
+
+ - The card shows its Contacts and Assets counters and no "Bill Invoices To" line.
+
+### item 296773 · case 10000800 · After Remove As Default Bill To, deleting again removes the payer
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S12-3 Payer" and "BT-S12-3 Branch". "BT-S12-3 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+ - "BT-S12-3 Branch" has "Bill Invoices To" saved as "BT-S12-3 Payer", and no other customer has "BT-S12-3 Payer" as its default.
+Attached pictures
+after-p6-blocked.png
+
+after-p6-remove-confirm.png
+
+after-p6-remove-result.png
+STEPS:
+- Open the customer page of "BT-S12-3 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "Remove As Default Bill To".
+ - Click "Remove".
+ - Click "Delete" in the "Confirmation" window.
+ - Click Customers in the top menu.
+ - Search for "BT-S12-3 Payer".
+ - Search for "BT-S12-3 Branch".
+ - Open the customer page of "BT-S12-3 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 1.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The "Delete Customer" window reads "This customer is the default Bill To for BT-S12-3 Branch. Remove it from that customer first."
+Step 5:
+
+ - A window titled "Remove as default Bill To" reads "Remove BT-S12-3 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To." with the buttons "Cancel" and "Remove", in that order from left to right.
+Step 6:
+
+ - The window closes and the delete "Confirmation" window shows again.
+Step 7:
+
+ - The customer is deleted and no "Delete Customer" window opens.
+Step 8:
+
+ - The Customers list opens.
+Step 9:
+
+ - No customer named "BT-S12-3 Payer" is found.
+Step 10:
+
+ - "BT-S12-3 Branch" is found, so the search works.
+Step 11:
+
+ - The card shows its Contacts and Assets counters and no "Bill Invoices To" line: it bills itself.
+
+### item 296774 · case 10000802 · A customer that is the Bill To on a work order cannot be deleted
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Work orders → Create & Edit'.
+ - Two customers exist that no other test uses, "BT-S12-4 Payer" and "BT-S12-4 Branch". Neither has a saved "Bill Invoices To"; "BT-S12-4 Payer" has no work orders, part sales, assets or contacts of its own.
+ - An Open work order (Estimate) for "BT-S12-4 Branch" on its asset "BT-S12-4 Unit" has its "Bill To" picked as "BT-S12-4 Payer" on the Customer card, so the payer is the Bill To on a work order.
+Attached pictures
+after-p6-delete-first.png
+
+before-p6-delete-first.png
+STEPS:
+- Open the customer page of "BT-S12-4 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Open the customer page of "BT-S12-4 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S12-4 Payer" opens with no "Pays for" counter.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens.
+Step 5:
+
+ - The page of "BT-S12-4 Payer" opens: the customer was not deleted.
+
+### item 296775 · case 10000803 · A customer that is the Bill To on a part sale cannot be deleted
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Part sales → Create & Edit'.
+ - Two customers exist that no other test uses, "BT-S12-5 Payer" and "BT-S12-5 Branch". Neither has a saved "Bill Invoices To"; "BT-S12-5 Payer" has no work orders, part sales, assets or contacts of its own.
+ - An open part sale for "BT-S12-5 Branch" has its "Bill To" picked as "BT-S12-5 Payer" on the Customer card, so the payer is the Bill To on a part sale.
+Attached pictures
+after-p6-delete-first.png
+STEPS:
+- Open the customer page of "BT-S12-5 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Open the customer page of "BT-S12-5 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S12-5 Payer" opens with no "Pays for" counter.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens.
+Step 5:
+
+ - The page of "BT-S12-5 Payer" opens: the customer was not deleted.
+
+### item 296776 · case 10000804 · A payer on a work order gets the work order refusal before Delete Customer
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do). The role also has 'Work orders → Create & Edit'.
+ - Two customers exist that no other test uses, "BT-S12-6 Payer" and "BT-S12-6 Branch". "BT-S12-6 Payer" has no work orders, part sales, assets or contacts of its own.
+ - "BT-S12-6 Branch" has "Bill Invoices To" saved as "BT-S12-6 Payer" and an asset, "BT-S12-6 Unit".
+ - An Open work order (Estimate) for "BT-S12-6 Branch" on "BT-S12-6 Unit", created after the default was saved, so its Bill To is "BT-S12-6 Payer". Below it is called work order BT-S12-6.
+Attached pictures
+after-p6-delete-first.png
+
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-6 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Open work order BT-S12-6 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - In the "Bill To" field, pick "BT-S12-6 Branch (this customer)".
+ - Open the customer page of "BT-S12-6 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 1.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens and the customer is not deleted.
+Step 5:
+
+ - Work order BT-S12-6 opens.
+Step 6:
+
+ - The "Bill To" field reads "BT-S12-6 Payer".
+Step 7:
+
+ - The "Bill To" field reads "This customer".
+Step 8:
+
+ - The page of "BT-S12-6 Payer" opens: it was not deleted.
+Step 9:
+
+ - Edit Customer opens.
+Step 10:
+
+ - The "Confirmation" window shows again.
+Step 11:
+
+ - The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-6 Branch. Remove it from that customer first."
+
+### item 296777 · case 10000805 · Without AP/AR Data, Delete Customer has no Remove As Default Bill To
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data'. If no such role exists, create one for this test.
+ - Two customers exist that no other test uses, "BT-S12-8 Payer" and "BT-S12-8 Branch" (set up by an Admin). "BT-S12-8 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+ - "BT-S12-8 Branch" has "Bill Invoices To" saved as "BT-S12-8 Payer".
+Attached pictures
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-8 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "BT-S12-8 Branch" in the "Delete Customer" window.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S12-8 Payer" opens.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-8 Branch. Remove it from that customer first."
+ - The window has "Cancel"; no "Remove As Default Bill To" button shows.
+Step 5:
+
+ - The customer page of "BT-S12-8 Branch" opens, showing "Bill Invoices To" with "BT-S12-8 Payer".
+
+### item 296778 · case 10000806 · Without Customers Create & Edit, Delete Customer has no Remove button
+PRE:
+- Sign in as a user whose role can delete customers and has 'View and Manage AP/AR Data' and 'Customers → View' but not 'Customers → Create & Edit'. If no such role exists, create one for this test.
+ - Two customers exist that no other test uses, "BT-S12-9 Payer" and "BT-S12-9 Branch" (set up by an Admin). "BT-S12-9 Payer" has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+ - "BT-S12-9 Branch" has "Bill Invoices To" saved as "BT-S12-9 Payer".
+Attached pictures
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-9 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "BT-S12-9 Branch" in the "Delete Customer" window.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S12-9 Payer" opens.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-9 Branch. Remove it from that customer first."
+ - The window has "Cancel"; no "Remove As Default Bill To" button shows.
+Step 5:
+
+ - The customer page of "BT-S12-9 Branch" opens, showing "Bill Invoices To" with "BT-S12-9 Payer".
+
+### item 296779 · case 10005185 · A payer with a contact gets the contact refusal before Delete Customer
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S12-7 Payer" and "BT-S12-7 Branch". "BT-S12-7 Payer" has no work orders, part sales or assets, is not the Bill To on any work order or part sale, and has one contact, "BT-S12-7 Contact".
+ - "BT-S12-7 Branch" has "Bill Invoices To" saved as "BT-S12-7 Payer".
+Attached pictures
+after-p6-delete-first.png
+
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-7 Payer".
+ - Click "Edit Customer".
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Open the customer page of "BT-S12-7 Payer" again.
+ - Delete the contact "BT-S12-7 Contact" from the customer's contacts.
+ - Click "Edit Customer".
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "Cancel".
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 1, and one contact.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The delete is refused with the app's existing refusal for a customer with contacts (its text is not quoted in the sources: write it in the result comment). No "Delete Customer" window opens.
+Step 5:
+
+ - The page opens (not deleted) and shows a "Pays for" counter showing 1.
+Step 6:
+
+ - The contact is removed and the customer's contact count drops by 1.
+Step 7:
+
+ - Edit Customer opens.
+Step 8:
+
+ - The "Confirmation" window shows again.
+Step 9:
+
+ - The "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-7 Branch. Remove it from that customer first."
+Step 10:
+
+ - The window closes and the customer is not deleted.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296780 · case 10001739 · Design: Long and special-character names stay inside the Delete Customer windows
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Use a desktop browser window 1440 pixels wide at 100% zoom.
+ - A payer that no other test uses, "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest", has no work orders, part sales, assets or contacts and is not the Bill To on any work order or part sale.
+ - Three customers that no other test uses, created in this order, have "Bill Invoices To" saved as that payer: "BT-S12-10 Northern Plains Heavy Truck and Trailer Repair Services West"; then one named BT-S12-10 Short Branch; then one whose name is exactly BT-S12-10 A&B "Fleet" O'Neil (1[less-than sign]2) & 3[greater-than sign]1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p6-blocked.png
+
+after-p6-remove-confirm.png
+STEPS:
+- Open the customer page of "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "Remove As Default Bill To".
+ - Click "Cancel" in the "Remove as default Bill To" window.
+ - Click "Cancel" in the "Delete Customer" window.
+ - Open the customer page of "BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The customer page opens and shows a "Pays for" counter showing 3.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - The "Delete Customer" window names the three dependent customers A to Z, comma separated: the symbols customer first, then "BT-S12-10 Northern Plains Heavy Truck and Trailer Repair Services West", then "BT-S12-10 Short Branch"; the links list them in the same order.
+ - Every name stays inside the window: no part of a name runs past the window's edge or covers another name.
+ - The symbols customer's name shows exactly as saved: the & " ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes.
+ - The "Cancel" and "Remove As Default Bill To" buttons are fully visible.
+Step 5:
+
+ - The "Remove as default Bill To" window reads "Remove BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest as the default Bill To for 3 customers? Open work orders keep their Bill To."; the whole question stays inside the window and does not cover the buttons.
+ - The "Remove" and "Cancel" buttons are fully visible.
+Step 6:
+
+ - The "Remove as default Bill To" window closes.
+Step 7:
+
+ - The "Delete Customer" window closes.
+Step 8:
+
+ - The page opens (not deleted) and shows a "Pays for" counter showing 3, one per dependent customer: no default was removed.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the "Remove as default Bill To" window.
+AUTOMATION: READY
+
+### item 383933 · case 10005910 · Delete Customer names the first three dependents A to Z and how many more
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Have a customer created for this test, "BT-S12-11 Payer", with no work orders, part sales, assets or contacts, and not the Bill To on any work order or part sale, so only the default can stop the delete.
+ - Have four customers created for this test, in this order, each with "Bill Invoices To" saved as "BT-S12-11 Payer": "BT-S12-11 Delta Branch", "BT-S12-11 Bravo Branch", "BT-S12-11 Alpha Branch", "BT-S12-11 Charlie Branch" (created out of A to Z order, so the order of names can be checked).
+ - No other customer has "BT-S12-11 Payer" as its default.
+ - The attached picture after-p6-blocked.png shows the window with one customer; the message for four customers is in the results below.
+Attached pictures
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-11 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+ - Click "BT-S12-11 Delta Branch" in the "Delete Customer" window.
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 4.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-11 Alpha Branch, BT-S12-11 Bravo Branch, BT-S12-11 Charlie Branch and 1 more. Remove it from those customers first."
+ - "BT-S12-11 Delta Branch" is not named in the message.
+ - The window lists all four customers as links, in this order: "BT-S12-11 Alpha Branch", "BT-S12-11 Bravo Branch", "BT-S12-11 Charlie Branch", "BT-S12-11 Delta Branch".
+ - The window has "Cancel" and "Remove As Default Bill To" buttons.
+Step 5:
+
+ - The customer page of "BT-S12-11 Delta Branch" opens, showing "Bill Invoices To" with "BT-S12-11 Payer".
+
+### item 383942 · case 10005922 · Delete Customer names all three dependents A to Z when there are three
+PRE:
+- Sign in as a user whose role can delete customers and has 'Customers → Create & Edit' and 'View and Manage AP/AR Data' (an Admin will do).
+ - Have a customer created for this test, "BT-S12-12 Payer", with no work orders, part sales, assets or contacts, and not the Bill To on any work order or part sale, so only the default can stop the delete.
+ - Have three customers created for this test, in this order, each with "Bill Invoices To" saved as "BT-S12-12 Payer": "BT-S12-12 Charlie Branch", "BT-S12-12 Alpha Branch", "BT-S12-12 Bravo Branch" (created out of A to Z order, so the order of names can be checked).
+ - No other customer has "BT-S12-12 Payer" as its default.
+Attached pictures
+after-p6-blocked.png
+STEPS:
+- Open the customer page of "BT-S12-12 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Delete".
+ - Click "Delete" in the "Confirmation" window.
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 3.
+Step 2:
+
+ - Edit Customer opens and "Delete" is offered.
+Step 3:
+
+ - A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete".
+Step 4:
+
+ - A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-12 Alpha Branch, BT-S12-12 Bravo Branch, BT-S12-12 Charlie Branch. Remove it from those customers first.": all three are named, A to Z, with no "and … more".
+ - The window lists the three customers as links in the same order: "BT-S12-12 Alpha Branch", "BT-S12-12 Bravo Branch", "BT-S12-12 Charlie Branch".
+ - The window has "Cancel" and "Remove As Default Bill To" buttons.

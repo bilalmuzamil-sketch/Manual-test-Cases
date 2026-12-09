@@ -1,0 +1,368 @@
+### item 296865 · case 10000826 · An internal work order shows no Bill To field, while a billable work order does
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "BT-S15-1 Internal Shop", flagged as an internal customer (Edit Customer, then Internal customer), with an asset "BT-S15-1 Shop Truck".
+ - Have a billable customer created for this test, "BT-S15-1 Fleet", that bills itself and has an asset "BT-S15-1 Unit".
+ - Have an Estimate work order for "BT-S15-1 Internal Shop" on "BT-S15-1 Shop Truck" (work order BT-S15-1-1), and an Estimate work order for "BT-S15-1 Fleet" on "BT-S15-1 Unit" (work order BT-S15-1-2), so the field can be seen on a billable work order.
+Attached pictures
+after-p2-wo-self-card.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S15-1-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Open work order BT-S15-1-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-1-2 opens for "BT-S15-1 Fleet".
+Step 2:
+
+ - The Customer card shows a "Bill To" field under Authorizer, reading "This customer".
+Step 3:
+
+ - Work order BT-S15-1-1 opens for "BT-S15-1 Internal Shop".
+Step 4:
+
+ - The Customer card shows Authorizer, and no "Bill To" field.
+
+### item 296866 · case 10000827 · No Charge hides the Bill To, and converting back drops the picked payer
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-2 Fleet", with no saved "Bill Invoices To" and an asset "BT-S15-2 Unit", and "BT-S15-2 Payer".
+ - Have an Approved work order for "BT-S15-2 Fleet" on "BT-S15-2 Unit" whose "Bill To" was picked by hand as "BT-S15-2 Payer", holding no deposit (work order BT-S15-2).
+Attached pictures
+after-p2-wo79-card.png
+
+before-p2-wo-self-card.png
+
+after-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S15-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Convert work order BT-S15-2 with "Convert to No Charge".
+ - Expand the Customer card.
+ - Convert work order BT-S15-2 back with "Convert to Billable".
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-2 opens for "BT-S15-2 Fleet".
+Step 2:
+
+ - The "Bill To" field reads "BT-S15-2 Payer".
+Step 3:
+
+ - Work order BT-S15-2 is No Charge.
+Step 4:
+
+ - The Customer card shows Authorizer, and no "Bill To" field.
+Step 5:
+
+ - Work order BT-S15-2 is billable again.
+Step 6:
+
+ - The "Bill To" field shows again and reads "This customer"; "BT-S15-2 Payer" did not come back.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the "Convert to Billable" menu item (it shows only on a No Charge work order).
+AUTOMATION: READY
+
+### item 296867 · case 10000828 · Converting a No Charge work order back to billable starts from the default
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S15-3 Branch" (with an asset "BT-S15-3 Unit"), "BT-S15-3 Parent" and "BT-S15-3 Other Payer"; "BT-S15-3 Branch" has "Bill Invoices To" saved as "BT-S15-3 Parent".
+ - Have an Approved work order for "BT-S15-3 Branch" on "BT-S15-3 Unit" whose "Bill To" was picked by hand as "BT-S15-3 Other Payer", holding no deposit (work order BT-S15-3).
+Attached pictures
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S15-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Convert work order BT-S15-3 with "Convert to No Charge".
+ - Convert work order BT-S15-3 back with "Convert to Billable".
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-3 opens for "BT-S15-3 Branch".
+Step 2:
+
+ - The "Bill To" field reads "BT-S15-3 Other Payer".
+Step 3:
+
+ - Work order BT-S15-3 is No Charge.
+Step 4:
+
+ - Work order BT-S15-3 is billable again.
+Step 5:
+
+ - The "Bill To" field reads "BT-S15-3 Parent", not "BT-S15-3 Other Payer".
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the "Convert to Billable" menu item (it shows only on a No Charge work order).
+AUTOMATION: READY
+
+### item 296868 · case 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S15-4 Fleet" (billable, with an asset "BT-S15-4 Unit"), "BT-S15-4 Payer" and "BT-S15-4 Internal Shop", flagged as an internal customer (Edit Customer, then Internal customer).
+ - Have an Approved work order for "BT-S15-4 Fleet" on "BT-S15-4 Unit" whose "Bill To" was picked by hand as "BT-S15-4 Payer", holding no deposit (work order BT-S15-4).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S15-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click Change Customer (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S15-4 Internal Shop" in the Customer field.
+ - Click "Update Customer".
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-4 opens for "BT-S15-4 Fleet".
+Step 2:
+
+ - The "Bill To" field reads "BT-S15-4 Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S15-4 Internal Shop" is picked.
+Step 5:
+
+ - The work order's customer is "BT-S15-4 Internal Shop".
+Step 6:
+
+ - The Customer card names "BT-S15-4 Internal Shop" as the customer and shows Authorizer, and no "Bill To" field.
+
+### item 296869 · case 10000830 · An internal customer is never offered in the Bill To list
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S15-5 Fleet" (billable, bills itself, with an asset "BT-S15-5 Unit"), "BT-S15-5 Payer" (billable) and "BT-S15-5 Internal Shop", flagged as an internal customer (Edit Customer, then Internal customer). No other customer's name contains "BT-S15-5".
+ - Have an Estimate work order for "BT-S15-5 Fleet" on "BT-S15-5 Unit" that bills itself (work order BT-S15-5).
+Attached pictures
+after-p2-wo-billto-search.png
+STEPS:
+- Open work order BT-S15-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - In the "Bill To" field, type "BT-S15-5".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-5 opens for "BT-S15-5 Fleet".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The list shows "BT-S15-5 Fleet (this customer)" first and includes "BT-S15-5 Payer".
+ - "BT-S15-5 Internal Shop" is not listed.
+
+### item 296870 · case 10000831 · Billing a payer does not make a billable work order internal
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two billable customers created for this test: "BT-S15-6 Fleet", which bills itself and has an asset "BT-S15-6 Unit", and "BT-S15-6 Payer".
+ - Have an Approved work order for "BT-S15-6 Fleet" on "BT-S15-6 Unit" that bills itself and holds no deposit (work order BT-S15-6).
+Attached pictures
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S15-6 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S15-6 Payer".
+ - Reload the page.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S15-6 opens for "BT-S15-6 Fleet".
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The "Bill To" field reads "BT-S15-6 Payer".
+Step 4:
+
+ - Work order BT-S15-6 opens again.
+Step 5:
+
+ - The "Bill To" field still shows and reads "BT-S15-6 Payer", so work order BT-S15-6 is still billable (an internal work order shows no "Bill To" field), and "BT-S15-6 Fleet" is still its customer.
+
+### item 296871 · case 10005187 · Bill Invoices To in Edit Customer never offers an internal customer
+PRE:
+- Use a build that has Internal Work Orders (internal customers and No Charge work orders).
+ - Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have three customers created for this test: "BT-S15-7 Fleet" (billable, bills itself), "BT-S15-7 Payer" (billable) and "BT-S15-7 Internal Shop", flagged as an internal customer (Edit Customer, then Internal customer). No other customer's name contains "BT-S15-7".
+Attached pictures
+after-p1-edit-customer-buda-search.png
+STEPS:
+- Open the customer page of "BT-S15-7 Fleet".
+ - Open its Edit Customer window.
+ - In the "Bill Invoices To" field, type "BT-S15-7".
+ - Close the window without saving.
+EXPECTED:
+Step 1:
+
+ - The customer page opens.
+Step 2:
+
+ - The window shows the "Bill Invoices To" field reading "This customer".
+Step 3:
+
+ - "BT-S15-7 Payer" is listed and "BT-S15-7 Internal Shop" is not.
+Step 4:
+
+ - The window closes.
+
+AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To (Story 15 is deferred otherwise)
+
+### item 396629 · case 10005911 · Making a payer internal is refused while it is another customer's default
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S15-8 Payer", billable (not internal), and not the Bill To on any work order or part sale.
+ - Have a customer created for this test, "BT-S15-8 Branch", with "Bill Invoices To" saved as "BT-S15-8 Payer", so the payer is another customer's default.
+STEPS:
+- Open the customer page of "BT-S15-8 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Tick "Internal customer".
+ - Click "Save".
+ - Open the customer page of "BT-S15-8 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - The card shows a "Pays for" counter showing 1.
+Step 2:
+
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+
+ - "Internal customer" is ticked.
+Step 4:
+
+ - An error toast reads "BT-S15-8 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal."
+ - The customer is not saved.
+Step 5:
+
+ - The page opens and still shows the "Pays for" counter showing 1.
+Step 6:
+
+ - Edit Customer opens with "Internal customer" not ticked: the customer was not made internal.
+
+### item 396630 · case 10005912 · Making a payer internal is refused while it bills an open work order
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-9 Fleet" (billable, bills itself, with an asset "BT-S15-9 Unit") and "BT-S15-9 Payer" (billable, not internal, and no customer's saved default).
+ - Have an Estimate work order for "BT-S15-9 Fleet" on "BT-S15-9 Unit" whose "Bill To" was picked as "BT-S15-9 Payer" (work order BT-S15-9).
+STEPS:
+- Open the customer page of "BT-S15-9 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Tick "Internal customer".
+ - Click "Save".
+ - Open work order BT-S15-9 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S15-9 Payer" opens.
+Step 2:
+
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+
+ - "Internal customer" is ticked.
+Step 4:
+
+ - An error toast reads "BT-S15-9 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal."
+ - The customer is not saved.
+Step 5:
+
+ - Work order BT-S15-9 opens for "BT-S15-9 Fleet".
+Step 6:
+
+ - The "Bill To" field still reads "BT-S15-9 Payer".
+
+### item 396631 · case 10005923 · Making a payer internal is refused while it bills an open part sale
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Part sales → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-10 Fleet" (billable, bills itself) and "BT-S15-10 Payer" (billable, not internal, no customer's saved default, and not the Bill To on any work order).
+ - Have an open part sale for "BT-S15-10 Fleet" whose "Bill To" was picked as "BT-S15-10 Payer" (part sale BT-S15-10).
+STEPS:
+- Open the customer page of "BT-S15-10 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Tick "Internal customer".
+ - Click "Save".
+ - Open part sale BT-S15-10 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S15-10 Payer" opens.
+Step 2:
+
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+
+ - "Internal customer" is ticked.
+Step 4:
+
+ - An error toast reads "BT-S15-10 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal."
+ - The customer is not saved.
+Step 5:
+
+ - Part sale BT-S15-10 opens for "BT-S15-10 Fleet".
+Step 6:
+
+ - The "Bill To" field still reads "BT-S15-10 Payer".
+
+### item 396632 · case 10005924 · A payer billed only on an invoiced work order can be made internal
+PRE:
+- Internal Work Orders is turned on (click your location name and initials at the top right, then Settings; the Work Orders tab, switch on "Internal Work Orders", then "Save Settings"; the first time, a window "Which customers are your own company?" opens: click "Do This Later").
+ - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S15-11 Fleet" (billable, bills itself, with an asset "BT-S15-11 Unit") and "BT-S15-11 Payer" (billable, not internal, no customer's saved default).
+ - Have a work order for "BT-S15-11 Fleet" on "BT-S15-11 Unit" whose "Bill To" was picked as "BT-S15-11 Payer", then invoiced (work order BT-S15-11). "BT-S15-11 Payer" is the Bill To on no other work order or part sale.
+STEPS:
+- Open the customer page of "BT-S15-11 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Tick "Internal customer".
+ - Click "Save".
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click "Cancel".
+ - Open work order BT-S15-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S15-11 Payer" opens.
+Step 2:
+
+ - Edit Customer opens with "Internal customer" not ticked.
+Step 3:
+
+ - "Internal customer" is ticked.
+Step 4:
+
+ - The window closes and no error toast shows: the customer is saved.
+Step 5:
+
+ - Edit Customer opens with "Internal customer" ticked: the customer is now internal.
+Step 6:
+
+ - The window closes.
+Step 7:
+
+ - Work order BT-S15-11 opens for "BT-S15-11 Fleet", invoiced.
+Step 8:
+
+ - The "Bill To" field reads "BT-S15-11 Payer": the invoice keeps its Bill To.

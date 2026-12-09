@@ -1,0 +1,272 @@
+### item 296823 · case 10000853 · An estimate and invoice billed to a payer use the payer's IBS account and batch
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open the IBS batch, on "Location A".
+ - The organization is connected to IBS.
+ - Two customers exist that no other test uses: "BT-S19-1 Branch" and "BT-S19-1 Payer". Each has its own IBS account number saved in its customer settings (shown under IBS on its customer card), and the two IBS accounts have different remit-to details. Note both numbers and both remit-to details.
+ - A work order for "BT-S19-1 Branch" is in Complete with at least one line, and its "Bill To" field on the Customer card reads "BT-S19-1 Payer". Below it is called work order BT-S19-1.
+ - You can see the contents of this organization's IBS batches (on the IBS side, or in the IBS batch export file).
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice date cannot fall on another day.
+Attached pictures
+v5-modern-estimate-4-paid-by-other-remit.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S19-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+ - Open the IBS batch that holds the invoices created today (on the IBS side or in the IBS batch export file).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S19-1 opens, Complete.
+Step 2:
+
+ - The remit-to on the estimate is the remit-to of "BT-S19-1 Payer"'s IBS account, not that of "BT-S19-1 Branch".
+Step 3:
+
+ - The Finance tab shows "Create Invoice".
+Step 4:
+
+ - The invoice is created and its invoice number shows on the Finance tab.
+Step 5:
+
+ - The "Bill To" block shows "BT-S19-1 Payer (IBS#: N)", where N is the payer's IBS number noted in the preconditions. The IBS number of "BT-S19-1 Branch" appears nowhere on the document.
+ - The remit-to on the invoice is the remit-to of "BT-S19-1 Payer"'s IBS account, the same as on the estimate in step 2.
+Step 6:
+
+ - Find the invoice number from step 4.
+ - The invoice is in the batch under "BT-S19-1 Payer"'s IBS number, not under the IBS number of "BT-S19-1 Branch".
+
+### item 296824 · case 10000855 · An invoice to a payer without IBS skips IBS, even if the customer has IBS
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open the IBS batch, on "Location A".
+ - The organization is connected to IBS.
+ - Two customers exist that no other test uses: "BT-S19-2 Branch", with an IBS account number saved in its customer settings, and "BT-S19-2 Payer", with no IBS account (nothing under IBS on its customer card).
+ - A work order for "BT-S19-2 Branch" is in Complete with at least one line, and its "Bill To" field reads "BT-S19-2 Payer". Below it is called work order BT-S19-2.
+ - Work order BT-S19-2b for "BT-S19-2 Branch" is in Complete with at least one line and bills itself.
+ - You can see the contents of this organization's IBS batches (on the IBS side, or in the IBS batch export file).
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice date cannot fall on another day.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S19-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+ - Open work order BT-S19-2b (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Open the IBS batch that holds the invoices created today (on the IBS side or in the IBS batch export file).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S19-2 opens, Complete.
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created and its invoice number shows on the Finance tab.
+Step 4:
+
+ - The "Bill To" block shows "BT-S19-2 Payer" with no (IBS#: ...) after the name, and the IBS number of "BT-S19-2 Branch" appears nowhere on the document.
+Step 5:
+
+ - Work order BT-S19-2b opens, Complete.
+Step 6:
+
+ - The Finance tab shows "Create Invoice".
+Step 7:
+
+ - Work order BT-S19-2b's invoice is created and its invoice number shows on the Finance tab.
+Step 8:
+
+ - Work order BT-S19-2b's invoice is in the IBS batch for invoices created today under the IBS number of "BT-S19-2 Branch"; the invoice number from step 3 is in no IBS batch, under either customer.
+
+### item 296825 · case 10000856 · The payer's new IBS number reaches the estimate but not the existing invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', on "Location A".
+ - The organization is connected to IBS.
+ - Two customers exist that no other test uses: "BT-S19-3 Branch" and "BT-S19-3 Payer". "BT-S19-3 Payer" has an IBS account number saved in its customer settings; note it (below: the old number).
+ - You have a second valid IBS account number to switch "BT-S19-3 Payer" to (below: the new number). The old and new IBS accounts have different remit-to details; note both.
+ - Work order BT-S19-3a for "BT-S19-3 Branch" is invoiced through IBS while billed to "BT-S19-3 Payer", created while the old number was saved.
+ - Work order BT-S19-3b for "BT-S19-3 Branch" is in Estimate, billed to "BT-S19-3 Payer", so an estimate that follows the current account can be compared.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+
+v5-modern-estimate-4-paid-by-other-remit.png
+STEPS:
+- Open the customer page of "BT-S19-3 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Replace the IBS account number with the new number.
+ - Click "Save".
+ - Open work order BT-S19-3a's Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S19-3b's Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S19-3 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The IBS field holds the new number.
+Step 4:
+
+ - The customer card shows the new number under IBS.
+Step 5:
+
+ - The Finance tab shows the invoice.
+Step 6:
+
+ - The "Bill To" block still shows "BT-S19-3 Payer (IBS#: N)", where N is the old number, and the remit-to is still that of the old account.
+Step 7:
+
+ - The Finance tab shows the estimate.
+Step 8:
+
+ - The estimate's remit-to is that of the new account, the account "BT-S19-3 Payer" holds now.
+
+### item 296826 · case 10000858 · The invoice CSV shows the payer's current name and the saved term and customer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can export invoices, on "Location A".
+ - Three customers exist that no other test uses: "BT-S19-5 Branch", "BT-S19-5 Payer" and "BT-S19-5 Solo". "BT-S19-5 Payer" is on the COD credit term.
+ - Work order BT-S19-5a for "BT-S19-5 Branch" was invoiced today while billed to "BT-S19-5 Payer".
+ - Work order BT-S19-5b for "BT-S19-5 Solo" was invoiced today and bills itself, so it shows the self-billed row.
+ - You know a credit term other than COD that the organization offers (below: the other term).
+STEPS:
+- Open the customer page of "BT-S19-5 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S19-5 Payer Renamed".
+ - Set Credit Terms to the other term.
+ - Click "Save".
+ - Open the customer page of "BT-S19-5 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S19-5 Branch Renamed".
+ - Click "Save".
+ - Export the invoice list to CSV with the existing invoice CSV export, for a date range that includes today.
+ - Open the downloaded CSV file from your browser's downloads list.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S19-5 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The name field reads "BT-S19-5 Payer Renamed".
+Step 4:
+
+ - Credit Terms reads the other term.
+Step 5:
+
+ - The window closes and the page shows "BT-S19-5 Payer Renamed".
+Step 6:
+
+ - The customer page of "BT-S19-5 Branch" opens.
+Step 7:
+
+ - The Edit Customer window opens.
+Step 8:
+
+ - The name field reads "BT-S19-5 Branch Renamed".
+Step 9:
+
+ - The window closes and the page shows "BT-S19-5 Branch Renamed".
+Step 10:
+
+ - A CSV file downloads.
+Step 11:
+
+ - Find the rows of work order BT-S19-5a's and work order BT-S19-5b's invoices.
+ - The last column of the heading row is "Service Customer".
+ - Work order BT-S19-5a's row reads "BT-S19-5 Payer Renamed" under "Customer", COD under "Terms", and "BT-S19-5 Branch" (the name saved on the invoice, not the new name) under "Service Customer".
+ - Work order BT-S19-5b's row reads "BT-S19-5 Solo" under "Customer" and is blank under "Service Customer".
+
+### item 296827 · case 10001756 · Invoice CSV export keeps long and unusual customer names whole in their cells
+PRE:
+- Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data' and can export invoices, on "Location A".
+ - Three customers exist that no other test uses: "BT-S19-6 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long customer), a customer whose name starts with "BT-S19-6 Symbols" and also holds each of the characters & ' [less-than sign] [greater-than sign] and a double quote, for example BT-S19-6 Symbols A&B O'Neil [less-than sign] Parts [greater-than sign] with Fleet in double quotes (below: the symbols customer; if the name field refuses a character, leave it out and say so in the result comment) and "BT-S19-6 Payer". If a name field stops before the end of a name, use the longest name it takes.
+ - Work order BT-S19-6a for the long customer and work order BT-S19-6b for the symbols customer were invoiced today, both billed to "BT-S19-6 Payer".
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+STEPS:
+- Export the invoice list to CSV with the existing invoice CSV export, for a date range that includes today.
+ - Open the CSV file in a spreadsheet program.
+EXPECTED:
+Step 1:
+
+ - A CSV file downloads.
+Step 2:
+
+ - Find the rows of work order BT-S19-6a's and work order BT-S19-6b's invoices.
+ - Work order BT-S19-6a's row reads "BT-S19-6 Payer" under "Customer" and the long customer's whole name under "Service Customer".
+ - Work order BT-S19-6b's row reads "BT-S19-6 Payer" under "Customer" and the symbols customer's name exactly as saved under "Service Customer": the &, ', [less-than sign], [greater-than sign] and double-quote characters appear as typed, not replaced by codes.
+ - No name is split across two cells: both rows have their values under the same headings as the heading row.
+
+### item 296828 · case 10000857 · An invoice created before the release reads the customer's current IBS account
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - The organization is connected to IBS. On 12/9/2026 staging was NOT connected to IBS (Settings → IBS was not set up), so this test is blocked until it is.
+ - Customer "BT-S19-4 Fleet" is the staging customer "Test-SV-12289 BT-S19-4 Fleet". Its IBS account number in Edit Customer (field "IBS") is 1228904 (below: the old number). You need a second IBS account number to switch it to (below: the new number).
+ - Work order BT-S19-4 is its work order S2-43582, invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43582, invoice date Dec 9, 2026, total $126.00. Its invoice PDF was saved then: the file "BT-S19-4-invoice-before.pdf" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository), and its "BILL TO" block reads "Test-SV-12289 BT-S19-4 Fleet (IBS#: 1228904)". You use the same user and the same location as when that PDF was saved.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+STEPS:
+- Open the customer page of "BT-S19-4 Fleet".
+ - Click "Edit Customer".
+ - Replace the IBS account number with the new number.
+ - Click "Save".
+ - Open work order BT-S19-4's Finance tab.
+ - Open the invoice's printed document (PDF).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S19-4 Fleet" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The IBS field holds the new number.
+Step 4:
+
+ - The customer card shows the new number under IBS.
+Step 5:
+
+ - The Finance tab shows the invoice.
+Step 6:
+
+ - The "Bill To" block shows "BT-S19-4 Fleet (IBS#: N)", where N is the new number; the saved PDF from before the release shows the old number there.
+
+AUTOMATION: HOLD - blocked: staging is not connected to IBS (Settings → IBS is not set up), so the IBS number cannot be checked there; before values are taken; run on staging after Bill To arrives and IBS is connected
+
+### item 296829 · case 10000860 · Invoices from before the release export as before, plus a blank Service Customer
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Invoicing & payments → View' and 'See Financial Data', and it can export invoices), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - The before file was exported on staging on 12/9/2026, before the Bill To release reached staging, with Reports → Export Reports → Report Name "Customer Invoice" → Date range "Custom", Start 03/03/2022, End 03/03/2022 → Export. It is the file "BT-S19-2-before-03-03-2022.csv" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository) (below: the before file). Use the same Start and End dates.
+ - That date range holds only two invoices, both made for this test for the staging customer "Test-SV-12289 BT-S19-2 Export Customer" with invoice date Mar 3, 2022: INV-S2-43578 (work order S2-43578, total $63.00) and INV-S2-43584 (work order S2-43584, total $94.50). The before file has 15 columns and 4 rows; its "Customer" column reads "Test-SV-12289 BT-S19-2 Export Customer" and its "Terms" column reads "COD" on every row. The range was empty before they were made.
+ - No invoice in that range was changed, paid, reversed or credited since, and "Test-SV-12289 BT-S19-2 Export Customer" was not renamed and did not have its credit term changed since the before file was taken.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+STEPS:
+- Export the invoice list to CSV with the existing invoice CSV export, for the same date range as the before file.
+ - Open the new file and the before file side by side.
+EXPECTED:
+Step 1:
+
+ - A CSV file downloads.
+Step 2:
+
+ - The heading row has the same columns in the same order as the before file, followed by one new last column, "Service Customer".
+ - Every row has the same values as in the before file under every other column, including "Customer" and "Terms", and the same number of rows.
+ - "Service Customer" is blank on every row.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives

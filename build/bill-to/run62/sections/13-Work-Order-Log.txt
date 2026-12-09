@@ -1,0 +1,308 @@
+### item 296781 · case 10000807 · Changing a work order's Bill To adds a Bill To changed entry with both links
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S13-1 Branch" and "BT-S13-1 Payer". Neither has a saved "Bill Invoices To". "BT-S13-1 Branch" has an asset, "BT-S13-1 Unit".
+ - An Open work order (Estimate) for "BT-S13-1 Branch" on "BT-S13-1 Unit" bills itself. Below it is called work order BT-S13-1.
+Attached pictures
+after-p2-wo-log.png
+
+before-p2-wo-log.png
+STEPS:
+- Open work order BT-S13-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S13-1 Payer".
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+ - Click "BT-S13-1 Payer" in the "Bill To changed" entry.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-1 opens.
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The list opens with "BT-S13-1 Branch (this customer)" first.
+Step 4:
+
+ - The "Bill To" field reads "BT-S13-1 Payer".
+Step 5:
+
+ - The newest entry has the Event "Bill To changed". Its Details read "Bill To:" then "BT-S13-1 Branch", an arrow, then "BT-S13-1 Payer".
+ - Both customer names in the entry are links.
+Step 6:
+
+ - The customer page of "BT-S13-1 Payer" opens.
+
+### item 296782 · case 10000809 · Changing a part sale's Bill To adds a Bill To changed entry to its log
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'View History Logs' and 'Customers → View'.
+ - Two customers exist that no other test uses, "BT-S13-2 Branch" and "BT-S13-2 Payer". Neither has a saved "Bill Invoices To".
+ - An open part sale for "BT-S13-2 Branch" bills itself. Below it is called part sale BT-S13-2.
+Attached pictures
+after-p2-wo-log.png
+STEPS:
+- Open part sale BT-S13-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand its Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S13-2 Payer".
+ - Open the part sale's log.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S13-2 opens.
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The list opens with "BT-S13-2 Branch (this customer)" first.
+Step 4:
+
+ - The "Bill To" field reads "BT-S13-2 Payer".
+Step 5:
+
+ - The newest entry is "Bill To changed", with "Bill To:" from "BT-S13-2 Branch" to "BT-S13-2 Payer", each a link.
+
+### item 296783 · case 10000810 · Change Customer that moves the Bill To to the new default adds a log entry
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Four customers exist that no other test uses: "BT-S13-3 Branch One", "BT-S13-3 Payer One", "BT-S13-3 Branch Two" and "BT-S13-3 Payer Two".
+ - "BT-S13-3 Branch One" has "Bill Invoices To" saved as "BT-S13-3 Payer One" and an asset, "BT-S13-3 Unit". "BT-S13-3 Branch Two" has "Bill Invoices To" saved as "BT-S13-3 Payer Two".
+ - An Open work order (Estimate) for "BT-S13-3 Branch One" on "BT-S13-3 Unit", created after the default was saved, so it bills "BT-S13-3 Payer One". It holds no deposit. Below it is called work order BT-S13-3.
+Attached pictures
+after-p2-wo-log.png
+
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-S13-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S13-3 Branch Two" in the Customer field.
+ - Click "Update Customer".
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-3 opens.
+Step 2:
+
+ - The "Bill To" field reads "BT-S13-3 Payer One".
+Step 3:
+
+ - The Change Customer window opens.
+Step 4:
+
+ - "BT-S13-3 Branch Two" is picked.
+Step 5:
+
+ - The work order's customer is "BT-S13-3 Branch Two" and the "Bill To" field reads "BT-S13-3 Payer Two".
+Step 6:
+
+ - The log shows the customer change entry from "BT-S13-3 Branch One" to "BT-S13-3 Branch Two".
+ - It also shows a "Bill To changed" entry with "Bill To:" from "BT-S13-3 Payer One" to "BT-S13-3 Payer Two", each a link.
+
+### item 296784 · case 10000811 · Plain Change Customer on a self-billed work order logs only the customer change
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S13-4 Branch One" and "BT-S13-4 Branch Two". Neither has a saved "Bill Invoices To". "BT-S13-4 Branch One" has an asset, "BT-S13-4 Unit".
+ - An Open work order (Estimate) for "BT-S13-4 Branch One" on "BT-S13-4 Unit" bills itself. Below it is called work order BT-S13-4.
+Attached pictures
+before-p2-wo-log.png
+
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-S13-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S13-4 Branch Two" in the Customer field.
+ - Click "Update Customer".
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-4 opens.
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The Change Customer window opens.
+Step 4:
+
+ - "BT-S13-4 Branch Two" is picked.
+Step 5:
+
+ - The work order's customer is "BT-S13-4 Branch Two" and the "Bill To" field still reads "This customer".
+Step 6:
+
+ - The newest entry is the customer change entry from "BT-S13-4 Branch One" to "BT-S13-4 Branch Two".
+ - No "Bill To changed" entry was added for this change.
+
+### item 296785 · case 10000812 · Without Customers View the Bill To changed entry shows the names without links
+PRE:
+- Sign in as a user whose role can open work orders and has 'View History Logs' but not 'Customers → View'. If no such role exists, create one for this test.
+ - Two customers exist that no other test uses, "BT-S13-5 Branch" and "BT-S13-5 Payer".
+ - An Open work order (Estimate) for "BT-S13-5 Branch" whose "Bill To" an Admin changed from "This customer" to "BT-S13-5 Payer", so its log holds a "Bill To changed" entry. Below it is called work order BT-S13-5.
+Attached pictures
+after-p2-wo-log.png
+STEPS:
+- Open work order BT-S13-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-5 opens.
+Step 2:
+
+ - The "Bill To changed" entry shows "Bill To:" with "BT-S13-5 Branch" and "BT-S13-5 Payer".
+ - Neither name is a link: clicking it opens nothing.
+
+### item 296786 · case 10005186 · Change Customer to a customer with a default adds a Bill To changed entry
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Three customers exist that no other test uses: "BT-S13-7 Branch One", "BT-S13-7 Branch Two" and "BT-S13-7 Payer". "BT-S13-7 Branch One" has no saved "Bill Invoices To" and has an asset, "BT-S13-7 Unit". "BT-S13-7 Branch Two" has "Bill Invoices To" saved as "BT-S13-7 Payer".
+ - An Open work order (Estimate) for "BT-S13-7 Branch One" on "BT-S13-7 Unit" bills itself and holds no deposit. Below it is called work order BT-S13-7.
+Attached pictures
+after-p2-wo-log.png
+
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-S13-7.
+ - Expand its Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "BT-S13-7 Branch Two".
+ - Confirm the change.
+ - Open the Work Order Log from the work order's menu.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-7 opens.
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The Change Customer window opens.
+Step 4:
+
+ - "BT-S13-7 Branch Two" is picked.
+Step 5:
+
+ - The work order's customer is "BT-S13-7 Branch Two" and the "Bill To" field reads "BT-S13-7 Payer".
+Step 6:
+
+ - The log shows the customer change entry from "BT-S13-7 Branch One" to "BT-S13-7 Branch Two".
+ - It also shows a "Bill To changed" entry with "Bill To:" from "BT-S13-7 Branch One" to "BT-S13-7 Payer", each a link.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296787 · case 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Use a desktop browser window 1440 pixels wide at 100% zoom.
+ - Three customers exist that no other test uses, none with a saved "Bill Invoices To": "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" with an asset "BT-S13-6 Unit"; "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; and one whose name is exactly BT-S13-6 A&B "Fleet" O'Neil (1[less-than sign]2) & 3[greater-than sign]1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+ - An Open work order (Estimate) for "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" on "BT-S13-6 Unit" bills itself. Below it is called work order BT-S13-6.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p2-wo-log.png
+STEPS:
+- Open work order BT-S13-6 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+ - Click the "Bill To" field.
+ - Pick the symbols customer.
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-6 opens.
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The list opens.
+Step 4:
+
+ - The "Bill To" field shows "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; if it is too long for the field, it ends in "..." and stays inside the card.
+Step 5:
+
+ - The list opens.
+Step 6:
+
+ - The "Bill To" field shows the symbols customer's name.
+Step 7:
+
+ - The two newest entries are "Bill To changed": the newer from "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest" to the symbols customer, the older from "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" to "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest", each name a link.
+ - Every name stays inside its own Details cell: no part of it covers the next column or the row under it.
+ - The symbols customer's name shows exactly as saved: the & " ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes.
+
+### item 296788 · case 10005342 · Picking the current Bill To again adds no Bill To changed entry
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (an Admin will do).
+ - Two customers exist that no other test uses, "BT-S13-8 Branch" and "BT-S13-8 Payer". Neither has a saved "Bill Invoices To".
+ - An Open work order (Estimate) for "BT-S13-8 Branch", called work order BT-S13-8, had its "Bill To" changed once from "This customer" to "BT-S13-8 Payer", so its log holds exactly one "Bill To changed" entry.
+Attached pictures
+after-p2-wo-log.png
+STEPS:
+- Open work order BT-S13-8 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S13-8 Payer", the Bill To it already has.
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-8 opens.
+Step 2:
+
+ - The "Bill To" field reads "BT-S13-8 Payer".
+Step 3:
+
+ - The list opens and "BT-S13-8 Payer" is in it.
+Step 4:
+
+ - The "Bill To" field still reads "BT-S13-8 Payer".
+Step 5:
+
+ - The log still holds exactly one "Bill To changed" entry, from "BT-S13-8 Branch" to "BT-S13-8 Payer": step 4 added none.
+
+### item 296789 · case 10005343 · Change Customer on an invoiced bill-to work order logs its Bill To change
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View History Logs' and 'Customers → View' (needed for the names to show as links).
+ - Four customers exist that no other test uses: "BT-S13-9 Branch One" with "Bill Invoices To" saved as "BT-S13-9 Payer One", and "BT-S13-9 Branch Two" with "Bill Invoices To" saved as "BT-S13-9 Payer Two".
+ - Work order BT-S13-9 for "BT-S13-9 Branch One", created after its default was saved (so it bills "BT-S13-9 Payer One"), is Invoiced, with no deposit, payment or credit.
+Attached pictures
+after-p2-wo-log.png
+
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-S13-9 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S13-9 Branch Two" in the Customer field.
+ - Click "Update Customer".
+ - Click the three dots at the top right of the work order, then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S13-9 opens, Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S13-9 Payer One" and is locked.
+Step 3:
+
+ - The Change Customer window opens.
+Step 4:
+
+ - "BT-S13-9 Branch Two" is picked.
+Step 5:
+
+ - The work order's customer is "BT-S13-9 Branch Two", and the locked "Bill To" field still reads "BT-S13-9 Payer One", the invoice's Bill To.
+Step 6:
+
+ - The log shows the customer change from "BT-S13-9 Branch One" to "BT-S13-9 Branch Two".
+ - It also shows a "Bill To changed" entry from "BT-S13-9 Payer One" to "BT-S13-9 Payer Two", each a link.

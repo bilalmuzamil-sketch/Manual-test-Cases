@@ -1,0 +1,302 @@
+### item 296790 · case 10000813 · The asset Work Orders tab lists every owner's work orders at this location
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Your organization has at least two locations, called "Location A" and "Location B". You are on "Location A".
+ - Two customers exist that no other test uses, "BT-S14-1 Previous Owner" and "BT-S14-1 Owner". Neither has a saved "Bill Invoices To".
+ - An asset "BT-S14-1 Unit" first belonged to "BT-S14-1 Previous Owner", which has work order BT-S14-1-1 on it at "Location A". The asset was then moved to "BT-S14-1 Owner" (change its owner on the asset), which has work order BT-S14-1-2 on it at "Location A" and work order BT-S14-1-3 at "Location B". All three bill their own customer.
+Attached pictures
+after-p7-asset-work-orders.png
+
+before-p7-asset-work-orders.png
+
+after-p7-asset-work-orders-1600-search.png
+
+before-p7-asset-work-orders-1600-search.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-1 Unit" from the customer page of "BT-S14-1 Owner".
+ - Resize the browser window to 1600 pixels wide.
+ - In the tab's Search, type the characters that work order BT-S14-1-1's and work order BT-S14-1-2's numbers start with in common (for example the location prefix).
+ - In the header, switch the location to "Location B".
+ - Open the Work Orders tab of "BT-S14-1 Unit" again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S14-1-1 ("BT-S14-1 Previous Owner") and work order BT-S14-1-2 ("BT-S14-1 Owner") are listed, work order BT-S14-1-1 first (oldest first): 2 rows. Work order BT-S14-1-3 is not listed.
+ - The Customer column names each row's customer, and there is no "Bill To" column.
+ - The toolbar reads Search, Status, a chip "Customer: All customers", then New at the right edge.
+Step 2:
+
+ - The toolbar still sits on one line; nothing wraps.
+Step 3:
+
+ - Both work order BT-S14-1-1 and work order BT-S14-1-2 are listed; the search box, Status, the Customer chip and New still sit on one line.
+Step 4:
+
+ - The header shows "Location B".
+Step 5:
+
+ - Work order BT-S14-1-3 is listed; work orders BT-S14-1-1 and BT-S14-1-2 are not.
+
+### item 296791 · case 10000816 · The Customer chip lists customers and Bill Tos A to Z and filters by either
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Three customers exist that no other test uses: "BT-S14-2 Mesa Owner", "BT-S14-2 Alder Payer" and "BT-S14-2 Zinnia Previous Owner". None has a saved "Bill Invoices To".
+ - An asset "BT-S14-2 Unit" first belonged to "BT-S14-2 Zinnia Previous Owner" and now belongs to "BT-S14-2 Mesa Owner". At this location it has work order BT-S14-2-1 for "BT-S14-2 Zinnia Previous Owner", billing itself (older), and work order BT-S14-2-2 for "BT-S14-2 Mesa Owner", billed to "BT-S14-2 Alder Payer" (newer). No other work orders.
+Attached pictures
+after-p7-asset-customer-open.png
+
+after-p7-asset-customer-picked-open.png
+
+after-p7-asset-customer-applied.png
+
+after-p7-asset854-work-orders.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-2 Unit" from the customer page of "BT-S14-2 Mesa Owner".
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-2 Alder Payer".
+ - Click outside the panel.
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-2 Zinnia Previous Owner".
+ - Click outside the panel.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S14-2-1 and work order BT-S14-2-2 are listed. A "Bill To" column sits right after Customer: work order BT-S14-2-2 reads "BT-S14-2 Alder Payer" and work order BT-S14-2-1's Bill To cell is blank.
+Step 2:
+
+ - A panel opens under the chip: "All customers" ticked first, then the line "All customers are included. Pick one or more to narrow.", then "BT-S14-2 Alder Payer", "BT-S14-2 Mesa Owner", "BT-S14-2 Zinnia Previous Owner" in that A to Z order. "BT-S14-2 Alder Payer" is listed although it is only a Bill To.
+ - No search box shows (3 customer options).
+Step 3:
+
+ - "BT-S14-2 Alder Payer" is ticked and the panel shows "1 selected"; the chip reads "Customer:" and the start of "BT-S14-2 Alder Payer" (shortened with "..." if it does not fit).
+Step 4:
+
+ - The panel closes and only work order BT-S14-2-2 is listed ("BT-S14-2 Alder Payer" is its Bill To): 1 row. Work order BT-S14-2-1 is not listed.
+Step 5:
+
+ - The panel opens with "BT-S14-2 Alder Payer" ticked.
+Step 6:
+
+ - "BT-S14-2 Zinnia Previous Owner" is ticked as well as "BT-S14-2 Alder Payer".
+Step 7:
+
+ - Work order BT-S14-2-1 (its customer is "BT-S14-2 Zinnia Previous Owner") and work order BT-S14-2-2 (its Bill To is "BT-S14-2 Alder Payer") are both listed: 2 rows.
+
+### item 296792 · case 10000819 · The Customer chip offers search only once it has more than 8 options
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit' and can view assets and their work orders.
+ - Customers that no other test uses: "BT-S14-5 Owner"; seven payers "BT-S14-5 Payer 1" to "BT-S14-5 Payer 7"; and "BT-S14-5 Quillfeather Fleet". None has a saved "Bill Invoices To". No other customer's name contains "Quillfeather".
+ - An asset "BT-S14-5 Unit" of "BT-S14-5 Owner" has nine Open work orders at this location: one billing "BT-S14-5 Owner"; seven billed to "BT-S14-5 Payer 1" to "BT-S14-5 Payer 7", one each; and a ninth, the newest, billing "BT-S14-5 Owner" (below, work order BT-S14-5). So the chip has exactly 8 options.
+Attached pictures
+after-p7-asset-customer-open.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-5 Unit" from the customer page of "BT-S14-5 Owner".
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Open work order BT-S14-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S14-5 Quillfeather Fleet".
+ - Open the Work Orders tab of "BT-S14-5 Unit" again.
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Type "Quillfeather" in the chip's search box.
+EXPECTED:
+Step 1:
+
+ - 9 rows are listed.
+Step 2:
+
+ - The panel lists "All customers" and 8 customer options, and no search box shows.
+Step 3:
+
+ - Work order BT-S14-5 opens.
+Step 4:
+
+ - The "Bill To" field reads "This customer".
+Step 5:
+
+ - The list opens.
+Step 6:
+
+ - The "Bill To" field reads "BT-S14-5 Quillfeather Fleet".
+Step 7:
+
+ - 9 rows are listed, and work order BT-S14-5's Bill To cell reads "BT-S14-5 Quillfeather Fleet".
+Step 8:
+
+ - The panel now offers a search box, "Search customers", with the 9 customer options.
+Step 9:
+
+ - The customer options narrow to "BT-S14-5 Quillfeather Fleet"; the other eight customers are not listed.
+
+### item 296793 · case 10000823 · The Customer filter resets when another asset is opened
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Two customers exist that no other test uses, "BT-S14-3 Previous Owner" and "BT-S14-3 Owner", neither with a saved "Bill Invoices To".
+ - An asset "BT-S14-3 Unit One" first belonged to "BT-S14-3 Previous Owner" (work order BT-S14-3-1 at this location, older) and now belongs to "BT-S14-3 Owner" (work order BT-S14-3-2 at this location, newer). Both bill their own customer.
+ - A second asset "BT-S14-3 Unit Two" of "BT-S14-3 Owner" has one work order at this location, work order BT-S14-3-3.
+Attached pictures
+after-p7-asset-customer-picked-open.png
+
+after-p7-asset-customer-applied.png
+
+after-p7-asset-work-orders.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-3 Unit One" from the customer page of "BT-S14-3 Owner".
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-3 Previous Owner".
+ - Click outside the panel.
+ - Open the Work Orders tab of "BT-S14-3 Unit Two".
+ - Open the Work Orders tab of "BT-S14-3 Unit One" again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S14-3-1 and work order BT-S14-3-2 are listed: 2 rows.
+Step 2:
+
+ - The panel opens with "All customers" ticked.
+Step 3:
+
+ - "BT-S14-3 Previous Owner" is ticked and the panel shows "1 selected".
+Step 4:
+
+ - Only work order BT-S14-3-1 is listed: 1 row.
+Step 5:
+
+ - The chip reads "Customer: All customers" and work order BT-S14-3-3 is listed.
+Step 6:
+
+ - The chip reads "Customer: All customers" and work order BT-S14-3-1 and work order BT-S14-3-2 are both listed: 2 rows.
+
+### item 296794 · case 10000824 · Adding Imported to the Status filter disables and clears the Customer filter
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Two customers exist that no other test uses, "BT-S14-4 Previous Owner" and "BT-S14-4 Owner", neither with a saved "Bill Invoices To".
+ - An asset "BT-S14-4 Unit" first belonged to "BT-S14-4 Previous Owner" (work order BT-S14-4-1 at this location, older) and now belongs to "BT-S14-4 Owner" (work order BT-S14-4-2 at this location, newer). Both bill their own customer.
+Attached pictures
+after-p7-asset-customer-open.png
+
+after-p7-asset-work-orders.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-4 Unit" from the customer page of "BT-S14-4 Owner".
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-4 Previous Owner".
+ - Click outside the panel.
+ - Add "Imported" to the Status filter.
+ - Remove "Imported" from the Status filter.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S14-4-1 and work order BT-S14-4-2 are listed: 2 rows.
+Step 2:
+
+ - The panel opens with "All customers" ticked.
+Step 3:
+
+ - "BT-S14-4 Previous Owner" is ticked.
+Step 4:
+
+ - Only work order BT-S14-4-1 is listed: 1 row.
+Step 5:
+
+ - The "Customer" chip is disabled and reads "Customer: All customers": the pick was cleared.
+Step 6:
+
+ - The "Customer" chip can be clicked again and still reads "Customer: All customers".
+
+### item 296795 · case 10000825 · The Bill To column shows even before the rows that bill someone else load
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Three customers exist that no other test uses: "BT-S14-6 Owner", "BT-S14-6 Payer One" and "BT-S14-6 Payer Two", none with a saved "Bill Invoices To".
+ - An asset "BT-S14-6 Unit" of "BT-S14-6 Owner" has enough work orders at this location (at least 30) that the tab does not show them all at once. All bill "BT-S14-6 Owner" except the two newest: one billed to "BT-S14-6 Payer One", the newest billed to "BT-S14-6 Payer Two". Because the tab lists oldest first, those two rows are not among the rows that show first.
+Attached pictures
+after-p7-asset854-work-orders.png
+
+after-p7-asset854-work-orders-bottom.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-6 Unit" from the customer page of "BT-S14-6 Owner".
+ - Scroll the tab to its last rows (or open its last page) until the two newest work orders show.
+EXPECTED:
+Step 1:
+
+ - The rows that show first all bill "BT-S14-6 Owner", and a "Bill To" column already shows after Customer, blank on each of those rows.
+Step 2:
+
+ - The second-newest row reads "BT-S14-6 Payer One" and the newest reads "BT-S14-6 Payer Two" under Bill To; the rows above them stay blank.
+
+### item 296796 · case 10001742 · Design: Long names stay in their asset tab cells and nothing moves sideways
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Use a desktop browser window 1440 pixels wide at 100% zoom.
+ - Customers that no other test uses, none with a saved "Bill Invoices To": "BT-S14-7 Owner"; "BT-S14-7 Northern Plains Heavy Truck and Trailer Repair Services West"; "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; and one whose name is exactly BT-S14-7 A&B "Fleet" O'Neil (1[less-than sign]2) & 3[greater-than sign]1 Sons (below, the symbols customer). If a name field stops before the end of a name, use the longest name it takes.
+ - An asset "BT-S14-7 Unit" of "BT-S14-7 Owner" has four work orders for "BT-S14-7 Owner" at this location: one billing itself, and one each billed to the long spaced name, the long unspaced name and the symbols customer.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p7-asset854-work-orders.png
+
+after-p7-asset-customer-open.png
+
+after-p7-asset-customer-picked-open.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-7 Unit" from the customer page of "BT-S14-7 Owner".
+ - Take a screenshot of the page.
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+ - Click outside the panel.
+ - Add "Imported" to the Status filter.
+EXPECTED:
+Step 1:
+
+ - A "Bill To" column shows after Customer. Each long name stays inside its own Bill To cell: no part of it covers the next column or the row under it.
+ - The symbols customer's name shows exactly as saved: the & " ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes.
+Step 2:
+
+ - You have a picture of where each heading and button sits.
+Step 3:
+
+ - The panel lists all four customers. Each long name stays inside its own row and does not cover the row under it; every row's tick box is fully visible; the symbols customer's name shows exactly as saved.
+ - Every column heading is in the same place as in your screenshot.
+Step 4:
+
+ - Only "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is ticked; the rows above and below it stay unticked. The chip reads "Customer:" and the start of that name, shortened with "...".
+Step 5:
+
+ - Only the work order billed to "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is listed. The search box, Status, the Customer chip and New sit on one line with New fully visible; every column heading is in the same place as in your screenshot.
+Step 6:
+
+ - The "Customer" chip is disabled and reads "Customer: All customers"; every column heading is in the same place as in your screenshot.
+
+### item 296797 · case 10005344 · The Customer filter is not remembered when you come back to the same asset
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders.
+ - Two customers exist that no other test uses, "BT-S14-8 Previous Owner" and "BT-S14-8 Owner", neither with a saved "Bill Invoices To".
+ - An asset "BT-S14-8 Unit" first belonged to "BT-S14-8 Previous Owner" (work order BT-S14-8-1 at this location, older) and now belongs to "BT-S14-8 Owner" (work order BT-S14-8-2 at this location, newer). Both bill their own customer.
+Attached pictures
+after-p7-asset-customer-applied.png
+
+after-p7-asset-work-orders.png
+STEPS:
+- Open the Work Orders tab of asset "BT-S14-8 Unit" from the customer page of "BT-S14-8 Owner".
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+ - Tick "BT-S14-8 Previous Owner".
+ - Click outside the panel.
+ - Open the customer page of "BT-S14-8 Owner" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the Work Orders tab of asset "BT-S14-8 Unit" again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S14-8-1 and work order BT-S14-8-2 are listed: 2 rows.
+Step 2:
+
+ - The panel opens with "All customers" ticked.
+Step 3:
+
+ - "BT-S14-8 Previous Owner" is ticked and the panel shows "1 selected".
+Step 4:
+
+ - Only work order BT-S14-8-1 is listed: 1 row.
+Step 5:
+
+ - The customer page of "BT-S14-8 Owner" opens.
+Step 6:
+
+ - The chip reads "Customer: All customers" and work order BT-S14-8-1 and work order BT-S14-8-2 are both listed again: 2 rows.

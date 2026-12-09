@@ -1,0 +1,743 @@
+### item 296719 · case 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the work order below was created on "Location A".
+ - Two customers exist that no other test uses: "BT-S8-1 Customer" and "BT-S8-1 Payer".
+ - "BT-S8-1 Customer" has phone "555-0181" and the address Address 1 "8237 Brittney Divide", Address 2 "Apt. 891", city "Walshhaven", province British Columbia, postal code "P5H 7C4". It has an asset with Unit "BT-S8-1 Unit", Year 2024, Make "International", Model "CV515".
+ - "BT-S8-1 Payer" has phone "555-0182" and a full address on file, so its Bill To block has a phone to print.
+ - Work order BT-S8-1 for "BT-S8-1 Customer" on "BT-S8-1 Unit" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-1 Payer" before it was invoiced.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+before-p4-modern-invoice-billed-to-other.png
+
+before-p4-legacy-invoice-billed-to-other.png
+STEPS:
+- Open work order BT-S8-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row holds three separate white boxes with rounded corners and a thin gray border, side by side, left to right: "CUSTOMER", "BILL TO", "REMIT PAYMENT TO".
+ - The Customer box prints, line by line, "BT-S8-1 Customer", "8237 Brittney Divide", "Apt. 891", then the city, province and postal code (Walshhaven, British Columbia, "P5H 7C4") in the same format as the last address line of the Bill To box.
+ - The Bill To box prints "BT-S8-1 Payer" with its address and phone "555-0182". The Customer box prints no phone: "555-0181" is not in it.
+ - The Customer box does not print "BT-S8-1 Unit", 2024, "International" or "CV515"; the asset table below the address row prints them.
+ - The Remit Payment To box is the rightmost and shows Location A's Remit To details. No "Ship To" block and no full-width banner prints under the row.
+
+### item 296720 · case 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the work order below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-5 Customer" and "BT-S8-5 Payer", each with a full address on file. "BT-S8-5 Customer" has an asset.
+ - Work order BT-S8-5 for "BT-S8-5 Customer" exists in Approved, so it has an estimate, and its Customer card "Bill To" field is set to "BT-S8-5 Payer".
+Attached pictures
+v5-modern-estimate-4-paid-by-other-remit.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+before-p4-modern-estimate-billed-to-other.png
+STEPS:
+- Open work order BT-S8-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the estimate.
+Step 2:
+
+ - The address row holds three separate boxes, left to right: "CUSTOMER" with "BT-S8-5 Customer" and its address, "BILL TO" with "BT-S8-5 Payer" and its address, and "REMIT PAYMENT TO" with Location A's Remit To details, rightmost.
+
+### item 296721 · case 10000758 · The Customer block drops missing address parts and prints the name alone
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - A customer that no other test uses, "BT-S8-3 Payer", has a full address on file.
+ - Four customers that no other test uses, each with an asset:
+ - "BT-S8-3 No Street" has no Address 1 and no Address 2, city "Port Peterchester", province Yukon, postal code "Y5P 3K3".
+ - "BT-S8-3 No City" has Address 1 "965 Smith Course", no Address 2, no city, province Yukon, postal code "Y5P 3K3".
+ - "BT-S8-3 No Postal" has Address 1 "965 Smith Course", no Address 2, city "Port Peterchester", province Yukon, no postal code.
+ - "BT-S8-3 No Address" has no address at all.
+ - For each of the four, an Approved work order exists (work orders BT-S8-3-1, BT-S8-3-2, BT-S8-3-3 and BT-S8-3-4, in the order above), so each has an estimate, and each one's Customer card "Bill To" field is set to "BT-S8-3 Payer".
+Attached pictures
+v5-modern-estimate-4-paid-by-other-remit.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-3-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+ - Open work order BT-S8-3-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+ - Open work order BT-S8-3-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+ - Open work order BT-S8-3-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-3-1's estimate.
+Step 2:
+
+ - The Customer block prints "BT-S8-3 No Street" with the city, province and postal code line ("Port Peterchester", Yukon, "Y5P 3K3") directly under it: no empty line and no stray comma where the street would be.
+ - The address line is in the same format as the last address line of the Bill To block beside it.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-3-2's estimate.
+Step 4:
+
+ - Under "BT-S8-3 No City" the block prints "965 Smith Course", then Yukon and "Y5P 3K3", with no leading comma or empty space where the city would be.
+Step 5:
+
+ - The Finance tab shows work order BT-S8-3-3's estimate.
+Step 6:
+
+ - Under "BT-S8-3 No Postal" the block prints "965 Smith Course", then "Port Peterchester" and Yukon, with nothing after Yukon: no comma and no empty space where the postal code would be.
+Step 7:
+
+ - The Finance tab shows work order BT-S8-3-4's estimate.
+Step 8:
+
+ - The Customer block prints "BT-S8-3 No Address" alone, with no empty lines under it, and the Bill To block beside it still prints "BT-S8-3 Payer" and its address.
+
+### item 296722 · case 10000762 · A part sale invoice with a vehicle prints no unit or model in the Customer box
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the part sale below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-6 Customer" and "BT-S8-6 Payer", each with a full address on file.
+ - "BT-S8-6 Customer" has a vehicle with Unit "BT-S8-6 Unit", Year 2011, Make "Hyundai", Model "Santa Fe".
+ - Part sale BT-S8-6 for "BT-S8-6 Customer" exists with "BT-S8-6 Unit" attached, invoiced, whose Customer card "Bill To" field was set to "BT-S8-6 Payer" before it was invoiced.
+Attached pictures
+v5-modern-partsale-4-paid-by-other-remit.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open part sale BT-S8-6's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row holds three separate boxes: "CUSTOMER" with "BT-S8-6 Customer" and its address, "BILL TO" with "BT-S8-6 Payer", and "REMIT PAYMENT TO" rightmost.
+ - The Customer box does not print "BT-S8-6 Unit", 2011, "Hyundai" or "Santa Fe".
+
+### item 296723 · case 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the part sale below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-7 Customer" and "BT-S8-7 Payer", each with a full address on file.
+ - Part sale BT-S8-7 for "BT-S8-7 Customer" exists with no vehicle attached, invoiced, whose Customer card "Bill To" field was set to "BT-S8-7 Payer" before it was invoiced.
+Attached pictures
+v5-modern-partsale-4-paid-by-other-remit.png
+
+before-p4-modern-part-sale-no-vehicle.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open part sale BT-S8-7's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row holds three separate boxes: "CUSTOMER" with "BT-S8-7 Customer" and its address, "BILL TO" with "BT-S8-7 Payer" and its address, and "REMIT PAYMENT TO" rightmost.
+
+### item 296724 · case 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - "Location A" has a Remit To set. You are on "Location A", and the work orders below were created on "Location A".
+ - Two customers exist that no other test uses: "BT-S8-8 Payer", which bills itself, and "BT-S8-8 Customer", each with a full address on file.
+ - Work order BT-S8-8-1 for "BT-S8-8 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-8 Payer" before it was invoiced.
+ - Work order BT-S8-8-2 for "BT-S8-8 Payer" exists, invoiced, billing itself, so the batch also holds a self-billed invoice.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+v5-legacy-invoice-2-one-party-remit.png
+STEPS:
+- Open the customer page of "BT-S8-8 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click its Invoices tab.
+ - Tick work order BT-S8-8-1's invoice.
+ - Tick work order BT-S8-8-2's invoice.
+ - Print the ticked invoices as one batch invoice.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S8-8 Payer" opens.
+Step 2:
+
+ - The Invoices tab lists both invoices.
+Step 3:
+
+ - Work order BT-S8-8-1's invoice is ticked.
+Step 4:
+
+ - Work order BT-S8-8-2's invoice is ticked.
+Step 5:
+
+ - Work order BT-S8-8-1's page reads, left to right: "Customer" with "BT-S8-8 Customer" and its address, left aligned; "Bill To" with "BT-S8-8 Payer", its text centered; "Remit Payment To" with Location A's Remit To details, right aligned.
+ - Work order BT-S8-8-2's page has no Customer block: its "Bill To" block names "BT-S8-8 Payer", with "Remit Payment To" on the right.
+ - On both pages the right-hand heading reads "Remit Payment To", not "Remit payment to".
+
+### item 296725 · case 10000766 · A self-billed invoice keeps one joined Bill To and Remit box
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the work orders below were created on "Location A".
+ - Two customers exist that no other test uses: "BT-S8-9 Payer", which bills itself, and "BT-S8-9 Customer", each with a full address on file.
+ - Work order BT-S8-9-1 for "BT-S8-9 Payer" exists, invoiced, billing itself; it is the baseline.
+ - Work order BT-S8-9-2 for "BT-S8-9 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-9 Payer" before it was invoiced.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+
+v5-legacy-invoice-2-one-party-remit.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-9-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S8-9-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-9-1's invoice.
+Step 2:
+
+ - The address row holds one box with the Bill To ("BT-S8-9 Payer" and its address) and Remit Payment To (Location A's Remit To details) joined, with a divider between them. No "CUSTOMER" box prints.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-9-2's invoice.
+Step 4:
+
+ - The row holds three separate boxes, "CUSTOMER" with "BT-S8-9 Customer", then "BILL TO" with "BT-S8-9 Payer", then "REMIT PAYMENT TO" rightmost with the same Location A details as in step 2.
+
+### item 296726 · case 10001759 · An invoice keeps its saved customer name and address after a rename
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Three customers exist that no other test uses: "BT-S8-4 Customer" with Address 1 "100 First Avenue", "BT-S8-4 Payer", and "BT-S8-4 Other", which bills itself, with Address 1 "300 Third Avenue".
+ - Work order BT-S8-4 for "BT-S8-4 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-4 Payer" before it was invoiced.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open the customer page of "BT-S8-4 Customer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the name to "BT-S8-4 Renamed".
+ - Change "Address 1" to "200 Second Avenue".
+ - Click "Save".
+ - Open work order BT-S8-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - On work order BT-S8-4's Customer card, click "Change Customer" (the two arrows at the top right of the card).
+ - In the Change Customer window, pick "BT-S8-4 Other" in the Customer field.
+ - Click "Update Customer".
+ - Click the print icon ("Print") on the Finance tab again; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The Customer block prints "BT-S8-4 Customer" and "100 First Avenue"; the Bill To block prints "BT-S8-4 Payer".
+Step 3:
+
+ - The customer page opens.
+Step 4:
+
+ - The Edit Customer window opens.
+Step 5:
+
+ - The name field reads "BT-S8-4 Renamed".
+Step 6:
+
+ - "Address 1" reads "200 Second Avenue".
+Step 7:
+
+ - The customer's page shows "BT-S8-4 Renamed" with "200 Second Avenue".
+Step 8:
+
+ - The Finance tab shows the invoice.
+Step 9:
+
+ - The Customer block still prints "BT-S8-4 Customer" and "100 First Avenue"; "BT-S8-4 Renamed" and "200 Second Avenue" are not on the invoice.
+Step 10:
+
+ - The Change Customer window opens.
+Step 11:
+
+ - "BT-S8-4 Other" is picked.
+Step 12:
+
+ - Work order BT-S8-4's Customer card now shows "BT-S8-4 Other".
+Step 13:
+
+ - The Customer block still prints "BT-S8-4 Customer" and "100 First Avenue", and the Bill To block still prints "BT-S8-4 Payer". "BT-S8-4 Other" and "300 Third Avenue" are not on the invoice.
+
+### item 296727 · case 10005175 · A self-billed invoice keeps one Bill To block after Change Customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Two customers exist that no other test uses, each billing itself and with a full address on file: "BT-S8-14 Solo" and "BT-S8-14 Other".
+ - Work order BT-S8-14 for "BT-S8-14 Solo" exists, invoiced, whose Customer card "Bill To" field read "This customer" when it was invoiced, so its invoice bills itself.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+
+v5-modern-invoice-1-one-party-no-remit.png
+STEPS:
+- Open work order BT-S8-14's Finance tab.
+ - Open the invoice's PDF.
+ - On work order BT-S8-14's Customer card, click "Change Customer" (the two arrows at the top right of the card).
+ - Pick "BT-S8-14 Other".
+ - Confirm the change.
+ - Open the invoice's PDF again.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row has one Bill To block naming "BT-S8-14 Solo" with its address, and no block headed "Customer".
+Step 3:
+
+ - The Change Customer window opens.
+Step 4:
+
+ - "BT-S8-14 Other" is picked.
+Step 5:
+
+ - Work order BT-S8-14's Customer card now shows "BT-S8-14 Other".
+Step 6:
+
+ - The address row still has one Bill To block naming "BT-S8-14 Solo" and no block headed "Customer"; "BT-S8-14 Other" is not on the invoice.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296728 · case 10005176 · A payer with the same name as the customer still gets a separate Customer block
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Two customers exist that no other test uses: "BT-S8-13 Twin Fleet" with Address 1 "1 North Street" (below, the customer) and "BT-S8-13 Twin Fleet Payer" with Address 1 "2 South Street" (below, the payer).
+ - Work order BT-S8-13 for the customer had its Customer card "Bill To" field set to "BT-S8-13 Twin Fleet Payer"; the payer was then renamed in Edit Customer to "BT-S8-13 Twin Fleet", and only then was work order BT-S8-13 invoiced, so the invoice saved the same name for both.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-13's Finance tab.
+ - Open the invoice's PDF.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row shows a "Customer" block with "BT-S8-13 Twin Fleet" and "1 North Street", and beside it the "Bill To" block with "BT-S8-13 Twin Fleet" and "2 South Street".
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296729 · case 10000926 · Modern prints no Remit Payment To box when the location has no Remit To
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location B" has no Remit To set. You are on "Location B", and the work orders below were created on "Location B".
+ - Three customers exist that no other test uses: "BT-S8-2 Customer" and "BT-S8-2 Payer", each with a full address on file, and "BT-S8-2 Solo", which bills itself, with a full address on file.
+ - Work order BT-S8-2-1 for "BT-S8-2 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-2 Payer" before it was invoiced.
+ - Work order BT-S8-2-2 for "BT-S8-2 Solo" exists, invoiced, whose "Bill To" field reads "This customer", so its invoice bills itself.
+Attached pictures
+v5-modern-invoice-3-paid-by-other-no-remit.png
+
+v6-legacy-invoice-3-paid-by-other-no-remit.png
+
+v5-modern-invoice-1-one-party-no-remit.png
+
+v5-legacy-invoice-1-one-party-no-remit.png
+STEPS:
+- Open work order BT-S8-2-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S8-2-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-2-1's invoice.
+Step 2:
+
+ - The address row holds two separate boxes: "CUSTOMER" with "BT-S8-2 Customer" and its address, then "BILL TO" with "BT-S8-2 Payer". No Remit Payment To box prints.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-2-2's invoice.
+Step 4:
+
+ - The address row holds one Bill To block naming "BT-S8-2 Solo" with its address. No Customer block and no Remit Payment To prints.
+
+### item 296730 · case 10000935 · A batch invoice prints no Remit Payment To when the location has no Remit To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - "Location B" has no Remit To set. You are on "Location B", and the work orders below were created on "Location B".
+ - Two customers exist that no other test uses: "BT-S8-10 Payer", which bills itself, and "BT-S8-10 Customer", each with a full address on file.
+ - Work order BT-S8-10-1 for "BT-S8-10 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-10 Payer" before it was invoiced.
+ - Work order BT-S8-10-2 for "BT-S8-10 Payer" exists, invoiced, billing itself.
+Attached pictures
+v5-modern-invoice-3-paid-by-other-no-remit.png
+
+v6-legacy-invoice-3-paid-by-other-no-remit.png
+STEPS:
+- Open the customer page of "BT-S8-10 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click its Invoices tab.
+ - Tick work order BT-S8-10-1's invoice.
+ - Tick work order BT-S8-10-2's invoice.
+ - Print the ticked invoices as one batch invoice.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S8-10 Payer" opens.
+Step 2:
+
+ - The Invoices tab lists both invoices.
+Step 3:
+
+ - Work order BT-S8-10-1's invoice is ticked.
+Step 4:
+
+ - Work order BT-S8-10-2's invoice is ticked.
+Step 5:
+
+ - Work order BT-S8-10-1's page shows a "Customer" block with "BT-S8-10 Customer" and its address, then the "Bill To" block with "BT-S8-10 Payer". No Remit Payment To block prints.
+ - Work order BT-S8-10-2's page shows one "Bill To" block naming "BT-S8-10 Payer", with no Customer block and no Remit Payment To block.
+
+### item 296731 · case 10000767 · An invoice created before the release prints no Customer block after it
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Customer "BT-REL-9 Payer" is the staging customer "Test-SV-12289 BT-REL-9 Payer", phone (403) 555 - 0309, billing itself. Work order BT-REL-9 is its work order S2-43576, invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43576, invoice date Dec 9, 2026, total $105.00.
+ - Its invoice PDF was saved on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): the file "BT-REL-9-invoice-before.pdf" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository). It shows one "BILL TO" block naming "Test-SV-12289 BT-REL-9 Payer" and no "Customer" block.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+
+v5-legacy-invoice-2-one-party-remit.png
+STEPS:
+- Open work order BT-REL-9's Finance tab.
+ - Open the invoice's PDF.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row has no block headed "Customer": a single "Bill To" block names "BT-REL-9 Payer", as in the PDF saved before the release.
+ - The screenshot shows both the address row and the saved PDF.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296732 · case 10001762 · Design: Long and special-character names stay inside their address blocks
+PRE:
+- Sign in as an Admin (steps 5 and 8 switch the organization's document design setting; the other steps need 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data').
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - "Location A" has a Remit To set. You are on "Location A", and the work orders below were created on "Location A".
+ - A customer that no other test uses, "BT-S8-12 NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (below, the long customer), has Address 1 "8237 Brittney Divide Apartment 463", Address 2 "Building 891 Rear Entrance", city "Walshhaven", province British Columbia, postal code "P5H 7C4".
+ - A customer that no other test uses, "BT-S8-12 A&B O'Neil [less-than sign]1[greater-than sign] & Sons" with one double-quote character typed at the end of its name (below, the special-character customer), has a full address on file.
+ - A customer that no other test uses, "BT-S8-12 PrairieRoseOilfieldServicesandHeavyHaulPartnersEast" (below, the long payer), has a full address on file.
+ - If a name field stops before the end of a name, use the longest name it takes.
+ - Work order BT-S8-12-1 for the long customer and work order BT-S8-12-2 for the special-character customer exist, both invoiced, each with its Customer card "Bill To" field set to the long payer before it was invoiced.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+
+v6-legacy-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-12-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S8-12-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Set the organization's document design setting to legacy.
+ - Open work order BT-S8-12-1's invoice PDF again.
+ - Open work order BT-S8-12-2's invoice PDF again.
+ - Set the organization's document design setting back to modern.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-12-1's invoice.
+Step 2:
+
+ - The long customer's name and every address line stay inside the Customer box, and the long payer's name stays inside the Bill To box: no text runs into the box beside it or past the page's edge, and the postal code "P5H 7C4" is not split across lines.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-12-2's invoice.
+Step 4:
+
+ - The Customer box shows the special-character customer's name exactly as saved: &, ', [less-than sign], [greater-than sign] and the double quote appear as typed, not changed into other characters or codes.
+Step 5:
+
+ - The setting reads legacy.
+Step 6:
+
+ - The long customer's name and address stay inside the left block and the long payer's centered text stays inside the middle block: neither overlaps the other or the "Remit Payment To" block, and nothing runs past the page's edge.
+Step 7:
+
+ - The special-character customer's name shows exactly as saved, with &, ', [less-than sign], [greater-than sign] and the double quote as typed.
+Step 8:
+
+ - The setting reads modern again.
+
+### item 296733 · case 10005333 · Legacy invoice billed to someone else prints Customer, centered Bill To, Remit
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location A" has a Remit To set. You are on "Location A", and the work order below was created on "Location A".
+ - Two customers exist that no other test uses: "BT-S8-15 Customer" and "BT-S8-15 Payer".
+ - "BT-S8-15 Customer" has phone "555-0151" and the address Address 1 "8237 Brittney Divide", Address 2 "Apt. 891", city "Walshhaven", province British Columbia, postal code "P5H 7C4". It has an asset with Unit "BT-S8-15 Unit".
+ - "BT-S8-15 Payer" has phone "555-0152" and a full address on file.
+ - Work order BT-S8-15 for "BT-S8-15 Customer" on "BT-S8-15 Unit" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-15 Payer" before it was invoiced.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-15's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The address row reads, left to right: a "Customer" block, left aligned; the "Bill To" block with "BT-S8-15 Payer" and its address, its text centered; and the "Remit Payment To" block with Location A's Remit To details, right aligned.
+ - The Customer block prints, line by line, "BT-S8-15 Customer", "8237 Brittney Divide", "Apt. 891", then Walshhaven, British Columbia and "P5H 7C4" in the same format as the last address line of the Bill To block beside it.
+ - The right-hand heading reads "Remit Payment To", not "Remit payment to".
+ - Neither the Customer block nor the Bill To block prints a phone: "555-0151" and "555-0152" are not in the address row.
+ - The Customer block does not print "BT-S8-15 Unit"; the table below the address row prints it. No Ship To block or banner prints.
+
+### item 296734 · case 10005334 · Legacy estimate billed to someone else prints Customer, centered Bill To, Remit
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location A" has a Remit To set. You are on "Location A", and the work order below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-16 Customer" and "BT-S8-16 Payer", each with a full address on file. "BT-S8-16 Customer" has an asset.
+ - Work order BT-S8-16 for "BT-S8-16 Customer" exists in Approved, so it has an estimate, and its Customer card "Bill To" field is set to "BT-S8-16 Payer".
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+before-p4-legacy-estimate-billed-to-other.png
+STEPS:
+- Open work order BT-S8-16's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the estimate.
+Step 2:
+
+ - The row reads, left to right: "Customer" with "BT-S8-16 Customer" and its address, left aligned; "Bill To" with "BT-S8-16 Payer", its text centered; "Remit Payment To" with Location A's Remit To details, right aligned.
+ - The right-hand heading reads "Remit Payment To", not "Remit payment to".
+
+### item 296735 · case 10005335 · An estimate's Customer block shows the customer's current address
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Two customers exist that no other test uses: "BT-S8-17 Customer", with Address 1 "100 First Avenue" and an asset, and "BT-S8-17 Payer", with a full address on file.
+ - Work order BT-S8-17 for "BT-S8-17 Customer" exists in Approved, so it has an estimate, and its Customer card "Bill To" field is set to "BT-S8-17 Payer".
+Attached pictures
+v5-modern-estimate-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S8-17's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+ - Open the customer page of "BT-S8-17 Customer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change "Address 1" to "200 Second Avenue".
+ - Click "Save".
+ - Open work order BT-S8-17's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the estimate's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the estimate.
+Step 2:
+
+ - The Customer block prints "BT-S8-17 Customer" and "100 First Avenue".
+Step 3:
+
+ - The customer page opens.
+Step 4:
+
+ - The Edit Customer window opens with "Address 1" reading "100 First Avenue".
+Step 5:
+
+ - "Address 1" reads "200 Second Avenue".
+Step 6:
+
+ - The window closes and the customer page shows "200 Second Avenue".
+Step 7:
+
+ - The Finance tab shows the estimate.
+Step 8:
+
+ - The Customer block now prints "200 Second Avenue"; "100 First Avenue" is no longer on the estimate.
+
+### item 296736 · case 10005336 · Legacy part sale invoice with a vehicle prints the Customer block without unit
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location A" has a Remit To set. You are on "Location A", and the part sale below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-18 Customer" and "BT-S8-18 Payer", each with a full address on file.
+ - "BT-S8-18 Customer" has a vehicle with Unit "BT-S8-18 Unit", Year 2011, Make "Hyundai", Model "Santa Fe".
+ - Part sale BT-S8-18 for "BT-S8-18 Customer" exists with "BT-S8-18 Unit" attached, invoiced, whose Customer card "Bill To" field was set to "BT-S8-18 Payer" before it was invoiced.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+before-p4-legacy-part-sale-with-vehicle.png
+STEPS:
+- Open part sale BT-S8-18's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The row reads "Customer" with "BT-S8-18 Customer" on the left, "Bill To" with "BT-S8-18 Payer" in the middle with its text centered, and "Remit Payment To" on the right, right aligned.
+ - The Customer block does not print "BT-S8-18 Unit", 2011, "Hyundai" or "Santa Fe".
+
+### item 296737 · case 10005337 · Legacy part sale invoice without a vehicle prints the three address blocks
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location A" has a Remit To set. You are on "Location A", and the part sale below was created on "Location A".
+ - Two customers exist that no other test uses, "BT-S8-19 Customer" and "BT-S8-19 Payer", each with a full address on file.
+ - Part sale BT-S8-19 for "BT-S8-19 Customer" exists with no vehicle attached, invoiced, whose Customer card "Bill To" field was set to "BT-S8-19 Payer" before it was invoiced.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+before-p4-legacy-part-sale-no-vehicle.png
+STEPS:
+- Open part sale BT-S8-19's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The row reads "Customer" with "BT-S8-19 Customer" on the left, left aligned, "Bill To" with "BT-S8-19 Payer" in the middle with its text centered, and "Remit Payment To" on the right, right aligned.
+
+### item 296738 · case 10005338 · On legacy a Customer block moves no existing block and Remit stays in place
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location A" has a Remit To set. You are on "Location A", and the work orders below were created on "Location A".
+ - Two customers exist that no other test uses: "BT-S8-20 Payer", which bills itself, and "BT-S8-20 Customer", each with a full address on file.
+ - Work order BT-S8-20-1 for "BT-S8-20 Payer" exists, invoiced, billing itself; it is the baseline.
+ - Work order BT-S8-20-2 for "BT-S8-20 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-20 Payer" before it was invoiced.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+v5-legacy-invoice-2-one-party-remit.png
+
+before-p4-legacy-invoice-billed-to-other.png
+STEPS:
+- Open work order BT-S8-20-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S8-20-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-20-1's invoice.
+Step 2:
+
+ - The "Bill To" block naming "BT-S8-20 Payer" is on the left and the block headed "Remit Payment To" is on the right. No Customer block prints.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-20-2's invoice.
+Step 4:
+
+ - A "Customer" block with "BT-S8-20 Customer" is on the left, the "Bill To" block naming "BT-S8-20 Payer" is in the middle with its text centered, and "Remit Payment To" is in the same right-hand place as in step 2, right aligned, with the same details and heading.
+ - Apart from the address row, every other block on the page (shop header, invoice number and dates, the line tables, totals) is in the same place with the same headings as on work order BT-S8-20-1's PDF in step 2, and no heading that printed in step 2 is missing.
+
+### item 296739 · case 10005339 · Legacy fills Remit Payment To with the shop's details when no Remit To is set
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - "Location B" has no Remit To set. You are on "Location B", and the work orders below were created on "Location B".
+ - Three customers exist that no other test uses: "BT-S8-21 Customer" and "BT-S8-21 Payer", each with a full address on file, and "BT-S8-21 Solo", which bills itself, with a full address on file.
+ - Work order BT-S8-21-1 for "BT-S8-21 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-21 Payer" before it was invoiced.
+ - Work order BT-S8-21-2 for "BT-S8-21 Solo" exists, invoiced, whose "Bill To" field reads "This customer", so its invoice bills itself.
+Attached pictures
+v6-legacy-invoice-3-paid-by-other-no-remit.png
+
+v5-legacy-invoice-1-one-party-no-remit.png
+STEPS:
+- Open work order BT-S8-21-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-S8-21-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows work order BT-S8-21-1's invoice.
+Step 2:
+
+ - The address row reads, left to right: the "Customer" block with "BT-S8-21 Customer", left aligned; the "Bill To" block with "BT-S8-21 Payer", its text centered; and "Remit Payment To" on the right, right aligned, filled with the shop's own details.
+Step 3:
+
+ - The Finance tab shows work order BT-S8-21-2's invoice.
+Step 4:
+
+ - The "Bill To" block naming "BT-S8-21 Solo" is on the left and "Remit Payment To" on the right, filled with the shop's own details. No Customer block prints.
+
+### item 309184 · case 10005478 · Modern invoice keeps province and postal code together in every block
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at "BT-S8-22 Coast".
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is modern.
+ - Have a location created for this test, "BT-S8-22 Coast", that your user can work at, with a Remit To set whose address has the city "Port Peterchester Heights North", province British Columbia and postal code "V8W 1N6". Work at "BT-S8-22 Coast"; the work order below is created there.
+ - Have a customer created for this test, "BT-S8-22 Customer", with Address 1 "8237 Brittney Divide Industrial Park Access Road", city "Port Peterchester Heights North", province British Columbia, postal code "P5H 7C4", and an asset "BT-S8-22 Unit".
+ - Have a customer created for this test, "BT-S8-22 Payer", with Address 1 "4100 South Lake Tahoe Boulevard Building C", city "South Lake Tahoe Junction Crossing", state California, ZIP code "96150-1234".
+ - Work order BT-S8-22 for "BT-S8-22 Customer" on "BT-S8-22 Unit" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-22 Payer" before it was invoiced.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+
+after-p4-modern-postal-together.png
+STEPS:
+- Open work order BT-S8-22's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - In the Customer block, "British Columbia" and "P5H 7C4" print together on one line: no line break falls inside either of them or between them. Where the address line is too long, it breaks before "British Columbia".
+ - In the Bill To block, "California" and "96150-1234" print together on one line, with no line break inside or between them.
+ - In the Remit Payment To block, "British Columbia" and "V8W 1N6" print together on one line, with no line break inside or between them.
+
+### item 309185 · case 10005479 · Legacy invoice keeps province and postal code together in every block
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at "BT-S8-23 Coast".
+ - Make sure the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts) is legacy.
+ - Have a location created for this test, "BT-S8-23 Coast", that your user can work at, with a Remit To set whose address has the city "Port Peterchester Heights North", province British Columbia and postal code "V8W 1N6". Work at "BT-S8-23 Coast"; the work order below is created there.
+ - Have a customer created for this test, "BT-S8-23 Customer", with Address 1 "8237 Brittney Divide Industrial Park Access Road", city "Port Peterchester Heights North", province British Columbia, postal code "P5H 7C4", and an asset "BT-S8-23 Unit".
+ - Have a customer created for this test, "BT-S8-23 Payer", with Address 1 "4100 South Lake Tahoe Boulevard Building C", city "South Lake Tahoe Junction Crossing", state California, ZIP code "96150-1234".
+ - Work order BT-S8-23 for "BT-S8-23 Customer" on "BT-S8-23 Unit" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S8-23 Payer" before it was invoiced.
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+
+after-p4-legacy-postal-together.png
+STEPS:
+- Open work order BT-S8-23's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - In the Customer block, "British Columbia" and "P5H 7C4" print together on one line: no line break falls inside either of them or between them. Where the address line is too long, it breaks before "British Columbia".
+ - In the Bill To block, "California" and "96150-1234" print together on one line, with no line break inside or between them.
+ - In the Remit Payment To block, "British Columbia" and "V8W 1N6" print together on one line, with no line break inside or between them.

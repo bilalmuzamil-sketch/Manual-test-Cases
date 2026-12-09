@@ -1,0 +1,602 @@
+### item 296673 · case 10000719 · Change Customer moves a self-billed work order to the new customer's default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S6-1 Old", "BT-S6-1 New With Default" and "BT-S6-1 Default Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-1 Default Payer" on "BT-S6-1 New With Default"; "BT-S6-1 Old" has none.
+ - Have an Estimate work order for "BT-S6-1 Old" that bills itself ("Bill To" reads "This customer") (work order BT-S6-1).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo-self-card.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S6-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-1 New With Default" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-1 opens for "BT-S6-1 Old".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-1 New With Default" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-1 New With Default" as the customer, and "Bill To" reads "BT-S6-1 Default Payer".
+
+### item 296674 · case 10000721 · A Bill To from the old customer's default follows to the new customer's default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have four customers created for this test: "BT-S6-2 Old", "BT-S6-2 Old Payer", "BT-S6-2 New With Default" and "BT-S6-2 New Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-2 Old Payer" on "BT-S6-2 Old", and as "BT-S6-2 New Payer" on "BT-S6-2 New With Default".
+ - Have an Estimate work order for "BT-S6-2 Old" created after its default was saved, so its "Bill To" is "BT-S6-2 Old Payer" from the default (work order BT-S6-2).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S6-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-2 New With Default" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-2 opens for "BT-S6-2 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-2 Old Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-2 New With Default" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-2 New With Default" as the customer, and "Bill To" reads "BT-S6-2 New Payer".
+
+### item 296675 · case 10000722 · Change Customer on an invoiced work order: the invoice keeps the old payer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and reverse invoices.
+ - Have four customers created for this test: "BT-S6-7 Old", "BT-S6-7 Old Payer", "BT-S6-7 New" and "BT-S6-7 New Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-7 Old Payer" on "BT-S6-7 Old", and as "BT-S6-7 New Payer" on "BT-S6-7 New".
+ - Have a work order for "BT-S6-7 Old" created after its default was saved (so its "Bill To" is "BT-S6-7 Old Payer"), invoiced with no payment, deposit or credit applied (work order BT-S6-7).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S6-7 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-7 New" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Close the printed document.
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Reverse" in the Warning window.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-7 opens for "BT-S6-7 Old" with status Invoiced.
+Step 2:
+
+ - "Bill To" reads "BT-S6-7 Old Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-7 New" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-7 New" as the customer.
+ - The locked "Bill To" field still reads "BT-S6-7 Old Payer", the invoice's Bill To.
+Step 6:
+
+ - The Finance tab shows the invoice.
+Step 7:
+
+ - The invoice's "Bill To" block still names "BT-S6-7 Old Payer".
+Step 8:
+
+ - The Finance tab shows again.
+Step 9:
+
+ - Reverse asks to confirm.
+Step 10:
+
+ - The invoice is removed and work order BT-S6-7 is back in Complete.
+ - The "Bill To" field now reads "BT-S6-7 New Payer" and can be changed.
+Step 11:
+
+ - A new invoice is created.
+Step 12:
+
+ - The new invoice's "Bill To" block names "BT-S6-7 New Payer".
+
+### item 296676 · case 10000723 · Change Customer keeps a Bill To that was picked on purpose
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have four customers created for this test: "BT-S6-3 Old", "BT-S6-3 Picked Payer", "BT-S6-3 New With Default" and "BT-S6-3 Default Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-3 Default Payer" on "BT-S6-3 New With Default"; "BT-S6-3 Old" has none.
+ - Have an Estimate work order for "BT-S6-3 Old" whose "Bill To" was picked as "BT-S6-3 Picked Payer" on its Customer card (work order BT-S6-3).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo79-card.png
+
+after-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S6-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-3 New With Default" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-3 opens for "BT-S6-3 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-3 Picked Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-3 New With Default" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-3 New With Default" as the customer, and "Bill To" still reads "BT-S6-3 Picked Payer", not "BT-S6-3 Default Payer".
+
+### item 296677 · case 10000725 · With a deposit held, Change Customer goes through when the Bill To stays
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S6-4 Old", "BT-S6-4 Picked Payer" and "BT-S6-4 New". None has a saved "Bill Invoices To".
+ - Have an Approved work order for "BT-S6-4 Old" whose "Bill To" was picked as "BT-S6-4 Picked Payer" on its Customer card, holding one $10.00 deposit taken on its Finance tab after the Bill To was picked (work order BT-S6-4).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p3-deposits-card.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-S6-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-4 New" in the Customer field.
+ - Click "Update Customer".
+ - Open the customer page of "BT-S6-4 Picked Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open its Deposits tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-4 opens for "BT-S6-4 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-4 Picked Payer", read-only, and the "Change Customer" button is enabled.
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-4 New" is picked.
+Step 5:
+
+ - The change goes through: the Customer card shows "BT-S6-4 New" as the customer, and "Bill To" still reads "BT-S6-4 Picked Payer".
+Step 6:
+
+ - The customer page of "BT-S6-4 Picked Payer" opens.
+Step 7:
+
+ - The Deposits tab lists the $10.00 deposit.
+
+### item 296678 · case 10000727 · After Change Customer and Reverse, invoicing again bills the new customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse the invoice), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data', at the test location.
+ - Have two customers created for this test, "BT-S6-16 Old" and "BT-S6-16 New", both billing themselves (no saved "Bill Invoices To").
+ - Have a work order for "BT-S6-16 Old" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S6-16).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+v5-modern-invoice-2-one-party-remit.png
+STEPS:
+- Open work order BT-S6-16 (type its number in the search box at the top of the page and click its row in the results).
+ - Click Change Customer (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-16 New" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Reverse" in the Warning window.
+ - Click Create Invoice.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-16 opens for "BT-S6-16 Old".
+Step 2:
+
+ - The customer picker opens.
+Step 3:
+
+ - "BT-S6-16 New" is picked.
+Step 4:
+
+ - The work order's customer is "BT-S6-16 New".
+Step 5:
+
+ - The existing invoice's Bill To block still names "BT-S6-16 Old": the invoice keeps its Bill To.
+Step 6:
+
+ - A window asks you to confirm the reverse.
+Step 7:
+
+ - The invoice is removed and work order BT-S6-16 goes back to Complete.
+Step 8:
+
+ - The new invoice's Bill To block names "BT-S6-16 New": invoicing again bills the new customer.
+
+### item 296679 · case 10000728 · Invoiced, picked Bill To: Change Customer keeps the payer on both invoices
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and reverse invoices.
+ - Have three customers created for this test: "BT-S6-6 Old", "BT-S6-6 Picked Payer" and "BT-S6-6 New". None has a saved "Bill Invoices To".
+ - Have a work order for "BT-S6-6 Old" whose "Bill To" was picked as "BT-S6-6 Picked Payer" on its Customer card, then invoiced with no payment, deposit or credit applied (work order BT-S6-6).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S6-6 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-6 New" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Close the printed document.
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Reverse" in the Warning window.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-6 opens for "BT-S6-6 Old" with status Invoiced.
+Step 2:
+
+ - "Bill To" reads "BT-S6-6 Picked Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-6 New" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-6 New" as the customer, and "Bill To" still reads "BT-S6-6 Picked Payer".
+Step 6:
+
+ - The Finance tab shows the invoice.
+Step 7:
+
+ - The invoice's "Bill To" block still names "BT-S6-6 Picked Payer", and its "Customer" block names "BT-S6-6 Old".
+Step 8:
+
+ - The Finance tab shows again.
+Step 9:
+
+ - Reverse asks to confirm.
+Step 10:
+
+ - The invoice is removed and work order BT-S6-6 is back in Complete.
+Step 11:
+
+ - A new invoice is created.
+Step 12:
+
+ - The new invoice's "Bill To" block names "BT-S6-6 Picked Payer", and its "Customer" block names "BT-S6-6 New".
+
+### item 296680 · case 10005173 · With a deposit held, a contact-only Change Customer goes through
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "BT-S6-8 Old", with two contacts, "BT-S6-8 Contact 1" and "BT-S6-8 Contact 2", and no saved "Bill Invoices To".
+ - Have an Approved work order for "BT-S6-8 Old" with contact "BT-S6-8 Contact 1", billing that customer itself, holding one $10.00 deposit taken on its Finance tab (work order BT-S6-8).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p3-deposits-card.png
+STEPS:
+- Open work order BT-S6-8.
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick contact "BT-S6-8 Contact 2", keeping "BT-S6-8 Old" as the customer.
+ - Confirm the change.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-8 opens for "BT-S6-8 Old".
+Step 2:
+
+ - The Customer card shows contact "BT-S6-8 Contact 1", "Bill To" reads "This customer", and the "Change Customer" button is enabled.
+Step 3:
+
+ - The customer picker opens with "BT-S6-8 Old" picked.
+Step 4:
+
+ - "BT-S6-8 Contact 2" is picked.
+Step 5:
+
+ - The change goes through with no error. The Customer card shows contact "BT-S6-8 Contact 2" and "Bill To" still reads "This customer".
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296681 · case 10005174 · Change Customer on a part sale moves a default Bill To to the new default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have four customers created for this test: "BT-S6-9 Old", "BT-S6-9 Old Payer", "BT-S6-9 New" and "BT-S6-9 New Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-9 Old Payer" on "BT-S6-9 Old", and as "BT-S6-9 New Payer" on "BT-S6-9 New".
+ - Have an open part sale for "BT-S6-9 Old", created after its default was saved, so its "Bill To" is "BT-S6-9 Old Payer" (part sale BT-S6-9).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S6-9.
+ - Expand the Customer card.
+ - Click "Change Customer".
+ - Pick "BT-S6-9 New".
+ - Confirm the change.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S6-9 opens for "BT-S6-9 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-9 Old Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-9 New" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-9 New" as the customer, and "Bill To" reads "BT-S6-9 New Payer".
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296682 · case 10005318 · Change Customer to a customer with no default keeps the work order self-billed
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S6-10 Old" and "BT-S6-10 New Self", neither with a saved "Bill Invoices To".
+ - Have an Estimate work order for "BT-S6-10 Old" that bills itself (work order BT-S6-10).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo-self-card.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S6-10 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-10 New Self" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-10 opens for "BT-S6-10 Old".
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-10 New Self" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-10 New Self" as the customer, and "Bill To" reads "This customer".
+
+### item 296683 · case 10005319 · A Bill To from the old default goes to a new customer that has no default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S6-11 Old", "BT-S6-11 Old Payer" and "BT-S6-11 New Self".
+ - Have "Bill Invoices To" saved as "BT-S6-11 Old Payer" on "BT-S6-11 Old"; "BT-S6-11 New Self" has none.
+ - Have an Estimate work order for "BT-S6-11 Old" created after its default was saved, so its "Bill To" is "BT-S6-11 Old Payer" (work order BT-S6-11).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S6-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-11 New Self" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-11 opens for "BT-S6-11 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-11 Old Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-11 New Self" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-11 New Self" as the customer, and "Bill To" reads "This customer".
+
+### item 296684 · case 10005320 · Changing to the customer that was the picked Bill To makes it self-billed
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S6-12 Old" and "BT-S6-12 Second Pick", neither with a saved "Bill Invoices To".
+ - Have an Estimate work order for "BT-S6-12 Old" whose "Bill To" was picked as "BT-S6-12 Second Pick" on its Customer card (work order BT-S6-12).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo79-card.png
+
+after-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S6-12 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-12 Second Pick" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-12 opens for "BT-S6-12 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-12 Second Pick".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-12 Second Pick" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-12 Second Pick" as the customer, and "Bill To" reads "This customer".
+
+### item 296685 · case 10005321 · With a deposit held, Change Customer is refused when the Bill To would change
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S6-13 Old" and "BT-S6-13 New", neither with a saved "Bill Invoices To".
+ - Have an Approved work order for "BT-S6-13 Old" that bills itself, holding one $10.00 deposit taken on its Finance tab (work order BT-S6-13).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p3-deposits-card.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-S6-13 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-13 New" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-13 opens for "BT-S6-13 Old".
+Step 2:
+
+ - "Bill To" reads "This customer" and the "Change Customer" button is enabled.
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-13 New" is picked.
+Step 5:
+
+ - The change is refused with an error message.
+ - The Customer card still shows "BT-S6-13 Old" as the customer and "Bill To" still reads "This customer".
+
+### item 296686 · case 10005322 · Invoiced self-billed work order stays self-billed after Change Customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse the invoice), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data'.
+ - Have three customers created for this test: "BT-S6-14 Old", "BT-S6-14 New With Default" and "BT-S6-14 Default Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-14 Default Payer" on "BT-S6-14 New With Default"; "BT-S6-14 Old" has none.
+ - Have a work order for "BT-S6-14 Old" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S6-14).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S6-14 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S6-14 New With Default" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Reverse" in the Warning window.
+ - Expand the Customer card.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S6-14 opens for "BT-S6-14 Old" with status Invoiced.
+Step 2:
+
+ - The customer picker opens.
+Step 3:
+
+ - "BT-S6-14 New With Default" is picked.
+Step 4:
+
+ - The work order's customer is "BT-S6-14 New With Default".
+Step 5:
+
+ - The invoice's "Bill To" block still names "BT-S6-14 Old".
+Step 6:
+
+ - A window asks you to confirm the reverse.
+Step 7:
+
+ - The invoice is removed and work order BT-S6-14 is back in Complete.
+Step 8:
+
+ - "Bill To" reads "This customer", not "BT-S6-14 Default Payer".
+Step 9:
+
+ - A new invoice is created.
+Step 10:
+
+ - The new invoice's "Bill To" block names "BT-S6-14 New With Default", not "BT-S6-14 Default Payer".
+
+### item 296687 · case 10005323 · Change Customer on a part sale keeps a Bill To picked on purpose
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have four customers created for this test: "BT-S6-15 Old", "BT-S6-15 New", "BT-S6-15 New Payer" and "BT-S6-15 Picked Payer".
+ - Have "Bill Invoices To" saved as "BT-S6-15 New Payer" on "BT-S6-15 New".
+ - Have an open part sale for "BT-S6-15 Old" whose "Bill To" was picked as "BT-S6-15 Picked Payer" on its Customer card (part sale BT-S6-15).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S6-15 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - Click "Change Customer".
+ - In the Change Customer window, pick "BT-S6-15 New" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S6-15 opens for "BT-S6-15 Old".
+Step 2:
+
+ - "Bill To" reads "BT-S6-15 Picked Payer".
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S6-15 New" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S6-15 New" as the customer, and "Bill To" still reads "BT-S6-15 Picked Payer", not "BT-S6-15 New Payer".

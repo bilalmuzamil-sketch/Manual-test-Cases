@@ -1,0 +1,268 @@
+### item 296798 · case 10000832 · The payer's portal contact can pay its invoice and sees no other job
+PRE:
+- The customer portal runs the release with Bill To support, and the shop uses it.
+ - Two customers exist that no other test uses: "BT-S16-1 Fleet", the customer the work is for, with an asset "BT-S16-1 Unit", and "BT-S16-1 Payer" with a contact "BT-S16-1 Payer Contact" who can sign in to the customer portal.
+ - Work order BT-S16-1-1, for "BT-S16-1 Fleet" on "BT-S16-1 Unit", is invoiced for $150.00, unpaid, billed to "BT-S16-1 Payer".
+ - Work order BT-S16-1-2, for "BT-S16-1 Fleet" on a second asset "BT-S16-1 Other Unit", is invoiced and bills itself, so the customer has another job and asset the payer must not see.
+STEPS:
+- Sign in to the customer portal as "BT-S16-1 Payer Contact".
+ - Open the list of invoices and jobs.
+ - Open work order BT-S16-1-1's invoice.
+ - Click "Pay".
+EXPECTED:
+Step 1:
+
+ - The portal opens for "BT-S16-1 Payer Contact".
+Step 2:
+
+ - Work order BT-S16-1-1's invoice is listed. Work order BT-S16-1-2 is not listed, and "BT-S16-1 Other Unit" is not shown anywhere in the portal.
+Step 3:
+
+ - The $150.00 invoice for work order BT-S16-1-1 shows with a "Pay" button.
+Step 4:
+
+ - The payment form for $150.00 opens.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296799 · case 10000838 · A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab
+PRE:
+- The customer portal release with Bill To support is live.
+ - The shop uses the customer portal.
+ - Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take deposits and take payments.
+ - Two customers exist that no other test uses: "BT-S16-5 Fleet", the customer the work is for, and "BT-S16-5 Payer".
+ - Work order BT-S16-5, for "BT-S16-5 Fleet", is Approved, billed to "BT-S16-5 Payer", with no deposit taken.
+ - A second browser (or a private window) is open for the portal payment page, and a test card is available.
+STEPS:
+- Open work order BT-S16-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Create a customer portal deposit link for $25.00 (the existing deposit link action).
+ - In the second browser, open the deposit link.
+ - Pay the $25.00 with the test card.
+ - Open the Deposits tab of "BT-S16-5 Payer".
+ - Open the Deposits tab of "BT-S16-5 Fleet".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows no deposit.
+Step 2:
+
+ - A $25.00 deposit link is made.
+Step 3:
+
+ - The portal payment page for $25.00 opens.
+Step 4:
+
+ - The payment goes through.
+Step 5:
+
+ - The $25.00 deposit for work order BT-S16-5 is listed.
+Step 6:
+
+ - No deposit for work order BT-S16-5 is listed.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296800 · case 10000839 · A self-billed customer's portal contact sees Pay and no Billed to line
+PRE:
+- The shop uses the customer portal.
+ - A customer that no other test uses, "BT-S16-6 Solo", bills itself and has a contact "BT-S16-6 Solo Contact" who can sign in to the customer portal.
+ - Work order BT-S16-6, for "BT-S16-6 Solo", is invoiced for $90.00, unpaid, and bills itself.
+STEPS:
+- Sign in to the customer portal as "BT-S16-6 Solo Contact".
+ - Open work order BT-S16-6's invoice.
+ - Click "Pay".
+EXPECTED:
+Step 1:
+
+ - The portal opens for "BT-S16-6 Solo Contact".
+Step 2:
+
+ - The $90.00 invoice shows with its "Pay" button, and no "Billed to" line.
+Step 3:
+
+ - The payment form for $90.00 opens.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296801 · case 10005188 · The payer's portal contact pays several invoices, including one for other work
+PRE:
+- The customer portal release with Bill To support is live.
+ - The shop uses the customer portal.
+ - Two customers exist that no other test uses: "BT-S16-7 Fleet", the customer the work is for, and "BT-S16-7 Payer" with a contact "BT-S16-7 Payer Contact" who can sign in to the customer portal.
+ - Work order BT-S16-7-1, for "BT-S16-7 Fleet", is invoiced for $150.00, unpaid, billed to "BT-S16-7 Payer".
+ - Work order BT-S16-7-2, for "BT-S16-7 Payer", is invoiced for $40.00, unpaid, and bills itself.
+ - Work order BT-S16-7-3, for "BT-S16-7 Fleet", is invoiced for $70.00, unpaid, and bills itself, so there is an invoice the payer does not owe.
+STEPS:
+- Sign in to the customer portal as "BT-S16-7 Payer Contact".
+ - Choose to pay several invoices at once.
+EXPECTED:
+Step 1:
+
+ - The portal opens for "BT-S16-7 Payer Contact".
+Step 2:
+
+ - Work order BT-S16-7-1's $150.00 invoice and work order BT-S16-7-2's $40.00 invoice are both included. Work order BT-S16-7-3's $70.00 invoice is not included.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296802 · case 10000833 · The customer's contact sees bill-to invoices read-only and pays only its own
+PRE:
+- The customer portal release with Bill To support is live.
+ - The shop uses the customer portal.
+ - Three customers exist that no other test uses: "BT-S16-2 Fleet", the customer the work is for, with a contact "BT-S16-2 Fleet Contact" who can sign in to the customer portal; "BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest", a payer with a long name and no spaces; and "BT-S16-2 A&B O'Neil [less-than sign] Parts [greater-than sign] & Sons", a payer whose name holds the characters & ' [less-than sign] [greater-than sign]. If a name field stops before the end of a name, use the longest name it takes.
+ - Work order BT-S16-2-1, for "BT-S16-2 Fleet", is invoiced for $150.00, unpaid, billed to "BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+ - Work order BT-S16-2-2, for "BT-S16-2 Fleet", is invoiced for $90.00, unpaid, billed to "BT-S16-2 A&B O'Neil [less-than sign] Parts [greater-than sign] & Sons".
+ - Work order BT-S16-2-3, for "BT-S16-2 Fleet", is invoiced for $60.00, unpaid, and bills itself, so the contact has one invoice of its own to pay.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+STEPS:
+- Sign in to the customer portal as "BT-S16-2 Fleet Contact".
+ - Open work order BT-S16-2-1's invoice.
+ - Open work order BT-S16-2-2's invoice.
+ - Choose to pay several invoices at once.
+EXPECTED:
+Step 1:
+
+ - The portal opens for "BT-S16-2 Fleet Contact".
+Step 2:
+
+ - The invoice shows read-only. Where "Pay" would be, it reads "Billed to BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest", and there is no "Pay" button.
+ - The "Billed to" line stays inside the invoice: no part of the name covers the amounts or other text, or runs past the edge of the screen.
+Step 3:
+
+ - The invoice shows read-only with "Billed to BT-S16-2 A&B O'Neil [less-than sign] Parts [greater-than sign] & Sons" and no "Pay" button; the & ' [less-than sign] [greater-than sign] characters appear as typed, not as other characters or codes.
+Step 4:
+
+ - Work order BT-S16-2-3's $60.00 invoice is included. Work order BT-S16-2-1's $150.00 and work order BT-S16-2-2's $90.00 invoices are not included.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296803 · case 10000834 · The invoice created email goes to the payer's portal contact, not the customer's
+PRE:
+- The customer portal release with Bill To support is live.
+ - The shop uses the customer portal.
+ - Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Two customers exist that no other test uses: "BT-S16-3 Fleet", the customer the work is for, with a contact "BT-S16-3 Fleet Contact" who can sign in to the customer portal, and "BT-S16-3 Payer" with a contact "BT-S16-3 Payer Contact" who can sign in to the customer portal. Both contacts have mailboxes you can read.
+ - Work order BT-S16-3, for "BT-S16-3 Fleet", is Complete and ready to invoice, billed to "BT-S16-3 Payer".
+STEPS:
+- Open work order BT-S16-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the mailbox of "BT-S16-3 Payer Contact".
+ - Open the mailbox of "BT-S16-3 Fleet Contact".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created.
+Step 3:
+
+ - The mailbox has the customer portal "invoice created" email for work order BT-S16-3's invoice.
+Step 4:
+
+ - The mailbox has no "invoice created" email for work order BT-S16-3's invoice.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296804 · case 10000837 · A deposit link paid after the Bill To changed is refused and records nothing
+PRE:
+- The customer portal release with Bill To support is live.
+ - The shop uses the customer portal.
+ - Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take deposits and take payments.
+ - The same user's role also has 'Work orders → Create & Edit', so the Bill To can be changed.
+ - Three customers exist that no other test uses: "BT-S16-4 Fleet", the customer the work is for; "BT-S16-4 Payer"; and "BT-S16-4 New Payer".
+ - Work order BT-S16-4, for "BT-S16-4 Fleet", is Approved, billed to "BT-S16-4 Payer", with no deposit taken.
+ - A second browser (or a private window) is open for the portal payment page, and a test card is available.
+Attached pictures
+after-p2-wo-billto-picked.png
+STEPS:
+- Open work order BT-S16-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Create a customer portal deposit link for $25.00 (the existing deposit link action).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S16-4 New Payer".
+ - In the second browser, open the deposit link.
+ - Pay the $25.00 with the test card.
+ - Reload work order BT-S16-4's Finance tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows no deposit.
+Step 2:
+
+ - A $25.00 deposit link is made while "BT-S16-4 Payer" is the Bill To.
+Step 3:
+
+ - The "Bill To" field reads "BT-S16-4 Payer".
+Step 4:
+
+ - The list opens: the field is not locked, because no deposit is held.
+Step 5:
+
+ - The "Bill To" field reads "BT-S16-4 New Payer".
+Step 6:
+
+ - The portal payment page for $25.00 opens.
+Step 7:
+
+ - The payment is refused with "This work order is now billed to another customer. Contact the shop." and no payment confirmation shows.
+Step 8:
+
+ - No $25.00 deposit is listed on work order BT-S16-4's Finance tab.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 296805 · case 10005345 · A deposit link paid after Change Customer on an invoiced work order goes through
+PRE:
+- The shop uses the customer portal, and the portal runs the release with Bill To support.
+ - Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take deposits and take payments.
+ - Four customers exist that no other test uses: "BT-S16-8 Branch One" with "Bill Invoices To" saved as "BT-S16-8 Payer One", and "BT-S16-8 Branch Two" with "Bill Invoices To" saved as "BT-S16-8 Payer Two".
+ - Work order BT-S16-8 for "BT-S16-8 Branch One", created after its default was saved (so it bills "BT-S16-8 Payer One"), is Complete with no deposit.
+ - A second browser (or a private window) is open for the portal payment page, and a test card is available.
+STEPS:
+- Open work order BT-S16-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Create a customer portal deposit link for $25.00 (the existing deposit link action).
+ - Click "Create Invoice".
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S16-8 Branch Two" in the Customer field.
+ - Click "Update Customer".
+ - In the second browser, open the deposit link.
+ - Pay the $25.00 with the test card.
+ - Reload work order BT-S16-8's Finance tab.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows no deposit.
+Step 2:
+
+ - A $25.00 deposit link is made while "BT-S16-8 Payer One" is the Bill To.
+Step 3:
+
+ - The invoice is created, billed to "BT-S16-8 Payer One".
+Step 4:
+
+ - The Change Customer window opens.
+Step 5:
+
+ - "BT-S16-8 Branch Two" is picked.
+Step 6:
+
+ - The work order's customer is "BT-S16-8 Branch Two"; its own Bill To has moved to "BT-S16-8 Payer Two" while the invoice keeps "BT-S16-8 Payer One".
+Step 7:
+
+ - The portal payment page for $25.00 opens.
+Step 8:
+
+ - The payment goes through: the portal confirms it, and the message "This work order is now billed to another customer. Contact the shop." does not show.
+Step 9:
+
+ - A $25.00 deposit from "BT-S16-8 Payer One" is listed on the Finance tab.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch

@@ -1,0 +1,772 @@
+### item 296653 · case 10000695 · An invoiced work order's Bill To is locked and its toast offers Go To Invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have two customers created for this test, "BT-S5-1 Customer" (with an asset) and "BT-S5-1 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-1 Customer", billed to "BT-S5-1 Payer" (pick the payer in the Customer card's "Bill To" field, complete the work order and create the invoice) (work order BT-S5-1).
+Attached pictures
+after-p3-invoiced-card.png
+
+after-p3-invoiced-tooltip.png
+
+after-p3-invoiced-toast.png
+
+before-p3-invoiced-card.png
+STEPS:
+- Open work order BT-S5-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Wait 10 seconds without clicking anything.
+ - Click the "Bill To" field again.
+ - Click "Go To Invoice" in the toast.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-1 opens for "BT-S5-1 Customer" with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-1 Payer" and is read-only.
+Step 3:
+
+ - A tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+Step 4:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed." with a "Go To Invoice" button. No customer list opens.
+ - The toast has two buttons: "Go To Invoice" and "Close".
+Step 5:
+
+ - The toast fades away by itself after 10 seconds.
+Step 6:
+
+ - The same toast shows again.
+Step 7:
+
+ - Work order BT-S5-1's Finance tab opens. The invoice is still there and the status is still Invoiced.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296654 · case 10000697 · After the invoice is reversed the Bill To unlocks and can be changed
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Delete' (needed to reverse an invoice), 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have three customers created for this test: "BT-S5-18 Customer" (with an asset), "BT-S5-18 Payer" and "BT-S5-18 Other".
+ - Have an Invoiced (not paid) work order for "BT-S5-18 Customer", billed to "BT-S5-18 Payer", with no payment, deposit or credit applied (so Reverse is allowed) (work order BT-S5-18).
+Attached pictures
+after-p3-invoiced-tooltip.png
+
+after-p2-wo-billto-open.png
+STEPS:
+- Open work order BT-S5-18 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Open the Finance tab.
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Reverse" in the Warning window.
+ - Click the "Bill To" field.
+ - Pick "BT-S5-18 Other".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-18 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-18 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+Step 4:
+
+ - The Finance tab shows the invoice.
+Step 5:
+
+ - A window asks you to confirm the reverse.
+Step 6:
+
+ - The invoice is removed and work order BT-S5-18's status is Complete.
+Step 7:
+
+ - No toast shows; the Bill To list opens with "BT-S5-18 Customer (this customer)" first.
+Step 8:
+
+ - "Bill To" reads "BT-S5-18 Other".
+
+### item 296655 · case 10000698 · An invoiced part sale's Bill To is locked and its toast offers Go To Invoice
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have two customers created for this test, "BT-S5-2 Customer" and "BT-S5-2 Payer".
+ - Have an invoiced (not paid) part sale for "BT-S5-2 Customer", billed to "BT-S5-2 Payer" (pick the payer in the Customer card's "Bill To" field, then create the invoice) (part sale BT-S5-2).
+Attached pictures
+after-p3-invoiced-tooltip.png
+
+after-p3-invoiced-toast.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S5-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Click "Go To Invoice" in the toast.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S5-2 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-2 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+Step 4:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed." with a "Go To Invoice" button and a "Close" button. No customer list opens.
+Step 5:
+
+ - Part sale BT-S5-2's Finance tab opens and the invoice is still there.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296656 · case 10000699 · A Paid work order's Bill To is locked like an invoiced one
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Two customers exist that no other test uses, "BT-S5-3 Customer" (with an asset) and "BT-S5-3 Payer".
+ - A work order for "BT-S5-3 Customer" exists, billed to "BT-S5-3 Payer", invoiced and paid in full from the payer's account, so its status is Paid. Below it is called work order BT-S5-3.
+Attached pictures
+after-p3-invoiced-card.png
+
+after-p3-invoiced-tooltip.png
+
+after-p3-invoiced-toast.png
+STEPS:
+- Open work order BT-S5-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-3 opens with status Paid.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-3 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+Step 4:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed." with a "Go To Invoice" button and a "Close" button. No customer list opens.
+
+### item 296657 · case 10000700 · A held deposit locks the Bill To and Open Deposits opens the payer's Deposits
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - Have two customers created for this test, "BT-S5-4 Customer" (with an asset) and "BT-S5-4 Payer".
+ - Have an Approved work order for "BT-S5-4 Customer", billed to "BT-S5-4 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed (work order BT-S5-4).
+Attached pictures
+after-p3-deposits-card.png
+
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-S5-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Wait 10 seconds without clicking anything.
+ - Click the "Bill To" field again.
+ - Click "Open Deposits" in the toast.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-4 opens for "BT-S5-4 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-4 Payer" and is read-only. The Change Customer button (the two arrows at the top right of the Customer card) is still shown and enabled.
+Step 3:
+
+ - The tooltip reads "This work order has a $10.00 deposit from BT-S5-4 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+Step 4:
+
+ - An error toast shows the same words with an "Open Deposits" button. No customer list opens.
+ - The toast has two buttons: "Open Deposits" and "Close".
+Step 5:
+
+ - The toast fades away by itself after 10 seconds.
+Step 6:
+
+ - The same toast shows again.
+Step 7:
+
+ - The Deposits tab of "BT-S5-4 Payer" opens and lists the $10.00 deposit.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296658 · case 10000704 · On a part sale the deposit message says part sale
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - Have two customers created for this test, "BT-S5-7 Customer" and "BT-S5-7 Payer".
+ - Have an open part sale for "BT-S5-7 Customer", billed to "BT-S5-7 Payer", holding one $20.00 deposit taken after the payer was picked, not reversed (part sale BT-S5-7).
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S5-7 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S5-7 opens for "BT-S5-7 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-7 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "This part sale has a $20.00 deposit from BT-S5-7 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+Step 4:
+
+ - An error toast shows the same words with an "Open Deposits" button and a "Close" button. No customer list opens.
+
+### item 296659 · case 10000705 · Deposit message counts only unreversed deposits, and reversing all unlocks
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data', 'Customers → View', 'Invoicing & payments → View' and 'See Financial Data' (to open the Finance tab), and can reverse deposits.
+ - Have three customers created for this test: "BT-S5-5 Customer" (with an asset), "BT-S5-5 Payer" and "BT-S5-5 Other".
+ - Have an Approved work order for "BT-S5-5 Customer", billed to "BT-S5-5 Payer", holding two deposits taken on its Finance tab after the payer was picked: $10.00 and $15.50, neither reversed (work order BT-S5-5).
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p2-wo-billto-open.png
+STEPS:
+- Open work order BT-S5-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Open the Finance tab.
+ - Reverse the $10.00 deposit.
+ - Hover over the "Bill To" field.
+ - Reverse the $15.50 deposit.
+ - Click the "Bill To" field.
+ - Pick "BT-S5-5 Other".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-5 opens for "BT-S5-5 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-5 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "This work order has $25.50 in deposits from BT-S5-5 Payer. Reverse them, change the Bill To, then take the deposits again under the new Bill To." ($10.00 + $15.50 = $25.50).
+Step 4:
+
+ - The Finance tab lists both deposits.
+Step 5:
+
+ - The $10.00 deposit shows as reversed; the $15.50 deposit does not.
+Step 6:
+
+ - The tooltip now reads "This work order has a $15.50 deposit from BT-S5-5 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." ($25.50 − $10.00 = $15.50).
+Step 7:
+
+ - The $15.50 deposit shows as reversed.
+Step 8:
+
+ - No toast shows; the Bill To list opens with "BT-S5-5 Customer (this customer)" first.
+Step 9:
+
+ - "Bill To" reads "BT-S5-5 Other".
+
+### item 296660 · case 10000713 · A user who cannot change the Bill To gets the Invoiced toast with only Close
+PRE:
+- Sign in as a user whose role can open work orders and has 'Invoicing & payments → View' and 'See Financial Data', but not 'Work orders → Create & Edit' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-12 Customer" (with an asset) and "BT-S5-12 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-12 Customer", billed to "BT-S5-12 Payer", set up by an Admin (work order BT-S5-12).
+Attached pictures
+after-p3-invoiced-toast.png
+
+after-p3-mary-deposits-toast.png
+STEPS:
+- Open work order BT-S5-12 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-12 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-12 Payer", read-only.
+Step 3:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed."
+ - The toast has no "Go To Invoice" button, even though this role can open the Finance tab. The toast's only button is "Close". No customer list opens.
+
+### item 296661 · case 10000714 · A user who cannot change the Bill To gets the deposit toast with only Close
+PRE:
+- Sign in as a user whose role can open work orders and has 'View and Manage AP/AR Data' and 'Customers → View', but not 'Work orders → Create & Edit' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-13 Customer" (with an asset) and "BT-S5-13 Payer".
+ - Have an Approved work order for "BT-S5-13 Customer", billed to "BT-S5-13 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-13).
+Attached pictures
+after-p3-mary-deposits-toast.png
+
+after-p3-mary-deposits-card.png
+STEPS:
+- Open work order BT-S5-13 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-13 opens for "BT-S5-13 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-13 Payer", read-only.
+Step 3:
+
+ - An error toast shows "This work order has a $10.00 deposit from BT-S5-13 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+ - The toast has no "Open Deposits" button, even though this role can open Deposits. The toast's only button is "Close". No customer list opens.
+
+### item 296662 · case 10000715 · A Bill To change after invoicing in another tab is refused and the field locks
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Create Invoice) and 'See Financial Data'.
+ - Have three customers created for this test: "BT-S5-14 Customer" (with an asset), "BT-S5-14 Payer" and "BT-S5-14 Other".
+ - Have a Complete work order for "BT-S5-14 Customer", billed to "BT-S5-14 Payer", ready to invoice (work order BT-S5-14).
+ - Open work order BT-S5-14 in two browser tabs.
+Attached pictures
+after-p3-invoiced-toast.png
+
+after-p3-invoiced-card.png
+STEPS:
+- In the first tab, expand the Customer card.
+ - Switch to the second tab.
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Switch to the first tab without reloading it.
+ - Click the "Bill To" field.
+ - Pick "BT-S5-14 Other".
+ - Hover over the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - The "Bill To" field reads "BT-S5-14 Payer".
+Step 2:
+
+ - The second tab shows work order BT-S5-14.
+Step 3:
+
+ - The Finance tab shows "Create Invoice".
+Step 4:
+
+ - The invoice is created and work order BT-S5-14's status is Invoiced.
+Step 5:
+
+ - The first tab still shows the "Bill To" field as it was.
+Step 6:
+
+ - The Bill To list opens, because the first tab has not refreshed.
+Step 7:
+
+ - The change is refused with an error toast "Invoiced. Reverse the invoice to change who's billed." with "Go To Invoice" and "Close", and the field refreshes to its locked state, still reading "BT-S5-14 Payer".
+Step 8:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+
+### item 296663 · case 10000716 · A Bill To change after a deposit in another tab is refused and the field locks
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data', 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed for Add Deposit) and 'See Financial Data'.
+ - Have three customers created for this test: "BT-S5-15 Customer" (with an asset), "BT-S5-15 Payer" and "BT-S5-15 Other".
+ - Have an Approved work order for "BT-S5-15 Customer", billed to "BT-S5-15 Payer", with no deposits (work order BT-S5-15).
+ - Open work order BT-S5-15 in two browser tabs.
+Attached pictures
+after-p3-deposits-toast.png
+
+after-p3-deposits-card.png
+STEPS:
+- In the first tab, expand the Customer card.
+ - Switch to the second tab.
+ - Open the Finance tab.
+ - Click "Add Deposit".
+ - In the "Create Deposit" window, pick any "Payment Method".
+ - Enter 10.00 in "Deposit Amount".
+ - Click "Record Deposit".
+ - Switch to the first tab without reloading it.
+ - Click the "Bill To" field.
+ - Pick "BT-S5-15 Other".
+ - Hover over the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - The "Bill To" field reads "BT-S5-15 Payer".
+Step 2:
+
+ - The second tab shows work order BT-S5-15.
+Step 3:
+
+ - The Finance tab shows "Add Deposit".
+Step 4:
+
+ - The "Create Deposit" window opens.
+Step 5:
+
+ - A payment method is picked.
+Step 6:
+
+ - "Deposit Amount" reads 10.00.
+Step 7:
+
+ - The window closes and the Finance tab lists the $10.00 deposit.
+Step 8:
+
+ - The first tab still shows the "Bill To" field as it was.
+Step 9:
+
+ - The Bill To list opens, because the first tab has not refreshed.
+Step 10:
+
+ - The change is refused with "This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." and its "Open Deposits" button; the field refreshes, still reading "BT-S5-15 Payer".
+Step 11:
+
+ - The tooltip reads "This work order has a $10.00 deposit from BT-S5-15 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+
+### item 296664 · case 10000717 · An invoiced work order that also holds a deposit shows the Invoiced message
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'See Financial Data', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - Have two customers created for this test, "BT-S5-16 Customer" (with an asset) and "BT-S5-16 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-16 Customer", billed to "BT-S5-16 Payer", holding a $10.00 deposit taken before it was invoiced and not reversed. The deposit may show as applied to the invoice; it still counts because it is not reversed (work order BT-S5-16).
+Attached pictures
+after-p3-invoiced-tooltip.png
+
+after-p3-invoiced-toast.png
+STEPS:
+- Open work order BT-S5-16 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-16 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-16 Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed." and not the deposit message.
+Step 4:
+
+ - The error toast shows "Invoiced. Reverse the invoice to change who's billed." with "Go To Invoice" and "Close", and no "Open Deposits" button.
+
+### item 296665 · case 10000718 · On a phone, tapping a deposit-locked Bill To shows the toast without any hover
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data' (a Foreman role usually fits).
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have two customers created for this test, "BT-S5-17 Customer" (with an asset) and "BT-S5-17 Payer".
+ - Have an Approved work order for "BT-S5-17 Customer", billed to "BT-S5-17 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-17).
+Attached pictures
+after-p3-mary-phone-deposits-toast.png
+STEPS:
+- Open work order BT-S5-17 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the work order Details.
+ - Tap the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-17 opens in the phone layout.
+Step 2:
+
+ - The Customer card shows "Bill To" reading "BT-S5-17 Payer".
+Step 3:
+
+ - An error toast shows "This work order has a $10.00 deposit from BT-S5-17 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.", with no hover needed.
+ - The toast has no "Open Deposits" button. The toast's only button is "Close".
+
+### item 296666 · case 10000709 · Without See Financial Data the Invoiced toast has no Go To Invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Invoicing & payments → View' but not 'See Financial Data' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-8 Customer" (with an asset) and "BT-S5-8 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-8 Customer", billed to "BT-S5-8 Payer", set up by an Admin (work order BT-S5-8).
+Attached pictures
+after-p3-invoiced-toast.png
+
+after-p3-mary-deposits-toast.png
+STEPS:
+- Open work order BT-S5-8 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-8 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-8 Payer".
+Step 3:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed."
+ - The toast has no "Go To Invoice" button. No customer list opens.
+ - The toast's only button is "Close".
+
+### item 296667 · case 10000710 · Without Invoicing & payments View the Invoiced toast has no Go To Invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'See Financial Data' but not 'Invoicing & payments → View' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-9 Customer" (with an asset) and "BT-S5-9 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-9 Customer", billed to "BT-S5-9 Payer", set up by an Admin (work order BT-S5-9).
+Attached pictures
+after-p3-invoiced-toast.png
+
+after-p3-mary-deposits-toast.png
+STEPS:
+- Open work order BT-S5-9 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-9 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-9 Payer".
+Step 3:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed."
+ - The toast has no "Go To Invoice" button. No customer list opens.
+ - The toast's only button is "Close".
+
+### item 296668 · case 10000711 · Without AP/AR Data access the deposit toast has no Open Deposits
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'View and Manage AP/AR Data' (a Foreman role usually fits; if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-10 Customer" (with an asset) and "BT-S5-10 Payer".
+ - Have an Approved work order for "BT-S5-10 Customer", billed to "BT-S5-10 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-10).
+Attached pictures
+after-p3-mary-deposits-toast.png
+
+after-p3-mary-deposits-card.png
+STEPS:
+- Open work order BT-S5-10 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Wait 5 seconds without clicking anything.
+ - Wait 5 more seconds without clicking anything.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-10 opens for "BT-S5-10 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-10 Payer".
+Step 3:
+
+ - An error toast shows "This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+ - The toast has no "Open Deposits" button. No customer list opens.
+ - The toast's only button is "Close".
+Step 4:
+
+ - The toast is still showing, 5 seconds after it appeared.
+Step 5:
+
+ - The toast has faded away by itself.
+
+### item 296669 · case 10000712 · Without Customers View the deposit toast has no Open Deposits
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'View and Manage AP/AR Data' but not 'Customers → View' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-11 Customer" (with an asset) and "BT-S5-11 Payer".
+ - Have an Approved work order for "BT-S5-11 Customer", billed to "BT-S5-11 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-11).
+Attached pictures
+after-p3-mary-deposits-toast.png
+
+after-p3-mary-deposits-card.png
+STEPS:
+- Open work order BT-S5-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-11 opens for "BT-S5-11 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-11 Payer".
+Step 3:
+
+ - An error toast shows "This work order has a $10.00 deposit from BT-S5-11 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+ - The toast has no "Open Deposits" button. No customer list opens.
+ - The toast's only button is "Close".
+
+### item 296670 · case 10005315 · Without both Invoicing View and See Financial Data the toast shows only Close
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' but neither 'Invoicing & payments → View' nor 'See Financial Data' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-19 Customer" (with an asset) and "BT-S5-19 Payer".
+ - Have an Invoiced (not paid) work order for "BT-S5-19 Customer", billed to "BT-S5-19 Payer", set up by an Admin (work order BT-S5-19).
+Attached pictures
+after-p3-invoiced-tooltip.png
+
+after-p3-invoiced-toast.png
+STEPS:
+- Open work order BT-S5-19 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-19 opens with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-19 Payer".
+Step 3:
+
+ - An error toast shows "Invoiced. Reverse the invoice to change who's billed."
+ - The toast has no "Go To Invoice" button. The toast's only button is "Close". No customer list opens.
+
+### item 296671 · case 10005316 · Without both AP/AR Data and Customers View the deposit toast shows only Close
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' but neither 'View and Manage AP/AR Data' nor 'Customers → View' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S5-20 Customer" (with an asset) and "BT-S5-20 Payer".
+ - Have an Approved work order for "BT-S5-20 Customer", billed to "BT-S5-20 Payer", holding one $10.00 deposit taken on its Finance tab after the payer was picked, not reversed, set up by an Admin (work order BT-S5-20).
+Attached pictures
+after-p3-mary-deposits-card.png
+
+after-p3-mary-deposits-toast.png
+STEPS:
+- Open work order BT-S5-20 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-20 opens for "BT-S5-20 Customer".
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-20 Payer".
+Step 3:
+
+ - An error toast shows "This work order has a $10.00 deposit from BT-S5-20 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+ - The toast has no "Open Deposits" button. The toast's only button is "Close". No customer list opens.
+
+### item 296672 · case 10005317 · An invoiced self-billed work order moved to a new customer names the old one
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S5-21 Old" (with an asset) and "BT-S5-21 New" (with an asset); neither has a saved "Bill Invoices To".
+ - Have a work order for "BT-S5-21 Old" that bills itself, invoiced with no payment, deposit or credit applied (work order BT-S5-21).
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p3-invoiced-card.png
+
+after-p3-invoiced-tooltip.png
+STEPS:
+- Open work order BT-S5-21 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click Change Customer (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S5-21 New" in the Customer field (and its asset if asked).
+ - Click "Update Customer".
+ - Hover over the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-21 opens for "BT-S5-21 Old" with status Invoiced.
+Step 2:
+
+ - The "Bill To" field reads "This customer" and is read-only.
+Step 3:
+
+ - The customer picker opens.
+Step 4:
+
+ - "BT-S5-21 New" is picked.
+Step 5:
+
+ - The Customer card shows "BT-S5-21 New" as the customer.
+ - The locked "Bill To" field reads "BT-S5-21 Old", the customer the invoice bills, not "This customer".
+Step 6:
+
+ - The tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+
+### item 396664 · case 10005937 · Deposits from two customers lock the Bill To and open the larger holder
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - The shop uses the customer portal, and the portal runs the release with Bill To support.
+ - Have four customers created for this test: "BT-S5-22 Branch One" with "Bill Invoices To" saved as "BT-S5-22 Alder Payer", and "BT-S5-22 Branch Two" with "Bill Invoices To" saved as "BT-S5-22 Zinnia Payer".
+ - Have work order BT-S5-22 for "BT-S5-22 Branch One", created after its default was saved (so it bills "BT-S5-22 Alder Payer"), with one labor line of $100.00, Complete, with no deposit. Set it up as an Admin in this order:
+ - On its Finance tab, create a customer portal deposit link for $25.00, then click "Create Invoice".
+ - Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to "BT-S5-22 Branch Two" and confirm, so its "Bill To" moves to "BT-S5-22 Zinnia Payer" while the invoice still bills "BT-S5-22 Alder Payer".
+ - In a second browser or a private window, open the deposit link and pay the $25.00 with a test card: the deposit is recorded from "BT-S5-22 Alder Payer", who owes the invoice.
+ - On the Finance tab, click "Reverse" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from "BT-S5-22 Alder Payer" still held.
+ - On the Finance tab, take a $40.00 deposit with "Add Deposit" and "Submit Deposit": it is recorded from "BT-S5-22 Zinnia Payer", the Bill To now.
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+STEPS:
+- Open work order BT-S5-22 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Click "Open Deposits" in the toast.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-22 opens for "BT-S5-22 Branch Two" with status Complete.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-22 Zinnia Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "This work order has $65.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To." ($25.00 + $40.00 = $65.00).
+Step 4:
+
+ - An error toast shows the same words with "Open Deposits" and "Close". No customer list opens.
+Step 5:
+
+ - The Deposits tab of "BT-S5-22 Zinnia Payer" opens, the customer holding the larger share ($40.00 of $65.00), and lists the $40.00 deposit for work order BT-S5-22.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging); the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 396665 · case 10005938 · On a tie between deposit holders Open Deposits opens the first A to Z
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'View and Manage AP/AR Data' and 'Customers → View'.
+ - The shop uses the customer portal, and the portal runs the release with Bill To support.
+ - Have four customers created for this test: "BT-S5-23 Branch One" with "Bill Invoices To" saved as "BT-S5-23 Alder Payer", and "BT-S5-23 Branch Two" with "Bill Invoices To" saved as "BT-S5-23 Zinnia Payer".
+ - Have work order BT-S5-23 for "BT-S5-23 Branch One", created after its default was saved (so it bills "BT-S5-23 Alder Payer"), with one labor line of $100.00, Complete, with no deposit. Set it up as an Admin in this order:
+ - On its Finance tab, create a customer portal deposit link for $25.00, then click "Create Invoice".
+ - Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to "BT-S5-23 Branch Two" and confirm, so its "Bill To" moves to "BT-S5-23 Zinnia Payer" while the invoice still bills "BT-S5-23 Alder Payer".
+ - In a second browser or a private window, open the deposit link and pay the $25.00 with a test card: the deposit is recorded from "BT-S5-23 Alder Payer", who owes the invoice.
+ - On the Finance tab, click "Reverse" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from "BT-S5-23 Alder Payer" still held.
+ - On the Finance tab, take a $25.00 deposit with "Add Deposit" and "Submit Deposit": it is recorded from "BT-S5-23 Zinnia Payer", the Bill To now.
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+STEPS:
+- Open work order BT-S5-23 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Click "Open Deposits" in the toast.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S5-23 opens for "BT-S5-23 Branch Two" with status Complete.
+Step 2:
+
+ - The "Bill To" field reads "BT-S5-23 Zinnia Payer" and is read-only.
+Step 3:
+
+ - The tooltip reads "This work order has $50.00 in deposits from 2 customers. Reverse them, change the Bill To, then take the deposits again under the new Bill To." ($25.00 + $25.00 = $50.00).
+Step 4:
+
+ - An error toast shows the same words with "Open Deposits" and "Close". No customer list opens.
+Step 5:
+
+ - The Deposits tab of "BT-S5-23 Alder Payer" opens: both customers hold $25.00, and "BT-S5-23 Alder Payer" comes first A to Z, although "BT-S5-23 Zinnia Payer" is the current Bill To.
+ - It lists the $25.00 deposit for work order BT-S5-23.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging); the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch

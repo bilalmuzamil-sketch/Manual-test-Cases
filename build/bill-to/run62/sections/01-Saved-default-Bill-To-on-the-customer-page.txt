@@ -1,0 +1,438 @@
+### item 296598 · case 10000628 · Bill Invoices To lists this customer first and narrows as you type
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have three customers created for this test: "BT-S1-2 Payer", "BT-S1-2 Branch" and "BT-S1-2 Zephyrine Fleet". No other customer's name contains "Zephyrine".
+ - Have "Bill Invoices To" saved as "BT-S1-2 Payer" on "BT-S1-2 Branch", so its card shows "Change".
+Attached pictures
+after-p1-buda-change-dialog-open.png
+
+after-p1-edit-customer-buda-search.png
+
+after-p3-counter-sale-not-offered.png
+STEPS:
+- Open the customer page of "BT-S1-2 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" beside "Bill Invoices To".
+ - Click the "Bill Invoices To" field.
+ - Type "BT-S1-2".
+ - Replace the text in the field with "Zephyrine".
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-2 Payer" and "Change".
+Step 2:
+
+ - The "Bill Invoices To" window opens.
+Step 3:
+
+ - The first option reads "BT-S1-2 Branch (this customer)", followed by customers A to Z.
+Step 4:
+
+ - "BT-S1-2 Branch (this customer)" stays first; "BT-S1-2 Payer" is listed and highlighted as the current pick.
+Step 5:
+
+ - The list shows "BT-S1-2 Branch (this customer)" first, then "BT-S1-2 Zephyrine Fleet". No customer whose name lacks "Zephyrine" is listed.
+
+### item 296599 · case 10000629 · Saving (this customer) clears the default and the payer's Pays for counter
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have two customers created for this test, "BT-S1-3 Payer" and "BT-S1-3 Branch".
+ - Have "Bill Invoices To" saved as "BT-S1-3 Payer" on "BT-S1-3 Branch", and no other customer with "BT-S1-3 Payer" as its default.
+Attached pictures
+after-p1-buda-change-dialog-open.png
+
+after-p1-aj-page.png
+
+after-p6-del-after-remove.png
+STEPS:
+- Open the customer page of "BT-S1-3 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of "BT-S1-3 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" beside "Bill Invoices To".
+ - In the "Bill Invoices To" field, pick "BT-S1-3 Branch (this customer)".
+ - Click "Save".
+ - Open the customer page of "BT-S1-3 Payer" again (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - A "Pays for" counter shows 1, beside Contacts and Assets.
+Step 2:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-3 Payer" and "Change".
+Step 3:
+
+ - The "Bill Invoices To" window opens, its field showing "BT-S1-3 Payer".
+Step 4:
+
+ - The field shows "BT-S1-3 Branch (this customer)".
+Step 5:
+
+ - The window closes. The left card of "BT-S1-3 Branch" still shows its Contacts and Assets counters, and no longer shows a "Bill Invoices To" line or "Change".
+Step 6:
+
+ - The card shows Contacts and Assets and no "Pays for" counter.
+
+### item 296600 · case 10000630 · A changed default applies only to work orders and part sales created afterwards
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have three customers created for this test: "BT-S1-4 Branch", "BT-S1-4 Payer One" and "BT-S1-4 Payer Two". "BT-S1-4 Branch" has an asset, "BT-S1-4 Unit".
+ - Have "Bill Invoices To" saved as "BT-S1-4 Payer One" on "BT-S1-4 Branch".
+ - Have an Estimate work order for "BT-S1-4 Branch" on "BT-S1-4 Unit", created while that default was saved, so its Bill To is "BT-S1-4 Payer One" (work order BT-S1-4).
+Attached pictures
+after-p1-buda-page.png
+
+after-p2-wo79-card.png
+
+after-p2-part-sale-card.png
+STEPS:
+- Open the customer page of "BT-S1-4 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" beside "Bill Invoices To".
+ - In the "Bill Invoices To" field, pick "BT-S1-4 Payer Two".
+ - Click "Save".
+ - Open work order BT-S1-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click "New Work Order".
+ - Pick "BT-S1-4 Branch" as the customer.
+ - Pick "BT-S1-4 Unit" as the asset.
+ - Save the new work order.
+ - Expand the new work order's Customer card.
+ - Click "New Part Sale".
+ - Pick "BT-S1-4 Branch" as the customer.
+ - Save the new part sale.
+ - Expand the new part sale's Customer card.
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-4 Payer One".
+Step 2:
+
+ - The "Bill Invoices To" window opens.
+Step 3:
+
+ - The field shows "BT-S1-4 Payer Two".
+Step 4:
+
+ - The window closes and the card shows "Bill Invoices To" with "BT-S1-4 Payer Two".
+Step 5:
+
+ - Work order BT-S1-4 opens for "BT-S1-4 Branch".
+Step 6:
+
+ - The "Bill To" field on work order BT-S1-4 still reads "BT-S1-4 Payer One".
+Step 7:
+
+ - The New Work Order window opens with no "Bill To" field.
+Step 8:
+
+ - "BT-S1-4 Branch" is picked.
+Step 9:
+
+ - The window shows "BT-S1-4 Branch" and "BT-S1-4 Unit" picked, and no "Bill To" field.
+Step 10:
+
+ - The new work order opens for "BT-S1-4 Branch".
+Step 11:
+
+ - The "Bill To" field reads "BT-S1-4 Payer Two".
+Step 12:
+
+ - The New Part Sale window opens with no "Bill To" field.
+Step 13:
+
+ - "BT-S1-4 Branch" is picked, and the window shows no "Bill To" field.
+Step 14:
+
+ - The new part sale opens for "BT-S1-4 Branch".
+Step 15:
+
+ - The "Bill To" field reads "BT-S1-4 Payer Two".
+
+### item 296601 · case 10000631 · The Pays for counter, tooltip and window list the customers billed to it
+PRE:
+- Sign in as a user whose role has 'Customers → View'.
+ - Have three customers created for this test: "BT-S1-5 Payer", "BT-S1-5 Zulu Branch" and "BT-S1-5 Alpha Branch". Create "BT-S1-5 Zulu Branch" before "BT-S1-5 Alpha Branch", so A to Z differs from the order they were made.
+ - Have "Bill Invoices To" saved as "BT-S1-5 Payer" on both branches, and no other customer with "BT-S1-5 Payer" as its default.
+Attached pictures
+after-p1-aj-page.png
+
+after-p1-aj-pays-for-tooltip.png
+
+after-p1-aj-pays-for-dialog.png
+STEPS:
+- Open the customer page of "BT-S1-5 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Hover over the "Pays for" counter.
+ - Click the "Pays for" counter.
+ - Click "Close".
+ - Click the "Pays for" counter again.
+ - Click "BT-S1-5 Alpha Branch" in the window.
+EXPECTED:
+Step 1:
+
+ - A "Pays for" counter shows 2, beside Contacts and Assets.
+Step 2:
+
+ - The tooltip reads "Customers billed to this customer by default".
+Step 3:
+
+ - A window titled "BT-S1-5 Payer pays for" opens. It lists "BT-S1-5 Alpha Branch" then "BT-S1-5 Zulu Branch" (A to Z), each as a link.
+ - The window shows the line "These customers bill new work orders and part sales to BT-S1-5 Payer by default." and a "Close" button.
+Step 4:
+
+ - The window closes and the page of "BT-S1-5 Payer" stays open.
+Step 5:
+
+ - The same window opens again.
+Step 6:
+
+ - The customer page of "BT-S1-5 Alpha Branch" opens.
+
+### item 296602 · case 10000634 · A long Pays for list scrolls inside its window
+PRE:
+- Sign in as a user whose role has 'Customers → View'.
+ - Have a customer created for this test, "BT-S1-6 Payer", saved as the "Bill Invoices To" of 20 customers created for this test, "BT-S1-6 Branch 01" to "BT-S1-6 Branch 20". If 20 rows fit in the window without scrolling, add "BT-S1-6 Branch 21" and up until they do not; "the last branch" below is the highest-numbered one.
+Attached pictures
+after-p1-aj-pays-for-dialog.png
+STEPS:
+- Open the customer page of "BT-S1-6 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the "Pays for" counter.
+ - Scroll the list inside the window to its end.
+EXPECTED:
+Step 1:
+
+ - A "Pays for" counter shows the number of branches (20, or more if you added some).
+Step 2:
+
+ - The window opens with "BT-S1-6 Branch 01" at the top of the list, and its title and "Close" button showing.
+Step 3:
+
+ - The list scrolls inside the window, the page behind it does not scroll, the last branch shows at the end of the list, and "Close" can still be clicked.
+
+### item 296603 · case 10000635 · A customer that bills itself shows no Bill Invoices To line on its page
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S1-7 Solo", with no saved "Bill Invoices To".
+Attached pictures
+before-p1-buda-page.png
+
+after-p1-new-customer-field-empty.png
+STEPS:
+- Open the customer page of "BT-S1-7 Solo" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - The left card shows the Contacts and Assets counters, and no "Bill Invoices To" line and no "Change".
+Step 2:
+
+ - Edit Customer shows a "Bill Invoices To" field reading "This customer".
+
+### item 296604 · case 10000636 · Without AP/AR Data access the Bill Invoices To line shows without Change
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data' (check the role in Settings, then Roles & Permissions; if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S1-8 Payer" and "BT-S1-8 Branch", with "Bill Invoices To" saved as "BT-S1-8 Payer" on "BT-S1-8 Branch" (set by an Admin).
+Attached pictures
+after-p1-mary-buda-page.png
+
+before-p1-mary-buda-page.png
+STEPS:
+- Open the customer page of "BT-S1-8 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-8 Payer".
+ - No "Change" shows beside the name.
+
+### item 296605 · case 10000637 · Without Customers Create & Edit the Bill Invoices To line shows without Change
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'View and Manage AP/AR Data' but not 'Customers → Create & Edit' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S1-9 Payer" and "BT-S1-9 Branch", with "Bill Invoices To" saved as "BT-S1-9 Payer" on "BT-S1-9 Branch" (set by an Admin).
+Attached pictures
+after-p1-mary-buda-page.png
+STEPS:
+- Open the customer page of "BT-S1-9 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-9 Payer".
+ - No "Change" shows beside the name.
+
+### item 296606 · case 10000638 · The Counter Sale customer's page offers no way to set Bill Invoices To
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Know the name of the organization's Counter Sale customer (it may have been renamed).
+Attached pictures
+before-p1-buda-page.png
+
+after-p1-edit-customer-counter-sale.png
+STEPS:
+- Open the customer page of the organization's Counter Sale customer (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+
+ - The left card shows the Contacts and Assets counters, and no "Bill Invoices To" line and no "Change".
+
+### item 296607 · case 10000641 · A new work order bills the payer, not the payer's own default (one hop)
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S1-11 Parent", "BT-S1-11 Payer" and "BT-S1-11 Branch".
+ - Have "Bill Invoices To" saved as "BT-S1-11 Parent" on "BT-S1-11 Payer", and as "BT-S1-11 Payer" on "BT-S1-11 Branch"; "BT-S1-11 Branch" has an asset, "BT-S1-11 Unit".
+Attached pictures
+after-p1-aj-page.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open the customer page of "BT-S1-11 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "New Work Order".
+ - Pick "BT-S1-11 Branch" as the customer.
+ - Pick "BT-S1-11 Unit" as the asset.
+ - Save the new work order.
+ - Expand the new work order's Customer card.
+EXPECTED:
+Step 1:
+
+ - The card shows "Bill Invoices To" with "BT-S1-11 Parent" and a "Pays for" counter showing 1.
+Step 2:
+
+ - The New Work Order window opens.
+Step 3:
+
+ - "BT-S1-11 Branch" is picked.
+Step 4:
+
+ - "BT-S1-11 Unit" is picked, and the window shows no "Bill To" field.
+Step 5:
+
+ - The new work order opens for "BT-S1-11 Branch".
+Step 6:
+
+ - The "Bill To" field reads "BT-S1-11 Payer", not "BT-S1-11 Parent".
+
+### item 296608 · case 10001726 · Long and unusual names stay inside the customer card and its two windows
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test with a long name with spaces, "BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long payer).
+ - Have a customer created for this test with the same long name with no spaces, "BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (below: the no-space payer).
+ - Have a customer created for this test named BT-S1-12 A&B "Fleet" O'Neil [less-than sign]3[greater-than sign] & Sons, so its name holds each of & " ' [less-than sign] [greater-than sign] (below: the special-character payer). If a name field stops before the end of a name, use the longest name it takes.
+ - Have "Bill Invoices To" saved as the long payer on the no-space payer and on the special-character payer.
+ - Have two more customers created for this test: "BT-S1-12 Branch", billed by default to the no-space payer, and "BT-S1-12 Second Branch", billed by default to the special-character payer.
+ - Use a desktop browser window at 100% zoom, short enough that in the "Bill Invoices To" window there is less room below the field than the list needs (try 900 pixels tall; make it shorter if the list still opens below the field).
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p1-buda-page.png
+
+after-p1-buda-change-dialog-open.png
+
+after-p1-aj-pays-for-dialog.png
+STEPS:
+- Open the customer page of the special-character payer.
+ - Open the customer page of "BT-S1-12 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of "BT-S1-12 Second Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" beside "Bill Invoices To".
+ - Click the "Bill Invoices To" field.
+ - Type "BT-S1-12".
+ - Close the window without saving.
+ - Open the customer page of the long payer.
+ - Click the "Pays for" counter.
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with the long payer's name and "Change". The name stays inside the card: no part of it runs past the card's right edge or covers "Change", and the Contacts and Assets counters below are fully visible.
+Step 2:
+
+ - The left card shows "Bill Invoices To" with the no-space payer's name and "Change". The name stays inside the card and does not cover "Change".
+Step 3:
+
+ - The left card shows "Bill Invoices To" with the special-character payer's name exactly as saved: &, double quote, apostrophe, [less-than sign] and [greater-than sign] appear as typed, not turned into other characters or codes.
+Step 4:
+
+ - The "Bill Invoices To" window opens with its "Save" button. Its field shows the special-character payer's name exactly as saved, and the name stays inside the field.
+Step 5:
+
+ - The list opens above the field, because there is no room below it, with "BT-S1-12 Second Branch (this customer)" as its first row.
+Step 6:
+
+ - The long payer's and the no-space payer's rows are listed. Each name stays inside its own row: no part of it covers the row under it, and that row's text can be read.
+Step 7:
+
+ - The window closes and the card still shows the special-character payer.
+Step 8:
+
+ - The "Pays for" counter shows 2.
+Step 9:
+
+ - The window title "BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West pays for" stays inside the window.
+ - The no-space payer and the special-character payer are listed as links: the no-space name stays inside its own row and the special-character name shows exactly as saved.
+ - The line "These customers bill new work orders and part sales to BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West by default." stays inside the window, and "Close" is fully visible.
+
+### item 296609 · case 10000904 · At phone width the customer page shows Bill Invoices To, Change and Pays for
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have three customers created for this test: "BT-S1-13 Parent", "BT-S1-13-NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (below: the payer; a long name with no spaces; if the name field stops before the end, use the longest name it takes) and "BT-S1-13 Branch".
+ - Have "Bill Invoices To" saved as the payer on "BT-S1-13 Branch", and as "BT-S1-13 Parent" on the payer; no other customer bills the payer by default.
+Attached pictures
+after-p1-phone-buda-page.png
+
+before-p1-phone-buda-page.png
+
+after-p5-phone-aj-invoices.png
+STEPS:
+- Open the customer page of "BT-S1-13 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open the customer page of the payer.
+EXPECTED:
+Step 1:
+
+ - Under IBS the card shows "Bill Invoices To" with the payer's name and "Change", as on desktop.
+ - The payer's name stays inside the card and does not cover "Change"; "Change" is fully visible without scrolling the page sideways.
+Step 2:
+
+ - The card shows "Bill Invoices To" with "BT-S1-13 Parent" and "Change", and a "Pays for" counter showing 1 beside Contacts and Assets.
+
+### item 296610 · case 10000626 · The customer page shows Bill Invoices To with Change
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have two customers created for this test, "BT-S1-1 Payer" and "BT-S1-1 Branch".
+ - Have "Bill Invoices To" saved as "BT-S1-1 Payer" on "BT-S1-1 Branch" (set it in Edit Customer).
+Attached pictures
+after-p1-buda-page.png
+
+before-p1-buda-page.png
+
+after-p1-buda-change-dialog.png
+STEPS:
+- Open the customer page of "BT-S1-1 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - On the left card, click "Change" beside "Bill Invoices To".
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-1 Payer", and "Change" beside the name.
+ - The line sits under IBS, with the Contacts and Assets counters below it.
+Step 2:
+
+ - A window titled "Bill Invoices To" opens, showing the line "New work orders and part sales for BT-S1-1 Branch will be billed to this customer. Existing ones don't change."
+ - The window has a "Bill Invoices To" field showing "BT-S1-1 Payer", and two buttons, "Cancel" and "Save".
+
+### item 296611 · case 10005311 · Counter Sale is never offered in the Bill Invoices To window
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have two customers created for this test, "BT-S1-16 Payer" and "BT-S1-16 Branch", with "Bill Invoices To" saved as "BT-S1-16 Payer" on "BT-S1-16 Branch".
+ - Know the name of the organization's Counter Sale customer (it may have been renamed).
+Attached pictures
+after-p1-buda-change-dialog-open.png
+
+after-p1-edit-customer-buda-search.png
+
+after-p3-counter-sale-not-offered.png
+STEPS:
+- Open the customer page of "BT-S1-16 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" beside "Bill Invoices To".
+ - In the "Bill Invoices To" field, type the Counter Sale customer's name.
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S1-16 Payer" and "Change".
+Step 2:
+
+ - The "Bill Invoices To" window opens.
+Step 3:
+
+ - "BT-S1-16 Branch (this customer)" is still listed first.
+ - The Counter Sale customer is not in the list.

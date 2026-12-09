@@ -1,0 +1,226 @@
+### item 296838 · case 10000873 · The payer's balance matches on its Invoices tab, A/R Aging and statement
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Have two customers created for this test, "BT-TOT-1 Branch" and "BT-TOT-1 Payer", with no other invoice, payment, deposit or credit.
+ - Have three work orders invoiced today, each with one part line and no tax, fees or shop supplies (set the part price so the total reads as stated), nothing paid: work order BT-TOT-1-1 for "BT-TOT-1 Branch" billed to "BT-TOT-1 Payer", $210.00; work order BT-TOT-1-2 for "BT-TOT-1 Payer", billing itself, $95.50; work order BT-TOT-1-3 for "BT-TOT-1 Branch", billing itself, $40.00.
+Attached pictures
+after-p5-valders-invoices-all.png
+
+after-p5-aj-invoices.png
+STEPS:
+- Open the Invoices tab of "BT-TOT-1 Payer".
+ - Open the Invoices tab of "BT-TOT-1 Branch".
+ - Open the A/R Aging report for today.
+ - Open the statement of "BT-TOT-1 Payer" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+ - Open the statement of "BT-TOT-1 Branch" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+EXPECTED:
+Step 1:
+
+ - Work order BT-TOT-1-1's invoice ($210.00, "Customer" reads "BT-TOT-1 Branch") and work order BT-TOT-1-2's invoice ($95.50, "Customer" blank) are listed; the balances add up to $305.50 ($210.00 + $95.50).
+Step 2:
+
+ - Only work order BT-TOT-1-3's invoice is listed, Balance $40.00.
+Step 3:
+
+ - The row of "BT-TOT-1 Payer" shows $305.50 ($210.00 + $95.50) and the row of "BT-TOT-1 Branch" shows $40.00 (work order BT-TOT-1-3 only).
+Step 4:
+
+ - The statement lists work orders BT-TOT-1-1 and BT-TOT-1-2's invoices and a balance of $305.50.
+Step 5:
+
+ - The statement lists only work order BT-TOT-1-3's invoice and a balance of $40.00.
+
+### item 296839 · case 10000874 · A payer's part payment lowers its balance on every screen, not the customer's
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments and open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Have two customers created for this test, "BT-TOT-2 Branch" and "BT-TOT-2 Payer", with no other invoice, payment, deposit or credit.
+ - Have three work orders invoiced today, each with one part line and no tax, fees or shop supplies, nothing paid: work order BT-TOT-2-1 for "BT-TOT-2 Branch" billed to "BT-TOT-2 Payer", $210.00; work order BT-TOT-2-2 for "BT-TOT-2 Payer", billing itself, $95.50; work order BT-TOT-2-3 for "BT-TOT-2 Branch", billing itself, $40.00.
+Attached pictures
+after-p5-aj-rows-selected.png
+
+after-p5-aj-new-payment.png
+STEPS:
+- Open the Invoices tab of "BT-TOT-2 Payer".
+ - Tick work order BT-TOT-2-1's invoice.
+ - Click "New Payment".
+ - Change the payment amount to 100.00.
+ - Pick any payment method.
+ - Submit the payment.
+ - Reload the Invoices tab of "BT-TOT-2 Payer".
+ - Open the A/R Aging report for today.
+ - Open the statement of "BT-TOT-2 Payer" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+ - Open the Invoices tab of "BT-TOT-2 Branch".
+EXPECTED:
+Step 1:
+
+ - Work order BT-TOT-2-1's invoice ($210.00) and work order BT-TOT-2-2's ($95.50) are listed.
+Step 2:
+
+ - Work order BT-TOT-2-1's invoice is ticked.
+Step 3:
+
+ - The "New Customer Payment" window lists work order BT-TOT-2-1's invoice with "Payment amount" $210.00.
+Step 4:
+
+ - The payment amount shows $100.00.
+Step 5:
+
+ - The payment method is picked.
+Step 6:
+
+ - The payment is recorded without an error.
+Step 7:
+
+ - Work order BT-TOT-2-1's invoice shows Balance $110.00 ($210.00 − $100.00) and work order BT-TOT-2-2's $95.50; together $205.50 ($110.00 + $95.50).
+Step 8:
+
+ - The row of "BT-TOT-2 Payer" shows $205.50 and the row of "BT-TOT-2 Branch" still shows $40.00.
+Step 9:
+
+ - The statement shows a balance of $205.50 ($210.00 + $95.50 − $100.00).
+Step 10:
+
+ - Only work order BT-TOT-2-3's invoice is listed, Balance $40.00: the payment did not touch "BT-TOT-2 Branch".
+
+### item 296840 · case 10000875 · A deposit taken under the payer lowers what the payer owes on every screen
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice cannot fall on another day.
+ - Have two customers created for this test, "BT-TOT-3 Branch" and "BT-TOT-3 Payer", with no other invoice, payment, deposit or credit.
+ - Have a work order for "BT-TOT-3 Branch" with "BT-TOT-3 Payer" picked as "Bill To", in Complete with one part line and no tax, fees or shop supplies, total $210.00, holding one $50.00 deposit taken on its Finance tab after that Bill To was picked (work order BT-TOT-3).
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p5-aj-invoices.png
+STEPS:
+- Open the Deposits tab of "BT-TOT-3 Payer".
+ - Open work order BT-TOT-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the Invoices tab of "BT-TOT-3 Payer".
+ - Open the A/R Aging report for today.
+ - Open the statement of "BT-TOT-3 Payer" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+EXPECTED:
+Step 1:
+
+ - The $50.00 deposit for work order BT-TOT-3 is listed.
+Step 2:
+
+ - The Finance tab shows "Create Invoice" and the $50.00 deposit.
+Step 3:
+
+ - An invoice for $210.00 is created.
+ - The $50.00 deposit shows applied to it and its balance reads $160.00 ($210.00 − $50.00).
+Step 4:
+
+ - Work order BT-TOT-3's invoice shows Total $210.00 and Balance $160.00 ($210.00 − $50.00), with "Customer" reading "BT-TOT-3 Branch".
+Step 5:
+
+ - The row of "BT-TOT-3 Payer" shows $160.00 ($210.00 − $50.00); "BT-TOT-3 Branch" has no row, or a row with $0.00.
+Step 6:
+
+ - The statement shows a balance of $160.00 ($210.00 − $50.00).
+
+### item 296841 · case 10000876 · Sales by Customer counts a payer-billed invoice as the work customer's sale
+PRE:
+- Sign in as a user whose role can open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Have two customers created for this test, "BT-TOT-4 Branch" and "BT-TOT-4 Payer", with no other invoice, payment, deposit or credit.
+ - Have three work orders invoiced today, each with one part line and no tax, fees or shop supplies, nothing paid: work order BT-TOT-4-1 for "BT-TOT-4 Branch" billed to "BT-TOT-4 Payer", $210.00; work order BT-TOT-4-2 for "BT-TOT-4 Payer", billing itself, $95.50; work order BT-TOT-4-3 for "BT-TOT-4 Branch", billing itself, $40.00.
+STEPS:
+- Open the Sales By Customer report for today (Reports in the top menu, then "Sales By Customer" under PERFORMANCE).
+EXPECTED:
+Step 1:
+
+ - "BT-TOT-4 Branch" shows sales of $250.00 ($210.00 for work order BT-TOT-4-1 + $40.00 for work order BT-TOT-4-3).
+ - "BT-TOT-4 Payer" shows sales of $95.50 (work order BT-TOT-4-2 only): the $210.00 it owes for the branch's work is not counted as its sales.
+
+### item 296842 · case 10005183 · Sales by Rep credits a payer-billed invoice to the work customer
+PRE:
+- Sign in as a user whose role can open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Have two customers created for this test, "BT-TOT-6 Branch" and "BT-TOT-6 Payer", with no other invoice, payment, deposit or credit, and the same user picked as Sales Representative on both in Edit Customer.
+ - Have two work orders invoiced today, each with one part line and no tax, fees or shop supplies, nothing paid: work order BT-TOT-6-1 for "BT-TOT-6 Branch" billed to "BT-TOT-6 Payer", $210.00; work order BT-TOT-6-2 for "BT-TOT-6 Payer", billing itself, $95.50.
+STEPS:
+- Open the Sales by Rep report for today.
+EXPECTED:
+Step 1:
+
+ - Under the Sales Representative set on both customers, work order BT-TOT-6-1's $210.00 sale is labelled "BT-TOT-6 Branch", not "BT-TOT-6 Payer".
+ - Work order BT-TOT-6-2's $95.50 sale is labelled "BT-TOT-6 Payer".
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296843 · case 10005184 · Reversing and invoicing a new payer moves the balance off the old payer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, reverse invoices and open reports.
+ - Work on "Location A", and create every record below while on "Location A", so the reports include them.
+ - Have three customers created for this test: "BT-TOT-5 Branch", "BT-TOT-5 Payer" and "BT-TOT-5 New Payer", with no other invoice, payment, deposit or credit.
+ - Have a work order for "BT-TOT-5 Branch" with "BT-TOT-5 Payer" picked as "Bill To", invoiced today for $210.00 (one part line, no tax, fees or shop supplies), with no payment, deposit or credit (work order BT-TOT-5-1); and a work order for "BT-TOT-5 Payer" that bills itself, invoiced today for $95.50, unpaid (work order BT-TOT-5-2).
+Attached pictures
+after-p2-wo-billto-picked.png
+
+after-p5-aj-invoices.png
+STEPS:
+- Open the A/R Aging report for today.
+ - Open work order BT-TOT-5-1's Finance tab.
+ - Click "Reverse" on the invoice.
+ - Confirm the reverse.
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-TOT-5 New Payer".
+ - On the Finance tab, click "Create Invoice".
+ - Open the A/R Aging report for today again.
+ - Open the Invoices tab of "BT-TOT-5 Payer".
+ - Open the statement of "BT-TOT-5 New Payer" with today as its end date.
+EXPECTED:
+Step 1:
+
+ - The row of "BT-TOT-5 Payer" shows $305.50 ($210.00 + $95.50); "BT-TOT-5 New Payer" has no row, or a row with $0.00.
+Step 2:
+
+ - The Finance tab shows the $210.00 invoice.
+Step 3:
+
+ - Reverse asks to confirm (if it does not ask, the invoice is reversed at once).
+Step 4:
+
+ - The invoice is removed and work order BT-TOT-5-1 is back in Complete.
+Step 5:
+
+ - "Bill To" reads "BT-TOT-5 Payer" and can be changed.
+Step 6:
+
+ - "Bill To" reads "BT-TOT-5 New Payer".
+Step 7:
+
+ - Work order BT-TOT-5-1 is Invoiced again for $210.00.
+Step 8:
+
+ - The row of "BT-TOT-5 Payer" shows $95.50 ($305.50 − $210.00) and the row of "BT-TOT-5 New Payer" shows $210.00.
+Step 9:
+
+ - Only work order BT-TOT-5-2's invoice is listed, Balance $95.50.
+Step 10:
+
+ - The statement lists work order BT-TOT-5-1's invoice for $210.00 and a balance of $210.00.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296844 · case 10005332 · The asset's Invoices tab names the customer the work was for, not the payer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can view assets and their work orders.
+ - Have two customers created for this test, "BT-TOT-7 Branch" (with an asset, "BT-TOT-7 Unit") and "BT-TOT-7 Payer".
+ - Have two work orders on "BT-TOT-7 Unit" invoiced today: work order BT-TOT-7-1 for "BT-TOT-7 Branch" billed to "BT-TOT-7 Payer", and work order BT-TOT-7-2 for "BT-TOT-7 Branch" billing itself.
+STEPS:
+- Open the asset page of "BT-TOT-7 Unit".
+ - Open its Invoices tab.
+EXPECTED:
+Step 1:
+
+ - The asset page opens.
+Step 2:
+
+ - Both invoices are listed.
+ - The "Customer" column reads "BT-TOT-7 Branch" on both rows, not "BT-TOT-7 Payer" on work order BT-TOT-7-1's.

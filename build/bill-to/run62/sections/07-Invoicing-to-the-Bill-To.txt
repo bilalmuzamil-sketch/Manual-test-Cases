@@ -1,0 +1,1228 @@
+### item 296688 · case 10000729 · A new invoice prints the payer's details and the due date from its credit term
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Use a location whose invoices use the modern document design.
+ - Have a credit term that gives a due date some days after the invoice date; below, its number of days is called N.
+ - Have two customers created for this test: "BT-S7-1 Branch" on the COD credit term, and "BT-S7-1 Payer" on the term with N days. Each has its own address and phone number, different from the other's.
+ - Have a work order for "BT-S7-1 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-1 Payer" on its Customer card (work order BT-S7-1).
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice date cannot fall on another day.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S7-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-1 opens for "BT-S7-1 Branch".
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created, dated today.
+Step 4:
+
+ - The "Bill To" block shows the name, address and phone number of "BT-S7-1 Payer", not those of "BT-S7-1 Branch".
+ - The due date is N days after today (today + N), from the payer's term. The customer's own COD term would make it due today.
+
+### item 296689 · case 10000730 · Later changes to the payer do not change an existing invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Use a location whose invoices use the modern document design.
+ - Have two credit terms with different due periods, N days and M days.
+ - Have two customers created for this test, "BT-S7-2 Branch" and "BT-S7-2 Payer". "BT-S7-2 Payer" is on the term with N days and has an address and a phone number.
+ - Have a work order for "BT-S7-2 Branch" whose "Bill To" was picked as "BT-S7-2 Payer", invoiced today with no payment applied (work order BT-S7-2).
+ - Before step 1, open work order BT-S7-2's invoice document, take a screenshot of it, and write down the payer's name, first address line, phone number and the due date (N days after today).
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice date cannot fall on another day.
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open the customer page of "BT-S7-2 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the name to "BT-S7-2 Payer Renamed".
+ - Change the first address line to "BT-S7-2 New Street".
+ - Change the phone number to 555-0172.
+ - Change Credit Terms to the term with M days.
+ - Click "Save".
+ - Open work order BT-S7-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S7-2 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The name field shows "BT-S7-2 Payer Renamed".
+Step 4:
+
+ - The address field shows "BT-S7-2 New Street".
+Step 5:
+
+ - The phone field shows 555-0172.
+Step 6:
+
+ - Credit Terms shows the term with M days.
+Step 7:
+
+ - The window closes and the customer page shows "BT-S7-2 Payer Renamed".
+Step 8:
+
+ - Work order BT-S7-2 opens.
+Step 9:
+
+ - The Finance tab shows the invoice.
+Step 10:
+
+ - The "Bill To" block still shows "BT-S7-2 Payer", the old first address line and the old phone number, exactly as in your screenshot, not "BT-S7-2 Payer Renamed", "BT-S7-2 New Street" or 555-0172.
+ - The due date is still N days after the invoice date, not M.
+
+### item 296690 · case 10000732 · Changing the Bill To does not change the work order's total
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Work on "Location A". Below its parts tax rate is taken as 5%; if Location A's rate differs, use its rate in the arithmetic.
+ - Have two customers created for this test: "BT-S7-5 Branch", taxable at Location A's parts tax rate, and "BT-S7-5 Payer". If the customer window offers a tax-exempt setting, switch it on for "BT-S7-5 Payer", so a total that followed the payer would drop the tax.
+ - Have an Approved work order for "BT-S7-5 Branch" that bills itself, with one part sold at $100.00 and nothing else (work order BT-S7-5).
+Attached pictures
+after-p2-wo-billto-picked.png
+STEPS:
+- Open work order BT-S7-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S7-5 Payer".
+ - Open the Finance tab again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-5 opens for "BT-S7-5 Branch".
+Step 2:
+
+ - The estimate shows Parts $100.00, tax $5.00 (5% of $100.00) and Total $105.00 ($100.00 + $5.00).
+Step 3:
+
+ - The "Bill To" field reads "This customer".
+Step 4:
+
+ - "Bill To" reads "BT-S7-5 Payer".
+Step 5:
+
+ - The estimate still shows Parts $100.00, tax $5.00 and Total $105.00 ($100.00 + $5.00): the tax follows "BT-S7-5 Branch", not the payer.
+
+### item 296691 · case 10000733 · The payer's PO is required setting refuses an invoice with an empty Customer PO
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test: "BT-S7-6 Branch" with "PO is required" off, and "BT-S7-6 Payer" with "PO is required" on.
+ - Have a work order for "BT-S7-6 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-6 Payer", with Customer PO empty (work order BT-S7-6).
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Open work order BT-S7-6 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Type "BT-S7-6 PO 1001" in Customer PO.
+ - Click "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-6 opens for "BT-S7-6 Branch".
+Step 2:
+
+ - Customer PO is empty.
+Step 3:
+
+ - The invoice is refused with "Customer PO is required." and the Finance tab lists no invoice.
+Step 4:
+
+ - Customer PO shows "BT-S7-6 PO 1001".
+Step 5:
+
+ - The invoice is created and listed on the Finance tab.
+
+### item 296692 · case 10000734 · The customer's own PO is required setting does not apply when someone else pays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test: "BT-S7-7 Branch" with "PO is required" on, and "BT-S7-7 Payer" with "PO is required" off.
+ - Have a work order for "BT-S7-7 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-7 Payer", with Customer PO empty (work order BT-S7-7-1).
+ - Have a work order for "BT-S7-7 Branch" in Complete, ready to invoice, billing that customer itself, with Customer PO empty, so the customer's own rule can be seen (work order BT-S7-7-2).
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Open work order BT-S7-7-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Open work order BT-S7-7-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-7-2 opens for "BT-S7-7 Branch".
+Step 2:
+
+ - Customer PO is empty.
+Step 3:
+
+ - Work order BT-S7-7-2's invoice is refused with "Customer PO is required."
+Step 4:
+
+ - Work order BT-S7-7-1 opens for "BT-S7-7 Branch".
+Step 5:
+
+ - Customer PO is empty.
+Step 6:
+
+ - Work order BT-S7-7-1's invoice is created with Customer PO empty and listed on the Finance tab.
+
+### item 296693 · case 10000735 · The Over Limit badge measures the payer, and invoicing adds no warning
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD).
+ - Have two customers created for this test: "BT-S7-8 Branch" with no credit limit and nothing owed, and "BT-S7-8 Payer" on that term with a $500.00 credit limit.
+ - Have "BT-S7-8 Payer" owe $600.00 on one unpaid invoice of its own (a work order for it invoiced with lines totalling $600.00), so it is over its limit.
+ - Have a work order for "BT-S7-8 Branch" in Complete, ready to invoice, total $150.00, whose "Bill To" was picked as "BT-S7-8 Payer" (work order BT-S7-8-1).
+ - Have an Approved work order for "BT-S7-8 Branch" that bills itself (work order BT-S7-8-2).
+Attached pictures
+before-p2-authorizer-open.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-S7-8-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-8-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-8-2's header shows no "Over Limit" badge.
+Step 2:
+
+ - Work order BT-S7-8-1's header shows an "Over Limit" badge: "BT-S7-8 Payer" owes $600.00, over its $500.00 limit.
+Step 3:
+
+ - The Finance tab shows "Create Invoice".
+Step 4:
+
+ - The invoice is created and listed on the Finance tab with no over-limit warning or window on the way.
+
+### item 296694 · case 10000736 · An over-limit customer shows no Over Limit badge when its payer is under limit
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD).
+ - Have a customer created for this test, "BT-S7-9 Branch", on that term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own, so it is over its limit.
+ - Have a customer created for this test, "BT-S7-9 Payer", on that term with a $500.00 credit limit, owing $100.00 on one unpaid invoice of its own.
+ - Have an Approved work order for "BT-S7-9 Branch" with no lines ($0.00), whose "Bill To" was picked as "BT-S7-9 Payer" (work order BT-S7-9-1).
+ - Have an Approved work order for "BT-S7-9 Branch" that bills itself (work order BT-S7-9-2).
+Attached pictures
+before-p2-authorizer-open.png
+STEPS:
+- Open work order BT-S7-9-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-9-1 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-9-2's header shows an "Over Limit" badge: "BT-S7-9 Branch" owes $400.00 against its $100.00 limit.
+Step 2:
+
+ - Work order BT-S7-9-1's header shows no "Over Limit" badge: "BT-S7-9 Payer" owes $100.00 ($100.00 invoice + $0.00 work order BT-S7-9-1), under its $500.00 limit.
+
+### item 296695 · case 10000737 · Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test: "BT-S7-12 Branch" on the COD credit term, and "BT-S7-12 Payer" on the Credit Hold credit term.
+ - Have a work order for "BT-S7-12 Branch" in Complete with one completed labor line, ready to invoice, whose "Bill To" was picked as "BT-S7-12 Payer" (work order BT-S7-12).
+Attached pictures
+after-p3-credit-hold-banner.png
+
+after-p3-credit-hold-finance.png
+
+before-p3-credit-hold-banner.png
+STEPS:
+- Open work order BT-S7-12 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Hover over "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - A banner under the work order's tab bar, above the lines, reads "Cannot invoice. The Bill To customer, BT-S7-12 Payer, is on Credit Hold", with a "Change Bill To" button.
+ - The work order header shows a "Credit Hold" badge, although "BT-S7-12 Branch" is on COD.
+Step 2:
+
+ - The same banner with "Change Bill To" still shows on the Finance tab. The toolbar still shows Customer PO, "Add Deposit" and "Create Invoice".
+ - "Create Invoice" is disabled.
+Step 3:
+
+ - The tooltip reads "Cannot invoice. The Bill To customer, BT-S7-12 Payer, is on Credit Hold".
+
+### item 296696 · case 10000738 · Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test: "BT-S7-15 Branch" on the COD credit term, and "BT-S7-15 Payer" on the Credit Hold credit term.
+ - Have an open part sale for "BT-S7-15 Branch" with one part ready to invoice, whose "Bill To" was picked as "BT-S7-15 Payer" on its Customer card (part sale BT-S7-15).
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Open part sale BT-S7-15 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Open the Finance tab.
+ - Hover over "Create Invoice".
+ - Click "Change Bill To" in the banner.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S7-15 opens for "BT-S7-15 Branch".
+Step 2:
+
+ - A banner reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold", with a "Change Bill To" button.
+Step 3:
+
+ - "Create Invoice" is disabled and its tooltip reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold".
+Step 4:
+
+ - The Customer card's "Bill To" field is focused with its list open, "BT-S7-15 Branch (this customer)" first.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the Credit Hold banner and its "Change Bill To" button.
+AUTOMATION: READY
+
+### item 296697 · case 10000739 · Change Bill To opens the Bill To list, and picking the customer clears the hold
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have two customers created for this test: "BT-S7-13 Branch" on the COD credit term, and "BT-S7-13 Payer" on the Credit Hold credit term.
+ - Have a work order for "BT-S7-13 Branch" in Complete with one completed labor line, ready to invoice, whose "Bill To" was picked as "BT-S7-13 Payer" (work order BT-S7-13).
+Attached pictures
+after-p3-credit-hold-banner.png
+
+after-p3-credit-hold-change-bill-to.png
+STEPS:
+- Open work order BT-S7-13 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Bill To" in the banner.
+ - Pick "BT-S7-13 Branch (this customer)".
+ - Open the Finance tab.
+EXPECTED:
+Step 1:
+
+ - The banner reads "Cannot invoice. The Bill To customer, BT-S7-13 Payer, is on Credit Hold", with "Change Bill To".
+Step 2:
+
+ - The page scrolls to the Customer card; the "Bill To" field is focused and its list is open.
+ - The list shows "BT-S7-13 Branch (this customer)" first, and "BT-S7-13 Payer" highlighted as the current pick.
+Step 3:
+
+ - "Bill To" reads "This customer", and the Credit Hold banner and the "Credit Hold" badge are gone.
+Step 4:
+
+ - "Create Invoice" is enabled.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the Credit Hold banner and its "Change Bill To" button.
+AUTOMATION: READY
+
+### item 296698 · case 10000740 · On a phone, Change Bill To opens the Details at the Bill To list
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have two customers created for this test: "BT-S7-14 Branch" on the COD credit term, and "BT-S7-14 Payer" on the Credit Hold credit term.
+ - Have a work order for "BT-S7-14 Branch" in Complete with one completed labor line, whose "Bill To" was picked as "BT-S7-14 Payer" (work order BT-S7-14).
+Attached pictures
+after-p3-phone-credit-hold.png
+
+after-p3-phone-credit-hold-change-bill-to.png
+
+before-p3-phone-credit-hold.png
+STEPS:
+- Open work order BT-S7-14 (type its number in the search box at the top of the page and click its row in the results).
+ - Tap "Change Bill To" in the banner.
+ - Close the list without picking anything.
+EXPECTED:
+Step 1:
+
+ - The phone header shows a "Credit Hold" badge, and the banner "Cannot invoice. The Bill To customer, BT-S7-14 Payer, is on Credit Hold" shows with "Change Bill To".
+Step 2:
+
+ - The work order details open, scroll to the "Bill To" field and open its list: "BT-S7-14 Branch (this customer)" first, and "BT-S7-14 Payer" highlighted.
+Step 3:
+
+ - "Bill To" still reads "BT-S7-14 Payer".
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the Credit Hold banner and its "Change Bill To" button.
+AUTOMATION: READY
+
+### item 296699 · case 10000742 · Create Invoice on a page opened before the payer's Credit Hold is refused
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test, "BT-S7-16 Branch" and "BT-S7-16 Payer", both on the COD credit term.
+ - Have a work order for "BT-S7-16 Branch" in Complete with one completed labor line, ready to invoice, whose "Bill To" was picked as "BT-S7-16 Payer" (work order BT-S7-16).
+ - Open work order BT-S7-16 on its Finance tab in a first browser tab, and the customer page of "BT-S7-16 Payer" in a second browser tab.
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- In the second tab, open Edit Customer.
+ - Change Credit Terms to Credit Hold.
+ - Click "Save".
+ - Switch to the first tab without reloading it.
+ - Click "Create Invoice".
+ - Reload the first tab.
+EXPECTED:
+Step 1:
+
+ - The Edit Customer window of "BT-S7-16 Payer" opens.
+Step 2:
+
+ - Credit Terms shows Credit Hold.
+Step 3:
+
+ - The window closes and the payer is saved on Credit Hold.
+Step 4:
+
+ - The first tab still shows "Create Invoice" enabled and no Credit Hold banner.
+Step 5:
+
+ - One error toast shows "Cannot invoice. The Bill To customer, BT-S7-16 Payer, is on Credit Hold", with a "Change Bill To" button; no second error toast shows.
+Step 6:
+
+ - The Finance tab lists no invoice, the banner "Cannot invoice. The Bill To customer, BT-S7-16 Payer, is on Credit Hold" shows, and "Create Invoice" is disabled.
+
+### item 296700 · case 10000745 · The customer's own Credit Hold does not block an invoice billed to someone else
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Two customers exist that no other test uses: "BT-S7-17 Branch" on the Credit Hold credit term, and "BT-S7-17 Payer" on the COD credit term.
+ - Work order BT-S7-17-1: a work order for "BT-S7-17 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-17 Payer".
+ - Work order BT-S7-17-2: a work order for "BT-S7-17 Branch" that bills itself, so the customer's own Credit Hold can be seen.
+Attached pictures
+after-p3-credit-hold-banner.png
+
+before-p3-credit-hold-banner.png
+STEPS:
+- Open work order BT-S7-17-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-17-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-17-2 shows the banner "This customer is on Credit Hold!"
+Step 2:
+
+ - Work order BT-S7-17-1 shows neither that banner nor a banner starting "Cannot invoice. The Bill To customer".
+Step 3:
+
+ - "Create Invoice" is enabled.
+Step 4:
+
+ - The invoice is created and listed on the Finance tab.
+Step 5:
+
+ - The "Bill To" block names "BT-S7-17 Payer".
+
+### item 296701 · case 10000746 · A self-billed customer on Credit Hold keeps its own Credit Hold messages
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have a customer created for this test, "BT-S7-18 Solo", that bills itself and is on the Credit Hold credit term.
+ - Have a work order for "BT-S7-18 Solo" in Complete with one completed labor line, ready to invoice, billing that customer itself (work order BT-S7-18).
+STEPS:
+- Open work order BT-S7-18 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - The banner reads "This customer is on Credit Hold!" and has no "Change Bill To" button.
+Step 2:
+
+ - The Finance tab lists no invoice.
+Step 3:
+
+ - "Cannot invoice this customer. Customer is on Credit Hold" shows and the Finance tab lists no invoice.
+
+### item 296702 · case 10000747 · Without Work orders Create & Edit the payer's hold banner has no Change Bill To
+PRE:
+- Sign in as a user whose role can open work orders but does not have 'Work orders → Create & Edit' (a Technician role usually fits).
+ - Have two customers created for this test: "BT-S7-20 Branch" on the COD credit term, and "BT-S7-20 Payer" on the Credit Hold credit term (set up by an Admin).
+ - Have a work order for "BT-S7-20 Branch" in Complete, whose "Bill To" was picked as "BT-S7-20 Payer" by an Admin (work order BT-S7-20).
+Attached pictures
+after-p3-credit-hold-banner.png
+STEPS:
+- Open work order BT-S7-20 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - The banner reads "Cannot invoice. The Bill To customer, BT-S7-20 Payer, is on Credit Hold".
+ - The banner has no "Change Bill To" button.
+ - The Customer card shows "Bill To" "BT-S7-20 Payer", read-only.
+
+### item 296703 · case 10000748 · Once invoiced, a payer on Credit Hold shows the plain Credit Hold banner
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S7-19 Branch" and "BT-S7-19 Payer", both on the COD credit term.
+ - Have a work order for "BT-S7-19 Branch" whose "Bill To" was picked as "BT-S7-19 Payer", invoiced and not paid (work order BT-S7-19-1).
+ - Have an open work order for "BT-S7-19 Branch" in Complete whose "Bill To" was picked as "BT-S7-19 Payer", as a control that the hold took effect (work order BT-S7-19-3).
+Attached pictures
+after-p3-invoiced-card.png
+STEPS:
+- Open the customer page of "BT-S7-19 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change Credit Terms to Credit Hold.
+ - Click "Save".
+ - Open work order BT-S7-19-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-19-1 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S7-19 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - Credit Terms shows Credit Hold.
+Step 4:
+
+ - The window closes and the payer is saved on Credit Hold.
+Step 5:
+
+ - Work order BT-S7-19-3 shows the banner "Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold".
+Step 6:
+
+ - Work order BT-S7-19-1 shows status Invoiced and the banner "This customer is on Credit Hold!".
+ - No banner starting "Cannot invoice. The Bill To customer" and no "Change Bill To" button show on it.
+
+### item 296704 · case 10000752 · A self-billed invoice keeps the phone it was created with
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Use a location whose invoices use the modern document design.
+ - Have a customer created for this test, "BT-S7-3 Solo", that bills itself and has the phone number 555-0131.
+ - Have a work order for "BT-S7-3 Solo" in Complete, ready to invoice, billing that customer itself (work order BT-S7-3).
+Attached pictures
+v5-modern-invoice-1-one-party-no-remit.png
+
+v5-modern-invoice-2-one-party-remit.png
+STEPS:
+- Open work order BT-S7-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+ - Open the customer page of "BT-S7-3 Solo" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the phone number to 555-0132.
+ - Click "Save".
+ - Open work order BT-S7-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-3 opens for "BT-S7-3 Solo".
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created.
+Step 4:
+
+ - The "Bill To" block shows "BT-S7-3 Solo" with 555-0131. Take a screenshot of it.
+Step 5:
+
+ - The customer page shows 555-0131.
+Step 6:
+
+ - The Edit Customer window opens.
+Step 7:
+
+ - The phone field shows 555-0132.
+Step 8:
+
+ - The window closes and the customer page shows 555-0132.
+Step 9:
+
+ - Work order BT-S7-3 opens.
+Step 10:
+
+ - The Finance tab shows the invoice.
+Step 11:
+
+ - The "Bill To" block still shows 555-0131, as in your screenshot, not 555-0132.
+
+### item 296705 · case 10000959 · An invoice from before the Bill To release prints the customer's current phone
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Use a location whose invoices use the modern document design.
+ - Have an invoice created at that location before the Bill To release, billed to a customer no other test changes (the old invoice and the old invoice's customer).
+Attached pictures
+v5-modern-invoice-1-one-party-no-remit.png
+STEPS:
+- Open the old invoice's customer page.
+ - Open the old invoice's printed document.
+ - Open the old invoice's customer page again.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the phone number to 555-0141.
+ - Click "Save".
+ - Open the old invoice's printed document again.
+ - Click the edit icon at the top right of the customer card again (the "Edit Customer" window opens).
+ - Set the phone number back to the number you wrote down.
+ - Click "Save".
+EXPECTED:
+Step 1:
+
+ - The customer page shows its phone number; write it in the result comment.
+Step 2:
+
+ - The "Bill To" block shows the phone number you wrote down. Take a screenshot of it.
+Step 3:
+
+ - The customer page opens.
+Step 4:
+
+ - The Edit Customer window opens.
+Step 5:
+
+ - The phone field shows 555-0141.
+Step 6:
+
+ - The window closes and the customer page shows 555-0141.
+Step 7:
+
+ - The "Bill To" block now shows 555-0141. Take a screenshot of it.
+Step 8:
+
+ - The Edit Customer window opens.
+Step 9:
+
+ - The phone field shows the number you wrote down.
+Step 10:
+
+ - The customer page shows the phone number you wrote down again.
+
+### item 296706 · case 10000751 · The modern invoice's Bill To block prints the payer's name, address and phone
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Use a location whose invoices use the modern document design.
+ - Have two customers created for this test, "BT-S7-4 Branch" and "BT-S7-4 Payer", each with its own address and phone number.
+ - Have a work order for "BT-S7-4 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-4 Payer" (work order BT-S7-4).
+Attached pictures
+v5-modern-invoice-4-paid-by-other-remit.png
+
+v5-modern-invoice-3-paid-by-other-no-remit.png
+STEPS:
+- Open work order BT-S7-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-4 opens for "BT-S7-4 Branch".
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created.
+Step 4:
+
+ - The modern document's "Bill To" block shows the name, address and phone number of "BT-S7-4 Payer", not those of "BT-S7-4 Branch".
+
+### item 296707 · case 10000750 · New Work Order's Credit Hold prompt names a default Bill To on Credit Hold
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S7-10 Hold Payer" on the Credit Hold credit term, and "BT-S7-10 Branch" on the COD credit term with "Bill Invoices To" saved as "BT-S7-10 Hold Payer".
+ - Have an asset for "BT-S7-10 Branch".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-10 Branch" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Cancel the confirmation.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-10 Branch" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - A confirmation reads "Are you sure you want to open a new work order? The Bill To customer, BT-S7-10 Hold Payer, is on Credit Hold and the work order will not be able to be invoiced.", although "BT-S7-10 Branch" is on COD.
+Step 5:
+
+ - The confirmation closes and no work order is created for "BT-S7-10 Branch".
+
+### item 296708 · case 10000922 · New Work Order's over-limit prompt names a default Bill To over its limit
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.
+ - Have a customer created for this test, "BT-S7-11 Over Payer", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own.
+ - Have a customer created for this test, "BT-S7-11 Branch", with no credit limit and nothing owed, whose "Bill Invoices To" is saved as "BT-S7-11 Over Payer".
+ - Have an asset for "BT-S7-11 Branch".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-11 Branch" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Cancel the confirmation.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-11 Branch" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - A confirmation reads "Are you sure you want to open a new work order? The Bill To customer, BT-S7-11 Over Payer, is over their credit limit.", although "BT-S7-11 Branch" owes nothing.
+Step 5:
+
+ - The confirmation closes and no work order is created for "BT-S7-11 Branch".
+
+### item 296709 · case 10001735 · The Credit Hold banner keeps long or unusual payer names inside it
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Use a desktop browser window 1440 pixels wide at 100% zoom.
+ - Have a customer created for this test, "BT-S7-21 Branch", on the COD credit term.
+ - Have a payer created for this test, "BT-S7-21 NorthernPlainsHeavyTruckandTrailerRepairServicesWest", on the Credit Hold credit term. If the name field stops before the end, use the longest name it takes.
+ - Have a second payer created for this test, named BT-S7-21 A&B "Fleet" O'Neil [less-than sign] Parts [greater-than sign] & Sons (it holds &, double quotes, an apostrophe, [less-than sign] and [greater-than sign]), on the COD credit term.
+ - Have two work orders for "BT-S7-21 Branch" in Complete: work order BT-S7-21-1 billed to the long-name payer, and work order BT-S7-21-2 with one labor line, billed to the second payer.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p3-credit-hold-banner.png
+
+before-p3-credit-hold-banner.png
+STEPS:
+- Open work order BT-S7-21-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Take a screenshot of the page.
+ - Open the second payer's customer page.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change Credit Terms to Credit Hold.
+ - Click "Save".
+ - Open work order BT-S7-21-2 again (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-21-1 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-21-2 shows no Credit Hold banner.
+Step 2:
+
+ - You have a picture of work order BT-S7-21-2 without a banner.
+Step 3:
+
+ - The second payer's customer page opens.
+Step 4:
+
+ - The Edit Customer window opens.
+Step 5:
+
+ - Credit Terms shows Credit Hold.
+Step 6:
+
+ - The window closes.
+Step 7:
+
+ - The Credit Hold banner names the second payer exactly as saved: &, double quotes, apostrophe, [less-than sign] and [greater-than sign] show as typed, not as codes.
+ - Every lines-table heading and the work order's tabs are in the same left-right place as in your screenshot; the content only moved down by the banner's height.
+Step 8:
+
+ - The banner reads "Cannot invoice. The Bill To customer, BT-S7-21 NorthernPlainsHeavyTruckandTrailerRepairServicesWest, is on Credit Hold", and its text stays inside the banner without running past the window's right edge.
+ - The "Change Bill To" button is fully visible and not covered by the text.
+
+### item 296710 · case 10005324 · On the legacy design the invoice's Bill To block prints no phone
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Use a location whose invoices use the legacy document design.
+ - Have two customers created for this test, "BT-S7-22 Branch" and "BT-S7-22 Payer", each with its own address and phone number.
+ - Have a work order for "BT-S7-22 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-22 Payer" (work order BT-S7-22).
+Attached pictures
+v6-legacy-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S7-22 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-22 opens for "BT-S7-22 Branch".
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created.
+Step 4:
+
+ - The "Bill To" block shows the name and address of "BT-S7-22 Payer".
+ - The "Bill To" block shows no phone number, neither the payer's nor the branch's.
+
+### item 296711 · case 10005325 · Invoiced and billed to a payer: no banner for the customer's own Credit Hold
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S7-23 Branch" on the Credit Hold credit term and "BT-S7-23 Payer" on the COD credit term.
+ - Have a work order for "BT-S7-23 Branch" whose "Bill To" was picked as "BT-S7-23 Payer", invoiced and not paid (work order BT-S7-23-1).
+ - Have a work order for "BT-S7-23 Branch" that bills itself, invoiced and not paid, as the baseline (work order BT-S7-23-2).
+Attached pictures
+after-p3-invoiced-card.png
+STEPS:
+- Open work order BT-S7-23-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order BT-S7-23-1 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-23-2 shows the banner "This customer is on Credit Hold!".
+Step 2:
+
+ - Work order BT-S7-23-1 shows status Invoiced and no Credit Hold banner: neither "This customer is on Credit Hold!" nor a banner starting "Cannot invoice. The Bill To customer".
+ - Its header shows no "Credit Hold" badge.
+
+### item 296712 · case 10005326 · Create Invoice for selected work orders shows the payer's Credit Hold tooltip
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test: "BT-S7-24 Branch" on the COD credit term, and "BT-S7-24 Payer" on the Credit Hold credit term.
+ - Have a work order for "BT-S7-24 Branch" in Complete with one completed labor line, ready to invoice, whose "Bill To" was picked as "BT-S7-24 Payer" (work order BT-S7-24).
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Click Work Orders in the top menu, then the "List" icon button at the top right.
+ - Tick work order BT-S7-24.
+ - Hover over "Create Invoice" in that bar.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-24 is listed.
+Step 2:
+
+ - The bar for selected work orders shows "Create Invoice".
+Step 3:
+
+ - "Create Invoice" is disabled and its tooltip reads "Cannot invoice. The Bill To customer, BT-S7-24 Payer, is on Credit Hold".
+
+### item 296714 · case 10005328 · New Part Sale shows no prompt when the default Bill To is on Credit Hold
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Have two customers created for this test: "BT-S7-26 Branch" on COD with "Bill Invoices To" saved as "BT-S7-26 Hold Payer", which is on Credit Hold.
+Attached pictures
+after-p2-part-sale-card.png
+
+after-p3-credit-hold-finance.png
+STEPS:
+- Click "New Part Sale".
+ - Pick "BT-S7-26 Branch".
+ - Submit the window to create the part sale.
+ - Open the Finance tab.
+EXPECTED:
+Step 1:
+
+ - The New Part Sale window opens.
+Step 2:
+
+ - "BT-S7-26 Branch" is picked.
+Step 3:
+
+ - No Credit Hold or over-limit confirmation shows; the new part sale opens for "BT-S7-26 Branch".
+Step 4:
+
+ - A banner reads "Cannot invoice. The Bill To customer, BT-S7-26 Hold Payer, is on Credit Hold".
+
+### item 296715 · case 10005329 · Create Invoice on an old page bills the Bill To picked in another tab
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have three customers created for this test, "BT-S7-27 Branch", "BT-S7-27 First Payer" and "BT-S7-27 Second Payer", all on the COD credit term.
+ - Have a work order for "BT-S7-27 Branch" in Complete, ready to invoice, whose "Bill To" was picked as "BT-S7-27 First Payer" (work order BT-S7-27).
+ - Open work order BT-S7-27 on its Finance tab in a first browser tab, and work order BT-S7-27 in a second browser tab.
+Attached pictures
+after-p2-wo-billto-picked.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- In the second tab, expand the Customer card.
+ - In the "Bill To" field, pick "BT-S7-27 Second Payer".
+ - Switch to the first tab without reloading it.
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+ - Open the Invoices tab of "BT-S7-27 Second Payer".
+EXPECTED:
+Step 1:
+
+ - "Bill To" reads "BT-S7-27 First Payer".
+Step 2:
+
+ - "Bill To" reads "BT-S7-27 Second Payer".
+Step 3:
+
+ - The first tab still shows the Finance tab with "Create Invoice".
+Step 4:
+
+ - The invoice is created; no message asks you to reload.
+Step 5:
+
+ - The "Bill To" block names "BT-S7-27 Second Payer", not "BT-S7-27 First Payer".
+Step 6:
+
+ - Work order BT-S7-27's invoice is listed there.
+
+### item 296716 · case 10005330 · Create Invoice on an old page is refused after the customer changed elsewhere
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - Have two customers created for this test, "BT-S7-28 Old" and "BT-S7-28 New", both on COD, neither with a saved "Bill Invoices To".
+ - Have a work order for "BT-S7-28 Old" in Complete, ready to invoice, billing itself (work order BT-S7-28).
+ - Open work order BT-S7-28 on its Finance tab in a first browser tab, and work order BT-S7-28 in a second browser tab.
+Attached pictures
+after-p2-wo77-change-customer.png
+STEPS:
+- In the second tab, click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S7-28 New" in the Customer field.
+ - Click "Update Customer".
+ - Switch to the first tab without reloading it.
+ - Click "Create Invoice".
+ - Reload the first tab.
+EXPECTED:
+Step 1:
+
+ - The customer picker opens.
+Step 2:
+
+ - "BT-S7-28 New" is picked.
+Step 3:
+
+ - The second tab shows "BT-S7-28 New" as the customer.
+Step 4:
+
+ - The first tab still shows the Finance tab with "Create Invoice".
+Step 5:
+
+ - The invoice is refused with an error message and no invoice is created.
+Step 6:
+
+ - The Finance tab lists no invoice for work order BT-S7-28.
+
+### item 296717 · case 10005331 · Invoiced work order's Over Limit badge keeps describing the invoice's payer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD).
+ - Have four customers created for this test: "BT-S7-29 Old", "BT-S7-29 Old Payer", "BT-S7-29 New" and "BT-S7-29 New Payer". "BT-S7-29 Old Payer" is on that term with a $100.00 limit; "BT-S7-29 New Payer" is on that term with a $5,000.00 limit and owes nothing.
+ - Have "Bill Invoices To" saved as "BT-S7-29 Old Payer" on "BT-S7-29 Old", and as "BT-S7-29 New Payer" on "BT-S7-29 New".
+ - Have a work order for "BT-S7-29 Old", created after its default was saved, invoiced for $400.00 with nothing paid, so "BT-S7-29 Old Payer" owes $400.00 against its $100.00 limit (work order BT-S7-29).
+Attached pictures
+after-p3-invoiced-card.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-S7-29 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S7-29 New" in the Customer field.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S7-29's header shows an "Over Limit" badge.
+Step 2:
+
+ - The customer picker opens.
+Step 3:
+
+ - "BT-S7-29 New" is picked.
+Step 4:
+
+ - The Customer card shows "BT-S7-29 New" as the customer, and the locked "Bill To" still reads "BT-S7-29 Old Payer".
+ - The header still shows the "Over Limit" badge: "BT-S7-29 Old Payer" still owes $400.00 against its $100.00 limit.
+
+### item 296718 · case 10000881 · A self-billed customer on Credit Hold is refused an invoice with its own message
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, on "Location A".
+ - Customer "BT-REL-4 Solo" exists that no other test uses, on the COD credit term.
+ - Work order BT-REL-4 for "BT-REL-4 Solo" is in Complete with at least one line and bills itself. It is open in two browser tabs.
+STEPS:
+- In the first tab, open the Finance tab of work order BT-REL-4.
+ - In the second tab, open the customer page of "BT-REL-4 Solo".
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Set Credit Terms to Credit Hold.
+ - Click "Save".
+ - Switch to the first tab without reloading.
+ - Click "Create Invoice".
+ - Reload the first tab.
+EXPECTED:
+Step 1:
+
+ - "Create Invoice" is enabled and no Credit Hold banner shows.
+Step 2:
+
+ - The customer page of "BT-REL-4 Solo" opens.
+Step 3:
+
+ - The Edit Customer window opens.
+Step 4:
+
+ - Credit Terms reads Credit Hold.
+Step 5:
+
+ - The window closes and the customer page shows the Credit Hold term.
+Step 6:
+
+ - The first tab still shows "Create Invoice" enabled and no Credit Hold banner.
+Step 7:
+
+ - Invoicing is refused with "Cannot invoice this customer. Customer is on Credit Hold" and no invoice is created.
+Step 8:
+
+ - The work order shows "This customer is on Credit Hold!" and is still Complete with no invoice. No "Change Bill To" button shows.
+
+### item 309181 · case 10005475 · A part sale's Credit Hold badge describes its payer
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit'.
+ - Have four customers created for this test: "BT-S7-31 Branch" on COD, "BT-S7-31 Hold Payer" on Credit Hold, "BT-S7-31 Held Branch" on Credit Hold and "BT-S7-31 Good Payer" on COD.
+ - Have an open part sale for "BT-S7-31 Branch" whose "Bill To" was picked as "BT-S7-31 Hold Payer" (part sale BT-S7-31-1).
+ - Have an open part sale for "BT-S7-31 Held Branch" whose "Bill To" was picked as "BT-S7-31 Good Payer" (part sale BT-S7-31-2).
+Attached pictures
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S7-31-1 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Open part sale BT-S7-31-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S7-31-1's header shows a "Credit Hold" badge, although "BT-S7-31 Branch" is on COD.
+Step 2:
+
+ - Part sale BT-S7-31-2's header shows no "Credit Hold" badge, although "BT-S7-31 Held Branch" is on Credit Hold.
+
+### item 309182 · case 10005476 · A part sale's Over Limit badge measures its payer
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD).
+ - Have two customers created for this test: "BT-S7-32 Branch" with no credit limit and nothing owed, and "BT-S7-32 Payer" on that term with a $500.00 credit limit.
+ - Have "BT-S7-32 Payer" owe $600.00 on one unpaid invoice of its own (a work order for it invoiced with lines totalling $600.00, set up by an Admin), so it is over its limit.
+ - Have an open part sale for "BT-S7-32 Branch" with no parts ($0.00), whose "Bill To" was picked as "BT-S7-32 Payer" (part sale BT-S7-32-1).
+ - Have an open part sale for "BT-S7-32 Branch" that bills itself (part sale BT-S7-32-2).
+Attached pictures
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S7-32-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Open part sale BT-S7-32-1 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S7-32-2's header shows no "Over Limit" badge: "BT-S7-32 Branch" has no limit and owes nothing.
+Step 2:
+
+ - Part sale BT-S7-32-1's header shows an "Over Limit" badge: "BT-S7-32 Payer" owes $600.00 ($600.00 invoice + $0.00 part sale), over its $500.00 limit.
+
+### item 383930 · case 10005913 · Putting a payer on Credit Hold in Edit Customer shows no warning
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S7-30 Branch" and "BT-S7-30 Payer", both on the COD credit term.
+ - Have a work order for "BT-S7-30 Branch" in Complete with one completed labor line, whose "Bill To" was picked as "BT-S7-30 Payer" (work order BT-S7-30), so the payer has a work order billed to it.
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Open the customer page of "BT-S7-30 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change Credit Terms to Credit Hold.
+ - Click "Save".
+ - Open work order BT-S7-30 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S7-30 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - Credit Terms shows Credit Hold.
+Step 4:
+
+ - The window closes and the payer is saved on Credit Hold.
+ - No warning, confirmation or message about work orders billed to "BT-S7-30 Payer" shows.
+Step 5:
+
+ - Work order BT-S7-30 shows the banner "Cannot invoice. The Bill To customer, BT-S7-30 Payer, is on Credit Hold" with a "Change Bill To" button, so the hold took effect.
+
+### item 383931 · case 10005914 · Moving a payer to Credit Hold with Move Customers shows no warning
+PRE:
+- Sign in as a user whose role has 'Settings → Finance', 'Customers → Create & Edit', 'View and Manage AP/AR Data' and 'Work orders → Create & Edit'.
+ - Have a credit term created for this test on the Credit Terms page, "BT-S7-33 Term" (due 30 days after the invoice date).
+ - Have two customers created for this test: "BT-S7-33 Branch" on COD, and "BT-S7-33 Payer" on "BT-S7-33 Term" with a credit limit of $500.00. "BT-S7-33 Payer" is the only customer on "BT-S7-33 Term".
+ - Have a work order for "BT-S7-33 Branch" in Complete with one completed labor line, whose "Bill To" was picked as "BT-S7-33 Payer" (work order BT-S7-33), so the payer has a work order billed to it.
+ - Start on the Credit Terms page (Settings, then "Credit Terms" in the Finance group), Active tab.
+Attached pictures
+after-p3-credit-hold-finance.png
+STEPS:
+- Click the "⋯" at the right of the "BT-S7-33 Term" row.
+ - Click "Move Customers".
+ - Choose "Credit Hold" in "Move To".
+ - Click "Move 1 Customer".
+ - Click "Set Limits To $0 And Move".
+ - Open work order BT-S7-33 (type its number in the search box at the top of the page and click its row in the results).
+EXPECTED:
+Step 1:
+
+ - The menu opens, holding "Move Customers".
+Step 2:
+
+ - A window titled "Move Customers from BT-S7-33 Term" opens, listing "BT-S7-33 Payer".
+Step 3:
+
+ - The line "Their credit limit will be set to $0." shows.
+Step 4:
+
+ - A confirmation titled "Set 1 customer's credit limit to $0?" opens.
+ - Nothing in it mentions work orders billed to "BT-S7-33 Payer".
+Step 5:
+
+ - The toast "1 customer moved to Credit Hold." shows.
+ - No warning, confirmation or message about work orders billed to "BT-S7-33 Payer" shows.
+Step 6:
+
+ - Work order BT-S7-33 shows the banner "Cannot invoice. The Bill To customer, BT-S7-33 Payer, is on Credit Hold" with a "Change Bill To" button, so the move took effect.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the Move Customers window.
+AUTOMATION: READY
+
+### item 396666 · case 10005939 · New Work Order's Credit Hold prompt names only the customer with no default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "BT-S7-34 Self Hold", on the Credit Hold credit term with no saved "Bill Invoices To".
+ - Have an asset for "BT-S7-34 Self Hold".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-34 Self Hold" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Cancel the confirmation.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-34 Self Hold" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - A Credit Hold confirmation shows about the customer itself.
+ - Its text does not contain "The Bill To customer".
+Step 5:
+
+ - The confirmation closes and no work order is created for "BT-S7-34 Self Hold".
+
+### item 396667 · case 10005940 · No Credit Hold prompt when only the customer is on hold, not its default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S7-35 Good Payer" on the COD credit term, and "BT-S7-35 Held Branch" on the Credit Hold credit term with "Bill Invoices To" saved as "BT-S7-35 Good Payer".
+ - Have an asset for "BT-S7-35 Held Branch".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+
+after-p2-wo79-card.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-35 Held Branch" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Expand the new work order's Customer card.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-35 Held Branch" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - No Credit Hold confirmation shows, although "BT-S7-35 Held Branch" is on Credit Hold.
+ - The new work order opens for "BT-S7-35 Held Branch".
+Step 5:
+
+ - The "Bill To" field reads "BT-S7-35 Good Payer", the saved default the prompt checked.
+
+### item 396668 · case 10005941 · New Work Order's over-limit prompt names only the customer with no default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.
+ - Have a customer created for this test, "BT-S7-36 Self Over", with no saved "Bill Invoices To", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own.
+ - Have an asset for "BT-S7-36 Self Over".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-36 Self Over" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Cancel the confirmation.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-36 Self Over" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - A confirmation reads "Are you sure you want to open a new work order? This customer is over their credit limit."
+ - Its text does not contain "The Bill To customer".
+Step 5:
+
+ - The confirmation closes and no work order is created for "BT-S7-36 Self Over".
+
+### item 396669 · case 10005942 · No over-limit prompt when only the customer is over its limit, not its default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have a credit term other than COD and Credit Hold (the credit check is skipped for COD); below it is called the term.
+ - Have a customer created for this test, "BT-S7-37 Good Payer", on the term with a $500.00 credit limit, owing nothing.
+ - Have a customer created for this test, "BT-S7-37 Over Branch", on the term with a $100.00 credit limit, owing $400.00 on one unpaid invoice of its own, whose "Bill Invoices To" is saved as "BT-S7-37 Good Payer".
+ - Have an asset for "BT-S7-37 Over Branch".
+ - Start on the Work Orders list.
+Attached pictures
+after-p2-new-work-order.png
+
+after-p2-wo79-card.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S7-37 Over Branch" as the customer.
+ - Pick its asset.
+ - Submit the window to open the work order.
+ - Expand the new work order's Customer card.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S7-37 Over Branch" is picked.
+Step 3:
+
+ - The asset is picked.
+Step 4:
+
+ - No over-limit confirmation shows, although "BT-S7-37 Over Branch" owes $400.00 against its $100.00 limit: its default Bill To owes $0.00 against a $500.00 limit.
+ - The new work order opens for "BT-S7-37 Over Branch".
+Step 5:
+
+ - The "Bill To" field reads "BT-S7-37 Good Payer", the saved default the prompt checked.

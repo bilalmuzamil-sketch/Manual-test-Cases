@@ -1,0 +1,370 @@
+### item 296852 · case 10000882 · The truck and its history stay with the customer when someone else pays
+PRE:
+- Sign in as a user whose role has 'Customers → View' and can view assets and their work orders, on "Location A".
+ - Two customers exist that no other test uses: "BT-REG-1 Branch", with asset "BT-REG-1 Unit", and "BT-REG-1 Payer", with asset "BT-REG-1 Payer Unit".
+ - Work order BT-REG-1 for "BT-REG-1 Branch" on "BT-REG-1 Unit" is invoiced while billed to "BT-REG-1 Payer".
+Attached pictures
+after-p7-asset854-work-orders.png
+STEPS:
+- Open the Assets tab of "BT-REG-1 Branch".
+ - Open the Assets tab of "BT-REG-1 Payer".
+ - Open the Work Orders tab of asset "BT-REG-1 Unit".
+EXPECTED:
+Step 1:
+
+ - "BT-REG-1 Unit" is listed under "BT-REG-1 Branch".
+Step 2:
+
+ - "BT-REG-1 Payer Unit" is listed; "BT-REG-1 Unit" is not: the truck did not move to the payer.
+Step 3:
+
+ - Work order BT-REG-1 is listed in the asset's history with "BT-REG-1 Branch" as its customer.
+
+### item 296853 · case 10000883 · Tax follows the customer: a tax-exempt Bill To is still charged tax
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, on "Location A".
+ - A sales tax applies to parts at "Location A". Below it is taken as 5%; if the rate differs, use it and recompute the figures.
+ - Two customers exist that no other test uses: "BT-REG-2 Branch", taxable, and "BT-REG-2 Payer", marked tax exempt in its customer tax settings.
+ - Work order BT-REG-2 for "BT-REG-2 Branch" is in Complete with one part line at $100.00, and bills itself.
+STEPS:
+- Open work order BT-REG-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-REG-2 Payer".
+ - Reload the Finance tab.
+ - Click "Create Invoice".
+EXPECTED:
+Step 1:
+
+ - Tax $5.00 and total $105.00 ($100.00 + 5% of $100.00).
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The list opens.
+Step 4:
+
+ - The "Bill To" field reads "BT-REG-2 Payer".
+Step 5:
+
+ - Tax is still $5.00 and the total still $105.00, the same as in step 1.
+Step 6:
+
+ - The invoice is created with tax $5.00 and total $105.00.
+
+### item 296854 · case 10000884 · Estimate emails still go to the customer's contacts when someone else pays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates, on "Location A".
+ - Two customers exist that no other test uses: "BT-REG-3 Branch", with contact "BT-REG-3 Branch Contact" who has an email address, and "BT-REG-3 Payer", with contact "BT-REG-3 Payer Contact" who has an email address.
+ - Work order BT-REG-3 for "BT-REG-3 Branch" is in Estimate with one line and bills itself.
+STEPS:
+- Open work order BT-REG-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the window that sends the estimate for approval by email.
+ - Close the window without sending.
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-REG-3 Payer".
+ - Open the estimate send window again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-REG-3 opens, in Estimate.
+Step 2:
+
+ - "BT-REG-3 Branch Contact" is offered as a recipient; "BT-REG-3 Payer Contact" is not.
+Step 3:
+
+ - The window closes and nothing is sent.
+Step 4:
+
+ - The "Bill To" field reads "This customer".
+Step 5:
+
+ - The list opens.
+Step 6:
+
+ - The "Bill To" field reads "BT-REG-3 Payer".
+Step 7:
+
+ - The recipients are the same as in step 1: "BT-REG-3 Branch Contact" is offered and "BT-REG-3 Payer Contact" is neither offered nor ticked.
+
+### item 296855 · case 10000885 · A credit with no invoice stays on the one customer it is added to
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can issue credits, on "Location A".
+ - Two customers exist that no other test uses: "BT-REG-4 Branch" and "BT-REG-4 Payer", neither holding any credit.
+ - Work order BT-REG-4 for "BT-REG-4 Branch" is in Estimate, billed to "BT-REG-4 Payer", so the customer has work billed to someone else.
+STEPS:
+- Open the customer page of "BT-REG-4 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the Invoices tab (the "Issue Credit" button is there).
+ - Add a $15.00 credit with no invoice (a goodwill credit) to "BT-REG-4 Branch", the way credits with no invoice are added today.
+ - Open the customer page of "BT-REG-4 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the Invoices tab (the "Issue Credit" button is there).
+EXPECTED:
+Step 1:
+
+ - The available credit is $0.00.
+Step 2:
+
+ - The available credit of "BT-REG-4 Branch" is $15.00 ($0.00 + $15.00).
+Step 3:
+
+ - The available credit of "BT-REG-4 Payer" is still $0.00.
+
+### item 296856 · case 10000886 · The Work Orders list, Board View and Tech View show no Bill To
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', on "Location A".
+ - Three customers exist that no other test uses: "BT-REG-5 Branch", "BT-REG-5 Payer" and "BT-REG-5 Solo".
+ - Work order BT-REG-5a for "BT-REG-5 Branch" is Approved and billed to "BT-REG-5 Payer"; work order BT-REG-5b for "BT-REG-5 Solo" is Approved and bills itself, as the baseline row.
+STEPS:
+- Click Work Orders in the top menu, then the "List" icon button at the top right.
+ - Click the "Board View" icon button at the top right of the Work Orders page.
+ - Click the "Tech View" icon button at the top right of the Work Orders page.
+EXPECTED:
+Step 1:
+
+ - Find work orders BT-REG-5a and BT-REG-5b.
+ - BT-REG-5a shows "BT-REG-5 Branch" as its customer and BT-REG-5b shows "BT-REG-5 Solo"; both rows have the same columns. There is no "Bill To" column, and "BT-REG-5 Payer" is not named.
+Step 2:
+
+ - Find both cards.
+ - BT-REG-5a's card shows "BT-REG-5 Branch", laid out like BT-REG-5b's card. No "Bill To" and no "BT-REG-5 Payer" show.
+Step 3:
+
+ - Find work order BT-REG-5a.
+ - BT-REG-5a shows "BT-REG-5 Branch"; no "Bill To" and no "BT-REG-5 Payer" show.
+
+### item 296857 · case 10000887 · An imported historical invoice has no Bill To and keeps its imported values
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data', on "Location A".
+ - Customer "BT-REG-6 Fleet" exists that no other test uses, with one historical invoice imported through the organization's historical invoice import. Note the imported invoice's number and total from the import file.
+STEPS:
+- Open the Invoices tab of "BT-REG-6 Fleet".
+ - Click the imported invoice's row in the Invoices tab.
+EXPECTED:
+Step 1:
+
+ - The imported invoice is listed with the number and total from the import file. The tab has no "Customer" column.
+Step 2:
+
+ - The invoice names "BT-REG-6 Fleet" only, with the total from the import file, and no "Customer" block or second customer.
+
+### item 296858 · case 10000888 · New Work Order and New Part Sale add no Bill To field, a default still applies
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Three customers exist that no other test uses: "BT-REG-7 Branch", with asset "BT-REG-7 Unit", "BT-REG-7 Payer" and "BT-REG-7 Solo", with asset "BT-REG-7 Solo Unit".
+ - "BT-REG-7 Branch" has "Bill Invoices To" saved as "BT-REG-7 Payer"; "BT-REG-7 Solo" has no saved default, as the baseline.
+Attached pictures
+after-p2-new-work-order.png
+
+before-p2-new-work-order.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-REG-7 Solo".
+ - Pick "BT-REG-7 Solo Unit".
+ - Close the window without saving.
+ - Click "New Work Order".
+ - Pick "BT-REG-7 Branch".
+ - Pick "BT-REG-7 Unit".
+ - Save the new work order.
+ - Expand its Customer card.
+ - Click "New Part Sale".
+ - Pick "BT-REG-7 Branch".
+ - Save the new part sale.
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-REG-7 Solo" is picked.
+Step 3:
+
+ - "BT-REG-7 Solo Unit" is picked. Note the fields the window shows: there is no "Bill To" field.
+Step 4:
+
+ - The window closes and no work order is made.
+Step 5:
+
+ - The New Work Order window opens.
+Step 6:
+
+ - "BT-REG-7 Branch" is picked.
+Step 7:
+
+ - The window shows the same fields as in step 1, with no "Bill To" field.
+Step 8:
+
+ - The work order is created for "BT-REG-7 Branch".
+Step 9:
+
+ - The "Bill To" field reads "BT-REG-7 Payer".
+Step 10:
+
+ - The window shows no "Bill To" field.
+Step 11:
+
+ - "BT-REG-7 Branch" is picked.
+Step 12:
+
+ - The part sale is created for "BT-REG-7 Branch".
+Step 13:
+
+ - The "Bill To" field reads "BT-REG-7 Payer".
+
+### item 296859 · case 10000889 · A self-billed work order invoices with one Bill To block and the same totals
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, on "Location A".
+ - A sales tax applies to parts at "Location A". Below it is taken as 5%; if the rate differs, use it and recompute the figures.
+ - The location's document design is modern and the location has a Remit To set (only read here; change nothing).
+ - Customer "BT-REG-8 Solo" exists that no other test uses and bills itself. Work order BT-REG-8 for it is in Complete with one part line at $100.00.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+
+v5-modern-invoice-1-one-party-no-remit.png
+STEPS:
+- Open work order BT-REG-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+ - Open the Invoices tab of "BT-REG-8 Solo".
+EXPECTED:
+Step 1:
+
+ - Total $105.00 ($100.00 + 5% tax $5.00).
+Step 2:
+
+ - The invoice is created for $105.00, the same as the estimate in step 1.
+Step 3:
+
+ - The address row has a single "Bill To" block naming "BT-REG-8 Solo", joined with "Remit Payment To" in one box with a divider. No "Customer" block prints.
+Step 4:
+
+ - The invoice is listed with total $105.00. The tab has no "Customer" column.
+
+### item 296860 · case 10005195 · Sales reports still name the customer the work was for when someone else pays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports, on "Location A".
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the new invoice cannot fall on another day.
+ - Two customers exist that no other test uses: "BT-REG-9 Branch" and "BT-REG-9 Payer", neither with any sales today.
+ - Work order BT-REG-9 for "BT-REG-9 Branch" is in Complete with one part line at $100.00, billed to "BT-REG-9 Payer".
+STEPS:
+- Open the shop's sales report that lists sales by customer, for today.
+ - Open work order BT-REG-9's Finance tab.
+ - Click "Create Invoice".
+ - Open the same sales report for today again.
+EXPECTED:
+Step 1:
+
+ - Neither "BT-REG-9 Branch" nor "BT-REG-9 Payer" has sales today.
+Step 2:
+
+ - The Finance tab shows "Create Invoice".
+Step 3:
+
+ - The invoice is created.
+Step 4:
+
+ - "BT-REG-9 Branch" shows sales of $100.00 before tax ($0.00 + $100.00); "BT-REG-9 Payer" shows no sales.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296862 · case 10005352 · The Customers list, asset Invoices tab and a contact page load with Bill To data
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can view assets and their work orders.
+ - Two customers exist that no other test uses: "BT-REG-11 Branch", with an asset "BT-REG-11 Unit", a contact "BT-REG-11 Branch Contact" and "Bill Invoices To" saved as "BT-REG-11 Payer"; and "BT-REG-11 Payer".
+ - Work order BT-REG-11 for "BT-REG-11 Branch" on "BT-REG-11 Unit" was invoiced while billed to "BT-REG-11 Payer", with "BT-REG-11 Branch Contact" as its authorizer, so each page below holds Bill To data.
+STEPS:
+- Click Customers in the top menu.
+ - Search for "BT-REG-11".
+ - Open the Invoices tab of asset "BT-REG-11 Unit".
+ - Open the page of the contact "BT-REG-11 Branch Contact".
+EXPECTED:
+Step 1:
+
+ - The Customers list opens with no error message.
+Step 2:
+
+ - Both "BT-REG-11 Branch" and "BT-REG-11 Payer" are listed, with no error message.
+Step 3:
+
+ - Work order BT-REG-11's invoice is listed, with no error message.
+Step 4:
+
+ - The contact's page opens with its details and invoices, with no error message.
+
+### item 296863 · case 10005353 · Sales by Representative names the customer the work was for when another pays
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports, on "Location A".
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the new invoice cannot fall on another day.
+ - A staff member "BT-REG-12 Rep" can be picked as a sales representative.
+ - Two customers exist that no other test uses, "BT-REG-12 Branch" and "BT-REG-12 Payer", neither with any sales today.
+ - Work order BT-REG-12 for "BT-REG-12 Branch" is in Complete with one part line at $100.00, its Sales Representative is "BT-REG-12 Rep", and it is billed to "BT-REG-12 Payer".
+STEPS:
+- Open work order BT-REG-12's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the Sales by Representative report for today.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created.
+Step 3:
+
+ - Under "BT-REG-12 Rep", work order BT-REG-12's invoice names "BT-REG-12 Branch" as the customer, not "BT-REG-12 Payer".
+
+### item 296864 · case 10005354 · The purchase order, statement and reminder send windows match production
+PRE:
+- You can sign in on production and on staging as the same user, whose role has 'Customers → View' and 'View and Manage AP/AR Data' and can send purchase orders, statements and reminders, at the same named location on both. Production still runs the release before Bill To; staging runs the Bill To build.
+ - Make sure the app's time-zone setting and your computer's time zone are the same on both environments.
+ - On each environment, a vendor "BT-REG-13 Vendor" with one contact that has an email address, and a purchase order for it, PO BT-REG-13; and a customer "BT-REG-13 Customer" with one contact that has an email address and one unpaid invoice, so it has a statement and a reminder to send.
+ - Open both sides in the same sitting and take a screenshot of each window.
+STEPS:
+- On production, open PO BT-REG-13's email window.
+ - Close the window without sending.
+ - On staging, open PO BT-REG-13's email window.
+ - Close the window without sending.
+ - On production, open the statement email window of "BT-REG-13 Customer".
+ - Close the window without sending.
+ - On staging, open the statement email window of "BT-REG-13 Customer".
+ - Close the window without sending.
+ - On production, open the reminder email window of "BT-REG-13 Customer".
+ - Close the window without sending.
+ - On staging, open the reminder email window of "BT-REG-13 Customer".
+EXPECTED:
+Step 1:
+
+ - The window lists the vendor's contact. Take a screenshot.
+Step 2:
+
+ - The window closes and nothing is sent.
+Step 3:
+
+ - The window lists the same contact, ticked the same way, with the same fields and buttons in the same places as the production screenshot from step 1. Take a screenshot.
+Step 4:
+
+ - The window closes and nothing is sent.
+Step 5:
+
+ - The window lists the customer's contact. Take a screenshot.
+Step 6:
+
+ - The window closes and nothing is sent.
+Step 7:
+
+ - The window matches the production screenshot from step 5 in the same way as in step 3. Take a screenshot.
+Step 8:
+
+ - The window closes and nothing is sent.
+Step 9:
+
+ - The window lists the customer's contact. Take a screenshot.
+Step 10:
+
+ - The window closes and nothing is sent.
+Step 11:
+
+ - The window matches the production screenshot from step 9 in the same way as in step 3. Take a screenshot.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the production side of the comparison (this pass checked the QA site only).
+AUTOMATION: Not available on Build to test Yet -

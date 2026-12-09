@@ -1,0 +1,302 @@
+### item 296740 · case 10000768 · The send window lists the Bill To's contacts and ticks its Billing contact
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer from older data has a contact whose Department is "Billing" and who has an email address. This release has no control to set a contact's Department, so use an existing one. Below they are called the payer and the Billing contact.
+ - The payer also has a contact added for this test, first name "Aaa", last name "Aaa BT-S9-1", with an email address, so it comes first A to Z.
+ - A customer that no other test uses, "BT-S9-1 Customer", has a contact "BT-S9-1 Own Contact" with an email address.
+ - Work order BT-S9-1 for "BT-S9-1 Customer" exists, invoiced, whose Customer card "Bill To" field was set to the payer before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+
+before-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+ - Close the window without sending.
+ - Open the payer's customer page.
+ - Delete the contact "Aaa Aaa BT-S9-1".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The "Sending invoice" window lists the payer's contacts, including the Billing contact and "Aaa Aaa BT-S9-1", each with its name and email address.
+ - The Billing contact is ticked; "Aaa Aaa BT-S9-1" is listed but not ticked.
+ - "BT-S9-1 Own Contact" is not listed.
+ - "Include 'For Customer' Attachments in email" is unticked.
+Step 3:
+
+ - The window closes and no email is sent.
+Step 4:
+
+ - The payer's page lists the Billing contact and "Aaa Aaa BT-S9-1".
+Step 5:
+
+ - The payer's contacts no longer include "Aaa Aaa BT-S9-1" and still include the Billing contact.
+
+### item 296741 · case 10000769 · With no Billing contact the first Bill To contact A to Z with an email is ticked
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-2 Payer", has three contacts and none with Department Billing: "Adam Adams BT-S9-2" with no email address, "Bella Baker BT-S9-2" with an email address, and "Zack Young BT-S9-2" with an email address.
+ - A customer that no other test uses, "BT-S9-2 Customer", has a contact "BT-S9-2 Own Contact" with an email address.
+ - Work order BT-S9-2 for "BT-S9-2 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-2 Payer" before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The "Sending invoice" window lists "Bella Baker BT-S9-2" and "Zack Young BT-S9-2".
+ - "Bella Baker BT-S9-2", the first contact A to Z with an email address, is ticked. "Zack Young BT-S9-2" is not ticked, and "Adam Adams BT-S9-2" (no email) is not ticked.
+ - "BT-S9-2 Own Contact" is not listed.
+
+### item 296742 · case 10000770 · Extra recipients and For Customer attachments are sent only when chosen
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-4 Payer", has two contacts with email addresses whose inboxes you can read: "Bella Baker BT-S9-4" and "Zack Young BT-S9-4".
+ - You can read an inbox that belongs to no contact. Below it is called the extra address.
+ - A customer that no other test uses, "BT-S9-4 Customer", exists.
+ - Work order BT-S9-4 for "BT-S9-4 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-4 Payer" before it was invoiced, with one file, "BT-S9-4 photo.jpg", attached and marked For Customer.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+ - Tick "Zack Young BT-S9-4".
+ - Type the extra address in the window's address field.
+ - Click Send.
+ - Open the invoice's email window again.
+ - Tick "Include 'For Customer' Attachments in email".
+ - Click Send.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - "Bella Baker BT-S9-4" is ticked, "Zack Young BT-S9-4" is not, and "Include 'For Customer' Attachments in email" is unticked.
+Step 3:
+
+ - "Zack Young BT-S9-4" is ticked.
+Step 4:
+
+ - The extra address shows in the address field.
+Step 5:
+
+ - The invoice email arrives at "Bella Baker BT-S9-4", "Zack Young BT-S9-4" and the extra address, without "BT-S9-4 photo.jpg".
+Step 6:
+
+ - "Include 'For Customer' Attachments in email" is unticked again.
+Step 7:
+
+ - "Include 'For Customer' Attachments in email" is ticked.
+Step 8:
+
+ - The invoice email arrives at "Bella Baker BT-S9-4" with "BT-S9-4 photo.jpg" attached.
+
+### item 296743 · case 10000771 · With no Bill To contact email, nothing is ticked and a typed address gets it
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-3 Payer", has one contact, "Cara Cole BT-S9-3", with no email address.
+ - A customer that no other test uses, "BT-S9-3 Customer", has a contact "BT-S9-3 Own Contact" with an email address, so a contact with an email exists that must not be ticked.
+ - You can read an inbox that belongs to no contact. Below it is called the extra address.
+ - Work order BT-S9-3 for "BT-S9-3 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-3 Payer" before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+ - Type the extra address in the window's address field.
+ - Click Send.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The "Sending invoice" window opens with no contact ticked, and "BT-S9-3 Own Contact" is not listed.
+Step 3:
+
+ - The extra address shows in the address field.
+Step 4:
+
+ - The invoice email arrives at the extra address.
+
+### item 296744 · case 10000773 · A self-billed invoice's send window lists the customer's own contacts
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-5 Solo", bills itself and has two contacts with email addresses, "Bella Baker BT-S9-5" and "Zack Young BT-S9-5".
+ - A customer that no other test uses, "BT-S9-5 Other", has a contact "Adam Adams BT-S9-5" with an email address, so another customer's contact exists that must not be listed.
+ - Work order BT-S9-5 for "BT-S9-5 Solo" exists, invoiced, billing itself.
+Attached pictures
+before-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+ - Open the Finance tab.
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+EXPECTED:
+Step 1:
+
+ - Work order BT-S9-5 opens, Invoiced.
+Step 2:
+
+ - The Customer card's "Bill To" field reads "This customer".
+Step 3:
+
+ - The Finance tab shows the invoice.
+Step 4:
+
+ - The "Sending invoice" window lists "Bella Baker BT-S9-5" and "Zack Young BT-S9-5", and does not list "Adam Adams BT-S9-5".
+
+### item 296745 · case 10005177 · A Billing contact with no email is skipped for the first contact with an email
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer from older data has a contact whose Department is "Billing" and who has no email address. This release has no control to set a contact's Department and this test does not edit that contact, so use an existing one. Below they are called the payer and the Billing contact.
+ - The payer also has a contact added for this test, first name "Aaa", last name "Aaa BT-S9-7", with an email address, so it comes first A to Z among the contacts with an email.
+ - A customer that no other test uses, "BT-S9-7 Customer", has a contact "BT-S9-7 Own Contact" with an email address.
+ - Work order BT-S9-7 for "BT-S9-7 Customer" exists, invoiced, whose Customer card "Bill To" field was set to the payer before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-7's Finance tab.
+ - Open the invoice's email window.
+ - Close the window without sending.
+ - Open the payer's customer page.
+ - Delete the contact "Aaa Aaa BT-S9-7".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The "Sending invoice" window lists "Aaa Aaa BT-S9-7" with its email address, ticked, and it is the only ticked contact: the Billing contact is not ticked.
+ - "BT-S9-7 Own Contact" is not listed.
+Step 3:
+
+ - The window closes and no email is sent.
+Step 4:
+
+ - The payer's page lists the Billing contact and "Aaa Aaa BT-S9-7".
+Step 5:
+
+ - The payer's contacts no longer include "Aaa Aaa BT-S9-7" and still include the Billing contact.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296746 · case 10005178 · A part sale invoice's send window ticks the Bill To's first contact A to Z
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-8 Payer", has two contacts with email addresses and none with Department Billing: "Bella Baker BT-S9-8" and "Zack Young BT-S9-8".
+ - A customer that no other test uses, "BT-S9-8 Customer", has a contact "BT-S9-8 Own Contact" with an email address.
+ - Part sale BT-S9-8 for "BT-S9-8 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-8 Payer" before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open part sale BT-S9-8's Finance tab.
+ - Open the invoice's email window.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The send window lists "Bella Baker BT-S9-8" and "Zack Young BT-S9-8"; "Bella Baker BT-S9-8" is ticked and "Zack Young BT-S9-8" is not.
+ - "BT-S9-8 Own Contact" is not listed.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296747 · case 10005179 · The send window never shows the customer's contacts while it loads
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-9 Payer", has one contact, "Bella Baker BT-S9-9", with an email address.
+ - A customer that no other test uses, "BT-S9-9 Customer", has a contact "BT-S9-9 Own Contact" with an email address.
+ - Work order BT-S9-9 for "BT-S9-9 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-9 Payer" before it was invoiced.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-9's Finance tab.
+ - Open the invoice's email window.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - When the list has filled, "BT-S9-9 Own Contact" is not listed.
+ - When the list has filled, "Bella Baker BT-S9-9" is listed and ticked.
+
+AUTOMATION: HOLD - the instant while the window loads is too short to judge by eye; only a recorded or scripted run can check that the customer's own contact never flashes
+
+### item 296748 · case 10005180 · Self-billed send window ticks the same contacts on staging and production
+PRE:
+- You can sign in on production and on staging as the same user, whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates, at the same named location on both.
+ - Production still runs the release before Bill To, and staging runs the Bill To build.
+ - Make sure the app's time-zone setting and your computer's time zone are the same on both environments.
+ - On each environment, a customer that no other test uses, "BT-S9-10 Solo", bills itself and has two contacts with email addresses, added in this order: "Zack Young BT-S9-10" first, then "Bella Baker BT-S9-10", so the order they were added in differs from A to Z.
+ - On each environment, work order BT-S9-10 for "BT-S9-10 Solo" exists, invoiced, billing itself. The records are new and owned by this test, so nothing needs restoring.
+ - Open both sides in the same sitting and take a screenshot of each send window.
+Attached pictures
+before-p5-invoice-email.png
+STEPS:
+- On production, open work order BT-S9-10's Finance tab.
+ - Open the invoice's email window.
+ - Take a screenshot of the window.
+ - Close the window without sending.
+ - On staging, open work order BT-S9-10's Finance tab.
+ - Open the invoice's email window.
+ - Take a screenshot of the window.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The window lists "Zack Young BT-S9-10" and "Bella Baker BT-S9-10". Note which of them are ticked, or that none is.
+Step 3:
+
+ - The screenshot shows the production window with its ticked contacts.
+Step 4:
+
+ - The window closes and no email is sent.
+Step 5:
+
+ - The Finance tab shows the invoice.
+Step 6:
+
+ - The window lists "Zack Young BT-S9-10" and "Bella Baker BT-S9-10", and exactly the contacts noted in step 2 are ticked.
+Step 7:
+
+ - The two screenshots show the same contacts ticked.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296749 · case 10001738 · Design: Long and special-character contact names stay in their send window rows
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can send invoices and estimates.
+ - A customer that no other test uses, "BT-S9-6 Payer", has three contacts with email addresses: first name "Maximiliana Josephine", last name "Featherstonehaugh BT-S9-6"; first name "Bartholomewjeremiahchristopher", last name "BT-S9-6"; and first name "Cara", last name "O'Neil [less-than sign]1[greater-than sign] & Co BT-S9-6" with one double-quote character typed at the end.
+ - If a name field stops before the end of a name, use the longest name it takes.
+ - A customer that no other test uses, "BT-S9-6 Customer", exists.
+ - Work order BT-S9-6 for "BT-S9-6 Customer" exists, invoiced, whose Customer card "Bill To" field was set to "BT-S9-6 Payer" before it was invoiced.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p5-invoice-email.png
+STEPS:
+- Open work order BT-S9-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the envelope icon ("Send Email") on the Finance tab (the "Sending invoice" window opens).
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - The "Sending invoice" window lists all three contacts, each with its name and email address.
+ - Each name and email stays inside its own row: no text covers the row below or that row's tick box, and nothing runs past the window's edge.
+ - The third contact's name shows exactly as saved: &, ', [less-than sign], [greater-than sign] and the double quote appear as typed, not changed into other characters or codes.
+ - The window's buttons are fully visible.

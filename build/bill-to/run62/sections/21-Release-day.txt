@@ -1,0 +1,383 @@
+### item 296845 · case 10005191 · On release day an asset's Work Orders tab adds the earlier owner's work orders
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Customers → View' and it can view assets and their work orders), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Asset "BT-REL-5 Unit" is the staging asset with VIN/Serial # TESTSV12289REL5B (unit "TEST-SV-12289 BT-REL-5 UNIT B"). Before the release it belonged to customer "BT-REL-5 Old Owner", the staging customer "Test-SV-12289 BT-REL-5 Old Owner", which has work order S2-43594 on it; it was then added to customer "BT-REL-5 New Owner", the staging customer "Test-SV-12289 BT-REL-5 New Owner", which has work order S2-43596 on it. Both are service work orders at "Staging Heavy Duty - 9919".
+ - Before the release, a screenshot of the asset's Work Orders tab (opened from "Test-SV-12289 BT-REL-5 New Owner") was saved on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): the file "BT-REL-5-asset-work-orders-before.png" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository). It lists only the new owner's work order S2-43596, with the Status filter left as it opens.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+after-p7-asset-work-orders.png
+
+before-p7-asset-work-orders.png
+
+after-p7-asset-customer-open.png
+STEPS:
+- Open the customer page of "Test-SV-12289 BT-REL-5 New Owner" (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Assets tab, click the asset with VIN/Serial # TESTSV12289REL5B, then its Work Orders tab.
+ - Take a screenshot of the tab.
+ - Click the "Customer:" filter above the list (it reads "Customer: All customers" until a name is ticked).
+EXPECTED:
+Step 1:
+
+ - The tab lists the work orders of both "BT-REL-5 Old Owner" and "BT-REL-5 New Owner", where the saved screenshot listed only the new owner's.
+ - A chip reading "Customer: All customers" sits beside Status.
+Step 2:
+
+ - The screenshot shows both owners' work orders; keep it beside the one saved before the release.
+Step 3:
+
+ - The list offers "All customers" and both owners, A to Z.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296846 · case 10005192 · On release day Edit Customer shows Bill Invoices To and hides an empty Address 2
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Two customers exist that no other test uses: "BT-REL-6 Two Lines", with Address 1 and Address 2 saved (note the Address 2 value), and "BT-REL-6 One Line", with Address 1 only. On production after the release, use customers created before the release; elsewhere any such customers will do.
+Attached pictures
+after-p1-edit-customer-buda.png
+
+before-p1-edit-customer-buda.png
+
+after-p1-new-customer-field-empty.png
+STEPS:
+- Open the customer page of "BT-REL-6 Two Lines".
+ - Click "Edit Customer".
+ - Close Edit Customer without saving.
+ - Open the customer page of "BT-REL-6 One Line".
+ - Click "Edit Customer".
+ - Hover over the + button beside Address 1.
+ - Click the + button.
+ - Close Edit Customer without saving.
+ - Click "Edit Customer" again.
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-REL-6 Two Lines" opens.
+Step 2:
+
+ - Address 2 shows with the noted value and an x button beside it. A "Bill Invoices To" field reads "This customer".
+Step 3:
+
+ - The window closes.
+Step 4:
+
+ - The customer page of "BT-REL-6 One Line" opens.
+Step 5:
+
+ - Address 2 is hidden and a + button shows beside Address 1. A "Bill Invoices To" field reads "This customer".
+Step 6:
+
+ - The tooltip reads "Add Address 2".
+Step 7:
+
+ - An empty Address 2 field shows.
+Step 8:
+
+ - The window closes.
+Step 9:
+
+ - Address 2 is hidden again behind the + button: nothing was saved.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296847 · case 10005193 · On release day the invoice CSV gains a last Service Customer column
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', and it can create invoices and export invoices), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - The before file is an invoice export taken on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622) with Reports → Export Reports → Report Name "Customer Invoice" → Date range "Custom", Start 03/03/2022, End 03/03/2022 → Export: the file "BT-S19-2-before-03-03-2022.csv" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository) (below: the before file). Compare only its heading row with the new file's.
+ - Customer "BT-REL-7 Solo" is the staging customer "Test-SV-12289 BT-REL-7 Solo", which no other test uses and bills itself. Work order BT-REL-7 is its work order S2-43591, in Complete with one line, total $73.50, not invoiced.
+ - For step 3, use Reports → Export Reports → Report Name "Customer Invoice" → Date range "Custom" with today as Start and End → Export.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+STEPS:
+- Open work order S2-43591's Finance tab (type S2-43591 in the search box at the top of the page and click its row in the results, then the Finance tab).
+ - Click "Create Invoice".
+ - Export the invoice list to CSV with the existing invoice CSV export, for a date range that includes today.
+ - Open the new file from your browser's downloads list and the before file side by side.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created.
+Step 3:
+
+ - A CSV file downloads.
+Step 4:
+
+ - The new file's heading row has the same columns in the same order as the before file's, plus one new last column, "Service Customer".
+ - Work order BT-REL-7's invoice row reads "BT-REL-7 Solo" under "Customer" and is blank under "Service Customer".
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296848 · case 10005194 · After release an invoice keeps its saved phone and an older one prints the new
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Make sure the organization's document design setting is modern: the legacy Bill To block prints no phone. (On 12/9/2026 it was modern on staging.)
+ - Customer "BT-REL-8 Solo" is the staging customer "Test-SV-12289 BT-REL-8 Solo", phone (403) 555-0101, billing itself.
+ - Work order BT-REL-8a is its work order S2-43588, invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43588, total $84.00. Its PDF from then is the file "BT-REL-8a-invoice-before.pdf" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository).
+ - After the Bill To release reaches staging, and before step 1: make work order BT-REL-8b for "Test-SV-12289 BT-REL-8 Solo" (Customers in the top menu, open the customer, "New Work Order"; add one line) and invoice it (its Finance tab, "Create Invoice") while the phone is still (403) 555-0101.
+Attached pictures
+v5-modern-invoice-1-one-party-no-remit.png
+STEPS:
+- Open the customer page of "Test-SV-12289 BT-REL-8 Solo" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the phone number to (403) 555-0199.
+ - Click "Save".
+ - Open work order S2-43588's Finance tab (type S2-43588 in the search box at the top of the page and click its row in the results, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open work order BT-REL-8b's Finance tab (type its number in the search box at the top of the page and click its row in the results, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Open the customer page of "Test-SV-12289 BT-REL-8 Solo" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change the phone number back to (403) 555-0101.
+ - Click "Save".
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-REL-8 Solo" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The phone field reads 555-0199.
+Step 4:
+
+ - The customer card shows 555-0199.
+Step 5:
+
+ - The Finance tab shows BT-REL-8a's invoice.
+Step 6:
+
+ - The "Bill To" block prints 555-0199, the current phone.
+Step 7:
+
+ - The Finance tab shows BT-REL-8b's invoice.
+Step 8:
+
+ - The "Bill To" block prints 555-0101, the phone saved when the invoice was created.
+Step 9:
+
+ - The customer page of "BT-REL-8 Solo" opens.
+Step 10:
+
+ - The Edit Customer window opens.
+Step 11:
+
+ - The phone field reads 555-0101.
+Step 12:
+
+ - The customer card shows 555-0101 again.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296849 · case 10000877 · On release day existing work orders and part sales show Bill To This customer
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Work orders → Create & Edit' and 'Part sales → Create & Edit'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - No setting for Bill To was changed on staging (Bill To has no feature flag).
+ - Customer "BT-REL-1 Fleet" is the staging customer "Test-SV-12289 BT-REL-1 Fleet". Work order BT-REL-1 is its open work order S2-43590, still an Estimate (estimate EST-S2-43590); part sale BT-REL-1 is its open part sale P2-2591 (Estimate, one part 1616-12-12 at $25.00).
+ - Totals written down on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622), by the same user and at the same location you use now: work order S2-43590 Total $157.50 (estimate on its Finance tab); part sale P2-2591 Total $26.25 (Financial Info).
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+after-p2-wo-self-card.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-REL-1.
+ - Expand the Customer card.
+ - Open the work order's Finance tab.
+ - Open part sale BT-REL-1.
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-REL-1 opens.
+Step 2:
+
+ - A "Bill To" field shows under Authorizer, reading "This customer".
+Step 3:
+
+ - The estimate total equals the total noted before the release, to the cent.
+Step 4:
+
+ - Part sale BT-REL-1 opens, and its total equals the total noted before the release, to the cent.
+Step 5:
+
+ - A "Bill To" field shows under Authorizer, reading "This customer".
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296850 · case 10000878 · On release day older invoices keep their totals, balances and documents
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', and it can open reports), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Customer "BT-REL-2 Fleet" is the staging customer "Test-SV-12289 BT-REL-2 Fleet", phone (403) 555 - 0302. Work order BT-REL-2 is its work order S2-43586, invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43586, invoice date Dec 9, 2026.
+ - Written down then, by the same user, at the same location, with the same app time-zone setting and computer time zone: on the customer's Invoices tab the invoice shows Total $210.00 and Balance $210.00 (Unpaid); on A/R Aging Summary (As of: 12/09/2026, Customer: "Test-SV-12289 BT-REL-2 Fleet", Location: All locations) the customer's Total is $210.00 (all Current). Use the same A/R Aging date, 12/09/2026.
+ - Its invoice PDF was saved then: the file "BT-REL-2-invoice-before.pdf" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository) (one "BILL TO" block naming "Test-SV-12289 BT-REL-2 Fleet"). The customer's phone has not changed since.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+v5-modern-invoice-2-one-party-remit.png
+
+v5-legacy-invoice-2-one-party-remit.png
+
+before-p5-aj-invoices.png
+STEPS:
+- Open the Invoices tab of "BT-REL-2 Fleet".
+ - Open AR Aging.
+ - Open work order BT-REL-2's Finance tab.
+ - Open the invoice's printed document (PDF).
+EXPECTED:
+Step 1:
+
+ - Work order BT-REL-2's invoice is listed with the same total and balance as noted before the release. The tab has no "Customer" column, since no row on it is billed for someone else.
+Step 2:
+
+ - Find "BT-REL-2 Fleet": the customer's balance equals the balance noted before the release.
+Step 3:
+
+ - The Finance tab shows the invoice.
+Step 4:
+
+ - The document matches the PDF saved before the release: the same single "Bill To" block naming "BT-REL-2 Fleet", the same totals, and no "Customer" block. On the legacy design the one difference is the heading "Remit Payment To", where the saved PDF reads "Remit payment to".
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296851 · case 10000880 · A credit on an invoice from before the release lowers that customer's sales
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', and it can issue credits and open reports), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the credit issued today cannot fall on another day.
+ - Customer "BT-REL-3 Fleet" is the staging customer "Test-SV-12289 BT-REL-3 Fleet". Work order BT-REL-3 is its work order S2-43575, invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622) and not paid: invoice INV-S2-43575, invoice date Dec 9, 2026, parts $300.00 before tax (GST $15.00, total $315.00).
+ - Its two parts are stock parts, so on screen they show by part number and description: "BT-REL-3 Part One" is part 1616-16-16, "1" MALE NPT X 1" MALE NPT STRAIGHT", at $260.00; "BT-REL-3 Part Two" is part 1616-20-20, "1-1/4" MALE NPT X 1-1/4" MALE NPT STRAIGHT", at $40.00. The invoice PDF saved on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622) is "BT-REL-3-invoice-before.pdf" in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository).
+ - "Test-SV-12289 BT-REL-3 Fleet" has no other sales on the day you run the test, so its sales figure for that day comes only from this credit (its only invoice is dated Dec 9, 2026).
+STEPS:
+- Open the shop's sales report that lists sales by customer, for today.
+ - Open work order BT-REL-3's Finance tab.
+ - Click the invoice's three-dot menu.
+ - Click "Issue Credit".
+ - Under "Parts to return", tick "BT-REL-3 Part Two" only.
+ - Pick "Store Credit" as the outcome.
+ - Save the credit.
+ - Open the same sales report for today again.
+EXPECTED:
+Step 1:
+
+ - The report opens; note the sales of "BT-REL-3 Fleet" for today ($0.00 if it has no line).
+Step 2:
+
+ - The Finance tab shows the invoice.
+Step 3:
+
+ - The menu shows "Issue Credit".
+Step 4:
+
+ - The credit window opens and lists "BT-REL-3 Part One" and "BT-REL-3 Part Two" under "Parts to return".
+Step 5:
+
+ - Only "BT-REL-3 Part Two" is ticked.
+Step 6:
+
+ - "Store Credit" is picked.
+Step 7:
+
+ - The window closes and a credit of $40.00 is issued on the invoice.
+Step 8:
+
+ - The sales of "BT-REL-3 Fleet" for today are $40.00 lower than in step 1 ($0.00 − $40.00 = −$40.00 when step 1 showed no line). No other customer's line moved.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 309188 · case 10005484 · On release day a payment after Change Customer settles the original's invoice
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' (needed to take a payment) and 'See Financial Data'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Customers "BT-REL-12 Original" and "BT-REL-12 New" are the staging customers "Test-SV-12289 BT-REL-12 Original" and "Test-SV-12289 BT-REL-12 New", each billing itself. "Test-SV-12289 BT-REL-12 Original" has Taxes set to "Exempt" in Edit Customer, so its invoice carries no tax.
+ - Work order BT-REL-12 is work order S2-43587 for "Test-SV-12289 BT-REL-12 Original", invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43587, total $100.00, with nothing paid on it (its Invoices tab shows Balance $100.00, Unpaid).
+Attached pictures
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-REL-12.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "BT-REL-12 New".
+ - Confirm the change.
+ - Open the Finance tab.
+ - Click "New Payment".
+ - Pick any payment method.
+ - Enter 100.00 as the payment amount.
+ - Click "Make Payment".
+ - Open the Payments tab of "BT-REL-12 Original".
+ - Open the Payments tab of "BT-REL-12 New".
+EXPECTED:
+Step 1:
+
+ - Work order BT-REL-12 opens, Invoiced, for "BT-REL-12 Original".
+Step 2:
+
+ - The Change Customer window opens.
+Step 3:
+
+ - "BT-REL-12 New" is picked.
+Step 4:
+
+ - The Customer card shows "BT-REL-12 New".
+Step 5:
+
+ - The Finance tab shows the $100.00 invoice with Balance $100.00.
+Step 6:
+
+ - The payment window opens for the invoice.
+Step 7:
+
+ - A payment method is picked.
+Step 8:
+
+ - The amount reads 100.00.
+Step 9:
+
+ - The payment is recorded with no error, and the invoice shows Balance $0.00 ($100.00 − $100.00).
+Step 10:
+
+ - The $100.00 payment for work order BT-REL-12's invoice is listed.
+Step 11:
+
+ - No payment for work order BT-REL-12's invoice is listed.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 396671 · case 10005947 · On release day Change Customer stays available while a deposit is held
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', on the production test account at "Location A", right after the Bill To release.
+ - Customer "BT-REL-13 Solo" exists on production, bills itself, has no saved "Bill Invoices To", and has two contacts, "BT-REL-13 Contact 1" and "BT-REL-13 Contact 2".
+ - Work order BT-REL-13, for "BT-REL-13 Solo" with contact "BT-REL-13 Contact 1", was created before the release, is Approved, and holds one $10.00 deposit taken on its Finance tab before the release, not reversed. Before the release, a screenshot of its Customer card was saved (Change Customer greyed out), by the same user, at the same location you use now.
+ - The attached pictures show a work order billed to someone else; this test uses a work order that bills itself.
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+Attached pictures
+after-p2-wo77-change-customer.png
+
+before-p3-deposits-card.png
+STEPS:
+- Open work order BT-REL-13's Finance tab.
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick contact "BT-REL-13 Contact 2", keeping "BT-REL-13 Solo" as the customer.
+ - Confirm the change.
+EXPECTED:
+Step 1:
+
+ - Work order BT-REL-13 is for "BT-REL-13 Solo", status Approved, and its Finance tab lists the $10.00 deposit, not reversed.
+Step 2:
+
+ - "Bill To" reads "This customer" and is read-only.
+ - The "Change Customer" button is shown and enabled, not greyed out as in the before-release screenshot.
+Step 3:
+
+ - The customer picker opens with "BT-REL-13 Solo" picked.
+Step 4:
+
+ - "BT-REL-13 Contact 2" is picked.
+Step 5:
+
+ - The change goes through with no error. The Customer card shows contact "BT-REL-13 Contact 2", and "Bill To" still reads "This customer".
+
+AUTOMATION: HOLD - runs on production after the Bill To release, against a work order made before it

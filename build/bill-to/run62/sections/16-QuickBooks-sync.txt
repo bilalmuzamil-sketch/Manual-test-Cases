@@ -1,0 +1,456 @@
+### item 296806 · case 10000841 · A linked payer's invoices reach its QuickBooks customer, even after a rename
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Two customers exist that no other test uses: "BT-S17-1 Fleet", the customer the work is for, not linked to QuickBooks, and "BT-S17-1 Payer", linked to the QuickBooks customer "BT-S17-1 Payer". Before the test, note which QuickBooks customer record that is (for example its id in the QuickBooks page address).
+ - Work order BT-S17-1, for "BT-S17-1 Fleet", is Complete and ready to invoice, billed to "BT-S17-1 Payer".
+ - A part sale for "BT-S17-1 Fleet" (part sale BT-S17-1) is ready to invoice, billed to "BT-S17-1 Payer" (picked on its Customer card).
+STEPS:
+- Open the customer page of "BT-S17-1 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S17-1 Payer Renamed".
+ - Click "Save".
+ - Open work order BT-S17-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In QuickBooks, type work order BT-S17-1's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+ - Open part sale BT-S17-1's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click "Create Invoice".
+ - In QuickBooks, type part sale BT-S17-1's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+ - In QuickBooks, search customers for "BT-S17-1 Payer" (Customer Hub in the left menu, then Customers & leads; type it in Search).
+EXPECTED:
+Step 1:
+
+ - The customer page of "BT-S17-1 Payer" opens.
+Step 2:
+
+ - The Edit Customer window opens.
+Step 3:
+
+ - The name field reads "BT-S17-1 Payer Renamed".
+Step 4:
+
+ - The window closes and the customer page shows "BT-S17-1 Payer Renamed".
+Step 5:
+
+ - The Finance tab shows "Create Invoice".
+Step 6:
+
+ - The invoice is created; note its total.
+Step 7:
+
+ - The QuickBooks invoice is on the same QuickBooks customer record the payer was linked to (the one noted before the test), whatever it is named now, and not on "BT-S17-1 Fleet". Its total equals the ShopView invoice total noted in step 6.
+Step 8:
+
+ - The Finance tab shows "Create Invoice".
+Step 9:
+
+ - Part sale BT-S17-1's invoice is created.
+Step 10:
+
+ - The QuickBooks invoice is on that same QuickBooks customer record, not on "BT-S17-1 Fleet".
+Step 11:
+
+ - Only that one customer record matches: no new QuickBooks customer was made.
+
+### item 296807 · case 10000842 · An unlinked payer is linked to the QuickBooks customer with its exact name
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.
+ - The same user's role also has 'Customers → Create & Edit', so the payer can be renamed.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Two customers exist that no other test uses: "BT-S17-2 Fleet", the customer the work is for, and "BT-S17-2 Payer", not linked to QuickBooks.
+ - The QuickBooks sandbox has exactly one customer named "BT-S17-2 Payer", linked to no ShopView customer (create it in QuickBooks first).
+ - Work order BT-S17-2-1, for "BT-S17-2 Fleet", is Complete and ready to invoice, billed to "BT-S17-2 Payer".
+ - Work order BT-S17-2-2, for "BT-S17-2 Payer", is Complete, ready to invoice, and bills itself, so the new link can be seen on a second invoice.
+STEPS:
+- Open work order BT-S17-2-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In QuickBooks, type work order BT-S17-2-1's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+ - Open the customer page of "BT-S17-2 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S17-2 Payer Renamed".
+ - Click "Save".
+ - Open work order BT-S17-2-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In QuickBooks, type work order BT-S17-2-2's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+ - Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created.
+Step 3:
+
+ - The QuickBooks invoice is on the QuickBooks customer "BT-S17-2 Payer".
+ - Note which QuickBooks customer record it is on (for example its id in the QuickBooks page address).
+Step 4:
+
+ - The customer page of "BT-S17-2 Payer" opens.
+Step 5:
+
+ - The Edit Customer window opens.
+Step 6:
+
+ - The name field reads "BT-S17-2 Payer Renamed".
+Step 7:
+
+ - The window closes and the customer page shows "BT-S17-2 Payer Renamed".
+Step 8:
+
+ - The Finance tab shows "Create Invoice".
+Step 9:
+
+ - Work order BT-S17-2-2's invoice is created.
+Step 10:
+
+ - Work order BT-S17-2-2's invoice is on the same QuickBooks customer record as work order BT-S17-2-1's (the one noted in step 3), and no new QuickBooks customer was made: the first invoice linked the payer, and the link holds after the rename.
+Step 11:
+
+ - Neither invoice is listed.
+
+### item 296808 · case 10000843 · An invoice billed to a name twin is not sent and waits on the Unexported report
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Three customers exist that no other test uses: "BT-S17-3 Fleet", the customer the work is for; "BT-S17-3 Owner", linked to the QuickBooks customer "BT-S17-3 Twin Fleet"; and "BT-S17-3 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-3 Twin Fleet", invoice one work order for it (not work order BT-S17-3) so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-3 Owner". Then create the second customer, "BT-S17-3 Twin Fleet".
+ - Work order BT-S17-3, for "BT-S17-3 Fleet", is Complete and ready to invoice, billed to "BT-S17-3 Twin Fleet".
+STEPS:
+- Open work order BT-S17-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+ - In QuickBooks, type work order BT-S17-3's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and look under Transactions.
+ - In QuickBooks, open the customer "BT-S17-3 Twin Fleet" (in QuickBooks, Customer Hub in the left menu, then Customers & leads; type the name in Search and click it); its Transaction List tab shows its transactions.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created in ShopView.
+Step 3:
+
+ - Work order BT-S17-3's invoice is listed with the reason "QuickBooks customer BT-S17-3 Twin Fleet is already linked to another ShopView customer."
+ - The row names "BT-S17-3 Twin Fleet", the Bill To, as its customer.
+Step 4:
+
+ - No QuickBooks invoice has that number.
+Step 5:
+
+ - The QuickBooks customer has no invoice for work order BT-S17-3.
+
+### item 296809 · case 10000844 · Reverse deletes the QuickBooks invoice and the new one goes to the new payer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and reverse invoices.
+ - The same user's role also has 'Work orders → Create & Edit', so the Bill To can be changed.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Three customers exist that no other test uses: "BT-S17-4 Fleet", the customer the work is for; "BT-S17-4 Payer", linked to the QuickBooks customer "BT-S17-4 Payer"; and "BT-S17-4 New Payer", linked to the QuickBooks customer "BT-S17-4 New Payer".
+ - Work order BT-S17-4, for "BT-S17-4 Fleet", is invoiced and sent to QuickBooks, billed to "BT-S17-4 Payer", with no payment, deposit or credit applied. Note its invoice number.
+Attached pictures
+after-p2-wo-billto-picked.png
+STEPS:
+- Open work order BT-S17-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Reverse the invoice.
+ - In QuickBooks, type work order BT-S17-4's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and look under Transactions.
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S17-4 New Payer".
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - In QuickBooks, type work order BT-S17-4's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - Work order BT-S17-4 is back to Complete.
+Step 3:
+
+ - QuickBooks no longer has an invoice with that number on "BT-S17-4 Payer": it was deleted.
+Step 4:
+
+ - The "Bill To" field reads "BT-S17-4 Payer" and is not locked.
+Step 5:
+
+ - The list opens.
+Step 6:
+
+ - The "Bill To" field reads "BT-S17-4 New Payer".
+Step 7:
+
+ - The Finance tab shows "Create Invoice".
+Step 8:
+
+ - The invoice is created again with the same invoice number as the reversed invoice.
+Step 9:
+
+ - QuickBooks has an invoice with that number on the QuickBooks customer "BT-S17-4 New Payer".
+
+### item 296810 · case 10000845 · Without QuickBooks, invoicing a work order billed to a payer works as usual
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - The organization has no QuickBooks Online connection.
+ - Two customers exist that no other test uses: "BT-S17-5 Fleet", the customer the work is for, and "BT-S17-5 Payer".
+ - Work order BT-S17-5, for "BT-S17-5 Fleet", is Complete and ready to invoice, billed to "BT-S17-5 Payer".
+Attached pictures
+after-p5-valders-invoices-all.png
+STEPS:
+- Open work order BT-S17-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the Invoices tab of "BT-S17-5 Payer".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created with no error message, and work order BT-S17-5 shows as Invoiced.
+Step 3:
+
+ - Work order BT-S17-5's invoice is listed, with "BT-S17-5 Fleet" in the "Customer" column.
+
+### item 296811 · case 10000847 · A self-billed invoice reaches QuickBooks under its own linked customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - A customer that no other test uses, "BT-S17-6 Solo", bills itself and is linked to the QuickBooks customer "BT-S17-6 Solo".
+ - Work order BT-S17-6, for "BT-S17-6 Solo", is Complete and ready to invoice, and bills itself.
+STEPS:
+- Open work order BT-S17-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In QuickBooks, type work order BT-S17-6's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and click the Invoice row under Transactions; the invoice shows its Customer.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created; note its total.
+Step 3:
+
+ - The QuickBooks invoice is on the QuickBooks customer "BT-S17-6 Solo" and its total equals the ShopView total noted in step 2 (the Bill To is the customer itself).
+
+### item 296812 · case 10005189 · For a QuickBooks name twin, its own invoice and payment still sync
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take payments and open reports.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Three customers exist that no other test uses: "BT-S17-8 Fleet", the customer the work is for; "BT-S17-8 Owner", linked to the QuickBooks customer "BT-S17-8 Twin Fleet"; and "BT-S17-8 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-8 Twin Fleet", invoice one work order for it (not work order BT-S17-8-1 or work order BT-S17-8-2) so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-8 Owner". Then create the second customer, "BT-S17-8 Twin Fleet".
+ - Work order BT-S17-8-1, for "BT-S17-8 Fleet", is Complete and ready to invoice, billed to "BT-S17-8 Twin Fleet".
+ - Work order BT-S17-8-2, for "BT-S17-8 Twin Fleet", bills itself and is Complete and ready to invoice, with a total of $80.00 (any lines with no tax, fees or shop supplies that total $80.00).
+STEPS:
+- Open work order BT-S17-8-1's Finance tab.
+ - Click "Create Invoice".
+ - Open work order BT-S17-8-2's Finance tab.
+ - Click "Create Invoice".
+ - Record a payment of $80.00 from "BT-S17-8 Twin Fleet" on work order BT-S17-8-2's invoice.
+ - Open the Unexported report.
+ - In QuickBooks, search invoices for work order BT-S17-8-1's invoice number.
+ - In QuickBooks, open the invoice with work order BT-S17-8-2's invoice number.
+ - In QuickBooks, open the customer "BT-S17-8 Twin Fleet" and its transactions.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - Work order BT-S17-8-1's invoice is created in ShopView.
+Step 3:
+
+ - The Finance tab shows "Create Invoice".
+Step 4:
+
+ - Work order BT-S17-8-2's $80.00 invoice is created.
+Step 5:
+
+ - The payment is recorded and work order BT-S17-8-2's invoice is paid.
+Step 6:
+
+ - Work order BT-S17-8-1's invoice is listed with the reason "QuickBooks customer BT-S17-8 Twin Fleet is already linked to another ShopView customer." Work order BT-S17-8-2's invoice and its payment are not listed.
+Step 7:
+
+ - No QuickBooks invoice has work order BT-S17-8-1's number.
+Step 8:
+
+ - The invoice exists for $80.00 on the QuickBooks customer "BT-S17-8 Twin Fleet", the one linked to "BT-S17-8 Owner".
+Step 9:
+
+ - The transactions include work order BT-S17-8-2's $80.00 invoice and the $80.00 payment, and nothing for work order BT-S17-8-1.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296813 · case 10000846 · An invoice sent to QuickBooks before the release is not sent again
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data'), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Staging is connected to its QuickBooks Online company (Settings → QuickBooks), which you can sign in to in a second tab: use staging's own QuickBooks company.
+ - Work order BT-REL-11 is work order S2-43583 of the staging customer "Test-SV-12289 BT-REL-11 Customer", invoiced on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): invoice INV-S2-43583, invoice date Dec 9, 2026, total $115.50. These were noted from its Finance tab with the same user and at the same location you use now.
+ - On 12/9/2026 this invoice first failed to reach QuickBooks (Reports → QB Unexported listed it with "An application error has occurred while processing your request : System Failure Error: {0}."); it was sent again the same day with that row's "Export" button and left the report.
+ - Its QuickBooks customer and its QuickBooks copy (how many invoices have that number, amount, last-changed time) are written down before Bill To reaches staging in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository), file "BEFORE-VALUES-2026-12-09.md".
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+STEPS:
+- Open work order BT-REL-11's Finance tab.
+ - In QuickBooks, search invoices for work order BT-REL-11's invoice number.
+EXPECTED:
+Step 1:
+
+ - The invoice shows with the customer and total noted before the release.
+Step 2:
+
+ - QuickBooks has exactly one invoice with that number, on the same QuickBooks customer and for the same total as noted before the release: no second copy, and it was not changed on release day.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives; the QuickBooks copy of the invoice is still to be read in staging's QuickBooks company before then
+
+### item 296814 · case 10001745 · The Unexported report keeps a long QuickBooks customer name inside its row
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - The QuickBooks customers named below were made for this test only and no other test uses them, so the links this test reads or makes touch no other test. This test does not change the organization's QuickBooks connection.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Three customers exist that no other test uses: "BT-S17-7 Fleet", the customer the work is for; "BT-S17-7 Owner", linked to the QuickBooks customer "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (a long name with no spaces); and "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest", not linked to QuickBooks, with exactly that name. If a name field stops before the end of the name, use the longest name both ShopView and QuickBooks take, the same in both. How to reach it: create a ShopView customer named "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest", invoice one work order for it (not work order BT-S17-7) so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-7 Owner". Then create the second customer, "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+ - Work order BT-S17-7, for "BT-S17-7 Fleet", is Complete and ready to invoice, billed to "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+STEPS:
+- Open work order BT-S17-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created in ShopView.
+Step 3:
+
+ - Work order BT-S17-7's invoice is listed with the reason "QuickBooks customer BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest is already linked to another ShopView customer."
+ - The reason, with the long name, stays inside its own cell: no part of it covers the next column or the row under it, and every column of the report is visible.
+
+### item 296815 · case 10005346 · A payment on a held invoice waits on Unexported and is sent with the invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take payments, open reports and export invoices.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.
+ - Three customers exist that no other test uses: "BT-S17-9 Fleet", the customer the work is for; "BT-S17-9 Owner", linked to the QuickBooks customer "BT-S17-9 Twin Fleet"; and "BT-S17-9 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-9 Twin Fleet", invoice one work order for it (not work order BT-S17-9) so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-9 Owner". Then create the second customer, "BT-S17-9 Twin Fleet".
+ - Work order BT-S17-9, for "BT-S17-9 Fleet", is Complete and ready to invoice, billed to "BT-S17-9 Twin Fleet", with a total of $100.00 (any lines with no tax, fees or shop supplies that total $100.00).
+STEPS:
+- Open work order BT-S17-9's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Record a payment of $100.00 from "BT-S17-9 Twin Fleet" on the invoice.
+ - Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+ - In QuickBooks, open the customer "BT-S17-9 Twin Fleet" (in QuickBooks, Customer Hub in the left menu, then Customers & leads; type the name in Search and click it); its Transaction List tab shows its transactions.
+ - Open the customer page of "BT-S17-9 Twin Fleet" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S17-9 Payer Unique".
+ - Click "Save".
+ - On the Unexported report, export work order BT-S17-9's invoice again.
+ - Open the Unexported report again.
+ - In QuickBooks, type work order BT-S17-9's invoice number in the search bar at the top of QuickBooks ("Navigate. Find transactions, contacts, help, reports, and more.") and look under Transactions.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created in ShopView; note its number.
+Step 3:
+
+ - The payment is recorded and the invoice is paid.
+Step 4:
+
+ - Work order BT-S17-9's invoice is listed with the reason "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer."
+ - The $100.00 payment is listed too, with the reason "Waiting for invoice [the number noted in step 2] to be sent to QuickBooks. It is sent once that invoice is."
+Step 5:
+
+ - The QuickBooks customer has neither work order BT-S17-9's invoice nor a $100.00 payment: the payment was not posted there unapplied.
+Step 6:
+
+ - The customer page of "BT-S17-9 Twin Fleet" opens.
+Step 7:
+
+ - The Edit Customer window opens.
+Step 8:
+
+ - The name field reads "BT-S17-9 Payer Unique".
+Step 9:
+
+ - The window closes and the page shows "BT-S17-9 Payer Unique".
+Step 10:
+
+ - The invoice is sent with no error.
+Step 11:
+
+ - Neither work order BT-S17-9's invoice nor its $100.00 payment is listed any more.
+Step 12:
+
+ - QuickBooks has work order BT-S17-9's invoice with the $100.00 payment applied to it, and the QuickBooks customer "BT-S17-9 Twin Fleet" still has neither.
+
+### item 296816 · case 10005347 · A payment that also pays another invoice waits on Unexported as a whole
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments and open reports.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.
+ - Three customers exist that no other test uses: "BT-S17-10 Fleet", the customer the work is for; "BT-S17-10 Owner", linked to the QuickBooks customer "BT-S17-10 Twin Fleet"; and "BT-S17-10 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-10 Twin Fleet", invoice one work order for it so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-10 Owner". Then create the second customer, "BT-S17-10 Twin Fleet".
+ - Work order BT-S17-10-1, for "BT-S17-10 Fleet", billed to "BT-S17-10 Twin Fleet", was invoiced for $100.00 and is held on the Unexported report.
+ - Work order BT-S17-10-2, for "BT-S17-10 Twin Fleet", billing itself, was invoiced for $80.00 and is in QuickBooks.
+STEPS:
+- Open the Invoices tab of "BT-S17-10 Twin Fleet".
+ - Tick work order BT-S17-10-1's invoice.
+ - Tick work order BT-S17-10-2's invoice.
+ - Click "New Payment".
+ - Submit a payment of $180.00 with any payment method.
+ - Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+ - In QuickBooks, open the customer "BT-S17-10 Twin Fleet" (in QuickBooks, Customer Hub in the left menu, then Customers & leads; type the name in Search and click it); its Transaction List tab shows its transactions.
+EXPECTED:
+Step 1:
+
+ - Both invoices are listed; work order BT-S17-10-1's row reads "BT-S17-10 Fleet" under "Customer".
+Step 2:
+
+ - Work order BT-S17-10-1's invoice is ticked.
+Step 3:
+
+ - Work order BT-S17-10-2's invoice is ticked.
+Step 4:
+
+ - The "New Customer Payment" window lists both invoices and "Payment amount" reads $180.00 ($100.00 + $80.00).
+Step 5:
+
+ - The payment is recorded and both invoices show Balance $0.00.
+Step 6:
+
+ - The $180.00 payment is listed once, as a whole, with the reason "Waiting for invoice [work order BT-S17-10-1's invoice number] to be sent to QuickBooks. It is sent once that invoice is."
+ - Work order BT-S17-10-1's invoice is listed with the reason "QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer."
+Step 7:
+
+ - The transactions show work order BT-S17-10-2's $80.00 invoice, still unpaid there, and no part of the $180.00 payment.
+
+### item 296817 · case 10005348 · A held invoice marked as exported leaves its payment with a new reason
+PRE:
+- Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data' and can open reports and export invoices.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab. The QuickBooks customers named below were made for this test only.
+ - Three customers exist that no other test uses: "BT-S17-11 Fleet", the customer the work is for; "BT-S17-11 Owner", linked to the QuickBooks customer "BT-S17-11 Twin Fleet"; and "BT-S17-11 Twin Fleet", not linked to QuickBooks, whose name is exactly that QuickBooks customer's name. How to reach it: create a ShopView customer named "BT-S17-11 Twin Fleet", invoice one work order for it so it links to the QuickBooks customer of that name, then rename it in ShopView to "BT-S17-11 Owner". Then create the second customer, "BT-S17-11 Twin Fleet".
+ - Work order BT-S17-11, for "BT-S17-11 Fleet", billed to "BT-S17-11 Twin Fleet", was invoiced for $100.00 and paid in full by "BT-S17-11 Twin Fleet"; both the invoice and the payment are on the Unexported report.
+STEPS:
+- Open the QB Unexported report (Reports in the top menu, then "QB Unexported" under ACCOUNTING).
+ - Mark work order BT-S17-11's invoice as exported.
+ - Reload the Unexported report.
+ - In QuickBooks, open the customer "BT-S17-11 Twin Fleet" (in QuickBooks, Customer Hub in the left menu, then Customers & leads; type the name in Search and click it); its Transaction List tab shows its transactions.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S17-11's invoice is listed with the reason "QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer." Note its invoice number.
+ - The $100.00 payment is listed with the reason "Waiting for invoice [the number you noted] to be sent to QuickBooks. It is sent once that invoice is."
+Step 2:
+
+ - The invoice is marked as exported.
+Step 3:
+
+ - Work order BT-S17-11's invoice is no longer listed.
+ - The $100.00 payment is still listed, not sent, with the reason "Invoice [the number you noted] was marked as exported, so this payment is not sent automatically. Export it or mark it as exported."
+Step 4:
+
+ - The transactions show neither work order BT-S17-11's invoice nor the $100.00 payment.

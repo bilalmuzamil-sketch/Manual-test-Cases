@@ -1,0 +1,465 @@
+### item 296750 · case 10000774 · An invoice billed to the payer sits on the payer's tab, A/R Aging and statement
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data' and can open reports.
+ - You are on "Location A", and every record below was created while on "Location A", so the reports below include them.
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the new invoice cannot fall on another day.
+ - Two customers exist that no other test uses, "BT-S10-1 Branch" and "BT-S10-1 Payer". Neither has any other invoice, deposit, payment or credit.
+ - A work order for "BT-S10-1 Branch" on any of its assets, called work order BT-S10-1, has "BT-S10-1 Payer" picked in the Customer card's "Bill To" field and was invoiced today for a total of $210.00 (set the part price so the total reads $210.00). Nothing is paid on it.
+Attached pictures
+after-p5-valders-invoices-all.png
+
+after-p5-orchard-invoices.png
+STEPS:
+- Open the Invoices tab of "BT-S10-1 Payer".
+ - Open the Invoices tab of "BT-S10-1 Branch".
+ - Open the A/R Aging report for today.
+ - Open the statement of "BT-S10-1 Payer" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+ - Open the statement of "BT-S10-1 Branch" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+EXPECTED:
+Step 1:
+
+ - Work order BT-S10-1's invoice is listed with Total $210.00 and Balance $210.00, and the "Customer" column reads "BT-S10-1 Branch" on its row.
+Step 2:
+
+ - Work order BT-S10-1's invoice is not listed on the tab of "BT-S10-1 Branch", so it cannot be paid from this side.
+Step 3:
+
+ - The row of "BT-S10-1 Payer" shows $210.00 owed, in the bucket for invoices dated today. "BT-S10-1 Branch" has no row, or a row with $0.00 owed.
+Step 4:
+
+ - The statement lists work order BT-S10-1's invoice for $210.00 and a balance of $210.00.
+Step 5:
+
+ - The statement does not list work order BT-S10-1's invoice and shows a balance of $0.00, or the statement has nothing to show.
+
+### item 296751 · case 10000777 · A deposit lands on the account of the Bill To at the time it is taken
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take deposits.
+ - Two customers exist that no other test uses, "BT-S10-2 Branch" and "BT-S10-2 Payer". Neither holds any deposit.
+ - A work order for "BT-S10-2 Branch" on any of its assets, called work order BT-S10-2, is Approved and has "BT-S10-2 Payer" picked in the Customer card's "Bill To" field. It holds no deposit.
+Attached pictures
+after-p3-deposits-tooltip.png
+STEPS:
+- Open work order BT-S10-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Add Deposit".
+ - Enter 50.00 as the amount.
+ - Pick any payment method.
+ - Save the deposit.
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Open the Deposits tab of "BT-S10-2 Payer".
+ - Open the Deposits tab of "BT-S10-2 Branch".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows no deposit.
+Step 2:
+
+ - The deposit window opens.
+Step 3:
+
+ - The amount reads 50.00.
+Step 4:
+
+ - The payment method is picked.
+Step 5:
+
+ - The Finance tab lists a $50.00 deposit.
+Step 6:
+
+ - The "Bill To" field reads "BT-S10-2 Payer".
+Step 7:
+
+ - The field is read-only and its tooltip reads "This work order has a $50.00 deposit from BT-S10-2 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+Step 8:
+
+ - The $50.00 deposit for work order BT-S10-2 is listed.
+Step 9:
+
+ - The $50.00 deposit for work order BT-S10-2 is not listed.
+
+### item 296752 · case 10000778 · A credit for a returned part on a part sale goes to the Bill To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can issue credits.
+ - Two customers exist that no other test uses, "BT-S10-3 Branch" and "BT-S10-3 Payer". Neither has any credit.
+ - A part sale for "BT-S10-3 Branch", called part sale BT-S10-3, has "BT-S10-3 Payer" picked in the Customer card's "Bill To" field and was invoiced for one part sold at $80.00 (total $80.00). Nothing is paid on it.
+STEPS:
+- Open part sale BT-S10-3's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Issue a credit on the invoice for the returned part, the way a returned-parts credit is issued today.
+ - Open the customer page of "BT-S10-3 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the Invoices tab (the "Issue Credit" button is there).
+ - Open the customer page of "BT-S10-3 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the Invoices tab (the "Issue Credit" button is there).
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the $80.00 invoice.
+Step 2:
+
+ - The Finance tab shows an $80.00 credit for the returned part.
+Step 3:
+
+ - The $80.00 credit for part sale BT-S10-3 is listed.
+Step 4:
+
+ - No credit for part sale BT-S10-3 is listed.
+
+### item 296753 · case 10000779 · One payment from the payer settles its invoices for two different customers
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments.
+ - Three customers exist that no other test uses: "BT-S10-4 Payer", "BT-S10-4 Alpha Branch" and "BT-S10-4 Bravo Branch".
+ - Work order BT-S10-4-1, for "BT-S10-4 Alpha Branch", and work order BT-S10-4-2, for "BT-S10-4 Bravo Branch", both have "BT-S10-4 Payer" picked as "Bill To". Work order BT-S10-4-1 was invoiced for $120.00 and work order BT-S10-4-2 for $80.50 (set the part prices so the totals read so). Nothing is paid on either.
+Attached pictures
+after-p5-aj-invoices.png
+
+after-p5-aj-rows-selected.png
+
+after-p5-aj-new-payment.png
+STEPS:
+- Open the Invoices tab of "BT-S10-4 Payer".
+ - Tick work order BT-S10-4-1's invoice.
+ - Tick work order BT-S10-4-2's invoice.
+ - Click "New Payment".
+ - Pick any payment method.
+ - Submit the payment for the full amount shown.
+ - Reload the Invoices tab of "BT-S10-4 Payer".
+EXPECTED:
+Step 1:
+
+ - Both invoices are listed; the "Customer" column reads "BT-S10-4 Alpha Branch" on work order BT-S10-4-1's row and "BT-S10-4 Bravo Branch" on work order BT-S10-4-2's row.
+Step 2:
+
+ - Work order BT-S10-4-1's row is ticked.
+Step 3:
+
+ - Both rows are ticked and "New Payment" turns on.
+Step 4:
+
+ - The "New Customer Payment" window lists both invoices, and "Payment amount" reads $200.50 ($120.00 + $80.50).
+Step 5:
+
+ - The payment method is picked.
+Step 6:
+
+ - The payment is recorded without an error.
+Step 7:
+
+ - Both invoices show Balance $0.00 ($120.00 − $120.00 and $80.50 − $80.50).
+
+### item 296754 · case 10000780 · Paying an invoice that moved to another payer is refused with an error toast
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take payments and reverse invoices.
+ - Three customers exist that no other test uses: "BT-S10-5 Branch", "BT-S10-5 Payer" and "BT-S10-5 New Payer".
+ - A work order for "BT-S10-5 Branch", called work order BT-S10-5, has "BT-S10-5 Payer" picked as "Bill To" and was invoiced for $210.00, with no payment, deposit or credit on it.
+ - The customer page of "BT-S10-5 Payer", Invoices tab, is open in a first browser tab, and work order BT-S10-5's Finance tab is open in a second browser tab.
+Attached pictures
+after-p5-aj-new-payment.png
+STEPS:
+- In the first tab, tick work order BT-S10-5's invoice.
+ - Click "New Payment".
+ - In the second tab, click "Reverse" on the invoice.
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S10-5 New Payer".
+ - On the Finance tab, click "Create Invoice".
+ - In the first tab, pick any payment method.
+ - Submit the payment.
+ - Open the Payments tab of "BT-S10-5 Payer".
+ - Open the Invoices tab of "BT-S10-5 New Payer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S10-5's invoice is ticked.
+Step 2:
+
+ - The "New Customer Payment" window lists work order BT-S10-5's invoice and "Payment amount" reads $210.00.
+Step 3:
+
+ - The invoice is removed (answer yes if a confirmation shows) and work order BT-S10-5 is Complete.
+Step 4:
+
+ - The "Bill To" field reads "BT-S10-5 Payer" and is not locked.
+Step 5:
+
+ - The "Bill To" field reads "BT-S10-5 New Payer".
+Step 6:
+
+ - Work order BT-S10-5 is Invoiced again and its "Bill To" field reads "BT-S10-5 New Payer".
+Step 7:
+
+ - The payment method is picked.
+Step 8:
+
+ - An error toast reads "This payment can only be applied to invoices billed to BT-S10-5 Payer.", captioned "Please try to resolve this.", and it fades after about 3 seconds.
+Step 9:
+
+ - No new payment is listed.
+Step 10:
+
+ - Work order BT-S10-5's invoice is listed with Balance $210.00: nothing was applied to it.
+
+### item 296755 · case 10000781 · The payer's Invoices tab Customer column keeps the name saved on the invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data'.
+ - Two customers exist that no other test uses, "BT-S10-6 Branch" and "BT-S10-6 Payer".
+ - Work order BT-S10-6-1, for "BT-S10-6 Branch", has "BT-S10-6 Payer" picked as "Bill To" and is invoiced, unpaid. Work order BT-S10-6-2, for "BT-S10-6 Payer", bills itself and is invoiced, unpaid.
+Attached pictures
+after-p5-aj-invoices.png
+
+after-p5-valders-invoices-all.png
+STEPS:
+- Open the Invoices tab of "BT-S10-6 Payer".
+ - Search the tab for work order BT-S10-6-2's invoice number.
+ - Clear the search.
+ - Open the customer page of "BT-S10-6 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Change its name to "BT-S10-6 Branch Renamed".
+ - Click "Save".
+ - Open the Invoices tab of "BT-S10-6 Payer" again.
+EXPECTED:
+Step 1:
+
+ - A "Customer" column header shows right after "No." and before "Memo".
+ - Work order BT-S10-6-1's row reads "BT-S10-6 Branch" under "Customer"; work order BT-S10-6-2's row is blank under "Customer".
+Step 2:
+
+ - Only work order BT-S10-6-2's invoice is listed, and the "Customer" column still shows, blank on that row.
+Step 3:
+
+ - Both invoices are listed again.
+Step 4:
+
+ - The customer page of "BT-S10-6 Branch" opens.
+Step 5:
+
+ - The Edit Customer window opens.
+Step 6:
+
+ - The name field reads "BT-S10-6 Branch Renamed".
+Step 7:
+
+ - The window closes and the page shows "BT-S10-6 Branch Renamed".
+Step 8:
+
+ - Work order BT-S10-6-1's row still reads "BT-S10-6 Branch" under "Customer", the name saved when the invoice was created, not "BT-S10-6 Branch Renamed".
+
+### item 296756 · case 10000782 · No Customer column on an Invoices tab with no invoice billed for someone else
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Invoicing & payments → View' and 'See Financial Data'.
+ - A customer that no other test uses, "BT-S10-7 Solo", has two invoiced work orders that bill itself, and no invoice billed for anyone else.
+ - A second customer, "BT-S10-7 Payer", is the "Bill To" of one more invoiced work order for "BT-S10-7 Solo", called work order BT-S10-7, so "BT-S10-7 Solo" has work billed elsewhere.
+Attached pictures
+after-p5-orchard-invoices.png
+
+before-p5-aj-invoices.png
+STEPS:
+- Open the Invoices tab of "BT-S10-7 Solo".
+ - Open the Invoices tab of "BT-S10-7 Payer".
+EXPECTED:
+Step 1:
+
+ - The two invoices that bill "BT-S10-7 Solo" are listed; "Memo" follows "No." directly and there is no "Customer" header.
+ - Work order BT-S10-7's invoice is not listed.
+Step 2:
+
+ - Work order BT-S10-7's invoice is listed, with a "Customer" column after "No." reading "BT-S10-7 Solo".
+
+### item 296757 · case 10000784 · A credit from an invoice billed to the payer lowers the customer's sales
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can issue credits and open reports.
+ - You are on "Location A", and every record below was created while on "Location A", so the reports below include them.
+ - Make sure the app's time-zone setting matches your computer's time zone, and run the test around midday, so the invoice and credit created today cannot fall on another day.
+ - Two customers exist that no other test uses, "BT-S10-8 Branch" and "BT-S10-8 Payer". Neither has any other sale today.
+ - A work order for "BT-S10-8 Branch", called work order BT-S10-8, created after the release, has "BT-S10-8 Payer" picked as "Bill To" and was invoiced today for two parts: part 1 at $260.00 and part 2 at $40.00, total $300.00 (no tax, fees or shop supplies).
+STEPS:
+- Open the Sales By Customer report for today (Reports in the top menu, then "Sales By Customer" under PERFORMANCE).
+ - Open work order BT-S10-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Issue a credit on the invoice for part 2 returned, the way a returned-parts credit is issued today.
+ - Open the Sales by Customer report for today again.
+EXPECTED:
+Step 1:
+
+ - "BT-S10-8 Branch" shows sales of $300.00 ($260.00 + $40.00). "BT-S10-8 Payer" has no row, or a row with $0.00.
+Step 2:
+
+ - The Finance tab shows the $300.00 invoice.
+Step 3:
+
+ - The Finance tab shows a $40.00 credit for part 2.
+Step 4:
+
+ - "BT-S10-8 Branch" shows sales of $260.00 ($300.00 − $40.00).
+ - "BT-S10-8 Payer" still has no row, or a row with $0.00: the credit did not reduce its sales.
+
+### item 296758 · case 10000785 · Payments and credits applied before the release stay as they were
+PRE:
+- Sign in to staging (app.staging.shopview.com) as the shared Admin user, the user the before values were taken with (its role includes 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', and it can open reports), at the location "Staging Heavy Duty - 9919". Run this on staging after the Bill To release has reached staging.
+ - Customer for both work orders: the staging customer "Test-SV-12289 BT-REL-10 Customer". Work order BT-REL-10-1 is its work order S2-43577 and work order BT-REL-10-2 is its work order S2-43585.
+ - Written down on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): work order S2-43577 (invoice INV-S2-43577, Dec 9, 2026) shows Total $210.00, a payment "Dec 9, 2026 - Cash $50.00" and Balance $160.00; work order S2-43585 (invoice INV-S2-43585, Dec 9, 2026) is for one part, 1616-16-16, at $80.00, total $84.00, and a store credit of $84.00 was issued from that invoice (credit CM2-4788, shown on the customer's Invoices tab as -$84.00, Unapplied).
+ - Sales By Customer (Reports → Sales By Customer, Date: Custom 12/09/2026 to 12/09/2026, Customer: "Test-SV-12289 BT-REL-10 Customer", Location: Staging Heavy Duty - 9919) read on staging on 12/9/2026, before the Bill To release reached staging (staging build v26.48.3-a6f7622): the customer's line shows 2 sales, Parts Invoiced $280.00, Margin $277.12, Subtotal $280.00. In the steps, "the day work order BT-REL-10-2 was invoiced" is 12/9/2026.
+ - The screenshots taken before the release are in the QA team's Bill To before-values folder (build/bill-to-bv/staging-before in the test-case repository): "p16/01-rel10WO1-finance.png" (work order S2-43577's Finance tab), "p16/02-rel10WO2-finance.png" (work order S2-43585's Finance tab), "p22/03-rel10Customer-invoices-tab.png" (the credit) and "p17-sbc/07-sales-by-customer-today-rel10.png" (the report).
+ - Use the same user and the same location, and make sure the app's time-zone setting and your computer's time zone are both the same as when the before-release copy above was made (America/Edmonton, Mountain time) (and the same as-of date, where one applies).
+ - In this same sitting, keep the before-release copy open side by side with the screen, and take a screenshot of both sides for each result.
+STEPS:
+- Open work order BT-REL-10-1's Finance tab.
+ - Open work order BT-REL-10-2's Finance tab.
+ - Open the Sales by Customer report for the day work order BT-REL-10-2 was invoiced.
+EXPECTED:
+Step 1:
+
+ - The total, the payment and the balance match the screenshot exactly (balance = total − payment).
+ - No refusal, warning or error shows about the payment.
+Step 2:
+
+ - The credit is listed with the same amount as in the screenshot.
+Step 3:
+
+ - The customer's sales figure matches the screenshot exactly.
+
+AUTOMATION: HOLD - needs the before values taken on staging before Bill To reaches staging; run on staging after it arrives
+
+### item 296759 · case 10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, take payments and reverse invoices.
+ - A browser window 1440 pixels wide at 100% zoom.
+ - A payer that no other test uses, named BT-S10-9 NorthernPlainsHeavyTruckandTrailerRepairServicesWest (no spaces). If the name field stops before the end, use the longest name it takes.
+ - Two more customers no other test uses: one named BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West, and one named BT-S10-9 A&B "Fleet" O'Neil [less-than sign] 2 [greater-than sign] Sons (it holds each of the characters ampersand, double quote, apostrophe, less-than and greater-than). A third, "BT-S10-9 Other Payer".
+ - Work order BT-S10-9-1, for the long name with spaces, is invoiced for $210.00 and unpaid; work order BT-S10-9-2, for the name with special characters, is invoiced and paid in full. Both have the no-space payer picked as "Bill To".
+ - The no-space payer's Invoices tab is open in a first browser tab with "Open only" switched on, and work order BT-S10-9-1's Finance tab is open in a second browser tab.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p5-aj-invoices.png
+
+after-p5-valders-invoices-all.png
+
+after-p5-aj-new-payment.png
+STEPS:
+- In the first tab, resize the window to 1536 pixels wide.
+ - Switch "Open only" off.
+ - Switch "Open only" on.
+ - Tick work order BT-S10-9-1's invoice.
+ - Click "New Payment".
+ - In the second tab, click "Reverse" on the invoice.
+ - Expand the Customer card.
+ - Pick "BT-S10-9 Other Payer" in the "Bill To" field.
+ - On the Finance tab, click "Create Invoice".
+ - In the first tab, pick any payment method.
+ - Submit the payment.
+EXPECTED:
+Step 1:
+
+ - Only work order BT-S10-9-1's invoice is listed. Every column header is visible without scrolling sideways, and the long name stays inside its "Customer" cell without covering "Memo", its header or the next row.
+Step 2:
+
+ - Work order BT-S10-9-2's invoice is listed too, with the special-character name shown exactly as saved (& " ' [less-than sign] [greater-than sign] as typed, not turned into codes) and inside its cell. No column header moves left or right.
+Step 3:
+
+ - Only work order BT-S10-9-1's invoice is listed, the "Customer" column still shows, and no column header moves left or right.
+Step 4:
+
+ - Work order BT-S10-9-1's invoice is ticked.
+Step 5:
+
+ - The "New Customer Payment" window lists work order BT-S10-9-1's invoice.
+Step 6:
+
+ - The invoice is removed (answer yes if a confirmation shows) and work order BT-S10-9-1 is Complete.
+Step 7:
+
+ - The "Bill To" field shows the long payer's name and is not locked.
+Step 8:
+
+ - The "Bill To" field reads "BT-S10-9 Other Payer".
+Step 9:
+
+ - Work order BT-S10-9-1 is Invoiced again.
+Step 10:
+
+ - The payment method is picked.
+Step 11:
+
+ - The error toast "This payment can only be applied to invoices billed to [the no-space payer's name exactly as saved]." shows with the whole name inside the toast: no part runs past its edge or off the screen.
+
+### item 296760 · case 10005341 · A payment after Change Customer on a self-billed invoice lands on the original
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments.
+ - Two customers exist that no other test uses, "BT-S10-10 Original" and "BT-S10-10 New", each billing itself, neither with any invoice or payment.
+ - Work order BT-S10-10 for "BT-S10-10 Original" was invoiced for $100.00 while billing itself, and nothing is paid on it.
+Attached pictures
+after-p2-wo77-change-customer.png
+STEPS:
+- Open work order BT-S10-10 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S10-10 New" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - Record a payment of $100.00 on the invoice, the way a payment is recorded from the invoice today.
+ - Open the Payments tab of "BT-S10-10 Original".
+ - Open the Payments tab of "BT-S10-10 New".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S10-10 opens, Invoiced, for "BT-S10-10 Original".
+Step 2:
+
+ - The Change Customer window opens.
+Step 3:
+
+ - "BT-S10-10 New" is picked.
+Step 4:
+
+ - The Customer card shows "BT-S10-10 New".
+Step 5:
+
+ - The Finance tab shows the $100.00 invoice with Balance $100.00.
+Step 6:
+
+ - The payment is recorded with no error, and the invoice shows Balance $0.00 ($100.00 - $100.00).
+Step 7:
+
+ - The $100.00 payment for work order BT-S10-10's invoice is listed.
+Step 8:
+
+ - No payment for work order BT-S10-10's invoice is listed.
+
+### item 396670 · case 10005943 · After Change Customer, a payment on a bill-to invoice lands on its payer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take payments.
+ - Have four customers created for this test: "BT-S10-11 Branch One" with "Bill Invoices To" saved as "BT-S10-11 Payer One", and "BT-S10-11 Branch Two" with "Bill Invoices To" saved as "BT-S10-11 Payer Two". None has any invoice or payment.
+ - Have work order BT-S10-11 for "BT-S10-11 Branch One", created after its default was saved (so it bills "BT-S10-11 Payer One"), invoiced for $100.00, with nothing paid.
+Attached pictures
+after-p2-wo77-change-customer.png
+
+after-p3-invoiced-card.png
+STEPS:
+- Open work order BT-S10-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - In the Change Customer window, pick "BT-S10-11 Branch Two" in the Customer field.
+ - Click "Update Customer".
+ - Open the Finance tab.
+ - Record a payment of $100.00 on the invoice, the way a payment is recorded from the invoice today.
+ - Open the Payments tab of "BT-S10-11 Payer One".
+ - Open the Payments tab of "BT-S10-11 Payer Two".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S10-11 opens, Invoiced, for "BT-S10-11 Branch One".
+Step 2:
+
+ - The Change Customer window opens.
+Step 3:
+
+ - "BT-S10-11 Branch Two" is picked.
+Step 4:
+
+ - The Customer card shows "BT-S10-11 Branch Two" as the customer.
+ - The locked "Bill To" field still reads "BT-S10-11 Payer One", the invoice's Bill To.
+Step 5:
+
+ - The Finance tab shows the $100.00 invoice with Balance $100.00.
+Step 6:
+
+ - The payment is recorded with no error message, and the invoice shows Balance $0.00 ($100.00 − $100.00).
+Step 7:
+
+ - The $100.00 payment for work order BT-S10-11's invoice is listed.
+Step 8:
+
+ - No payment for work order BT-S10-11's invoice is listed.

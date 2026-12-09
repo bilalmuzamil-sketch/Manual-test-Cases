@@ -1,0 +1,493 @@
+### item 296761 · case 10000786 · Reverse removes the invoice and reopens the work order to Complete
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Three customers exist that no other test uses: "BT-S11-1 Solo", "BT-S11-1 Branch" and "BT-S11-1 Payer".
+ - Work order BT-S11-1-1, for "BT-S11-1 Solo", bills itself and is invoiced today. Work order BT-S11-1-2, for "BT-S11-1 Branch", has "BT-S11-1 Payer" picked as "Bill To" and is invoiced today. Neither has a payment, deposit or credit.
+STEPS:
+- Open the Invoices tab of "BT-S11-1 Payer".
+ - Open work order BT-S11-1-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Open work order BT-S11-1-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Expand work order BT-S11-1-2's Customer card.
+ - Open the Invoices tab of "BT-S11-1 Payer" again.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S11-1-2's invoice is listed.
+Step 2:
+
+ - The Finance tab shows work order BT-S11-1-1's invoice.
+Step 3:
+
+ - The invoice is removed (answer yes if a confirmation shows), work order BT-S11-1-1's status is Complete and "Create Invoice" shows on the Finance tab.
+Step 4:
+
+ - The Finance tab shows work order BT-S11-1-2's invoice.
+Step 5:
+
+ - The invoice is removed, work order BT-S11-1-2's status is Complete and "Create Invoice" shows on the Finance tab, the same result as for work order BT-S11-1-1.
+Step 6:
+
+ - The "Bill To" field still reads "BT-S11-1 Payer".
+Step 7:
+
+ - Work order BT-S11-1-2's invoice is no longer listed.
+
+### item 296762 · case 10000787 · After Reverse the Bill To unlocks and invoicing again bills the new payer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and reverse invoices.
+ - Three customers exist that no other test uses: "BT-S11-2 Branch", "BT-S11-2 Payer" and "BT-S11-2 New Payer" with "PO is required" on. "BT-S11-2 Payer" and "BT-S11-2 New Payer" are on two credit terms that give different due dates (set in Edit Customer, Credit Terms; note the number of days each term gives).
+ - A work order for "BT-S11-2 Branch", called work order BT-S11-2, has "BT-S11-2 Payer" picked as "Bill To" and was invoiced today for $100.00, with no payment, deposit or credit. Its Customer PO is empty.
+Attached pictures
+after-p3-invoiced-tooltip.png
+
+after-p2-wo-billto-open.png
+
+v5-modern-invoice-4-paid-by-other-remit.png
+STEPS:
+- Open work order BT-S11-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the invoice's PDF opens in a new tab.
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - On the Finance tab, click "Reverse" on the invoice.
+ - Click the "Bill To" field.
+ - Pick "BT-S11-2 New Payer".
+ - On the Finance tab, click "Create Invoice" with Customer PO empty.
+ - Type "BT-S11-2-PO" in "Customer PO".
+ - Click "Create Invoice".
+ - Click the print icon ("Print") on the Finance tab; the new invoice's PDF opens in a new tab.
+EXPECTED:
+Step 1:
+
+ - The invoice is listed for $100.00 with its invoice number; remember that number.
+Step 2:
+
+ - The "Bill To" block names "BT-S11-2 Payer" and the due date is the invoice date plus the days of the credit term of "BT-S11-2 Payer".
+Step 3:
+
+ - The "Bill To" field reads "BT-S11-2 Payer".
+Step 4:
+
+ - The field is read-only and its tooltip reads "Invoiced. Reverse the invoice to change who's billed."
+Step 5:
+
+ - The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-2 is Complete.
+Step 6:
+
+ - The list opens: the field is unlocked.
+Step 7:
+
+ - The field reads "BT-S11-2 New Payer".
+Step 8:
+
+ - The invoice is refused with "Customer PO is required." and work order BT-S11-2 stays Complete.
+Step 9:
+
+ - "Customer PO" reads "BT-S11-2-PO".
+Step 10:
+
+ - The invoice is created with the same invoice number as in step 1, total $100.00, and work order BT-S11-2 is Invoiced.
+Step 11:
+
+ - The "Bill To" block names "BT-S11-2 New Payer", the Customer PO reads "BT-S11-2-PO", and the due date is the invoice date plus the days of the credit term of "BT-S11-2 New Payer", not the date from step 2.
+
+### item 296763 · case 10000789 · Reverse on a paid self-billed invoice shows the paid warning and Open Payments
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - A customer that no other test uses, "BT-S11-7 Solo", bills itself.
+ - A work order for "BT-S11-7 Solo", called work order BT-S11-7, was invoiced for $100.00 and paid in full by "BT-S11-7 Solo" with one $100.00 payment.
+Attached pictures
+after-p5-reverse-paid-self.png
+
+after-p5-reverse-open-payments-landing.png
+STEPS:
+- Open work order BT-S11-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "OPEN PAYMENTS".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $0.00 ($100.00 − $100.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has been paid, please delete payment before reversing.", word for word, with the buttons "OPEN PAYMENTS" and "CLOSE" side by side, in capitals.
+Step 3:
+
+ - The Payments tab of "BT-S11-7 Solo" opens and lists the $100.00 payment.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296764 · case 10000790 · Reverse on a partly paid bill-to invoice names the payer with Open Payments
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can delete payments and reverse invoices.
+ - Two customers exist that no other test uses, "BT-S11-3 Branch" and "BT-S11-3 Payer".
+ - A work order for "BT-S11-3 Branch", called work order BT-S11-3, has "BT-S11-3 Payer" picked as "Bill To" and was invoiced for $100.00. A $40.00 payment from "BT-S11-3 Payer" is applied to it, and nothing else.
+Attached pictures
+after-p5-reverse-paid-bill-to.png
+
+after-p5-reverse-open-payments-landing.png
+
+before-p5-reverse-paid-bill-to.png
+STEPS:
+- Open work order BT-S11-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "CLOSE".
+ - Click "Reverse" on the invoice again.
+ - Click "OPEN PAYMENTS".
+ - Delete the $40.00 payment for work order BT-S11-3's invoice.
+ - Open work order BT-S11-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $60.00 ($100.00 − $40.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has been paid by BT-S11-3 Payer. Delete the payment before reversing.", with the buttons "OPEN PAYMENTS" and "CLOSE" side by side, in capitals.
+Step 3:
+
+ - The window closes; the invoice is still listed and work order BT-S11-3 is still Invoiced.
+Step 4:
+
+ - The "Warning" window opens again with the same message and buttons.
+Step 5:
+
+ - The Payments tab of "BT-S11-3 Payer" opens and lists the $40.00 payment.
+Step 6:
+
+ - The payment is no longer listed.
+Step 7:
+
+ - The Finance tab shows the invoice with Balance $100.00 and no payment.
+Step 8:
+
+ - The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-3 is Complete.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296765 · case 10000791 · A deposit under the wrong payer is reversed and taken again under the new one
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can take deposits and reverse invoices.
+ - Three customers exist that no other test uses: "BT-S11-4 Branch", "BT-S11-4 Wrong Payer" and "BT-S11-4 Right Payer".
+ - A work order for "BT-S11-4 Branch", called work order BT-S11-4, is Approved, has "BT-S11-4 Wrong Payer" picked as "Bill To" and holds one $10.00 deposit, taken on its Finance tab after that Bill To was picked.
+Attached pictures
+after-p3-deposits-tooltip.png
+
+after-p3-deposits-toast.png
+STEPS:
+- Open work order BT-S11-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Open the Finance tab.
+ - Reverse the $10.00 deposit.
+ - Click the "Bill To" field.
+ - Pick "BT-S11-4 Right Payer".
+ - Click "Add Deposit".
+ - Enter 10.00 as the amount.
+ - Pick any payment method.
+ - Save the deposit.
+ - Hover over the Customer card's "Bill To" field.
+ - Open the Deposits tab of "BT-S11-4 Right Payer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S11-4 opens.
+Step 2:
+
+ - The "Bill To" field reads "BT-S11-4 Wrong Payer".
+Step 3:
+
+ - The field is read-only and its tooltip reads "This work order has a $10.00 deposit from BT-S11-4 Wrong Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+Step 4:
+
+ - The Finance tab lists the $10.00 deposit.
+Step 5:
+
+ - The deposit shows as reversed.
+Step 6:
+
+ - The list opens: the field is unlocked.
+Step 7:
+
+ - The field reads "BT-S11-4 Right Payer".
+Step 8:
+
+ - The deposit window opens.
+Step 9:
+
+ - The amount reads 10.00.
+Step 10:
+
+ - The payment method is picked.
+Step 11:
+
+ - The Finance tab lists the new $10.00 deposit.
+Step 12:
+
+ - The tooltip now reads "This work order has a $10.00 deposit from BT-S11-4 Right Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To."
+Step 13:
+
+ - The $10.00 deposit for work order BT-S11-4 is listed.
+
+### item 296766 · case 10000792 · Reverse with only a deposit applied warns and opens the payer's Payments
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Two customers exist that no other test uses, "BT-S11-5 Branch" and "BT-S11-5 Payer".
+ - A work order for "BT-S11-5 Branch", called work order BT-S11-5, has "BT-S11-5 Payer" picked as "Bill To", was invoiced for $100.00 and has a $30.00 deposit taken under "BT-S11-5 Payer" applied to the invoice. No other payment or credit is applied.
+ - The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message ("Reverse the deposit before reversing.") and an "OPEN DEPOSITS" button. Use it only for the window's layout; the words and buttons to expect are in the results below.
+Attached pictures
+after-p5-reverse-deposit-only-m7.png
+STEPS:
+- Open work order BT-S11-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "CLOSE".
+ - Click "Reverse" on the invoice again.
+ - Click "OPEN PAYMENTS".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $70.00 ($100.00 − $30.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing."
+ - Its buttons are "OPEN PAYMENTS" and "CLOSE", side by side, in capitals. There is no "OPEN DEPOSITS" button.
+Step 3:
+
+ - The window closes; the invoice is still listed and work order BT-S11-5 is still Invoiced.
+Step 4:
+
+ - The "Warning" window opens again with the same message and buttons.
+Step 5:
+
+ - The Payments tab of "BT-S11-5 Payer" opens.
+ - It lists the payment that applied the $30.00 deposit to work order BT-S11-5's invoice.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 296767 · case 10000793 · Reverse is refused once a credit issued from the invoice has been used
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Two customers exist that no other test uses, "BT-S11-6 Branch" and "BT-S11-6 Payer".
+ - Work order BT-S11-6-1, for "BT-S11-6 Branch", has "BT-S11-6 Payer" picked as "Bill To" and was invoiced for $100.00; a $20.00 credit for a returned part was issued from that invoice.
+ - That $20.00 credit was then used toward a second invoice of "BT-S11-6 Payer" (work order BT-S11-6-2, any customer).
+STEPS:
+- Open work order BT-S11-6-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Reload work order BT-S11-6-1.
+EXPECTED:
+Step 1:
+
+ - The invoice and the $20.00 credit are listed.
+Step 2:
+
+ - Reverse is refused: the invoice stays (answer yes first if a confirmation shows). Write the message shown in the result comment.
+Step 3:
+
+ - The invoice is still listed and work order BT-S11-6-1 is still Invoiced.
+
+### item 296768 · case 10005181 · Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only
+PRE:
+- Sign in as a user whose role can reverse invoices and has 'Customers → View' but not 'View and Manage AP/AR Data'. If no such role exists, create one for this test.
+ - Two customers exist that no other test uses, "BT-S11-8 Branch" and "BT-S11-8 Payer".
+ - A work order for "BT-S11-8 Branch", called work order BT-S11-8, has "BT-S11-8 Payer" picked as "Bill To", was invoiced for $100.00 and is partly paid with a $40.00 payment from "BT-S11-8 Payer" (set up by an Admin).
+Attached pictures
+after-p5-reverse-paid-bill-to.png
+STEPS:
+- Open work order BT-S11-8's Finance tab.
+ - Click "Reverse" on the invoice.
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $60.00 ($100.00 − $40.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has been paid by BT-S11-8 Payer. Delete the payment before reversing.", with a "CLOSE" button and no "OPEN PAYMENTS" button.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296769 · case 10005182 · Without Customers View the Reverse warning shows M6 with Close only
+PRE:
+- Sign in as a user whose role can reverse invoices and has 'View and Manage AP/AR Data' but not 'Customers → View'. If no such role exists, create one for this test.
+ - Two customers exist that no other test uses, "BT-S11-9 Branch" and "BT-S11-9 Payer".
+ - A work order for "BT-S11-9 Branch", called work order BT-S11-9, has "BT-S11-9 Payer" picked as "Bill To", was invoiced for $100.00 and is partly paid with a $40.00 payment from "BT-S11-9 Payer" (set up by an Admin).
+Attached pictures
+after-p5-reverse-paid-bill-to.png
+STEPS:
+- Open work order BT-S11-9's Finance tab.
+ - Click "Reverse" on the invoice.
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $60.00 ($100.00 − $40.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has been paid by BT-S11-9 Payer. Delete the payment before reversing.", with a "CLOSE" button and no "OPEN PAYMENTS" button.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296770 · case 10005340 · Reverse removes an invoice whose credit was never used, and voids the credit
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Two customers exist that no other test uses, "BT-S11-10 Branch" and "BT-S11-10 Payer".
+ - A work order for "BT-S11-10 Branch", called work order BT-S11-10, has "BT-S11-10 Payer" picked as "Bill To" and was invoiced for $100.00, with no payment or deposit.
+ - A $20.00 credit for a returned part was issued from that invoice and has not been used on any invoice, so it is still available on the credits of "BT-S11-10 Payer".
+STEPS:
+- Open the customer page of "BT-S11-10 Payer" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the Invoices tab (the "Issue Credit" button is there).
+ - Open work order BT-S11-10's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Open the credits of "BT-S11-10 Payer" again.
+EXPECTED:
+Step 1:
+
+ - The $20.00 credit from work order BT-S11-10's invoice is listed as available to use.
+Step 2:
+
+ - The Finance tab shows the invoice and the $20.00 credit.
+Step 3:
+
+ - The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-10 is Complete.
+Step 4:
+
+ - The $20.00 credit is no longer available to use: it shows as voided, or it is gone from the list.
+
+### item 309186 · case 10005480 · Without AP/AR access the deposit reverse warning offers only Close
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View', 'See Financial Data' and 'Customers → View' and can reverse invoices, but not 'View and Manage AP/AR Data' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S11-11 Branch" and "BT-S11-11 Payer".
+ - Have a work order for "BT-S11-11 Branch" with "BT-S11-11 Payer" picked as "Bill To", invoiced for $100.00, with a $30.00 deposit taken under "BT-S11-11 Payer" applied to the invoice and no other payment or credit, set up by an Admin (work order BT-S11-11).
+ - The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message ("Reverse the deposit before reversing.") and an "OPEN DEPOSITS" button. Use it only for the window's layout; the words and buttons to expect are in the results below.
+Attached pictures
+after-p5-reverse-deposit-only-m7.png
+STEPS:
+- Open work order BT-S11-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "CLOSE".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $70.00 ($100.00 − $30.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has a deposit from BT-S11-11 Payer applied. Reverse the payment that applied it before reversing."
+ - Its only button is "CLOSE": there is no "OPEN PAYMENTS" button and no "OPEN DEPOSITS" button.
+Step 3:
+
+ - The window closes; the invoice is still listed and work order BT-S11-11 is still Invoiced.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 309187 · case 10005481 · Reverse with a deposit and a payment applied shows the paid warning
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can reverse invoices.
+ - Have two customers created for this test, "BT-S11-12 Branch" and "BT-S11-12 Payer".
+ - Have a work order for "BT-S11-12 Branch" with "BT-S11-12 Payer" picked as "Bill To", invoiced for $100.00, with a $30.00 deposit taken under "BT-S11-12 Payer" and a $20.00 payment from "BT-S11-12 Payer" both applied to the invoice (work order BT-S11-12).
+Attached pictures
+after-p5-reverse-paid-bill-to.png
+
+after-p5-reverse-open-payments-landing.png
+STEPS:
+- Open work order BT-S11-12's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "OPEN PAYMENTS".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $50.00 ($100.00 − $30.00 − $20.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has been paid by BT-S11-12 Payer. Delete the payment before reversing.", with the buttons "OPEN PAYMENTS" and "CLOSE" side by side, in capitals.
+ - It does not show the deposit message "This invoice has a deposit from BT-S11-12 Payer applied."
+Step 3:
+
+ - The Payments tab of "BT-S11-12 Payer" opens and lists the $20.00 payment.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY
+
+### item 370913 · case 10005521 · A deposit from the old payer stays unused when the work order is invoiced again
+PRE:
+- The shop uses the customer portal, and the portal runs the release with Bill To support.
+ - Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices, reverse invoices and take deposits.
+ - Have four customers created for this test: "BT-S11-13 Branch One" with "Bill Invoices To" saved as "BT-S11-13 Payer One", and "BT-S11-13 Branch Two" with "Bill Invoices To" saved as "BT-S11-13 Payer Two".
+ - Have work order BT-S11-13 for "BT-S11-13 Branch One", created after its default was saved (so it bills "BT-S11-13 Payer One"), with one labor line of $100.00, no tax and no shop supplies, Complete, with no deposit.
+ - On its Finance tab, create a customer portal deposit link for $25.00, then click "Create Invoice" (the invoice is billed to "BT-S11-13 Payer One" for $100.00).
+ - Then use Change Customer (the two arrows at the top right of the Customer card) to move the work order to "BT-S11-13 Branch Two" and confirm.
+ - Then, in a second browser or a private window, open the deposit link and pay the $25.00 with a test card.
+STEPS:
+- Open work order BT-S11-13's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "Create Invoice".
+ - Open the customer page of "BT-S11-13 Payer One" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Open its Deposits tab.
+EXPECTED:
+Step 1:
+
+ - The invoice billed to "BT-S11-13 Payer One" is listed, Total $100.00.
+ - A $25.00 deposit from "BT-S11-13 Payer One" is listed.
+Step 2:
+
+ - The invoice is removed and work order BT-S11-13 goes back to Complete.
+ - The $25.00 deposit from "BT-S11-13 Payer One" is still listed.
+Step 3:
+
+ - A new invoice is created whose Bill To block names "BT-S11-13 Payer Two".
+ - The new invoice shows Total $100.00 and Balance $100.00 ($100.00 − $0.00): the $25.00 deposit from "BT-S11-13 Payer One" is not applied to it.
+ - The $25.00 deposit from "BT-S11-13 Payer One" is still listed on the Finance tab.
+Step 4:
+
+ - The customer page of "BT-S11-13 Payer One" opens.
+Step 5:
+
+ - The $25.00 deposit for work order BT-S11-13 is still listed, not applied to any invoice.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the customer portal (not reachable from this QA site; the portal runs on staging).
+AUTOMATION: HOLD - customer portal only exists on staging; this case cannot run on the QA branch
+
+### item 383932 · case 10005909 · Deleting the payment that applied a deposit keeps the deposit on the payer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can delete payments and reverse invoices.
+ - Have two customers created for this test, "BT-S11-14 Branch" and "BT-S11-14 Payer".
+ - Have work order BT-S11-14 for "BT-S11-14 Branch" with "BT-S11-14 Payer" picked as "Bill To", invoiced for $100.00, with a $30.00 deposit taken under "BT-S11-14 Payer" applied to the invoice and no other payment or credit.
+ - The attached picture after-p5-reverse-deposit-only-m7.png is out of date: it shows the earlier message ("Reverse the deposit before reversing.") and an "OPEN DEPOSITS" button. Use it only for the window's layout; the words and buttons to expect are in the results below.
+Attached pictures
+after-p5-reverse-deposit-only-m7.png
+
+after-p5-reverse-open-payments-landing.png
+STEPS:
+- Open work order BT-S11-14's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+ - Click "OPEN PAYMENTS".
+ - Delete the payment that applied the $30.00 deposit to work order BT-S11-14's invoice.
+ - Open the Deposits tab of "BT-S11-14 Payer".
+ - Open work order BT-S11-14's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - On the Finance tab, click the three dots on the invoice, then "Reverse".
+EXPECTED:
+Step 1:
+
+ - The invoice shows Balance $70.00 ($100.00 − $30.00).
+Step 2:
+
+ - A "Warning" window opens reading "This invoice has a deposit from BT-S11-14 Payer applied. Reverse the payment that applied it before reversing.", with "OPEN PAYMENTS" and "CLOSE".
+Step 3:
+
+ - The Payments tab of "BT-S11-14 Payer" opens and lists the payment that applied the $30.00 deposit.
+Step 4:
+
+ - That payment is no longer listed.
+Step 5:
+
+ - The $30.00 deposit for work order BT-S11-14 is listed on "BT-S11-14 Payer"'s Deposits tab: it stayed on the payer's account.
+Step 6:
+
+ - The invoice shows Balance $100.00: nothing is applied to it.
+Step 7:
+
+ - No "Warning" window opens. The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-14 is Complete.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: the window that stops Reverse while payments or deposits are on the invoice.
+AUTOMATION: READY

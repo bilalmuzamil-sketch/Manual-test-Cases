@@ -1,0 +1,360 @@
+### item 296612 · case 10000642 · New Customer offers Bill Invoices To and saves the pick with the window's Save
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S2-1 Quillfeather Haulage". No other customer's name contains "Quillfeather".
+ - Make sure no customer named "BT-S2-1 Lone Star Fleet Services" exists yet.
+Attached pictures
+after-p1-new-customer-field-empty.png
+
+after-p1-new-customer-field-open.png
+
+after-p1-new-customer-field-search.png
+
+after-p1-new-customer-field-picked.png
+
+before-p1-new-customer.png
+STEPS:
+- Click Customers in the top menu, then the "New Customer" button.
+ - Click the "Bill Invoices To" field.
+ - In the name field, type "BT-S2-1 Lone Star Fleet Services".
+ - Click the "Bill Invoices To" field.
+ - Type "Quillfeather".
+ - Click "BT-S2-1 Quillfeather Haulage".
+ - Fill in any other fields New Customer requires.
+ - Click "Save".
+ - Open the customer page of "BT-S2-1 Lone Star Fleet Services" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - The window shows a "Bill Invoices To" field reading "This customer", with no help line under it.
+ - If the window shows "Credit Limit" and "Sales Representative", "Bill Invoices To" sits after "Credit Limit" and before "Sales Representative"; if it does not show them, "Bill Invoices To" sits right after "Country".
+Step 2:
+
+ - The first option reads "New customer (this customer)", followed by customers A to Z.
+Step 3:
+
+ - The name field shows "BT-S2-1 Lone Star Fleet Services".
+Step 4:
+
+ - The first option reads "BT-S2-1 Lone Star Fleet Services (this customer)", followed by customers A to Z.
+Step 5:
+
+ - The list shows "BT-S2-1 Lone Star Fleet Services (this customer)" first, then "BT-S2-1 Quillfeather Haulage". No customer whose name lacks "Quillfeather" is listed.
+Step 6:
+
+ - The list closes and the field reads "BT-S2-1 Quillfeather Haulage".
+Step 7:
+
+ - Every required field has a value.
+Step 8:
+
+ - The window closes and the new customer is created.
+Step 9:
+
+ - Under IBS the left card shows "Bill Invoices To" with "BT-S2-1 Quillfeather Haulage" and "Change".
+Step 10:
+
+ - The "Bill Invoices To" field reads "BT-S2-1 Quillfeather Haulage", with the line "New work orders and part sales bill to this customer. Existing ones don't change." under it.
+
+### item 296613 · case 10000644 · Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have two customers created for this test: "BT-S2-3 Branch", with no saved "Bill Invoices To" (it bills itself), and "BT-S2-3 Payer".
+ - Use a desktop browser window at 100% zoom.
+Attached pictures
+after-p1-edit-customer-buda.png
+
+before-p1-edit-customer-buda.png
+
+after-p1-buda-page.png
+STEPS:
+- Open the customer page of "BT-S2-3 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Take a screenshot of the page.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - In the "Bill Invoices To" field, pick "BT-S2-3 Payer".
+ - Click "Cancel".
+ - Click the edit icon at the top right of the customer card again (the "Edit Customer" window opens).
+ - In the "Bill Invoices To" field, pick "BT-S2-3 Payer".
+ - Click "Save".
+ - Click the edit icon at the top right of the customer card again (the "Edit Customer" window opens).
+ - In the "Bill Invoices To" field, type "BT-S2-3".
+EXPECTED:
+Step 1:
+
+ - The left card shows the Contacts and Assets counters and no "Bill Invoices To" line.
+Step 2:
+
+ - You have a picture of the card before the change.
+Step 3:
+
+ - "Bill Invoices To" reads "This customer". If the window shows "Credit Limit" and "Sales Representative", "Bill Invoices To" sits after "Credit Limit" and before "Sales Representative".
+ - Under the field: "New work orders and part sales bill to this customer. Existing ones don't change."
+Step 4:
+
+ - The field reads "BT-S2-3 Payer".
+Step 5:
+
+ - The window closes and the card still shows no "Bill Invoices To" line.
+Step 6:
+
+ - "Bill Invoices To" still reads "This customer".
+Step 7:
+
+ - The field reads "BT-S2-3 Payer".
+Step 8:
+
+ - The window closes. Under IBS the card now shows "Bill Invoices To" with "BT-S2-3 Payer" and "Change".
+ - Every line above the new line is in the same place as in your screenshot; the Contacts and Assets counters keep their left-right place and only move down, below the new line.
+Step 9:
+
+ - "Bill Invoices To" reads "BT-S2-3 Payer", with the help line under it.
+Step 10:
+
+ - "BT-S2-3 Branch (this customer)" is listed first and "BT-S2-3 Payer" is listed below it, highlighted as the current pick, not moved to the top.
+
+### item 296614 · case 10000649 · New Customer hides an empty Address 2 behind a + and the x clears and hides it
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+Attached pictures
+after-p1-new-customer-field-empty.png
+
+after-p1-edit-customer-buda.png
+STEPS:
+- Click Customers in the top menu, then the "New Customer" button.
+ - Hover over the + button beside "Address 1".
+ - Click the + button.
+ - Type "BT-S2-4 Suite 12" in "Address 2".
+ - Hover over the x button on "Address 2".
+ - Click the x button.
+ - Click the + button beside "Address 1" again.
+ - Click "Cancel".
+EXPECTED:
+Step 1:
+
+ - "Address 1" shows with a + button beside it, and no "Address 2" field shows.
+Step 2:
+
+ - The tooltip reads "Add Address 2".
+Step 3:
+
+ - An empty "Address 2" field shows, with an x button.
+Step 4:
+
+ - "Address 2" shows "BT-S2-4 Suite 12".
+Step 5:
+
+ - The tooltip reads "Remove Address 2".
+Step 6:
+
+ - "Address 2" is hidden and the + button shows beside "Address 1" again.
+Step 7:
+
+ - "Address 2" shows again and is empty: the x cleared "BT-S2-4 Suite 12".
+Step 8:
+
+ - The window closes.
+
+### item 296615 · case 10000650 · Removing Address 2 in Edit Customer saves nothing until Save
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S2-5 Addressed", with an Address 1 and "BT-S2-5 Unit 7" saved in Address 2.
+Attached pictures
+after-p1-edit-customer-buda.png
+
+after-p1-new-customer-field-empty.png
+STEPS:
+- Open the customer page of "BT-S2-5 Addressed" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the x button on "Address 2".
+ - Click "Cancel".
+ - Click the edit icon at the top right of the customer card again (the "Edit Customer" window opens).
+ - Click the x button on "Address 2".
+ - Click "Save".
+ - Click the edit icon at the top right of the customer card again (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - "Address 2" shows "BT-S2-5 Unit 7" with an x button.
+Step 2:
+
+ - "Address 2" is hidden and the + button shows beside "Address 1".
+Step 3:
+
+ - The window closes.
+Step 4:
+
+ - "Address 2" shows "BT-S2-5 Unit 7" again: nothing was saved.
+Step 5:
+
+ - "Address 2" is hidden and the + button shows beside "Address 1".
+Step 6:
+
+ - The window closes.
+Step 7:
+
+ - "Address 1" still shows its value; "Address 2" is hidden and the + button shows beside "Address 1": the cleared Address 2 was saved.
+
+### item 296616 · case 10000652 · Edit Customer shows Address 2 when only Address 2 holds a value
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S2-6 Rear Lot", with Address 1 empty and "BT-S2-6 Yard Gate" saved in Address 2 (in New Customer, click the + beside Address 1, fill only Address 2 and save).
+Attached pictures
+after-p1-edit-customer-buda.png
+STEPS:
+- Open the customer page of "BT-S2-6 Rear Lot" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - "Address 1" is empty.
+ - "Address 2" shows "BT-S2-6 Yard Gate", with an x button.
+
+### item 296617 · case 10000653 · Without AP/AR Data access New Customer has no Bill Invoices To field
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data' (check the role in Settings, then Roles & Permissions; if no such role exists, create one for this test).
+Attached pictures
+after-p1-mary-new-customer.png
+
+before-p1-mary-new-customer.png
+STEPS:
+- Click Customers in the top menu, then the "New Customer" button.
+EXPECTED:
+Step 1:
+
+ - The New Customer window opens with its name field and "Address 1".
+ - No "Bill Invoices To" field shows, and no empty gap is left where it would be: the field before it is followed directly by the field after it.
+
+### item 296618 · case 10000654 · Without AP/AR Data access Edit Customer hides the field and keeps the default
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data' (check the role in Settings, then Roles & Permissions; if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S2-7 Payer" and "BT-S2-7 Branch", with "Bill Invoices To" saved as "BT-S2-7 Payer" on "BT-S2-7 Branch" (set by an Admin).
+Attached pictures
+after-p1-mary-edit-customer-buda.png
+
+before-p1-mary-edit-customer-buda.png
+
+after-p1-mary-buda-page.png
+STEPS:
+- Open the customer page of "BT-S2-7 Branch" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Replace "Address 1" with "BT-S2-7 Depot Road".
+ - Click "Save".
+EXPECTED:
+Step 1:
+
+ - The left card shows "Bill Invoices To" with "BT-S2-7 Payer" and no "Change".
+Step 2:
+
+ - The window shows "Address 1" but no "Bill Invoices To" field and no help line, and no empty gap is left where they would be.
+Step 3:
+
+ - "Address 1" shows "BT-S2-7 Depot Road".
+Step 4:
+
+ - The window closes. The left card shows the address "BT-S2-7 Depot Road" and still shows "Bill Invoices To" with "BT-S2-7 Payer": saving did not remove the default.
+
+### item 296619 · case 10000655 · Neither customer window offers Counter Sale in Bill Invoices To
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S2-8 Regular", with no saved "Bill Invoices To".
+ - Know the name of the organization's Counter Sale customer (it may have been renamed).
+Attached pictures
+after-p1-edit-customer-counter-sale.png
+
+after-p1-edit-customer-buda-search.png
+
+after-p1-new-customer-field-search.png
+STEPS:
+- Open the customer page of "BT-S2-8 Regular" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - In the "Bill Invoices To" field, type the Counter Sale customer's name.
+ - Click "Cancel".
+ - Click Customers in the top menu, then the "New Customer" button.
+ - In the "Bill Invoices To" field, type the Counter Sale customer's name.
+ - Click "Cancel".
+EXPECTED:
+Step 1:
+
+ - The window shows the "Bill Invoices To" field reading "This customer", with its help line.
+Step 2:
+
+ - "BT-S2-8 Regular (this customer)" is listed first; the Counter Sale customer is not in the list.
+Step 3:
+
+ - The window closes.
+Step 4:
+
+ - The New Customer window opens with a "Bill Invoices To" field reading "This customer".
+Step 5:
+
+ - "New customer (this customer)" is listed first; the Counter Sale customer is not in the list.
+Step 6:
+
+ - The window closes.
+
+### item 296620 · case 10001729 · New Customer: fields stay put when Address 2 or the list opens
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "BT-S2-9 Payer".
+ - Use a desktop browser window at 100% zoom. If a name field stops before the end of a name, use the longest name it takes.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p1-new-customer-field-empty.png
+
+after-p1-new-customer-field-open.png
+
+after-p1-new-customer-field-picked.png
+STEPS:
+- Click Customers in the top menu, then the "New Customer" button.
+ - Take a screenshot of the window.
+ - Click the + button beside "Address 1".
+ - Click the x button on "Address 2".
+ - In the name field, type "BT-S2-9-NorthernPlainsHeavyTruckandTrailerRepairServicesWest".
+ - Click the "Bill Invoices To" field.
+ - In the name field, replace the name with BT-S2-9 A&B "Fleet" O'Neil [less-than sign]3[greater-than sign] & Sons.
+ - Click the "Bill Invoices To" field.
+ - Type "BT-S2-9 Payer".
+ - Click "BT-S2-9 Payer".
+EXPECTED:
+Step 1:
+
+ - The window opens with no "Address 2" field and a + button beside "Address 1"; "Bill Invoices To" reads "This customer".
+Step 2:
+
+ - You have a picture of the window as it first opens.
+Step 3:
+
+ - An empty "Address 2" field shows. "Address 1" and every field above it are in the same place as in your screenshot, and no field or button has moved left or right.
+Step 4:
+
+ - "Address 2" is hidden again and every field and button is back in the same place as in your screenshot.
+Step 5:
+
+ - The name field shows the name (or the longest part it takes).
+Step 6:
+
+ - The list opens as a drop-down, above or below the field, without pushing any field; every field label you can still see and the "Save" button are in the same place as in your screenshot.
+ - The first row reads "BT-S2-9-NorthernPlainsHeavyTruckandTrailerRepairServicesWest (this customer)", stays inside its row, "(this customer)" can be read, and the row under it can be read.
+Step 7:
+
+ - The name field shows the new name.
+Step 8:
+
+ - The first row shows the new name exactly as typed, followed by "(this customer)": &, double quote, apostrophe, [less-than sign] and [greater-than sign] appear as typed, not turned into other characters or codes.
+Step 9:
+
+ - The list narrows to the matching customers and the "Save" button is still in the same place as in your screenshot.
+Step 10:
+
+ - The list closes and "Bill Invoices To" reads "BT-S2-9 Payer". Every field and the "Save" button are in the same place as in your screenshot: none has moved up, down, left or right.
+
+### item 296621 · case 10005312 · Counter Sale's Edit Customer window has no Bill Invoices To field
+PRE:
+- Sign in as a user whose role has 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.
+ - Know the name of the organization's Counter Sale customer (it may have been renamed).
+Attached pictures
+after-p1-edit-customer-counter-sale.png
+STEPS:
+- Open the customer page of the Counter Sale customer (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+EXPECTED:
+Step 1:
+
+ - The window opens with the customer's name field, but no "Bill Invoices To" field and no help line, and no empty gap is left where they would be.

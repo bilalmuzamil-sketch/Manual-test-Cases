@@ -1,0 +1,165 @@
+### item 296818 · case 10000852 · A self-billed invoice reaches AccountingHub on its own customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices.
+ - The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.
+ - A customer that no other test uses, "BT-S18-4 Solo", bills itself.
+ - Work order BT-S18-4, for "BT-S18-4 Solo", is Complete and ready to invoice, with a single line totalling $90.00 and no tax, fees or shop supplies, and bills itself.
+STEPS:
+- Open work order BT-S18-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In AccountingHub, open the invoice with work order BT-S18-4's invoice number.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created for $90.00.
+Step 3:
+
+ - The AccountingHub invoice is on "BT-S18-4 Solo" for $90.00, the same customer and total the ShopView invoice shows in step 2.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: AccountingHub (the Accounting module is not switched on for this test site).
+AUTOMATION: HOLD - the Accounting module (AccountingHub) is not switched on for this test site
+
+### item 296819 · case 10005190 · A credit from a payer's invoice reaches AccountingHub under the payer
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can issue credits.
+ - The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.
+ - Two customers exist that no other test uses: "BT-S18-5 Fleet", the customer the work is for, and "BT-S18-5 Payer", which owes nothing else.
+ - Work order BT-S18-5, for "BT-S18-5 Fleet", is invoiced for $100.00, unpaid, billed to "BT-S18-5 Payer", and the invoice already shows in AccountingHub.
+STEPS:
+- Open work order BT-S18-5's Finance tab.
+ - Issue a $20.00 credit from the invoice with the existing credit action.
+ - In AccountingHub, open the account of "BT-S18-5 Payer".
+ - In AccountingHub, look for the account of "BT-S18-5 Fleet".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the $100.00 invoice.
+Step 2:
+
+ - The $20.00 credit is issued from work order BT-S18-5's invoice.
+Step 3:
+
+ - The account shows the $100.00 invoice and the $20.00 credit.
+Step 4:
+
+ - "BT-S18-5 Fleet" has no account, or its account shows neither the invoice nor the credit.
+
+AUTOMATION: Not available on Build to test Yet -
+
+### item 296820 · case 10000848 · A bill-to invoice reaches AccountingHub and its AR aging under the payer
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and open reports.
+ - The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.
+ - Two customers exist that no other test uses: "BT-S18-1 Fleet", the customer the work is for, and "BT-S18-1 Payer", which owes nothing else.
+ - Work order BT-S18-1, for "BT-S18-1 Fleet", is Complete and ready to invoice, billed to "BT-S18-1 Payer", with a single line totalling $210.00 and no tax, fees or shop supplies.
+STEPS:
+- Open work order BT-S18-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - In AccountingHub, open the invoice with work order BT-S18-1's invoice number.
+ - In AccountingHub, open the AR aging for today.
+ - Find the row of "BT-S18-1 Payer".
+ - Look for a row of "BT-S18-1 Fleet".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows "Create Invoice".
+Step 2:
+
+ - The invoice is created for $210.00.
+Step 3:
+
+ - The AccountingHub invoice's customer is "BT-S18-1 Payer" and its total is $210.00.
+Step 4:
+
+ - The AR aging opens.
+Step 5:
+
+ - "BT-S18-1 Payer" shows $210.00 owed in the current bucket, and its balance is $210.00 (this invoice only).
+Step 6:
+
+ - "BT-S18-1 Fleet" has no row, or a row with $0.00 for this invoice.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: AccountingHub (the Accounting module is not switched on for this test site).
+AUTOMATION: HOLD - the Accounting module (AccountingHub) is not switched on for this test site
+
+### item 296821 · case 10000850 · Reverse keeps the AccountingHub reversal and the new invoice arrives as new
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and reverse invoices.
+ - The same user's role also has 'Work orders → Create & Edit', so the Bill To can be changed.
+ - The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.
+ - Three customers exist that no other test uses: "BT-S18-2 Fleet", the customer the work is for; "BT-S18-2 Payer"; and "BT-S18-2 New Payer".
+ - Work order BT-S18-2, for "BT-S18-2 Fleet", is invoiced for $210.00, billed to "BT-S18-2 Payer", with no payment, deposit or credit applied, and the invoice already shows in AccountingHub.
+Attached pictures
+after-p2-wo-billto-picked.png
+STEPS:
+- Open work order BT-S18-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Reverse the invoice.
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S18-2 New Payer".
+ - Open the Finance tab.
+ - Click "Create Invoice".
+ - In AccountingHub, open the history of work order BT-S18-2's invoice number.
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the invoice.
+Step 2:
+
+ - Work order BT-S18-2 is back to Complete.
+Step 3:
+
+ - The "Bill To" field reads "BT-S18-2 Payer" and is not locked.
+Step 4:
+
+ - The list opens.
+Step 5:
+
+ - The "Bill To" field reads "BT-S18-2 New Payer".
+Step 6:
+
+ - The Finance tab shows "Create Invoice".
+Step 7:
+
+ - The invoice is created again with the same invoice number.
+Step 8:
+
+ - AccountingHub keeps the reversal record of the first invoice, under "BT-S18-2 Payer", and shows the new invoice as a new entry under "BT-S18-2 New Payer".
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: AccountingHub (the Accounting module is not switched on for this test site).
+AUTOMATION: HOLD - the Accounting module (AccountingHub) is not switched on for this test site
+
+### item 296822 · case 10000851 · A deposit, invoice and payment reach AccountingHub under the payer's account
+PRE:
+- Sign in as a user whose role has 'View and Manage AP/AR Data', 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data' and can create invoices and take payments.
+ - The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.
+ - Two customers exist that no other test uses: "BT-S18-3 Fleet", the customer the work is for, and "BT-S18-3 Payer", which owes nothing else.
+ - Work order BT-S18-3, for "BT-S18-3 Fleet", is Complete and ready to invoice, billed to "BT-S18-3 Payer", with a single part line at $210.00 and no tax, fees or shop supplies, and a $50.00 deposit taken on its Finance tab after the Bill To was picked (so it is held by "BT-S18-3 Payer").
+STEPS:
+- Open work order BT-S18-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice".
+ - Record a payment of $160.00 from "BT-S18-3 Payer" on the invoice.
+ - In AccountingHub, open the account of "BT-S18-3 Payer".
+ - In AccountingHub, look for the account of "BT-S18-3 Fleet".
+EXPECTED:
+Step 1:
+
+ - The Finance tab shows the $50.00 deposit.
+Step 2:
+
+ - The invoice is created for $210.00 with the $50.00 deposit applied, Balance $160.00 ($210.00 − $50.00).
+Step 3:
+
+ - The payment is recorded and the invoice is paid ($50.00 deposit + $160.00 payment = $210.00).
+Step 4:
+
+ - The account shows the $50.00 deposit, the $210.00 invoice and the $160.00 payment.
+Step 5:
+
+ - "BT-S18-3 Fleet" has no account, or its account shows none of these three.
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: AccountingHub (the Accounting module is not switched on for this test site).
+AUTOMATION: HOLD - the Accounting module (AccountingHub) is not switched on for this test site

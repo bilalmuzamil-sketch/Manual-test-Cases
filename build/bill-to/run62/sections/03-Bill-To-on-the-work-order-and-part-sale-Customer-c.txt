@@ -1,0 +1,870 @@
+### item 296622 · case 10000657 · Work order Bill To saves a picked payer at once and resets with this customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-1 Shop" and "BT-S3-1 Payer". "BT-S3-1 Shop" has no saved "Bill Invoices To" and has an asset, "BT-S3-1 Unit".
+ - Have an Estimate work order for "BT-S3-1 Shop" on "BT-S3-1 Unit" that bills itself (work order BT-S3-1).
+Attached pictures
+after-p2-wo-self-card.png
+
+after-p2-wo-billto-open.png
+
+after-p2-wo-billto-picked.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S3-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S3-1 Payer".
+ - Reload the browser page.
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S3-1 Shop (this customer)".
+ - Reload the browser page.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-1 opens for "BT-S3-1 Shop".
+Step 2:
+
+ - The card shows Contact, Phone, Authorizer, then a "Bill To" field under Authorizer reading "This customer", above "IBS#".
+Step 3:
+
+ - A list opens with "BT-S3-1 Shop (this customer)" as the first option.
+Step 4:
+
+ - The list closes and the "Bill To" field reads "BT-S3-1 Payer" without pressing any Save button.
+ - The card's header and the work order header still show "BT-S3-1 Shop", with no Bill To added to them.
+Step 5:
+
+ - Work order BT-S3-1 opens again.
+Step 6:
+
+ - The "Bill To" field still reads "BT-S3-1 Payer".
+Step 7:
+
+ - The "Bill To" field reads "This customer".
+Step 8:
+
+ - Work order BT-S3-1 opens again.
+Step 9:
+
+ - The "Bill To" field still reads "This customer".
+
+### item 296623 · case 10000658 · Part sale Bill To saves a picked payer at once and resets with this customer
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-2 Shop" and "BT-S3-2 Payer". "BT-S3-2 Shop" has no saved "Bill Invoices To".
+ - Have an open part sale for "BT-S3-2 Shop" that bills itself (part sale BT-S3-2).
+Attached pictures
+after-p2-part-sale-card.png
+
+before-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S3-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Pick "BT-S3-2 Payer".
+ - Reload the browser page.
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S3-2 Shop (this customer)".
+ - Reload the browser page.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S3-2 opens for "BT-S3-2 Shop".
+Step 2:
+
+ - The card shows Contact, Phone, Authorizer, then a "Bill To" field under Authorizer reading "This customer", the same field as on a work order.
+Step 3:
+
+ - A list opens with "BT-S3-2 Shop (this customer)" as the first option.
+Step 4:
+
+ - The list closes with no Save button; the "Bill To" field reads "BT-S3-2 Payer" and the card's header still shows "BT-S3-2 Shop".
+Step 5:
+
+ - Part sale BT-S3-2 opens again.
+Step 6:
+
+ - The "Bill To" field still reads "BT-S3-2 Payer".
+Step 7:
+
+ - The "Bill To" field reads "This customer".
+Step 8:
+
+ - Part sale BT-S3-2 opens again.
+Step 9:
+
+ - The "Bill To" field still reads "This customer".
+
+### item 296624 · case 10000659 · A work order billed to someone else shows the payer's name in Bill To
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test: "BT-S3-3 Shop" and "BT-S3-3 Zulu Payer". "BT-S3-3 Shop" has an asset, "BT-S3-3 Unit".
+ - Have an Estimate work order for "BT-S3-3 Shop" on "BT-S3-3 Unit" with "BT-S3-3 Zulu Payer" picked as its Bill To on the Customer card (work order BT-S3-3).
+Attached pictures
+after-p2-wo79-card.png
+
+after-p3-credit-hold-change-bill-to.png
+
+after-p3-phone-credit-hold-change-bill-to.png
+STEPS:
+- Open work order BT-S3-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-3 opens for "BT-S3-3 Shop".
+Step 2:
+
+ - The card's header still names "BT-S3-3 Shop" as the customer, and the "Bill To" field under Authorizer reads "BT-S3-3 Zulu Payer".
+Step 3:
+
+ - The list opens with "BT-S3-3 Shop (this customer)" first.
+ - "BT-S3-3 Zulu Payer" is in the list, highlighted as the current pick.
+
+### item 296625 · case 10000660 · The Bill To list starts with this customer, sorts A to Z and narrows by typing
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have an organization with at least two locations, "Location A" and "Location B"; work on "Location A".
+ - Have three customers created for this test: "BT-S3-4 Shop", "BT-S3-4 Zephyrine Fleet" and "BT-S3-4 Zephyrine Haulers". Create "BT-S3-4 Zephyrine Haulers" while on "Location B", so the search must reach every customer in the organization. No other customer's name contains "Zephyrine" or "zzqx".
+ - Have an Estimate work order for "BT-S3-4 Shop" on its asset "BT-S3-4 Unit" that bills itself (work order BT-S3-4).
+ - Know the name of the organization's Counter Sale customer (it may have been renamed).
+Attached pictures
+after-p2-wo-billto-open.png
+
+after-p2-wo-billto-search.png
+
+after-p2-wo-billto-no-match.png
+
+after-p3-counter-sale-not-offered.png
+STEPS:
+- Open work order BT-S3-4 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Type "Zephyrine".
+ - Replace the text in the field with "zzqx".
+ - Replace the text in the field with the first word of the Counter Sale customer's name.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-4 opens for "BT-S3-4 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - A list opens. Its first row reads "BT-S3-4 Shop (this customer)"; the rows after it are customers A to Z by name, and the Counter Sale customer is not among them.
+Step 4:
+
+ - The list shows "BT-S3-4 Shop (this customer)" first, then "BT-S3-4 Zephyrine Fleet", then "BT-S3-4 Zephyrine Haulers". No customer whose name lacks "Zephyrine" is listed.
+Step 5:
+
+ - Only "BT-S3-4 Shop (this customer)" is listed; the list is never empty and shows no line saying nothing was found.
+Step 6:
+
+ - "BT-S3-4 Shop (this customer)" is still listed first, and the Counter Sale customer is not in the list.
+
+### item 296626 · case 10000661 · The Bill To list shows at most the first 50 matching customers, A to Z
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have 56 customers created for this test: "BT-S3-5 Shop" and 55 customers named "BT-S3-5 Match 01" to "BT-S3-5 Match 55" (two digits each, so they sort A to Z in number order). No other customer's name contains "BT-S3-5 Match".
+ - Have an Estimate work order for "BT-S3-5 Shop" on its asset "BT-S3-5 Unit" that bills itself (work order BT-S3-5).
+Attached pictures
+after-p2-wo-billto-open.png
+STEPS:
+- Open work order BT-S3-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Scroll to the end of the list.
+ - Type "BT-S3-5 Match".
+ - Scroll to the end of the list.
+ - Replace the text in the field with "BT-S3-5 Match 55".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-5 opens for "BT-S3-5 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The list opens with "BT-S3-5 Shop (this customer)" first.
+Step 4:
+
+ - After "BT-S3-5 Shop (this customer)" the list holds exactly 50 customers in A to Z order.
+Step 5:
+
+ - The list starts with "BT-S3-5 Shop (this customer)", then "BT-S3-5 Match 01".
+Step 6:
+
+ - The list ends at "BT-S3-5 Match 50" (50 rows = the first 50 of the 55 matches); "BT-S3-5 Match 51" to "BT-S3-5 Match 55" are not listed.
+Step 7:
+
+ - The list shows "BT-S3-5 Shop (this customer)", then "BT-S3-5 Match 55".
+
+### item 296627 · case 10000666 · New Work Order and New Part Sale show no Bill To and start billed to the default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-6 Branch" and "BT-S3-6 Payer". "BT-S3-6 Branch" has "Bill Invoices To" saved as "BT-S3-6 Payer" (set in Edit Customer) and an asset, "BT-S3-6 Unit".
+Attached pictures
+after-p2-new-work-order.png
+
+before-p2-new-work-order.png
+
+after-p2-wo79-card.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S3-6 Branch" as the customer.
+ - Pick "BT-S3-6 Unit" as the asset.
+ - Save the new work order.
+ - Expand the new work order's Customer card.
+ - Click "New Part Sale".
+ - Pick "BT-S3-6 Branch" as the customer.
+ - Save the new part sale.
+ - Expand the new part sale's Customer card.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S3-6 Branch" is picked.
+Step 3:
+
+ - The window shows "BT-S3-6 Branch" and "BT-S3-6 Unit" picked, and no "Bill To" or "Bill Invoices To" field.
+Step 4:
+
+ - The new work order opens for "BT-S3-6 Branch".
+Step 5:
+
+ - The "Bill To" field reads "BT-S3-6 Payer".
+Step 6:
+
+ - The New Part Sale window opens.
+Step 7:
+
+ - The window shows "BT-S3-6 Branch" picked, and no "Bill To" or "Bill Invoices To" field.
+Step 8:
+
+ - The new part sale opens for "BT-S3-6 Branch".
+Step 9:
+
+ - The "Bill To" field reads "BT-S3-6 Payer".
+
+### item 296628 · case 10000668 · A new work order and part sale for a customer with no default bill it
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have a customer created for this test, "BT-S3-7 Solo", with no saved "Bill Invoices To" and an asset, "BT-S3-7 Unit".
+Attached pictures
+after-p2-wo-self-card.png
+STEPS:
+- Click Work Orders in the top menu, then the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick "BT-S3-7 Solo" as the customer.
+ - Pick "BT-S3-7 Unit" as the asset.
+ - Save the new work order.
+ - Expand the new work order's Customer card.
+ - Click "New Part Sale".
+ - Pick "BT-S3-7 Solo" as the customer.
+ - Save the new part sale.
+ - Expand the new part sale's Customer card.
+EXPECTED:
+Step 1:
+
+ - The New Work Order window opens.
+Step 2:
+
+ - "BT-S3-7 Solo" is picked.
+Step 3:
+
+ - The window shows "BT-S3-7 Solo" and "BT-S3-7 Unit" picked, and no "Bill To" field.
+Step 4:
+
+ - The new work order opens for "BT-S3-7 Solo".
+Step 5:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 6:
+
+ - The New Part Sale window opens.
+Step 7:
+
+ - "BT-S3-7 Solo" is picked, and the window shows no "Bill To" field.
+Step 8:
+
+ - The new part sale opens for "BT-S3-7 Solo".
+Step 9:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+
+### item 296629 · case 10000671 · Splitting a work order copies its Bill To to the new work order
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-8 Shop" and "BT-S3-8 Payer". "BT-S3-8 Shop" has an asset, "BT-S3-8 Unit".
+ - Have an Approved work order for "BT-S3-8 Shop" on "BT-S3-8 Unit" with "BT-S3-8 Payer" picked as its Bill To on the Customer card, and two approved labor lines, "BT-S3-8 Line One" and "BT-S3-8 Line Two" (work order BT-S3-8).
+Attached pictures
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S3-8 (type its number in the search box at the top of the page and click its row in the results).
+ - Split work order BT-S3-8, moving only "BT-S3-8 Line Two" to the new work order.
+ - Open the new work order made by the split.
+ - Expand its Customer card.
+ - Open work order BT-S3-8 again (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-8 opens for "BT-S3-8 Shop" with both lines.
+Step 2:
+
+ - A new work order is made by the split.
+Step 3:
+
+ - The new work order is for "BT-S3-8 Shop" and holds "BT-S3-8 Line Two".
+Step 4:
+
+ - The "Bill To" field reads "BT-S3-8 Payer".
+Step 5:
+
+ - Work order BT-S3-8 holds "BT-S3-8 Line One".
+Step 6:
+
+ - The "Bill To" field still reads "BT-S3-8 Payer".
+
+### item 296630 · case 10000672 · Splitting a part sale copies its Bill To to the new part sale
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-9 Shop" and "BT-S3-9 Payer".
+ - Have an open part sale for "BT-S3-9 Shop" with "BT-S3-9 Payer" picked as its Bill To on the Customer card and two part lines, part line 1 and part line 2 (any two parts will do) (part sale BT-S3-9).
+Attached pictures
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S3-9 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Split part sale BT-S3-9, moving only part line 2 to the new part sale.
+ - Open the new part sale made by the split.
+ - Expand its Customer card.
+ - Open part sale BT-S3-9 again (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S3-9 opens for "BT-S3-9 Shop" with both part lines.
+Step 2:
+
+ - A new part sale is made by the split.
+Step 3:
+
+ - The new part sale is for "BT-S3-9 Shop" and holds part line 2.
+Step 4:
+
+ - The "Bill To" field reads "BT-S3-9 Payer".
+Step 5:
+
+ - Part sale BT-S3-9 holds part line 1.
+Step 6:
+
+ - The "Bill To" field still reads "BT-S3-9 Payer".
+
+### item 296631 · case 10000673 · Reopening a paid work order copies its Bill To to the new work order
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S3-10 Shop", "BT-S3-10 Payer" and "BT-S3-10 Other". "BT-S3-10 Shop" has an asset, "BT-S3-10 Unit".
+ - Have a work order for "BT-S3-10 Shop" on "BT-S3-10 Unit" with "BT-S3-10 Payer" picked as its Bill To, invoiced and Paid in full by a payment from "BT-S3-10 Payer" (work order BT-S3-10).
+Attached pictures
+after-p3-invoiced-card.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open work order BT-S3-10 (type its number in the search box at the top of the page and click its row in the results).
+ - Reopen work order BT-S3-10 onto a new work order with the work order's reopen action.
+ - Open the new work order.
+ - Expand its Customer card.
+ - In the "Bill To" field, pick "BT-S3-10 Other".
+ - Open work order BT-S3-10 again (type its number in the search box at the top of the page and click its row in the results).
+ - Expand its Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-10 shows status Paid.
+Step 2:
+
+ - A new work order is made for "BT-S3-10 Shop".
+Step 3:
+
+ - The new work order opens for "BT-S3-10 Shop".
+Step 4:
+
+ - The "Bill To" field reads "BT-S3-10 Payer".
+Step 5:
+
+ - The "Bill To" field of the new work order reads "BT-S3-10 Other".
+Step 6:
+
+ - Work order BT-S3-10 is still Paid.
+Step 7:
+
+ - The "Bill To" field still reads "BT-S3-10 Payer".
+
+### item 296632 · case 10000674 · A Counter Sale work order and part sale can bill any other customer
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.
+ - Have a customer created for this test, "BT-S3-11 Payer".
+ - Have an Estimate work order (work order BT-S3-11) and an open part sale (part sale BT-S3-11) for the organization's Counter Sale customer (it may have been renamed), both billing themselves.
+Attached pictures
+after-p2-wo-billto-open.png
+
+after-p2-wo-billto-search.png
+STEPS:
+- Open work order BT-S3-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - In the "Bill To" field, type "BT-S3-11 Payer".
+ - Pick "BT-S3-11 Payer".
+ - Open part sale BT-S3-11 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - In the "Bill To" field, type "BT-S3-11 Payer".
+ - Pick "BT-S3-11 Payer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-11 opens for the Counter Sale customer.
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The list shows the Counter Sale customer's name followed by "(this customer)" first, then "BT-S3-11 Payer".
+Step 4:
+
+ - The "Bill To" field of work order BT-S3-11 reads "BT-S3-11 Payer".
+Step 5:
+
+ - Part sale BT-S3-11 opens for the Counter Sale customer.
+Step 6:
+
+ - The "Bill To" field reads "This customer".
+Step 7:
+
+ - The list shows the Counter Sale customer's name followed by "(this customer)" first, then "BT-S3-11 Payer".
+Step 8:
+
+ - The "Bill To" field of part sale BT-S3-11 reads "BT-S3-11 Payer".
+
+### item 296633 · case 10000677 · Without Work orders Create & Edit the Bill To is read-only or hidden
+PRE:
+- Sign in as a user whose role can open work orders but does not have 'Work orders → Create & Edit' (a technician role usually fits; if no such role exists, create one for this test).
+ - Have three customers created for this test: "BT-S3-12 Shop", "BT-S3-12 Payer" and "BT-S3-12 Solo".
+ - Have an Estimate work order for "BT-S3-12 Shop" with "BT-S3-12 Payer" picked as its Bill To by an Admin (work order BT-S3-12-1).
+ - Have an Estimate work order for "BT-S3-12 Solo" that bills itself (work order BT-S3-12-2).
+Attached pictures
+after-p3-mary-deposits-card.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S3-12-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Open work order BT-S3-12-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-12-1 opens for "BT-S3-12 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "BT-S3-12 Payer".
+Step 3:
+
+ - No list opens and the field still reads "BT-S3-12 Payer": the field is read-only.
+Step 4:
+
+ - Work order BT-S3-12-2 opens for "BT-S3-12 Solo".
+Step 5:
+
+ - The card shows Authorizer, and no "Bill To" field under it.
+
+### item 296634 · case 10000679 · Part sales Create & Edit alone is enough to change a part sale's Bill To
+PRE:
+- Sign in as a user whose role has 'Part sales → Create & Edit' but not 'Work orders → Create & Edit' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S3-13 Shop" and "BT-S3-13 Payer".
+ - Have an open part sale for "BT-S3-13 Shop" that bills itself (part sale BT-S3-13).
+Attached pictures
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S3-13 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S3-13 Payer".
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S3-13 opens for "BT-S3-13 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The "Bill To" field reads "BT-S3-13 Payer".
+
+### item 296635 · case 10000680 · Work orders Create & Edit alone is enough to change a part sale's Bill To
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit' and can open part sales, but does not have 'Part sales → Create & Edit' (if no such role exists, create one for this test).
+ - Have two customers created for this test, "BT-S3-14 Shop" and "BT-S3-14 Payer".
+ - Have an open part sale for "BT-S3-14 Shop" that bills itself (part sale BT-S3-14).
+Attached pictures
+after-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S3-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S3-14 Payer".
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S3-14 opens for "BT-S3-14 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "This customer".
+Step 3:
+
+ - The "Bill To" field reads "BT-S3-14 Payer".
+
+### item 296636 · case 10000681 · Without either Create & Edit right a part sale's Bill To is read-only or hidden
+PRE:
+- Sign in as a user whose role can open part sales but has neither 'Part sales → Create & Edit' nor 'Work orders → Create & Edit' (if no such role exists, create one for this test).
+ - Have three customers created for this test: "BT-S3-15 Shop", "BT-S3-15 Payer" and "BT-S3-15 Solo".
+ - Have an open part sale for "BT-S3-15 Shop" with "BT-S3-15 Payer" picked as its Bill To by an Admin (part sale BT-S3-15-1).
+ - Have an open part sale for "BT-S3-15 Solo" that bills itself (part sale BT-S3-15-2).
+Attached pictures
+after-p2-part-sale-card.png
+
+before-p2-part-sale-card.png
+STEPS:
+- Open part sale BT-S3-15-1 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Open part sale BT-S3-15-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - Part sale BT-S3-15-1 opens for "BT-S3-15 Shop".
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "BT-S3-15 Payer".
+Step 3:
+
+ - No list opens and the field still reads "BT-S3-15 Payer": the field is read-only.
+Step 4:
+
+ - Part sale BT-S3-15-2 opens for "BT-S3-15 Solo".
+Step 5:
+
+ - The card shows Authorizer, and no "Bill To" field under it.
+
+### item 296637 · case 10000682 · In history mode the Bill To is read-only with no lock message
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have three customers created for this test: "BT-S3-16 Shop", "BT-S3-16 Payer" and "BT-S3-16 Solo".
+ - Have an Estimate work order for "BT-S3-16 Shop" with "BT-S3-16 Payer" picked as its Bill To and edited at least once after the pick (for example a line added), so its history holds an earlier version already billed to "BT-S3-16 Payer" (work order BT-S3-16-1).
+ - Have an Estimate work order for "BT-S3-16 Solo" that bills itself and was edited at least once, so its history holds an earlier version (work order BT-S3-16-2).
+Attached pictures
+after-p3-invoiced-card.png
+
+before-p2-wo-self-card.png
+STEPS:
+- Open work order BT-S3-16-1 in history mode on its earlier version.
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+ - Click the "Bill To" field.
+ - Open work order BT-S3-16-2 in history mode on its earlier version.
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+
+ - The earlier version of work order BT-S3-16-1 opens in history mode.
+Step 2:
+
+ - The "Bill To" field under Authorizer reads "BT-S3-16 Payer".
+Step 3:
+
+ - No tooltip shows.
+Step 4:
+
+ - No error toast and no list shows, and the field still reads "BT-S3-16 Payer".
+Step 5:
+
+ - The earlier version of work order BT-S3-16-2 opens in history mode.
+Step 6:
+
+ - The card shows Authorizer, and no "Bill To" field under it.
+
+### item 296638 · case 10000684 · A Declined work order's Bill To can still be changed
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-17 Shop" and "BT-S3-17 Payer". "BT-S3-17 Shop" has an asset, "BT-S3-17 Unit".
+ - Have a work order for "BT-S3-17 Shop" on "BT-S3-17 Unit" in Declined status that bills itself (work order BT-S3-17).
+Attached pictures
+after-p2-wo-billto-open.png
+
+after-p2-wo-billto-picked.png
+STEPS:
+- Open work order BT-S3-17 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - In the "Bill To" field, pick "BT-S3-17 Payer".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-17 shows status Declined.
+Step 2:
+
+ - The "Bill To" field reads "This customer".
+Step 3:
+
+ - The "Bill To" field reads "BT-S3-17 Payer".
+
+### item 296639 · case 10000685 · On a phone the work order Details show the same Bill To field, set by tapping
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have three customers created for this test: "BT-S3-18 Shop", "BT-S3-18 Payer" and "BT-S3-18 New Payer". "BT-S3-18 Shop" has an asset, "BT-S3-18 Unit".
+ - Have an Estimate work order for "BT-S3-18 Shop" on "BT-S3-18 Unit" with "BT-S3-18 Payer" picked as its Bill To (work order BT-S3-18).
+Attached pictures
+after-p2-phone-wo79-card.png
+
+before-p2-phone-wo79-card.png
+
+after-p3-phone-credit-hold-change-bill-to.png
+STEPS:
+- Open work order BT-S3-18 (type its number in the search box at the top of the page and click its row in the results).
+ - Tap to open the work order's "Details".
+ - Tap the "Bill To" field.
+ - Tap "BT-S3-18 New Payer" in the list.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-18 opens in the phone layout.
+Step 2:
+
+ - The Customer card in Details shows "Bill To" under Authorizer, reading "BT-S3-18 Payer".
+Step 3:
+
+ - The searchable list opens on the tap, without any hover, with "BT-S3-18 Shop (this customer)" first.
+Step 4:
+
+ - The "Bill To" field reads "BT-S3-18 New Payer".
+
+### item 296640 · case 10000686 · Long and unusual Bill To names stay inside the card and the list
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Use a desktop browser window 1440 pixels wide at 100% zoom.
+ - Have four customers created for this test: "BT-S3-19 Shop", "BT-S3-19 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long payer), "BT-S3-19-NorthernPlainsHeavyTruckandTrailerRepairServicesWest" (no spaces; below: the unbroken payer), and "BT-S3-19 Odd" followed by the five characters & ' " [less-than sign] [greater-than sign] separated by spaces (below: the odd payer). If a name field stops before the end of a name, use the longest name it takes.
+ - Have three Estimate work orders for "BT-S3-19 Shop", each with one labor line: work order BT-S3-19-1 billed to the long payer, work order BT-S3-19-2 billed to the unbroken payer, work order BT-S3-19-3 billed to the odd payer.
+ - Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.
+Attached pictures
+after-p2-wo-billto-picked.png
+
+after-p2-wo-billto-open.png
+
+after-p2-phone-wo79-card.png
+
+after-p2-long-bill-to-hover.png
+
+after-p2-phone-long-bill-to.png
+STEPS:
+- Open work order BT-S3-19-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Open work order BT-S3-19-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Open work order BT-S3-19-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Take a screenshot of the page.
+ - In the "Bill To" field, type "BT-S3-19".
+ - Click outside the list.
+ - Set the browser window to 390 pixels wide.
+ - Open work order BT-S3-19-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Tap to open its "Details".
+ - Open work order BT-S3-19-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Tap to open its "Details".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-19-1 opens for "BT-S3-19 Shop".
+Step 2:
+
+ - The "Bill To" field shows the start of the long payer's name ending in "...". The name stays inside the field: no part of it runs past the card into the page beside it.
+Step 3:
+
+ - Work order BT-S3-19-2 opens for "BT-S3-19 Shop".
+Step 4:
+
+ - The "Bill To" field shows the start of the unbroken payer's name ending in "...", and it stays inside the field: no part of it runs past the card.
+Step 5:
+
+ - Work order BT-S3-19-3 opens for "BT-S3-19 Shop".
+Step 6:
+
+ - The odd payer's name shows its five special characters exactly as typed, not changed into other characters or codes.
+Step 7:
+
+ - You have a picture of the card and the lines table.
+Step 8:
+
+ - The list opens. Each of the four names sits inside its own row, no row covers the one under it, and every row's text can be read.
+ - The card's rows and the lines table's headings are where they are in your screenshot.
+Step 9:
+
+ - The list closes, the "Bill To" field still shows the odd payer's name, and the card's rows and the table's headings are where they are in your screenshot.
+Step 10:
+
+ - The page switches to the phone layout.
+Step 11:
+
+ - Work order BT-S3-19-1 opens in the phone layout.
+Step 12:
+
+ - The Customer card in Details shows "Bill To" with the start of the long payer's name ending in "..."; no part of it runs past the right edge of the screen.
+Step 13:
+
+ - Work order BT-S3-19-2 opens in the phone layout.
+Step 14:
+
+ - The unbroken payer's name ends in "..." and stays inside the card; no part of it runs past the right edge of the screen.
+
+### item 296641 · case 10005313 · The current Bill To keeps its A to Z place in the Bill To list
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have five customers created for this test: "BT-S3-20 Shop", "BT-S3-20 Ref Alpha", "BT-S3-20 Ref Bravo", "BT-S3-20 Ref Charlie" and "BT-S3-20 Ref Zulu Payer", so three customers sort before the payer. "BT-S3-20 Shop" has an asset, "BT-S3-20 Unit". No other customer's name contains "BT-S3-20 Ref".
+ - Have an Estimate work order for "BT-S3-20 Shop" on "BT-S3-20 Unit" with "BT-S3-20 Ref Zulu Payer" picked as its Bill To (work order BT-S3-20).
+Attached pictures
+after-p2-wo-billto-open.png
+
+after-p2-wo-billto-search.png
+
+after-p2-current-bill-to-a-z.png
+STEPS:
+- Open work order BT-S3-20 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Type "BT-S3-20 Ref".
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-20 opens for "BT-S3-20 Shop".
+Step 2:
+
+ - The "Bill To" field reads "BT-S3-20 Ref Zulu Payer".
+Step 3:
+
+ - The list opens with "BT-S3-20 Shop (this customer)" first.
+Step 4:
+
+ - The list shows "BT-S3-20 Shop (this customer)" first, then "BT-S3-20 Ref Alpha", "BT-S3-20 Ref Bravo", "BT-S3-20 Ref Charlie" and "BT-S3-20 Ref Zulu Payer", in that order.
+ - The current Bill To, "BT-S3-20 Ref Zulu Payer", sits in its A to Z place at the end, not moved up to second.
+
+### item 296642 · case 10005314 · A work order made from a due maintenance service starts billed to the default
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have two customers created for this test, "BT-S3-21 Branch" and "BT-S3-21 Payer", with "Bill Invoices To" saved as "BT-S3-21 Payer" on "BT-S3-21 Branch".
+ - Have an asset of "BT-S3-21 Branch", "BT-S3-21 Unit", with a maintenance service that is due, so a work order can be made from it.
+Attached pictures
+after-p2-new-work-order.png
+
+after-p2-wo79-card.png
+STEPS:
+- Open the page of asset "BT-S3-21 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row), click the Maintenance tab, and create a work order from its due maintenance service.
+ - Expand the new work order's Customer card.
+EXPECTED:
+Step 1:
+
+ - A new work order opens for "BT-S3-21 Branch".
+Step 2:
+
+ - The "Bill To" field reads "BT-S3-21 Payer".
+
+Partly checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026; not yet seen on that build: a due maintenance service and the way a work order is made from it.
+AUTOMATION: READY
+
+### item 309178 · case 10005472 · A current Bill To outside the first 50 matches is listed second
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Have 52 customers created for this test: "BT-S3-22 Shop", with an asset "BT-S3-22 Unit", and 51 customers named "BT-S3-22 Match 01" to "BT-S3-22 Match 51" (two digits each, so they sort A to Z in number order). No other customer's name contains "BT-S3-22 Match".
+ - Have an Estimate work order for "BT-S3-22 Shop" on "BT-S3-22 Unit" with "BT-S3-22 Match 51" picked as its Bill To (work order BT-S3-22).
+Attached pictures
+after-p2-wo-billto-search.png
+STEPS:
+- Open work order BT-S3-22 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Click the "Bill To" field.
+ - Type "BT-S3-22 Match".
+ - Scroll to the end of the list.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-22 opens for "BT-S3-22 Shop".
+Step 2:
+
+ - The "Bill To" field reads "BT-S3-22 Match 51".
+Step 3:
+
+ - The list opens with "BT-S3-22 Shop (this customer)" first.
+Step 4:
+
+ - The list shows "BT-S3-22 Shop (this customer)" first and "BT-S3-22 Match 51", the current Bill To, second.
+ - After them come "BT-S3-22 Match 01", "BT-S3-22 Match 02" and onward, A to Z.
+Step 5:
+
+ - The list ends at "BT-S3-22 Match 50" (the first 50 of the 51 matches).
+ - "BT-S3-22 Match 51" is not listed again at the end: it shows once, in second place.
+
+### item 309179 · case 10005473 · A long Bill To name ends in "..." and hovering shows the full name
+PRE:
+- Sign in as a user whose role has 'Work orders → Create & Edit'.
+ - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Have two customers created for this test: "BT-S3-23 Shop", with an asset "BT-S3-23 Unit", and "BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long payer).
+ - Have an Estimate work order for "BT-S3-23 Shop" on "BT-S3-23 Unit" with the long payer picked as its Bill To (work order BT-S3-23).
+Attached pictures
+after-p2-wo-billto-picked.png
+
+after-p2-long-bill-to-hover.png
+STEPS:
+- Open work order BT-S3-23 (type its number in the search box at the top of the page and click its row in the results).
+ - Expand the Customer card.
+ - Hover over the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-23 opens for "BT-S3-23 Shop".
+Step 2:
+
+ - The "Bill To" field shows the start of the long payer's name ending in "...", and the name stays inside the field.
+Step 3:
+
+ - A tooltip shows the full name "BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West".
+
+### item 309180 · case 10005474 · On a phone, tapping a long Bill To name shows the full name
+PRE:
+- Sign in as a user whose role can open work orders but does not have 'Work orders → Create & Edit' (if no such role exists, create one for this test).
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have two customers created for this test: "BT-S3-24 Shop", with an asset "BT-S3-24 Unit", and "BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West" (below: the long payer).
+ - Have an Estimate work order for "BT-S3-24 Shop" on "BT-S3-24 Unit" with the long payer picked as its Bill To, set up by an Admin (work order BT-S3-24).
+Attached pictures
+after-p2-wo-billto-picked.png
+
+after-p2-phone-long-bill-to.png
+
+after-p2-phone-long-bill-to-tap.png
+STEPS:
+- Open work order BT-S3-24 (type its number in the search box at the top of the page and click its row in the results).
+ - Open the work order Details.
+ - Tap the "Bill To" field.
+EXPECTED:
+Step 1:
+
+ - Work order BT-S3-24 opens in the phone layout.
+Step 2:
+
+ - The Customer card shows "Bill To" with the start of the long payer's name ending in "...".
+Step 3:
+
+ - The full name "BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West" shows, with no hover needed.
