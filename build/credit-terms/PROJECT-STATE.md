@@ -195,3 +195,6 @@ QA lead: "create a test run for Credit term and name it (Credit term - Testing) 
 the part of any Milestone". Created TMS run **66** "Credit term - Testing", no milestone, 360 entries = every live case in folder 91454 and its
 subfolders (read back: all 360 present, all untested). Runs 59 (Vladimir's, milestone 10000000) and 8 left as they are.
 Evidence: po-answers-2026-12-03/run-testing-result-2026-12-04.json, ops-run-2026-12-04.jsonl.
+
+## 9 Dec 2026: QA lead on the PRD moving to v16 (cases follow v12)
+- "Ignore it never remind that again" — no Credit Terms currency check, and the v16 drift is never raised in a report again.

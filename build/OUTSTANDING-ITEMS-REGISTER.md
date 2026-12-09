@@ -3294,3 +3294,8 @@ Done: 42 updates + C598326 new, run 498 = 272 (record `wo-board-tech-view/answer
   and the QA lead is asked to forward it; this lane does not file it. One-time exception: the four What/Why tickets of 28 Oct 2026.
 
 - 4 Nov 2026, QA lead: "Credit Terms answers are not needed at the moment as this feature is not yet developed, I want you to focus on the answers for the remaining testing suites". Credit terms sheet questions stay open but are not reminded in reports until the feature is developed.
+
+## 9 Dec 2026 (QA lead)
+- Credit Terms PRD v16 vs our v12: "Ignore it never remind that again". Never list it in OUTSTANDING.
+- Ship To: Chris's 3 defects (answers 6, 7, 14): QA lead "Will do once we have ship to QA branch". Raise only when a Ship To QA branch exists.
+- Ship To run 70: QA lead "Yes" to adding the 21 held cases (done 9 Dec, see ship-to/PROJECT-STATE.md).
