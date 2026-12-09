@@ -1,7 +1,11 @@
 // Shared record helpers for the Bill To release-day "before" values (Rule 121/122), 9 Dec 2026.
 import fs from 'fs';
 export const P = 'Test-SV-12289 ';
-export function recs() { const REC = fs.existsSync('records.json') ? JSON.parse(fs.readFileSync('records.json')) : {}; return { REC, save: () => fs.writeFileSync('records.json', JSON.stringify(REC, null, 1)) }; }
+// REC_FILE=records-xx.json lets a second script run beside another: it reads records.json (+ its own file) and writes ONLY the keys it changed to its own file.
+export function recs() { const rd = f => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {}; const own = process.env.REC_FILE;
+  if (!own) { const REC = rd('records.json'); return { REC, save: () => fs.writeFileSync('records.json', JSON.stringify(REC, null, 1)) }; }
+  const base = rd('records.json'); const REC = { ...base, ...rd(own) }; const snap = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, JSON.stringify(v)]));
+  return { REC, save: () => { const out = {}; for (const [k, v] of Object.entries(REC)) if (snap[k] !== JSON.stringify(v)) out[k] = v; fs.writeFileSync(own, JSON.stringify(out, null, 1)); } }; }
 export function kit(K, REC, save) { const { page, T, go, dlg, mclick, fld, dump, okNotes } = K;
   const findCustomer = async name => { await go('/customers'); await page.locator('main').getByText('Search', { exact: true }).first().click(); await page.waitForTimeout(500); await page.locator('main input:visible').first().fill(name); await page.waitForTimeout(3500);
     const hit = page.locator('main').getByText(name, { exact: true }).first(); if (!(await hit.count())) return null; await hit.click(); await page.waitForTimeout(3500); return page.url(); };
@@ -44,11 +48,18 @@ export function woFlow(K) { const { page, T, dlg, mclick, fld, dump, okNotes } =
       if (/already exists for another customer/.test(T(await dlg().innerText()))) { console.log('VIN WARNING', T(await dlg().innerText()).slice(0, 400), JSON.stringify((await dlg().locator('button:visible').allInnerTexts()).map(T))); await dump('vin-warning'); throw new Error('duplicate VIN warning - stopped'); } const ta = dlg().locator('textarea:visible'); for (let j = 0; j < await ta.count(); j++) if (!(await ta.nth(j).inputValue())) { await ta.nth(j).click(); await page.keyboard.type('Test-SV-12289 tech story for the release-day before values', { delay: 15 }); await page.keyboard.press('Tab'); await page.waitForTimeout(1200); }
       const fin = dlg().locator('button:visible', { hasText: /Finish Work Order/ }); if (await fin.count()) await mclick(fin.first()); else await mclick(dlg().locator('button:visible').filter({ hasNotText: /^(close|Cancel)$/ }).last()); await page.waitForTimeout(3500); } };
   const finance = async wo => { await page.goto(wo.replace(/\/(lines|parts).*$/, '/finance')); await page.waitForTimeout(4500); await okNotes(); return T(await page.locator('main').last().innerText()); };
-  const invoice = async (wo, invoiceDate) => { let t = await finance(wo); if (/Invoice: /.test(t)) return t;
-    if (invoiceDate) await typeDate(fld(page.locator('main').last(), /Invoice Date/i).locator('input'), invoiceDate);
-    await mclick(page.locator('button').filter({ hasText: /Create invoice/i }).first()); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000); await okNotes(); return T(await page.locator('main').last().innerText()); };
+  const isInvoiced = t => /New Payment/.test(t) && !/Create Invoice/.test(t);
+  const invoice = async (wo, invoiceDate) => { let t = await finance(wo); if (isInvoiced(t)) return t;
+    for (let a = 0; a < 3 && !isInvoiced(t); a++) { if (invoiceDate) await typeDate(fld(page.locator('main').last(), /Invoice Date/i).locator('input'), invoiceDate);
+      await mclick(page.locator('main button:visible').filter({ hasText: /^\s*Create Invoice\s*$/i }).first()); await page.waitForTimeout(7000);
+      if (await dlg().count()) { console.log('AFTER CREATE INVOICE DLG', T(await dlg().innerText()).slice(0, 300));
+        const ta = dlg().locator('textarea:visible'); if (await ta.count()) { for (let j = 0; j < await ta.count(); j++) if (!(await ta.nth(j).inputValue())) { await ta.nth(j).click(); await page.keyboard.type('Test-SV-12289 tech story for the release-day before values', { delay: 15 }); await page.keyboard.press('Tab'); await page.waitForTimeout(1200); }
+          const v = fld(dlg(), /^VIN/); if (await v.count() && !(await v.locator('input').inputValue())) await v.locator('input').fill('TSV12289' + String(Date.now()).slice(-9));
+          const b = dlg().locator('button:visible').filter({ hasText: /^\s*(Create Invoice|Finish Work Order)\s*$/ }); if (await b.count()) { await mclick(b.last()); await page.waitForTimeout(7000); } } }
+      await page.reload(); await page.waitForTimeout(6000); await okNotes(); t = T(await page.locator('main').last().innerText()); console.log('INVOICE ATTEMPT', a + 1, isInvoiced(t) ? 'invoiced' : 'NOT invoiced'); }
+    if (!isInvoiced(t)) throw new Error('invoice not created: ' + wo); return t; };
   const readInv = t => ({ number: (t.match(/Work Order (\S+)/) || [])[1], invoice: (t.match(/Invoice: (\S+)/) || [])[1], invoiceDate: (t.match(/Invoice Date: (\w+ \d+, \d{4})/i) || [])[1], dueDate: (t.match(/Due date: (\w+ \d+, \d{4})/) || [])[1] });
-  return { typeDate, newWO, addPart, pickAll, complete, finance, invoice, readInv };
+  return { typeDate, newWO, addPart, pickAll, complete, finance, invoice, readInv, isInvoiced };
 }
 // Reports -> Export Reports -> Customer Invoice -> Custom range -> Export. Returns {file|empty|error, request url}.
 export async function exportInvoices(K, start, end, saveTo) { const { page, T, dlg, mclick, fld, pick, go } = K; await go('/reports'); await page.waitForTimeout(2000);
@@ -57,7 +68,7 @@ export async function exportInvoices(K, start, end, saveTo) { const { page, T, d
   for (const [re, v] of [[/^Start/, start], [/^End/, end]]) { const inp = fld(dlg(), re).locator('input'); await inp.click(); await inp.press('Control+a'); await inp.type(v, { delay: 50 }); await page.keyboard.press('Tab'); await page.waitForTimeout(600); }
   let reqUrl = null; const onReq = q => { if (/reporting\/export\/customer_invoice/.test(q.url())) reqUrl = q.url(); }; page.on('request', onReq);
   const dlP = page.waitForEvent('download', { timeout: 120000 }).catch(() => null); const rsP = page.waitForResponse(x => /reporting\/export\/customer_invoice/.test(x.url()), { timeout: 120000 }).catch(() => null); await mclick(dlg().locator('button:visible').filter({ hasText: /^\s*Export\s*$/ }).first());
-  const rs = await rsP; let rows = null; if (rs) { try { const j = await rs.json(); rows = Array.isArray(j?.data) ? j.data.length : JSON.stringify(j).slice(0, 200); } catch (e) { rows = 'unreadable ' + rs.status(); } } await page.waitForTimeout(1500);
+  const rs = await rsP; let rows = null; if (rs) { try { const j = await rs.json(); rows = Array.isArray(j?.data) ? (j.data.join('').trim() ? j.data.join('').trim().split('\n').length - 1 : 0) : JSON.stringify(j).slice(0, 200); } catch (e) { rows = 'unreadable ' + rs.status(); } } await page.waitForTimeout(1500);
   const dl = rs && rows !== 0 ? await Promise.race([dlP, new Promise(res => setTimeout(() => res(null), 15000))]) : null; page.off('request', onReq); const toast = T((await page.locator('.q-notification').allInnerTexts()).join(' | '));
   const out = { start, end, reqUrl, toast, responseRows: rows, httpStatus: rs && rs.status() }; if (dl) { out.suggested = dl.suggestedFilename(); if (saveTo) { await dl.saveAs(saveTo); out.file = saveTo; } } else out.empty = /Empty export/.test(toast);
   await page.keyboard.press('Escape').catch(() => {}); return out; }

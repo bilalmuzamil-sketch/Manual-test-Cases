@@ -1,0 +1,21 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+PAY LABELS ["Payment date","Payment method","Reference number","Memo"]
+PAY BTNS ["close","Make Payment","Send to Terminal"]
+DUMP 01-pay-dialog
+METHODS ["EFT","Visa","Cash","E-transfer","STG QA pm 164331 (delete me)","123","Gift card","Amex","Check","Debit","Payroll deduction","Mastercard","Applied credit","Exmerce"]
+FAIL pay locator.inputValue: Timeout 15000ms exceeded.
+DUMP 02-FAIL-pay
+AFTER CREATE INVOICE DLG Tech stories close S2-43585 · Test-SV-12289 Contact Test-SV-12289 BT-REL-10-2 parts Tech Story 0 Cancel Create Invoice
+INVOICE ATTEMPT 1 NOT invoiced
+AFTER CREATE INVOICE DLG Tech stories close S2-43585 · Test-SV-12289 Contact Test-SV-12289 BT-REL-10-2 parts Tech Story 0 Cancel Create Invoice
+INVOICE ATTEMPT 2 NOT invoiced
+AFTER CREATE INVOICE DLG Tech stories close S2-43585 · Test-SV-12289 Contact Test-SV-12289 BT-REL-10-2 parts Tech Story 0 Cancel Create Invoice
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL wo2 invoice not created: https://app.staging.shopview.com/workorders/56995706-53fe-471b-99e1-51b2470d7a29/lines
+DUMP 03-FAIL-wo2
+KEBABS 2
+MENU 0 ["Audit Log","Timesheets (0)","Add Work Order Fee / Discount","Convert to No Charge","Print Work Order","Delete Work Order"]
+MENU 1 ["Audit Log","Timesheets (0)","Add Work Order Fee / Discount","Convert to No Charge","Print Work Order","Delete Work Order"]
+FAIL credit locator.innerText: Timeout 15000ms exceeded.
+DUMP 04-FAIL-credit
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

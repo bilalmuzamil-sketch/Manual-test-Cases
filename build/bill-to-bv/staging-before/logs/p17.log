@@ -1,0 +1,62 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+FAIL aging locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 01-FAIL-aging
+FAIL sbc locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 02-FAIL-sbc
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CHIP CLICKED null
+FAIL aging no chip /Customer: /
+DUMP 01-FAIL-aging
+CHIP CLICKED null
+FAIL sbc no chip /Date: /
+DUMP 02-FAIL-sbc
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CHIP CLICKED null
+FAIL aging no chip /Customer: /
+DUMP 01-FAIL-aging
+CHIP CLICKED null
+FAIL sbc no chip /Date: /
+DUMP 02-FAIL-sbc
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CHIP 0 
+FAIL aging locator.click: Timeout 15000ms exceeded.
+DUMP 01-FAIL-aging
+CHIP 0 
+FAIL sbc locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-sbc
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CHIP 1 Customer: All customers
+CHIP /^Customer:/ ["search"]
+FAIL aging no option Test-SV-12289 BT-REL-2 Fleet
+DUMP 01-FAIL-aging
+CHIP 1 Date: This month
+CHIP /^Date:/ []
+FAIL sbc no option Today
+DUMP 02-FAIL-sbc
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+MENU /^Customer:/ search All customers All customers are included. Pick one or more to narrow. ZZBREAK <b>bold</b> "q" & 'x' Superlongunbrokencustomernamewithoutanyspacesatalltotestoverflowandtruncationbehaviouroncardsandheaders 1-Parth-customer 10 Trucking 2 Trucking 4 Star Truck Repair 7 Star Truck Repair <script>alert(1)</script> A & J Truck & Trailer Repair A-1 Towing a1 towing AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+DUMP 01-chip-Customer
+FAIL aging locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-aging
+MENU /^Date:/ This week Last week This month Last month This quarter Last quarter This year Last year Last 12 months Custom
+DUMP 03-chip-Date
+CUSTOM INPUTS 2
+DUMP 04-custom-filled
+SBC ALL {"rows":["Test-SV-12289 BT-REL-10 Customer(2) 0.00 $0.00 $0.00 $280.00 $277.12 $0.00 $0.00 $277.12 98.97% $280.00 ","Test-SV-12289 BT-REL-11 Customer(1) 0.00 $0.00 $0.00 $110.00 $110.00 $0.00 $0.00 $110.00 100.00% $110.00 ","Test-SV-12289 BT-REL-12 Original(1) 0.00 $0.00 $0.00 $100.00 $100.00 $0.00 $0.00 $100.00 100.00% $100.00 ","Test-SV-12289 BT-REL-2 Fleet(1) 0.00 $0.00 $0.00 $200.00 $200.00 $0.00 $0.00 $200.00 100.00% $200.00 ","Test-SV-12289 BT-REL-3 Fleet(1) 0.00 $0.00 $0.00 $300.00 $291.14 $0.00 $0.00 $291.14 97.05% $300.00 ","Test-SV-12289 BT-REL-8 Solo(1) 0.00 $0.00 $0.00 $80.00 $80.00 $0.00 $0.00 $80.00 100.00% $80.00 ","Test-SV-12289 BT-REL-9 Payer(1) 0.00 $0.00 $0.00 $100.00 $100.00 $0.00 $0.00 $100.00 100.00% $100.00 ","Test-SV-12289 BT-S19-4 Fleet(1) 0.00 $0.00 $0.00 $120.00 $120.00 $0.00 $0.00 $120.00 100.00% $120.00 "]}
+DUMP 05-sales-by-customer-today-all
+MENU /^Customer:/ search All customers All customers are included. Pick one or more to narrow. QA STG Bill Cust Test-SV-12289 BT-REL-10 Customer Test-SV-12289 BT-REL-11 Customer Test-SV-12289 BT-REL-12 Original Test-SV-12289 BT-REL-2 Fleet Test-SV-12289 BT-REL-3 Fleet Test-SV-12289 BT-REL-8 Solo Test-SV-12289 BT-REL-9 Payer Test-SV-12289 BT-S19-4 Fleet
+DUMP 06-chip-Customer
+SBC 10 Sales By Customer more_horiz width_normal calendar_today Date: Custom keyboard_arrow_down category Sales Type: All Sales keyboard_arrow_down cancel person Customer: Test-SV-12289 B... keyboard_arrow_down cancel place Location: Staging Heavy D... keyboard_arrow_down cancel keyboard_double_arrow_down Customer arrow_drop_up Date arrow_drop_up Labor Delta arrow_drop_up Labor Invoiced arrow_drop_up Labor Margin arrow_drop_up Parts Invoiced arrow_drop_up Parts Margin arrow_drop_up Shop Supplies arrow_drop_up Adjustments arrow_drop_up Margin arrow_drop_up Margin % arrow_drop_up Subtotal arrow_drop_up keyboard_arrow_right Test-SV-12289 BT-REL-10 Customer(2) 0.00 $0.00 $0.00 $280.00 $277.12 $0.00 $0.00 $277.12 98.97% $280.00 Totals 0.00 $0.00 $0.00 $280.00 $277.12 $0.00 $0.00 $277.12 98.97% $280.00
+DUMP 07-sales-by-customer-today-rel10
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+MENU /^Customer:/ search All customers All customers are included. Pick one or more to narrow. Test-SV-12289 BT-REL-2 Fleet
+DUMP 01-chip-Customer
+AGING {"text":"A/R Aging Summary info_outline more_horiz calendar_today As of: 12/09/2026 keyboard_arrow_down person Customer: Test-SV-12289 B... keyboard_arrow_down cancel hourglass_empty Past due: Any keyboard_arrow_down place Location: All locations keyboard_arrow_down cancel Customer arrow_drop_up Location arrow_drop_up Current arrow_drop_up 1-30 Days arrow_drop_up 31-60 Days arrow_drop_up 61-90 Days arrow_drop_up 91 And Over arrow_drop_up Total arrow_drop_up Test-SV-12289 BT-REL-2 Fleet Staging Heavy Duty - 9919 $210.00 $210.00 Totals $210.00 $0.00 $0.00 $0.00 $0.00 $210.00","row":"Test-SV-12289 BT-REL-2 Fleet "}
+DUMP 02-ar-aging-summary-rel2
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

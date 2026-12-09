@@ -5,10 +5,10 @@ import fs from 'fs';
 const OUT = 'p10'; const K = await start(OUT); const { page, T, dump, step, dlg, mclick, fld, pick, location, r } = K; const { REC, save } = recs(); const { customer, ensureAsset } = kit(K, REC, save); const W = woFlow(K);
 console.log('LOCATION', await K.ensureLoc()); fs.mkdirSync('pdf', { recursive: true });
 const pdf = async (name) => { const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.locator('main button:visible, main i').filter({ hasText: /^get_app$/ }).first().click()]); await dl.saveAs(`pdf/${name}.pdf`); console.log('PDF', name, dl.suggestedFilename()); return `pdf/${name}.pdf`; };
-const invWO = async (key, custKey, title, amount, opts = {}) => { if (REC[key]?.invoice) return; const cu = REC[custKey].url; await ensureAsset(cu); await K.ensureLoc();
+const invWO = async (key, custKey, title, amount, opts = {}) => { if (REC[key]?.invoiced === true) return; const cu = REC[custKey].url; await ensureAsset(cu); await K.ensureLoc();
   if (!REC[key]?.url) { const wo = await W.newWO(cu, title, amount); REC[key] = { url: wo }; save(); }
   await page.goto(REC[key].url); await page.waitForTimeout(4000); const t0 = T(await page.locator('main').innerText()); if (!/Closed |Create Invoice/.test(t0)) await W.complete();
-  const t = await W.invoice(REC[key].url, opts.invoiceDate); Object.assign(REC[key], W.readInv(t), { total: (t.match(/Total \$?([\d,.]+)/) || [])[1] }); save(); console.log('INV', key, JSON.stringify(REC[key])); await dump(key + '-finance', true);
+  const t = await W.invoice(REC[key].url, opts.invoiceDate); Object.assign(REC[key], W.readInv(t), { invoiced: true }, { total: (t.match(/Total \$?([\d,.]+)/) || [])[1] }); save(); console.log('INV', key, JSON.stringify(REC[key])); await dump(key + '-finance', true);
   if (opts.pdf) { REC[key].pdf = await pdf(opts.pdf); save(); } };
 // BT-REL-9 (10000767): an invoice that bills itself, PDF kept.
 await step('rel9', async () => { await customer('rel9Customer', P + 'BT-REL-9 Payer', '4035550309'); await invWO('rel9WO', 'rel9Customer', P + 'BT-REL-9 line', '100', { pdf: 'BT-REL-9-invoice-before' }); });

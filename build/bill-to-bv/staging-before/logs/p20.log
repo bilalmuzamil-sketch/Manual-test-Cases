@@ -1,0 +1,49 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+MAKE PAYMENT BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[1057,647,152,36],"top":"self"}]
+DUMP 01-pay-filled
+JSCLICK 1
+AFTER PAY 0 
+DUMP 02-after-pay
+PAID SUMMARY Labor $0.00 Parts $200.00 Subtotal $200.00 GST (5%) $10.00 Total $210.00 Payments Dec 9, 2026 - Cash $50.00 Balance $160.00 By authorizing repairs or services, the customer acknowledges that estimates are based on the information available at the time of inspection and may change if additional issues are discovered. No additional work will be performed without customer authorization where required. The shop is not responsible for loss or damage to personal items left in the vehicle. Completion 
+DUMP 03-rel10-1-after-payment
+ROW INPUTS 2
+CREDIT FILLED Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total 1616-16-16 1" MALE NPT X 1" MALE NPT STRAIGHT $80.00 1 $ $84.00 Subtotal:$80.00 Tax: $4.00 Total:$84.00 Cancel Issue Credit
+ISSUE BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[1448,667,103,36],"top":"self"}]
+DUMP 04-credit-filled
+JSCLICK 1
+AFTER CREDIT 0 check_circle Credit issued Close
+DUMP 05-after-credit
+DUMP 06-rel10-2-after-credit
+ASSET OPTS ["No results"]
+DUMP 07-rel5-newwo-dialog
+NEWWO BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[981,589,93,36],"top":"self"}]
+URL https://app.staging.shopview.com/customers/78c116a7-008b-49e9-97df-aa5474c74ff9/work-orders
+DUMP 08-rel5-newwo-fail
+FAIL rel5 still no work order
+DUMP 09-FAIL-rel5
+DUMP 10-rel5-new-owner-assets-tab
+FAIL rel5tab locator.click: Timeout 15000ms exceeded.
+DUMP 11-FAIL-rel5tab
+PS SAVE BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[963,744,111,36],"top":"self"}]
+PS {"n":"P2-2591","total":"26.25"}
+DUMP 12-ps-after
+REL8 PHONE (403) 555 - 0101
+DUMP 13-rel8-edit-readback
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+WARNING Warning! close The VIN/Serial # you are trying to choose, TESTSV12289REL05, already exists for another customer. Customer: Test-SV-12289 BT-REL-5 Old Owner Year: 2020 Make: Model: Unit number: TEST-SV-12289 BT-REL-5 UNIT Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add To Customer
+DUMP 01-rel5-link-warning
+ADD BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[906,710,168,36],"top":"self"}]
+NEW OWNER ASSETS Test-SV-12289 BT-REL-5 New Owner edit_note Sales Representative Unassigned Contacts 1 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts (1) Assets Notes Invoices Payments Deposits Fees & Discounts (0) search Search Enroll in Schedule New Asset Year arrow_drop_up Make arrow_drop_up Model arrow_drop_up Type arrow_drop_up Licence Plate arrow_drop_up Unit arrow_drop_up VIN/Serial # arrow_drop_up Engine Hours arrow_drop_up Mileage arrow_drop_up Added On arrow_drop_up Empty ba
+DUMP 02-rel5-new-owner-assets-after-link
+ASSET OPTS ["No results"]
+DUMP 03-rel5-newwo-dialog
+NEWWO BTN [{"disabled":false,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--unelevated q-btn--rectangle bg","r":[981,589,93,36],"top":"self"}]
+URL https://app.staging.shopview.com/customers/78c116a7-008b-49e9-97df-aa5474c74ff9/work-orders
+DUMP 04-rel5-newwo-fail
+FAIL rel5 still no work order
+DUMP 05-FAIL-rel5
+DUMP 06-rel5-new-owner-assets-tab
+FAIL rel5tab locator.click: Timeout 15000ms exceeded.
+DUMP 07-FAIL-rel5tab
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

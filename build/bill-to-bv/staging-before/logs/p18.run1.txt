@@ -1,0 +1,19 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+DUMP 01-pay-filled
+FAIL pay locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 02-FAIL-pay
+FAIL credit locator.click: Timeout 15000ms exceeded.
+DUMP 03-FAIL-credit
+AFTER SAVE Warning! close The VIN/Serial # you are trying to choose, TESTSV12289REL05, already exists for another customer. Customer: Test-SV-12289 BT-REL-5 Old Owner Year: 2020 Make: Model: Unit number: TEST-SV-12289 BT-REL-5 UNIT Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add To Customer ["close","Change VIN/Serial #","Add To Customer"]
+DUMP 04-rel5-new-owner-warning
+CHOICE ["Add To Customer"]
+DUMP 05-rel5-new-owner-assets
+FAIL rel5 no work order made: https://app.staging.shopview.com/customers/78c116a7-008b-49e9-97df-aa5474c74ff9/work-orders
+DUMP 06-FAIL-rel5
+PS BTNS ["edit_note","Add Contact","search Search","Status keyboard_arrow_down","New Part Sale"]
+DUMP 07-rel1-partsales-tab
+PS DLG New part sale close Customer Test-SV-12289 BT-REL-1 Fleet arrow_drop_down Add add_circle Add asset Save ["close","Add","Save"]
+DUMP 08-ps-dialog
+PS URL https://app.staging.shopview.com/parts/part-sale/3f941656-01f4-4796-ac1a-4d21b538877f/part-requests
+DUMP 09-ps-opened
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

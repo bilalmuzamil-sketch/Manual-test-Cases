@@ -1,0 +1,20 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+DUMP 01-pay-filled
+DLG BTNS ["close","Make Payment","Send to Terminal"]
+FAIL pay locator.click: Timeout 15000ms exceeded.
+DUMP 02-FAIL-pay
+CB 3 [["true","Parts are being returned"],["true",""],["true",""]]
+CB AFTER ["true","false","false"]
+CREDIT FILLED Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total 1616-16-16 1" MALE NPT X 1" MALE NPT STRAIGHT $80.00 1 Subtotal:$0.00 Tax: $0.00 Total:$0.00 Cancel Issue Credit
+DUMP 03-credit-filled
+DLG BTNS ["close","Cancel","Issue Credit"]
+FAIL credit locator.click: Timeout 15000ms exceeded.
+DUMP 04-FAIL-credit
+FAIL rel5 no work order made: https://app.staging.shopview.com/customers/78c116a7-008b-49e9-97df-aa5474c74ff9/work-orders
+DUMP 05-FAIL-rel5
+ADD PART BTN 1 ["Authorize","Decline","more_vert","Add Part","more_vert"]
+DUMP 06-ps-part-filled
+PS PART BTNS ["close","Save & Add Part","Save & Close"]
+FAIL psparts locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 07-FAIL-psparts
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919

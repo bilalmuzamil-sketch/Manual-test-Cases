@@ -1,0 +1,48 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+FAIL design locator.click: Timeout 15000ms exceeded.
+DUMP 01-FAIL-design
+CUSTOMER s19Customer Test-SV-12289 BT-S19-4 Fleet https://app.staging.shopview.com/customers/6a1158b7-c02b-45e2-bfed-d4547f86c699/work-orders
+IBS FIELD IBS
+DUMP 02-s19-edit-filled
+DUMP 03-s19-card
+DUMP 04-s19-edit-readback
+IBS READBACK {"value":"1228904","text":"IBS"}
+ASSET LABELS ["Contact *","VIN/Serial #","Year","Make *","Model","Trim","Engine","Drivetrain","Unit","Type","Mileage","Engine hours","Licence plate","Color","Notes"]
+FAIL s19 no work order made: https://app.staging.shopview.com/customers/6a1158b7-c02b-45e2-bfed-d4547f86c699/work-orders
+DUMP 05-FAIL-s19
+FAIL rel12 page.waitForTimeout: Target page, context or browser has been closed
+FAIL partsale locator.innerText: Target page, context or browser has been closed
+FAIL rel5 locator.innerText: Target page, context or browser has been closed
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+DESIGN {"legacyToggle":"false","url":"https://app.staging.shopview.com/administration/settings"}
+DUMP 01-settings-invoice
+FINISH DLG Tech stories close S2-43582 · Test-SV-12289 Contact Test-SV-12289 BT-S19-4 line Tech Story 0 Cancel Finish Work Order
+AFTER CREATE INVOICE DLG New Customer Payment close event Payment Date Reference Number Memo No. Date arrow_drop_up Due Balance Payment S2-43582 Today Today $126.00 Amount to credit: Payment amount: $126.00 Make Payment Send to Terminal
+INVOICE ATTEMPT 1 invoiced
+INV s19WO {"url":"https://app.staging.shopview.com/workorders/408c2695-5bbb-41c2-8072-be7ce812a075/lines","invoiced":true}
+DUMP 02-s19WO-finance
+CUSTOMER rel12Original Test-SV-12289 BT-REL-12 Original https://app.staging.shopview.com/customers/588d4ae6-5701-4678-ad76-368422e6562c/work-orders
+CUSTOMER rel12New Test-SV-12289 BT-REL-12 New https://app.staging.shopview.com/customers/47bf710e-025b-4c9f-80f7-9d21e5d27977/work-orders
+TAX OPTS ["Default Tax Settings","E2E C146393 Alt Tax (8%)","E2E C154601 Tax 1792065223212-103 (10%)","E2E Defer-A Tax 1792587894108-123 (10%)","E2E Defer-A Tax 1792671667853-864 (10%)","E2E Defer-B Tax 1792587895408-174 (10%)","E2E Defer-B Tax 1792671669230-561 (10%)","E2E FM GST 5 (5%)","E2E Invoice Refresh QST 9.975 (9.975%)","E2E Invoice Refresh Split Tax (12%)","E2E Invoice Refresh Zero Rate (0%)","E2E PS Core GST 5% (5%)","E2E PS Tax GST 5% (5%)","E2E Receive Tax 1792587828507 (10%)","E2E Receive Tax 1792587859697 (10%)","E2E Receive Tax 1792671608014 (10%)","E2E Receive Tax 1792671635968 (10%)","Exempt (0%)","GST (5%)","HST (13%)","HST BC (12%)","STG QA tax 164331 (delete me) (5%)","Transaction Privilege Tax (5.6%)","Zero Rated (0%)","Zero Tax (0%)","ZZ California 8% 11116 Stg (8%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)"]
+DUMP 03-rel12-edit-filled
+DUMP 04-rel12-card
+DUMP 05-rel12-edit-readback
+TAX READBACK {"value":"","text":"Taxes Exempt arrow_drop_down"}
+ASSET LABELS ["Contact *","VIN/Serial #","Year","Make *","Model","Trim","Engine","Drivetrain","Unit","Type","Mileage","Engine hours","Licence plate","Color","Notes"]
+FINISH DLG Tech stories close S2-43587 · Test-SV-12289 Contact Test-SV-12289 BT-REL-12 line Tech Story 0 Cancel Finish Work Order
+AFTER CREATE INVOICE DLG New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S2-43587 Today Today $100.00 $ Amount to credit: $ Payment amount: $100.00 Make Payment Send to Terminal
+INVOICE ATTEMPT 1 invoiced
+INV rel12WO {"url":"https://app.staging.shopview.com/workorders/8f8b6c5b-320c-4569-8be0-a81ff6859c52/lines","number":"S2-43587","invoice":"INV-S2-43587","invoiceDate":"Dec 9, 2026","dueDate":"Dec 9, 2026","invoiced":true,"total":"100.00","billTo":"Test-SV-12289 BT-REL-12 Original"}
+DUMP 06-rel12WO-finance
+FAIL partsale rel1 customer missing
+DUMP 07-FAIL-partsale
+CUSTOMER rel5Old Test-SV-12289 BT-REL-5 Old Owner https://app.staging.shopview.com/customers/74c84b23-7438-45a4-82b2-9602a49e2024/work-orders
+CUSTOMER rel5New Test-SV-12289 BT-REL-5 New Owner https://app.staging.shopview.com/customers/78c116a7-008b-49e9-97df-aa5474c74ff9/work-orders
+DUMP 08-old-vin-typed
+old DIALOGS 1 New Asset close Contact * Test-SV-12289 Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save ["close","car_rental","Save"]
+DUMP 09-old-assets
+DUMP 10-new-vin-typed
+new DIALOGS 1 New Asset close Contact * Test-SV-12289 Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save ["close","car_rental","Save"]
+NEW VIN WARNING New Asset close Contact * Test-SV-12289 Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save
+REL5 {"a":{"vin":"TESTSV12289REL05","unit":"Test-SV-12289 BT-REL-5 Unit"},"o":{"url":"https://app.staging.shopview.com/workorders/96568bf5-c3fd-4d33-b43f-12982f336134/lines","number":"S2-43589"},"l":{"warning":"New Asset close Contact * Test-SV-12289 Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save"}}
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
