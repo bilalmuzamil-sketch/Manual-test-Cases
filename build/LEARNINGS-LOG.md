@@ -949,3 +949,31 @@ numbers are history and stay as written.
 **Graduated-to:** Rule 114 · `CLAUDE.md` §1 critical core + index paragraph · `HANDOFF-3-VIU.md` reading
 rule · `build/skills/12-VIU.md` §4.
 
+## L0043 — 2026-12-09 · the QA lead's sign-in and QuickBooks guide, recorded as facts in playbook §T
+
+**The QA lead, 2026-12-09, handing it over:** *"Also note this maybe it will be helpful for you in the
+future."* The guide (proven live 9 Dec 2026 by another session) is now **`build/APP-ACTIONS-PLAYBOOK.md`
+§T**, recorded as **facts** under Rule 114 and **not re-verified by this lane** (no cookies here).
+
+**The three facts that change how this lane works:**
+1. **One live `sv_sso_session` opens Staging and every QA site** through the dev quick-login. The ask is
+   now **one value**, not three — and comes with the sign-in address to give him.
+2. **Its lifetime is under ~2.5 days**, not the ~24 h the older §A line says (a pointer now sits beside
+   that line).
+3. **Staging's QuickBooks invoices are in the SANDBOX company "STAGING Canada"**, and the company for a
+   QA location is chosen by its **real country**, not its name — "Fort Worth" and "South Dallas" are CA.
+
+**What I could not carry across:** four of the guide's tools (`signin_check.mjs`, `qb_link_map.mjs`, the
+two `build/bill-to/` scripts) **are not in this copy**. §T says so at the top, so nobody runs a command
+that is not here.
+
+**Also learned while filing it:** this branch's history was rewritten between August and October — four
+of my August commits no longer exist by their IDs (`f834fd2b`, `c320ecb7`, `cd79424c`, `777983c2`). **Their
+content survived** (the marker-decision block, the `sv8582` retirement, the OTP correction are all still in
+the files). **So check content, never a commit ID, to know whether work survived** — the same principle as
+verifying by content rather than `updated_on`.
+
+**Graduated-to:** playbook §T (facts) · a pointer beside §A's older cookie-lifetime line. **Not** to the rule
+book: the guide's company-choice rule is the QA lead's own, but it has not been approved for recording as a
+rule in this copy (Rule 72) — offered to him.
+
