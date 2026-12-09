@@ -488,6 +488,10 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   - WO Board / Tech View on a QA branch (sv10043, build v26.40.8-7a95011) — measured 2026-10-08
   - WO Board (sv10043) — three selector traps learned 2026-10-09 (each cost a whole batch)
   - Account access (impersonation) on the Work Orders QA branch — route found in the app code (2026-10-09)
+
+## QUICKBOOKS — the QA lead's sandbox companies and which ShopView site each one serves (proven 2026-12-09)
+→ part `build/kb/APP-ACTIONS-PLAYBOOK/056-quickbooks-sandbox-companies-which-site.md` (3 KB)
+  - QA 1 CA (9341457601009222) = qb1 Fort Worth Fleet Center; company chooser route; name-match method
   - Work order editing and the Parts pages' filters — confirmed by the QA lead (9 Oct 2026)
   - WO Board / Tech View suite — rerun on ANY environment in one command (2026-10-09)
   - Schedule drop-time on production vs QA, by location time zone (measured 12 Oct 2026, Rule 121)
