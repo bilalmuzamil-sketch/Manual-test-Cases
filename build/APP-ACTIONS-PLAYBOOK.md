@@ -140,6 +140,15 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   goes in `/tmp/qbo/cookies.json` (chmod 600, never committed); `build/bill-to-bv/qbo/qlib.mjs` launches Chrome through the bridge with them and
   `https://sandbox.qbo.intuit.com/app/homepage` opens signed in. Dismiss the cookie banner ("I Understand"). Find an invoice by number in the top
   search bar; the Invoices list hides anything older than its default "Last 3 months" date filter. Labels: `build/OBSERVED-UI-LABELS-qb1.md`.
+- **🆕 WHICH QUICKBOOKS COMPANY, AND HOW TO SIGN IN (9 Dec 2026; facts from Confluence 924123137 v3 "QuickBooks QA Environments
+  (qb, qb1, qb2)" and another session's notes on branch `claude/heic-upload-iphone-test-sz7h5p`).** qb → "QA CA" / "QA US"; qb1 → "QA 1 CA" /
+  "QA 1 US"; qb2 → "QA 2 CA" / "QA 2 US" — CA or US to match the ShopView location used (qb1's Fort Worth Fleet Center → "QA 1 US"). Staging
+  has its own companies (not on that page; staging's mapping is Canadian). QA lead's entry link for the QA companies (9 Dec 2026):
+  `https://accounts.intuit.com/app/sign-in?app_group=QBO&asset_alias=Intuit.devx.devx&app_environment=prod&iux_redirect_reason=SELECT_QBO_REALM&start_screen_hint=CompanySelection`.
+  Sign-in that works from this machine: the remembered Intuit account → "Enter your Intuit password" OR "Text a code" (to the QA lead's phone);
+  `build/bill-to-bv/qbo/z10_login.mjs` presses "Text a code", waits for the code in `/tmp/qbo/otp.txt`, and saves the signed-in state to
+  `/tmp/qbo/state.json`. The other session kept the password in `/tmp/intuit/` and a persistent browser profile (`/tmp/qbo-profile`) so a
+  code was needed once per container. Never commit page dumps of the Intuit sign-in screen: they show the account's email.
 - **🆕 QuickBooks cookie sessions do not always carry over (9 Dec 2026, evening).** The first cookie export worked for about 45 minutes, then
   expired; a second fresh export was refused at once (QuickBooks answers the home page with a sign-out, `iux_redirect_reason=401`), even with
   every cookie from the export. Treat a cookie hand-over as short-lived and use it straight away. **Staging and the Bill To test site use
