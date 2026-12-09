@@ -7,6 +7,19 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-09 (evening) — UPDATE after the QA lead's answers: items 1–4 below are handled; two new asks
+- Item 1: done — the invoice was sent to QuickBooks again from the "not sent" report and left it. Still to do: read its QuickBooks copy.
+- Item 2: kept on hold with its reason (staging has no IBS connection), as he asked.
+- Items 3–4: done — he said "Change these 3 only"; all three now run on staging, and the moved asset was set up with a new serial number.
+- **NEW ASK A — a QuickBooks sign-in.** The QuickBooks sign-in he sent has expired (QuickBooks now asks to log in). For the Bill To test
+  that needs its QuickBooks copy read before Bill To reaches staging, I need a fresh sign-in to the QuickBooks company that STAGING is
+  connected to (and to say whether it is the same company as the Bill To test site's). Without it, that one test cannot get its
+  "before" values, and once Bill To reaches staging it is too late.
+- **NEW ASK B — Credit Terms is already on staging.** The QuickBooks "before" snapshot for the Credit Terms "nothing is re-sent to
+  QuickBooks" test was ChatGPT's job. If ChatGPT took it, please paste its result so the test can use it; if not, that test can only
+  compare against the ShopView side taken on 3 Dec. ---REFERENCE--- C10000846; Credit Terms C724099; files
+  `build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md` (addendum), `build/credit-terms-bv/staging-before/b20/`.
+
 ## 2026-12-09 — Bill To: what is waiting on you after the build check on the Bill To test site
 
 1. **One release-day invoice never reached QuickBooks on staging.** The "before" invoice made for the "sent before the release is not sent
