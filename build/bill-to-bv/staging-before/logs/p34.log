@@ -15,3 +15,86 @@ AFTER DEPOSIT 0 check_circle A deposit was created Close
 DUMP 02-rel13-finance-after-deposit
 REL13 {"n":"S2-43599","status":"Approved","card":"swap_horiz Test-SV-12289 BT-REL-13 Solo Contact Test-SV-12289 BT-REL-13 Contact 1 arrow_drop_down Phone (403) 555 - 0413 Authorizer None arrow_drop_down","st":{"disabled":true,"cls":"q-btn q-btn-item non-selectable no-outline q-btn--flat q-btn--round text-primary disabled q-btn--dense card-action-btn","tabindex":"-1"},"tip":"Cannot change customer while deposits exist"}
 LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CUSTOMER r2S910Customer Test-SV-12289 BT-S9-10 Solo https://app.staging.shopview.com/customers/22042278-24cd-4c6e-a612-ce980110d949/work-orders
+CONTACT Zack Young BT-S9-10 test-sv12289-bt-s9-10-zack@example.com
+CONTACT Bella Baker BT-S9-10 test-sv12289-bt-s9-10-bella@example.com
+ASSET CONTACT OPTS ["check Bella Baker BT-S9-10","check Zack Young BT-S9-10"]
+FINISH DLG Tech stories close S2-43600 · Zack Young BT-S9-10 Test-SV-12289 BT-S9-10 line Tech Story 0 Cancel Finish Work Order
+AFTER CREATE INVOICE DLG New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S2-43600 Today Today $63.00 $ Amount to credit: $ Payment amount: $63.00 Make Payment Send to Terminal
+INVOICE ATTEMPT 1 invoiced
+INVOICED r2S910WO {"url":"https://app.staging.shopview.com/workorders/79c57845-59d2-435b-bc2c-fa893908b5cc/lines","number":"S2-43600","invoice":"INV-S2-43600","invoiceDate":"Dec 9, 2026","dueDate":"Dec 9, 2026","invoiced":true,"total":"63.00"}
+DUMP 01-r2S910WO-finance
+DUMP 02-s910-email-window
+EMAIL WINDOW s910 closed: true buttons: ["close","Send Email"] ticks: [["false","Include 'For Customer' Attachments in email You're about to send invoice to selected contacts: Bella Baker BT-S9-10 test"],["false","Bella Baker BT-S9-10 test-sv12289-bt-s9-10-bella@example.com"],["true","Zack Young BT-S9-10 test-sv12289-bt-s9-10-zack@example.com"]]
+CUSTOMER r2Reg13Customer Test-SV-12289 BT-REG-13 Customer https://app.staging.shopview.com/customers/5a442c9d-84c6-4db5-b153-0b1e1d0e89b2/work-orders
+CONTACT Test-SV-12289 BT-REG-13 Contact test-sv12289-bt-reg-13-customer@example.com
+ASSET CONTACT OPTS ["check Test-SV-12289 BT-REG-13 Contact"]
+FAIL reg13cust locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 03-FAIL-reg13cust
+FAIL reg13vendor locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 04-FAIL-reg13vendor
+PO LABELS ["Vendor","Part number","Description","Quantity","Cost","Core charge","Category","Manufacturer","Note"] ["close","Add","get_app","email","print","Save & Close"]
+VENDOR OPTS ["No results"]
+FAIL reg13po locator.click: Timeout 15000ms exceeded.
+DUMP 05-FAIL-reg13po
+ASSET MAINT https://app.staging.shopview.com/customers/vehicle/ed16a655-8339-4c6f-936e-4a2bf89e89f3/maintenance?companyId=5a442c9d-84c6-4db5-b153-0b1e1d0e89b2 ["edit_note","content_copy","Fault Code Service Temporarily Unavailable","edit_note","add Add record","Enroll in Schedule"]
+DUMP 06-reg13-asset-maintenance
+MAINT TAB N 1
+DUMP 07-customers-maintenance-reminders
+SCHEDULES URL https://app.staging.shopview.com/administration/maintenance-schedules []
+DUMP 08-admin-maintenance-schedules
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LINE TITLE ""
+DUMP 01-line-title-wrong
+FAIL reg13cust line title is 
+DUMP 02-FAIL-reg13cust
+VENDOR LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"] ["close","Save & Close"]
+DUMP 03-reg13-vendor-filled
+DUMP 04-reg13-vendor-save-dlg
+FAIL reg13vendor vendor window still open: New Vendor close Name * Address 1 Address 2 City ZIP/Postal Code Telephone Email State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_dow
+DUMP 05-FAIL-reg13vendor
+PO LABELS ["Vendor","Part number","Description","Quantity","Cost","Core charge","Category","Manufacturer","Note"] ["close","Add","get_app","email","print","Save & Close"]
+VENDOR OPTS ["No results"]
+FAIL reg13po locator.click: Timeout 15000ms exceeded.
+DUMP 06-FAIL-reg13po
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LINE TITLE "Title Test-SV-12289 BT-REG-13 line arrow_drop_down"
+DUMP 01-line-filled
+FINISH DLG Tech stories close S2-43601 · Test-SV-12289 BT-REG-13 Contact Test-SV-12289 BT-REG-13 line Tech Story 0 Cancel Finish Work Order
+AFTER CREATE INVOICE DLG New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S2-43601 Today Today $73.50 $ Amount to credit: $ Payment amount: $73.50 Make Payment Send to Terminal
+INVOICE ATTEMPT 1 invoiced
+INVOICED r2Reg13WO {"url":"https://app.staging.shopview.com/workorders/fb23e676-8852-4ebe-aa87-0d2019f0d3a7/lines","lineAdded":true,"number":"S2-43601","invoice":"INV-S2-43601","invoiceDate":"Dec 9, 2026","dueDate":"Dec 9, 2026","invoiced":true,"total":"73.50"}
+DUMP 02-r2Reg13WO-finance
+DUMP 03-reg13-invoices-tab
+DUMP 04-reg13-statement-email-window
+EMAIL WINDOW reg13-statement closed: true buttons: ["close","Send Email"] ticks: [["true","Test-SV-12289 BT-REG-13 Contact test-sv12289-bt-reg-13-customer@example.com"]]
+VENDOR LABELS ["Name *","Address 1","Address 2","City","ZIP/Postal code","Telephone","Email","State/Province","Country","Credit Terms","Credit limit","Taxes","Notes","Website"] ["close","Save & Close"]
+VENDOR TAX OPTS ["E2E C146393 Alt Tax (8%)","E2E C154601 Tax 1792065223212-103 (10%)","E2E Defer-A Tax 1792587894108-123 (10%)","E2E Defer-A Tax 1792671667853-864 (10%)","E2E Defer-B Tax 1792587895408-174 (10%)","E2E Defer-B Tax 1792671669230-561 (10%)","E2E FM GST 5 (5%)","E2E Invoice Refresh QST 9.975 (9.975%)","E2E Invoice Refresh Split Tax (12%)","E2E Invoice Refresh Zero Rate (0%)","E2E PS Core GST 5% (5%)","E2E PS Tax GST 5% (5%)","E2E Receive Tax 1792587828507 (10%)","E2E Receive Tax 1792587859697 (10%)","E2E Receive Tax 1792671608014 (10%)","E2E Receive Tax 1792671635968 (10%)","Exempt (0%)","GST (5%)","HST (13%)","HST BC (12%)","STG QA tax 164331 (delete me) (5%)","Transaction Privilege Tax (5.6%)","Zero Rated (0%)","Zero Tax (0%)","ZZ California 8% 11116 Stg (8%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)","ZZ race tax 0_89628 (5%)"]
+DUMP 05-reg13-vendor-filled
+VENDOR https://app.staging.shopview.com/parts/vendor/ea5c96e0-ca7d-4263-add4-9b3377676b1f/contacts
+VENDOR CONTACT LABELS ["First name","Last name","Title","Department","Email","Telephone"] ["close","Save"]
+DUMP 06-reg13-vendor-contact-filled
+DUMP 07-reg13-vendor-contacts
+FAIL reg13vendor vendor contact not listed
+DUMP 08-FAIL-reg13vendor
+PO LABELS ["Vendor","Part number","Description","Quantity","Cost","Core charge","Category","Manufacturer","Note"] ["close","Add","get_app","email","print","Save & Close"]
+VENDOR OPTS ["check Test-SV-12289 BT-REG-13 Vendor"]
+PART OPTS ["3/4\" MALE NPT X 3/4\" MALE NPT STRAIGHT 1616-12-12 Inventory Qty: 9 EA VID1E 9 N5404-12-12","3/4\" MALE NPT X 3/4\" MALE NPT STRAIGHT 1616-12-12 Part Library VID1E 9 N5404-12-12"]
+DUMP 09-reg13-po-item-filled
+DUMP 10-reg13-po-item-added
+AFTER PO SAVE https://app.staging.shopview.com/parts/orders 0 
+PO ROW 
+FAIL reg13po locator.scrollIntoViewIfNeeded: Timeout 15000ms exceeded.
+DUMP 11-FAIL-reg13po
+DUMP 12-reg13-asset-maintenance-after
+ENROLLED true
+ROW NOT SHOWN - clear filters 1
+DUMP 13-reg13-worklist-search
+ROWS 0 
+DUMP 14-reg13-worklist-row
+FAIL reg13rem customer row not in Maintenance reminders
+DUMP 15-FAIL-reg13rem
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
