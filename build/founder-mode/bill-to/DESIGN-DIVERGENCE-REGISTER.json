@@ -1,11 +1,11 @@
 {
  "project": "Bill To (Founder Mode), epic SV-12289",
- "design": "https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd, canvas \"Bill To design\", version 1794239066-4906 (created 2026-11-06T18:55Z)",
- "prd": "Confluence 1003585538, PRD v0.5 (pending approval, last modified 7 Nov 2026), saved build/founder-mode/bill-to/sources/CONFLUENCE-1003585538-v0.5-2026-11-09.md",
+ "design": "https://claude.ai/artifact/2prSHgwt2tWCz96QD2DWkd, canvas \"Bill To design\", version 1794239066-4906 (created 2026-11-06T18:55Z) | re-driven 9 Dec 2026: version 1796737277-68ef (verify-2026-12-09/design-current)",
+ "prd": "Confluence 1003585538, PRD v0.5 (pending approval, last modified 7 Nov 2026), saved build/founder-mode/bill-to/sources/CONFLUENCE-1003585538-v0.5-2026-11-09.md | current: PRD v27 (8 Dec 2026), sources/CONFLUENCE-1003585538-v27-read-2026-12-08.md",
  "made": "9 Nov 2026, design drive build/founder-mode/bill-to/design-2026-11-09/",
  "how": "Rule 130: both directions (text inventory design -> PRD; SPEC-TO-DESIGN-2026-11-09.json PRD -> design; every dialog, menu, toast and tooltip listed by hand in DESIGN-VISUAL-INVENTORY.md)",
- "unsent_questions": 13,
- "unsent_note": "All 13 questions are drafted in design-2026-11-09/NEW-QUESTIONS.py and NOT sent (the QA lead sends them). Rule 126.6: unsent must reach 0 before the suite is called complete.",
+ "unsent_questions": 0,
+ "unsent_note": "9 Dec 2026: every difference is closed by a ruling or a SENT question (BT-N2 = question 34, BT-N3 = question 35, added to the sheet 9 Dec 2026 on the QA lead's \"Add all 5\"). The earlier 13 were answered or withdrawn by 2 Dec 2026.",
  "differences": [
   {
    "id": "BT-D01",
@@ -15,11 +15,12 @@
    "design_words": "The list: \"Buda Truck Repair (this customer)\" first, then the current Bill To \"Valders Diesel & Fleet Repair\" highlighted, then customers A to Z (\"4 Star Truck Repair\", \"7 Star Truck Repair\", \"A & J Truck & Trailer Repair\").",
    "prd_words": "Typing searches every customer in the organization except Counter Sale, A to Z, showing the first 50 matches; the first option is always \"[customer] (this customer)\".",
    "prd_code": "S3-R3",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 1 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-01",
    "note": "In the customer windows the current pick stays in its A-to-Z place (page 1, \"Open\" and \"Change, open\"), so the design is not consistent between the two lists.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 4 (2 Dec 2026), PRD v22 S3-R3"
   },
   {
    "id": "BT-D02",
@@ -29,11 +30,12 @@
    "design_words": "Error toast with the same words and \"Go To Invoice\" and \"Close\". / Error toast with the same words, \"Open Deposits\" and \"Close\". / ... with \"Close\" only.",
    "prd_words": "S5-R2: Clicking or tapping the Invoiced field shows M4 as an error toast with a \"Go To Invoice\" button. S5-R5: ... shows M1 as an error toast with an \"Open Deposits\" button. S5-N1/N2/N3: ... the M4/M1 toast shows with no button. §8: Server refusals without a button show as the app's standard error toast, captioned \"Please try to resolve this.\", and fade after 3 seconds.",
    "prd_code": "S5-R2, S5-R5, S5-N1, S5-N2, S5-N3, §8 preamble",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 2 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-02",
    "note": "The design adds a second button, Close, to every lock toast, and the toast a user without permission gets is a red toast with Close and no caption, not a standard error toast with the caption.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 5, PRD v23 section 8"
   },
   {
    "id": "BT-D03",
@@ -43,11 +45,12 @@
    "design_words": "Buttons \"Cancel\" and \"Save\".",
    "prd_words": "The window has a searchable \"Bill Invoices To\" field and a \"Save\" button.",
    "prd_code": "S1-R4 (and §8: buttons are listed as they render)",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 3 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-03",
    "note": "The window also has an x at the top right.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 6, PRD v22 S1-R4"
   },
   {
    "id": "BT-D04",
@@ -57,11 +60,12 @@
    "design_words": "Buttons \"Cancel\" and \"Remove\".",
    "prd_words": "\"Remove As Default Bill To\" asks to confirm, in a window titled \"Remove as default Bill To\" with \"Remove\" and \"Cancel\". §8 D8 Confirm removal: Confirmation with \"Remove\", \"Cancel\". §8: Buttons and column headers are listed as they render (Title Case).",
    "prd_code": "S12-R4, §8 D8",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 4 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-04",
    "note": "For the Delete Customer window the PRD order (\"Cancel\" and \"Remove As Default Bill To\") matches the picture; only the confirmation's order differs.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 7, PRD v22 S12-R4"
   },
   {
    "id": "BT-D05",
@@ -71,11 +75,12 @@
    "design_words": "(picture) the legacy Bill To block shows the name, street and city line only, no phone; the modern Bill To block shows a phone line.",
    "prd_words": "The invoice's Bill To block prints the Bill To's name, address and phone, saved on the invoice when it is created.",
    "prd_code": "S7-R1",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 5 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-05",
    "note": "Production's legacy layout has no phone line either (before pictures).",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "RULING: PRD v21 S7-R1 (question 8 withdrawn)"
   },
   {
    "id": "BT-D06",
@@ -85,11 +90,12 @@
    "design_words": "The card shows \"Bill To\" \"Valders Diesel & Fleet Re\", cut at the card's width. (and, for S2-17579: \"Bill To\" reads \"Valders Diesel & Fleet Repair\" while the picture shows it cut)",
    "prd_words": "The field reads \"This customer\" when the customer pays for itself, otherwise the Bill To's name.",
    "prd_code": "S3-R2",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 6 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-06",
    "note": "No ellipsis and no tooltip with the full name. On the phone and on the invoiced (read-only) card the whole name shows.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 9, PRD v22 S3-R10"
   },
   {
    "id": "BT-D07",
@@ -99,11 +105,12 @@
    "design_words": "At 1440 the extra column pushes the last columns past the right edge; the table scrolls sideways.",
    "prd_words": "A \"Bill To\" column shows when at least one row bills someone else; it is blank on self-billed rows.",
    "prd_code": "S14-R6 (silent on width); Rule 126 checks no clipping at 1440 px",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 7 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-07",
    "note": "The Total Price header shows only \"T\" in the picture.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 10 (2 Dec 2026)"
   },
   {
    "id": "BT-D08",
@@ -118,7 +125,8 @@
    "held_case": "DV-08",
    "note": "The invoiced tooltip overlaps the asset card title.",
    "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
-   "closed_by": "Skill 07 §6.0 check (d), 12 Nov 2026: the design library's tooltip rule (components.css TOOLTIP: beside the trigger, 10 px away, centred; .sv-tt max-width 326px) settles a frame that breaks it. PO question 11 withdrawn; held case D-68 (C1062563) released to the library rule with the QA lead's go-ahead, 13 Nov 2026."
+   "closed_by": "Skill 07 §6.0 check (d), 12 Nov 2026: the design library's tooltip rule (components.css TOOLTIP: beside the trigger, 10 px away, centred; .sv-tt max-width 326px) settles a frame that breaks it. PO question 11 withdrawn; held case D-68 (C1062563) released to the library rule with the QA lead's go-ahead, 13 Nov 2026.",
+   "outcome_2026_12_09": "CLOSED 12 Nov 2026 by the design-library rule; reopened 9 Dec 2026 as BT-N2 (sent as question 34)"
   },
   {
    "id": "BT-D09",
@@ -128,11 +136,12 @@
    "design_words": "The list opens above the field when there is no room below (pictures: it runs up over the app's top bar, and on the work order it is wider than the card and covers the lines table edge)",
    "prd_words": "Typing searches every customer ... showing the first 50 matches (silent on where the list opens)",
    "prd_code": "S1-R4, S3-R3 (silent)",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 9 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-09",
    "note": "",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 12 (2 Dec 2026)"
   },
   {
    "id": "BT-D10",
@@ -142,11 +151,12 @@
    "design_words": "Banner: \"Cannot invoice. ...\", with \"Change Bill To\". The work order header shows a \"Credit Hold\" pill. (pictures: the banner sits under the tab bar, above the lines table on Lines and above the document on Finance)",
    "prd_words": "If the Bill To is on Credit Hold, the Credit Hold banner reads M2 with a \"Change Bill To\" button (work orders: page header; part sales: Finance tab).",
    "prd_code": "S7-R6",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 10 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "DV-10",
    "note": "No part sale Credit Hold picture exists.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "PO-RULED: answer 13, PRD v22 S7-R6"
   },
   {
    "id": "BT-D11",
@@ -156,11 +166,12 @@
    "design_words": "A \"Bill To\" column sits right after Customer because a loaded row bills someone else. / When no loaded row bills someone else the column is not shown at all.",
    "prd_words": "A \"Bill To\" column shows when at least one row bills someone else; it is blank on self-billed rows.",
    "prd_code": "S14-R6",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 11 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "none: the pictures cannot show the difference (all rows of that asset are loaded); a case is written once the PO answers",
    "note": "\"loaded\" suggests only the rows on the current page count.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "RULING: PRD v21 S14-R6 (question 14 withdrawn)"
   },
   {
    "id": "BT-D12",
@@ -170,11 +181,12 @@
    "design_words": "AccountingHub: the version 4 invoice event that carries the Bill To to AccountingHub is not built yet (it needs the AccountingHub owner), so nothing here shows it.",
    "prd_words": "S18-R2: What AccountingHub receives keeps its current format; no AccountingHub change is needed. §2: AccountingHub: the invoice is sent under the Bill To, as it is to QuickBooks; nothing changes in what AccountingHub receives or how it reads it (Story 18).",
    "prd_code": "S18-R1, S18-R2, Key Decisions (AccountingHub)",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 12 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "none: no screen",
    "note": "Not a look item; it affects the Story 18 cases (the case worker's).",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "RULING: PRD v21 S18-R2 (question 15 withdrawn)"
   },
   {
    "id": "BT-D13",
@@ -184,11 +196,68 @@
    "design_words": "before-p1-new-customer caption: \"The red \"Oooops! An error occurred\" toast and the empty list behind ...\"; before-p1-mary-edit-customer-buda caption \"Shot 1440 x 1300.\"; cover \"Desktop boards are 1440 wide (one list board is 1600 wide)\"; S2-17579 caption \"\"Bill To\" reads \"Valders Diesel & Fleet Repair\"\"; After Remove caption \"Fixed after these shots ... \"Pays for\" 1 disappears at once.\"",
    "prd_words": "(none: these are differences between the boards' captions and their own pictures)",
    "prd_code": "n/a",
-   "outcome": "QUESTION",
+   "outcome": "CLOSED",
    "question": "NEW-QUESTIONS.py question 13 (drafted 9 Nov 2026, not sent: the QA lead sends it)",
    "held_case": "none",
    "note": "Pictures: before-p1-new-customer.png shows no toast and a full list; before-p1-mary-edit-customer-buda.png is 1600 x 900; five pictures are 1600 wide (three mary.moore 'before' pictures and the two asset search pictures); after-p2-wo79-card.png shows the name cut; after-p6-remove-result.png still shows Pays for 1. Cases follow the PRD and the captions' stated intent; the question asks Chris to confirm.",
-   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8"
+   "question_sheet": "https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8",
+   "outcome_2026_12_09": "CLOSED: picture accuracy only, no behaviour difference (not asked)"
+  },
+  {
+   "id": "BT-N1",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Payer's Invoices tab pictures (changed after 1 Dec) read \"Service For\"; PRD v27 S10-R6 and the board caption say \"Customer\"",
+   "outcome": "CLOSED",
+   "outcome_2026_12_09": "RULING: PRD v27 + the board caption. Cases keep \"Customer\" with a picture note (10005401, 10005431)",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N2",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Tooltips start at the window's left edge with no arrow (newest picture 2 Dec) vs the design library and 10005419",
+   "outcome": "QUESTION-SENT",
+   "outcome_2026_12_09": "SENT: Bill To question sheet question 34 (9 Dec 2026). No held case: the PRD is silent on place, the difference is with the design library (Rule 130.5)",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N3",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Design note says the postal rule covers \"the shop address\"; every modern picture prints it over two lines; PRD S8-R1 lists the row blocks only",
+   "outcome": "QUESTION-SENT",
+   "outcome_2026_12_09": "SENT: question 35 (9 Dec 2026). Design draws no joined version, so no held design-version case (design-silent)",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N4",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "M7 window picture: old words and \"Open Deposits\"",
+   "outcome": "CLOSED",
+   "outcome_2026_12_09": "PO-RULED: PRD v26/v27 M7; 10000792 and 10005480 name the picture as out of date",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N5",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Page 3 Finance picture shows the replaced \"SERVICE FOR\" strip",
+   "outcome": "CLOSED",
+   "outcome_2026_12_09": "RULING: design page 4 note and PRD v27 S8; note added to 10005429",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N6",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Pre-2 Dec page 4 pictures split province and postal code",
+   "outcome": "CLOSED",
+   "outcome_2026_12_09": "RULING: PRD v22+ S8-R3a and the design's 2 Dec row; note and picture added to 10005389",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
+  },
+  {
+   "id": "BT-N7",
+   "kind": "design pass 9 Dec 2026",
+   "difference": "Reverse window buttons in title case",
+   "outcome": "CLOSED",
+   "outcome_2026_12_09": "RULING: PRD v27 S11-R6; question 18 withdrawn 1 Dec; notes on 10005405, 10005406, 10005408",
+   "source": "verify-2026-12-09/DESIGN-GATES.md"
   }
  ],
  "settled": [

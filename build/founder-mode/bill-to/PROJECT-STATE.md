@@ -115,3 +115,19 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
   so run 62 shows these 11 under the old folder until each case's next real edit (their hold line is being rechecked in the full pass).
 - 9 Dec 2026: QA lead "Full pass (Recommended)" Bill To source verification (V1: we update the cases). Inputs in verify-2026-12-09/; four
   read-only workers (A customer side, B invoicing side, C design cases + gates, D tech plan rev 4 vs PRD v27). Every change goes into run 62.
+
+## 9 Dec 2026: full source verification pass done (PRD v27, tech plan rev 4, design 1796737277-68ef, 30 tickets)
+- Reading coverage: PRD v27 in full; tech plan rev 4 in full (identical to the uploaded file); all 30 tickets in full
+  (`sources/JIRA-SV-12289-tickets-2026-12-09.md`); design re-driven, 8 boards, text and visual inventories, zero unclassified
+  (`verify-2026-12-09/DESIGN-GATES.md`). Every one of the 375 live cases got a verdict (`verify-2026-12-09/VERDICTS-A..D.json`).
+- Written (record: `verify-2026-12-09/WRITE-RECORD-2026-12-09.md`; snapshots: 0 results, only our edits): 29 rewritten, 11 new
+  (10005937-10005947; 10005947 HOLD on question 31); the 10 Internal Work Orders cases released into folder 10000049 (QA lead
+  "Release now"); 10005187 left held (QA lead "No, leave it"); 10005351 removed as a duplicate of 10005332 (QA lead "Remove").
+- Run 62: 385 = library. Folder 10000025 currency note: 12/09/2026.
+- Questions 31-35 added to the Bill To sheet (rows 34-38, tan; QA lead "Add all 5"); in `build/PO-QUESTIONS-OPEN.md`.
+  Held: 10005947 on 31; 10000869 (already held) on 33.
+- PRD and tech plan differences sheet (Rule 144, skill 23): https://docs.google.com/spreadsheets/d/1HC8SYjbSGHTqBeLKRlhmIhRFfmFEJh26nbuZgTwrfiE
+  (50 findings; High 8, Medium 17, Low 25).
+- Rule 129: `ticket_sweep.py` 0 unhandled (SV-12314 and SV-13498 re-read; prd_version_handled 27).
+- Rule 130: `DESIGN-DIVERGENCE-REGISTER.json` up to date: BT-D01..D13 closed; BT-N1..N7 added; N2 and N3 SENT as questions 34 and 35;
+  unsent 0.
