@@ -70,3 +70,4 @@ not shared yet).
 - PRD v26 (8 Dec 15:23Z) only writes in answer 28 (S3-N6). Saved with its diff.
 - The Verify Phase tasks were rewritten on 8 Dec to PRD v26; SV-13940 (Phase 0) is new. Compared in techplan-2026-12-09/FINDINGS-2026-12-09.md:
   4-5 new cases and 2 changed (10005929, 10005930) proposed; one wording difference (SV-13856 phone format) for the sheet. Nothing written yet.
+- QA lead, 9 Dec: "Wait for the plan file". Nothing is written to TMS until the updated plan is read in full; then the 6 items above plus anything from the plan go in one pass.
