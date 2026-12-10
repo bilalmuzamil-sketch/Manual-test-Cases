@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: the Bill To search keeps "(this customer)" first and never shows an empty list → Verified/Passed (Screenshots 2, 3)
+- Step 1: clicking Bill To opens the list → Verified/Passed (Screenshot 1)
+- Step 2: after typing "Abbott" the "BT-D-18 Customer (this customer)" row is first, then the matching customers A to Z → Verified/Passed (Screenshot 2)
+- Step 3: after typing "zzqx" only the "(this customer)" row shows; no "no results" message → Verified/Passed (Screenshot 3)
+- Step 4: after typing the Counter Sale customer's full name ("Bowline Energy Services" on the QA site; no other customer's name contains it) only the "(this customer)" row shows: the Counter Sale customer is not offered → Verified/Passed (Screenshot 4)
+
+Note:
+- "Vald" matches no customer on the QA site, so "Abbott" was typed in Step 2.
+- Where the list opens depends on the room on the screen: with 5 or more rows it opened above the field (Screenshots 1, 2), because the card's Bill To sits low on a 900-pixel-tall window; with one row it opened under the field (Screenshots 3, 4). The design also shows these lists opening upward when there is no room below. (Screenshots 1–4)
