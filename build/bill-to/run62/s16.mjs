@@ -7,8 +7,8 @@ const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const S = JSON
 const u = await ui(); const { p, snap, norm } = u; const dlg = () => p.locator('.q-dialog:visible'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync('ev/qbtmp', { recursive: true }); const Q = await qb('ev/qbtmp'); const st = await Q.start(); console.log('QuickBooks company', st.cid, st.url.slice(0, 60));
 let facts = {}, item = null; const F = (k, v) => { facts[k] = v; fs.writeFileSync(`ev/${item}/facts16.json`, JSON.stringify(facts, null, 1)); console.log(item, k, JSON.stringify(v).slice(0, 400)); };
-// "<item>b" = carry on <item> after a stop: same folder, numbering and facts16.json (btui resume)
-const begin = (i) => { if (/b$/.test(i)) { item = i.slice(0, -1); try { facts = JSON.parse(fs.readFileSync(`ev/${item}/facts16.json`, 'utf8')); } catch { facts = {}; } u.resume(item); } else { item = i; facts = {}; u.test(i); } Q.setNumbering(u); };
+// "<item>b" / "<item>c" = carry on <item> after a stop: same folder, numbering and facts16.json (btui resume)
+const begin = (i) => { if (/[b-z]$/.test(i)) { item = i.slice(0, -1); try { facts = JSON.parse(fs.readFileSync(`ev/${item}/facts16.json`, 'utf8')); } catch { facts = {}; } u.resume(item); } else { item = i; facts = {}; u.test(i); } Q.setNumbering(u); };
 // ---- ShopView steps ----
 const fin = async (k, title) => { await u.openJob(`/workorders/${S[k].id}`); await p.locator('.q-tab', { hasText: 'Finance' }).first().click(); await p.waitForTimeout(4500);
   const ci = p.locator('button:visible', { hasText: 'Create Invoice' }); const n = await ci.count(); await snap('finance', [{ loc: ci, kind: n ? 'good' : 'bad', text: n ? '"Create Invoice"' : 'no "Create Invoice"' }], title); return n; };
@@ -95,6 +95,12 @@ const T = {
     F('s11', await unexported('QB Unexported report again: neither the invoice nor its payment is listed', [{ match: IR(inv.number), absent: true, label: `${inv.number} not listed` }, { match: `Waiting for invoice ${inv.number}`, absent: true, label: 'payment not listed' }]));
     const q = await qInv(inv.number, true, { detailMarks: [{ sel: CUST_INPUT, label: 'Customer' }, { text: /PAID|Paid|Balance due/i, label: 'paid' }] }); F('s12', { found: q.found, listCustomer: q.listCustomer, listAmount: q.listAmount, customer: q.customer, total: q.total, url: q.url });
     const c2 = await Q.customer('BT-S17-9 Twin Fleet', { detailTitle: 'QuickBooks customer "BT-S17-9 Twin Fleet" still has neither' }); F('s12b', { has: (c2.detailText || '').includes(inv.number), text: (c2.detailText || '').slice(0, 2500) }); },
+  async '296815c'() { const inv = facts.s2; // 10 Dec: the first Export failed with QuickBooks' "System Failure" (every first send that must CREATE a QuickBooks customer
+    // fails so on this QA site — qbx_exp.json / qbx_exp2.json controls with no Bill To); Export pressed a second time, then steps 11–12 read again
+    F('s10retry', await uxButton(IR(inv.number), 'Export', `QB Unexported report: Export pressed a second time on ${inv.number}`)); await sleep(60000);
+    F('s11retry', await unexported('QB Unexported report after the second Export: neither the invoice nor its payment is listed', [{ match: IR(inv.number), absent: true, label: `${inv.number} not listed` }, { match: `Waiting for invoice ${inv.number}`, absent: true, label: 'payment not listed' }]));
+    const q = await qInv(inv.number, true, { detailMarks: [{ sel: CUST_INPUT, label: 'Customer' }, { text: /PAID|Paid|Balance due/i, label: 'paid' }] }); F('s12retry', { found: q.found, listCustomer: q.listCustomer, listAmount: q.listAmount, customer: q.customer, total: q.total, url: q.url, detail: (q.detailText || '').slice(0, 800) });
+    const c2 = await Q.customer('BT-S17-9 Twin Fleet', { detailTitle: 'QuickBooks customer "BT-S17-9 Twin Fleet" still has neither' }); F('s12bretry', { has: (c2.detailText || '').includes(inv.number) }); },
   async 296816() { const n1 = S['BT-S17-10-1'].number, n2 = S['BT-S17-10-2'].number; await tab('BT-S17-10 Twin', 'Invoices');
     F('s1', await p.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()))); await snap('tab', [{ loc: row(n1), text: `${n1} - Customer BT-S17-10 Fleet` }, { loc: row(n2), text: n2 }], '"BT-S17-10 Twin Fleet" - Invoices tab');
     await tickRow(n1); await snap('tick1', [{ loc: row(n1), text: 'ticked' }], `${n1} ticked`); await tickRow(n2); await snap('tick2', [{ loc: row(n2), text: 'ticked' }], `${n2} ticked`);

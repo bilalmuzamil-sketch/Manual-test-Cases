@@ -77,6 +77,9 @@ if (run('fix817') && !S.fix817) { const o = { cleared: await clearRows(S['BT-S17
   const j = await fixedJob('BT-S17-11', 'BT-S17-11 Fleet', 'BT-S17-11 Twin', '100', true); await sleep(45000); j.pay = await payFull(a, j.id); S.fix817 = o; save(); console.log('fix817', JSON.stringify(o), j.number, JSON.stringify(j.pay)); }
 // a fresh $100 job for 296815 when the old one was already paid (the old one is kept as 'BT-S17-9 old')
 if (run('new815')) { S['BT-S17-9 old'] = S['BT-S17-9']; delete S['BT-S17-9']; const j = await fixedJob('BT-S17-9', 'BT-S17-9 Fleet', 'BT-S17-9 Twin', '100', false); console.log('new815', j.number, j.status, j.bill_to, j.balance); }
+// 296812 (10 Dec): the twin made with the cases' steps (ShopView side); the Owner's QuickBooks customer is then renamed back to "BT-S17-8 Twin Fleet" IN QuickBooks (qbfix.mjs IDS=)
+if (run(296812)) { await cust('BT-S17-8 Fleet', 'BT-S17-8 Fleet'); const t = await twin('BT-S17-8'); await exempt('BT-S17-8 Twin');
+  await job('BT-S17-8-1', 'BT-S17-8 Fleet', 'BT-S17-8 Twin', false); await fixedJob('BT-S17-8-2', 'BT-S17-8 Twin', null, '80', false); console.log('s812', JSON.stringify({ owner: S['BT-S17-8 Owner'], twin: t.twin, j1: S['BT-S17-8-1'].number, j2: S['BT-S17-8-2'].number })); }
 if (run('qbnames')) { S.qbnames = (await qbCustomers()).filter((c) => /BT-S17/.test(c.name)); save(); console.log(JSON.stringify(S.qbnames)); }
 if (run('probe')) { await new Promise((r) => setTimeout(r, 45000)); }
 const U = await unexported(); S.lastUnexported = { at: new Date().toISOString(), ...U, rows: Array.isArray(U.rows) ? U.rows.filter((x) => /BT-S17/.test(JSON.stringify(x))) : U.rows }; save();

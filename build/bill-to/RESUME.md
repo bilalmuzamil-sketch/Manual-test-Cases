@@ -2,6 +2,11 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## NOW (10 Dec 14:08 UTC, from `date -u`) — QA sign-in EXPIRED at 14:00 UTC (401 sso_required): asked the QA lead for new qb1 cookies
+- Posted today: 296811 P 91386 · 296808 P 91387 · 296814 F 91388 (report layout, no ticket, question) · 296817 P 91389 · 296816 P 91390 · portal 296800 P 91391 · 296798/296801/296802 Blocked 91392–91394 (portal build lacks S16, L0805).
+- Waiting on the sign-in, then in order: `ONLY=296815c node s16.mjs` (2nd Export of S12289-20301, steps 11–12) → write 296815 (step 10 first Export = System Failure, L0805) · `ONLY=296806b,296807,296809` (296806 stopped after step 7 — add a '296806b' entry for steps 8–11 or re-run whole: its WO invoice S12289-20263 is ALREADY made; part sale P12289-476 not yet) · 296812: seed16 ONLY=296812 (twin link-wo failed on the expired sign-in) then qbfix IDS=<owner id> · AccountingHub (enabled 13:03 UTC by Dipesh: onboarding + Go Live AFTER all QuickBooks tests) → unstage 296724 296730 296818–296822 396674 · portal shop-side tests 296799 296803 296804 296805 370913 (records in seedP.json).
+- Set-up wording fixed (L0804 twin recipe) in 296808 296814 296815 296816 296817 (fix_twin_recipe.py); 296812 is Vladimir's — left.
+
 ## NOW (10 Dec 13:24 UTC, from `date -u`) — QA lead: QuickBooks first (his nine), then Customer Portal on sv12289
 - 296811 **Passed 91386** (QuickBooks invoice on its own linked customer, $174.04 both sides).
 - RUNNING: `cd build/bill-to/run62 && ONLY=296808,296814,296817,296815,296816,296806,296807,296809 node s16.mjs` (log /tmp/claude-0/s16run.log; facts ev/<item>/facts16.json; QuickBooks pictures QB-*.png git-ignored). Resume: re-run with ONLY= the items whose facts16.json has no last step.

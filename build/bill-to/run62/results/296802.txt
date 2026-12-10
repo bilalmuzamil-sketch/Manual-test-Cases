@@ -1,0 +1,7 @@
+Blocked at Step 2 (Screenshot 2).
+- Title: the customer's contact sees invoices billed to others read-only and pays only its own → cannot be judged on this portal yet.
+- Step 1: the portal opens for "BT-S16-2 Fleet Contact" and lists S12289-20292 ($150.00), S12289-20293 ($90.00) and S12289-20294 ($60.00) → Verified/Passed (Screenshot 1)
+- Step 2: **S12289-20292 shows "Pay Now" and no "Billed to BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest" line; the long name shows only in the invoice's Bill To block, inside its box.** (Screenshot 2)
+- Step 3: **S12289-20293 also shows "Pay Now" and no "Billed to" line; the Bill To block shows "BT-S16-2 A&B O'Neil <Parts> & Sons" with every character as typed.** (Screenshot 3)
+- Step 4: **ticking every invoice gives "3 invoices selected · $300.00": both invoices billed to others are included.** (Screenshot 4)
+- Why Blocked, not Failed: the PRD (v28, Story 16, "Release dependency") says the customer portal app ships these changes itself ("the customer portal app ships S16-R1 to S16-R6"). Nothing shows the portal build on sv12289 has them yet. Asked the QA lead to confirm with the developers. Retest Steps 2–4 once it does.
