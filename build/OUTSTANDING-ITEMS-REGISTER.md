@@ -7,6 +7,24 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (later) — Bill To: tests sorted into folders by reason; results protected (new permanent rule)
+- Done: one folder for the 26 tests to run on staging after the release (titles start "Staging - "), and one folder per reason for the
+  held, blocked, retest and skipped tests (11 new folders). Held tests carry a plain "On hold: …" first line (ours) and every folder says
+  why in its description. No result was lost in any run (all 7,698 run entries checked).
+- **Ask 1 — the run cannot show the new folders.** The Bill To run keeps each test under the folder it had when it was added; the only
+  refresh the system offers would wipe results. Options: accept it (titles already show "Staging - "); or ask whoever looks after the
+  test-case system to refresh folders without touching results. Recommendation: ask them; meanwhile nothing is lost.
+- **Ask 2 — 14 of Vladimir's tests passed but still say "not available on the build to test yet".** Left where they are. Options: you or
+  he changes the label to ready; or leave it.
+- **Ask 3 — four feature folders are now empty** (Customer portal, AccountingHub, Public API, Release day). Delete them, or keep them.
+- **Ask 4 — one Bill To test is not in the Bill To run**: the Public API credit-hold test in "Not in this release". Add it, or leave it out.
+- **Ask 5 — Rule 125 in the core section of the rule book** (the part every session is sure to read): it is full; adding it means
+  shortening another entry. Options: add it there, or keep it in the rule list only.
+---REFERENCE--- Folders 10000192–10000202 under 10000025. Ask 2: C10005171–C10005174, C10005177, C10005178, C10005181–C10005186. Ask 3:
+10000040, 10000042, 10000044, 10000046. Ask 4: C10000869. Files: `build/bill-to-bv/apply/folders_1210.py`,
+`build/bill-to-bv/apply/write-log-folders-2026-12-10.jsonl`, `build/testing-tools/tms_results_guard.py`, Rule 125 in
+`build/rules/RULES-61-ONWARD.md`.
+
 ## 2026-12-10 — Bill To and Credit Terms: the QuickBooks package from ChatGPT is checked and written in
 - **Ask A (QuickBooks sign-in) and Ask B (Credit Terms snapshot): closed.** ChatGPT's package gave the QuickBooks copy of the Bill To
   release-day invoice (one copy, $115.50, sent once on 9 Dec) and the Credit Terms "before" snapshot (taken 4 Dec, when staging had no
