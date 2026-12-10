@@ -11,7 +11,8 @@
 - 309184/309185 Passed (91210/91211) — locations BT-S8-22/23 Coast made (p62), records seed08d.json, script s08d.mjs.
 - 296742/296743 (email arrives): yopmail now CAPTCHA, outside mail service refused — question put to the QA lead (A his plus-addresses via Gmail / B a test mailbox / C Blocked); window steps can run meanwhile. 296748, 396664, 396665, 370913 are Staging tests (left untested).
 - 10 Dec ~10:45 UTC: API 296830–296833, 296835–296837 → Staging (Rule 144, Public API not enabled on qb1 — `run62/gates/public-api-not-enabled-qb1.json`), Retest 91212–91218.
-- NEXT: IBS 296823–296829, then What must not change, Release day, Design.
+- 10 Dec ~11:40 UTC: 296823–296827 Passed (91219–91223; IBS works without a connection, L0792). 296828/296829 are Staging-after-release tests.
+- NEXT: What must not change (296852–296860, 296862–296864), then Release day, Design.
 
 ## Held for an answer (do not redo)
 - 296757 waits on sheet question 39; 296754 and 296759 wait on Q37; Change Customer on invoiced work orders (296717/296726/296727/296789/296760/396670) wait on Q36. Sheet: https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (questions ONLY there, never Slack).
@@ -19,8 +20,8 @@
 
 ## Queue (not yet run, in order)
 2. Email 296742/296743 — waits on the QA lead's inbox answer.
-4. IBS 296823–296829 · What must not change 296852–296860, 296862–296864 · Release day 296845–296851, 309188, 396671 · Design 296872… (85).
-5. Staging: Customer portal 296798–296805, 296758, 296731, 296748, 396664, 396665, 370913, the API Retests 296830–296837, and the AccountingHub Retests 296724/296730/296818–296822.
+4. What must not change 296852–296860, 296862–296864 · Release day 296845–296851, 309188, 396671 · Design 296872… (85).
+5. Staging: Customer portal 296798–296805, 296758, 296731, 296748, 296828, 296829, 396664, 396665, 370913, the API Retests 296830–296837, and the AccountingHub Retests 296724/296730/296818–296822.
 6. QuickBooks 296806–296817 LAST.
 
 ## How to resume in one go

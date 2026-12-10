@@ -1,0 +1,12 @@
+// seed19i.mjs — 10 Dec 2026, Bill To IBS tests 296823 (S19-1), 296824 (S19-2), 296825 (S19-3), Fort Worth. IBS numbers saved in the customer's "IBS" field
+// (customers/change `ibs`). qb1 is NOT connected to IBS (ibs/settings isConfigured false) — this seeds the records to observe what the build does. Idempotent: seed19i.json.
+import { session, customer, setCustomer, asset, workOrder, billTo, makeComplete, invoiceWO, view, EXEMPT } from './btapi.mjs'; import fs from 'fs';
+const FN = 'seed19i.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1)); const a = await session();
+const C = async (n, ibs) => { if (!S[n]?.id) { const r = await customer(a, n); S[n] = { id: r.id }; save(); } if (ibs && S[n].ibs !== ibs) { const r = await setCustomer(a, S[n].id, n, { ibs }); const g = await a.call('/api/customers/' + S[n].id); S[n].ibs = JSON.stringify(g.j).match(/"ibs":"?([^",}]*)/)?.[1]; S[n].set = r.status; save(); } return S[n]; };
+const J = async (k, cust, payer, inv) => { if (S[k]?.done) return; const as = await asset(a, cust, k + ' Unit'); const o = { id: (await workOrder(a, cust, as.vehicle_id, as.contact_id)).id }; if (payer) o.bt = await billTo(a, o.id, payer);
+  if (inv !== 'estimate') o.st = await makeComplete(a, o.id); if (inv === 'invoice') o.inv = await invoiceWO(a, o.id); const w = await view(a, o.id); Object.assign(o, { number: w.display_number, status: w.status, bill_to: w.bill_to_company_name, done: true }); S[k] = o; save(); console.log(k, o.number, o.status, o.bill_to); };
+await C('BT-S19-1 Branch', '1229011'); await C('BT-S19-1 Payer', '1229012'); await C('BT-S19-2 Branch', '1229021'); await C('BT-S19-2 Payer'); await C('BT-S19-3 Branch'); await C('BT-S19-3 Payer', '1229031');
+await J('S19-1', S['BT-S19-1 Branch'].id, S['BT-S19-1 Payer'].id); await J('S19-2', S['BT-S19-2 Branch'].id, S['BT-S19-2 Payer'].id); await J('S19-2b', S['BT-S19-2 Branch'].id);
+await J('S19-3a', S['BT-S19-3 Branch'].id, S['BT-S19-3 Payer'].id, 'invoice'); await J('S19-3b', S['BT-S19-3 Branch'].id, S['BT-S19-3 Payer'].id, 'estimate');
+console.log(JSON.stringify(Object.fromEntries(Object.entries(S).filter(([k]) => k.startsWith('BT-')).map(([k, v]) => [k, v.ibs ?? null]))));
+const t = await a.call('/api/customers/ibs/list-transactions?page=1'); console.log('ibs transactions', JSON.stringify(t.j).slice(0, 600)); process.exit(0);

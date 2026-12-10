@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the invoice billed to "BT-S19-2 Payer" (no IBS account) shows no IBS number and goes into no IBS batch, although the branch has IBS, while the branch's self-billed invoice goes into the batch under the branch's IBS number.
+- Title: an invoice to a payer without IBS skips IBS, even if the customer has IBS → Passed (Screenshots 3, 6, 7)
+- Step 1: work order BT-S19-2 (S12289-20150) opens, Complete → Verified/Passed (Screenshot 1)
+- Step 2: the Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 1)
+- Step 3: invoice INV-S12289-20150 is created → Verified/Passed (Screenshot 2)
+- Step 4: the invoice PDF's Bill To reads "BT-S19-2 Payer" with no (IBS#: …); the branch's 1229021 appears nowhere; the remit-to is the location's own "ZZ Remit Fort Worth", not the IBS remit → Verified/Passed (Screenshot 3)
+- Step 5: work order BT-S19-2b (S12289-20151) opens, Complete → Verified/Passed (Screenshot 4)
+- Step 6: the Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 4)
+- Step 7: invoice INV-S12289-20151 is created → Verified/Passed (Screenshot 5)
+- Step 8: IBS Batches → Ready To Send lists INV-S12289-20151 under "BT-S19-2 Branch"; Create Batch gives "1229021, INV-S12289-20151"; INV-S12289-20150 is in no IBS list and no batch → Verified/Passed (Screenshots 6, 7)
+Note: IBS is not connected on this QA site; IBS numbers and batches work without it.

@@ -38,3 +38,4 @@
 - 10 Dec ~09:15 UTC: AccountingHub service is down on qb1 (502, proved) — 296724, 296730, 296818–296822 moved to Staging with Retest (91203–91209); the batch PDF itself already prints the right blocks (early evidence).
 - 10 Dec ~10:00 UTC: 309184/309185 Passed (new Coast locations with custom Remit To). Note for the QA lead: the on-screen Finance preview splits a long ZIP ("96150-"/"1234"); the PRD's S8 covers printed/PDF only, so not a defect.
 - 10 Dec ~10:45 UTC: Public API not enabled for the qb1 organization (proved) — 7 API tests moved to Staging with Retest (91212–91218). Email-arrival tests 296742/296743 wait on the QA lead (yopmail CAPTCHA).
+- 10 Dec ~11:40 UTC: invoice CSV 296826/296827 and IBS 296823–296825 Passed (IBS numbers, remit and batches work on qb1 without the IBS connection; one org-wide IBS remit, so 'different remit per IBS account' cannot be set up — noted in the results).

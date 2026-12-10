@@ -1,0 +1,5 @@
+// p68_ibs.mjs — 10 Dec 2026, IBS tests probe: print S19-3a's invoice and S19-3b's estimate (Finance tab print icon, pdflib) and open Reports → IBS Batches.
+import { ui } from './btui.mjs'; import { PDF } from './pdflib.mjs'; import fs from 'fs'; const S = JSON.parse(fs.readFileSync('seed19i.json')); const u = await ui(); const { p, norm } = u; const pdf = PDF(u); fs.mkdirSync('p68', { recursive: true }); const o = {};
+for (const k of ['S19-3a', 'S19-3b']) { await pdf.finance(S[k].id); const r = await pdf.print(`p68/${k}`); o[k] = { url: r.url, err: r.err, text: (r.text || '').split('\n').slice(0, 22).join('\n') }; }
+await u.s.go('/reports'); await p.waitForTimeout(3000); await p.getByText(/^\s*IBS Batches\s*$/).first().click(); await p.waitForTimeout(6000); o.ibsUrl = p.url(); o.ibs = norm(await p.locator('main').innerText()).slice(0, 900); await p.screenshot({ path: 'p68/ibs.png' });
+fs.writeFileSync('p68/out.json', JSON.stringify(o, null, 1)); for (const k of ['S19-3a', 'S19-3b']) { console.log('=====', k, o[k].url, o[k].err || ''); console.log(o[k].text); } console.log(o.ibsUrl, o.ibs); process.exit(0);

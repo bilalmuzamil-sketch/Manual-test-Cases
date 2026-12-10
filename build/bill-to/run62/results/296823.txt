@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the estimate and the invoice billed to "BT-S19-1 Payer" use the payer's IBS account — "(IBS#: 1229012)" and the IBS remit — and the IBS batch holds the invoice under 1229012, never the branch's 1229011.
+- Title: an estimate and invoice billed to a payer use the payer's IBS account and batch → Passed (Screenshots 2, 5, 7)
+- Step 1: work order BT-S19-1 (S12289-20149) opens, Complete → Verified/Passed (Screenshot 1)
+- Step 2: the estimate PDF's remit-to is the IBS remit address ("Iron Ridge Truck & Trailer Repair, 496 Morgan Pine…"), and its Bill To reads "BT-S19-1 Payer (IBS#: 1229012)" → Verified/Passed (Screenshot 2)
+- Step 3: the Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 3)
+- Step 4: invoice INV-S12289-20149 is created → Verified/Passed (Screenshot 4)
+- Step 5: the invoice PDF's Bill To reads "BT-S19-1 Payer (IBS#: 1229012)"; 1229011 appears nowhere; the remit-to is the same IBS remit as on the estimate → Verified/Passed (Screenshot 5)
+- Step 6: Reports → IBS Batches → Ready To Send lists INV-S12289-20149 under "BT-S19-1 Payer"; Create Batch gives a batch file with "1229012, INV-S12289-20149" (the payer's IBS number) → Verified/Passed (Screenshots 6, 7)
+Note: in this build the IBS remit-to is ONE address for the whole organization (Settings → IBS → "IBS Remit To Address"), so two IBS accounts cannot have different remit-to details as the set-up asks; the check that matters — an IBS Bill To gets the IBS remit, a Bill To without IBS gets the location's own — is shown here and in 296824.
+Note: IBS is not connected on this QA site (the Finance tab warns "IBS Location ID is not configured", Screenshot 1); IBS numbers, the IBS remit and IBS batches work without the connection.
