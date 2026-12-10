@@ -4221,6 +4221,22 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     QA branch because later this branch will be destroyed"*); for Parts Lifecycle such tests sit in the section "Setup needed before
     testing" (S114049), still marked READY.
 
+    **115-AMENDMENT 4 — PROVING THAT A TEST'S SETUP WORKS IS INSIDE THE LANE; DO IT, DON'T ASK (QA lead, 2026-12-10, PERMANENT).**
+    Verbatim, his typing preserved, answering the ask whether to prove the staging test card by paying a deposit: *"test card:
+    4242424242424242 CVC: any 3 digits Date: Any future date --> Since this is a test card save it forver with you. Regarding a or b
+    selection -> DO what is best and logical. I would suggest you pay because that goes with our strategy and a rule to stay unblocked
+    and never reply on anyone if you can unblock yourself. or save it in your rules if you dont have this in your rules."* and, on the
+    second ask, *"a (but check again if it really has not been tested) also make sure that you stay in your build verification lane."*
+    **THE RULE:** (a) When a case's precondition or setup names something the tester must be able to USE — a sign-in, a test card, an
+    email that must arrive, a setting — proving that it works on the build, once, with OUR OWN records (Rule 122), is build verification
+    and is done without asking (Rule 123). Example: the Bill To staging deposit tests — our own work order S2-43604 paid with the test
+    card, deposit DEP-4879 (`build/bill-to-bv/staging-before/p52_portal_deposit.mjs`). (b) Running the case's own checked behaviour and
+    reading its result is still the tester's job (amendment 2, item 1). (c) Before building anything to "see" an item, CHECK WHETHER IT
+    HAS ALREADY BEEN SEEN: the run's own results and screenshots on the same build count as seen (worked example 2026-12-10: "Convert
+    to Billable" for C10000827/C10000828 was in the run's screenshots from that morning, so no No Charge work order was built).
+    (d) The permanent test card lives in `build/APP-ACTIONS-PLAYBOOK.md` (section "Customer portal on staging"); it is the payment
+    provider's PUBLIC test card, not a secret. (e) Amendment 3 still applies to setup CLICKS added to a case: ask who owns the testing.
+
 116. **A DISCREPANCY FOUND DURING BUILD VERIFICATION GOES INTO THE FEATURE'S PRODUCT OWNER QUESTION SHEET — ASK FOR THE
     SHEET FIRST, PUT DESIGN-vs-BUILD IN ITS OWN TAB, AND WRITE EVERY QUESTION SHORT AND PLAIN (build-verification lane,
     all projects, permanent; QA lead 2026-10-23).**

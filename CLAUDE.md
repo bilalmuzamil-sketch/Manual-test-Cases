@@ -170,8 +170,8 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   (v) every line serves that ONE test; Setup separate from Preconditions, plain (119).
   `check_tester_runnable.py --cases <ids>` must exit 0 before a suite is called build-verified. Bar
   (2026-10-08): 100% authentic — every label/route/setting/data step seen on the build this pass; walk a
-  helper's draft before writing it. **LANE LIMIT (2026-10-08/09):** only confirm that labels, routes, settings
-  and setup exist and are followable — never run the test or read its result, no behaviour experiments, no
+  helper's draft before writing it. **LANE LIMIT:** only confirm that labels, routes, settings
+  and setup exist, are followable and work (am. 4) — never run the test or read its result, no behaviour experiments, no
   hard data states, no side work, no wider helper task; anything more ⇒ STOP AND ASK with the time it takes,
   proceed only on YES, else report it as not seen. Don't edit a case the tester is editing (83/86). Full text: rule 115.
 - **🛑 QUICK-LOGIN IS THE ROUTE, AND ONE COOKIE ONLY.** `node build/testing-tools/qa-branch-boot.mjs <branch>

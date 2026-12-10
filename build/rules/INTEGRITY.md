@@ -545,3 +545,8 @@ Rule count 116 → **117**.
   header trap 2 (lines 33–34) and referenced by `build/APP-ACTIONS-PLAYBOOK.md` §A ("trap 2 still holds"), both verified by grep;
   (2) the amendment bullet's worked-miss pointer, now "rule 38's 2026-09-02 amendment; `00-COMMON-CORE.md` §5.0" (same two targets,
   shorter path; `RULES-21-40.md` lines 830/847 and `00-COMMON-CORE.md` §5.0 at line 894 verified). §1 measured 19,994 → 19,997 bytes.
+- **2026-12-10 (night) — Rule 115 amendment 4 recorded (QA lead's explicit order: "save it in your rules if you dont have this in
+  your rules"):** proving that a case's named setup works (a sign-in, a test card) on our own records is inside the build-verification
+  lane and is done without asking (it applies Rule 123, which already said "stay unblocked"); check the run's own results first. Full text
+  in `build/rules/RULES-61-ONWARD.md` just before Rule 116. §1 lane bullet amended in place (not a new bullet): "and setup exist and are
+  followable" → "and setup exist, are followable and work (am. 4)". Nothing removed. The bullet label "LANE LIMIT (2026-10-08/09):" became "LANE LIMIT:" to stay under the cap — both dates are evidence, kept in the rule text (amendment 2 dated 2026-10-08, its addition dated 2026-10-09, grep-verified). §1 measured (awk gate) 19,997 → 19,995 bytes.
