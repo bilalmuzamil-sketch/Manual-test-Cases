@@ -1,0 +1,5 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because on the printed modern invoice every block keeps the province or state and its postal or ZIP code together on one line.
+- Title: the modern invoice keeps province and postal code together in every block → Passed (Screenshot 2)
+- Step 1: the Finance tab of work order BT-S8-22 (S-20143, at "BT-S8-22 Coast") shows invoice INV-S-20143 → Verified/Passed (Screenshot 1)
+- Step 2: the print icon's PDF: Customer block "Port Peterchester Heights North," then "British Columbia P5H 7C4" on one line (the long line breaks before "British Columbia"); Bill To "Crossing, California 96150-1234" on one line; Remit Payment To "British Columbia V8W 1N6" on one line → Verified/Passed (Screenshot 2)
+Note: the Finance tab's on-screen preview (not the printed document) splits the Bill To ZIP as "96150-" / "1234" (Screenshot 1). The PRD's section on address blocks covers printed and PDF documents, so this is outside the test; reported to the QA lead.

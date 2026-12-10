@@ -1,0 +1,26 @@
+// p62_loc.mjs — 10 Dec 2026, 309184/309185 set-up: make location NAME (default "BT-S8-22 Coast") on screen — Settings > Locations > New Location — Country Canada BEFORE
+// Province (L0602), British Columbia, Timezone Vancouver, and Remit To = "Custom Address" (Company Name "ZZ Remit Coast", city "Port Peterchester Heights North", BC, "V8W 1N6").
+// Records every non-GET call and the dialog's errors; reads the location back. p62/<name>.json
+import { ui } from './btui.mjs'; import { session } from './btapi.mjs'; import fs from 'fs';
+const NAME = process.env.NAME || 'BT-S8-22 Coast'; const u = await ui(); const { p, norm } = u; fs.mkdirSync('p62', { recursive: true }); const o = { name: NAME, calls: [] }; const tag = NAME.replace(/ /g, '-');
+p.on('response', async (r) => { if (r.request().method() !== 'GET' && /\/api\//.test(r.url()) && !/log|track|event/.test(r.url())) o.calls.push({ m: r.request().method(), url: r.url().replace(/^https?:\/\/[^/]+/, ''), status: r.status(), sent: (r.request().postData() || '').slice(0, 1500), body: (await r.text().catch(() => '')).slice(0, 300) }); });
+const a = await session(); const wps = async () => (a.call('/api/workplaces').then((r) => r.j?.data?.collection || r.j?.data || []));
+o.before = (await wps()).map((w) => w.name);
+try { if (!o.before.includes(NAME)) {
+  await u.s.go('/administration/locations'); await p.waitForTimeout(5000); await p.locator('button').filter({ hasText: /New Location/i }).first().click(); await p.waitForTimeout(3000);
+  const d = p.locator('.q-dialog:visible').last(); o.labels = await d.locator('.q-field__label').allInnerTexts();
+  const R = null; const fld = (lab, nth = 0, sc) => d.locator('.q-field').filter({ has: p.locator('.q-field__label', { hasText: lab }) }).nth(nth);
+  const fill = async (lab, v, nth = 0, sc) => { const i = fld(lab, nth, sc).locator('input').first(); await i.click(); await i.fill(v); await p.waitForTimeout(300); };
+  const pick = async (lab, typed, item, nth = 0, sc) => { const f = fld(lab, nth, sc); await f.click(); await p.waitForTimeout(800); const i = f.locator('input').first(); if (await i.count()) await i.fill(typed).catch(() => {}); await p.waitForTimeout(1500); const it = p.locator('.q-menu:visible .q-item').filter({ hasText: item }).first(); if (await it.count()) await it.click(); else { o['opts ' + lab] = (await p.locator('.q-menu:visible .q-item').allInnerTexts()).slice(0, 8); await p.keyboard.press('Escape'); } await p.waitForTimeout(800); };
+  await fill(/^\s*Name/, NAME); await fill(/^\s*Address 1/, '1 Coast Harbour Road'); await fill(/^\s*City/, 'Victoria'); await fill(/^\s*ZIP/, 'V8W 2B1');
+  await pick(/^\s*Country/, 'Canada', 'Canada'); await pick(/^\s*State\/Province/, 'British', 'British Columbia'); await pick(/^\s*Timezone/, 'Vancouver', 'Vancouver');
+  const ph = fld(/^\s*Telephone/).locator('input').first(); await ph.click(); await p.keyboard.type('2505550122', { delay: 30 });
+  { const f = fld(/^\s*Remit To/); await f.click(); await p.waitForTimeout(1500); o.remitOpts = await p.locator('.q-menu:visible .q-item').allInnerTexts(); await p.screenshot({ path: `p62/${tag}-remit-menu.png` }); const it = p.locator('.q-menu:visible .q-item').filter({ hasText: /Custom/ }).first(); if (await it.count()) await it.click(); else await p.keyboard.press('Escape'); } await p.waitForTimeout(1500); o.labels2 = await d.locator('.q-field__label').allInnerTexts();
+  o.dialogs = await p.locator('.q-dialog:visible').count(); o.dbg = await d.evaluate((e) => [...e.querySelectorAll('.q-field')].map((f) => [(f.querySelector('.q-field__label') || {}).textContent, f.querySelectorAll('input, textarea').length, f.getBoundingClientRect().width > 0, f.className.slice(0, 60)])); await fill(/company name/i, 'ZZ Remit Coast'); await fill(/^\s*Address 1/i, '1 Remit Wharf', 1); await fill(/^\s*City/i, 'Port Peterchester Heights North', 1); await fill(/^\s*ZIP/i, 'V8W 1N6', 1);
+  await pick(/State\/Province/i, 'British', 'British Columbia', 1);
+  const ph2 = fld(/Telephone/i, 1).locator('input').first(); if (await ph2.count()) { await ph2.click(); await p.keyboard.type('2505550133', { delay: 30 }); }
+  await p.screenshot({ path: `p62/${tag}-filled.png`, fullPage: true }); o.values = await d.locator('.q-field').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 40));
+  await d.getByRole('button', { name: /save/i }).last().click(); await p.waitForTimeout(5000);
+  o.toasts = await p.locator('.q-notification:visible').allInnerTexts().catch(() => []); o.errors = await p.locator('.q-dialog:visible .q-field--error').allInnerTexts().catch(() => []); await p.screenshot({ path: `p62/${tag}-saved.png` }); } } catch (e) { o.ERR = String(e).slice(0, 300); await p.screenshot({ path: `p62/${tag}-error.png`, fullPage: true }); }
+const w = (await wps()).find((x) => x.name === NAME); o.readBack = w && { id: w.id, remit_to_type: w.remit_to_type, remitToAddress: w.remitToAddress, address: [w.address_1 ?? w.address1, w.city, w.state_or_province, w.postal_code] };
+fs.writeFileSync(`p62/${tag}.json`, JSON.stringify(o, null, 1)); console.log(JSON.stringify({ ...o, calls: o.calls.map((c) => c.m + ' ' + c.url + ' ' + c.status + ' ' + c.body.slice(0, 150)) }, null, 1).slice(0, 5000)); process.exit(0);

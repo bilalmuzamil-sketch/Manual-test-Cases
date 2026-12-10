@@ -1,0 +1,16 @@
+// s08d.mjs — 10 Dec 2026, 309184 (N=22, modern) / 309185 (N=23, legacy): at "BT-S8-<N> Coast" (WANT_LOC), invoice work order BT-S8-<N> on screen if not yet invoiced
+// (Finance tab → Create Invoice), then the test: step 1 the Finance tab, step 2 the print icon's PDF (pdflib: bytes from the network). 309185 switches the organization's
+// document design to legacy for the print and ALWAYS restores the design read at start. Records seed08d.json. Usage: N=22 WANT_LOC="BT-S8-22 Coast" node s08d.mjs
+import { session } from './btapi.mjs'; import { ui } from './btui.mjs'; import { PDF } from './pdflib.mjs'; import { norm } from './lock5.mjs'; import fs from 'fs';
+const N = process.env.N || '22'; const item = N === '22' ? 309184 : 309185; const S = JSON.parse(fs.readFileSync('seed08d.json')); const k = S[`BT-S8-${N}`];
+const a = await session(); const D0 = (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign; const want = N === '22' ? 'modern' : 'legacy';
+const u = await ui(); const { p, snap } = u; const pdf = PDF(u); u.test(item); const F = {}; const save = () => fs.writeFileSync(`ev/${item}/facts.json`, JSON.stringify(F, null, 1));
+try { F.designStart = D0; if (D0 !== want) F.designSet = (await a.call('/api/organizations/invoice-settings/change-design', { documentDesign: want })).status; F.design = (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign;
+  await pdf.finance(k.id); const ci = p.locator('button:visible').filter({ hasText: 'Create Invoice' }).first(); F.ciCount = await ci.count();
+  if (await ci.count()) { await ci.click(); await p.waitForTimeout(3000); for (let i = 0; i < 2; i++) { const dl = p.locator('.q-dialog:visible'); if (await dl.count()) { F['invoice-dialog-' + i] = norm(await dl.last().innerText()).slice(0, 300); if (/New Customer Payment/.test(F['invoice-dialog-' + i])) { await p.waitForTimeout(4000); break; /* 10 Dec: closing this window with X/Escape cancelled the invoice (309185 first try); leaving the page keeps it (309184) */ } else await dl.last().getByRole('button', { name: /create|confirm|yes|ok|invoice/i }).last().click().catch(() => {}); await p.waitForTimeout(3000); } } F.invoiced = (await p.locator('.q-notification:visible').allInnerTexts().catch(() => [])).map(norm); await pdf.finance(k.id); }
+  const inv = p.locator('main').getByText(/Invoice: |INV-/).first(); F[1] = norm(await p.locator('main').innerText()).match(/(Invoice|Estimate):? .{0,60}/)?.[0] || null;
+  await snap('finance', [{ loc: inv, text: 'The Finance tab shows the invoice' }], `Work order BT-S8-${N} (${k.number.replace(/^S-/, 'S-')}) - Finance tab, design ${F.design}`);
+  const r = await pdf.print(`${u.dirOf()}Print-2`); F[2] = { url: r.url, err: r.err, text: r.text };
+  if (r.pngs?.[0]) { fs.copyFileSync(r.pngs[0], `${u.dirOf()}Screenshot-2-pdf.png`); }
+} finally { if (D0 && D0 !== want) F.designRestore = (await a.call('/api/organizations/invoice-settings/change-design', { documentDesign: D0 })).status; F.designEnd = (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign; save(); }
+console.log(JSON.stringify({ ...F, 2: F[2] && { url: F[2].url, err: F[2].err } })); console.log((F[2]?.text || '').split('\n').slice(0, 24).join('\n')); process.exit(0);

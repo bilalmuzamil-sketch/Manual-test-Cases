@@ -1,0 +1,24 @@
+{
+ "api": "{\"errors\":[{\"error\":\"Choose internal or no_charge.\"},{\"error\":\"Choose internal or no_charge.\"}]}",
+ "url": "https://qb1.qa.shopview.com/administration/internal-work-orders",
+ "text": "Internal Work Orders Categories for work that is not billed: your own equipment (Internal) and a customer's free job (No Charge). Internal Categories (0) No Charge Categories (0) Where the cost of work on your own equipment goes. Each internal customer has a default category; a work order can change it. add New Internal Category Category Internal Customers Using It Work Orders Empty bays, endless possibilities. Get Going!",
+ "buttons": [
+  "add New Internal Category"
+ ],
+ "dialog": "New Internal Category close Name * It shows in the badge tooltip on the work order, on the NO CHARGE document and in the Internal Work Orders report. Default category Preselected for new internal customers and used when a customer's category is archived. One default at a time; it cannot be archived. Cancel Save",
+ "labels": [
+  "Name * It shows in the badge tooltip on the work order, on the NO CHARGE document and in the Internal Work Orders report."
+ ],
+ "reqs": [
+  {
+   "m": "GET",
+   "url": "/api/internal-work-orders/categories?list=internal&archived=0",
+   "body": ""
+  },
+  {
+   "m": "GET",
+   "url": "/api/internal-work-orders/categories?list=no_charge&archived=0",
+   "body": ""
+  }
+ ]
+}

@@ -1097,3 +1097,10 @@
 - On qb1 (10 Dec) every `/api/accounting/*` = **502**, pages read "Unable to load … The accounting service may be temporarily unavailable." (also after Retry/reload) — proved, `run62/gates/accounting-service-down-qb1.json`. The batch PDF itself still renders via the main app (`p61_batchpdf.mjs`) — useful early evidence, not a pass.
 - `credit-terms/run66/tms_staging.py` now takes `RUN=` and `BUILD=` (defaults run 66 / its build). Never pipe its output into a strict JSON parser: its lines are cut at 400 chars, the parser dies, SIGPIPE can stop the tool mid-plan — read `<plan>-done.json` instead.
 - #bill-to #accountinghub #staging #switch-user #batch-invoice → L0737, L0779, Rule 144
+
+## L0789 — 2026-12-10 — qb1: making a location with a custom Remit To on screen; Create Invoice's payment window; locator traps (Bill To 309184/309185)
+- **New location with a custom Remit To** (Settings → Locations → New Location): ONE window, two columns; picking Remit To = "Custom Address" adds a "Remit To Address" column whose labels in the DOM are lower-case ("Company name", "ZIP/Postal code", "Sales tax rounding") while the screen shows Title Case (CSS) — match labels case-insensitively, the second "Address 1/City/ZIP/State/Telephone" is nth(1). Save = `POST /api/remit-to-address/create` then `POST /api/workplaces/create` (body: name, address_1, city, state_or_province, postal_code, country_code, telephone, timezone, remit_to, remit_to_type:2, sales_tax_rounding_mode, tax{id,name}, logoSource). `run62/p62_loc.mjs` (NAME=). The creator (Admin) can work there at once; a location with no Shop Id numbers work orders "S-NNNNN".
+- **Create Invoice on a COD customer opens "New Customer Payment"**: closing it with X/Escape CANCELLED the invoice (work order stayed Complete); leaving it open and navigating away kept the invoice (Invoiced, unpaid). `run62/s08d.mjs`.
+- The Finance tab toolbar (Create Invoice, print) is NOT inside `<main>` — `p.locator('button:visible').filter({hasText})`.
+- PDF word positions for marks: `pdftotext -bbox` (points) × (render dpi / 72) = picture pixels.
+- #bill-to #locations #remit #invoice #qb1 → L0779
