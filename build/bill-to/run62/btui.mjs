@@ -18,7 +18,11 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
   // 10 Dec 2026: the shared Admin user's location can change under us (restart / another session) — then Fort Worth records do not open. Before each page,
   // read the location in the header and switch back to Fort Worth Fleet Center with the location menu if needed (p21_loc.mjs). WANT_LOC overrides.
   const WANT = process.env.WANT_LOC || 'Fort Worth Fleet Center'; const ensureLoc = async () => { const chip = p.locator('header').getByText(/South Dallas|Fort Worth|BT-S8/).first(); const t = (await chip.innerText().catch(() => '')).trim(); if (!t || WANT.startsWith(t.replace(/\.+$/, '')) ) return t;
-    await chip.click().catch(() => {}); await p.waitForTimeout(1500); await p.locator('.q-menu:visible').last().getByText(WANT).first().click().catch(() => {}); await p.waitForTimeout(6000); console.log('location switched', t, '->', WANT); return 'switched'; };
+    // 10 Dec 2026: a switch can silently miss (296739 b-sd) - read the chip back and retry up to 3 times
+    for (let i = 0; i < 3; i++) { await chip.click().catch(() => {}); await p.waitForTimeout(1500); await p.locator('.q-menu:visible').last().getByText(WANT).first().click().catch(() => {}); await p.waitForTimeout(6000);
+      const now = (await p.locator('header').getByText(/South Dallas|Fort Worth|BT-S8/).first().innerText().catch(() => '')).trim(); console.log('location switch try', i + 1, t, '->', now);
+      if (now && WANT.startsWith(now.replace(/\.+$/, ''))) return 'switched'; await p.keyboard.press('Escape').catch(() => {}); await p.reload().catch(() => {}); await p.waitForTimeout(4000); }
+    throw new Error('location switch to ' + WANT + ' failed 3 times'); };
   const openJob = async (path) => { await s.go(path); await p.waitForTimeout(1500); if ((await ensureLoc()) === 'switched') await s.go(path); await p.waitForTimeout(2000); await p.waitForTimeout(3500); for (let i = 0; i < 2; i++) { const nl = p.locator('.q-dialog:visible').filter({ hasText: /New Line|New Part|Add Part/ }); if (await nl.count()) { await nl.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await p.waitForTimeout(1000); } } };
   const body = async () => norm(await p.locator('body').innerText().catch(() => ''));
   return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir };

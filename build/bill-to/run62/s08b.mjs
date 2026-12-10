@@ -12,8 +12,8 @@ async function doc(item, step, key, ps = false, label = '') { await pdf.finance(
   const r = await pdf.print(`${u.dirOf()}Print-${step + 1}`); F(item, step + 1, { url: r.url, err: r.err, head: (r.text || '').replace(/\s+/g, ' ').slice(0, 900) }); return r; }
 const design = async () => (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign;
 // switch the design on the Settings screen: Settings > Settings, the Invoice tab, the design choice; picture before Save and after
-async function setDesign(item, step, want) { await u.s.go('/administration/settings'); await p.waitForTimeout(4000);
-  const lab = p.locator('main').getByText(/^\s*Legacy invoice layout\s*$/).first(); const found = await lab.count(); let clicked = 0;
+async function setDesign(item, step, want) { await u.s.go('/administration/settings'); await p.waitForTimeout(4000); await p.locator('main').getByText(/^\s*Invoice\s*$/).first().click().catch(() => {}); await p.waitForTimeout(2500);
+  const lab = p.locator('main').getByText(/Legacy invoice layout/).first(); const found = await lab.count(); let clicked = 0;
   if (found) { await lab.scrollIntoViewIfNeeded().catch(() => {}); const row = lab.locator('xpath=ancestor::*[.//*[contains(@class,"q-toggle")]][1]'); const tg = row.locator('.q-toggle').first();
     const on = async () => (await tg.getAttribute('aria-checked').catch(() => null)) === 'true' || (await tg.locator('.q-toggle__inner--truthy').count()) > 0; const isOn = await on();
     if (isOn !== (want === 'Legacy')) { await tg.click(); clicked = 1; await p.waitForTimeout(2500); const cf = p.locator('.q-dialog:visible'); if (await cf.count()) { F(item, step + '-confirm', norm(await cf.last().innerText()).slice(0, 300)); await cf.last().locator('button').filter({ hasText: /^\s*(Confirm|Yes|OK|Continue|Save|Switch|Turn on|Turn off)/i }).last().click().catch(() => {}); await p.waitForTimeout(2500); } }
