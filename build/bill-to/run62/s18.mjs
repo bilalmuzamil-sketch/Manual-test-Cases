@@ -55,6 +55,15 @@ const T = {
   async 296818() { const k = 'BT-S18-4'; F('s1', await fin(k, `Work order BT-S18-4 (${S[k].number}), Finance tab: "Create Invoice"`)); const inv = await createInvoice(k, 'Invoice created for $90.00 (BT-S18-4 Solo bills itself)'); F('s2', inv);
     F('s3list', await ahInvoices(inv.number, `AccountingHub > Invoices: S-${tail(inv.number)}`)); F('s3', await ahInvoiceOpen(inv.number, `AccountingHub invoice S-${tail(inv.number)}: customer and total`)); },
   async '296818b'() { const inv = facts.s2; F('s3list', await ahInvoices(inv.number, `AccountingHub > Invoices: S-${tail(inv.number)}`)); F('s3', await ahInvoiceOpen(inv.number, `AccountingHub invoice S-${tail(inv.number)}: customer and total`)); },
+  async '296820b'() { const inv = facts.s2; F('s3list', await ahInvoices(inv.number, `AccountingHub > Invoices: S-${tail(inv.number)}`)); F('s3', await ahInvoiceOpen(inv.number, `AccountingHub invoice S-${tail(inv.number)}: customer and total`));
+    F('s4_6', await ahAging('AccountingHub > All reports > AR aging, as of today', [['BT-S18-1 Payer', true], ['BT-S18-1 Fleet', false]])); },
+  async '296821b'() { const num = S['BT-S18-2'].number; F('s8list', await ahInvoices(num, `AccountingHub > Invoices: every S-${tail(num)} entry`, 2));
+    F('s8old', await ahCustomer('BT-S18-2 Payer', 'AccountingHub customer "BT-S18-2 Payer": the first invoice and its reversal', []));
+    F('s8new', await ahCustomer('BT-S18-2 New Payer', 'AccountingHub customer "BT-S18-2 New Payer": the new invoice', [`S-${tail(num)}`])); },
+  async '296822b'() { const inv = facts.s2; F('s4', await ahCustomer('BT-S18-3 Payer', 'AccountingHub customer "BT-S18-3 Payer": deposit, invoice and payment', [`S-${tail(inv.number)}`, 'Payment']));
+    F('s5', await ahCustomer('BT-S18-3 Fleet', 'AccountingHub: "BT-S18-3 Fleet"')); },
+  async '296819b'() { F('s3', await ahCustomer('BT-S18-5 Payer', 'AccountingHub customer "BT-S18-5 Payer": the invoice and the $20.00 credit', ['Credit']));
+    F('s4', await ahCustomer('BT-S18-5 Fleet', 'AccountingHub: "BT-S18-5 Fleet"')); },
   async 296820() { const k = 'BT-S18-1'; F('s1', await fin(k, `Work order BT-S18-1 (${S[k].number}), Finance tab: "Create Invoice"`)); const inv = await createInvoice(k, 'Invoice created for $210.00, billed to "BT-S18-1 Payer"'); F('s2', inv);
     F('s3list', await ahInvoices(inv.number, `AccountingHub > Invoices: S-${tail(inv.number)}`)); F('s3', await ahInvoiceOpen(inv.number, `AccountingHub invoice S-${tail(inv.number)}: customer and total`));
     F('s4_6', await ahAging('AccountingHub > All reports > AR aging, as of today', [['BT-S18-1 Payer', true], ['BT-S18-1 Fleet', false]])); },

@@ -2,6 +2,13 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## NOW (10 Dec 15:55 UTC) — AccountingHub + portal + QA lead rulings
+- QA lead 10 Dec ~15:30: (1) YES — check production for 296814/296815, then ask one ticket at a time; (2) AccountingHub + Customer Portal defects: do NOT wait for Dipesh/Nikola, file them with complete evidence, but only real ones → every defect must pass `genuine_gate.py --check <folder>` (Rule 140 amendment 2026-12-10, review build/obsolete-review-2026-12-10/).
+- Production check (prod/pr11, pr12): production's QB Unexported report also clips its last column at 1440 px with short names (296814 = not caused by Bill To); production QuickBooks is not connected, Staging (no Bill To) had the same first-send "System Failure" 9 Dec (296815 = not caused by Bill To). Recommendation to him: no Bill To ticket for either.
+- Portal: the customer portal repo has NO Bill To code on any recent branch (gates/portal-no-billto-code.md) → 296803 (email went to the Fleet contact), 296799, 296804 Blocked (91413–91415); no portal defect (C11).
+- AccountingHub: live; first sync done 15:40 but new invoices still queue (S-20307/S-20308 missing at 15:51). s18b running (ShopView side of 296820/296822/296821); watcher → when S-20307+S-20308 appear runs `ONLY=296818b,296820b,296822b,296821b,296819b node s18.mjs` (log /tmp/claude-0/s18d.log, /tmp/claude-0/accwait.log). Then curate pictures (old AH pictures from the slow period are void) and post. 296819: credit issued in ShopView 15:4x (Issue Credit, untick "Parts are being returned").
+- Batch tests 296724/296730/396674: print lives in AccountingHub's Invoices list ("Print N selected"); their invoices (9 Dec, unpaid) should arrive with the sync — run after AH re-checks; steps' route needs wording to AccountingHub (Expected untouched).
+
 ## NOW (10 Dec 15:20 UTC) — QuickBooks results
 - Posted: 296809 Passed (91410) · 296815 Failed at step 10, no ticket (91411; first Export = QuickBooks "System Failure", second Export sends invoice + payment; leftover "Customer Update" row noted). Pictures for 296815 renumbered in ev/296815r (s16 '296815e' took the after-second-Export report picture; old picture 24 was at the wrong location).
 - In flight: qbfix8 done → run 8 = 296812 (`/tmp/claude-0/s16run8.log`), then p94 go-live + `INVOICE=1 seedacct.mjs` (`/tmp/claude-0/p94.log`), then AccountingHub tests 296818–296822 (+ batch 296724 296730 396674) on qb1 /accounting.
