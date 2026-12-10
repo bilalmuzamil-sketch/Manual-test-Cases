@@ -1,0 +1,40 @@
+{
+ "claim": "QA site sign-in expired (sv12289 and qb1)",
+ "_note": "fill each proof with: passed true/false, and 'evidence' naming a file, a log line or a measurement. 'passed': true with empty evidence is rejected.",
+ "proofs": {
+  "positive_control": {
+   "passed": true,
+   "evidence": "Same saved sign-in opened sv12289's Accounting Hub pages at about 13:45 UTC (q37, q38 ran signed in); the same instrument now lands on Google sign-in.",
+   "_question": "Did the SAME method find this kind of thing somewhere else in this run?"
+  },
+  "tried_through_the_screen": {
+   "passed": true,
+   "evidence": "Opened the site's own /login page in a real browser with the saved sign-in, as a user does; it shows Google 'Sign in to continue to ShopView'."
+  },
+  "waited_and_retried": {
+   "passed": true,
+   "evidence": "Three attempts on sv12289 (two via qa-branch-boot after 30 s polling, one direct with a 12 s wait) plus the other two values the QA lead gave; all reach Google sign-in.",
+   "_question": "At least 2 attempts, and the page confirmed quiet before observing?"
+  },
+  "checked_for_navigation": {
+   "passed": true,
+   "evidence": "URL read after load: accounts.google.com/v3/signin/identifier \u2014 a redirect, not a sleeping site (no sleep.qa.shopview.com, no Wake Up).",
+   "_question": "Did the action navigate, open a tab, or change the URL?"
+  },
+  "precondition_read_back": {
+   "passed": true,
+   "evidence": "The cookie file holds the 64-character sign-in value, set on .qa.shopview.com as the playbook says (section A); the qb1 sign-in (a different value) fails the same way.",
+   "_question": "Was the state you claim to be testing actually built, and read back?"
+  },
+  "searched_the_repo": {
+   "passed": true,
+   "evidence": "Grepped 'DEV MODE' in build/APP-ACTIONS-PLAYBOOK.md and qa-branch-boot.mjs: causes recorded are host-only cookie (ruled out: parent domain used), sleeping site (ruled out by URL) and panel race (ruled out: 30 s poll + retries).",
+   "_question": "Rule 97: exact error text grepped across the repo, playbook, skills and BLOCKED-*.md?"
+  },
+  "asked_what_would_make_this_my_fault": {
+   "passed": true,
+   "evidence": "Most likely my fault: my three guessed Accounting Hub addresses bounced to sign-in and may have ended the session. Either way the session cannot be revived from here: only a @shopview.com Google sign-in makes a new one.",
+   "_question": "Name the most likely way this is YOUR mistake, and say how you ruled it out."
+  }
+ }
+}

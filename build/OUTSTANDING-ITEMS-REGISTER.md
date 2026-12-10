@@ -7,6 +7,26 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (14:10) — QA lead's answers: P6 "ME", P8 "yes", P9 scope, Go Live "YES"; QA-site sign-in EXPIRED (R-new)
+
+- **P6 CLOSED ("ME"):** the QA lead runs the Bill To tests himself, so the portal sign-in setup line stays in C10000832, C10000833,
+  C10000834, C10000839 (Rule 115 amendment 3: YES ⇒ setup clicks kept).
+- **P8 CLOSED ("Yes please"):** already done — "Pay Now" in C10000832 and C10000839 (entry below).
+- **P9 ANSWERED:** build-verify the Accounting Hub tests related to / made for Bill To — "no accounting hub bug related to Bill to
+  should slip into production". Found live (script `build/bill-to-bv/ah/find_ah_cases.py`, list `build/bill-to-bv/ah/ah-scope.json`):
+  folder "Bill To > On hold - Accounting module off on the test site" holds C10000848, C10000850, C10000851, C10000852 (ours) and
+  C10005190 (Vladimir Tomovic's — route checked, never changed, Rule 38). Folder "Bill To > AccountingHub" is empty.
+- **Go Live: YES** — the QA lead allows the Accounting Hub onboarding and "Go Live" on the shared Bill To QA organization.
+- **Seen read-only on sv12289 before the sign-in ended:** Accounting Hub menus (Sales: Customers, Invoices, Payments, Customer deposits,
+  Credit memos, Refunds; Reports: All reports with "AR aging"; Accounting events "Inbound (from ShopView)"). It holds NO customers and
+  NO invoices ("Invoices will appear here once they're created or synced from ShopView"), so nothing from ShopView has arrived yet, and
+  no onboarding or "Go Live" showed. Dipesh's note says to log out and back in after the switch-on; our session predated it.
+  Evidence `build/bill-to-bv/probe/q38/`.
+- **BLOCKER (gate passed, `build/bill-to-bv/blockers/BLOCKER-qa-signin-expired-2026-12-10.json`):** both QA-site sign-ins (sv12289,
+  qb1) now go to Google sign-in. Possibly caused by three guessed addresses I opened (learning L-2026-12-10a). **Unblock: a fresh
+  sv12289 sign-in cookie from the QA lead, taken AFTER logging out and back in** (so the onboarding can appear).
+  It does NOT block: staging work, TMS edits, reading the tests.
+
 ## 2026-12-10 (13:33) — Accounting Hub is ON for the Bill To QA site; hourly check stopped; P9 new
 
 - **Slack (Dipesh, thread C0CMD090CSH):** Accounting Hub enabled on the Bill To environment for organization "Iron Ridge Truck &
