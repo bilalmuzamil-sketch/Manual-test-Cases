@@ -12,7 +12,7 @@
 - 296742/296743 (email arrives): yopmail now CAPTCHA, outside mail service refused — question put to the QA lead (A his plus-addresses via Gmail / B a test mailbox / C Blocked); window steps can run meanwhile. 296748, 396664, 396665, 370913 are Staging tests (left untested).
 - 10 Dec ~10:45 UTC: API 296830–296833, 296835–296837 → Staging (Rule 144, Public API not enabled on qb1 — `run62/gates/public-api-not-enabled-qb1.json`), Retest 91212–91218.
 - 10 Dec ~11:40 UTC: 296823–296827 Passed (91219–91223; IBS works without a connection, L0792). 296828/296829 are Staging-after-release tests.
-- NEXT: What must not change (296852–296860, 296862–296864), then Release day, Design.
+- What must not change: records ready (seedreg.json via seedreg.mjs/seedreg2/seedreg3; imported invoice ZZBT-REG6-0001 $210 via p70_import.mjs; sales rep staff "BT-REG-12 Rep"). $100 lines are LABOUR lines (said in results). 296864 = Staging. NEXT: write sreg.mjs and run 296852–296860, 296862, 296863; then Release day, Design.
 
 ## Held for an answer (do not redo)
 - 296757 waits on sheet question 39; 296754 and 296759 wait on Q37; Change Customer on invoiced work orders (296717/296726/296727/296789/296760/396670) wait on Q36. Sheet: https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (questions ONLY there, never Slack).

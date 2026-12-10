@@ -1,0 +1,9 @@
+// seedreg3.mjs — 10 Dec 2026: REG-3 needs ONE line while the work order stays Estimate (try line statuses until one is accepted and the work order reads Estimate);
+// REG-11 rebuilt: work order → Bill To payer → authorizer (change-authorizer {work_order_id, authorizerContactId}, refused once invoiced) → complete → invoice.
+import { session, workOrder, view, fixedLine, billTo, makeComplete, invoiceWO } from './btapi.mjs'; import fs from 'fs';
+const FN = 'seedreg.json'; const S = JSON.parse(fs.readFileSync(FN, 'utf8')); const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1)); const a = await session();
+const o3 = S['BT-REG-3']; for (const st of ['estimate', 'quoted', 'requested', 'pending_approval', 'awaiting_approval']) { const L = (await a.call('/api/work-orders/lines/' + o3.id)).j?.data?.collection || []; if (L.length) break; const r = await fixedLine(a, o3.id, '100.00', st); const v = await view(a, o3.id); console.log('line', st, r, v.status); if (r < 300) { o3.line = st; o3.status = v.status; save(); break; } }
+if (!S['BT-REG-11'].authOk2) { S['BT-REG-11 invoiced-no-auth'] = S['BT-REG-11']; const u = S['BT-REG-11 Branch'].units['BT-REG-11 Unit']; const ct = S['BT-REG-11 Branch'].contacts['BT-REG-11 Branch Contact']; const o = { id: (await workOrder(a, S['BT-REG-11 Branch'].id, u.vehicle, u.contact)).id };
+  o.bt = await billTo(a, o.id, S['BT-REG-11 Payer'].id); const r = await a.call('/api/work-orders/change-authorizer', { work_order_id: o.id, authorizerContactId: ct }); o.authOk2 = r.status + ' ' + JSON.stringify(await view(a, o.id)).includes(ct);
+  o.c = await makeComplete(a, o.id); o.inv = await invoiceWO(a, o.id); const v = await view(a, o.id); Object.assign(o, { number: v.display_number, status: v.status, bill_to: v.bill_to_company_name, done: true }); S['BT-REG-11'] = o; save(); console.log('REG-11', o.number, o.status, o.bill_to, o.authOk2); }
+process.exit(0);

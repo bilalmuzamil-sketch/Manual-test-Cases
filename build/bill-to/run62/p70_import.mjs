@@ -1,0 +1,10 @@
+// p70_import.mjs — 10 Dec 2026, 296857 precondition: one historical invoice for "BT-REG-6 Fleet", imported ON SCREEN (Settings → Invoices Import, /administration/invoices-import)
+// from p70/BT-REG-6-import.csv (the product's 24-column template, asterisks kept, Shop Location = Fort Worth Fleet Center; playbook Z.6). Reads the imported list back.
+import { ui } from './btui.mjs'; import { session } from './btapi.mjs'; import fs from 'fs'; const u = await ui(); const { p, norm } = u; const o = { calls: [] };
+p.on('response', async (r) => { if (/imports|data-import/.test(r.url()) && r.request().method() !== 'GET') o.calls.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '') + ' ' + (await r.text().catch(() => '')).slice(0, 200)); });
+await u.s.go('/administration/invoices-import'); await p.waitForTimeout(5000); o.page = norm(await p.locator('main').innerText()).slice(0, 500); await p.screenshot({ path: 'p70/1-page.png' });
+const inp = p.locator('input[type=file]'); if (await inp.count()) await inp.first().setInputFiles('p70/BT-REG-6-import.csv'); else { const fc = p.waitForEvent('filechooser', { timeout: 15000 }); await p.locator('main').getByText(/upload|choose|browse|select file|drag/i).first().click(); await (await fc).setFiles('p70/BT-REG-6-import.csv'); }
+await p.waitForTimeout(4000); o.after = norm(await p.locator('main').innerText()).slice(0, 600); await p.screenshot({ path: 'p70/2-selected.png' });
+const btn = p.locator('main button:visible').filter({ hasText: /Import Invoices/i }).first(); o.btn = await btn.count(); if (o.btn) { await btn.click(); await p.waitForTimeout(6000); }
+o.done = norm(await p.locator('main').innerText()).slice(0, 600); o.toasts = await p.locator('.q-notification:visible').allInnerTexts().catch(() => []); await p.screenshot({ path: 'p70/3-done.png' });
+const a = await session(); const l = await a.call('/api/work-orders-imported?search=ZZBT-REG6'); o.list = JSON.stringify(l.j).slice(0, 600); fs.writeFileSync('p70/out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 3500)); process.exit(0);
