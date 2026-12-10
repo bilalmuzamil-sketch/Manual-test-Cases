@@ -1059,3 +1059,11 @@
 - **A part sale has no line until one exists**: `fixedLine(id, '0.00')` creates its "Default" line (make-request without `line` → 400 "Missing required parameter").
 - **Invoicing a work order with parts on screen**: completed → status Review → "Mark Reviewed" opens "Pick parts" (Pick All → Complete All Lines) → Create Invoice (`run62/crui.mjs`).
 - #bill-to #rule150 #parts #part-sale #invoice #po-question → L0783
+
+## L0784 — 2026-12-10 — Returned-part credits on qb1: fixed-line trap, Issue Credit window, applying a credit (Bill To run 62)
+- **A fixed-price line's total REPLACES its parts**: `fixedLine()` sends `fixed_line_parts_price: '0'`, so parts added to that line are left out of the invoice (S10-8 invoiced $0, S11-6-1 $80 instead of $100). For a line with parts send `fixed_line_total = labour + parts`, `fixed_line_labor_price = labour`, `fixed_line_parts_price = parts` (`seedcr.mjs line2`).
+- **API-added part on a part sale sits "Quoted"**: tick it → Authorize → Pick → Create Invoice (`crui.mjs`).
+- **Issue Credit window (Finance → invoice ⋮ → Issue Credit)** opens with EVERY part ticked at full qty and the total filled; clicking a ticked box UNTICKS it (Total $0.00, button disabled). Outcome "Issue Store Credit", Reason, then "Issue Credit" → `POST /api/credit-memos` 201 (`crcred.mjs`).
+- **Applying a credit**: on the customer's Invoices tab the credit row's own checkbox (`data-test-id=checkbox_transact…`, badge "credit") must be ticked together with the invoice; the New Customer Payment window then lists "Credit CM… Fully consumed -$20.00". If the credit is not ticked, a typed amount is paid in CASH (playbook 039 trap 2 — happened; reversed). `crapply.mjs` now refuses to pay unless the window lists the credit.
+- **Two scripts writing one seed file**: a run that ends later writes its whole stale copy and drops keys another run added. Seed writers now merge only their own keys on save.
+- #bill-to #credit #part-sale #fixed-line #seed → L0784

@@ -76,9 +76,20 @@
   "tip": "",
   "pick": 0,
   "rounds": [
-   "pick:0",
-   "stuck"
-  ]
+   "authorized:",
+   "pick:1",
+   "createInvoice"
+  ],
+  "inv": {
+   "status": "Invoiced",
+   "total": "80.00",
+   "parts": 80,
+   "labour": 0,
+   "tax": "0.00",
+   "supplies": 0,
+   "balance": 80,
+   "bill_to": "BT-S10-3 Payer"
+  }
  },
  "S10-8": {
   "id": "73a53601-c20b-4ca2-8a6a-a2bbfd9cb45b",
@@ -178,6 +189,23 @@
    "supplies": 0,
    "balance": 50,
    "bill_to": null
+  },
+  "applied": {
+   "rows": [
+    "Dec 9, 2026 Invoice S12289-20072 BT-S11-6 Branch - $100.00 $100.00 Unpaid",
+    "Dec 9, 2026 Invoice S12289-20068 - $50.00 $50.00 Unpaid",
+    "Dec 9, 2026 Credit CM12289-4399 - S12289-20072 ZZAUTOTEST returned part — Adm.. -$20.00 -$20.00 Unapplied print payments delete"
+   ],
+   "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20068 Today Today $50.00 $ Credit CM12289-4399 Today Fully consumed -$20.00 Amount to credit: $ Payment amount: $30.00 Make Payment",
+   "ready": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20068 Today Today $50.00 $ Credit CM12289-4399 Today Fully consumed -$20.00 Amount to credit: $ Payment amount: $0.00 Make Payment",
+   "btn": 1,
+   "posts": [
+    {
+     "url": "/api/customer-account/create-customer-payment",
+     "st": 201,
+     "body": "{\"data\":{\"id\":\"f248f10e-9b0f-45cd-b56c-1ef4919a6b6a\",\"bookkeepingSyncDeferred\":false}}"
+    }
+   ]
   }
  },
  "S11-10b": {
@@ -229,6 +257,30 @@
    "supplies": 0,
    "balance": 100,
    "bill_to": "BT-S11-10 Payer"
+  },
+  "credit": {
+   "steps": [],
+   "menu": [
+    "Reverse",
+    "Issue Credit"
+   ],
+   "window": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total 1922496PE *non stk*PACCAR OIL FILTER $20.00 1 $ $20.00 Subtotal:$20.00 Tax: $0.00 Total:$20.00 Cancel Issue Credit",
+   "boxes": 3,
+   "ready": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total 1922496PE *non stk*PACCAR OIL FILTER $20.00 1 $ $20.00 Subtotal:$20.00 Tax: $0.00 Total:$20.00 Cancel Issue Credit",
+   "btn": 1,
+   "posts": [
+    {
+     "url": "/api/credit-memos",
+     "st": 201,
+     "body": "{\"data\":{\"creditMemoId\":\"0df0891c-bbae-43b7-8c9a-1f5477474792\",\"creditNumber\":\"CM-4398\",\"totalAmount\":2000,\"openBalance\":2000,\"status\":\"open\",\"refundPaymentId\":null}}"
+    },
+    {
+     "url": "/g/collect?v=2&tid=G-CMYCXL13C9&gtm=45je6c81h1v9250300735za200zd9250300735xf1&_p=1796879223540&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1420811644.1796879198&frm=0&ngs=1&pscdl=noapi&rcb=15&sr=1440x900&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CHeadlessChrome%3B158.0.8127.36&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=4&tag_exp=115616985~115938465~115938468~120213116~120385422~124664543~124706729~124706737&sid=1796879197&sct=1&seg=1&dl=https%3A%2F%2Fqb1.qa.shopview.com%2Fworkorders%2Fc4c4b788-aa90-4484-8694-4542bbd323de%2Ffinance&dt=S12289-20070%20-%20BT-S11-10%20Branch%20%7C%20Work%20Order%20%7C%20ShopView&uid=c11edf44-40cc-4370-b5a0-f8a5be331cdb&en=credit_memo_issue&_ee=1&ep.debug_mode=true&ep.page_type=customers&ep.element_type=button&ep.element_location=dialog&ep.element_label=issue_store_credit&_et=12024&tfd=30227",
+     "st": 204,
+     "body": ""
+    }
+   ],
+   "done": true
   }
  },
  "S10-8b": {
@@ -301,6 +353,30 @@
    "supplies": 0,
    "balance": 100,
    "bill_to": "BT-S11-6 Payer"
+  },
+  "credit": {
+   "steps": [],
+   "menu": [
+    "Reverse",
+    "Issue Credit"
+   ],
+   "window": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total AF25668 AIR FILTER $20.00 1 $ $20.00 Subtotal:$20.00 Tax: $0.00 Total:$20.00 Cancel Issue Credit",
+   "boxes": 3,
+   "ready": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total AF25668 AIR FILTER $20.00 1 $ $20.00 Subtotal:$20.00 Tax: $0.00 Total:$20.00 Cancel Issue Credit",
+   "btn": 1,
+   "posts": [
+    {
+     "url": "/api/credit-memos",
+     "st": 201,
+     "body": "{\"data\":{\"creditMemoId\":\"be61480d-cc5b-42f4-912f-a896a8e0fe6e\",\"creditNumber\":\"CM-4399\",\"totalAmount\":2000,\"openBalance\":2000,\"status\":\"open\",\"refundPaymentId\":null}}"
+    },
+    {
+     "url": "/g/collect?v=2&tid=G-CMYCXL13C9&gtm=45je6c81v9250300735za200zd9250300735xf1&_p=1796879254258&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1420811644.1796879198&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1440x900&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CHeadlessChrome%3B158.0.8127.36&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=4&tag_exp=115938465~115938468~120213116~120385423~124664541~124706729~124706737~124896446&sid=1796879197&sct=1&seg=1&dl=https%3A%2F%2Fqb1.qa.shopview.com%2Fworkorders%2F75839945-3979-467d-8a53-57c314db13b4%2Ffinance&dt=S12289-20072%20-%20BT-S11-6%20Branch%20%7C%20Work%20Order%20%7C%20ShopView&uid=c11edf44-40cc-4370-b5a0-f8a5be331cdb&en=credit_memo_issue&_ee=1&ep.debug_mode=true&ep.page_type=customers&ep.element_type=button&ep.element_location=dialog&ep.element_label=issue_store_credit&_et=12106&tfd=30297",
+     "st": 204,
+     "body": ""
+    }
+   ],
+   "done": true
   }
  }
 }
