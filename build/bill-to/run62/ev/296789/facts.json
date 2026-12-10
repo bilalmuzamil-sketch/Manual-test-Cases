@@ -1,13 +1,112 @@
 {
- "1": "Invoiced",
+ "1": {
+  "status": "Invoiced",
+  "cust": "BT-S13-9 Branch One",
+  "bill": "BT-S13-9 Payer One",
+  "number": "S12289-20030"
+ },
  "2": {
-  "text": "Bill To BT-S13-9 Payer One",
-  "arrow": false,
-  "readonlyAttr": null,
-  "cls": []
+  "bill": "BT-S13-9 Payer One",
+  "locked": {
+   "text": "Bill To BT-S13-9 Payer One",
+   "arrow": false,
+   "readonlyAttr": null,
+   "cls": []
+  },
+  "changeCustomer": {
+   "count": 0,
+   "visible": false
+  }
  },
  "3": {
-  "changeButtons": 0,
-  "tip": "View customer info"
- }
+  "dialog": "Warning close This action will re-open and undo the invoice. Are you sure you want to proceed? Reverse Cancel"
+ },
+ "4": {
+  "status": "Complete",
+  "invoice": null,
+  "bill": "BT-S13-9 Payer One",
+  "locked": {
+   "text": "Bill To BT-S13-9 Payer One arrow_drop_down",
+   "arrow": true,
+   "readonlyAttr": null,
+   "cls": []
+  }
+ },
+ "5": "Change Customer close Updating the customer will change the account and contact on this work order. Existing notes, assets, and lines stay on the work order; only the customer and contact are updated.",
+ "6": {
+  "cust": "BT-S13-9 Branch Two",
+  "bill": "BT-S13-9 Payer Two",
+  "field": "BT-S13-9 Payer Two"
+ },
+ "7": {
+  "rounds": [
+   "createInvoice",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym"
+  ],
+  "status": "Invoiced",
+  "number": "S12289-20030",
+  "invoice": "7a79b7f3-14e5-4b29-9623-a9d8f68f87c1",
+  "bill": "BT-S13-9 Payer Two"
+ },
+ "8": {
+  "customer": "BILL TO REMIT PAYMENT TO BT-S13-9 Branch Two BT-S13-9 Payer Two ZZ Remit Fort Worth",
+  "billTo": "REMIT PAYMENT TO BT-S13-9 Branch Two BT-S13-9 Payer Two ZZ Remit Fort Worth",
+  "number": "INV-S12289-20030",
+  "blocks": [
+   "Fort Worth Fleet Center",
+   "Invoice: INV-S12289-20030",
+   "99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367",
+   "Invoice date: Dec 10, 2026 Due date: Dec 10, 2026",
+   "ADDRESSES",
+   "CUSTOMER",
+   "BILL TO",
+   "REMIT PAYMENT TO",
+   "BT-S13-9 Branch Two",
+   "BT-S13-9 Payer Two",
+   "ZZ Remit Fort Worth",
+   "1 Test Street"
+  ]
+ },
+ "9": [
+  {
+   "t": "Invoice printed history Admin ShopView - Total: $100.00 Dec 10, 2026 01:44 PM",
+   "links": []
+  },
+  {
+   "t": "Invoice created history Admin ShopView - Total: $100.00 Dec 10, 2026 01:44 PM",
+   "links": []
+  },
+  {
+   "t": "Bill To changed Admin ShopView - Bill To: BT-S13-9 Payer One → BT-S13-9 Payer Two Dec 10, 2026 01:44 PM",
+   "links": [
+    "BT-S13-9 Payer One",
+    "BT-S13-9 Payer Two"
+   ]
+  },
+  {
+   "t": "Customer changed Admin ShopView - Customer: BT-S13-9 Branch One → BT-S13-9 Branch Two Dec 10, 2026 01:44 PM",
+   "links": [
+    "BT-S13-9 Branch One",
+    "BT-S13-9 Branch Two"
+   ]
+  },
+  {
+   "t": "Invoice reversed history Admin ShopView - Total: $100.00 Dec 10, 2026 01:43 PM",
+   "links": []
+  },
+  {
+   "t": "Invoice created history Admin ShopView - Total: $100.00 Dec 9, 2026 07:59 PM",
+   "links": []
+  },
+  {
+   "t": "Reviewed history Admin ShopView - Total: $100.00 Dec 9, 2026 07:59 PM",
+   "links": []
+  },
+  {
+   "t": "Line completed Admin ShopView ZZAUTOTEST fixed 100.00 Status: Authorized → Complete Dec 9, 2026 07:59 PM",
+   "links": []
+  }
+ ]
 }

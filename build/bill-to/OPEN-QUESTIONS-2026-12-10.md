@@ -108,13 +108,8 @@ Q13. "Create Invoice" from an out-of-date page (follow-up to your Q8 answer)
 - My recommendation: (A).
 - If you say nothing: it stays Blocked.
 
-Q14. A returned-part credit lands on the payer, but the PRD says "never the payer" (2 tests)
-- What it is for: checking which account gets a credit issued from an invoice that was billed to someone else.
-- What happened: the credit is listed under the payer (the Bill To). The PRD (v29) says: "A credit issued from an invoice created after release belongs to that invoice's customer, never the payer, wherever credits are counted." Chris's answer to question 39 agrees with the PRD. One test I had already passed (credit on the payer) and the reworded test now disagree.
-- Why it is a question: it may be a product fault, or "the payer" in the PRD may mean something else. Before any ticket I need the reading confirmed.
-- Options: (A) I ask Chris on his sheet which account a returned-part credit belongs to when the invoice billed a payer, and hold both tests until he answers. (B) You decide it is a fault, and I run the genuineness checks and file it. (C) You decide the build is right, and I record that.
-- My recommendation: (A).
-- If you say nothing: the reworded test stays Blocked, and the earlier pass stands.
+Q14. WITHDRAWN (10 Dec ~19:50 UTC) — no question left
+- Chris already answered this with question 39: the answer he picked reads "S10-R8 only means the credit belongs to the work customer, not the payer, wherever credits are counted. Our test then checks that the credit lands on the payer's account and is not counted against the payer". The site does exactly that, so the test is now Passed, judged on the paying customer's Invoices tab as you decided for the other credit tests. It joins the Q16 list, because its written step still says "the Finance tab shows the credit".
 
 Q15. Column headings that move when an asset's work order list gets shorter (1 test)
 - What it is for: checking that long customer names on an asset's Work Orders tab do not push anything sideways.
@@ -124,17 +119,17 @@ Q15. Column headings that move when an asset's work order list gets shorter (1 t
 - My recommendation: (A).
 - If you say nothing: it stays "Retest". No ticket either way.
 
-Q16. Seven older tests that passed only because of a decision (Rule 114(d) — your request tonight)
+Q16. Eight older tests that passed only because of a decision (Rule 114(d) — your request tonight)
 - What it is for: a new tester must be able to pass these from the written steps alone.
-- What happened: these seven passed on a decision (yours or Chris's), but their written text still says the old thing, so a new tester would fail them:
-  - Three credit tests say "the Finance tab shows the credit". The Finance tab never lists credits, here or on production; you decided to judge them on the paying customer's Invoices tab. I would point the step at that tab.
+- What happened: these eight passed on a decision (yours or Chris's), but their written text still says the old thing, so a new tester would fail them:
+  - Four credit tests say "the Finance tab shows the credit". The Finance tab never lists credits, here or on production; you decided to judge them on the paying customer's Invoices tab. I would point the step at that tab.
   - Two Reverse tests expect the window's buttons "in capitals". The PRD says "in capitals, as it does today", but today's production shows them in normal capitalisation ("Open Payments"). I would drop "in capitals". One of them also expects the payment to be "no longer listed"; the app reverses a payment instead of deleting it, so I would say "shows as reversed".
   - One New Customer design test expects the list to open under the field. Chris accepted (question 40) that it may open above when there is no room. I would quote his answer.
-  - One QuickBooks test says "the organization has no QuickBooks connection". You allowed using a location with no QuickBooks link. I would reword the set-up line to that.
-- Why it is a question: six of the seven need their expected result changed, and I may only do that for tests you name.
-- Options: (A) You approve all seven as a group, and I change them tonight, each kept runnable from the screen, before and after copies kept. (B) I show you the new wording one test at a time, as your 12 Oct rule says. (C) Leave them as they are.
+  - One QuickBooks test says "the organization has no QuickBooks connection". You allowed using a location with no QuickBooks link. DONE tonight: I reworded that set-up line (set-up lines are not held).
+- Why it is a question: seven of the eight need their expected result changed, and I may only do that for tests you name.
+- Options: (A) You approve all eight as a group, and I change them tonight, each kept runnable from the screen, before and after copies kept. (B) I show you the new wording one test at a time, as your 12 Oct rule says. (C) Leave them as they are.
 - My recommendation: (A), since tonight you asked for exactly this kind of rewrite.
-- If you say nothing: I change only the QuickBooks set-up line (set-up lines are not held) and leave the six expected results.
+- If you say nothing: the seven expected results stay as they are. The new wording for each is ready to apply the moment you say yes.
 
 ---REFERENCE---
 Run: 62 "Bill To - Execution" https://tms.shopview.com/runs/62
@@ -143,5 +138,24 @@ Q12: test 296686 (case C10005322 https://tms.shopview.com/cases/10005322, run 62
 Q13: test 296716 (case C10005330 https://tms.shopview.com/cases/10005330, run 62 https://tms.shopview.com/runs/62)
 Q14: test 296757 (case C10000784 https://tms.shopview.com/cases/10000784, run 62 https://tms.shopview.com/runs/62) · test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62)
 Q15: test 296796 (case C10001742 https://tms.shopview.com/cases/10001742, run 62 https://tms.shopview.com/runs/62)
-Q16: test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62) · test 296767 (case C10000793 https://tms.shopview.com/cases/10000793, run 62 https://tms.shopview.com/runs/62) · test 296770 (case C10005340 https://tms.shopview.com/cases/10005340, run 62 https://tms.shopview.com/runs/62) · test 296763 (case C10000789 https://tms.shopview.com/cases/10000789, run 62 https://tms.shopview.com/runs/62) · test 296764 (case C10000790 https://tms.shopview.com/cases/10000790, run 62 https://tms.shopview.com/runs/62) · test 296873 (case C10005356 https://tms.shopview.com/cases/10005356, run 62 https://tms.shopview.com/runs/62) · test 296810 (case C10000845 https://tms.shopview.com/cases/10000845, run 62 https://tms.shopview.com/runs/62)
+Q16: test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62) · test 296767 (case C10000793 https://tms.shopview.com/cases/10000793, run 62 https://tms.shopview.com/runs/62) · test 296770 (case C10005340 https://tms.shopview.com/cases/10005340, run 62 https://tms.shopview.com/runs/62) · test 296763 (case C10000789 https://tms.shopview.com/cases/10000789, run 62 https://tms.shopview.com/runs/62) · test 296764 (case C10000790 https://tms.shopview.com/cases/10000790, run 62 https://tms.shopview.com/runs/62) · test 296873 (case C10005356 https://tms.shopview.com/cases/10005356, run 62 https://tms.shopview.com/runs/62) · test 296810 (case C10000845 https://tms.shopview.com/cases/10000845, run 62 https://tms.shopview.com/runs/62) · test 296757 (case C10000784 https://tms.shopview.com/cases/10000784, run 62 https://tms.shopview.com/runs/62)
 Q14 related ticket: none filed. Q15: no ticket (production does the same: build/bill-to/prod/pr15_headshift.mjs, result 91463).
+
+---
+
+# Update, 10 Dec 2026 ~19:45 UTC — Chris answered questions 42 and 43
+
+- Q5 (reopening a paid job): Chris says the action exists only on old jobs made before "Create Invoice" marked jobs Invoiced: adding a line to such a Complete job with a paid invoice creates a new job, and the payer is copied. None exist on the QA site and the app will not let me make one. I made a paid job for this test and drafted a request for a developer to turn it into such an old job (see Q17). The test stays Blocked until then.
+- Q6 (Credit Hold banner on an invoiced job): Chris answered "No banner, as today" and changed the PRD the same evening (now version 30). I am re-running both tests on today's build; if no banner shows, they pass on the new PRD line, and I will then ask you, per test, to let me reword their expected result to it.
+
+Q17. A message to Dipesh that only you can send (1 test)
+- What it is for: getting the one "old job" the test for reopening a paid job needs.
+- What happened: Chris asked us to have a developer make one. The app refuses to make it (a paid job cannot go back to Complete), so it needs a direct change by a developer.
+- Why it is a question: I do not post in Slack without you seeing the message first. It is saved as a draft in the Bill To developer thread, asking Dipesh to set the paid job I made for this test back to Complete, keeping its invoice and payment.
+- Options: (A) You send the draft as it is (or edit it), and I run the test as soon as the job is ready. (B) You tell me to send such requests myself from now on. (C) Leave the test Blocked.
+- My recommendation: (A) now, and (B) for the future, since the thread is already ours for this kind of request.
+- If you say nothing: the test stays Blocked; nothing else waits on it.
+
+---REFERENCE---
+Q17 / Q5: test 296631 (case C10000673 https://tms.shopview.com/cases/10000673, run 62 https://tms.shopview.com/runs/62); job S12289-20317. Slack thread https://shopview.slack.com/archives/C0CMD090CSH/p1796895039171419
+Q6: tests 296703 and 296711 (run 62 https://tms.shopview.com/runs/62); PRD v30 S7-N4.

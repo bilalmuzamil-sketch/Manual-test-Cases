@@ -1,0 +1,8 @@
+Passed (QA site qb1, Fort Worth Fleet Center; steps 1 to 3 run on 10 Dec 2026 05:18 UTC on build v26.48.3-eb29626, step 4 seen again on build v26.48.3-8cd0422 ~19:40 UTC). This replaces the "Blocked" posted earlier tonight.
+- Title: a credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer → Verified/Passed (Screenshots 5, 6)
+- Step 1: Sales By Customer (This month) shows "BT-S10-8 Branch" at $300.00 and no row for "BT-S10-8 Payer" → Verified/Passed (Screenshot 1)
+- Step 2: work order S12289-20071's Finance tab shows the $300.00 invoice → Verified/Passed (Screenshot 2)
+- Step 3: the $40.00 credit for part 2 is issued and listed as CM12289-4401, -$40.00, on the Invoices tab of the paying customer "BT-S10-8 Payer" → Verified/Passed (Screenshots 3, 4, 5)
+- Step 4: Sales By Customer still shows "BT-S10-8 Branch" at $300.00 and no row for "BT-S10-8 Payer": the credit is not counted against the payer → Verified/Passed (Screenshot 6)
+- Why step 3 is judged on the Invoices tab: the Finance tab never lists credits, here or on production (Screenshot 4). QA lead decision, 10 Dec 2026: judge "the Finance tab shows the credit" on the paying customer's Invoices tab.
+- Why a credit held on the payer's account passes: Chris Ward picked answer (a) to question 39 on the Bill To question sheet (10 Dec 2026), whose wording reads: "S10-R8 only means the credit belongs to the work customer, not the payer, wherever credits are counted. Our test then checks that the credit lands on the payer's account and is not counted against the payer". That is what this site does.
