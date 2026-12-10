@@ -1,0 +1,8 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:17 UTC, window 1440 pixels wide, after the fix for SV-14080 (https://shopview.atlassian.net/browse/SV-14080, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626). The payer is saved as: BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest.
+- Title: long and unusual names stay inside the Authorizer list and the deposit toast → Verified/Passed (Screenshots 3, 6)
+- Step 1: work order BT-S4-8 opens for the long-named customer → Verified/Passed (Screenshot 1)
+- Step 2: the Bill To field shows the payer's name with & " ' < > as typed, ending in "..." inside the card → Verified/Passed (Screenshot 2)
+- Step 3: the Authorizer list opens without moving the card or the page; "No authorizer", the 36-letter contact with the first customer's name under it, then "BT-S4-8 Bert" with the payer's name under it, each inside its row → Verified/Passed (Screenshot 3)
+- Step 4: Escape closes the list; the card stays where it was → Verified/Passed (Screenshot 4)
+- Step 5: the tooltip shows "This work order has a $10.00 deposit from BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest. …" inside its box and on screen → Verified/Passed (Screenshot 5)
+- Step 6: the red error toast shows the same message with "Open Deposits" and "Close"; the long one-word name now wraps onto the next line and the whole message stays inside the toast → Verified/Passed (Screenshot 6)

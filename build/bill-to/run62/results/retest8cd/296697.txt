@@ -1,0 +1,6 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:10 UTC, after the fix for SV-14077 (https://shopview.atlassian.net/browse/SV-14077, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).
+- Title: "Change Bill To" opens the Bill To list, and picking the customer clears the hold → Verified/Passed (Screenshots 2, 3, 4)
+- Step 1: the banner reads "Cannot invoice. The Bill To customer, BT-S7-13 Payer, is on Credit Hold" with "Change Bill To" → Verified/Passed (Screenshot 1)
+- Step 2: clicking "Change Bill To" brings the Customer card into view, focuses the "Bill To" field and opens its list: "BT-S7-13 Branch (this customer)" first and "BT-S7-13 Payer" highlighted as the current pick → Verified/Passed (Screenshot 2)
+- Step 3: after picking "BT-S7-13 Branch (this customer)", "Bill To" reads "This Customer" and the Credit Hold banner and badge are gone → Verified/Passed (Screenshot 3)
+- Step 4: "Create Invoice" is enabled → Verified/Passed (Screenshot 4)

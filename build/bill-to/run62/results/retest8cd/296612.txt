@@ -1,0 +1,14 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:00 UTC, after the fix for SV-14072 (https://shopview.atlassian.net/browse/SV-14072, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).
+- Title: New Customer offers "Bill Invoices To" and saves the pick with the window's Save → Verified/Passed (Screenshots 6, 9, 10, 11)
+- Step 1: New Customer shows "Bill Invoices To" reading "This Customer" with no help line, after Credit Limit and before Sales Representative → Verified/Passed (Screenshot 1)
+- Step 2: the first option reads "New customer (this customer)", then customers A to Z → Verified/Passed (Screenshot 2)
+- Step 3: the name field shows "BT-S2-1 Lone Star Fleet Services" (a 4-digit run number was added so the name is new) → Verified/Passed (Screenshot 3)
+- Step 4: the first option now reads "BT-S2-1 Lone Star Fleet Services … (this customer)", then customers A to Z → Verified/Passed (Screenshot 4)
+- Step 5: after typing "Quillfeather" only "(this customer)" and "BT-S2-1 Quillfeather Haulage" are listed → Verified/Passed (Screenshot 5)
+- Step 6: the field reads "BT-S2-1 Quillfeather Haulage" → Verified/Passed (Screenshot 6)
+- Step 7: the only required field, Name, has a value → Verified/Passed (Screenshot 7)
+- Step 8: Save creates the customer; the app then opens its usual "New Contact" window, and closing it lands on the new customer's page → Verified/Passed (Screenshots 8, 9)
+- Step 9: under IBS the new customer's card shows "Bill Invoices To" with "BT-S2-1 Quillfeather Haulage" and "Change" → Verified/Passed (Screenshot 10)
+- Step 10: Edit Customer shows "Bill Invoices To" reading "BT-S2-1 Quillfeather Haulage" with "New work orders and part sales bill to this customer. Existing ones don't change." under it → Verified/Passed (Screenshot 11)
+Note:
+- After Save, New Customer opens a "New Contact" window for the new customer (the app's usual next step). (Screenshot 8)

@@ -1284,3 +1284,10 @@
 - Read it in one line, no sign-in: `curl -s https://<site>/ | grep -o '<meta name="app-version"[^>]*>'` (qb1, sv12289, app.staging, app.shopview). Do it at the start of every posting batch and pass the real value to tms_plain_result.py / tms_failed.py. Staging was still v26.48.3-12d4bd9 (no Bill To) at 18:05 UTC; production v26.50.0-fe75959.
 - The fixed tickets' tests (18) were re-run on the new build (`/tmp/claude-0/retest.sh`; old evidence kept in ev/<item>-failed-eb29626).
 - #bill-to #build-marker #retest → L0809, L0811
+
+## L0813 — 2026-12-10 — Shared sign-in remembers list filters; retest of fixed tickets; one ticket prefix
+- The asset Work Orders tab (and the customer page's Work Orders tab) **remember the Status filter per user** and add it to the address (`&status=imported`). One test that adds "Imported" (296796 step 6) leaves every later test on that page with an empty list. Clear it the tester's way first: Status chip → "Clear selection" (`sdH.mjs` tab() does it). The AccountingHub invoice list remembers its Customer filter the same way (L0810).
+- Retest of the four fixed tickets on build 8cd0422: 16 of 18 now pass; 296887 still fails on the blue "Pays for" number (SV-14092, open), 296796 fails on a heading shift the earlier run had missed (no ticket, put to the QA lead). Old evidence kept in `ev/<item>-failed-eb29626`; texts in `run62/results/retest8cd/`.
+- Some runners carry hard-coded "bad"/"good" mark captions from the first run (e.g. s01a 296610 "sits above Sales Representative"): on a re-run, re-read every caption before annotating — a stale caption contradicts the picture.
+- `tms_failed.py` now drops an older ticket's prefix before adding the new one (one prefix, Rule 133); `tms_prefix_sweep.py --run 62` then removes prefixes from tests that now pass (17 changed), skipping Vladimir's.
+- #bill-to #retest #filters #tms → L0812

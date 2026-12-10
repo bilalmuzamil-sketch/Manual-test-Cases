@@ -1,0 +1,5 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:00 UTC, after the fix for SV-14081 (https://shopview.atlassian.net/browse/SV-14081, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).
+- Title: the asset Work Orders tab shows the Customer chip between Status and New → Verified/Passed (Screenshot 1)
+- Step 1: at 1440 pixels the tab lists both owners' work orders, oldest first (S12289-20215 for "BT-D-57 Earlier Owner", then S12289-20216 for "BT-D-57 Owner"); the toolbar reads Search, Status, a chip with a building icon reading "Customer: All customers" with a down arrow, then New at the right edge, on one line → Verified/Passed (Screenshot 1)
+- Step 2: at 1536 pixels the toolbar stays on one line and nothing wraps → Verified/Passed (Screenshot 2)
+- Note: the Status filter was left on "Imported" by an earlier test on this shared sign-in (the page remembers it); it was cleared with the Status chip's "Clear selection" before the pictures, as any tester would.

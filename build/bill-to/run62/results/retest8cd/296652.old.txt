@@ -1,0 +1,13 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14080
+
+**Failed at Step 6 (Screenshot 6).** Tested on the QA site qb1, 10 Dec 2026, window 1440 pixels wide; the payer was saved with its full name: BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest.
+- Title: long and unusual names stay inside the Authorizer list and the deposit toast → Failed (Screenshot 6): the list holds, the toast does not
+- Step 1: work order BT-S4-8 opens for the long-named customer → Verified/Passed (Screenshot 1)
+- Step 2: the Bill To field shows the payer's name with & " ' < > as typed, ending in "..." inside the card → Verified/Passed (Screenshot 2)
+- Step 3: the Authorizer list opens without moving the card or the page; "No authorizer", the 36-letter contact with the first customer's name under it, then "BT-S4-8 Bert" with the payer's name under it, each inside its row → Verified/Passed (Screenshot 3)
+- Step 4: Escape closes the list; the card stays where it was → Verified/Passed (Screenshot 4)
+- Step 5: the tooltip shows "This work order has a $10.00 deposit from BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest. ..." inside its box and on screen → Verified/Passed (Screenshot 5)
+- **Step 6: the red error toast shows the same message with "Open Deposits" and "Close" (both fully visible), but the payer's long one-word name is not broken: its end, "...ServicesWe" + "st.", runs past the toast's right edge onto the page → Failed (Screenshot 6)**
+- Fails against: this test's Step 6 — "the message stays inside the toast". The PRD (v28, S5-R5) only says the field "shows M1 as an error toast with an \"Open Deposits\" button"; it has no sentence about long names inside a toast.
+- Ticket: SV-14080 https://shopview.atlassian.net/browse/SV-14080 (Open) - filed on the QA lead's instruction; the Product Owner is asked whether it needs fixing.
+- What to do: re-run step 6 once SV-14080 is fixed.

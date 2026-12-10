@@ -1,0 +1,11 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14072
+
+Failed at Step 1 (Screenshot 1).
+- Title: the customer card shows the Bill Invoices To line with Change → Verified/Passed (Screenshot 1), but not under IBS (Step 1).
+- Step 1: **the bold label "Bill Invoices To" (same style as Address and Phone) and "BT-D-7 Payer" show, but they sit under Credit limit, above Sales Representative, Website and IBS; the test and the design put them under IBS → Failed (Screenshot 1)**
+- Step 1: the divider and the Contacts and Assets counters follow below the card's fields → Verified/Passed (Screenshot 1)
+- Step 2: at 1536 pixels wide the line keeps the same layout as at 1440 and nothing overlaps → Verified/Passed (Screenshot 2)
+- Fails against: Bill To design file, page 1, customer card board: "Under IBS: "Bill Invoices To", "A & J Truck & Trailer Repair", and "Change"." (Step 1)
+
+Note:
+- The blue "Change" sits beside the name, on the same line, not on its own line under it. The spec (v28, S1-R2) says: "Users who may set the default see "Change" beside the name". The test text (taken from the design picture) asks for its own line, so the test is stricter than the spec here; this point is not counted as a failure. (Screenshot 1)

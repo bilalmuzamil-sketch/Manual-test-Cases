@@ -1,0 +1,10 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14077
+
+Failed at Step 4 (Screenshot 4).
+- Title: a part sale with a payer on Credit Hold shows the banner and blocks Create Invoice → Verified/Passed (Screenshots 2, 3); the "Change Bill To" button does not open the list (Step 4)
+- Step 1: part sale BT-S7-15 opens for "BT-S7-15 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: the Finance tab shows the banner "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold" with "Change Bill To" → Verified/Passed (Screenshot 2)
+- Step 3: "Create Invoice" is disabled and its tooltip reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold" → Verified/Passed (Screenshot 3)
+- **Step 4: clicking "Change Bill To" focuses the Customer card's "Bill To" field, but its list stays closed, so "BT-S7-15 Branch (this customer)" is not shown → Failed (Screenshot 4)**
+- Fails against: PRD Bill To v28, S7-R7: ""Change Bill To" opens and focuses the Customer card's Bill To field; on a phone it first opens the work order details." and the Bill To design file, page 3, board "Change Bill To": the list opens with "(this customer)" first and the current Bill To highlighted.
+- Ticket: SV-14077 (https://shopview.atlassian.net/browse/SV-14077), status Open. Follow its status before re-testing.

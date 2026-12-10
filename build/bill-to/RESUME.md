@@ -2,6 +2,11 @@
 
 **Updated:** 10 Dec 2026 18:10 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## QA lead, 10 Dec ~18:30 UTC — "Go with your recommendations for all ten" (OPEN-QUESTIONS-2026-12-10.md)
+- Q1 (A) rewrite the 15 invoiced Change Customer tests to Chris Q36 (reverse first, change, invoice again) and run · Q2 (A) 296754/296759 step to the server check, Passed with proof · Q3 (A) 296757 Expected to Chris Q39, run · Q4 (A) 296814 Passed with the sideways-scroll note · Q5 (A) question to Chris for 296631 · Q6 (A) question to Chris for 296703/296711 · Q7 (A) retire 296712 · Q8 (A) judge 296716 against tech plan D20 (uploaded: D20 = no refusal, a stale page invoices the current Bill To → build right, test wrong) · Q9 (A) retire 296728 · Q10 (A) 296598 Expected line to PRD S3-R3, Passed. This is his 114(c) instruction for exactly these named cases.
+- Same message (Rule 114(d) restated): every test passed on HIS decision must be rewritten so a future manual tester passes it from the steps alone, without needing his decision; every edit keeps the case runnable by a manual tester.
+- Tech plan copy (rev 4, 2026-11-24/27) uploaded by him: /root/.claude/uploads/126e0959-…/a197040c-Bill-To-Technical-Implementation-Plan_2.md (not committed — internal document; quote only).
+
 ## NOW (10 Dec ~18:10 UTC) — build changed; retesting fixed tickets
 - qb1/sv12289 build is now **v26.48.3-8cd0422** (fixes SV-14072/14077/14080/14081; tickets in Code Review). Today's results say eb29626 (cannot edit) — tell the QA lead. L0812.
 - RUNNING: `/tmp/claude-0/retest.sh` → log /tmp/claude-0/retest.log (296610, 296609, 296612/613, 296878/885/886/887, 296696/697/698, 296904/947, 296652, 296790, 296796, 296929/932). Old evidence in ev/<item>-failed-eb29626. Then post results with build 8cd0422 (Passed ⇒ prefix off).

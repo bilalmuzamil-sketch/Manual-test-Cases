@@ -1,0 +1,6 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:10 UTC, after the fix for SV-14077 (https://shopview.atlassian.net/browse/SV-14077, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).
+- Title: a part sale with a payer on Credit Hold shows the banner and blocks Create Invoice → Verified/Passed (Screenshots 2, 3, 4)
+- Step 1: part sale BT-S7-15 opens for "BT-S7-15 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: the banner reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold" with "Change Bill To" → Verified/Passed (Screenshot 2)
+- Step 3: "Create Invoice" is disabled and its tooltip reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold" → Verified/Passed (Screenshot 3)
+- Step 4: clicking "Change Bill To" focuses the Customer card's "Bill To" field with its list open, "BT-S7-15 Branch (this customer)" first → Verified/Passed (Screenshot 4)

@@ -1,0 +1,5 @@
+Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:00 UTC, after the fix for SV-14072 (https://shopview.atlassian.net/browse/SV-14072, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).
+- Title: the customer card shows the Bill Invoices To line with Change under IBS → Verified/Passed (Screenshot 1)
+- Step 1: under IBS the card shows the bold label "Bill Invoices To" (same style as Address and Phone), "BT-D-7 Payer" under it and a blue "Change"; the divider and the Contacts and Assets counters follow below → Verified/Passed (Screenshot 1)
+- Step 2: at 1536 pixels wide the line keeps the same layout and nothing overlaps → Verified/Passed (Screenshot 2)
+- Note: the blue "Change" sits beside the name on the same line, not on its own line under it. The PRD (v29, S1-R2) says "Users who may set the default see "Change" beside the name", so this is not counted as a failure; the test's own wording is stricter here. (Screenshot 1)

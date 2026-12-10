@@ -1,0 +1,19 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14072
+
+Failed at Step 8 (Screenshot 8).
+- Title: Edit Customer shows "Bill Invoices To", keeps it on Cancel and saves it on Save → Verified/Passed (Screenshots 5, 8, 9), but the new card line is in the wrong place (Step 8).
+- Step 1: the card shows Contacts and Assets and no "Bill Invoices To" line → Verified/Passed (Screenshot 1)
+- Step 2: a picture of the card before the change was taken → Verified/Passed (Screenshot 1)
+- Step 3: "Bill Invoices To" reads "This Customer", after Credit Limit and before Sales Representative, with the help line under it → Verified/Passed (Screenshot 2)
+- Step 4: the field reads "BT-S2-3 Payer" → Verified/Passed (Screenshot 3)
+- Step 5: closing without saving: the window has no "Cancel" button, so the X was used and the "Are you sure you want to close this dialog?" box was answered "Close"; the window closes and the card still has no "Bill Invoices To" line → Verified/Passed (Screenshots 4, 5)
+- Step 6: "Bill Invoices To" still reads "This Customer" → Verified/Passed (Screenshot 6)
+- Step 7: the field reads "BT-S2-3 Payer" → Verified/Passed (Screenshot 7)
+- Step 8: the window closes and the card shows "Bill Invoices To" with "BT-S2-3 Payer" and "Change"; every line above it stayed in place and Contacts and Assets only moved down → Verified/Passed. It should sit under IBS, but it sits above Sales Representative, Website and IBS → Failed (Screenshot 8)
+- Step 9: "Bill Invoices To" reads "BT-S2-3 Payer" with the help line → Verified/Passed (Screenshot 9)
+- Step 10: after typing "BT-S2-3", "BT-S2-3 Branch (this customer)" is first and "BT-S2-3 Payer" is below it, highlighted, not moved to the top → Verified/Passed (Screenshot 10)
+- Fails against: Bill To design file, page 1, customer card board: "Under IBS: "Bill Invoices To", "A & J Truck & Trailer Repair", and "Change"." (Step 8)
+- Ticket: SV-14072 (https://shopview.atlassian.net/browse/SV-14072), status Open. Follow its status before re-testing Step 8.
+
+Note:
+- Edit Customer has no "Cancel" button (only the X, Delete and Save). Closing it after a change asks "Are you sure you want to close this dialog?". (Screenshot 4)
