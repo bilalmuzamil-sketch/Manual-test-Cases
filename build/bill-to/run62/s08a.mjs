@@ -31,6 +31,7 @@ await T(296735, async () => { await doc(296735, 1, 'S8-17', false, 'Work order B
   await editCust(296735, '3-6', S['BT-S8-17 Customer'].id, [[/^Address 1/i, '200 Second Avenue']], 'BT-S8-17 Customer');
   await doc(296735, 7, 'S8-17', false, 'Work order BT-S8-17 after the address change'); });
 await T(296732, async () => { await doc(296732, 1, 'S8-12-1', false, 'Work order BT-S8-12-1'); await doc(296732, 3, 'S8-12-2', false, 'Work order BT-S8-12-2'); });
+await T(296729, async () => { await doc(296729, 1, 'S8-2-1', false, 'Work order BT-S8-2-1 (South Dallas)'); await doc(296729, 3, 'S8-2-2', false, 'Work order BT-S8-2-2 (South Dallas, bills itself)'); });
 await T(296727, async () => { await doc(296727, 1, 'S8-14', false, 'Work order BT-S8-14 (invoiced, bills itself)'); await p.locator('.q-tab', { hasText: /^Lines/ }).first().click().catch(() => {}); await p.waitForTimeout(2000);
   F(296727, 3, { changeAction: await p.locator('[data-test-id=customer_card_change_action]').count() }); await snap('card', [{ loc: p.locator('main .q-card').nth(1), text: 'Invoiced - no Change Customer button' }], 'Customer card'); });
 // 296728 precondition: rename the payer to the customer's name — the app refuses (API said "Company with provided name already exists."); show it on screen

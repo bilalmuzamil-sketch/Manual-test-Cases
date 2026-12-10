@@ -1,0 +1,6 @@
+Blocked at Step 3 (Screenshot 3) — tested on the QA site qb1, 10 Dec 2026.
+- Steps 1 and 2: the invoice's address row has one Bill To block naming "BT-S8-14 Solo" with its address and no Customer block → Verified/Passed (Screenshots 1, 2)
+- **Step 3: the test needs Change Customer (the two arrows) on work order BT-S8-14, which is Invoiced. The app does not offer it on an invoiced work order → Blocked (Screenshot 3)**
+- The live site today behaves the same (Screenshots 4, 5).
+- The PRD (v28) reads both ways: its summary table says Change Customer on an invoiced document is "As today; the invoice keeps its Bill To", and Story 6 says "Change Customer is available, as today" - but S6-N1 says "Story 6's rules apply in every status, Invoiced included".
+- Waiting for the QA lead's decision (asked 9 Dec 2026). No ticket raised.

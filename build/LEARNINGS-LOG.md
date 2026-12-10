@@ -1010,3 +1010,12 @@
 - **TMS attachments cannot be deleted by the API** (`DELETE /attachments/<id>` → 405, GET only). A wrong picture can only be removed in the TMS screen; a corrected copy can be added (`POST /results/<id>/attachments`).
 - **"PO is required" on qb1:** "Create Invoice" is greyed out with the tooltip "Customer PO is required." — the refusal is the disabled button, not a toast on click.
 - #bill-to #qb1 #location #routes #tms → L0777
+
+## L0779 — 2026-12-10 — Invoices: the Remit Payment To block is SAVED on the invoice; the design switch; where batch invoices print (Bill To run 62 section 8)
+- **Settings → Locations → edit (`edit_note`) → "Remit To"** offers: another location (e.g. South Dallas Service Center), **"To this address"**, or **"Custom Address"** (then Company Name, Address 1/2, City, State/Province — required —, Country, ZIP, Telephone appear at the BOTTOM of the form; phone needs 10 digits). API: `remit_to_type` 1 = a location (itself or another), 2 = custom (`remitToAddress`). `p24_custom.mjs`.
+- **An invoice keeps the remit it was created with.** Changing the location's Remit To does not change existing invoices; reverse + invoice again (`seed08b.mjs`). Estimates render live.
+- **On qb1 (Bill To branch) a location with "To this address" saves NO remit on the invoice:** modern prints no Remit box, legacy prints "Remit Payment To" + ", ," → **SV-14079** (legacy). Production and Staging print the shop's details with the same kind of setting; whether modern should show the box for "To this address" is a QA-lead question (S8-R5 "only when the location has a Remit To set" vs S8-N1 "exactly as today").
+- **The design switch on screen:** Settings → Settings → **"Legacy invoice layout"** toggle (route `/administration/settings`). API `POST /api/organizations/invoice-settings/change-design {documentDesign}`.
+- **Batch invoice:** the Customers page → Invoices tab print/download icons give a **Statement** (`/customers/<id>/statement-pdf`), not a batch invoice. The batch print is "Print N selected" in the Accounting module's invoice list (AccountingHub, needs the Admin/Accounting role, L0737).
+- **Production PDFs without the browser:** `prod/pr04_legacy.mjs` (fetch `/api/invoices/preview?...&type=pdf` inside the signed-in page, base64 back).
+- #bill-to #invoices #remit #legacy #qb1 → L0778

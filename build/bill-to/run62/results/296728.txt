@@ -1,0 +1,4 @@
+Blocked at the preconditions (Screenshot 3) — tested on the QA site qb1, 10 Dec 2026.
+- **The test needs the payer renamed in Edit Customer to "BT-S8-13 Twin Fleet", the same name as the customer. The app refuses to save it: "Company with provided name already exists." → Blocked (Screenshots 1 to 3)**
+- So an invoice with the same saved name for the customer and the payer cannot be made through the app; the test describes a state the product does not allow.
+- Question for the QA lead: keep this test (then it needs another way to reach the state, if one exists), or retire it since the app prevents two customers with one name? No ticket raised.

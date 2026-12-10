@@ -6,7 +6,7 @@ const txt = async (l) => (await l.innerText().catch(() => '')).replace(/\s+/g, '
 try {
   await u.s.go('/administration/locations'); await p.waitForTimeout(5000); await p.screenshot({ path: O + '1-locations.png' }); o.list = await txt(p.locator('main'));
   const row = p.locator('main tr, main .q-item, main .q-card').filter({ hasText: 'Fort Worth Fleet Center' }).first();
-  const ed = row.locator('i, button').filter({ hasText: /^(edit|more_vert)$/ }).first(); o.editBtn = await ed.count();
+  const ed = row.locator('i, button').filter({ hasText: /^(edit_note|edit|more_vert)$/ }).first(); o.editBtn = await ed.count();
   if (o.editBtn) { await ed.click(); await p.waitForTimeout(2500); const m = p.locator('.q-menu:visible .q-item'); if (await m.count()) { o.menu = await m.allInnerTexts(); await m.filter({ hasText: /Edit/ }).first().click().catch(() => {}); await p.waitForTimeout(2500); } }
   else { await row.click().catch(() => {}); await p.waitForTimeout(3000); }
   const d = p.locator('.q-dialog:visible').last(); o.dialog = await txt(d.count() ? d : p.locator('main'));

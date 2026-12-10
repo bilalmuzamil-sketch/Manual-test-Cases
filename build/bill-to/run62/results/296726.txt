@@ -1,0 +1,8 @@
+Blocked at Step 10 (Screenshot 6) — tested on the QA site qb1, 10 Dec 2026.
+- Steps 1 and 2: the invoice prints "BT-S8-4 Customer" and "100 First Avenue" in the Customer block and "BT-S8-4 Payer" in the Bill To block → Verified/Passed (Screenshots 1, 2)
+- Steps 3 to 7: the customer is renamed "BT-S8-4 Renamed" with Address 1 "200 Second Avenue" and the page shows both → Verified/Passed (Screenshots 3, 4)
+- Steps 8 and 9: the invoice still prints "BT-S8-4 Customer" and "100 First Avenue"; the new name and address are not on it → Verified/Passed (Screenshot 5)
+- **Step 10: the test needs Change Customer (the two arrows) on work order BT-S8-4, which is Invoiced. The app does not offer it on an invoiced work order → Blocked (Screenshot 6)**
+- The live site today behaves the same: invoiced S1-764 has no Change Customer button, Complete S1-1787 has it (Screenshots 7, 8).
+- The PRD (v28) reads both ways: its summary table says Change Customer on an invoiced document is "As today; the invoice keeps its Bill To", and Story 6 says "Change Customer is available, as today" - but S6-N1 says "Story 6's rules apply in every status, Invoiced included".
+- Waiting for the QA lead's decision (asked 9 Dec 2026), the same question as the other invoiced Change Customer tests. No ticket raised.

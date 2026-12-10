@@ -8,5 +8,5 @@ export async function session(key = 'admin', loc = HD) { const f = fs.existsSync
   const r = await fetch(`https://${API}/api/quick-login`, { method: 'POST', redirect: 'manual', headers: { Cookie: 'sv_sso_session=' + sso, 'User-Agent': UA, Accept: 'application/json', 'Content-Type': 'application/json', Origin: APP }, body: JSON.stringify({ key }) });
   const ph = (r.headers.get('set-cookie') || '').match(/PHPSESSID=([^;]+)/)?.[1]; if (!ph) throw new Error('quick-login failed ' + r.status); const cookie = `sv_sso_session=${sso}; PHPSESSID=${ph}`;
   const call = async (path, body, method) => { const m = method || (body === undefined ? 'GET' : 'POST'); const x = await fetch(`https://${API}${path}`, { method: m, headers: { Cookie: cookie, 'User-Agent': UA, Accept: 'application/json', Origin: APP, 'x-location-id': loc, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined }); const t = await x.text(); let j = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); } return { status: x.status, j }; };
-  return { call, sso, ph };
+  return { call, sso, ph, cookie };
 }
