@@ -1,0 +1,4 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: the per-customer invoice list stays by the customer the work was for → Verified/Passed (Screenshots 1, 2)
+- Step 1: the invoice list of customer "BT-S19-9 Branch" works (answer 200) and lists both S12289-20253's invoice (billed to "BT-S19-9 Payer") and S12289-20254's → Verified/Passed (Screenshot 1)
+- Step 2: the invoice list of customer "BT-S19-9 Payer" works (answer 200) and lists S12289-20255's invoice (its own), not S12289-20253's → Verified/Passed (Screenshot 2)

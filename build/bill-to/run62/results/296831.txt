@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: the lists filter by Bill To and refuse a malformed id → Verified/Passed (Screenshots 1 to 4)
+- Step 1: the work order list with the Bill To filter set to "BT-S19-8 Payer" works (answer 200) and lists S12289-20250 (BT-S19-8a, billed to the payer) and S12289-20252 (BT-S19-8c, the payer's own), but not S12289-20251 (BT-S19-8b, same customer, bills itself) → Verified/Passed (Screenshot 1)
+- Step 2: the invoice list with the same filter works (answer 200) and lists the invoices of S12289-20250 and S12289-20252, not S12289-20251's → Verified/Passed (Screenshot 2)
+- Step 3: the work order list with the filter set to "abc" is refused (answer 400: "The bill_to_company_id filter must be a valid UUID.") and holds no list → Verified/Passed (Screenshot 3)
+- Step 4: the invoice list with the filter set to "abc" is refused (answer 400) with the same message and holds no list → Verified/Passed (Screenshot 4)

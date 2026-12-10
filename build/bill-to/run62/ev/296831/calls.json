@@ -1,0 +1,327 @@
+{
+ "item": 296831,
+ "calls": [
+  {
+   "method": "GET",
+   "path": "/work-orders?bill_to_company_id=87d2d3fc-68c7-4641-89b8-389ed874b7ee&limit=100",
+   "status": 200,
+   "j": {
+    "data": [
+     {
+      "id": "19674c67-5c75-4840-b717-646e40fd76b6",
+      "location_id": "f8a8b802-7780-4b16-bf10-343caeb616b2",
+      "number": "S-20250",
+      "number_display": "S12289-20250",
+      "raw_number": 20250,
+      "type": "service",
+      "vehicle_id": "502b5b15-5416-4f64-8e54-93dc18984a03",
+      "status": "invoiced",
+      "start_date": "2026-12-10 11:19:33",
+      "end_date": null,
+      "customer_id": "4b221cc5-4ece-4247-9e7d-ddc34ba40192",
+      "company_id": "2c8e8aac-6387-458a-8a07-5e0709b17ebe",
+      "bill_to_company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "engine_hours": null,
+      "mileage": 1000,
+      "time_estimate": "0.00",
+      "tech_assigned_id": null,
+      "bay_id": null,
+      "service_advisor_id": "4a19f0cb-5c33-4d75-a419-9c4ca98d1c5f",
+      "purchase_order": null,
+      "customer_po": null,
+      "total_price": "174.04",
+      "is_vehicle_here": true,
+      "authorizer_contact_id": null,
+      "sales_rep_id": null,
+      "tax_id": null,
+      "priority": null,
+      "created_at": "2026-12-10T11:19:33Z",
+      "updated_at": "2026-12-10T11:19:35Z"
+     },
+     {
+      "id": "21a4d176-993a-4dc0-af0d-984a3da57c95",
+      "location_id": "f8a8b802-7780-4b16-bf10-343caeb616b2",
+      "number": "S-20252",
+      "number_display": "S12289-20252",
+      "raw_number": 20252,
+      "type": "service",
+      "vehicle_id": "27afe622-372f-4ea9-bb37-888eb5ae9993",
+      "status": "invoiced",
+      "start_date": "2026-12-10 11:19:46",
+      "end_date": null,
+      "customer_id": "1b0a6380-f9ef-4319-b97e-d9abb716a7e3",
+      "company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "bill_to_company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "engine_hours": null,
+      "mileage": 1000,
+      "time_estimate": "0.00",
+      "tech_assigned_id": null,
+      "bay_id": null,
+      "service_advisor_id": "4a19f0cb-5c33-4d75-a419-9c4ca98d1c5f",
+      "purchase_order": null,
+      "customer_po": null,
+      "total_price": "174.04",
+      "is_vehicle_here": true,
+      "authorizer_contact_id": null,
+      "sales_rep_id": null,
+      "tax_id": null,
+      "priority": null,
+      "created_at": "2026-12-10T11:19:46Z",
+      "updated_at": "2026-12-10T11:19:48Z"
+     }
+    ],
+    "pagination": {
+     "cursor": null,
+     "has_more": false,
+     "limit": 100,
+     "total": 2
+    },
+    "meta": {
+     "request_id": "6ee7f851-a901-4d25-ae21-cb9aa2b16ab6",
+     "timestamp": "2026-12-10T11:23:21Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invoices?bill_to_company_id=87d2d3fc-68c7-4641-89b8-389ed874b7ee&limit=100",
+   "status": 200,
+   "j": {
+    "data": [
+     {
+      "id": "80c7f070-b3bd-468f-b97e-416268a44bc3",
+      "invoice_number": "S-20252",
+      "invoice_number_display": "S12289-20252",
+      "work_order_id": "21a4d176-993a-4dc0-af0d-984a3da57c95",
+      "customer_id": "1b0a6380-f9ef-4319-b97e-d9abb716a7e3",
+      "company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "bill_to_company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "location_id": "f8a8b802-7780-4b16-bf10-343caeb616b2",
+      "work_order_number": "S-20252",
+      "status": "pending",
+      "payment_status": "unpaid",
+      "credit_term": "COD",
+      "labor_total": 15000,
+      "parts_total": 0,
+      "shop_supplies_charge": 1575,
+      "subtotal": 16575,
+      "subtotal_with_discount": 16575,
+      "subtotal_with_tax": 17404,
+      "total_balance": 17404,
+      "paid_balance": 0,
+      "discount": 0,
+      "created_on": "2026-12-10T11:19:48Z",
+      "created_at": "2026-12-10T11:19:48Z",
+      "updated_at": "2026-12-10T11:19:48Z",
+      "due_date": "2026-12-10T11:19:48Z",
+      "sent_date": null,
+      "customer_po": null,
+      "bill_to": {
+       "name": "BT-S19-8 Payer",
+       "address_1": "1 Test Street",
+       "address_2": null,
+       "city": "Calgary",
+       "state_or_province": null,
+       "postal_code": null
+      },
+      "vehicle": {
+       "unit": "BT-S19-8c Unit",
+       "vin": "ZZBT901585902",
+       "year": "2020",
+       "make": "WESTERN STAR",
+       "model": "",
+       "asset": "2020 WESTERN STAR",
+       "mileage": 1000,
+       "engine_hours": 0
+      },
+      "adjustments": [],
+      "labor_sell": 15000,
+      "labor_cost": 0,
+      "parts_sell": 0,
+      "parts_cost": 0,
+      "invoice_level_adjustments": 0,
+      "hours_invoiced": 1.5,
+      "hours_worked": 0,
+      "sales_rep_id": null,
+      "sales_rep_name": null,
+      "shop_supplies_tax": 79,
+      "tax_rates": [
+       {
+        "id": "f98f5826-14d7-475e-8d1b-3fc10bf400bc",
+        "name": "GST",
+        "percentage": "5.0000",
+        "amount": 829
+       }
+      ]
+     },
+     {
+      "id": "f6ce9644-71c7-4ad9-b05d-3e8ad2fcfa15",
+      "invoice_number": "S-20250",
+      "invoice_number_display": "S12289-20250",
+      "work_order_id": "19674c67-5c75-4840-b717-646e40fd76b6",
+      "customer_id": "4b221cc5-4ece-4247-9e7d-ddc34ba40192",
+      "company_id": "2c8e8aac-6387-458a-8a07-5e0709b17ebe",
+      "bill_to_company_id": "87d2d3fc-68c7-4641-89b8-389ed874b7ee",
+      "location_id": "f8a8b802-7780-4b16-bf10-343caeb616b2",
+      "work_order_number": "S-20250",
+      "status": "pending",
+      "payment_status": "unpaid",
+      "credit_term": "COD",
+      "labor_total": 15000,
+      "parts_total": 0,
+      "shop_supplies_charge": 1575,
+      "subtotal": 16575,
+      "subtotal_with_discount": 16575,
+      "subtotal_with_tax": 17404,
+      "total_balance": 17404,
+      "paid_balance": 0,
+      "discount": 0,
+      "created_on": "2026-12-10T11:19:35Z",
+      "created_at": "2026-12-10T11:19:35Z",
+      "updated_at": "2026-12-10T11:19:35Z",
+      "due_date": "2026-12-10T11:19:35Z",
+      "sent_date": null,
+      "customer_po": null,
+      "bill_to": {
+       "name": "BT-S19-8 Payer",
+       "address_1": "1 Test Street",
+       "address_2": null,
+       "city": "Calgary",
+       "state_or_province": null,
+       "postal_code": null
+      },
+      "vehicle": {
+       "unit": "BT-S19-8a Unit",
+       "vin": "ZZBT901573224",
+       "year": "2020",
+       "make": "WESTERN STAR",
+       "model": "",
+       "asset": "2020 WESTERN STAR",
+       "mileage": 1000,
+       "engine_hours": 0
+      },
+      "adjustments": [],
+      "labor_sell": 15000,
+      "labor_cost": 0,
+      "parts_sell": 0,
+      "parts_cost": 0,
+      "invoice_level_adjustments": 0,
+      "hours_invoiced": 1.5,
+      "hours_worked": 0,
+      "sales_rep_id": null,
+      "sales_rep_name": null,
+      "shop_supplies_tax": 79,
+      "tax_rates": [
+       {
+        "id": "f98f5826-14d7-475e-8d1b-3fc10bf400bc",
+        "name": "GST",
+        "percentage": "5.0000",
+        "amount": 829
+       }
+      ]
+     }
+    ],
+    "pagination": {
+     "cursor": null,
+     "has_more": false,
+     "limit": 100,
+     "total": 2
+    },
+    "meta": {
+     "request_id": "360feda1-5526-4eb2-973a-d19f59f0d738",
+     "timestamp": "2026-12-10T11:23:22Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/work-orders?bill_to_company_id=abc",
+   "status": 400,
+   "j": {
+    "error": {
+     "code": "validation_error",
+     "message": "The bill_to_company_id filter must be a valid UUID.",
+     "details": {
+      "parameter": "bill_to_company_id"
+     }
+    },
+    "meta": {
+     "request_id": "1083bb4a-930d-4ac3-abc1-27e2ace8f4ab",
+     "timestamp": "2026-12-10T11:23:22Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invoices?bill_to_company_id=abc",
+   "status": 400,
+   "j": {
+    "error": {
+     "code": "validation_error",
+     "message": "The bill_to_company_id filter must be a valid UUID.",
+     "details": {
+      "parameter": "bill_to_company_id"
+     }
+    },
+    "meta": {
+     "request_id": "b965004f-8f4d-4999-bc70-ac2b5a91a097",
+     "timestamp": "2026-12-10T11:23:22Z"
+    }
+   }
+  }
+ ],
+ "seed": {
+  "A": {
+   "id": "19674c67-5c75-4840-b717-646e40fd76b6",
+   "vehicle_id": "502b5b15-5416-4f64-8e54-93dc18984a03",
+   "inv": {
+    "status": 201,
+    "invoice_id": "f6ce9644-71c7-4ad9-b05d-3e8ad2fcfa15"
+   },
+   "number": "S12289-20250",
+   "status": "Invoiced",
+   "bill_to": "BT-S19-8 Payer",
+   "invoice_id": "f6ce9644-71c7-4ad9-b05d-3e8ad2fcfa15",
+   "done": true
+  },
+  "B": {
+   "id": "8da76086-1a25-4d0c-9f05-7efee3773308",
+   "vehicle_id": "f9da232e-e85d-494e-a295-72edecafd2fa",
+   "inv": {
+    "status": 201,
+    "invoice_id": "f92e6f27-9783-4cf2-add3-b7371a438c7a"
+   },
+   "number": "S12289-20251",
+   "status": "Invoiced",
+   "bill_to": null,
+   "invoice_id": "f92e6f27-9783-4cf2-add3-b7371a438c7a",
+   "done": true
+  },
+  "C": {
+   "id": "21a4d176-993a-4dc0-af0d-984a3da57c95",
+   "vehicle_id": "27afe622-372f-4ea9-bb37-888eb5ae9993",
+   "inv": {
+    "status": 201,
+    "invoice_id": "80c7f070-b3bd-468f-b97e-416268a44bc3"
+   },
+   "number": "S12289-20252",
+   "status": "Invoiced",
+   "bill_to": null,
+   "invoice_id": "80c7f070-b3bd-468f-b97e-416268a44bc3",
+   "done": true
+  },
+  "payer": "87d2d3fc-68c7-4641-89b8-389ed874b7ee"
+ },
+ "check": {
+  "s1": {
+   "a": true,
+   "b": false,
+   "c": true
+  },
+  "s2": {
+   "a": true,
+   "b": false,
+   "c": true
+  }
+ }
+}

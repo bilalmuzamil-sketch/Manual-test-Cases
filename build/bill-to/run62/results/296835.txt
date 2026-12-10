@@ -1,0 +1,5 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: the Public API cannot set a work order's Bill To or read a customer's saved default → Verified/Passed (Screenshots 1, 2, 3)
+- Step 1: the work order update for S12289-20256 (BT-S19-11) with "bill_to_company_id" set to "BT-S19-11 Other" works (answer 200) and does not change the Bill To: it still holds the id of "BT-S19-11 Payer" → Verified/Passed (Screenshot 1)
+- Step 2: reading the work order again: "bill_to_company_id" is still the id of "BT-S19-11 Payer" and "company_id" is still "BT-S19-11 Branch" → Verified/Passed (Screenshot 2)
+- Step 3: customer "BT-S19-11 Branch" works (answer 200) with its id and name; no field holds the id or name of "BT-S19-11 Payer", its saved "Bill Invoices To" → Verified/Passed (Screenshot 3)

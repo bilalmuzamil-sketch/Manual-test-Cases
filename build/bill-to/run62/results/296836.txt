@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API and on screen). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: a work order created through the Public API starts billed to the saved default → Verified/Passed (Screenshots 2, 4)
+- Step 1: the create-work-order request for "BT-S19-12 Branch" on "BT-S19-12 Unit" works (answer 201) with the new work order's id (S12289-20257) → Verified/Passed (Screenshot 1)
+- Step 2: reading it: "bill_to_company_id" is the id of "BT-S19-12 Payer" and "company_id" is the id of "BT-S19-12 Branch" → Verified/Passed (Screenshot 2)
+- Step 3: work order S12289-20257 opens in ShopView for "BT-S19-12 Branch" → Verified/Passed (Screenshot 3)
+- Step 4: the Customer card's "Bill To" reads "BT-S19-12 Payer" → Verified/Passed (Screenshot 4)

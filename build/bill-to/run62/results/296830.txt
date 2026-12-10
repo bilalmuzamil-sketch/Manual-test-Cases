@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API with a key for this organization). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: work orders and invoices add the Bill To and keep the customer fields → Verified/Passed (Screenshots 1, 2, 3)
+- Step 1: work order S12289-20248 (BT-S19-7a, for "BT-S19-7 Branch", billed to "BT-S19-7 Payer") works (answer 200); "bill_to_company_id" is the id of "BT-S19-7 Payer" and "company_id" is the id of "BT-S19-7 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: its invoice works (answer 200); "bill_to_company_id" is the id of "BT-S19-7 Payer", the "bill_to" block names "BT-S19-7 Payer", and "company_id" is the id of "BT-S19-7 Branch" → Verified/Passed (Screenshot 2)
+- Step 3: work order S12289-20249 (BT-S19-7b, bills itself) works (answer 200); "bill_to_company_id" is the id of "BT-S19-7 Solo", the same as "company_id" → Verified/Passed (Screenshot 3)
+
+Note:
+- The work order and invoice answers identify the customer by its id ("company_id", and "customer_id" for its contact); they have no field holding the customer's name, so "the id and name" in steps 1 and 2 can only be read as the id. The requirement says the customer fields "keep identifying the customer the work was for" (Bill To PRD v28, S19-R7), and they do. (Screenshots 1, 2)

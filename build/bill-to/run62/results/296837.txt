@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.
+- Title: the Public API accepts a Bill To contact as authorizer and refuses others → Verified/Passed (Screenshots 1, 3)
+- Step 1: setting the authorizer of S12289-20258 (BT-S19-13) to "BT-S19-13 Payer Contact" is accepted (answer 200) → Verified/Passed (Screenshot 1)
+- Step 2: the work order's authorizer is "BT-S19-13 Payer Contact" → Verified/Passed (Screenshot 2)
+- Step 3: setting it to "BT-S19-13 Other Contact" is refused (answer 422: "The authorizer (authorizer_contact_id) does not belong to the work order's customer (company_id) or to its Bill To.") → Verified/Passed (Screenshot 3)
+- Step 4: the authorizer is still "BT-S19-13 Payer Contact" → Verified/Passed (Screenshot 4)
