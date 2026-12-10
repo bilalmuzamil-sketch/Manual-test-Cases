@@ -39,7 +39,12 @@ await T(296757, async () => { const o = S['S10-8b'];
 
 await T(296767, async () => { const o = S['S11-6-1b'];
   await finance(`/workorders/${o.id}`); F(296767, 1, await finText()); await snap('finance', [{ loc: p.locator('main').getByText('$100.00').first(), text: 'Invoice $100.00' }, { loc: p.locator('main').getByText(/CM12289-4399|-\$20\.00|\$20\.00/).first(), text: '$20.00 credit' }], 'Work order S12289-20072 - Finance tab');
-  F(296767, 'menu', await kebab()); await p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }).first().click(); await p.waitForTimeout(2500);
+  // 10 Dec 2026: the Reverse menu item itself carries the refusal ("Reverse Credit CM-4399 ($20.00) has been applied. Remove the payment …"):
+  // picture the open menu with its box, record whether the item is disabled, then try the click (a disabled item does nothing)
+  F(296767, 'menu', await kebab()); const rv = p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse/ }).first();
+  F(296767, '2-item', { text: norm(await rv.innerText()), disabled: await rv.evaluate((e) => e.classList.contains('disabled') || e.getAttribute('aria-disabled') === 'true' || getComputedStyle(e).pointerEvents === 'none') });
+  await snap('reverse-menu', [{ loc: rv, kind: 'good', text: 'Reverse refused: "Credit CM-4399 ($20.00) has been applied. Remove the payment that used it ..."' }], 'Work order S12289-20072 - Finance tab, the invoice\'s menu');
+  await rv.click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(2500);
   if (await dlg().count()) { F(296767, '2-dialog', norm(await dlg().innerText()).slice(0, 400)); await snap('reverse-dialog', [{ loc: dlg(), text: 'Reverse' }], 'After Reverse'); const y = dlg().locator('button').filter({ hasText: /^\s*(Reverse|Yes|Confirm|OK)\s*$/i }).last(); if (await y.count()) { await y.click(); } }
   await p.waitForTimeout(900); F(296767, 2, { toasts: (await p.locator('.q-notification').allInnerTexts()).map(norm), dialog: norm(await dlg().innerText().catch(() => '')).slice(0, 400) }); await snap('refused', [{ loc: p.locator('.q-notification').first(), text: 'Refusal' }, { loc: dlg(), text: 'Refusal' }], 'Reverse refused');
   for (let i = 0; i < 3; i++) await p.keyboard.press('Escape'); await p.reload(); await p.waitForTimeout(6000); await p.locator('.q-tab', { hasText: 'Finance' }).first().click(); await p.waitForTimeout(5000);
