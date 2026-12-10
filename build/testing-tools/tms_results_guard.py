@@ -10,7 +10,8 @@ The snapshot records, for every entry of every run in scope: the case, its statu
 or changed status. A failure means: stop, report it to the QA lead, and restore before doing anything else.
 Read-only. Needs the TMS key (Rule 82: /tmp/tms/creds.json or TMS_API_KEY).
 """
-import json, os, sys
+import json, os, sys, threading
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bill-to-bv', 'tms'))
 from tms_client import TMS
 
@@ -26,17 +27,29 @@ def runs_for_section(t, root):
             yield from walk(c)
     secs = set(walk(find(t.tree(1))))
     cases = {c['id'] for s in secs for c in t.get_all('/projects/1/cases', {'section_id': s})}
-    out = []
-    for r in t.get_all('/projects/1/runs'):
-        if any(i['case_id'] in cases for i in t.get_all('/runs/%d/items' % r['id'])): out.append(r['id'])
-    return out
+    rids = [r['id'] for r in t.get_all('/projects/1/runs')]
+    with ThreadPoolExecutor(WORKERS) as ex:
+        hits = ex.map(lambda r: any(i['case_id'] in cases for i in _t().get_all('/runs/%d/items' % r)), rids)
+        return [r for r, h in zip(rids, hits) if h]
+
+_tl = threading.local()
+def _t():
+    # one client (one HTTP session) per worker thread; requests.Session is not shared across threads
+    if not hasattr(_tl, 't'): _tl.t = TMS()
+    return _tl.t
+
+WORKERS = int(os.environ.get('GUARD_WORKERS', '8'))  # parallel reads (2026-12-10: sequential took >30 min for 30 runs)
 
 def read(t, runs):
     snap = {}
-    for r in runs:
-        for it in t.get_all('/runs/%d/items' % r):
-            n = len(t.get_all('/run-items/%d/results' % it['id'])) if it.get('latest_result') else 0
-            snap['%d:%d' % (r, it['case_id'])] = {'status': it['current_status'], 'results': n}
+    with ThreadPoolExecutor(WORKERS) as ex:
+        per_run = list(ex.map(lambda r: (r, _t().get_all('/runs/%d/items' % r)), runs))
+        jobs = [(r, it) for r, its in per_run for it in its]
+        def one(job):
+            r, it = job
+            n = len(_t().get_all('/run-items/%d/results' % it['id'])) if it.get('latest_result') else 0
+            return '%d:%d' % (r, it['case_id']), {'status': it['current_status'], 'results': n}
+        for k, v in ex.map(one, jobs): snap[k] = v
     return snap
 
 def main(a):
