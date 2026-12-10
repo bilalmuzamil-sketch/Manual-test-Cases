@@ -7,6 +7,17 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (evening) — P7 answered "a": the portal tests stay staging tests; P8 done on staging's evidence
+
+- **P7 CLOSED (QA lead, 10 Dec: "a"):** the ten portal tests keep their "Staging - …" names, their staging-only HOLD and their folders.
+  Nothing changed in them for this answer.
+- **P8 DONE:** because they are staging tests, the button words were read on STAGING's portal: our own invoice INV-S2-43604 (customer
+  "Test-SV-12289 Portal Payer", deposit DEP-4879 applied) opened as "Test-SV-12289 Portal Contact" shows "Deposits applied (1)" and
+  **"Pay Now"** — same as the QA site. Step words 'Click "Pay".' → 'Click "Pay Now".' in C10000832 and C10000839 (Rule 102; Expected
+  untouched). Probe `build/bill-to-bv/staging-before/p53_portal_invoice_label.mjs`; script `build/bill-to-bv/apply/fix_1210_pay_now.py`;
+  log `build/bill-to-bv/apply/write-log-pay-now-2026-12-10.jsonl`.
+- **P6 still open** (who owns the testing).
+
 ## 2026-12-10 (afternoon, QA site sv12289) — Bill To customer portal walked on the QA site; P7 and P8 new; P6 still open
 
 - **Order (QA lead, 10 Dec):** use the Bill To QA site sv12289 (its avatar menu "Customer Portal New" opens a feature-branch
