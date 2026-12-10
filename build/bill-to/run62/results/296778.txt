@@ -1,0 +1,4 @@
+**Blocked at Step 2 (Screenshot 1)** — tested on the QA site qb1, 10 Dec 2026, signed in as a test user whose role has Customers View and View and Manage AP/AR Data but not Customers Create & Edit (role "ZZ BT NoCustCE").
+- **Step 2: the customer card has no edit icon for this user, so "Edit Customer" - and its "Delete" button, the only way to delete a customer - cannot be opened → Blocked (Screenshot 1)**
+- Step 1: the customer page of "BT-S12-9 Payer" opens → Verified/Passed (Screenshot 1)
+- The test needs a user who can delete customers without Customers Create & Edit; on this build deleting is only reachable through Edit Customer, which needs Create & Edit, so that user cannot be made. Put to the QA lead: if this is intended, the test cannot run as written; no ticket.

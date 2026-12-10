@@ -1,0 +1,13 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, Fort Worth Fleet Center).
+- Title: a part payment from the payer lowers only the payer's balance, everywhere → Verified/Passed (Screenshots 7-10)
+- Step 1: BT-TOT-2-1's invoice ($210.00) and BT-TOT-2-2's ($95.50) are listed → Verified/Passed (Screenshot 1)
+- Step 2: BT-TOT-2-1's invoice is ticked → Verified/Passed (Screenshot 2)
+- Step 3: the "New Customer Payment" window lists BT-TOT-2-1's invoice with "Payment amount" $210.00 → Verified/Passed (Screenshot 3)
+- Step 4: the payment amount shows $100.00 → Verified/Passed (Screenshot 4)
+- Step 5: the payment method (Cash) is picked → Verified/Passed (Screenshot 5)
+- Step 6: the payment is recorded ("The payment was saved") → Verified/Passed (Screenshot 6) - see Note
+- Step 7: BT-TOT-2-1 shows Balance $110.00 and BT-TOT-2-2 $95.50; together $205.50 → Verified/Passed (Screenshot 7)
+- Step 8: A/R Aging: "BT-TOT-2 Payer" $205.50, "BT-TOT-2 Branch" still $40.00 → Verified/Passed (Screenshot 8)
+- Step 9: the statement shows a balance of $205.50 → Verified/Passed (Screenshot 9)
+- Step 10: only BT-TOT-2-3's invoice is listed on "BT-TOT-2 Branch", Balance $40.00 → Verified/Passed (Screenshot 10)
+- Note: after saving, the app showed an orange notice "QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete." - about the QA site's QuickBooks connection, not the payment.
