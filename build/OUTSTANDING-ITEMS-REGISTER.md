@@ -11,7 +11,7 @@
 
 - Another session posted in thread C0CMD090CSH (ts 1796914448.097609): does the sv12289 portal build include the Bill To portal changes
   (Story 16)? It reports the same thing seen here (payer's contact does not see the bill-to invoice; the fleet's contact sees it with
-  "Pay Now"). No reply yet. That post does NOT ask about Accounting Hub not receiving invoices — still unasked (QA lead to decide who posts).
+  "Pay Now"). No reply yet. That post does NOT ask about Accounting Hub not receiving invoices — still unasked (QA lead to decide who posts). **POSTED 15:18 UTC on his "Yes post it in the same thread"** — thread reply ts 1796915876.600969 (https://shopview.slack.com/archives/C0CMD090CSH/p1796915876600969).
 - Hourly check re-armed for replies from Dipesh/Nikola on both questions (scheduled task "Bill To Slack thread - hourly check for
   Dipesh's replies", minute 33).
 
