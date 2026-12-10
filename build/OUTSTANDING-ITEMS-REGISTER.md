@@ -11,19 +11,26 @@
 - Done: one folder for the 26 tests to run on staging after the release (titles start "Staging - "), and one folder per reason for the
   held, blocked, retest and skipped tests (11 new folders). Held tests carry a plain "On hold: …" first line (ours) and every folder says
   why in its description. No result was lost in any run (all 7,698 run entries checked).
-- **Ask 1 — the run cannot show the new folders.** The Bill To run keeps each test under the folder it had when it was added; the only
-  refresh the system offers would wipe results. Options: accept it (titles already show "Staging - "); or ask whoever looks after the
-  test-case system to refresh folders without touching results. Recommendation: ask them; meanwhile nothing is lost.
-- **Ask 2 — 14 of Vladimir's tests passed but still say "not available on the build to test yet".** Left where they are. Options: you or
-  he changes the label to ready; or leave it.
-- **Ask 3 — four feature folders are now empty** (Customer portal, AccountingHub, Public API, Release day). Delete them, or keep them.
-- **Ask 4 — one Bill To test is not in the Bill To run**: the Public API credit-hold test in "Not in this release". Add it, or leave it out.
-- **Ask 5 — Rule 125 in the core section of the rule book** (the part every session is sure to read): it is full; adding it means
-  shortening another entry. Options: add it there, or keep it in the rule list only.
+- **Answered 10 Dec (all five asks closed):**
+  (1) "Let the run show the test cases in old folders then." — left as it is; titles already say "Staging - ".
+  (2) "If they passed then remove that line from them if doing that doesn't cause them to loose the results." — done for the 12 of
+  Vladimir's tests that are Passed in the Bill To run (the "14" in the ask was 12 when re-read live; the other two are Blocked and keep
+  the line, as do the five Untested or Retest ones). Only that line was removed; wording, steps and expected results are untouched.
+  Every result in every Bill To run was checked before and after: nothing lost.
+  (3) "…make sure that those tests dont go orphans neither they loose results neither we loose those tests." — the four empty folders
+  were KEPT, not deleted: deleting a folder leaves the run's entries pointing at a folder that no longer exists (seen 484 times in older
+  runs), and the Bill To run still lists 29 tests under these four (5 of them hold results). Each folder now says in plain words why it
+  is empty and kept.
+  (4) "I will follow your recommendation." — the Public API credit-hold test stays out of the Bill To run.
+  (5) "I will follow your recommendation." — Rule 125 now sits in the core section of the rule book (one line added to the existing
+  test-system bullet; two background notes there shortened, nothing dropped).
 ---REFERENCE--- Folders 10000192–10000202 under 10000025. Ask 2: C10005171–C10005174, C10005177, C10005178, C10005181–C10005186. Ask 3:
 10000040, 10000042, 10000044, 10000046. Ask 4: C10000869. Files: `build/bill-to-bv/apply/folders_1210.py`,
 `build/bill-to-bv/apply/write-log-folders-2026-12-10.jsonl`, `build/testing-tools/tms_results_guard.py`, Rule 125 in
-`build/rules/RULES-61-ONWARD.md`.
+`build/rules/RULES-61-ONWARD.md`. Answers: `build/bill-to-bv/staging-before/fix_1210_stale_marker.py` +
+`write-log-stale-marker-2026-12-10.jsonl` (C10005171–C10005174, C10005177, C10005178, C10005181–C10005186, v2 → v3);
+`build/bill-to-bv/apply/folders_1210_keep_empty.py` (folders 10000040/42/44/46, description only); CLAUDE.md §1 change in
+`build/rules/INTEGRITY.md`.
 
 ## 2026-12-10 — Bill To and Credit Terms: the QuickBooks package from ChatGPT is checked and written in
 - **Ask A (QuickBooks sign-in) and Ask B (Credit Terms snapshot): closed.** ChatGPT's package gave the QuickBooks copy of the Bill To
