@@ -1,0 +1,9 @@
+Failed at Step 1 (Screenshot 1).
+- Title: the asset tab toolbar stays on one line at 1600 with a search → Failed (Screenshot 1): "New" drops to a second line.
+- Step 1: at 1600 pixels, after typing "S-202" (the shared start of S12289-20221 and S12289-20222) the work orders of both "BT-D-60 Customer" and "BT-D-60 Customer Two" are listed → Verified/Passed (Screenshot 1)
+- Step 1: **the search box, Status and the Customer chip sit on one line, but "New" drops onto a second line under the chip → Failed (Screenshot 1)**
+- Fails against: PRD v28 S14-R2: "A "Customer" filter chip sits beside Status, defaulting to "All customers"." and the Bill To design file, page 7 (Asset Work Orders tab): Search, Status, "Customer: All customers" and New on one line.
+- Ticket: SV-14081 (https://shopview.atlassian.net/browse/SV-14081), status Open — this exact fault. Follow its status before re-testing Step 1.
+
+Note:
+- The work order numbers show on screen as "S12289-…"; the search matched them by "S-202". (Screenshot 1)

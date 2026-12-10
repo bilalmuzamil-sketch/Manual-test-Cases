@@ -1,0 +1,8 @@
+Failed at Step 1 (Screenshot 1).
+- Title: the asset Work Orders tab shows the Customer chip between Status and New → Verified/Passed (Screenshot 1), but the toolbar does not stay on one line (Steps 1 and 2).
+- Step 1: the tab lists both owners' work orders, oldest first (S12289-20215 for "BT-D-57 Earlier Owner", then S12289-20216 for "BT-D-57 Owner") → Verified/Passed (Screenshot 1)
+- Step 1: the toolbar reads Search, Status, then a chip with a building icon reading "Customer: All customers" with a down arrow → Verified/Passed (Screenshot 1)
+- Step 1: **"New" is not on the same line: at 1440 pixels it drops onto a second line under the chip → Failed (Screenshot 1)**
+- Step 2: **at 1536 pixels "New" is still on a second line → Failed (Screenshot 2)**
+- Fails against: PRD v28 S14-R2: "A "Customer" filter chip sits beside Status, defaulting to "All customers"." and the Bill To design file, page 7 (Asset Work Orders tab): Search, Status, "Customer: All customers" and New on one line.
+- Ticket: SV-14081 (https://shopview.atlassian.net/browse/SV-14081), status Open — the same fault. It describes 1600 pixels with text in Search; at 1440 and 1536 it already happens with Search empty. Follow its status before re-testing Steps 1 and 2.
