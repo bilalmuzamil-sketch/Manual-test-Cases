@@ -24,4 +24,6 @@ await R('S11-5', async () => { await C('BT-S11-5 Branch'); await C('BT-S11-5 Pay
 await R('S11-8', async () => { await C('BT-S11-8 Branch'); await C('BT-S11-8 Payer'); await J('S11-8', 'BT-S11-8 Branch', { pay: 'BT-S11-8 Payer', part: 40 }); });
 await R('S11-9', async () => { await C('BT-S11-9 Branch'); await C('BT-S11-9 Payer'); await J('S11-9', 'BT-S11-9 Branch', { pay: 'BT-S11-9 Payer', part: 40 }); });
 await R('S11-11', async () => { await C('BT-S11-11 Branch'); await C('BT-S11-11 Payer'); await J('S11-11', 'BT-S11-11 Branch', { pay: 'BT-S11-11 Payer', dep: 30 }); });
+await R('S11-12', async () => { await C('BT-S11-12 Branch'); await C('BT-S11-12 Payer'); await J('S11-12', 'BT-S11-12 Branch', { pay: 'BT-S11-12 Payer', dep: 30, part: 20 }); });
+await R('S11-14', async () => { await C('BT-S11-14 Branch'); await C('BT-S11-14 Payer'); await J('S11-14', 'BT-S11-14 Branch', { pay: 'BT-S11-14 Payer', dep: 30 }); });
 console.log('done'); process.exit(0);
