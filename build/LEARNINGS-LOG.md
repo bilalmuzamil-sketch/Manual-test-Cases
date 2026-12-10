@@ -1319,3 +1319,7 @@
 - QA lead: "every story defect/general bug which you create or have already created make sure that is also posted in the same slack thread". Four were missing (SV-14101, SV-14102, SV-14103, SV-14105); they were put in one draft in thread C0CMD090CSH/1796847075.296729 in the thread's one-line format (_Bill To_ – <key link> – summary / Story · Priority). Withdrawn OBSOLETE tickets are left out.
 - Filing a ticket is not finished until the thread draft carries it (read the thread first: posts are his own, so a ticket missing from the thread is a gap). General bugs say "(general bug, found while testing Bill To)" and have no Story line.
 - #bill-to #slack #defects → L0774
+
+## L0818 — 2026-12-10 — The QA sign-in from 18:10 UTC was still valid at 23:42 UTC
+- Cookies sent 10 Dec ~18:10 UTC (qb1/sv12289/Staging) still signed in at 23:42 UTC (`signin_check.mjs`: qb1 200 administrator). The "~23:40" end time was an estimate, and the saved cookies carry no expiry; judge only by `signin_check.mjs`, and say "estimate" whenever an end time is given to the QA lead.
+- #bill-to #sign-in → L0812
