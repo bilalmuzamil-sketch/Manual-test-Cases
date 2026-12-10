@@ -22,7 +22,7 @@
 - **For your record (Credit Terms):** ChatGPT marked the "nothing re-sent" test Blocked because one invoice was made, deleted and made again in
   QuickBooks on 7 Dec. ShopView's work order log shows a person (the shared Admin user) invoiced, reversed and re-invoiced that work order at
   those times — not the release. The result is yours to record.
----REFERENCE--- Bill To C10000846 (v10); Credit Terms C724099 (v9). Item 2: C10000841–C10000845, C10000847, C10001745, C10005346–C10005348
+---REFERENCE--- Bill To C10000846 (v10); Credit Terms C724099 (v9). Item 2: C10000841–C10000844, C10000847, C10001745, C10005346–C10005348
 (C10005189 is Vladimir's). Item 3: C10005180. Item 4: C10005354. Files: `build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md`,
 `build/credit-terms-bv/staging-before/BEFORE-VALUES-2026-12-03.md`, `build/bill-to-bv/staging-before/CHATGPT-REQUEST-2026-12-09-v2.md`.
 
