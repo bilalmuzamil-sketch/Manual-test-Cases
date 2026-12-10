@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; old invoice INV-S3-19838 of Fraser Valley Trucking, created Dec 7, 2026 at Fort Worth Fleet Center before the Bill To branch, modern design).
+- Title: an invoice from before the release prints the customer's current phone → Verified/Passed (Screenshots 2, 6)
+- Step 1: the customer page shows Phone 647-894-9474 (written down) → Verified/Passed (Screenshot 1)
+- Step 2: the old invoice's "BILL TO" block shows 647-894-9474 → Verified/Passed (Screenshot 2)
+- Steps 3 and 4: the customer page opens and Edit Customer opens → Verified/Passed (Screenshot 3)
+- Step 5: 555-0141 typed in the phone field; the field formats it as "(555) 014 - 1" (it takes 10-digit numbers) → Verified/Passed with the Note below (Screenshot 4)
+- Step 6: the window closes and the page shows "(555) 014 - 1" → Verified/Passed (Screenshot 5)
+- Step 7: the old invoice's "BILL TO" block now shows "(555) 014 - 1" - the customer's current phone, not the old one → Verified/Passed (Screenshot 6)
+- Steps 8 to 10: the phone set back and saved; the page shows "(647) 894 - 9474" → Verified/Passed (Screenshots 7, 8)
+- Note: the Phone field formats every number as (xxx) xxx - xxxx, so the test's 7-digit "555-0141" shows as "(555) 014 - 1", and the restored number is saved as "(647) 894 - 9474" rather than the old "647-894-9474". This is how the Edit Customer phone field already works; it does not touch what this test checks.

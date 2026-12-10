@@ -1,0 +1,102 @@
+{
+ "text": "New service Untitled schedule · will be service 1 close 1 Service name Name This is the name your customers see 2 Is this a compliance inspection? info_outline 3 Triggers and intervals info_outline Calendar info_outline Every arrow_drop_down arrow_drop_down months arrow_drop_down Distance Engine hours 4 Canned lines No lines on this service yet add Add canned lines Set up at Fort Worth Fleet Center, where this schedule was built. Other locations add the same work at their own rates. 5 Reminder schedule info_outline days before arrow_drop_down delete On the due date delete days after arrow_drop_down delete add Add reminder Cancel Add service",
+ "labels": [
+  "This is the name your customers see",
+  "Every arrow_drop_down",
+  "arrow_drop_down",
+  "months arrow_drop_down",
+  "",
+  "before arrow_drop_down",
+  "",
+  "after arrow_drop_down"
+ ],
+ "buttons": [
+  "close",
+  "add Add canned lines",
+  "delete",
+  "delete",
+  "delete",
+  "add Add reminder",
+  "Cancel",
+  "Add service"
+ ],
+ "inputs": [
+  {
+   "type": "text",
+   "aria": "Service name",
+   "ph": "e.g. PM-A, B Service, Lube",
+   "val": "",
+   "test": "input_maintenance_service_name"
+  },
+  {
+   "type": "checkbox",
+   "aria": null,
+   "ph": "",
+   "val": "on",
+   "test": "maintenance_service_compliance_toggle"
+  },
+  {
+   "type": "text",
+   "aria": "Calendar repeats",
+   "ph": "",
+   "val": "Every",
+   "test": "select_maintenance_interval_operator_calendar"
+  },
+  {
+   "type": "search",
+   "aria": "Calendar interval",
+   "ph": "Select",
+   "val": "",
+   "test": "select_maintenance_interval_value_calendar"
+  },
+  {
+   "type": "text",
+   "aria": "Calendar unit",
+   "ph": "",
+   "val": "months",
+   "test": "select_maintenance_interval_unit"
+  },
+  {
+   "type": "checkbox",
+   "aria": null,
+   "ph": "",
+   "val": "on",
+   "test": "maintenance_trigger_mileage"
+  },
+  {
+   "type": "checkbox",
+   "aria": null,
+   "ph": "",
+   "val": "on",
+   "test": "maintenance_trigger_hours"
+  },
+  {
+   "type": "text",
+   "aria": "Days",
+   "ph": "",
+   "val": "14",
+   "test": "input_maintenance_reminder_days_0"
+  },
+  {
+   "type": "text",
+   "aria": "Before or after the due date",
+   "ph": "",
+   "val": "before",
+   "test": "select_maintenance_reminder_direction_0"
+  },
+  {
+   "type": "text",
+   "aria": "Days",
+   "ph": "",
+   "val": "7",
+   "test": "input_maintenance_reminder_days_2"
+  },
+  {
+   "type": "text",
+   "aria": "Before or after the due date",
+   "ph": "",
+   "val": "after",
+   "test": "select_maintenance_reminder_direction_2"
+  }
+ ]
+}

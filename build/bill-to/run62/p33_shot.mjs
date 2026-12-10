@@ -1,0 +1,2 @@
+// p33_shot.mjs — 10 Dec 2026: picture of a customer page (CUST id) into OUT — used for 296705's restored phone.
+import { ui } from './btui.mjs'; const u = await ui(); await u.custPage(process.env.CUST); await u.p.waitForTimeout(2000); await u.p.screenshot({ path: process.env.OUT }); console.log((await u.p.locator('main .q-card').first().innerText()).replace(/\s+/g, ' ').slice(0, 200)); await u.close?.(); process.exit(0);

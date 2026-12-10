@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026, legacy design on (Screenshot 5); BT-S7-22 Branch has phone 555-0221 and BT-S7-22 Payer 555-0222).
+- Title: on the legacy design the invoice's Bill To block prints no phone → Verified/Passed (Screenshot 4)
+- Step 1: work order BT-S7-22 (S12289-20022) opens for "BT-S7-22 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: the Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 2)
+- Step 3: clicking "Create Invoice" creates invoice INV-S12289-20022 → Verified/Passed (Screenshot 3)
+- Step 4: the "Bill To" block shows "BT-S7-22 Payer", "BT-S7-22 Payer Road", Calgary → Verified/Passed (Screenshot 4)
+- Step 4: no phone number in the "Bill To" block - neither 555-0222 (payer) nor 555-0221 (branch) appears anywhere on the invoice → Verified/Passed (Screenshot 4)
+- Note: right after "Create Invoice" the app opens the "New Customer Payment" window by itself (Screenshot 3), so the print was taken from the Finance tab a few minutes later.
+- Note: with no province or postal code on file, the legacy Bill To block prints "Calgary," with a trailing comma, while the Customer block prints "Calgary" (Screenshot 4). Not what this test checks; reported to the QA lead, no ticket.
