@@ -1,0 +1,12 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because Edit Customer shows a saved Address 2 with its x, keeps an empty Address 2 hidden behind the + ("Add Address 2"), and shows "Bill Invoices To: This Customer" for both customers.
+- Title: Edit Customer shows Bill Invoices To and hides an empty Address 2 → Passed (Screenshots 2, 5, 9)
+- Step 1: the customer page of "BT-REL-6 Two Lines" opens → Verified/Passed (Screenshot 1)
+- Step 2: Address 2 shows "Suite 200 BT-REL-6" with an x beside it; "Bill Invoices To" reads "This Customer" → Verified/Passed (Screenshot 2)
+- Step 3: the window closes → Verified/Passed (Screenshot 3)
+- Step 4: the customer page of "BT-REL-6 One Line" opens → Verified/Passed (Screenshot 4)
+- Step 5: Address 2 is hidden, a + shows beside Address 1; "Bill Invoices To" reads "This Customer" → Verified/Passed (Screenshot 5)
+- Step 6: the tooltip reads "Add Address 2" → Verified/Passed (Screenshot 6)
+- Step 7: an empty Address 2 field shows → Verified/Passed (Screenshot 7)
+- Step 8: the window closes (after the app's "Are you sure you want to close this dialog?" — Close) → Verified/Passed (Screenshot 8)
+- Step 9: Address 2 is hidden again behind the +: nothing was saved → Verified/Passed (Screenshot 9)
+Note: run on the QA site with customers made for the test, as the set-up allows away from production.
