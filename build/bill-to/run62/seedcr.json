@@ -397,6 +397,48 @@
   "number": "S12289-20073",
   "status": "Approved",
   "bill_to": null,
-  "done": true
+  "done": true,
+  "complete": 400,
+  "rounds": [
+   "markReviewed",
+   "dlg:Pick All",
+   "dlg:Complete All Lines",
+   "markReviewed",
+   "createInvoice"
+  ],
+  "inv": {
+   "status": "Invoiced",
+   "total": "50.00",
+   "parts": 50,
+   "labour": 0,
+   "tax": "0.00",
+   "supplies": 0,
+   "balance": 50,
+   "bill_to": null
+  },
+  "credit": {
+   "steps": [],
+   "menu": [
+    "Reverse",
+    "Issue Credit"
+   ],
+   "window": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total AF25551 AIR FILTER $50.00 1 $ $50.00 Subtotal:$50.00 Tax: $0.00 Total:$50.00 Cancel Issue Credit",
+   "boxes": 3,
+   "ready": "Issue Credit close event Credit Date Parts are being returned Outcome Issue Store Credit Issue Refund Reason Parts to return Part Number Description Sell Price Qty Available For Credit Qty To Credit Restocking Fee Total AF25551 AIR FILTER $50.00 1 $ $50.00 Subtotal:$50.00 Tax: $0.00 Total:$50.00 Cancel Issue Credit",
+   "btn": 1,
+   "posts": [
+    {
+     "url": "/api/credit-memos",
+     "st": 201,
+     "body": "{\"data\":{\"creditMemoId\":\"cb354809-9449-41f5-ae6f-8c8dcfa200bb\",\"creditNumber\":\"CM-4402\",\"totalAmount\":5000,\"openBalance\":5000,\"status\":\"open\",\"refundPaymentId\":null}}"
+    },
+    {
+     "url": "/g/collect?v=2&tid=G-CMYCXL13C9&gtm=45je6c81v9250300735za200zd9250300735xf1&_p=1796880708976&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=427264843.1796880683&frm=0&ngs=1&pscdl=noapi&rcb=14&sr=1440x900&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.36%7CNot.A%252FBrand%3B24.0.0.0%7CHeadlessChrome%3B158.0.8127.36&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=4&tag_exp=115938466~115938468~120213116~120385423~124706729~124706737~124896445&sid=1796880683&sct=1&seg=1&dl=https%3A%2F%2Fqb1.qa.shopview.com%2Fworkorders%2F454fd14d-732b-48e8-8c59-f90fe86f7963%2Ffinance&dt=S12289-20073%20-%20BT-S10-8C%20Self%20%7C%20Work%20Order%20%7C%20ShopView&uid=c11edf44-40cc-4370-b5a0-f8a5be331cdb&en=credit_memo_issue&_ee=1&ep.debug_mode=true&ep.page_type=customers&ep.element_type=button&ep.element_location=dialog&ep.element_label=issue_store_credit&_et=12080&tfd=29921",
+     "st": 204,
+     "body": ""
+    }
+   ],
+   "done": true
+  }
  }
 }
