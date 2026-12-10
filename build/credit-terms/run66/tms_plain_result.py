@@ -3,7 +3,7 @@ QA lead 9 Dec: "I want the results to be simple and human understandable just by
 result-edit route (PATCH/PUT /results/<id> → 404), so a clearer comment is posted as a NEW result on top. Usage:
   python3 tms_plain_result.py <run_item_id> <passed|blocked|failed|retest> <comment.txt> <version> pic1.png [pic2.png …]"""
 import json, subprocess, sys
-ST = {'passed': 1, 'blocked': 2, 'retest': 4, 'failed': 5}
+ST = {'passed': 1, 'blocked': 2, 'retest': 4, 'failed': 5, 'skipped': 6}  # 6 = Skipped: a test retired on the QA lead's decision (10 Dec 2026)
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 def c(a):
     r = subprocess.run(['curl', '-s', '--max-time', '60', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True)

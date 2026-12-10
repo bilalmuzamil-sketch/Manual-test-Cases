@@ -1,9 +1,7 @@
-Failed at Step 3 (Screenshot 3).
-- Title: "Bill Invoices To" lists this customer first and narrows as you type → Verified/Passed (Screenshots 3, 4, 5), but the list after it is not A to Z (Step 3).
-- Step 1: the card shows "Bill Invoices To" with "BT-S1-2 Payer" and "Change" → Verified/Passed (Screenshot 1)
-- Step 2: "Change" opens the "Bill Invoices To" window → Verified/Passed (Screenshot 2)
-- Step 3: the first option reads "BT-S1-2 Branch (this customer)" → Verified/Passed. The rest should be A to Z, but "BT-S1-2 Payer" (the current pick) is placed second, before "Abbey Custom Harvesting" → Failed (Screenshot 3)
-- Step 4: after typing "BT-S1-2", "BT-S1-2 Branch (this customer)" stays first and "BT-S1-2 Payer" is listed and highlighted → Verified/Passed (Screenshot 4)
-- Step 5: after replacing the text with "Zephyrine", only "BT-S1-2 Branch (this customer)" then "BT-S1-2 Zephyrine Fleet" are listed → Verified/Passed (Screenshot 5)
-- Fails against: Bill To design file, page 1, Edit Customer "Open" board: "The list opens with "Buda Truck Repair (this customer)" first, then customers A to Z. The current pick, "A & J Truck & Trailer Repair", is highlighted in its A to Z place." (Step 3)
-- Ticket: SV-14073 (https://shopview.atlassian.net/browse/SV-14073), status Open. Follow its status before re-testing Step 3.
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:10 UTC). The test's expected result for step 3 was corrected on the QA lead's decision of 10 Dec 2026, so that it follows the PRD's own rule; a tester now passes it from the steps alone.
+- Title: Bill Invoices To lists this customer first and narrows as you type → Verified/Passed (Screenshots 3, 4, 5)
+- Step 1: the left card shows "Bill Invoices To" with "BT-S1-2 Payer" and "Change" → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill Invoices To" window opens → Verified/Passed (Screenshot 2)
+- Step 3: the first option reads "BT-S1-2 Branch (this customer)"; the current pick "BT-S1-2 Payer" is listed second because this site has about 2,100 customers and it is not among the first 50 names; the other customers follow A to Z → Verified/Passed (Screenshot 3)
+- Step 4: after typing "BT-S1-2", "BT-S1-2 Branch (this customer)" stays first and "BT-S1-2 Payer" is listed and highlighted as the current pick → Verified/Passed (Screenshot 4)
+- Step 5: after "Zephyrine", the list shows "BT-S1-2 Branch (this customer)" first, then "BT-S1-2 Zephyrine Fleet"; every name listed contains "Zephyrine" (two other tests' Zephyrine customers are listed after it) → Verified/Passed (Screenshot 5)

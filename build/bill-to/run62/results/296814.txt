@@ -1,9 +1,6 @@
-Failed at Step 3 (Screenshot 3).
-- Title: the Unexported report keeps a long QuickBooks customer name inside its row → Failed (Screenshot 3): the reason stays in its cell, but the long name widens the report and pushes the last columns off the screen.
+Passed (QA site qb1, 10 Dec 2026, window 1440 pixels wide; steps 1 to 3 first run on build v26.48.3-eb29626, steps 3 and 4 seen again on build v26.48.3-8cd0422 ~19:20 UTC). The test was reworded on the QA lead's decision of 10 Dec 2026 (a long name may widen the report if a sideways scroll inside the table shows every column), so a tester now passes it from the steps alone.
+- Title: the Unexported report keeps a long QuickBooks customer name inside its row → Verified/Passed (Screenshots 3, 5, 6)
 - Step 1: work order BT-S17-7 (S12289-20270) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 1)
-- Step 2: the invoice is created, billed to BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest → Verified/Passed (Screenshot 2)
-- Step 3: S12289-20270 is listed with the reason "QuickBooks customer BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest is already linked to another ShopView customer." (cut with "…" in its cell, full on hover), and the reason does not cover the next column or the row below → Verified/Passed (Screenshots 3, 4)
-- Step 3: **every column visible → Failed (Screenshot 3): at 1440 pixels wide the long name in the Customer column stretches the table, so the "Export" buttons are cut off and the "Mark As Exported" column is off the screen (header reads "Export Mar"). Before this row existed the same report fitted (Screenshot 3 of 296808).**
-- Fails against: this test's own expected result ("every column of the report is visible"). The PRD (v28) says nothing about this report's layout.
-- No ticket: the report table was not changed by Bill To; any long customer name does this. Put to the QA lead first.
-- Note: the twin was made by renaming the customer inside QuickBooks (a ShopView rename also renames the QuickBooks customer); the set-up wording will be corrected.
+- Step 2: the invoice is created, billed to "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" → Verified/Passed (Screenshot 2)
+- Step 3: S12289-20270 is listed with the reason "QuickBooks customer BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest is already linked to another ShopView customer." (cut with "…" in its cell, full on hover); the reason stays in its cell and does not cover the next column or the row below; the last columns start beyond the table's right edge → Verified/Passed (Screenshots 3, 4, 5)
+- Step 4: after scrolling the table sideways to its right edge, every column shows, including "Mark As Exported", and the row's "Export" and "Mark As Exported" buttons show in full → Verified/Passed (Screenshot 6)

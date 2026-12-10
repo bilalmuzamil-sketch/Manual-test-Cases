@@ -1,0 +1,18 @@
+{
+ "expected": [
+  [
+   "<li>The first option reads &#34;BT-S1-2 Branch (this customer)&#34;, followed by customers A to Z.</li>",
+   "<li>The first option reads &#34;BT-S1-2 Branch (this customer)&#34;, followed by the other customers A to Z. The current pick, &#34;BT-S1-2 Payer&#34;, is either in its A to Z place or, when it is not among the first 50 names (as on a site with many customers), listed second, right after &#34;BT-S1-2 Branch (this customer)&#34;.</li><li>Source: Bill To PRD v29, Story 3, S3-R3: &#34;The current Bill To sits in its A to Z place; when it is not among the first 50 matches, it is listed second so the field can show its name.&#34; QA lead decision, 10 Dec 2026: this applies to the Bill Invoices To field too.</li>"
+  ],
+  [
+   "<p>Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.</p>",
+   "<p>Last checked against build v26.48.3-8cd0422 (QA site qb1) on 12/10/2026.</p>"
+  ]
+ ],
+ "preconditions": [
+  [
+   " No other customer&#039;s name contains &#34;Zephyrine&#34;.",
+   " Other customers whose names contain &#34;Zephyrine&#34; may exist; they may be listed in step 5 too."
+  ]
+ ]
+}
