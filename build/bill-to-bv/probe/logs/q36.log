@@ -1,0 +1,67 @@
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422
+ASSET LISTED true
+ASSET made
+WO https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20283 Estimate date: Dec 10, 2026 ADDRESSES BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7
+01-finance-before https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1864
+FINANCE S12289-20283 Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20283 Estimate date: Dec 10, 2026 A
+DEPOSIT WINDOW Create Deposit close event Deposit Date Payment Method arrow_drop_down $ Deposit Amount Reference Number Memo Cancel Collect In Portal Record Deposit
+BUTTONS ["close","Cancel","Collect In Portal","Record Deposit"]
+02-deposit-window https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 149
+COLLECT IN PORTAL 1 true Create Deposit close event Deposit Date Payment Method arrow_drop_down $ Deposit Amount Reference Number Memo Cancel Collect In Portal Record Deposit
+03-deposit-filled https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 149
+PORTAL PAGE new tab https://shopview-portal-feature-branch-xn74b9.laravel.cloud/deposits
+COLLECT DEPOSIT WINDOW 
+AFTER CONTINUE ONLINE https://shopview-portal-feature-branch-xn74b9.laravel.cloud/deposits 
+CHECKOUT WINDOW Close Choose a payment method 💳 Card Total charge $25.00 Back Continue to checkout
+CHECKOUT PAGE same tab checkout.stripe.com (test-mode session) Back shopview.c Sandbox Deposit - Work Order #S12289-20283 CA$25.00 Deposit to Iron Ridge Truck & Trailer Repair Powered by Terms Privacy
+FRAME HOSTS ["checkout.stripe.com","js.stripe.com","pay.google.com","m.stripe.network","b.stripecdn.com","newassets.hcaptcha.com"]
+PORTAL BUTTONS []
+NAME false
+NAME SET true
+ZIP SET true
+FILLED card true exp true cvc true zip true
+CHECKOUT BUTTONS []
+FRAME checkout.stripe.com buttons 0 []
+FRAME js.stripe.com buttons 0 []
+FRAME js.stripe.com buttons 0 []
+FRAME js.stripe.com buttons 2 ["","Pay"]
+FRAME js.stripe.com buttons 0 []
+FRAME pay.google.com buttons 0 []
+FRAME js.stripe.com buttons 0 []
+FRAME m.stripe.network buttons 0 []
+FRAME b.stripecdn.com buttons 2 ["",""]
+FRAME js.stripe.com buttons 0 []
+FRAME b.stripecdn.com buttons 0 []
+FRAME newassets.hcaptcha.com buttons 6 ["Verify","EN","","","",""]
+FRAME newassets.hcaptcha.com buttons 0 []
+PAY BUTTON Pay
+PAY BOX {"x":880,"y":657.328125,"width":380,"height":52.09375}
+AFTER PAY shopview-portal-feature-branch-xn74b9.laravel.cloud Customer Portal Invoices Deposits Service Requests Contacts Settings Payments by ShopView Payments Disputes Payouts Payment Methods Quick Charge Settings: Point of Sale Settings: Payments AS Admin ShopView Toggle Sidebar Deposits Collect Deposit Deposit Recorded The deposit is now in ShopView and shows in the list below. Dismiss Ctrl+K Unspent only Held on open work orders and part sales: $1,206.59 Deposit Collected WO / Sale # Status Type Customer Amount Applied Unapplied Method Actions DEP-5088 Dec 10, 2026 S12289-20283 Held Work Order Test-SV-12289 PV Payer $25.00 - $25.00 Online DEP-5087 Dec 10, 2026 S12289-20180 Held Work Order BT-D-31 Customer $10.00 - $10.00 CASH DEP-5086 Dec 10, 2026
+04-after-complete https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines 1388
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines
+05-FAIL-invoice https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1911
+FINANCE AFTER Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20283 Estimate date: Dec 10, 2026 ADDRESSES BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV PAYER UNIT VIN / SERIAL TSV12289908089570 Work Order S12289-20283 Terms COD WORK SUMMARY 01 Test-SV-12289 PV self-billed line Line total $100.00 SUMMARY Labor $0.00 Parts $100.00 Subtotal $100.00 GST (5%) $5.00 Total $105.00
+06-finance-after https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1911
+RECORDS {"wo":"https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines","number":"S12289-20283","paidAt":"2026-12-10T13:11:56.733Z","paid":true}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20283 Estimate date: Dec 10, 2026 ADDRESSES BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7
+01-finance-before https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1911
+ALREADY PAID
+COMPLETE DLG Tech stories close S12289-20283 · Test-SV-12289 PV Payer Contact Tech stories (1) chevron_right Missing Details (1) Test-SV-12289 PV self-billed line Tech Story 0 Cancel
+COMPLETE DLG Missing Details close S12289-20283 · Test-SV-12289 PV Payer Contact check Tech stories chevron_right Missing Details (1) Mileage Cancel Complete All Lines
+BTN DISABLED false
+NOTES check_circle Work order sent to review. Close
+02-after-complete https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines 1458
+AFTER REVIEW Lines (1) Parts Notes Stats Finance more_vert Customer PO event Invoice Date get_app email how_to_reg print settings Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 5
+INVOICE ATTEMPT 1 invoiced
+INVOICED {"number":"S12289-20283","invoice":"INV-S12289-20283","invoiceDate":"Dec 10, 2026","dueDate":"Dec 10, 2026"} Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings more_vert New Payment Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Invoice: INV-S12289-20283 Invoice date: Dec 10, 2026 Due date: Dec 10, 2026 ADDRESSES BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV PAYER UNIT MILEAGE 1,000 VIN / SERIAL TSV12289908089570 Work Order S12289-20283 Terms COD WORK PERFORMED 01 Test-SV-12289 PV 
+03-finance-invoiced https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1896
+FINANCE AFTER Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email how_to_reg print settings more_vert New Payment
+04-finance-after https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/finance 1896
+RECORDS {"wo":"https://sv12289.qa.shopview.com/workorders/e582f052-552d-4f30-9861-cb2c23e9a0f0/lines","number":"S12289-20283","paidAt":"2026-12-10T13:11:56.733Z","paid":true,"invoice":"INV-S12289-20283","invoiceDate":"Dec 10, 2026","dueDate":"Dec 10, 2026","invoiced":true}

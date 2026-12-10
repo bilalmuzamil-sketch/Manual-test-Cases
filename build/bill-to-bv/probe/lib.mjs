@@ -1,7 +1,7 @@
 // Probe helpers for Bill To build verification on QA site qb1 (build v26.48.3-eb29626).
 import { boot } from '/home/user/Manual-test-Cases/build/testing-tools/qa-branch-boot.mjs';
 import fs from 'fs';
-export const BR = 'qb1';
+export const BR = process.env.BR || 'qb1'; // 10 Dec 2026: BR=sv12289 for the customer portal (same backend and database as qb1)
 export const A = `https://${BR}.qa.shopview.com`;
 export async function start(OUT, route = '/customers', key = 'admin') {
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync('logs', { recursive: true }); const _log = console.log; console.log = (...a) => { _log(...a); fs.appendFileSync(`logs/${OUT}.log`, a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n'); }; const r = await boot(BR, route, key); const page = r.page; page.setDefaultTimeout(12000);

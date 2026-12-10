@@ -1,0 +1,150 @@
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PORTAL BOX true
+CONTACTS First Name arrow_drop_up Last Name arrow_drop_up Title arrow_drop_up Phone Number arrow_drop_up Mobile E-Mail Address arrow_drop_up Number of Assets arrow_drop_up Number of Invoices arrow_drop_up Customer Portal Access arrow_drop_up Test-SV-12289 PV Payer Contact - - - <alias> 0 0 Yes edit_note
+PAYER CONTACT made
+BILL INVOICES TO FIELD 1 Bill Invoices To This Customer arrow_drop_down
+BILL TO OPTIONS []
+FAIL fleet locator.click: Timeout 12000ms exceeded.
+01-FAIL-fleet https://sv12289.qa.shopview.com/customers 304
+FAIL wo page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+02-FAIL-wo https://sv12289.qa.shopview.com/customers 304
+FAIL invoice Cannot read properties of undefined (reading 'replace')
+03-FAIL-invoice https://sv12289.qa.shopview.com/customers 304
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+BILL INVOICES TO FIELD 1 Bill Invoices To This Customer arrow_drop_down
+BILL TO OPTIONS ["Test-SV-12289 PV Fleet (this customer)","Test-SV-12289 PV Payer"]
+BILL INVOICES TO NOW Bill Invoices To Test-SV-12289 PV Payer arrow_drop_down
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 0 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts Assets Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact First Name arro
+CONTACTS First Name arrow_drop_up Last Name arrow_drop_up Title arrow_drop_up Phone Number arrow_drop_up Mobile E-Mail Address arrow_drop_up Number of Assets arrow_drop_up Number of Invoices arrow_drop_up Customer Portal Access arrow_drop_up Test-SV-12289 PV Fleet Contact - - - - 0 0 No edit_note
+FLEET CONTACT made
+ASSET LISTED true
+ASSET made
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20282 Estimate date: Dec 10, 2026 ADDRESSES CUSTOMER Test-SV-12289 PV Fleet BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV UNI
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1845
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+02-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1864
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines","number":"S12289-20282"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Create Invoice Estimate/Invoice
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1845
+FINISH DLG Tech stories close S12289-20282 · Test-SV-12289 PV Fleet Contact Tech stories (1) chevron_right Missing Details (1) Test-SV-12289 PV line Tech Story 0 Cancel
+FINISH DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact check Tech stories chevron_right Missing Details (1) Mileage Mileage is a required field Cancel Complete All Lines
+FINISH DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact check Tech stories chevron_right Missing Details (1) Mileage Mileage is a required field Cancel Complete All Lines
+FINISH DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact check Tech stories chevron_right Missing Details (1) Mileage Mileage is a required field Cancel Complete All Lines
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1595
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+03-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Create Invoice Estimate/Invoice
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1514
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+03-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20282 Estimate date: Dec 10, 2026 ADDRESSES CUSTOMER Test-SV-12289 PV Fleet BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV UNI
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1514
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+03-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines","number":"S12289-20282"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20282 Estimate date: Dec 10, 2026 ADDRESSES CUSTOMER Test-SV-12289 PV Fleet BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV UNI
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+COMPLETE DLG Missing Details close S12289-20282 · Test-SV-12289 PV Fleet Contact Mileage Cancel Complete All Lines
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1514
+INVOICE ATTEMPT 1 NOT invoiced
+INVOICE ATTEMPT 2 NOT invoiced
+INVOICE ATTEMPT 3 NOT invoiced
+FAIL invoice invoice not created: https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+03-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1937
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines","number":"S12289-20282"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Mark Reviewed Estimate/Invoice
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1925
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1409
+FAIL invoice locator.scrollIntoViewIfNeeded: Timeout 12000ms exceeded.
+03-FAIL-invoice https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1944
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines"}
+SITE https://sv12289.qa.shopview.com VERSION v26.48.3-8cd0422 LOCATION notifications Fort Worth Fleet Center AS
+PAYER https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca
+PAYER CONTACT exists
+FLEET https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f
+FLEET LEFT PANEL Test-SV-12289 PV Fleet edit_note Sales Representative Unassigned Bill Invoices To Test-SV-12289 PV Payer Change Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments Deposits Fees & Discounts (0) search Search New Contact Fir
+FLEET CONTACT exists
+ASSET exists
+WO https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines
+FINANCE BEFORE Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings Add Deposit Mark Reviewed Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Estimate: EST-S12289-20282 Estimate date: Dec 10, 2026 ADDRESSES CUSTOMER Test-SV-12289 PV Fleet BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV UNIT
+01-finance-before https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1944
+02-after-complete https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines 1409
+AFTER REVIEW Lines (1) Parts Notes Stats Finance more_vert Customer PO event Invoice Date get_app email print settings Create Invoice Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Dan
+AFTER CREATE INVOICE DLG New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20282 Today Today $105.00 $ Amount to credit: $ Payment amount: $105.00 Make Payment
+INVOICE ATTEMPT 1 invoiced
+INVOICED {"number":"S12289-20282","invoice":"INV-S12289-20282","invoiceDate":"Dec 10, 2026","dueDate":"Dec 10, 2026"} Lines (1) Parts Notes Stats Finance more_vert Customer PO get_app email print settings more_vert New Payment Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Invoice: INV-S12289-20282 Invoice date: Dec 10, 2026 Due date: Dec 10, 2026 ADDRESSES CUSTOMER Test-SV-12289 PV Fleet BILL TO Test-SV-12289 PV Payer REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 ASSET 2020 UNIT TEST-SV-12289 PV UNIT MILEAGE 1,000 VIN / SERIAL TSV12289906581647 Work Order S12289-20282 Terms COD WORK PERFORMED 01 Te
+03-finance-invoiced https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/finance 1852
+RECORDS {"payer":"https://sv12289.qa.shopview.com/customers/807890e0-5df0-4de8-a28d-42eb393ec9ca","fleet":"https://sv12289.qa.shopview.com/customers/63273bfd-683f-4c17-851a-559d3a96075f","wo":"https://sv12289.qa.shopview.com/workorders/0c1e37cf-8a90-4b7a-a827-051695f04b57/lines","number":"S12289-20282","invoice":"INV-S12289-20282","invoiceDate":"Dec 10, 2026","dueDate":"Dec 10, 2026","invoiced":true}
