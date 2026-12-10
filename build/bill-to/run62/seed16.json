@@ -27,7 +27,7 @@
   "bill_to_id": "1730d0f1-3b83-4f7c-b152-f19bb86c8851"
  },
  "lastUnexported": {
-  "at": "2026-12-10T13:19:57.702Z",
+  "at": "2026-12-10T13:35:04.738Z",
   "status": 200,
   "rows": [
    {
@@ -37,8 +37,18 @@
    },
    {
     "type": "customer_invoice_create",
-    "number": "S12289-20285",
+    "number": "S12289-20300",
     "customer": "BT-S17-11 Twin Fleet"
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S12289-20270",
+    "customer": "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest"
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S12289-20260",
+    "customer": "BT-S17-3 Twin Fleet"
    },
    {
     "type": "customer_update",
@@ -359,19 +369,6 @@
   "bill_to": "BT-S17-1 Payer",
   "done": true
  },
- "BT-S17-9": {
-  "id": "6b0b761c-facb-48bc-a6d5-c7f02065da2f",
-  "bt": 200,
-  "line": 201,
-  "cp": 201,
-  "number": "S12289-20274",
-  "status": "Complete",
-  "bill_to": "BT-S17-9 Twin Fleet",
-  "invoice_id": "",
-  "balance": 100,
-  "acct": "174da0e8-e829-4a56-86e4-6b0579f3ccca",
-  "done": true
- },
  "BT-S17-10-1": {
   "id": "8edd46d5-d112-44db-b110-b9ab1a425f04",
   "bt": 200,
@@ -587,7 +584,26 @@
   "acct": "091d7572-74f8-4566-a6e3-6a6f152002c0",
   "done": true
  },
- "BT-S17-11": {
+ "twinfix2": {
+  "inv101": {
+   "status": 201
+  }
+ },
+ "fix815": {
+  "balance": 0,
+  "rev": 400,
+  "cleared": [
+   [
+    "customer_payment_create",
+    200
+   ],
+   [
+    "customer_invoice_create",
+    200
+   ]
+  ]
+ },
+ "BT-S17-11 old2": {
   "id": "9b2bbdc8-8a09-4dab-a7ec-74b7e5e813c1",
   "bt": 200,
   "line": 201,
@@ -607,9 +623,58 @@
    "amt": 100
   }
  },
- "twinfix2": {
-  "inv101": {
+ "BT-S17-11": {
+  "id": "79716081-a7e8-41a8-94cb-cbcb9f0d60e2",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "inv": {
    "status": 201
+  },
+  "number": "S12289-20300",
+  "status": "Invoiced",
+  "bill_to": "BT-S17-11 Twin Fleet",
+  "invoice_id": "f6eed951-064a-4705-8efd-d1277a5d7d32",
+  "balance": 100,
+  "acct": "34a22e83-aa1f-4871-a100-7c3b26776284",
+  "done": true,
+  "pay": {
+   "status": 201,
+   "amt": 100
   }
+ },
+ "fix817": {
+  "cleared": [
+   [
+    "customer_invoice_create",
+    200
+   ]
+  ]
+ },
+ "BT-S17-9 old": {
+  "id": "6b0b761c-facb-48bc-a6d5-c7f02065da2f",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "number": "S12289-20274",
+  "status": "Paid",
+  "bill_to": "BT-S17-9 Twin Fleet",
+  "invoice_id": "97d81463-1b05-4d35-acbe-e8b1325fb672",
+  "balance": 100,
+  "acct": "174da0e8-e829-4a56-86e4-6b0579f3ccca",
+  "done": true
+ },
+ "BT-S17-9": {
+  "id": "c8a65c27-fa96-4ab1-aeb1-d59f2be57a18",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "number": "S12289-20301",
+  "status": "Complete",
+  "bill_to": "BT-S17-9 Twin Fleet",
+  "invoice_id": "",
+  "balance": 100,
+  "acct": "174da0e8-e829-4a56-86e4-6b0579f3ccca",
+  "done": true
  }
 }

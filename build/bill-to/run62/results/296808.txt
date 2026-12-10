@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in the QuickBooks sandbox company "QA 1 CA", 10 Dec 2026).
+- Title: an invoice billed to a name twin is not sent to QuickBooks and waits on the Unexported report → Verified/Passed (Screenshots 3, 4, 7)
+- Step 1: work order BT-S17-3 (S12289-20260) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 1)
+- Step 2: the invoice is created in ShopView, billed to BT-S17-3 Twin Fleet → Verified/Passed (Screenshot 2)
+- Step 3: the QB Unexported report lists S12289-20260 for BT-S17-3 Twin Fleet with the reason "QuickBooks customer BT-S17-3 Twin Fleet is already linked to another ShopView customer." (the cell cuts it with "…"; hovering shows it in full) → Verified/Passed (Screenshots 3, 7)
+- Step 4: in QuickBooks the search for S12289-20260 says "No results found" → Verified/Passed (Screenshot 4)
+- Step 5: the QuickBooks customer "BT-S17-3 Twin Fleet" (the Owner's record) lists only S12289-20261, its own earlier invoice; no invoice for S12289-20260 → Verified/Passed (Screenshots 5, 6)
+- Note: the twin was made by renaming the customer INSIDE QuickBooks. The set-up step "How to reach it" (rename it in ShopView) does not make a twin: renaming a linked ShopView customer also renames its QuickBooks customer. That set-up wording will be corrected.

@@ -67,6 +67,16 @@ if (run('twinfix') && !S.twinfix) { const o = {};
 if (run('twinfix2') && !S.twinfix2) { const o = {}; const w = await view(a, S['BT-S17-10-1'].id); if (!w.invoice_id) o.inv101 = await invoiceExact(a, S['BT-S17-10-1'].id, '100');
   await fixedJob('BT-S17-10-2', 'BT-S17-10 Twin', null, '80', true); const j = await fixedJob('BT-S17-11', 'BT-S17-11 Fleet', 'BT-S17-11 Twin', '100', true); await sleep(45000); if (!j.pay) { j.pay = await payFull(a, j.id); save(); }
   const v = await view(a, S['BT-S17-10-1'].id); Object.assign(S['BT-S17-10-1'], { status: v.status, invoice_id: v.invoice_id, bill_to: v.bill_to_company_name }); S.twinfix2 = o; save(); }
+// 10 Dec 2026 re-runs after the s16 row-matching slip (Mark As Exported hit the waiting PAYMENT row of S12289-20285): 296815 goes back to Complete (its invoice
+// reversed, its held row cleared); 296817 gets a fresh $100 job billed to the twin, invoiced and paid, the spoiled invoice row is cleared.
+const clearRows = async (num) => { const L = (await a.call('/api/bookkeeping/unexported-items?page=1&per_page=100')).j?.data?.collection || []; const o = [];
+  for (const x of L) if (x.number === num || (x.errorMessage || '').includes(num)) o.push([x.type, (await a.call(`/api/bookkeeping/unexported-items/${x.id}/mark-done`, {})).status]); return o; };
+if (run('fix815')) { const w = await view(a, S['BT-S17-9'].id); const o = {}; if (w.invoice_id) { o.balance = w.invoice_balance; o.rev = await reverseInvoice(a, w.invoice_id); } if (!w.invoice_id || o.rev < 300) o.cleared = await clearRows(S['BT-S17-9'].number); /* 10 Dec: a PAID invoice cannot be reversed (400) - then leave its rows; use new815 */
+  const v = await view(a, S['BT-S17-9'].id); Object.assign(S['BT-S17-9'], { status: v.status, invoice_id: v.invoice_id }); S.fix815 = o; save(); console.log('fix815', JSON.stringify(o), v.status); }
+if (run('fix817') && !S.fix817) { const o = { cleared: await clearRows(S['BT-S17-11'].number) }; S['BT-S17-11 old2'] = S['BT-S17-11']; delete S['BT-S17-11'];
+  const j = await fixedJob('BT-S17-11', 'BT-S17-11 Fleet', 'BT-S17-11 Twin', '100', true); await sleep(45000); j.pay = await payFull(a, j.id); S.fix817 = o; save(); console.log('fix817', JSON.stringify(o), j.number, JSON.stringify(j.pay)); }
+// a fresh $100 job for 296815 when the old one was already paid (the old one is kept as 'BT-S17-9 old')
+if (run('new815')) { S['BT-S17-9 old'] = S['BT-S17-9']; delete S['BT-S17-9']; const j = await fixedJob('BT-S17-9', 'BT-S17-9 Fleet', 'BT-S17-9 Twin', '100', false); console.log('new815', j.number, j.status, j.bill_to, j.balance); }
 if (run('qbnames')) { S.qbnames = (await qbCustomers()).filter((c) => /BT-S17/.test(c.name)); save(); console.log(JSON.stringify(S.qbnames)); }
 if (run('probe')) { await new Promise((r) => setTimeout(r, 45000)); }
 const U = await unexported(); S.lastUnexported = { at: new Date().toISOString(), ...U, rows: Array.isArray(U.rows) ? U.rows.filter((x) => /BT-S17/.test(JSON.stringify(x))) : U.rows }; save();
