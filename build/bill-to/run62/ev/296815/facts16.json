@@ -1,0 +1,92 @@
+{
+ "s1": 1,
+ "s2": {
+  "rounds": [
+   "createInvoice",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym"
+  ],
+  "status": "Invoiced",
+  "number": "S12289-20301",
+  "total": "100.00",
+  "balance": 100,
+  "invoice_id": "d40bba5a-f50b-4c1a-8678-4b8f2b7d90f2",
+  "bill_to": "BT-S17-9 Twin Fleet"
+ },
+ "s3": {
+  "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20301 Today Today $100.00 $ Amount to credit: $ Payment amount: $100.00 Make Payment",
+  "toasts": [
+   "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+  ],
+  "open": 0,
+  "after": 0
+ },
+ "s4api": [
+  {
+   "type": "customer_payment_create",
+   "number": "",
+   "customer": "BT-S17-9 Twin Fleet",
+   "reason": "Waiting for invoice S12289-20301 to be sent to QuickBooks. It is sent once that invoice is."
+  },
+  {
+   "type": "customer_invoice_create",
+   "number": "S12289-20301",
+   "customer": "BT-S17-9 Twin Fleet",
+   "reason": "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer."
+  }
+ ],
+ "s4": [
+  {
+   "match": "/Invoice Create\\s*S12289-20301/",
+   "rows": 1,
+   "text": "Today Invoice Create S12289-20301 BT-S17-9 Twin Fleet QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "ok": true
+  },
+  {
+   "match": "Waiting for invoice S12289-20301 to be sent to QuickBooks. It is sent once that invoice is.",
+   "rows": 1,
+   "text": "Today Payment Create BT-S17-9 Twin Fleet Waiting for invoice S12289-20301 to be sent to QuickBooks. It is sent once that invoice is. Export Mark As Exported",
+   "ok": true
+  }
+ ],
+ "s5": {
+  "id": "100000663",
+  "has": false,
+  "text": "Skip to Main Content QA 1 CA B Create Bookmarks Home Reports All apps PINNED Accounting Expenses Sales Customize ALL APPS Accounting Expenses & Bills Sales & Get Paid Customer Hub Overview Customers & leads Opportunities Estimates Proposals Appointments Reviews Team Projects Sales Tax Customers Give feedback Edit New transaction Search by name or details Recent Name Recently viewed customers BT-S17-9 Twin Fleet $174.04 BT-S17-11 Twin Fleet $174.04 Clear list BT-S17-9 Twin Fleet Company BT-S17-9 Twin Fleet Billing address 1 Test Street, Calgary, CAN, CAN Notes Add notes Custom Fields SUMMARY $174.04 Open Balance $0.00 Overdue payment Transaction List Activity Feed Statements Recurring Transactions Projects Customer Details Documents & Media BETA Notes Tasks NEW Opportunities Proposals NEW Batch actions Type Status Date View Recurring Templates Feedback Date Type No. Customer Memo Amount Status Action 10/12/26 Invoice S12289-20271 BT-S17-9 Twin Fleet $174.04 Due today View/Edit Receive payment Total (CAD) $174.04 FirstPrevious1–1 of 1NextLast "
+ },
+ "error": "page.waitForTimeout: Target page, context or browser has been closed\n    at snap (/home/user/Manual-test-Cases/build/bill-to/run62/btui.mjs:10:112)\n    at uxButton (/home/user/Manual-test-Cases/build/bill-to/run62/s16.mjs:60:96)\n    at async 296815c (/home/user/Manual-test-Cases/build/bill-to/run62/s16.mjs:100:19)\n    at async file:///home/user/Manual-test-Cases/build/bill-to/run62/s16.mjs:150:41",
+ "s6_9": {
+  "dialog": "Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Can",
+  "typed": "BT-S17-9 Payer Unique",
+  "closed": true,
+  "shown": 1
+ },
+ "s10": {
+  "clicked": true,
+  "row": "Today Invoice Create S12289-20301 BT-S17-9 Twin Fleet QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+  "confirm": null,
+  "toasts": []
+ },
+ "s11": [
+  {
+   "match": "/Invoice Create\\s*S12289-20301/",
+   "rows": 1,
+   "text": "Today Invoice Create S12289-20301 BT-S17-9 Payer Unique An application error has occurred while processing your request : System Failure Error: {0}. Export Mark As Exported",
+   "ok": false
+  },
+  {
+   "match": "Waiting for invoice S12289-20301",
+   "rows": 1,
+   "text": "Today Payment Create BT-S17-9 Payer Unique Waiting for invoice S12289-20301 to be sent to QuickBooks. It is sent once that invoice is. Export Mark As Exported",
+   "ok": false
+  }
+ ],
+ "s12": {
+  "found": false
+ },
+ "s12b": {
+  "has": false,
+  "text": "Skip to Main Content QA 1 CA B Create Bookmarks Home Reports All apps PINNED Accounting Expenses Sales Customize ALL APPS Accounting Expenses & Bills Sales & Get Paid Customer Hub Overview Customers & leads Opportunities Estimates Proposals Appointments Reviews Team Projects Sales Tax Customers Give feedback Edit New transaction Search by name or details Recent Name Recently viewed customers BT-S17-9 Twin Fleet $174.04 Clear list BT-S17-9 Twin Fleet Company BT-S17-9 Twin Fleet Billing address 1 Test Street, Calgary, CAN, CAN Notes Add notes Custom Fields SUMMARY $174.04 Open Balance $0.00 Overdue payment Transaction List Activity Feed Statements Recurring Transactions Projects Customer Details Documents & Media BETA Notes Tasks NEW Opportunities Proposals NEW Batch actions Type Status Date View Recurring Templates Feedback Date Type No. Customer Memo Amount Status Action 10/12/26 Invoice S12289-20271 BT-S17-9 Twin Fleet $174.04 Due today View/Edit Receive payment Total (CAD) $174.04 FirstPrevious1–1 of 1NextLast "
+ }
+}

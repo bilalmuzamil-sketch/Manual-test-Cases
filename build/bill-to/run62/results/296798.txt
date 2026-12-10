@@ -1,0 +1,6 @@
+Blocked at Step 2 (Screenshot 1).
+- Title: the payer's portal contact can pay its invoice and sees no other job → cannot be judged on this portal yet.
+- Step 1: the portal opens for "BT-S16-1 Payer Contact" → Verified/Passed (Screenshot 1)
+- Step 2: **the Invoices list reads "No results.": S12289-20286 ($150.00, billed to BT-S16-1 Payer) is not listed (Screenshot 1). "BT-S16-1 Other Unit" is not shown, and Assets is empty too (Screenshot 2).**
+- Steps 3–4 cannot be done: the invoice is not there to open.
+- Why Blocked, not Failed: the PRD (v28, Story 16, "Release dependency") says the customer portal app ships these changes itself ("the customer portal app ships S16-R1 to S16-R6"). The portal on sv12289 still lists invoices by the customer the work is for: the Fleet's contact sees this invoice with "Pay Now". Nothing shows this portal build has the Bill To changes yet. Asked the QA lead to confirm with the developers.
