@@ -1,0 +1,21 @@
+// seed20.mjs — 10 Dec 2026, Bill To run 62 section 20 (Totals and balances follow the Bill To): exact invoices ($210.00 / $95.50 / $40.00) — paying customer
+// tax-exempt, no shop supplies, ONE fixed-price line for the total (the cases ask for one part line; the total is what they check) — invoiced today.
+// TOT-3: Approved + $50 deposit, then Complete (invoiced on screen by the test). TOT-6: same Sales Representative (Admin ShopView) on both. TOT-7: two work
+// orders on one asset. Fort Worth. Idempotent: seed20.json.
+import { session, customer, asset, workOrder, billTo, view, setCustomer, fixedLine, completeLines, invoiceExact, deposit, EXEMPT } from './btapi.mjs'; import fs from 'fs';
+const a = await session(); const FN = 'seed20.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
+let REP = S.rep; if (!REP) { const r = await a.call('/api/staff?limit=50&search=' + encodeURIComponent('admin@shopview.com')); const row = (r.j?.data?.collection || r.j?.data || []).find((x) => String(x.email).toLowerCase() === 'admin@shopview.com'); REP = row?.user_id || row?.id; S.rep = REP; S.repRow = row && { name: [row.first_name, row.last_name].join(' '), keys: Object.keys(row) }; save(); }
+const C = async (name, rep) => { if (S[name]) return S[name]; const r = await customer(a, name); if (r.status !== 201) throw new Error('customer ' + name + ' ' + r.status); const o = { id: r.id };
+  o.set = (await setCustomer(a, r.id, name, { shop_supplies_charge: 0, ...(rep ? { sales_representatives: [{ side: 'primary', user_id: REP }] } : {}) }, EXEMPT)).status; S[name] = o; save(); return o; };
+const J = async (k, cust, amt, { pay, vehicle, contact, dep } = {}) => { if (S[k]?.done) return S[k]; let v = vehicle, ct = contact; if (!v) { const as = await asset(a, S[cust].id, k + ' Unit'); v = as.vehicle_id; ct = as.contact_id; } const w = await workOrder(a, S[cust].id, v, ct); const o = { id: w.id, vehicle: v, contact: ct };
+  if (pay) o.bt = await billTo(a, w.id, S[pay].id); o.line = await fixedLine(a, w.id, amt); if (dep) { o.ap = (await a.call('/api/work-orders/change-status', { id: w.id, status: 'approved' })).status; o.dep = await deposit(a, w.id, dep); o.c = await completeLines(a, w.id); }
+  else { o.c = await completeLines(a, w.id); o.inv = await invoiceExact(a, w.id, amt); }
+  const x = await view(a, w.id); Object.assign(o, { number: x.display_number, status: x.status, bill_to: x.bill_to_company_name, balance: x.invoice_balance, done: true }); S[k] = o; save(); console.log(k, JSON.stringify(o).slice(0, 200)); return o; };
+const R = async (k, f) => { try { await f(); } catch (e) { console.log(k, 'ERR', String(e).slice(0, 300)); } };
+for (const n of ['1', '2', '4']) await R('TOT-' + n, async () => { const B = `BT-TOT-${n} Branch`, P = `BT-TOT-${n} Payer`; await C(B); await C(P); await J(`TOT-${n}-1`, B, '210.00', { pay: P }); await J(`TOT-${n}-2`, P, '95.50'); await J(`TOT-${n}-3`, B, '40.00'); });
+await R('TOT-3', async () => { await C('BT-TOT-3 Branch'); await C('BT-TOT-3 Payer'); await J('TOT-3', 'BT-TOT-3 Branch', '210.00', { pay: 'BT-TOT-3 Payer', dep: 50 }); });
+await R('TOT-5', async () => { await C('BT-TOT-5 Branch'); await C('BT-TOT-5 Payer'); await C('BT-TOT-5 New Payer'); await J('TOT-5-1', 'BT-TOT-5 Branch', '210.00', { pay: 'BT-TOT-5 Payer' }); await J('TOT-5-2', 'BT-TOT-5 Payer', '95.50'); });
+await R('TOT-6', async () => { await C('BT-TOT-6 Branch', true); await C('BT-TOT-6 Payer', true); await J('TOT-6-1', 'BT-TOT-6 Branch', '210.00', { pay: 'BT-TOT-6 Payer' }); await J('TOT-6-2', 'BT-TOT-6 Payer', '95.50'); });
+await R('TOT-7', async () => { await C('BT-TOT-7 Branch'); await C('BT-TOT-7 Payer'); const as = S['TOT-7-1']?.vehicle ? { vehicle_id: S['TOT-7-1'].vehicle, contact_id: S['TOT-7-1'].contact } : await asset(a, S['BT-TOT-7 Branch'].id, 'BT-TOT-7 Unit');
+  await J('TOT-7-1', 'BT-TOT-7 Branch', '120.00', { pay: 'BT-TOT-7 Payer', vehicle: as.vehicle_id, contact: as.contact_id }); await J('TOT-7-2', 'BT-TOT-7 Branch', '60.00', { vehicle: as.vehicle_id, contact: as.contact_id }); });
+console.log('done', S.rep, JSON.stringify(S.repRow)); process.exit(0);

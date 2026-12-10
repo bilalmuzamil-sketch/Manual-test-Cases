@@ -6,9 +6,9 @@ import { session, customer, asset, workOrder, partSale, billTo, view, setCustome
 const a = await session(); const FN = 'seed09.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
 const C = async (name, exempt = true) => { if (S[name]) return S[name]; const r = await customer(a, name); if (r.status !== 201) throw new Error('customer ' + name + ' ' + r.status); const o = { id: r.id, contacts: {} };
   if (exempt) o.set = (await setCustomer(a, r.id, name, { shop_supplies_charge: 0 }, EXEMPT)).status; S[name] = o; save(); return o; };
-const mail = (s) => 'zzbt-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '@yopmail.com';
+const mail = (s) => 'zzbt-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '') + '@yopmail.com';
 const CT = async (cust, first, last, { email = true, department } = {}) => { const key = `${first} ${last}`; if (S[cust].contacts[key]) return S[cust].contacts[key];
-  const body = { company_id: S[cust].id, first_name: first, last_name: last, email: email ? mail(key).slice(0, 60) : null, ...(department ? { department } : {}) }; const r = await a.call('/api/contacts/create', body); const id = r.j?.data?.contact_id; if (!id) throw new Error('contact ' + key + ' ' + JSON.stringify(r.j).slice(0, 200));
+  const body = { company_id: S[cust].id, first_name: first, last_name: last, email: email ? mail(key) : null, ...(department ? { department } : {}) }; const r = await a.call('/api/contacts/create', body); const id = r.j?.data?.contact_id; if (!id) throw new Error('contact ' + key + ' ' + JSON.stringify(r.j).slice(0, 200));
   const o = { id, email: body.email }; if (department) { const v = await a.call(`/api/customers/${S[cust].id}/contacts?per_page=100`); const row = (v.j?.data?.contacts || []).find((c) => c.id === id); o.dep = row?.department;
     if (row && row.department !== department) { const ch = await a.call('/api/contacts/change', { ...row, contact_id: id, company_id: S[cust].id, department }); const v2 = await a.call(`/api/customers/${S[cust].id}/contacts?per_page=100`); o.change = ch.status; o.dep = (v2.j?.data?.contacts || []).find((c) => c.id === id)?.department; } }
   S[cust].contacts[key] = o; save(); return o; };

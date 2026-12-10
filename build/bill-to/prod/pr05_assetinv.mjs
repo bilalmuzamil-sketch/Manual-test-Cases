@@ -1,0 +1,21 @@
+// pr05_assetinv.mjs — 10 Dec 2026, Bill To 296844 (Rule 146/143): on PRODUCTION today (old code), what does an asset's Invoices tab show in its "Customer"
+// column — the contact person's name or the customer company? Read-only: find an invoice's work order, open its asset's Invoices tab, read headers and rows, picture.
+// on its toolbar, as an Approved / In Progress one does? Read-only: open, read the toolbar buttons and the Finance ⋮ menu items, picture; nothing saved.
+// Sign-in: the second admin test account of the Credit Terms passes (/tmp/shopview/prod-pass.txt — never committed), Truck Hill location.
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./pr05/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
+const lr = await ctx.request.post(API + '/api/login', { data: { username: fs.readFileSync('/tmp/shopview/prod-user.txt', 'utf8').trim(), password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const user = lr.status() === 200 ? (await lr.json())?.data : null;
+const fe = await ctx.request.get(API + '/api/auth/me/fe-permissions', { headers: { Accept: 'application/json' } }); const fep = fe.status() === 200 ? (await fe.json())?.data : null; const names = (fep?.fe_permissions || []).map((x) => x.name || x); o.perms = { n: names.length, woCE: names.includes('workOrdersCreateAndEdit') };
+await ctx.addInitScript(([u, f]) => { try { localStorage.setItem('user', JSON.stringify({ data: u })); if (f) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(f)); if (u?.token) localStorage.setItem('token', u.token); } catch {} }, [user, fep]); await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(20000); await p.goto(APP + '/workorders', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000);
+const call = (path) => p.evaluate(async ([u, loc]) => { const r = await fetch(u, { credentials: 'include', headers: { accept: 'application/json', 'x-location-id': loc } }); try { return { status: r.status, j: await r.json() } } catch { return { status: r.status } } }, [API + path, LOC]);
+o.version = await p.evaluate(() => document.querySelector('meta[name="app-version"]')?.content || null);
+const inv = await call('/api/invoices/list?per_page=20'); const L = inv.j?.data?.collection || []; o.invoices = L.length; o.seen = [];
+for (const x of L.slice(0, 6)) { if (o.seen.length >= 2) break; const v = await call('/api/work-orders/view/' + x.work_order_id); const w = v.j?.data?.work_order || v.j?.data || {}; const vid = w.vehicle?.id; if (!vid) continue;
+  await p.goto(`${APP}/customers/vehicle/${vid}/invoices?companyId=${w.company_id}`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(7000);
+  if (!/invoices/.test(p.url())) { await p.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click().catch(() => {}); await p.waitForTimeout(4000); }
+  const heads = await p.locator('main thead th:visible').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim())); const rows = await p.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).slice(0, 4));
+  o.seen.push({ wo: x.work_order_display_number, company: x.customer_company_name, contact: [x.customer_first_name, x.customer_last_name].join(' '), url: p.url(), heads, rows }); await p.screenshot({ path: `${OUT}${o.seen.length}-asset-invoices.png` }); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 3000)); await b.close(); process.exit(0);

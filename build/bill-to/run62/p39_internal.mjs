@@ -1,0 +1,12 @@
+// p39_internal.mjs — 10 Dec 2026, Bill To section 23 setup + route: Settings → Settings, Work Orders tab → switch on "Internal Work Orders" → "Save Settings"
+// (records any window it opens), then open an Approved work order (S5-4) and list its three-dots menu (Convert to No Charge?). Pictures p39/.
+import { ui } from './btui.mjs'; import { session } from './btapi.mjs'; import fs from 'fs';
+const a = await session(); const S5 = JSON.parse(fs.readFileSync('seed05.json')); const u = await ui(); const { p, norm, menuItems } = u; fs.mkdirSync('p39', { recursive: true }); const o = {}; let k = 0; const shot = async (t) => { k++; await p.screenshot({ path: `p39/${k}-${t}.png` }); };
+try { await u.s.go('/administration/settings'); await p.waitForTimeout(4000); await p.locator('main').getByText(/^\s*Work Orders\s*$/).first().click(); await p.waitForTimeout(2500); await shot('wo-tab');
+  const lab = p.locator('main').getByText(/Internal Work Orders/).first(); o.label = await lab.count(); const tg = lab.locator('xpath=following::div[contains(@class,"q-toggle")][1]'); /* the NEXT toggle after the label — the ancestor route caught "Require Approval for New Lines" (p39 run 1) */ o.before = await tg.getAttribute('aria-checked');
+  if (o.before !== 'true') { await tg.click(); await p.waitForTimeout(2000); o.dialog1 = (await p.locator('.q-dialog:visible').allInnerTexts()).map(norm); await shot('toggle'); if (o.dialog1.length) { o.dialogButtons = await p.locator('.q-dialog:visible button').evaluateAll((es) => es.map((e) => e.innerText.trim())); } }
+  const sv = p.getByText(/^\s*Save Settings\s*$/).first(); o.saveBtn = await sv.count(); if (o.saveBtn) { await sv.click(); await p.waitForTimeout(3000); o.dialog2 = (await p.locator('.q-dialog:visible').allInnerTexts()).map(norm); o.toasts = (await p.locator('.q-notification').allInnerTexts()).map(norm); await shot('saved'); }
+  o.setting = (await a.call('/api/organizations/settings')).j?.data?.internalWorkOrders;
+  await u.openJob(`/workorders/${S5['S5-4'].id}`); await p.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await p.waitForTimeout(1200); o.menu = await menuItems(); await shot('menu'); await p.keyboard.press('Escape');
+} catch (e) { o.ERR = String(e).slice(0, 300); await shot('error'); }
+fs.writeFileSync('p39/out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 3000)); await u.close?.(); process.exit(0);

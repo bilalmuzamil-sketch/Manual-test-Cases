@@ -4,7 +4,7 @@ import { qaStart } from '../../credit-terms/run66/qalib.mjs'; import fs from 'fs
 process.env.QAFILE = '/tmp/qa-cookies/qb1-full.json'; process.env.DPR = process.env.DPR || '2';
 export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); const p = s.page; let dir = null, n = 0, marks = [];
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
-  const test = (item) => { dir = new URL(`./ev/${item}/`, import.meta.url).pathname; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); n = 0; marks = []; };
+  const test = (item, keep = false) => { dir = new URL(`./ev/${item}/`, import.meta.url).pathname; if (!keep) fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); n = 0; marks = []; }; // keep=true: a partial re-run must NOT wipe the test's earlier pictures (10 Dec 2026: s11p wiped 296762)
   const box = async (loc) => { try { const b = await loc.first().boundingBox({ timeout: 3000 }); return b ? [b.x * 2, b.y * 2, b.width * 2, b.height * 2].map(Math.round) : null; } catch { return null; } };
   // m: [{ loc | box, kind: 'good'|'bad', text }]
   const snap = async (tag, m = [], title = '') => { n++; const f = `${dir}Screenshot-${n}-${tag}.png`; await p.waitForTimeout(400);

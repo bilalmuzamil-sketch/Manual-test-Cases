@@ -1,0 +1,30 @@
+{
+ "req": [
+  {
+   "url": "/api/customers/only-with-contacts?search=bt-s13-3",
+   "st": 200,
+   "body": "{\"data\":{\"collection\":[{\"label\":\"BT-S13-3 Branch One\",\"value\":\"7861303f-74a0-46c5-8b66-42e76dd3646e\",\"isSystemDefault\":false,\"isInternal\":false}]}}"
+  },
+  {
+   "url": "/api/customers/only-with-contacts?search=branch%20two",
+   "st": 200,
+   "body": "{\"data\":{\"collection\":[]}}"
+  }
+ ],
+ "open": [
+  "check BT-S11-5 Branch",
+  "check BT-S11-7 Solo",
+  "check BT-S11-8 Branch",
+  "check BT-S11-9 Branch",
+  "check BT-S12-4 Branch",
+  "check BT-S12-5 Branch",
+  "check BT-S12-6 Branch",
+  "check BT-S12-7 Payer"
+ ],
+ "s13": [
+  "check BT-S13-3 Branch One"
+ ],
+ "two": [
+  "No results"
+ ]
+}
