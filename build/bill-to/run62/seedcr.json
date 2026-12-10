@@ -284,6 +284,23 @@
   "status": "Approved",
   "bill_to": "BT-S11-6 Payer",
   "done": true,
-  "complete": 400
+  "complete": 400,
+  "rounds": [
+   "markReviewed",
+   "dlg:Pick All",
+   "dlg:Complete All Lines",
+   "markReviewed",
+   "createInvoice"
+  ],
+  "inv": {
+   "status": "Invoiced",
+   "total": "100.00",
+   "parts": 20,
+   "labour": 80,
+   "tax": "0.00",
+   "supplies": 0,
+   "balance": 100,
+   "bill_to": "BT-S11-6 Payer"
+  }
  }
 }

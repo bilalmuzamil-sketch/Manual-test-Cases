@@ -1,4 +1,5 @@
-**Blocked at Step 2 (Screenshot 1)** — tested on the QA site qb1, 10 Dec 2026, signed in as a test user whose role has Customers View and View and Manage AP/AR Data but not Customers Create & Edit (role "ZZ BT NoCustCE").
-- **Step 2: the customer card has no edit icon for this user, so "Edit Customer" - and its "Delete" button, the only way to delete a customer - cannot be opened → Blocked (Screenshot 1)**
-- Step 1: the customer page of "BT-S12-9 Payer" opens → Verified/Passed (Screenshot 1)
-- The test needs a user who can delete customers without Customers Create & Edit; on this build deleting is only reachable through Edit Customer, which needs Create & Edit, so that user cannot be made. Put to the QA lead: if this is intended, the test cannot run as written; no ticket.
+Retired (Skipped) on the QA lead's decision, 10 Dec 2026: this test can never run as written, and what it checks is already covered by another test that passed.
+- The test needs a staff member who can open Delete Customer without "Customers → Create & Edit". On the QA site and on production, Delete is only inside the Edit Customer window, and the edit icon that opens it shows only with "Customers → Create & Edit" (Screenshot 1: a staff member without it sees no edit icon).
+- The Product Owner's answer on the question sheet (question 1): the "Remove As Default Bill To" button needs BOTH "Customers → Create & Edit" and "View and Manage AP/AR Data"; missing either one hides it.
+- The only staff member who can reach this window and still must not see the button is one without "View and Manage AP/AR Data" — exactly the test "Without AP/AR Data, Delete Customer has no Remove As Default Bill To" (https://tms.shopview.com/cases/10000805), Passed on 10 Dec 2026.
+- Nothing to do for this test; no ticket.
