@@ -16,7 +16,7 @@
 - SV-14080 (long name in deposit toast) — question 38 in the sheet.
 
 ## Queue after credits
-296759 (long names design) · 296642 (maintenance schedule "ZZ BT Schedule": enrol asset, Create work order) · section 14 owner change (p38 stops at Contact) · section 8: 296724, 296730, 309184/309185 (location "BT-S8-22 Coast" with Remit To) · 296742/296743 (yopmail) · section 15 portal (Staging) · sections 17–24 · section 16 QuickBooks LAST.
+DONE 10 Dec: 296642 Passed (91179), 296759 Blocked step 11 (91180, waits Q37). NEXT: section 14 owner change (p38 stops at Contact) · section 8: 296724, 296730, 309184/309185 (location "BT-S8-22 Coast" with Remit To) · 296742/296743 (yopmail) · section 15 portal (Staging) · sections 17–24 · section 16 QuickBooks LAST.
 
 ## How to resume in one go
 1. `cd build/bill-to/run62` · secrets in /tmp (qa cookies `/tmp/qa-cookies/qb1-*.{json,txt}`, TMS `/tmp/tms/token`); if a container restart wiped them, re-login per `build/APP-ACTIONS-PLAYBOOK.md` §A.
