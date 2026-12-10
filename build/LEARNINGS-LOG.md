@@ -994,3 +994,12 @@ to go. Fix: consolidate by the gate's own method (verbatim copy first, then evid
 sweep old-vs-new to catch anything thinned too far — it caught three), and make the check run itself: a committed
 `build/git-hooks/pre-commit` plus a SessionStart setting that points git at it every session. General lesson: any limit that
 matters gets a check that runs on its own at the moment the limit can be crossed, not a sentence asking someone to remember.
+
+## L-2026-12-10a — 2026-12-10 — Never type a guessed address on a QA site; and a newly switched-on module may need a fresh sign-in
+On sv12289 (Bill To) I opened three GUESSED Accounting Hub addresses (/accounting/settings, /onboarding, /setup) instead of walking the
+menus. Each one bounced to the Google sign-in page, and minutes later BOTH saved QA sign-ins (sv12289 and qb1) led to Google sign-in
+too. The cause is not proven (the session may simply have reached its end), but the guesses broke the standing "find a route by walking
+the UI, never by guessing" and can only cost. Second fact: Dipesh's note says to log out and back in after Accounting Hub is switched
+on, so its onboarding and "Go Live" can appear. A session started BEFORE the switch went straight to an empty Dashboard (no customers,
+no invoices, nothing from ShopView). Ask for a fresh sign-in right after a module is switched on. Evidence:
+`build/bill-to-bv/probe/q38.mjs`, `q38/`, `logs/q38.log`, `q39.mjs`.
