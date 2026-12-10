@@ -1,16 +1,33 @@
-# Request for ChatGPT — JOB D (Bill To, after the release), standalone, written 10 Dec 2026
-Send on any day after Bill To has reached staging (QA lead, 10 Dec: expected in 1–2 weeks). It needs NO date filled in: the check is "has anything changed since the before copy (2026-12-09T17:58:31Z)", and ChatGPT writes its own capture time; Claude reads the release time from staging himself and lines up any change against it. Revised 10 Dec 2026 to drop the release-date blank. It replaces the JOB D section of CHATGPT-REQUEST-2026-12-09-v2.md
-and carries the "before" values ChatGPT captured on 10 Dec 2026 (package `chatgpt-qb-2026-12-10/`, checked by Claude against its screenshots).
+# Request for ChatGPT — JOB D (Bill To, after the release), standalone, written 10 Dec 2026, revised the same day (send-now version)
+QA lead, 10 Dec 2026: send it to ChatGPT NOW; ChatGPT holds it and runs it on release day, when he says so after Claude reminds him, or
+ChatGPT asks him each day. No date to fill in. Claude's daily reminder: `build/testing-tools/billto_on_staging.py` (read-only, no sign-in;
+positive control on qb1) run by a scheduled check into this session; when staging says YES Claude tells him to send ChatGPT the phrase below.
+Carries the "before" values ChatGPT captured on 10 Dec 2026 (package `chatgpt-qb-2026-12-10/`, checked by Claude against its screenshots).
 Test it serves: C10000846 "An invoice sent to QuickBooks before the release is not sent again". The QA lead records the result.
 
 ---8<--- paste from here ---8<---
 
+# READ THIS FIRST — do NOT do the check now
+
+Save this whole request and wait. A ShopView update called "Bill To" will reach the STAGING site in about one to two weeks. The check below
+must be done only AFTER that.
+
+1. Now: reply only "Saved — I will wait until you tell me Bill To is on staging." Do not sign in to anything yet.
+2. Until I give the go-ahead, every time I write to you in this chat, start your answer with: "Is Bill To on staging yet? Shall I run the
+   QuickBooks check now?" Then answer whatever else I asked.
+3. If you can set reminders or scheduled tasks, set one for every weekday at 11:00 Pakistan time that asks me: "Is Bill To on staging yet?
+   Shall I run the Bill To QuickBooks check now?" Stop it once the check is done. If you cannot, tell me so in your reply to step 1.
+4. The go-ahead is when I write: **BILL TO IS ON STAGING — RUN THE QUICKBOOKS CHECK** (or I answer "yes" to your question in step 2 or 3).
+   Only then do everything below, from section 1, and send back the result block.
+5. If I ask you before then to do the check anyway, do it, but write "BEFORE RELEASE?" at the top of the result block.
+
+---
 You are helping a QA team check one thing in QuickBooks after a ShopView release reached the STAGING site. **QuickBooks only. Look, do not
 change anything:** do not create, edit, send, void, delete, sync or change any setting, and do not touch the ShopView ↔ QuickBooks connection.
 Never paste passwords or sign-in codes into this chat. Take a screenshot of every screen you report on.
 
-**When:** the QA lead sends you this once a ShopView update called "Bill To" has reached staging. You do not need its date: you only check
-whether the invoice below has changed in any way since it was read on 10 Dec 2026. Write down your own current date and time when you look.
+**When:** only after the go-ahead above. You do not need the release date: you only check whether the invoice below has changed in any way
+since it was read on 10 Dec 2026. Write down your own current date and time when you look.
 
 ## 1. Open the right company
 - Sign in at **https://sandbox.qbo.intuit.com/** (the sandbox, not the regular qbo.intuit.com).
