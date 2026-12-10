@@ -52,7 +52,7 @@ async function T(it, cfg) { if (!run(it)) return; item = it; facts = {}; u.test(
     F(step(), { status: v1.status, invoice: v1.invoice_id || null, bill: await btText(), locked: await locked() }); await snap('reversed', [{ loc: p.locator('main').getByText(/^\s*Complete\s*$/).first(), text: 'Complete' }, { loc: BT(), text: `Bill To ${await btText()}, not locked` }], `Step ${n}: after Reverse`);
     const d = await openChange(); F(step(), norm(await d.innerText()).slice(0, 200)); await snap('change-window', [{ loc: d, text: 'Change Customer window' }], `Step ${n}: Change Customer`);
     await pickAndUpdate(d, cfg.new); const v2 = await view(a, w0.id); F(step(), { cust: v2.company_name, bill: v2.bill_to_company_name, field: await btText() });
-    await snap('changed', [{ loc: p.locator('main').getByText(cfg.new, { exact: true }).first(), text: `Customer ${cfg.new}` }, { loc: BT(), text: `Bill To ${await btText()}` }], `Step ${n}: after Update Customer`);
+    await snap('changed', [{ loc: p.locator('.q-card.card-action-wrapper').getByText(cfg.new, { exact: true }).first(), text: `Customer ${cfg.new}` }, { loc: BT(), text: `Bill To ${await btText()}` }], `Step ${n}: after Update Customer`);
     await finTab(); const r = await createInvoice(); await p.reload(); await p.waitForTimeout(4000); await finTab(); const v3 = await view(a, w0.id); F(step(), { rounds: r, status: v3.status, number: v3.display_number, invoice: v3.invoice_id, bill: v3.bill_to_company_name });
     await snap('invoiced', [{ loc: p.locator('main').getByText(/INV-/).first(), text: `Invoice INV-${v3.display_number}` }], `Step ${n}: Create Invoice`);
     { const sn = step(); F(sn, await printDoc(sn, `Step ${sn}: the new invoice's PDF`)); } 

@@ -79,3 +79,69 @@ Q10. The order of names in the "Bill Invoices To" list (1 test)
 - Options: (A) I correct that one expected line to the PRD's own words and mark it Passed. (B) Mark it Passed with a note and leave the wording. (C) Leave it as "Retest".
 - My recommendation: (A).
 - If you say nothing: it stays "Retest".
+
+---
+
+# New questions, 10 Dec 2026 night (after your "Go with your recommendations for all ten")
+
+Q11. Five old tests that move an already-invoiced job to another customer (5 tests)
+- What they are for: checking what happens to money already on a job (deposits from two payers, a payment) when the job is moved to another customer.
+- What happened: following Chris's answer to question 36 (an invoiced job has no Change Customer; staff reverse the invoice first), I reworded and ran the other tests in this group. These five cannot be reworded that way. Four of them need a job that holds deposits or payments from two different payers and is then moved while invoiced. One of them is created by Vladimir, so I may not change it.
+- Why it is a question: the state these tests start from can no longer be made in the product, so they can neither pass nor fail.
+- Options: (A) Retire the four that are ours, and leave Vladimir's for him with a note. (B) I ask Chris whether deposits from two payers on one job must still be handled, and keep them Blocked until he answers. (C) Leave all five Blocked.
+- My recommendation: (A). The product no longer allows this situation, and the money rules are already covered by the tests that reverse first.
+- If you say nothing: they stay Blocked.
+
+Q12. One test where the PRD says two different things (1 test)
+- What it is for: checking who the job bills after it is moved from one customer to another, when the job billed itself.
+- What happened: one PRD line says the Bill To "follows to the new customer's saved default". Another line says "a self-billed document stays self-billed, so invoicing again after Reverse bills the new customer". When the new customer normally bills someone else, the two lines give different answers.
+- Why it is a question: I cannot pick one PRD line over the other; that is for you or Chris.
+- Options: (A) I add it to Chris's sheet as question 44 with both quotes. (B) You decide which line wins, and I reword the test to it. (C) Leave it Blocked.
+- My recommendation: (A).
+- If you say nothing: it stays Blocked.
+
+Q13. "Create Invoice" from an out-of-date page (follow-up to your Q8 answer)
+- What it is for: same test as Q8.
+- What happened: the tech plan you shared says, in its rule D20: "No new 'Bill To changed, reload' refusal at invoice creation … A stale page simply invoices the current Bill To". That is exactly what the build does. So the build is right and the test's expected result ("refused") is wrong.
+- Why it is a question: I may only change an expected result when you name the test and tell me to.
+- Options: (A) You allow me to change this one test's expected result to the tech plan's words, and I mark it Passed. (B) Leave the wording, and I mark it Passed with a note. (C) Leave it Blocked.
+- My recommendation: (A).
+- If you say nothing: it stays Blocked.
+
+Q14. A returned-part credit lands on the payer, but the PRD says "never the payer" (2 tests)
+- What it is for: checking which account gets a credit issued from an invoice that was billed to someone else.
+- What happened: the credit is listed under the payer (the Bill To). The PRD (v29) says: "A credit issued from an invoice created after release belongs to that invoice's customer, never the payer, wherever credits are counted." Chris's answer to question 39 agrees with the PRD. One test I had already passed (credit on the payer) and the reworded test now disagree.
+- Why it is a question: it may be a product fault, or "the payer" in the PRD may mean something else. Before any ticket I need the reading confirmed.
+- Options: (A) I ask Chris on his sheet which account a returned-part credit belongs to when the invoice billed a payer, and hold both tests until he answers. (B) You decide it is a fault, and I run the genuineness checks and file it. (C) You decide the build is right, and I record that.
+- My recommendation: (A).
+- If you say nothing: the reworded test stays Blocked, and the earlier pass stands.
+
+Q15. Column headings shift and the Bill To column disappears on the asset's Work Orders tab (1 test)
+- What it is for: checking the Bill To column on the asset's Work Orders tab when the list is filtered.
+- What happened: on the newest build, the headings move about 30 pixels when "Imported" is added, and the Bill To column disappears at the next step. This was not seen in the earlier run.
+- Why it is a question: before raising a ticket I must check production for the same behaviour. That check is queued for tonight.
+- Options: (A) I check production, then file only if production behaves differently. (B) Hold it until you look.
+- My recommendation: (A).
+- If you say nothing: I do (A).
+
+Q16. Seven older tests that passed only because of a decision (Rule 114(d) — your request tonight)
+- What it is for: a new tester must be able to pass these from the written steps alone.
+- What happened: these seven passed on a decision (yours or Chris's), but their written text still says the old thing, so a new tester would fail them:
+  - Three credit tests say "the Finance tab shows the credit". The Finance tab never lists credits, here or on production; you decided to judge them on the paying customer's Invoices tab. I would point the step at that tab.
+  - Two Reverse tests expect the window's buttons "in capitals". The PRD says "in capitals, as it does today", but today's production shows them in normal capitalisation ("Open Payments"). I would drop "in capitals". One of them also expects the payment to be "no longer listed"; the app reverses a payment instead of deleting it, so I would say "shows as reversed".
+  - One New Customer design test expects the list to open under the field. Chris accepted (question 40) that it may open above when there is no room. I would quote his answer.
+  - One QuickBooks test says "the organization has no QuickBooks connection". You allowed using a location with no QuickBooks link. I would reword the set-up line to that.
+- Why it is a question: six of the seven need their expected result changed, and I may only do that for tests you name.
+- Options: (A) You approve all seven as a group, and I change them tonight, each kept runnable from the screen, before and after copies kept. (B) I show you the new wording one test at a time, as your 12 Oct rule says. (C) Leave them as they are.
+- My recommendation: (A), since tonight you asked for exactly this kind of rewrite.
+- If you say nothing: I change only the QuickBooks set-up line (set-up lines are not held) and leave the six expected results.
+
+---REFERENCE---
+Run: 62 "Bill To - Execution" https://tms.shopview.com/runs/62
+Q11: test 296805 (case C10005345 https://tms.shopview.com/cases/10005345, run 62 https://tms.shopview.com/runs/62) · test 370913 (case C10005521 https://tms.shopview.com/cases/10005521, run 62 https://tms.shopview.com/runs/62) · test 396664 (case C10005937 https://tms.shopview.com/cases/10005937, run 62 https://tms.shopview.com/runs/62) · test 396665 (case C10005938 https://tms.shopview.com/cases/10005938, run 62 https://tms.shopview.com/runs/62) · test 296727 (case C10005175 https://tms.shopview.com/cases/10005175, run 62 https://tms.shopview.com/runs/62)
+Q12: test 296686 (case C10005322 https://tms.shopview.com/cases/10005322, run 62 https://tms.shopview.com/runs/62)
+Q13: test 296716 (case C10005330 https://tms.shopview.com/cases/10005330, run 62 https://tms.shopview.com/runs/62)
+Q14: test 296757 (case C10000784 https://tms.shopview.com/cases/10000784, run 62 https://tms.shopview.com/runs/62) · test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62)
+Q15: test 296796 (case C10001742 https://tms.shopview.com/cases/10001742, run 62 https://tms.shopview.com/runs/62)
+Q16: test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62) · test 296767 (case C10000793 https://tms.shopview.com/cases/10000793, run 62 https://tms.shopview.com/runs/62) · test 296770 (case C10005340 https://tms.shopview.com/cases/10005340, run 62 https://tms.shopview.com/runs/62) · test 296763 (case C10000789 https://tms.shopview.com/cases/10000789, run 62 https://tms.shopview.com/runs/62) · test 296764 (case C10000790 https://tms.shopview.com/cases/10000790, run 62 https://tms.shopview.com/runs/62) · test 296873 (case C10005356 https://tms.shopview.com/cases/10005356, run 62 https://tms.shopview.com/runs/62) · test 296810 (case C10000845 https://tms.shopview.com/cases/10000845, run 62 https://tms.shopview.com/runs/62)
+Q14 related ticket: none filed. Q15: none filed (production check first).
