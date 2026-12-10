@@ -1,0 +1,7 @@
+Failed at Step 7 (Screenshot 3).
+- Fails against: PRD v29 S16-R7 "If who owes the work order has changed since (while Invoiced, the invoice's Bill To; otherwise the work order's Bill To), paying the link is refused with G3 before any card is charged; no deposit is recorded." G3: "This work order is now billed to another customer. Contact the shop."
+- Set-up: on the QA site sv12289 (the shop site this portal accepts), work order BT-S16-4 (S12289-20297) got a $25.00 "Collect In Portal" link while its Bill To was "BT-S16-4 Payer"; the Bill To was then changed to "BT-S16-4 New Payer" on screen (Screenshot 1).
+- Step 6: "Continue online", then "Continue to checkout" opened the test checkout for CA$25.00 → Verified/Passed (Screenshot 2)
+- **Step 7: after "Pay" with the test card, the payment was not refused: the portal showed "Deposit Recorded" with DEP-5091, $25.00, Online → Failed (Screenshot 3)**
+- **Step 8: after reload, work order S12289-20297's Finance tab lists the $25.00 Online deposit → Failed (Screenshot 4)**
+- Seen again at 17:48 UTC on a fresh work order, S12289-20316 (DEP-5092) → same result (Screenshots 5, 6).

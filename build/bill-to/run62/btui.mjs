@@ -1,7 +1,7 @@
 // btui.mjs — 9 Dec 2026, Bill To run 62: browser on qb1 at 2x (DPR 2) for evidence. snap() saves Screenshot-N-<tag>.png plus the boxes of the
 // elements a step is about (marks → annotate.py draws them green/red with a caption). One folder per test: ev/<item>/.
 import { qaStart } from '../../credit-terms/run66/qalib.mjs'; import fs from 'fs';
-process.env.QAFILE = '/tmp/qa-cookies/qb1-full.json'; process.env.DPR = process.env.DPR || '2';
+process.env.QAFILE = process.env.BTQAFILE || '/tmp/qa-cookies/qb1-full.json'; /* 10 Dec: BTQAFILE=/tmp/qa-cookies/sv12289-full.json (+ CK=sv_sso_session,PHPSESSID,cf_clearance) runs on sv12289, the shop site the Customer Portal accepts (L0811) */ process.env.DPR = process.env.DPR || '2';
 export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); const p = s.page; let dir = null, n = 0, marks = [];
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const test = (item, keep = false) => { dir = new URL(`./ev/${item}/`, import.meta.url).pathname; if (!keep) fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); n = 0; marks = []; }; // keep=true: a partial re-run must NOT wipe the test's earlier pictures (10 Dec 2026: s11p wiped 296762)

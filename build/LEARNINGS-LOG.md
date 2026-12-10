@@ -1270,3 +1270,11 @@
 - `tms_unstage.py` now also removes the Staging precondition line with a bracket in it ("… QA branch (its accounting service is unavailable there), will be tested on Staging environment").
 - A new invoice reached AccountingHub within minutes this evening (the Go-Live backlog is cleared); `accwait2.mjs NUMS=20315` (numbers without "S-").
 - #bill-to #accountinghub #batch-invoice #pdf → L0807, L0809
+
+## L0811 — 2026-12-10 — Customer portal deposit links: run them from sv12289, not qb1; Stripe test checkout mechanics
+- **"Collect In Portal" from qb1 fails with "Unable to connect to the Customer Portal."** The portal (shopview-portal-feature-branch-xn74b9.laravel.cloud) answers its `POST /sso-login` preflight with `Access-Control-Allow-Origin` only for **https://sv12289.qa.shopview.com**; from qb1 the browser blocks it (net::ERR_FAILED). Our test-site pairing, NOT a product fault — run portal-bound shop steps on sv12289 (same data): `BTQAFILE=/tmp/qa-cookies/sv12289-full.json CK=sv_sso_session,PHPSESSID,cf_clearance node <script>` (btui.mjs honours BTQAFILE). Check with `curl -X OPTIONS -H "Origin: <site>" …/sso-login | grep access-control`.
+- Flow: work order Finance tab → "Add Deposit" (fill `input[aria-label="Deposit Amount"]`, NOT the first input = Deposit Date) → "Collect In Portal" (new tab, portal /deposits with the "Collect a deposit" window) → "Continue online" → "Continue to checkout" → Stripe checkout marked "Sandbox". Card fields + "Pay" sit inside Stripe's frames: search `q.frames()` for `input[name=number|expiry|cvc]`, `#billingName`/`[autocomplete=cc-name]`, `[autocomplete=postal-code]`, and `getByRole('button',{name:/^Pay$/})`; type with pressSequentially. Never bypass a CAPTCHA (s20.mjs stops if one shows; none did).
+- No card fee was added (CA$25.00) although our step text says there would be one. The portal's Deposits list names the work's customer even when ShopView files the deposit under the payer (noted on 296799).
+- Runner `run62/s20.mjs` (ONLY=296799|296804, K4/ITEM for a repeat), `seedp4b.mjs` makes a fresh BT-S16-4 work order. Results: 296799 Passed; 296804 Failed → SV-14105 (S16-R7 not enforced: charged and recorded).
+- TMS attachments cannot be deleted through the API (DELETE 404/405) — a corrected picture is added beside the old one.
+- #bill-to #portal #deposit #stripe #sv12289 → L0805, L0810

@@ -1,5 +1,10 @@
-Blocked at Step 3 (the customer portal's Bill To work is not built yet).
-- The deposit is paid in the customer portal, and the portal has no Bill To code yet: ShopView offers the portal a "check the Bill To before charging a deposit" step (PRD v28 S16-R7), but no branch of the portal code changed since 25 Nov (newest 10 Dec) calls it or reads the payer.
-- Dipesh (developer) says the same: the portal build does not have the Bill To portal changes (S16-R1 to S16-R6) yet.
-- So the portal payment page cannot be judged on this build; the work order and customers for this test are ready on the QA site.
-- What to do: re-test when a customer portal build with the Bill To changes is available.
+Passed (tested on the QA site sv12289 at Fort Worth Fleet Center with its customer portal and Stripe's test checkout marked "Sandbox", 10 Dec 2026; sv12289 shares qb1's data and is the shop site this portal accepts).
+- Title: a deposit link paid while the Bill To is unchanged lands on the payer's Deposits tab → Verified/Passed (Screenshots 6, 7, 8)
+- Step 1: work order BT-S16-5 (S12289-20296, Bill To "BT-S16-5 Payer") Finance tab shows no deposit → Verified/Passed (Screenshot 1)
+- Step 2: "Add Deposit", 25.00, "Collect In Portal" makes the $25.00 deposit link; the customer portal opens with the "Collect a deposit" window for S12289-20296 → Verified/Passed (Screenshots 2, 3)
+- Step 3: "Continue online", then "Continue to checkout" opens the payment page for CA$25.00 → Verified/Passed (Screenshot 4)
+- Step 4: the payment with the test card goes through; the portal shows "Deposit Recorded" with DEP-5090, $25.00, Online → Verified/Passed (Screenshots 5, 6)
+- Step 5: the Deposits tab of "BT-S16-5 Payer" lists the $25.00 deposit DEP-5090 for S12289-20296 → Verified/Passed (Screenshot 7)
+- Step 6: the Deposits tab of "BT-S16-5 Fleet" lists no deposit for S12289-20296 → Verified/Passed (Screenshot 8)
+- Note: the checkout showed CA$25.00 with no card fee added, although step 4 says the total would be more than $25.00 (Screenshot 4). The test does not depend on it.
+- Note: the portal's own Deposits list names the work order's customer, "BT-S16-5 Fleet", in its Customer column for this deposit, while ShopView files it under the payer (Screenshots 6, 7). The test's expected results only cover ShopView's Deposits tabs.

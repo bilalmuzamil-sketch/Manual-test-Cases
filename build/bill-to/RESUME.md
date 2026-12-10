@@ -1,6 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 17:25 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+**Updated:** 10 Dec 2026 17:55 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+
+## NOW (10 Dec ~17:55 UTC) — portal deposit tests done
+- 296799 Passed (91429; a corrected Screenshot 6 added beside the first — TMS cannot delete attachments). 296804 Failed at step 7 → **SV-14105** (91430; https://shopview.atlassian.net/browse/SV-14105, Open; gate-portal-deposit-billto passed; reproduced twice). Both "Staging - " moves undone. Portal-bound shop steps must run on sv12289 (L0811, s20.mjs).
+- Open for the QA lead: 296814 (pass with a sideways-scroll note vs leave Failed); Chris Q36/Q37/Q39 rewording (114(c)).
+- Next: sweep run 62 for anything still Untested/Retest/Blocked that the build can now run (portal, AccountingHub now live) → then Credit Terms production tests.
 
 ## NOW (10 Dec ~17:25 UTC) — batch invoice tests passed; portal deposit tests next
 - Posted Passed: 296724 (91426), 296730 (91427), 396674 (91428) — `run62/s19.mjs`. Customer page print icon = account statement; batch invoice = AccountingHub › Sales › Invoices "Print N selected" (L0810). Step wording fixed on cases 10000764 / 10000935 / 10005946 (Expected unchanged), "Staging - " and the Staging line removed (tms_unstage.py, regex widened). New records: seedD90.json (BT-D-90 Customer / Payer, S12289-20315).

@@ -1,0 +1,87 @@
+{
+ "claim": "A customer portal deposit link made while work order's Bill To was 'BT-S16-4 Payer' can still be paid after the Bill To is changed to 'BT-S16-4 New Payer': the card is charged, the portal shows 'Deposit Recorded' and ShopView records the $25.00 deposit (now held by the new payer). PRD S16-R7 requires the payment to be refused with G3 before any card is charged and no deposit recorded.",
+ "title": "Bill To \u2013 Portal Deposit Link Is Charged and Recorded After the Work Order's Bill To Changed",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Bill To change",
+    "value": "picked on the work order's Customer card on screen after the deposit link was made; read back as BT-S16-4 New Payer",
+    "why_it_could_cause_this": "a Bill To changed behind the screen or not saved"
+   },
+   {
+    "setting": "Deposit link",
+    "value": "made on screen: Finance tab, Add Deposit, 25.00, Collect In Portal (shop site sv12289, the portal's paired site)",
+    "why_it_could_cause_this": "a link made by an API call or from a site the portal does not accept"
+   },
+   {
+    "setting": "Checkout",
+    "value": "Stripe test checkout marked Sandbox, public test card",
+    "why_it_could_cause_this": "a wrong or live payment provider"
+   }
+  ],
+  "what_would_make_this_my_fault": "the Bill To change not saved before paying; paying a different link; the portal opened from a site it does not pair with",
+  "how_ruled_out": "work order read back after the run: bill_to = BT-S16-4 New Payer, one deposit DEP-5091 / DEP-5092 of $25.00 held by BT-S16-4 New Payer; checkout page names the same work order number; control test 296799 (Bill To unchanged) records the deposit under the payer as expected",
+  "finding_gate": "n/a: read from the portal page, the Stripe checkout page and the ShopView Finance tab"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-10",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Bill To does not exist on production yet; it is a new feature on the QA site sv12289 / qb1 only"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Bill To PRD (Confluence page 1003585538)",
+   "version": "29",
+   "section": "Story 16 release dependency, S16-R6, S16-R7, S16-E1, message G3",
+   "read_on": "2026-12-10",
+   "quote": "S16-R6: A deposit link remembers the Bill To the work order had when staff created it. S16-R7: If who owes the work order has changed since (while Invoiced, the invoice's Bill To; otherwise the work order's Bill To), paying the link is refused with G3 before any card is charged; no deposit is recorded. G3: \"This work order is now billed to another customer. Contact the shop.\""
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "Bill To Story Defects thread 10 Dec: Dipesh said the portal build may lack S16; QA lead 10 Dec: developers say the branch is fully built and ready to test",
+  "jira_search": "project = SV AND text ~ deposit AND (portal OR Bill To) created >= -60d: 40 read, none about a deposit link paid after a Bill To change (SV-14080 is the deposit toast width; SV-13483 is Convert to No Charge)",
+  "newest_po_statements": "PRD v29 (Chris Ward) keeps S16-R6/R7 and accepts only the few-seconds race S16-E1 (where ShopView must still refuse to record); no ruling against S16-R7",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Test 296799: the same flow with the Bill To unchanged records the deposit under the payer - correct (Passed)",
+   "S16-E1 race: not this case - the Bill To was changed and saved well before Continue online"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "QA site qb1/sv12289 build v26.48.3-eb29626 with portal shopview-portal-feature-branch-xn74b9",
+  "last_reproduced_at": "2026-12-10T17:48:37+00:00",
+  "evidence": "17:45 UTC work order S12289-20297 (DEP-5091) and 17:48 UTC S12289-20316 (DEP-5092), both fully on screen"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND (text ~ \"deposit\" AND (text ~ \"portal\" OR text ~ \"Bill To\")) AND created >= -60d",
+  "results_read": 40,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-12318",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "a payer is charged for a deposit on a job it no longer owes, and the deposit lands on another customer's account"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "shop screens, portal Collect a deposit window and Stripe checkout, all clicked"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "S16-E1 accepts only a Bill To change in the few seconds between the check and the charge, and even then ShopView must refuse to record the deposit",
+  "inside_tolerance": false
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "QA lead 10 Dec 2026: the developers say the portal branch is fully built and ready to test (our read of the portal repo found no deposit check call - gates/portal-no-billto-code.md, reported)"
+ }
+}
