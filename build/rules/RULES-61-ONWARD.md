@@ -5313,6 +5313,23 @@ Every ask for a fresh sign-in (a QA branch, staging or production session) names
 
 Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its evidence path, and the report names any draft the gate stopped and why.
 
+### Rule 140 — amendment 2026-12-10 (QA lead): the review of every Obsolete ticket, and the gate that enforces it
+
+**Verbatim (QA lead, 10 Dec 2026):** *"make sure that the defects you file shoud be real defects and not your mistakes, and also learn from your
+mistakes to never repeat them and create a stretegy around them to protect repeating the same mistakes when you had to mark your jira defects
+obsolete after once creating them, such mistakes can cost me my Job."*
+
+1. **The review** — `build/obsolete-review-2026-12-10/README.md`: 163 of our tickets since 1 Aug 2026 are OBSOLETE; the 78 with a stated reason
+   fall into eleven causes (C1 our set-up/instrument · C2 production does the same · C3 already decided / PRD note · C4 the app's standard
+   pattern · C5 not reproducible · C6 duplicate · C7 wrong type/place · C8 a test gap filed as a defect · C9 not reachable by a user ·
+   C10 feature changed · C11 feature not in the build tested).
+2. **The gate** — `python3 build/testing-tools/genuine_gate.py --check <folder>` must exit 0 on `<folder>/GENUINE.json` before ANY defect is
+   filed or put to the QA lead. It refuses each cause by name, runs `finding_gate.py` / `comparison_gate.py` where their files exist, and is in
+   `selftest_workspace.py`. `--template <folder>` writes the form. A refused finding becomes a question (sheet / QA lead), never a ticket.
+3. **Standing permission, same message (scoped):** for **AccountingHub** and **Customer Portal** findings on Bill To, do not wait for the
+   developers' answers — file a defect that passes this gate, with the complete evidence, without a per-ticket ask. Every other ticket keeps the
+   Rule 113 one-at-a-time ask.
+
 ## RULE 141 — EVERY QUESTION AND EVERY STATEMENT ABOUT A TEST OR A FAULT CARRIES THE TICKET (KEY + LINK) AND THE TEST'S RUN (NUMBER + LINK) RIGHT THERE (QA lead 2026-11-12, permanent)
 
 **Verbatim:** *"WHich ticket is it related to ? ALways mention the ticket number/link and the testcase run number/link with your questions and statements make it a rule."*

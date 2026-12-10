@@ -1248,3 +1248,9 @@
 - **Credit:** the Finance tab's last ⋮ menu on an invoiced work order holds "Reverse" and "Issue Credit".
 - QA lead (10 Dec): test AccountingHub at https://qb1.qa.shopview.com/accounting; if something looks wrong, compare before judging.
 - #bill-to #accountinghub #deposit → L0806, L0802
+
+## L0808 — 2026-12-10 — Why 163 of our tickets ended Obsolete, and genuine_gate.py
+- Review: build/obsolete-review-2026-12-10/README.md (all 78 commented threads read; the raw comment file stays local, git-ignored). Top causes: already decided / PRD note / app standard (C3, C4) and our own set-up / production does the same (C1, C2) — i.e. NOT CHECKING BEFORE WRITING.
+- Before any defect: `python3 build/testing-tools/genuine_gate.py --template <folder>`, fill GENUINE.json, `--check <folder>` must exit 0 (Rule 140 amendment 2026-12-10). In selftest_workspace.py.
+- QA lead 10 Dec: AccountingHub + Customer Portal Bill To defects are filed without waiting for developers and without a per-ticket ask once the gate passes; all others keep Rule 113.
+- #defect #obsolete #rule-140 #genuine → L0806, L0807
