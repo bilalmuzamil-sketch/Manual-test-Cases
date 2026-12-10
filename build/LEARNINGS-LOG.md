@@ -1150,3 +1150,11 @@
 - With an IBS number on the Bill To, modern invoices print the organization's IBS remit address (qb1: "Iron Ridge Truck & Trailer Repair") in REMIT PAYMENT TO (S19-R3). Legacy ESTIMATES drop the Remit To's second address line ("Suite R7"); legacy invoices keep it (reported with 296734).
 - **Times written into RESUME/PROJECT-STATE come from `date -u`, never from a guess**: on 10 Dec the guessed "~14:30 / ~18:30 UTC" were 4–8 hours off (the clock read 10:16 UTC).
 - #bill-to #queue #locations #design → L0779, L0794
+
+## L0796 — 2026-12-10 — A seeded invoice made through the wrong location's session prints a broken remit — SV-14079 is likely our own artefact
+- An invoice made through a **Fort Worth** session for a **South Dallas** work order (API `work_place_id` = South Dallas) prints REMIT PAYMENT TO as ",," (empty fields joined) on the legacy design. The same kind of invoice made **on screen at South Dallas** (p76, work order S12289-20243, legacy) prints the shop's full remit details. So SV-14079's ",," came from the seeding route, not from the product.
+- Rule: every invoice for a location-specific check is made in that location's own session (L0795 point 2 applies to invoices too), and a remit/address finding is re-made on screen before any ticket (Rule 140). Tests whose verdict rested on the seeded invoice: 296739 (Failed on SV-14079) and 296729 (Passed "no remit saved") — both to be re-tested with screen-made invoices.
+- Evidence `build/bill-to/run62/ev/sv14079-recheck/`, script `run62/p76_sv14079.mjs`, records `run62/seed76.json`.
+- QuickBooks link is per location on qb1: Fort Worth Fleet Center linked (Settings → QuickBooks shows mappings); South Dallas Service Center shows "Connect to QuickBooks" (`run62/ev/qb-link/`, `run62/p77_qbpage.mjs`). A "no QuickBooks" test runs at South Dallas (296810 Passed, `run62/s16n.mjs`).
+- The QuickBooks sandbox session export (/tmp/intuit/qb-billto-qa-1-ca.json) expires within a day: on 10 Dec the 9 Dec export no longer reached the company chooser — ask for a fresh export before QuickBooks tests (L0767).
+- #bill-to #locations #remit #quickbooks → L0795, L0767

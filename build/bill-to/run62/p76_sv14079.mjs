@@ -1,0 +1,20 @@
+// p76_sv14079.mjs — 10 Dec 2026: is SV-14079 (legacy invoice at South Dallas prints an empty "Remit Payment To" ",,") real, or an artefact of the API seeding?
+// Section 8's South Dallas invoices were created by /api/invoices/create from a session signed in at FORT WORTH (work_place_id = South Dallas); today's
+// seedE invoices made from a SOUTH DALLAS session print the shop's details. Here: a fresh work order made at South Dallas (South Dallas session), Bill To
+// picked, completed, then invoiced ON SCREEN at South Dallas (Finance tab → Create Invoice, WANT_LOC), printed in the LEGACY design; the design read at
+// start is ALWAYS restored. Evidence: ev/sv14079-recheck/. Usage: WANT_LOC='South Dallas Service Center' node p76_sv14079.mjs
+import { session, customer, asset, workOrder, billTo, makeComplete, view, SD } from './btapi.mjs'; import { ui } from './btui.mjs'; import { PDF } from './pdflib.mjs'; import { norm } from './lock5.mjs'; import fs from 'fs';
+const FN = 'seed76.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
+const a = await session(); const b = await session('admin', SD); const D0 = (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign; const F = { designStart: D0 };
+const dir = 'ev/sv14079-recheck/'; fs.mkdirSync(dir, { recursive: true }); const out = () => fs.writeFileSync(dir + 'facts.json', JSON.stringify(F, null, 1));
+for (const n of ['BT-SV79 Customer', 'BT-SV79 Payer']) if (!S[n]) { const r = await customer(a, n); S[n] = { id: r.id }; save(); }
+if (!S.wo) { const as = await asset(b, S['BT-SV79 Customer'].id, 'BT-SV79 Unit'); const id = (await workOrder(b, S['BT-SV79 Customer'].id, as.vehicle_id, as.contact_id, SD)).id; await billTo(b, id, S['BT-SV79 Payer'].id); await makeComplete(b, id); const w = await view(b, id); S.wo = { id, number: w.display_number, workplace: w.workplace_id, status: w.status }; save(); }
+F.wo = S.wo; const u = await ui(); const { p, snap } = u; const pdf = PDF(u); u.test('sv14079-recheck', true);
+try { if (D0 !== 'legacy') F.designSet = (await a.call('/api/organizations/invoice-settings/change-design', { documentDesign: 'legacy' })).status;
+  await pdf.finance(S.wo.id); F.header = norm(await p.locator('header').innerText()).slice(-60); const ci = p.locator('button:visible').filter({ hasText: 'Create Invoice' }).first(); F.ciCount = await ci.count();
+  await snap('before', [{ loc: ci, text: 'Create Invoice, signed in at South Dallas' }], `Work order ${S.wo.number} at South Dallas - Finance tab before invoicing`);
+  if (await ci.count()) { await ci.click(); await p.waitForTimeout(3000); for (let i = 0; i < 2; i++) { const dl = p.locator('.q-dialog:visible'); if (await dl.count()) { F['dialog' + i] = norm(await dl.last().innerText()).slice(0, 300); if (/New Customer Payment/.test(F['dialog' + i])) { await p.waitForTimeout(4000); break; } else await dl.last().getByRole('button', { name: /create|confirm|yes|ok|invoice/i }).last().click().catch(() => {}); await p.waitForTimeout(3000); } } }
+  const w = await view(a, S.wo.id); F.after = { status: w.status, invoice: w.invoice_id, workplace: w.workplace_id }; await pdf.finance(S.wo.id); await snap('finance', [{ loc: p.locator('main').getByText(/Invoice: |INV-/).first(), text: 'Invoiced on screen at South Dallas' }], 'Finance tab after Create Invoice (legacy design)');
+  const r = await pdf.print(`${dir}Print-3`); F.print = { url: r.url, err: r.err, text: (r.text || '').slice(0, 1500) };
+} catch (e) { F.ERR = String(e).slice(0, 300); } finally { if (D0 && D0 !== 'legacy') F.designRestore = (await a.call('/api/organizations/invoice-settings/change-design', { documentDesign: D0 })).status; F.designEnd = (await a.call('/api/organizations/invoice-settings/view')).j?.data?.documentDesign; out(); }
+console.log(JSON.stringify({ ...F, print: F.print && { url: F.print.url, err: F.print.err } }).slice(0, 800)); console.log((F.print?.text || '').split('\n').slice(0, 14).join('\n')); await u.close?.(); process.exit(0);

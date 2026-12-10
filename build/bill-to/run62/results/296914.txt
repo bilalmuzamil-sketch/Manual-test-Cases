@@ -1,0 +1,6 @@
+Blocked at Step 2 (Screenshot 2).
+- Title: a modern invoice paying for itself with no Remit To prints one Bill To box → cannot be judged: the "no Remit To" state the test needs does not exist on this build.
+- Step 1: the Finance tab of work order S12289-20237 (South Dallas Service Center) shows the invoice → Verified/Passed (Screenshot 1)
+- Step 2: **the printed invoice shows a REMIT PAYMENT TO box with the shop's own name, address and phone → cannot be compared with the test (Screenshot 2)**
+- Why it is blocked: the test needs a location with no Remit To. In Settings → Locations → Remit To the app offers only another location, "To this address" or "Custom Address" — there is no "none" choice — so every location has a Remit To. South Dallas uses "To this address", and with it the invoice prints the shop's own details, as production does with the same kind of setting. The spec says the Remit box "prints only when the location has a Remit To set, as today" (v28, S8-R5).
+- What is needed: the QA lead's decision whether this test should be retired or reworded to "To this address". Put to him on 10 Dec.

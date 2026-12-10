@@ -1,0 +1,9 @@
+Failed at Step 3 (Screenshot 3).
+- Title: a locked long Bill To name shows the full name, then the lock reason → Failed (Screenshots 3, 4): only the lock reason shows.
+- Step 1: invoiced work order S12289-20183 opens for "BT-D-84 Shop" → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field is read-only and shows "BT-D-84 Northern Plains Heav..." ending in "...", inside the field → Verified/Passed (Screenshot 2)
+- Step 3: a dark tooltip opens below the field → Verified/Passed (Screenshot 3)
+- Step 3: **it shows only "Invoiced. Reverse the invoice to change who's billed."; the full name "BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West" does not show, also with the pointer resting on the name itself for 6 seconds → Failed (Screenshots 3, 4)**
+- Control: on an editable long Bill To (work order BT-S3-23) the same hover shows the full name, so the hover works (Screenshot 5).
+- Fails against: PRD v28 S3-R10: "A Bill To name too long for the field ends in "...", and the full name shows on hover or tap." The PRD also says (S5-R1): "When Invoiced, the Bill To field is read-only with M4 as its tooltip." It does not say how the two combine.
+- No ticket: the two requirements do not say what a locked long name should show, so it was put to the QA lead first. Re-test Step 3 once he answers.

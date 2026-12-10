@@ -1,0 +1,18 @@
+{
+ "396674": {
+  "case_id": 10005946,
+  "feature": "Accounting module (AccountingHub)",
+  "line": "Accounting module (AccountingHub) not enabled on the QA branch (its accounting service is unavailable there), will be tested on Staging environment",
+  "head": "**Retest \u2014 cannot run step 4 on the QA branch** (QA site qb1, 10 Dec 2026): printing ticked invoices as one batch invoice needs AccountingHub, whose service is unavailable there.",
+  "comment_lines": [
+   "This test needs to be tested on Staging because the feature Accounting module (AccountingHub) is not working in the QA branch: with the Admin/Accounting role the AccountingHub pages open, but its Invoices list reads \"Unable to load invoices. The accounting service may be temporarily unavailable.\" (Screenshot 1), checked again on 10 Dec, also after Retry.",
+   "The rest of the app works in the same session (Screenshot 2).",
+   "On Staging the batch print is in AccountingHub \u2192 Invoices: tick the invoice \u2192 \"Print 1 selected\" (the customer page's Invoices tab prints only a statement).",
+   "What the tester must do: run it on Staging once the Bill To release is there, through AccountingHub \u2192 Invoices."
+  ],
+  "pictures": [
+   "ev/396674/out/Screenshot-1-accounting-error.png",
+   "ev/396674/out/Screenshot-2-control.png"
+  ]
+ }
+}

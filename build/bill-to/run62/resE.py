@@ -33,4 +33,11 @@ SETS.update({
  396672: [fin('Screenshot-1-finance-1.png', 'D-88', 'estimate'), ('Print-2-p1.png', 'pdf', 'The estimate PDF (legacy)', [(LCU, G, 'Customer - BT-D-88 Customer; "British Columbia, P5H 7C4" together; wraps before British Columbia'), (LBT, G, 'Bill To - BT-D-88 Payer; "California, 96150-1234" together')])],
  370916: [fin('Screenshot-1-finance-1.png', 'D-86'), ('Print-2-p1.png', 'pdf', 'The invoice PDF (legacy)', [(LCU, G, 'Customer - "Walshhaven," then "British Columbia, P5H 7C4"'), (LBT, G, 'Bill To - "North Walterberg," then "Yukon, E1P 1X4"')])],
 })
+
+SETS.update({
+ 296907: [fin('Screenshot-1-finance-1.png', 'D-36'), ('Print-2-p1.png', 'pdf', 'The invoice PDF (modern, South Dallas: Remit To "To this address")', [(CU, G, 'CUSTOMER - BT-D-36 Customer'), (BT, G, 'BILL TO - BT-D-36 Payer'), (RE, 'bad', 'REMIT PAYMENT TO prints the shop\'s own details: the location has a Remit To ("To this address"); the app has no "no Remit To" choice')])],
+ 296914: [fin('Screenshot-1-finance-1.png', 'D-42'), ('Print-2-p1.png', 'pdf', 'The invoice PDF (modern, bills itself, South Dallas)', [([85, 258, 510, 210], G, 'BILL TO - BT-D-42 Customer, address and phone; no CUSTOMER box'), ([596, 258, 510, 210], 'bad', 'REMIT PAYMENT TO prints the shop\'s own details ("To this address" - no "no Remit To" choice exists)')])],
+ 296908: [fin('Screenshot-1-finance-1.png', 'D-37'), ('Print-2-p1.png', 'pdf', 'The invoice PDF (legacy, South Dallas)', [(LCU, G, 'Customer - left aligned'), (LBT, G, 'Bill To - centered'), (LRE, G, 'Remit Payment To - right aligned: the shop\'s own name, address and phone')])],
+ 296916: [fin('Screenshot-1-finance-1.png', 'D-44'), ('Print-2-p1.png', 'pdf', 'The invoice PDF (legacy, bills itself, South Dallas)', [(LCU, G, 'Bill To - BT-D-44 Customer, left; no Customer block'), (LRE, G, 'Remit Payment To - the shop\'s own name, address and phone')])],
+})
 for it in sys.argv[1:]: build(int(it), SETS[int(it)]); print(it, len(SETS[int(it)]))
