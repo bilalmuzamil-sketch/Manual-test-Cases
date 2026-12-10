@@ -2,7 +2,7 @@
 // (POST /api/work-orders/part/make-request, an in-stock inventory part from inventory-parts-as-options-with-remaining-catalogue-parts, its bin, a
 // fixed sell price). STEP=probe: one work order (BT-S11-10) up to "part added", prints the part request + work order totals. Idempotent: seedcr.json.
 import { session, customer, asset, workOrder, partSale, billTo, view, setCustomer, fixedLine, EXEMPT } from './btapi.mjs'; import fs from 'fs';
-const a = await session(); const FN = 'seedcr.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
+const a = await session(); const FN = 'seedcr.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => { const F0 = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; fs.writeFileSync(FN, JSON.stringify({ ...F0, ...S }, null, 1)); }; // merge-save (10 Dec)
 const C = async (name) => { if (S[name]) return S[name]; const r = await customer(a, name); if (r.status !== 201) throw new Error('customer ' + name + ' ' + r.status); const o = { id: r.id };
   o.set = (await setCustomer(a, r.id, name, { shop_supplies_charge: 0 }, EXEMPT)).status; S[name] = o; save(); return o; };
 const used = new Set(S.usedParts || []);
@@ -36,8 +36,8 @@ if (process.env.STEP === 'api') {
   await WO('S11-6-2', 'BT-S11-6 Payer', null, '50.00', []);
   await WO('S11-10b', 'BT-S11-10 Branch', 'BT-S11-10 Payer', '80.00', [20]);
 }
-if (process.env.STEP === 'api2') { // rebuilt with line2 (S10-8 / S11-6-1 / S11-10b were made with a parts-0 fixed line — abandoned, wrong invoices reversed)
-  for (const k of (process.env.ONLY || 'S11-10c,S10-8b,S11-6-1b').split(',')) { const m = { 'S11-10c': ['BT-S11-10 Branch', 'BT-S11-10 Payer', '80.00', [20]], 'S10-8b': ['BT-S10-8 Branch', 'BT-S10-8 Payer', '0.00', [260, 40]], 'S11-6-1b': ['BT-S11-6 Branch', 'BT-S11-6 Payer', '80.00', [20]] }[k]; await WO(k, ...m); }
+if (process.env.STEP === 'api2') { // S10-8c = CONTROL (10 Dec): a self-billed $50 part invoice: does a credit show on its Finance tab / lower Sales By Customer without Bill To? // rebuilt with line2 (S10-8 / S11-6-1 / S11-10b were made with a parts-0 fixed line — abandoned, wrong invoices reversed)
+  for (const k of (process.env.ONLY || 'S11-10c,S10-8b,S11-6-1b').split(',')) { const m = { 'S11-10c': ['BT-S11-10 Branch', 'BT-S11-10 Payer', '80.00', [20]], 'S10-8b': ['BT-S10-8 Branch', 'BT-S10-8 Payer', '0.00', [260, 40]], 'S11-6-1b': ['BT-S11-6 Branch', 'BT-S11-6 Payer', '80.00', [20]], 'S10-8c': ['BT-S10-8C Self', null, '0.00', [50]] }[k]; if (k === 'S10-8c') await C('BT-S10-8C Self'); await WO(k, ...m); }
 }
 if ((process.env.STEP || 'probe') === 'probe') {
   await C('BT-S11-10 Branch'); await C('BT-S11-10 Payer'); const k = 'S11-10'; S[k] ||= {};
