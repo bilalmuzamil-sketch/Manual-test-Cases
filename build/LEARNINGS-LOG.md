@@ -1238,3 +1238,13 @@
 - Composed QA-vs-design pictures contain design pictures → never committed (run62/.gitignore `tickets/T7-*.png`); the commit was refused once for this.
 - A test failing on TWO tickets (296887: SV-14072 + SV-14092): keep the existing title prefix, post one result with both "Follow the status here" lines and `defects: "SV-14072, SV-14092"`.
 - #bill-to #jira #rule-112 → L0731, L0805
+
+## L0807 — 2026-12-10 — AccountingHub on a QA site: going live, where things show, numbering, import backlog; deposits before Complete
+- **Going live:** AccountingHub (organization feature, switched on by the developer) is taken live from its own page `/accounting/settings/onboarding`: "Sync catalogs" → "Go live" → confirm "Start accounting as of <date>?" (run62/p94_golive.mjs). After it the page reads "New activity is connected"; ShopView invoices then post on their own.
+- **Routes (qb1):** `/accounting/sales/invoices` · `/accounting/sales/customers` (search box is the first `main input`, its placeholder is not "Search") · `/accounting/reports/ar-aging-summary?as_of=YYYY-MM-DD` · `/accounting/reports/event-log` ("Accounting events", inbound from ShopView) · `/accounting/reports` (All reports). A customer page shows Open balance + "Transaction History"; an invoice page shows Customer / Total / Balance due / Journal entry (run62/p95–p97, s18.mjs helpers ahInvoices / ahInvoiceOpen / ahCustomer / ahAging).
+- **Numbering:** AccountingHub shows ShopView invoice `S12289-20309` as `S-20309` — match on the last five digits.
+- **Backlog:** right after Go live it imports the day's old records first (~6,400 events, mostly vendor bills), so a NEW invoice can take many minutes to appear — wait/retry (s18.mjs waits ~10 min) before calling anything missing.
+- **Deposits:** ShopView refuses a deposit on a Complete work order ("Deposits can only be created on work orders with status: Estimate, Approved, In Progress, or Review.") — take it before completing the lines (seedacct.mjs `job(..., dep)`).
+- **Credit:** the Finance tab's last ⋮ menu on an invoiced work order holds "Reverse" and "Issue Credit".
+- QA lead (10 Dec): test AccountingHub at https://qb1.qa.shopview.com/accounting; if something looks wrong, compare before judging.
+- #bill-to #accountinghub #deposit → L0806, L0802

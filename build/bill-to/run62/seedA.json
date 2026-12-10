@@ -76,10 +76,13 @@
   "line": 201,
   "cp": 201,
   "number": "S12289-20309",
-  "status": "Complete",
+  "status": "Invoiced",
   "bill_to": "BT-S18-2 Payer",
   "done": true,
-  "invoice_id": ""
+  "invoice_id": "480d1932-3c47-4803-8cc1-3519df0f5674",
+  "inv": {
+   "status": 201
+  }
  },
  "BT-S18-3": {
   "id": "b6af96af-dbc0-4d50-9c71-b560d283443d",
@@ -90,7 +93,11 @@
   "status": "Complete",
   "bill_to": "BT-S18-3 Payer",
   "done": true,
-  "invoice_id": ""
+  "invoice_id": "",
+  "dep": {
+   "status": 400,
+   "err": "{\"errors\":[{\"error\":\"Deposits can only be created on work orders with status: Estimate, Approved, In Progress, or Review.\"}]}"
+  }
  },
  "BT-S18-5": {
   "id": "3e8c3d1a-b731-4aca-bc16-5deb2c4a67b7",
@@ -98,8 +105,26 @@
   "line": 201,
   "cp": 201,
   "number": "S12289-20311",
-  "status": "Complete",
+  "status": "Invoiced",
   "bill_to": "BT-S18-5 Payer",
+  "done": true,
+  "invoice_id": "c480f34e-9898-40e3-9874-a1d3970cd750",
+  "inv": {
+   "status": 201
+  }
+ },
+ "BT-S18-3b": {
+  "id": "d8b30c2a-e7ad-4714-b2ff-c58231a92dd9",
+  "bt": 200,
+  "line": 201,
+  "dep": {
+   "status": 201,
+   "id": "9345c405-3d17-414c-a0fc-ea137581d840"
+  },
+  "cp": 201,
+  "number": "S12289-20313",
+  "status": "Complete",
+  "bill_to": "BT-S18-3 Payer",
   "done": true,
   "invoice_id": ""
  }
