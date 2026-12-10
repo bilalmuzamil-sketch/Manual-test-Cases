@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in the QuickBooks sandbox company "QA 1 CA", 10 Dec 2026).
+- Title: a linked payer's invoices reach the same QuickBooks customer record after the payer is renamed → Verified/Passed (Screenshots 9, 13, 14)
+- Before the test: "BT-S17-1 Payer" is QuickBooks customer record 100000184 → noted (Screenshot 1)
+- Steps 1–4: the customer page opens, the Edit Customer window opens, the name reads "BT-S17-1 Payer Renamed", and after Save the page shows "BT-S17-1 Payer Renamed" → Verified/Passed (Screenshots 2–5)
+- Step 5: work order BT-S17-1 (S12289-20263) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 6)
+- Step 6: the invoice is created, billed to BT-S17-1 Payer Renamed; total $174.04 → Verified/Passed (Screenshot 7)
+- Step 7: in QuickBooks, S12289-20263 is on "BT-S17-1 Payer Renamed" (the same record 100000184, renamed with it), not on BT-S17-1 Fleet, for $174.04 → Verified/Passed (Screenshots 8, 9, 14)
+- Steps 8–9: part sale BT-S17-1 (P12289-476) Finance tab shows "Create Invoice"; its invoice is created → Verified/Passed (Screenshots 10, 11)
+- Step 10: in QuickBooks, P12289-476 is on the same record, not on BT-S17-1 Fleet → Verified/Passed (Screenshots 12, 13, 14)
+- Step 11: QuickBooks customers matching "BT-S17-1 Payer" show one record only ("1 - 1 of 1 items"): no new customer was made → Verified/Passed (Screenshot 15)

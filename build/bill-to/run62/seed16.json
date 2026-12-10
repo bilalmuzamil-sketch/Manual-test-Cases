@@ -27,17 +27,25 @@
   "bill_to_id": "1730d0f1-3b83-4f7c-b152-f19bb86c8851"
  },
  "lastUnexported": {
-  "at": "2026-12-10T13:35:04.738Z",
+  "at": "2026-12-10T14:58:03.256Z",
   "status": 200,
   "rows": [
    {
-    "type": "customer_payment_create",
-    "number": "ZZPAY",
-    "customer": "BT-S17-11 Twin Fleet"
+    "type": "customer_invoice_create",
+    "number": "S12289-20303",
+    "customer": "BT-S17-8 Twin Fleet"
    },
    {
-    "type": "customer_invoice_create",
-    "number": "S12289-20300",
+    "type": "customer_update",
+    "customer": "BT-S17-9 Payer Unique"
+   },
+   {
+    "type": "customer_payment_create",
+    "customer": "BT-S17-10 Twin Fleet"
+   },
+   {
+    "type": "customer_payment_create",
+    "number": "ZZPAY",
     "customer": "BT-S17-11 Twin Fleet"
    },
    {
@@ -687,9 +695,13 @@
  },
  "BT-S17-8 Owner": {
   "id": "9dafa29f-f4aa-441e-b1c4-eb079158a575",
-  "name": "BT-S17-8 Twin Fleet",
-  "qb": null,
-  "linkSent": false
+  "name": "BT-S17-8 Owner",
+  "qb": {
+   "id": "100000632",
+   "name": "BT-S17-8 Twin Fleet"
+  },
+  "linkSent": true,
+  "renamed": 200
  },
  "BT-S17-8 Owner link-wo": {
   "id": "305f8b0c-b37c-46e3-a31b-d9c93d117582",
@@ -697,6 +709,31 @@
    "status": 201,
    "invoice_id": "4533b5bc-43af-4bdb-8b3f-e07ee69121f0"
   },
+  "done": true
+ },
+ "BT-S17-8 Twin": {
+  "id": "0d5bfbd1-0911-4383-8c73-f3a7e7c9aa9c",
+  "name": "BT-S17-8 Twin Fleet",
+  "exempt": 200
+ },
+ "BT-S17-8-1": {
+  "id": "a6fcff91-de1d-420f-b4dd-bd3f3929e4ac",
+  "number": "S12289-20305",
+  "status": "Complete",
+  "bill_to": "BT-S17-8 Twin Fleet",
+  "invoice_id": "",
+  "done": true
+ },
+ "BT-S17-8-2": {
+  "id": "d1a70ee6-2cd4-41b2-8af8-e79a14420e82",
+  "line": 201,
+  "cp": 201,
+  "number": "S12289-20306",
+  "status": "Complete",
+  "bill_to": null,
+  "invoice_id": "",
+  "balance": 80,
+  "acct": "f36b9db8-82e0-4581-a2bf-f98e2859e663",
   "done": true
  }
 }
