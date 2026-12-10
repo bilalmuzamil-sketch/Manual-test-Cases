@@ -1231,3 +1231,10 @@
 - **QA sign-in expiry:** the shared QA Google sign-in (sv_sso_session; same value for qb1 and sv12289) set ~04:40 UTC answered `401 sso_required` at 14:00 UTC (~9 h, as L0632) — ask the QA lead for new cookies at https://qb1.qa.shopview.com (Rule 138); the portal CONTACT sign-ins are separate and keep working.
 - **Report row matching (s16.mjs):** a waiting PAYMENT row contains its invoice number in its reason and sits ABOVE the invoice row; Playwright `hasText` matches textContent, which has no spaces between cells ("TodayInvoice CreateS12289-…") — match `Invoice Create\s*<no>` / `Payment Create\s*\S*.*<no>`. A slip here marked a payment as exported (296817 re-made as S12289-20300).
 - #portal #bill-to #quickbooks #sso → L0804, L0801
+
+## L0806 — 2026-12-10 — Bill To: QA lead's Rule 112 exception (Bill To only); one media token for several ticket pictures; design pictures stay local
+- QA lead: for **Bill To only**, file defects even though its stories read "Open"; **Rule 112 stays intact for every later feature** (build/bill-to/DEFECTS-FILED.md, 10 Dec).
+- Several inline pictures in one ticket: one `uploadAttachmentToJiraIssue` call returns a short-lived media token scoped `urn:filestore:upload:*` — the same curl with `name=<file>` uploads every picture (SV-14092: 7 files); then one `editJiraIssue` HTML body with a full-width `<figure data-type="media-single">` per picture.
+- Composed QA-vs-design pictures contain design pictures → never committed (run62/.gitignore `tickets/T7-*.png`); the commit was refused once for this.
+- A test failing on TWO tickets (296887: SV-14072 + SV-14092): keep the existing title prefix, post one result with both "Follow the status here" lines and `defects: "SV-14072, SV-14092"`.
+- #bill-to #jira #rule-112 → L0731, L0805

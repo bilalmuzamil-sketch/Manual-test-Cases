@@ -1,0 +1,8 @@
+Failed at Step 1 (Screenshot 1).
+- Title: on a phone the reverse Warning window stacks its buttons → Verified/Passed (Screenshot 1), but one button's look does not match the test (Step 1).
+- Step 1: at 390 pixels wide the "Warning" window shows the message naming "BT-D-53 Payer" (work order S12289-20213) → Verified/Passed (Screenshot 1)
+- Step 1: the two buttons stack full width, "Open Payments" on top and "Close" below → Verified/Passed (Screenshot 1)
+- Step 1: **"Open Payments" is a white button with a blue outline and "Close" is the filled blue one; the test and the design picture have it the other way round. The spec only says "an "Open Payments" button beside "Close"" (S11-R6), so the fill was put to the Product Owner (question sheet, row 40, point 6). → Failed (Screenshot 1)**
+- Step 1: "Both buttons read in capitals": they read "Open Payments" and "Close", as the same window does on production today. QA lead decision, 10 Dec 2026: normal lettering is accepted (as today). → Verified/Passed (Screenshot 1)
+- Fails against (button fill only): the test's Expected and the design picture after-p5-phone-reverse-paid-bill-to.png
+- Ticket SV-14092 (https://shopview.atlassian.net/browse/SV-14092, Open): the Product Owner answered (question sheet, question 40, 10 Dec 2026) that this should match the design. Re-test once it is fixed.

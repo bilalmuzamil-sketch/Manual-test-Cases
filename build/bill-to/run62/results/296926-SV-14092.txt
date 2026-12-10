@@ -1,0 +1,10 @@
+Failed at Step 3 (Screenshot 4).
+- Title: the Delete Customer window names the customer that bills to it → Verified/Passed (Screenshot 4), but it does not look as the test says (Step 3).
+- Step 1: Edit Customer of "BT-D-54 Payer" opens and Delete is offered → Verified/Passed (Screenshot 2)
+- Step 2: the Confirmation window asks "Are you sure you want to delete this company?" with Cancel and Delete → Verified/Passed (Screenshot 3)
+- Step 3: a "Delete Customer" window opens on top reading "This customer is the default Bill To for BT-D-54 Branch. Remove it from that customer first.", with "BT-D-54 Branch" as an underlined blue link; its buttons read "Cancel" (grey) then "Remove As Default Bill To", at the bottom right → Verified/Passed (Screenshot 4)
+- Step 3: **the title row is white, not yellow → Failed (Screenshot 4)**
+- Step 3: **"BT-D-54 Branch" is not in a bulleted list (no bullet) → Failed (Screenshot 4)**
+- Step 3: **"Remove As Default Bill To" is red, not blue → Failed (Screenshot 4)**
+- Fails against: the test's Expected and the Bill To design picture after-p6-blocked.png (yellow title row, bulleted link, blue button). The spec (v28, S12-R1 to S12-R4) gives only the window, its message, the links and the button names, so the look was put to the Product Owner (question sheet, row 40, point 7).
+- Ticket SV-14092 (https://shopview.atlassian.net/browse/SV-14092, Open): the Product Owner answered (question sheet, question 40, 10 Dec 2026) that this should match the design. Re-test once it is fixed.
