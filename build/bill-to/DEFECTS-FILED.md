@@ -43,3 +43,4 @@ Each ticket: Story Defect · parent = owning story · Medium · relates-to link 
 - Thread read live: SV-14072, SV-14077, SV-14080, SV-14081, SV-14092, SV-14093 were there; **missing: SV-14101, SV-14102, SV-14105 (Story Defects, Ready to Fix) and SV-14103 (Bug, Open)**. SV-14079 is OBSOLETE (withdrawn) → not posted.
 - The four put in ONE draft in the thread (C0CMD090CSH / 1796847075.296729, draft Dr0CR0J7DT55) in the thread's one-line format, for the QA lead to send as himself (L0774: no "Sent using Claude").
 - From now on: the same pass that files a ticket also adds it to that thread's draft (check the thread first; one draft per thread).
+- 10 Dec 2026 22:38 UTC — thread read live: the QA lead SENT the draft — SV-14101, SV-14102, SV-14105 and SV-14103 are now in the Story Defects thread. Every Bill To ticket filed so far (except the withdrawn SV-14073/SV-14079) is in the thread.
