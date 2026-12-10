@@ -2,6 +2,14 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## Chris answered Q35–Q41 (sheet, read 10 Dec 14:10 UTC)
+- Q36 (a) no Change Customer on an invoiced work order (S6-N1/S5-R1a being reworded) → 296717 296726 296727 296789 296760 396670 + portal 296805 370913 need their steps/expected rewritten — asked the QA lead (114(c)).
+- Q37 (a) M3 is a server check only; test by sending the payment straight to the server → 296754 296759 (needs the QA sign-in + permission to reword the step).
+- Q38 (a) fix SV-14080 as filed. Q39 (a) Sales By Customer stays as today → 296757's expected drop is wrong; asked to correct the case.
+- Q40 (b) points 1,2,3,4,6,7,8 → ONE defect (12 design tests: 296875 296880 296881 296883 296887 296922 296923 296925 296926 296940 296943 + 296873's colour?); point 5 accepted → **296873 Passed 91395**.
+- Q41 (a) hover shows the full name, then the message → 370914 becomes a defect. Both defects asked one at a time (Rule 113); stories read "Open" live but the 9 Dec standing order says "create defects as needed (stories Open)".
+- Hourly check-in of the Slack thread + sign-in set (trigger trig_01WdnrUHxb1a7Y4cowShztmb, 15:13 UTC).
+
 ## NOW (10 Dec 14:08 UTC, from `date -u`) — QA sign-in EXPIRED at 14:00 UTC (401 sso_required): asked the QA lead for new qb1 cookies
 - Posted today: 296811 P 91386 · 296808 P 91387 · 296814 F 91388 (report layout, no ticket, question) · 296817 P 91389 · 296816 P 91390 · portal 296800 P 91391 · 296798/296801/296802 Blocked 91392–91394 (portal build lacks S16, L0805).
 - Waiting on the sign-in, then in order: `ONLY=296815c node s16.mjs` (2nd Export of S12289-20301, steps 11–12) → write 296815 (step 10 first Export = System Failure, L0805) · `ONLY=296806b,296807,296809` (296806 stopped after step 7 — add a '296806b' entry for steps 8–11 or re-run whole: its WO invoice S12289-20263 is ALREADY made; part sale P12289-476 not yet) · 296812: seed16 ONLY=296812 (twin link-wo failed on the expired sign-in) then qbfix IDS=<owner id> · AccountingHub (enabled 13:03 UTC by Dipesh: onboarding + Go Live AFTER all QuickBooks tests) → unstage 296724 296730 296818–296822 396674 · portal shop-side tests 296799 296803 296804 296805 370913 (records in seedP.json).

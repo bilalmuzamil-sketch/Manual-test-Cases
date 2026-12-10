@@ -1,0 +1,7 @@
+Failed at Step 3 (Screenshot 3).
+- Title: the list shows the typed name first → Verified/Passed (Screenshot 3), but the list opens above the field instead of under it (Step 3).
+- Step 1: the New Customer window opens → Verified/Passed (Screenshot 1)
+- Step 2: "ZZ Lone Star Fleet Services" shows in Name → Verified/Passed (Screenshot 2)
+- Step 3: the first row reads "ZZ Lone Star Fleet Services (this customer)" in blue on light blue, and the other customers follow A to Z in black on white → Verified/Passed. **But the list opens ABOVE the field and covers the fields above it; the test and the design picture show it opening under the field, over the fields below. The list is taller than in the design (about 9 rows against 5), so on a 1440 × 900 screen it has no room below → Failed (Screenshot 3)**
+- Fails against: Bill To design, page 1, picture after-p1-new-customer-field-open.png (the list opens under the field, five rows). The spec (version 28, S2-R4) gives only the first row's wording, not where the list opens.
+- No ticket yet: the spec does not describe this, so it was put to the Product Owner first (question sheet, row 40, 10 Dec 2026). Re-test Step 3 once he answers.
