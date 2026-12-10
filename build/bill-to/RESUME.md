@@ -2,12 +2,13 @@
 
 **Updated:** 10 Dec 2026 19:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
-## NOW (10 Dec ~19:50 UTC) — Q1 reverse-first done except 296760; Chris answered Q42/Q43 (PRD v30)
-- Passed tonight on 8cd0422: 296672 91460, 296675 91461, 296678 91462, 296679 91464, 296717 91465, 296757 91466 (Q14 withdrawn: Chris Q39 option a), 296789 91467, 296726 91468. 296796 Failed → Retest 91463.
-- QUEUED (/tmp/claude-0/q2..q5.sh, logs q2..q5.log): s07a 296711 + s07b 296703 (PRD v30 S7-N4 "no banner") → post Passed if no banner (Rule 131), then ask per test to reword Expected; s21 ONLY=296760 rerun (target customer now has a contact, p115); p117 payment row for 396670 → then post 396670 (results/396670.txt ready, add Screenshot 13 from ev/396670-payrow); p118 pictures for 296631 → post results/296631-q42.txt (Blocked, old data).
-- 296631: old data cannot be made via API (L0816); seed42.json job S12289-20317 Paid; Slack DRAFT for Dipesh saved in the #fs-bill-to-ship-to thread (Q17 — QA lead to send).
-- Q16 edit specs ready: run62/rewrites-2026-12-10/q16/*.spec.json (apply with edit_case.py after his yes); 296810 set-up line already reworded.
-- Open for the QA lead: Q11, Q12, Q13, Q15, Q16, Q17 in OPEN-QUESTIONS-2026-12-10.md.
+## NOW (10 Dec ~19:58 UTC) — tonight's queue finished; waiting on the QA lead's answers and on Staging
+- Run 62 live: 339 Passed · 18 Failed (all with tickets) · 15 Untested (all "Staging -", wait for Bill To on Staging; marker still 12d4bd9) · 8 Blocked · 3 Skipped · 1 Retest (296796).
+- Passed tonight on 8cd0422: 296672 91460 · 296675 91461 · 296678 91462 · 296679 91464 · 296717 91465 · 296757 91466 · 296789 91467 · 296726 91468 · 296711 91469 (PRD v30) · 296703 91470 (PRD v30) · 296760 91471 · 396670 91472. 296631 Blocked 91473 (old data, dev request drafted).
+- Blocked left: 296631 (Q17 dev draft) · 296686 (Q12) · 296716 (Q13) · 296727 Vladimir's · 296805/370913/396664/396665 (Q11).
+- Ready to apply on his yes: q16/*.spec.json (7 tests), q18/*.spec.json (2 tests), 296716 (Q13), 296796 (Q15).
+- Slack: two drafts in #fs-bill-to-ship-to (Story Defects thread: SV-14101/14102/14105/14103; dev thread: old-data request) — he sends them (L0774, L0817).
+- Check-in armed: trig_01EAXcffjLmbecWRDK9xG4sZ at 20:36 UTC (Slack replies, sign-in until ~23:40, build markers; Staging Bill To → start the 15 staging tests).
 
 ## NOW (10 Dec ~19:50 UTC) — working through the QA lead's ten rulings
 - Done: Q4 296814 reworded + Passed (91456) · Q10 296598 reworded + Passed (91455) · Q7 296712 and Q9 296728 retired (Skipped, 91453/91454) · Q5/Q6 questions 42/43 on Chris's sheet · Q2 296754/296759 step reworded to Chris Q37 + Passed (91458/91459) · Q3 296757 title + step 4 reworded to Chris Q39; step 3 Blocked (91457): the $40 credit CM12289-4401 sits on the PAYER's account while PRD v29 S10-R8 says "never the payer" → put to the QA lead (Rule 149). · Q8 296716: tech plan D20 says no refusal; a stale page invoices the current Bill To → build right, test wrong → ask his word to correct Expected.
