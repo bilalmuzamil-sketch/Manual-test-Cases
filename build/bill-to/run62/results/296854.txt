@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the estimate's send window offers "BT-REG-3 Branch Contact" and never "BT-REG-3 Payer Contact", before and after the payer was picked as Bill To.
+- Title: estimate emails still go to the customer's contacts when someone else pays → Passed (Screenshots 2, 7)
+- Step 1: work order BT-REG-3 (S12289-20164) opens, in Estimate → Verified/Passed (Screenshot 1)
+- Step 2: the "Sending estimate" window offers "BT-REG-3 Branch Contact"; "BT-REG-3 Payer Contact" is not listed → Verified/Passed (Screenshot 2)
+- Step 3: the window closes and nothing is sent → Verified/Passed (Screenshot 3)
+- Step 4: the "Bill To" field reads "This Customer" → Verified/Passed (Screenshot 4)
+- Step 5: the list opens → Verified/Passed (Screenshot 5)
+- Step 6: the "Bill To" field reads "BT-REG-3 Payer" → Verified/Passed (Screenshot 6)
+- Step 7: the window again offers only "BT-REG-3 Branch Contact"; "BT-REG-3 Payer Contact" is neither offered nor ticked → Verified/Passed (Screenshot 7)
+Note: the estimate is sent from the envelope icon on the Finance tab ("Sending estimate").

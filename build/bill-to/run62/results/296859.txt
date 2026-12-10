@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the self-billed work order invoiced for $105.00 with one "Bill To" block joined to "Remit Payment To" in one box, and no "Customer" block or column.
+- Title: a self-billed work order invoices with one Bill To block and the same totals → Passed (Screenshots 2, 3, 4)
+- Step 1: the Finance tab of BT-REG-8 (S12289-20160) shows Total $105.00 ($100.00 + GST $5.00) → Verified/Passed (Screenshot 1)
+- Step 2: invoice INV-S12289-20160 is created for $105.00 → Verified/Passed (Screenshot 2)
+- Step 3: the PDF's address row is one box: "Bill To" BT-REG-8 Solo and "Remit Payment To" ZZ Remit Fort Worth with a divider; no "Customer" block → Verified/Passed (Screenshot 3)
+- Step 4: the Invoices tab of "BT-REG-8 Solo" lists S12289-20160 at $105.00; its columns are Date, Type, No., Memo, Total, Balance, Status, Action — no "Customer" column → Verified/Passed (Screenshot 4)
+Note: the $100.00 line is a labour line, not a part line (Fort Worth charges GST 5% on labour and parts alike; customer shop supplies set to 0 so the total is exactly $105.00).

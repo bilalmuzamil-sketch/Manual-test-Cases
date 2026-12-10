@@ -1124,3 +1124,11 @@
 - **Re-run trap:** `u.test(item, true)` keeps the pictures but restarts the marks list and `facts.json` — copy facts first and rebuild the evidence set in step order.
 - **TMS 429 "Too Many Requests"** when posting results back to back: a result can be refused or lose attachments (`null` in the list) — read the answer, re-attach the missing pictures to the same result id, wait ~15 s between results.
 - #bill-to #ibs #csv-export #tabs #tms → L0753
+
+## L0793 — 2026-12-10 — qb1 "what must not change" traps: line status, authorizer/sales-rep calls, store credit, imported invoices, customer tabs (Bill To REG tests)
+- A work order line created with any `status` value other than the accepted ones → 400 "Wrong status name"; a line created with NO `status` keeps the work order in **Estimate** (`authorized` turns it Approved).
+- Authorizer: `POST /api/work-orders/change-authorizer {work_order_id, authorizerContactId}` — refused 409 once the work order is invoiced ("cannot be changed … because it is invoiced or paid"): set it BEFORE invoicing. Sales rep: `POST /api/work-orders/change-sales-rep {work_order_id, salesRepId: <STAFF id>}` (a user id → "not a sales representative"); a staff member is made a sales rep with `is_sales_rep: true` on `POST /api/iam/create`.
+- Customer page tabs are `.q-tab` ("Work Orders (1)", "Assets (1)", "Invoices", …); "Assets" text ALSO matches the card's "Assets" counter — pick the tab by exact text from `allInnerTexts()`.
+- Issue Credit (customer Invoices tab) defaults to Outcome "Issue Refund" (button disabled until a payment method); pick **"Issue Store Credit"**, Reason is free text, the button then reads "Issue Credit". The credit shows as a "Credit … Unapplied" row and "Balance: -$15.00".
+- **Imported (historical) invoices are NOT listed on the customer's Invoices tab** — on qb1 and on production (v26.48.3-f182ef9), "Open only" on or off; they live at `/imported-work-orders/<id>` (Settings → Invoices Import makes them; `run62/p70_import.mjs`, production control `prod/pr10_imported.mjs`).
+- #bill-to #work-orders #credits #imports #tabs → L0792

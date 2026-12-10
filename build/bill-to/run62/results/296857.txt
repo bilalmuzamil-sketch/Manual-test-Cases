@@ -1,0 +1,8 @@
+**Blocked at step 1** (tested on the QA site qb1, 10 Dec 2026): the customer's Invoices tab does not list imported invoices — on this build AND on production today — so the step cannot be done as written.
+- What the test says: open the Invoices tab of "BT-REG-6 Fleet"; the imported invoice is listed there; click its row.
+- What the screen shows: the imported invoice ZZBT-REG6-0001 ($210.00, imported through Settings → Invoices Import) is not in the Invoices tab, with "Open only" on or off (Screenshot 1).
+- Production today (no Bill To) does the same: a customer with imported invoices shows only its normal invoice on the Invoices tab (Screenshot 2). So this is how the product already works, not a Bill To fault, and no ticket is raised.
+- The PRD only says historical imports have "No Bill To; unchanged".
+- What the test is really after holds: the imported invoice's own page names "BT-REG-6 Fleet" only (Bill To), total $210.00, no Customer block (Screenshot 3).
+- What is needed: the QA lead's decision on rewording this test to the route that exists (Work Orders → the imported invoice) — put to him 10 Dec.
+Note: that page prints "Calgary, , " for a customer with no province or postal code; not compared on production (its imported-invoice customers have full addresses).

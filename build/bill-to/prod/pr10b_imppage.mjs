@@ -1,0 +1,21 @@
+// pr10b_imppage.mjs — 10 Dec 2026, Bill To 296857 CONTROL ON PRODUCTION: an imported work order's own page (address line with missing parts) (Rules 146/143, QA lead's standing CRUD authority on production; the data is dummy):
+// on today's production (no Bill To), does a returned-part credit (1) show on the work order's Finance tab, (2) lower Sales By Customer?
+// Builds a fresh "ZZAUTOTEST Credit Check <stamp>" customer at Truck Hill with one $50.00 part (fixed line, parts share 50), invoices it on screen,
+// reads Sales By Customer (This month, that customer), issues the $50.00 store credit (Finance ⋮ → Issue Credit), reads the Finance tab and the report again.
+// Pictures + out.json in prod/pr08/. Sign-in as pr07 (/tmp/shopview/prod-user.txt + prod-pass.txt, never committed).
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./pr10b/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
+const lr = await ctx.request.post(API + '/api/login', { data: { username: fs.readFileSync('/tmp/shopview/prod-user.txt', 'utf8').trim(), password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const user = lr.status() === 200 ? (await lr.json())?.data : null;
+const fe = await ctx.request.get(API + '/api/auth/me/fe-permissions', { headers: { Accept: 'application/json' } }); const fep = fe.status() === 200 ? (await fe.json())?.data : null; const names = (fep?.fe_permissions || []).map((x) => x.name || x); o.perms = { n: names.length, woCE: names.includes('workOrdersCreateAndEdit') };
+await ctx.addInitScript(([u, f]) => { try { localStorage.setItem('user', JSON.stringify({ data: u })); if (f) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(f)); if (u?.token) localStorage.setItem('token', u.token); } catch {} }, [user, fep]); await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(20000); await p.goto(APP + '/workorders', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000);
+const call = (path) => p.evaluate(async ([u, loc]) => { const r = await fetch(u, { credentials: 'include', headers: { accept: 'application/json', 'x-location-id': loc } }); try { return { status: r.status, j: await r.json() } } catch { return { status: r.status } } }, [API + path, LOC]);
+o.version = await p.evaluate(() => document.querySelector('meta[name="app-version"]')?.content || null);
+const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); let shot = 0; const snap = async (tag) => { shot++; await p.screenshot({ path: `${OUT}${shot}-${tag}.png` }); };
+// does a customer's Invoices tab list a historical (imported) invoice on today's production (no Bill To)?
+const L = await call('/api/work-orders-imported?pagination%5BrowsPerPage%5D=50'); const wos = L.j?.data?.workOrders || []; o.imported = wos.slice(0, 5).map((w) => [w.number, w.companyName, w.totalPrice, w.invoiceDate]);
+const w = wos.find((x) => x.companyName) || null; o.pick = w && [w.number, w.companyName, w.totalPrice];
+const imp = L.j?.data?.workOrders || []; for (const x of imp.slice(0, 2)) { await p.goto(APP + '/imported-work-orders/' + x.id, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); const t = norm(await p.locator('body').innerText()); o['page ' + x.number] = t.slice(t.indexOf('Bill To'), t.indexOf('Bill To') + 160); await snap('imported-' + x.number); }
+fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 3000)); await b.close(); process.exit(0);

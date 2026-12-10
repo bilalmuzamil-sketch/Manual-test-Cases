@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because picking the tax-exempt "BT-REG-2 Payer" as Bill To left the tax at $5.00 and the total at $105.00, before and after the invoice: tax follows the customer.
+- Title: tax follows the customer; a tax-exempt Bill To is still charged tax → Passed (Screenshots 5, 6)
+- Step 1: the Finance tab of BT-REG-2 (S12289-20155) shows GST (5%) $5.00 and Total $105.00 → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field reads "This Customer" → Verified/Passed (Screenshot 2)
+- Step 3: the list opens → Verified/Passed (Screenshot 3)
+- Step 4: the "Bill To" field reads "BT-REG-2 Payer" → Verified/Passed (Screenshot 4)
+- Step 5: after reload, tax still $5.00 and total still $105.00 → Verified/Passed (Screenshot 5)
+- Step 6: the invoice is created with tax $5.00 and total $105.00 (work order now Invoiced) → Verified/Passed (Screenshot 6)
+Note: the $100.00 line is a labour line, not a part line (Fort Worth charges GST 5% on labour and parts alike; customer shop supplies set to 0 so the total is exactly $105.00).

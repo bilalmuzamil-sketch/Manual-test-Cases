@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because a $15.00 credit with no invoice added to "BT-REG-4 Branch" shows only on that customer; "BT-REG-4 Payer" still has none.
+- Title: a credit with no invoice stays on the one customer it is added to → Passed (Screenshots 3, 4)
+- Step 1: the Invoices tab of "BT-REG-4 Branch" reads "Balance: $0.00", no credit → Verified/Passed (Screenshot 1)
+- Step 2: Issue Credit → $15.00, "Issue Store Credit", no invoice → "Credit issued"; the tab now reads "Balance: -$15.00" with credit CM12289-4403 $15.00 "Unapplied" → Verified/Passed (Screenshots 2, 3)
+- Step 3: the Invoices tab of "BT-REG-4 Payer" still reads "Balance: $0.00", no credit listed → Verified/Passed (Screenshot 4)
+Note: the screen has no "available credit" wording; the customer's available credit shows as the unapplied credit and the "Balance: -$15.00" on the Invoices tab.
