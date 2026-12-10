@@ -1,0 +1,23 @@
+CARD BEFORE BT-S7-33 Payer edit_note Address 1 Test Street Calgary Phone Credit term Credit Hold Credit limit $0.00 Sales Representative Unassigned Website N/A IBS N/A Contacts 0 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts Assets Notes (1) Invoices Payments Deposits Fees & Discoun
+TERM OPTIONS ["COD Default","Due on Receipt","Net 7","Net 15","Net 20","BT-S7-33 Term","Net 30","Net 45","Net 50","Net 60","Net 90","Net 120","Credit Hold"]
+01-edit-customer-filled https://qb1.qa.shopview.com/customers/9cd5ea32-864d-4bd4-bf22-25102d2e4f68/work-orders 693
+CARD AFTER BT-S7-33 Payer edit_note Address 1 Test Street Calgary Phone Credit term BT-S7-33 Term Credit limit $500.00 Sales Representative Unassigned Website N/A IBS N/A Contacts 0 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts Assets Notes (1) Invoices Payments Deposits Fees & Dis
+ROW BT-S7-33 Term 30 days after the invoice date 1 0 more_horiz
+WINDOW Move Customers from BT-S7-33 Term close search Select All Select None 1 selected BT-S7-33 Payer Move To COD arrow_drop_down Prefilled with your default for new customers. Their credit limit will be set to $0. Cancel Move 1 Customer
+02-move-customers-window https://qb1.qa.shopview.com/administration/credit-terms 231
+MOVE TO OPTIONS ["check COD","check Due on Receipt","check Net 7","check Net 15","check Net 20","check Net 30","check Net 45","check Net 50","check Net 60","check Net 90","check Net 120","check Credit Hold"]
+FAIL move locator.click: Timeout 12000ms exceeded.
+03-FAIL-move https://qb1.qa.shopview.com/administration/credit-terms 592
+PAYER NOW BT-S7-33 Payer edit_note Address 1 Test Street Calgary Phone Credit term BT-S7-33 Term Credit limit $500.00 Sales Representative Unassigned Website N/A IBS N/A Contacts 0 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts Assets Notes (1) Invoices Payments Deposits Fees & Dis
+ROW BT-S7-33 Term 30 days after the invoice date 1 0 more_horiz
+WINDOW Move Customers from BT-S7-33 Term close search Select All Select None 1 selected BT-S7-33 Payer Move To COD arrow_drop_down Prefilled with your default for new customers. Their credit limit will be set to $0. Cancel Move 1 Customer
+01-move-customers-window https://qb1.qa.shopview.com/administration/credit-terms 231
+MOVE TO OPTIONS ["check COD","check Due on Receipt","check Net 7","check Net 15","check Net 20","check Net 30","check Net 45","check Net 50","check Net 60","check Net 90","check Net 120","check Credit Hold"]
+PICKED Move Customers from BT-S7-33 Term close search Select All Select None 1 selected BT-S7-33 Payer Move To Credit Hold arrow_drop_down Their credit limit will be set to $0. Cancel Move 1 Customer
+02-move-customers-picked https://qb1.qa.shopview.com/administration/credit-terms 192
+MOVE BTN 1
+NEXT WINDOW Move Customers from BT-S7-33 Term close search Select All Select None 1 selected BT-S7-33 Payer Move To Credit Hold arrow_drop_down Their credit limit will be set to $0. Cancel Move 1 Customer | Set 1 customer's credit limit to $0? close This can't be undone. Their current limits are kept in each customer's note, and the Credit Terms Log records the move. Cancel Set Limits To $0 And Move
+03-after-move-1-customer https://qb1.qa.shopview.com/administration/credit-terms 395
+CANCEL N 2
+ROW AFTER BT-S7-33 Term 30 days after the invoice date 1 0 more_horiz
+PAYER NOW BT-S7-33 Payer edit_note Address 1 Test Street Calgary Phone Credit term BT-S7-33 Term Credit limit $500.00 Sales Representative Unassigned Website N/A IBS N/A Contacts 0 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts Assets Notes (1) Invoices Payments Deposits Fees & Dis

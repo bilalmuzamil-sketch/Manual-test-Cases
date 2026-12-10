@@ -1,0 +1,48 @@
+FAIL A-reverse locator.click: Timeout 12000ms exceeded.
+01-FAIL-A-reverse https://qb1.qa.shopview.com/customers/adc69bfb-dc97-416b-a5ab-ad193f929cc0/work-orders 1096
+FAIL B-credit-hold locator.click: Timeout 12000ms exceeded.
+02-FAIL-B-credit-hold https://qb1.qa.shopview.com/customers/496d360b-c75a-4151-af53-4d2d19bd0918/part-sales 838
+C ROW BT-S7-33 Term 30 days after the invoice date 0 0 more_horiz
+C MENU ["mode_edit_outline Edit","check_circle Make Default for New Customers","person Move Customers","archive Deactivate","delete Delete Credit Term"]
+FAIL C-move locator.click: Timeout 12000ms exceeded.
+03-FAIL-C-move https://qb1.qa.shopview.com/administration/credit-terms 133
+FAIL D-maint locator.click: Timeout 12000ms exceeded.
+04-FAIL-D-maint https://qb1.qa.shopview.com/customers/e5c3ab2d-a319-4b2e-a3c6-4900af1584a0/vehicles 1004
+A WO https://qb1.qa.shopview.com/workorders/e36640e3-7c0e-4368-8bbc-09611aa6e7aa Lines (1) Parts Notes Stats Finance more_vert expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert ZZAUTOTEST fixed 100.00 ZZAUTOTEST fixed 100.00 0.00 / 0
+A MENU ["Reverse","Issue Credit"]
+FAIL A-reverse locator.click: Timeout 12000ms exceeded.
+01-FAIL-A-reverse https://qb1.qa.shopview.com/workorders/e36640e3-7c0e-4368-8bbc-09611aa6e7aa/finance 20
+B PS https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/part-requests
+FAIL B-credit-hold locator.click: Timeout 12000ms exceeded.
+02-FAIL-B-credit-hold https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/part-requests 227
+C HEAD ["Name arrow_drop_up","Due arrow_drop_up","arrow_drop_up Customers","arrow_drop_up Vendors",""]
+C ROW BT-S7-33 Term 30 days after the invoice date 0 0 more_horiz
+C MENU ["mode_edit_outline Edit","check_circle Make Default for New Customers","person Move Customers","archive Deactivate","delete Delete Credit Term"]
+C WINDOW mode_edit_outline Edit check_circle Make Default for New Customers person Move Customers archive Deactivate delete Delete Credit Term
+03-move-customers https://qb1.qa.shopview.com/administration/credit-terms 133
+C CLOSED true
+D MAIN 2020 WESTERN STAR BT-S3-21 Unit edit_note Year: 2020 VIN/Serial #: ZZBT866802840 content_copy Licence Plate: Type: Unit: BT-S3-21 Unit Color: Engine: Trim: Drivetrain: Valid VIN Required BT-S3-21 Branch Address 1 Test Street Calgary Phone Preferred Contact edit_note ZZ BillTo Phone Email Compliance No compliance records add Add record Work Orders Invoices Notes Inspections Maintenance Enter Mileage Mileage info No data Engine hours info No data Maintenance and reminders info Enroll in Schedule Schedules ZZ BT Schedule · BT-S3-21 Branch more_horiz Service Schedule Interval Last Done Due info_outline ZZ BT Service Overdue On S12289-20075 · Estimate ZZ BT Schedule Every 1 month Oct 1, 2026 Completed Nov 1, 2026 Calendar more_vert
+04-maintenance-tab https://qb1.qa.shopview.com/customers/vehicle/16a6c1e5-41e1-410a-a250-7c6ab62658cf/maintenance?companyId=e5c3ab2d-a319-4b2e-a3c6-4900af1584a0 953
+D MORE N 1
+D MENU ["task_alt Mark complete info_outline","open_in_new Open work order","pause_circle Pause","undo Undo complete","edit Edit for this unit info_outline","remove_circle_outline Remove from this unit"]
+05-maintenance-menu https://qb1.qa.shopview.com/customers/vehicle/16a6c1e5-41e1-410a-a250-7c6ab62658cf/maintenance?companyId=e5c3ab2d-a319-4b2e-a3c6-4900af1584a0 182
+A WO https://qb1.qa.shopview.com/workorders/e36640e3-7c0e-4368-8bbc-09611aa6e7aa Lines (1) Parts Notes Stats Finance more_vert expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert ZZAUTOTEST fixed 100.00 ZZAUTOTEST fixed 100.00 0.00 / 0
+A MENU ["Reverse","Issue Credit"]
+A WINDOW Warning close This invoice has been paid, please delete payment before reversing. Open Payments Close
+01-reverse-window https://qb1.qa.shopview.com/workorders/e36640e3-7c0e-4368-8bbc-09611aa6e7aa/finance 101
+A LANDING https://qb1.qa.shopview.com/customers/adc69bfb-dc97-416b-a5ab-ad193f929cc0/payments BT-S11-7 Solo edit_note Address 1 Test Street Calgary Phone Credit term COD Credit limit $0.00 Sales Representative Unassigned Website N/A IBS N/A Contacts 1 Assets 1 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders (1) Part Sales Contacts (1) Assets (1) Notes Invoices Payments (1) Deposits Fees & Disc
+02-open-payments-landing https://qb1.qa.shopview.com/customers/adc69bfb-dc97-416b-a5ab-ad193f929cc0/payments 843
+B PS https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/part-requests
+B CI disabled null
+B TOOLTIP 
+B MAIN Parts (0) Notes Stats Finance Customer PO event Invoice Date get_app email print settings Add Deposit Create Invoice Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold Change Bill To Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Invoice: INV-P12289-454 Invoice date: Dec 10, 2026 Due date: Dec 10, 2026 ADDRESSES CUSTOMER BT-S7-15 Branch 1 Test Street Calgary BILL TO BT-S7-15 Payer 1 Test Street Calgary REMIT PAYMENT TO ZZ Remit Fort Worth 77 Remit Road, Suite R7 Calgary, Alberta T2P 7R7 (403) 555 - 0777 Terms Credit Hold PARTS SUMMARY Parts $0.00 Subtotal $165.75 GST (5%) $8.29 Total $174.04 Quod ad nisi ea molestias vitae accusamus. Itaque qui accusamus et et voluptate numquam odio. CUSTOMER SIGNATURE PRINTED NAME DATE DEMO-990650926 Powered by ShopView INV-P12289-454
+03-credit-hold-finance https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/finance 1460
+B CHANGE N 1
+B AFTER CHANGE https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/finance  Parts (0) Notes Stats Finance Customer PO event Invoice Date get_app email print settings Add Deposit Create Invoice Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold Change Bill To Estimate/Invoice Fort Worth Fleet Center 99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367 Invoice: INV-P12289-454 Invoice date: Dec 10, 2026 Due date: Dec 10, 2026 ADDRESSES CUSTOMER BT-S7-15 Branch 1 Test Street Calgary BILL TO BT-S7-15 Payer 1 Test Street Calgary R
+04-after-change-bill-to https://qb1.qa.shopview.com/parts/part-sale/fdf9a4e7-e9f4-4d06-8328-f270a6efe62e/finance 1460
+C HEAD ["Name arrow_drop_up","Due arrow_drop_up","arrow_drop_up Customers","arrow_drop_up Vendors",""]
+C ROW BT-S7-33 Term 30 days after the invoice date 0 0 more_horiz
+C MENU ["mode_edit_outline Edit","check_circle Make Default for New Customers","person Move Customers","archive Deactivate","delete Delete Credit Term"]
+C WINDOW mode_edit_outline Edit check_circle Make Default for New Customers person Move Customers archive Deactivate delete Delete Credit Term
+05-move-customers https://qb1.qa.shopview.com/administration/credit-terms 133
+C CLOSED true
