@@ -129,5 +129,52 @@
  "WO BT-S4-2": {
   "id": "41436f39-dd8d-4524-a85e-70de01083be0",
   "line": 201
+ },
+ "BT-S4-10 Customer": {
+  "id": "6fbc3c8e-75ca-4ebd-b8ec-b87605160014",
+  "contacts": {}
+ },
+ "BT-S4-10 Payer": {
+  "id": "81e744a0-2e74-4dfa-b79a-74c0e6181b85",
+  "contacts": {
+   "BT-S4-10 Bert": "6638bf95-54b7-4953-bdc3-1b7795ede33b"
+  }
+ },
+ "WO BT-S4-10": {
+  "id": "2e986a6c-9fe0-4d4e-b6d0-9183b7de1b33",
+  "au": "Authorizer None",
+  "c": {
+   "line": 201,
+   "story": 201,
+   "lc": 200,
+   "wc": 201
+  },
+  "inv": {
+   "status": 400,
+   "err": "{\"errors\":[{\"error\":\"This work order has no contact assigned; assign a contact before creating an invoice.\"}]}"
+  }
+ },
+ "BT-S4-8 Northern Plains Heavy Truck and Trailer Repair Services West": {
+  "id": "f9b00a70-0b2e-4e43-baf4-29ffa55de277",
+  "contacts": {
+   "Maximilianbartholomewjohnsonwilliams BT-S4-8": "a9dcbcad-9a38-445d-a226-ff5d4ca2e151"
+  }
+ },
+ "BT-S4-8 O'Neil & \"Fleet\" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest": {
+  "id": "b51dc700-ad7c-4d22-a388-d99268570d4b",
+  "contacts": {
+   "BT-S4-8 Bert": "2f8fe602-0270-49dd-a397-1e005070a716"
+  }
+ },
+ "WO BT-S4-8": {
+  "id": "8db779d7-bf0d-4ffe-877a-339b4122d2ba",
+  "ap": [
+   201,
+   201
+  ],
+  "dep": {
+   "status": 201,
+   "id": "83981441-2d5c-4381-9ab0-edae82f6bfe7"
+  }
  }
 }
