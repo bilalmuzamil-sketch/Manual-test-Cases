@@ -1,8 +1,9 @@
-Blocked at Step 2 (Screenshot 2). Re-tested on the QA site qb1, 10 Dec 2026; modern design; South Dallas Service Center. This replaces the earlier Passed result: those invoices were made by me behind the screen (a shortcut for preparing test data), not with the Create Invoice button. With "To this address", an invoice made that way keeps no remit details, while one made with the Create Invoice button keeps the shop's details (checked side by side at Fort Worth on 10 Dec). The invoices used now print exactly as button-made ones do.
-- Title: with no Remit To, the modern invoice prints no Remit Payment To box → cannot be judged: the "no Remit To" state the test needs does not exist on this build.
-- Step 1: the Finance tab of work order S12289-20235 (billed to "BT-D-36 Payer") shows the invoice → Verified/Passed (Screenshot 1)
-- **Step 2: the printed invoice shows CUSTOMER, BILL TO and a REMIT PAYMENT TO box with the shop's own name, address and phone → cannot be compared with the test (Screenshot 2)**
-- Step 3: the Finance tab of work order S12289-20237 (pays for itself) shows the invoice → Verified/Passed (Screenshot 3)
-- Step 4: the printed invoice shows one BILL TO box (BT-D-42 Customer) and again a REMIT PAYMENT TO box with the shop's details → cannot be compared with the test (Screenshot 4)
-- Why it is blocked: the test needs a location with no Remit To. In Settings → Locations → Remit To the app offers only another location, "To this address" or "Custom Address" - there is no "none" choice - so every location has a Remit To, and with "To this address" the shop's own details print. The spec says the Remit box "prints only when the location has a Remit To set, as today" (v28, S8-R5).
-- What is needed: the QA lead's decision whether this test should be retired or reworded to "To this address" (the same question as for two other tests of the same kind). Put to him on 10 Dec.
+Passed (tested on the QA site qb1, 10 Dec 2026; modern design; "Location B" = South Dallas Service Center, Remit To "To this address"). Reworded on the QA lead's decision of 10 Dec 2026: the app has no "no Remit To" choice, so the test now uses Remit To "To this address".
+- Title: the modern invoice prints the location's own details in Remit Payment To when its Remit To is "To this address" → Verified/Passed (Screenshots 2, 4)
+- Step 1: the Finance tab of work order S12289-20235 (billed to "BT-D-36 Payer"; same shape as BT-S8-2-1) shows the invoice → Verified/Passed (Screenshot 1)
+- Step 2: three boxes: "CUSTOMER" with "BT-D-36 Customer" and its address, "BILL TO" with "BT-D-36 Payer", and "REMIT PAYMENT TO" with South Dallas Service Center's own name, address and phone → Verified/Passed (Screenshot 2)
+- Step 3: the Finance tab of work order S12289-20237 (pays for itself; same shape as BT-S8-2-2) shows the invoice → Verified/Passed (Screenshot 3)
+- Step 4: a Bill To box naming "BT-D-42 Customer" with its address and a Remit Payment To box with the location's own details; no Customer box → Verified/Passed (Screenshot 4)
+
+Note:
+- The work orders used were made at South Dallas on 10 Dec for the design tests 296907 and 296914; they have the same shape as the work orders this test names (one billed to another customer, one paying for itself).
