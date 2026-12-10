@@ -2,7 +2,7 @@
 
 **Updated:** 10 Dec 2026 10:52 UTC (read from `date -u`; the "~hh:mm UTC" times in the entries below were estimates and are not reliable) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62/`
 
-## NOW (10 Dec 11:55 UTC, from `date -u`) — QA lead: "keep unblocking yourself … then retest what you could not"
+## NOW (10 Dec 11:46 UTC, from `date -u`) — QA lead: "keep unblocking yourself … then retest what you could not"
 - Done this round: Rule 133 in TMS (`tms_prefix_sweep.py`; runs 62/66 clean) · every committed note/script searchable (`check_recall_coverage.py`) · Public API switched ON for qb1 (p81) → 296830–296833, 296835–296837 Passed (91353–91359) · email tests 296742/296743 Passed via plus-addresses + Gmail (91377/91378) · SV-14079 proved our artefact (296739 Passed, 296729 Blocked).
 - Waiting on the QA lead: QuickBooks session (9 tests) · SV-14079 withdraw · 296716 / 296631 / 296728 / 296907 / 296914 / 296729 rewording or retiring (code findings in L0802) · lettering · long-name hover · accounting service on qb1 (redeploy is the developers' call).
 - Waiting on Chris: Q36 (Change Customer on invoiced, 10 tests), Q37 (296754/296759), Q39 (296757), Q40 (design colours).
