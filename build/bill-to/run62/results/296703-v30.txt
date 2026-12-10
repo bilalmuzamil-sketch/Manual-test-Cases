@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:50 UTC), judged against the Bill To PRD version 30 (changed by Chris Ward on 10 Dec 2026, 18:58 UTC). This replaces the "Blocked" posted on 9 Dec.
+- Title: once invoiced, a payer on Credit Hold shows no Credit Hold banner → Verified/Passed against PRD v30 (Screenshot 4)
+- Steps 1 to 3: the Edit Customer window of "BT-S7-19 Payer" opens and Credit Terms is set to Credit Hold → Verified/Passed (Screenshot 1)
+- Step 4: the window closes and the payer is saved on Credit Hold → Verified/Passed (Screenshot 2)
+- Step 5: work order BT-S7-19-3 (Complete) shows "Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold" → Verified/Passed (Screenshot 3)
+- Step 6: work order BT-S7-19-1 (Invoiced) shows no Credit Hold banner, no banner starting "Cannot invoice. The Bill To customer" and no "Change Bill To" → Verified/Passed against PRD v30 (Screenshot 4)
+- Why step 6 passes although the test's written step 6 expects the plain banner: Chris Ward answered question 43 on the Bill To question sheet (10 Dec 2026), quoted: "No banner, as today. Once a work order is invoiced, no Credit Hold banner shows, matching production. I'm rewording S7-N4 to say "Once invoiced, no Credit Hold banner shows, as today." Your two tests should check that no banner appears." The PRD now reads (v30, S7-N4): "Once invoiced, no Credit Hold banner shows, as today."
+- The test's written step 6 has not been changed; the QA lead is asked for permission to reword it to the PRD's new line.

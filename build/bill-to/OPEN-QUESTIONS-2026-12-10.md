@@ -162,11 +162,11 @@ Q6: tests 296703 and 296711 (run 62 https://tms.shopview.com/runs/62); PRD v30 S
 
 Q18. Two Credit Hold tests: may I reword them to the PRD's new line? (2 tests)
 - What it is for: checking the Credit Hold banner on a job that is already invoiced.
-- What happened: Chris answered "No banner, as today" and changed the PRD tonight (version 30): "Once invoiced, no Credit Hold banner shows, as today." I re-ran both tests on today's build: no banner shows, so both now pass against the new PRD line. One is already marked Passed; the other is being run now. Their written steps still say a banner should show.
+- What happened: Chris answered "No banner, as today" and changed the PRD tonight (version 30): "Once invoiced, no Credit Hold banner shows, as today." I re-ran both tests on today's build: no banner shows, so both now pass against the new PRD line. Both are now marked Passed. Their written steps still say a banner should show.
 - Why it is a question: I may only change an expected result for tests you name.
 - Options: (A) You allow me to change the one expected line in each test to "shows no Credit Hold banner", quoting the new PRD line and Chris's answer (the wording is ready). (B) Leave the wording; the passes stand with their explanation.
 - My recommendation: (A), so a new tester is not misled.
 - If you say nothing: the passes stand and the old wording stays.
 
 ---REFERENCE---
-Q18: test 296711 (case C10005325 https://tms.shopview.com/cases/10005325, run 62 https://tms.shopview.com/runs/62, result 91469) · test 296703 (case C10000748 https://tms.shopview.com/cases/10000748, run 62 https://tms.shopview.com/runs/62). PRD v30 S7-N4.
+Q18: test 296711 (case C10005325 https://tms.shopview.com/cases/10005325, run 62 https://tms.shopview.com/runs/62, result 91469) · test 296703 (case C10000748 https://tms.shopview.com/cases/10000748, run 62 https://tms.shopview.com/runs/62, result 91470). PRD v30 S7-N4.
