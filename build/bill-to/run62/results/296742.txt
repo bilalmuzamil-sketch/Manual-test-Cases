@@ -1,0 +1,13 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; the three inboxes are plus-addresses of the QA lead's own mailbox, read with the Gmail connector — shown as "qa-lead+…" in the email pictures).
+- Title: extra recipients and For Customer attachments are sent only when chosen → Verified/Passed (Screenshots 9, 10)
+- Step 1: work order S12289-20036's Finance tab shows the invoice → Verified/Passed (Screenshot 1)
+- Step 2: the "Sending invoice" window: "Bella Baker BT-S9-4" ticked, "Zack Young BT-S9-4" not ticked, "Include 'For Customer' Attachments in email" unticked → Verified/Passed (Screenshot 2)
+- Step 3: "Zack Young BT-S9-4" ticked → Verified/Passed (Screenshot 3)
+- Step 4: the extra address shows in "Optional Emails (Comma Separated)" → Verified/Passed (Screenshot 4)
+- Step 5: "Successfully sent invoice to email."; one email reached Bella Baker, Zack Young and the extra address with only the invoice PDF, no "BT-S9-4 photo.jpg" → Verified/Passed (Screenshots 5, 9)
+- Step 6: opened again, "Include 'For Customer' Attachments in email" is unticked again → Verified/Passed (Screenshot 6)
+- Step 7: it is ticked → Verified/Passed (Screenshot 7)
+- Step 8: the email reached Bella Baker with the invoice PDF and "BT-S9-4 photo.jpg" attached → Verified/Passed (Screenshots 8, 10)
+
+Note:
+- Before this run the work order held two files named "BT-S9-4 photo.jpg" (one from an earlier preparation, one added by me), and the email then carried both. I removed my copy so the work order has the one file the test describes, and ran the test again; this result is from that clean run.

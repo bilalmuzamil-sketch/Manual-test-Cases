@@ -1188,3 +1188,11 @@
 - API answers identify the customer by `company_id` only (no name field) — a test asking for "id and name" is stricter than PRD S19-R7 ("keep identifying"); passed with a Note (Rule 137).
 - Trap: a script name already used in the run folder (s19.mjs = invoice CSV tests) — check `ls`/git before writing a new script; I overwrote and restored it.
 - #public-api #staging-undo #changelog #bill-to → L0799, L0791
+
+## L0801 — 2026-12-10 — "Email arrives" tests: plus-addresses of the QA lead's mailbox + the Gmail connector (Bill To 296742/296743 Passed)
+- QA sites send real email (from reply@shopview.com). yopmail is behind a CAPTCHA (L0790) and mail.tm was refused; instead give the contacts **plus-addresses of the QA lead's Google mailbox** (`<local>+<tag>@<domain>`, tag = run time, so each run is told apart) and read them with the Gmail connector (`search_threads` `to:<plus address> newer_than:1d`, then `get_thread` PLAIN_TEXT for recipients + attachment names; MINIMAL shows no attachments). Gmail groups mails with the same subject into one thread.
+- **Privacy (repo is public):** the base address lives only in `/tmp/claude-0/mailbase` (chmod 600); `run62/s09mail.mjs` writes it as "<qa-lead>" in facts; screenshots that show it are posted to TMS only and git-ignored (`run62/.gitignore`); email pictures (`run62/mailpic.mjs`) show "qa-lead+tag@…".
+- Send window (SendEmailDialog.vue): extra addresses box = `textarea[name=optionalEmails]`; the button's real text is **"Send email"** (displayed "Send Email" by CSS) — match `/send email/i` (three runs lost to the case-sensitive match; Rule 9 label trap). Contact email change = `POST /api/contacts/change` with the row from `/api/customers/<id>/contacts`.
+- For Customer file: `POST /api/note/create {type:'work_order', reference_id, content}` then multipart `POST /api/note/add-attachments` (note_id, attachments[], for_customer[]='1'); remove with `POST /api/note/delete-attachment {id}`. Check the work order's existing notes first — an earlier session had already attached a file of the same name, and the email then carried two.
+- `/api/notes?reference_id=…` ignores the filter and lists the organization's notes — filter by `reference_id` client-side.
+- #email #gmail #plus-address #bill-to → L0790, L0789
