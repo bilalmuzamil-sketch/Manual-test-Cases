@@ -13,12 +13,9 @@
   Credit Terms yet). Both tests now carry those values and the QuickBooks route. Nothing ChatGPT missed for these two tests.
 - **Still open — 1. After the release (Bill To):** once Bill To is on staging, ChatGPT reads the same invoice again (the request already
   written, part D); I record the ShopView side and the build myself.
-- **Still open — 2. Nine QuickBooks tests name only the Bill To test site's QuickBooks company.** If they are also to be run on staging after
-  the release, they need a staging line (staging's location and its QuickBooks company). Options: add the staging line to all nine; or
-  leave them as test-site-only. Recommendation: add it — costs one pass, no expected result changes.
-- **Still open — 3. Vladimir's "invoice deposit" release-day test** still says production; its staging records are made. Move it to staging,
-  or leave it. **4. The "screenshots match" release-day test:** three expected lines say "The window closes…" after closing a screenshot —
-  change to "The screenshot closes", or leave.
+- **Answered 10 Dec — 2, 3 and 4 done:** (2) "a": the nine QuickBooks tests now also carry the staging location and QuickBooks company;
+  (3) "Move if that makes the test runnable": Vladimir's self-billed invoice email window test (which contacts are ticked) now runs on staging against the 9 Dec
+  before-release screenshot; (4) "change it": the "screenshots match" test now expects "The screenshot closes" at those three steps.
 - **For your record (Credit Terms):** ChatGPT marked the "nothing re-sent" test Blocked because one invoice was made, deleted and made again in
   QuickBooks on 7 Dec. ShopView's work order log shows a person (the shared Admin user) invoiced, reversed and re-invoiced that work order at
   those times — not the release. The result is yours to record.

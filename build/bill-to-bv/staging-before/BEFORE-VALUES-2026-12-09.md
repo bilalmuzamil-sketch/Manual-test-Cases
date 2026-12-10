@@ -101,3 +101,16 @@ Package files (text + the five Bill To screenshots, which show no personal detai
 Coverage re-check 10 Dec 2026 (all 385 Bill To tests read fresh): 12 tests mention QuickBooks; only C10000846 runs on staging. The other 11
 (C10000841–845, C10000847, C10001745, C10005346–348, Vladimir's C10005189) run on the Bill To QA site (company QA 1 CA). The 23 other
 staging-only Bill To tests (portal, release-day) involve no QuickBooks.
+
+## 10 Dec 2026 — the QA lead's answers written in (`fix_1210_answers.py`, log `write-log-answers-2026-12-10.jsonl`; all read back equal; run 62 moved)
+- **1 "a":** the nine QuickBooks tests that named only the Bill To QA site's company (C10000841–C10000844, C10000847, C10001745,
+  C10005346–C10005348) now also say how to run on staging after the release: location "Staging Heavy Duty - 9919", QuickBooks sandbox
+  company "STAGING Canada", same company check as C10000846 (S2-42835 = $316.05). Nothing else changed in them.
+- **2 "Move if that makes the test runnable":** Vladimir's C10005180 (BT-S9-10) — the "Vladimir's — not written" row above is now written. It
+  compared production with staging; production is not a test environment and runs no Bill To build, so it could not run as written. It
+  now runs on staging after the release against the before-release screenshot taken here on 9 Dec (S2-43600, `BT-S9-10-invoice-email-window-before.png`):
+  6 steps; the expected substance kept (same contacts ticked as before); title "…before and after the release"; his attached example
+  picture kept and labelled as an example for another customer; marker = the standard release-day hold. Folder unchanged.
+- **3 "change it if that makes the test runnable":** C10005354 steps 2, 6 and 10 (close the before-release screenshot) now expect "The
+  screenshot closes." instead of "The window closes and nothing is sent."
+- `check_tester_runnable.py` on all eleven: PASS.
