@@ -1,0 +1,18 @@
+// 10 Dec 2026 — sv12289: Dipesh enabled Accounting Hub (Slack, 10 Dec) for the Bill To QA site's organization. Read-only check that
+// it is visible: the "ShopHub" menu at the top left lists it, and its first screen opens. Nothing is pressed inside it (no onboarding
+// step, no "Go Live") — that setup is the QA lead's call and may itself be under test.
+import { start, A } from './lib.mjs'; import fs from 'fs';
+const K = await start('q37', '/dashboard'); const { page, dump } = K;
+const T = s => (s || '').replace(/\s+/g, ' ').trim().replace(/[\w.+-]+@[\w.-]+\.\w+/g, '<email>');
+console.log('SITE', A, 'VERSION', await page.locator('meta[name="app-version"]').getAttribute('content').catch(() => null));
+const hub = page.getByText(/^\s*ShopHub\s*$/).first(); console.log('SHOPHUB LABEL', await hub.count());
+const before = T(await page.locator('body').innerText());
+for (let a = 1; a <= 2; a++) { const tgt = a === 1 ? page.locator('header *:visible').filter({ hasText: /^\s*ShopHub\s*expand_more\s*$/ }).last() : hub; const bb = await tgt.boundingBox().catch(() => null); console.log('TARGET BOX', JSON.stringify(bb)); if (bb) await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); else await hub.click().catch(e => console.log('NOCLICK', e.message.slice(0, 80))); await page.waitForTimeout(2500);
+  const items = await page.evaluate(() => [...document.querySelectorAll('a, button, [role=menuitem], .q-item, li')].filter(e => e.offsetParent && /hub/i.test(e.innerText || '')).map(e => (e.innerText || '').replace(/\s+/g, ' ').trim()).filter(x => x.length < 60)); console.log('SHOPHUB MENU try', a, JSON.stringify(items)); const after = T(await page.locator('body').innerText()); console.log('NEW TEXT AFTER CLICK', after.length - before.length, after.replace(before.slice(0, 200), '').slice(0, 400)); const ov = await page.evaluate(() => [...document.querySelectorAll('.q-menu, [role=menu], [role=dialog], .q-drawer, nav')].filter(e => e.offsetParent || getComputedStyle(e).display !== 'none').map(e => e.className.toString().slice(0, 40) + ': ' + (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 200))); console.log('OVERLAYS', JSON.stringify(ov));
+  const mm = page.locator('.module-selector-menu'); if (await mm.count() && /AccountingHub/.test(await mm.innerText())) { await dump('shophub-menu', true); const it = mm.getByText('AccountingHub', { exact: true }).first(); console.log('ITEM', await it.count());
+    const [np] = await Promise.all([page.context().waitForEvent('page', { timeout: 10000 }).catch(() => null), (async () => { const bb = await it.boundingBox(); console.log('ITEM BOX', JSON.stringify(bb)); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); })()]); const P = np || page; await P.waitForLoadState('load').catch(() => {}); await P.waitForTimeout(7000);
+    const t = T(await P.locator('body').innerText()); console.log('ACCOUNTING HUB', np ? 'new tab' : 'same tab', P.url().split('?')[0], t.slice(0, 600)); console.log('BUTTONS', JSON.stringify((await P.locator('button:visible').allInnerTexts()).map(T).filter(Boolean).slice(0, 20)));
+    fs.writeFileSync('q37/02-accounting-hub-first-screen.txt', P.url().split('?')[0] + '\n' + t); await P.screenshot({ path: '/tmp/claude-0/s/251706331645/scratchpad/recheck-1210/q37-accounting-hub.png' }); break; }
+  await page.keyboard.press('Escape'); await page.reload(); await page.waitForTimeout(4000); }
+const fp = await page.evaluate(() => { try { const s = JSON.stringify(window.localStorage); return (s.match(/accounting[\w.:-]*/gi) || []).slice(0, 10); } catch { return []; } }); console.log('ACCOUNTING WORDS IN STORED PERMISSIONS', JSON.stringify(fp));
+await K.r.browser.close(); process.exit(0);

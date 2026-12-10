@@ -7,6 +7,18 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (13:33) — Accounting Hub is ON for the Bill To QA site; hourly check stopped; P9 new
+
+- **Slack (Dipesh, thread C0CMD090CSH):** Accounting Hub enabled on the Bill To environment for organization "Iron Ridge Truck &
+  Trailer Repair" only — works on qb1 and sv12289; Accounting permissions on for the Admin role; "ShopHub" menu → "AccountingHub",
+  onboarding screens, then "Go Live".
+- **Seen on sv12289 (build v26.48.3-8cd0422), read-only:** the "ShopHub" switch at the top left opens a module menu listing
+  "AccountingHub — New — Invoicing, A/R and A/P, banking, fixed assets, the general ledger". It opens /accounting on its "Dashboard"
+  (menus Overview · Sales · Purchases · Banking · Fixed assets · Reports · Accounting); every figure $0.00. **No onboarding screen and
+  no "Go Live" were shown** on this visit; nothing was pressed. Probe `build/bill-to-bv/probe/q37.mjs`, text `probe/q37/`.
+- Scheduled task "Accounting Hub on sv12289 - hourly check" DISABLED (its job is done).
+- **P9 (new) — which Accounting Hub tests should be build-verified, and where do they live?** Not yet named by the QA lead.
+
 ## 2026-12-10 (evening) — P7 answered "a": the portal tests stay staging tests; P8 done on staging's evidence
 
 - **P7 CLOSED (QA lead, 10 Dec: "a"):** the ten portal tests keep their "Staging - …" names, their staging-only HOLD and their folders.
