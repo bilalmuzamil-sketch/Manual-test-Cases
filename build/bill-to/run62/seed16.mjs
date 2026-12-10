@@ -4,7 +4,7 @@
 // create a new, unlinked "<P> Twin Fleet". A "linked" payer = a customer whose own throwaway invoice was synced. The test's own work orders are left
 // Complete (the test invoices them on screen). The QuickBooks side cannot be seen without the QA lead's Intuit session; the Unexported report
 // (GET /api/bookkeeping/unexported-items) shows a sync that failed. Records seed16.json. Usage: ONLY=296808,… node seed16.mjs
-import { session, customer, asset, workOrder, billTo, makeComplete, invoiceWO, setCustomer, view } from './btapi.mjs'; import fs from 'fs';
+import { session, customer, asset, workOrder, billTo, makeComplete, invoiceWO, setCustomer, view, partSale, contact } from './btapi.mjs'; import fs from 'fs';
 const FN = 'seed16.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const run = (i) => !ONLY.length || ONLY.includes(String(i)); const a = await session();
 const cust = async (k, name) => { if (!S[k]) { const r = await customer(a, name); if (!r.id) throw new Error('customer ' + name + ' ' + r.status); S[k] = { id: r.id, name }; save(); } return S[k].id; };
@@ -34,6 +34,8 @@ if (run('repair3') && !S.repair3) { const old = S['BT-S17-3 Owner']; await setCu
   S['BT-S17-3 Owner'] = { ...S['BT-S17-3 Twin'] }; delete S['BT-S17-3 Twin']; save(); await twin('BT-S17-3'); const r = await billTo(a, S['BT-S17-3'].id, S['BT-S17-3 Twin'].id); const w = await view(a, S['BT-S17-3'].id); S['BT-S17-3'].bill_to = w.bill_to_company_name; S.repair3 = { billTo: r?.status ?? r }; save(); }
 if (run(296808)) { await cust('BT-S17-3 Fleet', 'BT-S17-3 Fleet'); await twin('BT-S17-3'); await job('BT-S17-3', 'BT-S17-3 Fleet', 'BT-S17-3 Twin', false); }
 if (run(296806)) { await cust('BT-S17-1 Fleet', 'BT-S17-1 Fleet'); await cust('BT-S17-1 Payer', 'BT-S17-1 Payer'); await link('BT-S17-1 Payer'); await job('BT-S17-1', 'BT-S17-1 Fleet', 'BT-S17-1 Payer', false); }
+if (run('296806ps') && !S['BT-S17-1 PS']?.done) { const ct = await contact(a, S['BT-S17-1 Fleet'].id); const id = (await partSale(a, S['BT-S17-1 Fleet'].id, ct)).id; const o = { id, bt: await billTo(a, id, S['BT-S17-1 Payer'].id), cp: await makeComplete(a, id) };
+  const w = await view(a, id); Object.assign(o, { number: w.display_number, status: w.status, bill_to: w.bill_to_company_name, done: true }); S['BT-S17-1 PS'] = o; save(); }
 if (run(296809)) { await cust('BT-S17-4 Fleet', 'BT-S17-4 Fleet'); for (const n of ['BT-S17-4 Payer', 'BT-S17-4 New Payer']) { await cust(n, n); await link(n); }
   const o = await job('BT-S17-4', 'BT-S17-4 Fleet', 'BT-S17-4 Payer', true); if (!o.sent) { const w = await waitSent(o.number, 'BT-S17-4 Payer'); S['BT-S17-4'].sent = w.sent; save(); } }
 if (run(296811)) { await cust('BT-S17-6 Solo', 'BT-S17-6 Solo'); await link('BT-S17-6 Solo'); await job('BT-S17-6', 'BT-S17-6 Solo', null, false); }
