@@ -15,9 +15,12 @@ export async function addPart(woId, lineId, price) { const x = await stockPart()
 const reqs = async (id) => (await a.call(`/api/work-orders/${id}/parts/list-requests-by-line?search=&filters%5B0%5D%5Bfield%5D=work_order&filters%5B0%5D%5Bvalue%5D=${id}`)).j?.data?.collection || [];
 // STEP=api (10 Dec 2026): every record, parts added at fixed prices, NOT invoiced (invoicing is done on screen by crui.mjs so the totals are the app's own).
 // (The probe work order S11-10 = S12289-20065 got a stray default-price FILTER OIL part while the add-part body was being found; it is abandoned: S11-10 is rebuilt as 'S11-10b'.)
+// 10 Dec 2026: a fixed line's total REPLACES its parts (fixedLine() sets fixed_line_parts_price '0' → the invoice left the parts out: S10-8 invoiced $0, S11-6-1 $80).
+// WO lines are now made with the parts share set: fixed_line_total = labour + parts, fixed_line_parts_price = parts (line2).
+const line2 = async (id, labour, partsSum) => (await a.call('/api/work-orders/lines/create', { work_order_id: id, line_name: 'ZZAUTOTEST parts line', description: 'ZZAUTOTEST parts line', time_estimate: '0', tech_time: '0', status: 'authorized', is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: true, is_warranty: false, tech_story: '', fixed_line_total: (Number(labour) + partsSum).toFixed(2), fixed_line_labor_price: Number(labour).toFixed(2), fixed_line_parts_price: partsSum.toFixed(2), assigned_techs: [], another: false })).status;
 const WO = async (k, branch, payer, labour, parts) => { S[k] ||= {}; const o = S[k]; if (o.done) return o;
   if (!o.id) { const as = await asset(a, S[branch].id, k + ' Unit'); const w = await workOrder(a, S[branch].id, as.vehicle_id, as.contact_id); o.id = w.id; if (payer) o.bt = await billTo(a, w.id, S[payer].id); save(); }
-  if (!o.line) { o.lineSt = await fixedLine(a, o.id, labour); const L = (await a.call('/api/work-orders/lines/' + o.id)).j?.data?.collection || []; o.line = L[0]?.line_id; save(); }
+  if (!o.line) { o.lineSt = parts.length ? await line2(o.id, labour, parts.reduce((x, y) => x + y, 0)) : await fixedLine(a, o.id, labour); const L = (await a.call('/api/work-orders/lines/' + o.id)).j?.data?.collection || []; o.line = L[0]?.line_id; save(); }
   o.parts ||= []; for (let i = o.parts.length; i < parts.length; i++) { o.parts.push(await addPart(o.id, o.line, parts[i])); save(); }
   const v = await view(a, o.id); Object.assign(o, { number: v.display_number, status: v.status, bill_to: v.bill_to_company_name, done: o.parts.every((p) => p.status === 201) }); save(); console.log(k, JSON.stringify(o).slice(0, 300)); return o; };
 const PS = async (k, branch, payer, price) => { S[k] ||= {}; const o = S[k]; if (o.done) return o;
@@ -32,6 +35,9 @@ if (process.env.STEP === 'api') {
   await WO('S11-6-1', 'BT-S11-6 Branch', 'BT-S11-6 Payer', '80.00', [20]);
   await WO('S11-6-2', 'BT-S11-6 Payer', null, '50.00', []);
   await WO('S11-10b', 'BT-S11-10 Branch', 'BT-S11-10 Payer', '80.00', [20]);
+}
+if (process.env.STEP === 'api2') { // rebuilt with line2 (S10-8 / S11-6-1 / S11-10b were made with a parts-0 fixed line — abandoned, wrong invoices reversed)
+  for (const k of (process.env.ONLY || 'S11-10c,S10-8b,S11-6-1b').split(',')) { const m = { 'S11-10c': ['BT-S11-10 Branch', 'BT-S11-10 Payer', '80.00', [20]], 'S10-8b': ['BT-S10-8 Branch', 'BT-S10-8 Payer', '0.00', [260, 40]], 'S11-6-1b': ['BT-S11-6 Branch', 'BT-S11-6 Payer', '80.00', [20]] }[k]; await WO(k, ...m); }
 }
 if ((process.env.STEP || 'probe') === 'probe') {
   await C('BT-S11-10 Branch'); await C('BT-S11-10 Payer'); const k = 'S11-10'; S[k] ||= {};

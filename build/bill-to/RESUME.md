@@ -9,9 +9,9 @@
   - Next after invoicing: 296767/296770 preconditions need a $20 returned-part credit issued from the invoice (Finance tab → invoice ⋮ → Issue Credit → Parts to return → Issue Store Credit); 296767 then uses it on S11-6-2's invoice (customer Invoices tab: tick credit + invoice → New Payment, playbook `build/kb/APP-ACTIONS-PLAYBOOK/039-credit-memo-states-how-to-create-each-on.md`). 296752/296757 issue the credit as a test step.
 
 ## Held for an answer (do not redo)
-- 296754 Blocked (M3 reachable only behind the screen) and 296717/296726/296727/296789/296760/396670 Blocked (Change Customer on invoiced work orders): asked Chris Ward in the Story Defects thread 10 Dec ~05:00 UTC https://shopview.slack.com/archives/C0CMD090CSH/p1796878572465849 (production seen same day, `prod/pr01_cc.mjs`).
+- 296754 Blocked (M3 reachable only behind the screen) and 296717/296726/296727/296789/296760/396670 Blocked (Change Customer on invoiced work orders): questions 36–37 in Chris's question sheet https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (QA lead 10 Dec: questions go ONLY in that sheet, never Slack; production seen same day, `prod/pr01_cc.mjs`).
 - 296778 Blocked (Delete needs Edit Customer = Create & Edit): a test-design question for the QA lead, not the PO.
-- SV-14080 (long name in deposit toast) — Chris asked whether to fix.
+- SV-14080 (long name in deposit toast) — question 38 in the sheet.
 
 ## Queue after credits
 296759 (long names design) · 296642 (maintenance schedule "ZZ BT Schedule": enrol asset, Create work order) · section 14 owner change (p38 stops at Contact) · section 8: 296724, 296730, 309184/309185 (location "BT-S8-22 Coast" with Remit To) · 296742/296743 (yopmail) · section 15 portal (Staging) · sections 17–24 · section 16 QuickBooks LAST.
