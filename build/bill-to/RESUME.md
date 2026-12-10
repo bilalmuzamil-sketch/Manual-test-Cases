@@ -2,6 +2,9 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## QA lead, 10 Dec ~15:20 UTC — AccountingHub site
+- AccountingHub tests run on https://qb1.qa.shopview.com/accounting (switched on there by Dipesh). If anything looks wrong, compare with the same AccountingHub page before judging; if qb1's /accounting shows the expected results, test there. Queue: p94_golive.mjs (Sync catalogs → Go live) then `INVOICE=1 node seedacct.mjs` start automatically after the QuickBooks runs (log /tmp/claude-0/p94.log).
+
 ## Chris answered Q35–Q41 (sheet, read 10 Dec 14:10 UTC)
 - Q36 (a) no Change Customer on an invoiced work order (S6-N1/S5-R1a being reworded) → 296717 296726 296727 296789 296760 396670 + portal 296805 370913 need their steps/expected rewritten — asked the QA lead (114(c)).
 - Q37 (a) M3 is a server check only; test by sending the payment straight to the server → 296754 296759 (needs the QA sign-in + permission to reword the step).
