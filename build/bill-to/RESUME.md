@@ -2,6 +2,11 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## NOW (10 Dec 15:20 UTC) — QuickBooks results
+- Posted: 296809 Passed (91410) · 296815 Failed at step 10, no ticket (91411; first Export = QuickBooks "System Failure", second Export sends invoice + payment; leftover "Customer Update" row noted). Pictures for 296815 renumbered in ev/296815r (s16 '296815e' took the after-second-Export report picture; old picture 24 was at the wrong location).
+- In flight: qbfix8 done → run 8 = 296812 (`/tmp/claude-0/s16run8.log`), then p94 go-live + `INVOICE=1 seedacct.mjs` (`/tmp/claude-0/p94.log`), then AccountingHub tests 296818–296822 (+ batch 296724 296730 396674) on qb1 /accounting.
+- Ask the QA lead with 296814: the first-send "System Failure" (296815 step 10) has no ticket — propose production check, then a Bug.
+
 ## QA lead, 10 Dec ~15:20 UTC — AccountingHub site
 - AccountingHub tests run on https://qb1.qa.shopview.com/accounting (switched on there by Dipesh). If anything looks wrong, compare with the same AccountingHub page before judging; if qb1's /accounting shows the expected results, test there. Queue: p94_golive.mjs (Sync catalogs → Go live) then `INVOICE=1 node seedacct.mjs` start automatically after the QuickBooks runs (log /tmp/claude-0/p94.log).
 
