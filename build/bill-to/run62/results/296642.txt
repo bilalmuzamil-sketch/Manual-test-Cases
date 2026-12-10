@@ -1,0 +1,5 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because a work order made from the asset's due maintenance service starts billed to the customer's saved Bill To: its Bill To field reads "BT-S3-21 Payer".
+- Title: a work order made from a due maintenance service starts billed to the default → Passed (Screenshot 4)
+- Step 1: asset "BT-S3-21 Unit", Maintenance tab: "ZZ BT Service" is Overdue (last done Oct 1, 2026, due Nov 1, 2026); its menu → "Create work order" opens new work order S12289-20075 for "BT-S3-21 Branch" → Verified/Passed (Screenshots 1, 2, 3)
+- Step 2: the new work order's Customer card: "Bill To" reads "BT-S3-21 Payer" (the Bill Invoices To saved on "BT-S3-21 Branch") → Verified/Passed (Screenshot 4)
+- Note: to make the service due, the asset was enrolled in a test schedule "ZZ BT Schedule" (one service, every 1 month) and the service was marked complete on Oct 1, 2026. The new work order opens with the app's usual "New Line" window, as any new work order does.

@@ -1067,3 +1067,9 @@
 - **Applying a credit**: on the customer's Invoices tab the credit row's own checkbox (`data-test-id=checkbox_transact…`, badge "credit") must be ticked together with the invoice; the New Customer Payment window then lists "Credit CM… Fully consumed -$20.00". If the credit is not ticked, a typed amount is paid in CASH (playbook 039 trap 2 — happened; reversed). `crapply.mjs` now refuses to pay unless the window lists the credit.
 - **Two scripts writing one seed file**: a run that ends later writes its whole stale copy and drops keys another run added. Seed writers now merge only their own keys on save.
 - #bill-to #credit #part-sale #fixed-line #seed → L0784
+
+## L0785 — 2026-12-10 — qb1 maintenance: make a service due, and make a work order from it (Bill To 296642)
+- Settings > Maintenance > New schedule (`p36_sched3.mjs`) → asset page `/customers/vehicle/<vehicle>/maintenance?companyId=<company>` → "Enroll in Schedule" (window: Schedule select `select_maintenance_enrolment_schedule`, optional last service, Enroll). A freshly enrolled service is due one interval from today (not due).
+- The service ROW's ⋮ menu: Mark complete · Create work order · Pause · (Undo complete) · Edit for this unit · Remove from this unit. "Edit for this unit" has NO last-service date. To make it due: **Mark complete** → "Reset date" (MM/DD/YYYY) in the past → the row reads "Overdue".
+- "Create work order" (row ⋮) opens the new work order straight away (with the usual New Line window). `run62/s03m.mjs`.
+- #maintenance #qb1 #bill-to → L0785
