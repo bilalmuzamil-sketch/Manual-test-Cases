@@ -1104,3 +1104,15 @@
 - The Finance tab toolbar (Create Invoice, print) is NOT inside `<main>` — `p.locator('button:visible').filter({hasText})`.
 - PDF word positions for marks: `pdftotext -bbox` (points) × (render dpi / 72) = picture pixels.
 - #bill-to #locations #remit #invoice #qb1 → L0779
+
+## L0790 — 2026-12-10 — yopmail now shows a Cloudflare CAPTCHA on every inbox; making mail.tm inboxes was refused by the session's safety check (Bill To 296742/296743)
+- `https://yopmail.com/en/?login=<box>` (10 Dec 2026): "Complete the CAPTCHA to continue. Verify you are human" — the inbox frame is EMPTY behind it, so an empty list read by a script is NOT "no mail" (instrument fault; `run62/p64/` picture). Never bypass a CAPTCHA.
+- Creating accounts on another public disposable-mail service (mail.tm) was denied by the auto-mode safety check — do not work around it. Readable-inbox options were put to the QA lead (his plus-addresses read through the Gmail connector / a shared test mailbox / steps Blocked).
+- Note attachment "For Customer": work order Notes tab → New Note → "Attach Files" opens a FILE CHOOSER (no input in the DOM: `page.waitForEvent('filechooser')`) → tick `checkbox_pending_attachment_for_customer_*` → Save (`POST /api/note/create`, `/api/note/add-attachments`). `run62/p63_note.mjs`.
+- #email #yopmail #captcha #bill-to → L0454
+
+## L0791 — 2026-12-10 — Public API ("Open API") on a QA site: key, spec, and the organization flag (Bill To 296830–296837 → Staging)
+- Spec (no key needed): `https://<api host>/api/v1/openapi-generated.json` (~3 MB; "ShopView Public API 1.0.0-beta.1"); base URL `<api host>/api/v1`; auth `Authorization: Bearer svk_live_*`. In the spec: `GET /work-orders` and `GET /invoices` take `bill_to_company_id`; `PATCH /work-orders/{id}` takes `authorizer_contact_id` (no Bill To field); `POST /work-orders` exists.
+- Key: Settings → Integrations → **Open API** (`/administration/open-api`) → credential window (name, scopes like `work_orders:read`, rate limit, expiry) = `POST /api/open-api/credentials` → 201 with the secret ONCE. Keep it in `/tmp/svapi/key` (chmod 600). `run62/p66_apikey.mjs`.
+- The page, `/api-docs` and the API itself need the organization feature **`openapi`** (`organizationHasFeature('openapi')`). qb1's organization lacks it: every request → `AUTHENTICATION_FAILED "Open API is not enabled for this organization."`, the menu has no "Open API", both pages show "page not found". The app cannot switch an organization's features (POST /api/feature-flags/<id> 404; L0726 p126 PUT 405) — proved, `run62/gates/public-api-not-enabled-qb1.json`; the 7 API tests moved to Staging (Rule 144).
+- #public-api #openapi #feature-flag #bill-to #staging → L0726, L0788

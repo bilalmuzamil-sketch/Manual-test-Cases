@@ -9,17 +9,18 @@
 - Section 15 DONE 10 Dec: all 11 Passed (results 91192–91202). Records seed15.json; script `s15.mjs`; categories made by `p55_mkcat.mjs`. Case edits: 296868 preconditions (internal shop needs a contact), 396632 step 6 (close with X). 296866/296867 work orders are now converted back (re-priced) — re-running them needs fresh work orders (delete keys BT-S15-2 / BT-S15-3 in seed15.json, rerun seed15.mjs).
 - 10 Dec ~09:15 UTC: 296724, 296730, 296818–296822 moved to Staging (Rule 144, AccountingHub service 502 on qb1 — proof `run62/gates/accounting-service-down-qb1.json`), Retest results 91203–91209. 296731 is a Staging release test (left untested).
 - 309184/309185 Passed (91210/91211) — locations BT-S8-22/23 Coast made (p62), records seed08d.json, script s08d.mjs.
-- NEXT: email 296742/296743/296748 (yopmail).
+- 296742/296743 (email arrives): yopmail now CAPTCHA, outside mail service refused — question put to the QA lead (A his plus-addresses via Gmail / B a test mailbox / C Blocked); window steps can run meanwhile. 296748, 396664, 396665, 370913 are Staging tests (left untested).
+- 10 Dec ~10:45 UTC: API 296830–296833, 296835–296837 → Staging (Rule 144, Public API not enabled on qb1 — `run62/gates/public-api-not-enabled-qb1.json`), Retest 91212–91218.
+- NEXT: IBS 296823–296829, then What must not change, Release day, Design.
 
 ## Held for an answer (do not redo)
 - 296757 waits on sheet question 39; 296754 and 296759 wait on Q37; Change Customer on invoiced work orders (296717/296726/296727/296789/296760/396670) wait on Q36. Sheet: https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (questions ONLY there, never Slack).
 - SV-14080 — Q38. 296778 retired (Skipped).
 
 ## Queue (not yet run, in order)
-2. Email: 296742, 296743, 296748 (yopmail).
-3. Locked: 396664, 396665 · Reverse: 370913.
-4. API 296830–296833, 296835–296837 · IBS 296823–296829 · What must not change 296852–296860, 296862–296864 · Release day 296845–296851, 309188, 396671 · Design 296872… (85).
-5. Staging: Customer portal 296798–296805, 296758, 296731, and the AccountingHub Retests 296724/296730/296818–296822.
+2. Email 296742/296743 — waits on the QA lead's inbox answer.
+4. IBS 296823–296829 · What must not change 296852–296860, 296862–296864 · Release day 296845–296851, 309188, 396671 · Design 296872… (85).
+5. Staging: Customer portal 296798–296805, 296758, 296731, 296748, 396664, 396665, 370913, the API Retests 296830–296837, and the AccountingHub Retests 296724/296730/296818–296822.
 6. QuickBooks 296806–296817 LAST.
 
 ## How to resume in one go
