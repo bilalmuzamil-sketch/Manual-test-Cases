@@ -1,0 +1,6 @@
+Failed at Step 1 (Screenshot 2).
+- Title: "Change Bill To" opens the card's Bill To list → Failed (Screenshot 2): the field is focused but its list does not open (Step 1).
+- Step 1: clicking "Change Bill To" in the Credit Hold banner of work order S12289-20200 puts the focus in the card's Bill To field ("BT-D-33 Payer"); the customer card is already in view at 1440 × 900, so there is nothing to scroll → Verified/Passed (Screenshot 2)
+- Step 1: **the Bill To list does not open, so no "BT-D-33 Customer (this customer)" row shows → Failed (Screenshot 2)**
+- Fails against: PRD v28 S7-R7: ""Change Bill To" opens and focuses the Customer card's Bill To field; on a phone it first opens the work order details." and Bill To design page 3, picture after-p3-credit-hold-change-bill-to.png (the list open under the field).
+- Ticket: SV-14077 (https://shopview.atlassian.net/browse/SV-14077), status Open — the same fault. Follow its status before re-testing Step 1.

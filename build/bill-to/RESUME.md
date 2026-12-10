@@ -1,6 +1,6 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 ~14:30 UTC · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62/`
+**Updated:** 10 Dec 2026 ~15:30 UTC · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62/`
 
 ## Live run state (read from the run, 10 Dec ~08:00 UTC)
 194 Passed · 19 Blocked · 11 Failed · 1 Retest · 1 Skipped · **158 not yet run**.
@@ -15,7 +15,10 @@
 - What must not change: records ready (seedreg.json via seedreg.mjs/seedreg2/seedreg3; imported invoice ZZBT-REG6-0001 $210 via p70_import.mjs; sales rep staff "BT-REG-12 Rep"). $100 lines are LABOUR lines (said in results). 296864 = Staging. 10 Dec ~12:30 UTC: 296852 296853 296854 296855 296859 Passed (91224–91228), 296857 Blocked step 1 (91229; imported invoices not on the customer Invoices tab, same on production — wording question to the QA lead). 10 Dec ~13:15 UTC: 296856 296858 296860 296862 296863 Passed (91230–91234). What-must-not-change done except 296864 (Staging). NEXT: Release day (296845–296851, 309188, 396671), then Design (85).
 
 - 10 Dec ~14:30 UTC: Design group A 296872–296887 DONE (script `run62/sdA.mjs`, records seedD.json, marks `run62/fixmarksA.py`, design pictures cached in /tmp/claude-0/designref from TMS attachments). Passed 296872 296874 296876 296877 296879 296882 296884; Failed on SV-14072 (card line not under IBS) 296878 296885 296886 296887; Failed with NO ticket (design-picture-only styling: grey help lines, blue Pays for number, bullet + grey Close, list opening above) 296873 296875 296880 296881 296883 (+296887) → sheet question 40 (row 45).
-- Design group B 296888–296896 running/next: `run62/sdB.mjs` (records seedB.json, BT-D-17…25).
+- Design group B 296888–296896: 8 Passed and posted (91252–91259); 296894 re-take queued (needs the asset WITH an open work order picked so "View open work orders" shows — WorkOrderDialog: vehicle_id && count > 0).
+- Design group C (locked: 296897–296902, 296936, 296938, 370914) running: `run62/sdC.mjs` (seeds seedC.json). 296897/296898 judged Passed (results written, not posted).
+- Queued after C: group D Credit Hold `run62/sdD.mjs` (seedDD.json; 296903 296904 296945 296946 296947), then group E documents `run62/sdE.mjs` (seedE.json via seedE.mjs — done/running; Fort Worth = Remit To set, South Dallas = no Remit To; modern first, legacy switched on the Settings screen, back to modern). Waiters: /tmp/claude-0/sdD.log (DDONE), sdE.log (EDONE).
+- 396674 (batch invoice) → Staging (Rule 144, AccountingHub) once the Accounting module is re-checked on qb1 (p60_acctui.mjs) — plan like stg-plan-acct.json.
 
 ## Held for an answer (do not redo)
 - 296757 waits on sheet question 39; 296754 and 296759 wait on Q37; Change Customer on invoiced work orders (296717/296726/296727/296789/296760/396670) wait on Q36. Sheet: https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (questions ONLY there, never Slack).
