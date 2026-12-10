@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; production compared the same day).
+- Title: a payer with a contact gets the contact refusal before Delete Customer → Verified/Passed (Screenshots 2, 6)
+- Step 1: the card shows "Pays for" 1 and one contact → Verified/Passed (Screenshot 1)
+- Steps 2-4: the app's existing refusal for a customer with contacts comes first: in Edit Customer the "Delete" button is greyed out and its tooltip reads "Deletion is not possible because this company has related contacts."; no "Delete Customer" window opens → Verified/Passed (Screenshot 2) - see Note
+- Step 5: the page opens (not deleted) with "Pays for" 1 → Verified/Passed (Screenshot 3)
+- Step 6: after deleting "BT-S12-7 Contact" the contact count drops to 0 → Verified/Passed (Screenshot 3)
+- Steps 7-8: Edit Customer opens, "Delete" is now offered, and the "Confirmation" shows → Verified/Passed (Screenshots 4, 5)
+- Step 9: the "Delete Customer" window opens reading "This customer is the default Bill To for BT-S12-7 Branch. Remove it from that customer first." → Verified/Passed (Screenshot 6)
+- Step 10: Cancel closes it and the customer is not deleted → Verified/Passed (Screenshot 7)
+- Note: the test expects the contact refusal after the Confirmation (steps 3-4); the app gives it earlier, by greying out "Delete" with the tooltip above, so the Confirmation never opens while the contact exists. Production does the same today (Screenshot 8), so this is the existing refusal the test asks to record, not a Bill To change.

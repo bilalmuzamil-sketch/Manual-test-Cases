@@ -7,7 +7,7 @@ const ld = (i) => { try { return JSON.parse(fs.readFileSync(`ev/${i}/facts.json`
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const run = (i) => !ONLY.length || ONLY.includes(String(i));
 async function T(item, keep, fn) { if (!run(item)) return; u.test(item, keep); try { await fn(); } catch (e) { F(item, 'c-ERR', String(e).slice(0, 400)); await snap('c-error', [], 'error state'); } for (let i = 0; i < 3; i++) await p.keyboard.press('Escape').catch(() => {}); console.log(item, 'done'); }
 const cardLoc = () => p.locator('main .q-card').first(); const dlg = () => p.locator('.q-dialog:visible').last();
-const search = async (q) => { await u.s.go('/customers'); await p.waitForTimeout(4000); const s = p.getByPlaceholder(/search/i).filter({ visible: true }).last(); await s.fill(q); await p.waitForTimeout(4000);
+const search = async (q) => { await u.s.go('/customers'); await p.waitForTimeout(4000); await p.locator('button:visible, .q-btn:visible').filter({ hasText: /^\s*search\s*Search\s*$/ }).last().click(); await p.waitForTimeout(1500); const s = p.locator('input:visible').last(); await s.fill(q); await p.waitForTimeout(4000); // the list's search box appears only after its Search button
   return p.locator('tbody tr:visible').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).slice(0, 5)); };
 const editDel = () => p.locator('.q-dialog:visible').filter({ hasText: 'Edit Customer' }).locator('button').filter({ hasText: /^\s*Delete\s*$/ }).first();
 const ask = () => p.getByText('Are you sure you want to delete this company?');

@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: a customer that is the Bill To on a part sale cannot be deleted → Verified/Passed (Screenshots 4, 6)
+- Step 1: the customer page of "BT-S12-5 Payer" opens with no "Pays for" counter → Verified/Passed (Screenshot 1)
+- Step 2: Edit Customer opens and "Delete" is offered → Verified/Passed (Screenshot 2)
+- Step 3: a "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete" → Verified/Passed (Screenshot 3)
+- Step 4: an error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and is gone about 4 seconds later; no "Delete Customer" window opens → Verified/Passed (Screenshots 4, 5)
+- Step 5: the page of "BT-S12-5 Payer" opens - it was not deleted → Verified/Passed (Screenshot 6)
+- Note: the "Confirmation" window stays open behind the toast until Cancel is pressed; the test does not say otherwise.
