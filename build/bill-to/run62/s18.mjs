@@ -48,7 +48,8 @@ const ahCustomerRead = async (name, title) => { await u.s.go('/accounting/sales/
   await snap('ah-customer', [{ loc: p.locator('main').getByText(/Open balance/).first().locator('xpath=..'), text: (text.match(/Open balance (\$[\d,.]+)/) || ['', ''])[0] }, { loc: hist, text: 'Transaction History' }], title);
   return { found: true, url: p.url(), open: (text.match(/Open balance (\$[\d,.]+)/) || [])[1], history: (text.split('DATE TYPE REFERENCE AMOUNT BALANCE STATUS')[1] || '').trim().slice(0, 900) }; };
 const ahAging = async (title, names) => { const d = new Date().toISOString().slice(0, 10); await u.s.go(`/accounting/reports/ar-aging-summary?as_of=${d}`); await p.waitForTimeout(9000); const text = norm(await p.locator('main').innerText()); const out = {};
-  const m = []; for (const [nm, want] of names) { const r = p.locator('main tr').filter({ hasText: nm }); const n = await r.count(); out[nm] = n ? norm(await r.first().innerText()) : ''; m.push({ loc: n ? r.first() : p.locator('main table').first(), kind: (want ? n > 0 : n === 0) ? 'good' : 'bad', text: n ? out[nm] : `no row for ${nm}` }); }
+  const m = []; for (const [nm, want] of names) { const r = p.locator('main tr').filter({ hasText: nm }); const n = await r.count(); out[nm] = n ? norm(await r.first().innerText()) : ''; m.push({ loc: n ? r.first() : p.locator('main thead').first(), kind: (want ? n > 0 : n === 0) ? 'good' : 'bad', text: n ? out[nm] : `no row for ${nm} (whole list checked)` }); }
+  const first = p.locator('main tr').filter({ hasText: names.find(([, w]) => w)?.[0] || '§' }).first(); if (await first.count()) { await first.scrollIntoViewIfNeeded(); await p.waitForTimeout(800); } /* 10 Dec: after the first sync the report is long — bring the row on screen */
   await snap('ah-aging', m, title); return { rows: out, text: text.slice(0, 1200) }; };
 // ---- the tests ----
 const T = {
@@ -64,6 +65,7 @@ const T = {
     F('s5', await ahCustomer('BT-S18-3 Fleet', 'AccountingHub: "BT-S18-3 Fleet"')); },
   async '296819b'() { F('s3', await ahCustomer('BT-S18-5 Payer', 'AccountingHub customer "BT-S18-5 Payer": the invoice and the $20.00 credit', ['Credit']));
     F('s4', await ahCustomer('BT-S18-5 Fleet', 'AccountingHub: "BT-S18-5 Fleet"')); },
+  async '296820c'() { F('s4_6c', await ahAging('AccountingHub > All reports > AR aging, as of today (scrolled to the payer)', [['BT-S18-1 Payer', true], ['BT-S18-1 Fleet', false]])); },
   async 296820() { const k = 'BT-S18-1'; F('s1', await fin(k, `Work order BT-S18-1 (${S[k].number}), Finance tab: "Create Invoice"`)); const inv = await createInvoice(k, 'Invoice created for $210.00, billed to "BT-S18-1 Payer"'); F('s2', inv);
     F('s3list', await ahInvoices(inv.number, `AccountingHub > Invoices: S-${tail(inv.number)}`)); F('s3', await ahInvoiceOpen(inv.number, `AccountingHub invoice S-${tail(inv.number)}: customer and total`));
     F('s4_6', await ahAging('AccountingHub > All reports > AR aging, as of today', [['BT-S18-1 Payer', true], ['BT-S18-1 Fleet', false]])); },

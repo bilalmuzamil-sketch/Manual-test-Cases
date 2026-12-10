@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in its AccountingHub at qb1.qa.shopview.com/accounting, 10 Dec 2026).
+- Title: a bill-to invoice reaches AccountingHub and its AR aging under the payer → Verified/Passed (Screenshots 4, 5)
+- Step 1: work order BT-S18-1 (S12289-20308) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 1)
+- Step 2: the invoice is created for $210.00, billed to "BT-S18-1 Payer" → Verified/Passed (Screenshot 2)
+- Step 3: AccountingHub's invoice S-20308 is on "BT-S18-1 Payer" with Total $210.00 → Verified/Passed (Screenshots 3, 4)
+- Steps 4–5: the AR aging opens; "BT-S18-1 Payer" shows $210.00 in Current and a $210.00 total → Verified/Passed (Screenshot 5)
+- Step 6: "BT-S18-1 Fleet" has no row anywhere in the AR aging → Verified/Passed (Screenshot 5)
+- Note: AccountingHub shows the number as "S-20308" where ShopView shows "S12289-20308" (the QA site's number prefix).
+- Note: right after AccountingHub went live it first brought over the site's older records, so this invoice took about an hour to appear (the developer said new invoices wait behind that first sync).
