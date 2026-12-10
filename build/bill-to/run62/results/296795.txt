@@ -1,0 +1,4 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the Bill To column already shows when the tab opens with only the self-billed rows loaded, and the two newest rows read their payers once they load.
+- Title: the Bill To column shows even before the rows that bill someone else load → Passed (Screenshots 1, 2)
+- Step 1: the first 30 rows (oldest first) all bill "BT-S14-6 Owner"; a "Bill To" column already shows after Customer, blank on each → Verified/Passed (Screenshot 1)
+- Step 2: scrolled to the end (32 rows): S12289-20127 reads "BT-S14-6 Payer One" and the newest, S12289-20128, reads "BT-S14-6 Payer Two" under Bill To; the rows above stay blank → Verified/Passed (Screenshot 2)

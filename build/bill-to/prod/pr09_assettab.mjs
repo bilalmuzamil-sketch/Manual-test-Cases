@@ -1,7 +1,7 @@
 // pr09_assettab.mjs — 10 Dec 2026, Bill To 296790 step 3 (Rule 143): on PRODUCTION today (no Bill To, no Customer chip), the asset Work Orders tab at
 // 1600 px with text typed in Search — does the toolbar (Search, Status, New) stay on one line, and does production have the Maintenance tab? Read-only. prod/pr09/.
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
-const OUT = new URL('./pr09/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
+const OUT = new URL('./pr09' + (process.env.W ? '-' + process.env.W : '') + '/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
 const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
 const lr = await ctx.request.post(API + '/api/login', { data: { username: fs.readFileSync('/tmp/shopview/prod-user.txt', 'utf8').trim(), password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const user = lr.status() === 200 ? (await lr.json())?.data : null;
@@ -16,7 +16,7 @@ const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1)
 const inv = (await api('/api/invoices/list?per_page=30')).j?.data?.collection || []; const r = inv.find((x) => x.vehicle_id || x.work_order_id); o.pick = r && { wo: r.work_order_display_number, cust: r.customer_company_name };
 const cid = r?.company_id || JSON.parse(fs.readFileSync(OUT.replace('pr09', 'pr08') + 'out-b.json')).inv.company_id; o.cid = !!cid;
 const wv = (await api('/api/work-orders/view/' + r.work_order_id)).j?.data || {}; const flat = JSON.stringify(wv); const vm = flat.match(/"vehicle_id":"([0-9a-f-]{36})"/) || flat.match(/"vehicle":\{"id":"([0-9a-f-]{36})"/); o.vkeys = (flat.match(/"[a-z_]*vehicle[a-z_]*":/g) || []).slice(0, 10); const w = { vehicle_id: vm && vm[1] }; o.vehicle = !!w.vehicle_id;
-await p.setViewportSize({ width: 1600, height: 900 }); await p.goto(`${APP}/customers/vehicle/${w.vehicle_id}/work-orders?companyId=${cid}`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000);
+await p.setViewportSize({ width: Number(process.env.W || 1600), height: 900 }); await p.goto(`${APP}/customers/vehicle/${w.vehicle_id}/work-orders?companyId=${cid}`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000);
 const tabs = await p.locator('main .q-tab, main [role=tab]').evaluateAll((es) => es.map((e) => e.innerText.trim())); o.tabs = tabs;
 const box = async (l) => { const b = await l.boundingBox().catch(() => null); return b && [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
 o.before = { status: await box(p.locator('main').getByText(/Status/).first()), New: await box(p.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()) }; await p.screenshot({ path: OUT + '1-tab-1600.png' });

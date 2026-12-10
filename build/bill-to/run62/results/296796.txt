@@ -1,0 +1,6 @@
+**Failed at Step 5 (Screenshot 4)** — tested on the QA site qb1, 10 Dec 2026, window 1440 pixels wide.
+- Fails against: the Bill To design file, page 7 (Asset Work Orders tab), the 1440 px picture: Search, Status, "Customer: All customers" and New on one line; PRD v28 S14-R2: "A "Customer" filter chip sits beside Status, defaulting to "All customers"."
+- **Step 5: only the work order billed to "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is listed, but "New" sits on a second line under the toolbar, so the search box, Status, the Customer chip and New are not on one line → Failed (Screenshot 4)**
+- **At 1440 px "New" is on a second line from the moment the tab opens (Screenshot 1). Production today at 1440 px (same Maintenance tab, no Customer chip) keeps it on one line.**
+- Ticket: SV-14081 https://shopview.atlassian.net/browse/SV-14081 (Open) — the 1440 px case is added to it as a comment.
+- What to do: re-run step 5 once SV-14081 is fixed.
