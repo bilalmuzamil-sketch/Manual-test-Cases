@@ -1,6 +1,13 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 10:52 UTC (read from `date -u`; the "~hh:mm UTC" times in the entries below were estimates and are not reliable) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62/`
+**Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+
+## NOW (10 Dec 13:24 UTC, from `date -u`) — QA lead: QuickBooks first (his nine), then Customer Portal on sv12289
+- 296811 **Passed 91386** (QuickBooks invoice on its own linked customer, $174.04 both sides).
+- RUNNING: `cd build/bill-to/run62 && ONLY=296808,296814,296817,296815,296816,296806,296807,296809 node s16.mjs` (log /tmp/claude-0/s16run.log; facts ev/<item>/facts16.json; QuickBooks pictures QB-*.png git-ignored). Resume: re-run with ONLY= the items whose facts16.json has no last step.
+- Twin fix done (L0804): a ShopView rename renames the QuickBooks customer too, so twins were rebuilt by renaming inside QuickBooks (qbfix.mjs). The case preconditions' "How to reach it" for 296808/296814/296815/296816/296817/296812 must be reworded (preconditions only) after the run.
+- Records: seed16.json (S17-1…S17-11; 10-1 S12289-20275 held, 10-2 S12289-20284 sent, 11 S12289-20285 held + paid; QuickBooks "BT-S17-2 Payer" id 70 made in QuickBooks).
+- Next: post the eight; 296812/296813; then Customer Portal on sv12289 (296798–296805, 370913; cookies /tmp/qa-cookies/sv12289-sso.txt).
 
 ## NOW (10 Dec 11:46 UTC, from `date -u`) — QA lead: "keep unblocking yourself … then retest what you could not"
 - Done this round: Rule 133 in TMS (`tms_prefix_sweep.py`; runs 62/66 clean) · every committed note/script searchable (`check_recall_coverage.py`) · Public API switched ON for qb1 (p81) → 296830–296833, 296835–296837 Passed (91353–91359) · email tests 296742/296743 Passed via plus-addresses + Gmail (91377/91378) · SV-14079 proved our artefact (296739 Passed, 296729 Blocked).

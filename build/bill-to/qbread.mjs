@@ -34,7 +34,7 @@ export async function qb(OUT, PICK = 'QA 1 CA') { // OUT may be replaced per tes
   const customer = async (name, o = {}) => { await p.goto(`${HOST}/app/customers`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); await banner();
     const box = p.locator('input[placeholder="Search"]:visible').last(); await box.click().catch(() => {}); await box.fill('').catch(() => {}); await box.type(name, { delay: 40 }).catch(() => {}); await p.keyboard.press('Enter'); await p.waitForTimeout(7000); const listShot = await shot(`customers-${name.slice(0, 30)}`, o.listTitle || `QuickBooks customers matching "${name}"`, o.listMarks || []);
     const t = await text(); const count = (t.match(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length; const r = { name, listShot, mentions: count };
-    const link = p.getByText(name, { exact: true }).first(); if (await link.count()) { await link.click(); await p.waitForTimeout(12000); r.url = p.url(); r.id = (r.url.match(/nameId=(\d+)/) || [])[1]; const tl = p.getByRole('tab', { name: /Transaction List/i }).first(); if (await tl.count()) { await tl.click().catch(() => {}); await p.waitForTimeout(6000); }
+    const link = p.getByText(name, { exact: true }).first(); if (await link.count()) { await link.click(); await p.waitForTimeout(12000); r.url = p.url(); r.id = (r.url.match(/nameId=(\d+)/) || [])[1]; await tour(); const tl = p.getByRole('tab', { name: /Transaction List/i }).first(); if (await tl.count()) { await tl.click().catch(() => {}); await p.waitForTimeout(6000); } await tour();
       r.detailShot = await shot(`customer-${name.slice(0, 30)}`, o.detailTitle || `QuickBooks customer "${name}", Transaction List`, o.detailMarks || []); r.detailText = (await text()).slice(0, 4000); }
     return r; };
   // 10 Dec 2026 (section 16 twin recipe): rename a QuickBooks customer by its id (customer page → Edit → "Customer display name (required)" + "Company name" →
@@ -57,5 +57,9 @@ export async function qb(OUT, PICK = 'QA 1 CA') { // OUT may be replaced per tes
     await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForTimeout(12000); const t = await text(); return { id, name, shown: t.includes(name), after: await shot('renamed-' + id, `QuickBooks customer ${id} after Save`, [{ text: name, label: `"${name}"` }]) }; };
   const newCustomer = async (name) => { await p.goto(`${HOST}/app/customers`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); await banner();
     await p.getByRole('button', { name: /^New customer$/ }).first().click(); await p.waitForTimeout(6000); await fillSave(name); await p.waitForTimeout(3000); return { name, url: p.url(), id: (p.url().match(/nameId=(\d+)/) || [])[1] }; };
-  return { ...q, p, start, invoice, customer, shot, text, setNumbering, renameCustomer, newCustomer, tour };
+  // a customer RECORD by its QuickBooks id (proves "the same customer record" whatever it is named now): its page → Transaction List
+  const customerById = async (id, o = {}) => { await p.goto(`${HOST}/app/customerdetail?nameId=${id}`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); await banner(); await tour();
+    const tl = p.getByRole('tab', { name: /Transaction List/i }).first(); if (await tl.count()) { await tl.click().catch(() => {}); await p.waitForTimeout(6000); } await tour();
+    const t = await text(); const r = { id, url: p.url(), text: t.slice(0, 5000) }; r.shot = await shot(`record-${id}`, o.title || `QuickBooks customer record ${id}, Transaction List`, o.marks || []); return r; };
+  return { ...q, p, start, invoice, customer, customerById, shot, text, setNumbering, renameCustomer, newCustomer, tour };
 }
