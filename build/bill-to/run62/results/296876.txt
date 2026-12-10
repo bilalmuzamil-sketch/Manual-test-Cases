@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: the Edit Customer list keeps the current pick where the spec puts it, not at the top → Verified/Passed (Screenshot 2)
+- Step 1: Edit Customer opens → Verified/Passed (Screenshot 1)
+- Step 2: the list opens with "BT-D-5 Branch (this customer)" as the first row; "BT-D-5 Payer" is highlighted (blue text, light blue background) and is not moved to the top → Verified/Passed (Screenshot 2)
+- Step 3: after typing "BT-D" the "(this customer)" row stays first and the matching customers follow A to Z → Verified/Passed (Screenshot 3)
+
+Note:
+- Before typing (Step 2), "BT-D-5 Payer" is listed second, right after "(this customer)", not in its A to Z place, because it is outside the first 50 customers A to Z. The spec (v28, S3-R3) says: "when it is not among the first 50 matches, it is listed second so the field can show its name". Once a search brings it into the first 50 (Step 3), it sits in its A to Z place. (Screenshots 2, 3)
+- The step's example "Vald" matches no customer on the QA site, so "BT-D" was typed instead.
