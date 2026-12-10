@@ -1,0 +1,6 @@
+Blocked at Step 3 (the customer portal's Bill To work is not built yet).
+- What the test checks: PRD v28 S16-R3 "The "invoice created" email goes to the Bill To's portal contacts only."
+- Steps 1–2: work order BT-S16-3 (S12289-20295, for "BT-S16-3 Fleet", Bill To "BT-S16-3 Payer") was invoiced on qb1 on 10 Dec 15:38 UTC → done ($120.00) (Screenshot 1).
+- Step 3–4 (seen): the "New Invoice Ready" email for S12289-20295 went to the "BT-S16-3 Fleet" contact ("Hi BT-S16-3 Fleet"); no email reached the "BT-S16-3 Payer" contact.
+- Why Blocked, not Failed: ShopView itself sends the portal the payer ("billToCompanyId"), but the customer portal's code (every branch changed since 25 Nov, newest 10 Dec) never reads it and emails the work customer's contacts. Dipesh (developer) says the same: the portal build does not have the Bill To portal changes (S16-R1 to S16-R6) yet.
+- What to do: re-test when a customer portal build with the Bill To changes is available.

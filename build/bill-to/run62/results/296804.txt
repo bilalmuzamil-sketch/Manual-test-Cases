@@ -1,0 +1,5 @@
+Blocked at Step 7 (the customer portal's Bill To work is not built yet).
+- The deposit is paid in the customer portal, and the portal has no Bill To code yet: ShopView offers the portal a "check the Bill To before charging a deposit" step (PRD v28 S16-R7), but no branch of the portal code changed since 25 Nov (newest 10 Dec) calls it or reads the payer.
+- Dipesh (developer) says the same: the portal build does not have the Bill To portal changes (S16-R1 to S16-R6) yet.
+- So the refusal "This work order is now billed to another customer. Contact the shop." cannot be judged on this build; the work order and customers for this test are ready on the QA site.
+- What to do: re-test when a customer portal build with the Bill To changes is available.
