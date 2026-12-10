@@ -1,0 +1,6 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because Reverse is refused on work order S12289-20072 once the $20.00 credit issued from its invoice has been used, and the invoice stays.
+- Title: Reverse is refused once a credit issued from the invoice has been used → Passed (Screenshots 4, 5)
+- Step 1: the invoice INV-S12289-20072 ($100.00) is listed on the Finance tab; its $20.00 credit CM12289-4399 is listed on the Bill To's Invoices tab and was used toward BT-S11-6 Payer's second invoice S12289-20068 → Verified/Passed (Screenshots 1, 2, 3)
+- Step 2: the invoice's menu: "Reverse" is disabled and reads "Credit CM-4399 ($20.00) has been applied. Remove the payment that used it on the customer's Payments tab before reversing this invoice." The invoice stays → Verified/Passed (Screenshot 4)
+- Step 3: after a reload the invoice is still listed and the work order is still Invoiced → Verified/Passed (Screenshot 5)
+- Note: the Finance tab itself never lists credits, on any customer, here or on production (Screenshots 6, 7). QA lead's decision, 10 Dec 2026: judge "the credit is listed" on the paying customer's Invoices tab.

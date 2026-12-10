@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because Reverse removed the invoice of work order S12289-20070 and voided its unused $20.00 credit: the credit is gone from "BT-S11-10 Payer".
+- Title: Reverse removes an invoice whose credit was never used, and voids the credit → Passed (Screenshots 3, 4, 5)
+- Step 1: "BT-S11-10 Payer", Invoices tab: credit CM12289-4398 from S12289-20070, -$20.00, Unapplied (available to use) → Verified/Passed (Screenshot 1)
+- Step 2: the Finance tab shows invoice INV-S12289-20070, $100.00; its $20.00 credit is the one listed on the Bill To's Invoices tab → Verified/Passed (Screenshots 2, 1)
+- Step 3: Reverse: the Warning reads "This action will re-open and undo the invoice. It will also cancel credit CM-4398 for $20.00. Are you sure you want to proceed?" → Reverse → the work order is Complete → Verified/Passed (Screenshots 3, 4)
+- Step 4: "BT-S11-10 Payer", Invoices tab: the $20.00 credit is no longer listed; Balance $0.00 → Verified/Passed (Screenshot 5)
+- Note: the Finance tab itself never lists credits, on any customer, here or on production (Screenshots 6, 7). QA lead's decision, 10 Dec 2026: judge "the Finance tab shows the credit" on the paying customer's Invoices tab.

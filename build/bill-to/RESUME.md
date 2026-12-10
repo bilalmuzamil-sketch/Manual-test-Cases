@@ -10,7 +10,7 @@
   - Next after invoicing: 296767/296770 preconditions need a $20 returned-part credit issued from the invoice (Finance tab → invoice ⋮ → Issue Credit → Parts to return → Issue Store Credit); 296767 then uses it on S11-6-2's invoice (customer Invoices tab: tick credit + invoice → New Payment, playbook `build/kb/APP-ACTIONS-PLAYBOOK/039-credit-memo-states-how-to-create-each-on.md`). 296752/296757 issue the credit as a test step.
 
 ## Held for an answer (do not redo)
-- Credit tests 296752 / 296757 / 296767 / 296770: RUN (evidence ev/<item>/, facts.json). Results NOT posted yet — the QA lead chooses how to treat the Finance-tab lines (no Finance tab lists a credit, QA site + production); 296757's report step waits on sheet question 39.
+- Credit tests: 296752/296767/296770 POSTED Passed (A, 10 Dec). 296757 waits on sheet question 39 (evidence ev/296757/).
 - 296754 Blocked (M3 reachable only behind the screen) and 296717/296726/296727/296789/296760/396670 Blocked (Change Customer on invoiced work orders): questions 36–37 in Chris's question sheet https://docs.google.com/spreadsheets/d/1o55Q5O5kFNV1JWcBX2pFZy741A1enT8BomHWzJH_Vi8 (QA lead 10 Dec: questions go ONLY in that sheet, never Slack; production seen same day, `prod/pr01_cc.mjs`).
 - 296778 RETIRED 10 Dec (QA lead chose to retire it): result 91178 Skipped with the reason (covered by 296777; unreachable without Create & Edit).
 - SV-14080 (long name in deposit toast) — question 38 in the sheet.
