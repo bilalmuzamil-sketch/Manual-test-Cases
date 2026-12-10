@@ -1,0 +1,29 @@
+{
+ "before": "false",
+ "saveBtn": 1,
+ "dialog": [],
+ "toasts": [
+  "check_circle Work order settings saved. Close"
+ ],
+ "setting": true,
+ "settingsReqs": [
+  {
+   "url": "/api/organizations/settings/change",
+   "body": "{\"id\":\"a365cd17-7e7c-11f0-8584-06fe7fd94eb4\",\"organizationId\":\"d55bc308-e61a-438d-b5f1-c7a73c89d49f\",\"requireMileage\":true,\"requireHours\":false,\"requireTechStories\":true,\"requireVehicleIdentifier\":true,\"vehicleIdentifier\":\"vin\",\"autoPickInventoryParts\":false,\"autoApproveLines\":false,\"requireVendorInvoiceNumber\":true,\"requireReview\":true,\"requireOrderingParts\":true,\"internalWorkOrders\":true,\"internalWorkOrdersFirstEnabledAt\":\"2026-12-09T17:15:38Z\",\"internalWorkOrdersFirstClosedAt\":null,\"internalWorkOrdersAvailable\":true,\"hasInternalCustomers\":false,\"quickbooksConnectedAnyLocation\":true,\"accountingHubEnabled\":true}"
+  }
+ ],
+ "probe": "40f6d5a9-8879-4862-9236-4015b9104a36",
+ "editText": "Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down New work orders and part sales bill to this customer. Existing ones don't change. Sales Representative Unassigned arrow_drop_down Default Labor Rate arrow_drop_down % Default Shop Supplies of labor $ Min $ Max Notes Website IBS Taxes Default Tax Settings arrow_drop_down PO is required Internal customer Work orders for this customer are internal: no prices, no invoice, parts cost posts to the expense account of the internal category. Delete Save",
+ "icCount": 1,
+ "afterTick": "Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down New work orders and part sales bill to this customer. Existing ones don't change. Sales Representative Unassigned arrow_drop_down Default Labor Rate arrow_drop_down % Default Shop Supplies of labor $ Min Used for internal work orders when Internal Work Orders is on. $ Max Notes Website IBS Taxes Default Tax Settings arrow_drop_down PO is required Internal customer Work orders for this customer are internal: no prices, no invoice, parts cost posts to the expense account of the internal category. Default Internal Category arrow_drop_down Used by every new internal work order for this customer unless the asset has its own category. Delete Save",
+ "catOpts": [
+  "No results"
+ ],
+ "afterSave": [],
+ "custReqs": [
+  {
+   "url": "/api/customers/change",
+   "body": "{\"name\":\"ZZ BT internal probe 69684\",\"address_1\":\"1 Test Street\",\"city\":\"Calgary\",\"state_or_province\":null,\"country_code\":\"CA\",\"sales_representatives\":[{\"side\":\"primary\",\"user_id\":null}],\"require_po\":false,\"shop_supplies_charge\":null,\"min_shop_supplies_charge\":null,\"max_shop_supplies_charge\":null,\"pin_notes\":false,\"notes\":null,\"credit_term\":\"COD\",\"credit_limit\":0,\"id\":\"40f6d5a9-8879-4862-9236-4015b9104a36\",\"tax\":{\"id\":null,\"isEnabledLabor\":false,\"isEnabledParts\":false,\"isEnabledShopSupplies\":false},\"internal\":true,\"default_internal_category_key\":null}"
+  }
+ ]
+}
