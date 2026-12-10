@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1 at South Dallas Service Center, which has no Remit To, and in its AccountingHub, 10 Dec 2026).
+- Title: a batch invoice prints no Remit Payment To when the location has no Remit To → Verified/Passed (Screenshots 9, 10)
+- Step 1: the customer page of "BT-S8-10 Payer" opens → Verified/Passed (Screenshot 1)
+- Step 2: its Invoices tab lists both South Dallas invoices, S12289-19985 and S12289-19986 → Verified/Passed (Screenshot 2)
+- Step 3: work order BT-S8-10-1's invoice (S12289-19985) is ticked → Verified/Passed (Screenshot 3)
+- Step 4: work order BT-S8-10-2's invoice (S12289-19986) is ticked → Verified/Passed (Screenshot 4)
+- Step 5: the batch invoice (AccountingHub, Sales, Invoices, Customer filter "BT-S8-10 Payer", both ticked, "Print 2 selected") → Verified/Passed (Screenshots 6, 7, 8)
+- Step 5: page 1, work order BT-S8-10-1, shows a "Customer" block with "BT-S8-10 Customer" and its address, then the "Bill To" block with "BT-S8-10 Payer"; no Remit Payment To block prints → Verified/Passed (Screenshot 9)
+- Step 5: page 2, work order BT-S8-10-2, shows one "Bill To" block naming "BT-S8-10 Payer", with no Customer block and no Remit Payment To block → Verified/Passed (Screenshot 10)
+- Note: the customer page has no batch invoice print (its print icon makes an account statement, Screenshot 5). The batch invoice is printed from AccountingHub's invoice list, so step 5 was done there. The step wording will be updated to name that screen; the expected result is unchanged.

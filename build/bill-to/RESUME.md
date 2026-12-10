@@ -1,6 +1,12 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+**Updated:** 10 Dec 2026 17:25 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+
+## NOW (10 Dec ~17:25 UTC) — batch invoice tests passed; portal deposit tests next
+- Posted Passed: 296724 (91426), 296730 (91427), 396674 (91428) — `run62/s19.mjs`. Customer page print icon = account statement; batch invoice = AccountingHub › Sales › Invoices "Print N selected" (L0810). Step wording fixed on cases 10000764 / 10000935 / 10005946 (Expected unchanged), "Staging - " and the Staging line removed (tms_unstage.py, regex widened). New records: seedD90.json (BT-D-90 Customer / Payer, S12289-20315).
+- The four AccountingHub cases' "On hold" lines were already gone (read live).
+- Next: portal deposit tests 296799 / 296804 on sv12289 (portal card checkout, p91_portal_pay.mjs) → defects only through genuine_gate.py, Chris tagged. Then: open question 296814 (pass with note vs leave Failed), Chris Q36/Q37/Q39 rewording awaiting the QA lead (114(c)), Credit Terms production tests.
+- QA sign-in expires ~23:40 UTC unless refreshed.
 
 ## NOW (10 Dec 16:50 UTC) — tickets filed, AccountingHub passing
 - QA lead 10 Dec ~16:10: developers say the portal branch is fully built → file portal defects, tag Chris; non-Bill-To faults → regular Bugs, Chris tagged, Staging/production evidence only (Rule 140 amendment points 3–4).

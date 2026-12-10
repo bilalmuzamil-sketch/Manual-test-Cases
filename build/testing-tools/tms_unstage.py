@@ -13,7 +13,7 @@ def call(m, url, body=None):
     r = subprocess.run(a + [B + url], capture_output=True, text=True)
     try: return json.loads(r.stdout)
     except Exception: return {'raw': r.stdout[:300]}
-dry = '--dry' in sys.argv; LINE = re.compile(r'^\s*<p>[^<]*not enabled on the QA branch, will be tested on Staging environment\.?</p>\s*', re.I)
+dry = '--dry' in sys.argv; LINE = re.compile(r"^\s*<p>[^<]*not enabled on the QA branch[^<]*?,? will be tested on Staging environment\.?</p>\s*", re.I)  # 10 Dec: also "... QA branch (its accounting service is unavailable there), will be ..."
 for cid in [a for a in sys.argv[1:] if a.isdigit()]:
     c = call('GET', f'/cases/{cid}'); c = c.get('data', c); o = {'case': cid}
     if str(c.get('created_by')) in ('1', '2'): print(json.dumps({**o, 'skip': 'Vladimir (Rule 38)'})); continue

@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center, which has a Remit To, and in its AccountingHub, 10 Dec 2026).
+- Title: in one batch invoice, only the invoice billed to someone else gets a Customer block → Verified/Passed (Screenshots 9, 10)
+- Step 1: the customer page of "BT-S8-8 Payer" opens → Verified/Passed (Screenshot 1)
+- Step 2: its Invoices tab lists both invoices, S12289-19958 and S12289-19959 → Verified/Passed (Screenshot 2)
+- Step 3: work order BT-S8-8-1's invoice (S12289-19958) is ticked → Verified/Passed (Screenshot 3)
+- Step 4: work order BT-S8-8-2's invoice (S12289-19959) is ticked → Verified/Passed (Screenshot 4)
+- Step 5: the batch invoice (AccountingHub, Sales, Invoices, Customer filter "BT-S8-8 Payer", both ticked, "Print 2 selected") → Verified/Passed (Screenshots 6, 7, 8)
+- Step 5: page 1, work order BT-S8-8-1, reads left to right: "Customer" with "BT-S8-8 Customer" and its address, left aligned; "Bill To" with "BT-S8-8 Payer", centered; "Remit Payment To" with Fort Worth's Remit To (ZZ Remit Fort Worth), right aligned → Verified/Passed (Screenshot 9)
+- Step 5: page 2, work order BT-S8-8-2, has no Customer block; its "Bill To" names "BT-S8-8 Payer" with "Remit Payment To" on the right → Verified/Passed (Screenshot 10)
+- Step 5: on both pages the right-hand heading reads "Remit Payment To" → Verified/Passed (Screenshots 9, 10)
+- Note: the customer page has no batch invoice print. With both invoices ticked, its print icon makes an account statement (Screenshots 5, 11). The batch invoice is printed from AccountingHub's invoice list, so step 5 was done there. The step wording will be updated to name that screen; the expected result is unchanged.

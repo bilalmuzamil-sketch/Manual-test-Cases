@@ -1262,3 +1262,11 @@
 - Portal defects SV-14101 / SV-14102 filed after the QA lead said the developers call the portal branch ready (our code read said otherwise — recorded, not hidden). Jira inline pictures: `run62/tickets/fig.py` HTML (full-width figure, data-width/height), one media token uploads several files.
 - Always read a TMS case id from the case dump before writing it into a ticket (a remembered id was wrong once, caught before create).
 - #bill-to #regular-bug #staging #quickbooks #portal → L0808, L0807
+
+## L0810 — 2026-12-10 — Where a batch invoice is printed; AccountingHub list filters; boxing PDF blocks for pictures
+- **The ShopView customer page's Invoices tab (tick boxes + print icon) prints an ACCOUNT STATEMENT** (`/api/customers/<id>/statement-pdf`), not a batch invoice — even with invoices ticked. The **batch invoice** (PRD S8-R6/R7/R8) comes from **AccountingHub › Sales › Invoices**: Customer filter → tick rows → **"Print N selected"** (`AccountingInvoices.vue` → `POST /api/invoices/batch-pdf`; also used by Reports › Batch Transactions for IBS batches). Tests 296724/296730/396674 keep steps 1–3/4 on the customer page and do the print in AccountingHub (step wording fixed, Expected untouched). Runner: `run62/s19.mjs` (ONLY=296724 | 296730 with WANT_LOC='South Dallas Service Center' | 396674).
+- AccountingHub list: the **Customer filter is remembered between visits** — click "Clear selection" (`[data-test-id=filter_clear_selection_customer_id]`) first; option = `.q-menu:visible [role=checkbox][aria-label="<name>"]`; wait until every row names the customer. Row tick boxes: click the visible `.q-checkbox` (the `input.q-checkbox__native` is hidden → timeout). The batch PDF uses the shop location you are on (set it via the ShopView header first).
+- Pictures of a PDF: render with pdftoppm at 144 dpi and annotate with scale 1; `pdftotext -bbox-layout` gives block boxes in points (×2 = pixels) to place marks (`s19.mjs blocks()`).
+- `tms_unstage.py` now also removes the Staging precondition line with a bracket in it ("… QA branch (its accounting service is unavailable there), will be tested on Staging environment").
+- A new invoice reached AccountingHub within minutes this evening (the Go-Live backlog is cleared); `accwait2.mjs NUMS=20315` (numbers without "S-").
+- #bill-to #accountinghub #batch-invoice #pdf → L0807, L0809
