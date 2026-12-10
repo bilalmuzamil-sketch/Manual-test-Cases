@@ -28,3 +28,15 @@ records that were there, not only the totals.
 
 **Renamed again the same day (QA lead: names are "Test-{{Branchcode}}", replacing ZZAUTOTEST):** "ZZAUTOTEST SV-11638 …" → "Test-SV-11638 …",
 vendor invoice → "Test-SV11638-A"; terms, limits, dates and invoice numbers unchanged — read back in `b15/` and `b16/`.
+
+## QuickBooks side, received 10 Dec 2026 (ChatGPT, in the QA lead's package) — C724099
+
+- Before capture: 4 Dec 2026, STAGING Canada (sandbox), staging build **v26.48.2-6dd4047 — no Credit Terms code** (checked in the product code;
+  v26.48.2-6004479 of 7 Dec has it), so it is a genuine "before": 1,119 invoices, newest 20 by invoice date with Audit Log times, plus the QB
+  Unexported first 20 rows per tab: `chatgpt-qb-2026-12-10/QB-BEFORE-CAPTURE-2026-12-04.txt`.
+- After capture (7 Dec): `chatgpt-qb-2026-12-10/QB-POST-RELEASE-EVIDENCE-2026-12-07.txt` — ChatGPT's verdict **Blocked** only because S2-43180
+  was created, deleted and re-created in QuickBooks on 7 Dec. **ShopView explains it (Claude, 10 Dec):** S2-43180's Work Order Log shows the
+  shared Admin user — Invoice created Dec 7 02:22 AM, Invoice reversed 02:23 AM, Invoice created 02:51 AM (Mountain time = 09:22, 09:23, 09:51
+  UTC = 2:22, 2:23, 2:51 p.m. PKT) — a person's actions, not the release: `chatgpt-qb-2026-12-10/S2-43180-work-order-log-2026-12-10.txt`.
+  The test result itself is the QA lead's to record (this lane does not record results).
+- C724099 updated (version 8 → 9, read back equal, runs 59 and 8 moved): QuickBooks company and route, the capture file, and the S2-43180 fact.

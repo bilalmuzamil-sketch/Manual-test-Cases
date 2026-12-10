@@ -81,3 +81,23 @@ New Line window picked a canned title; the vendor's first save failed on the req
 - **10005947** — preconditions (plus "Attached pictures" kept byte for byte), step 1's click route, AUTOMATION line → HOLD (staging before/after). v3 → **v4**, HTTP 200, read back equal; run 62 moved to v4.
 - **10005354** — preconditions and steps rewritten (before = the three saved screenshots, after = staging once Bill To arrives); in Expected only "the production screenshot" → "the before-release screenshot" (steps 3, 7, 11) and the AUTOMATION line. v2 → **v3**, HTTP 200; read back equal after HTML unescaping (TMS stores "@" as `&#64;`); run 62 moved to v3. Title and the earlier "Partly checked … production side" line left as they were.
 - **10005180** — created by Vladimir Tomovic (TMS user 2): **not written** (Rule 38); its staging records are above for the QA lead.
+
+## QuickBooks side, received 10 Dec 2026 (ChatGPT capture in the QA lead's package; checked by Claude against its screenshots)
+
+Package files (text + the five Bill To screenshots, which show no personal details): `chatgpt-qb-2026-12-10/`.
+- Company check: sandbox.qbo.intuit.com, company **STAGING Canada**; S2-42835 found, $316.05; P2-2515 found, $105.00 (screenshots BT-01, BT-02).
+- **C10000846 (BT-REL-11) — QuickBooks copy before the release** (captured 10 Dec 2026 04:16 UTC; staging then had no Bill To code — builds
+  v26.48.3-a6f7622 and -12d4bd9 checked in the product code): exactly **one** invoice S2-43583 (search "1 - 1 of 1 Items", BT-03), QuickBooks
+  transaction **3635**; customer "Test-SV-12289 BT-REL-11 Customer"; invoice date 09/12/2026 (day/month), due 09/12/2026; terms COD; lines
+  $0.00 + $110.00, GST $5.50, total **$115.50**, balance due $115.50 (BT-04); **Location "Staging Lethbridge - 4310"** (BT-04, BT-05 — the
+  invoice was made at Staging Heavy Duty - 9919, its number starts S2; QuickBooks' Location field still reads Lethbridge — recorded as a
+  before value, not explained); Audit history: **one entry, "Added", Dec 9, 2026 10:58 p.m. PKT = 17:58:31 UTC** (BT-05; search "Last modified
+  date" 2026-12-09T17:58:31…Z). That entry is Claude's re-send: `p24_export.mjs` pressed Export and its log was written at 17:58:59 UTC.
+- Written into C10000846 (version 9 → 10, read back equal, run 62 moved): the values above, the QuickBooks route (sandbox host, "Choose your
+  company" link, company check) and the search/Audit history route; marker back to the standard release-day hold. Log:
+  `write-log-qb-2026-12-10.jsonl`.
+- Pending: the after-release QuickBooks read (ChatGPT JOB D) once Bill To is on staging; Claude records the ShopView side and the served build.
+
+Coverage re-check 10 Dec 2026 (all 385 Bill To tests read fresh): 12 tests mention QuickBooks; only C10000846 runs on staging. The other 11
+(C10000841–845, C10000847, C10001745, C10005346–348, Vladimir's C10005189) run on the Bill To QA site (company QA 1 CA). The 23 other
+staging-only Bill To tests (portal, release-day) involve no QuickBooks.

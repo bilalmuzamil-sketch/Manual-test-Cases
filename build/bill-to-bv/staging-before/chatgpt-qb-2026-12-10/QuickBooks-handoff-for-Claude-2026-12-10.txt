@@ -1,0 +1,266 @@
+CHATGPT-RESULT-2026-12-10
+QUICKBOOKS ONLY — SHOPVIEW STAGING RELEASE CHECKS
+
+COMPANY CHECK
+Host: sandbox.qbo.intuit.com | Company shown: STAGING Canada
+S2-42835: Found, $316.05 | P2-2515: Found, $105.00. Both match the known staging records.
+
+JOB A — BILL TO: INVOICE BEFORE RELEASE — CAPTURED
+Captured at: Dec 10, 2026, about 09:16 PKT (04:16 UTC).
+Search used: QuickBooks global search for S2-43583, then full results. It showed 1–1 of 1 items.
+Matches ShopView test handoff: Yes, invoice number, customer, invoice date and total all match.
+Invoices with that number: 1.
+Invoice: S2-43583 | customer Test-SV-12289 BT-REL-11 Customer | invoice date Dec 9, 2026 | total $115.50 | balance due $115.50 | status Overdue in search results.
+QuickBooks transaction ID: 3635
+Invoice: https://sandbox.qbo.intuit.com/app/invoice?txnId=3635
+Audit history: https://sandbox.qbo.intuit.com/app/audithistory?txnId=3635
+Audit history (one entry): Dec 9, 2026, 10:58 p.m. Pakistan Standard Time (GMT+5) | Bob Smith | Added.
+Last changed: Dec 9, 2026, 10:58 p.m. PKT. The search list shows the precise UTC timestamp 2026-12-09T17:58:31.161361Z.
+Note: The QuickBooks audit lines are labelled Staging Lethbridge - 4310. Heavy Duty - 9919 supplied the two company identity checks; do not assume it supplied this invoice. Use QuickBooks' observed timestamp as the baseline rather than the rough send time in the handoff.
+Staging release gate: the Bill To feature PR #4807 was still draft and unmerged when checked. ShopView's served version was not inspected for this QuickBooks-only capture. Do not treat a prerequisite or feature-branch deploy as the Bill To release.
+Screenshots: two company checks, full search result with count, invoice details, and audit history.
+
+JOB B — CREDIT TERMS: BEFORE CAPTURE
+Company used: STAGING Canada. Original capture below.
+
+QB-BEFORE-CAPTURE
+Captured at: 2026-12-04 07:57 PKT (UTC+05:00); ShopView capture window 07:56–07:57 PKT; QuickBooks list captured at 2026-12-04 08:12 PKT
+ShopView staging version seen: v26.48.2-6dd4047
+Location: Staging Heavy Duty - 9919
+QB Unexported — Customers: 3867 | Vendors: 959 | Journal Entries: 104
+QB Unexported first 20 rows per tab:
+
+Customers
+Date | Type | No. | Customer | Error
+Today | Invoice Create | P-2580 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2579 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2576 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2575 | C154617 A 1796291532722 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2574 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2571 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2566 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2565 | C154617 A 1796287994133 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2564 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Today | Invoice Create | P-2561 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | P-2557 | C154617 A 1796225529023 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | P-2553 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | P-2552 | C154617 A 1796222690818 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | P-2551 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | P-2548 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Yesterday | Invoice Create | S-42958 | Test21226 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+2 days ago | Invoice Create | P-2541 | C154617 B 1796147270888 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+2 days ago | Invoice Create | P-2540 | C154617 A 1796147270888 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+2 days ago | Invoice Create | P-2535 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+2 days ago | Invoice Create | P-2530 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+
+Vendors
+Date | Type | No. | Vendor | Error
+Yesterday | Parts Receive | E2E-INV-1796215357710 | ZZAUTOTEST Staged Parts Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Yesterday | Parts Receive | E2E-INV-1796215355973 | ZZAUTOTEST Staged Parts Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044719622 | 1-1ABC-New-Vendor | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044627060 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044584902 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044529825 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044500063 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044377178 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044271228 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044261622 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | mudwo1-vb | 1-1ABC-New-Vendor | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 26, 2026 | Parts Receive | PRD27-BIN-261126A | 1-1ABC-New-Vendor | Some items have no tax rate in QuickBooks. Add the missing tax rates, then retry.
+Nov 26, 2026 | Parts Receive | 567565 | 123 Cannabis Forestlawn | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 25, 2026 | Parts Receive | 1234567 |  | Bill with Bill no. '1234567' already exists on QuickBooks.
+Nov 25, 2026 | Parts Receive | ZZRETEST-INV-8736 | ZZRETEST Vendor SV8736 | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Parts Receive | ZZRETEST-5444-INV | ZZ rt vendor 9879771 | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 23, 2026 | Parts Receive | C44596-93780833 | ZZAUTOTEST C44596 Wizard Receive Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 23, 2026 | Parts Receive | 5654345 | 4Refuel | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 23, 2026 | Parts Receive | 1291900 | 5 Star Truck Repair | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 23, 2026 | Parts Receive | QAAH-PSINV-1 | 5 Star Truck Repair | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+
+Journal Entries
+Date | Type | No. | User | Error
+Nov 30, 2026 | Work Order Create | SV-62728 | Parth Fadadu | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Work Order Reverse | SV-62735 | Mudassir Qamar | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Work Order Reverse | SV-62721 | Mudassir Qamar | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62716 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62713 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62711 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62709 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62707 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 18, 2026 | Manual Adjustment | SV-62692 | Vladimir Tomovic | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 14, 2026 | Manual Adjustment | SV-62636 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Work Order Reverse | SV-62627 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Work Order Reverse | SV-62625 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Manual Adjustment | SV-62622 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62384 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62373 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62372 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62371 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62370 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62369 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62368 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+
+QuickBooks company: STAGING Canada
+QuickBooks filters / sort: Sales → Sales transactions; Type = Invoices; Date = All; Status = All statuses; Date ▼ (invoice date, newest first). No Last modified/Last updated sort or column in this view. Latest matching per-invoice events from QuickBooks Audit Log (newest-first).
+QuickBooks total invoices: 1119
+QuickBooks top 20 (invoice date newest first; see fallback above): invoice_no | customer | invoice_date (D/M/YY) | amount | status | last_changed (QuickBooks Audit Log display)
+S2-43178 | Test-SV-11638 Customer A | 3/12/26 | $262.50 | Due in 29 days | Dec 3, 10:45 p.m.
+S2-43175 | Test Vtech | 3/12/26 | $1,015.34 | Paid | Dec 3, 8:02 p.m.
+S2-43174 | SBR E2E CO-MX7HVXDHNXL | 3/12/26 | $262.50 | Due on 3/12/26 | Dec 3, 4:53 p.m.
+S2-43173 | SBR E2E CO-MX7HUCTMYN8 | 3/12/26 | $1,116.15 | Due on 3/12/26 | Dec 3, 4:51 p.m.
+S2-43172 | SBR E2E CO-MX7HSGY1NB5 | 3/12/26 | $1,116.15 | Due on 3/12/26 | Dec 3, 4:49 p.m.
+S2-43160 | SV test | 3/12/26 | $2,383.62 | Paid | Dec 3, 4:29 p.m.
+S2-43171 | SBR E2E CO-MX7ECEZAV6C | 3/12/26 | $262.50 | Due on 3/12/26 | Dec 3, 3:14 p.m.
+S2-43170 | SBR E2E CO-MX7EB3MW32J | 3/12/26 | $1,116.15 | Due on 3/12/26 | Dec 3, 3:12 p.m.
+S2-43169 | SBR E2E CO-MX7EA35MI2U | 3/12/26 | $1,116.15 | Due on 3/12/26 | Dec 3, 3:11 p.m.
+S2-43168 | SBR E2E CO-MX7E8LTY2QM | 3/12/26 | $1,116.15 | Due on 3/12/26 | Dec 3, 3:10 p.m.
+S2-43167 | Mudassir NoRep 6 mx7e7jw1 | 3/12/26 | $173.98 | Due on 3/12/26 | Dec 3, 3:09 p.m.
+S2-43166 | Mudassir NoRep 5 mx7e6rtf | 3/12/26 | $173.98 | Due on 3/12/26 | Dec 3, 3:08 p.m.
+S2-43165 | SBR E2E CO-MX7E5Y6N3XX | 3/12/26 | $278.98 | Due on 3/12/26 | Dec 3, 3:08 p.m.
+S2-43164 | SBR E2E CO-MX7E4OD54D7 | 3/12/26 | $215.98 | Due on 3/12/26 | Dec 3, 3:07 p.m.
+S2-43163 | SBR E2E CO-MX7E49I4ZAM | 3/12/26 | $278.98 | Due on 3/12/26 | Dec 3, 3:07 p.m.
+S2-43162 | SBR E2E CO-MX7E2S8V7G8 | 3/12/26 | $215.98 | Due on 3/12/26 | Dec 3, 3:05 p.m.
+S2-43161 | SBR E2E CO-MX7E2DUJ62P | 3/12/26 | $278.98 | Due on 3/12/26 | Dec 3, 3:05 p.m.
+S2-43158 | SBR E2E CO-MX7E1887Y7R | 3/12/26 | $173.98 | Due on 3/12/26 | Dec 3, 3:04 p.m.
+S2-43144 | Mudassir | 3/12/26 | $58.01 | Due in 29 days | Dec 3, 3:04 p.m.
+S2-43157 | SBR E2E CO-MX7E0MUQ4G1 | 3/12/26 | $215.98 | Due on 3/12/26 | Dec 3, 3:04 p.m.
+
+Problems or doubts: ShopView relative dates and QuickBooks relative statuses are recorded as displayed; compare underlying dates/status on recheck, not aging wording. Journal Entries displays User rather than Customer/Vendor. Audit timestamps are displayed to the minute without an explicit timezone in the rows; use the same audit view for Part B. The presence of Credit Terms test-named invoices in the sandbox predates the post-release check and is not evidence that staging Core has the release. No exports, invoice edits, or connection changes.
+END
+
+JOB C — CREDIT TERMS: AFTER COMPARISON — BLOCKED
+Same company: STAGING Canada. QuickBooks after-capture Dec 7 at 15:00 PKT (10:00 UTC). All dates and statuses, sorted by invoice date because the list had no Last Modified sort.
+Total increased from 1,119 to 1,142. Audit entries explain the net increase: 28 creates minus 5 deletes. The evidence does not identify all net additions as manual QA activity.
+All 20 original invoices kept their last-changed timestamps. The separate after-capture top 20 are included in the evidence below.
+Invoice S2-43180 (dated Oct 5) was created, deleted and recreated in the observed window. The audit does not say whether a tester or the release caused that. The Dec 7 audit times for this invoice were shown without a time-zone label. The release-resend case remains Blocked, not Failed or Passed.
+
+QB RELEASE CHECK — POST-RELEASE EVIDENCE
+December 7, 2026; all capture times PKT (UTC+05:00).
+Shared staging: Staging Heavy Duty - 9919; v26.48.2-6004479. ShopView capture 14:59 PKT.
+QuickBooks: STAGING Canada; Sales transactions, Invoices, Date All, All statuses, invoice date newest first. List captured 15:00 PKT.
+Audit Log: All Users, This Month, All events. Compared the December 3–7 window from the visible pages. Audit timestamps below are reproduced as displayed.
+Read-only: no exports, retries, edits, saves or connection changes.
+
+Customers (3867)
+Date | Type | No. | Customer | Error
+Dec 3, 2026 | Invoice Create | P-2580 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2579 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2576 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2575 | C154617 A 1796291532722 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2574 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2571 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2566 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2565 | C154617 A 1796287994133 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2564 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 3, 2026 | Invoice Create | P-2561 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | P-2557 | C154617 A 1796225529023 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | P-2553 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | P-2552 | C154617 A 1796222690818 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | P-2551 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | P-2548 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 2, 2026 | Invoice Create | S-42958 | Test21226 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 1, 2026 | Invoice Create | P-2541 | C154617 B 1796147270888 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 1, 2026 | Invoice Create | P-2540 | C154617 A 1796147270888 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 1, 2026 | Invoice Create | P-2535 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+Dec 1, 2026 | Invoice Create | P-2530 | TestVT1 | Tax configuration is missing. Please ensure tax rates are properly mapped in QuickBooks.
+
+Vendors (961)
+Date | Type | No. | Vendor | Error
+Dec 4, 2026 | Parts Receive | NCL-VI-MX93S4J6K0 | E2E IWO NC Vendor MX93S4J6K0 | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Dec 4, 2026 | Parts Receive | 123123123 |  | Bill with Bill no. '123123123' already exists on QuickBooks.
+Dec 2, 2026 | Parts Receive | E2E-INV-1796215357710 | ZZAUTOTEST Staged Parts Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Dec 2, 2026 | Parts Receive | E2E-INV-1796215355973 | ZZAUTOTEST Staged Parts Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044719622 | 1-1ABC-New-Vendor | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044627060 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044584902 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044529825 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044500063 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044377178 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044271228 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | E2E-INV-1796044261622 | E2E PS Tax Rep Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 30, 2026 | Parts Receive | mudwo1-vb | 1-1ABC-New-Vendor | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 26, 2026 | Parts Receive | PRD27-BIN-261126A | 1-1ABC-New-Vendor | Some items have no tax rate in QuickBooks. Add the missing tax rates, then retry.
+Nov 26, 2026 | Parts Receive | 567565 | 123 Cannabis Forestlawn | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 25, 2026 | Parts Receive | 1234567 |  | Bill with Bill no. '1234567' already exists on QuickBooks.
+Nov 25, 2026 | Parts Receive | ZZRETEST-INV-8736 | ZZRETEST Vendor SV8736 | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Parts Receive | ZZRETEST-5444-INV | ZZ rt vendor 9879771 | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 23, 2026 | Parts Receive | C44596-93780833 | ZZAUTOTEST C44596 Wizard Receive Vendor | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+Nov 23, 2026 | Parts Receive | 5654345 | 4Refuel | Tax configuration is missing. Please ensure vendor tax rate are properly mapped in QuickBooks.
+
+Journal Entries (104)
+Date | Type | No. | User | Error
+Nov 30, 2026 | Work Order Create | SV-62728 | Parth Fadadu | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Work Order Reverse | SV-62735 | Mudassir Qamar | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 30, 2026 | Work Order Reverse | SV-62721 | Mudassir Qamar | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62716 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62713 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62711 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62709 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 25, 2026 | Work Order Reverse | SV-62707 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 18, 2026 | Manual Adjustment | SV-62692 | Vladimir Tomovic | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 14, 2026 | Manual Adjustment | SV-62636 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Work Order Reverse | SV-62627 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Work Order Reverse | SV-62625 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 12, 2026 | Manual Adjustment | SV-62622 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62384 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62373 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62372 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62371 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62370 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62369 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+Nov 11, 2026 | Manual Adjustment | SV-62368 | Admin Shopview | A QuickBooks account referenced by this transaction no longer exists. Update the chart-of-accounts mapping in Bookkeeping settings or restore the account in QuickBooks.
+
+QUICKBOOKS TOP 20 AFTER RELEASE (AS DISPLAYED IN THE INVOICE LIST)
+Invoice no. | Customer | Invoice date (D/M/YY) | Amount | Status | Latest Audit Log timestamp
+S2-43379 | Mudassir SSR E2E | 6/12/26 | $517.42 | Overdue 1 day | Dec 6, 11:19 p.m.
+S2-43366 | Mudassir SSR E2E Single | 6/12/26 | $226.48 | Overdue 1 day | Dec 6, 9:29 p.m.
+S2-43376 | Mudassir SSR E2E | 6/12/26 | $331.42 | Overdue 1 day | Dec 6, 9:28 p.m.
+S2-43375 | Mudassir SSR E2E | 6/12/26 | $487.93 | Overdue 1 day | Dec 6, 9:27 p.m.
+S2-43374 | Mudassir SSR E2E | 6/12/26 | $94.50 | Overdue 1 day | Dec 6, 9:27 p.m.
+S2-43373 | Mudassir SSR E2E | 6/12/26 | $173.98 | Overdue 1 day | Dec 6, 9:27 p.m.
+S2-43371 | Mudassir SSR E2E | 6/12/26 | $205.48 | Overdue 1 day | Dec 6, 9:22 p.m.
+S2-43372 | Mudassir SSR E2E | 6/12/26 | $210.73 | Overdue 1 day | Dec 6, 9:16 p.m.
+P2-2584 | Mudassir SSR E2E | 6/12/26 | $26.25 | Overdue 1 day | Dec 6, 9:11 p.m.
+S2-43370 | Mudassir SSR E2E | 6/12/26 | $215.98 | Overdue 1 day | Dec 6, 7:40 p.m.
+P2-2583 | Mudassir SSR E2E | 6/12/26 | $73.50 | Overdue 1 day | Dec 6, 7:39 p.m.
+P2-2582 | Mudassir SSR E2E | 6/12/26 | $126.00 | Overdue 1 day | Dec 6, 7:38 p.m.
+S2-43368 | Mudassir SSR E2E | 6/12/26 | $257.98 | Overdue 1 day | Dec 6, 7:37 p.m.
+S2-43369 | Mudassir SSR E2E Single | 6/12/26 | $236.98 | Overdue 1 day | Dec 6, 7:37 p.m.
+S2-43365 | Mudassir SSR E2E | 6/12/26 | $505.46 | Overdue 1 day | Dec 6, 7:34 p.m.
+S2-43364 | Mudassir SSR QB Check | 5/12/26 | $37.85 | Overdue 2 days | Dec 5, 2:10 p.m.
+S2-43356 | QA STG Bill Cust | 4/12/26 | $506.53 | Overdue 3 days | Dec 4, 9:33 p.m.
+S2-43174 | SBR E2E CO-MX7HVXDHNXL | 3/12/26 | $262.50 | Overdue 4 days | Dec 3, 4:53 p.m.
+S2-43173 | SBR E2E CO-MX7HUCTMYN8 | 3/12/26 | $1,116.15 | Overdue 4 days | Dec 3, 4:51 p.m.
+S2-43172 | SBR E2E CO-MX7HSGY1NB5 | 3/12/26 | $1,116.15 | Overdue 4 days | Dec 3, 4:49 p.m.
+
+BASELINE INVOICE AUDIT COMPARISON
+Invoice no. | Part A last-changed | Part B latest matching last-changed
+S2-43178 | Dec 3, 10:45 p.m. | Dec 3, 10:45 p.m.
+S2-43175 | Dec 3, 8:02 p.m. | Dec 3, 8:02 p.m.
+S2-43174 | Dec 3, 4:53 p.m. | Dec 3, 4:53 p.m.
+S2-43173 | Dec 3, 4:51 p.m. | Dec 3, 4:51 p.m.
+S2-43172 | Dec 3, 4:49 p.m. | Dec 3, 4:49 p.m.
+S2-43160 | Dec 3, 4:29 p.m. | Dec 3, 4:29 p.m.
+S2-43171 | Dec 3, 3:14 p.m. | Dec 3, 3:14 p.m.
+S2-43170 | Dec 3, 3:12 p.m. | Dec 3, 3:12 p.m.
+S2-43169 | Dec 3, 3:11 p.m. | Dec 3, 3:11 p.m.
+S2-43168 | Dec 3, 3:10 p.m. | Dec 3, 3:10 p.m.
+S2-43167 | Dec 3, 3:09 p.m. | Dec 3, 3:09 p.m.
+S2-43166 | Dec 3, 3:08 p.m. | Dec 3, 3:08 p.m.
+S2-43165 | Dec 3, 3:08 p.m. | Dec 3, 3:08 p.m.
+S2-43164 | Dec 3, 3:07 p.m. | Dec 3, 3:07 p.m.
+S2-43163 | Dec 3, 3:07 p.m. | Dec 3, 3:07 p.m.
+S2-43162 | Dec 3, 3:05 p.m. | Dec 3, 3:05 p.m.
+S2-43161 | Dec 3, 3:05 p.m. | Dec 3, 3:05 p.m.
+S2-43158 | Dec 3, 3:04 p.m. | Dec 3, 3:04 p.m.
+S2-43144 | Dec 3, 3:04 p.m. | Dec 3, 3:04 p.m.
+S2-43157 | Dec 3, 3:04 p.m. | Dec 3, 3:04 p.m.
+
+UNRESOLVED ATTRIBUTION
+All 60 baseline report rows still appear with the same type, number, party, and error. Relative date labels advanced to calendar dates; no discrepancy was observed. Vendors increased by two Parts Receive rows dated Dec 4. No snapshot immediately before deploy determines when either entered the report.
+The audit window reconciles the increase of 23 invoices: 28 CREATED less 5 DELETED. No baseline invoice has a newer audit timestamp. S2-43180 was created and deleted at 2:23 p.m., then created again at 2:51 p.m. on Dec 7; the surviving $157.50 invoice is dated Oct 5 and named for the Credit Terms prepaid test customer. The audit records the action, not whether this was a QA action or a release side effect.
+
+JOB D — BILL TO: INVOICE AFTER RELEASE — WAITING
+Do not compare until Bilal confirms Bill To itself is on shared ShopView staging. Record the served ShopView version and repeat the QuickBooks check using STAGING Canada and transaction ID 3635 as a reference; search the invoice number again for duplicates. Compare customer, date, amount, balance/status and the newest audit entry with the before-release record. If there is a new entry, establish whether the release or another action caused it before calling a failure. An elapsed-time status change alone does not prove a resend.
+
+Read-only throughout. No records, sync or connection settings were changed.
+END
