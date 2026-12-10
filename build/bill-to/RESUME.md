@@ -7,6 +7,7 @@
 - Waiting on the QA lead: QuickBooks session (9 tests) · SV-14079 withdraw · 296716 / 296631 / 296728 / 296907 / 296914 / 296729 rewording or retiring (code findings in L0802) · lettering · long-name hover · accounting service on qb1 (redeploy is the developers' call).
 - Waiting on Chris: Q36 (Change Customer on invoiced, 10 tests), Q37 (296754/296759), Q39 (296757), Q40 (design colours).
 - Staging/release items unchanged.
+- Credit Terms release reached production 10 Dec (v26.50.0); its 8 production tests are POSTPONED until Bill To is done (QA lead) — see credit-terms/run66/STAGING-READY.md.
 
 ## NOW (10 Dec 10:52 UTC, from `date -u`)
 - Design section DONE and posted (incl. 370914 Failed no ticket 91315, 296920 Passed 91316, 296907/296914 Blocked + 296908/296916 Passed 91317–91320).

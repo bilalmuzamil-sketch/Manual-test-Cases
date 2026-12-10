@@ -38,3 +38,8 @@ Done on Staging: 31 of the 43 (Passed, or Failed with SV-13889 / SV-13892, or Bl
 | 334097 (after release) | — | A production organization made 7 Dec before the release: "ZZ CT PreRelease Org 210422" — but it already has a settings record, so it does not fit. |
 
 Test-location changes on Staging (left in place, Rule 107): "ZZAUTOTEST Location Empty" has its Timezone blank (334009).
+
+## 10 Dec 2026 11:47 UTC — RELEASE IS ON PRODUCTION (v26.50.0); the 8 post-release tests are POSTPONED by the QA lead
+- p168 (11:47 UTC): production's credit-terms list answers 200 — the Credit Terms release is live.
+- QA lead, 10 Dec: "Postpone the credit terms test and we can do them after we are done with bill to". Run 333940, 333942, 334103, 334017, 333847, 333856, 333943, 334016 on production AFTER Bill To run 62 is finished.
+- Before running: read the ZZCTPRE records' state again (the release may have converted blank terms / old limits); the prepared balances ($191.75) are below the $1,000 limits the cases describe — check each precondition and top up balances if needed.
