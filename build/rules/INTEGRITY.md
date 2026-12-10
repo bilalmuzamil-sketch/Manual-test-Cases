@@ -537,3 +537,11 @@ Rule count 116 → **117**.
   a result through our activity; every write touching tests in a run is fenced by `build/testing-tools/tms_results_guard.py` (snapshot
   before, compare after). Rule count 124 → **125**. Index row added in CLAUDE.md §2; §1 unchanged (at its byte cap — admission to §1
   proposed to the QA lead).
+- **2026-12-10 (later) — Rule 125 admitted to CLAUDE.md §1 (QA lead's answer 5: "I will follow your recommendation"):** amended
+  the existing bullet "NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6)" with one clause, *"Never lose a run result (125): fence
+  every run write with `tms_results_guard.py` snapshot/compare."* — no second bullet (gate: a refinement amends). To stay under the
+  20,000-byte cap two pieces of EVIDENCE were shortened, nothing imperative: (1) the quick-login bullet's parenthetical "(a
+  domain-scoped cookie 409s right after a 200 login)" — still held verbatim in substance by `build/testing-tools/qa-branch-boot.mjs`
+  header trap 2 (lines 33–34) and referenced by `build/APP-ACTIONS-PLAYBOOK.md` §A ("trap 2 still holds"), both verified by grep;
+  (2) the amendment bullet's worked-miss pointer, now "rule 38's 2026-09-02 amendment; `00-COMMON-CORE.md` §5.0" (same two targets,
+  shorter path; `RULES-21-40.md` lines 830/847 and `00-COMMON-CORE.md` §5.0 at line 894 verified). §1 measured 19,994 → 19,997 bytes.

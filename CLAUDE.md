@@ -50,7 +50,8 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
 - **NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6).** TestRail is the only real production system.
   No `add_case` / `update_case` / `delete_case` / run write / result write without the QA lead's
   explicit go-ahead. Everything else (staging, QA, prod test orgs, QuickBooks) is disposable — act
-  freely there, tag throwaway data `Test-<code>`, restore what you change.
+  freely there, tag throwaway data `Test-<code>`, restore what you change. **Never lose a run result (125):** fence
+  every run write with `tms_results_guard.py` snapshot/compare.
 - **🛑 NO EXTERNAL ARTEFACT WITHOUT HIS EXPLICIT PERMISSION, AND NO DEFECTS (62 · 106).**
   **(a)** TestRail cases are NOT held — `add_case`/`update_case` are permitted and expected; never report a
   requirement uncoverable "while the hold stands". Jira: permission PER ASK. **ACTIVE HOLD (2026-08-10):** no
@@ -101,8 +102,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   `cases/*.json` or a remembered figure. `build/skills/00-COMMON-CORE.md`.
 - **🛑 A RULE'S AMENDMENT IS PART OF THE RULE.** Read the rule in its file to the END,
   amendments included, and encode the amendment in any check you write — project-scoped, never a
-  blanket allowance. Worked miss: `build/rules/RULES-21-40.md` rule 38 amendment of 2026-09-02 and
-  `build/skills/00-COMMON-CORE.md` §5.0.
+  blanket allowance. Worked miss: rule 38's 2026-09-02 amendment; `00-COMMON-CORE.md` §5.0.
 - **🛑 THE MISTAKE-PREVENTION MECHANISM IS TWO FILES.** Before reporting a suite run
   `python3 build/testing-tools/verify_suite.py`; before reading anything off the build use
   `build/testing-tools/probe_lib.mjs`. A flagged label ⇒ check the reference first. `00-COMMON-CORE.md`.
@@ -175,7 +175,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   hard data states, no side work, no wider helper task; anything more ⇒ STOP AND ASK with the time it takes,
   proceed only on YES, else report it as not seen. Don't edit a case the tester is editing (83/86). Full text: rule 115.
 - **🛑 QUICK-LOGIN IS THE ROUTE, AND ONE COOKIE ONLY.** `node build/testing-tools/qa-branch-boot.mjs <branch>
-  <route> admin`; carry `sv_sso_session` only, HOST-ONLY (a domain-scoped cookie 409s right after a 200 login);
+  <route> admin`; carry `sv_sso_session` only, HOST-ONLY;
   judge by `fe_permissions.length`, not `role.name`. Traps: playbook §A.
 - **AUTOMATED CASES ARE READ-ASSESSED, THEN HELD FOR THE QA LEAD (71).** Never change or delete a case
   TestRail flags as Automated without his go-ahead; if a pass does change one, TELL VLAD (65).
