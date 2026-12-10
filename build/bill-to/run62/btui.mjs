@@ -19,7 +19,9 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
   // read the location in the header and switch back to Fort Worth Fleet Center with the location menu if needed (p21_loc.mjs). WANT_LOC overrides.
   const WANT = process.env.WANT_LOC || 'Fort Worth Fleet Center'; const ensureLoc = async () => { const chip = p.locator('header').getByText(/South Dallas|Fort Worth|BT-S8/).first(); const t = (await chip.innerText().catch(() => '')).trim(); if (!t || WANT.startsWith(t.replace(/\.+$/, '')) ) return t;
     // 10 Dec 2026: a switch can silently miss (296739 b-sd) - read the chip back and retry up to 3 times
-    for (let i = 0; i < 3; i++) { await chip.click().catch(() => {}); await p.waitForTimeout(1500); await p.locator('.q-menu:visible').last().getByText(WANT).first().click().catch(() => {}); await p.waitForTimeout(6000);
+    for (let i = 0; i < 3; i++) { await chip.click().catch(() => {}); await p.waitForTimeout(1500); await p.locator('.q-menu:visible .q-item').filter({ hasText: 'Change Location' }).first().click().catch(() => {}); await p.waitForTimeout(1500);
+      // the location submenu shortens long names ("South Dallas Service Cent..") — match the start of the name (p26_loc.mjs, 10 Dec 2026)
+      await p.locator('.q-menu:visible').last().getByText(new RegExp('^\\s*' + WANT.slice(0, 12))).first().click().catch(() => {}); await p.waitForTimeout(6000);
       const now = (await p.locator('header').getByText(/South Dallas|Fort Worth|BT-S8/).first().innerText().catch(() => '')).trim(); console.log('location switch try', i + 1, t, '->', now);
       if (now && WANT.startsWith(now.replace(/\.+$/, ''))) return 'switched'; await p.keyboard.press('Escape').catch(() => {}); await p.reload().catch(() => {}); await p.waitForTimeout(4000); }
     throw new Error('location switch to ' + WANT + ' failed 3 times'); };

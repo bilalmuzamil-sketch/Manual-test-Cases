@@ -1,0 +1,7 @@
+**Blocked at Step 2 (Screenshots 2, 3)** — tested on the QA site qb1, 10 Dec 2026.
+- Step 1: Work Orders > the List icon: work order BT-S7-24 (S12289-19930) is listed → Verified/Passed (Screenshot 1)
+- **Step 2: the test needs to tick the work order and use a bar for selected work orders with "Create Invoice". The list has no tick boxes on any tab (All, Estimates, Work Orders, Completed), so there is nothing to tick and no such bar → Blocked (Screenshots 2, 3)**
+- Step 3: cannot be reached.
+- The app itself has no "Create Invoice for selected work orders" on the Work Orders page (checked in the app's own page files on this build); the only Create Invoice is the one on a single work order.
+- The PRD rule this test cites (S7-R8) says "The Create Invoice action is disabled with M2 as its tooltip." — it does not mention selecting several work orders. The single work order's Create Invoice is covered by tests 296696 to 296698 (ticket SV-14077).
+- Question for the QA lead: retire this test, or point it at the single work order's Create Invoice? No ticket raised.

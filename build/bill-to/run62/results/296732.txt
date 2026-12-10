@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; Fort Worth Fleet Center has a Remit To - Custom Address "ZZ Remit Fort Worth").
+- Title: long and special-character names stay inside their address blocks, on both designs → Verified/Passed (Screenshots 2, 4, 6, 7)
+- Step 1: the Finance tab shows work order BT-S8-12-1's invoice → Verified/Passed (Screenshot 1)
+- Step 2: the long customer's name wraps inside the Customer box with every address line (Apartment 463, Building 891 Rear Entrance, Walshhaven, British Columbia P5H 7C4 - postal code on one line); the long payer wraps inside the Bill To box; nothing runs into the next box or off the page → Verified/Passed (Screenshot 2)
+- Step 3: the Finance tab shows work order BT-S8-12-2's invoice → Verified/Passed (Screenshot 3)
+- Step 4: the Customer box prints BT-S8-12 A&B O'Neil <1> & Sons" - the &, ', <, > and the double quote exactly as typed, no codes → Verified/Passed (Screenshot 4)
+- Step 5: Settings > Settings, Invoice tab: "Legacy invoice layout" switched on; the app confirms "Invoice design updated." → Verified/Passed (Screenshot 5)
+- Step 6: the legacy invoice keeps the long customer inside the left block and the long payer's centered text inside the middle block; neither overlaps the other or "Remit Payment To"; nothing past the page edge → Verified/Passed (Screenshot 6)
+- Step 7: the legacy invoice prints the special-character name exactly as saved → Verified/Passed (Screenshot 7)
+- Step 8: "Legacy invoice layout" switched off again, so the design is modern → Verified/Passed (Screenshot 8)
+- Note: on the legacy invoice the long names do not overlap, but the gap between the customer's and the payer's wrapped lines is only about one letter wide, so "NorthernPlainsHeavyTruckandTr PrairieRoseOilfieldServicesandH" reads almost like one line (Screenshot 6). Not something this test fails on; reported to the QA lead, no ticket.
