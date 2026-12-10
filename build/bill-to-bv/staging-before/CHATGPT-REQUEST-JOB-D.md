@@ -1,0 +1,59 @@
+# Request for ChatGPT — JOB D (Bill To, after the release), standalone, written 10 Dec 2026
+Send ONLY on the day the QA lead confirms Bill To has reached staging. It replaces the JOB D section of CHATGPT-REQUEST-2026-12-09-v2.md
+and carries the "before" values ChatGPT captured on 10 Dec 2026 (package `chatgpt-qb-2026-12-10/`, checked by Claude against its screenshots).
+Test it serves: C10000846 "An invoice sent to QuickBooks before the release is not sent again". The QA lead records the result.
+
+---8<--- paste from here ---8<---
+
+You are helping a QA team check one thing in QuickBooks after a ShopView release reached the STAGING site. **QuickBooks only. Look, do not
+change anything:** do not create, edit, send, void, delete, sync or change any setting, and do not touch the ShopView ↔ QuickBooks connection.
+Never paste passwords or sign-in codes into this chat. Take a screenshot of every screen you report on.
+
+**Release:** Bill To reached ShopView staging on <DATE AND TIME THE QA LEAD GIVES>.
+
+## 1. Open the right company
+- Sign in at **https://sandbox.qbo.intuit.com/** (the sandbox, not the regular qbo.intuit.com).
+- Open `https://sandbox.qbo.intuit.com/login?deeplinkcompanyid=1` — it shows **"Choose your company"** — click **STAGING Canada**. If it is
+  not in the list, stop and say so; never use another company.
+- Check it is the right company: in the top search bar, search **S2-42835** — it must be an invoice for **$316.05**. Write down what you find.
+
+## 2. Read the invoice again
+1. Search **S2-43583** in the top search bar. Write down the result count and the **Last modified date** column exactly as shown.
+2. Open the invoice. Write down: invoice number, customer, invoice date, due date, terms, each line amount, GST, total, balance due, Location.
+3. **More** (bottom of the invoice) → **Audit history**: write down every entry (date, time, time zone shown, user, what changed).
+
+## 3. Compare with the "before" copy (read in this same company on 10 Dec 2026 04:16 UTC, before the release)
+| What | Before |
+|---|---|
+| Invoices numbered S2-43583 | exactly **1** (search showed "1 - 1 of 1 Items") |
+| QuickBooks transaction id | 3635 (in the page address) |
+| Customer | Test-SV-12289 BT-REL-11 Customer |
+| Invoice date / due date | 09/12/2026 / 09/12/2026 (day/month/year = 9 Dec 2026) |
+| Terms | COD |
+| Lines | $0.00 and $110.00; GST $5.50 |
+| Total / balance due | $115.50 / $115.50 |
+| Location | Staging Lethbridge - 4310 |
+| Audit history | **one** entry: "Added", Dec 9, 2026, 10:58 p.m. PKT (= 17:58 UTC) |
+| Search "Last modified date" | 2026-12-09T17:58:31Z (this column is in UTC — compare this one, because Audit history shows your own time zone) |
+
+## 4. Decide
+- **Passed** — still exactly one invoice S2-43583, same customer and same total, and nothing newer than 2026-12-09T17:58:31Z (no new Audit
+  history entry, same Last modified date).
+- **Failed** — a second invoice S2-43583, a different customer or total, or any Audit history entry / Last modified date after
+  2026-12-09T17:58:31Z (say its exact time and what changed).
+- **Blocked** — you cannot tell; say exactly what you saw.
+Report any other difference from the table (dates, terms, lines, Location) as a note, even if you decide Passed.
+
+## Send back exactly this, plus the screenshots
+```
+CHATGPT-RESULT-BILL-TO-AFTER
+Captured at: <YYYY-MM-DD HH:MM time zone>
+Host: <host>   Company shown: <name>
+Company check: S2-42835 <found? amount>
+Search S2-43583: <result count> | Last modified date <exactly as shown>
+Invoice: number <no.> | customer <name> | date <date> | due <date> | terms <...> | lines <...> | GST <...> | total <...> | balance <...> | Location <...>
+Audit history: <date time time-zone | user | what changed>, one per line
+Differences from the before copy: <none, or each one>
+Result: <Passed / Failed / Blocked> — <why>
+END
+```
