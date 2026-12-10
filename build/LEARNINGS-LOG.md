@@ -1314,3 +1314,8 @@
 - **Bill To PRD is v30 (Chris Ward, 10 Dec 18:58 UTC, "QA questions 42-43")**: the only change is S7-N4 → "Once invoiced, no Credit Hold banner shows, as today." Local copy /tmp/claude-0/prd-billto-v30.md (never committed). 296703/296711 are re-run on it (Rule 131).
 - App code on qb1 (useWorkOrderStatusFlow chunk): the status call body is `{ id, status, work_order_part_cost, work_order_labour_cost, work_order_lines }`.
 - #bill-to #change-customer #old-data #prd → L0814, L0815
+
+## L0817 — 2026-12-10 — Every Bill To ticket (Story Defect or general Bug) also goes to the Story Defects Slack thread
+- QA lead: "every story defect/general bug which you create or have already created make sure that is also posted in the same slack thread". Four were missing (SV-14101, SV-14102, SV-14103, SV-14105); they were put in one draft in thread C0CMD090CSH/1796847075.296729 in the thread's one-line format (_Bill To_ – <key link> – summary / Story · Priority). Withdrawn OBSOLETE tickets are left out.
+- Filing a ticket is not finished until the thread draft carries it (read the thread first: posts are his own, so a ticket missing from the thread is a gap). General bugs say "(general bug, found while testing Bill To)" and have no Story line.
+- #bill-to #slack #defects → L0774

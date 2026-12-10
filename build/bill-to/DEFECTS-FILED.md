@@ -37,3 +37,9 @@ Each ticket: Story Defect · parent = owning story · Medium · relates-to link 
 
 ## 10 Dec 2026 ~17:55 UTC — portal deposit link paid after the Bill To changed
 - **[SV-14105](https://shopview.atlassian.net/browse/SV-14105)** (Story Defect, Open, Medium, parent SV-12318, relates SV-12318, Chris tagged): a $25.00 "Collect In Portal" link made while the Bill To was "BT-S16-4 Payer" is charged and recorded after the Bill To changed to "BT-S16-4 New Payer" (PRD v29 S16-R6/R7, G3). Reproduced twice on sv12289 (S12289-20297 DEP-5091, S12289-20316 DEP-5092). `genuine_gate.py --check run62/tickets/gate-portal-deposit-billto` = 0. Pictures `tickets/compose_t12.py` (T12a/T12b). Test 296804 → Failed (91430), title "SV-14105 - …", Staging move undone. Control 296799 (Bill To unchanged) → Passed (91429).
+
+## 10 Dec 2026 ~19:55 UTC — QA lead: EVERY ticket also goes to the Story Defects thread
+- QA lead, 10 Dec 2026: "every story defect/general bug which you create or have already created make sure that is also posted in the same slack thread where you were posting before, I see you have not posted on slack a few including this one https://shopview.atlassian.net/browse/SV-14102".
+- Thread read live: SV-14072, SV-14077, SV-14080, SV-14081, SV-14092, SV-14093 were there; **missing: SV-14101, SV-14102, SV-14105 (Story Defects, Ready to Fix) and SV-14103 (Bug, Open)**. SV-14079 is OBSOLETE (withdrawn) → not posted.
+- The four put in ONE draft in the thread (C0CMD090CSH / 1796847075.296729, draft Dr0CR0J7DT55) in the thread's one-line format, for the QA lead to send as himself (L0774: no "Sent using Claude").
+- From now on: the same pass that files a ticket also adds it to that thread's draft (check the thread first; one draft per thread).
