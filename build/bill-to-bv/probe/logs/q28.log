@@ -1,0 +1,29 @@
+MADE CUSTOMER https://qb1.qa.shopview.com/customers New Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down Sales Representative Unassigned arrow_drop_down Notes Website IBS Save | New Contact close First Name Last Name Title Email Telephone Mobile Approves Work Customer Portal Access Save
+ASSET ROWS []
+NEW ASSET FIELDS ["Contact *","VIN/Serial #","Year","Make *","Model","Trim","Engine","Drivetrain","Unit","Type","Mileage","Engine Hours","Licence Plate","Color","Notes"]
+01-new-asset-window https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 216
+VIN true UNIT true YEAR true
+02-new-asset-filled https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 244
+SAVE BTN 1 Save
+AFTER SAVE https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles New Asset close Contact * arrow_drop_down Contact is a required field VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save
+03-after-asset-save https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 1088
+FAIL enroll-window locator.click: Timeout 12000ms exceeded.
+04-FAIL-enroll-window https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 843
+CUSTOMER EXISTS https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/work-orders
+CONTACT ROWS []
+CONTACT AFTER Test-SV-12289 BV Fleet edit_note Sales Representative Unassigned Contacts 1 Assets 0 Maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add Contact Work Orders Part Sales Contacts (1) Assets Notes Invoices Payments Deposits Fees 
+ASSET ROWS []
+NEW ASSET FIELDS ["Contact *","VIN/Serial #","Year","Make *","Model","Trim","Engine","Drivetrain","Unit","Type","Mileage","Engine Hours","Licence Plate","Color","Notes"]
+01-new-asset-window https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 216
+OPTIONS {} ["check Test-SV-12289 BV Contact"]
+OPTIONS {} ["check Western","check WESTERN CONSTRUCTION COMPONENTS","check Western Construction Components","check Western Innovation","check Western Int'l","check Western Lido","check Western Metals Company Inc","check WESTERN RECREATIONAL VEHICLES, INC."]
+VIN true UNIT true YEAR true
+02-new-asset-filled https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 241
+SAVE BTN 1 Save
+AFTER SAVE https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles New Asset close Contact * Test-SV-12289 BV Contact arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save
+03-after-asset-save https://qb1.qa.shopview.com/customers/f54f1659-49e6-49c7-8b5d-dfccba4cc479/vehicles 888
+ASSET PAGE https://qb1.qa.shopview.com/customers/vehicle/b94980d6-c31e-4a7a-864f-b839dd1cfd4d/work-orders?companyId=f54f1659-49e6-49c7-8b5d-dfccba4cc479
+MAINT TAB 2020 Western TEST-SV-12289 BV UNIT edit_note Year: 2020 VIN/Serial #: TESTSV12289BV0001 content_copy Licence Plate: Type: Unit: TEST-SV-12289 BV UNIT Color: Engine: Trim: Drivetrain: Fault Code Service Temporarily Unavailable Test-SV-12289 BV Fleet Address Phone Preferred Contact edit_note Test-SV-12289 BV Contact Phone Email Compliance No compliance records add Add record Work Orders Invoices Notes Inspections Maintenance This unit is not on a maintenance schedule Enroll in Schedule
+ENROLL WINDOW Enroll in a schedule close TEST-SV-12289 BV UNIT · 2020 Western · Test-SV-12289 BV Fleet Schedule arrow_drop_down Send preventive maintenance notifications info_outline None of this customer's contacts has an email address, so no reminder can be sent. Add contact Cancel Enroll
+ENROLL FIELDS ["Schedule"]
+04-enroll-window https://qb1.qa.shopview.com/customers/vehicle/b94980d6-c31e-4a7a-864f-b839dd1cfd4d/maintenance?companyId=f54f1659-49e6-49c7-8b5d-dfccba4cc479 278
