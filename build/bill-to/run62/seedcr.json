@@ -250,7 +250,24 @@
   "status": "Approved",
   "bill_to": "BT-S10-8 Payer",
   "done": true,
-  "complete": 400
+  "complete": 400,
+  "rounds": [
+   "markReviewed",
+   "dlg:Pick All",
+   "dlg:Complete All Lines",
+   "markReviewed",
+   "createInvoice"
+  ],
+  "inv": {
+   "status": "Complete",
+   "total": "300.00",
+   "parts": 300,
+   "labour": 0,
+   "tax": "0.00",
+   "supplies": 0,
+   "balance": 300,
+   "bill_to": "BT-S10-8 Payer"
+  }
  },
  "S11-6-1b": {
   "id": "75839945-3979-467d-8a53-57c314db13b4",
@@ -266,6 +283,7 @@
   "number": "S12289-20072",
   "status": "Approved",
   "bill_to": "BT-S11-6 Payer",
-  "done": true
+  "done": true,
+  "complete": 400
  }
 }
