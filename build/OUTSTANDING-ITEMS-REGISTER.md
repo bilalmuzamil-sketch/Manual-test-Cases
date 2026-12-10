@@ -7,6 +7,23 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (late night) — Bill To: test card proven, deposit route written in, Convert to Billable found already seen; one ask
+
+- **QA lead's answers (10 Dec):** test card = the payment provider's public 4242 card (saved for good in `build/APP-ACTIONS-PLAYBOOK.md`,
+  section "Customer portal on staging"); "pay" (P2); "a, but check again if it really has not been tested" (P4); "B" — no Confluence
+  re-read now (P5). Also recorded his ruling as Rule 115 amendment 4 (`build/rules/RULES-61-ONWARD.md`, before Rule 116).
+- **P2 CLOSED:** own work order S2-43604 on staging → "Add Deposit" → "Collect In Portal" → portal tab → "Continue online" →
+  "Continue to checkout" → Sandbox checkout → "Pay": deposit DEP-4879, $25.00, "Online", "Held" on the customer's Deposits tab
+  (`build/bill-to-bv/staging-before/p52_portal_deposit.mjs`, `records-p52.json`). The six deposit tests (C10000837, C10000838,
+  C10005345, C10005521, C10005937, C10005938) now use that route and name the card; "Submit Deposit" → "Record Deposit" in C10005937/8.
+- **P4 CLOSED without building anything:** C10000827 and C10000828 were already run and Passed on the Bill To test site at 07:00 today;
+  their own screenshots show "Convert to Billable" and its window on the same build → checked line completed.
+  Script `build/bill-to-bv/apply/fix_1210_deposit_route.py`, log `build/bill-to-bv/apply/write-log-deposit-route-2026-12-10.jsonl`;
+  results guard 347 checked / 0 problems.
+- **P5:** declined for now (his "B").
+- **P6 (new) — who owns the Bill To testing? (Rule 115 amendment 3):** I added a portal sign-in setup line to C10000832, C10000833,
+  C10000834, C10000839 BEFORE asking. YES ⇒ keep it; NO ⇒ remove the line and leave the precondition stating the state only.
+
 ## 2026-12-10 (night) — Bill To: customer portal sign-in PROVEN on staging with our own records; P1 closed
 
 - **Done:** own customer "Test-SV-12289 Portal Payer" + contact "Test-SV-12289 Portal Contact" made on staging with "Customer Portal
