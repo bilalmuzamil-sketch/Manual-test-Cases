@@ -7,6 +7,32 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (afternoon, QA site sv12289) — Bill To customer portal walked on the QA site; P7 and P8 new; P6 still open
+
+- **Order (QA lead, 10 Dec):** use the Bill To QA site sv12289 (its avatar menu "Customer Portal New" opens a feature-branch
+  portal) for the customer-portal tests; follow the Slack thread for Accounting Hub. Hourly check is scheduled
+  (scheduled task "Accounting Hub on sv12289 - hourly check", minute 33) — it reports and asks before doing anything.
+- **Done, our own records only (sv12289 shares qb1's database):** "Test-SV-12289 PV Payer" (portal contact with his +bt alias),
+  "Test-SV-12289 PV Fleet" with "Bill Invoices To" = PV Payer, and two invoiced jobs: S12289-20282 (customer PV Fleet, billed to
+  PV Payer, $105.00) and S12289-20283 (self-billed PV Payer, $105.00, with a $25.00 deposit). Scripts and evidence:
+  `build/bill-to-bv/probe/q32.mjs`–`q36.mjs`, `records-q33.json`, `records-q36.json`, folders `q33/`, `q34/`, `q36/`.
+- **Seen on the QA site:** the payer contact's portal sign-in works; "Add Deposit" → "Collect In Portal" → "Continue online" →
+  "Continue to checkout" → Sandbox checkout (shows CA$25.00) → "Pay" with the 4242 test card → "Deposit Recorded" (same route the six
+  deposit tests now carry). The payer contact's Invoices list shows its own self-billed invoice S12289-20283 ("Partially Paid",
+  "Left to pay $80.00"); on its page the buttons read "Deposits applied (1)" and **"Pay Now"**.
+- **Not seen on the QA site (three looks over about an hour, with the list's "Clear" pressed):** the bill-to invoice S12289-20282 in the
+  payer contact's Invoices list. The staff side of the portal does hold it (customer PV Fleet, Unpaid $105.00). This is exactly what
+  C10000832 checks, so no verdict is recorded and nothing is filed (Rule 115 lane limit; Rule 62 hold). The branch is not final
+  (Rules 49/60), so this may simply not be built yet. The test itself will tell.
+- **P7 (new) — the ten portal tests are titled "Staging - …", carry the HOLD "customer portal only exists on staging; this case cannot
+  run on the QA branch", and sit in staging folders. The QA site now has a portal.** Options: (a) leave them as staging tests
+  (run after release) · (b) take the HOLD off and add a QA-site route (our own records, as above) so they can run on sv12289 now.
+  Affects C10000832, C10000833, C10000834, C10000837, C10000838, C10000839, C10005345, C10005521, C10005937, C10005938.
+- **P8 (new) — button label:** the tests' steps say click "Pay"; the portal invoice page's button reads "Pay Now" (seen on a self-billed
+  invoice on the QA site). The steps could be changed to "Pay Now" (Expected untouched). Affects C10000832, C10000839 (and C10000833's
+  pay step). Held only because P7 decides which site's labels these tests follow.
+- **P6 still open** (who owns the testing — keep or remove the portal sign-in setup line in C10000832/833/834/839).
+
 ## 2026-12-10 (late night) — Bill To: test card proven, deposit route written in, Convert to Billable found already seen; one ask
 
 - **QA lead's answers (10 Dec):** test card = the payment provider's public 4242 card (saved for good in `build/APP-ACTIONS-PLAYBOOK.md`,
