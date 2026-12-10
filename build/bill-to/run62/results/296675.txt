@@ -1,6 +1,10 @@
-Blocked at Step 3 (Screenshot 1) — tested on the QA site qb1, 9 Dec 2026.
-- **Step 3: the test needs Change Customer (the two arrows on the Customer card) on work order BT-S6-7, which is Invoiced. The app does not offer Change Customer on an invoiced work order: the button is not on the card and no menu has it → Blocked (Screenshot 1)**
-- Production today behaves the same: invoiced work order S1-764 has no Change Customer button, while Complete work order S1-1787 has it (Screenshots 2, 3)
-- The PRD (v28) reads both ways: its summary table says Change Customer on an invoiced document is "As today; the invoice keeps its Bill To", and Story 6 says "Change Customer is available, as today" — but S6-N1 says "Story 6's rules apply in every status, Invoiced included" and S5-R1a speaks of an invoice whose Bill To stays "even if Change Customer has since moved the work order's Bill To".
-- Waiting for the QA lead's decision (asked 9 Dec 2026): if Change Customer is meant to stay unavailable on invoiced documents, this test's preconditions need to start from a Complete work order; if it is meant to be available, this becomes a finding. No ticket raised.
-- Steps 1 to 2 were done: the work order opens for "BT-S6-7 Old" with status Invoiced (Screenshot 1).
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.
+- Title: invoiced work order, reverse first, then Change Customer moves the default Bill To and the new invoice bills it → Verified/Passed (Screenshots 2, 6, 8)
+- Step 1: work order BT-S6-7 (S12289-19901) opens for "BT-S6-7 Old" with status Invoiced → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S6-7 Old Payer" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card → Verified/Passed (Screenshot 2)
+- Step 3: Reverse asks to confirm ("This action will re-open and undo the invoice. Are you sure you want to proceed?") → Verified/Passed (Screenshot 3)
+- Step 4: the work order is back to Complete; "Bill To" still reads "BT-S6-7 Old Payer" and can now be changed → Verified/Passed (Screenshot 4)
+- Step 5: the Change Customer window opens → Verified/Passed (Screenshot 5)
+- Step 6: after "Update Customer" the card shows "BT-S6-7 New" and "Bill To" reads "BT-S6-7 New Payer" → Verified/Passed (Screenshot 6)
+- Step 7: "Create Invoice" makes the invoice again with the same number, INV-S12289-19901 → Verified/Passed (Screenshot 7)
+- Step 8: the new invoice's PDF names "BT-S6-7 New" in the Customer block and "BT-S6-7 New Payer" in the Bill To block → Verified/Passed (Screenshot 8)

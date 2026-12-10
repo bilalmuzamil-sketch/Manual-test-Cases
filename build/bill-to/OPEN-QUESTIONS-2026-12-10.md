@@ -116,13 +116,13 @@ Q14. A returned-part credit lands on the payer, but the PRD says "never the paye
 - My recommendation: (A).
 - If you say nothing: the reworded test stays Blocked, and the earlier pass stands.
 
-Q15. Column headings shift and the Bill To column disappears on the asset's Work Orders tab (1 test)
-- What it is for: checking the Bill To column on the asset's Work Orders tab when the list is filtered.
-- What happened: on the newest build, the headings move about 30 pixels when "Imported" is added, and the Bill To column disappears at the next step. This was not seen in the earlier run.
-- Why it is a question: before raising a ticket I must check production for the same behaviour. That check is queued for tonight.
-- Options: (A) I check production, then file only if production behaves differently. (B) Hold it until you look.
+Q15. Column headings that move when an asset's work order list gets shorter (1 test)
+- What it is for: checking that long customer names on an asset's Work Orders tab do not push anything sideways.
+- What happened: when the list is narrowed to one row, the headings move about 30 pixels. I checked production tonight: it does the same (14 pixels between 3 rows and 30 rows), because the table sizes its columns to the rows it shows. The PRD has no rule that headings must stay in place. The other thing I reported this afternoon, "the Bill To column disappears", was my own mistake: the list was empty at that step, and the PRD says the column shows only when a listed job bills someone else. I have replaced my "Failed" with "Retest" and explained it.
+- Why it is a question: the test's own words, "every column heading is in the same place as in your screenshot", ask for more than the PRD and production. I may only change that wording with your word.
+- Options: (A) You allow me to drop "every column heading is in the same place" from steps 3, 5 and 6 of this one test, keeping "nothing covers the next column", and I mark it Passed. (B) Leave the wording and mark it Passed with a note. (C) Leave it as "Retest".
 - My recommendation: (A).
-- If you say nothing: I do (A).
+- If you say nothing: it stays "Retest". No ticket either way.
 
 Q16. Seven older tests that passed only because of a decision (Rule 114(d) — your request tonight)
 - What it is for: a new tester must be able to pass these from the written steps alone.
@@ -144,4 +144,4 @@ Q13: test 296716 (case C10005330 https://tms.shopview.com/cases/10005330, run 62
 Q14: test 296757 (case C10000784 https://tms.shopview.com/cases/10000784, run 62 https://tms.shopview.com/runs/62) · test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62)
 Q15: test 296796 (case C10001742 https://tms.shopview.com/cases/10001742, run 62 https://tms.shopview.com/runs/62)
 Q16: test 296752 (case C10000778 https://tms.shopview.com/cases/10000778, run 62 https://tms.shopview.com/runs/62) · test 296767 (case C10000793 https://tms.shopview.com/cases/10000793, run 62 https://tms.shopview.com/runs/62) · test 296770 (case C10005340 https://tms.shopview.com/cases/10005340, run 62 https://tms.shopview.com/runs/62) · test 296763 (case C10000789 https://tms.shopview.com/cases/10000789, run 62 https://tms.shopview.com/runs/62) · test 296764 (case C10000790 https://tms.shopview.com/cases/10000790, run 62 https://tms.shopview.com/runs/62) · test 296873 (case C10005356 https://tms.shopview.com/cases/10005356, run 62 https://tms.shopview.com/runs/62) · test 296810 (case C10000845 https://tms.shopview.com/cases/10000845, run 62 https://tms.shopview.com/runs/62)
-Q14 related ticket: none filed. Q15: none filed (production check first).
+Q14 related ticket: none filed. Q15: no ticket (production does the same: build/bill-to/prod/pr15_headshift.mjs, result 91463).

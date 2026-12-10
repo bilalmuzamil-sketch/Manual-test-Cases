@@ -1300,3 +1300,10 @@
 - **`edit_case.py` takes the TMS CASE id (10001759), not the run-62 item number (296726)**: `dumpcases.py` prints both (`cases-<tag>.json` → `case`). A wrong number only 404s (nothing written) but costs a round trip.
 - `edit_case.py` refused 296727 (case 10005175): created by Vladimir → left as it is and reported (Rule 38), even under the QA lead's "all ten" ruling.
 - #bill-to #change-customer #reverse #tms → L0813
+
+## L0815 — 2026-12-10 — A disappearing column on an EMPTY list is not a fault; tables size columns to their rows (production too)
+- 296796 step 6: I failed "the Bill To column is gone" — but adding "Imported" left the Status filter holding ONLY Imported, the list was empty ("No work orders match these filters"), and PRD S14-R6 shows the column only "when any work order in the list … bills someone else". Before failing a missing column/field, read how many rows the list holds and what the rule says it depends on (Rule 104: what would make this MY fault?).
+- Step 5's "headings move ~30 px with one row": production v26.50.0 does the same (asset Work Orders tab, 3 rows vs 30 rows → 14 px, `build/bill-to/prod/pr15_headshift.mjs`). An auto-sized table moving its headings is existing behaviour; a test that demands "every heading in the same place" is stricter than the PRD (Rule 137) → Retest + ask to change the wording, never a ticket.
+- Status filters on production are remembered per user too (the second pr15 run started on "Status: Paid"); the probe clicks the same option again to put it back.
+- Corrected result posted as Retest (91463) with production pictures; the earlier Failed stays in history (TMS cannot edit results).
+- #bill-to #asset-tab #false-fail #production → L0813, L0814
