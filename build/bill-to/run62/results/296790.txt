@@ -1,0 +1,6 @@
+**Failed at Step 3 (Screenshot 3)** — tested on the QA site qb1, 10 Dec 2026, location Fort Worth Fleet Center.
+- Fails against: the Bill To design file, page 7 (Asset Work Orders tab), the 1600 px picture with text in Search: Search, Status, "Customer: All customers" and New on one line; PRD v28 S14-R2: "A "Customer" filter chip sits beside Status, defaulting to "All customers"."
+- **Step 3: at 1600 px, after typing "S-" in Search, both work orders are still listed, but the search box widens and "New" drops onto a second line under the Customer chip → Failed (Screenshot 3)**
+- **Production today (no Customer chip, same Maintenance tab, 1600 px, text in Search) keeps Search, Status and New on one line, so this comes with the Customer chip.**
+- Ticket: SV-14081 https://shopview.atlassian.net/browse/SV-14081 (Open).
+- What to do: re-run step 3 once SV-14081 is fixed.
