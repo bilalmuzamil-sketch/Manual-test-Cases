@@ -2,13 +2,12 @@
 
 **Updated:** 10 Dec 2026 19:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
-## NOW (10 Dec 19:36 UTC) — Q1: reverse-first tests running, four posted
-- Posted Passed on 8cd0422: 296672 (91460), 296675 (91461), 296678 (91462), 296679 (91464). 296796's Failed withdrawn → Retest 91463 (step 6 was my error; step 5 shift happens on production too, pr15).
-- RUNNING: `run62/s21.mjs` → log /tmp/claude-0/s21-all.log, left: 296717, 296760, 396670, 296789. Finish each: `python3 q1_finish.py <item> '<cfg json>'` (296760/396670/296789 have tails → add `tail` lines + extra pictures by hand), check pictures, post with tms_plain_result.py.
-- Then `node s22.mjs` (296726, case 10001759 rewritten: steps 1-9 kept, step 10 = no Change Customer while invoiced) → annotate, post.
-- 296727 (case 10005175) is Vladimir's → untouched, in Q11.
-- Questions Q11–Q16 written in OPEN-QUESTIONS-2026-12-10.md (plain_check clean) → put to the QA lead at the end of this batch.
-- Check-in armed: trig_01EAXcffjLmbecWRDK9xG4sZ at 20:36 UTC.
+## NOW (10 Dec ~19:50 UTC) — Q1 reverse-first done except 296760; Chris answered Q42/Q43 (PRD v30)
+- Passed tonight on 8cd0422: 296672 91460, 296675 91461, 296678 91462, 296679 91464, 296717 91465, 296757 91466 (Q14 withdrawn: Chris Q39 option a), 296789 91467, 296726 91468. 296796 Failed → Retest 91463.
+- QUEUED (/tmp/claude-0/q2..q5.sh, logs q2..q5.log): s07a 296711 + s07b 296703 (PRD v30 S7-N4 "no banner") → post Passed if no banner (Rule 131), then ask per test to reword Expected; s21 ONLY=296760 rerun (target customer now has a contact, p115); p117 payment row for 396670 → then post 396670 (results/396670.txt ready, add Screenshot 13 from ev/396670-payrow); p118 pictures for 296631 → post results/296631-q42.txt (Blocked, old data).
+- 296631: old data cannot be made via API (L0816); seed42.json job S12289-20317 Paid; Slack DRAFT for Dipesh saved in the #fs-bill-to-ship-to thread (Q17 — QA lead to send).
+- Q16 edit specs ready: run62/rewrites-2026-12-10/q16/*.spec.json (apply with edit_case.py after his yes); 296810 set-up line already reworded.
+- Open for the QA lead: Q11, Q12, Q13, Q15, Q16, Q17 in OPEN-QUESTIONS-2026-12-10.md.
 
 ## NOW (10 Dec ~19:50 UTC) — working through the QA lead's ten rulings
 - Done: Q4 296814 reworded + Passed (91456) · Q10 296598 reworded + Passed (91455) · Q7 296712 and Q9 296728 retired (Skipped, 91453/91454) · Q5/Q6 questions 42/43 on Chris's sheet · Q2 296754/296759 step reworded to Chris Q37 + Passed (91458/91459) · Q3 296757 title + step 4 reworded to Chris Q39; step 3 Blocked (91457): the $40 credit CM12289-4401 sits on the PAYER's account while PRD v29 S10-R8 says "never the payer" → put to the QA lead (Rule 149). · Q8 296716: tech plan D20 says no refusal; a stale page invoices the current Bill To → build right, test wrong → ask his word to correct Expected.
