@@ -1,4 +1,13 @@
-**Blocked at Step 2 (Screenshot 1)** — tested on the QA site qb1, 10 Dec 2026.
-- **Step 2: the test needs Change Customer (the two arrows on the Customer card) on invoiced work order S12289-20009. The app does not offer Change Customer on an invoiced work order → Blocked (Screenshot 1)**
-- Production behaves the same today (Screenshots 2, 3). This is the same open question as the other invoiced Change Customer tests (asked 9 Dec 2026); waiting for the QA lead's decision; no ticket.
-- Step 1: work order S12289-20009 opens, Invoiced, for "BT-S10-11 Branch One" → Verified/Passed (Screenshot 1)
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.
+- Title: invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer → Verified/Passed (Screenshots 2, 6, 8)
+- Step 1: work order BT-S10-11 (S12289-20009) opens for "BT-S10-11 Branch One" with status Invoiced → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S10-11 Payer One" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card → Verified/Passed (Screenshot 2)
+- Step 3: Reverse asks to confirm ("This action will re-open and undo the invoice. Are you sure you want to proceed?") → Verified/Passed (Screenshot 3)
+- Step 4: the work order is back to Complete; "Bill To" still reads "BT-S10-11 Payer One" and can now be changed → Verified/Passed (Screenshot 4)
+- Step 5: the Change Customer window opens → Verified/Passed (Screenshot 5)
+- Step 6: after "Update Customer" the card shows "BT-S10-11 Branch Two" and "Bill To" reads "BT-S10-11 Payer Two" → Verified/Passed (Screenshot 6)
+- Step 7: "Create Invoice" makes the invoice again with the same number, INV-S12289-20009 → Verified/Passed (Screenshot 7)
+- Step 8: the new invoice's PDF names "BT-S10-11 Branch Two" in the Customer block and "BT-S10-11 Payer Two" in the Bill To block → Verified/Passed (Screenshot 8)
+- Step 9: a $100.00 Cash payment is recorded against S12289-20009 with no error, and the invoice shows Balance $0.00 → Verified/Passed (Screenshots 9, 10)
+- Step 10: the Payments tab of "BT-S10-11 Payer Two" lists the $100.00 payment from today; opened, it is applied to S12289-20009 → Verified/Passed (Screenshots 11, 13)
+- Step 11: the Payments tab of "BT-S10-11 Payer One" lists no payment → Verified/Passed (Screenshot 12)

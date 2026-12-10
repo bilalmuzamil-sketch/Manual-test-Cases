@@ -1307,3 +1307,10 @@
 - Status filters on production are remembered per user too (the second pr15 run started on "Status: Paid"); the probe clicks the same option again to put it back.
 - Corrected result posted as Retest (91463) with production pictures; the earlier Failed stays in history (TMS cannot edit results).
 - #bill-to #asset-tab #false-fail #production → L0813, L0814
+
+## L0816 — 2026-12-10 — Change Customer lists only customers with a contact; "old data" cannot be made through the API; PRD v30
+- **The Change Customer window's Customer field finds only customers that have a contact.** A customer seeded with `customer()` alone (no asset, no contact) gives "No results" (296760, "BT-S10-10 New"). Seeds for a Change Customer target must call `asset()` (makes the contact too) — `run62/p115_contacts.mjs` did that for BT-S10-10 New, BT-S10-11 Branch Two, BT-S13-9 Branch Two.
+- **Chris Ward's "old data" (question 42) — a Complete work order whose invoice is Sent/Paid — cannot be built through the app:** `change-status` to complete on a Paid work order → 409 "Someone else just changed this work order, so it could not be finished." (also with the app's own body: id, status, part/labour cost, work_order_lines; also `/work-orders/{id}/simple-complete`); `invoices/create` before Complete → 400 "Work order is not complete." No Complete work order on qb1 (any location) has an invoice (`run62/p116_oldloc.mjs`). Route left: a developer sets S12289-20317 (made by `seed42.mjs`, Paid, Bill To BT-S3-10 Payer) to Complete — request drafted in the #fs-bill-to-ship-to thread for the QA lead to send.
+- **Bill To PRD is v30 (Chris Ward, 10 Dec 18:58 UTC, "QA questions 42-43")**: the only change is S7-N4 → "Once invoiced, no Credit Hold banner shows, as today." Local copy /tmp/claude-0/prd-billto-v30.md (never committed). 296703/296711 are re-run on it (Rule 131).
+- App code on qb1 (useWorkOrderStatusFlow chunk): the status call body is `{ id, status, work_order_part_cost, work_order_labour_cost, work_order_lines }`.
+- #bill-to #change-customer #old-data #prd → L0814, L0815

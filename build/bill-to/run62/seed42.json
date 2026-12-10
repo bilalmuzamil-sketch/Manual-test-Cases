@@ -1,0 +1,79 @@
+{
+ "at": "2026-12-10T19:40:15.923Z",
+ "id": "8f574eb0-e2b6-40b6-9730-4e7e8b8630c9",
+ "bt": 200,
+ "c": {
+  "line": 201,
+  "story": 201,
+  "lc": 200,
+  "wc": 201
+ },
+ "inv": {
+  "status": 201,
+  "invoice_id": "e2fe8ee4-b8a2-4232-a86b-e3d96e0f59b4"
+ },
+ "pay": {
+  "status": 201,
+  "amt": 174.04
+ },
+ "afterPay": {
+  "status": "Paid",
+  "number": "S12289-20317",
+  "bill": "BT-S3-10 Payer",
+  "inv": "e2fe8ee4-b8a2-4232-a86b-e3d96e0f59b4"
+ },
+ "toComplete": {
+  "status": 409,
+  "body": "{\"errors\":[{\"workOrderChangedByAnotherUser\":\"Someone else just changed this work order, so it could not be finished.\"}]}"
+ },
+ "now": {
+  "status": "Paid",
+  "inv": "e2fe8ee4-b8a2-4232-a86b-e3d96e0f59b4",
+  "invStatus": "paid",
+  "bal": 0,
+  "bill": "BT-S3-10 Payer"
+ },
+ "toComplete2": {
+  "status": 409,
+  "body": "{\"errors\":[{\"workOrderChangedByAnotherUser\":\"Someone else just changed this work order, so it could not be finished.\"}]}",
+  "lines": 1
+ },
+ "now2": {
+  "status": "Paid",
+  "inv": "e2fe8ee4-b8a2-4232-a86b-e3d96e0f59b4",
+  "invStatus": "paid",
+  "bal": 0,
+  "bill": "BT-S3-10 Payer",
+  "number": "S12289-20317"
+ },
+ "route1": {
+  "status": 409,
+  "body": "{\"errors\":[{\"workOrderChangedByAnotherUser\":\"Someone else just changed this work order, so it could not be finished.\"}]}",
+  "now": "Paid"
+ },
+ "route2": {
+  "id": "e67e46d1-f1f5-417f-af79-edcb7f4c2a0f",
+  "bt": 200,
+  "ap": [
+   201,
+   201
+  ],
+  "inv": {
+   "status": 400,
+   "err": "{\"errors\":[{\"error\":\"Work order is not complete.\"}]}"
+  },
+  "afterInv": "Approved",
+  "lc": 400,
+  "toComplete": {
+   "status": 400,
+   "body": "{\"errors\":[{\"error\":\"Cannot complete work order with incomplete lines.\"}]}"
+  },
+  "now": {
+   "status": "Approved",
+   "number": "S12289-20318",
+   "inv": "",
+   "invStatus": null,
+   "bill": "BT-S3-10 Payer"
+  }
+ }
+}

@@ -1,6 +1,11 @@
-Blocked at Step 2 (Screenshot 1) — tested on the QA site qb1, 9 Dec 2026.
-- **Step 2: the test needs Change Customer (the two arrows on the Customer card) on work order BT-S7-29, which is Invoiced. The app does not offer Change Customer on an invoiced work order: the button is not on the card and no menu has it → Blocked (Screenshot 1)**
-- Production today behaves the same: invoiced work order S1-764 has no Change Customer button, while Complete work order S1-1787 has it (Screenshots 2, 3)
-- The PRD (v28) reads both ways: its summary table says Change Customer on an invoiced document is "As today; the invoice keeps its Bill To", and Story 6 says "Change Customer is available, as today" — but S6-N1 says "Story 6's rules apply in every status, Invoiced included" and S5-R1a speaks of an invoice whose Bill To stays "even if Change Customer has since moved the work order's Bill To".
-- Waiting for the QA lead's decision (asked 9 Dec 2026): if Change Customer is meant to stay unavailable on invoiced documents, this test's preconditions need to start from a Complete work order; if it is meant to be available, this becomes a finding. No ticket raised.
-- Step 1 was done: the work order opens for "BT-S7-29 Old" with status Invoiced and the "Over Limit" badge in its header (Step 1 → Verified/Passed, Screenshot 1).
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.
+- Title: invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer → Verified/Passed (Screenshots 3, 7, 9)
+- Step 1: work order BT-S7-29 (S12289-19946) opens for "BT-S7-29 Old" with status Invoiced → Verified/Passed (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S7-29 Old Payer" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card → Verified/Passed (Screenshot 2)
+- Step 3: the header shows an "Over Limit" badge for "BT-S7-29 Old Payer", which owes $400.00 against its $100.00 limit → Verified/Passed (Screenshot 3)
+- Step 4: Reverse asks to confirm ("This action will re-open and undo the invoice. Are you sure you want to proceed?") → Verified/Passed (Screenshot 4)
+- Step 5: the work order is back to Complete; "Bill To" still reads "BT-S7-29 Old Payer" and can now be changed → Verified/Passed (Screenshot 5)
+- Step 6: the Change Customer window opens → Verified/Passed (Screenshot 6)
+- Step 7: after "Update Customer" the card shows "BT-S7-29 New" and "Bill To" reads "BT-S7-29 New Payer"; the "Over Limit" badge is gone, since "BT-S7-29 New Payer" owes nothing → Verified/Passed (Screenshot 7)
+- Step 8: "Create Invoice" makes the invoice again with the same number, INV-S12289-19946 → Verified/Passed (Screenshot 8)
+- Step 9: the new invoice's PDF names "BT-S7-29 New" in the Customer block and "BT-S7-29 New Payer" in the Bill To block → Verified/Passed (Screenshot 9)
