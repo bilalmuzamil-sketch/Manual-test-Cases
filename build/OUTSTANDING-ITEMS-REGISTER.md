@@ -7,6 +7,14 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (15:30) — Accounting Hub tried on qb1 as the QA lead said: same — empty, and a new qb1 invoice does not arrive
+
+- qb1 (same build v26.48.3-8cd0422, same Bill To database) → https://qb1.qa.shopview.com/accounting: Dashboard all $0.00; Invoices
+  "No invoices"; Customers "No customers yet"; Customer deposits empty; Accounting events only the hourly "Portal Sync Observation".
+  A NEW invoice made ON qb1 (INV-S12289-20312, customer Test-SV-12289 PV Fleet, billed to Test-SV-12289 PV Payer) did not arrive.
+  Probes `build/bill-to-bv/probe/q44.mjs` (look), `q45.mjs` (invoice). Blocker proof updated.
+- The ask to Dipesh stands (now naming both sites).
+
 ## 2026-12-10 (15:00) — fresh QA-site sign-in received; Accounting Hub tests made test-site tests ("b"); NOTHING reaches Accounting Hub yet
 
 - **Sign-in blocker CLOSED:** the QA lead sent a fresh sv12289 sign-in (kept in /tmp only); it works.

@@ -1003,3 +1003,9 @@ the UI, never by guessing" and can only cost. Second fact: Dipesh's note says to
 on, so its onboarding and "Go Live" can appear. A session started BEFORE the switch went straight to an empty Dashboard (no customers,
 no invoices, nothing from ShopView). Ask for a fresh sign-in right after a module is switched on. Evidence:
 `build/bill-to-bv/probe/q38.mjs`, `q38/`, `logs/q38.log`, `q39.mjs`.
+
+## L-2026-12-10b — 2026-12-10 — When a feature is "on for both sites", try the sibling site BEFORE calling it blocked
+Dipesh said Accounting Hub works on both qb1 and sv12289. I tried only sv12289 and reported "nothing arrives". The QA lead (rightly)
+pointed at https://qb1.qa.shopview.com/accounting. It gave the same result (empty, and a new qb1 invoice did not arrive), but the check
+belonged in the blocker proof from the start: a named sibling site is part of "other surface" (Rule 107's seven routes).
+Evidence: `build/bill-to-bv/probe/q44.mjs`, `q45.mjs`.
