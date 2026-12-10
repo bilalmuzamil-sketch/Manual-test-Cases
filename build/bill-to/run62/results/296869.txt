@@ -1,0 +1,5 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because typing "BT-S15-5" in Bill To lists the work order's own customer and "BT-S15-5 Payer" only; the internal "BT-S15-5 Internal Shop" is not offered.
+- Title: an internal customer is never offered in the Bill To list → Passed (Screenshot 3)
+- Step 1: work order BT-S15-5 (S12289-20138) opens for "BT-S15-5 Fleet" → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field under Authorizer reads "This Customer" → Verified/Passed (Screenshot 2)
+- Step 3: the list shows "BT-S15-5 Fleet (this customer)" first, then "BT-S15-5 Payer"; "BT-S15-5 Internal Shop" is not listed → Verified/Passed (Screenshot 3)

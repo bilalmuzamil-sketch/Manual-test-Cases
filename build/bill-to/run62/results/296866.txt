@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the Bill To field disappears while the work order is No Charge, and after converting back it reads "This Customer": the hand-picked payer did not come back.
+- Title: No Charge hides the Bill To, and converting back drops the picked payer → Passed (Screenshots 6, 10)
+- Step 1: work order BT-S15-2 (S12289-20135) opens for "BT-S15-2 Fleet" → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field reads "BT-S15-2 Payer" → Verified/Passed (Screenshot 2)
+- Step 3: work order menu → "Convert to No Charge", category "ZZ BT No Charge" → the toast "Work order S12289-20135 converted to No Charge" and a "No Charge" badge → Verified/Passed (Screenshots 3, 4, 5)
+- Step 4: the Customer card shows Authorizer and no "Bill To" field → Verified/Passed (Screenshot 6)
+- Step 5: work order menu → "Convert to Billable" → the toast "converted to Billable"; the "No Charge" badge is gone → Verified/Passed (Screenshots 7, 8, 9)
+- Step 6: the "Bill To" field shows again and reads "This Customer"; "BT-S15-2 Payer" did not come back → Verified/Passed (Screenshot 10)
+Note: the QA site had no No Charge category, so one was made for this test ("ZZ BT No Charge", Settings → Internal Work Orders). Converting back re-prices the line ($150 → $239.93), as the "Convert to Billable" window says it will ("Every line is priced as a new line would be today.") (Screenshots 8, 9).

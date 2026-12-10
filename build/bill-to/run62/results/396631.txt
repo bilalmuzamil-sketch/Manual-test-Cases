@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because making "BT-S15-10 Payer" internal is refused while it is the Bill To on open part sale BT-S15-10, and that part sale keeps its Bill To.
+- Title: making a payer internal is refused while it bills an open part sale → Passed (Screenshots 4, 6)
+- Step 1: the customer page of "BT-S15-10 Payer" opens → Verified/Passed (Screenshot 1)
+- Step 2: Edit Customer opens with "Internal customer" not ticked → Verified/Passed (Screenshot 2)
+- Step 3: "Internal customer" is ticked → Verified/Passed (Screenshot 3)
+- Step 4: the error toast reads "BT-S15-10 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal."; nothing saved (read back: not internal) → Verified/Passed (Screenshot 4)
+- Step 5: part sale BT-S15-10 (P12289-470) opens for "BT-S15-10 Fleet" → Verified/Passed (Screenshot 5)
+- Step 6: the "Bill To" field still reads "BT-S15-10 Payer" → Verified/Passed (Screenshot 6)
+Note: the toast adds the app's usual small second line "Please try to resolve this." (Screenshot 4).

@@ -1,0 +1,8 @@
+// p56_chcust.mjs — 10 Dec 2026, 296868 probe: what the Change Customer window's Customer list offers for "BT-S15-4" / "Internal Shop" / a normal customer (positive control), and the request it sends.
+import { ui } from './btui.mjs'; import fs from 'fs'; const S = JSON.parse(fs.readFileSync('seed15.json'));
+const u = await ui(); const { p, norm } = u; fs.mkdirSync('p56', { recursive: true }); const o = {}; const reqs = [];
+p.on('response', async (r) => { if (/sv12289api/.test(r.url()) && /customer|compan/i.test(r.url()) && r.request().method() === 'GET') reqs.push(r.url().replace(/https:\/\/[^/]+/, '').slice(0, 250)); });
+await u.openJob(`/workorders/${S['BT-S15-4'].id}`); const card = p.locator('.q-card').filter({ hasText: /Authorizer/ }).first(); await card.getByText('BT-S15-4 Fleet').first().hover(); await p.waitForTimeout(800);
+await p.locator('[data-test-id=customer_card_change_action]').first().click({ force: true }); await p.waitForTimeout(2500); const d = p.locator('.q-dialog:visible').last(); const cf = d.locator('label').filter({ hasText: /Customer/ }).first();
+let k = 0; for (const q of ['BT-S15-4', 'Internal Shop', 'BT-S15-1 Internal', 'BT-S15-4 Payer', 'BT-S15-5 Internal Shop']) { await cf.click(); await p.waitForTimeout(800); await cf.locator('input').fill(''); await p.waitForTimeout(500); await cf.locator('input').pressSequentially(q, { delay: 60 }); await p.waitForTimeout(3500); o[q] = await u.menuItems(); k++; await p.screenshot({ path: `p56/${k}.png` }); await p.keyboard.press('Escape'); await p.waitForTimeout(600); }
+o.reqs = [...new Set(reqs)].slice(-12); fs.writeFileSync('p56/out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1)); process.exit(0);

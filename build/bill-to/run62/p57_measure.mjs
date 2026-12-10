@@ -1,0 +1,5 @@
+// p57_measure.mjs — 10 Dec 2026: box (2x pixels) of the customer name in each section-15 job's Customer card (s15 searched inside <main>, the card is outside it).
+import { ui } from './btui.mjs'; import fs from 'fs'; const S = JSON.parse(fs.readFileSync('seed15.json')); const u = await ui(); const { p } = u; const o = {};
+for (const [k, name, ps] of [['BT-S15-1-2', 'BT-S15-1 Fleet'], ['BT-S15-1-1', 'BT-S15-1 Internal Shop'], ['BT-S15-2', 'BT-S15-2 Fleet'], ['BT-S15-3', 'BT-S15-3 Branch'], ['BT-S15-4', 'BT-S15-4 Internal Shop'], ['BT-S15-5', 'BT-S15-5 Fleet'], ['BT-S15-6', 'BT-S15-6 Fleet'], ['BT-S15-9', 'BT-S15-9 Fleet'], ['BT-S15-10', 'BT-S15-10 Fleet', true], ['BT-S15-11', 'BT-S15-11 Fleet']]) {
+  await u.openJob(ps ? `/parts/part-sale/${S[k].id}/part-requests` : `/workorders/${S[k].id}`); o[k] = await u.box(p.locator('.q-card').filter({ hasText: /Authorizer/ }).first().getByText(name, { exact: true })); }
+fs.writeFileSync('p57.json', JSON.stringify(o)); console.log(JSON.stringify(o)); process.exit(0);

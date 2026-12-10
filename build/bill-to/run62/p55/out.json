@@ -1,0 +1,28 @@
+{
+ "before": {
+  "internal": "{\"data\":{\"categories\":[],\"meta\":{\"archived_count\":0,\"active_count\":0}}}",
+  "no_charge": "{\"data\":{\"categories\":[],\"meta\":{\"archived_count\":0,\"active_count\":0}}}"
+ },
+ "dlg ZZ BT Internal": "New Internal Category close Name * It shows in the badge tooltip on the work order, on the NO CHARGE document and in the Internal Work Orders report. Default category Preselected for new internal customers and used when a customer's category is archived. One default at a time; it cannot be archived. Cancel Save",
+ "toast ZZ BT Internal": [
+  "check_circle Category ZZ BT Internal created Close"
+ ],
+ "dlg ZZ BT No Charge": "New No Charge Category close Name * It shows in the badge tooltip on the work order, on the NO CHARGE document and in the Internal Work Orders report. QuickBooks expense account Fort Worth Fleet Center Select Account arrow_drop_down One per connected location, picked from the chart that is already in QuickBooks. Parts cost of this category posts here instead of Cost of Parts. Empty: posts to the ShopView Review account until you pick one. Requires the original work order The work order asks which earlier work order the job comes from, or \"Not in ShopView\". Optional when the work order is creat",
+ "toast ZZ BT No Charge": [
+  "check_circle Category ZZ BT No Charge created Close"
+ ],
+ "after": {
+  "internal": "{\"data\":{\"categories\":[{\"key\":\"c_85d452b3adc5ebb85baeae206455a85c\",\"list\":\"internal\",\"name\":\"ZZ BT Internal\",\"is_default\":true,\"requires_original_work_order\":false,\"archived\":false,\"internal_customers_count\":0,\"internal_customer_names\":[],\"work_orders_count\":0,\"quickbooks_accounts\":[{\"workplace_id\":\"f8a8b802-7780-4b16-bf10-343caeb616b2\",\"workplace_name\":\"Fort Worth Fleet Center\",\"account_id\":null,",
+  "no_charge": "{\"data\":{\"categories\":[{\"key\":\"c_0ed701c34fa1aed11ba52a0739c09c77\",\"list\":\"no_charge\",\"name\":\"ZZ BT No Charge\",\"is_default\":false,\"requires_original_work_order\":false,\"archived\":false,\"internal_customers_count\":0,\"internal_customer_names\":[],\"work_orders_count\":0,\"quickbooks_accounts\":[{\"workplace_id\":\"f8a8b802-7780-4b16-bf10-343caeb616b2\",\"workplace_name\":\"Fort Worth Fleet Center\",\"account_id\":nu"
+ },
+ "reqs": [
+  {
+   "url": "/api/internal-work-orders/categories",
+   "body": "{\"list\":\"internal\",\"name\":\"ZZ BT Internal\",\"is_default\":true}"
+  },
+  {
+   "url": "/api/internal-work-orders/categories",
+   "body": "{\"list\":\"no_charge\",\"name\":\"ZZ BT No Charge\",\"requires_original_work_order\":false,\"quickbooks_accounts\":[{\"workplace_id\":\"f8a8b802-7780-4b16-bf10-343caeb616b2\",\"account_id\":null}]}"
+  }
+ ]
+}

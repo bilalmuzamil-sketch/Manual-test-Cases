@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because after No Charge and back, the Bill To starts again from the customer's saved default "BT-S15-3 Parent", not the hand-picked "BT-S15-3 Other Payer".
+- Title: converting a No Charge work order back to billable starts from the default → Passed (Screenshot 9)
+- Step 1: work order BT-S15-3 (S12289-20136) opens for "BT-S15-3 Branch" → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field reads "BT-S15-3 Other Payer" → Verified/Passed (Screenshot 2)
+- Step 3: "Convert to No Charge" → the toast "converted to No Charge" and a "No Charge" badge → Verified/Passed (Screenshots 3, 4, 5)
+- Step 4: "Convert to Billable" → the toast "converted to Billable"; the "No Charge" badge is gone → Verified/Passed (Screenshots 6, 7, 8)
+- Step 5: the "Bill To" field reads "BT-S15-3 Parent", not "BT-S15-3 Other Payer" → Verified/Passed (Screenshot 9)

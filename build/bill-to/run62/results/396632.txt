@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because "BT-S15-11 Payer", billed only on an invoiced work order, was saved as internal with no error, and the invoiced work order still reads "Bill To: BT-S15-11 Payer".
+- Title: a payer billed only on an invoiced work order can be made internal → Passed (Screenshots 4, 5, 8)
+- Step 1: the customer page of "BT-S15-11 Payer" opens → Verified/Passed (Screenshot 1)
+- Step 2: Edit Customer opens with "Internal customer" not ticked → Verified/Passed (Screenshot 2)
+- Step 3: "Internal customer" is ticked → Verified/Passed (Screenshot 3)
+- Step 4: the window closes with no error toast; the page shows an "Internal" badge → Verified/Passed (Screenshot 4)
+- Step 5: Edit Customer opens with "Internal customer" ticked → Verified/Passed (Screenshot 5)
+- Step 6: the window closes (with its X; the window has no Cancel button) → Verified/Passed (Screenshot 6)
+- Step 7: work order BT-S15-11 (S12289-20141) opens for "BT-S15-11 Fleet", invoiced → Verified/Passed (Screenshot 7)
+- Step 8: the "Bill To" field reads "BT-S15-11 Payer" → Verified/Passed (Screenshot 8)
+Note: step 6 said "Click Cancel", but the Edit Customer window has only Delete, Save and the X; the step now says to close it with the X.
