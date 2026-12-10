@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in its AccountingHub at qb1.qa.shopview.com/accounting, 10 Dec 2026).
+- Title: Reverse keeps the AccountingHub reversal and the new invoice arrives as new → Verified/Passed (Screenshots 10, 11, 12)
+- Before: AccountingHub had S-20309 on "BT-S18-2 Payer", $210.00 → noted (Screenshot 2)
+- Step 1: work order BT-S18-2 (S12289-20309) Finance tab shows the invoice → Verified/Passed (Screenshot 1)
+- Step 2: after Reverse, the work order is back to Complete → Verified/Passed (Screenshots 3, 4)
+- Step 3: the "Bill To" field reads "BT-S18-2 Payer" and is not locked → Verified/Passed (Screenshot 5)
+- Steps 4–5: the list opens; after picking, "Bill To" reads "BT-S18-2 New Payer" → Verified/Passed (Screenshots 6, 7)
+- Step 6: the Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 8)
+- Step 7: the invoice is created again with the same number S12289-20309, $210.00 → Verified/Passed (Screenshot 9)
+- Step 8: AccountingHub keeps the first invoice as "S-20309-V1" (Void) under "BT-S18-2 Payer" and shows the new "S-20309" ($210.00, Posted) as a new entry under "BT-S18-2 New Payer" → Verified/Passed (Screenshots 10, 11, 12)
+- Note: right after AccountingHub went live it first brought over the site's older records, so the new invoice took about an hour to appear (the developer said new invoices wait behind that first sync).

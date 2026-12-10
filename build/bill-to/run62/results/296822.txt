@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in its AccountingHub at qb1.qa.shopview.com/accounting, 10 Dec 2026).
+- Title: a deposit, invoice and payment reach AccountingHub under the payer's account → Verified/Passed (Screenshot 5)
+- Step 1: work order BT-S18-3 (S12289-20313, Bill To "BT-S18-3 Payer") Finance tab shows the $50.00 deposit → Verified/Passed (Screenshot 1)
+- Step 2: the invoice is created for $210.00 with the deposit applied, Balance $160.00 → Verified/Passed (Screenshot 2)
+- Step 3: a $160.00 payment from "BT-S18-3 Payer" is recorded and the invoice's balance becomes $0.00 → Verified/Passed (Screenshots 3, 4)
+- Step 4: AccountingHub's "BT-S18-3 Payer" account shows Customer Deposit DEP-5089 $50.00 (Applied), Invoice S-20313 $210.00 (Paid) and the $160.00 payment (Applied) → Verified/Passed (Screenshot 5)
+- Step 5: AccountingHub's "BT-S18-3 Fleet" account shows "No transactions yet." → Verified/Passed (Screenshot 6)
+- Note: the payer's account also lists a second "Payment" line of $0.00 (Applied) on the same day (Screenshot 5). The test does not ask about it; it may be how AccountingHub records the deposit being used.
+- Set-up note: ShopView only takes a deposit before the work order is Complete, so the deposit was taken first and the lines completed after.
