@@ -19,6 +19,8 @@ for f in ('preconditions', 'steps', 'expected'):
         v = v.replace(old, new)
     if v != (cs.get(f) or ''): body[f] = v
 if spec.get('title'): body['title'] = spec['title']
+for f in ('steps', 'expected', 'preconditions'):
+    if isinstance(spec.get('set_' + f), str): body[f] = spec['set_' + f]  # full replacement (Q1 rewrites)
 r = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps(body), f'{B}/cases/{cid}'])
 a = c([f'{B}/cases/{cid}']); a = a.get('data', a); json.dump(a, open(f'{D}/{cid}.after.json', 'w'), indent=1)
 ok = all(a.get(k) == v for k, v in body.items())

@@ -1291,3 +1291,12 @@
 - Some runners carry hard-coded "bad"/"good" mark captions from the first run (e.g. s01a 296610 "sits above Sales Representative"): on a re-run, re-read every caption before annotating — a stale caption contradicts the picture.
 - `tms_failed.py` now drops an older ticket's prefix before adding the new one (one prefix, Rule 133); `tms_prefix_sweep.py --run 62` then removes prefixes from tests that now pass (17 changed), skipping Vladimir's.
 - #bill-to #retest #filters #tms → L0812
+
+## L0814 — 2026-12-10 — Reverse-first Change Customer on screen; run item number ≠ case number; Vladimir's case refused
+- **Change Customer (two arrows) is hidden until the pointer is over the Customer card itself** (`.q-card.card-action-wrapper` that holds `[data-test-id=customer_card_change_action]`; opacity 0 → 1 on hover). Hovering the customer NAME text can land on the invoice preview's Customer block instead and the click then times out. While the work order is Invoiced the button is not in the page at all (count 0); after Reverse it is there. Probe `run62/p113_changebtn.mjs`.
+- Reverse → Change Customer → Create Invoice keeps the same invoice number and the new invoice bills the new Bill To (296675 on 8cd0422: S12289-19901, New Payer). Create Invoice opens the "New Customer Payment" window; Escape leaves the invoice in place.
+- A runner that changes a record must put it back first: `run62/s21.mjs restore()` reverses, changes back to the old customer and invoices again whenever the record is not Invoiced for its old customer — reruns are then safe.
+- The Finance tab print in headless Chromium only shows "Preparing preview…": always use `pdflib.mjs` (PDF bytes from the network response) — never read the popup's text.
+- **`edit_case.py` takes the TMS CASE id (10001759), not the run-62 item number (296726)**: `dumpcases.py` prints both (`cases-<tag>.json` → `case`). A wrong number only 404s (nothing written) but costs a round trip.
+- `edit_case.py` refused 296727 (case 10005175): created by Vladimir → left as it is and reported (Rule 38), even under the QA lead's "all ten" ruling.
+- #bill-to #change-customer #reverse #tms → L0813
