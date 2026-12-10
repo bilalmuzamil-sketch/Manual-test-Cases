@@ -5,7 +5,7 @@
 ## NOW (10 Dec 10:52 UTC, from `date -u`)
 - Design section DONE and posted (incl. 370914 Failed no ticket 91315, 296920 Passed 91316, 296907/296914 Blocked + 296908/296916 Passed 91317–91320).
 - QA lead's priority list (10 Dec): QuickBooks 296806, 296807, 296808, 296809, 296811, 296814, 296815, 296816, 296817 (company "QA 1 CA"), then 296810. **296810 Passed 91321** at South Dallas (no QuickBooks link). The nine QuickBooks tests WAIT on a fresh QuickBooks session export (asked 10 Dec) — the 9 Dec export has expired.
-- **SV-14079 likely false** (L0796): put to the QA lead with the withdraw question; re-test 296739 and 296729 with screen-made South Dallas invoices (NEXT while the QuickBooks export is awaited).
+- **SV-14079 proved false** (L0796, Fort Worth side by side): asked the QA lead to withdraw it (not transitioned). 296739 → Passed 91324, 296729 → Blocked 91325 (same retire/reword question as 296907/296914). Fort Worth remit restored to Custom.
 
 ## Live run state (read from the run, 10 Dec ~08:00 UTC)
 194 Passed · 19 Blocked · 11 Failed · 1 Retest · 1 Skipped · **158 not yet run**.
