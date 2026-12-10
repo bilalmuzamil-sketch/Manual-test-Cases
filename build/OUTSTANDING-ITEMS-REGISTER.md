@@ -7,6 +7,25 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (17:00) — Accounting Hub now receives our invoices; the four Bill To Accounting Hub tests are ready to run
+
+- Dipesh (Slack thread C0CMD090CSH, 16:xx): Go Live is done; the first sync was copying a backlog, so new invoices waited behind it.
+  Now they arrive. Seen on the Bill To test site (sv12289, build v26.48.3-8cd0422): our four invoices are listed in AccountingHub under
+  our payer "Test-SV-12289 PV Payer" (numbered "S-20304", "S-20312", "S-20282", "S-20283"), its account page shows "Open balance",
+  "Deposits held" and "Transaction History", "AR aging" has its row ($420.00), and its deposit is under "Customer deposits".
+  The "nothing reaches Accounting Hub" blocker (`build/bill-to-bv/blockers/BLOCKER-accountinghub-no-sync-2026-12-10.json`) is CLOSED.
+- Written (guarded, 364 results before and after, 0 lost): the "On hold" line removed; added how to find an invoice ("S-" + last part
+  of the work order number, "Filter" box), how to open a customer's account, where "AR aging" is, and that the "Admin" role has every
+  permission; step wording aligned ("three dots" → "Reverse"; "New Payment" → "Make Payment"; the history step → the two payers'
+  "Transaction History", because the AccountingHub invoice page has no history); checked line re-stamped; marked ready to run.
+  The sign-in line that sat outside the list (since before today) was put back inside it. Expected results untouched.
+  Script `build/bill-to-bv/apply/fix_1210_ah_ready.py`, log `build/bill-to-bv/apply/write-log-ah-ready-2026-12-10.jsonl`,
+  evidence `build/bill-to-bv/probe/q46/`, `build/bill-to-bv/probe/q47/admin-role.txt`, `build/bill-to-bv/probe/logs/q46.log`–`q48.log`.
+- Not seen (would mean doing the test itself): how a reversed invoice shows in AccountingHub (C10000850's own step) — said so on that test.
+- Still waiting: Nikola's confirmation about the portal build (hourly check stays on for that only).
+- Reference: C10000848, C10000850, C10000851, C10000852 (https://tms.shopview.com/index.php?/cases/view/<id>); C10005190 is
+  Vladimir Tomovic's — not changed (Rule 38).
+
 ## 2026-12-10 (15:33, hourly check) — Dipesh: the sv12289 portal build likely does NOT have the Bill To portal changes yet
 
 - Reply in thread C0CMD090CSH: "I guess the portal build on sv12289 doesn't have the Bill To portal changes (S16-R1 to S16-R6) yet ...

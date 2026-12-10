@@ -1,41 +1,43 @@
 {
- "claim": "AccountingHub on sv12289 receives nothing from ShopView",
- "_note": "fill each proof with: passed true/false, and 'evidence' naming a file, a log line or a measurement. 'passed': true with empty evidence is rejected.",
- "proofs": {
-  "positive_control": {
-   "passed": true,
-   "evidence": "The same AccountingHub screens DO show inbound data: Reports > Accounting events lists 'Portal Sync Observation \u2014 Completed' at 7:35 AM and 8:35 AM (q42), and Chart of accounts lists its accounts (q38). So the lists render rows when there are any.",
-   "_question": "Did the SAME method find this kind of thing somewhere else in this run?"
+  "claim": "AccountingHub on sv12289 receives nothing from ShopView",
+  "_note": "fill each proof with: passed true/false, and 'evidence' naming a file, a log line or a measurement. 'passed': true with empty evidence is rejected.",
+  "proofs": {
+    "positive_control": {
+      "passed": true,
+      "evidence": "The same AccountingHub screens DO show inbound data: Reports > Accounting events lists 'Portal Sync Observation \u2014 Completed' at 7:35 AM and 8:35 AM (q42), and Chart of accounts lists its accounts (q38). So the lists render rows when there are any.",
+      "_question": "Did the SAME method find this kind of thing somewhere else in this run?"
+    },
+    "tried_through_the_screen": {
+      "passed": true,
+      "evidence": "Walked as a user: 'ShopHub' switch -> 'AccountingHub' -> left-menu links clicked (Invoices, Customers, Accounting events, Customer deposits) \u2014 q42.",
+      "_question": "Was it reproduced the way a USER does it -- clicking the real UI?"
+    },
+    "waited_and_retried": {
+      "passed": true,
+      "evidence": "Two looks a minute apart after the invoice was made (q42), plus the earlier survey (q38) about 40 minutes before; each page given 5 s to settle; all 'No invoices' / 'No customers yet'. ALSO ON qb1 (QA lead's suggestion, 10 Dec): qb1 /accounting (same build v26.48.3-8cd0422) is empty too before and after a NEW invoice made ON qb1 (INV-S12289-20312, q45; looks q44).",
+      "_question": "At least 2 attempts, and the page confirmed quiet before observing?"
+    },
+    "checked_for_navigation": {
+      "passed": true,
+      "evidence": "Each link changed the address to its list (/accounting/sales/invoices etc.); no new tab; the empty-state texts are the pages' own ('Invoices will appear here once they're created or synced from ShopView').",
+      "_question": "Did the action navigate, open a tab, or change the URL?"
+    },
+    "precondition_read_back": {
+      "passed": true,
+      "evidence": "Our invoice exists: Finance tab reads 'Invoice: INV-S12289-20304', CUSTOMER Test-SV-12289 PV Fleet, BILL TO Test-SV-12289 PV Payer (q41). Fresh sign-in taken after the QA lead logged out and back in.",
+      "_question": "Was the state you claim to be testing actually built, and read back?"
+    },
+    "searched_the_repo": {
+      "passed": true,
+      "evidence": "git grep 'Go Live', 'accounting hub', 'Settings > Accounting'; git log --grep accounting: only the 10 Dec note that AccountingHub was down on qb1 (502) this morning and a staging-only fake-sign-in fact; no setup recipe recorded.",
+      "_question": "Rule 97: exact error text grepped across the repo, playbook, skills and BLOCKED-*.md?"
+    },
+    "asked_what_would_make_this_my_fault": {
+      "passed": true,
+      "evidence": "Most likely my fault: a default filter hiding rows, or the onboarding sitting somewhere I did not walk. Ruled out as far as the screen allows: Customers shows 'No customers yet' with only 'Active' on; Journal entries reads '0 of 0 entries'; avatar menu, ShopHub Settings (all 30+ items) and the general Settings tabs hold no Accounting setup or 'Go Live'. Not ruled out: a setup only another user sees, or a sync that runs later \u2014 so this is reported as 'nothing arrived yet', not as broken. Sibling site qb1 tried (it was the obvious first place, per the QA lead) \u2014 same result.",
+      "_question": "Name the most likely way this is YOUR mistake, and say how you ruled it out."
+    }
   },
-  "tried_through_the_screen": {
-   "passed": true,
-   "evidence": "Walked as a user: 'ShopHub' switch -> 'AccountingHub' -> left-menu links clicked (Invoices, Customers, Accounting events, Customer deposits) \u2014 q42.",
-   "_question": "Was it reproduced the way a USER does it -- clicking the real UI?"
-  },
-  "waited_and_retried": {
-   "passed": true,
-   "evidence": "Two looks a minute apart after the invoice was made (q42), plus the earlier survey (q38) about 40 minutes before; each page given 5 s to settle; all 'No invoices' / 'No customers yet'. ALSO ON qb1 (QA lead's suggestion, 10 Dec): qb1 /accounting (same build v26.48.3-8cd0422) is empty too before and after a NEW invoice made ON qb1 (INV-S12289-20312, q45; looks q44).",
-   "_question": "At least 2 attempts, and the page confirmed quiet before observing?"
-  },
-  "checked_for_navigation": {
-   "passed": true,
-   "evidence": "Each link changed the address to its list (/accounting/sales/invoices etc.); no new tab; the empty-state texts are the pages' own ('Invoices will appear here once they're created or synced from ShopView').",
-   "_question": "Did the action navigate, open a tab, or change the URL?"
-  },
-  "precondition_read_back": {
-   "passed": true,
-   "evidence": "Our invoice exists: Finance tab reads 'Invoice: INV-S12289-20304', CUSTOMER Test-SV-12289 PV Fleet, BILL TO Test-SV-12289 PV Payer (q41). Fresh sign-in taken after the QA lead logged out and back in.",
-   "_question": "Was the state you claim to be testing actually built, and read back?"
-  },
-  "searched_the_repo": {
-   "passed": true,
-   "evidence": "git grep 'Go Live', 'accounting hub', 'Settings > Accounting'; git log --grep accounting: only the 10 Dec note that AccountingHub was down on qb1 (502) this morning and a staging-only fake-sign-in fact; no setup recipe recorded.",
-   "_question": "Rule 97: exact error text grepped across the repo, playbook, skills and BLOCKED-*.md?"
-  },
-  "asked_what_would_make_this_my_fault": {
-   "passed": true,
-   "evidence": "Most likely my fault: a default filter hiding rows, or the onboarding sitting somewhere I did not walk. Ruled out as far as the screen allows: Customers shows 'No customers yet' with only 'Active' on; Journal entries reads '0 of 0 entries'; avatar menu, ShopHub Settings (all 30+ items) and the general Settings tabs hold no Accounting setup or 'Go Live'. Not ruled out: a setup only another user sees, or a sync that runs later \u2014 so this is reported as 'nothing arrived yet', not as broken. Sibling site qb1 tried (it was the obvious first place, per the QA lead) \u2014 same result.",
-   "_question": "Name the most likely way this is YOUR mistake, and say how you ruled it out."
-  }
- }
+  "status": "RESOLVED 2026-12-10 17:00",
+  "resolution": "Dipesh: first sync backlog; afterwards our invoices S-20282/83/304/312 seen in AccountingHub (probe q46)."
 }
