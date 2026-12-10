@@ -7,6 +7,25 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 — Bill To and Credit Terms: the QuickBooks package from ChatGPT is checked and written in
+- **Ask A (QuickBooks sign-in) and Ask B (Credit Terms snapshot): closed.** ChatGPT's package gave the QuickBooks copy of the Bill To
+  release-day invoice (one copy, $115.50, sent once on 9 Dec) and the Credit Terms "before" snapshot (taken 4 Dec, when staging had no
+  Credit Terms yet). Both tests now carry those values and the QuickBooks route. Nothing ChatGPT missed for these two tests.
+- **Still open — 1. After the release (Bill To):** once Bill To is on staging, ChatGPT reads the same invoice again (the request already
+  written, part D); I record the ShopView side and the build myself.
+- **Still open — 2. Nine QuickBooks tests name only the Bill To test site's QuickBooks company.** If they are also to be run on staging after
+  the release, they need a staging line (staging's location and its QuickBooks company). Options: add the staging line to all nine; or
+  leave them as test-site-only. Recommendation: add it — costs one pass, no expected result changes.
+- **Still open — 3. Vladimir's "invoice deposit" release-day test** still says production; its staging records are made. Move it to staging,
+  or leave it. **4. The "screenshots match" release-day test:** three expected lines say "The window closes…" after closing a screenshot —
+  change to "The screenshot closes", or leave.
+- **For your record (Credit Terms):** ChatGPT marked the "nothing re-sent" test Blocked because one invoice was made, deleted and made again in
+  QuickBooks on 7 Dec. ShopView's work order log shows a person (the shared Admin user) invoiced, reversed and re-invoiced that work order at
+  those times — not the release. The result is yours to record.
+---REFERENCE--- Bill To C10000846 (v10); Credit Terms C724099 (v9). Item 2: C10000841–C10000845, C10000847, C10001745, C10005346–C10005348
+(C10005189 is Vladimir's). Item 3: C10005180. Item 4: C10005354. Files: `build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md`,
+`build/credit-terms-bv/staging-before/BEFORE-VALUES-2026-12-03.md`, `build/bill-to-bv/staging-before/CHATGPT-REQUEST-2026-12-09-v2.md`.
+
 ## 2026-12-09 (evening) — UPDATE after the QA lead's answers: items 1–4 below are handled; two new asks
 - Item 1: done — the invoice was sent to QuickBooks again from the "not sent" report and left it. Still to do: read its QuickBooks copy.
 - Item 2: kept on hold with its reason (staging has no IBS connection), as he asked.
