@@ -1,5 +1,5 @@
 # Request for ChatGPT — JOB D (Bill To, after the release), standalone, written 10 Dec 2026
-Send ONLY on the day the QA lead confirms Bill To has reached staging. It replaces the JOB D section of CHATGPT-REQUEST-2026-12-09-v2.md
+Send on any day after Bill To has reached staging (QA lead, 10 Dec: expected in 1–2 weeks). It needs NO date filled in: the check is "has anything changed since the before copy (2026-12-09T17:58:31Z)", and ChatGPT writes its own capture time; Claude reads the release time from staging himself and lines up any change against it. Revised 10 Dec 2026 to drop the release-date blank. It replaces the JOB D section of CHATGPT-REQUEST-2026-12-09-v2.md
 and carries the "before" values ChatGPT captured on 10 Dec 2026 (package `chatgpt-qb-2026-12-10/`, checked by Claude against its screenshots).
 Test it serves: C10000846 "An invoice sent to QuickBooks before the release is not sent again". The QA lead records the result.
 
@@ -9,7 +9,8 @@ You are helping a QA team check one thing in QuickBooks after a ShopView release
 change anything:** do not create, edit, send, void, delete, sync or change any setting, and do not touch the ShopView ↔ QuickBooks connection.
 Never paste passwords or sign-in codes into this chat. Take a screenshot of every screen you report on.
 
-**Release:** Bill To reached ShopView staging on <DATE AND TIME THE QA LEAD GIVES>.
+**When:** the QA lead sends you this once a ShopView update called "Bill To" has reached staging. You do not need its date: you only check
+whether the invoice below has changed in any way since it was read on 10 Dec 2026. Write down your own current date and time when you look.
 
 ## 1. Open the right company
 - Sign in at **https://sandbox.qbo.intuit.com/** (the sandbox, not the regular qbo.intuit.com).
