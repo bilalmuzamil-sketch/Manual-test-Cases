@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: Reverse with only a deposit applied warns and opens the payer's Payments → Verified/Passed (Screenshots 3, 6)
+- Step 1: the invoice shows Balance $70.00 ($100.00 − $30.00) → Verified/Passed (Screenshot 1)
+- Step 2: a "Warning" window reads "This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing."; buttons "Open Payments" and "Close" side by side; no "Open Deposits" → Verified/Passed (Screenshot 3)
+- Step 3: "Close" closes it; the invoice is still listed, the work order still Invoiced → Verified/Passed (Screenshot 4)
+- Step 4: Reverse again opens the same message and buttons → Verified/Passed (Screenshot 5)
+- Step 5: "Open Payments" opens the Payments tab of "BT-S11-5 Payer"; it lists the payment that applied the $30.00 deposit (opening the row shows deposit DEP12289-5077, -$30.00, Applied) → Verified/Passed (Screenshot 6)
+- Note: the buttons show in Title Case, not capitals, the same as production's Warning today (see the paid-invoice test 296763).

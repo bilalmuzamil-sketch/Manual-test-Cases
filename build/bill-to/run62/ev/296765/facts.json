@@ -42,9 +42,33 @@
   "Algonquin Passenger Transport"
  ],
  "7": "Bill To BT-S11-4 Right Payer arrow_drop_down",
+ "8": "Create Deposit close event Deposit Date Payment Method arrow_drop_down $ Deposit Amount Reference Number Memo Cancel Record Deposit",
+ "9": "10.00",
+ "10": {
+  "picked": "check EFT",
+  "field": "Payment Method EFT arrow_drop_down"
+ },
+ "11": {
+  "lock": {
+   "total_cents": 1000,
+   "deposit_count": 1,
+   "holder_count": 1,
+   "holder_company_name": "BT-S11-4 Right Payer",
+   "largest_holder_company_id": "f810e372-52b6-4cc1-96e1-ddef506aab1c"
+  },
+  "fin": null,
+  "toasts": [
+   "check_circle A deposit was created Close"
+  ]
+ },
+ "12": "This work order has a $10.00 deposit from BT-S11-4 Right Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.",
+ "13": [
+  "Today DEP-5081 S12289-20017 $10.00 $0.00 $10.00 EFT Held Deposit for Work Order S12289-.. delete"
+ ],
  "5-before": [
   "Today DEP-5076 S12289-20017 $10.00 $0.00 $10.00 CASH Held Deposit for Work Order S12289-.. delete"
  ],
  "5-confirm": "Confirmation close This action will reverse the deposit and undo any amounts it applied to invoices. The deposit record is preserved for audit history. Are you sure you want to proceed? Cancel Reverse",
- "ERR": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:visible').filter({ hasText: 'Add Deposit' }).first()\u001b[22m\n"
+ "ERR": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:visible').filter({ hasText: 'Add Deposit' }).first()\u001b[22m\n",
+ "7-check": "Bill To BT-S11-4 Right Payer arrow_drop_down"
 }

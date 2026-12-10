@@ -1,0 +1,14 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: after Reverse the Bill To unlocks and invoicing again bills the new payer → Verified/Passed (Screenshots 7, 11)
+- Step 1: the invoice is listed for $100.00, number INV-S12289-20014 → Verified/Passed (Screenshot 1)
+- Step 2: the PDF's "Bill To" names "BT-S11-2 Payer"; invoice date Dec 9, 2026, due Jan 8, 2027 = Net 30, the term of "BT-S11-2 Payer" → Verified/Passed (Screenshot 2)
+- Step 3: the "Bill To" field reads "BT-S11-2 Payer" → Verified/Passed (Screenshot 3)
+- Step 4: the field is read-only and its tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified/Passed (Screenshot 3)
+- Step 5: Reverse (answered Reverse in the confirmation) removes the invoice; the work order is Complete → Verified/Passed (Screenshots 4, 5)
+- Step 6: the list opens - the field is unlocked → Verified/Passed (Screenshot 6)
+- Step 7: the field reads "BT-S11-2 New Payer" → Verified/Passed (Screenshot 7)
+- Step 8: with Customer PO empty the invoice cannot be created: "Create Invoice" is greyed out and its tooltip reads "Customer PO is required."; the work order stays Complete → Verified/Passed (Screenshot 8)
+- Step 9: "Customer PO" reads "BT-S11-2-PO" → Verified/Passed (Screenshot 9)
+- Step 10: the invoice is created with the same number INV-S12289-20014, $100.00, work order Invoiced → Verified/Passed (Screenshot 10)
+- Step 11: the PDF's "Bill To" names "BT-S11-2 New Payer", Customer PO "BT-S11-2-PO", due Feb 7, 2027 = Net 60, the term of "BT-S11-2 New Payer", not the step 2 date → Verified/Passed (Screenshot 11)
+- Note: step 8 is met by the button being greyed out with the message as its tooltip, rather than a refusal after clicking; the words are the same.

@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: Reverse on a partly paid bill-to invoice names the payer and offers "Open Payments" → Verified/Passed (Screenshot 3)
+- Step 1: the invoice shows Balance $60.00 ($100.00 − $40.00) → Verified/Passed (Screenshot 1)
+- Step 2: a "Warning" window reads "This invoice has been paid by BT-S11-3 Payer. Delete the payment before reversing.", with "Open Payments" and "Close" side by side → Verified/Passed (Screenshot 3)
+- Step 3: "Close" closes it; the invoice is still listed and the work order is still Invoiced → Verified/Passed (Screenshot 4)
+- Step 4: Reverse again opens the same message and buttons → Verified/Passed (Screenshot 5)
+- Step 5: "Open Payments" opens the Payments tab of "BT-S11-3 Payer" listing the $40.00 payment → Verified/Passed (Screenshot 6)
+- Step 6: the payment was removed from the invoice with its trash icon (the app asks for a reason and "Reverse") → Verified/Passed (Screenshots 7, 8) - see Note
+- Step 7: the Finance tab shows the invoice with Balance $100.00 and no payment → Verified/Passed (Screenshot 9)
+- Step 8: Reverse (answered Reverse in the confirmation) removes the invoice; the work order is Complete → Verified/Passed (Screenshot 10)
+- Note: step 6 expects the payment to be "no longer listed". The app does not delete payments: its trash icon reverses the payment ("Reverse this payment in Accounting Hub and ShopView? Its invoice allocations will be undone."), and the row stays on the Payments tab marked "Reversed" (Screenshot 8). The invoice is freed exactly as the test intends (steps 7 and 8). Put to the QA lead as a wording point for step 6; no ticket.

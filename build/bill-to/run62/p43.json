@@ -1,0 +1,24 @@
+{
+ "net": [
+  {
+   "m": "POST",
+   "url": "/api/customers/delete",
+   "st": 409,
+   "txt": "{\"errors\":[{\"customerIsDefaultBillTo\":\"This customer is the default Bill To for BT-S12-1 Branch. Remove it from that customer first.\"}]}"
+  }
+ ],
+ "try0": false,
+ "try1": true,
+ "cardBtns": [
+  "close",
+  "Cancel",
+  "Delete"
+ ],
+ "after": {
+  "dialogs": [
+   "Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down New work orders and part sales bill to this customer. Existing on",
+   "Delete Customer close This customer is the default Bill To for BT-S12-1 Branch. Remove it from that customer first. BT-S12-1 Branch Cancel Remove As Default Bill To"
+  ],
+  "toasts": []
+ }
+}

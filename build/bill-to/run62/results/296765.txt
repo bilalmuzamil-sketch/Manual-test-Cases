@@ -1,0 +1,15 @@
+Passed (tested on the QA site qb1, 10 Dec 2026).
+- Title: a deposit under the wrong payer is reversed and taken again under the new one → Verified/Passed (Screenshots 8-10)
+- Step 1: work order BT-S11-4 opens → Verified/Passed (Screenshot 1)
+- Step 2: the "Bill To" field reads "BT-S11-4 Wrong Payer" → Verified/Passed (Screenshot 1)
+- Step 3: the field is read-only; tooltip "This work order has a $10.00 deposit from BT-S11-4 Wrong Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified/Passed (Screenshot 1)
+- Step 4: the Finance tab opens and the $10.00 deposit is on the work order: the tooltip names it (Screenshot 1) and the holder's Deposits tab lists DEP-5076, $10.00, for S12289-20017 (Screenshot 3) → Verified/Passed (Screenshots 1-3)
+- Step 5: the deposit shows as reversed (reversed from the holder's Deposits tab, trash icon "Reverse") → Verified/Passed (Screenshots 3, 4)
+- Step 6: the Bill To list opens - the field is unlocked → Verified/Passed (Screenshot 5)
+- Step 7: the field reads "BT-S11-4 Right Payer" → Verified/Passed (Screenshot 5)
+- Step 8: "Add Deposit" opens the deposit window ("Create Deposit") → Verified/Passed (Screenshot 6)
+- Steps 9-10: amount 10.00, payment method EFT picked → Verified/Passed (Screenshot 7)
+- Step 11: "Record Deposit" saves it (the app shows "A deposit was created"); the new $10.00 deposit is listed on the Right Payer's Deposits tab, DEP-5081 (Screenshots 8, 10) → Verified/Passed
+- Step 12: the tooltip now reads "This work order has a $10.00 deposit from BT-S11-4 Right Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified/Passed (Screenshot 9)
+- Step 13: the Deposits tab of "BT-S11-4 Right Payer" lists the $10.00 deposit for work order BT-S11-4 (S12289-20017) → Verified/Passed (Screenshot 10)
+- Note: on the Finance tab the deposits sit low in the estimate preview, below the part of the page in the pictures; the deposit is therefore shown through the tooltip and the Deposits tabs.
