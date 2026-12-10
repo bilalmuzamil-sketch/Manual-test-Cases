@@ -1898,6 +1898,33 @@ items are **gated by permission** (a hidden item means the role lacks the perm).
 - **UI path:** WO detail → Finance tab → invoice three-dot menu → **Issue Credit** (present even for roles that lack Reverse).
 - **Confidence:** Medium (menu item confirmed; flow not fully driven).
 
+### Customer portal on staging — a contact's sign-in, and paying a deposit with the TEST CARD (walked 10 Dec 2026)
+
+**The test card (QA lead, 10 Dec 2026 — keep it permanently; it is the payment provider's PUBLIC test card, not a secret):**
+card number **4242 4242 4242 4242**, **any future expiry date**, **any 3-digit CVC**. The staging checkout is the provider's
+**"Sandbox"** (test mode), so no real money moves. The checkout also asks "Name on card" (any name) and "Billing information"
+(country offered as United States → any 5-digit ZIP, e.g. 12345). Both sit INSIDE the card frame — a script must search every
+frame, not the main page.
+
+**Contact sign-in (no CAPTCHA, no shared mailbox needed):** customer → "Contacts" tab → "New Contact" → "First Name",
+"Last Name", "Email" (an address you can read — the QA lead's "+bt" aliases are authorised, kept out of the repo) → tick
+"Customer Portal Access" → "Save". Within a few minutes the email "<shop> has invited you to their ShopView Customer Portal"
+arrives (it is sent by the save itself — "Forgot password?" is not needed). "Accept Invitation" in the email → "Accept
+Invitation" on the page → "Email address" (prefilled), "Password", "Confirm password" → "Register" → the portal opens on
+"Invoices". Later sign-ins: portal log-in page, "Email address" / "Password" / "Log in".
+Scripts: `build/bill-to-bv/staging-before/p47_portal_contact.mjs`, `p49_portal_accept.mjs`, `p50_portal_login.mjs`.
+
+**Deposit paid online (staff side):** work order → "Finance" tab → "Add Deposit" → "Create Deposit" window → "Deposit Amount" →
+"Collect In Portal" → the portal opens IN A NEW TAB (signed in as the staff user) with a "Collect Deposit" window for
+"<work order> — <customer>" offering "Charge on terminal" / "Continue online" → "Continue online" → "Choose a payment method"
+(Card, with a convenience fee: $1.13 on $25.00, "Total charge $26.13") → "Continue to checkout" → the Sandbox checkout →
+card fields → "Pay" → back on the portal "Deposits" page: "Deposit Recorded — The deposit is now in ShopView and shows in the list
+below." The work order's customer then shows it on its "Deposits" tab as method "Online", status "Held".
+There is NO separate "deposit link" and no second browser in this route. Script: `build/bill-to-bv/staging-before/p52_portal_deposit.mjs`
+(our own customer "Test-SV-12289 Portal Payer", work order S2-43604, deposit DEP-4879).
+**Privacy:** the portal "Deposits" page lists every customer's deposits and the checkout shows the staff user's email — keep
+those screens and texts OUT of the repo (scratchpad only).
+
 ### Create a payment
 - **UI path:** WO Finance (after invoicing) → **New Payment** → method (e.g. Cash) → amount → **Make Payment**. Customer Payments also on Customers → customer → Payments tab.
 - **API:** `POST /api/customer-account/create-customer-payment` → **201** (returns payment id).
