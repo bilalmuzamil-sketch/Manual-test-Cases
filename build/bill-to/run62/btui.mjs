@@ -27,5 +27,7 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
     throw new Error('location switch to ' + WANT + ' failed 3 times'); };
   const openJob = async (path) => { await s.go(path); await p.waitForTimeout(1500); if ((await ensureLoc()) === 'switched') await s.go(path); await p.waitForTimeout(2000); await p.waitForTimeout(3500); for (let i = 0; i < 2; i++) { const nl = p.locator('.q-dialog:visible').filter({ hasText: /New Line|New Part|Add Part/ }); if (await nl.count()) { await nl.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await p.waitForTimeout(1000); } } };
   const body = async () => norm(await p.locator('body').innerText().catch(() => ''));
-  return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir };
+  return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir,
+    // 10 Dec 2026 (section 16): a picture taken by ANOTHER browser (QuickBooks) joins this test's numbering — next() gives its number, push() records it
+    next: () => ++n, push: (m) => { marks.push(m); fs.writeFileSync(dir + 'marks.json', JSON.stringify(marks, null, 1)); } };
 }

@@ -5,7 +5,7 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../testing-tool
 for it in sys.argv[1:]:
     d = f'ev/{it}/'; M = json.load(open(d + 'marks.json')); os.makedirs(d + 'out', exist_ok=True)
     for m in M:
-        out = d + 'out/' + os.path.basename(m['file']); args = ['python3', A, m['file'], out, '--title', f"Screenshot {m['n']}: {m['title']}", '--scale', '2']
+        out = d + 'out/' + os.path.basename(m['file']); args = ['python3', A, m['file'], out, '--title', f"Screenshot {m['n']}: {m['title']}", '--scale', str(m.get('scale', 2))]  # QuickBooks pictures (section 16) are taken at 1x
         for k in m['marks']:
             if k.get('b'): args += ['--mark', '%d,%d,%d,%d:%s:%s' % (*k['b'], k['kind'], k['text'].replace(':', ' -'))]
         r = subprocess.run(args, capture_output=True, text=True, env={**os.environ, 'PYTHONPATH': '/tmp/pylib'})

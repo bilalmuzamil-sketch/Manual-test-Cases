@@ -27,9 +27,29 @@
   "bill_to_id": "1730d0f1-3b83-4f7c-b152-f19bb86c8851"
  },
  "lastUnexported": {
-  "at": "2026-12-10T12:10:06.836Z",
+  "at": "2026-12-10T13:19:57.702Z",
   "status": 200,
-  "rows": []
+  "rows": [
+   {
+    "type": "customer_payment_create",
+    "number": "ZZPAY",
+    "customer": "BT-S17-11 Twin Fleet"
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S12289-20285",
+    "customer": "BT-S17-11 Twin Fleet"
+   },
+   {
+    "type": "customer_update",
+    "customer": "BT-S17-10 Twin Fleet"
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S12289-20275",
+    "customer": "BT-S17-10 Twin Fleet"
+   }
+  ]
  },
  "BT-S17-3 Owner old": {
   "id": "18eb43c7-e897-4033-ade4-93f7063bb68a",
@@ -63,10 +83,6 @@
   "bill_to": null,
   "invoice_id": "30bbac21-4649-49ca-840f-04a73d1168b4",
   "done": true
- },
- "BT-S17-3 Twin": {
-  "id": "1730d0f1-3b83-4f7c-b152-f19bb86c8851",
-  "name": "BT-S17-3 Twin Fleet"
  },
  "BT-S17-1 Fleet": {
   "id": "8cb75a96-1262-436b-ba9f-f79ab3e6675a",
@@ -233,7 +249,8 @@
  },
  "BT-S17-9 Fleet": {
   "id": "4c4a3c05-81ac-4824-8b63-64df0e520196",
-  "name": "BT-S17-9 Fleet"
+  "name": "BT-S17-9 Fleet",
+  "exempt": 200
  },
  "BT-S17-9 Owner (born twin)": {
   "id": "67af5efc-68c9-4a28-9ffc-5df2b761e43d",
@@ -263,11 +280,13 @@
  },
  "BT-S17-9 Twin": {
   "id": "54c6f500-7632-463b-9d56-3025f05e7755",
-  "name": "BT-S17-9 Twin Fleet"
+  "name": "BT-S17-9 Twin Fleet",
+  "exempt": 200
  },
  "BT-S17-10 Fleet": {
   "id": "7dfcc2c3-b771-46a7-83e5-ac27cfea44dc",
-  "name": "BT-S17-10 Fleet"
+  "name": "BT-S17-10 Fleet",
+  "exempt": 200
  },
  "BT-S17-10 Owner (born twin)": {
   "id": "795afc9a-0dfb-4052-9c16-0dcb9362a430",
@@ -295,13 +314,10 @@
   "invoice_id": "167e63b9-090f-4f1f-89b3-9b110127bf5a",
   "done": true
  },
- "BT-S17-10 Twin": {
-  "id": "7d268a99-3d4e-419b-bb33-b8ed2b05928f",
-  "name": "BT-S17-10 Twin Fleet"
- },
  "BT-S17-11 Fleet": {
   "id": "909ddc8b-d759-4906-b6ca-280e385793db",
-  "name": "BT-S17-11 Fleet"
+  "name": "BT-S17-11 Fleet",
+  "exempt": 200
  },
  "BT-S17-11 Owner (born twin)": {
   "id": "97b39f0c-b07e-4aff-93e1-f1fb74f9f1c6",
@@ -329,10 +345,6 @@
   "invoice_id": "ba7126df-dede-4e8e-b011-9af0e667e788",
   "done": true
  },
- "BT-S17-11 Twin": {
-  "id": "7e094150-27a9-4a6c-8216-de707439cca9",
-  "name": "BT-S17-11 Twin Fleet"
- },
  "BT-S17-1 PS": {
   "id": "64316c16-496a-49e6-98fe-998297dcca88",
   "bt": 200,
@@ -346,5 +358,258 @@
   "status": "Complete",
   "bill_to": "BT-S17-1 Payer",
   "done": true
+ },
+ "BT-S17-9": {
+  "id": "6b0b761c-facb-48bc-a6d5-c7f02065da2f",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "number": "S12289-20274",
+  "status": "Complete",
+  "bill_to": "BT-S17-9 Twin Fleet",
+  "invoice_id": "",
+  "balance": 100,
+  "acct": "174da0e8-e829-4a56-86e4-6b0579f3ccca",
+  "done": true
+ },
+ "BT-S17-10-1": {
+  "id": "8edd46d5-d112-44db-b110-b9ab1a425f04",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "inv": {
+   "status": 201
+  },
+  "number": "S12289-20275",
+  "status": "Invoiced",
+  "bill_to": "BT-S17-10 Twin Fleet",
+  "invoice_id": "48bbf400-87a5-4008-bf11-39831597f51c",
+  "balance": 100,
+  "acct": "7e0a7492-678e-4a6b-8722-d442ac90037f",
+  "done": true
+ },
+ "BT-S17-2 Fleet": {
+  "id": "46927f9a-8508-4e67-b197-cab25fd826b1",
+  "name": "BT-S17-2 Fleet"
+ },
+ "BT-S17-2 Payer": {
+  "id": "e4cd3f3d-1ab5-42d0-b51b-1f7e4ef9262e",
+  "name": "BT-S17-2 Payer"
+ },
+ "BT-S17-2-1": {
+  "id": "4d1a0c3e-e22f-485d-bac3-52d8ebe4b637",
+  "number": "S12289-20278",
+  "status": "Complete",
+  "bill_to": "BT-S17-2 Payer",
+  "invoice_id": "",
+  "done": true
+ },
+ "BT-S17-2-2": {
+  "id": "19776550-e00e-4abb-9f98-833c1040e2f6",
+  "number": "S12289-20279",
+  "status": "Complete",
+  "bill_to": null,
+  "invoice_id": "",
+  "done": true
+ },
+ "BT-S17-3 Twin old": {
+  "id": "1730d0f1-3b83-4f7c-b152-f19bb86c8851",
+  "name": "BT-S17-3 Twin Fleet old"
+ },
+ "BT-S17-3 Twin": {
+  "id": "7baf8e29-4043-40dd-a428-f248d412d7bb",
+  "name": "BT-S17-3 Twin Fleet"
+ },
+ "BT-S17-10 Twin old": {
+  "id": "7d268a99-3d4e-419b-bb33-b8ed2b05928f",
+  "name": "BT-S17-10 Twin Fleet old",
+  "exempt": 200
+ },
+ "BT-S17-10 Twin": {
+  "id": "34691e13-9eb5-4455-b9b6-2c5659923aae",
+  "name": "BT-S17-10 Twin Fleet",
+  "exempt": 200
+ },
+ "BT-S17-11 Twin old": {
+  "id": "7e094150-27a9-4a6c-8216-de707439cca9",
+  "name": "BT-S17-11 Twin Fleet old",
+  "exempt": 200
+ },
+ "BT-S17-11 Twin": {
+  "id": "bb931c7f-1043-4003-9d62-78926c2ded67",
+  "name": "BT-S17-11 Twin Fleet",
+  "exempt": 200
+ },
+ "BT-S17-10-2 old": {
+  "id": "4ae862ef-b93c-49f5-ada8-228ecced0507",
+  "line": 201,
+  "cp": 201,
+  "inv": {
+   "status": 201
+  },
+  "number": "S12289-20276",
+  "status": "Invoiced",
+  "bill_to": null,
+  "invoice_id": "c3e070fc-8ee8-4159-bdb3-9b84edf7f85d",
+  "balance": 80,
+  "acct": "7e0a7492-678e-4a6b-8722-d442ac90037f",
+  "done": true
+ },
+ "BT-S17-11 old": {
+  "id": "e1b85957-cc58-440d-93f8-a460e25c4abd",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "inv": {
+   "status": 201
+  },
+  "number": "S12289-20277",
+  "status": "Invoiced",
+  "bill_to": "BT-S17-11 Twin Fleet",
+  "invoice_id": "f688fd03-5f85-4414-bea4-a3e869cf7c98",
+  "balance": 100,
+  "acct": "860ee55d-79b2-49eb-8027-cf329567db8f",
+  "done": true,
+  "pay": {
+   "status": 201,
+   "amt": 100
+  }
+ },
+ "twinfix": {
+  "BT-S17-3 old": 200,
+  "BT-S17-10 old": 200,
+  "BT-S17-11 old": 200,
+  "rev3": 200,
+  "bt3": 200,
+  "rev101": 200,
+  "bt101": 200
+ },
+ "qbnames": [
+  {
+   "id": "100000184",
+   "name": "BT-S17-1 Payer"
+  },
+  {
+   "id": "100000454",
+   "name": "BT-S17-10 Twin Fleet"
+  },
+  {
+   "id": "100000298",
+   "name": "BT-S17-10 Twin Fleet old"
+  },
+  {
+   "id": "100000792",
+   "name": "BT-S17-11 Twin Fleet"
+  },
+  {
+   "id": "100000752",
+   "name": "BT-S17-11 Twin Fleet old"
+  },
+  {
+   "id": "70",
+   "name": "BT-S17-2 Payer"
+  },
+  {
+   "id": "100000252",
+   "name": "BT-S17-3 Owner old"
+  },
+  {
+   "id": "100000901",
+   "name": "BT-S17-3 Twin Fleet"
+  },
+  {
+   "id": "100000312",
+   "name": "BT-S17-3 Twin Fleet old"
+  },
+  {
+   "id": "100000911",
+   "name": "BT-S17-4 New Payer"
+  },
+  {
+   "id": "100000124",
+   "name": "BT-S17-4 Payer"
+  },
+  {
+   "id": "100000185",
+   "name": "BT-S17-6 Solo"
+  },
+  {
+   "id": "100000921",
+   "name": "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest"
+  },
+  {
+   "id": "100000663",
+   "name": "BT-S17-9 Twin Fleet"
+  }
+ ],
+ "qbfix": {
+  "done S12289-20260": 200,
+  "retry S12289-20277": 200,
+  "done S12289-20275": 200,
+  "qb 100000901": {
+   "name": "BT-S17-3 Twin Fleet",
+   "shown": false
+  },
+  "qb 100000454": {
+   "name": "BT-S17-10 Twin Fleet",
+   "shown": true
+  },
+  "qb 100000792": {
+   "name": "BT-S17-11 Twin Fleet",
+   "shown": true
+  },
+  "qb 100000663": {
+   "name": "BT-S17-9 Twin Fleet",
+   "shown": true
+  },
+  "qb 100000921": {
+   "name": "BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest",
+   "shown": true
+  },
+  "newPayer2": {
+   "name": "BT-S17-2 Payer",
+   "url": "https://sandbox.qbo.intuit.com/app/customerdetail?nameId=70",
+   "id": "70"
+  }
+ },
+ "BT-S17-10-2": {
+  "id": "38617eaf-1ad8-45b9-b8d1-f56151c245e9",
+  "line": 201,
+  "cp": 201,
+  "inv": {
+   "status": 201
+  },
+  "number": "S12289-20284",
+  "status": "Invoiced",
+  "bill_to": null,
+  "invoice_id": "aa529c22-37fd-4d6f-9d8b-629d449ccdb6",
+  "balance": 80,
+  "acct": "091d7572-74f8-4566-a6e3-6a6f152002c0",
+  "done": true
+ },
+ "BT-S17-11": {
+  "id": "9b2bbdc8-8a09-4dab-a7ec-74b7e5e813c1",
+  "bt": 200,
+  "line": 201,
+  "cp": 201,
+  "inv": {
+   "status": 201
+  },
+  "number": "S12289-20285",
+  "status": "Invoiced",
+  "bill_to": "BT-S17-11 Twin Fleet",
+  "invoice_id": "455e7c58-c6c9-470a-9dc1-8c942eddb398",
+  "balance": 100,
+  "acct": "34a22e83-aa1f-4871-a100-7c3b26776284",
+  "done": true,
+  "pay": {
+   "status": 201,
+   "amt": 100
+  }
+ },
+ "twinfix2": {
+  "inv101": {
+   "status": 201
+  }
  }
 }
