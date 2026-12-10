@@ -43,7 +43,7 @@ Tools: `lib.mjs` (sign-in, location guard), `common.mjs` (customer / work order 
   (`p24_export.mjs`, evidence `p24/`); the row left the report (Customers tab 3877 → 3876). Its QuickBooks copy is still to be read
   in staging's QuickBooks company — the QuickBooks sign-in we hold expired, and staging's company is not yet confirmed (see the report).
   Test updated: precondition says it was re-sent; hold reason says the QuickBooks copy is still to be read (`write-log-fix-846-857.jsonl`).
-- **BT-S19-4 (10000857):** kept on hold with its reason: staging is not connected to IBS (QA lead: "Keep it blocked with the reason why").
+- **BT-S19-4 (10000857):** kept on hold with its reason: staging is not connected to IBS (QA lead: "Keep it blocked with the reason why"). **Superseded 10 Dec — see the re-check below: the IBS number prints without the connection.**
 - **Vladimir Tomovic's three (10005191, 10005193, 10005194):** QA lead, asked under Rule 63: "Change these 3 only". Moved to staging with
   their before values (`vlad3.py`, `write-log-vlad3.jsonl`, all read back equal, run 62 moved). Rule 38 stands for his other tests.
 - **BT-REL-5 (10005191), different serial (QA lead: "Use a different serial /vin number"):** new asset VIN/Serial # TESTSV12289REL5B
@@ -114,3 +114,37 @@ staging-only Bill To tests (portal, release-day) involve no QuickBooks.
 - **3 "change it if that makes the test runnable":** C10005354 steps 2, 6 and 10 (close the before-release screenshot) now expect "The
   screenshot closes." instead of "The window closes and nothing is sent."
 - `check_tester_runnable.py` on all eleven: PASS.
+
+## 10 Dec 2026 — full re-check of every before value on staging (QA lead: "we have only one shot … We dont have margin of error")
+
+All reads were read-only, signed in as the shared Admin at Staging Heavy Duty - 9919; staging still runs **v26.48.3-12d4bd9** (no Bill
+To). Scripts: `p16_readback.mjs`, `p37_recheck.mjs`, `p22_invtab.mjs`, `p17_reports.mjs`, `p23_qb.mjs`, `p38_ibs_list.mjs`,
+`p39_customer_fields.mjs`, `p41_qb_unexported.mjs`, `p42_last_reads.mjs`, `p46_tax.mjs` (outputs kept in the session scratchpad, not
+committed: they list other customers). **Result: every before value the release-day tests name is still exactly as taken on 9 Dec.**
+
+| What | 10 Dec reading | Same as 9 Dec? |
+|---|---|---|
+| 14 work orders' Finance tabs (invoice number, date, total) | unchanged; S2-43591 shows today's date only because it is not invoiced | yes |
+| Customers' Invoices tabs: REL-2 $210.00 Unpaid · REL-12 Original $100.00 Unpaid · REL-10 credit CM2-4788 -$84.00 Unapplied | same | yes |
+| Sales By Customer, REL-10, Custom 12/09/2026: 2 sales, $280.00, margin $277.12 | same | yes |
+| A/R Aging, REL-2 $210.00 | as of 12/10 the $210.00 sits in 1-30 Days (one day older); C10000878 pins "As of: 12/09/2026", where it is Current | yes (date pinned) |
+| Invoice export 03/03/2022 | identical file (15 columns, 4 rows) | yes |
+| QB Unexported, all 4,946 rows read: our 12 rows (11 invoices + DEP-4878) still waiting; S2-43583 gone (re-sent on 9 Dec, recorded above) | same | yes |
+| Phones: REL-8 (403) 555 - 0101 · REL-9 (403) 555 - 0309 · REL-2 (403) 555 - 0302; S19-4 IBS 1228904; REL-12 Original Taxes "Exempt" | same | yes |
+| REG-13 asset Maintenance tab: "3sta", service "300k", At 300,000 mileage · Every 6 months, due Jun 9, 2027, "Calendar · needs mileage reading" | same | yes |
+| Contacts (S9-10 Zack Young / Bella Baker, REL-13, REG-13 and its vendor), PO I2-1652 $10.00, part sale P2-2591 $26.25, S2-43599 deposit $10.00 | same | yes |
+| Settings → Invoice: "Legacy invoice layout" off (modern design) | same | yes |
+| QuickBooks copy of S2-43583 in STAGING Canada | taken 10 Dec (`chatgpt-qb-2026-12-10/`) | — |
+
+**IBS (QA lead: "IBS is anabled on staging, you need to find the customers having it in their profile"):** Settings → IBS is still not
+set up on staging (not connected), and 240 of 5,646 staging customers carry an IBS number on their profile. Our own 9 Dec PDF of
+S2-43582 printed "(IBS#: 1228904)" with no connection, so the number prints from the customer's "IBS" field alone. C10000857 corrected
+(`fix_1210_ibs_857.py`, log `write-log-ibs-2026-12-10.jsonl`, v9 → v10, read back equal, run 62 moved, results guard 0 problems):
+precondition no longer says it is blocked until IBS is connected; the new number is named (1228905, used by no staging customer on
+10 Dec); marker = the standard release-day hold. Steps and expected wording unchanged.
+
+**Customer portal (routes seen 10 Dec, read-only):** staff open the portal from the avatar menu → "Customer Portal New"; deposit links
+are made on a work order's Finance tab → "Add Deposit" → "Create Deposit" window → "Collect In Portal"; the portal sign-in page asks for
+"Email address" and "Password" (or "Continue with Google"); the portal's Contacts page lists every Test-SV-12289 contact as "Inactive"
+with no invite or password button, and the app's contact window has "Customer Portal Access" (needs a valid email). How a contact gets
+its password (by email, most likely) is not yet seen. These tests make their data after the release, so no before value is at risk.
