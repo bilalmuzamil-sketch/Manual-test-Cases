@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because after work order BT-REG-9 was invoiced while billed to "BT-REG-9 Payer", Sales By Customer shows the $100.00 under "BT-REG-9 Branch" and nothing under the payer.
+- Title: sales reports still name the customer the work was for when someone else pays → Passed (Screenshot 4)
+- Step 1: Sales By Customer: no BT-REG-9 Branch or Payer row (no sales yet) → Verified/Passed (Screenshot 1)
+- Step 2: the Finance tab of BT-REG-9 (S12289-20161) shows "Create Invoice" → Verified/Passed (Screenshot 2)
+- Step 3: invoice INV-S12289-20161 is created → Verified/Passed (Screenshot 3)
+- Step 4: Sales By Customer (Customer filter BT-REG-9): "BT-REG-9 Branch" $100.00 before tax; no "BT-REG-9 Payer" row → Verified/Passed (Screenshot 4)
+Note: the report offers no "Today" date choice (This week, This month, …, Custom); "This month" was used — every BT-REG record was made today.
+Note: the $100.00 line is a labour line, not a part line (Fort Worth charges GST 5% on labour and parts alike; the figures are the same).

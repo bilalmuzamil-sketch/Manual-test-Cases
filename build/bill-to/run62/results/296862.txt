@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the Customers list, the search, the asset's Invoices tab and the contact all open without an error while they hold Bill To data.
+- Title: the Customers list, asset Invoices tab and a contact page load with Bill To data → Passed (Screenshots 1–5)
+- Step 1: the Customers list opens, no error message → Verified/Passed (Screenshot 1)
+- Step 2: searching "BT-REG-11" lists "BT-REG-11 Branch" and "BT-REG-11 Payer", no error → Verified/Passed (Screenshot 2)
+- Step 3: the Invoices tab of asset "BT-REG-11 Unit" lists work order BT-REG-11's invoice (S12289-20165), no error → Verified/Passed (Screenshot 3)
+- Step 4: "BT-REG-11 Branch Contact" shows on the Contacts tab with its details and its number of invoices, and opens in the contact window with its details, no error → Verified/Passed (Screenshots 4, 5)
+Note: this build has no separate contact page — a contact opens in the Edit Contact window from the customer's Contacts tab (pencil). The contact is the work order's authorizer; the invoice count on its row counts invoices where it is the work order's contact (0).

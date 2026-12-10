@@ -1,0 +1,8 @@
+// p74_views.mjs — 10 Dec 2026: the Work Orders page's view buttons (aria-labels / test ids), and what clicking a contact on a customer's Contacts tab opens (296856 / 296862).
+import { ui } from './btui.mjs'; import fs from 'fs'; const S = JSON.parse(fs.readFileSync('seedreg.json')); const u = await ui(); const { p, norm } = u; fs.mkdirSync('p74', { recursive: true }); const o = {};
+await u.s.go('/workorders'); await p.waitForTimeout(5000); o.btns = await p.locator('main button:visible, main [role=button]:visible, main .q-btn:visible').evaluateAll((es) => es.map((e) => [e.getAttribute('aria-label'), e.getAttribute('data-test-id'), e.getAttribute('title'), e.innerText.trim().slice(0, 20)].join('|')).filter((x) => x !== '|||'));
+const tabs = (await p.locator('.q-tab').allInnerTexts()).map((x) => x.trim()); o.tabs = tabs;
+await u.custPage(S['BT-REG-11 Branch'].id); const t = (await p.locator('.q-tab').allInnerTexts()).map((x) => x.trim()); await p.locator('.q-tab').nth(t.findIndex((x) => /^Contacts/.test(x))).click(); await p.waitForTimeout(5000);
+o.contactRows = (await p.locator('main tbody tr:visible').allInnerTexts()).map(norm); const row = p.locator('main tbody tr:visible').filter({ hasText: 'Branch Contact' }).first(); o.rowLinks = await row.locator('a').evaluateAll((es) => es.map((e) => e.getAttribute('href')));
+await row.getByText(/BT-REG-11/).first().click(); await p.waitForTimeout(5000); o.afterClick = { url: p.url(), dialog: norm(await p.locator('.q-dialog:visible').last().innerText().catch(() => '')).slice(0, 400) }; await p.screenshot({ path: 'p74/contact-click.png' });
+console.log(JSON.stringify(o, null, 1).slice(0, 4000)); process.exit(0);

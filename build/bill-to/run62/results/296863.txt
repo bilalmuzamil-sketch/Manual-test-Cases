@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because in Sales by Representative the invoice of work order BT-REG-12 is listed under "BT-REG-12 Rep" with "BT-REG-12 Branch" as its customer, not the payer.
+- Title: Sales by Representative names the customer the work was for when another pays → Passed (Screenshot 3)
+- Step 1: the Finance tab of BT-REG-12 (S12289-20163) shows "Create Invoice" → Verified/Passed (Screenshot 1)
+- Step 2: invoice INV-S12289-20163 is created → Verified/Passed (Screenshot 2)
+- Step 3: under "BT-REG-12 Rep" (1, $100.00) the row reads "S12289-20163 BT-REG-12 Branch", not "BT-REG-12 Payer" → Verified/Passed (Screenshot 3)
+Note: the report offers no "Today" date choice (This week, This month, …, Custom); "This month" was used — every BT-REG record was made today.
+Note: the $100.00 line is a labour line, not a part line (Fort Worth charges GST 5% on labour and parts alike; the figures are the same).

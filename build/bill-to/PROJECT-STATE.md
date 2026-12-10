@@ -40,3 +40,4 @@
 - 10 Dec ~10:45 UTC: Public API not enabled for the qb1 organization (proved) — 7 API tests moved to Staging with Retest (91212–91218). Email-arrival tests 296742/296743 wait on the QA lead (yopmail CAPTCHA).
 - 10 Dec ~11:40 UTC: invoice CSV 296826/296827 and IBS 296823–296825 Passed (IBS numbers, remit and batches work on qb1 without the IBS connection; one org-wide IBS remit, so 'different remit per IBS account' cannot be set up — noted in the results).
 - 10 Dec ~12:30 UTC: What must not change part A posted — 5 Passed, 296857 Blocked (imported invoices aren't listed on a customer's Invoices tab, same on production; asks to reword the test).
+- 10 Dec ~13:15 UTC: What must not change part B — 296856, 296858, 296860, 296862, 296863 Passed (Work Orders views, New WO/Part Sale, Sales By Customer, list/asset/contact pages, Sales by Rep).
