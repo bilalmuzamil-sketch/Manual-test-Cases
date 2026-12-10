@@ -29,5 +29,7 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
   const body = async () => norm(await p.locator('body').innerText().catch(() => ''));
   return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir,
     // 10 Dec 2026 (section 16): a picture taken by ANOTHER browser (QuickBooks) joins this test's numbering — next() gives its number, push() records it
+    // resume(item): carry on a test's EARLIER numbering (loads ev/<item>/marks.json; nothing is wiped) — for a run that stopped half way (10 Dec 2026)
+    resume: (item) => { dir = new URL(`./ev/${item}/`, import.meta.url).pathname; fs.mkdirSync(dir, { recursive: true }); try { marks = JSON.parse(fs.readFileSync(dir + 'marks.json', 'utf8')); } catch { marks = []; } n = marks.reduce((m, x) => Math.max(m, x.n), 0); return n; },
     next: () => ++n, push: (m) => { marks.push(m); fs.writeFileSync(dir + 'marks.json', JSON.stringify(marks, null, 1)); } };
 }

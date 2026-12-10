@@ -1,0 +1,53 @@
+{
+ "s1": [
+  "Dec 10, 2026 Invoice S12289-20284 - $80.00 $80.00 Unpaid",
+  "Dec 10, 2026 Invoice S12289-20275 BT-S17-10 Fleet - $100.00 $100.00 Unpaid"
+ ],
+ "s4_5": {
+  "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20275 Today Today $100.00 $ S12289-20284 Today Today $80.00 $ Amount to credit: $ Payment amount: $180.00 Make Payment",
+  "toasts": [
+   "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+  ],
+  "open": 0
+ },
+ "s5": {
+  "b1": 0,
+  "b2": 0
+ },
+ "s6": [
+  {
+   "match": "Waiting for invoice S12289-20275 to be sent to QuickBooks. It is sent once that invoice is.",
+   "rows": 1,
+   "text": "Today Payment Create BT-S17-10 Twin Fleet Waiting for invoice S12289-20275 to be sent to QuickBooks. It is sent once that invoice is. Export Mark As Exported",
+   "ok": true
+  },
+  {
+   "match": "/Invoice Create\\s*S12289-20275/",
+   "rows": 1,
+   "text": "Today Invoice Create S12289-20275 BT-S17-10 Twin Fleet QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "ok": true
+  }
+ ],
+ "s6api": [
+  {
+   "type": "customer_payment_create",
+   "number": "",
+   "reason": "Waiting for invoice S12289-20275 to be sent to QuickBooks. It is sent once that invoice is."
+  },
+  {
+   "type": "customer_update",
+   "number": "",
+   "reason": "ShopView could not link this customer to QuickBooks customer #100000454 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+  },
+  {
+   "type": "customer_invoice_create",
+   "number": "S12289-20275",
+   "reason": "QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer."
+  }
+ ],
+ "s7": {
+  "has2": true,
+  "has1": false,
+  "text": "Skip to Main Content QA 1 CA B Create Bookmarks Home Reports All apps PINNED Accounting Expenses Sales Customize ALL APPS Accounting Expenses & Bills Sales & Get Paid Customer Hub Overview Customers & leads Opportunities Estimates Proposals Appointments Reviews Team Projects Sales Tax Customers Give feedback Edit New transaction Search by name or details Recent Name Recently viewed customers BT-S17-10 Twin Fleet $254.04 BT-S17-9 Twin Fleet $174.04 BT-S17-11 Twin Fleet $174.04 Clear list BT-S17-10 Twin Fleet Company BT-S17-10 Twin Fleet Billing address 1 Test Street, Calgary, CAN, CAN Notes Add notes Custom Fields SUMMARY $254.04 Open Balance $0.00 Overdue payment Transaction List Activity Feed Statements Recurring Transactions Projects Customer Details Documents & Media BETA Notes Tasks NEW Opportunities Proposals NEW Batch actions Type Status Date View Recurring Templates Feedback Date Type No. Customer Memo Amount Status Action 10/12/26 Invoice S12289-20284 BT-S17-10 Twin Fleet $80.00 Due today View/Edit Receive payment 10/12/26 Invoice S12289-20272 BT-S17-10 Twin Fleet $174.04 Due today View/Edit Receive payment Total (CAD) $254.04 FirstPrevious1–2 of 2NextLast "
+ }
+}

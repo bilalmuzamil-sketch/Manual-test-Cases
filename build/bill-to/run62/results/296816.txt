@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in the QuickBooks sandbox company "QA 1 CA", 10 Dec 2026).
+- Title: a payment that also pays another invoice waits on the Unexported report as a whole → Verified/Passed (Screenshots 6, 8)
+- Set up: S12289-20275 ($100.00, work for BT-S17-10 Fleet, billed to BT-S17-10 Twin Fleet) waits on the report; S12289-20284 ($80.00, BT-S17-10 Twin Fleet's own) was sent to QuickBooks.
+- Step 1: "BT-S17-10 Twin Fleet" Invoices tab lists both invoices; S12289-20275's row reads BT-S17-10 Fleet under Customer → Verified/Passed (Screenshot 1)
+- Steps 2–3: both invoices ticked → Verified/Passed (Screenshots 2, 3)
+- Step 4: "New Customer Payment" lists S12289-20275 and S12289-20284 and "Payment amount: $180.00" → Verified/Passed (Screenshot 4)
+- Step 5: paid with Cash; both invoices show Balance $0.00 → Verified/Passed (Screenshot 5)
+- Step 6: the QB Unexported report lists the $180.00 payment once, with "Waiting for invoice S12289-20275 to be sent to QuickBooks. It is sent once that invoice is.", and S12289-20275 with "QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer." → Verified/Passed (Screenshots 6, 9)
+- Step 7: in QuickBooks, "BT-S17-10 Twin Fleet" lists S12289-20284 with the open balance still including its $80.00, and no payment at all → Verified/Passed (Screenshots 7, 8)
+- Note: the twin was made by renaming the customer inside QuickBooks (a ShopView rename also renames the QuickBooks customer); the set-up wording will be corrected.

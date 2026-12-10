@@ -1,0 +1,47 @@
+{
+ "s1": [
+  {
+   "match": "/Invoice Create\\s*S12289-20300/",
+   "rows": 1,
+   "text": "Today Invoice Create S12289-20300 BT-S17-11 Twin Fleet QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "ok": true
+  },
+  {
+   "match": "/Payment Create\\s*\\S*.*S12289-20300/",
+   "rows": 1,
+   "text": "Today Payment Create ZZPAY BT-S17-11 Twin Fleet Waiting for invoice S12289-20300 to be sent to QuickBooks. It is sent once that invoice is. Export Mark As Exported",
+   "ok": true
+  }
+ ],
+ "s2": {
+  "clicked": true,
+  "row": "Today Invoice Create S12289-20300 BT-S17-11 Twin Fleet QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+  "confirm": "Confirmation close Are you sure you want to mark this item as exported and therefore remove it from the list? This action cannot be undone. Cancel Mark As Exported",
+  "toasts": []
+ },
+ "s3": [
+  {
+   "match": "/QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer\\./",
+   "rows": 0,
+   "text": "",
+   "ok": true
+  },
+  {
+   "match": "/Payment Create\\s*\\S*.*S12289-20300/",
+   "rows": 1,
+   "text": "Today Payment Create ZZPAY BT-S17-11 Twin Fleet Invoice S12289-20300 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported. Export Mark As Exported",
+   "ok": true
+  }
+ ],
+ "s3api": [
+  {
+   "type": "customer_payment_create",
+   "number": "ZZPAY",
+   "reason": "Invoice S12289-20300 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported."
+  }
+ ],
+ "s4": {
+  "has": false,
+  "text": "Skip to Main Content QA 1 CA B Create Bookmarks Home Reports All apps PINNED Accounting Expenses Sales Customize ALL APPS Accounting Expenses & Bills Sales & Get Paid Customer Hub Overview Customers & leads Opportunities Estimates Proposals Appointments Reviews Team Projects Sales Tax Customers Give feedback Edit New transaction Search by name or details Recent Name Recently viewed customers BT-S17-11 Twin Fleet $174.04 Clear list BT-S17-11 Twin Fleet Company BT-S17-11 Twin Fleet Billing address 1 Test Street, Calgary, CAN, CAN Notes Add notes Custom Fields SUMMARY $174.04 Open Balance $0.00 Overdue payment Transaction List Activity Feed Statements Recurring Transactions Projects Customer Details Documents & Media BETA Notes Tasks NEW Opportunities Proposals NEW Batch actions Type Status Date View Recurring Templates Feedback Date Type No. Customer Memo Amount Status Action 10/12/26 Invoice S12289-20273 BT-S17-11 Twin Fleet $174.04 Due today View/Edit Receive payment Total (CAD) $174.04 FirstPrevious1–1 of 1NextLast "
+ }
+}

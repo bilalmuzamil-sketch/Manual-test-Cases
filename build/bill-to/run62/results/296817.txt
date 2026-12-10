@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in the QuickBooks sandbox company "QA 1 CA", 10 Dec 2026).
+- Title: when a held invoice is marked as exported, its payment stays on the report with the new reason and is not sent → Verified/Passed (Screenshots 4, 6, 7)
+- Set up: work order BT-S17-11 (S12289-20300), $100.00, billed to BT-S17-11 Twin Fleet, paid in full by BT-S17-11 Twin Fleet.
+- Step 1: the QB Unexported report lists S12289-20300 with "QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer." and the $100.00 payment with "Waiting for invoice S12289-20300 to be sent to QuickBooks. It is sent once that invoice is." → Verified/Passed (Screenshot 1)
+- Step 2: "Mark As Exported" on the invoice row, then "Mark As Exported" in the confirm window; the invoice is marked as exported → Verified/Passed (Screenshots 2, 3)
+- Step 3: after reloading, the S12289-20300 invoice row is gone; the $100.00 payment is still listed, not sent, with "Invoice S12289-20300 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported." (cut with "…" in the cell, full on hover) → Verified/Passed (Screenshots 4, 7)
+- Step 4: in QuickBooks, "BT-S17-11 Twin Fleet" lists only S12289-20273, its own earlier invoice: neither S12289-20300 nor a $100.00 payment → Verified/Passed (Screenshots 5, 6)
+- Note: the twin was made by renaming the customer inside QuickBooks (a ShopView rename also renames the QuickBooks customer); the set-up wording will be corrected.
