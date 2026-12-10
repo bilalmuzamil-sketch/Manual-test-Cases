@@ -7,6 +7,18 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (late) — Bill To: one-shot before data re-checked — ALL UNCHANGED; three asks open
+
+- **Done:** every staging before value re-read read-only and unchanged (record: `build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md`,
+  section "10 Dec 2026 — full re-check"); QuickBooks: our 11 invoices + DEP-4878 still unexported, S2-43583's QuickBooks copy taken 10 Dec
+  (`build/bill-to-bv/staging-before/chatgpt-qb-2026-12-10/`); IBS test C10000857 (https://tms.shopview.com/index.php?/cases/view/10000857)
+  corrected — the IBS number prints without the IBS connection (240 staging customers have one), new number 1228905.
+- **Ask P1 — portal mailbox:** a contact gets portal access only by email (contact window "Customer Portal Access" → set-password email).
+  Options (a) plus-addresses on his work mailbox · (b) a shared test mailbox (recommended) · (c) testers' own Google sign-in. Affects
+  C10000832–834, C10000837–839, C10005345, C10005521, C10005937, C10005938 and Vladimir's C10005188.
+- **Ask P2 — the staging portal test card** ("Pay the $25.00 with the test card"): not recorded anywhere in the repo.
+- **Ask P3 — fresh Bill To test-site sign-in:** for the 26 part-checked tests and C10005385's role wording.
+
 ## 2026-12-10 (evening) — Bill To: "are you done / are we 100% prepared?" answered from a fresh live read — NO to both
 - Test site (build unchanged, v26.48.3-eb29626): 301 of ours fully checked; 26 READY but "partly checked" (one part not seen on 9 Dec —
   16 the Reverse-stopping window, 5 the Credit Hold banner, 2 Convert to Billable, 1 each due maintenance / Move Customers / Remove as
