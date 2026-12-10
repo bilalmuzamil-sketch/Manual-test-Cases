@@ -1,0 +1,22 @@
+// seed10.mjs — 10 Dec 2026, Bill To run 62 section 10 (Receivables follow the Bill To): customers + work orders invoiced for EXACT totals (branch tax-exempt,
+// no shop supplies, one fixed-total line, invoiceExact — the owe() recipe), Bill To picked before invoicing. Fort Worth. Idempotent: seed10.json.
+// Not here (parts needed): S10-3 part sale credit (296752), S10-8 two-part credit (296757); S10-REL is a Staging after-release test (296758).
+import { session, customer, asset, workOrder, billTo, view, setCustomer, fixedLine, completeLines, invoiceExact, payFull, approve, EXEMPT } from './btapi.mjs'; import fs from 'fs';
+const a = await session(); const FN = 'seed10.json'; const S = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {}; const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
+const C = async (name, { exempt = true, payer } = {}) => { if (S[name]) return S[name]; const r = await customer(a, name); if (r.status !== 201) throw new Error('customer ' + name + ' ' + r.status); const o = { id: r.id };
+  if (exempt || payer) o.set = (await setCustomer(a, r.id, name, { shop_supplies_charge: 0, ...(payer ? { default_bill_to_company_id: S[payer].id } : {}) }, exempt ? EXEMPT : null)).status; S[name] = o; save(); return o; };
+const J = async (k, cust, { pay, amt, state = 'invoiced', paid } = {}) => { if (S[k]?.done) return S[k]; const c = S[cust]; const as = await asset(a, c.id, k + ' Unit'); const w = await workOrder(a, c.id, as.vehicle_id, as.contact_id); const o = { id: w.id };
+  if (pay) o.bt = await billTo(a, w.id, S[pay].id); if (state === 'approved') o.st = await approve(a, w.id); else { o.line = await fixedLine(a, w.id, amt); o.c = await completeLines(a, w.id); o.inv = await invoiceExact(a, w.id, amt); if (paid) o.pay = await payFull(a, w.id); }
+  const v = await view(a, w.id); Object.assign(o, { number: v.display_number, status: v.status, bill_to: v.bill_to_company_name, balance: v.invoice_balance, done: true }); S[k] = o; save(); console.log(k, JSON.stringify(o).slice(0, 200)); return o; };
+const R = async (k, f) => { try { await f(); } catch (e) { console.log(k, 'ERR', String(e).slice(0, 300)); } };
+await R('S10-1', async () => { await C('BT-S10-1 Branch'); await C('BT-S10-1 Payer'); await J('S10-1', 'BT-S10-1 Branch', { pay: 'BT-S10-1 Payer', amt: '210.00' }); });
+await R('S10-2', async () => { await C('BT-S10-2 Branch'); await C('BT-S10-2 Payer'); await J('S10-2', 'BT-S10-2 Branch', { pay: 'BT-S10-2 Payer', state: 'approved' }); });
+await R('S10-4', async () => { await C('BT-S10-4 Payer'); await C('BT-S10-4 Alpha Branch'); await C('BT-S10-4 Bravo Branch'); await J('S10-4-1', 'BT-S10-4 Alpha Branch', { pay: 'BT-S10-4 Payer', amt: '120.00' }); await J('S10-4-2', 'BT-S10-4 Bravo Branch', { pay: 'BT-S10-4 Payer', amt: '80.50' }); });
+await R('S10-5', async () => { await C('BT-S10-5 Branch'); await C('BT-S10-5 Payer'); await C('BT-S10-5 New Payer'); await J('S10-5', 'BT-S10-5 Branch', { pay: 'BT-S10-5 Payer', amt: '210.00' }); });
+await R('S10-6', async () => { await C('BT-S10-6 Branch'); await C('BT-S10-6 Payer'); await J('S10-6-1', 'BT-S10-6 Branch', { pay: 'BT-S10-6 Payer', amt: '100.00' }); await J('S10-6-2', 'BT-S10-6 Payer', { amt: '60.00' }); });
+await R('S10-7', async () => { await C('BT-S10-7 Solo'); await C('BT-S10-7 Payer'); await J('S10-7-a', 'BT-S10-7 Solo', { amt: '50.00' }); await J('S10-7-b', 'BT-S10-7 Solo', { amt: '70.00' }); await J('S10-7', 'BT-S10-7 Solo', { pay: 'BT-S10-7 Payer', amt: '90.00' }); });
+await R('S10-9', async () => { const NS = 'BT-S10-9 NorthernPlainsHeavyTruckandTrailerRepairServicesWest', SP = 'BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West', SC = 'BT-S10-9 A&B "Fleet" O\'Neil < 2 > Sons';
+  await C(NS); await C(SP); await C(SC); await C('BT-S10-9 Other Payer'); await J('S10-9-1', SP, { pay: NS, amt: '210.00' }); await J('S10-9-2', SC, { pay: NS, amt: '95.00', paid: true }); });
+await R('S10-10', async () => { await C('BT-S10-10 Original'); await C('BT-S10-10 New'); await J('S10-10', 'BT-S10-10 Original', { amt: '100.00' }); });
+await R('S10-11', async () => { await C('BT-S10-11 Payer One'); await C('BT-S10-11 Payer Two'); await C('BT-S10-11 Branch One', { payer: 'BT-S10-11 Payer One' }); await C('BT-S10-11 Branch Two', { payer: 'BT-S10-11 Payer Two' }); await J('S10-11', 'BT-S10-11 Branch One', { amt: '100.00' }); });
+console.log('done'); process.exit(0);

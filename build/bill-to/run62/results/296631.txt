@@ -1,0 +1,7 @@
+**Blocked at Step 2 (Screenshots 2 to 4)** — tested on the QA site qb1, 10 Dec 2026.
+- Step 1: work order BT-S3-10 (S12289-19990) shows status Paid, Bill To "BT-S3-10 Payer" → Verified/Passed (Screenshot 1)
+- **Step 2: the test needs "the work order's reopen action" to reopen the paid work order onto a new one. There is none: the three-dots menu has Audit Log, Timesheets and Print Work Order; the Finance tab's invoice menu has Reverse and Issue Credit; the Lines tab offers no "Split work order" on a paid work order → Blocked (Screenshots 2, 3, 4)**
+- Steps 3 to 7: cannot be reached.
+- The app itself has no reopen-onto-a-new-work-order action on this build (checked in the app's own page files): "Split work order" is switched off for invoiced and paid work orders, and Reverse puts the same work order back to Complete.
+- The PRD rule this test checks (S3-R7) reads: "Splitting a work order or part sale, or reopening a paid work order onto a new one, copies its Bill To to the new one." — it assumes a reopen action that this build does not have.
+- Question for the QA lead: is there a reopen action we should use (a feature flag, another screen), or should this test be retired? No ticket raised.

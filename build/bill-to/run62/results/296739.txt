@@ -1,0 +1,8 @@
+**Failed at Step 2 (Screenshot 2) and Step 4 (Screenshot 4).** Tested on the QA site qb1, 10 Dec 2026; "Location B" = South Dallas Service Center, Remit To "To this address" (the app has no "none" choice); legacy design on (Screenshot 5).
+- Title: legacy fills Remit Payment To with the shop's details when no Remit To is set → Failed (Screenshots 2, 4)
+- Step 1: the Finance tab shows work order BT-S8-21-1's invoice → Verified/Passed (Screenshot 1)
+- **Step 2: "Customer" (BT-S8-21 Customer, left) and "Bill To" (BT-S8-21 Payer, centered) print as expected, but "Remit Payment To" on the right holds only ", ," - not South Dallas Service Center's name and address → Failed (Screenshot 2)**
+- Step 3: the Finance tab shows work order BT-S8-21-2's invoice → Verified/Passed (Screenshot 3)
+- **Step 4: "Bill To" (BT-S8-21 Solo) is on the left with no Customer block, but "Remit Payment To" again holds only ", ," → Failed (Screenshot 4)**
+- Fails against: PRD Bill To v28, S8-R6: "Legacy design: the Customer block prints top left, the Bill To in the middle and Remit Payment To on the right. Remit Payment To always prints, filled with the shop's own details when no Remit To is set, as today."
+- Same fault as ticket SV-14079 (found at Fort Worth): https://shopview.atlassian.net/browse/SV-14079, status Open. Follow its status before re-testing.

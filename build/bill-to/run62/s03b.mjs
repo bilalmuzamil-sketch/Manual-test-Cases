@@ -1,0 +1,67 @@
+// s03b.mjs — 10 Dec 2026, Bill To run 62 section 03 leftovers (never run): 296629 split work order (Lines tab: tick "BT-S3-8 Line Two" → bar "Split work
+// order"), 296630 split part sale (two parts added on screen — the Add Part call is recorded to p03b-addpart.json — then tick part 2 → "Split Part Sale"),
+// 296631 paid work order: what the Lines bar and the Finance menu offer (no reopen action exists in the app's code — L0780), 296637 history mode (Audit Log →
+// "View snapshot" of an event after the Bill To pick), 296638 Declined work order: pick the payer. Records: seed03b.json. Usage: [ONLY=items] node s03b.mjs
+import { session, view } from './btapi.mjs'; import { ui } from './btui.mjs'; import fs from 'fs';
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const run = (i) => !ONLY.length || ONLY.includes(String(i));
+const a = await session(); const u = await ui(); const { p, snap, menuItems, norm, openJob } = u; const S = JSON.parse(fs.readFileSync('seed03b.json'));
+const facts = {}; const F = (item, step, v) => { (facts[item] ||= {})[step] = v; fs.writeFileSync(`ev/${item}/facts.json`, JSON.stringify(facts[item], null, 1)); };
+async function T(item, fn) { if (!run(item)) return; u.test(item); try { await fn(); } catch (e) { F(item, 'ERR', String(e).slice(0, 400)); await snap('error', [], 'error state'); } try { await p.keyboard.press('Escape'); } catch {} console.log(item, 'done', JSON.stringify(facts[item] || {}).slice(0, 200)); }
+const BT = () => p.locator('label').filter({ hasText: /^\s*Bill To/ }).first(); const AUTH = () => p.locator('text=Authorizer').first();
+const card = async () => norm(await AUTH().locator('xpath=ancestor::div[contains(@class,"q-card")][1]').innerText().catch(() => '')).slice(0, 300);
+const btTxt = async () => norm(await BT().innerText().catch(() => '(no Bill To field)'));
+const buttons = async () => p.locator('main button:visible, main .q-btn:visible').evaluateAll((es) => es.map((e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim()).filter(Boolean));
+const status = async () => norm(await p.locator('main .q-badge, main .status-badge, main [class*=status]').first().innerText().catch(() => ''));
+const lineRow = (name) => p.locator('main').locator('div, tr').filter({ hasText: name }).filter({ has: p.locator('.q-checkbox') }).last();
+// the line's tick box (data-test-id line_checkbox_<lineId>) only shows when the pointer is on the row: hover the line's name, then click (force)
+const tick = async (name) => { const r = lineRow(name); await p.locator('main').getByText(name).first().hover().catch(() => {}); await p.waitForTimeout(800); const cb = r.locator('.q-checkbox').first(); await cb.hover({ force: true }).catch(() => {}); await cb.click({ force: true }); await p.waitForTimeout(1500); return cb.getAttribute('aria-checked'); };
+const bar = () => p.locator('[data-test-id*=bulk], .bulk-action-bar, [class*=bulk-action]').first();
+
+await T(296629, async () => { const o = S['S3-8']; await openJob(`/workorders/${o.id}`); await p.waitForTimeout(2000);
+  F(296629, 1, { url: p.url(), lines: (await p.locator('main').innerText()).match(/BT-S3-8 Line (One|Two)/g), card: await card() }); await snap('wo', [{ loc: p.locator('text=BT-S3-8 Line One').first(), text: 'BT-S3-8 Line One' }, { loc: p.locator('text=BT-S3-8 Line Two').first(), text: 'BT-S3-8 Line Two' }], 'Work order BT-S3-8 - Lines');
+  F(296629, '2-tick', await tick('BT-S3-8 Line Two')); F(296629, '2-bar', await buttons()); await snap('ticked', [{ loc: p.locator('button').filter({ hasText: /Split work order/ }).first(), text: 'Split work order' }], 'Line Two ticked - the bar');
+  await p.locator('button').filter({ hasText: /Split work order/ }).first().click(); await p.waitForTimeout(2500); const dl = p.locator('.q-dialog:visible'); F(296629, '2-dialog', (await dl.allInnerTexts()).map(norm));
+  if (await dl.count()) { await snap('split-dialog', [{ loc: dl.last(), text: 'Split window' }], 'Split work order window'); await dl.last().locator('button').filter({ hasText: /^\s*(Split|Confirm|Yes|Create|OK|Save)/i }).last().click().catch(() => {}); await p.waitForTimeout(5000); }
+  F(296629, 2, { url: p.url(), toast: (await p.locator('.q-notification').allInnerTexts()).map(norm) }); await snap('after-split', [{ loc: p.locator('.q-notification').first(), text: 'After the split' }], 'After Split');
+  const W = await view(a, o.id); const kids = await a.call(`/api/work-orders/${o.id}/history?per_page=50`); F(296629, 'history', JSON.stringify(kids.j).slice(0, 1500));
+  let nid = (JSON.stringify(kids.j).match(/"splitWorkOrderId":"([0-9a-f-]{36})"/) || [])[1]; F(296629, 'newId', nid);
+  if (nid) { await openJob(`/workorders/${nid}`); await p.waitForTimeout(2000); F(296629, 3, { url: p.url(), main: norm((await p.locator('main').innerText()).slice(0, 600)) }); await snap('new-wo', [{ loc: p.locator('text=BT-S3-8 Line Two').first(), text: 'Holds BT-S3-8 Line Two' }, { loc: p.locator('text=BT-S3-8 Shop').first(), text: 'For BT-S3-8 Shop' }], 'The new work order');
+    F(296629, 4, { bt: await btTxt(), card: await card() }); await snap('new-card', [{ loc: BT(), text: 'Bill To' }], 'The new work order - Customer card'); }
+  await openJob(`/workorders/${o.id}`); await p.waitForTimeout(2000); F(296629, 5, { lines: (await p.locator('main').innerText()).match(/BT-S3-8 Line (One|Two)/g) }); await snap('orig', [{ loc: p.locator('text=BT-S3-8 Line One').first(), text: 'Holds BT-S3-8 Line One' }], 'Work order BT-S3-8 again');
+  F(296629, 6, { bt: await btTxt() }); await snap('orig-card', [{ loc: BT(), text: 'Bill To' }], 'Work order BT-S3-8 - Customer card'); });
+
+await T(296630, async () => { const o = S['S3-9']; const calls = []; p.on('request', (r) => { if (/part\/make-request|part-sales/.test(r.url()) && r.method() === 'POST') calls.push({ url: r.url().replace(/https:\/\/[^/]+/, ''), body: r.postData() }); });
+  await openJob(`/parts/part-sale/${o.id}/part-requests`); await p.waitForTimeout(2000);
+  for (const k of [1, 2]) { await p.locator('main button').filter({ hasText: /Add Part/ }).first().click(); await p.waitForTimeout(2500); const d = p.locator('.q-dialog:visible').last(); F(296630, `add${k}-dialog`, { labels: await d.locator('label').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim())), text: norm(await d.innerText()).slice(0, 400) }); await snap(`add${k}`, [{ loc: d, text: 'Add Part window' }], `Add Part (${k})`);
+    const inp = d.locator('label').filter({ hasText: /Part/ }).first().locator('input'); await inp.click().catch(() => {}); await inp.fill('a').catch(() => {}); await p.waitForTimeout(3000); const opts = await menuItems(); F(296630, `add${k}-opts`, opts.slice(0, 6));
+    await p.locator('.q-menu:visible .q-item').nth(k + 1).click().catch(() => {}); await p.waitForTimeout(2000); await snap(`add${k}-picked`, [{ loc: d, text: 'Part picked' }], `Add Part (${k}) - part picked`);
+    // the window ends with an Inventory table (Bin, Quantity in stock, Amount): the Amount must be filled, then "Save & Close" (p03b, 10 Dec)
+    await d.locator('input').last().fill('1').catch(() => {}); await p.waitForTimeout(600); await d.locator('button').filter({ hasText: /Save & Close/ }).last().click().catch(() => {}); await p.waitForTimeout(4000);
+    F(296630, `add${k}-after`, { dialogs: await p.locator('.q-dialog:visible').count(), toasts: (await p.locator('.q-notification').allInnerTexts()).map(norm) }); if (await p.locator('.q-dialog:visible').count()) await p.keyboard.press('Escape').catch(() => {}); }
+  fs.writeFileSync('p03b-addpart.json', JSON.stringify(calls, null, 1)); await openJob(`/parts/part-sale/${o.id}/part-requests`); await p.waitForTimeout(2000);
+  F(296630, 1, { main: norm((await p.locator('main').innerText()).slice(0, 900)) }); await snap('ps', [{ loc: p.locator('main .q-checkbox').first(), text: 'Part lines' }], 'Part sale BT-S3-9 - parts');
+  const cbs = p.locator('main .q-checkbox'); F(296630, 'boxes', await cbs.count()); await cbs.nth(Math.min(2, (await cbs.count()) - 1)).click().catch(() => {}); await p.waitForTimeout(1500); F(296630, '2-bar', await buttons());
+  await snap('ticked', [{ loc: p.locator('button').filter({ hasText: /Split Part Sale/ }).first(), text: 'Split Part Sale' }], 'Part 2 ticked - the bar'); });
+
+await T(296631, async () => { const o = S['S3-10']; await openJob(`/workorders/${o.id}`); await p.waitForTimeout(2000); F(296631, 1, { status: (await view(a, o.id)).status, card: await card() }); await snap('paid', [{ loc: p.locator('text=Paid').first(), text: 'Paid' }], 'Work order BT-S3-10 - Paid');
+  const cb = p.locator('main .q-checkbox'); F(296631, 'boxes', await cb.count()); if (await cb.count()) { await cb.last().click().catch(() => {}); await p.waitForTimeout(1500); } F(296631, '2-bar', await buttons()); await snap('tick', [{ loc: p.locator('main .q-checkbox').last(), text: 'Line ticked' }], 'Paid work order - a line ticked');
+  await p.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await p.waitForTimeout(1200); F(296631, '2-menu', await menuItems()); await snap('menu', [{ loc: p.locator('.q-menu:visible').last(), text: 'Work order menu' }], 'The three-dots menu'); await p.keyboard.press('Escape');
+  await p.locator('.q-tab', { hasText: 'Finance' }).first().click(); await p.waitForTimeout(3000); const k = p.locator('main i:visible').filter({ hasText: /^more_vert$/ }); await k.last().click(); await p.waitForTimeout(1200); F(296631, '2-fin', await menuItems()); await snap('fin-menu', [{ loc: p.locator('.q-menu:visible').last(), text: 'Finance menu' }], 'Finance tab - the invoice menu'); });
+
+for (const [item, key, name] of [[296637, 'S3-16-1', 'BT-S3-16 Payer'], ['296637-2', 'S3-16-2', null]]) await T(item, async () => { const o = S[key]; await openJob(`/workorders/${o.id}`); await p.waitForTimeout(2000);
+  await p.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await p.waitForTimeout(1200); await p.locator('.q-menu:visible .q-item').filter({ hasText: 'Audit Log' }).first().click(); await p.waitForTimeout(3500);
+  const d = p.locator('.q-dialog:visible').last(); const rows = await d.locator('tbody tr, .q-item').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim())); F(item, 'log', rows.slice(0, 20)); await snap('log', [{ loc: d, text: 'Work Order Log' }], `${o.number} - Audit Log`);
+  // "View snapshot" is only the TOOLTIP of a clock icon (data-test-id snapshot_icon), shown on rows the server marks snapshotAvailable (AuditLogDialog code, 10 Dec)
+  const rowsWithIcon = await d.locator('tbody tr').evaluateAll((es) => es.map((e) => ({ t: e.innerText.replace(/\s+/g, ' ').trim().slice(0, 80), icon: !!e.querySelector('[data-test-id=snapshot_icon]') }))); F(item, 'snapshots', rowsWithIcon);
+  const lr = d.locator('tbody tr').filter({ hasText: /Line created/ }).filter({ has: p.locator('[data-test-id=snapshot_icon]') }).first(); const tgt = (await lr.count()) ? lr.locator('[data-test-id=snapshot_icon]').first() : d.locator('[data-test-id=snapshot_icon]').first();
+  await tgt.hover().catch(() => {}); await p.waitForTimeout(800); await snap('log-hover', [{ loc: tgt, text: 'View snapshot' }], 'Audit Log - the snapshot icon');
+  await tgt.click(); await p.waitForTimeout(5000); F(item, 1, { url: p.url(), banner: norm((await p.locator('main').innerText()).slice(0, 500)) }); await snap('history', [{ loc: p.locator('main').getByText(/history|snapshot|version/i).first(), text: 'History mode' }], `${o.number} - earlier version (history mode)`);
+  F(item, 2, { bt: await btTxt(), card: await card() }); await snap('card', [{ loc: BT(), text: 'Bill To' }, { loc: AUTH(), text: 'Authorizer' }], 'Customer card in history mode');
+  if (name) { const bb = await BT().boundingBox(); if (bb) { await p.mouse.move(bb.x + 30, bb.y + bb.height / 2); await p.waitForTimeout(4000); } F(item, 3, norm(await p.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts().then((t) => t.join(' | ')).catch(() => ''))); await snap('hover', [{ loc: BT(), text: 'Pointer on Bill To' }], 'Hover on Bill To');
+    await BT().click().catch(() => {}); await p.waitForTimeout(2500); F(item, 4, { menus: await menuItems(), toasts: (await p.locator('.q-notification').allInnerTexts()).map(norm), bt: await btTxt() }); await snap('click', [{ loc: BT(), text: 'After clicking Bill To' }], 'After clicking Bill To'); } });
+
+await T(296638, async () => { const o = S['S3-17']; await openJob(`/workorders/${o.id}`); await p.waitForTimeout(2000); F(296638, 1, { status: (await view(a, o.id)).status, head: norm((await p.locator('main').innerText()).slice(0, 300)) }); await snap('declined', [{ loc: p.locator('text=Declined').first(), text: 'Declined' }], 'Work order BT-S3-17');
+  F(296638, 2, { bt: await btTxt() }); await snap('card', [{ loc: BT(), text: 'Bill To' }], 'Customer card');
+  await BT().click(); await p.waitForTimeout(2000); await BT().locator('input').fill('BT-S3-17 Payer'); await p.waitForTimeout(2500); F(296638, '3-list', await menuItems()); await p.locator('.q-menu:visible .q-item').filter({ hasText: 'BT-S3-17 Payer' }).first().click(); await p.waitForTimeout(3000);
+  F(296638, 3, { bt: await btTxt(), api: (await view(a, o.id)).bill_to_company_name, toasts: (await p.locator('.q-notification').allInnerTexts()).map(norm) }); await snap('picked', [{ loc: BT(), text: 'Bill To' }], 'After picking BT-S3-17 Payer'); });
+await u.close?.(); process.exit(0);
