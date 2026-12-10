@@ -1,0 +1,9 @@
+{
+ "expected": [
+  [
+   "<li>&#34;BT-S10-8 Branch&#34; shows sales of $260.00 ($300.00 \u2212 $40.00).</li><li>&#34;BT-S10-8 Payer&#34; still has no row, or a row with $0.00: the credit did not reduce its sales.</li></ul>",
+   "<li>&#34;BT-S10-8 Branch&#34; still shows sales of $300.00: Sales By Customer does not take credits off sales, for any customer, as today.</li><li>&#34;BT-S10-8 Payer&#34; still has no row, or a row with $0.00: the credit is not counted against the payer.</li><li>Source: Bill To PRD v29, Story 10, S10-R8: &#34;A credit issued from an invoice created after release belongs to that invoice&#039;s customer, never the payer, wherever credits are counted. No report changes how it counts credits.&#34; Chris Ward, Bill To question sheet, question 39, 10 Dec 2026: &#34;Nowhere new. Sales By Customer stays as today. S10-R8 only means the credit belongs to the work customer, not the payer, wherever credits are counted.&#34;</li></ul>"
+  ]
+ ],
+ "title": "A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer"
+}

@@ -1,0 +1,8 @@
+**Blocked at Step 8 (Screenshot 7)** — tested on the QA site qb1, 10 Dec 2026. This replaces the earlier Failed result: there is no product fault to report here; the test's step 8 cannot show the message it expects.
+- What the test checks: a payment taken in a window opened before the invoice moved to another payer is refused with "This payment can only be applied to invoices billed to BT-S10-5 Payer." (PRD v28, M3 / S10-R5).
+- Steps 1-7: invoice ticked, payment window opened, invoice reversed in tab 2, Bill To changed to "BT-S10-5 New Payer", invoiced again, Cash picked → Verified/Passed (Screenshots 1-6)
+- **Step 8: the payment is refused, but with "Could not find all transactions for payment." and "There was an error creating the payment. Please try again." → not the message the test expects (Screenshots 7, 8)**
+- Why: reversing the invoice removes the invoice the open window points at; invoicing again makes a new one. The server stops at "invoice not found" before it ever checks who the invoice is billed to. So step 8 can never show the expected message this way.
+- The rule itself works: a payment from BT-S10-5 Payer's account applied straight to the new invoice (billed to BT-S10-5 New Payer) is refused with exactly "This payment can only be applied to invoices billed to BT-S10-5 Payer." → Passed (Screenshot 11)
+- Steps 9-10: no payment recorded, the invoice still shows Balance $210.00 → Verified/Passed (Screenshots 9, 10)
+- No ticket: the product refuses the payment correctly; what needs attention is the test's step 8 route. The expected result is left as written; the QA lead decides how the test should reach this message.

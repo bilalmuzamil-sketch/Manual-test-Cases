@@ -1,6 +1,12 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 18:10 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+**Updated:** 10 Dec 2026 19:50 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+
+## NOW (10 Dec ~19:50 UTC) — working through the QA lead's ten rulings
+- Done: Q4 296814 reworded + Passed (91456) · Q10 296598 reworded + Passed (91455) · Q7 296712 and Q9 296728 retired (Skipped, 91453/91454) · Q5/Q6 questions 42/43 on Chris's sheet · Q2 296754/296759 step reworded to Chris Q37 + Passed (91458/91459) · Q3 296757 title + step 4 reworded to Chris Q39; step 3 Blocked (91457): the $40 credit CM12289-4401 sits on the PAYER's account while PRD v29 S10-R8 says "never the payer" → put to the QA lead (Rule 149). · Q8 296716: tech plan D20 says no refusal; a stale page invoices the current Bill To → build right, test wrong → ask his word to correct Expected.
+- 18 retests posted (16 Passed; 296887 Failed SV-14092; 296796 Failed heading shift, no ticket); tickets SV-14072/77/80/81 commented; prefixes synced.
+- NEXT: Q1 — rewrite the 15 invoiced Change Customer tests to Chris Q36 (reverse first) and run them; then list every older test passed on the QA lead's decision (Rule 114(d)) and ask how he wants them approved (one at a time per the 12 Oct rule, or as a batch per his 10 Dec words).
+- Rewrite tool: run62/rewrites-2026-12-10/edit_case.py (before/after copies kept).
 
 ## QA lead, 10 Dec ~18:30 UTC — "Go with your recommendations for all ten" (OPEN-QUESTIONS-2026-12-10.md)
 - Q1 (A) rewrite the 15 invoiced Change Customer tests to Chris Q36 (reverse first, change, invoice again) and run · Q2 (A) 296754/296759 step to the server check, Passed with proof · Q3 (A) 296757 Expected to Chris Q39, run · Q4 (A) 296814 Passed with the sideways-scroll note · Q5 (A) question to Chris for 296631 · Q6 (A) question to Chris for 296703/296711 · Q7 (A) retire 296712 · Q8 (A) judge 296716 against tech plan D20 (uploaded: D20 = no refusal, a stale page invoices the current Bill To → build right, test wrong) · Q9 (A) retire 296728 · Q10 (A) 296598 Expected line to PRD S3-R3, Passed. This is his 114(c) instruction for exactly these named cases.

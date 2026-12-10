@@ -1,13 +1,13 @@
-**Blocked at Step 11 (Screenshot 11)** — tested on the QA site qb1, 10 Dec 2026, window 1536 pixels wide.
-- **Step 11: the expected toast "This payment can only be applied to invoices billed to BT-S10-9 NorthernPlainsHeavyTruckandTrailerRepairServicesWest." cannot be reached from the screen: the payment is refused with "Could not find all transactions for payment." and "There was an error creating the payment. Please try again." (both toasts stay inside the screen). Reversing the invoice removes the one the open payment window points at, so the server stops before it checks who the invoice is billed to. Put to the Product Owner as question 37 on the Bill To question sheet; this step waits on that answer → Blocked (Screenshot 11)**
-- Title: long names stay inside the Invoices tab cells → Passed (Screenshots 1, 2)
-- Step 1: at 1536 px, only S12289-20004 is listed; every column header shows without scrolling sideways (the page does not scroll sideways); "BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West" stays inside its Customer cell and does not cover Memo → Verified/Passed (Screenshot 1)
+Passed (QA site qb1, 10 Dec 2026, build v26.48.3-eb29626, window 1536 pixels wide). Step 11 was reworded on the QA lead's decision of 10 Dec 2026, following Chris Ward's answer to question 37: the "This payment can only be applied to…" words are a check inside the system that staff never see on screen. A tester now passes it from the steps alone.
+- Title: long names stay inside the Invoices tab cells and the payment toasts → Verified/Passed (Screenshots 1, 2, 11)
+- Step 1: at 1536 px, only S12289-20004 is listed; every column header shows without scrolling sideways; "BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West" stays inside its Customer cell and does not cover Memo → Verified/Passed (Screenshot 1)
 - Step 2: Open only off: S12289-20006 is listed too, its customer "BT-S10-9 A&B "Fleet" O'Neil < 2 > Sons" shown exactly as typed and inside its cell; no header moved → Verified/Passed (Screenshot 2)
 - Step 3: Open only on: only S12289-20004, the Customer column still shows, no header moved → Verified/Passed (Screenshot 3)
 - Step 4: S12289-20004 ticked → Verified/Passed (Screenshot 4)
-- Step 5: New Customer Payment lists S12289-20004, $210.00 → Verified/Passed (Screenshot 5)
+- Step 5: "New Customer Payment" lists S12289-20004, $210.00 → Verified/Passed (Screenshot 5)
 - Step 6: Reverse answered yes; the work order is Complete → Verified/Passed (Screenshots 6, 7)
 - Step 7: Bill To shows the long payer's name and is not locked → Verified/Passed (Screenshot 8)
 - Step 8: Bill To reads "BT-S10-9 Other Payer" → Verified/Passed (Screenshot 9)
 - Step 9: Create Invoice: the work order is Invoiced again → Verified/Passed (Screenshot 10)
 - Step 10: Cash picked → Verified/Passed (Screenshot 11)
+- Step 11: the payment is not taken: error messages show instead of a payment confirmation, and both stay inside their toasts, nothing past an edge or off the screen → Verified/Passed (Screenshot 11)
