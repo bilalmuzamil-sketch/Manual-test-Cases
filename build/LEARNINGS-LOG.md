@@ -1073,3 +1073,9 @@
 - The service ROW's ⋮ menu: Mark complete · Create work order · Pause · (Undo complete) · Edit for this unit · Remove from this unit. "Edit for this unit" has NO last-service date. To make it due: **Mark complete** → "Reset date" (MM/DD/YYYY) in the past → the row reads "Overdue".
 - "Create work order" (row ⋮) opens the new work order straight away (with the usual New Line window). `run62/s03m.mjs`.
 - #maintenance #qb1 #bill-to → L0785
+
+## L0786 — 2026-12-10 — qb1: an asset changes owner by "Add To Customer" (duplicate VIN), not by Edit Asset; fetch_chunks.py (Bill To section 14)
+- Edit Asset has no owner/contact field, and its save `POST /api/vehicles/change?changeAll=1` answers **500** when sent with another `company_id`.
+- The app's route (found by grepping the page code: `VehicleDuplicateWarningDialog` / "Error switching asset"): on the NEW owner's page → Assets → **New Asset** → Contact + Make + the EXISTING VIN → Save → "Warning! The VIN/Serial # … already exists for another customer … Would you like to add the existing asset to this customer too?" → **Add To Customer** → the button relabels **"Are You Sure?"** → click again. It fires `POST /api/vehicles/create` `{company_id: NEW, customer_id: NEW's contact, vin: EXISTING, unit, maker_name, vehicle_maker_id, shouldChangeAll: false, …}` and the asset then belongs to BOTH customers (`p52_switch.mjs`; seeding `seed14.mjs addOwner`).
+- `run62/fetch_chunks.py` downloads all ~1,214 page scripts of a QA site into /tmp/claude-0/qb1js/ for grep (L0780 method as a tool).
+- #bill-to #asset #owner #vin #chunks → L0786

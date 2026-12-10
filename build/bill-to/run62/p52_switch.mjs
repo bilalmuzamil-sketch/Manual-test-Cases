@@ -18,7 +18,7 @@ await lab(/Unit/).locator('input').fill('ZZ p52 unit').catch(() => {});
 await lab(/VIN/).locator('input').fill(vin); await lab(/VIN/).locator('input').press('Tab'); await p.waitForTimeout(4000); await shot('vin');
 o.dlg2 = (await p.locator('.q-dialog:visible').allInnerTexts()).map(norm).map((t) => t.slice(0, 600));
 for (let i = 0; i < 4; i++) { const all = await p.locator('.q-dialog:visible').count(); if (!all) break; const txt = norm(await d().innerText()); o['step' + i] = txt.slice(0, 700); await shot('dlg' + i);
-  const b = d().locator('button:enabled').filter({ hasText: /Switch|Move|Use this|Use existing|Transfer|Yes|Confirm|Continue|Select/i }).first(); if (await b.count()) { o['click' + i] = norm(await b.innerText()); await b.click(); await p.waitForTimeout(4000); continue; }
+  const b = d().locator('button:enabled').filter({ hasText: /Are You Sure|Add To Customer|Switch|Move|Use this|Use existing|Transfer|Yes|Confirm|Continue|Select/i }).first(); if (await b.count()) { o['click' + i] = norm(await b.innerText()); await b.click(); await p.waitForTimeout(4000); continue; }
   const rad = d().locator('.q-radio, [role=radio]').first(); if (await rad.count() && !o['radio' + i]) { o['radio' + i] = true; await rad.click(); await p.waitForTimeout(1000); continue; }
   const s = d().locator('button:enabled').filter({ hasText: /^\s*Save\s*$/ }).last(); if (await s.count()) { o['save' + i] = true; await s.click(); await p.waitForTimeout(4000); continue; } break; }
 o.reqs = reqs; o.after = { A: await list(P.A), B: await list(P.B) }; fs.writeFileSync('p52/out.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1).slice(0, 5000)); for (let i = 0; i < 3; i++) await p.keyboard.press('Escape'); await u.close?.(); process.exit(0);

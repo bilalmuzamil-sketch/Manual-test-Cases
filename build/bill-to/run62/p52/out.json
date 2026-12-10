@@ -23,11 +23,21 @@
  "step0": "New Asset close Contact * ZZ Bcontact58010 arrow_drop_down VIN/Serial # car_rental Year Make * arrow_drop_down Model arrow_drop_down Trim Engine Drivetrain Unit Type arrow_drop_down Mileage Engine Hours Licence Plate Color Notes Save",
  "save0": true,
  "step1": "Warning! close The VIN/Serial # you are trying to choose, ZZBT881859143, already exists for another customer. Customer: ZZ BT owner p50 A 58010 Year: 2020 Make: WESTERN STAR Model: Unit number: ZZ p50 unit 58010 Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add To Customer",
- "reqs": [],
+ "click1": "Add To Customer",
+ "step2": "Warning! close The VIN/Serial # you are trying to choose, ZZBT881859143, already exists for another customer. Customer: ZZ BT owner p50 A 58010 Year: 2020 Make: WESTERN STAR Model: Unit number: ZZ p50 unit 58010 Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Are You Sure?",
+ "click2": "Are You Sure?",
+ "reqs": [
+  {
+   "url": "/api/vehicles/create",
+   "body": "{\"company_id\":\"59597f20-8dd2-4297-8dc4-f2a0f0bebb9f\",\"customer_id\":\"0f238d2e-6de0-4914-b394-20d39661f7ed\",\"engine_hours\":\"\",\"maker_name\":\"WESTERN STAR\",\"mileage\":\"\",\"notes\":null,\"pin_notes\":false,\"unit\":\"ZZ P52 UNIT\",\"vehicle_id\":null,\"vehicle_maker_id\":\"0464fbc6-ee61-4546-8ad7-4f49626c07a3\",\"vehicle_type_id\":null,\"vin\":\"ZZBT881859143\",\"shouldChangeAll\":false}"
+  }
+ ],
  "after": {
   "A": [
    "ZZ p50 unit 58010|ZZBT881859143"
   ],
-  "B": []
+  "B": [
+   "ZZ p50 unit 58010|ZZBT881859143"
+  ]
  }
 }
