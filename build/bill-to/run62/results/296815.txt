@@ -1,0 +1,15 @@
+Failed at Step 10 (Screenshot 14).
+- Title: a payment on a held invoice waits on the Unexported report and is sent with the invoice → Verified/Passed once the invoice was exported a second time (Screenshots 6, 15, 17, 18)
+- Step 1: work order BT-S17-9 (S12289-20301) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 1)
+- Step 2: the invoice S12289-20301 is created, $100.00, billed to "BT-S17-9 Twin Fleet" → Verified/Passed (Screenshot 2)
+- Step 3: a $100.00 payment from "BT-S17-9 Twin Fleet" is recorded and the invoice is paid → Verified/Passed (Screenshots 3, 4, 5)
+- Step 4: the report lists S12289-20301 with "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer." and the $100.00 payment with "Waiting for invoice S12289-20301 to be sent to QuickBooks. It is sent once that invoice is." → Verified/Passed (Screenshot 6)
+- Step 5: the QuickBooks customer "BT-S17-9 Twin Fleet" has neither S12289-20301 nor a $100.00 payment → Verified/Passed (Screenshots 7, 8)
+- Steps 6–9: the customer page opens, the Edit Customer window opens, the name reads "BT-S17-9 Payer Unique", and after Save the page shows it → Verified/Passed (Screenshots 9–12)
+- **Step 10: "The invoice is sent with no error" → Failed (Screenshots 13, 14): after Export the report shows S12289-20301 again with "An application error has occurred while processing your request : System Failure Error: {0}." and the payment still waiting.**
+- Step 10, second try: pressing Export a second time sent the invoice with no error → noted (Screenshot 15)
+- Step 11: after the second Export neither S12289-20301 nor its $100.00 payment is listed → Verified/Passed (Screenshot 15)
+- Step 12: QuickBooks has S12289-20301 on the customer "BT-S17-9 Payer Unique", PAID by the $100.00 payment; "BT-S17-9 Twin Fleet" still has neither (only its older invoice S12289-20271) → Verified/Passed (Screenshots 16–20)
+- Fails against: this test's own expected result for step 10 ("The invoice is sent with no error.").
+- No ticket yet: the same "System Failure" comes back the first time ANY invoice needs a brand-new QuickBooks customer, with or without a Bill To, here and on Staging; the second Export always works. Put to the QA lead first.
+- Note: one "Customer Update" row stays on the report for "BT-S17-9 Payer Unique": after the rename ShopView tried to link it to the QuickBooks customer still named "BT-S17-9 Twin Fleet" and was refused because another ShopView customer is linked to it (Screenshot 15).

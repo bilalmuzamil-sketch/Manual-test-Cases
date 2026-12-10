@@ -10,7 +10,7 @@ export async function qb(OUT, PICK = 'QA 1 CA') { // OUT may be replaced per tes
   // shot(tag): picture in OUT. With setNumbering(u) (a btui test) the picture takes the test's next Screenshot number and joins its marks.json
   // (marks: [{ text: string|RegExp, kind, label }] boxed at 1x) so annotate.py banners it; the file stays QB-*.png (git-ignored, TMS only).
   let U = null; const setNumbering = (ui) => { U = ui; OUT = ui.dirOf().replace(/\/$/, ''); };
-  const shot = async (tag, title = '', marks = []) => { const k = U ? U.next() : ++n; const f = U ? `${OUT}/QB-${k}-${tag}.png` : `${OUT}/QB-${String(k).padStart(2, '0')}-${tag}.png`;
+  const shot = async (tag, title = '', marks = []) => { tag = String(tag).replace(/[^\w.-]+/g, '_'); /* 10 Dec: no spaces in file names (a shell list split them; 4 pictures of 296815 failed to attach) */ const k = U ? U.next() : ++n; const f = U ? `${OUT}/QB-${k}-${tag}.png` : `${OUT}/QB-${String(k).padStart(2, '0')}-${tag}.png`;
     const mk = []; for (const m of marks) { const loc = m.sel ? p.locator(m.sel) : typeof m.text === 'string' ? p.getByText(m.text, { exact: false }) : p.getByText(m.text); let b = null;
       for (const l of await loc.all().catch(() => [])) { const bb = await l.boundingBox().catch(() => null); if (bb && bb.width > 0 && bb.y >= 0 && bb.y < 900) { b = [bb.x, bb.y, bb.width, bb.height].map(Math.round); if (m.last !== true) break; } }
       mk.push(b ? { b, kind: m.kind || 'good', text: m.label } : { b: null, kind: m.kind || 'good', text: m.label, missing: true }); }

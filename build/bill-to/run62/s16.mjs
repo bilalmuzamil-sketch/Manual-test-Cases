@@ -106,6 +106,11 @@ const T = {
     const q = await qInv(inv.number, true, { detailMarks: [{ sel: CUST_INPUT, label: 'Customer: BT-S17-9 Payer Unique' }, { text: /PAID|Paid|Balance due/i, label: 'balance' }] }); F('s12d', { found: q.found, listCustomer: q.listCustomer, listAmount: q.listAmount, customer: q.customer, total: q.total, url: q.url, detail: (q.detailText || '').slice(0, 600) });
     const r = await Q.customerById('100000515', { title: 'QuickBooks customer "BT-S17-9 Payer Unique": the invoice and the $100.00 payment' }); F('s12rec', { hasInv: r.text.includes(inv.number), pay: /Payment/.test(r.text), text: r.text.slice(0, 1500) });
     const c2 = await Q.customer('BT-S17-9 Twin Fleet', { detailTitle: 'QuickBooks customer "BT-S17-9 Twin Fleet" still has neither' }); F('s12bd', { has: (c2.detailText || '').includes(inv.number), text: (c2.detailText || '').slice(0, 1500) }); },
+  async '296815e'() { // 10 Dec ~15:15 UTC: screen picture of the report after the SECOND Export (the earlier one, picture 24, caught the wrong location)
+    F('s11e', await unexported('QB Unexported report after the second Export: the invoice and its payment are gone; one "Customer Update" row is left', [
+      { match: IR('S12289-20301'), absent: true, label: 'invoice S12289-20301 no longer listed' },
+      { match: 'Waiting for invoice S12289-20301', absent: true, label: 'its $100.00 payment no longer listed' },
+      { match: /Customer Update\s*BT-S17-9 Payer Unique/, label: 'left over: "Customer Update" for BT-S17-9 Payer Unique' }])); },
   async 296812() { const k1 = 'BT-S17-8-1', k2 = 'BT-S17-8-2';
     F('s1', await fin(k1, `Work order BT-S17-8-1 (${S[k1].number}), Finance tab: "Create Invoice"`)); const i1 = await createInvoice(k1, 'Invoice created, billed to "BT-S17-8 Twin Fleet"'); F('s2', i1);
     F('s3', await fin(k2, `Work order BT-S17-8-2 (${S[k2].number}), Finance tab: "Create Invoice"`)); const i2 = await createInvoice(k2, 'Invoice created ($80.00, BT-S17-8 Twin Fleet bills itself)'); F('s4', i2);
