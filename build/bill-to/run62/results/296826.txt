@@ -1,0 +1,13 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because after renaming the payer and the branch and changing the payer's term, the invoice CSV shows the payer's new name, the term and branch name saved on the invoice, and a blank "Service Customer" for the self-billed invoice.
+- Title: the invoice CSV shows the payer's current name and the saved term and customer → Passed (Screenshot 8)
+- Step 1: the customer page of "BT-S19-5 Payer" opens → Verified/Passed (Screenshot 1)
+- Step 2: the Edit Customer window opens → Verified/Passed (Screenshot 2)
+- Step 3: the name field reads "BT-S19-5 Payer Renamed" → Verified/Passed (Screenshot 2)
+- Step 4: Credit Terms reads "Due on Receipt" (the other term) → Verified/Passed (Screenshot 2)
+- Step 5: the window closes and the page shows "BT-S19-5 Payer Renamed" → Verified/Passed (Screenshot 3)
+- Step 6: the customer page of "BT-S19-5 Branch" opens → Verified/Passed (Screenshot 4)
+- Step 7: the Edit Customer window opens → Verified/Passed (Screenshot 5)
+- Step 8: the name field reads "BT-S19-5 Branch Renamed" → Verified/Passed (Screenshot 5)
+- Step 9: the window closes and the page shows "BT-S19-5 Branch Renamed" → Verified/Passed (Screenshot 6)
+- Step 10: Reports → Export Reports → "Customer Invoice", today → the CSV downloads → Verified/Passed (Screenshot 7)
+- Step 11: the last heading is "Service Customer"; S12289-20145 (BT-S19-5a): "BT-S19-5 Payer Renamed" under Customer, "COD" under Terms, "BT-S19-5 Branch" under Service Customer; S12289-20146 (BT-S19-5b): "BT-S19-5 Solo" under Customer, blank under Service Customer → Verified/Passed (Screenshot 8)

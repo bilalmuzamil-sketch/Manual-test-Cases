@@ -1,0 +1,5 @@
+Passed (tested on the QA site qb1, 10 Dec 2026), because the invoice CSV keeps the long name and the name with symbols whole, each in its own "Service Customer" cell, with every value under its heading.
+- Title: the invoice CSV export keeps long and unusual customer names whole in their cells → Passed (Screenshot 2)
+- Step 1: Reports → Export Reports → Report Name "Customer Invoice", Date Range "Custom" 12/10/2026 to 12/10/2026 → Export: the file customer_invoice.csv downloads → Verified/Passed (Screenshot 1)
+- Step 2: S12289-20147 (BT-S19-6a): "BT-S19-6 Payer" under Customer, "BT-S19-6 Northern Plains Heavy Truck and Trailer Repair Services West" whole under Service Customer; S12289-20148 (BT-S19-6b): "BT-S19-6 Payer" under Customer, "BT-S19-6 Symbols A&B O'Neil <Parts> "Fleet"" exactly as saved under Service Customer (& ' < > and " as typed, no codes); every row has 16 values for the 16 headings → Verified/Passed (Screenshot 2)
+Note: the New Customer window accepted the symbols name with all five characters, so none was left out.
