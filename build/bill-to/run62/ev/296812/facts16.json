@@ -14,5 +14,73 @@
   "invoice_id": "4d10b1f4-ddaf-4e3b-9499-ee471c41c359",
   "bill_to": "BT-S17-8 Twin Fleet"
  },
- "s3": 1
+ "s3": 1,
+ "s4": {
+  "rounds": [
+   "createInvoice",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym"
+  ],
+  "status": "Invoiced",
+  "number": "S12289-20306",
+  "total": "80.00",
+  "balance": 80,
+  "invoice_id": "b1f6f9cd-2a16-4eac-84bb-54b226d6857b",
+  "bill_to": null
+ },
+ "s5": {
+  "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo No. Date arrow_drop_up Due Balance Payment S12289-20306 Today Today $80.00 $ Amount to credit: $ Payment amount: $80.00 Make Payment",
+  "toasts": [],
+  "open": 0,
+  "bal": 0
+ },
+ "s6api": [
+  {
+   "type": "customer_invoice_create",
+   "number": "S12289-20305",
+   "reason": "QuickBooks customer BT-S17-8 Twin Fleet is already linked to another ShopView customer."
+  },
+  {
+   "type": "customer_invoice_create",
+   "number": "S12289-20303",
+   "reason": "An application error has occurred while processing your request : System Failure Error: {0}."
+  }
+ ],
+ "s6": [
+  {
+   "match": "/Invoice Create\\s*S12289-20305/",
+   "rows": 1,
+   "text": "Today Invoice Create S12289-20305 BT-S17-8 Twin Fleet QuickBooks customer BT-S17-8 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "ok": true
+  },
+  {
+   "match": "/Invoice Create\\s*S12289-20306/",
+   "rows": 0,
+   "text": "",
+   "ok": true
+  },
+  {
+   "match": "/Payment Create\\s*\\S*.*S12289-20306/",
+   "rows": 0,
+   "text": "",
+   "ok": true
+  }
+ ],
+ "s7": {
+  "found": false
+ },
+ "s8": {
+  "found": true,
+  "listCustomer": "BT-S17-8 Twin Fleet",
+  "listAmount": "$80.00",
+  "customer": "BT-S17-8 Twin Fleet",
+  "total": "80.00"
+ },
+ "s9": {
+  "has2": true,
+  "has1": false,
+  "payment": true,
+  "text": "Skip to Main Content QA 1 CA B Create Bookmarks Home Reports All apps PINNED Accounting Expenses Sales Customize ALL APPS Accounting Expenses & Bills Sales & Get Paid Customer Hub Overview Customers & leads Opportunities Estimates Proposals Appointments Reviews Team Projects Sales Tax Customers Give feedback Edit New transaction Search by name or details Recent Name Recently viewed customers BT-S17-8 Twin Fleet $0.00 Clear list BT-S17-8 Twin Fleet Company BT-S17-8 Twin Fleet Billing address 1 Test Street, Calgary, CAN, CAN Notes Add notes Custom Fields SUMMARY $0.00 Open Balance $0.00 Overdue payment Transaction List Activity Feed Statements Recurring Transactions Projects Customer Details Documents & Media BETA Notes Tasks NEW Opportunities Proposals NEW Batch actions Type Status Date View Recurring Templates Feedback Date Type No. Customer Memo Amount Status Action 10/12/26 Payment BT-S17-8 Twin Fleet $80.00 Closed View/Edit 10/12/26 Invoice S12289-20306 BT-S17-8 Twin Fleet $80.00 Paid View/Edit Print Total (CAD) $0.00 FirstPrevious1–2 of 2NextLast "
+ }
 }
