@@ -5329,6 +5329,13 @@ obsolete after once creating them, such mistakes can cost me my Job."*
 3. **Standing permission, same message (scoped):** for **AccountingHub** and **Customer Portal** findings on Bill To, do not wait for the
    developers' answers — file a defect that passes this gate, with the complete evidence, without a per-ticket ask. Every other ticket keeps the
    Rule 113 one-at-a-time ask.
+4. **Same day, later (QA lead, verbatim):** *"If they are not related to bill to then file them as regular bugs but at the top tag Chris ward and tell
+   them that we found them while testing Bill to. But make sure that in such bugs yo8 never add steps of reproduction or screenshot from the QA
+   branches, rather use staging or production whereever they are reproducible."* ⇒ a fault NOT caused by the feature under test (proved the same on
+   Staging/production) is a regular **Bug** (Product Area required, no parent), opening with an @mention of Chris Ward and "we found this while
+   testing Bill To"; its steps, environment and pictures come ONLY from Staging or production. `genuine_gate.py` enforces it with `"kind":
+   "regular_bug"` (C2 must be reproduced_on_staging / reproduced_on_production, evidence never a QA site; C7 = Bug). Portal defects (developers say
+   the portal branch is built and ready) are filed as Story Defects with Chris tagged the same way.
 
 ## RULE 141 — EVERY QUESTION AND EVERY STATEMENT ABOUT A TEST OR A FAULT CARRIES THE TICKET (KEY + LINK) AND THE TEST'S RUN (NUMBER + LINK) RIGHT THERE (QA lead 2026-11-12, permanent)
 

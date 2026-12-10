@@ -1254,3 +1254,11 @@
 - Before any defect: `python3 build/testing-tools/genuine_gate.py --template <folder>`, fill GENUINE.json, `--check <folder>` must exit 0 (Rule 140 amendment 2026-12-10). In selftest_workspace.py.
 - QA lead 10 Dec: AccountingHub + Customer Portal Bill To defects are filed without waiting for developers and without a per-ticket ask once the gate passes; all others keep Rule 113.
 - #defect #obsolete #rule-140 #genuine → L0806, L0807
+
+## L0809 — 2026-12-10 — Regular bugs from a feature test; Staging session from today's sign-in; a wide report is not a bug when it scrolls
+- QA lead: a fault not caused by Bill To → regular **Bug** (Jira demands **Product Area**, customfield_10153, e.g. {"id":"10132"} QuickBooks Integration; no parent), @Chris Ward at the top + "found while testing Bill To", steps/pictures ONLY from Staging/production (`genuine_gate.py` `"kind":"regular_bug"`). First one: SV-14103 (QuickBooks first send for a new customer fails with "System Failure Error: {0}." on Staging, `run62/stg_qbfirst.mjs`, control CUST_ID=…).
+- **Staging screen without a Staging export:** `build/testing-tools/stg_session.mjs` builds /tmp/qa-cookies/staging-full.json from today's QA sv_sso_session + a Staging dev quick-login → `credit-terms/run66/stglib.mjs` works (`signin_check.mjs <sso-file>` proves which sites answer).
+- **Refused (C4):** production's QB Unexported table "cut off" at 1440 px sits in a sideways-scrolling box (26 px); scrolling shows the column; Sales/Sales By Customer scroll the same way → not filed (`run62/tickets/gate-qb-report-width/REFUSED.md`, prod/pr13, pr14). Measure the scroll box (scrollWidth vs clientWidth of the overflow:auto ancestor) before calling anything clipped.
+- Portal defects SV-14101 / SV-14102 filed after the QA lead said the developers call the portal branch ready (our code read said otherwise — recorded, not hidden). Jira inline pictures: `run62/tickets/fig.py` HTML (full-width figure, data-width/height), one media token uploads several files.
+- Always read a TMS case id from the case dump before writing it into a ticket (a remembered id was wrong once, caught before create).
+- #bill-to #regular-bug #staging #quickbooks #portal → L0808, L0807

@@ -51,8 +51,14 @@ def check(folder):
     p = fg if os.path.isabs(fg) else os.path.join(folder, fg); r = subprocess.run([sys.executable, os.path.join(HERE, 'finding_gate.py'), '--check', p], capture_output=True, text=True)
     if r.returncode: R.append('C1: finding_gate.py refused: ' + (r.stdout + r.stderr).strip()[-300:])
   else: R.append('C1: finding_gate not run and no n/a reason')
-  c = g.get('C2_production') or {}; res = c.get('result')
-  if res == 'same': R.append('C2: production does the same — existing behaviour, NOT a defect of this work (Rules 121/146; SV-12853, SV-13897)')
+  c = g.get('C2_production') or {}; res = c.get('result'); REG = g.get('kind') == 'regular_bug'
+  if REG:  # QA lead 10 Dec 2026: a fault that is not Bill To's is filed as a regular Bug — steps and pictures from Staging or production ONLY, never a QA site
+    if res not in ('reproduced_on_production', 'reproduced_on_staging'): R.append('C2 (regular bug): result must be reproduced_on_production or reproduced_on_staging')
+    if not need_text(c.get('evidence', ''), 15) or 'qa.shopview.com' in c.get('evidence', ''): R.append('C2 (regular bug): evidence must come from Staging/production, not a QA site')
+    try:
+      if (dt.date.today() - dt.date.fromisoformat(c.get('observed_on', ''))).days > 1: R.append('C2: not reproduced on Staging/production today/yesterday')
+    except Exception: R.append('C2: observed_on is not a date')
+  elif res == 'same': R.append('C2: production does the same — existing behaviour, NOT a defect of this work (Rules 121/146; SV-12853, SV-13897)')
   elif res == 'differs':
     if not need_text(c.get('evidence', ''), 15): R.append('C2: production evidence missing')
     try:
@@ -90,8 +96,10 @@ def check(folder):
   if not need_text(c.get('jql', ''), 10): R.append('C6: duplicate search (JQL) not done')
   if c.get('duplicate_of'): R.append(f"C6: duplicate of {c['duplicate_of']} — comment there instead")
   c = g.get('C7_ticket_shape') or {}
-  if c.get('issuetype') != 'Story Defect' and not need_text(c.get('other_type_reason', ''), 15): R.append('C7: issue type must be Story Defect (or say why not) — SV-9993…SV-10000 were re-filed')
-  if not str(c.get('parent', '')).startswith('SV-') or len(str(c.get('parent', ''))) < 5: R.append('C7: owning story missing')
+  if REG:
+    if c.get('issuetype') != 'Bug': R.append('C7 (regular bug): issue type must be Bug')
+  elif c.get('issuetype') != 'Story Defect' and not need_text(c.get('other_type_reason', ''), 15): R.append('C7: issue type must be Story Defect (or say why not) — SV-9993…SV-10000 were re-filed')
+  if not REG and (not str(c.get('parent', '')).startswith('SV-') or len(str(c.get('parent', ''))) < 5): R.append('C7: owning story missing')
   if c.get('priority') != 'Medium': R.append('C7: priority must be Medium')
   c = g.get('C8_not_a_test_gap') or {}
   if c.get('is_product_fault') is not True or not need_text(c.get('explain', ''), 20) or 'why this is' in c.get('explain', ''): R.append('C8: a test-data/route gap is never a defect (SV-13896..13898) — explain why this is the product')
@@ -129,6 +137,9 @@ def selftest():
       if name == 'C4 standard': b[sec]['only_styling_differs'] = True
       json.dump(b, open(os.path.join(d, 'GENUINE.json'), 'w')); r = check(d); print(f'{name:18} ->', 'REFUSED' if r else 'ACCEPTED (WRONG)'); ok &= bool(r)
     b = copy.deepcopy(good); b['C5_reproduced']['last_reproduced_at'] = '2026-01-01T00:00:00+00:00'; json.dump(b, open(os.path.join(d, 'GENUINE.json'), 'w')); r = check(d); print('C5 stale          ->', 'REFUSED' if r else 'ACCEPTED (WRONG)'); ok &= bool(r)
+    rb = copy.deepcopy(good); rb['kind'] = 'regular_bug'; rb['C2_production'] = {'observed_on': today, 'result': 'reproduced_on_production', 'evidence': 'app.shopview.com report at 1440 px, Screenshot 1'}; rb['C7_ticket_shape'] = {'issuetype': 'Bug', 'priority': 'Medium'}
+    json.dump(rb, open(os.path.join(d, 'GENUINE.json'), 'w')); r = check(d); print('regular bug ok    ->', 'ACCEPTED' if not r else 'REFUSED ' + '; '.join(r)); ok &= not r
+    rb['C2_production']['evidence'] = 'qb1.qa.shopview.com picture'; json.dump(rb, open(os.path.join(d, 'GENUINE.json'), 'w')); r = check(d); print('regular bug QA    ->', 'REFUSED' if r else 'ACCEPTED (WRONG)'); ok &= bool(r)
   print('SELFTEST', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 if __name__ == '__main__':
   a = sys.argv[1:]

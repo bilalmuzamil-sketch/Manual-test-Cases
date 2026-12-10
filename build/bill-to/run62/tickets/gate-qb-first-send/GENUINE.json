@@ -1,0 +1,82 @@
+{
+ "kind": "regular_bug",
+ "claim": "On Staging, the first time an invoice for a brand-new customer is sent to QuickBooks it fails with 'An application error has occurred while processing your request : System Failure Error: {0}.' and waits on the QB Unexported report; pressing Export once more sends it.",
+ "title": "QuickBooks \u2013 First Invoice for a New Customer Always Fails With \"System Failure Error\" Until Exported Again",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Staging location",
+    "value": "Staging Heavy Duty - 9919, QuickBooks connected (integration lists 1,211 QuickBooks customers)",
+    "why_it_could_cause_this": "a disconnected or expired QuickBooks link"
+   },
+   {
+    "setting": "Customer",
+    "value": "brand-new, never sent to QuickBooks",
+    "why_it_could_cause_this": "the condition under test"
+   },
+   {
+    "setting": "Invoice",
+    "value": "Create Invoice pressed on the Finance tab on screen",
+    "why_it_could_cause_this": "an invoice made behind the screen"
+   }
+  ],
+  "what_would_make_this_my_fault": "an expired QuickBooks connection, a broken customer record, or Staging's QuickBooks being a sandbox company",
+  "how_ruled_out": "the same connection sent the control invoice for an existing customer first time (S2-43656) and the failed ones on the second Export; customers made with the same calls as the app; the sandbox limit is stated in the ticket",
+  "finding_gate": "n/a: read from the app's own report rows (API + screen), no pointer inference"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-10",
+  "result": "reproduced_on_staging",
+  "evidence": "app.staging.shopview.com, Staging Heavy Duty - 9919: S2-43653, S2-43654, S2-43655 failed on the first send, cleared by one more Export; control S2-43656 (existing customer) never listed; also S2-43583 on 9 Dec. Production QuickBooks is not connected (cannot show it)."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Bill To PRD (Confluence page 1003585538)",
+   "version": "29",
+   "section": "Story 17 S17-R4a",
+   "read_on": "2026-12-10",
+   "quote": "Every other document sent to QuickBooks for that customer (an invoice billed to its own customer, payments other than S17-R4b, deposits, credits, refunds) syncs exactly as today."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "Bill To thread 10 Dec: Dipesh's replies cover AccountingHub/portal, nothing on QuickBooks first sends",
+  "jira_search": "project = SV AND text ~ \"System Failure\": only SV-6469 (tax code, Done) - unrelated",
+  "newest_po_statements": "none found on QuickBooks first sends",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Staging: invoice for a customer already in QuickBooks (S2-43656) - sent first time, never on the report",
+   "Staging: the failed invoices send on the second Export with nothing changed"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "Staging (app.staging.shopview.com) 10 Dec 2026",
+  "last_reproduced_at": "2026-12-10T16:41:52+00:00",
+  "evidence": "16:32, 16:34, 16:35 UTC (stg_qbfirst.mjs N=1..3), control 16:37"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"System Failure\"",
+  "results_read": 1,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Bug",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "every new customer's first invoice silently misses QuickBooks until someone opens the report and presses Export"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Create Invoice on the Finance tab, Reports > QB Unexported, Export button"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "Staging today has the QuickBooks sync connected at Staging Heavy Duty - 9919 (1,211 QuickBooks customers listed)"
+ }
+}
