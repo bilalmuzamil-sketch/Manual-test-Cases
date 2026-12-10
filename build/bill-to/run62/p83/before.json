@@ -1,0 +1,550 @@
+{
+ "collection": [
+  {
+   "title": "Accounts",
+   "groupKey": "settings_group_account",
+   "options": [
+    {
+     "name": "Account Receivable",
+     "key": "accountReceivableId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "62",
+      "name": "(Expense) Professional Fees",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    },
+    {
+     "name": "Inventory Asset",
+     "key": "inventoryAssetId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "368",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "368",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Received Payments",
+     "key": "receivedPaymentsId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "5",
+      "name": "(Expense) Commissions and fees",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    },
+    {
+     "name": "Refunds Paid From",
+     "key": "refundsPaidFromId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": null,
+     "readonly": false,
+     "isMandatory": false,
+     "issues": []
+    },
+    {
+     "name": "Cost of Parts",
+     "key": "costOfPartsId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "139",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "139",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "ZZ BT Internal",
+     "key": "workOrderCategory_c_85d452b3adc5ebb85baeae206455a85c",
+     "editable": false,
+     "subcategory": "internal_category",
+     "options": [],
+     "selected": null,
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [],
+     "categoryKey": "c_85d452b3adc5ebb85baeae206455a85c",
+     "archived": false,
+     "isDefault": true
+    },
+    {
+     "name": "ZZ BT No Charge",
+     "key": "workOrderCategory_c_0ed701c34fa1aed11ba52a0739c09c77",
+     "editable": false,
+     "subcategory": "no_charge_category",
+     "options": [],
+     "selected": null,
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [],
+     "categoryKey": "c_0ed701c34fa1aed11ba52a0739c09c77",
+     "archived": false,
+     "isDefault": false
+    },
+    {
+     "name": "Cost of Goods (tax)",
+     "key": "costOfPartsTaxId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "230",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "230",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Customer Deposits Liability",
+     "key": "customerDepositsLiabilityId",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "245",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "245",
+       "status": "missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Products And Services",
+   "groupKey": "settings_group_product_and_service",
+   "options": [
+    {
+     "name": "Customer Deposit Item",
+     "key": "customerDepositItemId",
+     "editable": false,
+     "subcategory": "customer_money",
+     "options": [],
+     "selected": {
+      "id": "95",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "95",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Customer Credit Item",
+     "key": "customerCreditItemId",
+     "editable": false,
+     "subcategory": "customer_money",
+     "options": [],
+     "selected": {
+      "id": "96",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "96",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Fee Item",
+     "key": "feeItemId",
+     "editable": false,
+     "subcategory": "fees_and_discounts",
+     "options": [],
+     "selected": {
+      "id": "97",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "97",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Discount Item",
+     "key": "discountItemId",
+     "editable": false,
+     "subcategory": "fees_and_discounts",
+     "options": [],
+     "selected": {
+      "id": "74",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": false,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "74",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Labor",
+     "key": "ba5082e5-e18d-43a4-b752-e53e55a26d9b",
+     "editable": false,
+     "subcategory": "labor",
+     "options": [],
+     "selected": {
+      "id": "9",
+      "name": "Platinum party",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selectedClass",
+       "externalId": "4500000000000778948",
+       "status": "missing"
+      }
+     ],
+     "selectedClass": {
+      "id": "4500000000000778948",
+      "name": null,
+      "active": false
+     },
+     "applyClassToParts": true,
+     "selectedCogsAccount": null,
+     "applyClassToFeesAndDiscounts": true
+    },
+    {
+     "name": "Shop Supplies",
+     "key": "e4c6745e-cdfc-4f68-9fc9-f74035c1bb23",
+     "editable": false,
+     "subcategory": "other",
+     "options": [],
+     "selected": {
+      "id": "12",
+      "name": "Pad folios",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [],
+     "selectedClass": null,
+     "applyClassToParts": null,
+     "selectedCogsAccount": null,
+     "applyClassToFeesAndDiscounts": null
+    },
+    {
+     "name": "Sublet",
+     "key": "3af84e72-698c-474d-b241-2d59a2af3c48",
+     "editable": true,
+     "subcategory": "parts",
+     "options": [],
+     "selected": {
+      "id": "13",
+      "name": "Misc",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selectedCogsAccount",
+       "externalId": "136",
+       "status": "missing"
+      }
+     ],
+     "selectedClass": null,
+     "applyClassToParts": null,
+     "selectedCogsAccount": {
+      "id": "136",
+      "name": null,
+      "active": false
+     },
+     "applyClassToFeesAndDiscounts": null
+    },
+    {
+     "name": "Part",
+     "key": "ec0c0636-0244-498b-9339-cddf0f771090",
+     "editable": false,
+     "subcategory": "parts",
+     "options": [],
+     "selected": {
+      "id": "11",
+      "name": "Name Badges - old",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selectedCogsAccount",
+       "externalId": "139",
+       "status": "missing"
+      }
+     ],
+     "selectedClass": null,
+     "applyClassToParts": null,
+     "selectedCogsAccount": {
+      "id": "139",
+      "name": null,
+      "active": false
+     },
+     "applyClassToFeesAndDiscounts": null
+    }
+   ]
+  },
+  {
+   "title": "Taxes",
+   "groupKey": "settings_group_tax",
+   "options": [
+    {
+     "name": "Exempt",
+     "key": "tax---0c47b1fb-38bb-4788-8719-6900c365e34c",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "4",
+      "name": "GST/HST Adjustment",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    },
+    {
+     "name": "Zero Tax",
+     "key": "tax---3c9087c5-4d15-44b6-8966-90b4fa674f73",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "2",
+      "name": "Exempt",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    },
+    {
+     "name": "GST",
+     "key": "tax---819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "3",
+      "name": "Zero-rated",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    },
+    {
+     "name": "HST BC",
+     "key": "tax---b37630a9-02ae-49e5-9e34-9e03c2bdd3e2",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "8",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "8",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Zero Rated",
+     "key": "tax---bb3c6ad0-a2ae-41e5-b9e2-d2f3c807fea9",
+     "editable": false,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "2",
+      "name": "Exempt",
+      "active": true
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "title": "Other",
+   "groupKey": "settings_group_other",
+   "options": [
+    {
+     "name": "Class",
+     "key": "classId",
+     "editable": true,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "4500000000000778948",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "4500000000000778948",
+       "status": "missing"
+      }
+     ]
+    },
+    {
+     "name": "Location",
+     "key": "locationId",
+     "editable": true,
+     "subcategory": null,
+     "options": [],
+     "selected": {
+      "id": "10",
+      "name": null,
+      "active": false
+     },
+     "readonly": false,
+     "isMandatory": true,
+     "issues": [
+      {
+       "field": "selected",
+       "externalId": "10",
+       "status": "missing"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "toggles": {
+  "advancedModeEnabled": true,
+  "allocateShopSuppliesByClass": true,
+  "fallbacks": {
+   "enabled": false,
+   "reviewAccountId": null,
+   "fallbackClassId": null,
+   "fallbackLocationId": null,
+   "fallbackCustomerId": null,
+   "fallbackVendorId": null,
+   "fallbackProductId": null,
+   "partSaleDefaultClassId": "4500000000000778948",
+   "issues": [
+    {
+     "field": "partSaleDefaultClassId",
+     "externalId": "4500000000000778948",
+     "status": "missing"
+    }
+   ]
+  },
+  "syncs": {
+   "invoiceCreate": {
+    "enabled": true
+   },
+   "invoiceReverse": {
+    "enabled": true
+   },
+   "customerPaymentCreate": {
+    "enabled": true
+   },
+   "customerPaymentReverse": {
+    "enabled": true
+   },
+   "journalEntry": {
+    "enabled": true
+   },
+   "vendorBill": {
+    "enabled": true
+   },
+   "vendorCredit": {
+    "enabled": true
+   },
+   "customerCreditMemo": {
+    "enabled": true
+   },
+   "customerRefundReceipt": {
+    "enabled": true
+   },
+   "vendorBillPayment": {
+    "enabled": true
+   },
+   "vendorBillPaymentReverse": {
+    "enabled": true
+   }
+  }
+ }
+}
