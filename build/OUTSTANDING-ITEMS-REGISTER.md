@@ -7,6 +7,23 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (15:00) — fresh QA-site sign-in received; Accounting Hub tests made test-site tests ("b"); NOTHING reaches Accounting Hub yet
+
+- **Sign-in blocker CLOSED:** the QA lead sent a fresh sv12289 sign-in (kept in /tmp only); it works.
+- **Answer "b" applied** (script `build/bill-to-bv/apply/fix_1210_ah_qasite.py`, log `build/bill-to-bv/apply/write-log-ah-qasite-2026-12-10.jsonl`):
+  C10000848, C10000850, C10000851, C10000852 lose "Staging - " from their names and move to "Bill To > AccountingHub"; the line
+  "will be tested on Staging environment" is gone; "sign in ... in a second tab" became the walked route ("ShopHub" → "AccountingHub");
+  the hold line and the marker's reason now say what is true. Expected wording and steps untouched. C10005190 (Vladimir Tomovic's)
+  NOT touched — still titled "Staging - …" in the old folder (Rule 38).
+- **Still no setup or "Go Live"** with the fresh sign-in (q40); ShopHub's avatar menu, its Settings (all items) and general Settings
+  hold no Accounting setup (q43).
+- **BLOCKER (gate passed, `build/bill-to-bv/blockers/BLOCKER-accountinghub-no-sync-2026-12-10.json`):** a NEW invoice made after the
+  switch-on (INV-S12289-20304, customer Test-SV-12289 PV Fleet, billed to Test-SV-12289 PV Payer — q41) never reached Accounting Hub:
+  Invoices "No invoices", Customers "No customers yet", Customer deposits empty, two looks a minute apart (q42). Accounting events DOES
+  show hourly "Portal Sync Observation — Completed", so the screens work. **Unblock: Dipesh (via the QA lead) — is the Bill To
+  organization's Accounting Hub live, and does it take ShopView's invoices and customers on this environment?**
+  It does NOT block: the ShopView side of these tests (already partly checked), staging work, or any other Bill To test.
+
 ## 2026-12-10 (14:10) — QA lead's answers: P6 "ME", P8 "yes", P9 scope, Go Live "YES"; QA-site sign-in EXPIRED (R-new)
 
 - **P6 CLOSED ("ME"):** the QA lead runs the Bill To tests himself, so the portal sign-in setup line stays in C10000832, C10000833,
