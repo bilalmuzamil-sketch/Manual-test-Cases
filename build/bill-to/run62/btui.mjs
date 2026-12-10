@@ -10,12 +10,16 @@ export async function ui() { const s = await qaStart('/tmp/claude-0/btui/'); con
   const snap = async (tag, m = [], title = '') => { n++; const f = `${dir}Screenshot-${n}-${tag}.png`; await p.waitForTimeout(400);
     const mk = []; for (const x of m) { const b = x.box || (x.loc ? await box(x.loc) : null); if (b) mk.push({ b, kind: x.kind || 'good', text: x.text }); else mk.push({ b: null, kind: x.kind || 'good', text: x.text, missing: true }); }
     await p.screenshot({ path: f }); marks.push({ n, file: f, tag, title, marks: mk }); fs.writeFileSync(dir + 'marks.json', JSON.stringify(marks, null, 1)); return n; };
-  const custPage = async (id) => { await s.go(`/customers/${id}`); await p.waitForTimeout(2500); };
+  const custPage = async (id) => { await s.go(`/customers/${id}`); await p.waitForTimeout(2500); await ensureLoc(); };
   const card = () => p.locator('.q-card').filter({ hasText: 'Credit term' }).first();
   const dlg = () => p.locator('.q-dialog:visible').last();
   const menuItems = () => p.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
   // open a work order / part sale page; a job with no lines pops the 'New Line' window (existing behaviour) — close it
-  const openJob = async (path) => { await s.go(path); await p.waitForTimeout(3500); for (let i = 0; i < 2; i++) { const nl = p.locator('.q-dialog:visible').filter({ hasText: /New Line|New Part|Add Part/ }); if (await nl.count()) { await nl.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await p.waitForTimeout(1000); } } };
+  // 10 Dec 2026: the shared Admin user's location can change under us (restart / another session) — then Fort Worth records do not open. Before each page,
+  // read the location in the header and switch back to Fort Worth Fleet Center with the location menu if needed (p21_loc.mjs). WANT_LOC overrides.
+  const WANT = process.env.WANT_LOC || 'Fort Worth Fleet Center'; const ensureLoc = async () => { const chip = p.locator('header').getByText(/South Dallas|Fort Worth|BT-S8/).first(); const t = (await chip.innerText().catch(() => '')).trim(); if (!t || WANT.startsWith(t.replace(/\.+$/, '')) ) return t;
+    await chip.click().catch(() => {}); await p.waitForTimeout(1500); await p.locator('.q-menu:visible').last().getByText(WANT).first().click().catch(() => {}); await p.waitForTimeout(6000); console.log('location switched', t, '->', WANT); return 'switched'; };
+  const openJob = async (path) => { await s.go(path); await p.waitForTimeout(1500); if ((await ensureLoc()) === 'switched') await s.go(path); await p.waitForTimeout(2000); await p.waitForTimeout(3500); for (let i = 0; i < 2; i++) { const nl = p.locator('.q-dialog:visible').filter({ hasText: /New Line|New Part|Add Part/ }); if (await nl.count()) { await nl.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await p.waitForTimeout(1000); } } };
   const body = async () => norm(await p.locator('body').innerText().catch(() => ''));
   return { s, p, test, snap, box, custPage, openJob, card, dlg, menuItems, body, norm, close: s.close, dirOf: () => dir };
 }

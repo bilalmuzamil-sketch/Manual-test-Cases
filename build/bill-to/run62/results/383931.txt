@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: moving a payer to Credit Hold with Move Customers shows no warning → Verified/Passed (Screenshots 4, 5)
+- Step 1: the row menu of "BT-S7-33 Term" holds "Move Customers" → Verified/Passed (Screenshot 1)
+- Step 2: the window "Move Customers from BT-S7-33 Term" opens, listing "BT-S7-33 Payer" → Verified/Passed (Screenshot 2)
+- Step 3: with Move To "Credit Hold" the line "Their credit limit will be set to $0." shows → Verified/Passed (Screenshot 3)
+- Step 4: the confirmation "Set 1 customer's credit limit to $0?" opens; nothing in it mentions work orders billed to "BT-S7-33 Payer" → Verified/Passed (Screenshot 4)
+- Step 5: the toast "1 customer moved to Credit Hold." shows, and no warning or message about work orders billed to the payer → Verified/Passed (Screenshot 5)
+- Step 6: work order BT-S7-33 shows "Cannot invoice. The Bill To customer, BT-S7-33 Payer, is on Credit Hold" with "Change Bill To" → Verified/Passed (Screenshot 6)

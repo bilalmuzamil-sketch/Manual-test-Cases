@@ -1000,3 +1000,13 @@
 - **The Finance tab print icon opens a tab that headless Chromium shows only as "Preparing preview…"** — take the PDF from the popup's network response instead and render it with pdftoppm: `run62/pdfcap.mjs <outdir> <woId…>` (→ .pdf, page-1 .png, .txt).
 - **An invoiced work order shows no Credit Hold banner and no Credit Hold badge, even when its own customer is on Credit Hold** — qb1 and production today alike (`prod/pr02_hold.mjs`). PRD v28 S7-N4 ("reads as today and shows only when the invoice's Bill To is on Credit Hold") can be read both ways, so the invoiced-baseline test 296711 is Blocked pending the QA lead, no ticket.
 - #bill-to #qb1 #routes #pdf #credit-hold → L0772, L0775
+
+## L0778 — 2026-12-10 — qb1 after container restarts: the Admin location can flip, Settings routes, and four more traps (Bill To run 62)
+- **The shared Admin user's location flipped to "South Dallas Service Center" between two scripts** (after a container restart; another session on the same login may also do it). Then Fort Worth work orders do not open ("Finance" tab never appears) and every customer list shows "Empty bays" — section 8 part A failed whole and a "no work order was created" proof was void. **Guard:** `bill-to/run62/btui.mjs` `ensureLoc()` reads the header location before each page and switches back with the location menu (`p21_loc.mjs`); `WANT_LOC` overrides.
+- **Customer page lists (Work Orders, Invoices) are location-scoped** — an empty list proves nothing unless the header shows the right location in the same picture.
+- **Settings pages live under `/administration/<name>`** (`locations`, `settings`, `remit-to-address`, `credit-terms`, …) — `/settings/<name>` gives "Looks like this page took a coffee break". Route table: `path:"administration"` children in the app's `index.js`.
+- **The document design (modern/legacy)** is `POST /api/organizations/invoice-settings/change-design {documentDesign}`; read back `GET …/invoice-settings/view`. A run killed mid-way can leave the organization on legacy — check and restore before any modern capture.
+- **New Part Sale's customer search lists only customers that have a contact** ("No results" otherwise) — seed a contact (`btapi.contact`).
+- **TMS attachments cannot be deleted by the API** (`DELETE /attachments/<id>` → 405, GET only). A wrong picture can only be removed in the TMS screen; a corrected copy can be added (`POST /results/<id>/attachments`).
+- **"PO is required" on qb1:** "Create Invoice" is greyed out with the tooltip "Customer PO is required." — the refusal is the disabled button, not a toast on click.
+- #bill-to #qb1 #location #routes #tms → L0777

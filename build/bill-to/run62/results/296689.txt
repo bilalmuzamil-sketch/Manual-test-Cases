@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, 9 Dec 2026).
+- Title: later changes to the payer do not change an existing invoice → Verified/Passed (Screenshot 5)
+- Before step 1: the invoice shows "BT-S7-2 Payer", "BT-S7-2 Payer Road", 555-0122, due Jan 8, 2027 (Net 30) (Screenshot 1)
+- Steps 1 to 6: in Edit Customer the payer is renamed "BT-S7-2 Payer Renamed", Address 1 "BT-S7-2 New Street", phone 555-0172, Credit Terms Net 15 → Verified/Passed (Screenshot 2)
+- Step 7: the window closes and the customer page shows "BT-S7-2 Payer Renamed" → Verified/Passed (Screenshot 3)
+- Steps 8 and 9: work order BT-S7-2 opens and the Finance tab shows the invoice → Verified/Passed (Screenshot 4)
+- Step 10: the printed "Bill To" block still shows "BT-S7-2 Payer", "BT-S7-2 Payer Road" and 555-0122, not the new name, street or phone; the due date is still Jan 8, 2027 (30 days), not 15 → Verified/Passed (Screenshot 5)
