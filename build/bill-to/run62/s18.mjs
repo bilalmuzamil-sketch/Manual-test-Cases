@@ -4,7 +4,7 @@
 // S12289-NNNNN as "S-NNNNN" (p95/p96) — rows are matched on the last five digits. Pictures + marks → ev/<item>/, facts → ev/<item>/facts18.json.
 // Usage: ONLY=296818,296820 node s18.mjs
 import { session, view } from './btapi.mjs'; import { ui } from './btui.mjs'; import fs from 'fs';
-const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); const S = JSON.parse(fs.readFileSync('seedA.json')); const a = await session();
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); /* seedP = portal records (296803) */ const S = { ...JSON.parse(fs.readFileSync('seedP.json')), ...JSON.parse(fs.readFileSync('seedA.json')) }; const a = await session();
 const u = await ui(); const { p, snap, norm } = u; const dlg = () => p.locator('.q-dialog:visible'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let facts = {}, item = null; const F = (k, v) => { facts[k] = v; fs.writeFileSync(`ev/${item}/facts18.json`, JSON.stringify(facts, null, 1)); console.log(item, k, JSON.stringify(v).slice(0, 400)); };
 const begin = (i) => { if (/[b-z]$/.test(i)) { item = i.slice(0, -1); try { facts = JSON.parse(fs.readFileSync(`ev/${item}/facts18.json`, 'utf8')); } catch { facts = {}; } u.resume(item); } else { item = i; facts = {}; u.test(i); } };
@@ -80,10 +80,11 @@ const T = {
     F('s3', { ...pay, after: await view(a, S[k].id).then((v) => v.invoice_balance) }); await snap('paid', [{ loc: p.locator('.q-notification').first(), text: 'Payment recorded' }], 'Payment recorded; the invoice is paid'); await sleep(45000);
     F('s4', await ahCustomer('BT-S18-3 Payer', 'AccountingHub customer "BT-S18-3 Payer": deposit, invoice and payment', [`S-${tail(inv.number)}`, 'Payment']));
     F('s5', await ahCustomer('BT-S18-3 Fleet', 'AccountingHub: "BT-S18-3 Fleet"')); },
+  async 296803() { const k = 'BT-S16-3'; F('s1', await fin(k, `Work order BT-S16-3 (${S[k].number}), Finance tab: "Create Invoice"`)); F('s2', await createInvoice(k, 'Invoice created, billed to "BT-S16-3 Payer"')); F('t', new Date().toISOString()); },
   async 296819() { const k = 'BT-S18-5', num = S[k].number; await finTab(k); await snap('finance', [{ loc: p.locator('main').getByText(/Invoice/i).first(), text: `$100.00 invoice ${num}` }], `Work order BT-S18-5 (${num}), Finance tab: the $100.00 invoice`);
     await finMenu('Issue Credit'); const d = dlg().last(); const before = norm(await d.innerText().catch(() => '')); await snap('credit-window', [{ loc: d, text: 'Issue Credit' }], 'The Issue Credit window');
-    const amt = d.locator('input').filter({ hasNot: p.locator('[readonly]') }); const lab = d.getByLabel(/Amount/i).first(); const inp = (await lab.count()) ? lab : d.locator('input[type=number], input').first(); await inp.fill('20'); await p.waitForTimeout(800);
-    const reason = d.getByLabel(/Reason|Memo|Note/i).first(); if (await reason.count()) await reason.fill('ZZAUTOTEST Bill To credit').catch(() => {});
+    await d.getByText('Parts are being returned').click(); await p.waitForTimeout(1500); /* p98: ticked by default (a parts return); unticked shows "$ Amount" */
+    const inp = d.locator('input[aria-label="Amount"]').first(); await inp.fill('20.00'); await p.waitForTimeout(800); await d.locator('textarea[aria-label="Reason"]').first().fill('ZZAUTOTEST Bill To credit').catch(() => {});
     await snap('credit-filled', [{ loc: inp, text: '$20.00' }], 'Credit of $20.00 entered'); await d.locator('button:enabled').filter({ hasText: /^\s*(Issue Credit|Issue|Save|Create|Submit|Confirm)\s*$/i }).last().click(); await p.waitForTimeout(6000);
     F('s2', { window: before.slice(0, 600), toasts: (await p.locator('.q-notification').allInnerTexts()).map(norm), open: await dlg().count() }); await finTab(k);
     await snap('credited', [{ loc: p.locator('main').getByText(/Credit/i).first(), text: '$20.00 credit' }], 'Finance tab after the credit'); await sleep(45000);
