@@ -3,8 +3,8 @@
 > **Who this is for:** the Product Owner, to give to his own Claude Code session.
 > **What it does:** sets up a **private copy he owns** of the rule book, skills, tools and handoffs
 > behind two of the QA lead's sessions. His sessions then work from that copy and write only to it.
-> **Prepared:** 2026-12-10 · **Snapshot:** commit `648eb57464aaef10042a3c7d11b45b30b6dfed48`
-> (2026-12-09) of `bilalmuzamil-sketch/Manual-test-Cases`.
+> **Prepared:** 2026-12-10 · **Snapshot:** commit `1cd07c681e406c2ea48db108c2eefd03c754b776`
+> (2026-12-10, branch `claude/awesome-faraday-bj0822`) of `bilalmuzamil-sketch/Manual-test-Cases`.
 
 ---
 
@@ -37,7 +37,7 @@ git remote add upstream https://github.com/bilalmuzamil-sketch/Manual-test-Cases
 ```
 
 ```bash
-git fetch --depth 1 upstream 648eb57464aaef10042a3c7d11b45b30b6dfed48
+git fetch --depth 1 upstream 1cd07c681e406c2ea48db108c2eefd03c754b776
 ```
 
 ```bash
@@ -131,10 +131,10 @@ apart:
 
 ---
 
-## 6 · Known inconsistency in the snapshot (left as is)
+## 6 · Which rule file is the rule book
 
-The handoffs and `build/skills/README.md` cite **`build/rules/RULES-61-ONWARD.md`** for Rules 95 and
-97. The rule index (`CLAUDE.md`) names **`build/rules/RULES-61-96.md`** as the rule book, and Rule 114
-says a rule file the index does not name belongs to another copy. Both files are in the snapshot.
-**Follow `CLAUDE.md`.** The handoffs carry Rule 95's charter and Rule 97's search drill inline, so
-nothing is lost.
+`CLAUDE.md` (the rule index) is the authority, and the rule texts are `build/rules/RULES-01-20.md`,
+`RULES-21-40.md`, `RULES-41-60.md` and `RULES-61-96.md`. The handoffs were corrected on 2026-12-10 to
+point at these same files. `build/rules/RULES-61-ONWARD.md` is also in the snapshot, but it belongs to
+another copy: **read it for facts only, never as a rule (Rule 114).** The Rule 97 "search before you
+give up" section is written out in full inside each handoff, and that section is the rule.
