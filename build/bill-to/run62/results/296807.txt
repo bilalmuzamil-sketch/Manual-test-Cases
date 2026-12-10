@@ -1,0 +1,11 @@
+Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in the QuickBooks sandbox company "QA 1 CA", 10 Dec 2026).
+- Title: an unlinked payer is linked to the QuickBooks customer with its exact name, and the link holds after a rename → Verified/Passed (Screenshots 7, 16, 17)
+- Before the test: QuickBooks has exactly one customer "BT-S17-2 Payer" (record 70, made in QuickBooks, linked to nothing) → noted (Screenshots 1, 2)
+- Step 1: work order BT-S17-2-1 (S12289-20278) Finance tab shows "Create Invoice" → Verified/Passed (Screenshot 3)
+- Step 2: the invoice is created, billed to BT-S17-2 Payer → Verified/Passed (Screenshot 4)
+- Step 3: in QuickBooks, S12289-20278 is on "BT-S17-2 Payer", record 70 → Verified/Passed (Screenshots 5, 6, 7)
+- Steps 4–7: the customer page opens, the Edit Customer window opens, the name reads "BT-S17-2 Payer Renamed", and after Save the page shows it → Verified/Passed (Screenshots 8–11)
+- Steps 8–9: work order BT-S17-2-2 (S12289-20279) Finance tab shows "Create Invoice"; its invoice is created → Verified/Passed (Screenshots 12, 13)
+- Step 10: in QuickBooks, S12289-20279 is on the same record 70 as S12289-20278; searching customers for "BT-S17-2 Payer" finds one record only, with both invoices in its $348.08 open balance: no new customer was made → Verified/Passed (Screenshots 14–18)
+- Step 11: the QB Unexported report lists neither invoice → Verified/Passed (Screenshot 19)
+- Note: here the QuickBooks customer kept its old name "BT-S17-2 Payer" after the ShopView rename (in 296806 the linked customer was renamed with it). The test does not ask about the QuickBooks name, only that the same record is used.
