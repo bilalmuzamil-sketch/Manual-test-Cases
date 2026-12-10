@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; document design: legacy).
+- Title: a legacy estimate keeps the province and postal code on one line → Verified/Passed (Screenshot 2)
+- Step 1: the Finance tab of work order S12289-20198 (Approved, one line) shows the estimate → Verified/Passed (Screenshot 1)
+- Step 2: the estimate prints "Customer" with "BT-D-88 Customer" on the left and "Bill To" with "BT-D-88 Payer" in the middle → Verified/Passed (Screenshot 2)
+- Step 2: in the Customer block "British Columbia, P5H 7C4" prints together on one line; the long address breaks before "British Columbia" → Verified/Passed (Screenshot 2)
+- Step 2: in the Bill To block "California, 96150-1234" prints together on one line, with no break inside or between them → Verified/Passed (Screenshot 2)
+
+Note:
+- As on every legacy estimate, Remit Payment To prints "77 Remit Road" without "Suite R7" (already reported to the QA lead with 296734). (Screenshot 2)

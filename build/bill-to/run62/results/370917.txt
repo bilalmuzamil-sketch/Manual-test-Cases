@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; document design: modern).
+- Title: a modern invoice prints province and postal code with no comma between → Verified/Passed (Screenshot 2)
+- Step 1: the Finance tab of work order S12289-20197 shows the invoice → Verified/Passed (Screenshot 1)
+- Step 2: CUSTOMER prints "Walshhaven," on one line and "British Columbia P5H 7C4" on the next, with no comma before the postal code → Verified/Passed (Screenshot 2)
+- Step 2: BILL TO prints "North Walterberg, Yukon E1P 1X4": the province and "E1P 1X4" sit together on one line with no comma before the postal code → Verified/Passed (Screenshot 2)
+
+Note:
+- In BILL TO the city, province and postal code fit on ONE line, so nothing breaks after "North Walterberg,". The test expects a line break there; the spec only asks that "the province or state and the postal or ZIP code stay together on one line; a long address wraps before them" (v28, S8-R3a), which holds. The CUSTOMER line breaks after "Walshhaven," because it is longer. (Screenshot 2)

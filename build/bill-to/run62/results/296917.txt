@@ -1,0 +1,9 @@
+Passed (tested on the QA site qb1, 10 Dec 2026; document design: modern; Fort Worth Fleet Center).
+- Title: the BILL TO box prints a long payer name with its IBS number inside → Verified/Passed (Screenshots 2, 4)
+- Step 1 and Step 2: work order S12289-20194 opens for "BT-D-45 Customer" and its Finance tab shows the invoice → Verified/Passed (Screenshot 1)
+- Step 3: BILL TO shows "BT-D-45-NorthernPlainsHeavyTruckandTrailerRepairServicesWest" then "(IBS#: ZZ45LONG02)", then its address and phone; the name and number wrap inside the BILL TO box and nothing runs into CUSTOMER, REMIT PAYMENT TO or past the page edge → Verified/Passed (Screenshot 2)
+- Step 4 and Step 5: work order S12289-20195 opens for "BT-D-45 Customer" and its Finance tab shows the invoice → Verified/Passed (Screenshot 3)
+- Step 6: BILL TO shows "BT-D-45 A&B "Fleet" O'Neil <Parts> & Sons (IBS#: ZZ45SYMB03)": & " ' < > print exactly as saved, not as other characters or codes → Verified/Passed (Screenshot 4)
+
+Note:
+- The QA site is not connected to IBS; the IBS numbers are the ones saved in each customer's IBS field. Because the payers have an IBS number, REMIT PAYMENT TO prints the organization's IBS remit address ("Iron Ridge Truck & Trailer Repair"), as the spec says (v28, S19-R3) and as 296823 already showed. (Screenshots 2, 4)
