@@ -1,0 +1,6 @@
+**Passed** — each sale in Sales By Representative is labelled with the customer the work was for, not the payer. Tested on the QA site qb1, 10 Dec 2026, location Fort Worth Fleet Center, Date: This month.
+- Title: Sales by Rep credits a payer-billed invoice to the work customer → Passed (Screenshot 1)
+- Step 1: under Alan Davis (2), work order S12289-20060's $210.00 sale is labelled "BT-TOT-6 Branch" (it is billed to BT-TOT-6 Payer) → Verified/Passed (Screenshots 1, 2)
+- Step 1: work order S12289-20061's $95.50 sale is labelled "BT-TOT-6 Payer" → Verified/Passed (Screenshot 1)
+- Note: the report groups sales by the Sales Representative saved on each work order. Both work orders carry Alan Davis (Screenshot 2), while the BT-TOT-6 customer cards now show Yesenia Rodriguez (Screenshot 3), because the customers' representative was changed after the work orders were made. This does not touch what the test checks (which customer each sale is labelled with).
+- Note: the two work orders each have one $210.00 / $95.50 labour line, not a part line, so the amounts show under Labor; the labels are the same either way.

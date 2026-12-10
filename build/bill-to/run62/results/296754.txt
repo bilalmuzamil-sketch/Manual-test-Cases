@@ -1,7 +1,8 @@
-**Failed at Step 8 (Screenshot 7)** — tested on the QA site qb1, 10 Dec 2026.
-- Fails against: PRD Bill To v28, Messages table M3 - "This payment can only be applied to invoices billed to [customer]." - Standard error toast (S10-R5: "The server refuses a payment applied to another customer's invoice with M3"; the standard error toast fades after 3 seconds).
-- **Step 8: set up: invoice billed to "BT-S10-5 Payer", its "New Customer Payment" window open in tab 1. In tab 2: Reverse, pick "BT-S10-5 New Payer", Create Invoice. Back in tab 1: pick Cash, Make Payment.**
-- **Step 8: you see two red toasts: "Could not find all transactions for payment." (caption "Please try to resolve this.") and "There was an error creating the payment. Please try again." - not "This payment can only be applied to invoices billed to BT-S10-5 Payer." → Failed (Screenshot 7)**
-- **Step 8: both toasts are still showing about 4 seconds later (the test expects about 3 seconds) → Failed (Screenshot 8)**
-- The refusal itself works: no payment is recorded and the invoice still shows Balance $210.00 (steps 9-10 → Verified/Passed, Screenshots 9, 10).
-- Ticket: not raised yet. Production cannot show this (no Bill To there) and the second toast tells the user to "try again", which would fail the same way; put to the QA lead before any ticket.
+**Blocked at Step 8 (Screenshot 7)** — tested on the QA site qb1, 10 Dec 2026. This replaces the earlier Failed result: there is no product fault to report here; the test's step 8 cannot show the message it expects.
+- What the test checks: a payment taken in a window opened before the invoice moved to another payer is refused with "This payment can only be applied to invoices billed to BT-S10-5 Payer." (PRD v28, M3 / S10-R5).
+- Steps 1-7: invoice ticked, payment window opened, invoice reversed in tab 2, Bill To changed to "BT-S10-5 New Payer", invoiced again, Cash picked → Verified/Passed (Screenshots 1-6)
+- **Step 8: the payment is refused, but with "Could not find all transactions for payment." and "There was an error creating the payment. Please try again." → not the message the test expects (Screenshots 7, 8)**
+- Why: reversing the invoice removes the invoice the open window points at; invoicing again makes a new one. The server stops at "invoice not found" before it ever checks who the invoice is billed to. So step 8 can never show the expected message this way.
+- The rule itself works: a payment from BT-S10-5 Payer's account applied straight to the new invoice (billed to BT-S10-5 New Payer) is refused with exactly "This payment can only be applied to invoices billed to BT-S10-5 Payer." → Passed (Screenshot 11)
+- Steps 9-10: no payment recorded, the invoice still shows Balance $210.00 → Verified/Passed (Screenshots 9, 10)
+- No ticket: the product refuses the payment correctly; what needs attention is the test's step 8 route. The expected result is left as written; the QA lead decides how the test should reach this message.

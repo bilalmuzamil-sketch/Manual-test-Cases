@@ -7,4 +7,5 @@
 - Step 5: the tooltip shows "This work order has a $10.00 deposit from BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest. ..." inside its box and on screen → Verified/Passed (Screenshot 5)
 - **Step 6: the red error toast shows the same message with "Open Deposits" and "Close" (both fully visible), but the payer's long one-word name is not broken: its end, "...ServicesWe" + "st.", runs past the toast's right edge onto the page → Failed (Screenshot 6)**
 - Fails against: this test's Step 6 — "the message stays inside the toast". The PRD (v28, S5-R5) only says the field "shows M1 as an error toast with an \"Open Deposits\" button"; it has no sentence about long names inside a toast.
-- No ticket yet: asked the QA lead whether this layout fault should be filed (the PRD has no line about it).
+- Ticket: SV-14080 https://shopview.atlassian.net/browse/SV-14080 (Open) - filed on the QA lead's instruction; the Product Owner is asked whether it needs fixing.
+- What to do: re-run step 6 once SV-14080 is fixed.
