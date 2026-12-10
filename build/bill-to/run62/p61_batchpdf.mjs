@@ -1,0 +1,7 @@
+// p61_batchpdf.mjs — 10 Dec 2026, 296724/296730 early evidence: the batch invoice PDF the AccountingHub "Print N selected" button asks for (printBatchInvoicePdf →
+// POST /api/invoices/batch-pdf {invoiceIds}, main app, not the accounting service), fetched in the signed-in browser. Writes p61/<tag>.pdf. x-location-id per set.
+import { ui } from './btui.mjs'; import fs from 'fs'; const S = JSON.parse(fs.readFileSync('seed08.json')); const u = await ui(); const { p } = u; fs.mkdirSync('p61', { recursive: true });
+for (const [tag, ks, loc] of [['s8-8', ['S8-8-1', 'S8-8-2'], 'f8a8b802-7780-4b16-bf10-343caeb616b2'], ['s8-10', ['S8-10-1', 'S8-10-2'], 'b3c8c820-f815-4cf1-8938-10956c5ee71a']]) {
+  const r = await p.evaluate(async ([ids, loc]) => { const x = await fetch('https://sv12289api.qa.shopview.com/api/invoices/batch-pdf', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/pdf', 'x-location-id': loc }, body: JSON.stringify({ invoiceIds: ids }) }); const b = new Uint8Array(await x.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return { status: x.status, type: x.headers.get('content-type'), b64: btoa(s) }; }, [ks.map((k) => S[k].invoice_id), loc]);
+  fs.writeFileSync(`p61/${tag}.pdf`, Buffer.from(r.b64, 'base64')); console.log(tag, r.status, r.type, Buffer.from(r.b64, 'base64').length); }
+process.exit(0);

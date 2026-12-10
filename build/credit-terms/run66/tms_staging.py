@@ -4,7 +4,9 @@ its run item is moved to the new case version, and it is marked Retest (status 4
 The Expected field is never sent (Rule 114). Usage: python3 tms_staging.py plan.json [--dry]
 plan.json: {"<run_item_id>": {"case_id": N, "feature": "QuickBooks", "comment_lines": [...], "pictures": [...], "line": optional precondition sentence, "head": optional first comment line}}"""
 import json, sys, subprocess, html
+import os
 T = open('/tmp/tms/token').read().strip(); BASE = 'https://tms.shopview.com/api/v1'
+RUN = os.environ.get('RUN', '66'); BUILD = os.environ.get('BUILD', 'v26.48.1-ab5ea0b')  # 10 Dec 2026: settable for other runs (Bill To run 62); defaults keep run 66 as before
 def call(m, url, body=None, files=None):
     a = ['curl', '-s', '--max-time', '90', '-X', m, '-H', 'Authorization: Bearer ' + T, '-H', 'Accept: application/json']
     if body is not None: a += ['-H', 'Content-Type: application/json', '--data', json.dumps(body)]
@@ -23,9 +25,9 @@ for iid, p in plan.items():
     if not dry:
         r = call('PATCH', f"/cases/{p['case_id']}", {'title': title, 'preconditions': pre}); o['patch'] = {k: (r.get('data', r) or {}).get(k) for k in ('title', 'version_no')} if isinstance(r.get('data', r), dict) else r
         after = call('GET', f"/cases/{p['case_id']}"); after = after.get('data', after); o['expected_unchanged'] = after.get('expected') == c.get('expected'); o['version'] = after.get('version_no')
-        o['update_version'] = call('POST', '/runs/66/items/update-version', {'case_ids': [int(p['case_id'])]})
+        o['update_version'] = call('POST', f'/runs/{RUN}/items/update-version', {'case_ids': [int(p['case_id'])]})
         head = p.get('head') or ('Retest on Staging: ' + p['feature'] + ' is not enabled on this QA branch, so this test moves to the Staging environment')
-        res = call('POST', f'/run-items/{iid}/results', {'status': 4, 'comment': head + '\n' + '\n'.join('- ' + x for x in p['comment_lines']), 'version': 'v26.48.1-ab5ea0b'}); rid = res.get('id') or (res.get('data') or {}).get('id')
+        res = call('POST', f'/run-items/{iid}/results', {'status': 4, 'comment': head + '\n' + '\n'.join('- ' + x for x in p['comment_lines']), 'version': BUILD}); rid = res.get('id') or (res.get('data') or {}).get('id')
         o['result'] = rid; o['attachments'] = [call('POST', f'/results/{rid}/attachments', files=f + ';type=image/png').get('id') for f in p['pictures']] if rid else []
     out[iid] = o; print(iid, json.dumps(o)[:400])
 json.dump(out, open(sys.argv[1].replace('.json', '-done.json'), 'w'), indent=1)
