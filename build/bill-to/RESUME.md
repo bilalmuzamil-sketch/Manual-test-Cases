@@ -2,12 +2,13 @@
 
 **Updated:** 10 Dec 2026 19:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
-## NOW (10 Dec 19:24 UTC) — Q1: running the reverse-first tests
-- RUNNING: `run62/s21.mjs` (all eight: 296672, 296675, 296678, 296679, 296717, 296760, 396670, 296789) on qb1 build v26.48.3-8cd0422 → log /tmp/claude-0/s21-all.log, evidence ev/<item>/ (older evidence in ev/<item>-blocked-before-q1). Each record is put back to Invoiced for its old customer first (restore()), so a rerun is safe: `ONLY=<item> node s21.mjs`.
-- Then: annotate (annotate.py), write result texts (plain_check), post with tms_plain_result.py, unstage titles if "Staging - ".
-- 296726 (case 10001759) rewritten: steps 1-9 kept, steps 10-13 → one check "no Change Customer while invoiced" (S6-N1 + Chris Q36); needs a run (restore name "BT-S8-4 Customer"/"100 First Avenue" first).
-- 296727 (case 10005175) is VLADIMIR's → not changed (Rule 38); report it (its steps 3-6 cannot run under v29).
-- Holds to put to the QA lead: 296686 (S6-R1 vs S6-N1), 296805/370913/396664/396665 (state unreachable under v29), 296716 Expected per tech plan D20, 296757 credit on payer vs S10-R8, 296796 heading shift (production first), the 114(d) sweep approval.
+## NOW (10 Dec 19:36 UTC) — Q1: reverse-first tests running, four posted
+- Posted Passed on 8cd0422: 296672 (91460), 296675 (91461), 296678 (91462), 296679 (91464). 296796's Failed withdrawn → Retest 91463 (step 6 was my error; step 5 shift happens on production too, pr15).
+- RUNNING: `run62/s21.mjs` → log /tmp/claude-0/s21-all.log, left: 296717, 296760, 396670, 296789. Finish each: `python3 q1_finish.py <item> '<cfg json>'` (296760/396670/296789 have tails → add `tail` lines + extra pictures by hand), check pictures, post with tms_plain_result.py.
+- Then `node s22.mjs` (296726, case 10001759 rewritten: steps 1-9 kept, step 10 = no Change Customer while invoiced) → annotate, post.
+- 296727 (case 10005175) is Vladimir's → untouched, in Q11.
+- Questions Q11–Q16 written in OPEN-QUESTIONS-2026-12-10.md (plain_check clean) → put to the QA lead at the end of this batch.
+- Check-in armed: trig_01EAXcffjLmbecWRDK9xG4sZ at 20:36 UTC.
 
 ## NOW (10 Dec ~19:50 UTC) — working through the QA lead's ten rulings
 - Done: Q4 296814 reworded + Passed (91456) · Q10 296598 reworded + Passed (91455) · Q7 296712 and Q9 296728 retired (Skipped, 91453/91454) · Q5/Q6 questions 42/43 on Chris's sheet · Q2 296754/296759 step reworded to Chris Q37 + Passed (91458/91459) · Q3 296757 title + step 4 reworded to Chris Q39; step 3 Blocked (91457): the $40 credit CM12289-4401 sits on the PAYER's account while PRD v29 S10-R8 says "never the payer" → put to the QA lead (Rule 149). · Q8 296716: tech plan D20 says no refusal; a stale page invoices the current Bill To → build right, test wrong → ask his word to correct Expected.
