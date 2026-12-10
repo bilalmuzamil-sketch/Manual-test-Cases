@@ -19,7 +19,8 @@ export async function start(OUT, route = '/customers') { fs.mkdirSync(OUT, { rec
   const api = async (p, body) => { const u = 'https://api.staging.shopview.com' + p; const x = body === undefined ? await r.ctx.request.get(u) : await r.ctx.request.post(u, { data: body }); const t = await x.text(); let j = null; try { j = JSON.parse(t); } catch (_) {} return { status: x.status(), text: t, json: j }; };
   const ensureLoc = async () => { for (let i = 0; i < 3; i++) { const l = await location(); if (/Staging Heavy Duty - 9919/.test(l || '')) return l; console.log('LOCATION WRONG', l, '-> switching to Staging Heavy Duty - 9919');
       const x = await r.ctx.request.post('https://api.staging.shopview.com/api/iam/change-location', { data: { workplace_id: 'b3c8c820-f815-4cf1-8938-10956c5ee71a', workplace_timezone: 'America/Edmonton' } }); console.log('change-location', x.status());
-      await page.evaluate(() => { try { const u = JSON.parse(localStorage.getItem('user') || 'null'); if (u?.data) { u.data.workplace_id = 'b3c8c820-f815-4cf1-8938-10956c5ee71a'; localStorage.setItem('user', JSON.stringify(u)); } } catch (_) {} }).catch(() => {});
-      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); } throw new Error('location is not Staging Heavy Duty - 9919: ' + await location()); };
+      await page.evaluate(() => { try { const u = JSON.parse(localStorage.getItem('user') || 'null'); if (u?.data) { u.data.workplace_id = 'b3c8c820-f815-4cf1-8938-10956c5ee71a'; localStorage.setItem('user', JSON.stringify(u)); } localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')); } catch (_) {} }).catch(() => {});
+      /* 10 Dec 2026: the app also keeps the location in localStorage 'location'; and the header needs time after reload */
+      await page.reload({ waitUntil: 'load' }); for (let w = 0; w < 10 && !/Staging Heavy Duty - 9919/.test(await location() || ''); w++) await page.waitForTimeout(1500); } throw new Error('location is not Staging Heavy Duty - 9919: ' + await location()); };
   return { ensureLoc, api, r, page, T, dump, step, go, dlg, mclick, fld, pick, okNotes, location };
 }
