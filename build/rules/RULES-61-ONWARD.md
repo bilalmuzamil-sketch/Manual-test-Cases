@@ -4422,3 +4422,17 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     Intuit refuses this machine's sign-in) goes to ChatGPT as a written REQUEST handed to the QA lead, with the exact block to send back.
     He pastes it and returns the answer; you write it into the tests. First worked example:
     `build/bill-to-bv/staging-before/CHATGPT-REQUEST-2026-12-09.md`.
+
+125. **NO RUN EVER LOSES A RESULT BECAUSE OF OUR ACTIVITY — PROTECT THE RESULTS, ALWAYS (QA lead, 2026-12-10, permanent).** Verbatim:
+    *"Make sure that the test runs MUST never loose any result due to our any activity ever, make it your permanent rule to protect the
+    results."* **(a) NEVER:** remove a run entry that holds a result (never send `confirm=true` to remove run items); delete, close or
+    re-create a run that holds results; delete a test that has a result in any run; record a result in place of someone else's to move or
+    tidy it; or use a remove-and-add-back to refresh an entry that has a result. **(b) ALLOWED:** moving entries to a test's new version
+    (`update-version` — the system keeps status and results), adding tests to a run (union only, Rule 34), editing or moving tests, and
+    removing an entry with NO result only when it is put straight back in the same pass. **(c) EVERY WRITE IS FENCED:** before any write
+    that touches tests that sit in a run (edit, move, version update, add/remove entries) run
+    `python3 build/testing-tools/tms_results_guard.py snapshot <file> --runs <ids>` (or `--section <folder id>`), and after it
+    `... compare <file>`; exit 1 = stop, tell the QA lead what was lost, restore it before anything else. **(d) KNOWN LIMIT (2026-12-10):**
+    a run keeps showing a test under the folder it had when it was added; moving the test does not change that, and the only refresh the
+    system offers (remove and add back) would wipe results — so it is never used on an entry with a result. Worked example:
+    `build/bill-to-bv/apply/folders_1210.py` and its log.

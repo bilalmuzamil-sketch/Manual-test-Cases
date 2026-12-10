@@ -533,3 +533,7 @@ Rule count 116 → **117**.
   QuickBooks of the site the feature is on". Rule count 122 → **124**. Index rows added in CLAUDE.md §2; §1 unchanged (at its byte cap).
   Same day, Rule 38: the QA lead named three Vladimir tests to change (10005191, 10005193, 10005194 — "Change these 3 only", asked
   under Rule 63); recorded here, Rule 38 text unchanged.
+- **2026-12-10 — Rule 125 added (QA lead's explicit order, "make it your permanent rule to protect the results"):** no run may ever lose
+  a result through our activity; every write touching tests in a run is fenced by `build/testing-tools/tms_results_guard.py` (snapshot
+  before, compare after). Rule count 124 → **125**. Index row added in CLAUDE.md §2; §1 unchanged (at its byte cap — admission to §1
+  proposed to the QA lead).
