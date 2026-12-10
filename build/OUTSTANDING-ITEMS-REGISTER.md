@@ -16,6 +16,9 @@
 - **Answered 10 Dec — 2, 3 and 4 done:** (2) "a": the nine QuickBooks tests now also carry the staging location and QuickBooks company;
   (3) "Move if that makes the test runnable": Vladimir's self-billed invoice email window test (which contacts are ticked) now runs on staging against the 9 Dec
   before-release screenshot; (4) "change it": the "screenshots match" test now expects "The screenshot closes" at those three steps.
+- **Confirmed 10 Dec (QA lead):** the testers can sign in to the QuickBooks sandbox and open "STAGING Canada", so the nine QuickBooks tests
+  can run on staging after the release. Live re-read the same day (new machine): all 13 changed tests are at the versions written, with
+  their values in place. ChatGPT holds the after-release QuickBooks check; Claude checks staging every weekday at 10:47 Pakistan time.
 - **For your record (Credit Terms):** ChatGPT marked the "nothing re-sent" test Blocked because one invoice was made, deleted and made again in
   QuickBooks on 7 Dec. ShopView's work order log shows a person (the shared Admin user) invoiced, reversed and re-invoiced that work order at
   those times — not the release. The result is yours to record.
