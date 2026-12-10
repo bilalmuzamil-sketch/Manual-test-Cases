@@ -1,0 +1,15 @@
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+AFTER CUSTOMER SAVE New Customer close Name * Phone Address 1 Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Sales Representative Unassigned arrow_drop_down Notes Website IBS Save | New Contact close First Name Last Name Title Email Telephone Mobile Approves Work Customer Portal Access Save
+OPEN true https://app.staging.shopview.com/customers/6076b926-41d4-4301-9eea-5de6a0d33ab8/work-orders
+CONTACT ROWS []
+FAIL contact locator.fill: Timeout 15000ms exceeded.
+DUMP 01-FAIL-contact
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+LOCATION Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
+CUSTOMER EXISTS https://app.staging.shopview.com/customers/6076b926-41d4-4301-9eea-5de6a0d33ab8/work-orders
+CONTACT ROWS []
+PORTAL BOX 1 false null
+PORTAL BOX AFTER true New Contact close First Name Last Name Title Email Telephone Mobile Approves Work Customer Portal Access Save
+AFTER CONTACT SAVE 
+CONTACT ROWS AFTER ["Test-SV-12289 Portal Contact - - - <alias> 0 0 Yes edit_note"]
+LOCATION END Ctrl K timer Clock In notifications Staging Heavy Duty - 9919
