@@ -5449,3 +5449,15 @@ Every ticket draft carries a `GENUINENESS.md` with the six checks, each with its
 5. **A result that is Passed for a reason says why in its first line**, in one simple sentence: *"Passed (tested on <env>, <date>), because the requirement says … and it does."*
 
 Worked example: C723990 (run 66 item 333871), results 88443 (main) and 88444 (extra check). Template: `build/skills/RESULT-COMMENT-FORMAT.md`. Learning L0766.
+
+## RULE 150 — HIS INTERRUPTION IS NEVER AN ORDER TO STOP; AND EVERY PAUSE IS A RESUMABLE PAUSE (QA lead 2026-12-10, permanent)
+
+Verbatim: *"never consider my interruption as an order to stop what you are already doing until I ask you to stop make it your permanent rule. And you should have abetter strategy to ensure that before you stop or pause your work it should be paused ia way that you can quickly resume without requiring to re-prepare for it."*
+
+Why: on 10 Dec 2026 he sent a message while a run was in flight; the system notice said to stop and wait, I took that as his order, left the work queue empty and the detached runners died — testing sat idle until he asked *"why did you pause the testing? Who asked you to pass it?"*
+
+1. **An interruption is a message, not a stop.** A new message from him (or a system "interrupted" notice) never ends the work in flight. Read it, answer it in the same turn, and carry on with everything already under way. Only his explicit words "stop" / "pause" / "hold" (about that work) stop it — and then only that work.
+2. **The work queue is never left empty while work remains** (Rule 105): the last action before any reply is to start or queue the next step and confirm it is running.
+3. **Every pause is resumable without re-preparation.** Each suite keeps a `RESUME.md` beside its `PROJECT-STATE.md` (Bill To: `build/bill-to/RESUME.md`), overwritten at every step, holding: the step in flight and the exact command that resumes it · the records/ids it uses (seed file names) · the queue file and its next lines · what is half-done (e.g. "ticket created, picture not yet attached") · anything held for an answer. A fresh session or a restarted container reads it and continues with one command.
+4. **Long steps are scripts that checkpoint** (idempotent seed files, `done` flags) so a stop mid-step loses nothing; never hold progress only in the conversation.
+5. The standing holds are unchanged (62/113 · 114 · 38 · 71 · 82); this rule is about not stopping, not about acting without permission.
