@@ -1,0 +1,7 @@
+**Failed at Step 8 (Screenshot 7)** — tested on the QA site qb1, 10 Dec 2026.
+- Fails against: PRD Bill To v28, Messages table M3 - "This payment can only be applied to invoices billed to [customer]." - Standard error toast (S10-R5: "The server refuses a payment applied to another customer's invoice with M3"; the standard error toast fades after 3 seconds).
+- **Step 8: set up: invoice billed to "BT-S10-5 Payer", its "New Customer Payment" window open in tab 1. In tab 2: Reverse, pick "BT-S10-5 New Payer", Create Invoice. Back in tab 1: pick Cash, Make Payment.**
+- **Step 8: you see two red toasts: "Could not find all transactions for payment." (caption "Please try to resolve this.") and "There was an error creating the payment. Please try again." - not "This payment can only be applied to invoices billed to BT-S10-5 Payer." → Failed (Screenshot 7)**
+- **Step 8: both toasts are still showing about 4 seconds later (the test expects about 3 seconds) → Failed (Screenshot 8)**
+- The refusal itself works: no payment is recorded and the invoice still shows Balance $210.00 (steps 9-10 → Verified/Passed, Screenshots 9, 10).
+- Ticket: not raised yet. Production cannot show this (no Bill To there) and the second toast tells the user to "try again", which would fail the same way; put to the QA lead before any ticket.

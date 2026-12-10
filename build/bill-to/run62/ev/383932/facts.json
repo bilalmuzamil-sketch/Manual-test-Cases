@@ -1,0 +1,61 @@
+{
+ "1": {
+  "status": "Invoiced",
+  "balance": 70,
+  "invoice": "8737665e-8cd9-4dfa-96d1-e09689218e8d",
+  "bill_to": "BT-S11-14 Payer"
+ },
+ "2": {
+  "menu": [
+   "Reverse",
+   "Issue Credit"
+  ],
+  "dialog": "Warning close This invoice has a deposit from BT-S11-14 Payer applied. Reverse the payment that applied it before reversing. Open Payments Close",
+  "buttons": [
+   "close",
+   "Open Payments",
+   "Close"
+  ]
+ },
+ "3": {
+  "url": "https://qb1.qa.shopview.com/customers/fc639f54-f22b-4741-94bc-bd51d53b8fa5/payments",
+  "rows": [
+   "expand_more Today Payment - - $0.00 Paid delete"
+  ]
+ },
+ "4": {
+  "rows": [
+   "expand_more Today Payment - - $0.00 Reversed",
+   "expand_more Today Deposit - Deposit for Work Order S12289-.. $30.00 delete"
+  ],
+  "toasts": []
+ },
+ "5": [
+  "Today DEP-5083 S12289-20059 $30.00 $0.00 $30.00 CASH Held Deposit for Work Order S12289-.. delete"
+ ],
+ "6": {
+  "status": "Invoiced",
+  "balance": 100,
+  "invoice": "8737665e-8cd9-4dfa-96d1-e09689218e8d",
+  "bill_to": "BT-S11-14 Payer"
+ },
+ "7": {
+  "menu": [
+   "Reverse",
+   "Issue Credit"
+  ],
+  "dialog": "Warning close This action will re-open and undo the invoice. Are you sure you want to proceed? Reverse Cancel",
+  "buttons": [
+   "close",
+   "Reverse",
+   "Cancel"
+  ],
+  "after": {
+   "status": "Complete",
+   "balance": 70,
+   "invoice": null,
+   "bill_to": "BT-S11-14 Payer"
+  }
+ },
+ "4-confirm": "Confirmation close Reverse this payment in Accounting Hub and ShopView? Its invoice allocations will be undone. This does not return money to the customer. Payment amount $0.00 Invoice allocations undone S12289-20059 $30.00 Deposits and credits given back Deposit DEP-5083 restored $30.00 Reason * 0 "
+}
