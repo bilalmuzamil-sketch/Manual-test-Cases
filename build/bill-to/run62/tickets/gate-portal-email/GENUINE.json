@@ -1,0 +1,83 @@
+{
+ "claim": "The customer portal's 'New Invoice Ready' email for an invoice billed to another customer goes to the work customer's portal contacts and never to the Bill To's portal contacts.",
+ "title": "Bill To \u2013 Customer Portal \"New Invoice Ready\" Email Goes to the Work's Customer, Not the Bill To",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Bill To on work order S12289-20314",
+    "value": "BT-S16-3 Payer, picked on the Customer card on screen",
+    "why_it_could_cause_this": "a Bill To set behind the screen (SV-14079 pattern)"
+   },
+   {
+    "setting": "Invoice",
+    "value": "created with Create Invoice on the Finance tab",
+    "why_it_could_cause_this": "an invoice made behind the screen"
+   },
+   {
+    "setting": "Portal contacts",
+    "value": "BT-S16-3 Payer Contact and BT-S16-3 Fleet Contact, both with Customer Portal Access, invitation accepted and registered",
+    "why_it_could_cause_this": "a payer contact without portal access would see nothing"
+   }
+  ],
+  "what_would_make_this_my_fault": "a Bill To or invoice made behind the screen, a payer contact without portal access, or the wrong contact signed in",
+  "how_ruled_out": "16:21 UTC repeat done entirely on screen (Bill To picked, Create Invoice), both contacts registered via the invitation email, each signed in and named on the portal page",
+  "finding_gate": "n/a: read from the portal page and the email text, no pointer/selector inference"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-10",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Bill To does not exist on production yet; it is a new feature on the QA site sv12289 / qb1 only"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Bill To PRD (Confluence page 1003585538)",
+   "version": "29",
+   "section": "Story 16 S16-R3",
+   "read_on": "2026-12-10",
+   "quote": "S16-R3: The \"invoice created\" email goes to the Bill To's portal contacts only."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "Bill To Story Defects thread 10 Dec: Dipesh said the portal build may lack S16; QA lead 10 Dec: developers say the branch is fully built and ready to test",
+  "jira_search": "project = SV AND text ~ portal AND (Bill To OR billed to) created >= -45d: no defect on S16; SV-12318 (owning story) has no child defects",
+  "newest_po_statements": "PRD v29 (Chris Ward, 10 Dec) leaves Story 16 unchanged; no PO ruling against S16 found",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Portal as a self-billed customer's contact (BT-S16-6 Solo): its own invoice with Pay Now - correct, S16-N1, test 296800 Passed",
+   "ShopView Finance tab of S12289-20314: Bill To BT-S16-3 Payer shown correctly in the invoice's Bill To block"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "QA site qb1/sv12289 build v26.48.3-eb29626 with portal shopview-portal-feature-branch-xn74b9",
+  "last_reproduced_at": "2026-12-10T16:23:41+00:00",
+  "evidence": "15:38 UTC S12289-20295 and 16:21 UTC S12289-20314, both to the Fleet contact"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ portal AND (text ~ 'Bill To' OR text ~ 'billed to') AND created >= -45d",
+  "results_read": 30,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-12318",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the payer never learns an invoice was issued to it; the customer gets an email for a bill it does not owe"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "portal Invoices page signed in as each contact; email received in each contact's mailbox"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "QA lead 10 Dec 2026: the developers say the portal branch is fully built and ready to test (ShopView sends billToCompanyId; our read of the portal repo found no use of it - recorded in gates/portal-no-billto-code.md, reported to the QA lead)"
+ }
+}

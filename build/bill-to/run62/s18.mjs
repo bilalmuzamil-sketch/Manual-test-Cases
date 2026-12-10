@@ -90,6 +90,11 @@ const T = {
     F('s4', await ahCustomer('BT-S18-3 Payer', 'AccountingHub customer "BT-S18-3 Payer": deposit, invoice and payment', [`S-${tail(inv.number)}`, 'Payment']));
     F('s5', await ahCustomer('BT-S18-3 Fleet', 'AccountingHub: "BT-S18-3 Fleet"')); },
   async 296803() { const k = 'BT-S16-3'; F('s1', await fin(k, `Work order BT-S16-3 (${S[k].number}), Finance tab: "Create Invoice"`)); F('s2', await createInvoice(k, 'Invoice created, billed to "BT-S16-3 Payer"')); F('t', new Date().toISOString()); },
+  async tkp1() { const k = 'BT-S16-3c'; await u.openJob(`/workorders/${S[k].id}`); await p.waitForTimeout(1500); const BT = billToField(); F('s0', norm(await BT.innerText()));
+    await snap('billto-before', [{ loc: BT, text: 'Bill To: the customer itself' }], `Work order ${S[k].number} for "BT-S16-3 Fleet": Customer card, Bill To`);
+    await BT.click(); await p.waitForTimeout(2000); await BT.locator('input').fill('BT-S16-3 Payer'); await p.waitForTimeout(2500); await p.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*BT-S16-3 Payer\s*$/ }).first().click(); await p.waitForTimeout(3500);
+    F('s1', norm(await billToField().innerText())); await snap('billto-picked', [{ loc: billToField(), text: 'Bill To: BT-S16-3 Payer (picked on screen)' }], '"Bill To" set to "BT-S16-3 Payer" on the Customer card');
+    F('s2', await fin(k, 'Finance tab: "Create Invoice"')); F('s3', await createInvoice(k, 'Invoice created, billed to "BT-S16-3 Payer"')); F('t', new Date().toISOString()); },
   async 296819() { const k = 'BT-S18-5', num = S[k].number; await finTab(k); await snap('finance', [{ loc: p.locator('main').getByText(/Invoice/i).first(), text: `$100.00 invoice ${num}` }], `Work order BT-S18-5 (${num}), Finance tab: the $100.00 invoice`);
     await finMenu('Issue Credit'); const d = dlg().last(); const before = norm(await d.innerText().catch(() => '')); await snap('credit-window', [{ loc: d, text: 'Issue Credit' }], 'The Issue Credit window');
     await d.getByText('Parts are being returned').click(); await p.waitForTimeout(1500); /* p98: ticked by default (a parts return); unticked shows "$ Amount" */

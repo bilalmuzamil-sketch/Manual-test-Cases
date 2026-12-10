@@ -14,8 +14,9 @@ j = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dump
 if 'id' not in j: print('FAILED', j); sys.exit(1)
 att = [c(['-X', 'POST', '-F', f'file=@{f};type=image/png', f'{B}/results/{j["id"]}/attachments']).get('id') for f in pics]
 cs = c([f'{B}/cases/{cid}']); cs = cs.get('data', cs); t = cs['title']; exp = cs.get('expected'); newt = t
-if not t.startswith(tk + ' - '):
+VLAD = cs.get('created_by') == 2  # Vladimir's cases (TMS user 2) are never changed (Rule 38) — no title prefix, no version refresh
+if not VLAD and not t.startswith(tk + ' - '):
     p = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'title': f'{tk} - {t}'}), f'{B}/cases/{cid}']); newt = p.get('data', p).get('title')
-uv = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'case_ids': [int(cid)]}), f'{B}/runs/62/items/update-version'])
+uv = 'skipped (Vladimir)' if VLAD else c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'case_ids': [int(cid)]}), f'{B}/runs/62/items/update-version'])
 cs2 = c([f'{B}/cases/{cid}']); cs2 = cs2.get('data', cs2)
 print(json.dumps({'item': iid, 'result': j['id'], 'att': att, 'title': newt, 'update_version': str(uv)[:120], 'expected_unchanged': cs2.get('expected') == exp}))

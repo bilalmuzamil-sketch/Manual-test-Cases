@@ -1,0 +1,8 @@
+Failed at Step 2 (Screenshot 1).
+- Fails against: PRD v29 S16-R1 "The Bill To's portal contacts see the invoice and can pay it."
+- Title: the payer's portal contact can pay its invoice → Failed: the invoice billed to its customer is not in its portal at all.
+- Step 1: the portal opens for "BT-S16-1 Payer Contact" → Verified/Passed (Screenshot 1)
+- **Step 2: the Invoices list reads "No results.": S12289-20286 ($150.00, billed to BT-S16-1 Payer) is not listed → Failed (Screenshot 1)**
+- Steps 3–4 cannot be done: the invoice is not there to open.
+- Seen twice (13:00 and 16:10 UTC, 10 Dec); the same happens for an invoice whose Bill To was picked on screen (S12289-20314, ticket).
+- The developers say the portal branch is fully built and ready to test (QA lead, 10 Dec), so this is now reported as a fault.

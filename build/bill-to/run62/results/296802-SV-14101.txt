@@ -1,0 +1,7 @@
+Failed at Step 2 (Screenshot 2).
+- Fails against: PRD v29 S16-R2 "The customer's portal contacts see the invoice read-only, with "Billed to [Bill To]" where Pay would be." and S16-R4 "Paying several invoices at once includes only invoices the viewer's customer owes."
+- Step 1: the portal opens for "BT-S16-2 Fleet Contact" with S12289-20292, S12289-20293 and S12289-20294 → Verified/Passed (Screenshot 1)
+- **Step 2: S12289-20292 (billed to another customer) shows "Pay Now" and no "Billed to …" line → Failed (Screenshot 2)**
+- **Step 3: S12289-20293 also shows "Pay Now" and no "Billed to" line; its Bill To block shows "BT-S16-2 A&B O'Neil <Parts> & Sons" as typed → Failed (Screenshot 3)**
+- **Step 4: ticking every invoice gives "3 invoices selected · $300.00": both invoices billed to others are included → Failed (Screenshot 4)**
+- Seen twice (13:00 and 16:10 UTC, 10 Dec). The developers say the portal branch is ready to test (QA lead, 10 Dec).

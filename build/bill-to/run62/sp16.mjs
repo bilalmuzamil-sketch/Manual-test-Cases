@@ -16,6 +16,12 @@ const row = (num) => p.locator('tbody tr').filter({ hasText: num }).first();
 const openInv = async (num) => { await row(num).click(); await p.waitForTimeout(5000); return norm(await p.locator('main').first().innerText()).slice(0, 1500); };
 const head = () => p.locator('main').getByText(/Invoice Amount|Pay Now|Billed to/).first();
 const T = {
+  async tkp2() { const num = S['BT-S16-3c'].number; await begin('tkp2', 'BT-S16-3 Payer Contact'); F('s1', { url: p.url(), rows: await rows() });
+    await snap('portal', [{ loc: p.getByText('BT-S16-3 Payer Contact').first(), text: 'Signed in as BT-S16-3 Payer Contact' }, { loc: (await row(num).count()) ? row(num) : p.locator('tbody').first(), kind: (await row(num).count()) ? 'good' : 'bad', text: (await row(num).count()) ? `${num} listed` : `${num} (billed to BT-S16-3 Payer) is not listed` }], 'The portal opens for "BT-S16-3 Payer Contact": its Invoices list'); },
+  async tkp3() { const num = S['BT-S16-3c'].number; await begin('tkp3', 'BT-S16-3 Fleet Contact'); F('s1', { url: p.url(), rows: await rows() });
+    await snap('portal', [{ loc: p.getByText('BT-S16-3 Fleet Contact').first(), text: 'Signed in as BT-S16-3 Fleet Contact' }, { loc: row(num), text: `${num} listed` }], 'The portal opens for "BT-S16-3 Fleet Contact": its Invoices list');
+    const t = await openInv(num); const pay = p.getByRole('button', { name: /Pay Now/i }).first(); F('s2', { num, pay: await pay.count(), billedTo: (t.match(/Billed to[^$]{0,120}/) || [null])[0] });
+    await snap('inv-' + num, [{ loc: pay, kind: 'bad', text: '"Pay Now" shows; no "Billed to BT-S16-3 Payer" line' }, { loc: p.getByText('BT-S16-3 Payer', { exact: false }).first(), text: 'Bill To block: BT-S16-3 Payer' }], `Invoice ${num} as the Fleet's contact`); },
   async 296800() { const num = S['BT-S16-6'].number; await begin(296800, 'BT-S16-6 Solo Contact');
     F('s1', { url: p.url(), rows: await rows() }); await snap('portal', [{ loc: p.getByText('BT-S16-6 Solo Contact').first(), text: 'Signed in as BT-S16-6 Solo Contact' }, { loc: row(num), text: `${num} - $90.00, Unpaid` }], 'The portal opens for "BT-S16-6 Solo Contact" (Invoices)');
     const t = await openInv(num); const pay = p.getByRole('button', { name: /Pay Now/i }).first(); F('s2', { text: t, pay: await pay.count(), billedTo: /Billed to/i.test(t), amount: (t.match(/Invoice Amount:\s*\$[\d,.]+/) || [])[0] });
