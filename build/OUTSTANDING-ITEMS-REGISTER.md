@@ -7,6 +7,16 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (evening) — Bill To: "are you done / are we 100% prepared?" answered from a fresh live read — NO to both
+- Test site (build unchanged, v26.48.3-eb29626): 301 of ours fully checked; 26 READY but "partly checked" (one part not seen on 9 Dec —
+  16 the Reverse-stopping window, 5 the Credit Hold banner, 2 Convert to Billable, 1 each due maintenance / Move Customers / Remove as
+  default Bill To); 17 of them already run by testers. C10005385 names a permission but no role (gate flag).
+- Staging (still no Bill To, checked 10 Dec): QuickBooks ready (C10000846 before copy; nine QuickBooks tests carry the staging company).
+  NOT prepared: 10 customer-portal tests (never seen on any build; no recorded way to sign in to the portal as a contact on staging);
+  the 9 Dec before-release records have not been re-read since (sign-in lost with the machine move). IBS test stays on hold (his decision).
+- **Ask:** fresh sign-ins for the test site and staging (placed in the session's private files, never in chat) so the LEFT items can be
+  finished before the release. Recommendation: give them now.
+
 ## 2026-12-10 (later) — Bill To: tests sorted into folders by reason; results protected (new permanent rule)
 - Done: one folder for the 26 tests to run on staging after the release (titles start "Staging - "), and one folder per reason for the
   held, blocked, retest and skipped tests (11 new folders). Held tests carry a plain "On hold: …" first line (ours) and every folder says
