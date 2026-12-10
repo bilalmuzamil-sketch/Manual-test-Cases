@@ -7,6 +7,14 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (15:15) — the Slack post the QA lead pointed to is about the PORTAL only; the Accounting Hub question is still unasked
+
+- Another session posted in thread C0CMD090CSH (ts 1796914448.097609): does the sv12289 portal build include the Bill To portal changes
+  (Story 16)? It reports the same thing seen here (payer's contact does not see the bill-to invoice; the fleet's contact sees it with
+  "Pay Now"). No reply yet. That post does NOT ask about Accounting Hub not receiving invoices — still unasked (QA lead to decide who posts).
+- Hourly check re-armed for replies from Dipesh/Nikola on both questions (scheduled task "Bill To Slack thread - hourly check for
+  Dipesh's replies", minute 33).
+
 ## 2026-12-10 (15:30) — Accounting Hub tried on qb1 as the QA lead said: same — empty, and a new qb1 invoice does not arrive
 
 - qb1 (same build v26.48.3-8cd0422, same Bill To database) → https://qb1.qa.shopview.com/accounting: Dashboard all $0.00; Invoices
