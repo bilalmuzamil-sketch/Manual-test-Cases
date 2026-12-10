@@ -1,16 +1,72 @@
 {
  "1": {
-  "head": ".. Ctrl K timer Clock In notifications Fort Worth Fleet Center AS S12289-19904 Invoiced Started: Today Total Hours: 1.5 hrs location_on Progress 0% Lead technician Unassigned Service advisor"
+  "status": "Invoiced",
+  "cust": "BT-S6-16 Old",
+  "bill": null,
+  "number": "S12289-19904"
  },
  "2": {
-  "field": {
+  "bill": "This Customer",
+  "locked": {
    "text": "Bill To This Customer",
    "arrow": false,
    "readonlyAttr": null,
    "cls": []
   },
-  "changeBtn": "TimeoutError: locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test-id=customer_card_change_action]').first()\u001b[22m\n",
-  "contact": "BT-S6-16 Old Contact ZZ BillTo arrow_drop_down Phone Authorizer None arrow_drop_down Bill To This Customer"
+  "changeCustomer": {
+   "count": 0,
+   "visible": false
+  }
  },
- "ERR": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test-id=customer_card_change_action]').first()\u001b[22m\n"
+ "3": {
+  "dialog": "Warning close This action will re-open and undo the invoice. Are you sure you want to proceed? Reverse Cancel"
+ },
+ "4": {
+  "status": "Complete",
+  "invoice": null,
+  "bill": "This Customer",
+  "locked": {
+   "text": "Bill To This Customer arrow_drop_down",
+   "arrow": true,
+   "readonlyAttr": null,
+   "cls": []
+  }
+ },
+ "5": "Change Customer close Updating the customer will change the account and contact on this work order. Existing notes, assets, and lines stay on the work order; only the customer and contact are updated.",
+ "6": {
+  "cust": "BT-S6-16 New",
+  "bill": null,
+  "field": "This Customer"
+ },
+ "7": {
+  "rounds": [
+   "createInvoice",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym",
+   "closed:New Customer Payment close event Payment Date Paym"
+  ],
+  "status": "Invoiced",
+  "number": "S12289-19904",
+  "invoice": "77851bb9-515f-4778-a0aa-54f7f3007394",
+  "bill": null
+ },
+ "8": {
+  "customer": null,
+  "billTo": "REMIT PAYMENT TO BT-S6-16 New ZZ Remit Fort Worth",
+  "number": "INV-S12289-19904",
+  "blocks": [
+   "Fort Worth Fleet Center",
+   "Invoice: INV-S12289-19904",
+   "99309 Collins Roads Suite 506 West Daniel, New Brunswick V3N 4M2 235-453-3367",
+   "Invoice date: Dec 10, 2026 Due date: Dec 10, 2026",
+   "ADDRESSES",
+   "BILL TO",
+   "REMIT PAYMENT TO",
+   "BT-S6-16 New",
+   "ZZ Remit Fort Worth",
+   "1 Test Street",
+   "77 Remit Road, Suite R7",
+   "Calgary"
+  ]
+ }
 }
