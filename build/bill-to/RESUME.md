@@ -2,6 +2,13 @@
 
 **Updated:** 10 Dec 2026 13:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
 
+## NOW (10 Dec 16:50 UTC) — tickets filed, AccountingHub passing
+- QA lead 10 Dec ~16:10: developers say the portal branch is fully built → file portal defects, tag Chris; non-Bill-To faults → regular Bugs, Chris tagged, Staging/production evidence only (Rule 140 amendment points 3–4).
+- Filed: SV-14101 (portal: billed-to invoice shown to the work's customer with Pay Now, hidden from the payer; 296798/296801/296802 Failed 91416–91418), SV-14102 (portal "New Invoice Ready" to the wrong contact; 296803 Failed 91419), SV-14103 (regular Bug, Staging: first QuickBooks send of a new customer's invoice fails "System Failure"; 296815 Failed 91420). NOT filed: QB Unexported width (scrolls sideways, app standard).
+- AccountingHub after the first sync (16:41): 296818 Passed 91421, 296820 Passed 91422. s18d still running 296822b + 296819b (log /tmp/claude-0/s18d.log); 296821 lists S-20309-V1 Void under BT-S18-2 Payer and S-20309 under BT-S18-2 New Payer (customer pages in s18d) → curate (python3 curate.py <item> <keep> [fixes]) and post. AR aging shows BT-S18-5 Payer $80 = credit arrived (296819).
+- Next: batch print 296724/296730/396674 in AccountingHub Invoices ("Print N selected"; invoices from 9 Dec, unpaid → imported); portal deposit tests 296799/296804 now runnable (developers say ready) — need the portal card checkout (p91_portal_pay.mjs probe).
+- 296818/296820/296821/296822 preconditions still carry this morning's "On hold … nothing reached it yet" line → precondition fix (not Expected) when convenient; 296819/296724/296730/396674 carry "Staging - " → tms_unstage.py once run on qb1.
+
 ## NOW (10 Dec 15:55 UTC) — AccountingHub + portal + QA lead rulings
 - QA lead 10 Dec ~15:30: (1) YES — check production for 296814/296815, then ask one ticket at a time; (2) AccountingHub + Customer Portal defects: do NOT wait for Dipesh/Nikola, file them with complete evidence, but only real ones → every defect must pass `genuine_gate.py --check <folder>` (Rule 140 amendment 2026-12-10, review build/obsolete-review-2026-12-10/).
 - Production check (prod/pr11, pr12): production's QB Unexported report also clips its last column at 1440 px with short names (296814 = not caused by Bill To); production QuickBooks is not connected, Staging (no Bill To) had the same first-send "System Failure" 9 Dec (296815 = not caused by Bill To). Recommendation to him: no Bill To ticket for either.
