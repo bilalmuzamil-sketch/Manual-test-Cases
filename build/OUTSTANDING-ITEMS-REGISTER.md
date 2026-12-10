@@ -7,6 +7,24 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (night) — Bill To: customer portal sign-in PROVEN on staging with our own records; P1 closed
+
+- **Done:** own customer "Test-SV-12289 Portal Payer" + contact "Test-SV-12289 Portal Contact" made on staging with "Customer Portal
+  Access" ticked and the QA lead's +bt alias (address and password kept in `/tmp` only). The invitation email arrives within minutes
+  of the save; "Accept Invitation" → "Register" (password twice) → the portal opens on "Invoices"; a fresh "Log in" also works.
+  Evidence: `build/bill-to-bv/staging-before/p47`–`p51` (scripts beside them). The route is now one precondition line in
+  C10000832, C10000833, C10000834, C10000839 (https://tms.shopview.com/index.php?/cases/view/10000832 etc.); script
+  `build/bill-to-bv/apply/fix_1210_portal_route.py`, log `build/bill-to-bv/apply/write-log-portal-route-2026-12-10.jsonl`;
+  run 62 updated, results guard 345 checked / 0 problems.
+- **P1 (portal mailbox): CLOSED** — answered by the QA lead (his +bt aliases).
+- **P2 (test card): STILL OPEN** — the six deposit-link tests (C10000837, C10000838, C10005345, C10005521, C10005937, C10005938) say
+  "a test card is available". Proving it means paying a $25.00 deposit link on a new work order of our own (about 20 minutes) —
+  beyond the build-verification lane limit, so it waits for his yes.
+- **P4 (new): "Convert to Billable"** (C10000827, C10000828) — still not seen; needs a No Charge work order with a line on the
+  Bill To test site (about 20 minutes). Waits for his yes.
+- **P5 (new): the Bill To Confluence page was updated by Chris Ward** (Confluence digest email, 10 Dec). Source verification is
+  offered, not run (Rule 81) — waits for his yes.
+
 ## 2026-12-10 (late) — Bill To: one-shot before data re-checked — ALL UNCHANGED; three asks open
 
 - **Done:** every staging before value re-read read-only and unchanged (record: `build/bill-to-bv/staging-before/BEFORE-VALUES-2026-12-09.md`,
