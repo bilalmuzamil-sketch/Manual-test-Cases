@@ -12,6 +12,7 @@ dead = []
 for tok in sorted(toks):
     tok = tok.split(' ')[0]
     if '<' in tok: continue   # placeholders like build/<project>/
+    if tok.startswith('/tmp/'): continue   # secrets live ONLY in /tmp by design (Rule 82) and are absent in a fresh container — not a dead pointer (10 Dec 2026)
     if os.path.exists(os.path.join(ROOT, tok)) or glob.glob(os.path.join(ROOT, tok)): continue
     pat = tok.replace('*', '')
     if '*' in tok:

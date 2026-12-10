@@ -1159,3 +1159,18 @@
 - QuickBooks link is per location on qb1: Fort Worth Fleet Center linked (Settings → QuickBooks shows mappings); South Dallas Service Center shows "Connect to QuickBooks" (`run62/ev/qb-link/`, `run62/p77_qbpage.mjs`). A "no QuickBooks" test runs at South Dallas (296810 Passed, `run62/s16n.mjs`).
 - The QuickBooks sandbox session export (/tmp/intuit/qb-billto-qa-1-ca.json) expires within a day: on 10 Dec the 9 Dec export no longer reached the company chooser — ask for a fresh export before QuickBooks tests (L0767).
 - #bill-to #locations #remit #quickbooks → L0795, L0767
+
+## L0797 — 2026-12-10 — Rule 133 in TMS: the prefix sweep tool, and "a mentioned ticket is not the ticket"
+- QA lead (10 Dec): every test that is less than Passed because of a ticket carries "SV-nnnnn - " at the start of its title — permanent (Rule 133 amendment 2026-12-10, clauses 9–11).
+- Tool: `python3 build/testing-tools/tms_prefix_sweep.py --run <N> [--dry-run]`. TMS routes: run items `GET /runs/<N>/items?per_page=250&page=<p>` (per_page max 250; `meta.total`); results newest first `GET /run-items/<id>/results`; title `PATCH /cases/<case_id> {title}`; then `POST /runs/<N>/items/update-version {case_ids:[…]}` so the run shows the new title. TMS user 2 = Vladimir Tomovic. Status codes: 1 Passed, 2 Blocked, 3 Untested, 4 Retest, 5 Failed, 6 retired/Skipped.
+- Trap: counting every SV key in a comment would have prefixed three run-62 tests wrongly (a not-a-bug ticket, a background ticket, a source quote). Only `defects` + "Follow the status here" count; mentions are printed as "check by hand".
+- Result 10 Dec: runs 62 and 66 needed no change.
+- #tms #prefix #rule133 → L0487, L0488
+
+## L0798 — 2026-12-10 — recall.py could not see 4,986 committed files; now it indexes everything, and a self-test proves it
+- Measured: the index named only top-level stores and `build/*/run*/` scripts — run folders with dates (`run498-2026-10-08/`), probe/defect/intake folders, `build/*/RESUME.md`, `bill-to/stg/`, `credit-terms/run66` notes were all unsearchable.
+- Fix (Rule 128 amendment 2026-12-10): catch-all over `git ls-files build` (.md .py .mjs .mts .sh .ts). Guard `build/testing-tools/check_recall_coverage.py` (in selftest). 12 scripts got a first-line description (`credit-terms/run66/p161–p171`, `bill-to/stg/s00b/s00c`).
+- `check_knowledge_map.py`: `/tmp/...` pointers (secrets, Rule 82) are not dead pointers.
+- Self-test on 10 Dec: 35 passed, 4 failed — 3 need `/tmp/testrail/creds.json` (TestRail API key, never committed; absent in a fresh container), 1 is `skills/06-DEFECT-PREP.md` over its 100 KB budget (still read per section).
+- Also 10 Dec: an uncommitted file is not searchable — commit after every step (Rule 29).
+- #recall #retrieval #rule128 → L0797

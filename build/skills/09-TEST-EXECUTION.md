@@ -663,6 +663,8 @@ Edit link; ~2–3 day window, L0475), never by adding a new one. Full text: `bui
 - Full text: `build/rules/RULES-61-ONWARD.md` rule 133.
 - **Amended 2026-10-20: when the test PASSES, the prefix comes off** (both tools do it; same guards).
 
+- **TMS (2026-12-10 amendment, clauses 9–11):** same rule on tms.shopview.com; only `defects` / "Follow the status here" count, a mere mention does not; after every posting batch run `python3 build/testing-tools/tms_prefix_sweep.py --run <N>` (dry run first).
+
 ## Rule 135 (QA lead 2026-10-23) — a Failed result's comment tells only the failure
 After the bold failing-step line (Rule 132): 4–7 plain bullets for the failing step(s) only — what to set up (only what the
 failure needs: record, window size, place) · what to do · what you see · what the test says you should see · what changed, if

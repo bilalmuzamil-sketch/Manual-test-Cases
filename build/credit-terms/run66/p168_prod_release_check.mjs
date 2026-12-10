@@ -1,3 +1,4 @@
+// p168_prod_release_check.mjs — header added 10 Dec 2026 so recall.py finds it — PRODUCTION: is the Credit Terms release live yet? reads /api/organizations/finance/credit-terms and the work orders screen.
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
 const OUT = new URL('./'+process.env.PDIR+'/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = { utc: new Date().toISOString() }; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
 const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c';

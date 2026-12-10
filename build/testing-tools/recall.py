@@ -91,22 +91,35 @@ def files(ref):
         'rule': ['build/rules/RULES-*.md'],
         'project': ['build/*/PROJECT-STATE.md', 'build/*/*/RESUME-HERE.md', 'build/*/*/STAGING-READY.md',
                     'build/*/INTAKE-*.md', 'build/*/*/ANALYTICS-*.md', 'build/BLOCKED-*.md', 'build/*-METHOD.md',
-                    'build/*-PROCESS.md', 'build/TESTING-RUNBOOK.md', 'build/OUTSTANDING-ITEMS-REGISTER.md'],
+                    'build/*-PROCESS.md', 'build/TESTING-RUNBOOK.md', 'build/OUTSTANDING-ITEMS-REGISTER.md',
+                    'build/*/RESUME*.md', 'build/*/*.md', 'build/*/*/*.md'],   # 10 Dec 2026: resume notes, DEFECTS-FILED etc. were unindexed
         'tool': ['build/testing-tools/*', 'build/*/run*/*.mts', 'build/*/run*/*.mjs', 'build/*/run*/*.py', 'build/*/run*/*.sh',
-                 'build/*/e2e/*.ts', 'build/*/*/tools/*'],
+                 'build/*/e2e/*.ts', 'build/*/*/tools/*', 'build/*/*/*.mjs', 'build/*/*/*.py', 'build/*/*/*.sh', 'build/*/*.mjs', 'build/*/*.py'],   # 10 Dec 2026: scripts outside run* folders (e.g. bill-to/stg) were unindexed
     }
     if ref:
         ls = subprocess.run(['git', '-C', ROOT, 'ls-tree', '-r', '--name-only', ref, 'build/'], capture_output=True, text=True).stdout.split()
         import fnmatch
+        seen = set()
         for kind, ps in pats.items():
             for p in ps:
                 for rel in ls:
-                    if fnmatch.fnmatch(rel, p) and 'ARCHIVE' not in rel: yield kind, os.path.join(ROOT, rel)
+                    if rel not in seen and fnmatch.fnmatch(rel, p) and 'ARCHIVE' not in rel: seen.add(rel); yield kind, os.path.join(ROOT, rel)
         return
+    seen = set()
     for kind, ps in pats.items():
         for p in ps:
             for path in sorted(glob.glob(os.path.join(ROOT, p))):
+                if path in seen: continue
+                seen.add(path)
                 if os.path.isfile(path) and 'ARCHIVE' not in path and not path.endswith('recall.py') and os.path.getsize(path) < 3_000_000: yield kind, path
+    # 10 Dec 2026 (QA lead: "there should not be a single learning/rule/playbook/skill/discovery ... not retrievable"): every other committed
+    # note or script anywhere under build/ is indexed too — notes as 'project', scripts as 'tool' (1,031 files were invisible before).
+    ls = subprocess.run(['git', '-C', ROOT, 'ls-files', 'build'], capture_output=True, text=True).stdout.split('\n')
+    for rel in ls:
+        if not rel.endswith(('.md', '.py', '.mjs', '.mts', '.sh', '.ts')) or 'ARCHIVE' in rel or '/node_modules/' in rel: continue
+        path = os.path.join(ROOT, rel)
+        if path in seen or not os.path.isfile(path) or os.path.getsize(path) >= 3_000_000: continue
+        seen.add(path); yield ('project' if rel.endswith('.md') else 'tool'), path
 
 HEAD = re.compile(r'^(#{1,4} |- \*\*\(\d{1,2} \w{3} 20\d\d|- \*\*\(20\d\d-|\| \*\*)')
 

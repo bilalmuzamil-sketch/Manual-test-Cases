@@ -1,3 +1,4 @@
+// p167_prod_make_blank.mjs — header added 10 Dec 2026 so recall.py finds it — PRODUCTION: set four ZZCTPRE customers to a blank credit term (QA lead 7 Dec "You make them blank"); they wait for the release (STAGING-READY.md).
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
 const OUT = new URL('./'+process.env.PDIR+'/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = { utc: new Date().toISOString() }; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
 const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c';

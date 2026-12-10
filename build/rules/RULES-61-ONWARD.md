@@ -5091,6 +5091,14 @@ Sits with Rules 88 (never bulk-read), 100 (measure on disk) and 127 (save and re
 
 ---
 
+## RULE 128 — AMENDMENT 2026-12-10 (QA lead): **NOTHING I HAVE WRITTEN MAY BE UNRETRIEVABLE — EVERY COMMITTED NOTE AND SCRIPT IS IN THE SEARCH INDEX, AND A SELF-TEST PROVES IT**
+His words (10 Dec 2026): *"make sure that all the rules/playbook/ learning should be retrivable for you for the future, there should not be a single learning/rule/playbook/skill/discovery you have have written with you but not retrievable for you in the future and not not helpful for you when you need it."*
+(a) **Measured first:** `recall.py` indexed 2,222 files; **4,986 committed notes and scripts were invisible to it** (run folders, probe folders, resume notes, `bill-to/stg/`, defect packs). Its patterns named only the top-level stores and `run*` folders.
+(b) **Fix:** after its named stores, `recall.py` now indexes **every committed `.md .py .mjs .mts .sh .ts` under `build/`** (notes as `project`, scripts as `tool`; < 3 MB; never ARCHIVE). 7,207 files; a search still answers in 1–4 s.
+(c) **Guard:** `python3 build/testing-tools/check_recall_coverage.py` exits 1 naming any committed note/script the index misses; `selftest_workspace.py` runs it ("every committed note and script is searchable by recall.py"). Proved by a deliberate failure (the old recall.py → 4,986 missing → FAIL).
+(d) **Every script starts with a one-line description** (what, where, for which tests) — that line is what a search shows. Twelve without one were given one on 10 Dec. **Secrets in `/tmp` are by design not in the index (Rule 82)**; `check_knowledge_map.py` no longer reports a `/tmp` pointer as dead.
+(e) Anything learned still goes where `build/KNOWLEDGE-MAP.md` says (Rule 127) — the index makes it FINDABLE; the map and the learnings log make it KNOWN.
+
 ## RULE 129 — A CHANGE MADE TO IMPROVE THINGS MUST BE PROVED NOT TO MAKE ANYTHING WORSE — NOW OR LATER (QA lead 2026-10-13)
 
 **QA lead, 2026-10-13, verbatim:** *"Note your work should never bite me and nothing which you just did and will do similar in
@@ -5196,6 +5204,12 @@ Relation to other rules: complements Rules 122/123/132 (what the result says) �
 Asked *"When a test with a prefix later passes, should the ticket number come off its title?"*, he answered: *"Yes save it as a rule aswell."*
 (7) **A Passed test's case title loses its `SV-… - ` prefix** — the title goes back to its own words. This **replaces clause (6)** ("left in place until he answers"), kept here dated. The same guards apply: never Vladimir's (38); an Automated case is held for his go-ahead and Vlad is told after (71/65).
 (8) **Mechanics:** `push_results_to_run.py` removes it for every Passed result it posts; `prefix_ticket_titles.py --run N` removes it from every Passed test in the run (and adds/refreshes it on Failed/Retest/Blocked). Self-test check 7c3 covers both directions.
+
+## RULE 133 — AMENDMENT 2026-12-10 (QA lead, repeated as a permanent rule): **IT APPLIES IN TMS (tms.shopview.com) EXACTLY AS IN TESTRAIL — AND A TICKET ONLY MENTIONED IS NOT THE TICKET**
+His words (10 Dec 2026, Bill To run 62): *"I hope you remember that any test which is less than passed based on a ticket MUST have a title prefix with their Story defect number. If you have not done that make it the permnent rule"*.
+(9) **Every TMS run is covered.** "Less than passed" = Failed (5), Blocked (2) or Retest (4). The prefix is `SV-nnnnn - <title>` (several: `SV-a, SV-b - `); a Passed (1) test has none. Untested (3) and retired/Skipped (6) titles are left as they are.
+(10) **Which ticket counts:** only the newest result's `defects` field and its "Follow the status here <link>" line (Rule 123), read back to the newest result in the CURRENT status. A key merely MENTIONED in the comment — background, a source quote, a ticket closed as not a bug — is NOT the ticket the test rests on (10 Dec: three such mentions in run 62 would have been prefixed wrongly). Those are listed by the tool as "check by hand", never written.
+(11) **Mechanics:** a ticketed Failed/Blocked/Retest result is posted with `tms_failed.py` (Bill To) / `tms_ticketed.py` (Credit Terms), which set `defects`, the "Follow the status here" line and the prefix; **after every posting batch run `python3 build/testing-tools/tms_prefix_sweep.py --run <N>`** (`--dry-run` first) — it adds, refreshes or removes prefixes, refreshes the run item to the new case version, reads the title back, checks Expected is unchanged (Rule 114), skips Vladimir Tomovic (TMS user 2, Rule 38) and automated cases (Rule 71). Proven 10 Dec 2026: runs 62 and 66 clean (0 to change).
 
 ## RULE 134 — EVERY QUESTION PUT TO THE QA LEAD IS WRITTEN IN LAYMAN WORDS, CARRIES ITS CONTEXT, AND ENDS WITH MY RECOMMENDATION (QA lead 2026-10-22) — amends and hardens Rules 99 and 103
 Verbatim, after three questions sent as one-line summaries ("Should three analytics tests do their density step in Tech View? …"): *"I understand none of your questions because they are not in the lay man format and have not context always make a rule to ask the questions which help me understand what you are asking for with the recomendation from yourside too"*.
