@@ -10,6 +10,11 @@ for (const k of ONLY) { const o = S[k]; if (o.inv?.balance) { console.log(k, 'al
   const ps = k === 'S10-3'; if (!ps && !o.complete) { o.complete = await completeLines(a, o.id); save(); }
   await u.openJob(ps ? `/parts/part-sale/${o.id}/part-requests` : `/workorders/${o.id}`); await p.waitForTimeout(1500); o.rounds = [];
   const fin = async () => { await p.locator('.q-tab', { hasText: 'Finance' }).first().click().catch(() => {}); await p.waitForTimeout(3500); };
+  // a part sale's API-added part sits "Quoted": tick it, Authorize, then Pick (10 Dec 2026, P12289-469)
+  if (ps && await p.locator('main').getByText(/^\s*Quoted\s*$/).count()) { await p.locator('main tbody tr').first().locator('.q-checkbox').first().click().catch(() => {}); await p.waitForTimeout(800);
+    await p.locator('main button:visible').filter({ hasText: /^\s*Authorize\s*$/i }).first().click().catch(() => {}); await p.waitForTimeout(3000);
+    for (let j = 0; j < 2 && await dlg().count(); j++) { const ok = dlg().last().locator('button:enabled').filter({ hasText: /^\s*(Authorize|Confirm|Yes|OK|Save)\s*$/i }).first(); o.rounds.push('authDlg:' + (await ok.innerText().catch(() => ''))); if (await ok.count()) await ok.click().catch(() => {}); else await p.keyboard.press('Escape'); await p.waitForTimeout(2500); }
+    o.rounds.push('authorized:' + norm0(await p.locator('main tbody tr').first().innerText().catch(() => ''))); await snap(k + '-authorized', [], k + ' after Authorize'); }
   if (ps) { const pk = p.locator('main').getByText(/^\s*Pick\s*$/i).first(); o.rounds.push('pick:' + await pk.count()); await snap(k + '-parts', [], k + ' Parts tab'); if (await pk.count()) { await pk.click().catch(() => {}); await p.waitForTimeout(3000); } }
   await fin();
   for (let i = 0; i < 8; i++) { const ci = p.locator('button:visible', { hasText: 'Create Invoice' }).first();
