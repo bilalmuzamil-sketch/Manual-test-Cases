@@ -1278,3 +1278,9 @@
 - Runner `run62/s20.mjs` (ONLY=296799|296804, K4/ITEM for a repeat), `seedp4b.mjs` makes a fresh BT-S16-4 work order. Results: 296799 Passed; 296804 Failed → SV-14105 (S16-R7 not enforced: charged and recorded).
 - TMS attachments cannot be deleted through the API (DELETE 404/405) — a corrected picture is added beside the old one.
 - #bill-to #portal #deposit #stripe #sv12289 → L0805, L0810
+
+## L0812 — 2026-12-10 — The QA site's build changed under us mid-day; read the build marker before every batch of results
+- qb1 and sv12289 moved from v26.48.3-eb29626 to **v26.48.3-8cd0422** some time after 07:49 UTC on 10 Dec (commit time; deploy time unknown). It carries fixes for SV-14072, SV-14077, SV-14080, SV-14081 (tickets still "Code Review") and SV-14079 (closed Obsolete). Results posted on 10 Dec were labelled eb29626 — the TMS result cannot be edited through the API, so the true build is stated here and to the QA lead.
+- Read it in one line, no sign-in: `curl -s https://<site>/ | grep -o '<meta name="app-version"[^>]*>'` (qb1, sv12289, app.staging, app.shopview). Do it at the start of every posting batch and pass the real value to tms_plain_result.py / tms_failed.py. Staging was still v26.48.3-12d4bd9 (no Bill To) at 18:05 UTC; production v26.50.0-fe75959.
+- The fixed tickets' tests (18) were re-run on the new build (`/tmp/claude-0/retest.sh`; old evidence kept in ev/<item>-failed-eb29626).
+- #bill-to #build-marker #retest → L0809, L0811

@@ -1,6 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 17:55 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+**Updated:** 10 Dec 2026 18:10 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-eb29626 · folder `build/bill-to/run62`
+
+## NOW (10 Dec ~18:10 UTC) — build changed; retesting fixed tickets
+- qb1/sv12289 build is now **v26.48.3-8cd0422** (fixes SV-14072/14077/14080/14081; tickets in Code Review). Today's results say eb29626 (cannot edit) — tell the QA lead. L0812.
+- RUNNING: `/tmp/claude-0/retest.sh` → log /tmp/claude-0/retest.log (296610, 296609, 296612/613, 296878/885/886/887, 296696/697/698, 296904/947, 296652, 296790, 296796, 296929/932). Old evidence in ev/<item>-failed-eb29626. Then post results with build 8cd0422 (Passed ⇒ prefix off).
+- Blocked today (Change Customer on invoiced, Chris Q36 / PRD v29 S6-N1): 396664 (91431), 396665 (91432), 370913 (91433), 296805 (91434). Staging still has no Bill To (12d4bd9) → staging-after-release tests wait.
 
 ## NOW (10 Dec ~17:55 UTC) — portal deposit tests done
 - 296799 Passed (91429; a corrected Screenshot 6 added beside the first — TMS cannot delete attachments). 296804 Failed at step 7 → **SV-14105** (91430; https://shopview.atlassian.net/browse/SV-14105, Open; gate-portal-deposit-billto passed; reproduced twice). Both "Staging - " moves undone. Portal-bound shop steps must run on sv12289 (L0811, s20.mjs).
