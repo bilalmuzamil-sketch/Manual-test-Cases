@@ -3,8 +3,9 @@
 // Part sale: its part is picked on the Parts tab ("Pick", L0738) → Finance → Create Invoice. The payment window that opens after Create Invoice is
 // closed unpaid. Works through whatever window shows (max 8 rounds) and records each round. ONLY=<keys>. Writes seedcr.json (inv) + ev/zz-crui/.
 import { session, view, completeLines } from './btapi.mjs'; import { ui } from './btui.mjs'; import fs from 'fs';
-const a = await session(); const S = JSON.parse(fs.readFileSync('seedcr.json')); const save = () => fs.writeFileSync('seedcr.json', JSON.stringify(S, null, 1));
-const u = await ui(); const { p, snap } = u; u.test('zz-crui', true); const ONLY = (process.env.ONLY || 'S10-3,S10-8,S11-6-1,S11-6-2,S11-10b').split(',');
+const a = await session(); const S = JSON.parse(fs.readFileSync('seedcr.json')); const ONLY = (process.env.ONLY || 'S10-3,S10-8b,S11-6-1b').split(','); // save merges ONLY this run's keys into the file as it is now (10 Dec: a run that ended later wrote its whole stale copy and dropped S10-8b/S11-6-1b)
+const save = () => { const F = JSON.parse(fs.readFileSync('seedcr.json')); for (const k of ONLY) if (S[k]) F[k] = S[k]; fs.writeFileSync('seedcr.json', JSON.stringify(F, null, 1)); };
+const u = await ui(); const { p, snap } = u; u.test('zz-crui', true);
 const dlg = () => p.locator('.q-dialog:visible');
 for (const k of ONLY) { const o = S[k]; if (o.inv?.balance) { console.log(k, 'already', JSON.stringify(o.inv)); continue; }
   const ps = k === 'S10-3'; if (!ps && !o.complete) { o.complete = await completeLines(a, o.id); save(); }
