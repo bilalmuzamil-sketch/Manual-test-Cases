@@ -7,6 +7,16 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-10 (15:33, hourly check) — Dipesh: the sv12289 portal build likely does NOT have the Bill To portal changes yet
+
+- Reply in thread C0CMD090CSH: "I guess the portal build on sv12289 doesn't have the Bill To portal changes (S16-R1 to S16-R6) yet ...
+  invoices are listed by the customer the work is for, not by who they're billed to. So I'd hold off on raising defects for those
+  tests for now." He asked Nikola Milosevic to confirm and say when/where a portal build with them will be ready.
+- Meaning for us: what the portal showed on sv12289 (payer's contact does not see the bill-to invoice) is the portal NOT YET BUILT for
+  Bill To, not a defect. C10000832, C10000833 (and the other portal tests) stay staging tests as the QA lead chose; nothing to change.
+  Nothing filed (Rule 62).
+- Still waiting: Nikola's confirmation (portal) and any answer on Accounting Hub not receiving ShopView data. Hourly check stays on.
+
 ## 2026-12-10 (15:15) — the Slack post the QA lead pointed to is about the PORTAL only; the Accounting Hub question is still unasked
 
 - Another session posted in thread C0CMD090CSH (ts 1796914448.097609): does the sv12289 portal build include the Bill To portal changes
