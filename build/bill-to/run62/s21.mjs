@@ -71,4 +71,5 @@ await T(296717, { wo: 'S7-29', old: 'BT-S7-29 Old', new: 'BT-S7-29 New', badge: 
 await T(296760, { wo: 'S10-10', old: 'BT-S10-10 Original', new: 'BT-S10-10 New', pay: ['BT-S10-10 New', 'BT-S10-10 Original'], marks: [['BT-S10-10 New', 'good']] });
 await T(396670, { wo: 'S10-11', old: 'BT-S10-11 Branch One', new: 'BT-S10-11 Branch Two', pay: ['BT-S10-11 Payer Two', 'BT-S10-11 Payer One'], marks: [['BT-S10-11 Payer Two', 'good'], ['BT-S10-11 Branch Two', 'good']] });
 await T(296789, { wo: 'S13-9', old: 'BT-S13-9 Branch One', new: 'BT-S13-9 Branch Two', log: true, marks: [['BT-S13-9 Payer Two', 'good'], ['BT-S13-9 Branch Two', 'good']] });
+await T(296686, { wo: 'S6-14', old: 'BT-S6-14 Old', new: 'BT-S6-14 New With Default', marks: [['BT-S6-14 Default Payer', 'good'], ['BT-S6-14 New With Default', 'good']] }); /* 11 Dec: Chris Q44 / PRD v31 S6-R1 — after Reverse, a self-billed Bill To follows to the new customer's saved default */
 process.exit(0);

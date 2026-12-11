@@ -2,6 +2,12 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## NOW (11 Dec ~15:25 UTC) — QA lead asleep; continue unattended. Chris answered Q44 → PRD v31 (14:48 UTC)
+- v31 S6-R1: "If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer." S6-N1 now ends: "After Reverse, Change Customer follows S6-R1 as on any open document." (copy /tmp/claude-0/prd-billto-v31.md, never committed).
+- 296686 (C10005322): its Expected (steps 8, 10: "not BT-S6-14 Default Payer") now disagrees with v31 → Rule 131: run reverse-first (`cd build/bill-to/run62 && ONLY=296686 node s21.mjs`, then q1_finish.py), judge against v31 + Chris Q44; if the build bills "BT-S6-14 Default Payer" → Passed with both quotes (Expected untouched), then ASK the QA lead per test to update 296686's title/Expected to v31.
+- 296672 / 296760 (Passed) quote the removed v30 S6-N1 sentence; outcome unchanged (new customers have no saved default) — report to the QA lead, Expected untouched.
+- Waiting on NEW QA + Staging sign-ins (expired ~14:40 UTC) for: 296631 (read S12289-20317 first), 296686.
+
 ## STANDING (QA lead 11 Dec ~15:10 UTC) — read before any ticket, and the LAST job
 - Any Story Defect / Bug I create → also in the Slack thread; a Bug starts by tagging Chris "found while testing Bill To"; not Bill To-related → no Bill To story; repro steps from Staging or production only (L0825).
 - LAST, after Bill To is fully done: sweep every test passed on the QA lead's decision (Bill To run 62 + Credit Terms run 66) so a new manual tester passes it from preconditions/steps/expected alone; update cases where needed (114(d)).
