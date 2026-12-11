@@ -1,0 +1,8 @@
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 11 Dec 2026, on a fresh work order S12289-20320). This replaces the "Blocked" of 9 Dec: the test's expected result for steps 5 and 6 was corrected on the QA lead's decision of 11 Dec 2026 to the technical plan's rule D20.
+- Title: Create Invoice on an old page invoices the work order's current customer → Verified/Passed (Screenshots 5, 6)
+- Step 1: in the second tab, the Change Customer window opens → Verified/Passed (Screenshot 1)
+- Step 2: "BT-S7-28 New" is picked → Verified/Passed (Screenshot 2)
+- Step 3: the second tab shows "BT-S7-28 New" as the customer → Verified/Passed (Screenshot 3)
+- Step 4: the first tab, not reloaded, still shows "BT-S7-28 Old" and "Create Invoice" → Verified/Passed (Screenshot 4)
+- Step 5: "Create Invoice" on the old page is not refused and no "Bill To changed, reload" message appears; the invoice is created for the current Bill To, "BT-S7-28 New" (which bills itself), as the technical plan's D20 says: "A stale page simply invoices the current Bill To, which the refreshed page then shows." → Verified/Passed (Screenshot 5)
+- Step 6: after reload the work order is Invoiced and its invoice INV-S12289-20320 bills "BT-S7-28 New" → Verified/Passed (Screenshot 6)

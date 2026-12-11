@@ -114,3 +114,14 @@ Words used below:
 - **My recommendation: (A),** so the next tester is not misled.
 - **If you say nothing:** the passes stand and the old wording stays.
 - Tests (run 62 https://tms.shopview.com/runs/62): 296703 https://tms.shopview.com/cases/10000748 (result: Passed) · 296711 https://tms.shopview.com/cases/10005325 (result: Passed). No tickets.
+
+---
+
+## Answers (QA lead, 11 Dec 2026) and what was done
+- Q11 A — four tests retired (Skipped); Vladimir's 296727 left unchanged with a Blocked note.
+- Q12 A — question 44 added to Chris's sheet; 296686 stays Blocked until he answers.
+- Q13 A — 296716 follows tech plan D20; re-run and Passed.
+- Q15 A — 296796's column-position line dropped; Passed.
+- Q16 A — seven expected-result rewrites applied.
+- Q17 — request had not been sent; sent to Dipesh with the reason, Chris tagged FYI.
+- Q18 A — the two Credit Hold tests reworded to "no banner once invoiced".

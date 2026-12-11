@@ -1332,3 +1332,8 @@
 ## L0820 — 2026-12-11 — Telling whether Staging has Bill To: search its code, not just its build number
 - Staging changed build (v26.48.3-12d4bd9 → v26.50.1-8b2eb72, seen 11 Dec 12:02 UTC) but Bill To was still absent. Quick proof without signing in: download the site's code files (index.html → /js/index.*.js → every chunk it lists, ~550 files) and search for `change-bill-to` (the Bill To save call): Staging 0 hits, the QA site qb1 1 hit. A new build number alone does not mean the feature arrived.
 - #bill-to #staging #release-watch → L0812
+
+## L0821 — 2026-12-11 — Retiring a test whose start can no longer be made; a new question goes on Chris's sheet with its own heading row
+- When a ruling makes a test's starting situation impossible (here: Change Customer on an invoiced job, PRD v30 S6-N1), the QA lead retires ours as Skipped with a plain "Retired (Skipped) on the QA lead's decision, <date>" result plus the proof pictures (QA screen + production), and leaves another author's test Blocked with a note — never edits it (Rule 38). Texts: `build/bill-to/run62/results/q11/`.
+- Chris's sheet: each new batch gets a heading row ("New question(s) added on <date> (the spec is now version N)"), then the numbered row; copy the format of the previous heading+question rows (copyPaste PASTE_FORMAT) and update the "updated <date>" title.
+- #bill-to #retire #po-sheet → L0816, L0819

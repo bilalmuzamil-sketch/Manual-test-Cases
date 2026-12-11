@@ -1,0 +1,6 @@
+Blocked at Step 3 (Screenshot 3) — note added on the QA lead's decision, 11 Dec 2026: this test cannot run as written, and it is left unchanged because it is not ours to edit.
+- Steps 1 and 2: the invoice shows one Bill To block naming "BT-S8-14 Solo" with its address and no Customer block → Verified/Passed (Screenshots 1, 2).
+- **Step 3: the test needs Change Customer on work order BT-S8-14 while it is invoiced. The app does not offer Change Customer on an invoiced work order → Blocked (Screenshot 3); production behaves the same (Screenshots 4, 5).**
+- The PRD (v30, page 1003585538) says so: "S6-N1: An invoiced document has no Change Customer, as today; staff reverse the invoice first."
+- QA lead decision, 11 Dec 2026: our four tests of this kind are retired; this one stays Blocked with this note, for its author to decide.
+- What the tester must do: nothing until the test's author rewrites it to reverse the invoice first.

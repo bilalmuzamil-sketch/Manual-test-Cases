@@ -1,0 +1,13 @@
+{
+ "title": "Create Invoice on an old page invoices the work order's current customer",
+ "expected": [
+  [
+   "The invoice is refused with an error message and no invoice is created.",
+   "The invoice is created for the work order&#039;s current Bill To (&#34;BT-S7-28 New&#34;, which bills itself); no &#34;Bill To changed, reload&#34; refusal appears. Source: Bill To Technical Implementation Plan (rev 4, 27 Nov 2026), D20: &#34;No new &#34;Bill To changed, reload&#34; refusal at invoice creation. \u2026 A stale page simply invoices the current Bill To, which the refreshed page then shows.&#34; QA lead decision, 11 Dec 2026: this test follows the technical plan&#039;s D20."
+  ],
+  [
+   "The Finance tab lists no invoice for work order BT-S7-28.",
+   "The Finance tab lists the invoice for work order BT-S7-28, billed to &#34;BT-S7-28 New&#34;."
+  ]
+ ]
+}

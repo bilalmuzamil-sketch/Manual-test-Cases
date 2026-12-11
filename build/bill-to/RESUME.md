@@ -1,6 +1,15 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 10 Dec 2026 19:24 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
+**Updated:** 11 Dec 2026 13:30 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
+
+## NOW (11 Dec ~13:30 UTC) — the QA lead's answers (Q11–Q18) all applied
+- Run 62 live: 341 Passed · 18 Failed (all with tickets) · 15 Untested (all "Staging -", wait for Bill To on Staging) · 7 Skipped · 3 Blocked.
+- Q17: dev request SENT to Dipesh (Chris FYI) in the dev thread: https://shopview.slack.com/archives/C0CMD090CSH/p1796994998992239?thread_ts=1796895039.171419 — set S12289-20317 to Complete keeping invoice+payment. When done: reword 296631 to "add a line" (Chris Q42) and run it.
+- Q16: 7 Expected rewrites applied (296752/757/767/770/763/764/873). Q18: 296711/296703 reworded (both already Passed). Q15: 296796 edited, Passed 94092. Q13: 296716 edited to tech plan D20, re-run on fresh WO S12289-20320, Passed 94093.
+- Q11: 296805/370913/396664/396665 retired (Skipped 94094–94097); Vladimir's 296727 Blocked note 94098 (case untouched).
+- Q12: question 44 on Chris's sheet (row 51; S6-R1 vs S6-N1). 296686 stays Blocked until he answers.
+- Blocked left: 296631 (waits on dev) · 296686 (waits on Chris Q44) · 296727 (Vladimir's).
+- Next check-in trig_017nnHfVEke33hHc5mcaYGGG (hourly): dev reply / Chris Q44 answer / Staging Bill To (search code for "change-bill-to").
 
 ## NOW (10 Dec ~19:58 UTC) — tonight's queue finished; waiting on the QA lead's answers and on Staging
 - Run 62 live: 339 Passed · 18 Failed (all with tickets) · 15 Untested (all "Staging -", wait for Bill To on Staging; marker still 12d4bd9) · 8 Blocked · 3 Skipped · 1 Retest (296796).

@@ -1,0 +1,6 @@
+Retired (Skipped) on the QA lead's decision, 11 Dec 2026: the situation this test starts from can no longer be made in the app, so it can never pass or fail.
+- The set-up needs Change Customer on work order BT-S16-8 while it is already invoiced. The app does not offer Change Customer on an invoiced work order (Screenshot 1), and production behaves the same (Screenshots 2, 3).
+- The PRD (v30, page 1003585538) says so too: "S6-N1: An invoiced document has no Change Customer, as today; staff reverse the invoice first."
+- What happens to money already paid when a job moves to another customer is checked by the tests that cancel the invoice first (Reverse) and then change the customer, which passed on 10 Dec 2026.
+- QA lead decision, 11 Dec 2026: retire this test.
+- Nothing to do for this test; no ticket.
