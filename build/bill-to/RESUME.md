@@ -2,6 +2,10 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## STANDING (QA lead 11 Dec ~15:10 UTC) — read before any ticket, and the LAST job
+- Any Story Defect / Bug I create → also in the Slack thread; a Bug starts by tagging Chris "found while testing Bill To"; not Bill To-related → no Bill To story; repro steps from Staging or production only (L0825).
+- LAST, after Bill To is fully done: sweep every test passed on the QA lead's decision (Bill To run 62 + Credit Terms run 66) so a new manual tester passes it from preconditions/steps/expected alone; update cases where needed (114(d)).
+
 ## NOW (11 Dec ~15:05 UTC) — QA and Staging sign-ins ENDED (~14:40 UTC, 401); asked the QA lead for new ones
 - Credit Terms run 66: the 8 production tests done (7 Passed 94108–94114, 333942 Blocked 94115 + Q21 to the QA lead). STAGING-READY.md.
 - Bill To 296631: Dipesh set S12289-20317 to Complete (invoice + payment kept). p119 probe: Complete, Bill To BT-S3-10 Payer, "New Line" + "Create Invoice" buttons. p120 (add a line) was cut by the sign-in ending — **first thing after new cookies: read S12289-20317 (did a line get added? any new work order for BT-S3-10 Shop?)**, then run the add-a-line flow with pictures, reword steps (preconditions/steps only; Expected untouched — ask the QA lead if Expected must change).

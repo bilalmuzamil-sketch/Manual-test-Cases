@@ -1355,3 +1355,10 @@
 - Credit Terms page table at 1x: COD row y≈257, rows 48px apart; Customers cell x≈1128–1212, Vendors x≈1262–1346 (used for annotation boxes, `run66/ct8_post.py`).
 - Results 94108–94115 (7 Passed, 333942 Blocked: a Credit Hold customer cannot be given a balance over its old limit on the new code).
 - #credit-terms #production #post-release → L0823
+
+## L0825 — 2026-12-11 — QA lead: every bug also goes to Slack (Chris tagged, "found while testing Bill To"); repro steps from Staging/production; decision-passed tests made runnable LAST
+- His words (11 Dec): every Story Defect or Bug I create → also posted in the Slack thread (as L0817). For a general **Bug**: the post starts by tagging Chris Ward that the issue was found while testing Bill To; if it is NOT related to Bill To, it is NOT attached to any Bill To story; its steps to reproduce come from **Staging or production, never the QA branch**.
+- His worry behind Q21: never mark a test Passed while a defect could be causing it. 333942 (Credit Terms run 66) answered with proof, not a decision: the live site's served page code (`/js/WorkOrderDialog.*.js`, `OrderStatusCard.*.js`, `index.*.js`) shows Credit Hold is checked first, Create then skips the over-limit check, and the "Over limit" badge is drawn only for non-Credit-Hold customers → Passed 94116 with the code as Screenshot 7 (`run66/p176_code_proof.mjs`). Downloading every served chunk: repeat the "missing names" pass twice (553 → 1,167 files).
+- The code repository itself was refused this session (add_repo denied) — the served page code is public and enough for front-end decisions.
+- LAST job, after everything Bill To is finished: every test passed on his decision must pass for a NEW manual tester from its preconditions/steps/expected alone — update the case where needed (114(d)); sweep all such tests, Bill To and Credit Terms.
+- #defects #slack #qa-lead #credit-terms #114d → L0817, L0814

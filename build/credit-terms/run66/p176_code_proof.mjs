@@ -1,0 +1,15 @@
+// p176_code_proof.mjs — 11 Dec 2026, 333942: draw the live site's own page code (app.shopview.com, build v26.50.1-e47bfa5, files served at /js/) that decides
+// the New Work Order question and the "Over limit" badge for a Credit Hold customer, as a picture with plain captions. Excerpts are copied from the served files.
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const D = '/tmp/claude-0/sp/prodjs/'; const wo = fs.readFileSync(D + 'WorkOrderDialog.fKpJ-8Hy.js', 'utf8'); const st = fs.readFileSync(D + 'OrderStatusCard.B8Q-5Lx-.js', 'utf8'); const ix = fs.readFileSync(D + 'index.kpFX5sww.js', 'utf8');
+const cut = (s, re) => (s.match(re) || [''])[0]; const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const parts = [
+ ['1. How the app tells a Credit Hold customer (file index.kpFX5sww.js)', cut(ix, /fA=e=>ir\(e\)==="Credit Hold"/) + '   …   ' + cut(ix, /fA as cs/), 'A customer is "on Credit Hold" when its credit term is Credit Hold. Nothing about what it owes.'],
+ ['2. New Work Order → Save (file WorkOrderDialog.fKpJ-8Hy.js)', cut(wo, /if\(Oo\(v\.value\.credit_term\)&&!e\)\{[^}]*\}if\(!e&&!w\.value&&o\.company_id\)\{const D=o\.company_id,H=yield co\(D\);[^}]*\{[^}]*\}/), 'Credit Hold is checked FIRST: the Credit Hold question opens and Save stops there. The over-limit check comes only after it.'],
+ ['3. Pressing "Create" in that question (same file)', cut(wo, /mo=\(\)=>\{ue\(\{forceCreate:!0\}\)\}/) + '   …   ' + cut(wo, /ref:Y,onConfirm:mo/), 'Create saves with forceCreate, which skips BOTH checks, so a Credit Hold customer never reaches the over-limit question, whatever it owes.'],
+ ['4. The "Over limit" badge on a work order (file OrderStatusCard.B8Q-5Lx-.js)', cut(st, /is_over_limit&&!s\(ie\)\(\(A=s\(a\)\)==null\?void 0:A\.credit_term\)/) + '   …   label:"Over limit"   …   ' + cut(st, /label:"Credit Hold"/), 'The badge shows only when the customer is over its limit AND not on Credit Hold; a Credit Hold customer gets the "Credit Hold" badge instead.'],
+];
+const html = `<html><body style="font-family:Arial;padding:28px;width:1380px"><h2 style="margin:0 0 6px">Live site page code (app.shopview.com, build v26.50.1-e47bfa5), read 11 Dec 2026</h2><p style="margin:0 0 16px;color:#444">Why the amount a Credit Hold customer owes cannot change test 333942</p>` + parts.map(([h, c, w], i) => `<div id="b${i}" style="border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0"><b>${h}</b><pre style="white-space:pre-wrap;word-break:break-all;background:#f6f6f6;padding:10px;font-size:13px;margin:8px 0">${esc(c)}</pre><div style="color:#0a5">${w}</div></div>`).join('') + '</body></html>';
+for (const [, c] of parts) if (!c || c.length < 20) { console.log('MISSING excerpt'); process.exit(1); }
+const b = await chromium.launch({ args: ['--no-sandbox'] }); const p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })).newPage(); await p.setContent(html);
+await p.screenshot({ path: new URL('./p176/01-code.png', import.meta.url).pathname, fullPage: true }); console.log('ok'); await b.close();

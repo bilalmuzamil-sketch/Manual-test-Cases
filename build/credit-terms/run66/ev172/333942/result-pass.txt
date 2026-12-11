@@ -1,0 +1,8 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with the Credit Hold customer stored there before the Credit Terms release; replaces the Blocked result above.
+- The test's point holds: a Credit Hold customer gets its own Credit Hold message, not the over-limit question, and no "Over limit" badge.
+- Step 1: the New Work Order window opens → Verified/Passed (Screenshot 2)
+- Step 2: the window shows "ZZCTPRE Hold942 4090" (Credit Hold, $1,000.00 limit stored before the release) → Verified/Passed (Screenshots 1, 3)
+- Step 3: after Save the Credit Hold message "Are you sure you want to open a new work order? This customer is on credit hold and the work order will not be able to be invoiced." shows; the over-limit question does not open → Verified/Passed (Screenshot 4)
+- Step 4: work order S1-2006 shows the "Credit Hold" badge and no "Over limit" badge → Verified/Passed (Screenshot 5)
+- Step 5: the Finance tab shows "This customer is on Credit Hold!" and Create Invoice is disabled → Verified/Passed (Screenshot 6)
+- Note: this customer owes $191.75, not the $1,500.00 the set-up asks for, and on the released code a Credit Hold customer cannot be given more unpaid invoices. The live site's own page code shows the amount cannot change the result: the app checks Credit Hold first and stops at its message; pressing Create then skips the over-limit check; and the "Over limit" badge is only drawn for customers that are NOT on Credit Hold (Screenshot 7). No fault hides behind the smaller amount; no ticket.
