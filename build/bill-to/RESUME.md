@@ -2,6 +2,9 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## NOW (11 Dec 17:51 UTC) — unassigned Bill To defects assigned to Dipesh (QA lead)
+- SV-14072, SV-14077, SV-14080, SV-14081 (all Code Review, were unassigned) → Dipesh Changawala (accountId 712020:ae9c04d8-74e7-48c4-91fc-370caedf9615), read back. Left as they are: SV-14073 and SV-14079 (OBSOLETE, unassigned); the other five Bill To tickets already had an owner (Nikola Milosevic ×5, Damjan Veljkovic for SV-14103).
+
 ## NOW (11 Dec 17:46 UTC) — automatic checks PAUSED until Monday evening (QA lead)
 - QA lead: "You can start these automatic checks from Monday evening now." The hourly check (trig_017nnHfVEke33hHc5mcaYGGG) is set to fire Mon 14 Dec 2026 19:00 Asia/Karachi (14:00 UTC); after that, re-arm hourly as before (run_once_at only).
 - Sign-in cookies in /tmp will likely have expired by then: the first Monday check asks for new ones with the full addresses (Rule 138).
