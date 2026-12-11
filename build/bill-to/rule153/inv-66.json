@@ -1,0 +1,492 @@
+{
+ "run": "66",
+ "items": 360,
+ "with_results": 360,
+ "passed_on_answer": [
+  {
+   "item": 333769,
+   "case": 723885,
+   "title": "Switching location reloads the page with the same terms and counts",
+   "status": 1,
+   "result": 77733,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Setup: term A = \"ZZ Held By 2\" (held by 2 customers) was set as the default; afterwards COD was set back as default and the location switched back.\n- Step 1: ZZ Held By 2 shows the Default tag and 2 customers; all 38 rows, counts and the tag were written down.\n- Step 2: after switching location to Fort Worth Fleet Center with the switcher at the top right, Credit Terms shows exactly the same 38 rows in the same order, the same Customers and Vendors counts, and the Default tag still on ZZ Held By 2 - the terms and the default belong to the whole organization.\n- Note for the QA lead: switching location took the browser to the Work Orders page rather than reloading Credit Terms; Credit Terms was opened again from Settings to compare. The test gives no source sentence for \"the page reloads\", so this is reported as a question, not as a failure.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333862,
+   "case": 723981,
+   "title": "A customer with incomplete details still moves",
+   "status": 1,
+   "result": 78235,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-4 matched earlier today: the toast \"1 customer moved to Net 45.\" showed and no error appeared.\n- Step 5: the card of this customer (no address) shows no Credit term line; Edit Customer reads Net 45, so the move landed.\n- Production checked 4 Dec 2026 (QA lead's ruling: expected if production behaves the same way): a customer saved with a name only has no Credit term line on its card on production too; a customer with an address shows it.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333872,
+   "case": 723991,
+   "title": "Without AP/AR Data access, Move Customers is greyed",
+   "status": 1,
+   "result": 83315,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-3 and 5-6 matched on 4 Dec 2026 (greyed Move Customers with the permission reason; clicking it opens nothing).\n- Step 4: after clicking the greyed item, Escape does not close the menu (seen again 7 Dec). The story only says \"Clicking or pressing Enter on a blocked item does nothing and keeps the menu open\" (SV-11671 S2-N6) and says nothing about Escape.\n- QA lead, 7 Dec 2026: pass it - the test asks for more than the story does.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333873,
+   "case": 723992,
+   "title": "Without Customers Create & Edit, Move Customers is greyed",
+   "status": 1,
+   "result": 83316,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-3 and 5-6 matched on 4 Dec 2026 (greyed Move Customers with the permission reason; clicking it opens nothing).\n- Step 4: after clicking the greyed item, Escape does not close the menu (seen again 7 Dec). The story only says \"Clicking or pressing Enter on a blocked item does nothing and keeps the menu open\" (SV-11671 S2-N6) and says nothing about Escape.\n- QA lead, 7 Dec 2026: pass it - the test asks for more than the story does.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333880,
+   "case": 724001,
+   "title": "New Customer shows Credit Terms and Credit Limit, prefilled with the default",
+   "status": 1,
+   "result": 78229,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Retested 4 Dec 2026: New Customer opens with Credit Terms and Credit Limit side by side; Credit Terms is prefilled with the shop default and Credit Limit can be typed in.\n- Inside the opened list the default carries the \"Default\" tag after its name.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- So the build does what the story and the design say.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333885,
+   "case": 724006,
+   "title": "Saving New Customer creates the customer with the chosen term and limit",
+   "status": 1,
+   "result": 78236,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-5 matched earlier today: the customer was saved with term A and 800.\n- Step 6: the card of this customer (no address) shows no Credit term line; Edit Customer shows term A and 800.00, so both were saved. No extra screen was needed.\n- Production checked 4 Dec 2026 (QA lead's ruling: expected if production behaves the same way): a customer saved with a name only has no Credit term line on its card on production too; a customer with an address shows it.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333886,
+   "case": 724007,
+   "title": "New Customer from New Work Order has Credit Terms prefilled too",
+   "status": 1,
+   "result": 78233,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today: the \"Add\" next to Customer in New Work Order opens the same New Customer window, prefilled with Net 30 (the default); after Save the work order has the new customer picked.\n- The \"Default\" tag shows inside the opened list, as story SV-11674 S5-R3 says; the design picture shows the closed field with the name only.\n- Production checked 4 Dec 2026 (QA lead's ruling: expected if production behaves the same way): a customer saved with a name only has no Credit term line on its card on production too; a customer with an address shows it.\n- Edit Customer shows the saved term.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333887,
+   "case": 724008,
+   "title": "New Customer from New Part Sale has Credit Terms prefilled too",
+   "status": 1,
+   "result": 78234,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today: the \"Add\" next to Customer in New Part Sale opens the same New Customer window, prefilled with Due On Receipt (the default); after Save the part sale has the new customer picked.\n- The \"Default\" tag shows inside the opened list, as story SV-11674 S5-R3 says; the design picture shows the closed field with the name only.\n- Production checked 4 Dec 2026 (QA lead's ruling: expected if production behaves the same way): a customer saved with a name only has no Credit term line on its card on production too; a customer with an address shows it.\n- Edit Customer shows the saved term.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333894,
+   "case": 724015,
+   "title": "Long term names wrap in the dropdown and on the customer card",
+   "status": 1,
+   "result": 83392,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.\n- Term A = ZZ CT894 Long Default Name 5771 (31 characters, set as the default); term B = ZZ CT894 Long Inactive Nam 5771 (31 characters) held by customer ZZ CT894 Customer 5771, then deactivated.\n- Step 1: the customer card shows the whole of \"ZZ CT894 Long Inactive Nam 5771 (Inactive)\", wrapped onto two lines - nothing cut off.\n- Step 2: Edit Customer's closed Credit Terms field shows one line ending with \"...\", as the story now requires (S5-R14, changed by the Product Owner on 7 Dec; test aligned the same day on the QA lead's go-ahead).\n- Step 3: the open Credit Terms list shows term A in full with its Default tag and term B (Inactive) in full.\n- The shop's default was put back to COD afterwards and read back.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333897,
+   "case": 724018,
+   "title": "A customer created without AP/AR access gets the default Net 30",
+   "status": 1,
+   "result": 78237,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today the user without AP/AR access created the customer with a name only; it saved.\n- Now: Edit Customer reads Net 30 (the default) and Credit Limit shows $ 0.00. The stored limit is blank (no limit) - read through the Public API at 19:00 UTC.\n- Production checked 4 Dec 2026 (QA lead's ruling): a Credit Limit left empty and saved also shows $ 0.00 on production, so the screen behaves the same way.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333899,
+   "case": 724020,
+   "title": "A user without Settings Finance still gets the default and the shop's terms",
+   "status": 1,
+   "result": 78230,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today as a Service Manager user (no Settings \u2192 Finance): New Customer preselected the default term and offered the shop's own terms, although this user cannot open the Credit Terms page.\n- The \"Default\" tag shows inside the opened list, as the story says.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333900,
+   "case": 724021,
+   "title": "If the default changes while New Customer is open, the form keeps its term",
+   "status": 1,
+   "result": 78231,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1 and 3-7 matched earlier today: user B made Net 30 the default while your form stayed on COD, and Save created the customer on COD.\n- Step 2: Credit Terms read COD; the \"Default\" tag shows inside the opened list, as the story says.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333915,
+   "case": 724038,
+   "title": "A vendor invoice is due by the vendor's term and recalculated on change",
+   "status": 1,
+   "result": 83310,
+   "hits": [
+    "Chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Seen on 4 Dec 2026: while the Invoice Date or the Vendor is being edited the Due date shows the stored date; after Save it shows the recalculated date (Nov 3, 2026, then Nov 19, 2026), as the test expects after Save.\n- Story SV-11676 S7-R9 (PRD v13, read live 7 Dec 2026): \"The new due date shows once the vendor invoice is saved; while the invoice date or vendor is being edited, the due date shown is the stored one.\"\n- Product owner on SV-13838 (https://shopview.atlassian.net/browse/SV-13838, now Obsolete), 5 Dec 2026, Chris Ward: \"acceptable: the new due date showing after Save is fine. The saved due date and A/P aging are correct. I added a line to S7-R9 in the PRD (v13)\".\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333916,
+   "case": 724039,
+   "title": "Staging - The Vendor Bill Export shows the stored due date, not the vendor's new term",
+   "status": 1,
+   "result": 83388,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin - on the QA lead's ruling of 7 Dec for the blank half.\n- Vendor ZZ CT916 Vendor 0988 moved from Net 30 to Net 60; its vendor invoice Z916-0988 (Oct 5, 2026) still exports with its stored due date 11-04-2026 in the Vendor Bill Export, not Dec 4 from the new term.\n- The other half (a vendor invoice with no stored due date exports blank) cannot occur: every vendor invoice gets a due date when it is made - Staging, production, and production's old code even for a vendor with a blank term (checked 7 Dec).\n- QA lead, 7 Dec 2026: pass it on that basis and retire the test, since that situation cannot occur.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333917,
+   "case": 724040,
+   "title": "The same invoice shows the same due date to users in other locations",
+   "status": 1,
+   "result": 78238,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Step 1 matched earlier today: at South Dallas invoice A (Oct 5, 2026) is due Nov 10, 2026.\n- Steps 3-4: a work order cannot be opened from another location. Production does the same (checked 4 Dec 2026: from Trucks Hill 2 a Truck Hill 1 work order link says \"WorkOrder not found\" and returns to the list), so per the QA lead's ruling this is expected.\n- So the due date was read at Fort Worth on the customer's statement (customer page, Invoices, print statement): as Admin and as a second user, invoice A reads Due: Nov 10, 2026 - the same date.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333920,
+   "case": 724044,
+   "title": "Changing the customer on an open work order takes the new customer's term",
+   "status": 1,
+   "result": 78203,
+   "hits": [
+    "D10"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Set up: term A (the shop's own, due on day 10 of the following month) made for this test; customer B on term A (with a contact); work order 1 for a Net 30 customer, complete and reviewed.\n- Step 1: Change Customer (the swap icon on the customer card) to customer B \u2014 the work order now shows customer B.\n- Step 2: the Finance tab shows the invoice preview.\n- Step 3: with Invoice Date Oct 5, 2026 the Due date reads Nov 10, 2026 (term A), not Net 30's Nov 4.\n- Step 4: Create Invoice (Charge Account) \u2014 the invoice shows Terms \"ZZ S7 920b D10 2781\" (term A) and Due date Nov 10, 2026.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333921,
+   "case": 724045,
+   "title": "A customer on the shop's own term can charge an invoice to account",
+   "status": 1,
+   "result": 78159,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- QA lead ruling, 4 Dec 2026: closing the payment window and taking the invoice back off is expected when production behaves the same way.\n- QA site: for a customer on a 14-day shop term with a $5,000.00 limit, Create Invoice opens the payment window with Charge Account; closing it with X takes the invoice back off (pictures from the earlier run).\n- Production checked the same day (app.shopview.com, Truck Hill 1, Net 30 customer, work order S1-1986): Create Invoice opens the payment window with Charge Account; after closing it with X the work order is back to Complete and Create Invoice shows again, so production takes the invoice back off too.\n- So this matches production and is recorded as Passed on the QA lead's ruling. Note: the test's written expected result still says the invoice stays, so the test text differs from this ruling and has been reported, not changed.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333923,
+   "case": 10000146,
+   "title": "A/P aging shows a vendor invoice's new due date after its date changes",
+   "status": 1,
+   "result": 83312,
+   "hits": [
+    "Chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Seen on 4 Dec 2026: after changing the Invoice Date to Oct 20, 2026 the stored due date shows until Save, then Nov 3, 2026; A/P Aging Detail shows Nov 3, 2026 for the changed bill and Oct 19, 2026 for the control bill.\n- Story SV-11676 S7-R9 (PRD v13, read live 7 Dec 2026): \"The new due date shows once the vendor invoice is saved; while the invoice date or vendor is being edited, the due date shown is the stored one.\"\n- Product owner on SV-13838 (https://shopview.atlassian.net/browse/SV-13838, now Obsolete), 5 Dec 2026, Chris Ward: \"acceptable: the new due date showing after Save is fine. The saved due date and A/P aging are correct. I added a line to S7-R9 in the PRD (v13)\".\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333924,
+   "case": 10000147,
+   "title": "A/P aging shows a vendor invoice's new due date after its vendor changes",
+   "status": 1,
+   "result": 83313,
+   "hits": [
+    "Chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Seen on 4 Dec 2026: after changing the Vendor the stored due date shows until Save, then Nov 4, 2026; A/P Aging Detail shows the bill under the new vendor with Nov 4, 2026, and the control bill unchanged.\n- Story SV-11676 S7-R9 (PRD v13, read live 7 Dec 2026): \"The new due date shows once the vendor invoice is saved; while the invoice date or vendor is being edited, the due date shown is the stored one.\"\n- Product owner on SV-13838 (https://shopview.atlassian.net/browse/SV-13838, now Obsolete), 5 Dec 2026, Chris Ward: \"acceptable: the new due date showing after Save is fine. The saved due date and A/P aging are correct. I added a line to S7-R9 in the PRD (v13)\".\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333930,
+   "case": 724052,
+   "title": "Staging - Move Customers updates QuickBooks only at the customer's next invoice sync",
+   "status": 1,
+   "result": 83353,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.\n- Term CT-S8-06 Net 20 2174 (20 days) and CT-S8-06 Customer 2174 on it, already in QuickBooks with that term.\n- Steps 1-4: Move Customers from CT-S8-06 Net 20 2174 opened with the customer ticked; Move To Net 45; toast \"1 customer moved to Net 45.\"\n- Step 5: QuickBooks customer terms still read CT-S8-06 Net 20 2174 - the move sent nothing.\n- Step 6: CT-S8-06 WO invoiced (S2-43411) on Net 45; the payment window opened.\n- Step 7: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.\n- Step 8: not on QB Unexported.\n- Step 9: QuickBooks customer terms now read Net 45 - the invoice sync updated them.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333935,
+   "case": 724057,
+   "title": "Without QuickBooks connected, nothing is sent and terms work the same",
+   "status": 1,
+   "result": 78202,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- QA lead ruling, 4 Dec 2026: behaviour is expected when production behaves the same way.\n- Step 1: with QuickBooks not connected (Settings > QuickBooks shows Connect to QuickBooks), Invoice Date Oct 5, 2026 on the shop's 14-day term shows Due date Oct 19, 2026.\n- Step 2: the invoice (S36781-19698) is created with no QuickBooks message.\n- Step 3: QB Unexported lists the invoice (Invoice Create, \"QuickBooks needs to be reconnected...\") \u2014 it is listed, not sent.\n- Production checked the same day: its QB Unexported lists production's test invoice S1-1986 in exactly the same way, so this is how the product already behaved before the release. Recorded as Passed on the ruling; the test's written step 3 (\"holds nothing for this invoice\") differs and is reported, the text is unchanged.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333965,
+   "case": 724091,
+   "title": "Every other term still opens the payment window with Charge Account",
+   "status": 1,
+   "result": 78158,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- QA lead ruling, 4 Dec 2026: closing the payment window and taking the invoice back off is expected when production behaves the same way.\n- QA site: for a Due on Receipt customer and for a Net 30 customer, Create Invoice opens the payment window with Charge Account; closing it with X takes the invoice back off (pictures from the earlier run).\n- Production checked the same day (app.shopview.com, Truck Hill 1, Net 30 customer, work order S1-1986): Create Invoice opens the payment window with Charge Account; after closing it with X the work order is back to Complete and Create Invoice shows again, so production takes the invoice back off too.\n- So this matches production and is recorded as Passed on the QA lead's ruling. Note: the test's written expected result still says the invoice stays, so the test text differs from this ruling and has been reported, not changed.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333968,
+   "case": 724095,
+   "title": "A new organization created after the release starts on Due on Receipt",
+   "status": 1,
+   "result": 78232,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-2 matched earlier today in a new organization made after the release: Due on Receipt carries the Default tag on the Credit Terms page.\n- Step 3: New Customer is prefilled with Due On Receipt.\n- Story SV-11680, S11-R5 (read live 4 Dec 2026): \"New Customer now shows Credit Terms (prefilled with the default, COD for existing shops) and Credit Limit\" - it does not ask for a tag in the field.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 333969,
+   "case": 724097,
+   "title": "A credit memo's due date on a statement counts on the location's calendar",
+   "status": 1,
+   "result": 78239,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Credit of $50 dated Oct 20, 2026 for a Net 30 customer at South Dallas (Edmonton calendar).\n- The statement and the customer's unpaid list show the credit with its date but no due date. Production does the same (checked 4 Dec 2026 with a credit dated Oct 20, 2026), so per the QA lead's ruling this is expected.\n- The due date the app keeps for the credit (the unpaid transactions list) is Nov 19, 2026 at midnight on the location's calendar - the later date, which story SV-11680 S11-R14 calls the correct one. (Correction: an earlier comment said 11 pm on Nov 18; Edmonton is 6 hours behind UTC in winter 2026, so it is midnight Nov 19.)\n- Story SV-11680, S11-R14 (read live 4 Dec 2026): \"credit memo due dates on statements and the unpaid transactions list ... can show a date one day later than they showed before release ... The later date is the correct one.\"\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334012,
+   "case": 724144,
+   "title": "A vendor on Credit Hold has vendor invoices due on the invoice date",
+   "status": 1,
+   "result": 83311,
+   "hits": [
+    "Chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Seen on 4 Dec 2026: the Credit Hold vendor's invoice is due on its invoice date (Oct 5, 2026); after changing to the Net 45 vendor the stored date shows until Save, then Nov 19, 2026.\n- Story SV-11676 S7-R9 (PRD v13, read live 7 Dec 2026): \"The new due date shows once the vendor invoice is saved; while the invoice date or vendor is being edited, the due date shown is the stored one.\"\n- Product owner on SV-13838 (https://shopview.atlassian.net/browse/SV-13838, now Obsolete), 5 Dec 2026, Chris Ward: \"acceptable: the new due date showing after Save is fine. The saved due date and A/P aging are correct. I added a line to S7-R9 in the PRD (v13)\".\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334036,
+   "case": 724169,
+   "title": "Design: Row menu of the default term greys Deactivate",
+   "status": 1,
+   "result": 83317,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Net 30 the default: its row menu shows Move Customers and a greyed Deactivate, no Make Default; hovering Deactivate opens \"This is your default for new customers\" / \"Pick another default first.\" to the left of the menu; nothing cut off at 1536 px (4 Dec).\n- The table row greys only under the mouse, as in the design pack's build pictures.\n- QA lead, 7 Dec 2026: where the hand-drawn design picture and the design pack's build picture differ, the build picture rules - pass.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334037,
+   "case": 724170,
+   "title": "Design: Move Customers greyed without the customer permissions",
+   "status": 1,
+   "result": 83309,
+   "hits": [
+    "Chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- 7 Dec 2026, as a user without Customers \u2192 Create & Edit: hovering the greyed Move Customers opens the reason box to the left of the menu with the right words, at the standard tooltip width, on three lines.\n- The product owner accepted this on SV-13839 (https://shopview.atlassian.net/browse/SV-13839, now Obsolete), 5 Dec 2026, Chris Ward: \"agreed, three lines is fine. Keep the standard tooltip width ... I'll update the design canvas to match. Please close this as Obsolete.\"\n- The updated design canvas could not be opened for reading on 7 Dec; the product owner's written acceptance is the basis.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334042,
+   "case": 724175,
+   "title": "Design: New Credit Term window with Net days looks as designed",
+   "status": 1,
+   "result": 83318,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- New Credit Term with \"Net 14 Days\" / Due Net 14 days: title, Name with hint, options and the light-blue explanation box all present (4 Dec and 7 Dec).\n- The unchosen box is white and the sentence text near-black, exactly as the design pack's build picture ct-p3-04.\n- QA lead, 7 Dec 2026: where the hand-drawn design picture and the design pack's build picture differ, the build picture rules - pass.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334043,
+   "case": 724176,
+   "title": "Design: New Credit Term window with day of month looks as designed",
+   "status": 1,
+   "result": 83319,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- New Credit Term with \"10th of next month\" / day 10: the explanation reads \"10th of next month means payment is due on the 10th of the following month. An invoice dated Dec 4 is due Jan 10.\" (4 Dec and 7 Dec).\n- The unchosen box is white, as the design pack's build picture ct-p3-04.\n- QA lead, 7 Dec 2026: where the hand-drawn design picture and the design pack's build picture differ, the build picture rules - pass.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334055,
+   "case": 724189,
+   "title": "Design: Credit Limit locks at $0.00 for COD on New Customer",
+   "status": 1,
+   "result": 83321,
+   "hits": [
+    "Chris",
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Full retest, 7 Dec 2026, every step (this replaces the shorter result posted earlier today). Net 30 was made the default for new customers (Due on Receipt put back afterwards).\n- Step 1: Customers > New Customer opens the \"New Customer\" window.\n- Step 2: choosing COD makes Credit Limit read \"$ 0.00\" in grey and locks it. The box is white, not light-grey.\n- Step 3: hovering Credit Limit opens a dark grey box under the field reading \"COD and Credit Hold customers can't charge to account, so they have no credit limit.\"\n- Step 4: at 1536 x 864 the window is the same, only wider: nothing overlaps, nothing is cut off, no sideways scroll.\n- Why the white box passes: product owner Chris Ward on SV-13846 (https://shopview.atlassian.net/browse/SV-13846, Obsolete), 5 Dec 2026: \"confirmed: keep the app's standard disabled look (white with grey text). The value, lock and hover text are already right. I'll update the design canvas so it no longer shows a grey box.\"\n- QA lead, 7 Dec 2026: where the hand-drawn design and the design pack's build picture differ, the build picture rules.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334066,
+   "case": 724200,
+   "title": "Design: Vendor invoice due date for a day-of-month term",
+   "status": 1,
+   "result": 78102,
+   "hits": [
+    "D10"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Setup: own term \"ZZ Design D10 2076\" (day 10 of the following month); a new vendor on it; a PO for that vendor received with Vendor Invoice # ZZDI0662076 and Invoice Date Oct 5, 2026.\n- Step 1: the Vendor Invoice card reads Invoice date Oct 5, 2026 and under it Due date Nov 10, 2026, in today's card layout.\n- Step 2: at 1536 px nothing overlaps or is cut off.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334068,
+   "case": 724202,
+   "title": "Design: Invoice shows the day-of-month term and due date",
+   "status": 1,
+   "result": 78189,
+   "hits": [
+    "D10"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Setup: own term \"ZZ Design D10 3243\" (day 10 of the following month); a customer on it; work order S36781-19704 finished, Invoice Date set to Oct 5, 2026 on the Finance tab, Create Invoice, Charge Account; Customer PO ZZPO-068 typed in (browser and location on America/Edmonton).\n- Step 1: under \"Invoice: INV-S36781-19704\" the lines read \"Invoice date: Oct 5, 2026\" and \"Due date: Nov 10, 2026\"; the reference chips read Work Order S36781-19704, Customer PO ZZPO-068 and Terms ZZ Design D10 3243, the term name whole; the layout is today's (as ct-p9-02 / ct-p9-01).\n- Step 2: at 1536 px nothing overlaps or is cut off.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334069,
+   "case": 724203,
+   "title": "Design: Late-month invoice is still due the next month",
+   "status": 1,
+   "result": 78178,
+   "hits": [
+    "D10"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Setup: own term \"ZZ Design D10 3243\" (day 10 of the following month); a customer on it; work order S36781-19705 finished, Invoice Date set to Oct 28, 2026 on the Finance tab, Create Invoice, Charge Account (browser and location on America/Edmonton).\n- Step 1: the invoice lines read \"Invoice date: Oct 28, 2026\" and \"Due date: Nov 10, 2026\" (as ct-p9-03).\n- Step 2: at 1536 px nothing overlaps or is cut off.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334075,
+   "case": 10005496,
+   "title": "Staging - A contacts import term change reaches QuickBooks at the next invoice sync",
+   "status": 1,
+   "result": 83358,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.\n- CT-V10-04 Customer 2174 on Net 30, already in QuickBooks with Net 30.\n- Step 1: QuickBooks terms read Net 30.\n- Step 2: contacts import (credit term Net 45) - \"Successfully imported data\".\n- Step 3: the card's Credit term reads Net 45.\n- Step 4: QuickBooks terms still read Net 30 - the import sent nothing.\n- Step 5: CT-V10-04 WO invoiced (S2-43413) on Net 45.\n- Step 6: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.\n- Step 7: not on QB Unexported.\n- Step 8: QuickBooks terms now read Net 45 - the invoice sync updated them.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334086,
+   "case": 10005512,
+   "title": "Staging - Vendor Bill Export shows the same due date from another time-zone location",
+   "status": 1,
+   "result": 83366,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin.\n- CT-A-27 VI = vendor invoice Z916-0988 (dated Oct 5, 2026, stored due Nov 4, 2026). Locations: Staging Heavy Duty - 9919 (America/Edmonton) and DVI Test (Pacific/Fiji) - at the time of the run Edmonton was on Dec 7 and Fiji on Dec 8.\n- Steps 1-2: Vendor Bill export for October 2026 from Staging Heavy Duty - Z916-0988 due 11-04-2026.\n- Step 3: the app switched to work in DVI Test (this browser's location only, so the QA lead's own signed-in location was left unchanged).\n- Steps 4-5: the same export from DVI Test - Z916-0988 due 11-04-2026 again: the same due date from both locations.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334087,
+   "case": 10005513,
+   "title": "Staging - An old Net 1200 term reaches QuickBooks as 999 days and the invoice exports",
+   "status": 1,
+   "result": 83359,
+   "hits": [
+    "QA lead",
+    "ruling"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919, build v26.48.2-6004479) and its QuickBooks company STAGING Canada (sandbox), 7 Dec 2026, signed in as Admin.\n- Location Staging Heavy Duty - 9919 (America/Edmonton), browser on the same zone, run at midday Edmonton time. QuickBooks had no Net 1200 term before (Terms list read).\n- CT-A-28 Customer 1917 imported with credit term Net 1200 - stored exactly as sent.\n- Step 1: Invoice Date Oct 5, 2026 - due date Jan 17, 2030 (date A).\n- Step 2: invoice S2-43404 created with due date Jan 17, 2030.\n- Step 3: Closing the payment window without paying takes a new invoice back off (story SV-11680 S11-R10; production does the same - QA lead ruling of 4 Dec 2026), so each invoice was kept with Charge Account, the shop's way to keep an invoice on account.\n- Step 4: not on QB Unexported - it exported.\n- Step 5: QuickBooks now has Net 1200, due in 999 days.\n- Step 6: the QuickBooks invoice reads terms Net 1200 and due 17/01/2030 - date A.\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334093,
+   "case": 724099,
+   "title": "Staging - Nothing is re-sent to QuickBooks at release",
+   "status": 1,
+   "result": 83339,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919) and its QuickBooks company STAGING Canada, 7 Dec 2026. Before: 4 Dec capture on v26.48.2-6dd4047 (before Credit Terms); after: v26.48.2-6004479.\n- Step 1: QB Unexported holds the same records as before the release: Customers 3,867 = 3,867 and Journal Entries 104 = 104, none of the 60 baseline rows changed; Vendors 959 -> 961 = two NEW bills received on 4 Dec (NCL-VI-MX93S4J6K0 and 123123123 - new bill numbers from receiving parts, not existing records re-sent).\n- Step 2: QuickBooks invoice list (read by the QA lead's assistant on 7 Dec, 15:00 PKT): all 20 captured invoices kept their last-changed dates - nothing was re-sent or changed. The total went 1,119 -> 1,142; the audit log accounts for it as 28 new invoices minus 5 deleted, all new invoice numbers (S2-43180 ... S2-43196, P2-2582 ... P2-2584).\n- S2-43180 (deleted 2:23 PM, re-created 2:51 PM PKT): the 2:51 PM invoice was created on purpose by test 334090 (Prepaid customer, dated Oct 5, kept with Charge Account). The 2:23 PM create-and-delete matches closing the payment window without paying, which takes a new invoice back off (known behaviour) - not the release.\n- Baselines used: the QA lead's QuickBooks capture of 4 Dec 2026 and the assistant's re-read of 7 Dec 2026 (results shared by the QA lead).\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334094,
+   "case": 724058,
+   "title": "Staging - AccountingHub and IBS receive the due date only, never the term name",
+   "status": 1,
+   "result": 83391,
+   "hits": [
+    "Chris",
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin - against the requirement as the Product Owner corrected it the same day.\n- Step 1: AccountingHub's copy of the invoice holds the due date and no term name.\n- Step 2: IBS batch for invoice S2-43450 (shop's own term ZZ CT925 Net14 2174): batch_export.csv carries no term and no due date; the batch invoice PDF prints Terms ZZ CT925 Net14 2174 and Due date Oct 19, 2026, like any printed invoice. Production gives the same two files.\n- Product Owner (Chris Ward) on SV-13906, 7 Dec 2026: \"The batch invoice PDF is the printed invoice, so it shows Terms and the due date like any printed invoice (S5-R11), including a shop's own term name. The batch file stays as today, with no term and no due date. No change to the build.\"\n- Story SV-11677 (updated 7 Dec 2026), S8-R8: \"AccountingHub and IBS are unchanged. AccountingHub receives each invoice's or vendor invoice's due date only, never the term name. The IBS batch file carries no term and no due date, as today; the batch invoice PDF prints Terms and the due date like any printed invoice (S5-R11), so it can show a shop's own term name.\"\n- SV-13906 https://shopview.atlassian.net/browse/SV-13906 closed Obsolete. The test's own expected text still reads the old rule and needs aligning (waiting on the QA lead's go-ahead).\n- Annotated screenshots attached."
+  },
+  {
+   "item": 334106,
+   "case": 10005497,
+   "title": "Staging - Changing a customer's term through the API updates QuickBooks at once",
+   "status": 1,
+   "result": 85918,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed on Staging (app.staging.shopview.com, Staging Heavy Duty - 9919 \u2192 QuickBooks STAGING Canada), 8 Dec 2026 \u2014 verified by Mudassir Qamar after the fix for SV-13892; recorded here on the QA lead's decision.\n- Mudassir changed the customer's credit term through the Public API to Net 45 (09:37 UTC): the QuickBooks customer's Terms read Net 45.\n- He changed it again to Net 15 (09:40 UTC): QuickBooks read Net 15 within about 30 seconds.\n- No invoice was sent for it: the QuickBooks open balance did not change.\n- His note: https://shopview.atlassian.net/browse/SV-13892?focusedCommentId=83073\n- Ticket SV-13892 https://shopview.atlassian.net/browse/SV-13892 (Ready for Production).\n- No screenshots: this result rests on Mudassir's written check; I did not see QuickBooks myself this time (sign-ins had expired)."
+  }
+ ]
+}

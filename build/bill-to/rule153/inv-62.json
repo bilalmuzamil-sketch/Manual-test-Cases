@@ -1,0 +1,737 @@
+{
+ "run": "62",
+ "items": 384,
+ "with_results": 369,
+ "passed_on_answer": [
+  {
+   "item": 296598,
+   "case": 10000628,
+   "title": "Bill Invoices To lists this customer first and narrows as you type",
+   "status": 1,
+   "result": 91455,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:10 UTC). The test's expected result for step 3 was corrected on the QA lead's decision of 10 Dec 2026, so that it follows the PRD's own rule; a tester now passes it from the steps alone.\n- Title: Bill Invoices To lists this customer first and narrows as you type \u2192 Verified/Passed (Screenshots 3, 4, 5)\n- Step 1: the left card shows \"Bill Invoices To\" with \"BT-S1-2 Payer\" and \"Change\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the \"Bill Invoices To\" window opens \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the first option reads \"BT-S1-2 Branch (this customer)\"; the current pick \"BT-S1-2 Payer\" is listed second because this site has about 2,100 customers and it is not among the first 50 names; the other customers follow A to Z \u2192 Verified/Passed (Screenshot 3)\n- Step 4: after typing \"BT-S1-2\", \"BT-S1-2 Branch (this customer)\" stays first and \"BT-S1-2 Payer\" is listed and highlighted as the current pick \u2192 Verified/Passed (Screenshot 4)\n- Step 5: after \"Zephyrine\", the list shows \"BT-S1-2 Branch (this customer)\" first, then \"BT-S1-2 Zephyrine Fleet\"; every name listed contains \"Zephyrine\" (two other tests' Zephyrine customers are listed after it) \u2192 Verified/Passed (Screenshot 5)"
+  },
+  {
+   "item": 296613,
+   "case": 10000644,
+   "title": "Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save",
+   "status": 1,
+   "result": 91438,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (re-tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~18:00 UTC, after the fix for SV-14072 (https://shopview.atlassian.net/browse/SV-14072, status Code Review) reached the site; the earlier failure was on build v26.48.3-eb29626).\n- Title: Edit Customer shows \"Bill Invoices To\", keeps it on Cancel and saves it on Save \u2192 Verified/Passed (Screenshots 5, 8, 9)\n- Step 1: the card shows Contacts and Assets and no \"Bill Invoices To\" line \u2192 Verified/Passed (Screenshot 1)\n- Step 2: a picture of the card before the change was taken \u2192 Verified/Passed (Screenshot 1)\n- Step 3: \"Bill Invoices To\" reads \"This Customer\", after Credit Limit and before Sales Representative, with the help line under it \u2192 Verified/Passed (Screenshot 2)\n- Step 4: the field reads \"BT-S2-3 Payer\" \u2192 Verified/Passed (Screenshot 3)\n- Step 5: closing without saving: the window has no \"Cancel\" button, so the X was used and the \"Are you sure you want to close this dialog?\" box was answered \"Close\"; the window closes and the card still has no \"Bill Invoices To\" line \u2192 Verified/Passed (Screenshots 4, 5)\n- Step 6: \"Bill Invoices To\" still reads \"This Customer\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: the field reads \"BT-S2-3 Payer\" \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the window closes; under IBS the card now shows \"Bill Invoices To\" with \"BT-S2-3 Payer\" and \"Change\"; every line above it stayed in place and Contacts and Assets only moved down \u2192 Verified/Passed (Screenshot 8)\n- Step 9: \"Bill Invoices To\" reads \"BT-S2-3 Payer\" with the help line \u2192 Verified/Passed (Screenshot 9)\n- Step 10: after typing \"BT-S2-3\", \"BT-S2-3 Branch (this customer)\" is first and \"BT-S2-3 Payer\" is below it, highlighted, not moved to the top \u2192 Verified/Passed (Screenshot 10)\nNote:\n- Edit Customer has no \"Cancel\" button (only the X, Delete and Save). Closing it after a change asks \"Are you sure you want to close this dialog?\". (Screenshot 4)"
+  },
+  {
+   "item": 296614,
+   "case": 10000649,
+   "title": "New Customer hides an empty Address 2 behind a + and the x clears and hides it",
+   "status": 1,
+   "result": 88457,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 9 Dec 2026).\n- Title: New Customer hides an empty Address 2 behind a + and the x clears and hides it \u2192 Verified/Passed (Screenshots 1, 6, 7)\n- Step 1: \"Address 1\" shows with a + beside it and no \"Address 2\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: hovering + shows \"Add Address 2\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: an empty \"Address 2\" with an x shows \u2192 Verified/Passed (Screenshot 3)\n- Step 4: \"Address 2\" shows \"BT-S2-4 Suite 12\" \u2192 Verified/Passed (Screenshot 4)\n- Step 5: hovering x shows \"Remove Address 2\" \u2192 Verified/Passed (Screenshot 5)\n- Step 6: \"Address 2\" is hidden and the + shows again \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Address 2\" shows again and is empty \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the window closes (no \"Cancel\" button: the X was used and the confirm box answered \"Close\") \u2192 Verified/Passed (Screenshots 8, 9)\n\nNote:\n- New Customer has no \"Cancel\" button; the X closes it and asks \"Are you sure you want to close this dialog?\" when something was typed. (Screenshot 8)"
+  },
+  {
+   "item": 296615,
+   "case": 10000650,
+   "title": "Removing Address 2 in Edit Customer saves nothing until Save",
+   "status": 1,
+   "result": 88458,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 9 Dec 2026).\n- Title: removing Address 2 in Edit Customer saves nothing until Save \u2192 Verified/Passed (Screenshots 5, 8)\n- Step 1: \"Address 2\" shows \"BT-S2-5 Unit 7\" with an x \u2192 Verified/Passed (Screenshot 1)\n- Step 2: after x, \"Address 2\" is hidden and the + shows \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the window closes without saving (no \"Cancel\" button: the X was used and the confirm box answered \"Close\") \u2192 Verified/Passed (Screenshots 3, 4)\n- Step 4: \"Address 2\" shows \"BT-S2-5 Unit 7\" again: nothing was saved \u2192 Verified/Passed (Screenshot 5)\n- Step 5: after x, \"Address 2\" is hidden and the + shows \u2192 Verified/Passed (Screenshot 6)\n- Step 6: Save closes the window \u2192 Verified/Passed (Screenshot 7)\n- Step 7: \"Address 1\" still reads \"1 Test Street\"; \"Address 2\" is hidden with the + beside \"Address 1\": the clear was saved \u2192 Verified/Passed (Screenshot 8)\n\nNote:\n- Edit Customer has no \"Cancel\" button; the X asks \"Are you sure you want to close this dialog?\" after a change. (Screenshot 3)"
+  },
+  {
+   "item": 296631,
+   "case": 10000673,
+   "title": "Adding a line to an old paid work order copies its Bill To to the new work order",
+   "status": 1,
+   "result": 94117,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "question 42",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed \u2014 tested on the QA site qb1, build v26.48.3-8cd0422, 11 Dec 2026 (~15:50\u201316:10 UTC), on old-data work order S12289-20317, which a developer set back to Complete with its paid invoice kept.\n- The test's point holds: on an old paid work order, adding a line makes a new work order, and the new work order gets the same Bill To (\"BT-S3-10 Payer\"). PRD v31 S3-R7: \"Splitting a work order or part sale, or reopening a paid work order onto a new one, copies its Bill To to the new one.\" Chris Ward, Bill To question sheet, question 42 (10 Dec 2026): \"Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it.\"\n- Step 1: work order S12289-20317 opens; it reads Complete (its invoice INV-S12289-20317 is paid in full) and Bill To \"BT-S3-10 Payer\" \u2192 Passed as old data (Screenshot 1). The test says \"Paid\"; old data reads Complete, as Chris's answer describes.\n- Step 2: adding a line (New Line \u2192 title \u2192 Save & Close) makes a new work order, S12289-20321, for \"BT-S3-10 Shop\" \u2192 Verified/Passed (Screenshots 2, 3)\n- Step 3: the new work order S12289-20321 opens for \"BT-S3-10 Shop\" with the added line \u2192 Verified/Passed (Screenshot 3)\n- Step 4: its \"Bill To\" field reads \"BT-S3-10 Payer\" \u2192 Verified/Passed (Screenshot 4)\n- Step 5: after picking \"BT-S3-10 Other\" the new work order's Bill To reads \"BT-S3-10 Other\" \u2192 Verified/Passed (Screenshot 5)\n- Step 6: work order S12289-20317 now shows the status Invoiced (it showed Complete before the line was added); its invoice still shows \"Paid date: Dec 10, 2026\" \u2192 the invoice is still paid (Screenshots 6, 7). The test says \"still Paid\"; the work order's own status reads Invoiced.\n- Step 7: S12289-20317's \"Bill To\" still reads \"BT-S3-10 Payer\" \u2192 Verified/Passed (Screenshot 6)\n- Note: the set-up and steps were reworded today from \"reopen\" to \"add a line on old data\" (Chris's answer). The expected results of steps 1 and 6 still say \"Paid\" and are left unchanged for the QA lead to decide. No ticket: the status Invoiced on the original comes from old data a developer made by hand, and the PRD says nothing about it."
+  },
+  {
+   "item": 296672,
+   "case": 10005317,
+   "title": "An invoiced self-billed work order has no Change Customer; after Reverse it moves and bills the new customer",
+   "status": 1,
+   "result": 91460,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: an invoiced self-billed work order has no Change Customer; after Reverse it moves and bills the new customer \u2192 Verified/Passed (Screenshots 2, 7, 9)\n- Step 1: work order BT-S5-21 (S12289-19898) opens for \"BT-S5-21 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"This Customer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\" \u2192 Verified/Passed (Screenshot 3)\n- Step 4: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the work order is back to Complete; \"Bill To\" still reads \"This Customer\" and can now be changed \u2192 Verified/Passed (Screenshot 5)\n- Step 6: the Change Customer window opens \u2192 Verified/Passed (Screenshot 6)\n- Step 7: after \"Update Customer\" the card shows \"BT-S5-21 New\" and \"Bill To\" reads \"This Customer\" \u2192 Verified/Passed (Screenshot 7)\n- Step 8: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-19898 \u2192 Verified/Passed (Screenshot 8)\n- Step 9: the new invoice's PDF has one Bill To block naming \"BT-S5-21 New\" and no Customer block \u2192 Verified/Passed (Screenshot 9)"
+  },
+  {
+   "item": 296675,
+   "case": 10000722,
+   "title": "Invoiced work order: reverse first, then Change Customer moves the default Bill To and the new invoice bills it",
+   "status": 1,
+   "result": 91461,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: invoiced work order, reverse first, then Change Customer moves the default Bill To and the new invoice bills it \u2192 Verified/Passed (Screenshots 2, 6, 8)\n- Step 1: work order BT-S6-7 (S12289-19901) opens for \"BT-S6-7 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"BT-S6-7 Old Payer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"BT-S6-7 Old Payer\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S6-7 New\" and \"Bill To\" reads \"BT-S6-7 New Payer\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-19901 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF names \"BT-S6-7 New\" in the Customer block and \"BT-S6-7 New Payer\" in the Bill To block \u2192 Verified/Passed (Screenshot 8)"
+  },
+  {
+   "item": 296678,
+   "case": 10000727,
+   "title": "Self-billed invoiced work order: reverse, Change Customer, invoice again bills the new customer",
+   "status": 1,
+   "result": 91462,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: self-billed invoiced work order: reverse, Change Customer, invoice again bills the new customer \u2192 Verified/Passed (Screenshots 2, 6, 8)\n- Step 1: work order BT-S6-16 (S12289-19904) opens for \"BT-S6-16 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"This Customer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"This Customer\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S6-16 New\" and \"Bill To\" reads \"This Customer\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-19904 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF has one Bill To block naming \"BT-S6-16 New\" and no Customer block \u2192 Verified/Passed (Screenshot 8)"
+  },
+  {
+   "item": 296679,
+   "case": 10000728,
+   "title": "Invoiced work order with a picked Bill To: after Reverse and Change Customer the payer stays on the new invoice",
+   "status": 1,
+   "result": 91464,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: invoiced work order with a picked Bill To: after Reverse and Change Customer the payer stays on the new invoice \u2192 Verified/Passed (Screenshots 2, 6, 8)\n- Step 1: work order BT-S6-6 (S12289-19905) opens for \"BT-S6-6 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"BT-S6-6 Picked Payer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"BT-S6-6 Picked Payer\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S6-6 New\" and \"Bill To\" reads \"BT-S6-6 Picked Payer\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-19905 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF names \"BT-S6-6 New\" in the Customer block and \"BT-S6-6 Picked Payer\" in the Bill To block \u2192 Verified/Passed (Screenshot 8)"
+  },
+  {
+   "item": 296686,
+   "case": 10005322,
+   "title": "Self-billed invoiced work order: after Reverse, Change Customer moves the Bill To to the new customer's saved default",
+   "status": 1,
+   "result": 94118,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "question 44",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed against the latest PRD (v31, 11 Dec 2026 14:48 UTC) \u2014 tested on the QA site qb1, build v26.48.3-8cd0422, 11 Dec 2026 ~16:15 UTC. The test's own steps and expected results were written before Chris Ward answered question 44, so they are reported against below and left unchanged for the QA lead.\n- The test's point, as the PRD now says it: after an invoiced self-billed work order is reversed and moved to a customer with a saved \"Bill Invoices To\", the work order follows that saved default and the next invoice bills it \u2192 Verified/Passed (Screenshots 6, 8).\n- PRD v31 S6-R1: \"If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer.\" S6-N1: \"\u2026 After Reverse, Change Customer follows S6-R1 as on any open document.\" Chris Ward, Bill To question sheet, question 44 (11 Dec 2026): \"(b) The new customer's saved default Bill To. Once the invoice is reversed, the work order is back to Complete, so S6-R1 applies as it does on any open work order \u2026\"\n- Step 1: work order BT-S6-14 (S12289-19911) opens for \"BT-S6-14 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Steps 2\u20134 (Change Customer while invoiced) cannot be done: an invoiced work order has no Change Customer button (PRD S6-N1) \u2192 the invoice was reversed first, as S6-N1 says (Screenshots 2, 3, 4)\n- Step 5: the invoice no longer exists until it is made again; after Reverse \"Bill To\" reads \"This Customer\" \u2192 seen (Screenshot 4)\n- Change Customer to \"BT-S6-14 New With Default\": the card shows that customer and \"Bill To\" reads \"BT-S6-14 Default Payer\" (its saved default) \u2192 matches PRD v31 S6-R1 (Screenshots 5, 6). The test's step 8 expects \"This customer\", not \"BT-S6-14 Default Payer\" \u2014 written for the older wording Chris removed in v31.\n- Create Invoice makes the invoice again, INV-S12289-19911 \u2192 Verified/Passed (Screenshot 7)\n- The new invoice's PDF names \"BT-S6-14 New With Default\" in the Customer block and \"BT-S6-14 Default Payer\" in the Bill To block \u2192 matches PRD v31 (Screenshot 8). The test's step 10 expects the opposite (written before v31).\n- What is needed: the QA lead's go-ahead to rewrite this test's steps (reverse first) and expected results to PRD v31 S6-R1, so a new tester passes it from the test alone. No ticket: the build does what the latest PRD says."
+  },
+  {
+   "item": 296703,
+   "case": 10000748,
+   "title": "Once invoiced, a payer on Credit Hold shows no Credit Hold banner",
+   "status": 1,
+   "result": 91470,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "question 43",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:50 UTC), judged against the Bill To PRD version 30 (changed by Chris Ward on 10 Dec 2026, 18:58 UTC). This replaces the \"Blocked\" posted on 9 Dec.\n- Title: once invoiced, a payer on Credit Hold shows no Credit Hold banner \u2192 Verified/Passed against PRD v30 (Screenshot 4)\n- Steps 1 to 3: the Edit Customer window of \"BT-S7-19 Payer\" opens and Credit Terms is set to Credit Hold \u2192 Verified/Passed (Screenshot 1)\n- Step 4: the window closes and the payer is saved on Credit Hold \u2192 Verified/Passed (Screenshot 2)\n- Step 5: work order BT-S7-19-3 (Complete) shows \"Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold\" \u2192 Verified/Passed (Screenshot 3)\n- Step 6: work order BT-S7-19-1 (Invoiced) shows no Credit Hold banner, no banner starting \"Cannot invoice. The Bill To customer\" and no \"Change Bill To\" \u2192 Verified/Passed against PRD v30 (Screenshot 4)\n- Why step 6 passes although the test's written step 6 expects the plain banner: Chris Ward answered question 43 on the Bill To question sheet (10 Dec 2026), quoted: \"No banner, as today. Once a work order is invoiced, no Credit Hold banner shows, matching production. I'm rewording S7-N4 to say \"Once invoiced, no Credit Hold banner shows, as today.\" Your two tests should check that no banner appears.\" The PRD now reads (v30, S7-N4): \"Once invoiced, no Credit Hold banner shows, as today.\"\n- The test's written step 6 has not been changed; the QA lead is asked for permission to reword it to the PRD's new line."
+  },
+  {
+   "item": 296710,
+   "case": 10005324,
+   "title": "On the legacy design the invoice's Bill To block prints no phone",
+   "status": 1,
+   "result": 91115,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, legacy design on (Screenshot 5); BT-S7-22 Branch has phone 555-0221 and BT-S7-22 Payer 555-0222).\n- Title: on the legacy design the invoice's Bill To block prints no phone \u2192 Verified/Passed (Screenshot 4)\n- Step 1: work order BT-S7-22 (S12289-20022) opens for \"BT-S7-22 Branch\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the Finance tab shows \"Create Invoice\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: clicking \"Create Invoice\" creates invoice INV-S12289-20022 \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the \"Bill To\" block shows \"BT-S7-22 Payer\", \"BT-S7-22 Payer Road\", Calgary \u2192 Verified/Passed (Screenshot 4)\n- Step 4: no phone number in the \"Bill To\" block - neither 555-0222 (payer) nor 555-0221 (branch) appears anywhere on the invoice \u2192 Verified/Passed (Screenshot 4)\n- Note: right after \"Create Invoice\" the app opens the \"New Customer Payment\" window by itself (Screenshot 3), so the print was taken from the Finance tab a few minutes later.\n- Note: with no province or postal code on file, the legacy Bill To block prints \"Calgary,\" with a trailing comma, while the Customer block prints \"Calgary\" (Screenshot 4). Not what this test checks; reported to the QA lead, no ticket."
+  },
+  {
+   "item": 296711,
+   "case": 10005325,
+   "title": "Invoiced and billed to a payer: no banner for the customer's own Credit Hold",
+   "status": 1,
+   "result": 91469,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "question 43",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026 ~19:50 UTC), judged against the Bill To PRD version 30 (changed by Chris Ward on 10 Dec 2026, 18:58 UTC). This replaces the \"Blocked\" posted on 9 Dec.\n- Title: invoiced and billed to a payer, no banner for the customer's own Credit Hold \u2192 Verified/Passed (Screenshot 2)\n- Step 1: work order BT-S7-23-2 (bills itself, Invoiced; its customer \"BT-S7-23 Branch\" is on Credit Hold) shows no Credit Hold banner \u2192 Verified/Passed against PRD v30 (Screenshot 1)\n- Step 2: work order BT-S7-23-1 (billed to \"BT-S7-23 Payer\", Invoiced) shows no Credit Hold banner of either kind and no \"Credit Hold\" badge \u2192 Verified/Passed (Screenshot 2)\n- Why step 1 passes although the test's written step 1 expects the banner: Chris Ward answered question 43 on the Bill To question sheet (10 Dec 2026), quoted: \"No banner, as today. Once a work order is invoiced, no Credit Hold banner shows, matching production. I'm rewording S7-N4 to say \"Once invoiced, no Credit Hold banner shows, as today.\" Your two tests should check that no banner appears.\" The PRD now reads (v30, S7-N4): \"Once invoiced, no Credit Hold banner shows, as today.\"\n- The test's written step 1 has not been changed; the QA lead is asked for permission to reword it to the PRD's new line."
+  },
+  {
+   "item": 296716,
+   "case": 10005330,
+   "title": "Create Invoice on an old page invoices the work order's current customer",
+   "status": 1,
+   "result": 94093,
+   "hits": [
+    "D20",
+    "QA lead",
+    "decision",
+    "technical plan"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 11 Dec 2026, on a fresh work order S12289-20320). This replaces the \"Blocked\" of 9 Dec: the test's expected result for steps 5 and 6 was corrected on the QA lead's decision of 11 Dec 2026 to the technical plan's rule D20.\n- Title: Create Invoice on an old page invoices the work order's current customer \u2192 Verified/Passed (Screenshots 5, 6)\n- Step 1: in the second tab, the Change Customer window opens \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"BT-S7-28 New\" is picked \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the second tab shows \"BT-S7-28 New\" as the customer \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the first tab, not reloaded, still shows \"BT-S7-28 Old\" and \"Create Invoice\" \u2192 Verified/Passed (Screenshot 4)\n- Step 5: \"Create Invoice\" on the old page is not refused and no \"Bill To changed, reload\" message appears; the invoice is created for the current Bill To, \"BT-S7-28 New\" (which bills itself), as the technical plan's D20 says: \"A stale page simply invoices the current Bill To, which the refreshed page then shows.\" \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after reload the work order is Invoiced and its invoice INV-S12289-20320 bills \"BT-S7-28 New\" \u2192 Verified/Passed (Screenshot 6)"
+  },
+  {
+   "item": 296717,
+   "case": 10005331,
+   "title": "Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer",
+   "status": 1,
+   "result": 91465,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer \u2192 Verified/Passed (Screenshots 3, 7, 9)\n- Step 1: work order BT-S7-29 (S12289-19946) opens for \"BT-S7-29 Old\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"BT-S7-29 Old Payer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the header shows an \"Over Limit\" badge for \"BT-S7-29 Old Payer\", which owes $400.00 against its $100.00 limit \u2192 Verified/Passed (Screenshot 3)\n- Step 4: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the work order is back to Complete; \"Bill To\" still reads \"BT-S7-29 Old Payer\" and can now be changed \u2192 Verified/Passed (Screenshot 5)\n- Step 6: the Change Customer window opens \u2192 Verified/Passed (Screenshot 6)\n- Step 7: after \"Update Customer\" the card shows \"BT-S7-29 New\" and \"Bill To\" reads \"BT-S7-29 New Payer\"; the \"Over Limit\" badge is gone, since \"BT-S7-29 New Payer\" owes nothing \u2192 Verified/Passed (Screenshot 7)\n- Step 8: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-19946 \u2192 Verified/Passed (Screenshot 8)\n- Step 9: the new invoice's PDF names \"BT-S7-29 New\" in the Customer block and \"BT-S7-29 New Payer\" in the Bill To block \u2192 Verified/Passed (Screenshot 9)"
+  },
+  {
+   "item": 296726,
+   "case": 10001759,
+   "title": "An invoice keeps its saved customer name and address after a rename",
+   "status": 1,
+   "result": 91468,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). Steps 10 to 13 were reworded to one check on the QA lead's decision of 10 Dec 2026, following Chris Ward's answer to question 36: an invoiced work order has no Change Customer. A tester now passes it from the steps alone.\n- Title: an invoice keeps its saved customer name and address after a rename \u2192 Verified/Passed (Screenshots 2, 7)\n- Step 1: work order BT-S8-4 (S12289-19962) Finance tab shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the invoice PDF prints \"BT-S8-4 Customer\" and \"100 First Avenue\" in the Customer block and \"BT-S8-4 Payer\" in the Bill To block \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the customer page of \"BT-S8-4 Customer\" opens \u2192 Verified/Passed (Screenshot 3)\n- Steps 4 to 6: the Edit Customer window opens; the name reads \"BT-S8-4 Renamed\" and \"Address 1\" reads \"200 Second Avenue\" \u2192 Verified/Passed (Screenshot 4)\n- Step 7: after \"Save\" the customer page shows \"BT-S8-4 Renamed\" with \"200 Second Avenue\" \u2192 Verified/Passed (Screenshot 5)\n- Step 8: the work order's Finance tab shows the invoice \u2192 Verified/Passed (Screenshot 6)\n- Step 9: the invoice PDF still prints \"BT-S8-4 Customer\" and \"100 First Avenue\"; \"BT-S8-4 Renamed\" and \"200 Second Avenue\" are not on it \u2192 Verified/Passed (Screenshot 7)\n- Step 10: the Customer card (now named \"BT-S8-4 Renamed\") has no Change Customer button (the two arrows) while the work order is invoiced \u2192 Verified/Passed (Screenshot 8)"
+  },
+  {
+   "item": 296729,
+   "case": 10000926,
+   "title": "Modern prints the location's own details in Remit Payment To when its Remit To is \"To this address\"",
+   "status": 1,
+   "result": 91384,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; modern design; \"Location B\" = South Dallas Service Center, Remit To \"To this address\"). Reworded on the QA lead's decision of 10 Dec 2026: the app has no \"no Remit To\" choice, so the test now uses Remit To \"To this address\".\n- Title: the modern invoice prints the location's own details in Remit Payment To when its Remit To is \"To this address\" \u2192 Verified/Passed (Screenshots 2, 4)\n- Step 1: the Finance tab of work order S12289-20235 (billed to \"BT-D-36 Payer\"; same shape as BT-S8-2-1) shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: three boxes: \"CUSTOMER\" with \"BT-D-36 Customer\" and its address, \"BILL TO\" with \"BT-D-36 Payer\", and \"REMIT PAYMENT TO\" with South Dallas Service Center's own name, address and phone \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the Finance tab of work order S12289-20237 (pays for itself; same shape as BT-S8-2-2) shows the invoice \u2192 Verified/Passed (Screenshot 3)\n- Step 4: a Bill To box naming \"BT-D-42 Customer\" with its address and a Remit Payment To box with the location's own details; no Customer box \u2192 Verified/Passed (Screenshot 4)\n\nNote:\n- The work orders used were made at South Dallas on 10 Dec for the design tests 296907 and 296914; they have the same shape as the work orders this test names (one billed to another customer, one paying for itself)."
+  },
+  {
+   "item": 296732,
+   "case": 10001762,
+   "title": "Design: Long and special-character names stay inside their address blocks",
+   "status": 1,
+   "result": 91103,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; Fort Worth Fleet Center has a Remit To - Custom Address \"ZZ Remit Fort Worth\").\n- Title: long and special-character names stay inside their address blocks, on both designs \u2192 Verified/Passed (Screenshots 2, 4, 6, 7)\n- Step 1: the Finance tab shows work order BT-S8-12-1's invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the long customer's name wraps inside the Customer box with every address line (Apartment 463, Building 891 Rear Entrance, Walshhaven, British Columbia P5H 7C4 - postal code on one line); the long payer wraps inside the Bill To box; nothing runs into the next box or off the page \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the Finance tab shows work order BT-S8-12-2's invoice \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the Customer box prints BT-S8-12 A&B O'Neil <1> & Sons\" - the &, ', <, > and the double quote exactly as typed, no codes \u2192 Verified/Passed (Screenshot 4)\n- Step 5: Settings > Settings, Invoice tab: \"Legacy invoice layout\" switched on; the app confirms \"Invoice design updated.\" \u2192 Verified/Passed (Screenshot 5)\n- Step 6: the legacy invoice keeps the long customer inside the left block and the long payer's centered text inside the middle block; neither overlaps the other or \"Remit Payment To\"; nothing past the page edge \u2192 Verified/Passed (Screenshot 6)\n- Step 7: the legacy invoice prints the special-character name exactly as saved \u2192 Verified/Passed (Screenshot 7)\n- Step 8: \"Legacy invoice layout\" switched off again, so the design is modern \u2192 Verified/Passed (Screenshot 8)\n- Note: on the legacy invoice the long names do not overlap, but the gap between the customer's and the payer's wrapped lines is only about one letter wide, so \"NorthernPlainsHeavyTruckandTr PrairieRoseOilfieldServicesandH\" reads almost like one line (Screenshot 6). Not something this test fails on; reported to the QA lead, no ticket."
+  },
+  {
+   "item": 296734,
+   "case": 10005334,
+   "title": "Legacy estimate billed to someone else prints Customer, centered Bill To, Remit",
+   "status": 1,
+   "result": 91098,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; Fort Worth Fleet Center has a Remit To - Custom Address \"ZZ Remit Fort Worth\"). Legacy design.\n- Title: a legacy estimate billed to someone else prints Customer, centered Bill To, Remit \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab shows the estimate \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Customer\" with \"BT-S8-16 Customer\" and its address, left aligned; \"Bill To\" with \"BT-S8-16 Payer\", centered; \"Remit Payment To\" with Fort Worth's Remit To details, right aligned \u2192 Verified/Passed (Screenshot 2)\n- Step 2: the right-hand heading reads \"Remit Payment To\" \u2192 Verified/Passed (Screenshot 2)\n- Note: the legacy estimate's Remit Payment To prints \"77 Remit Road\" without the Remit To's second address line \"Suite R7\"; the legacy invoices and the modern estimate print \"77 Remit Road, Suite R7\". Not something this test asks for; reported to the QA lead, no ticket."
+  },
+  {
+   "item": 296739,
+   "case": 10005339,
+   "title": "Legacy fills Remit Payment To with the shop's details when no Remit To is set",
+   "status": 1,
+   "result": 91324,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (re-tested on the QA site qb1, 10 Dec 2026; legacy design; South Dallas Service Center, Remit To \"To this address\"). This replaces the earlier Failed result: those invoices were made by me behind the screen (a shortcut for preparing test data), not with the Create Invoice button. With \"To this address\", an invoice made that way keeps no remit details, while one made with the Create Invoice button keeps the shop's details (checked side by side at Fort Worth on 10 Dec). The invoices used now print exactly as button-made ones do.\n- Title: legacy fills Remit Payment To with the shop's details \u2192 Verified/Passed (Screenshots 2, 4)\n- Step 1: the Finance tab of work order S12289-20236 (billed to \"BT-D-37 Payer\") shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Customer\" (BT-D-37 Customer) on the left, \"Bill To\" (BT-D-37 Payer) in the middle, and \"Remit Payment To\" on the right with the shop's own name, address and phone (South Dallas Service Center, 681 Kimberly Rapids, West Anthony, Quebec, K5P2K5, 572-175-3471) \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the Finance tab of work order S12289-20238 (pays for itself) shows the invoice \u2192 Verified/Passed (Screenshot 3)\n- Step 4: \"Bill To\" (BT-D-44 Customer) on the left, no Customer block, and \"Remit Payment To\" again filled with the shop's own details \u2192 Verified/Passed (Screenshot 4)\n\nNote:\n- The app has no \"no Remit To\" choice for a location; South Dallas uses \"To this address\", the nearest setting, and the shop's details print. (Screenshots 2, 4)\n- Ticket SV-14079 (https://shopview.atlassian.net/browse/SV-14079) was raised from the earlier invoices; it is being put to the QA lead to withdraw."
+  },
+  {
+   "item": 309184,
+   "case": 10005478,
+   "title": "Modern invoice keeps province and postal code together in every block",
+   "status": 1,
+   "result": 91210,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026), because on the printed modern invoice every block keeps the province or state and its postal or ZIP code together on one line.\n- Title: the modern invoice keeps province and postal code together in every block \u2192 Passed (Screenshot 2)\n- Step 1: the Finance tab of work order BT-S8-22 (S-20143, at \"BT-S8-22 Coast\") shows invoice INV-S-20143 \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the print icon's PDF: Customer block \"Port Peterchester Heights North,\" then \"British Columbia P5H 7C4\" on one line (the long line breaks before \"British Columbia\"); Bill To \"Crossing, California 96150-1234\" on one line; Remit Payment To \"British Columbia V8W 1N6\" on one line \u2192 Verified/Passed (Screenshot 2)\nNote: the Finance tab's on-screen preview (not the printed document) splits the Bill To ZIP as \"96150-\" / \"1234\" (Screenshot 1). The PRD's section on address blocks covers printed and PDF documents, so this is outside the test; reported to the QA lead."
+  },
+  {
+   "item": 296742,
+   "case": 10000770,
+   "title": "Extra recipients and For Customer attachments are sent only when chosen",
+   "status": 1,
+   "result": 91377,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; the three inboxes are plus-addresses of the QA lead's own mailbox, read with the Gmail connector \u2014 shown as \"qa-lead+\u2026\" in the email pictures).\n- Title: extra recipients and For Customer attachments are sent only when chosen \u2192 Verified/Passed (Screenshots 9, 10)\n- Step 1: work order S12289-20036's Finance tab shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the \"Sending invoice\" window: \"Bella Baker BT-S9-4\" ticked, \"Zack Young BT-S9-4\" not ticked, \"Include 'For Customer' Attachments in email\" unticked \u2192 Verified/Passed (Screenshot 2)\n- Step 3: \"Zack Young BT-S9-4\" ticked \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the extra address shows in \"Optional Emails (Comma Separated)\" \u2192 Verified/Passed (Screenshot 4)\n- Step 5: \"Successfully sent invoice to email.\"; one email reached Bella Baker, Zack Young and the extra address with only the invoice PDF, no \"BT-S9-4 photo.jpg\" \u2192 Verified/Passed (Screenshots 5, 9)\n- Step 6: opened again, \"Include 'For Customer' Attachments in email\" is unticked again \u2192 Verified/Passed (Screenshot 6)\n- Step 7: it is ticked \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the email reached Bella Baker with the invoice PDF and \"BT-S9-4 photo.jpg\" attached \u2192 Verified/Passed (Screenshots 8, 10)\n\nNote:\n- Before this run the work order held two files named \"BT-S9-4 photo.jpg\" (one from an earlier preparation, one added by me), and the email then carried both. I removed my copy so the work order has the one file the test describes, and ran the test again; this result is from that clean run."
+  },
+  {
+   "item": 296743,
+   "case": 10000771,
+   "title": "With no Bill To contact email, nothing is ticked and a typed address gets it",
+   "status": 1,
+   "result": 91378,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; the extra inbox is a plus-address of the QA lead's own mailbox, read with the Gmail connector \u2014 shown as \"qa-lead+\u2026\" in the email picture).\n- Title: with no Bill To contact email, nothing is ticked and a typed address gets the invoice \u2192 Verified/Passed (Screenshots 2, 5)\n- Step 1: work order S12289-20035's Finance tab shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the \"Sending invoice\" window opens with no contact listed or ticked; \"BT-S9-3 Own Contact\" is not listed \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the extra address shows in \"Optional Emails (Comma Separated)\" \u2192 Verified/Passed (Screenshot 3)\n- Step 4: \"Successfully sent invoice to email.\"; the invoice email reached the extra address \u2192 Verified/Passed (Screenshots 4, 5)"
+  },
+  {
+   "item": 296749,
+   "case": 10001738,
+   "title": "Design: Long and special-character contact names stay in their send window rows",
+   "status": 1,
+   "result": 91121,
+   "hits": [
+    "chris"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, window 1440 pixels wide).\n- Title: long and special-character contact names stay in their send window rows \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the window lists all three contacts, each with its name and email: \"Cara O'Neil <1> & Co BT-S9-6\"\", \"Bartholomewjeremiahchristopher BT-S9-6\", \"Maximiliana Josephine Featherstonehaugh BT-S9-6\" \u2192 Verified/Passed (Screenshot 2)\n- Step 2: each name and email stays inside its own row; nothing covers the row below or a tick box, nothing runs past the window edge \u2192 Verified/Passed (Screenshot 2)\n- Step 2: the third name shows &, ', <, > and the double quote exactly as typed \u2192 Verified/Passed (Screenshot 2)\n- Step 2: the \"Send Email\" button is fully visible \u2192 Verified/Passed (Screenshot 2)"
+  },
+  {
+   "item": 296752,
+   "case": 10000778,
+   "title": "A credit for a returned part on a part sale goes to the Bill To",
+   "status": 1,
+   "result": 91181,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026), because the $80.00 credit for the part returned on part sale P12289-469 went to its Bill To, \"BT-S10-3 Payer\", and none went to \"BT-S10-3 Branch\".\n- Title: a credit for a returned part on a part sale goes to the Bill To \u2192 Passed (Screenshots 3, 4)\n- Step 1: the Finance tab shows invoice INV-P12289-469, $80.00, Bill To BT-S10-3 Payer \u2192 Verified/Passed (Screenshot 1)\n- Step 2: Issue Credit for the returned part (Issue Store Credit, part WIX42222, $80.00) \u2192 credit CM12289-4400 for $80.00 is issued and listed on the Bill To's Invoices tab \u2192 Verified/Passed (Screenshots 2, 3)\n- Step 3: \"BT-S10-3 Payer\", Invoices tab: credit CM12289-4400 for P12289-469, -$80.00 \u2192 Verified/Passed (Screenshot 3)\n- Step 4: \"BT-S10-3 Branch\", Invoices tab: no credit \u2192 Verified/Passed (Screenshot 4)\n- Note: the Finance tab itself never lists credits, on any customer, here or on production (Screenshots 5, 6, 7). QA lead's decision, 10 Dec 2026: judge \"the Finance tab shows the credit\" on the paying customer's Invoices tab."
+  },
+  {
+   "item": 296754,
+   "case": 10000780,
+   "title": "Paying an invoice that moved to another payer is refused with an error toast",
+   "status": 1,
+   "result": 91458,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 37"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (QA site qb1, 10 Dec 2026, build v26.48.3-eb29626). Step 8 was reworded on the QA lead's decision of 10 Dec 2026, following Chris Ward's answer to question 37: the \"This payment can only be applied to\u2026\" words are a check inside the system that staff never see on screen. A tester now passes it from the steps alone.\n- Title: paying an invoice that moved to another payer is refused \u2192 Verified/Passed (Screenshots 7, 9, 10, 11)\n- Steps 1 to 7: invoice ticked, \"New Customer Payment\" opened for $210.00, invoice reversed in the second tab, Bill To changed to \"BT-S10-5 New Payer\", invoiced again, Cash picked \u2192 Verified/Passed (Screenshots 1 to 6)\n- Step 8: the payment is not taken: error messages show (\"Could not find all transactions for payment.\" and \"There was an error creating the payment. Please try again.\") instead of a payment confirmation \u2192 Verified/Passed (Screenshots 7, 8)\n- Step 9: no new payment is listed on \"BT-S10-5 Payer\" \u2192 Verified/Passed (Screenshot 9)\n- Step 10: the invoice on \"BT-S10-5 New Payer\" still shows Balance $210.00 \u2192 Verified/Passed (Screenshot 10)\n- Inside the system, a payment from \"BT-S10-5 Payer\" sent straight to the new invoice is refused with exactly \"This payment can only be applied to invoices billed to BT-S10-5 Payer.\", as Chris asked it to be checked \u2192 Verified/Passed (Screenshot 11)"
+  },
+  {
+   "item": 296757,
+   "case": 10000784,
+   "title": "A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer",
+   "status": 1,
+   "result": 91466,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 39",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (QA site qb1, Fort Worth Fleet Center; steps 1 to 3 run on 10 Dec 2026 05:18 UTC on build v26.48.3-eb29626, step 4 seen again on build v26.48.3-8cd0422 ~19:40 UTC). This replaces the \"Blocked\" posted earlier tonight.\n- Title: a credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer \u2192 Verified/Passed (Screenshots 5, 6)\n- Step 1: Sales By Customer (This month) shows \"BT-S10-8 Branch\" at $300.00 and no row for \"BT-S10-8 Payer\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: work order S12289-20071's Finance tab shows the $300.00 invoice \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the $40.00 credit for part 2 is issued and listed as CM12289-4401, -$40.00, on the Invoices tab of the paying customer \"BT-S10-8 Payer\" \u2192 Verified/Passed (Screenshots 3, 4, 5)\n- Step 4: Sales By Customer still shows \"BT-S10-8 Branch\" at $300.00 and no row for \"BT-S10-8 Payer\": the credit is not counted against the payer \u2192 Verified/Passed (Screenshot 6)\n- Why step 3 is judged on the Invoices tab: the Finance tab never lists credits, here or on production (Screenshot 4). QA lead decision, 10 Dec 2026: judge \"the Finance tab shows the credit\" on the paying customer's Invoices tab.\n- Why a credit held on the payer's account passes: Chris Ward picked answer (a) to question 39 on the Bill To question sheet (10 Dec 2026), whose wording reads: \"S10-R8 only means the credit belongs to the work customer, not the payer, wherever credits are counted. Our test then checks that the credit lands on the payer's account and is not counted against the payer\". That is what this site does."
+  },
+  {
+   "item": 296759,
+   "case": 10001737,
+   "title": "Design: Long names stay inside the Invoices tab cells and the payment toast",
+   "status": 1,
+   "result": 91459,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 37"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (QA site qb1, 10 Dec 2026, build v26.48.3-eb29626, window 1536 pixels wide). Step 11 was reworded on the QA lead's decision of 10 Dec 2026, following Chris Ward's answer to question 37: the \"This payment can only be applied to\u2026\" words are a check inside the system that staff never see on screen. A tester now passes it from the steps alone.\n- Title: long names stay inside the Invoices tab cells and the payment toasts \u2192 Verified/Passed (Screenshots 1, 2, 11)\n- Step 1: at 1536 px, only S12289-20004 is listed; every column header shows without scrolling sideways; \"BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West\" stays inside its Customer cell and does not cover Memo \u2192 Verified/Passed (Screenshot 1)\n- Step 2: Open only off: S12289-20006 is listed too, its customer \"BT-S10-9 A&B \"Fleet\" O'Neil < 2 > Sons\" shown exactly as typed and inside its cell; no header moved \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Open only on: only S12289-20004, the Customer column still shows, no header moved \u2192 Verified/Passed (Screenshot 3)\n- Step 4: S12289-20004 ticked \u2192 Verified/Passed (Screenshot 4)\n- Step 5: \"New Customer Payment\" lists S12289-20004, $210.00 \u2192 Verified/Passed (Screenshot 5)\n- Step 6: Reverse answered yes; the work order is Complete \u2192 Verified/Passed (Screenshots 6, 7)\n- Step 7: Bill To shows the long payer's name and is not locked \u2192 Verified/Passed (Screenshot 8)\n- Step 8: Bill To reads \"BT-S10-9 Other Payer\" \u2192 Verified/Passed (Screenshot 9)\n- Step 9: Create Invoice: the work order is Invoiced again \u2192 Verified/Passed (Screenshot 10)\n- Step 10: Cash picked \u2192 Verified/Passed (Screenshot 11)\n- Step 11: the payment is not taken: error messages show instead of a payment confirmation, and both stay inside their toasts, nothing past an edge or off the screen \u2192 Verified/Passed (Screenshot 11)"
+  },
+  {
+   "item": 296760,
+   "case": 10005341,
+   "title": "Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer",
+   "status": 1,
+   "result": 91471,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer \u2192 Verified/Passed (Screenshots 2, 6, 11)\n- Step 1: work order BT-S10-10 (S12289-20008) opens for \"BT-S10-10 Original\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"This Customer\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"This Customer\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S10-10 New\" and \"Bill To\" reads \"This Customer\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-20008 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF has one Bill To block naming \"BT-S10-10 New\" and no Customer block \u2192 Verified/Passed (Screenshot 8)\n- Step 9: a $100.00 Cash payment is recorded against S12289-20008 with no error, and the invoice shows Balance $0.00 \u2192 Verified/Passed (Screenshots 9, 10)\n- Step 10: the Payments tab of \"BT-S10-10 New\" lists the $100.00 payment from today; opened, it paid invoice S12289-20008 \u2192 Verified/Passed (Screenshot 11)\n- Step 11: the Payments tab of \"BT-S10-10 Original\" lists no payment \u2192 Verified/Passed (Screenshot 12)"
+  },
+  {
+   "item": 396670,
+   "case": 10005943,
+   "title": "Invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer",
+   "status": 1,
+   "result": 91472,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer \u2192 Verified/Passed (Screenshots 2, 6, 8)\n- Step 1: work order BT-S10-11 (S12289-20009) opens for \"BT-S10-11 Branch One\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"BT-S10-11 Payer One\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"BT-S10-11 Payer One\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S10-11 Branch Two\" and \"Bill To\" reads \"BT-S10-11 Payer Two\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-20009 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF names \"BT-S10-11 Branch Two\" in the Customer block and \"BT-S10-11 Payer Two\" in the Bill To block \u2192 Verified/Passed (Screenshot 8)\n- Step 9: a $100.00 Cash payment is recorded against S12289-20009 with no error, and the invoice shows Balance $0.00 \u2192 Verified/Passed (Screenshots 9, 10)\n- Step 10: the Payments tab of \"BT-S10-11 Payer Two\" lists the $100.00 payment from today; opened, it is applied to S12289-20009 \u2192 Verified/Passed (Screenshots 11, 13)\n- Step 11: the Payments tab of \"BT-S10-11 Payer One\" lists no payment \u2192 Verified/Passed (Screenshot 12)"
+  },
+  {
+   "item": 296761,
+   "case": 10000786,
+   "title": "Reverse removes the invoice and reopens the work order to Complete",
+   "status": 1,
+   "result": 91122,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026).\n- Title: Reverse removes the invoice and the work order goes back to Complete, for a self-billed one and a billed-to-payer one alike \u2192 Verified/Passed (Screenshots 5 and 8)\n- Step 1: the Invoices tab of \"BT-S11-1 Payer\" lists work order BT-S11-1-2's invoice (S12289-20013) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: work order BT-S11-1-1's Finance tab shows its invoice (INV-S12289-20011) \u2192 Verified/Passed (Screenshot 2)\n- Step 3: three dots \u2192 Reverse asks \"This action will re-open and undo the invoice. Are you sure you want to proceed?\"; answered Reverse; the invoice is removed, the work order is Complete and \"Create Invoice\" shows \u2192 Verified/Passed (Screenshots 3, 4, 5)\n- Step 4: work order BT-S11-1-2's Finance tab shows its invoice \u2192 Verified/Passed (Screenshot 6)\n- Step 5: Reverse gives the same result: invoice removed, Complete, \"Create Invoice\" shows \u2192 Verified/Passed (Screenshots 7, 8)\n- Step 6: the Customer card's \"Bill To\" still reads \"BT-S11-1 Payer\" \u2192 Verified/Passed (Screenshot 9)\n- Step 7: the Invoices tab of \"BT-S11-1 Payer\" no longer lists the invoice (balance $0.00) \u2192 Verified/Passed (Screenshot 10)"
+  },
+  {
+   "item": 296762,
+   "case": 10000787,
+   "title": "After Reverse the Bill To unlocks and invoicing again bills the new payer",
+   "status": 1,
+   "result": 91131,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026).\n- Title: after Reverse the Bill To unlocks and invoicing again bills the new payer \u2192 Verified/Passed (Screenshots 7, 11)\n- Step 1: the invoice is listed for $100.00, number INV-S12289-20014 \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the PDF's \"Bill To\" names \"BT-S11-2 Payer\"; invoice date Dec 9, 2026, due Jan 8, 2027 = Net 30, the term of \"BT-S11-2 Payer\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the \"Bill To\" field reads \"BT-S11-2 Payer\" \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the field is read-only and its tooltip reads \"Invoiced. Reverse the invoice to change who's billed.\" \u2192 Verified/Passed (Screenshot 3)\n- Step 5: Reverse (answered Reverse in the confirmation) removes the invoice; the work order is Complete \u2192 Verified/Passed (Screenshots 4, 5)\n- Step 6: the list opens - the field is unlocked \u2192 Verified/Passed (Screenshot 6)\n- Step 7: the field reads \"BT-S11-2 New Payer\" \u2192 Verified/Passed (Screenshot 7)\n- Step 8: with Customer PO empty the invoice cannot be created: \"Create Invoice\" is greyed out and its tooltip reads \"Customer PO is required.\"; the work order stays Complete \u2192 Verified/Passed (Screenshot 8)\n- Step 9: \"Customer PO\" reads \"BT-S11-2-PO\" \u2192 Verified/Passed (Screenshot 9)\n- Step 10: the invoice is created with the same number INV-S12289-20014, $100.00, work order Invoiced \u2192 Verified/Passed (Screenshot 10)\n- Step 11: the PDF's \"Bill To\" names \"BT-S11-2 New Payer\", Customer PO \"BT-S11-2-PO\", due Feb 7, 2027 = Net 60, the term of \"BT-S11-2 New Payer\", not the step 2 date \u2192 Verified/Passed (Screenshot 11)\n- Note: step 8 is met by the button being greyed out with the message as its tooltip, rather than a refusal after clicking; the words are the same."
+  },
+  {
+   "item": 296763,
+   "case": 10000789,
+   "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
+   "status": 1,
+   "result": 91132,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; production compared the same day). Re-posted: Screenshot 1 now shows the $0.00 balance.\n- Title: Reverse on a paid self-billed invoice shows the paid warning with \"Open Payments\" \u2192 Verified/Passed (Screenshot 3)\n- Step 1: the invoice shows Balance $0.00 (Paid) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: a \"Warning\" window reads \"This invoice has been paid, please delete payment before reversing.\" word for word, with \"Open Payments\" and \"Close\" side by side \u2192 Verified/Passed (Screenshot 3)\n- Step 3: \"Open Payments\" opens the Payments tab of \"BT-S11-7 Solo\", listing the $100.00 payment \u2192 Verified/Passed (Screenshot 4)\n- Note: the two buttons show in Title Case (\"Open Payments\", \"Close\"), not in capitals. The PRD says the window \"shows its buttons in capitals, as it does today\", but production today shows its \"Close\" button in Title Case too (Screenshot 5), so nothing has changed; passed on that basis and put to the QA lead."
+  },
+  {
+   "item": 296764,
+   "case": 10000790,
+   "title": "Reverse on a partly paid bill-to invoice names the payer with Open Payments",
+   "status": 1,
+   "result": 91133,
+   "hits": [
+    "QA lead",
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026).\n- Title: Reverse on a partly paid bill-to invoice names the payer and offers \"Open Payments\" \u2192 Verified/Passed (Screenshot 3)\n- Step 1: the invoice shows Balance $60.00 ($100.00 \u2212 $40.00) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: a \"Warning\" window reads \"This invoice has been paid by BT-S11-3 Payer. Delete the payment before reversing.\", with \"Open Payments\" and \"Close\" side by side \u2192 Verified/Passed (Screenshot 3)\n- Step 3: \"Close\" closes it; the invoice is still listed and the work order is still Invoiced \u2192 Verified/Passed (Screenshot 4)\n- Step 4: Reverse again opens the same message and buttons \u2192 Verified/Passed (Screenshot 5)\n- Step 5: \"Open Payments\" opens the Payments tab of \"BT-S11-3 Payer\" listing the $40.00 payment \u2192 Verified/Passed (Screenshot 6)\n- Step 6: the payment was removed from the invoice with its trash icon (the app asks for a reason and \"Reverse\") \u2192 Verified/Passed (Screenshots 7, 8) - see Note\n- Step 7: the Finance tab shows the invoice with Balance $100.00 and no payment \u2192 Verified/Passed (Screenshot 9)\n- Step 8: Reverse (answered Reverse in the confirmation) removes the invoice; the work order is Complete \u2192 Verified/Passed (Screenshot 10)\n- Note: step 6 expects the payment to be \"no longer listed\". The app does not delete payments: its trash icon reverses the payment (\"Reverse this payment in Accounting Hub and ShopView? Its invoice allocations will be undone.\"), and the row stays on the Payments tab marked \"Reversed\" (Screenshot 8). The invoice is freed exactly as the test intends (steps 7 and 8). Put to the QA lead as a wording point for step 6; no ticket."
+  },
+  {
+   "item": 296767,
+   "case": 10000793,
+   "title": "Reverse is refused once a credit issued from the invoice has been used",
+   "status": 1,
+   "result": 91182,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026), because Reverse is refused on work order S12289-20072 once the $20.00 credit issued from its invoice has been used, and the invoice stays.\n- Title: Reverse is refused once a credit issued from the invoice has been used \u2192 Passed (Screenshots 4, 5)\n- Step 1: the invoice INV-S12289-20072 ($100.00) is listed on the Finance tab; its $20.00 credit CM12289-4399 is listed on the Bill To's Invoices tab and was used toward BT-S11-6 Payer's second invoice S12289-20068 \u2192 Verified/Passed (Screenshots 1, 2, 3)\n- Step 2: the invoice's menu: \"Reverse\" is disabled and reads \"Credit CM-4399 ($20.00) has been applied. Remove the payment that used it on the customer's Payments tab before reversing this invoice.\" The invoice stays \u2192 Verified/Passed (Screenshot 4)\n- Step 3: after a reload the invoice is still listed and the work order is still Invoiced \u2192 Verified/Passed (Screenshot 5)\n- Note: the Finance tab itself never lists credits, on any customer, here or on production (Screenshots 6, 7). QA lead's decision, 10 Dec 2026: judge \"the credit is listed\" on the paying customer's Invoices tab."
+  },
+  {
+   "item": 296770,
+   "case": 10005340,
+   "title": "Reverse removes an invoice whose credit was never used, and voids the credit",
+   "status": 1,
+   "result": 91183,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026), because Reverse removed the invoice of work order S12289-20070 and voided its unused $20.00 credit: the credit is gone from \"BT-S11-10 Payer\".\n- Title: Reverse removes an invoice whose credit was never used, and voids the credit \u2192 Passed (Screenshots 3, 4, 5)\n- Step 1: \"BT-S11-10 Payer\", Invoices tab: credit CM12289-4398 from S12289-20070, -$20.00, Unapplied (available to use) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the Finance tab shows invoice INV-S12289-20070, $100.00; its $20.00 credit is the one listed on the Bill To's Invoices tab \u2192 Verified/Passed (Screenshots 2, 1)\n- Step 3: Reverse: the Warning reads \"This action will re-open and undo the invoice. It will also cancel credit CM-4398 for $20.00. Are you sure you want to proceed?\" \u2192 Reverse \u2192 the work order is Complete \u2192 Verified/Passed (Screenshots 3, 4)\n- Step 4: \"BT-S11-10 Payer\", Invoices tab: the $20.00 credit is no longer listed; Balance $0.00 \u2192 Verified/Passed (Screenshot 5)\n- Note: the Finance tab itself never lists credits, on any customer, here or on production (Screenshots 6, 7). QA lead's decision, 10 Dec 2026: judge \"the Finance tab shows the credit\" on the paying customer's Invoices tab."
+  },
+  {
+   "item": 296789,
+   "case": 10005343,
+   "title": "Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change",
+   "status": 1,
+   "result": 91467,
+   "hits": [
+    "Chris",
+    "QA lead",
+    "answer",
+    "decision",
+    "question 36"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 10 Dec 2026). The steps were reworded on the QA lead's decision of 10 Dec 2026 to follow Chris Ward's answer to question 36: an invoiced work order has no Change Customer, so staff reverse the invoice first. A tester now passes it from the steps alone.\n- Title: invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change \u2192 Verified/Passed (Screenshots 2, 6, 9)\n- Step 1: work order BT-S13-9 (S12289-20030) opens for \"BT-S13-9 Branch One\" with status Invoiced \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Bill To\" reads \"BT-S13-9 Payer One\" and cannot be changed; the Customer card has no Change Customer button (the two arrows), even with the pointer over the card \u2192 Verified/Passed (Screenshot 2)\n- Step 3: Reverse asks to confirm (\"This action will re-open and undo the invoice. Are you sure you want to proceed?\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the work order is back to Complete; \"Bill To\" still reads \"BT-S13-9 Payer One\" and can now be changed \u2192 Verified/Passed (Screenshot 4)\n- Step 5: the Change Customer window opens \u2192 Verified/Passed (Screenshot 5)\n- Step 6: after \"Update Customer\" the card shows \"BT-S13-9 Branch Two\" and \"Bill To\" reads \"BT-S13-9 Payer Two\" \u2192 Verified/Passed (Screenshot 6)\n- Step 7: \"Create Invoice\" makes the invoice again with the same number, INV-S12289-20030 \u2192 Verified/Passed (Screenshot 7)\n- Step 8: the new invoice's PDF names \"BT-S13-9 Branch Two\" in the Customer block and \"BT-S13-9 Payer Two\" in the Bill To block \u2192 Verified/Passed (Screenshot 8)\n- Step 9: the Work Order Log shows \"Customer changed\" from \"BT-S13-9 Branch One\" to \"BT-S13-9 Branch Two\" and \"Bill To changed\" from \"BT-S13-9 Payer One\" to \"BT-S13-9 Payer Two\", each name a link \u2192 Verified/Passed (Screenshot 9)"
+  },
+  {
+   "item": 296796,
+   "case": 10001742,
+   "title": "Design: Long names stay in their asset tab cells and nothing moves sideways",
+   "status": 1,
+   "result": 94092,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (QA site qb1, build v26.48.3-8cd0422, window 1440 pixels wide; seen 10 Dec 2026 ~18:19 and ~19:35 UTC). This replaces the \"Retest\" posted last night: the test's wording was corrected on the QA lead's decision of 11 Dec 2026 (column headings may shift when the list changes, as they do on production; the check is that no name covers the next column).\n- Title: long names stay in their asset tab cells and nothing moves sideways \u2192 Verified/Passed (Screenshots 1, 4)\n- Step 1: a \"Bill To\" column shows after Customer; each long name stays inside its own cell and the symbols customer's name shows exactly as saved \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the picture of the headings and buttons is taken \u2192 Verified/Passed (Screenshot 1)\n- Step 3: the Customer panel lists all four customers, each long name inside its own row with its tick box fully visible; no long name covers the next column \u2192 Verified/Passed (Screenshot 2)\n- Step 4: only the long unspaced name is ticked, and the chip reads \"Customer:\" with the start of that name, shortened with \"...\" \u2192 Verified/Passed (Screenshot 3)\n- Step 5: only the work order billed to that customer is listed; the search box, Status, the Customer chip and New sit on one line with New fully visible; no long name covers the next column \u2192 Verified/Passed (Screenshot 4)\n- Step 6: with \"Imported\" added, the Customer chip is disabled and reads \"Customer: All customers\"; nothing covers the next column (the list is empty, so no Bill To column shows) \u2192 Verified/Passed (Screenshot 5)\n- Production today moves its headings the same way when the list changes (14 pixels between 3 rows and 30 rows) \u2192 shown for reference (Screenshots 6, 7)"
+  },
+  {
+   "item": 296810,
+   "case": 10000845,
+   "title": "Without QuickBooks, invoicing a work order billed to a payer works as usual",
+   "status": 1,
+   "result": 91321,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, at South Dallas Service Center \u2014 the location with no QuickBooks link, as the QA lead allowed for this test).\n- Title: without QuickBooks, invoicing a work order billed to a payer works as usual \u2192 Verified/Passed (Screenshots 2, 4)\n- Step 1: work order S12289-20244 (for \"BT-S17-5 Fleet\", Complete, Bill To \"BT-S17-5 Payer\") shows \"Create Invoice\" on its Finance tab \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"Create Invoice\" creates invoice INV-S12289-20244 with no error message (only the usual New Customer Payment window, as for any COD payer), and the work order shows Invoiced \u2192 Verified/Passed (Screenshots 2, 3)\n- Step 3: \"BT-S17-5 Payer\"'s Invoices tab lists S12289-20244's invoice with \"BT-S17-5 Fleet\" in the Customer column \u2192 Verified/Passed (Screenshot 4)\n\nNote:\n- The organization itself is linked to QuickBooks at Fort Worth Fleet Center; Settings \u2192 QuickBooks at South Dallas shows only \"Connect to QuickBooks\", so nothing can be sent from there. (Pictures kept in the test's evidence folder, ev/qb-link.)"
+  },
+  {
+   "item": 296814,
+   "case": 10001745,
+   "title": "The Unexported report keeps a long QuickBooks customer name inside its row",
+   "status": 1,
+   "result": 91456,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (QA site qb1, 10 Dec 2026, window 1440 pixels wide; steps 1 to 3 first run on build v26.48.3-eb29626, steps 3 and 4 seen again on build v26.48.3-8cd0422 ~19:20 UTC). The test was reworded on the QA lead's decision of 10 Dec 2026 (a long name may widen the report if a sideways scroll inside the table shows every column), so a tester now passes it from the steps alone.\n- Title: the Unexported report keeps a long QuickBooks customer name inside its row \u2192 Verified/Passed (Screenshots 3, 5, 6)\n- Step 1: work order BT-S17-7 (S12289-20270) Finance tab shows \"Create Invoice\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the invoice is created, billed to \"BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: S12289-20270 is listed with the reason \"QuickBooks customer BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest is already linked to another ShopView customer.\" (cut with \"\u2026\" in its cell, full on hover); the reason stays in its cell and does not cover the next column or the row below; the last columns start beyond the table's right edge \u2192 Verified/Passed (Screenshots 3, 4, 5)\n- Step 4: after scrolling the table sideways to its right edge, every column shows, including \"Mark As Exported\", and the row's \"Export\" and \"Mark As Exported\" buttons show in full \u2192 Verified/Passed (Screenshot 6)"
+  },
+  {
+   "item": 296818,
+   "case": 10000852,
+   "title": "A self-billed invoice reaches AccountingHub on its own customer",
+   "status": 1,
+   "result": 91421,
+   "hits": [
+    "Dipesh"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1 at Fort Worth Fleet Center and in its AccountingHub at qb1.qa.shopview.com/accounting, 10 Dec 2026).\n- Title: a self-billed invoice reaches AccountingHub on its own customer \u2192 Verified/Passed (Screenshots 3, 4)\n- Step 1: work order BT-S18-4 (S12289-20307) Finance tab shows \"Create Invoice\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the invoice is created for $90.00 \u2192 Verified/Passed (Screenshot 2)\n- Step 3: AccountingHub's invoice S-20307 is on \"BT-S18-4 Solo\" with Total $90.00, the same customer and total as in ShopView \u2192 Verified/Passed (Screenshots 3, 4)\n- Note: AccountingHub shows the invoice number as \"S-20307\" where ShopView shows \"S12289-20307\" (the QA site's number prefix); the digits match.\n- Note: right after AccountingHub went live it first brought over the site's older records, so this invoice took about an hour to appear (the developer, Dipesh, said new invoices wait behind that first sync)."
+  },
+  {
+   "item": 296830,
+   "case": 10000861,
+   "title": "Public API work orders and invoices add the Bill To and keep the customer fields",
+   "status": 1,
+   "result": 91353,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API with a key for this organization). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: work orders and invoices add the Bill To and keep the customer fields \u2192 Verified/Passed (Screenshots 1, 2, 3)\n- Step 1: work order S12289-20248 (BT-S19-7a, for \"BT-S19-7 Branch\", billed to \"BT-S19-7 Payer\") works (answer 200); \"bill_to_company_id\" is the id of \"BT-S19-7 Payer\" and \"company_id\" is the id of \"BT-S19-7 Branch\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: its invoice works (answer 200); \"bill_to_company_id\" is the id of \"BT-S19-7 Payer\", the \"bill_to\" block names \"BT-S19-7 Payer\", and \"company_id\" is the id of \"BT-S19-7 Branch\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: work order S12289-20249 (BT-S19-7b, bills itself) works (answer 200); \"bill_to_company_id\" is the id of \"BT-S19-7 Solo\", the same as \"company_id\" \u2192 Verified/Passed (Screenshot 3)\n\nNote:\n- The work order and invoice answers identify the customer by its id (\"company_id\", and \"customer_id\" for its contact); they have no field holding the customer's name, so \"the id and name\" in steps 1 and 2 can only be read as the id. The requirement says the customer fields \"keep identifying the customer the work was for\" (Bill To PRD v28, S19-R7), and they do. (Screenshots 1, 2)"
+  },
+  {
+   "item": 296831,
+   "case": 10000864,
+   "title": "Public API lists filter by Bill To and refuse a malformed id",
+   "status": 1,
+   "result": 91354,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: the lists filter by Bill To and refuse a malformed id \u2192 Verified/Passed (Screenshots 1 to 4)\n- Step 1: the work order list with the Bill To filter set to \"BT-S19-8 Payer\" works (answer 200) and lists S12289-20250 (BT-S19-8a, billed to the payer) and S12289-20252 (BT-S19-8c, the payer's own), but not S12289-20251 (BT-S19-8b, same customer, bills itself) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the invoice list with the same filter works (answer 200) and lists the invoices of S12289-20250 and S12289-20252, not S12289-20251's \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the work order list with the filter set to \"abc\" is refused (answer 400: \"The bill_to_company_id filter must be a valid UUID.\") and holds no list \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the invoice list with the filter set to \"abc\" is refused (answer 400) with the same message and holds no list \u2192 Verified/Passed (Screenshot 4)"
+  },
+  {
+   "item": 296832,
+   "case": 10000866,
+   "title": "The Public API per-customer invoice list stays by the customer the work was for",
+   "status": 1,
+   "result": 91355,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: the per-customer invoice list stays by the customer the work was for \u2192 Verified/Passed (Screenshots 1, 2)\n- Step 1: the invoice list of customer \"BT-S19-9 Branch\" works (answer 200) and lists both S12289-20253's invoice (billed to \"BT-S19-9 Payer\") and S12289-20254's \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the invoice list of customer \"BT-S19-9 Payer\" works (answer 200) and lists S12289-20255's invoice (its own), not S12289-20253's \u2192 Verified/Passed (Screenshot 2)"
+  },
+  {
+   "item": 296835,
+   "case": 10000871,
+   "title": "Public API cannot set a work order's Bill To or read a customer's saved default",
+   "status": 1,
+   "result": 91357,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: the Public API cannot set a work order's Bill To or read a customer's saved default \u2192 Verified/Passed (Screenshots 1, 2, 3)\n- Step 1: the work order update for S12289-20256 (BT-S19-11) with \"bill_to_company_id\" set to \"BT-S19-11 Other\" works (answer 200) and does not change the Bill To: it still holds the id of \"BT-S19-11 Payer\" \u2192 Verified/Passed (Screenshot 1)\n- Step 2: reading the work order again: \"bill_to_company_id\" is still the id of \"BT-S19-11 Payer\" and \"company_id\" is still \"BT-S19-11 Branch\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: customer \"BT-S19-11 Branch\" works (answer 200) with its id and name; no field holds the id or name of \"BT-S19-11 Payer\", its saved \"Bill Invoices To\" \u2192 Verified/Passed (Screenshot 3)"
+  },
+  {
+   "item": 296836,
+   "case": 10005349,
+   "title": "A work order created through the Public API starts billed to the saved default",
+   "status": 1,
+   "result": 91358,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API and on screen). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: a work order created through the Public API starts billed to the saved default \u2192 Verified/Passed (Screenshots 2, 4)\n- Step 1: the create-work-order request for \"BT-S19-12 Branch\" on \"BT-S19-12 Unit\" works (answer 201) with the new work order's id (S12289-20257) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: reading it: \"bill_to_company_id\" is the id of \"BT-S19-12 Payer\" and \"company_id\" is the id of \"BT-S19-12 Branch\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: work order S12289-20257 opens in ShopView for \"BT-S19-12 Branch\" \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the Customer card's \"Bill To\" reads \"BT-S19-12 Payer\" \u2192 Verified/Passed (Screenshot 4)"
+  },
+  {
+   "item": 296837,
+   "case": 10005350,
+   "title": "The Public API accepts a Bill To contact as authorizer and refuses others",
+   "status": 1,
+   "result": 91359,
+   "hits": [
+    "answer"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, through the Public API). Back on the QA branch: the Public API has been switched on for this organization (10 Dec 2026), so this test no longer needs Staging.\n- Title: the Public API accepts a Bill To contact as authorizer and refuses others \u2192 Verified/Passed (Screenshots 1, 3)\n- Step 1: setting the authorizer of S12289-20258 (BT-S19-13) to \"BT-S19-13 Payer Contact\" is accepted (answer 200) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the work order's authorizer is \"BT-S19-13 Payer Contact\" \u2192 Verified/Passed (Screenshot 2)\n- Step 3: setting it to \"BT-S19-13 Other Contact\" is refused (answer 422: \"The authorizer (authorizer_contact_id) does not belong to the work order's customer (company_id) or to its Bill To.\") \u2192 Verified/Passed (Screenshot 3)\n- Step 4: the authorizer is still \"BT-S19-13 Payer Contact\" \u2192 Verified/Passed (Screenshot 4)"
+  },
+  {
+   "item": 296844,
+   "case": 10005332,
+   "title": "The asset's Invoices tab names the customer the work was for, not the payer",
+   "status": 1,
+   "result": 91124,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; production compared the same day).\n- Title: the asset's Invoices tab does not name the payer \u2192 Verified/Passed (Screenshot 1)\n- Step 1: the asset page of \"BT-TOT-7 Unit\" opens (owner \"BT-TOT-7 Branch\") \u2192 Verified/Passed (Screenshot 1)\n- Step 2: both invoices are listed (S12289-20056 and S12289-20055) \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the \"Customer\" column never reads \"BT-TOT-7 Payer\" \u2192 Verified/Passed (Screenshot 1)\n- Note: the \"Customer\" column shows \"ZZ BillTo\" on both rows - the work order's contact person at BT-TOT-7 Branch - rather than the company name \"BT-TOT-7 Branch\". Production does the same today (an asset there shows the contact \"ZZ CreditTerms\", Screenshot 2), so this is how the column already works, not a Bill To change; passed on the \"not the payer\" point and put to the QA lead."
+  },
+  {
+   "item": 296857,
+   "case": 10000887,
+   "title": "An imported historical invoice has no Bill To and keeps its imported values",
+   "status": 1,
+   "result": 91385,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026, Fort Worth Fleet Center). The steps were reworded on the QA lead's instruction to the route that exists: imported invoices are listed under the Work Orders tab's \"Imported\" status, not on the Invoices tab (the same on production).\n- Title: an imported historical invoice has no Bill To and keeps its imported values \u2192 Verified/Passed (Screenshots 3, 4)\n- Step 1: the customer page of \"BT-REG-6 Fleet\" opens on the Work Orders tab \u2192 Verified/Passed (Screenshot 1)\n- Step 2: with Status \"Imported\" picked, the imported invoice ZZBT-REG6-0001 is listed with $210.00, the number and total from the import file; the list has no \"Customer\" column \u2192 Verified/Passed (Screenshots 2, 3)\n- Step 3: the imported invoice opens and names \"BT-REG-6 Fleet\" only, under \"Bill To\", with Total $210.00, and no \"Customer\" block or second customer \u2192 Verified/Passed (Screenshot 4)\n\nNote:\n- The imported invoice prints the customer's address as \"Calgary, , \" because this customer has no province or postal code on file. Not part of this test, and imported invoices are unchanged by Bill To (\"No Bill To; unchanged\"). (Screenshot 4)"
+  },
+  {
+   "item": 296873,
+   "case": 10005356,
+   "title": "Design: New Customer Bill Invoices To list shows the typed name first",
+   "status": 1,
+   "result": 91395,
+   "hits": [
+    "Chris",
+    "Ruling",
+    "answer",
+    "question 40",
+    "question sheet"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; re-judged the same day on the Product Owner's answer).\n- Title: the Bill Invoices To list in New Customer shows the typed name first \u2192 Verified/Passed (Screenshot 3)\n- Step 1: the New Customer window opens \u2192 Verified/Passed (Screenshot 1)\n- Step 2: \"ZZ Lone Star Fleet Services\" shows in Name \u2192 Verified/Passed (Screenshot 2)\n- Step 3: the first row reads \"ZZ Lone Star Fleet Services (this customer)\" in blue on light blue, and the other customers follow A to Z \u2192 Verified/Passed (Screenshot 3). The list is about 9 rows tall and, with no room below, opens above the field; the Product Owner accepted this.\n- Ruling (Chris Ward, Bill To question sheet, question 40, 10 Dec 2026), quoted: \"Point 5 is accepted as built: the taller New Customer list may open above the field when there is no room below.\""
+  },
+  {
+   "item": 296907,
+   "case": 10005390,
+   "title": "Design: Modern invoice billed to someone else, Remit To \"To this address\", prints three boxes",
+   "status": 1,
+   "result": 91382,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; modern design; South Dallas Service Center, Remit To \"To this address\"). Reworded on the QA lead's decision of 10 Dec 2026: the app has no \"no Remit To\" choice, so the test now uses Remit To \"To this address\".\n- Title: a modern invoice billed to someone else, with Remit To \"To this address\", prints three boxes \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab of work order S12289-20235 shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: three separate boxes side by side, as in the picture: \"CUSTOMER\" with \"BT-D-36 Customer\", \"BILL TO\" with \"BT-D-36 Payer\", and \"REMIT PAYMENT TO\" with South Dallas Service Center's own name, address and phone \u2192 Verified/Passed (Screenshot 2)"
+  },
+  {
+   "item": 296911,
+   "case": 10005394,
+   "title": "Design: Legacy estimate billed to someone else follows the legacy row",
+   "status": 1,
+   "result": 91282,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; document design: legacy; Fort Worth Fleet Center, Remit To set).\n- Title: a legacy estimate billed to someone else follows the legacy row \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab of work order S12289-20189 (Approved) shows the estimate \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the row reads \"Customer\" with \"BT-D-40 Customer\" (left aligned), \"Bill To\" with \"BT-D-40 Payer\" (centered) and \"Remit Payment To\" (right aligned), the same arrangement as the legacy invoice picture; no phone in the Customer or Bill To block \u2192 Verified/Passed (Screenshot 2)\n\nNote:\n- The legacy estimate's Remit Payment To prints \"77 Remit Road\" without the Remit To's second address line \"Suite R7\", while the legacy invoices and the modern estimate print \"77 Remit Road, Suite R7\". Not part of this test; already reported to the QA lead with 296734, no ticket. (Screenshot 2)"
+  },
+  {
+   "item": 296914,
+   "case": 10005397,
+   "title": "Design: Modern invoice paying for itself, Remit To \"To this address\", prints Bill To and Remit boxes",
+   "status": 1,
+   "result": 91383,
+   "hits": [
+    "QA lead",
+    "decision"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; modern design; South Dallas Service Center, Remit To \"To this address\"). Reworded on the QA lead's decision of 10 Dec 2026: the app has no \"no Remit To\" choice, so the test now uses Remit To \"To this address\".\n- Title: a modern invoice paying for itself, with Remit To \"To this address\", prints a Bill To box and a Remit box \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab of work order S12289-20237 shows the invoice \u2192 Verified/Passed (Screenshot 1)\n- Step 2: two boxes side by side, as in the picture: \"BILL TO\" with \"BT-D-42 Customer\", address and phone, and \"REMIT PAYMENT TO\" with South Dallas Service Center's own name, address and phone; no \"CUSTOMER\" box \u2192 Verified/Passed (Screenshot 2)"
+  },
+  {
+   "item": 396672,
+   "case": 10005944,
+   "title": "Design: Legacy estimate keeps the province and postal code on one line",
+   "status": 1,
+   "result": 91286,
+   "hits": [
+    "QA lead"
+   ],
+   "created_by_vlad": null,
+   "comment": "Passed (tested on the QA site qb1, 10 Dec 2026; document design: legacy).\n- Title: a legacy estimate keeps the province and postal code on one line \u2192 Verified/Passed (Screenshot 2)\n- Step 1: the Finance tab of work order S12289-20198 (Approved, one line) shows the estimate \u2192 Verified/Passed (Screenshot 1)\n- Step 2: the estimate prints \"Customer\" with \"BT-D-88 Customer\" on the left and \"Bill To\" with \"BT-D-88 Payer\" in the middle \u2192 Verified/Passed (Screenshot 2)\n- Step 2: in the Customer block \"British Columbia, P5H 7C4\" prints together on one line; the long address breaks before \"British Columbia\" \u2192 Verified/Passed (Screenshot 2)\n- Step 2: in the Bill To block \"California, 96150-1234\" prints together on one line, with no break inside or between them \u2192 Verified/Passed (Screenshot 2)\n\nNote:\n- As on every legacy estimate, Remit Payment To prints \"77 Remit Road\" without \"Suite R7\" (already reported to the QA lead with 296734). (Screenshot 2)"
+  }
+ ]
+}
