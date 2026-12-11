@@ -1368,3 +1368,8 @@
 - PRD v31 (Chris, 14:48 UTC): S6-R1 follows to the new customer's saved default after Reverse; build does it (296686 Passed 94118 against v31; its own steps/Expected predate v31 → QA lead's go-ahead needed to rewrite). 296672/296760 quote the removed v30 sentence; outcome unchanged.
 - Times in results: read `date -u` before writing a time into a result (94117/94118 carry estimated times 15:50–16:10 / 16:15 that were wrong; real ~15:30–15:40; TMS results cannot be edited).
 - #bill-to #old-data #prd-v31 #results → L0816, L0825
+
+## L0827 — 2026-12-11 — Rule 152: an area word in front of every defect/bug title (Design / Quick-books / Accounting Hub / Customer Portal)
+- QA lead's process for old and new tickets, so the PO/developers can set priority. Renamed today (summary only): SV-14092, SV-14081, SV-14080, SV-14072 (Design) · SV-14101, SV-14102, SV-14105 (Customer Portal) · SV-14103, SV-13892 (Quick-books). Bill To behaviour tickets (SV-14077, SV-14093) keep "Bill To –". Closed tickets and other projects' tickets not touched — scope put to him.
+- `mcp__Atlassian_Rovo__editJiraIssue` with only `summary` changes the title and nothing else; read the full old title from a JQL dump first (the listing truncates).
+- #defects #jira #titles #rule-152 → Rule 152, L0825

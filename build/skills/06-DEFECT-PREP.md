@@ -574,6 +574,8 @@ VOICE and SHAPE, not the section order. Copy this, not my earlier narrative styl
 `Global Search – "Show all N" Link Missing From Group Headers`
 
 **Feature name, en-dash, then the fault in Title Case. Around 60-75 characters.** NOT a narrative
+
+**🛑 RULE 152 (QA lead 2026-12-11): an AREA WORD goes in front of that title** — `Design - ` · `Quick-books - ` · `Accounting Hub - ` · `Customer Portal - ` (spelled exactly so), e.g. `Design - Bill To – Seven Screens …`; a fault in the feature's own behaviour keeps just the feature name. Full text: `RULES-61-ONWARD.md` rule 152.
 sentence. Mine was *"searching a person's name lists a company matched only through a contact above
 the company actually called that name"* — 130 characters and unscannable in a backlog.
 
