@@ -1328,3 +1328,7 @@
 - He praised the short glossary at the top of the open-questions list ("Bill To (the payer)", "Expected result", "Reverse") and made it permanent: every message, question, report, sheet or reminder for him starts with the terms it uses, one plain sentence each; only the words used; none when there are none. Rule 151 (RULES-61-ONWARD.md), CLAUDE.md index row + the Rule 134 sentence in §1, skill 07.
 - Worked example: `build/bill-to/OUTSTANDING-QUESTIONS-2026-12-11.md`.
 - #communication #qa-lead #rule-151 → Rules 103, 134, 141
+
+## L0820 — 2026-12-11 — Telling whether Staging has Bill To: search its code, not just its build number
+- Staging changed build (v26.48.3-12d4bd9 → v26.50.1-8b2eb72, seen 11 Dec 12:02 UTC) but Bill To was still absent. Quick proof without signing in: download the site's code files (index.html → /js/index.*.js → every chunk it lists, ~550 files) and search for `change-bill-to` (the Bill To save call): Staging 0 hits, the QA site qb1 1 hit. A new build number alone does not mean the feature arrived.
+- #bill-to #staging #release-watch → L0812
