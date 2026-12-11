@@ -10,7 +10,8 @@ def c(a):
     except Exception: return {'raw': r.stdout[:300]}
 cid, spec = sys.argv[1], json.load(open(sys.argv[2]))
 cs = c([f'{B}/cases/{cid}']); cs = cs.get('data', cs)
-assert str(cs.get('created_by')) not in ('1', '2'), 'Vladimir (Rule 38)'; assert cs.get('automation_status') != 3, 'Automated - QA lead first (Rule 71)'
+assert str(cs.get('created_by')) not in ('1', '2') or os.environ.get('ALLOW_VLADIMIR_CASE') == str(cid), 'Vladimir (Rule 38)';  # 11 Dec: ALLOW_VLADIMIR_CASE=<case id> only when the QA lead names that case (he did for 10005175)
+assert cs.get('automation_status') != 3, 'Automated - QA lead first (Rule 71)'
 json.dump(cs, open(f'{D}/{cid}.before.json', 'w'), indent=1); body = {}
 for f in ('preconditions', 'steps', 'expected'):
     v = cs.get(f) or ''

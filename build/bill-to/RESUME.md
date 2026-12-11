@@ -2,6 +2,11 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## NOW (11 Dec 17:05 UTC) — status page made; Vladimir's 296727 corrected (named go-ahead) and PASSED
+- Status page: https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA (Skipped excluded). Refresh: `cd build/bill-to/report && python3 make_status_csv.py`, upload the CSV as an asset, update datasets/tests `source.url` + `updated.at`.
+- Run 62 now: 344 Passed · 18 Failed (waiting on 6 Ready-to-Fix tickets) · 15 Untested (Staging) · 7 Skipped · 0 Blocked.
+- Not done (not named by the QA lead): ticket prefix on Vladimir's 296801 title.
+
 ## NOW (11 Dec 16:26 UTC) — Credit Terms Rule 153 sweep DONE (run 66)
 - 10 tests rewritten and read back (333862, 333886, 333887, 333897, 333921, 333965, 333930, 334075, 334087, 333969); 333916 is deleted in TMS (retired 7 Dec), left alone; 8 already fine (333880, 333885, 333899, 333900, 333917, 333935, 333968, 334106). Specs: `build/bill-to/rule153/run66-edits/`; L0829.
 - Next: report the list to the QA lead (Rule 151 glossary, plain_check); then the hourly check (Staging Bill To arrival, fixed tickets, Chris's sheet, Dipesh thread); re-arm trig_017nnHfVEke33hHc5mcaYGGG with run_once_at only.

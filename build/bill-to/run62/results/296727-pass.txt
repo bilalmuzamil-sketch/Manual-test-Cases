@@ -1,0 +1,10 @@
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 11 Dec 2026 about 17:00 UTC). The test was corrected first with the QA lead's go-ahead (11 Dec 2026): an invoiced work order has no Change Customer, so the steps now reverse the invoice first, as Bill To PRD v31 S6-N1 says.
+- Title: a self-billed invoice keeps one Bill To block after Reverse and Change Customer → Verified/Passed (Screenshots 3, 10)
+- Step 1: work order BT-S8-14 (S12289-19963) opens, Invoiced, for "BT-S8-14 Solo"; the Customer card shows no Change Customer (two arrows) while invoiced → Verified/Passed (Screenshots 1, 2)
+- Step 2: the invoice's PDF has one Bill To block naming "BT-S8-14 Solo" with its address and no block headed "Customer" → Verified/Passed (Screenshot 3)
+- Step 3: Reverse asks "This action will re-open and undo the invoice"; after it the work order is Complete and Create Invoice shows again → Verified/Passed (Screenshots 4, 5)
+- Step 4: the Change Customer window opens → Verified/Passed (Screenshot 6)
+- Step 5: after Update Customer the card shows "BT-S8-14 Other" and Bill To reads "This Customer" → Verified/Passed (Screenshot 7)
+- Step 6: Create Invoice opens the payment window; Charge Account keeps the invoice and the work order is Invoiced again → Verified/Passed (Screenshots 8, 9)
+- Step 7: the new invoice's PDF has one Bill To block naming "BT-S8-14 Other" with its address, no block headed "Customer", and "BT-S8-14 Solo" is not on it → Verified/Passed (Screenshot 10)
+- Note: "BT-S8-14 Other" was given a contact (the Change Customer list only offers customers that have one) and put on Net 30 (so Charge Account is offered); both are now in the test's set-up.

@@ -1386,3 +1386,11 @@
 - Credit memo due date on Staging v26.50.1 (Edmonton, Net 30, credit dated Oct 20, 2026, `credit-terms/run66/p180`, `p181`): the statement PDF prints "Due: Nov 19, 2026" (on the 4 Dec QA site it printed none); the customer's Invoices tab (the unpaid transactions list) has NO due-date column; A/R Aging Detail and A/R Aging Collection show the credit's own date (Oct 20) as its Due Date — they are not screens S11-R14 names. The app's list-unpaid-transaction call returns due 2026-11-19.
 - A/R Aging Detail/Collection "Customer:" filter: the option under the search box is a CHECKBOX ROW, not a `.q-item` — click `getByText(name, {exact:true})` inside `.q-menu:visible`, then Escape.
 - #credit-terms #rule-153 #staging #credit-memo #aging → L0828, L0749
+
+## L0830 — 2026-12-11 — Vladimir's 296727 (case 10005175) corrected on the QA lead's NAMED go-ahead; Reverse undoes the invoice; Change Customer needs a contact
+- QA lead, 11 Dec 2026 (after seeing the unedited text): "I will go with your recomendation on this, you have my permission to update it" — for https://tms.shopview.com/cases/10005175 ONLY. `edit_case.py` now takes `ALLOW_VLADIMIR_CASE=<case id>`; Rule 38 still holds for every other Vladimir case (296801's title prefix NOT done — not named). Unedited copy: `build/bill-to/run62/vladimir-296727-unedited-2026-12-11.json`.
+- Reverse on qb1 says "This action will re-open and undo the invoice": the original invoice is gone (no invoice id), so a test can never "re-open the reversed invoice" — check the NEW invoice instead (S6-N1 v31: "Invoicing again after Reverse bills the work order's Bill To").
+- The Change Customer "Customer" list offers only customers that have a contact: a customer with none gives "No results" (BT-S8-14 Other; fixed with /api/contacts/create).
+- `s21.mjs` pickAndUpdate: `fill()` left the old name in front ("BT-S8-14 Solo BT-S8-14 Other") → now clears and types. New cfg `printFirst` (PDF before Reverse) and `charge` (Create Invoice → Charge Account; needs a Net 30 customer).
+- 296727 passed (result 94119, 10 pictures). Status page https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA refreshed (344 passed, 0 blocked); its data comes from `build/bill-to/report/make_status_csv.py`.
+- #bill-to #vladimir #reverse #change-customer #status-page → L0826, L0828
