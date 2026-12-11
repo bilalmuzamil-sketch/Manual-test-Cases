@@ -30,3 +30,38 @@ Company "STAGING Canada" (sandbox, id 9341456794918254). Searched each number wi
 | S2-43585 | 1 (+ credit memo CM-4788(S2-43585)) | Test-SV-12289 BT-REL-10 Customer · $84.00 · 2026-12-09T16:43:10Z |
 | S2-43575 … S2-43582, S2-43584, S2-43586 … S2-43601, P2-2591 | 0 (not in QuickBooks) | — |
 After the release: 296813 passes only if S2-43583 is still exactly one row with the same created time (not re-sent), and no other number above appears newly.
+
+## 6. QuickBooks baseline of every "Test-SV-12289" record in STAGING Canada — 11 Dec 2026 ~15:00 UTC (QA lead: capture STAGING Canada data for every test relying on pre-release data, QuickBooks first)
+Staging still v26.50.1-8b2eb72 without Bill To. Script `build/bill-to/b24_qb_baseline.mjs` (facts `b24/out-tx.json`, `b24/out.json`); pictures in the session scratchpad only. Coverage: of the 15 Staging after-release tests, only 296813 (C10000846) involves QuickBooks (the other session's coverage check of 10 Dec, re-confirmed by reading the 15 cases today); this baseline is kept so any QuickBooks change the release makes to these records can be seen.
+
+**Transactions found by searching "Test-SV-12289" (5):**
+
+| Date | Type | No. | Customer | Balance | Total | Last modified (UTC) | Status |
+|---|---|---|---|---|---|---|---|
+| 10/12/2026 | Invoice | S2-43604 | Test-SV-12289 Portal Payer | $80.00 | $80.00 | 2026-12-10T13:19:41.640093Z | Overdue |
+| 09/12/2026 | Journal | SV-63350 |  | $0.00 | $0.00 | 2026-12-09T16:43:12.232017Z |  |
+| 09/12/2026 | Invoice | S2-43583 | Test-SV-12289 BT-REL-11 Customer | $115.50 | $115.50 | 2026-12-09T17:58:31.161361Z | Overdue |
+| 09/12/2026 | Invoice | S2-43585 | Test-SV-12289 BT-REL-10 Customer | $84.00 | $84.00 | 2026-12-09T16:43:10.859689Z | Overdue |
+| 09/12/2026 | Payment | Test-SV12289-10-1 | Test-SV-12289 BT-REL-10 Customer | $50.00 | $50.00 | 2026-12-09T16:54:24.953915Z |  |
+
+S2-43585 also has credit memo CM-4788(S2-43585) (seen in the S2-43585 search result, §5).
+
+**Customers named "Test-SV-12289" (13), open balance:**
+
+| Customer | Phone | Open balance |
+|---|---|---|
+| Test-SV-12289 BT-REG-13 Customer | (403) 555 - 0513 | $0.00 |
+| Test-SV-12289 BT-REL-10 Customer | (403) 555 - 0310 | -$50.00 |
+| Test-SV-12289 BT-REL-11 Customer | (403) 555 - 0311 | $115.50 |
+| Test-SV-12289 BT-REL-12 Original | (403) 555 - 0312 | $0.00 |
+| Test-SV-12289 BT-REL-13 Solo | (403) 555 - 0413 | $0.00 |
+| Test-SV-12289 BT-REL-2 Fleet | (403) 555 - 0302 | $0.00 |
+| Test-SV-12289 BT-REL-3 Fleet | (403) 555 - 0303 | $0.00 |
+| Test-SV-12289 BT-REL-8 Solo | (403) 555 - 0101 | $0.00 |
+| Test-SV-12289 BT-REL-9 Payer | (403) 555 - 0309 | $0.00 |
+| Test-SV-12289 BT-S19-2 Export Customer | (403) 555 - 0192 | $0.00 |
+| Test-SV-12289 BT-S19-4 Fleet | (403) 555 - 0194 | $0.00 |
+| Test-SV-12289 BT-S9-10 Solo | (403) 555 - 0910 | $0.00 |
+| Test-SV-12289 Portal Payer |  | $80.00 |
+
+Company totals then (Customers & leads page): $3,319 1 estimate $23,275 Unbilled income $506,214 955 overdue invoices $464,257 1096 open invoices and credits $15,320 27 recently paid.
