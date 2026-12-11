@@ -1,8 +1,12 @@
-# Replica kit: two QA sessions (case creation and source check; test execution and defects)
+# Replica kit: the "Create Test Cases / Source Verification" session
 
 > **Who this is for:** the Product Owner, to give to his own Claude Code session.
 > **What it does:** sets up a **private copy he owns** of the rule book, skills, tools and handoffs
-> behind two of the QA lead's sessions. His sessions then work from that copy and write only to it.
+> behind the QA lead's case-creation and source-verification session. His session then works from that
+> copy and writes only to it.
+> **The defects / push-results session has its own kit:**
+> `build/po-replica-kit/CHRIS-WARD-DEFECTS-SESSION-KIT.md` (changed 2026-12-11: that session runs on a
+> different rule book, so it was moved out of this kit).
 > **Prepared:** 2026-12-10 · **Snapshot:** commit `1cd07c681e406c2ea48db108c2eefd03c754b776`
 > (2026-12-10, branch `claude/awesome-faraday-bj0822`) of `bilalmuzamil-sketch/Manual-test-Cases`.
 
@@ -83,7 +87,7 @@ Commit and push these edits to **his** repository.
 | Item | What | Where it is set |
 |---|---|---|
 | TestRail API key | His own key. Set it as `TESTRAIL_API_KEY` and `TESTRAIL_EMAIL` (non-secret variables never hold the key; use the environment's secret or credential feature). `build/testing-tools/init_creds.sh` writes it to `/tmp/shopview-creds.env` (mode 600, never committed). | Claude Code environment settings |
-| ShopView test login | `SHOPVIEW_PASSWORD` (with the username), for the build checks in the execution session. | Same |
+| ShopView test login | `SHOPVIEW_PASSWORD` (with the username), only if the session needs to look at the build. | Same |
 | TMS host credential | The QA lead's environment has a network credential for `tms.shopview.com` (Authorization header). His needs his own. | Environment → network secrets |
 | Atlassian (Jira + Confluence) | His own Atlassian connector. Method: `build/ATLASSIAN-JIRA-ACCESS-METHOD.md`. | claude.ai connectors |
 | Figma (optional) | His own Figma connector, for design sources. | claude.ai connectors |
@@ -93,23 +97,22 @@ Commit and push these edits to **his** repository.
 
 ---
 
-## 4 · Start the two sessions
+## 4 · Start the session
 
-Each session is started on **his** repository with the matching handoff pasted in **whole** as the
-first message.
+Start the session on **his** repository with the handoff below pasted in **whole** as the first
+message.
 
 | Session | Paste this file | Its router skill |
 |---|---|---|
 | **A: Create test cases + source verification** | `build/handoffs/HANDOFF-1-TEST-CASE-CREATION.md` | `build/skills/10-TEST-CASE-CREATION.md` → `00` → `02` (source check) → `01` (case build) |
-| **B: Execute from TestRail, push results to the test run, prepare defects** | `build/handoffs/HANDOFF-4-TEST-EXECUTION-AND-DEFECTS.md` | `build/skills/16-TEST-EXECUTION-AND-DEFECTS.md` → `00` → `09` → `03` → `06` → `04` §6.1 → `13` → `14` |
 
-Both sessions load `CLAUDE.md` (the rule index) automatically. They read
+The session loads `CLAUDE.md` (the rule index) automatically. It reads
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` from the first turn.
 
-**Files the two sessions rely on.** All of these are in the snapshot. This list is for checking the copy
+**Files the session relies on.** All of these are in the snapshot. This list is for checking the copy
 is complete, not for reading up front:
 `CLAUDE.md` · `build/rules/RULES-01-20.md`, `RULES-21-40.md`, `RULES-41-60.md`, `RULES-61-96.md` ·
-`build/skills/` (`00`, `01`, `02`, `03`, `04`, `06`, `09`, `10`, `13`, `14`, `15`, `16`,
+`build/skills/` (`00`, `01`, `02`, `03`, `04`, `10`, `13`, `14`, `15`,
 `TOKEN-DISCIPLINE-CHARTER.md`, `README.md`) · `build/handoffs/` · `build/APP-ACTIONS-PLAYBOOK.md` ·
 `build/ATLASSIAN-JIRA-ACCESS-METHOD.md` · `build/PROCESS-CATALOG.md` · `build/OUTSTANDING-ITEMS-REGISTER.md` ·
 `build/testing-tools/` (`scan_secrets.py`, `verification_badge.py`, `init_creds.sh`, `load_creds.py`,
@@ -124,8 +127,8 @@ His copy cannot write to the QA lead's repository, but **TestRail and Jira are s
 are controlled by **his own TestRail and Jira permissions**, not by this kit. To keep the two teams
 apart:
 
-- Put his cases in **his own TestRail section** and execute in **his own test run**. Do not push
-  results into the QA lead's runs (Filters 352 · Schedule 357 · Report Suite 359, or any later one).
+- Put his cases in **his own TestRail section**. Do not add cases to the QA lead's sections or runs
+  (Filters 352 · Schedule 357 · Report Suite 359, or any later one).
 - Treat every case and ticket the QA lead created as **foreign: report, never edit** (Rule 38). This
   is automatic once edit #1 in §2 is done.
 
