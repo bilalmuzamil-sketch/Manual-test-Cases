@@ -1,0 +1,8 @@
+Blocked at Step 3 (Screenshot 4) — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- **Step 3: the Credit Hold message "This customer is on credit hold and the work order will not be able to be invoiced." shows and the over-credit question does not open → seen (Screenshot 4), but it cannot be judged: the test needs the customer to owe MORE than its old $1,000.00 limit (the precondition says $1,500.00), and this customer owes only $191.75 — so the over-credit question would not open here anyway.**
+- Why the amount cannot be raised: on the released code a Credit Hold customer cannot be invoiced (Create Invoice is disabled), and changing its term to invoice it and back clears the old limit to $0. The only pre-release Credit Hold customer on the live site is this one (Credit Terms page: Credit Hold 1 customer).
+- Step 1: the New Work Order window opens → Verified/Passed (Screenshot 2)
+- Step 2: the window shows the customer → Verified/Passed (Screenshot 3)
+- Step 4: work order S1-2006 shows no "Over limit" badge (it shows "Credit Hold") → Verified/Passed (Screenshot 5)
+- Step 5: the Finance tab shows "This customer is on Credit Hold!" and Create Invoice is disabled → Verified/Passed (Screenshot 6)
+- What is needed: the QA lead decides whether to accept this as Passed (the Credit Hold message takes the place of the confirmation), or a developer gives this customer about $1,500.00 of unpaid invoices directly in the data. No ticket.

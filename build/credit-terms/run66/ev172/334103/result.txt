@@ -1,0 +1,7 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: a Public API update that sends neither a term nor a limit keeps an old COD customer's stored limit; sending the term clears it to 0.
+- Set-up: "ZZCTPRE Cod103 4090" is on COD with a $1,000.00 limit stored before the release; Public API key made in Settings → Open API (credential "ZZAUTOTEST Credit Terms 334103").
+- Step 1: the request that updates only the phone number is accepted (200) → Verified/Passed (Screenshot 1)
+- Step 2: reading the customer back: the phone is the new one and the credit limit still reads 100000, which is $1,000.00 (the API gives amounts in cents) → Verified/Passed (Screenshot 1)
+- Step 3: the request that sends the credit term "COD" is accepted (200) → Verified/Passed (Screenshot 1)
+- Step 4: reading the customer back: the credit limit now reads 0; the customer page shows Credit limit $0.00 → Verified/Passed (Screenshots 1, 2)

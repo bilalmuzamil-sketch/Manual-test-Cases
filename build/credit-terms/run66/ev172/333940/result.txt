@@ -1,0 +1,8 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: a COD customer that still holds an old credit limit, and owes more than it, gets no over-credit warning and no "Over limit" badge.
+- Set-up: "ZZCTPRE Cod940 4090" is on COD with a $1,000.00 limit stored before the release and owes $1,234.00 in unpaid invoices (S1-1987 $191.75 from before the release, S1-2003 $1,042.25 made today) → over the old limit (Screenshot 1)
+- Step 1: the New Work Order window opens → Verified/Passed (Screenshot 2)
+- Step 2: the window shows customer A → Verified/Passed (Screenshot 3)
+- Step 3: after Save no over-credit confirmation opens; the work order S1-2007 opens like for any customer → Verified/Passed (Screenshot 4)
+- Step 4: work order S1-2007 shows no "Over limit" badge → Verified/Passed (Screenshot 5)
+- Note: the live site asks for an asset on a new work order ("Asset is a required field"), so an asset of customer A was picked before Save.

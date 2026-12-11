@@ -1,0 +1,7 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: a customer with a blank credit term counts as COD and gets no over-credit warning, even when it owes more than its old limit.
+- Set-up: "ZZCTPRE Blank943 4090" has a blank credit term and a $500.00 limit stored before the release, and owes $667.00 in unpaid invoices (S1-2004 $475.25 and one more invoice made today) → over its limit (Screenshot 1)
+- Step 1: the New Work Order window opens → Verified/Passed (Screenshot 2)
+- Step 2: the window shows customer A → Verified/Passed (Screenshot 3)
+- Step 3: after Save no over-credit confirmation opens; the new work order opens like for any customer → Verified/Passed (Screenshot 4)
+- Note: the expected example amount is $600.00; the customer owes $667.00, which is over the $500.00 limit in the same way. An asset was picked before Save because the live site requires one.

@@ -1,0 +1,10 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: a customer moved from a blank credit term gets the note "from COD".
+- Step 1: the COD row's menu opens → Verified/Passed (Screenshot 2)
+- Step 2: the window "Move Customers from COD" opens → Verified/Passed (Screenshot 2)
+- Step 3: after "Select None" the count reads 0 selected → Verified/Passed (Screenshot 3)
+- Step 4: searching "ZZCTPRE Blank856 4090" lists only customer A → Verified/Passed (Screenshot 3)
+- Step 5: after ticking it the count reads "1 selected" → Verified/Passed (Screenshot 3)
+- Step 6: "Move To" was prefilled with Due on Receipt (made the default first, Screenshot 1); the toast "1 customer moved to Due on Receipt." shows → Verified/Passed (Screenshots 3, 4)
+- Step 7: customer A's page opens on Due on Receipt → Verified/Passed (Screenshot 5)
+- Step 8: the note reads "Credit term changed from COD to Due on Receipt by Service Advisor No Reports (Admin) (Move Customers)." → Verified/Passed (Screenshot 6)

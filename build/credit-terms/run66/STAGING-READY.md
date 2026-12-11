@@ -43,3 +43,17 @@ Test-location changes on Staging (left in place, Rule 107): "ZZAUTOTEST Location
 - p168 (11:47 UTC): production's credit-terms list answers 200 — the Credit Terms release is live.
 - QA lead, 10 Dec: "Postpone the credit terms test and we can do them after we are done with bill to". Run 333940, 333942, 334103, 334017, 333847, 333856, 333943, 334016 on production AFTER Bill To run 62 is finished.
 - Before running: read the ZZCTPRE records' state again (the release may have converted blank terms / old limits); the prepared balances ($191.75) are below the $1,000 limits the cases describe — check each precondition and top up balances if needed.
+
+## 11 Dec 2026 ~14:40 UTC — the 8 post-release tests RUN ON PRODUCTION (QA lead Q20 A: "start them now")
+Production build v26.50.1-e47bfa5, location Truck Hill 1. Scripts p170 (read back) · p171 (unpaid balance over the old limit) · p172 (screens) · p173 (Counter Sale exists, COD) · p174 (Public API) · p175 (pictures) · `ct8_post.py` (annotated pictures ev172/<item>/out + texts + posting).
+| Item · case | Result | Key fact |
+|---|---|---|
+| 334016 · 724148 | Passed 94108 | COD 720 → 719 after the blank-term customer moved to Net 30 |
+| 334017 · 724150 | Passed 94109 | Net 45 vendors 2 ("NET 45" + inactive) → 1; Net 60 0 → 1 |
+| 333847 · 723966 | Passed 94110 | Move To empty, no hint; blank-term customer listed; Counter Sale (exists, COD) not listed |
+| 333856 · 723975 | Passed 94111 | toast + note "Credit term changed from COD to Due on Receipt by … (Move Customers)." (Due on Receipt left as the default) |
+| 333940 · 724064 | Passed 94112 | Cod940 COD, limit $1,000, owes $1,234 → no confirmation, no badge (S1-2007) |
+| 333943 · 724067 | Passed 94113 | Blank943 limit $500 owes $667 → no confirmation |
+| 334103 · 724084 | Passed 94114 | Public API phone-only keeps 100000 cents; credit_term COD → 0 (key /tmp/svapi/prod-key) |
+| 333942 · 724066 | **Blocked 94115** | Credit Hold message shown, but Hold942 owes only $191.75 (< $1,000) and cannot be raised on the new code → QA lead asked (accept as Passed vs developer seeds a balance) |
+Production trap: New Work Order requires an Asset ("Asset is a required field").

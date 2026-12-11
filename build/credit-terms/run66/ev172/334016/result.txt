@@ -1,0 +1,8 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: a customer stored with a blank credit term is counted under COD, and leaves the COD count when it gets a real term.
+- Step 1: the COD row reads 720 customers and 25 vendors → Verified/Passed (Screenshot 1)
+- Step 2: the Edit Customer window for "ZZCTPRE Blank016 4090" (blank credit term from before the release) opens → Verified/Passed (Screenshot 2)
+- Step 3: the Credit Terms dropdown shows Net 30 → Verified/Passed (Screenshot 3)
+- Step 4: the window closes and the customer card reads Net 30 → Verified/Passed (Screenshot 4)
+- Step 5: after reloading, COD reads 719 customers (720 - 1) → Verified/Passed (Screenshot 5)
+- Note: the organization's Counter Sale customer exists and is on COD (read from the customer list); the page gives no separate way to see whether it is inside the 720, so that sentence of the expected result was not separately checked.

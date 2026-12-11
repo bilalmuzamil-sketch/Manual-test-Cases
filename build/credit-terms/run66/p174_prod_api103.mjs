@@ -1,0 +1,29 @@
+// p174_prod_api103.mjs — 11 Dec 2026, PRODUCTION after the release, 334103: Public API key (Settings → Open API credential call; secret only in /tmp/svapi/prod-key, chmod 600, never printed), then PATCH phone-only / GET / PATCH credit_term COD / GET on ZZCTPRE Cod103 4090 (COD, old limit 1000).
+import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
+const OUT = new URL('./'+process.env.PDIR+'/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const o = { utc: new Date().toISOString() }; const save = () => fs.writeFileSync(OUT + 'out.json', JSON.stringify(o, null, 1));
+const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c';
+const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
+const lr = await ctx.request.post(API + '/api/login', { data: { username: 'bilal.muzamil+serviceadvisornoreports@shopview.com', password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const loginData = lr.status() === 200 ? (await lr.json())?.data : null;
+const fe = await ctx.request.get(API + '/api/auth/me/fe-permissions', { headers: { Accept: 'application/json' } }); const fep = fe.status() === 200 ? (await fe.json())?.data : null; o.fePerms = (fep?.fe_permissions || []).length;
+await ctx.addInitScript(([user, fep]) => { try { localStorage.setItem('user', JSON.stringify({ data: user })); if (fep) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(fep)); if (user?.token) localStorage.setItem('token', user.token); } catch (e) {} }, [loginData, fep]);
+await ctx.route(/\/api\/(auth\/)?(logout|iam\/logout)/i, (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(30000); let n = 0; const shot = async (t) => { const f = OUT + String(++n).padStart(2, '0') + '-' + t + '.png'; await p.screenshot({ path: f }).catch(() => {}); return f; };
+const call = (path, body, method = 'POST') => p.evaluate(async ([u, bd, m, loc]) => { const r = await fetch(u, { method: m, credentials: 'include', headers: { 'content-type': 'application/json', accept: 'application/json', 'x-location-id': loc }, body: bd ? JSON.stringify(bd) : undefined }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); } return { status: r.status, j }; }, [API + path, body, method, LOC]);
+const toasts = []; setInterval(async () => { try { for (const t of await p.evaluate(() => [...document.querySelectorAll('.q-notification')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()))) if (!toasts.includes(t)) toasts.push(t); } catch {} }, 150);
+import { execFileSync } from 'child_process';
+const ID = 'c3570463-4a67-4d55-a909-52d119534804'; const KF = '/tmp/svapi/prod-key'; const PB = API + '/api/v1'; const red = (x) => JSON.stringify(x).replace(/svk_[A-Za-z0-9_]+/g, '<key>');
+try { await p.goto(APP + '/workorders', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(5000);
+  if (!fs.existsSync(KF)) { const r = await call('/api/open-api/credentials', { name: 'ZZAUTOTEST Credit Terms 334103', scopes: ['customers:read', 'customers:write'], rateLimitPerMinute: 120 }); const s = JSON.stringify(r.j); const key = (s.match(/svk_[A-Za-z0-9_]+/) || [])[0]; o.create = [r.status, key ? 'key received' : red(r.j).slice(0, 300)]; if (key) fs.writeFileSync(KF, key, { mode: 0o600 }); }
+  const KEY = fs.readFileSync(KF, 'utf8').trim();
+  const papi = async (method, path, body) => { const r = await fetch(PB + path, { method, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json', 'Idempotency-Key': 'zz-' + Date.now() + Math.random() }, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, j: await r.json().catch(() => null) }; };
+  const spec = await (await fetch(PB + '/openapi-generated.json')).json().catch(() => null); const pth = spec?.paths?.['/customers/{id}'] || spec?.paths?.['/customers/{customer}'] || {}; const sch = pth.patch?.requestBody?.content?.['application/json']?.schema; const ref = sch?.$ref ? sch.$ref.split('/').pop() : null; o.patchProps = Object.keys((ref ? spec.components.schemas[ref] : sch)?.properties || {}); o.paths = Object.keys(spec?.paths || {}).filter((x) => /customer/.test(x));
+  const pick = (g) => ({ term: g.j?.data?.credit_term, limit: g.j?.data?.credit_limit, phone: g.j?.data?.phone ?? g.j?.data?.telephone });
+  o.s0 = pick(await papi('GET', '/customers/' + ID)); const phoneKey = o.patchProps.includes('phone') ? 'phone' : (o.patchProps.includes('telephone') ? 'telephone' : 'phone'); const NEW = '780555' + String(Date.now() % 10000).padStart(4, '0');
+  const p1 = await papi('PATCH', '/customers/' + ID, { [phoneKey]: NEW }); o.s1 = { status: p1.status, err: p1.status >= 300 ? red(p1.j).slice(0, 300) : undefined, sent: { [phoneKey]: NEW } };
+  o.s2 = pick(await papi('GET', '/customers/' + ID));
+  const p3 = await papi('PATCH', '/customers/' + ID, { credit_term: 'COD' }); o.s3 = { status: p3.status, err: p3.status >= 300 ? red(p3.j).slice(0, 300) : undefined };
+  o.s4 = pick(await papi('GET', '/customers/' + ID));
+  const cv = (await call('/api/customers/view/' + ID, null, 'GET')).j?.data?.company; o.screen = { term: cv?.credit_term, limit: cv?.credit_limit, phone: cv?.telephone };
+} catch (e) { o.ERR = String(e).slice(0, 300); }
+save(); console.log(JSON.stringify(o).slice(0, 2500)); await b.close(); process.exit(0);

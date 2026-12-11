@@ -1,0 +1,7 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: vendors are counted the same way as customers — the old "NET 45" spelling counts as Net 45 and an inactive vendor counts.
+- Step 1: the Net 45 row's Vendors cell reads 2 = vendor A ("NET 45", ZZCTPRE VendNET45 4090) + the inactive Net 45 vendor (ZZCTPRE VendNet45Inactive 4090) → Verified/Passed (Screenshots 1, 2)
+- Step 2: the Edit Vendor window for vendor A opens → Verified/Passed (Screenshot 3)
+- Step 3: the dropdown shows Net 60 → Verified/Passed (Screenshot 4)
+- Step 4: the window closes and the vendor is saved on Net 60 → Verified/Passed (Screenshot 5)
+- Step 5: Net 45 reads 1 (2 - 1) and Net 60's Vendors went from 0 to 1 → Verified/Passed (Screenshot 6)

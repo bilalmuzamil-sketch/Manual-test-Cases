@@ -1,0 +1,6 @@
+Passed — tested on the live site app.shopview.com (location Truck Hill 1, build v26.50.1-e47bfa5), 11 Dec 2026, with customers and vendors stored there before the Credit Terms release (made 7 Dec 2026 on the old code).
+- The test's point holds: the COD list in Move Customers includes a customer stored with a blank term, and never the Counter Sale customer.
+- Step 1: the COD row's menu opens (COD is the default for new customers) → Verified/Passed (Screenshots 1, 3)
+- Step 2: the window "Move Customers from COD" opens; Move To starts empty and no hint shows → Verified/Passed (Screenshot 3)
+- Step 3: typing "ZZCTPRE" lists customer A (ZZCTPRE NewCod847 49452, made for this test on COD) and customer B (ZZCTPRE Blank847 4090, blank term from before the release) → Verified/Passed (Screenshots 2, 4)
+- Step 4: typing "Counter Sale" lists nothing → Verified/Passed (Screenshot 5). The organization's customer "Counter Sale" exists and is on COD (read from the customer list), so the empty list is real.
