@@ -2,6 +2,12 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## NOW (11 Dec ~15:50 UTC) — new QA + Staging sign-ins from the QA lead (~15:25 UTC; values in /tmp/qa-cookies only)
+- 296631 Passed 94117 (old-data add-a-line; S12289-20321 made; steps/preconditions reworded). 296686 Passed 94118 against PRD v31 (own steps/Expected predate v31). Run 62: 343 Passed · 18 Failed · 15 Untested (Staging) · 7 Skipped · 1 Blocked (296727 Vladimir's).
+- Q22 (Expected updates 296631/296686/296672/296760) written in OUTSTANDING-QUESTIONS-2026-12-11.md for the QA lead's morning.
+- Staging before-release records re-read (BEFORE-VALUES-STAGING.md §7): unchanged. Hourly check continues (trig_017nnHfVEke33hHc5mcaYGGG 16:21 UTC): Staging Bill To → the 15 tests; fixed tickets → retests.
+- Result times in 94117/94118 are off (estimates); real ~15:30–15:40 UTC (L0826).
+
 ## NOW (11 Dec ~15:25 UTC) — QA lead asleep; continue unattended. Chris answered Q44 → PRD v31 (14:48 UTC)
 - v31 S6-R1: "If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer." S6-N1 now ends: "After Reverse, Change Customer follows S6-R1 as on any open document." (copy /tmp/claude-0/prd-billto-v31.md, never committed).
 - 296686 (C10005322): its Expected (steps 8, 10: "not BT-S6-14 Default Payer") now disagrees with v31 → Rule 131: run reverse-first (`cd build/bill-to/run62 && ONLY=296686 node s21.mjs`, then q1_finish.py), judge against v31 + Chris Q44; if the build bills "BT-S6-14 Default Payer" → Passed with both quotes (Expected untouched), then ASK the QA lead per test to update 296686's title/Expected to v31.

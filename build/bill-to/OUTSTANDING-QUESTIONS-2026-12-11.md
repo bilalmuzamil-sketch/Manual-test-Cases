@@ -125,3 +125,27 @@ Words used below:
 - Q16 A — seven expected-result rewrites applied.
 - Q17 — request had not been sent; sent to Dipesh with the reason, Chris tagged FYI.
 - Q18 A — the two Credit Hold tests reworded to "no banner once invoiced".
+
+---
+
+## New for the morning of 12 Dec 2026
+
+**A few words used below**
+- **Expected result:** the line in a test that says what the tester should see. I never change it without your word naming the test.
+- **Old data:** a finished job whose invoice was already paid before invoices started marking jobs as "Invoiced".
+- **Requirement document:** Chris's written Bill To rules; version 31 came out 11 Dec after his answer to question 44.
+
+### Q22. May I bring four tests' expected results in line with Chris's latest answers?
+- **What they are for:** so a new tester passes them from the test alone, without knowing about Chris's answers (your 11 Dec instruction).
+- **What happened:**
+  - **296631** (adding a line on an old paid job copies the payer): passed today on the old-data job Dipesh made. Its set-up and steps are already reworded. Its expected results for steps 1 and 6 still say the job shows "Paid"; an old-data job shows "Complete" (Chris, question 42), and after the line is added it shows "Invoiced" while its invoice stays paid.
+  - **296686** (a self-billed job reversed and moved to a customer who has a usual payer): passed today against Chris's new rule (question 44, version 31): the job and the new invoice now go to that usual payer. The test still expects the opposite, and its steps still change the customer before reversing, which the app no longer allows.
+  - **296672** and **296760**: passed; their outcome is unchanged, but they quote the sentence Chris removed in version 31.
+- **Why I am asking:** expected results change only on your word, naming the tests.
+- **Choices:**
+  - **(A)** Yes for all four: I rewrite them to Chris's latest wording (quotes word for word, with the version), read them back, and tell you.
+  - **(B)** Only 296631 and 296686 (the two whose outcome changed); leave the old quote in 296672 and 296760.
+  - **(C)** Leave all four as they are; they stay marked as passed against Chris's answers.
+- **My recommendation: (A).** All four would otherwise mislead a new tester or carry a sentence that is no longer in the document.
+- **If you say nothing:** they stay passed with notes; nothing else waits on them.
+- Tests in Bill To run 62 https://tms.shopview.com/runs/62: 296631 https://tms.shopview.com/cases/10000673 · 296686 https://tms.shopview.com/cases/10005322 · 296672 and 296760 (reverse-first group). No tickets.
