@@ -1,0 +1,25 @@
+{
+ "title": "Adding a line to an old paid work order copies its Bill To to the new work order",
+ "expected": [
+  [
+   "<li>Work order BT-S3-10 shows status Paid.</li>",
+   "<li>Work order BT-S3-10 shows status Complete, and its Finance tab shows its invoice with a &#34;Paid date&#34; (an old work order, see the preconditions). Source: Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: &#34;The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it. S3-R7 stays.&#34;</li>"
+  ],
+  [
+   "<li>A new work order is made for &#34;BT-S3-10 Shop&#34;.</li>",
+   "<li>A new work order is made for &#34;BT-S3-10 Shop&#34;, holding the line you added. Source: Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: &#34;The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it. S3-R7 stays.&#34; Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), S3-R7: &#34;Splitting a work order or part sale, or reopening a paid work order onto a new one, copies its Bill To to the new one.&#34;</li>"
+  ],
+  [
+   "<li>The &#34;Bill To&#34; field reads &#34;BT-S3-10 Payer&#34;.</li>",
+   "<li>The &#34;Bill To&#34; field reads &#34;BT-S3-10 Payer&#34; (copied from work order BT-S3-10). Source: Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), S3-R7: &#34;Splitting a work order or part sale, or reopening a paid work order onto a new one, copies its Bill To to the new one.&#34;</li>"
+  ],
+  [
+   "<li>Work order BT-S3-10 is still Paid.</li>",
+   "<li>Work order BT-S3-10 still has its invoice, paid in full (its Finance tab shows the &#34;Paid date&#34;).</li>"
+  ],
+  [
+   "Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.",
+   "Reworded on 12/11/2026 to the &#34;add a line on old data&#34; route of the question 42 answer quoted above. Last checked against build v26.48.3-8cd0422 (QA site qb1) on 12/11/2026."
+  ]
+ ]
+}

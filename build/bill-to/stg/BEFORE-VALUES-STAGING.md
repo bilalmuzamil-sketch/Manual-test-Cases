@@ -84,3 +84,48 @@ Script `stg/s03_recheck.mjs` (facts `stg/s03/out.json`). Every record the 15 aft
 | S2-43596 | Test-SV-12289 BT-REL-5 New Owner | approved | $57.75 |
 | S2-43599 | Test-SV-12289 BT-REL-13 Solo | approved | $42.5 |
 | S2-43600 | Test-SV-12289 BT-S9-10 Solo | invoiced | $63 |
+
+## 8. AccountingHub on Staging BEFORE Bill To — 11 Dec 2026 ~16:30 UTC (QA lead: capture every calculation the after-release tests touch)
+Read with the same calls the AccountingHub screens make (`/api/accounting/invoices`, 37 pages, shopview source), script `stg/s05_ah_dump.mjs`, facts `stg/s05/out.json`. Shared Admin (dev quick-login), Staging Heavy Duty - 9919. Every figure matches the ShopView before values.
+
+| Invoice | Customer | Date | Subtotal | Tax | Total | Paid | Balance | Status |
+|---|---|---|---|---|---|---|---|---|
+| S-43604 | Test-SV-12289 Portal Payer | 2026-12-10 | $100.00 | $5.00 | $105.00 | $25.00 | $80.00 | partially_paid |
+| S-43601 | Test-SV-12289 BT-REG-13 Customer | 2026-12-09 | $70.00 | $3.50 | $73.50 | $0.00 | $73.50 | posted |
+| S-43600 | Test-SV-12289 BT-S9-10 Solo | 2026-12-09 | $60.00 | $3.00 | $63.00 | $0.00 | $63.00 | posted |
+| S-43592 | QA STG Internal Co | 2026-12-09 | $0.00 | $0.00 | $0.00 | $0.00 | $0.00 | closed |
+| S-43588 | Test-SV-12289 BT-REL-8 Solo | 2026-12-09 | $80.00 | $4.00 | $84.00 | $0.00 | $84.00 | posted |
+| S-43587 | Test-SV-12289 BT-REL-12 Original | 2026-12-09 | $100.00 | $0.00 | $100.00 | $0.00 | $100.00 | posted |
+| S-43586 | Test-SV-12289 BT-REL-2 Fleet | 2026-12-09 | $200.00 | $10.00 | $210.00 | $0.00 | $210.00 | posted |
+| S-43585 | Test-SV-12289 BT-REL-10 Customer | 2026-12-09 | $80.00 | $4.00 | $84.00 | $0.00 | $84.00 | posted |
+| S-43583 | Test-SV-12289 BT-REL-11 Customer | 2026-12-09 | $110.00 | $5.50 | $115.50 | $0.00 | $115.50 | posted |
+| S-43582 | Test-SV-12289 BT-S19-4 Fleet | 2026-12-09 | $120.00 | $6.00 | $126.00 | $0.00 | $126.00 | posted |
+| S-43577 | Test-SV-12289 BT-REL-10 Customer | 2026-12-09 | $200.00 | $10.00 | $210.00 | $50.00 | $160.00 | partially_paid |
+| S-43576 | Test-SV-12289 BT-REL-9 Payer | 2026-12-09 | $100.00 | $5.00 | $105.00 | $0.00 | $105.00 | posted |
+| S-43575 | Test-SV-12289 BT-REL-3 Fleet | 2026-12-09 | $300.00 | $15.00 | $315.00 | $0.00 | $315.00 | posted |
+| S-43584 | Test-SV-12289 BT-S19-2 Export Customer | 2022-03-03 | $90.00 | $4.50 | $94.50 | $0.00 | $94.50 | posted |
+| S-43578 | Test-SV-12289 BT-S19-2 Export Customer | 2022-03-03 | $60.00 | $3.00 | $63.00 | $0.00 | $63.00 | posted |
+
+AccountingHub customers named "Test-SV-12289": 20 (list in `stg/s05/out.json`; the customer list carries no balance field).
+
+## 9. Our own copy of the 9 Dec before files (QA lead: "keep that with you")
+Copied 11 Dec 2026 from the other session's record (facts only, Rule 119) into `stg/before-2026-12-09/`: BEFORE-VALUES-2026-12-09.md, the six invoice PDFs (BT-REL-2/3/8a/9/11, BT-S19-4), the export CSV (BT-S19-2, 03/03/2022), the send-window pictures (BT-S9-10, BT-REG-13 ×3), BT-REL-5 asset tab, BT-REL-13 card + Finance tab, BT-REL-10 Finance tabs / Invoices tab / Sales By Customer, BT-REL-11 QB Unexported. QuickBooks pictures are not copied (never committed).
+
+## 10. Readiness — every after-release Staging test and the before data it needs (11 Dec 2026)
+| Test | Before data needed | Held | QuickBooks / AccountingHub |
+|---|---|---|---|
+| 296731 | BT-REL-9 invoice PDF; S2-43576 $105 | PDF §9, values §7 | AH §8 |
+| 296748 | BT-S9-10 send window (contacts order) | picture + text §9 | — |
+| 296758 | BT-REL-10 WO1/WO2 Finance, credit CM2-4788, Sales By Customer 12/09 (2 sales, $280.00) | pictures §9, values §7 | QB §5–6 (payment $50, S2-43585 + CM-4788), AH §8 |
+| 296813 | S2-43583 exactly once in QuickBooks | §5 | QB §5–6, AH §8 |
+| 296828 | BT-S19-4 invoice PDF (IBS# 1228904) | PDF §9 | AH §8 (S-43582) |
+| 296829, 296847 | BT-S19-2 export CSV 03/03/2022 | CSV §9 | AH §8 (S-43578, S-43584) |
+| 296845 | BT-REL-5 asset Work Orders tab | picture §9; S2-43594/43596 §7 | — |
+| 296848 | BT-REL-8a invoice PDF, phone (403) 555-0101 | PDF §9; S2-43588 §7 | AH §8 |
+| 296849 | S2-43590 $157.50, P2-2591 $25.00 | values in the case + §7 | — |
+| 296850 | BT-REL-2 invoice PDF, Invoices tab $210, A/R Aging 12/09 $210 | PDF §9; §7 | AH §8 |
+| 296851 | BT-REL-3 invoice PDF ($300 + $15) | PDF §9; S2-43575 §7 | AH §8 |
+| 296864 | BT-REG-13 PO / statement / reminder windows | pictures + text §9 | — |
+| 309188 | S2-43587 $100.00 unpaid (tax exempt) | §7 | AH §8 |
+| 396671 | BT-REL-13 card + Finance tab ($10 deposit) | pictures §9; S2-43599 §7 | — |
+No Customer Portal test runs on Staging after the release (the portal tests run on sv12289).
