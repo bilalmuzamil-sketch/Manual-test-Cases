@@ -1347,3 +1347,11 @@
 - The 8 postponed Credit Terms tests (run 66) need pre-release customers that owe MORE than their old stored limit; ours owed $191.75 against $1,000 (a "no warning" would have proved nothing). On the new code, Create Invoice on a COD / blank-term customer's complete work order opens "New Customer Payment" with only "Make Payment" and X; leaving the window (browser closed, no X pressed) keeps the invoice, unpaid. Term and stored limit are untouched. `credit-terms/run66/p171_prod_cod_over.mjs` (CUS='{"<key>":"<id>"}', NL=<lines>, NOINV=1 = stop before Create Invoice). Done 11 Dec: Cod940 owes $1,234 (limit 1,000), Blank943 owes $667 (limit 500). A Credit Hold customer cannot be raised this way (Create Invoice disabled) — Hold942 stays at $191.75.
 - The pre-release shapes survived the release on production (read back `p170_prod_state.mjs`): COD/Credit Hold keep $1,000, blank terms stay " ".
 - #credit-terms #production #post-release #seeding → L0745, L0756
+
+## L0824 — 2026-12-11 — Credit Terms post-release tests on production: what worked
+- New Work Order on production requires an Asset ("Asset is a required field") — pick the customer's asset (the 2nd `.q-field` in the window) before Save, or Save silently does nothing.
+- Vendor page: Parts → Vendors → "Search" (a button that opens the box) → name → `/parts/vendor/<id>/contacts`; Edit Vendor saves with "Save & Close" (`button` hasText, not getByRole). Credit Terms "⋯" item is "Make Default for New Customers", confirm "Make Default".
+- Production organization HAS Open API (Settings → Integrations → Open API): a key is made with POST /api/open-api/credentials (scopes customers:read/write); amounts come back in cents.
+- Credit Terms page table at 1x: COD row y≈257, rows 48px apart; Customers cell x≈1128–1212, Vendors x≈1262–1346 (used for annotation boxes, `run66/ct8_post.py`).
+- Results 94108–94115 (7 Passed, 333942 Blocked: a Credit Hold customer cannot be given a balance over its old limit on the new code).
+- #credit-terms #production #post-release → L0823
