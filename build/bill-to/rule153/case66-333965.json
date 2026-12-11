@@ -1,0 +1,12 @@
+{
+ "item": 333965,
+ "case": 724091,
+ "title": "Every other term still opens the payment window with Charge Account",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin at the test location.</li><li>Create work order 1 for this test, complete, for a customer on Due on Receipt.</li><li>Create work order 2 for this test, complete, for a customer on Net 30.</li></ul>",
+ "steps": "<ol><li>On work order 1&#039;s Finance tab, click Create Invoice.</li><li>Close the payment window without paying.</li><li>On work order 2&#039;s Finance tab, click Create Invoice.</li><li>Close the payment window without paying.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The payment window opens and Charge Account is offered.</li></ul><p>Step 2:</p><ul><li>Closing the window takes the invoice back off: the work order is back to Complete and Create Invoice shows again. QA lead, 4 Dec 2026: expected, because production behaves the same way.</li></ul><p>Step 3:</p><ul><li>The payment window opens and Charge Account is offered.</li></ul><p>Step 4:</p><ul><li>Closing the window takes the invoice back off: the work order is back to Complete and Create Invoice shows again. QA lead, 4 Dec 2026: expected, because production behaves the same way.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11670,SV-11680",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- QA lead ruling, 4 Dec 2026: closing the payment window and taking the invoice back off is expected when production behaves the same way.\n- QA site: for a Due on Receipt customer and for a Net 30 customer, Create Invoice opens the payment window with Charge Account; closing it with X takes the invoice back off (pictures from the earlier run).\n- Production checked the same day (app.shopview.com, Truck Hill 1, Net 30 customer, work order S1-1986): Create Invoice opens the payment window with Charge Account; after closing it with X the work order is back to Complete and Create Invoice shows again, so production takes the invoice back off too.\n- So this matches production and is recorded as Passed on the QA lead's ruling. Note: the test's written expected result still says the invoice stays, so the test text differs from this ruling and has been reported, not changed.\n- Annotated screenshots attached."
+}

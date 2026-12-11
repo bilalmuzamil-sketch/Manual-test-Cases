@@ -1,0 +1,12 @@
+{
+ "item": 333935,
+ "case": 724057,
+ "title": "Without QuickBooks connected, nothing is sent and terms work the same",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin at the test location.</li><li>Make sure the test organization is not connected to QuickBooks.</li><li>Create work order 1 for this test, complete, for a customer who holds one of the shop&#039;s own terms, due 14 days after the invoice date.</li></ul>",
+ "steps": "<ol><li>On work order 1&#039;s Finance tab, set Invoice Date to Oct 5, 2026.</li><li>Click Create Invoice.</li><li>Open the QB Unexported report (Reports in the top menu, then &#34;QB Unexported&#34; under ACCOUNTING).</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The Due date reads Oct 19, 2026.</li></ul><p>Step 2:</p><ul><li>The invoice is created with no QuickBooks message.</li></ul><p>Step 3:</p><ul><li>The report lists the invoice as not sent, with the message \u201cQuickBooks needs to be reconnected\u2026\u201d. QA lead, 4 Dec 2026: expected, because production behaves the same way.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11677",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- QA lead ruling, 4 Dec 2026: behaviour is expected when production behaves the same way.\n- Step 1: with QuickBooks not connected (Settings > QuickBooks shows Connect to QuickBooks), Invoice Date Oct 5, 2026 on the shop's 14-day term shows Due date Oct 19, 2026.\n- Step 2: the invoice (S36781-19698) is created with no QuickBooks message.\n- Step 3: QB Unexported lists the invoice (Invoice Create, \"QuickBooks needs to be reconnected...\") \u2014 it is listed, not sent.\n- Production checked the same day: its QB Unexported lists production's test invoice S1-1986 in exactly the same way, so this is how the product already behaved before the release. Recorded as Passed on the ruling; the test's written step 3 (\"holds nothing for this invoice\") differs and is reported, the text is unchanged.\n- Annotated screenshots attached."
+}

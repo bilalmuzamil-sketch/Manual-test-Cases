@@ -1,0 +1,12 @@
+{
+ "item": 333916,
+ "case": 724039,
+ "title": "Staging - The Vendor Bill Export shows the stored due date, not the vendor's new term",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<p>Vendor Bill Export (Accounting module) not enabled on the QA branch, will be tested on Staging environment</p><ul><li>Sign in as an Admin at the test location.</li><li>Create vendor A for this test, on Net 30, with vendor invoice A dated Oct 5, 2026 (stored due date Nov 4, 2026).</li><li>Make sure vendor invoice B, for another vendor, has no stored due date (from before the release).</li><li>Make sure Net 60 is active.</li></ul>",
+ "steps": "<ol><li>Open Edit Vendor for vendor A (Parts in the top menu, then Vendors in the left menu, then click the name, then the pencil icon on the vendor card).</li><li>Choose &#34;Net 60&#34; in Credit Terms.</li><li>Click Save &amp; Close.</li><li>Run the Vendor Bill export for October 2026 (Reports in the top menu, then &#34;Export Reports&#34;; Report Name &#34;Vendor Bill&#34;, a Date Range covering October 2026, then Export).</li><li>Find vendor invoice A and vendor invoice B in the export.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The Edit Vendor window for vendor A opens.</li></ul><p>Step 2:</p><ul><li>The dropdown shows Net 60.</li></ul><p>Step 3:</p><ul><li>The window closes and the vendor is saved on Net 60.</li></ul><p>Step 4:</p><ul><li>The export downloads.</li></ul><p>Step 5:</p><ul><li>Vendor invoice A&#039;s due date reads Nov 4, 2026 (stored), not Dec 4, 2026 (what Net 60 would give).</li><li>Vendor invoice B&#039;s due date is blank.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11676,SV-11680",
+ "comment": "Passed on Staging (app.staging.shopview.com, build v26.48.2-6004479), 7 Dec 2026, signed in as Admin - on the QA lead's ruling of 7 Dec for the blank half.\n- Vendor ZZ CT916 Vendor 0988 moved from Net 30 to Net 60; its vendor invoice Z916-0988 (Oct 5, 2026) still exports with its stored due date 11-04-2026 in the Vendor Bill Export, not Dec 4 from the new term.\n- The other half (a vendor invoice with no stored due date exports blank) cannot occur: every vendor invoice gets a due date when it is made - Staging, production, and production's old code even for a vendor with a blank term (checked 7 Dec).\n- QA lead, 7 Dec 2026: pass it on that basis and retire the test, since that situation cannot occur.\n- Annotated screenshots attached."
+}

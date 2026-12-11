@@ -1,0 +1,12 @@
+{
+ "item": 333969,
+ "case": 724097,
+ "title": "A credit memo's due date on a statement counts on the location's calendar",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin at the test location.</li><li>Make sure the test location&#039;s time zone has daylight saving time.</li><li>Have customer A on Net 30 at the test location, with a credit memo dated Oct 20, 2026.</li></ul>",
+ "steps": "<ol><li>Open customer A&#039;s statement (customer page, Invoices tab, the print icon &#34;Print statement&#34;).</li><li>Open the customer&#039;s unpaid transactions list.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The credit memo&#039;s due date reads Nov 19, 2026 (Oct 20 &#43; 30 days; the Nov 1 clock change does not move it).</li></ul><p>Step 2:</p><ul><li>The credit memo&#039;s due date reads Nov 19, 2026, the same.</li></ul><p></p><p>Before the release this screen could show one day less; the later date is the correct one.</p><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11676,SV-11680",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Credit of $50 dated Oct 20, 2026 for a Net 30 customer at South Dallas (Edmonton calendar).\n- The statement and the customer's unpaid list show the credit with its date but no due date. Production does the same (checked 4 Dec 2026 with a credit dated Oct 20, 2026), so per the QA lead's ruling this is expected.\n- The due date the app keeps for the credit (the unpaid transactions list) is Nov 19, 2026 at midnight on the location's calendar - the later date, which story SV-11680 S11-R14 calls the correct one. (Correction: an earlier comment said 11 pm on Nov 18; Edmonton is 6 hours behind UTC in winter 2026, so it is midnight Nov 19.)\n- Story SV-11680, S11-R14 (read live 4 Dec 2026): \"credit memo due dates on statements and the unpaid transactions list ... can show a date one day later than they showed before release ... The later date is the correct one.\"\n- Annotated screenshots attached."
+}

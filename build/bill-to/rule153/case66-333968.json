@@ -1,0 +1,12 @@
+{
+ "item": 333968,
+ "case": 724095,
+ "title": "A new organization created after the release starts on Due on Receipt",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin of an organization created after the release whose Credit Terms page has never been changed.</li><li>Start on the Credit Terms page (click your location name and initials at the top right, then Settings, then &#34;Credit Terms&#34; under Finance in the left menu), Active tab.</li></ul><p><strong>Attached pictures</strong></p><p>ct-p4-03-a-new-shop-inactive-tab-empty.png</p><p><img src=\"/api/v1/attachments/5206\" alt=\"ct-p4-03-a-new-shop-inactive-tab-empty.png\" /></p>",
+ "steps": "<ol><li>Look at the Name column.</li><li>Open the Customers page.</li><li>Click &#34;New Customer&#34;.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>Due on Receipt carries the &#34;Default&#34; tag.</li></ul><p>Step 2:</p><ul><li>The Customers page opens.</li></ul><p>Step 3:</p><ul><li>Credit Terms is prefilled with Due on Receipt (Story SV-11680 S11-R5: \u201cNew Customer now shows Credit Terms (prefilled with the default, COD for existing shops) and Credit Limit\u201d). In the opened list Due on Receipt carries the tag (Story SV-11674 S5-R3: \u201cThe default carries a &#34;Default&#34; tag after its name.\u201d).</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11680",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-2 matched earlier today in a new organization made after the release: Due on Receipt carries the Default tag on the Credit Terms page.\n- Step 3: New Customer is prefilled with Due On Receipt.\n- Story SV-11680, S11-R5 (read live 4 Dec 2026): \"New Customer now shows Credit Terms (prefilled with the default, COD for existing shops) and Credit Limit\" - it does not ask for a tag in the field.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+}

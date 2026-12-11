@@ -1,0 +1,12 @@
+{
+ "item": 333899,
+ "case": 724020,
+ "title": "A user without Settings Finance still gets the default and the shop's terms",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as a user on the out-of-the-box &#34;Service Manager&#34; role (Customers \u2192 Create &amp; Edit and View and Manage AP/AR Data, no Settings \u2192 Finance).</li><li>Have the shop&#039;s own active term A, due 14 days after the invoice date, set as the default for new customers.</li><li>Start on the Customers page (click Customers in the top menu).</li></ul>",
+ "steps": "<ol><li>Click &#34;New Customer&#34;.</li><li>Open the Credit Terms dropdown.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The &#34;New Customer&#34; window opens.</li></ul><p>Step 2:</p><ul><li>Term A is preselected (Story SV-11674 S5-R2: \u201cOn New Customer, Credit Terms is prefilled with the shop&#039;s default.\u201d) and the shop&#039;s own terms are offered; in the opened list term A carries the tag (Story SV-11674 S5-R3: \u201cThe default carries a &#34;Default&#34; tag after its name.\u201d), although this user cannot open the Credit Terms page.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11674",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today as a Service Manager user (no Settings \u2192 Finance): New Customer preselected the default term and offered the shop's own terms, although this user cannot open the Credit Terms page.\n- The \"Default\" tag shows inside the opened list, as the story says.\n- Story SV-11674, S5-R3 (read live 4 Dec 2026): \"The Credit Terms dropdown on New Customer and Edit Customer lists the shop's active terms in the S1-R5 order. The default carries a \"Default\" tag after its name.\"\n- The design picture attached to this test (ct-p5-02) shows the closed Credit Terms field with the term name only, no tag.\n- The test's expected wording asks for the tag in the closed field; the story and the design put it in the list. The expected result is left unchanged and the difference is reported to the QA lead.\n- Annotated screenshots attached."
+}

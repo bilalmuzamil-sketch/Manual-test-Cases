@@ -3,7 +3,7 @@ named cases only): exact old→new replacements in a case's preconditions / step
 read back, refresh the run 62 item to the new version, keep a before/after copy in rewrites-2026-12-10/<case>.{before,after}.json.
 Usage: /usr/bin/python3 edit_case.py <case_id> <spec.json>   spec = {"preconditions": [[old,new],…], "steps": […], "expected": […], "title": "…"}"""
 import json, subprocess, sys, os
-T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; D = os.path.dirname(os.path.abspath(__file__))
+T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; D = os.environ.get('OUTDIR') or os.path.dirname(os.path.abspath(__file__)); RUN = os.environ.get('RUN', '62')  # RUN=66 OUTDIR=… for Credit Terms (11 Dec)
 def c(a):
     r = subprocess.run(['curl', '-s', '--max-time', '60', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True)
     try: return json.loads(r.stdout)
@@ -24,5 +24,5 @@ for f in ('steps', 'expected', 'preconditions'):
 r = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps(body), f'{B}/cases/{cid}'])
 a = c([f'{B}/cases/{cid}']); a = a.get('data', a); json.dump(a, open(f'{D}/{cid}.after.json', 'w'), indent=1)
 ok = all(a.get(k) == v for k, v in body.items())
-uv = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'case_ids': [int(cid)]}), f'{B}/runs/62/items/update-version'])
-print(json.dumps({'case': cid, 'changed': list(body), 'read_back_ok': ok, 'update_version': uv})[:300])
+uv = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'case_ids': [int(cid)]}), f'{B}/runs/{RUN}/items/update-version'])
+print(json.dumps({'case': cid, 'changed': list(body), 'read_back_ok': ok, 'update_version': uv, **({} if ok else {'patch_reply': r})})[:500])  # 11 Dec: say why a write did not land (e.g. 409 case deleted)

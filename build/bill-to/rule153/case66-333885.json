@@ -1,0 +1,12 @@
+{
+ "item": 333885,
+ "case": 724006,
+ "title": "Saving New Customer creates the customer with the chosen term and limit",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin at the test location.</li><li>Make sure COD is the shop&#039;s default for new customers.</li><li>Have the shop&#039;s own active term A (made for this test), due 14 days after the invoice date.</li><li>Choose a name for the new customer, customer A.</li><li>Start on the Customers page (click Customers in the top menu).</li></ul>",
+ "steps": "<ol><li>Click &#34;New Customer&#34;.</li><li>Type the name of customer A in Customer Name, and 1 Test Street in Address 1 (the customer card shows Credit term and Credit limit only for a customer with an address).</li><li>Choose term A in Credit Terms.</li><li>Type 800 in Credit Limit.</li><li>Click Save.</li><li>Open customer A&#039;s customer page (Customers in the top menu, then click the name).</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The &#34;New Customer&#34; window opens.</li></ul><p>Step 2:</p><ul><li>The field shows the name as typed.</li></ul><p>Step 3:</p><ul><li>The dropdown shows term A.</li></ul><p>Step 4:</p><ul><li>Credit Limit reads 800.</li></ul><p>Step 5:</p><ul><li>The window closes and the new customer is saved.</li></ul><p>Step 6:</p><ul><li>The &#34;Credit term&#34; reads term A and the credit limit is $800.00.</li><li>No extra screen was needed to set the term.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11674",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Steps 1-5 matched earlier today: the customer was saved with term A and 800.\n- Step 6: the card of this customer (no address) shows no Credit term line; Edit Customer shows term A and 800.00, so both were saved. No extra screen was needed.\n- Production checked 4 Dec 2026 (QA lead's ruling: expected if production behaves the same way): a customer saved with a name only has no Credit term line on its card on production too; a customer with an address shows it.\n- Annotated screenshots attached."
+}

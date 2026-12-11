@@ -1,0 +1,12 @@
+{
+ "item": 333917,
+ "case": 724040,
+ "title": "The same invoice shows the same due date to users in other locations",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as an Admin at the test location.</li><li>Make sure you are also enrolled at location B, which is in another time zone.</li><li>Have invoice A, dated Oct 5, 2026, at the test location, for a customer who holds one of the shop&#039;s own terms, due on day 10 of the following month.</li><li>Have a second user, user B, whose role has no Settings \u2192 Finance, signed in at location B in a second browser, on a role that can open the Customers page.</li></ul>",
+ "steps": "<ol><li>Open invoice A (the Finance tab of its work order).</li><li>Switch location to location B.</li><li>Open customer A&#039;s statement (Customers in the top menu, click the customer&#039;s name, Invoices tab, the print icon &#34;Print statement&#34;) and find invoice A&#039;s line. A work order and its Finance tab open only at the work order&#039;s own location.</li><li>In user B&#039;s browser, open the same statement the same way and find invoice A&#039;s line.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The due date reads Nov 10, 2026.</li></ul><p>Step 2:</p><ul><li>You now work in location B.</li></ul><p>Step 3:</p><ul><li>The due date still reads Nov 10, 2026.</li></ul><p>Step 4:</p><ul><li>User B also sees Nov 10, 2026 (the term list loads for every user).</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11676",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Step 1 matched earlier today: at South Dallas invoice A (Oct 5, 2026) is due Nov 10, 2026.\n- Steps 3-4: a work order cannot be opened from another location. Production does the same (checked 4 Dec 2026: from Trucks Hill 2 a Truck Hill 1 work order link says \"WorkOrder not found\" and returns to the list), so per the QA lead's ruling this is expected.\n- So the due date was read at Fort Worth on the customer's statement (customer page, Invoices, print statement): as Admin and as a second user, invoice A reads Due: Nov 10, 2026 - the same date.\n- Annotated screenshots attached."
+}

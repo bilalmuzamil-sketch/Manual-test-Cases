@@ -1,0 +1,12 @@
+{
+ "item": 333897,
+ "case": 724018,
+ "title": "A customer created without AP/AR access gets the default Net 30",
+ "created_by": 4,
+ "automation_status": 1,
+ "pre": "<ul><li>Sign in as a user on a custom role that has Customers \u2192 Create &amp; Edit but not View and Manage AP/AR Data.</li><li>Make sure Net 30 is the shop&#039;s default for new customers.</li><li>Choose a name for the new customer, customer A.</li><li>Have an Admin signed in to a second browser, to check the result.</li><li>Start on the Customers page (click Customers in the top menu).</li></ul><p><strong>Attached pictures</strong></p><p>ct-p5-05-new-customer-without-view-and-manage-ap-ar-data.png</p><p><img src=\"/api/v1/attachments/5180\" alt=\"ct-p5-05-new-customer-without-view-and-manage-ap-ar-data.png\" /></p>",
+ "steps": "<ol><li>Click &#34;New Customer&#34;.</li><li>Type the name of customer A in Customer Name.</li><li>Click Save.</li><li>In the Admin&#039;s browser, open Edit Customer for customer A.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The &#34;New Customer&#34; window opens.</li></ul><p>Step 2:</p><ul><li>The field shows the name as typed.</li></ul><p>Step 3:</p><ul><li>The window closes and the new customer is saved.</li></ul><p>Step 4:</p><ul><li>Credit Terms reads Net 30 and the customer has no credit limit (blank).</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-11674",
+ "comment": "Passed on the QA site sv-11638-credit-te-fedc26 (build v26.48.1-ab5ea0b), signed in as Admin.\n- Earlier today the user without AP/AR access created the customer with a name only; it saved.\n- Now: Edit Customer reads Net 30 (the default) and Credit Limit shows $ 0.00. The stored limit is blank (no limit) - read through the Public API at 19:00 UTC.\n- Production checked 4 Dec 2026 (QA lead's ruling): a Credit Limit left empty and saved also shows $ 0.00 on production, so the screen behaves the same way.\n- Annotated screenshots attached."
+}
