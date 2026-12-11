@@ -65,3 +65,22 @@ S2-43585 also has credit memo CM-4788(S2-43585) (seen in the S2-43585 search res
 | Test-SV-12289 Portal Payer |  | $80.00 |
 
 Company totals then (Customers & leads page): $3,319 1 estimate $23,275 Unbilled income $506,214 955 overdue invoices $464,257 1096 open invoices and credits $15,320 27 recently paid.
+
+## 7. ShopView side re-read on Staging — 11 Dec 2026 15:44 UTC (still v26.50.1-8b2eb72, no Bill To)
+Script `stg/s03_recheck.mjs` (facts `stg/s03/out.json`). Every record the 15 after-release tests use is unchanged since the 9 Dec before values (customer, status, balance), and no work order carries a Bill To field yet.
+
+| Work order | Customer | Status | Balance / total |
+|---|---|---|---|
+| S2-43575 | Test-SV-12289 BT-REL-3 Fleet | invoiced | $315 |
+| S2-43576 | Test-SV-12289 BT-REL-9 Payer | invoiced | $105 |
+| S2-43577 | Test-SV-12289 BT-REL-10 Customer | invoiced | $160 |
+| S2-43583 | Test-SV-12289 BT-REL-11 Customer | invoiced | $115.5 |
+| S2-43585 | Test-SV-12289 BT-REL-10 Customer | invoiced | $84 |
+| S2-43586 | Test-SV-12289 BT-REL-2 Fleet | invoiced | $210 |
+| S2-43587 | Test-SV-12289 BT-REL-12 Original | invoiced | $100 |
+| S2-43588 | Test-SV-12289 BT-REL-8 Solo | invoiced | $84 |
+| S2-43590 | Test-SV-12289 BT-REL-1 Fleet | estimate | $157.5 |
+| S2-43594 | Test-SV-12289 BT-REL-5 Old Owner | approved | $52.5 |
+| S2-43596 | Test-SV-12289 BT-REL-5 New Owner | approved | $57.75 |
+| S2-43599 | Test-SV-12289 BT-REL-13 Solo | approved | $42.5 |
+| S2-43600 | Test-SV-12289 BT-S9-10 Solo | invoiced | $63 |
