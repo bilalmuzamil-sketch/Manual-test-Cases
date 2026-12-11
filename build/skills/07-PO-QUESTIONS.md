@@ -352,3 +352,6 @@ and the PO sees one considered ask rather than a project still in motion.**
 
 **And it never sends anything without the QA lead — the sheet goes to him, and he decides when it
 reaches the PO.**
+
+## RULE 151 (QA lead, 11 Dec 2026, permanent) — open with "A few words used below"
+Every question sheet, question list, reminder or report meant for the QA lead (or anyone he forwards it to) starts with a short **"A few words used below"** list: each term the text uses that he might not know at once (product terms such as Bill To, Reverse, Credit Hold; testing terms such as expected result, retest, blocked; system names such as TMS or the portal; our shorthand), one plain sentence each. Only the words that text uses; none when it uses no such word. Worked example: `build/bill-to/OUTSTANDING-QUESTIONS-2026-12-11.md`. Full text: `build/rules/RULES-61-ONWARD.md` rule 151.

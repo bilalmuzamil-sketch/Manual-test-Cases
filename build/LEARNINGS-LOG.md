@@ -1323,3 +1323,8 @@
 ## L0818 — 2026-12-10 — The QA sign-in from 18:10 UTC was still valid at 23:42 UTC
 - Cookies sent 10 Dec ~18:10 UTC (qb1/sv12289/Staging) still signed in at 23:42 UTC (`signin_check.mjs`: qb1 200 administrator). The "~23:40" end time was an estimate, and the saved cookies carry no expiry; judge only by `signin_check.mjs`, and say "estimate" whenever an end time is given to the QA lead.
 - #bill-to #sign-in → L0812
+
+## L0819 — 2026-12-11 — Rule 151: everything for the QA lead opens with "A few words used below"
+- He praised the short glossary at the top of the open-questions list ("Bill To (the payer)", "Expected result", "Reverse") and made it permanent: every message, question, report, sheet or reminder for him starts with the terms it uses, one plain sentence each; only the words used; none when there are none. Rule 151 (RULES-61-ONWARD.md), CLAUDE.md index row + the Rule 134 sentence in §1, skill 07.
+- Worked example: `build/bill-to/OUTSTANDING-QUESTIONS-2026-12-11.md`.
+- #communication #qa-lead #rule-151 → Rules 103, 134, 141

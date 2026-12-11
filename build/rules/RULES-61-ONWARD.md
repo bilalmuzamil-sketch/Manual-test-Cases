@@ -5499,3 +5499,17 @@ Why: on 10 Dec 2026 he sent a message while a run was in flight; the system noti
 3. **Every pause is resumable without re-preparation.** Each suite keeps a `RESUME.md` beside its `PROJECT-STATE.md` (Bill To: `build/bill-to/RESUME.md`), overwritten at every step, holding: the step in flight and the exact command that resumes it · the records/ids it uses (seed file names) · the queue file and its next lines · what is half-done (e.g. "ticket created, picture not yet attached") · anything held for an answer. A fresh session or a restarted container reads it and continues with one command.
 4. **Long steps are scripts that checkpoint** (idempotent seed files, `done` flags) so a stop mid-step loses nothing; never hold progress only in the conversation.
 5. The standing holds are unchanged (62/113 · 114 · 38 · 71 · 82); this rule is about not stopping, not about acting without permission.
+
+---
+
+## RULE 151 — EVERYTHING PUT TO THE QA LEAD OPENS WITH "A FEW WORDS USED BELOW": THE TERMS IT USES, EXPLAINED IN PLAIN WORDS (QA lead 2026-12-11, permanent)
+
+**His words (11 Dec 2026), about the question list sent that morning:** *""A few words used below" — This is a very good example of making things easier for me to understand, make it a rule to always do this for everything you include me for."*
+
+**What prompted it:** the list of open Bill To questions (`build/bill-to/OUTSTANDING-QUESTIONS-2026-12-11.md`) opened with a short glossary — "Bill To (the payer)", "Expected result", "Reverse" — each explained in one plain sentence before the questions used them. He found that this made the questions easy to follow.
+
+1. **Every message, question, report, sheet or reminder meant for him starts with a short "A few words used below" list** whenever it uses a word he might not know at once: a product term (Bill To, Reverse, Credit Hold, deposit, Remit To), a testing term (expected result, retest, blocked, run, step), a system name (TMS, AccountingHub, the portal) or a shorthand of ours. One plain sentence per word, in the words of someone who has never seen the screen.
+2. **Only the words that message really uses**, usually two to six. Never a long dictionary pasted in; never words the message does not use.
+3. **A message with no such word needs no list** (for example "Nothing changed since the last check"). If in doubt, add it.
+4. **The same applies to everything written for him or for a reader he forwards it to**: chat messages, question sheets and question files, status reports, Slack drafts, and the summary rows of a report. Internal files (scripts, logs, evidence notes) stay technical.
+5. **It adds to, and does not replace,** Rule 103 (his language, no codes carrying the meaning), Rule 134 (every question gives its context, the options and my recommendation) and Rule 141 (ticket and test links in the same item). `plain_check.py` is still run before sending.
