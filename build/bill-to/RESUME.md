@@ -1,6 +1,12 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-**Updated:** 11 Dec 2026 13:30 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
+**Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
+
+## NOW (11 Dec ~15:05 UTC) — QA and Staging sign-ins ENDED (~14:40 UTC, 401); asked the QA lead for new ones
+- Credit Terms run 66: the 8 production tests done (7 Passed 94108–94114, 333942 Blocked 94115 + Q21 to the QA lead). STAGING-READY.md.
+- Bill To 296631: Dipesh set S12289-20317 to Complete (invoice + payment kept). p119 probe: Complete, Bill To BT-S3-10 Payer, "New Line" + "Create Invoice" buttons. p120 (add a line) was cut by the sign-in ending — **first thing after new cookies: read S12289-20317 (did a line get added? any new work order for BT-S3-10 Shop?)**, then run the add-a-line flow with pictures, reword steps (preconditions/steps only; Expected untouched — ask the QA lead if Expected must change).
+- QuickBooks STAGING Canada baseline taken (stg/BEFORE-VALUES-STAGING.md §5–§6). QuickBooks session /tmp/intuit/qb-billto-1211.json (given 11 Dec ~14:05 UTC).
+- Then: hourly checks (trig_017nnHfVEke33hHc5mcaYGGG 15:20 UTC); Chris Q44 → 296686; Staging Bill To → 15 "Staging -" tests.
 
 ## NOW (11 Dec ~13:30 UTC) — the QA lead's answers (Q11–Q18) all applied
 - Run 62 live: 341 Passed · 18 Failed (all with tickets) · 15 Untested (all "Staging -", wait for Bill To on Staging) · 7 Skipped · 3 Blocked.
