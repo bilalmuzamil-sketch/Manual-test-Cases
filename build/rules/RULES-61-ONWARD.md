@@ -5535,3 +5535,7 @@ Why: on 10 Dec 2026 he sent a message while a run was in flight; the system noti
 6. **After the write:** read back, refresh the run to the new version, and list the tests changed (C-id + run link) to the QA lead.
 7. **Sweep:** after a feature's testing is finished, every Passed result in its run that rests on an answer is checked against this rule and fixed.
 Worked example (11 Dec 2026, Bill To run 62): 296631 (old-data add-a-line, Chris Q42), 296686 (PRD v31 S6-R1 after Chris Q44), and the nine reverse-first tests whose S6-N1 quote was out of date.
+
+**Amended 2026-12-11, same day (his answers Q23 and Q24):**
+- *Q23:* *"Just make sure that you are applying this action to the tickets/defects for the Bill to and the feature squads going forward in the future."* — the area word applies to every Bill To ticket and every feature squad's ticket from now on; older tickets of other projects are not swept.
+- *Q24 (Yes):* when the title already starts with the same area under another spelling, the area word REPLACES it instead of doubling it — "QuickBooks – First Invoice …" became "Quick-books - First Invoice …" (SV-14103, 11 Dec 2026).
