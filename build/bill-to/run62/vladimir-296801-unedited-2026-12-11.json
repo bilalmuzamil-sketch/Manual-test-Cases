@@ -1,0 +1,68 @@
+{
+ "run_item": {
+  "id": 296801,
+  "run_id": 62,
+  "case_id": 10005188,
+  "case_version_id": 32614,
+  "version_no": 3,
+  "title": "Staging - The payer's portal contact pays several invoices, including one for other work",
+  "section_id": 10000040,
+  "section_name": "Customer portal",
+  "display_order": 225,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 2,
+  "test_layer": 1,
+  "refs": "SV-12318 (S16-R4 S16-R1)",
+  "assigned_to": null,
+  "current_status": 5,
+  "latest_result": {
+   "id": 91417,
+   "status": 5,
+   "created_by": 4,
+   "created_at": "2026-12-10T16:26:35+00:00"
+  },
+  "case_deleted": false,
+  "is_latest_version": true,
+  "content": {
+   "template": 1,
+   "preconditions": "<ul><li>The customer portal release with Bill To support is live.</li><li>The shop uses the customer portal.</li><li>Two customers exist that no other test uses: &#34;BT-S16-7 Fleet&#34;, the customer the work is for, and &#34;BT-S16-7 Payer&#34; with a contact &#34;BT-S16-7 Payer Contact&#34; who can sign in to the customer portal.</li><li>Work order BT-S16-7-1, for &#34;BT-S16-7 Fleet&#34;, is invoiced for $150.00, unpaid, billed to &#34;BT-S16-7 Payer&#34;.</li><li>Work order BT-S16-7-2, for &#34;BT-S16-7 Payer&#34;, is invoiced for $40.00, unpaid, and bills itself.</li><li>Work order BT-S16-7-3, for &#34;BT-S16-7 Fleet&#34;, is invoiced for $70.00, unpaid, and bills itself, so there is an invoice the payer does not owe.</li></ul>",
+   "steps": "<ol><li>Sign in to the customer portal as &#34;BT-S16-7 Payer Contact&#34;.</li><li>Choose to pay several invoices at once.</li></ol>",
+   "steps_separated": null,
+   "expected": "<p><strong>Step 1:</strong></p><ul><li>The portal opens for &#34;BT-S16-7 Payer Contact&#34;.</li></ul><p><strong>Step 2:</strong></p><ul><li>Work order BT-S16-7-1&#039;s $150.00 invoice and work order BT-S16-7-2&#039;s $40.00 invoice are both included. Work order BT-S16-7-3&#039;s $70.00 invoice is not included.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026</p>"
+  },
+  "run": {
+   "id": 62,
+   "name": "Bill To - Execution",
+   "project_id": 1,
+   "is_closed": false
+  }
+ },
+ "case": {
+  "id": 10005188,
+  "project_id": 1,
+  "section_id": 10000192,
+  "title": "Staging - The payer's portal contact pays several invoices, including one for other work",
+  "template": 1,
+  "preconditions": "<ul><li>The customer portal release with Bill To support is live.</li><li>The shop uses the customer portal.</li><li>Two customers exist that no other test uses: &#34;BT-S16-7 Fleet&#34;, the customer the work is for, and &#34;BT-S16-7 Payer&#34; with a contact &#34;BT-S16-7 Payer Contact&#34; who can sign in to the customer portal.</li><li>Work order BT-S16-7-1, for &#34;BT-S16-7 Fleet&#34;, is invoiced for $150.00, unpaid, billed to &#34;BT-S16-7 Payer&#34;.</li><li>Work order BT-S16-7-2, for &#34;BT-S16-7 Payer&#34;, is invoiced for $40.00, unpaid, and bills itself.</li><li>Work order BT-S16-7-3, for &#34;BT-S16-7 Fleet&#34;, is invoiced for $70.00, unpaid, and bills itself, so there is an invoice the payer does not owe.</li></ul>",
+  "steps": "<ol><li>Sign in to the customer portal as &#34;BT-S16-7 Payer Contact&#34;.</li><li>Choose to pay several invoices at once.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>The portal opens for &#34;BT-S16-7 Payer Contact&#34;.</li></ul><p><strong>Step 2:</strong></p><ul><li>Work order BT-S16-7-1&#039;s $150.00 invoice and work order BT-S16-7-2&#039;s $40.00 invoice are both included. Work order BT-S16-7-3&#039;s $70.00 invoice is not included.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/1/2026</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 2,
+  "test_layer": 1,
+  "refs": "SV-12318 (S16-R4 S16-R1)",
+  "display_order": 26,
+  "version_no": 3,
+  "created_by": 2,
+  "updated_by": 4,
+  "created_at": "2026-11-27T09:58:01+00:00",
+  "updated_at": "2026-12-10T06:44:44+00:00",
+  "deleted_at": null
+ }
+}
