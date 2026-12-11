@@ -21,3 +21,12 @@ Branch `origin/claude/build-verification-setup-aieu36`, file `build/bill-to-bv/s
 ## 4. Not a Staging snapshot
 - 296705 (section 7, "invoice from before the Bill To release"): runs on the QA site qb1 — an invoice made there before the Bill To build reached qb1 serves; no Staging capture needed.
 - 296828 · 10000857 (IBS): Staging is not connected to IBS — kept on hold by the QA lead's ruling (earlier record).
+
+## 5. QuickBooks side TAKEN — 11 Dec 2026 ~14:10–14:50 UTC (QA lead's fresh QuickBooks sign-in; Staging still v26.50.1-8b2eb72, no Bill To)
+Company "STAGING Canada" (sandbox, id 9341456794918254). Searched each number with QuickBooks' top search (Reference number filter); positive control: S2-43583 found. Scripts `build/bill-to/b23_qb_find.mjs` (facts `b23/out-part1.json`, `b23/out.json`); QuickBooks pictures kept in the session scratchpad only (never committed).
+| Invoice number | In QuickBooks before the release | Customer · amount · created (QuickBooks) |
+|---|---|---|
+| **S2-43583** (296813) | **exactly 1** | Test-SV-12289 BT-REL-11 Customer · $115.50 (balance $115.50, terms COD, location Staging Lethbridge - 4310) · 2026-12-09T17:58:31Z |
+| S2-43585 | 1 (+ credit memo CM-4788(S2-43585)) | Test-SV-12289 BT-REL-10 Customer · $84.00 · 2026-12-09T16:43:10Z |
+| S2-43575 … S2-43582, S2-43584, S2-43586 … S2-43601, P2-2591 | 0 (not in QuickBooks) | — |
+After the release: 296813 passes only if S2-43583 is still exactly one row with the same created time (not re-sent), and no other number above appears newly.
