@@ -1,0 +1,10 @@
+{
+ "preconditions": [
+  ["<li>Have a work order for &#34;BT-S3-10 Shop&#34; on &#34;BT-S3-10 Unit&#34; with &#34;BT-S3-10 Payer&#34; picked as its Bill To, invoiced and Paid in full by a payment from &#34;BT-S3-10 Payer&#34; (work order BT-S3-10).</li>",
+   "<li>Have an OLD work order for &#34;BT-S3-10 Shop&#34; on &#34;BT-S3-10 Unit&#34; with &#34;BT-S3-10 Payer&#34; picked as its Bill To: its status is Complete while its invoice is Paid in full by a payment from &#34;BT-S3-10 Payer&#34; (work order BT-S3-10). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: &#34;The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it.&#34;). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment (example: S12289-20317 on qb1, set by a developer on 12/11/2026).</li>"]
+ ],
+ "steps": [
+  ["<li>Reopen work order BT-S3-10 onto a new work order with the work order&#039;s reopen action.</li><li>Open the new work order.</li>",
+   "<li>On its Lines tab click &#34;New Line&#34;, type a title (for example &#34;Added after paid&#34;) and click &#34;Save &amp; Close&#34;. The app puts the new line on a new work order.</li><li>Open the new work order (Work Orders, type &#34;BT-S3-10&#34; in the search box at the top of the page; it is the newest work order of &#34;BT-S3-10 Shop&#34; and holds the line you added).</li>"]
+ ]
+}

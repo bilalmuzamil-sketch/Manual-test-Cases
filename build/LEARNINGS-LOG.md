@@ -1362,3 +1362,9 @@
 - The code repository itself was refused this session (add_repo denied) — the served page code is public and enough for front-end decisions.
 - LAST job, after everything Bill To is finished: every test passed on his decision must pass for a NEW manual tester from its preconditions/steps/expected alone — update the case where needed (114(d)); sweep all such tests, Bill To and Credit Terms.
 - #defects #slack #qa-lead #credit-terms #114d → L0817, L0814
+
+## L0826 — 2026-12-11 — Old-data "add a line" on qb1 (296631) and Chris Q44 (296686): what happened
+- Old data (Complete work order + paid invoice; made by a developer from S12289-20317): Lines tab → New Line → type a title → **Tab** (Enter picks the first canned line) → Save & Close. The line goes onto a NEW work order (S12289-20321, Estimate, line "Needs Approval") with the same customer and Bill To; the original's badge changes Complete → **Invoiced** (invoice still "Paid date"). Can be done once per old-data record. Scripts `bill-to/run62/p120_addline_go.mjs`, `s23_296631.mjs`. 296631 Passed 94117; steps/preconditions reworded (edit_case q42); Expected steps 1/6 ("Paid") left for the QA lead.
+- PRD v31 (Chris, 14:48 UTC): S6-R1 follows to the new customer's saved default after Reverse; build does it (296686 Passed 94118 against v31; its own steps/Expected predate v31 → QA lead's go-ahead needed to rewrite). 296672/296760 quote the removed v30 sentence; outcome unchanged.
+- Times in results: read `date -u` before writing a time into a result (94117/94118 carry estimated times 15:50–16:10 / 16:15 that were wrong; real ~15:30–15:40; TMS results cannot be edited).
+- #bill-to #old-data #prd-v31 #results → L0816, L0825

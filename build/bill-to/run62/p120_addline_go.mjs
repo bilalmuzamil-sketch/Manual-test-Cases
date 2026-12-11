@@ -6,7 +6,7 @@ const wos = async () => { const v = await a.call('/api/work-orders/view/' + o.id
 r.before = await wos();
 await u.openJob(`/workorders/${o.id}`); await p.waitForTimeout(5000);
 await p.locator('main button:visible', { hasText: 'New Line' }).first().click(); await p.waitForTimeout(3000); const d = p.locator('.q-dialog:visible').last();
-const t = d.locator('.q-field').filter({ hasText: 'Title' }).first(); await t.click(); await p.keyboard.type('ZZAUTOTEST added line after paid'); await p.waitForTimeout(1500); await p.keyboard.press('Enter'); await p.waitForTimeout(1000);
+const t = d.locator('.q-field').filter({ hasText: 'Title' }).first(); await t.click(); await p.keyboard.type('ZZAUTOTEST added line after paid'); await p.waitForTimeout(1500); await p.keyboard.press('Tab'); await p.waitForTimeout(1000);
 await p.screenshot({ path: 'ev/296631-probe-3.png' });
 await d.locator('button', { hasText: 'Save & Close' }).last().click(); await p.waitForTimeout(6000);
 r.dialogs = await p.locator('.q-dialog:visible').evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 500))); r.url = p.url(); await p.screenshot({ path: 'ev/296631-probe-4.png' });
