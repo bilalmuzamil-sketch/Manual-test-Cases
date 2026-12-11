@@ -7,7 +7,7 @@ import { qbStart } from '../credit-terms/run66/qblib.mjs'; import fs from 'fs';
 const HOST = 'https://sandbox.qbo.intuit.com'; const PICK = 'STAGING Canada'; const OUT = process.env.PICS || '/tmp/claude-0/-home-user-Manual-test-Cases/126e0959-4bca-54ed-8b95-71a191ca38d1/scratchpad/b20/'; process.env.ALLOWSIGNIN = '1';
 const NUMS = (process.env.NUMS || 'S2-43583').split(','); const red = (t) => t.replace(/Welcome, [^!]*!/g, 'Welcome, <name>!').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>');
 const q = await qbStart(OUT, process.env.WHICH || 'billto-staging-canada'); const p = q.page; const o = { at: new Date().toISOString(), PICK, found: {} };
-try { await p.goto(`${HOST}/login?deeplinkcompanyid=1`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); o.chooser = red(await q.text()).match(/QuickBooks Online (.*?) Use a different account/)?.[1] || null;
+try { await p.goto(`${HOST}/login?deeplinkcompanyid=${process.env.CID || 1}`, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(15000); o.chooser = red(await q.text()).match(/QuickBooks Online (.*?) Use a different account/)?.[1] || null;
   if (o.chooser) { await p.getByText(PICK, { exact: true }).first().click(); await p.waitForURL(/qbo\.intuit\.com\/app/, { timeout: 90000 }).catch(() => {}); await p.waitForTimeout(12000); }
   const ck = await p.context().cookies(); o.cid = ck.find((c) => c.name === 'qbo.currentcompanyid')?.value; o.company = (red(await q.text()).match(/Skip to Main Content (.{0,40}?) (B|C) Create/) || [])[1]; o.url = p.url().replace(/\?.*/, '');
   if (o.cid !== '9341456794918254') throw new Error('not STAGING Canada: ' + o.cid + ' ' + o.company);

@@ -1337,3 +1337,8 @@
 - When a ruling makes a test's starting situation impossible (here: Change Customer on an invoiced job, PRD v30 S6-N1), the QA lead retires ours as Skipped with a plain "Retired (Skipped) on the QA lead's decision, <date>" result plus the proof pictures (QA screen + production), and leaves another author's test Blocked with a note — never edits it (Rule 38). Texts: `build/bill-to/run62/results/q11/`.
 - Chris's sheet: each new batch gets a heading row ("New question(s) added on <date> (the spec is now version N)"), then the numbered row; copy the format of the previous heading+question rows (copyPaste PASTE_FORMAT) and update the "updated <date>" title.
 - #bill-to #retire #po-sheet → L0816, L0819
+
+## L0822 — 2026-12-11 — A saved QuickBooks session can look alive when it is not; check for the Intuit sign-in page
+- The 10 Dec 12:00 UTC Intuit export had expired by 11 Dec ~13:50 UTC. Its leftover `qbo.currentcompanyid` cookie still named a company (QA 1 CA), so `b20_qb_before.mjs` reported "not STAGING Canada" instead of "signed out". `b22_qb_switch_probe.mjs` showed the truth: every QuickBooks page redirects to `accounts.intuit.com/app/sign-in` ("Let's get you in to QuickBooks"). Judge a QuickBooks session by the page URL, never by that cookie; a fresh export from the QA lead is the only fix (no password is ever typed).
+- `b20_qb_before.mjs` now takes `CID=` (deeplink company) for when the chooser does not appear. The 10 Dec export is a cookie LIST; qblib wants `{cookies:{name:value}}` — convert into a new `/tmp/intuit/qb-billto-<x>.json` (chmod 600).
+- #bill-to #quickbooks #sign-in → L0744, L0804

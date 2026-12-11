@@ -9,6 +9,7 @@
 - Q11: 296805/370913/396664/396665 retired (Skipped 94094–94097); Vladimir's 296727 Blocked note 94098 (case untouched).
 - Q12: question 44 on Chris's sheet (row 51; S6-R1 vs S6-N1). 296686 stays Blocked until he answers.
 - Blocked left: 296631 (waits on dev) · 296686 (waits on Chris Q44) · 296727 (Vladimir's).
+- 11 Dec ~13:55 UTC (QA lead: "continue with the remaining testing" while waiting): nothing in run 62 can run now — 15 "Staging -" tests wait for Bill To on Staging (still v26.50.1-8b2eb72, no Bill To); 18 Failed wait on fixes (SV-14092/14093/14101/14102/14105 Ready to Fix, SV-14103 Open; qb1 still 8cd0422); 3 Blocked wait on Chris Q44 / Dipesh / Vladimir. Pre-release QuickBooks snapshot for 296813 (stg/BEFORE-VALUES-STAGING.md §3) needs a fresh QuickBooks sign-in (10 Dec export expired, L0822) — asked. Asked whether to start the 8 Credit Terms production tests now (postponed "until Bill To is done").
 - Next check-in trig_017nnHfVEke33hHc5mcaYGGG (hourly): dev reply / Chris Q44 answer / Staging Bill To (search code for "change-bill-to").
 
 ## NOW (10 Dec ~19:58 UTC) — tonight's queue finished; waiting on the QA lead's answers and on Staging
