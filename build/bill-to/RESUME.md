@@ -2,6 +2,10 @@
 
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
+## NOW (11 Dec 17:46 UTC) — automatic checks PAUSED until Monday evening (QA lead)
+- QA lead: "You can start these automatic checks from Monday evening now." The hourly check (trig_017nnHfVEke33hHc5mcaYGGG) is set to fire Mon 14 Dec 2026 19:00 Asia/Karachi (14:00 UTC); after that, re-arm hourly as before (run_once_at only).
+- Sign-in cookies in /tmp will likely have expired by then: the first Monday check asks for new ones with the full addresses (Rule 138).
+
 ## NOW (11 Dec 17:05 UTC) — status page made; Vladimir's 296727 corrected (named go-ahead) and PASSED
 - Status page: https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA (Skipped excluded). Refresh: `cd build/bill-to/report && python3 make_status_csv.py`, upload the CSV as an asset, update datasets/tests `source.url` + `updated.at`.
 - Run 62 now: 344 Passed · 18 Failed (waiting on 6 Ready-to-Fix tickets) · 15 Untested (Staging) · 7 Skipped · 0 Blocked.
