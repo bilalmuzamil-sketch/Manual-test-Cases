@@ -1373,3 +1373,9 @@
 - QA lead's process for old and new tickets, so the PO/developers can set priority. Renamed today (summary only): SV-14092, SV-14081, SV-14080, SV-14072 (Design) · SV-14101, SV-14102, SV-14105 (Customer Portal) · SV-14103, SV-13892 (Quick-books). Bill To behaviour tickets (SV-14077, SV-14093) keep "Bill To –". Closed tickets and other projects' tickets not touched — scope put to him.
 - `mcp__Atlassian_Rovo__editJiraIssue` with only `summary` changes the title and nothing else; read the full old title from a JQL dump first (the listing truncates).
 - #defects #jira #titles #rule-152 → Rule 152, L0825
+
+## L0828 — 2026-12-11 — Rule 153 + Staging before-data readiness for Bill To
+- Rule 153 (permanent): tests passed on anyone's answer are rewritten so a new tester passes them alone — standing 114(c) for those tests. Applied: 296631, 296686 and nine reverse-first tests (S6-N1 quote swapped v29→v31 after every quoted sentence was found verbatim in v31; Chris Q36 quote and "QA lead decision" lines dropped). Tool `bill-to/run62/rewrites-2026-12-10/q22/q22_build.py`.
+- Staging before-release data for the 15 after-release tests is complete and held on THIS branch: ShopView values (§7), QuickBooks (§5–6), AccountingHub (§8: `/api/accounting/invoices` returns `{invoices:[…]}` with no data wrapper, paged by `page`; `search` is ignored; invoice numbers read "S-43583" not "S2-43583"), own copy of the 9 Dec PDFs/CSV/pictures (§9), readiness table (§10) — `bill-to/stg/BEFORE-VALUES-STAGING.md`.
+- Staging run66 stglib needs PHPSESSID too: when the QA lead sends only sv_sso_session, make it by dev quick-login (`stgapi.session('admin')`) and write `{sv_sso_session, PHPSESSID}` to /tmp/qa-cookies/staging-full.json.
+- #bill-to #staging #accountinghub #rule-153 → L0745, L0820
