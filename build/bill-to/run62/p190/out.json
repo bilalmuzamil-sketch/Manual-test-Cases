@@ -1,0 +1,85 @@
+{
+ "T": "3960",
+ "customers": {
+  "old": {
+   "status": 201,
+   "id": "debb0793-4921-4938-9e79-3e0e444f8c70",
+   "company": "debb0793-4921-4938-9e79-3e0e444f8c70"
+  },
+  "payer": {
+   "status": 201,
+   "id": "d66e37c9-06c4-4a83-883c-331ba71eba46",
+   "company": "d66e37c9-06c4-4a83-883c-331ba71eba46"
+  },
+  "internal": {
+   "status": 201,
+   "id": "657e8abf-a66f-464d-b71f-f5e292f5c3d2",
+   "company": "657e8abf-a66f-464d-b71f-f5e292f5c3d2"
+  },
+  "other": {
+   "status": 201,
+   "id": "7b66bcdc-485a-48d1-9359-779678039b55",
+   "company": "7b66bcdc-485a-48d1-9359-779678039b55"
+  }
+ },
+ "contact-payer": 200,
+ "contact-internal": 200,
+ "contact-other": 200,
+ "internal": [
+  200,
+  "\"internal\":true"
+ ],
+ "wo1": {
+  "id": "b1c7c981-c2d2-4ec4-9a46-79f166a219b2",
+  "number": "S12289-20322",
+  "ap": [
+   201,
+   201
+  ],
+  "bt": 200,
+  "dp": 201,
+  "cust": "BT-S6-30 Old 3960",
+  "bill": "BT-S6-30 Payer 3960",
+  "status": "Approved"
+ },
+ "wo2": {
+  "id": "0e4a1496-901b-4f59-814e-4acfeaab026d",
+  "number": "S12289-20323",
+  "ap": [
+   201,
+   201
+  ],
+  "bt": 200,
+  "dp": 201,
+  "cust": "BT-S6-30 Old 3960",
+  "bill": "BT-S6-30 Payer 3960",
+  "status": "Approved"
+ },
+ "internal-change": {
+  "options": [
+   "check BT-S6-30 Internal 3960"
+  ],
+  "toast": [
+   "warning Customer cannot be changed because this work order has deposits. Please delete all deposits first. Please try to resolve this. Close",
+   "warning Error updating customer Close"
+  ],
+  "confirmDialog": 0,
+  "after": {
+   "cust": "BT-S6-30 Old 3960",
+   "bill": "BT-S6-30 Payer 3960",
+   "status": "Approved"
+  }
+ },
+ "control-change": {
+  "options": [
+   "check BT-S6-30 Other 3960"
+  ],
+  "toast": [],
+  "confirmDialog": 0,
+  "after": {
+   "cust": "BT-S6-30 Other 3960",
+   "bill": "BT-S6-30 Payer 3960",
+   "status": "Approved"
+  }
+ }
+}

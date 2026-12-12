@@ -16,6 +16,7 @@
 .bt .kpi .n{font-family:var(--font-anthropic-serif);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
 .bt .kpi .l{font-weight:600;margin-top:6px}
 .bt .kpi .s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4;margin-top:2px}
+.bt .k-portal{--k:#7c5cff}.bt .s-portal{background:#7c5cff}.bt .pill.s-portal{color:#fff}
 .bt .k-pass{--k:var(--color-ok)}.bt .k-fail{--k:var(--color-bad)}.bt .k-wait{--k:var(--color-warn)}.bt .k-block{--k:var(--color-fg-muted)}
 .bt .s-pass{background:var(--color-ok)}.bt .s-fail{background:var(--color-bad)}.bt .s-wait{background:var(--color-warn)}.bt .s-block{background:var(--color-fg-muted)}
 .bt .areas{position:relative;display:grid;gap:8px;min-height:200px}
@@ -42,7 +43,7 @@
 <div class="bt">
   <header id="top">
     <h1>Bill To testing status</h1>
-    <p class="lede"><b data-draw="passed" data-source="counts" data-field="n" data-where="state=Passed">—</b> of the <b data-draw="total" data-source="total">—</b> Bill To tests have passed. Nothing more can be tested until the developers fix their tickets or Bill To reaches Staging.</p>
+    <p class="lede"><b data-draw="passed" data-source="counts" data-field="n" data-where="state=Passed">—</b> of the <b data-draw="total" data-source="total">—</b> Bill To tests have passed. Nothing more can be tested until the developers fix their tickets, Bill To reaches Staging, or the portal part ships.</p>
   </header>
 
   <section class="card big" id="overall" data-embeddable>
@@ -52,6 +53,7 @@
       <div class="kpi k-pass"><div class="n" data-draw="kpi-pass" data-source="counts" data-field="n" data-where="state=Passed">—</div><div class="l">Passed</div><div class="s">Checked and working as the requirements say.</div></div>
       <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="counts" data-field="n" data-where="state=Failed">—</div><div class="l">Failed, waiting on a fix</div><div class="s">A ticket is with the developers. Retested as soon as it comes back.</div></div>
       <div class="kpi k-wait"><div class="n" data-draw="kpi-wait" data-source="counts" data-field="n" data-where="state=Waiting for Staging">—</div><div class="l">Waiting for Staging</div><div class="s">Compare data from before and after the release, so they run once Bill To is on Staging.</div></div>
+      <div class="kpi k-portal"><div class="n" data-draw="kpi-portal" data-source="counts" data-field="n" data-where="state=Waiting for the portal release">—</div><div class="l">Waiting for the portal release</div><div class="s">Checks the customer portal's part of Bill To, which is not built yet.</div></div>
       <div class="kpi k-block"><div class="n" data-draw="kpi-block" data-source="counts" data-field="n" data-where="state=Blocked">—</div><div class="l">Blocked</div><div class="s">The test asks for something the app no longer allows.</div></div>
     </div>
   </section>
@@ -59,7 +61,7 @@
   <section class="card" id="by-area" data-embeddable>
     <h2>By area of the feature</h2>
     <p class="sub">Each bar is one area; its length is the number of tests in it.</p>
-    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-fail"></i>Failed, waiting on a fix</span><span><i class="s-wait"></i>Waiting for Staging</span><span><i class="s-block"></i>Blocked</span></div>
+    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-fail"></i>Failed, waiting on a fix</span><span><i class="s-wait"></i>Waiting for Staging</span><span><i class="s-portal"></i>Waiting for the portal release</span><span><i class="s-block"></i>Blocked</span></div>
     <div class="areas" data-draw="areas" data-source="byArea" role="img" aria-label="Bill To tests per area, split by state"></div>
   </section>
 
@@ -92,25 +94,25 @@
     </details>
   </section>
 
-  <p class="note" id="about">A snapshot of the Bill To test run, read from the test system on 11 Dec 2026 at 17:03 UTC. Tests retired as Skipped are left out. "Test site" means the Bill To test branch; "Staging" means the shared pre-release site.</p>
+  <p class="note" id="about">A snapshot of the Bill To test run, read from the test system on 12 Dec 2026. Tests retired as Skipped are left out. "Test site" means the Bill To test branch; "Staging" means the shared pre-release site.</p>
 </div>
 <script>
 {
-  const ORDER = ['Passed', 'Failed', 'Waiting for Staging', 'Blocked'];
-  const CLS = {'Passed': 's-pass', 'Failed': 's-fail', 'Waiting for Staging': 's-wait', 'Blocked': 's-block'};
+  const ORDER = ['Passed', 'Failed', 'Waiting for Staging', 'Waiting for the portal release', 'Blocked'];
+  const CLS = {'Passed': 's-pass', 'Failed': 's-fail', 'Waiting for Staging': 's-wait', 'Waiting for the portal release': 's-portal', 'Blocked': 's-block'};
   const LABEL = {'Passed': 'Passed', 'Failed': 'Failed', 'Waiting for Staging': 'Waiting for Staging', 'Blocked': 'Blocked'};
   window.btOrder = ORDER; window.btCls = CLS; window.btLabel = LABEL;
   dash.calc('counts', {inputs: ['tests'], title: 'Tests per state', description: 'How many tests are in each state (Skipped left out).',
-    fn: (tests) => ['Passed', 'Failed', 'Waiting for Staging', 'Blocked'].map((state) => ({state, n: tests.filter((t) => t.state === state).length}))});
+    fn: (tests) => ['Passed', 'Failed', 'Waiting for Staging', 'Waiting for the portal release', 'Blocked'].map((state) => ({state, n: tests.filter((t) => t.state === state).length}))});
   dash.calc('total', {inputs: ['tests'], title: 'Tests counted', description: 'All tests in the run except Skipped ones.', fn: (tests) => tests.length});
   dash.calc('byArea', {inputs: ['tests'], title: 'Tests per area and state', description: 'For each area, how many tests are in each state.',
     fn: (tests) => {
       const m = new Map();
-      for (const t of tests) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, Passed: 0, Failed: 0, 'Waiting for Staging': 0, Blocked: 0, total: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; }
+      for (const t of tests) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, Passed: 0, Failed: 0, 'Waiting for Staging': 0, 'Waiting for the portal release': 0, Blocked: 0, total: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; }
       return [...m.values()].sort((x, y) => y.total - x.total || x.area.localeCompare(y.area));
     }});
   dash.calc('left', {inputs: ['tests'], title: 'Tests not yet passed', description: 'Every test whose state is not Passed.',
-    fn: (tests) => tests.filter((t) => t.state !== 'Passed').sort((a, b) => ['Failed', 'Blocked', 'Waiting for Staging'].indexOf(a.state) - ['Failed', 'Blocked', 'Waiting for Staging'].indexOf(b.state) || a.area.localeCompare(b.area))});
+    fn: (tests) => tests.filter((t) => t.state !== 'Passed').sort((a, b) => ['Failed', 'Blocked', 'Waiting for the portal release', 'Waiting for Staging'].indexOf(a.state) - ['Failed', 'Blocked', 'Waiting for the portal release', 'Waiting for Staging'].indexOf(b.state) || a.area.localeCompare(b.area))});
   dash.calc('ticketTests', {inputs: ['tickets', 'tests'], title: 'Open tickets and their tests', description: 'Each open ticket with the number of failed tests waiting on it.',
     fn: (tickets, tests) => tickets.map((k) => ({ticket: k.ticket, summary: k.summary, status: k.status, link: k.link, tests: tests.filter((t) => t.ticket === k.ticket && t.state !== 'Passed').length})).sort((a, b) => b.tests - a.tests)});
 }
@@ -125,6 +127,7 @@
   num('kpi-fail', 'counts', (r) => r.find((x) => x.state === 'Failed').n);
   num('kpi-wait', 'counts', (r) => r.find((x) => x.state === 'Waiting for Staging').n);
   num('kpi-block', 'counts', (r) => r.find((x) => x.state === 'Blocked').n);
+  num('kpi-portal', 'counts', (r) => r.find((x) => x.state === 'Waiting for the portal release').n);
 
   const tipFor = (box) => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); } return t; };
   const hover = (box, seg, text) => {

@@ -14,7 +14,8 @@ for it in items:
         com = ' '.join((r.get('comment') or '') for r in t.c(f"/run-items/{it['id']}/results").get('data', [])[:1]); f = re.search(r'Follow the status here\W+\S*?(SV-\d+)', html.unescape(com)); ticket = f.group(1) if f else ''
     staging = clean.startswith('Staging - ')
     if st == 'Passed': state, wait = 'Passed', ''
-    elif st == 'Untested': state, wait = 'Waiting for Staging', 'Bill To to reach Staging'
+    elif st == 'Untested' and staging: state, wait = 'Waiting for Staging', 'Bill To to reach Staging'
+    elif st == 'Untested': state, wait = 'Waiting for the portal release', 'The customer portal part of Bill To to be built (SV-12318)'  # 12 Dec: new S16-R2a test
     elif st == 'Failed': state, wait = 'Failed', 'Developer fix (' + ticket + ')'
     elif st == 'Blocked': state, wait = 'Blocked', 'Cannot run as written (needs Change Customer on an invoiced job)'
     else: state, wait = st, ''

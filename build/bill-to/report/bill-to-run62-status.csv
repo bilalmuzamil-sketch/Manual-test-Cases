@@ -92,6 +92,7 @@ test,case,area,title,site,state,waiting_on,ticket,ticket_status
 296685,10005321,Change Customer with a Bill To,"With a deposit held, Change Customer is refused when the Bill To would change",Test site,Passed,,,
 296686,10005322,Change Customer with a Bill To,"Self-billed invoiced work order: after Reverse, Change Customer moves the Bill To to the new customer's saved default",Test site,Passed,,,
 296687,10005323,Change Customer with a Bill To,Change Customer on a part sale keeps a Bill To picked on purpose,Test site,Passed,,,
+536338,10005955,Change Customer with a Bill To,"With a deposit held, Change Customer to an internal customer is refused",Test site,Passed,,,
 296688,10000729,Invoicing to the Bill To,A new invoice prints the payer's details and the due date from its credit term,Test site,Passed,,,
 296689,10000730,Invoicing to the Bill To,Later changes to the payer do not change an existing invoice,Test site,Passed,,,
 296690,10000732,Invoicing to the Bill To,Changing the Bill To does not change the work order's total,Test site,Passed,,,
@@ -221,6 +222,7 @@ test,case,area,title,site,state,waiting_on,ticket,ticket_status
 296802,10000833,Customer portal,The customer's contact sees bill-to invoices read-only and pays only its own,Test site,Failed,Developer fix (SV-14101),SV-14101,Ready to Fix
 296803,10000834,Customer portal,"The invoice created email goes to the payer's portal contact, not the customer's",Test site,Failed,Developer fix (SV-14102),SV-14102,Ready to Fix
 296804,10000837,Customer portal,A deposit link paid after the Bill To changed is refused and records nothing,Test site,Failed,Developer fix (SV-14105),SV-14105,Ready to Fix
+536339,10005956,Customer portal,Portal: the work's customer sees a deposit without its reference number or memo,Test site,Waiting for the portal release,The customer portal part of Bill To to be built (SV-12318),,
 296806,10000841,QuickBooks sync,"A linked payer's invoices reach its QuickBooks customer, even after a rename",Test site,Passed,,,
 296807,10000842,QuickBooks sync,An unlinked payer is linked to the QuickBooks customer with its exact name,Test site,Passed,,,
 296808,10000843,QuickBooks sync,An invoice billed to a name twin is not sent and waits on the Unexported report,Test site,Passed,,,
@@ -265,7 +267,7 @@ test,case,area,title,site,state,waiting_on,ticket,ticket_status
 296848,10005194,Release day,After release an invoice keeps its saved phone and an older one prints the new,Staging,Waiting for Staging,Bill To to reach Staging,,
 296849,10000877,Release day,On release day existing work orders and part sales show Bill To This customer,Staging,Waiting for Staging,Bill To to reach Staging,,
 296850,10000878,Release day,"On release day older invoices keep their totals, balances and documents",Staging,Waiting for Staging,Bill To to reach Staging,,
-296851,10000880,Release day,A credit on an invoice from before the release lowers that customer's sales,Staging,Waiting for Staging,Bill To to reach Staging,,
+296851,10000880,Release day,A credit on an invoice from before the release leaves that customer's sales as today,Staging,Waiting for Staging,Bill To to reach Staging,,
 309188,10005484,Release day,On release day a payment after Change Customer settles the original's invoice,Staging,Waiting for Staging,Bill To to reach Staging,,
 396671,10005947,Release day,On release day Change Customer stays available while a deposit is held,Staging,Waiting for Staging,Bill To to reach Staging,,
 296852,10000882,What must not change,The truck and its history stay with the customer when someone else pays,Test site,Passed,,,

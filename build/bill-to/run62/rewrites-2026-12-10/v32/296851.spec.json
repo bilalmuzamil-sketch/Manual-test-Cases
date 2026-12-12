@@ -1,0 +1,9 @@
+{
+ "title": "Staging - A credit on an invoice from before the release leaves that customer's sales as today",
+ "expected": [
+  [
+   "<li>The sales of &#34;BT-REL-3 Fleet&#34; for today are $40.00 lower than in step 1 ($0.00 \u2212 $40.00 &#61; \u2212$40.00 when step 1 showed no line). No other customer&#039;s line moved.</li></ul><p></p>",
+   "<li>The sales of &#34;BT-REL-3 Fleet&#34; for today are the same as in step 1: the report does not take the credit off its sales, as today. No other customer&#039;s line moved.</li><li>Source: Bill To PRD v32 (Confluence page 1003585538, 11 Dec 2026), Story 10, S10-R8: &#34;A credit issued from an invoice created after release sits on that invoice&#039;s Bill To account (S10-R3, S18-R5). Any report that counts credits counts it against the customer the work was for, as it counts the invoice. Invoices with no Bill To count as today.&#34; Chris Ward, Bill To question sheet, question 39, 10 Dec 2026: &#34;Nowhere new. Sales By Customer stays as today.&#34;</li><li>QA lead, 12 Dec 2026: Sales By Customer does not take credits off sales, as today (checked on production that day: a $52.50 credit left the customer&#039;s $100.00 unchanged); this step was corrected to say so.</li></ul><p></p>"
+  ]
+ ]
+}

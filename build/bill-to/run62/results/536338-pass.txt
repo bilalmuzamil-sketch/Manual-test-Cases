@@ -1,0 +1,7 @@
+Passed (tested on the QA site qb1, build v26.48.3-8cd0422, 12 Dec 2026). New test for Bill To PRD v32 S6-R3, added with the QA lead's go-ahead (12 Dec 2026).
+- Title: with a deposit held, Change Customer to an internal customer is refused → Verified/Passed (Screenshots 1, 2)
+- Step 1: work order S12289-20322 opens for "BT-S6-30 Old 3960"; the Customer card's Bill To reads "BT-S6-30 Payer 3960"; a $10.00 deposit is held → Verified/Passed (Screenshot 1)
+- Step 2: the Change Customer window opens → Verified/Passed (Screenshot 1)
+- Step 3: "BT-S6-30 Internal 3960" is picked; the window says the work order becomes internal → Verified/Passed (Screenshot 1)
+- Step 4: Update Customer is refused: "Customer cannot be changed because this work order has deposits. Please delete all deposits first." The card still shows "BT-S6-30 Old 3960" and Bill To "BT-S6-30 Payer 3960" → Verified/Passed (Screenshot 2)
+- Note: as a check, the same move on a second work order to a regular customer, "BT-S6-30 Other 3960", goes through and the Bill To stays "BT-S6-30 Payer 3960", so the refusal is about the internal customer (Screenshots 3, 4).
