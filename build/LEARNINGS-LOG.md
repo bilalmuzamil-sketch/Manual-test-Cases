@@ -1409,3 +1409,10 @@
 - Production v26.50.1-e47bfa5, 12 Dec: a $52.50 store credit (CM1-4418) on invoice S1-2011 left Sales By Customer at $100.00 → the report ignores credits. `prod/pr08_credit.mjs` fixed: wait (up to 40 s) for the Issue Credit button to enable — the "Parts to return" list loads slowly and a click before it lands saves nothing (first try 12 Dec: no credit, report unchanged — not evidence).
 - 296851 (case 10000880) Step 8 + title corrected on the QA lead's named go-ahead (12 Dec): sales stay as today; v32 S10-R8 + Chris Q39 quoted, his ruling as one dated line.
 - #bill-to #prd-v32 #tms-api #production #sales-by-customer → L0831
+
+## L0833 — 2026-12-12 — Portal deposit test 536339 (S16-R2a) run and PASSED on the sv12289 portal; no ticket
+- QA lead: "Run the portal related test too and post its result and create jira ticket too". Ran it instead of leaving it Untested: the portal of sv12289 (shopview-portal-feature-branch-xn74b9.laravel.cloud, `portallib.mjs`) already shows a billed-to invoice to the work's customer (that part is SV-14101), so what a deposit shows can be judged today.
+- Deposit with reference + memo: POST /api/deposits {workOrderId, amount, paymentMethod: 'CHECK', depositDate, referenceNumber, memo} (CreateDepositDialog.vue) → 201. The portal lists only INVOICES (Approvals was empty for an Approved job), so complete + invoice the job (`makeComplete` then `invoiceWO`) before looking.
+- Portal invoice page: "Deposits applied (1) −$20.00" folds out to "Dec 12, 2026 · CHECK · DEP-5096 $20.00" (DEP-nnnn = the shop's deposit number, not the reference). Reference "CHK-1609" and memo absent — page text searched folded, opened and hovered (`p192`/`p193`/`p194_portal_pics.mjs`, ev/536339). Passed (result 96728); no defect, so no Jira ticket (Rule 140: nothing genuine to file).
+- Test text: preconditions gained "completed and invoiced" + a test-site example; step 2 uses the portal labels ("Invoices", "Deposits applied (1)"); stamp + marker updated, expected behaviour untouched.
+- #bill-to #portal #deposit #prd-v32 → L0832

@@ -1,0 +1,5 @@
+Passed (tested on the QA site's customer portal, sv12289 = qb1's data, build v26.48.3-8cd0422, 12 Dec 2026). PRD v32 S16-R2a holds: the work's customer sees the deposit's amount, date, method and status, and never its reference number or memo.
+- Title: the work's customer sees a deposit without its reference number or memo → Verified/Passed (Screenshot 2)
+- Step 1: the portal opens for "BT-S16-2 Fleet Contact"; Invoices lists S12289-20324 (customer BT-S16-2 Fleet, billed to BT-S16-3 Payer) → Verified/Passed (Screenshot 1)
+- Step 2: the invoice shows "Deposits applied (1) −$20.00" and, opened, "Dec 12, 2026 · CHECK · DEP-5096 $20.00" (date, method, the shop's deposit number, amount; status Partially Paid). The deposit's Reference Number "CHK-1609" and Memo "ZZ deposit memo 1609" are nowhere on the page, also with the deposit opened and the pointer over it → Verified/Passed (Screenshot 2)
+- Note: the customer portal's Bill To part has not shipped yet; the work's customer still gets "Pay Now" on this billed-to invoice, which is ticket SV-14101 (Ready to Fix), already reported. This test checks only what the deposit shows.
