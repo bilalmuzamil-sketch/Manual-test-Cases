@@ -1416,3 +1416,8 @@
 - Portal invoice page: "Deposits applied (1) −$20.00" folds out to "Dec 12, 2026 · CHECK · DEP-5096 $20.00" (DEP-nnnn = the shop's deposit number, not the reference). Reference "CHK-1609" and memo absent — page text searched folded, opened and hovered (`p192`/`p193`/`p194_portal_pics.mjs`, ev/536339). Passed (result 96728); no defect, so no Jira ticket (Rule 140: nothing genuine to file).
 - Test text: preconditions gained "completed and invoiced" + a test-site example; step 2 uses the portal labels ("Invoices", "Deposits applied (1)"); stamp + marker updated, expected behaviour untouched.
 - #bill-to #portal #deposit #prd-v32 → L0832
+
+## L0834 — 2026-12-12 — My own false "cannot run yet" on the portal deposit test (536339): what went wrong
+- I called 536339 "not runnable until the portal's Bill To part ships" from the story's status and the test's precondition line, without trying it. The facts were already in this repo: SV-14101 (filed by us) says the portal shows a billed-to invoice to the work's customer, and `portallib.mjs` signs in as that customer. One run (p192–p194) judged it within an hour.
+- Rule to apply (107/104): "not built yet" is a claim about the product, so it needs the same proof as any negative — try the screen first. A story's status or a precondition sentence decides whether a FAILURE can become a ticket (Rule 112), never whether the test can be RUN. Ask: would this still be blocked for someone who simply tried it? If not, run it.
+- #bill-to #portal #self-imposed-blocker #rule-107 → L0833, L0036
