@@ -1394,3 +1394,10 @@
 - `s21.mjs` pickAndUpdate: `fill()` left the old name in front ("BT-S8-14 Solo BT-S8-14 Other") → now clears and types. New cfg `printFirst` (PDF before Reverse) and `charge` (Create Invoice → Charge Account; needs a Net 30 customer).
 - 296727 passed (result 94119, 10 pictures). Status page https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA refreshed (344 passed, 0 blocked); its data comes from `build/bill-to/report/make_status_csv.py`.
 - #bill-to #vladimir #reverse #change-customer #status-page → L0826, L0828
+
+## L0831 — 2026-12-12 — Bill To PRD v32 (11 Dec, Chris answering Nikola's handover questions): what changed and what it touches
+- Nikola's handover doc (Claude Docs artifact UZoQoxE7ijRX5ks2z7EF1B): answers are in its COMMENT threads — read with Claude_Docs `query` (object utterance, payload.under = {object: project, id: <frame.slug>}); the page body alone has only the questions.
+- v32 changes: S10-R8 (a credit sits on the invoice's Bill To account; any report that counts credits counts it against the work's customer; invoices with no Bill To count as today) · S6-R3 (+ while a deposit is held, Change Customer is refused when the new customer is internal) · new S16-R2a (portal: on a deposit the customer's contacts never see reference number or memo). Copy in /tmp/claude-0/prd-billto-v32.md (never committed).
+- 296757 (case 10000784) re-quoted to v32 S10-R8 (expected outcome unchanged; Rule 153). No test covers the new S6-R3 sentence or S16-R2a yet.
+- Conflict spotted: 296851 (Staging, Untested) expects Sales By Customer to drop $40 after a credit on a pre-release invoice; 296757 (passed) and Chris (Q39; Report Suite P34 "Refunds/credits ignored") say Sales By Customer does not take credits off sales. 296851 has no source line. Production check + QA lead decision needed before it runs (Expected never edited without his named go-ahead).
+- #bill-to #prd-v32 #credits #deposit #portal → L0830
