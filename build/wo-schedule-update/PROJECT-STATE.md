@@ -15,18 +15,20 @@ three (then FM - Sales by Tech SV-12778, then FM - Pricing/Category SV-11258; FM
 
 ## Intake answers (QA lead, 14 Dec 2026)
 - Exact quotes and References from Design: **No** — the Expected Result ends with a blank line and the AUTOMATION line; pictures attached; refs hold the ticket and PRD codes.
-- PO questions: **the claude.ai question page** (Rule 131 amendment of 16 Nov): https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu — 6 questions for Chris Ward; **private until the QA lead shares it** (Share menu: ShopView = Viewer, Chris Ward = Editor).
+- PO questions: **the claude.ai question page** (Rule 131 amendment of 16 Nov): https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu — 11 questions for Chris Ward (7-11 added 14 Dec 2026 after the Rule 147 checks; page version 2); **private until the QA lead shares it** (Share menu: ShopView = Viewer, Chris Ward = Editor).
 
 ## Suite
-- 240 cases (206 functional, 1 held functional for SV-9356, 33 design). Authoring: `authoring/` (`build.py` → `FINAL-DRAFTS.json`, problems 0).
+- 252 cases (218 functional, 1 held functional for SV-9356, 33 design); 240 on 14 Dec morning + 12 from the Rule 147 checks. Authoring: `authoring/` (`build.py` → `FINAL-DRAFTS.json`, problems 0).
 - Gates: readiness check 240 / hard problems 0; text inventory 695 strings, 0 unclassified; visual inventory 106 pictures, 105 covered + 1 not testable;
   divergence register 45 rows; spec_to_design_check exits 1 only on rows waiting for the question page to be shared.
-- Held on PO questions: S6-36 (Q1), D-90 (Q2), D-91 (Q3), D-92 (Q4), D-93 (Q5), S8-24 (Q6). Release-day screenshot cases S10-01..04, 06, 08 are HOLD (run after the release).
+- Held on PO questions: S6-36 (Q1), D-90 (Q2), D-91 (Q3), D-92 (Q4), D-93 (Q5), S8-24 (Q6). Also held: S2-30, S6-38, S6-39, S6-40, S8-25 (Q7); S5-29, S5-30 (Q8); S7-23 (Q9); INV-07, INV-08 (Q10). Q11 holds no case.
+  Before/after cases S10-01..04, 06, 08 are HOLD under Rule 149: the "before" is taken on staging BEFORE this feature is deployed to staging, the "after" on staging once it is deployed.
 - TMS: see "TMS write" below.
 
 ## Outstanding
 - Share the question page with Chris Ward; then register rows become QUESTION-SENT.
 - Tech plan not received.
+- 🔴 Rule 149: someone must take the staging "before" pictures for S10-01..04, 06, 08 before this feature is deployed to staging.
 - Existing WO Board (folder 13204) and Schedule (folder 4254) cases that expect a Blue new shift are made outdated by this release (S10-R10); updating them needs the QA lead's permission (Rules 122/123/134).
 
 ## TMS write (14 Dec 2026)
@@ -40,3 +42,17 @@ three (then FM - Sales by Tech SV-12778, then FM - Pricing/Category SV-11258; FM
 - Held on PO questions: S6-36 C10006095 (Q1), D-90 C10006193 (Q2), D-91 C10006194 (Q3), D-92 C10006195 (Q4), D-93 C10006196 (Q5), S8-24 C10006142 (Q6).
 - Rule 142: the write only created new folders, cases and a run. Snapshots of WO Board 13204 and Schedule 4254 taken before and after as a control
   (`tms-2026-12-14/results-snapshot-*.json`). Compare: 17,402 and 9,882 run items, 0 problems, 0 results changed.
+
+## TMS update (14 Dec 2026, QA lead: "Case fixes: Named set", "WO checks: Yes, named set")
+- 9 cases updated in place, each read back equal (`tms-2026-12-14/ops-update-2026-12-14.jsonl`, script `tms-2026-12-14/update_tms_wsr.py`,
+  result `tms-2026-12-14/update-result-2026-12-14.json`): S5-01 C10006032, S10-01 C10006151, S10-02 C10006152, S10-03 C10006153,
+  S10-04 C10006154, S10-06 C10006156, S10-08 C10006158 (Rule 149: staging on both sides; S5-01/S10-03 "nobody has ever changed/renamed"),
+  D-01 C10005958 ("before the release" removed), S4-11 C10006029 (Rule 147 check 4: colored work orders and No Color not in Sort By).
+- 12 new cases (Rule 147 checks 1-3): S2-29 C10006484, S2-30 C10006485, S2-31 C10006486, S5-29 C10006487, S5-30 C10006488,
+  S6-38 C10006489, S6-39 C10006490, S6-40 C10006491, S7-23 C10006492, S8-25 C10006493, INV-07 C10006494, INV-08 C10006495.
+- Run 89: S2-29 and S2-31 added (the other 10 are held on questions 7-10); S5-01, D-01 and S4-11 moved to their new versions
+  (`POST /runs/89/items/update-version`; run had 0 results). Run 89 now 230 items.
+- Rule 142: before `tms-2026-12-14/snapshot-before-upd-10000203.json` (240 cases, 228 run items, 0 results); after and compare:
+  `tms-2026-12-14/snapshot-after-upd-10000203.json`, `tms-2026-12-14/compare-upd-2026-12-14.txt`.
+  Compare result (14 Dec 2026): 252 cases, 230 run items, 0 results; results added meanwhile 0; nothing lost; the only changes are the 9 cases we edited (version 1 to 2, by account 4, all in the op log), the 2 run items we added, and 3 run items moved to the newer version (S5-01, D-01, S4-11) as intended. No one else's work touched.
+- Question page: questions 7-11 written (database) and page republished with their pictures (version 2); held_cases filled with the ids above.

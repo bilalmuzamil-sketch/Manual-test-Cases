@@ -1,6 +1,24 @@
 # Founder Mode → Price/Category (Settings sorting) — PROJECT-STATE
 
-## CURRENT STATE — 14 Oct 2026 (read this first)
+## CURRENT STATE — 14 Dec 2026 (read this first)
+- **Full pass started 14 Dec 2026** (QA lead: "Pricing: Full pass (Recommended)").
+- **Scope ruling, QA lead 14 Dec 2026: "Fixed Rules; park other 24 (Recommended)".** The Tiered Pricing PRD (Confluence 938213378 v38,
+  16 Nov 2026) says: "Sorting for the Matrices and Categories lists is built here (S6-R6, S7-R4). Fixed Rules sorting stays on SV-11258 and
+  ships separately." and "this list replaces the pricing matrices sorting work in SV-11258". The ShopView develop code (9bacf397, 14 Dec)
+  agrees: Categories has Category / Pricing Matrix / tier columns (no Name, no QuickBooks column); Pricing has Tiers / Matrices / Fixed Rules
+  tabs. So: Fixed Rules (Story 3, 13 cases in section 20467) gets the full rewrite and new cases; the 24 Categories (15, section 20465) and
+  Matrices (9, section 20466) cases move out of every run into a folder "Not in this release - moved to Tiered Pricing", kept, not deleted;
+  a PO question asks Chris Ward to confirm and update PRD v23.
+- **Question format, QA lead 14 Dec 2026: "claude.ai page (Recommended)".** New questions go on a claude.ai question page for Chris Ward;
+  the 14 Oct Google Doc stays as the answered record (all 10 answered; verbatim copy po-answers-2026-12-14/CHRIS-ANSWERS-1-10-read-2026-12-14.md).
+- Sources read in full 14 Dec 2026: PRD v23 (sources/CONFLUENCE-578781186-v23-read-2026-12-14.md, 393 lines, 100%); every epic ticket
+  (sources/JIRA-SV-11258-children-read-2026-12-14.md, 9 tickets with comments, 100%); design (byte-identical to the 13 Oct export, sha256
+  0c516a63…; all 6 files read, 100%); Chris Ward's answers 1-10. Current tech plan NOT readable (powertools needs a Google sign-in; not in
+  Drive or Slack); the 13 Oct copy is used and the QA lead is asked for the current one.
+- All 37 TMS cases were created and last edited by account 4 (ours) on 14 Oct 2026; automation status "Not Automated" on all 37. The
+  developers' Jira comments (Vladimir Tomovic, 7 Oct) list 26 of them as "automation planned"; tell Vlad when they change (Rule 65 spirit).
+
+## Previous state — 14 Oct 2026
 - **Full update done** to PRD **version 21** (Confluence 578781186, 14 Oct; Fixed price now opens on the highest price; no third state). Record: `update-2026-10-13/FULL-UPDATE-2026-10-14.md`.
 - **37 cases:** C154726–C154751 (26, rewritten) + C573687–C573697 (11 new). Coverage 67/67. Display check 37/37. All in Nightly run 539. Marker HOLD (no QA build).
 - **Epic:** SV-11258 (Ready for Development). **Tech plan** (13 Oct) conflicts with v21 on Fixed price direction; PRD wins.
