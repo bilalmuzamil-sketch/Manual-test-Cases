@@ -1,0 +1,42 @@
+# Technician Production / Sales By Technician — PROJECT STATE (canonical live document)
+
+FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Technician Production Report", 11 stories SV-13754 to SV-13763 and
+SV-14146. PO: **Chris Ward**. Built 14 Dec 2026 on the QA lead's order: "Create test cases for the following in TMS now and once you are done
+creating them, give me the link."
+
+## Sources (Rule 31)
+| Source | Version / date | Where |
+|---|---|---|
+| PRD, Confluence 1042710552 "Technician Production Report" (Chris Ward) | **v21**, 13 Dec 2026 ("Story 11 Jira key"); re-checked v21 on 14 Dec just before the TMS write (Rule 59) | `sources/CONFLUENCE-1042710552-read-2026-12-14.md` |
+| Design canvas https://claude.ai/artifact/7XW1BTKejUkiwrjgyqxrBf | read 14 Dec 2026, every board and all 60 pictures | `sources/design-7XW1BTKe/`, `design-drive-2026-12-14/`, `DESIGN-COVERAGE-2026-12-14.md` |
+| Epic, stories and 7 related tickets | read 14 Dec 2026 | `sources/jira-*.md`, `sources/JIRA-SWEEP-2026-12-14.json`, `TICKET-LEDGER.json` (sweep exit 0, 19/19) |
+| Production (Rule 146, look only) | 14 Dec 2026: Reports menu, Technician Efficiency Completed tab, A/R Aging Detail Customer panel; work order list | pictures in the session scratchpad only (names on screen), published to the question page |
+| ShopView repository (labels only, Rule 147) | HEAD 9bacf397 | LineDialog.vue, LabourTypes.vue, useWorkOrderFinishAction.ts, PermissionGrid.vue |
+| Tech plan | **not received** (Release Calendar column D empty) | — |
+
+## Intake answers (QA lead, 14 Dec 2026)
+- Exact quotes and References from Design: **No** — Expected Result ends with a blank line and the AUTOMATION line; pictures attached; refs hold ticket and PRD codes.
+- PO questions: **claude.ai question page** https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci — 13 questions for Chris Ward; **private until the QA lead shares it**.
+
+## Suite
+- 287 cases: S1 9 · S2 19 · S3 19 · S4 28 · S5 32 · S6 26 · S7 27 · S8 23 · S9 9 · S10 7 · S11 19 · What must not change 11 · Design 58.
+- Gates: build.py problems 0 (PRD items 272: 258 covered, 14 not testable by hand with reasons); readiness check hard problems 0; text inventory
+  1,204 texts, 0 unclassified; visual inventory 60/60 pictures attached; divergence register 36 rows (open only on question 1 until the page is shared).
+- Rule 147 pass done: special rows in the CSV exports added (S8-23, D-50); read-only report, so no-op save / way back do not apply.
+
+## TMS write (14 Dec 2026)
+- Folder **10000216** "Sales By Technician (12/14/2026)" under Founder Mode 20434 (Rule 148), Rule 140 note (12/14/2026):
+  https://tms.shopview.com/projects/1/library?section=10000216
+- Subfolders: S1 10000217, S2 10000218, S3 10000219, S4 10000220, S5 10000221, S6 10000222, S7 10000223, S8 10000224, S9 10000225,
+  S10 10000226, S11 10000227, What must not change 10000228, Design 10000229.
+- 287 cases C10006197 to C10006483, each read back equal (`tms-2026-12-14/ops-write-2026-12-14.jsonl`); 60 pictures. Key → id: `tms-2026-12-14/state.json`.
+- Run **90** "Sales By Technician - Execution": 267 cases (all except 20 held). https://tms.shopview.com/runs/90
+- Held on PO questions (12): D-90..D-97 C10006476..C10006483 (Q1-Q8), S9-08 C10006387 (Q9), S4-15 C10006258 (Q11), S3-13 C10006237 and
+  S4-20 C10006263 (Q13: how an invoiced work order is reopened while its invoice stays valid).
+- Other HOLD (8): release-day screenshot cases INV-02..INV-06 C10006416..C10006420; S2-17 C10006222 and S8-22 C10006378 (need very large data
+  sets); S6-17 C10006320 (a one-second timing a person cannot judge by eye).
+- Rule 142: before-snapshot of 20434 (3,833 cases, 80 runs, 8,728 results) `tms-2026-12-14/snapshot-before-20434.json.gz`; after-snapshot and compare: see below.
+
+## Outstanding
+- Share the question page with Chris Ward; then register rows become QUESTION-SENT.
+- Tech plan not received.
