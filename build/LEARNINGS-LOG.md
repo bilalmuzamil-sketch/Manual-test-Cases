@@ -1435,3 +1435,9 @@
 - Jira comments 83599 (SV-14080), 83600 (SV-14072), 83601 (SV-14077), 83602 (SV-14081) posted in the Rule 154 shape; bodies read back and saved as qa154/SV-*-posted.html; qa_comment_gate.py = OK on all four.
 - Live status 14 Dec: all four "Ready for QA", assigned to Dipesh.
 - #bill-to #jira #rule-154 #reverify → L0835
+
+## L0837 — 2026-12-14 — Rule 155: passed ticket ⇒ QA Complete + empty QA Assignee ⇒ the QA lead
+- QA lead, 14 Dec: when a ticket passes QA always move it to QA Complete, and if QA Assignee is empty assign it to him; permanent → Rule 155.
+- Mechanics proven today on SV-14072/77/80/81: QA Assignee = `customfield_10385`, MCP `editJiraIssue` fields `[{"id":"customfield_10385","value":[{"id":"<accountId>"}]}]`; accountId from `atlassianUserInfo`. Status via `transitionJiraIssue` targetStatus "TESTING QA" then "QA Complete" (two hops from Ready for QA). Read back with JQL `status = "QA Complete" AND cf[10385] = currentUser()` — all four returned.
+- An empty QA Assignee shows in getJiraIssue as `"QA Assignee": {"id": "customfield_10385"}` with no value.
+- #jira #rule-155 #qa-complete #qa-assignee → L0836, Rule 154

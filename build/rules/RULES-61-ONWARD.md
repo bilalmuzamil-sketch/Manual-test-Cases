@@ -5558,3 +5558,19 @@ Worked example (11 Dec 2026, Bill To run 62): 296631 (old-data add-a-line, Chris
 **Gate:** before posting, run `python3 build/testing-tools/qa_comment_gate.py <comment.html>` — it refuses a comment whose first line is not `QA Status: Passed|Failed` or that carries no inline picture. A comment already posted without these is corrected by a follow-up comment in this shape (Jira comments are not silently edited away).
 
 Still unchanged: Passed needs every line × every view observed (L0606 coverage gate); the ticket's title, description and status are never touched by us (L0131); new tickets still need his per-ticket go-ahead (62/113).
+
+---
+
+### STANDING RULE 155 — A TICKET THAT PASSES QA IS MOVED TO **QA Complete**, AND AN EMPTY **QA Assignee** IS SET TO THE QA LEAD (QA lead, 2026-12-14, permanent)
+
+**His words (14 Dec 2026, answering "should I move the four tickets to QA Complete?"):** *"Yes if the ticket passed the QA always move them to QA complete and if the QA assignee field is empty you must always assign the ticket/defect to [the QA lead] -> Also make this as a permanent rule"*
+
+**What to do, every time a ticket or defect passes QA (story, Story Defect, any type):**
+1. Post the Rule 154 comment first (`→ QA Status: Passed`, site + build + date, numbered (PASSED) checks, inline annotated pictures; `qa_comment_gate.py` = OK). The status never moves before the proof is on the ticket.
+2. Read the **QA Assignee** field live (`customfield_10385`, a multi-user list). **Empty ⇒ set it to the QA lead** = the signed-in Jira account (`atlassianUserInfo` accountId), as a list: `[{"id": "<accountId>"}]` (a bare object gives HTTP 400). **Already filled ⇒ leave it** — never replace someone else's name.
+3. Move the status to **QA Complete**. From **Ready for QA** it takes two moves: Ready for QA → **TESTING QA** → **QA Complete** (QA Complete is not reachable in one hop). From TESTING QA, one move. From any other status (In Progress, Code Review, Merged to Staging, …) do not force it: the work is not with QA yet (Rule 112) — report it.
+4. Read back: `key = <KEY> AND status = "QA Complete" AND cf[10385] is not EMPTY` returns the ticket.
+
+**Not changed:** a Failed result still leaves the status alone and gets a `→ QA Status: Failed` comment (154); the developer **Assignee** field is never touched by this rule; creating a NEW ticket still needs his per-ticket go-ahead (62/113). ⛔ **Supersedes**, for a passed ticket only, the line in Rule 154 / L0131 that "the ticket's status is never touched by us".
+
+**First applied:** 14 Dec 2026 — SV-14072, SV-14077, SV-14080, SV-14081 (all four: QA Assignee was empty → set; three moved Ready for QA → TESTING QA → QA Complete; SV-14072 was already in QA Complete).
