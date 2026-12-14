@@ -8,7 +8,7 @@
    "k": "a",
    "t": "\"All technicians\", \"All labor rates\" and \"All locations\", as the PRD says, with no count and no \"Clear selection\" link.",
    "rec": true,
-   "why": "the PRD names these rows, and today's reports on production use the same pattern (\"All customers\" with a tick box and a hint line on A/R Aging Detail)."
+   "why": "the PRD names these rows three times (S5-R8, S5-R12, S5-R18)."
   },
   {
    "k": "b",
@@ -23,7 +23,7 @@
    "why": ""
   }
  ],
- "context": "PRD S5-R8: \"All are selected by default; \"All technicians\" selects them all.\" S5-R12 and S5-R18 say the same with \"All labor rates\" and \"All locations\". The design's panels read \"Select all\" with a selected count and a \"Clear selection\" link. On production today, A/R Aging Detail's Customer panel reads \"All customers\" with a tick box and the hint \"All customers are included. Pick one or more to narrow.\" Our test follows the PRD; a test for the design's version waits for your answer.",
+ "context": "PRD S5-R8: \"All are selected by default; \"All technicians\" selects them all.\" S5-R12 and S5-R18 say the same with \"All labor rates\" and \"All locations\". The design's panels read \"Select all\" with a selected count and a \"Clear selection\" link. Our test follows the PRD; a test for the design's version waits for your answer.",
  "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S5-R8, S5-R12, S5-R18; design page Filters, Technician panel",
  "waiting": 1,
  "n": 4,
@@ -31,10 +31,6 @@
   {
    "src": "img/q04-technician-panel.png",
    "board": "Design: Filters · Technician"
-  },
-  {
-   "src": "prod/p-all-customers.png",
-   "board": "Production today (app.shopview.com, seen 14 Dec 2026): A/R Aging Detail, Customer panel"
   }
  ],
  "held_cases": [

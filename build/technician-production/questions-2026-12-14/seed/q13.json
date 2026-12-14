@@ -23,7 +23,7 @@
    "why": ""
   }
  ],
- "context": "PRD S3-R11: \"Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.\" S4-R20: \"A work order reopened while it still has a non-void invoice is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced\". In today's ShopView code the only \"Reopen Work Order\" action is on the closed record of an internal or no-charge work order; a billable invoice's menu offers \"Reverse\", which voids the invoice. Two tests are held on this: \"Only a work order's latest invoice counts\" and \"A reopened work order leaves Invoiced until it is invoiced again\".",
+ "context": "PRD S3-R11: \"Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.\" S4-R20: \"A work order reopened while it still has a non-void invoice is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced\". In today's ShopView code the only \"Reopen Work Order\" action is on the closed record of an internal or no-charge work order; a billable invoice's menu offers \"Reverse\", which voids the invoice. The design draws no reopened work order. Two tests are held on this: \"Only a work order's latest invoice counts\" and \"A reopened work order leaves Invoiced until it is invoiced again\".",
  "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S3-R11 and S4-R20",
  "waiting": 2,
  "n": 13,

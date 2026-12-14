@@ -8,7 +8,7 @@
    "k": "a",
    "t": "The PRD's \"work_history\" icon (a briefcase with a clock), used by no other report.",
    "rec": true,
-   "why": "production already uses the wrench-and-screwdriver icon for Internal Work Orders, so the design's icon would not be \"used by no other report\"."
+   "why": "two of the design's own pictures already draw it, and production already uses the wrench-and-screwdriver icon for Internal Work Orders, so the design's other pictures would not give a menu icon \"used by no other report\"."
   },
   {
    "k": "b",
@@ -23,7 +23,7 @@
    "why": ""
   }
  ],
- "context": "PRD S1-R2: \"Its menu icon is the \"work_history\" icon (a briefcase with a clock), used by no other report.\" Most of the design's pictures draw a wrench and screwdriver for it. On production today (14 Dec 2026) the Reports menu shows that same wrench-and-screwdriver icon beside Internal Work Orders. Our test follows the PRD; a test for the design's version waits for your answer.",
+ "context": "PRD S1-R2: \"Its menu icon is the \"work_history\" icon (a briefcase with a clock), used by no other report.\" The design does not agree with itself: two of its pictures (Find the report · Reports menu, and Columns and sorting · Customer column grows first) draw the PRD's briefcase with a clock, while every other picture, and the Reports menu picture's own caption (\"its own handyman icon (a wrench and screwdriver)\"), show a wrench and screwdriver. The design does not show Internal Work Orders, so production is shown for that one point: on production today (14 Dec 2026) the Reports menu already uses the wrench-and-screwdriver icon beside Internal Work Orders. Our test follows the PRD; a test for the design's version waits for your answer.",
  "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S1-R2; design page Find the report, Reports menu",
  "waiting": 1,
  "n": 1,
@@ -31,6 +31,10 @@
   {
    "src": "img/q01-menu-icon.png",
    "board": "Design: Find the report · Reports menu"
+  },
+  {
+   "src": "img/q01-menu-icon-wrench.png",
+   "board": "Design: Find the report · Opens on the Completed tab"
   },
   {
    "src": "prod/p-menu.png",

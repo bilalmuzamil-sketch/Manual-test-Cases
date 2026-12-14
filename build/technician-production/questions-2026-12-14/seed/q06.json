@@ -2,17 +2,17 @@
  "area": "Technician Production (Sales By Technician)",
  "story": "Story 5 (Filters)",
  "title": "Is the Technician chip white or light blue?",
- "stem": "The design draws the Technician chip with no fill while the chips beside it are light blue. Is that intended?",
+ "stem": "In some design pictures the Technician chip has no fill while the chips beside it are light blue. Is that intended?",
  "options": [
   {
    "k": "a",
-   "t": "Yes: the Technician chip has no fill, as the design draws it.",
+   "t": "No: every chip on this report looks the same (light blue), whether or not any record matches.",
    "rec": true,
-   "why": "the PRD does not describe chip colours (shared chips are out of scope), and production already shows a no-fill chip on A/R Aging Detail (\"Customer: All customers\")."
+   "why": "the PRD sets only the chips' order and leaves the shared filter chips unchanged, and the design's pictures with data draw the Technician chip light blue; the no-fill chip appears only in the three pictures where no record matches, with no reason given."
   },
   {
    "k": "b",
-   "t": "No: every chip on this report looks the same (light blue).",
+   "t": "Yes: when no record matches, the Technician chip has no fill (white, with dark text), as those three design pictures draw it.",
    "rec": false,
    "why": ""
   },
@@ -23,18 +23,18 @@
    "why": ""
   }
  ],
- "context": "PRD S5-R1 sets the chips' order only: \"Date, Hours, Lines, Technician, Labor Rate, Location.\" Section 2 leaves changes to the shared filter chips out of scope. The design draws the Technician chip white with dark text, and the others light blue. On production today, A/R Aging Detail shows \"Customer: All customers\" with no fill beside light blue chips. A test for the design's version waits for your answer.",
- "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S5-R1 and section 2; design page Overview",
+ "context": "PRD S5-R1 sets the chips' order only: \"Date, Hours, Lines, Technician, Labor Rate, Location.\" Section 2 leaves changes to the shared filter chips out of scope. The design does not agree with itself: in its three pictures where no record matches (Find the report · Opens on the Completed tab, and the two Edge and permission states · No results pictures) the Technician chip has no fill, with dark text, while the chips beside it are light blue; in its pictures with data (for example Report at a glance · Default view) the Technician chip is light blue like the others. A test for the design's version waits for your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S5-R1 and section 2; design pages Find the report, Report at a glance, and Edge and permission states",
  "waiting": 1,
  "n": 6,
  "pictures": [
   {
-   "src": "img/q06-chip-row.png",
-   "board": "Design: Report at a glance · Default view (Date set to Last year for data)"
+   "src": "img/q06-chip-no-results.png",
+   "board": "Design: Find the report · Opens on the Completed tab"
   },
   {
-   "src": "prod/p-all-customers.png",
-   "board": "Production today (app.shopview.com, seen 14 Dec 2026): A/R Aging Detail chip row"
+   "src": "img/q06-chip-row.png",
+   "board": "Design: Report at a glance · Default view (Date set to Last year for data)"
   }
  ],
  "held_cases": [
