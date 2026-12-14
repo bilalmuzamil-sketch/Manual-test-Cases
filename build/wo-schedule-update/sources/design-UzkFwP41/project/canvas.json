@@ -1,0 +1,645 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T18:01:42Z"
+ },
+ "title": "Work Order / Scheduler Relationship",
+ "launch": {
+  "view": "canvas",
+  "page": "list-colors"
+ },
+ "pages": [
+  {
+   "id": "list-colors",
+   "name": "Work order colors on the List"
+  },
+  {
+   "id": "color-list",
+   "name": "Change color: pick, rename, order"
+  },
+  {
+   "id": "list-sort",
+   "name": "Color column and sort"
+  },
+  {
+   "id": "board-tech",
+   "name": "Board and Tech View"
+  },
+  {
+   "id": "schedule-sync",
+   "name": "Schedule: Sync colors with work orders"
+  },
+  {
+   "id": "lead-tech",
+   "name": "Lead technician both ways"
+  },
+  {
+   "id": "add-tech",
+   "name": "Add technician"
+  },
+  {
+   "id": "schedule-fixes",
+   "name": "Schedule improvements"
+  },
+  {
+   "id": "outside-schedule",
+   "name": "Outside the schedule"
+  },
+  {
+   "id": "dark-mode",
+   "name": "Dark mode"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "List with colors",
+   "page": "list-colors"
+  },
+  "list-colors-menu.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Row ⋯ menu and Change color",
+   "page": "list-colors"
+  },
+  "list-colors-pick.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Pick and save",
+   "page": "list-colors"
+  },
+  "color-list-10.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Ten colors plus No color",
+   "page": "color-list"
+  },
+  "color-list-rename.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Rename with the pencil",
+   "page": "color-list"
+  },
+  "color-list-order.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Rename saved, then reorder",
+   "page": "color-list"
+  },
+  "color-list-readonly.dc.html": {
+   "x": 5408,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "New order and read-only view",
+   "page": "color-list"
+  },
+  "list-sort-asc.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Color column, ascending",
+   "page": "list-sort"
+  },
+  "list-sort-desc.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Ascending end, then descending",
+   "page": "list-sort"
+  },
+  "list-sort-desc-end.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Descending end",
+   "page": "list-sort"
+  },
+  "board-tech-board.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Board",
+   "page": "board-tech"
+  },
+  "board-tech-board-menu.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Board ⋯ menu",
+   "page": "board-tech"
+  },
+  "board-tech-tech.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Tech View",
+   "page": "board-tech"
+  },
+  "board-tech-tech-menu.dc.html": {
+   "x": 6408,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Tech View ⋯ menu",
+   "page": "board-tech"
+  },
+  "schedule-sync-options.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "View options",
+   "page": "schedule-sync"
+  },
+  "schedule-sync-on.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "On, and set by your manager",
+   "page": "schedule-sync"
+  },
+  "schedule-sync-recolor.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Recolor a shift",
+   "page": "schedule-sync"
+  },
+  "schedule-sync-follow.dc.html": {
+   "x": 6408,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "The work order and its other shifts follow",
+   "page": "schedule-sync"
+  },
+  "lead-tech-drop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Drop on a technician",
+   "page": "lead-tech"
+  },
+  "lead-tech-current.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Drop on the current lead",
+   "page": "lead-tech"
+  },
+  "lead-tech-menu.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Lead set, then Board ⋯ menu",
+   "page": "lead-tech"
+  },
+  "lead-tech-pick.dc.html": {
+   "x": 5408,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Reassign lead technician",
+   "page": "lead-tech"
+  },
+  "lead-tech-shifts.dc.html": {
+   "x": 6544,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "The old lead’s shifts",
+   "page": "lead-tech"
+  },
+  "lead-tech-toast.dc.html": {
+   "x": 8680,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Shifts moved",
+   "page": "lead-tech"
+  },
+  "lead-tech-list.dc.html": {
+   "x": 9816,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "List ⋯ Reassign lead technician",
+   "page": "lead-tech"
+  },
+  "add-tech-window.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Menu item and window",
+   "page": "add-tech"
+  },
+  "add-tech-confirm.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Pick two and confirm",
+   "page": "add-tech"
+  },
+  "schedule-fixes-hours.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Booked vs available hours",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-capacity.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Capacity bar, tooltip and card agree",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-over.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Hours past what is left",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-carry.dc.html": {
+   "x": 6408,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Start at the drop time",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-carry-mon.dc.html": {
+   "x": 8544,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Carries to the next working day",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-more.dc.html": {
+   "x": 9680,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Drag out of +N more",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-more-after.dc.html": {
+   "x": 11816,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Shift moved",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-note-typing.dc.html": {
+   "x": 12952,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Writing a shift note",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-note.dc.html": {
+   "x": 14088,
+   "y": 0,
+   "w": 2056,
+   "h": 878,
+   "title": "Saved note on the card",
+   "page": "schedule-fixes"
+  },
+  "dark-mode-list.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "List and Change color",
+   "page": "dark-mode"
+  },
+  "dark-mode-board.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Board and Tech View",
+   "page": "dark-mode"
+  },
+  "dark-mode-schedule.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Schedule",
+   "page": "dark-mode"
+  },
+  "list-colors-tip.dc.html": {
+   "x": 6408,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Color name on the stripe",
+   "page": "list-colors"
+  },
+  "schedule-sync-undo.dc.html": {
+   "x": 9544,
+   "y": 0,
+   "w": 4056,
+   "h": 794,
+   "title": "Undo puts it all back",
+   "page": "schedule-sync"
+  },
+  "lead-tech-unassign.dc.html": {
+   "x": 12952,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "List ⋯ Unassign",
+   "page": "lead-tech"
+  },
+  "outside-module-menu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Header module menu",
+   "page": "outside-schedule"
+  },
+  "outside-explore.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Explore AccountingHub page",
+   "page": "outside-schedule"
+  },
+  "outside-sync-chip.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 394,
+   "title": "Sync status chip",
+   "page": "outside-schedule"
+  },
+  "color-list-default.dc.html": {
+   "x": 7544,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Submit the default name",
+   "page": "color-list"
+  },
+  "color-list-race.dc.html": {
+   "x": 10680,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Two users name a color at once",
+   "page": "color-list"
+  },
+  "lead-tech-move-lead.dc.html": {
+   "x": 15088,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Move a shift onto the current lead",
+   "page": "lead-tech"
+  },
+  "lead-tech-reassign-shift.dc.html": {
+   "x": 17224,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Move a shift or series to another technician",
+   "page": "lead-tech"
+  },
+  "lead-tech-locked.dc.html": {
+   "x": 19360,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Locked on an Invoiced work order",
+   "page": "lead-tech"
+  },
+  "add-tech-list-states.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Loading, no match, nothing to offer",
+   "page": "add-tech"
+  },
+  "add-tech-errors.dc.html": {
+   "x": 7408,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Load error and no open lines",
+   "page": "add-tech"
+  },
+  "schedule-fixes-nothing-free.dc.html": {
+   "x": 16224,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Nothing is free that day",
+   "page": "schedule-fixes"
+  },
+  "schedule-fixes-figures.dc.html": {
+   "x": 17360,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Booked only and department time",
+   "page": "schedule-fixes"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "list-colors-menu.dc.html",
+  "list-colors-pick.dc.html",
+  "list-colors-tip.dc.html",
+  "color-list-10.dc.html",
+  "color-list-rename.dc.html",
+  "color-list-order.dc.html",
+  "color-list-readonly.dc.html",
+  "color-list-default.dc.html",
+  "color-list-race.dc.html",
+  "list-sort-asc.dc.html",
+  "list-sort-desc.dc.html",
+  "list-sort-desc-end.dc.html",
+  "board-tech-board.dc.html",
+  "board-tech-board-menu.dc.html",
+  "board-tech-tech.dc.html",
+  "board-tech-tech-menu.dc.html",
+  "schedule-sync-options.dc.html",
+  "schedule-sync-on.dc.html",
+  "schedule-sync-recolor.dc.html",
+  "schedule-sync-follow.dc.html",
+  "schedule-sync-undo.dc.html",
+  "lead-tech-drop.dc.html",
+  "lead-tech-current.dc.html",
+  "lead-tech-menu.dc.html",
+  "lead-tech-pick.dc.html",
+  "lead-tech-shifts.dc.html",
+  "lead-tech-toast.dc.html",
+  "lead-tech-list.dc.html",
+  "lead-tech-unassign.dc.html",
+  "lead-tech-move-lead.dc.html",
+  "lead-tech-reassign-shift.dc.html",
+  "lead-tech-locked.dc.html",
+  "add-tech-window.dc.html",
+  "add-tech-confirm.dc.html",
+  "add-tech-list-states.dc.html",
+  "add-tech-errors.dc.html",
+  "schedule-fixes-hours.dc.html",
+  "schedule-fixes-capacity.dc.html",
+  "schedule-fixes-over.dc.html",
+  "schedule-fixes-carry.dc.html",
+  "schedule-fixes-carry-mon.dc.html",
+  "schedule-fixes-more.dc.html",
+  "schedule-fixes-more-after.dc.html",
+  "schedule-fixes-note-typing.dc.html",
+  "schedule-fixes-note.dc.html",
+  "schedule-fixes-nothing-free.dc.html",
+  "schedule-fixes-figures.dc.html",
+  "outside-module-menu.dc.html",
+  "outside-explore.dc.html",
+  "outside-sync-chip.dc.html",
+  "dark-mode-list.dc.html",
+  "dark-mode-board.dc.html",
+  "dark-mode-schedule.dc.html"
+ ],
+ "notes": {
+  "title-list-colors": {
+   "x": 0,
+   "y": -300,
+   "text": "Work order colors on the List",
+   "kind": "title1",
+   "maxW": 9464,
+   "page": "list-colors"
+  },
+  "title-color-list": {
+   "x": 0,
+   "y": -300,
+   "text": "Change color: pick, rename, order",
+   "kind": "title1",
+   "maxW": 12736,
+   "page": "color-list"
+  },
+  "title-list-sort": {
+   "x": 0,
+   "y": -300,
+   "text": "Color column and sort",
+   "kind": "title1",
+   "maxW": 5328,
+   "page": "list-sort"
+  },
+  "title-board-tech": {
+   "x": 0,
+   "y": -300,
+   "text": "Board and Tech View",
+   "kind": "title1",
+   "maxW": 8464,
+   "page": "board-tech"
+  },
+  "title-schedule-sync": {
+   "x": 0,
+   "y": -300,
+   "text": "Schedule: Sync colors with work orders",
+   "kind": "title1",
+   "maxW": 13600,
+   "page": "schedule-sync"
+  },
+  "title-lead-tech": {
+   "x": 0,
+   "y": -300,
+   "text": "Lead technician both ways",
+   "kind": "title1",
+   "maxW": 20416,
+   "page": "lead-tech"
+  },
+  "title-add-tech": {
+   "x": 0,
+   "y": -300,
+   "text": "Add technician",
+   "kind": "title1",
+   "maxW": 9464,
+   "page": "add-tech"
+  },
+  "title-schedule-fixes": {
+   "x": 0,
+   "y": -300,
+   "text": "Schedule improvements",
+   "kind": "title1",
+   "maxW": 19416,
+   "page": "schedule-fixes"
+  },
+  "title-dark-mode": {
+   "x": 0,
+   "y": -300,
+   "text": "Dark mode",
+   "kind": "title1",
+   "maxW": 7328,
+   "page": "dark-mode"
+  },
+  "readme-shots": {
+   "x": 0,
+   "y": 914,
+   "w": 900,
+   "page": "list-colors",
+   "size": "m",
+   "fill": "blue",
+   "text": "Read me: shots at 705ead7a7e16. Every After and New shot on the light-mode pages (List colors, Change color, Color column and sort, Board and Tech View, Schedule sync, Lead technician, Add technician, Schedule improvements) shows the Halfway palette, with all ten colors staged in the demo data. One exception: the List shot on Undo puts it all back is kept from 6c596283b17e. Production shots are main @ 5276bd9. Loading, empty and error states on the Add technician page are simulated in the test browser, as their captions say. Dark mode shots are unchanged; the dark palette did not change.\n\nLight fill / edge:\nBlue #ddefff / #1d76f7\nGreen #d0fbef / #119c89\nRed #feecea / #e5392c\nYellow #fff1ca / #ba8002\nPurple #f1eeff / #804af3\nOrange #feefe1 / #e85c1b\nPink #fdedf8 / #e636a6\nGray #e9edf3 / #5a6576\nBrown #f2e8e0 / #664732\nLight Blue #d1f9ff / #0796bc\nNo color shift #ffffff / #697586\n\nSchedule shots use Fri, Dec 4 and Mon, Dec 7, 2026."
+  },
+  "title-outside-schedule": {
+   "x": 0,
+   "y": -300,
+   "text": "Outside the schedule",
+   "kind": "title1",
+   "maxW": 6328,
+   "page": "outside-schedule"
+  },
+  "readme-outside": {
+   "x": 0,
+   "y": 914,
+   "w": 900,
+   "page": "outside-schedule",
+   "size": "m",
+   "fill": "blue",
+   "text": "Read me: the new light-mode color values are shared, so a few screens outside the work order and Schedule views draw a step deeper. This page shows three of them, light mode only.\n\nNot shown here, same change:\nBank Match gray panel: #eef2f6 to #e9edf3\nDashboard Cash flow bars: #06aed4 to #0796bc\n\nNothing ShopView sends to AccountingHub changes."
+  }
+ },
+ "designSystems": []
+}
