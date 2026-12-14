@@ -53,3 +53,5 @@ creating them, give me the link."
 - Share the question page with Chris Ward; then register rows become QUESTION-SENT.
 - Tech plan not received.
 - INV-02..INV-06: someone must take the staging "before" pictures before the feature is deployed to staging (Rule 149).
+
+**14 Dec 2026 — QA lead decisions:** Rule 128 ticket footers (test-case and run links at the bottom of the epic's tickets) are SKIPPED for this suite, by his acceptance of my recommendation. Vlad has already been told about the changes (QA lead, 14 Dec 2026). Staging before-pictures (Rule 149): nothing is waited on from him; the cases tell the tester to take the "before" screenshot on staging before the feature is deployed there.

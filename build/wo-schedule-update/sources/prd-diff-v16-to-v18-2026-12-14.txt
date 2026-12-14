@@ -1,0 +1,51 @@
+102a103
+> - Color on the work order screen, Print Work Order and the Schedule sidebar's work order card. They stay as they are.
+106c107
+< > **When** I plan the day on the Schedule, **I want to** see the same color on the work order everywhere it appears, **so I can** read priority from any screen without opening the Schedule.
+---
+> > **When** I plan the day on the Schedule, **I want to** see the same color on the work order on the List, Board View, Tech View and the Schedule, **so I can** read priority from any screen without opening the Schedule.
+217c218
+< - **S2-R4:** Save with a new pick sets the color and shows "Color updated." Save with the same pick closes with no message.
+---
+> - **S2-R4:** Save with a new pick sets the color and shows "Color updated." Save with the same pick closes with no message (with Sync on, see S5-R14).
+226c227
+< - **S2-R13:** The name saves with the check button or Enter; Escape discards it. Renaming never changes the work order's color.
+---
+> - **S2-R13:** The name saves with the check button or Enter; Escape discards it. Renaming never changes the work order's color. A name submitted unchanged saves nothing and shows no message.
+238c239
+< - **S2-E1:** If another user named the same color for the first time at the same moment, the field shows their name and the message "Someone else just renamed this color. The current name is back in the field. Change it again to keep yours." A rename of an already-named color replaces the current name.
+---
+> - **S2-E1:** If another user named the same color for the first time at the same moment, the field shows their name and the message "Someone else just renamed this color. The current name is back in the field. Change it again to keep yours." No error toast shows. A rename of an already-named color replaces the current name.
+342a344
+> - **S5-R14:** With Sync on, saving a work order's color with the same pick recolors its shifts that start today or later to that color, with no message. Picking a shift's own color again sets its work order and the work order's other shifts that start today or later to that color.
+416c418,419
+< - **S6-E3:** If the current lead cannot be read (no 'Work orders → View', or the read fails), the question is asked as in S6-R1.
+---
+> - **S6-E3:** If the current lead cannot be read (no 'Work orders → View', or the read fails), the question is asked as in S6-R1. A user who also lacks 'Work orders → Create & Edit' gets the card in S6-N1.
+> - **S6-E4:** Picking the technician who is already the lead, on the List, Board View, Tech View or the work order screen, saves nothing, shows no message and asks no "Move upcoming shifts" question.
+448c451
+< - **S7-R7:** Confirm adds the checked technicians to every open line they are not on, in the order they were checked. There is no per-line technician cap.
+---
+> - **S7-R7:** Confirm adds the checked technicians to every open line they are not on, in the order they were checked. Add technician adds no technician cap of its own; the line's own limit of 50 applies (S7-E4).
+464a468
+> - **S7-E5:** Add technician has no Undo. A technician added by mistake is removed line by line on the work order screen, from each line's Technicians.
+504c508
+< - **S8-R16:** A saved shift note shows on the open shift card at once, with "Note saved." ("Note cleared." when emptied).
+---
+> - **S8-R16:** A saved shift note shows on the open shift card at once, with "Note saved." ("Note cleared." when emptied). A note saved unchanged saves nothing and shows no message.
+510a515
+> - **S8-N3:** Dropping a work order with no estimated time left on a technician places nothing and does not open the drop card; it shows M24.
+585c590
+< | M3 | Another user renamed the color first | "Someone else just renamed this color. The current name is back in the field. Change it again to keep yours." | Inline under the list, until the next save or cancel |
+---
+> | M3 | Another user renamed the color first | "Someone else just renamed this color. The current name is back in the field. Change it again to keep yours." | Inline under the list, until the next save or cancel; no toast |
+605a611
+> | M24 | Drop of a work order with no estimated time left | "Nothing left to schedule. There’s no estimated time left to book." | Info toast, fades |
+611a618,624
+> | 2026-12-14 | Chris Ward | S6-E3: a user who also lacks 'Work orders → Create & Edit' gets the S6-N1 card. v18. | QA question. Chris ruling. |
+> | 2026-12-14 | Chris Ward | S2-E1 and M3: the rename clash shows no error toast. v18. | QA question. Chris ruling. Build change. |
+> | 2026-12-14 | Chris Ward | S2-R13, S6-E4 (new), S8-R16: an unchanged name, lead or note saves nothing and shows no message. v18. | QA question. Chris ruling. Build change. |
+> | 2026-12-14 | Chris Ward | S5-R14 (new), S2-R4: with Sync on, saving the same color brings the work order and its shifts in step. v18. | QA question. Chris ruling. Build change. |
+> | 2026-12-14 | Chris Ward | S8-N3 (new), M24 (new): a drop with no estimated time left is refused with an info message, as the app already does. v18. | QA question. Chris ruling. No build change. |
+> | 2026-12-14 | Chris Ward | S7-R7 reworded (the line's own limit of 50 applies); S7-E5 (new): no Undo, remove line by line. v18. | QA question. Chris ruling. No build change. |
+> | 2026-12-14 | Chris Ward | Out of Scope and Jobs to be Done: color shows on the List, Board View, Tech View and the Schedule only. v18. | QA question. Chris ruling. No build change. |

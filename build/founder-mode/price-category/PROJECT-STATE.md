@@ -79,3 +79,5 @@ S1-N5). All HOLD until a QA build exists.
 - No QA build for Price/Category → all 26 HOLD; build-verify when a branch exists. (PRD says test at
   production sizes — largest org 1,076 categories, 8,994 fixed rules — noted in preconditions.)
 - Nothing else outstanding.
+
+**14 Dec 2026 — QA lead decisions:** Rule 128 ticket footers (test-case and run links at the bottom of the epic's tickets) are SKIPPED for this suite, by his acceptance of my recommendation. Vlad has already been told about the changes (QA lead, 14 Dec 2026). Staging before-pictures (Rule 149): nothing is waited on from him; the cases tell the tester to take the "before" screenshot on staging before the feature is deployed there.
