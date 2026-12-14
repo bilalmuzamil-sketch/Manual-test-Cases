@@ -1,0 +1,101 @@
+cases 35 | hard problems 0 | 'does not / never' results to read for a control 12
+READ-CONTROL S3-01: - The Category header shows an up arrow. The Part number header no longer shows an arrow.
+READ-CONTROL S3-01: - The list does not go back to its Part number opening order.
+READ-CONTROL S3-04: - The Fixed price header shows a down arrow. The Part number header no longer shows an arrow.
+READ-CONTROL S3-04: - The order follows the amounts, not the printed text ($99.99 is not placed above $950.25).
+READ-CONTROL S3-14: - The "PC-S3-14-A" rule shows (its category "PC-S3-14 Wipers" matches, small letters or not). The "PC-S3-14-B" rule does not show.
+READ-CONTROL S3-14: - The "PC-S3-14-B" rule shows, because its price reads $42.37 on screen. Any other row that shows also has 42.37 in its part number, category or price. The "PC-
+READ-CONTROL S3-26: - Fixed price no longer shows an arrow.
+READ-CONTROL S3-27: - The list order does not change.
+READ-CONTROL S3-09: - Nothing happens: the header does not respond and no arrow moves.
+READ-CONTROL S3-09: - Nothing happens: the search box does not take the cursor.
+READ-CONTROL S3-24: - Pricing cannot be opened: it is not offered in the menu, or opening it shows that access is restricted. No fixed rules show.
+READ-CONTROL D-05: - The rows reorder. Each header starts at the same place as before: nothing moves sideways.
+
+=== SAMPLE for the coordinator to read in full (3 cases) ===
+
+----- S3-15: Refreshing the browser resets the sort and keeps the search term
+- Sign in as a user whose role has 'Settings - Parts', at the test location.
+ - Use a desktop browser window about 1,600 px wide.
+ - Have categories named "PC-S3-15 Alpha", "PC-S3-15 Bravo" and "PC-S3-15 Charlie".
+ - Have inventory parts at this location, each in its category: "PC-S3-15-A" (category "PC-S3-15 Alpha"), "PC-S3-15-B" (category "PC-S3-15 Bravo") and "PC-S3-15-C" (category "PC-S3-15 Charlie").
+ - Have a fixed rule at this location for each of these parts, at the price shown: "PC-S3-15-A" $30.15, "PC-S3-15-B" $70.15 and "PC-S3-15-C" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close).
+STEPS
+- Open Settings.
+ - Click Pricing in the Parts group of the Settings menu.
+ - Click the Fixed Rules tab.
+ - Click the Category column header.
+ - Click the Category column header.
+ - Type PC-S3-15- in the search box.
+ - Refresh the browser page.
+ - Click the Fixed Rules tab if it is not already open.
+Step 1:
+ - The Settings page opens.
+Step 2:
+ - The Pricing page opens.
+Step 3:
+ - The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.
+ - The list is in Part number order, A to Z, and the Part number header shows an up arrow.
+Step 4:
+ - The list is in Category order, A to Z: the "PC-S3-15 Alpha" row, then "PC-S3-15 Bravo", then "PC-S3-15 Charlie". The Category header shows an up arrow.
+Step 5:
+ - The list is in Category order, Z to A: the "PC-S3-15 Charlie" row, then "PC-S3-15 Bravo", then "PC-S3-15 Alpha" (next to each other). The Category header shows a down arrow and the Part number header shows none.
+Step 6:
+ - Only the three "PC-S3-15" rules show, still in Category order, Z to A.
+Step 7:
+ - The Pricing page reloads.
+Step 8:
+ - The search box still holds PC-S3-15- and only the three "PC-S3-15" rules show.
+ - They are in Part number order, A to Z: "PC-S3-15-A", "PC-S3-15-B", "PC-S3-15-C", with an up arrow on the Part number header and no arrow on Category.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S3-09: Fixed Rules shows a loading indicator and cannot be used until loaded
+- Sign in as a user whose role has 'Settings - Parts', at a location that already has several thousand fixed rules (the largest shop has 8,994).
+ - Use a desktop browser window about 1,600 px wide on a normal office connection.
+ - This needs a location that already holds thousands of fixed rules: the inventory import cannot set fixed prices, so they cannot be made quickly by hand.
+STEPS
+- Open Settings.
+ - Click Pricing in the Parts group of the Settings menu.
+ - Click the Fixed Rules tab.
+ - While the loading indicator shows, click the Category column header.
+ - While the loading indicator still shows, click the search box.
+ - Wait until the loading indicator disappears.
+ - Click the Fixed price column header.
+ - Scroll to the bottom of the list.
+Step 1:
+ - The Settings page opens.
+Step 2:
+ - The Pricing page opens.
+Step 3:
+ - A loading indicator shows on the Fixed Rules tab while the rules load.
+Step 4:
+ - Nothing happens: the header does not respond and no arrow moves.
+Step 5:
+ - Nothing happens: the search box does not take the cursor.
+Step 6:
+ - The whole list shows at once, in Part number order, A to Z, with an up arrow on the Part number header.
+Step 7:
+ - The highest-priced rule of the location is the first row, with a down arrow on Fixed price.
+Step 8:
+ - No loading indicator shows while you scroll: every rule was loaded when the tab opened.
+AUTOMATION: HOLD - needs a location with thousands of fixed rules, which cannot be made by hand
+
+----- S3-25: Fixed Rules sorts the same for a user without 'See Financial Data'
+- Sign in as a user whose role has 'Settings - Parts' but not 'See Financial Data', at the test location.
+ - Use a desktop browser window about 1,600 px wide.
+ - Use a build that has Tiered Pricing (the Pricing page has a Tiers tab for users with See Financial Data).
+ - Have categories named "PC-S3-25 Alpha", "PC-S3-25 Bravo" and "PC-S3-25 Charlie".
+ - Have inventory parts at this location, each in its category: "PC-S3-25-A" (category "PC-S3-25 Alpha"), "PC-S3-25-B" (category "PC-S3-25 Bravo") and "PC-S3-25-C" (category "PC-S3-25 Charlie").
+ - Have a fixed rule at this location for each of these parts, at the price shown: "PC-S3-25-A" $30.15, "PC-S3-25-B" $70.15 and "PC-S3-25-C" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close).
+STEPS
+- Open Settings.
+ - Click Pricing in the Parts group of the Settings menu.
+ - Click the Category column header.
+Step 1:
+ - The Settings page opens.
+Step 2:
+ - The Pricing page opens on the Fixed Rules tab, the only tab it shows.
+ - The list is in Part number order, A to Z, and the Part number header shows an up arrow.
+Step 3:
+ - The list is in Category order, A to Z: "PC-S3-25-A", "PC-S3-25-B", "PC-S3-25-C", with an up arrow on Category.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026

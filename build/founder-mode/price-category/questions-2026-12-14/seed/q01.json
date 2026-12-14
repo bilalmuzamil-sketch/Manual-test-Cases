@@ -1,0 +1,38 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Scope",
+ "title": "Have Categories and Pricing Matrices sorting moved to Tiered Pricing?",
+ "stem": "The Tiered Pricing PRD says it now builds the sorting for the Matrices and Categories lists and that only Fixed Rules sorting stays on this epic. Should this PRD drop Stories 1 and 2?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes. Stories 1 and 2 now belong to Tiered Pricing; this PRD keeps Story 3 (Fixed Rules) only, and I will mark that in it.",
+   "rec": true,
+   "why": "the Tiered Pricing PRD says so twice (\"Sorting for the Matrices and Categories lists is built here (S6-R6, S7-R4). Fixed Rules sorting stays on SV-11258 and ships separately.\" and \"this list replaces the pricing matrices sorting work in SV-11258\"), and it redraws both lists with new columns that Stories 1 and 2 do not know about."
+  },
+  {
+   "k": "b",
+   "t": "No. Stories 1 and 2 still ship with this epic as written.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "This PRD (v23) still has Story 1 (Categories, sort by name, with a QuickBooks column) and Story 2 (Pricing Matrices, sortable Matrix Category column). The Tiered Pricing PRD replaces both lists: Categories gets Category and Pricing Matrix columns (S7-R4), and the Matrices tab gets Matrix, Status, Categories and Tiers columns with its own sort (S6-R6). On the QA lead's ruling of 14 Dec 2026 we have moved the 24 tests for Stories 1 and 2 into a folder \"Not in this release - moved to Tiered Pricing\" (kept, not deleted); they come back if you choose b.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) Stories 1 and 2; Tiered Pricing PRD (Confluence, last changed 10 Dec 2026) Stories 6 and 7, dependency notes",
+ "waiting": 24,
+ "n": 1,
+ "pictures": [
+  {
+   "src": "img/q01-design-before.png",
+   "board": "Design (Settings Pricing and Categories Sorting): Fixed rules board, before"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": []
+}

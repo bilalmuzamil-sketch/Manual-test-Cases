@@ -1,0 +1,33 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Story 3 (Fixed Rules)",
+ "title": "The developers' plan expects 10953464 before 11133EA",
+ "stem": "The developers' technical plan expects the part numbers 10GW, 109Y/CB-3840, 10953464, 11133EA, 111165 in that order. By this PRD's rule (numbers inside a part number compare as numbers) 11133EA (11,133) comes before 10953464 (10,953,464). Can you confirm the PRD's rule wins?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The PRD's rule wins: 11133EA comes before 10953464. I will make sure the developers' check expects that order.",
+   "rec": true,
+   "why": "S3-R6 gives the rule with its own example (BRK-9, BRK-10, BRK-100), and the plan itself chooses a comparison that compares numbers as numbers, which gives 11133EA first; only the plan's expected list says otherwise. Question 5 asks the same about the design."
+  },
+  {
+   "k": "b",
+   "t": "The plan's order is right (please say the rule behind it).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S3-R6: \"Part number sorts alphabetically, ignores whether letters are upper case or lower case, and compares numbers inside a part number as numbers: BRK-9, then BRK-10, then BRK-100.\" Technical plan (23 Sep 2026), Phase 4 unit tests: \"sortMethod orders 10GW, 109Y/CB-3840, 10953464, 11133EA, 111165\". Our test follows the PRD and is not held; the design's order is question 5.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R6; technical plan \"Parts Settings Sorting\" (23 Sep 2026) Phase 4 unit tests, D3",
+ "waiting": 0,
+ "n": 9,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

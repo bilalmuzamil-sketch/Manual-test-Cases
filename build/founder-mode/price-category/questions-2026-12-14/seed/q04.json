@@ -1,0 +1,37 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Story 3 (Fixed Rules)",
+ "title": "Do the Matrices and Fixed Rules tabs still share one search term?",
+ "stem": "This PRD says the two Pricing tabs share one search term: a term typed on one tab filters the other, and clearing it clears both. The Tiered Pricing PRD gives the Matrices tab its own search and does not mention sharing. Which is right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Each tab has its own search box and term once Tiered Pricing is out; a term typed on Fixed Rules does not filter Matrices.",
+   "rec": true,
+   "why": "the Tiered Pricing PRD, written later, gives the Matrices search its own matching (matrix and category names) and its own no-match messages, and keeps it when the user comes back; a part number typed on Fixed Rules would empty the Matrices list."
+  },
+  {
+   "k": "b",
+   "t": "They still share one term, as this PRD says.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S3-R18: \"The Pricing Matrices and Fixed Rules tabs share one search term, as they do today: a term typed on one tab filters the other too, and clearing it clears both.\" Tiered Pricing PRD S6-R2: \"The list has a search that matches matrix and category names, and a Status filter\"; S6-R6: \"Search and sort are kept when the user comes back.\" Our test of the shared term waits for your answer; the Fixed Rules search tests are not held.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R18; Tiered Pricing PRD (Confluence, last changed 10 Dec 2026) S6-R2, S6-R6",
+ "waiting": 1,
+ "n": 4,
+ "pictures": [],
+ "held_cases": [
+  "C10006504"
+ ],
+ "held_keys": [
+  "S3-23"
+ ]
+}

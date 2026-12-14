@@ -1,0 +1,2428 @@
+[
+ {
+  "key": "S3-01",
+  "cid": 154742,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Category header sorts A to Z, then Z to A, then A to Z again",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-1 Charlie\", \"PC-S3-1 Alpha\" and \"PC-S3-1 Bravo\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-1-X\" (category \"PC-S3-1 Charlie\"), \"PC-S3-1-Y\" (category \"PC-S3-1 Alpha\") and \"PC-S3-1-Z\" (category \"PC-S3-1 Bravo\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-1-X\" $5.15, \"PC-S3-1-Y\" $6.15 and \"PC-S3-1-Z\" $7.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the Category column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The rows are in Category order, A to Z: \"PC-S3-1-Y\" (PC-S3-1 Alpha), then \"PC-S3-1-Z\" (PC-S3-1 Bravo), then \"PC-S3-1-X\" (PC-S3-1 Charlie), next to each other.",
+     "The Category header shows an up arrow. The Part number header no longer shows an arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The order turns round, Z to A: \"PC-S3-1-X\" (PC-S3-1 Charlie), then \"PC-S3-1-Z\", then \"PC-S3-1-Y\".",
+     "The Category header shows a down arrow."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The order is A to Z again, the same as after the first click: \"PC-S3-1-Y\", \"PC-S3-1-Z\", \"PC-S3-1-X\".",
+     "The arrow points up again.",
+     "The list does not go back to its Part number opening order."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The order turns round again, Z to A: \"PC-S3-1-X\", \"PC-S3-1-Z\", \"PC-S3-1-Y\", with a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R2, S3-R4, S3-R5, S3-R5a, S3-R10, S3-R11",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "S3-R2",
+   "S3-R4",
+   "S3-R5",
+   "S3-R5a",
+   "S3-R10",
+   "S3-R11",
+   "ARROW-DIR",
+   "ARROW-TOGGLE",
+   "KD-TOGGLE"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-02",
+  "cid": 154743,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Part number sort ignores capitals and puts numbers in counting order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-2 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-2-BRK-100\" (category \"PC-S3-2 Cat\"), \"PC-S3-2-brk-10\" (category \"PC-S3-2 Cat\"), \"PC-S3-2-BRK-9\" (category \"PC-S3-2 Cat\") and \"PC-S3-2-Axle\" (category \"PC-S3-2 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-2-BRK-100\" $3.15, \"PC-S3-2-brk-10\" $4.15, \"PC-S3-2-BRK-9\" $5.15 and \"PC-S3-2-Axle\" $6.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Part number column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow.",
+     "The four rows are next to each other in this order: \"PC-S3-2-Axle\", \"PC-S3-2-BRK-9\", \"PC-S3-2-brk-10\", \"PC-S3-2-BRK-100\" (9 before 10 before 100, and small and capital letters treated the same)."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The order turns round: \"PC-S3-2-BRK-100\", \"PC-S3-2-brk-10\", \"PC-S3-2-BRK-9\", \"PC-S3-2-Axle\".",
+     "The Part number header shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R1, S3-R6, S3-R12, S3-R5",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png",
+   "build/founder-mode/price-category/pictures/behaviour-board.png"
+  ],
+  "basis": [
+   "S3-R1",
+   "S3-R6",
+   "S3-R12",
+   "S3-R5",
+   "CMP-CASE",
+   "CMP-NUM",
+   "KD-NUMERIC"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-03",
+  "cid": 154744,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Category sort ignores capitals and puts numbers in counting order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-3 bay 10\", \"PC-S3-3 Bay 9\", \"PC-S3-3 BAY 100\" and \"PC-S3-3 axle\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-3-P1\" (category \"PC-S3-3 bay 10\"), \"PC-S3-3-P2\" (category \"PC-S3-3 Bay 9\"), \"PC-S3-3-P3\" (category \"PC-S3-3 BAY 100\") and \"PC-S3-3-P4\" (category \"PC-S3-3 axle\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-3-P1\" $3.15, \"PC-S3-3-P2\" $4.15, \"PC-S3-3-P3\" $5.15 and \"PC-S3-3-P4\" $6.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The four rows are next to each other in Category order: \"PC-S3-3 axle\", \"PC-S3-3 Bay 9\", \"PC-S3-3 bay 10\", \"PC-S3-3 BAY 100\" (9 before 10 before 100, and small and capital letters treated the same).",
+     "The Category header shows an up arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R2, S3-R4, S3-R7",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "S3-R2",
+   "S3-R4",
+   "S3-R7",
+   "CMP-CASE",
+   "CMP-NUM"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-04",
+  "cid": 154745,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed price sorts by value: highest first, then lowest first",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-4 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-4 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-4-A\" (category \"PC-S3-4 Cat\"), \"PC-S3-4-B\" (category \"PC-S3-4 Cat\"), \"PC-S3-4-C\" (category \"PC-S3-4 Cat\") and \"PC-S3-4-D\" (category \"PC-S3-4 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-4-A\" $9.15, \"PC-S3-4-B\" $950.25, \"PC-S3-4-C\" $99.99 and \"PC-S3-4-D\" $250.55 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Click the Fixed price column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The rows are in price order, highest first: \"PC-S3-4-B\" $950.25, \"PC-S3-4-D\" $250.55, \"PC-S3-4-C\" $99.99, \"PC-S3-4-A\" $9.15.",
+     "The Fixed price header shows a down arrow. The Part number header no longer shows an arrow.",
+     "The order follows the amounts, not the printed text ($99.99 is not placed above $950.25)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The order turns round, lowest first: \"PC-S3-4-A\" $9.15, \"PC-S3-4-C\" $99.99, \"PC-S3-4-D\" $250.55, \"PC-S3-4-B\" $950.25.",
+     "The Fixed price header shows an up arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R3, S3-R4, S3-R5, S3-R8, S3-R9",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "S3-R3",
+   "S3-R4",
+   "S3-R5",
+   "S3-R8",
+   "S3-R9",
+   "KD-HIGHEST"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-05",
+  "cid": 154746,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules opens in Part number order A to Z with an up arrow",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Before you start, be on any page other than Settings › Pricing, with the Fixed Rules search box empty.",
+   "Have a category named \"PC-S3-5 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-5-B\" (category \"PC-S3-5 Cat\") and \"PC-S3-5-A\" (category \"PC-S3-5 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-5-B\" $8.15 and \"PC-S3-5-A\" $9.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Move the mouse pointer off the table, onto an empty part of the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow.",
+     "The \"PC-S3-5-A\" row is just above the \"PC-S3-5-B\" row."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the Part number header shows an arrow (pointing up). The Category and Fixed price headers show no arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12, S3-R11, S3-R1",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "S3-R12",
+   "S3-R11",
+   "S3-R1",
+   "ARROW-DIR"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-06",
+  "cid": 154747,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Every fixed rule loads and the sort covers the whole list",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-6 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-6 Cat\".",
+   "Have 40 inventory parts at this location in category \"PC-S3-6 Cat\", numbered \"PC-S3-6-01\" to \"PC-S3-6-40\".",
+   "Have a fixed rule at this location for each of the 40 parts: \"PC-S3-6-40\" at $555.55 and every other part at $10.15 (make them with Add fixed rule on the Fixed Rules tab; Save & add next keeps the dialog open for the next one)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Scroll to the bottom of the list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The first row is \"PC-S3-6-40\" at $555.55, although it was the last row in Part number order.",
+     "The Fixed price header shows a down arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list ends after 40 rows. No loading indicator shows while you scroll: every rule was there when the tab opened."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R13, S3-R14",
+  "pictures": [],
+  "basis": [
+   "S3-R13",
+   "S3-R14",
+   "FO-LOADALL",
+   "KD-FR-LOADALL"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-07",
+  "cid": 154748,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "The Fixed Rules tab label has one space before the count",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-7 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-7 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-7-A\" (category \"PC-S3-7 Cat\"), \"PC-S3-7-B\" (category \"PC-S3-7 Cat\") and \"PC-S3-7-C\" (category \"PC-S3-7 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-7-A\" $5.15, \"PC-S3-7-B\" $6.15 and \"PC-S3-7-C\" $7.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close).",
+   "Have one more inventory part at this location, \"PC-S3-7-D\" in category \"PC-S3-7 Cat\", with no fixed rule."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click Add fixed rule.",
+   "Pick \"PC-S3-7 Cat\" in Category.",
+   "Pick \"PC-S3-7-D\" in Part.",
+   "Type 8.15 in Fixed price.",
+   "Click Save & close."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The tab label reads Fixed rules, one space, then the number of rules in brackets: (3). Capital letters in the label are fine."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"New Fixed Rule\" dialog opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PC-S3-7 Cat\" shows in Category."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PC-S3-7-D\" shows in Part."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "8.15 shows in Fixed price."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The dialog closes and the list shows four rules.",
+     "The tab label now ends with one space and (4)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
+  "refs": "SV-10136, S3-R15, S3-R16, S3-R17",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png",
+   "build/founder-mode/price-category/pictures/tiered-pricing-fixed-rules-tab.png"
+  ],
+  "basis": [
+   "S3-R15",
+   "S3-R16",
+   "S3-R17",
+   "TAB-LABELS",
+   "TAB-CAPS"
+  ],
+  "held": true
+ },
+ {
+  "key": "S3-08",
+  "cid": 154749,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules search filters the list and keeps the current sort",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-8 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-8-A\" (category \"PC-S3-8 Cat\"), \"PC-S3-8-B\" (category \"PC-S3-8 Cat\") and \"PC-S3-8-C\" (category \"PC-S3-8 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-8-A\" $30.15, \"PC-S3-8-B\" $70.15 and \"PC-S3-8-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Type PC-S3-8- in the search box.",
+   "Clear the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in price order, highest first, with a down arrow on the Fixed price header."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Only the three \"PC-S3-8\" rules show, highest price first: \"PC-S3-8-B\" $70.15, \"PC-S3-8-C\" $50.15, \"PC-S3-8-A\" $30.15.",
+     "The Fixed price header still shows a down arrow."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Every fixed rule of the location shows again, still in price order, highest first, with the down arrow on Fixed price."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R18",
+  "pictures": [],
+  "basis": [
+   "S3-R18",
+   "OOS-SEARCH"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-14",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules search matches a category or a price, ignoring capitals",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-14 Wipers\" and \"PC-S3-14 Bulbs\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-14-A\" (category \"PC-S3-14 Wipers\") and \"PC-S3-14-B\" (category \"PC-S3-14 Bulbs\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-14-A\" $16.73 and \"PC-S3-14-B\" $42.37 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Type pc-s3-14 wipers in the search box.",
+   "Clear the search box.",
+   "Type 42.37 in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PC-S3-14-A\" rule shows (its category \"PC-S3-14 Wipers\" matches, small letters or not). The \"PC-S3-14-B\" rule does not show."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Every fixed rule of the location shows again."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The \"PC-S3-14-B\" rule shows, because its price reads $42.37 on screen. Any other row that shows also has 42.37 in its part number, category or price. The \"PC-S3-14-A\" rule does not show."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R18",
+  "pictures": [],
+  "basis": [
+   "S3-R18"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-12",
+  "cid": 573696,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules keeps its sort after a rule is added",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-12 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-12 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-12-A\" (category \"PC-S3-12 Cat\"), \"PC-S3-12-B\" (category \"PC-S3-12 Cat\") and \"PC-S3-12-C\" (category \"PC-S3-12 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-12-A\" $30.15, \"PC-S3-12-B\" $70.15 and \"PC-S3-12-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close).",
+   "Have one more inventory part at this location, \"PC-S3-12-D\" in category \"PC-S3-12 Cat\", with no fixed rule."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Click Add fixed rule.",
+   "Pick \"PC-S3-12 Cat\" in Category.",
+   "Pick \"PC-S3-12-D\" in Part.",
+   "Type 60.15 in Fixed price.",
+   "Click Save & close."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The order is \"PC-S3-12-B\" $70.15, \"PC-S3-12-C\" $50.15, \"PC-S3-12-A\" $30.15, with a down arrow on Fixed price."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"New Fixed Rule\" dialog opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PC-S3-12 Cat\" shows in Category."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PC-S3-12-D\" shows in Part."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "60.15 shows in Fixed price."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The dialog closes and the list reloads.",
+     "The list is still in price order, highest first: \"PC-S3-12-B\" $70.15, \"PC-S3-12-D\" $60.15, \"PC-S3-12-C\" $50.15, \"PC-S3-12-A\" $30.15.",
+     "The Fixed price header still shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "KD-USERSORT",
+   "T-RELOAD"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-17",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules keeps its sort after a rule is edited",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-17 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-17 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-17-A\" (category \"PC-S3-17 Cat\"), \"PC-S3-17-B\" (category \"PC-S3-17 Cat\") and \"PC-S3-17-C\" (category \"PC-S3-17 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-17-A\" $30.15, \"PC-S3-17-B\" $70.15 and \"PC-S3-17-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Click the \"PC-S3-17-A\" row.",
+   "Change Fixed price to 90.15.",
+   "Click Save & close."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The order is \"PC-S3-17-B\" $70.15, \"PC-S3-17-C\" $50.15, \"PC-S3-17-A\" $30.15, with a down arrow on Fixed price."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Edit Fixed Rule\" dialog opens for \"PC-S3-17-A\" with Fixed price 30.15."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "90.15 shows in Fixed price."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The dialog closes and the list reloads.",
+     "The list is still in price order, highest first: \"PC-S3-17-A\" $90.15, \"PC-S3-17-B\" $70.15, \"PC-S3-17-C\" $50.15.",
+     "The Fixed price header still shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "KD-USERSORT",
+   "T-RELOAD"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-18",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules keeps its sort after a rule is deleted",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-18 Alpha\", \"PC-S3-18 Bravo\" and \"PC-S3-18 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-18-A\" (category \"PC-S3-18 Alpha\"), \"PC-S3-18-B\" (category \"PC-S3-18 Bravo\") and \"PC-S3-18-C\" (category \"PC-S3-18 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-18-A\" $30.15, \"PC-S3-18-B\" $70.15 and \"PC-S3-18-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the \"PC-S3-18-B\" row.",
+   "Click Delete.",
+   "Click Delete in the confirmation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-18 Alpha\" row, then \"PC-S3-18 Bravo\", then \"PC-S3-18 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-18 Charlie\" row, then \"PC-S3-18 Bravo\", then \"PC-S3-18 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The \"Edit Fixed Rule\" dialog opens for \"PC-S3-18-B\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A confirmation asks \"Are you sure you want to delete this fixed rule?\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The dialog closes and the list reloads without \"PC-S3-18-B\".",
+     "The list is still in Category order, Z to A: the \"PC-S3-18 Charlie\" row just above the \"PC-S3-18 Alpha\" row. The Category header still shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "KD-USERSORT",
+   "T-RELOAD"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-19",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Saving a fixed rule with nothing changed keeps the sort and the price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-19 Alpha\", \"PC-S3-19 Bravo\" and \"PC-S3-19 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-19-A\" (category \"PC-S3-19 Alpha\"), \"PC-S3-19-B\" (category \"PC-S3-19 Bravo\") and \"PC-S3-19-C\" (category \"PC-S3-19 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-19-A\" $30.15, \"PC-S3-19-B\" $70.15 and \"PC-S3-19-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the \"PC-S3-19-B\" row.",
+   "Click Save & close without changing anything."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-19 Alpha\" row, then \"PC-S3-19 Bravo\", then \"PC-S3-19 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-19 Charlie\" row, then \"PC-S3-19 Bravo\", then \"PC-S3-19 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The \"Edit Fixed Rule\" dialog opens for \"PC-S3-19-B\" with Fixed price 70.15."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The dialog closes.",
+     "The list is still in Category order, Z to A: the \"PC-S3-19 Charlie\" row, then \"PC-S3-19 Bravo\", then \"PC-S3-19 Alpha\". The Category header still shows a down arrow.",
+     "The \"PC-S3-19-B\" row still shows $70.15."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "KD-USERSORT"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-13",
+  "cid": 573697,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules goes back to Part number A to Z after you leave and come back",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-13 Alpha\", \"PC-S3-13 Bravo\" and \"PC-S3-13 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-13-A\" (category \"PC-S3-13 Alpha\"), \"PC-S3-13-B\" (category \"PC-S3-13 Bravo\") and \"PC-S3-13-C\" (category \"PC-S3-13 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-13-A\" $30.15, \"PC-S3-13-B\" $70.15 and \"PC-S3-13-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click Categories in the Parts group of the Settings menu.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-13 Alpha\" row, then \"PC-S3-13 Bravo\", then \"PC-S3-13 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-13 Charlie\" row, then \"PC-S3-13 Bravo\", then \"PC-S3-13 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Categories page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The list is back in Part number order, A to Z, with an up arrow on the Part number header and no arrow on Category or Fixed price."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "T-FRESH",
+   "KD-TOGGLE"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-15",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Refreshing the browser resets the sort and keeps the search term",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-15 Alpha\", \"PC-S3-15 Bravo\" and \"PC-S3-15 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-15-A\" (category \"PC-S3-15 Alpha\"), \"PC-S3-15-B\" (category \"PC-S3-15 Bravo\") and \"PC-S3-15-C\" (category \"PC-S3-15 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-15-A\" $30.15, \"PC-S3-15-B\" $70.15 and \"PC-S3-15-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Type PC-S3-15- in the search box.",
+   "Refresh the browser page.",
+   "Click the Fixed Rules tab if it is not already open."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-15 Alpha\" row, then \"PC-S3-15 Bravo\", then \"PC-S3-15 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-15 Charlie\" row, then \"PC-S3-15 Bravo\", then \"PC-S3-15 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Only the three \"PC-S3-15\" rules show, still in Category order, Z to A."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Pricing page reloads."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search box still holds PC-S3-15- and only the three \"PC-S3-15\" rules show.",
+     "They are in Part number order, A to Z: \"PC-S3-15-A\", \"PC-S3-15-B\", \"PC-S3-15-C\", with an up arrow on the Part number header and no arrow on Category."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "T-FRESH"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-16",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Going Back to Pricing resets the sort and keeps the search term",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-16 Alpha\", \"PC-S3-16 Bravo\" and \"PC-S3-16 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-16-A\" (category \"PC-S3-16 Alpha\"), \"PC-S3-16-B\" (category \"PC-S3-16 Bravo\") and \"PC-S3-16-C\" (category \"PC-S3-16 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-16-A\" $30.15, \"PC-S3-16-B\" $70.15 and \"PC-S3-16-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Type PC-S3-16- in the search box.",
+   "Click Categories in the Parts group of the Settings menu.",
+   "Click the browser's Back button.",
+   "Click the Fixed Rules tab if it is not already open."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-16 Alpha\" row, then \"PC-S3-16 Bravo\", then \"PC-S3-16 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-16 Charlie\" row, then \"PC-S3-16 Bravo\", then \"PC-S3-16 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Only the three \"PC-S3-16\" rules show, still in Category order, Z to A."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Categories page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Pricing page opens again."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search box still holds PC-S3-16- and only the three \"PC-S3-16\" rules show.",
+     "They are in Part number order, A to Z: \"PC-S3-16-A\", \"PC-S3-16-B\", \"PC-S3-16-C\", with an up arrow on the Part number header and no arrow on Category."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a",
+   "T-FRESH"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-20",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Switching to the Matrices tab and back keeps the Fixed Rules sort",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-20 Alpha\", \"PC-S3-20 Bravo\" and \"PC-S3-20 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-20-A\" (category \"PC-S3-20 Alpha\"), \"PC-S3-20-B\" (category \"PC-S3-20 Bravo\") and \"PC-S3-20-C\" (category \"PC-S3-20 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-20-A\" $30.15, \"PC-S3-20-B\" $70.15 and \"PC-S3-20-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the matrices tab (\"Matrices\", or \"Pricing matrices\" on a build without Tiered Pricing).",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-20 Alpha\" row, then \"PC-S3-20 Bravo\", then \"PC-S3-20 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-20 Charlie\" row, then \"PC-S3-20 Bravo\", then \"PC-S3-20 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The matrices list shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The list is still in Category order, Z to A: the \"PC-S3-20 Charlie\" row, then \"PC-S3-20 Bravo\", then \"PC-S3-20 Alpha\". The Category header still shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12c",
+  "pictures": [],
+  "basis": [
+   "S3-R12c",
+   "T-TABSWITCH"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-21",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Switching to the Tiers tab and back keeps the Fixed Rules sort",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Use a build that has Tiered Pricing (the Pricing page has a Tiers tab).",
+   "Have categories named \"PC-S3-21 Alpha\", \"PC-S3-21 Bravo\" and \"PC-S3-21 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-21-A\" (category \"PC-S3-21 Alpha\"), \"PC-S3-21-B\" (category \"PC-S3-21 Bravo\") and \"PC-S3-21-C\" (category \"PC-S3-21 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-21-A\" $30.15, \"PC-S3-21-B\" $70.15 and \"PC-S3-21-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Click the Tiers tab.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: the \"PC-S3-21 Alpha\" row, then \"PC-S3-21 Bravo\", then \"PC-S3-21 Charlie\". The Category header shows an up arrow."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list is in Category order, Z to A: the \"PC-S3-21 Charlie\" row, then \"PC-S3-21 Bravo\", then \"PC-S3-21 Alpha\" (next to each other). The Category header shows a down arrow and the Part number header shows none."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Tiers list shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The list is still in Category order, Z to A: the \"PC-S3-21 Charlie\" row, then \"PC-S3-21 Bravo\", then \"PC-S3-21 Alpha\". The Category header still shows a down arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 3)",
+  "refs": "SV-10136, S3-R12c",
+  "pictures": [],
+  "basis": [
+   "S3-R12c",
+   "T-TABSWITCH"
+  ],
+  "held": true
+ },
+ {
+  "key": "S3-23",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "The Matrices and Fixed Rules tabs share one search term",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-23 Alpha\", \"PC-S3-23 Bravo\" and \"PC-S3-23 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-23-A\" (category \"PC-S3-23 Alpha\"), \"PC-S3-23-B\" (category \"PC-S3-23 Bravo\") and \"PC-S3-23-C\" (category \"PC-S3-23 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-23-A\" $30.15, \"PC-S3-23-B\" $70.15 and \"PC-S3-23-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Type PC-S3-23- in the search box.",
+   "Click the matrices tab (\"Matrices\", or \"Pricing matrices\" on a build without Tiered Pricing).",
+   "Clear the search box.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the three \"PC-S3-23\" rules show."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The matrices list shows. Its search box holds PC-S3-23- and the list is filtered by it."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The search box is empty and every matrix shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Fixed Rules search box is empty too, and every fixed rule of the location shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 4)",
+  "refs": "SV-10136, S3-R18",
+  "pictures": [],
+  "basis": [
+   "S3-R18"
+  ],
+  "held": true
+ },
+ {
+  "key": "S3-22",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Switching location keeps the Fixed Rules sort",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at two locations: the test location and a second location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-22 Alpha\" and \"PC-S3-22 Bravo\".",
+   "Have inventory parts at the test location: \"PC-S3-22-A1\" (category \"PC-S3-22 Alpha\") and \"PC-S3-22-A2\" (category \"PC-S3-22 Bravo\"), each with a fixed rule at $5.15 (Add fixed rule on the Fixed Rules tab).",
+   "Have inventory parts at the second location: \"PC-S3-22-B1\" (category \"PC-S3-22 Alpha\") and \"PC-S3-22-B2\" (category \"PC-S3-22 Bravo\"), each with a fixed rule at $6.15."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header.",
+   "Switch to the second location with the location picker in the top bar."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list is in Category order, A to Z: \"PC-S3-22-A1\" (PC-S3-22 Alpha) just above \"PC-S3-22-A2\" (PC-S3-22 Bravo), with an up arrow on Category."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The order turns round: \"PC-S3-22-A2\" just above \"PC-S3-22-A1\", with a down arrow on Category."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The list now shows the second location's fixed rules.",
+     "It is still in Category order, Z to A: \"PC-S3-22-B2\" (PC-S3-22 Bravo) just above \"PC-S3-22-B1\" (PC-S3-22 Alpha), with the down arrow on Category."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12a",
+  "pictures": [],
+  "basis": [
+   "S3-R12a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-26",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Clicking Part number while another column is sorted sorts A to Z",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-26 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-26 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-26-A\" (category \"PC-S3-26 Cat\"), \"PC-S3-26-B\" (category \"PC-S3-26 Cat\") and \"PC-S3-26-C\" (category \"PC-S3-26 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-26-A\" $10.15, \"PC-S3-26-B\" $90.15 and \"PC-S3-26-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Click the Part number column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The order is \"PC-S3-26-B\" $90.15, \"PC-S3-26-C\" $50.15, \"PC-S3-26-A\" $10.15, with a down arrow on Fixed price only."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The order is \"PC-S3-26-A\", \"PC-S3-26-B\", \"PC-S3-26-C\" (A to Z), with an up arrow on Part number.",
+     "Fixed price no longer shows an arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R4, S3-R10, S3-R11",
+  "pictures": [],
+  "basis": [
+   "S3-R4",
+   "S3-R10",
+   "S3-R11"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-27",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Pointing at an unsorted header shows a faint arrow as a hint",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-27 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-27-A\" (category \"PC-S3-27 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-27-A\" $5.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Point the mouse at the Category column header without clicking.",
+   "Move the mouse pointer off the table headers."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A faint arrow shows on the Category header as a hint.",
+     "The list order does not change."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The faint arrow on Category disappears. Only the Part number header shows an arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136",
+  "pictures": [],
+  "basis": [
+   "ARROW-REST"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-09",
+  "cid": 154750,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules shows a loading indicator and cannot be used until loaded",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location that already has several thousand fixed rules (the largest shop has 8,994).",
+   "Use a desktop browser window about 1,600 px wide on a normal office connection.",
+   "This needs a location that already holds thousands of fixed rules: the inventory import cannot set fixed prices, so they cannot be made quickly by hand."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "While the loading indicator shows, click the Category column header.",
+   "While the loading indicator still shows, click the search box.",
+   "Wait until the loading indicator disappears.",
+   "Click the Fixed price column header.",
+   "Scroll to the bottom of the list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A loading indicator shows on the Fixed Rules tab while the rules load."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Nothing happens: the header does not respond and no arrow moves."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Nothing happens: the search box does not take the cursor."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The whole list shows at once, in Part number order, A to Z, with an up arrow on the Part number header."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The highest-priced rule of the location is the first row, with a down arrow on Fixed price."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "No loading indicator shows while you scroll: every rule was loaded when the tab opened."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - needs a location with thousands of fixed rules, which cannot be made by hand",
+  "refs": "SV-10136, S3-R19, S3-R13, S3-R14",
+  "pictures": [],
+  "basis": [
+   "S3-R19",
+   "S3-R13",
+   "S3-R14",
+   "AS-SIZE",
+   "AS-QA"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-10",
+  "cid": 154751,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "An empty Fixed Rules list still shows three sortable headers",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-10 Location\" that has no fixed rules.",
+   "Use a desktop browser window about 1,600 px wide."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Fixed price column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens with no rows and the table's usual empty state.",
+     "The three headers Part number, Category and Fixed price still show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Category header shows an up arrow. The empty state stays."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Fixed price header shows a down arrow. The empty state stays."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-N1",
+  "pictures": [],
+  "basis": [
+   "S3-N1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-11",
+  "cid": 573695,
+  "action": "update",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Every fixed rule shows its category in both Category sort directions",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-S3-11 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have categories named \"PC-S3-11 Alpha\", \"PC-S3-11 Bravo\" and \"PC-S3-11 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-11-A\" (category \"PC-S3-11 Alpha\"), \"PC-S3-11-B\" (category \"PC-S3-11 Bravo\") and \"PC-S3-11-C\" (category \"PC-S3-11 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-11-A\" $5.15, \"PC-S3-11-B\" $6.15 and \"PC-S3-11-C\" $7.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Category column header.",
+   "Click the Category column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow.",
+     "The tab lists the three rules, each with its category."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The three rules show in Category order, A to Z, with \"PC-S3-11 Alpha\" first and \"PC-S3-11 Charlie\" last. No row has an empty Category."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The three rules show in Category order, Z to A, with \"PC-S3-11 Charlie\" first and \"PC-S3-11 Alpha\" last. No row has an empty Category."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12b",
+  "pictures": [],
+  "basis": [
+   "S3-R12b",
+   "T-FIXEDRULE"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-24",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Without 'Settings - Parts' the Pricing page cannot be opened",
+  "preconditions": [
+   "Sign in as a user whose role does not have 'Settings - Parts' (on Roles & Permissions the Parts setting is off), at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a second user whose role has 'Settings - Parts', at the test location (the control)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Look in the Parts group of the Settings menu for Pricing.",
+   "Sign out.",
+   "Sign in as the second user.",
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Pricing cannot be opened: it is not offered in the menu, or opening it shows that access is restricted. No fixed rules show."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The sign-in page shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The second user is signed in."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Pricing page opens for this user (the control: the page itself works)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-N2",
+  "pictures": [],
+  "basis": [
+   "S3-N2"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-25",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed Rules sorts the same for a user without 'See Financial Data'",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts' but not 'See Financial Data', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Use a build that has Tiered Pricing (the Pricing page has a Tiers tab for users with See Financial Data).",
+   "Have categories named \"PC-S3-25 Alpha\", \"PC-S3-25 Bravo\" and \"PC-S3-25 Charlie\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-25-A\" (category \"PC-S3-25 Alpha\"), \"PC-S3-25-B\" (category \"PC-S3-25 Bravo\") and \"PC-S3-25-C\" (category \"PC-S3-25 Charlie\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-25-A\" $30.15, \"PC-S3-25-B\" $70.15 and \"PC-S3-25-C\" $50.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Category column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens on the Fixed Rules tab, the only tab it shows.",
+     "The list is in Part number order, A to Z, and the Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The list is in Category order, A to Z: \"PC-S3-25-A\", \"PC-S3-25-B\", \"PC-S3-25-C\", with an up arrow on Category."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R12, S3-R4",
+  "pictures": [],
+  "basis": [
+   "S3-R12",
+   "S3-R4"
+  ],
+  "held": false
+ },
+ {
+  "key": "S3-28",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > S3 Fixed Rules - sortable columns",
+  "title": "Fixed prices show two decimals and a comma for thousands",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-S3-28 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-S3-28-A\" (category \"PC-S3-28 Cat\") and \"PC-S3-28-B\" (category \"PC-S3-28 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-S3-28-A\" $1,234.50 and \"PC-S3-28-B\" $4.50 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The \"PC-S3-28-A\" row shows its price as $1,234.50 and the \"PC-S3-28-B\" row as $4.50 (two decimals, a comma for thousands)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10387",
+  "pictures": [],
+  "basis": [
+   "SV-10387"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-01",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: Fixed Rules opens with a blue up arrow on Part number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-D-1 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-1-A\" (category \"PC-D-1 Cat\") and \"PC-D-1-B\" (category \"PC-D-1 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-1-A\" $5.15 and \"PC-D-1-B\" $6.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Move the mouse pointer off the table, onto an empty part of the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "Compare the tab with the attached design picture (the After board)."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Part number header shows a small blue up arrow just after its name, like the design. Category and Fixed price show none.",
+     "The three headers are bold and darker than the row text, left to right Part number, Category, Fixed price.",
+     "The open Fixed Rules tab label is blue. The search box and the blue Add fixed rule button sit above the table at the right."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R11, S3-R12",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "DD-01",
+   "S3-R11",
+   "S3-R12"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-02",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: the design's real part numbers sort with numbers compared as numbers",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-D-2 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-D-2 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-2-0067766\" (category \"PC-D-2 Cat\"), \"PC-D-2-020-901\" (category \"PC-D-2 Cat\"), \"PC-D-2-10GW\" (category \"PC-D-2 Cat\"), \"PC-D-2-109Y/CB-3840\" (category \"PC-D-2 Cat\"), \"PC-D-2-10953464\" (category \"PC-D-2 Cat\"), \"PC-D-2-11133EA\" (category \"PC-D-2 Cat\") and \"PC-D-2-111165\" (category \"PC-D-2 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-2-0067766\" $1.15, \"PC-D-2-020-901\" $2.15, \"PC-D-2-10GW\" $3.15, \"PC-D-2-109Y/CB-3840\" $4.15, \"PC-D-2-10953464\" $5.15, \"PC-D-2-11133EA\" $6.15 and \"PC-D-2-111165\" $7.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Part number column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The rows are in this order: \"PC-D-2-10GW\", \"PC-D-2-020-901\", \"PC-D-2-109Y/CB-3840\", \"PC-D-2-11133EA\", \"PC-D-2-0067766\", \"PC-D-2-111165\", \"PC-D-2-10953464\" (each number inside a part number counts as a whole number: 10, 20, 109, 11133, 67766, 111165, 10953464).",
+     "The Part number header shows an up arrow."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The order turns round: \"PC-D-2-10953464\", \"PC-D-2-111165\", \"PC-D-2-0067766\", \"PC-D-2-11133EA\", \"PC-D-2-109Y/CB-3840\", \"PC-D-2-020-901\", \"PC-D-2-10GW\", with a down arrow on Part number."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R6",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png",
+   "build/founder-mode/price-category/pictures/behaviour-board.png"
+  ],
+  "basis": [
+   "DD-02",
+   "S3-R6",
+   "CMP-NUM"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-03",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: the design's real part numbers sort in the design's order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at a location named \"PC-D-3 Location\" that has no fixed rules except the ones below (fixed rules belong to one location).",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-D-3 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-3-0067766\" (category \"PC-D-3 Cat\"), \"PC-D-3-020-901\" (category \"PC-D-3 Cat\"), \"PC-D-3-10GW\" (category \"PC-D-3 Cat\"), \"PC-D-3-109Y/CB-3840\" (category \"PC-D-3 Cat\"), \"PC-D-3-10953464\" (category \"PC-D-3 Cat\"), \"PC-D-3-11133EA\" (category \"PC-D-3 Cat\") and \"PC-D-3-111165\" (category \"PC-D-3 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-3-0067766\" $1.15, \"PC-D-3-020-901\" $2.15, \"PC-D-3-10GW\" $3.15, \"PC-D-3-109Y/CB-3840\" $4.15, \"PC-D-3-10953464\" $5.15, \"PC-D-3-11133EA\" $6.15 and \"PC-D-3-111165\" $7.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The rows are in the order the design's After board draws: \"PC-D-3-0067766\", \"PC-D-3-020-901\", \"PC-D-3-10GW\", \"PC-D-3-109Y/CB-3840\", \"PC-D-3-10953464\", \"PC-D-3-11133EA\", \"PC-D-3-111165\".",
+     "The Part number header shows an up arrow."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 5)",
+  "refs": "SV-10136, S3-R6",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png",
+   "build/founder-mode/price-category/pictures/behaviour-board.png"
+  ],
+  "basis": [
+   "DD-02",
+   "S3-R6"
+  ],
+  "held": true
+ },
+ {
+  "key": "D-04",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: long part numbers and category names stay inside their columns",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,440 px wide.",
+   "Have categories named \"PC-D-4 A very long category name with several words in it for wrapping\" and \"PC-D-4 Ünïcødé & spécial (chars) ‘quotes’\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-4-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\" (category \"PC-D-4 A very long category name with several words in it for wrapping\") and \"PC-D-4-Ø/ß&#'%+=@!\" (category \"PC-D-4 Ünïcødé & spécial (chars) ‘quotes’\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-4-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\" $12.15 and \"PC-D-4-Ø/ß&#'%+=@!\" $13.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Scroll the list until both rows show."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Each long part number and category name stays inside its own column (it wraps or is cut short with an ellipsis); no text runs over the next column.",
+     "The special characters show exactly as typed.",
+     "The Fixed price column keeps its place and both prices show in full."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-11258",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "DD-04"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-05",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: the headers stay put when the sort or the search changes",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,440 px wide.",
+   "Compare in the same sitting: the same location, the same user, the same window size, and the app and browser time zones left as they are. Take a screenshot of both sides of each comparison (after step 3, and after each later step) to compare the header positions.",
+   "Have a category named \"PC-D-5 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-5-A\" (category \"PC-D-5 Cat\") and \"PC-D-5-B\" (category \"PC-D-5 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-5-A\" $5.15 and \"PC-D-5-B\" $6.15 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab.",
+   "Click the Fixed price column header.",
+   "Type PC-D-5- in the search box.",
+   "Clear the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "Note where each of the three headers starts on screen."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The rows reorder. Each header starts at the same place as before: nothing moves sideways."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The list narrows to the two rules. The headers and columns stay where they were."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Every rule shows again. The headers and columns stay where they were."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-10136, S3-R10",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "DD-05",
+   "S3-R10"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-06",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: Fixed Rules shows the columns drawn on the Tiered Pricing board",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Use a build that has Tiered Pricing (the Pricing page has a Tiers tab).",
+   "Have a category named \"PC-D-6 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-6-A\" (category \"PC-D-6 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-6-A\" $12.50 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "Compare the tab with the attached Tiered Pricing picture.",
+     "The table has four columns: Part Number, Description, Category and Fixed Price, with the prices lined up on the right and an information icon beside the Fixed Price header.",
+     "Part numbers show in bold."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
+  "refs": "SV-11258",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/tiered-pricing-fixed-rules-tab.png"
+  ],
+  "basis": [
+   "DD-03"
+  ],
+  "held": true
+ },
+ {
+  "key": "D-07",
+  "cid": null,
+  "action": "create",
+  "folder_path": "Founder Mode (September 2026) > Price/Category > Design — how it looks",
+  "title": "Design: part numbers show in a fixed-width font",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings - Parts', at the test location.",
+   "Use a desktop browser window about 1,600 px wide.",
+   "Have a category named \"PC-D-7 Cat\".",
+   "Have inventory parts at this location, each in its category: \"PC-D-7-111165\" (category \"PC-D-7 Cat\") and \"PC-D-7-10GW\" (category \"PC-D-7 Cat\").",
+   "Have a fixed rule at this location for each of these parts, at the price shown: \"PC-D-7-111165\" $7.81 and \"PC-D-7-10GW\" $1.40 (make each one with Add fixed rule on the Fixed Rules tab: pick the category, pick the part, type the fixed price, click Save & close)."
+  ],
+  "steps": [
+   "Open Settings.",
+   "Click Pricing in the Parts group of the Settings menu.",
+   "Click the Fixed Rules tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Pricing page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Fixed Rules tab opens and lists this location's fixed rules, with the columns Part number, Category and Fixed price.",
+     "The part numbers show in a fixed-width (typewriter-style) font, slightly smaller than the category and price text, as on the attached design picture."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
+  "refs": "SV-11258",
+  "pictures": [
+   "build/founder-mode/price-category/pictures/fixed-rules-board.png"
+  ],
+  "basis": [
+   "DD-04"
+  ],
+  "held": true
+ }
+]

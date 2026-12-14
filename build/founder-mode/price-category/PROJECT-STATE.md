@@ -1,6 +1,17 @@
 # Founder Mode → Price/Category (Settings sorting) — PROJECT-STATE
 
 ## CURRENT STATE — 14 Dec 2026 (read this first)
+- **DONE 14 Dec 2026: full pass written to TMS** (`tms-2026-12-14/write_tms_pc.py`, `write-result-2026-12-14.json`, ops log
+  `ops-write-2026-12-14.jsonl`). Folder https://tms.shopview.com/projects/1/library?section=20438 (currency note 12/14/2026):
+  S3 Fixed Rules 20467 = 28 cases (13 rewritten C154742-C154751, C573695-C573697; 15 new C10006496-C10006510); "Design — how it looks"
+  10000230 = 7 new (C10006511-C10006517); "Not in this release - moved to Tiered Pricing" 10000231 holds sections 20465 (15) and 20466 (9),
+  moved whole with POST /sections/{id}/move (PATCH ignores parent_id). Every case read back: 0 mismatches. Readiness: 35 cases, 0 hard
+  problems. No run written: no Pricing run of ours; the 50 nightly "include all" runs belong to GitHub Actions (Rule 47).
+- Question page https://claude.ai/artifact/DLRzrW9RzvJgE97bgj5Rek: 9 questions (8 and 9 = tech plan vs PRD v23, Rule 144), 6 held cases.
+  Not yet shared with Chris Ward.
+- Coverage: `DESIGN-COVERAGE-2026-12-14.md` (Tiered Pricing PRD read 100%, v0.19 10 Dec 2026, no case change);
+  `DESIGN-DIVERGENCE-REGISTER.json` (11 rows; 7 close when the page is shared); `TICKET-LEDGER.json` + `TICKET-SWEEP.json` (9 tickets,
+  sweep exit 0, PRD v23 still current at the write).
 - **Full pass started 14 Dec 2026** (QA lead: "Pricing: Full pass (Recommended)").
 - **Scope ruling, QA lead 14 Dec 2026: "Fixed Rules; park other 24 (Recommended)".** The Tiered Pricing PRD (Confluence 938213378 v38,
   16 Nov 2026) says: "Sorting for the Matrices and Categories lists is built here (S6-R6, S7-R4). Fixed Rules sorting stays on SV-11258 and

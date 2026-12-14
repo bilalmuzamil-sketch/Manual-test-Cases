@@ -1,0 +1,42 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Story 3 (Fixed Rules)",
+ "title": "Does going to the Tiers tab and back keep the Fixed Rules sort?",
+ "stem": "This PRD says switching to the Pricing Matrices tab and back keeps the Fixed Rules sort. With Tiered Pricing the page has a third tab, Tiers, and opens on it. Does a trip to Tiers and back keep the sort too?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes. Any tab switch on the Pricing page keeps each tab's own sort.",
+   "rec": true,
+   "why": "this PRD's Terminology calls moving between tabs while staying on the page a tab switch, \"neither a reload in place nor a fresh open\", in which \"each tab keeps its own sort\"; Tiers is one more tab on the same page."
+  },
+  {
+   "k": "b",
+   "t": "No. Going to Tiers counts as leaving: Fixed Rules goes back to Part number A to Z.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S3-R12c: \"Switching to the Pricing Matrices tab and back keeps this tab's sort.\" Tiered Pricing PRD S6-R11: \"Settings › Pricing has Tiers, Matrices and Fixed Rules tabs, replacing today's Pricing matrices and Fixed rules tabs. It opens on the Tiers tab.\" Our test for the Matrices tab follows this PRD and is not held; the test for the Tiers tab waits for your answer.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R12c and Terminology; Tiered Pricing PRD (Confluence, last changed 10 Dec 2026) S6-R11",
+ "waiting": 1,
+ "n": 3,
+ "pictures": [
+  {
+   "src": "img/q02-tiered-pricing-tabs.png",
+   "board": "Tiered Pricing design, board 10.12 \"Click the Fixed Rules tab\""
+  }
+ ],
+ "held_cases": [
+  "C10006503"
+ ],
+ "held_keys": [
+  "S3-21"
+ ]
+}

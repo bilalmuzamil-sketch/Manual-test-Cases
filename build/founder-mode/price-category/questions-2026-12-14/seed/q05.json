@@ -1,0 +1,46 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Story 3 (Fixed Rules)",
+ "title": "In what order should the design's real part numbers sort?",
+ "stem": "The design's \"after\" board and its \"numbers compare as numbers\" board sort the shop's real part numbers in an order that does not follow the PRD's rule exactly. Which order is right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The PRD's rule: every number inside a part number counts as a whole number, so the order is 10GW, 020-901, 109Y/CB-3840, 11133EA, 0067766, 111165, 10953464.",
+   "rec": true,
+   "why": "S3-R6 says numbers inside a part number compare as numbers (BRK-9, BRK-10, BRK-100); by that rule 020-901 (20) comes before 0067766 (67,766), and 11133EA (11,133) before 10953464 (10,953,464). The design's own note gives the rule but the drawn order breaks it in two places."
+  },
+  {
+   "k": "b",
+   "t": "The design's order: 0067766, 020-901, 10GW, 109Y/CB-3840, 10953464, 11133EA, 111165 (please say the rule behind it, for example how leading zeros and long numbers count).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S3-R6: \"Part number sorts alphabetically, ignores whether letters are upper case or lower case, and compares numbers inside a part number as numbers: BRK-9, then BRK-10, then BRK-100.\" The design's after board draws 0067766, 020-901, 10GW, 109Y/CB-3840, 10953464, 11133EA, 111165, and its \"numbers compare as numbers\" board draws 10GW, 109Y/CB-3840, 10953464, 11133EA, 111165. Both put 10953464 before 11133EA, and the after board puts 0067766 before 020-901. Our test follows the PRD; a test for the design's order waits for your answer.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R6; design boards \"Fixed rules - before and after\" and \"The three rules that bite\"",
+ "waiting": 1,
+ "n": 5,
+ "pictures": [
+  {
+   "src": "img/q05-design-after-order.png",
+   "board": "Design (Settings Pricing and Categories Sorting): Fixed rules board, after"
+  },
+  {
+   "src": "img/q05-design-numbers-compare.png",
+   "board": "Design (Settings Pricing and Categories Sorting): numbers compare as numbers"
+  }
+ ],
+ "held_cases": [
+  "C10006513"
+ ],
+ "held_keys": [
+  "D-03"
+ ]
+}

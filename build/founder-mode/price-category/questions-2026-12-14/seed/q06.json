@@ -1,0 +1,54 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Story 3 (Fixed Rules)",
+ "title": "Which drawing of the Fixed Rules table is right?",
+ "stem": "This PRD's design and the Tiered Pricing design draw the Fixed Rules table differently. Which one should the tab match?",
+ "options": [
+  {
+   "k": "a",
+   "t": "This PRD and its design: three columns (Part number, Category, Fixed price), with the search box and Add fixed rule above the table; nothing else on the tab changes. Header capitals as the design system shows them are fine, and the part numbers' fixed-width font in the design is a drawing detail, not a change.",
+   "rec": true,
+   "why": "Story 3 says \"No new screen or control\", and the Tiered Pricing PRD (S6-R11) says \"The Fixed Rules tab lists only fixed rules, as today\"; its board 10.12 is a step in another flow that shows the page around the tab."
+  },
+  {
+   "k": "b",
+   "t": "The Tiered Pricing drawing: add a Description column, prices on the right with an information icon, part numbers in bold (please say whether Description sorts).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "As a, but part numbers do show in a fixed-width font, as this PRD's design draws them.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "This PRD names three sortable columns (S3-R1 to S3-R3: Part number, Category, Fixed price) and its design draws them, with part numbers in a fixed-width font and the headers and button in capitals (\"Part Number\", \"Fixed Price\", \"Add Fixed Rule\"). The Tiered Pricing design's board 10.12 draws the tab with four columns (Part Number, Description, Category, Fixed Price), prices lined up on the right with an information icon, part numbers in bold, and no search box or Add button. Our tests follow this PRD; two tests for the designs' versions (the Tiered Pricing columns, and the fixed-width font) wait for your answer.",
+ "where": "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R1 to S3-R3 and Story 3 \"Design\"; Tiered Pricing PRD (Confluence, last changed 10 Dec 2026) S6-R11; Tiered Pricing design, board 10.12 \"Click the Fixed Rules tab\"",
+ "waiting": 2,
+ "n": 6,
+ "pictures": [
+  {
+   "src": "img/q06-design-after.png",
+   "board": "Design (Settings Pricing and Categories Sorting): Fixed rules board, after"
+  },
+  {
+   "src": "img/q06-tiered-pricing-fixed-rules.png",
+   "board": "Tiered Pricing design, board 10.12 \"Click the Fixed Rules tab\""
+  }
+ ],
+ "held_cases": [
+  "C10006516",
+  "C10006517"
+ ],
+ "held_keys": [
+  "D-06",
+  "D-07"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "area": "Fixed Rules sorting (Settings › Pricing)",
+ "story": "Epic",
+ "title": "The epic still says rules for parts with no category are listed",
+ "stem": "The epic's description says the lists sort \"including fixed rules for parts with no category\", but this PRD says those rules are not listed in this release. Should the epic's description change?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes. The PRD is right: rules whose part has no category are not listed in this release (that is SV-10403); I will update the epic's description.",
+   "rec": true,
+   "why": "S3-R12b says so plainly and was updated on 14 Oct 2026 after QA's questions, SV-10403 holds the work, and the bug SV-10445 says it was deferred by Product (\"not this release\")."
+  },
+  {
+   "k": "b",
+   "t": "No. Those rules should be listed in this release.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Epic SV-11258: \"Categories, Pricing Matrices and Fixed Rules lists sort alphabetically and by their columns, including fixed rules for parts with no category.\" PRD S3-R12b: \"The tab lists only fixed rules whose part has a category, as it does today. A fixed rule whose part has no category is not listed\". Our tests follow the PRD; none is held.",
+ "where": "Epic SV-11258 description; PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23, 14 Oct 2026) S3-R12b; SV-10403; SV-10445",
+ "waiting": 0,
+ "n": 7,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}
