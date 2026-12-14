@@ -3797,3 +3797,72 @@ sheet, even when the PRD is clear.
 2. Where the PRD is clear, the cases follow the PRD and are not held; the question says "Our test follows the spec". Where the PRD is silent or
    ambiguous, Rules 58/96 still apply (the case is held).
 3. Every pass that reads a tech plan lists its contradictions and the question number each became.
+
+## 145 · THE RELEASE CALENDAR IS CHECKED EVERY WEEKDAY; A FEATURE WHOSE PRD, DESIGN AND EPIC ARE ALL LINKED GETS ITS TEST CASES BUILT (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026: *"make a permanent rule that ... you must at least check ONCE daily to see if any of the feature
+appearing under the column A with the header "Feature" if they appear with Blue/Linked PRD/Des/Epic (all three should be linked/blue) that
+warrants us to start creating the test cases for them"*. Recorded on his "Yes" to the wording put to him, with his answers: "Build, then ask",
+"Use those defaults", "Weekdays, morning", "From the PRD page".
+
+1. **Where:** Google Drive file 1wJgvcjCCId6MNmPzm1_Dzg7XUbMWRYvB ("Release Calendar and Resource Allocation.xlsx"), tab "Release Calendar",
+   column A "Feature" (header row 7 on 14 Dec 2026). Parser: `build/release-calendar-watch/rc_parse.py`.
+2. **When:** at least once every weekday, 8:43 AM Asia/Karachi, by a scheduled task into this session.
+3. **Ready:** a feature is ready when its column-A text has all three source words (prd or spec, des or design, epic or jira) as blue links.
+   The 18 features ready on 14 Dec 2026 are the baseline (`build/release-calendar-watch/BASELINE-2026-12-14.json`) and get NO automatic suite.
+   A feature that becomes ready later starts a suite; each check updates the baseline so nothing starts twice.
+4. **Sources:** the Excel file keeps only the first link of a cell (the PRD), so the design and epic links are taken from the PRD page; only if
+   the PRD does not link them is the QA lead asked. Column D ("Tech") "Plan" link = the tech plan, read in full; none = the cases are built and
+   the QA lead is asked for the tech plan afterwards (Rule 30).
+5. **Build, then ask:** every case-creation rule applies unchanged (every source read in full, the whole design driven, ticket sweep, readiness
+   check, case format). Standing defaults for automatically started suites: no "Exact quotes / References from Design" block (pictures still
+   attached, ticket and PRD codes in References), PO questions on a claude.ai question page (Artifact). The session STOPS before any TMS write
+   and asks the QA lead once per feature (case count, question page, held cases); Rules 6 and 142 are not changed.
+6. **Questions to the QA lead** before case creation, whether the suite was started by this check or by his request, follow Rule 139 (what it is
+   about, what each answer leads to, my recommendation first).
+7. A feature squad named with the "FM" prefix goes under the Founder Mode folder (Rule 148).
+
+## 146 · PRODUCTION IS THE REFERENCE FOR HOW THE APP WORKS TODAY — USED FOR EVERY DESIGN COMPARISON AND EVERY PO QUESTION, NEVER FOR AN EXPECTED RESULT (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026: *"here is the production link and user password to see how it currently behaves in production environment
+just in case any question requires a reference from the production for anything. Make it a permanent rule to must USE it while seeing the design
+when you need a comparison for anything like asking question to PO or anything else besides that."* Recorded on his "Yes".
+
+1. Production: https://app.shopview.com/login. The sign-in is kept ONLY in /tmp (/tmp/sv-prod/creds.json, chmod 600), never committed, never
+   written in a file of this public repo; if it is missing, ask the QA lead again. A new sign-in may end that user's other session.
+2. **Must use it** whenever a PO question is written and whenever the design or PRD is compared with how the app works today: open the same
+   screen on production, record the screen, date and what it shows, and attach it to the question as a reference.
+3. **Look only:** nothing is created or changed on production; if a comparison needs data it does not have, ask the QA lead first.
+4. Production never supplies an expected result (Rules 57/113). If it differs from the sources, that is a PO question, never a case edit.
+5. Lane: the case-creation session does not run case steps on production or any build; that is the Build Verification session's work.
+
+## 147 · ZERO BUG LEAKS — FIVE CHECKS ON EVERY SUITE, LEARNED FROM SV-14088, SV-14111 AND SV-14094 (all projects, permanent)
+
+Asked by the QA lead, 14 Dec 2026 (*"what is your learning/take away from this to ensure that such bug leaks never happen?"*); recorded on his
+"Yes". Analysis: `build/founder-mode/internal-work-orders/LEAK-ANALYSIS-2026-12-14.md`; lesson L-25.
+
+1. **Saving with nothing changed:** every dialog or field that saves a value gets a case that saves it with nothing changed or with the value
+   already saved (e.g. Change Customer to the same customer). Expected: no error and no change, unless the source says otherwise; a silent
+   source is a PO question.
+2. **Every one-way change has a way back:** for each state change a feature adds (flag on/off, internal/billable, convert, close, archive),
+   write down how a user reverses it. If the sources give none, it is a PO question BEFORE the cases are written, and the way back the PO names
+   gets its own case.
+3. **A new status or label is checked on every surface, in the new state:** screens, lists, filters, reports, print, PDF, email, portal, exports
+   and Open API (Rule 40), each tested with a record in the state the feature introduces (e.g. Closed), not only in the states that existed before.
+4. **"Unchanged" is checked in the new states too:** a source line saying a surface is unchanged is tested with records in every state the
+   feature adds.
+5. **A PRD decision that conflicts with a PRD requirement** goes on the PO sheet (as Rule 144 does for the tech plan), even when one side looks clear.
+6. Preconditions and steps are never assumed or invented: each is traced to the PRD, the design, or the product's own labels in the ShopView
+   repository (`/home/user/shopview` when cloned); anything that cannot be traced becomes a question. The repository never supplies an expected
+   result (Rules 57/96). Each pass report ticks the five checks.
+
+## 148 · A FEATURE SQUAD WITH THE "FM" PREFIX GOES UNDER THE FOUNDER MODE FOLDER IN TMS (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026: *"any test cases which you create for a feature SQUAD which starts with a prefix FM, the test cases related
+to that should go under a separate folder of FOUNDER MODE"* — https://tms.shopview.com/projects/1/library?section=20434 ("Founder Mode
+(September 2026)").
+
+1. The feature's own folder is a direct child of section 20434, named like its neighbours: the feature name, and the date it was written when
+   that helps (e.g. "Internal Work order (11/12/2026)", "Ship To"); its subfolders sit under it.
+2. A feature without the "FM" prefix keeps its own top-level folder (e.g. "Work Order / Scheduler Relationship (12/14/2026)").
+3. Before creating the folder, look for an existing one for the same feature under 20434 (e.g. 20438 "Price/Category") and use it.

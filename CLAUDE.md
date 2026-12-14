@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–144** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–148** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -146,6 +146,18 @@ These are stated here **in full** because a session that gets only this far must
   (117) when that makes them easier to run. Read Rule 143 in `build/rules/RULES-61-96.md`.
 - **🔴 EVERY TECH-PLAN-VS-PRD CONTRADICTION GOES ON THE PO SHEET, EVEN WHEN THE PRD IS CLEAR (144, 3 Dec 2026, PERMANENT).** Cases follow a
   clear PRD and are not held; the question still goes on the sheet. Read Rule 144 in `build/rules/RULES-61-96.md`.
+- **🔴 THE RELEASE CALENDAR IS CHECKED EVERY WEEKDAY (145, 14 Dec 2026, PERMANENT).** 8:43 AM Asia/Karachi: column A "Feature" of the
+  Release Calendar file; a feature whose prd, des and epic are ALL blue links (and not in `build/release-calendar-watch/BASELINE-2026-12-14.json`)
+  gets its suite built under every case rule (column D "Plan" = tech plan, else ask later; PO questions on a claude.ai question page; no quotes
+  block), then I STOP and ask before any TMS write. Read Rule 145 in `build/rules/RULES-61-96.md`.
+- **🔴 PRODUCTION IS THE REFERENCE FOR TODAY'S BEHAVIOUR (146, 14 Dec 2026, PERMANENT).** Every PO question and every design comparison is
+  checked on production (sign-in in /tmp only, never committed), look only, screen and date recorded; production never supplies an expected result.
+- **🔴 ZERO BUG LEAKS — FIVE CHECKS ON EVERY SUITE (147, 14 Dec 2026, PERMANENT; L-25).** Save with nothing changed; a way back for every one-way
+  change; a new status on every surface in the new state; "unchanged" checked in the new states; a PRD decision that conflicts with a requirement
+  goes to the PO. Preconditions and steps are traced to the PRD, design or the ShopView repository's labels, never assumed; I stay in the
+  case-creation lane (no live step runs — that is Build Verification's).
+- **🔴 "FM" FEATURE SQUADS GO UNDER THE FOUNDER MODE FOLDER (148, 14 Dec 2026, PERMANENT).** TMS section 20434 "Founder Mode (September 2026)";
+  the feature's folder is a direct child, named like its neighbours; reuse an existing one.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.
