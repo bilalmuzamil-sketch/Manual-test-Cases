@@ -1,0 +1,181 @@
+{
+ "o": {
+  "customer": "10 Trucking",
+  "wo": "547a3f20-7f86-4b39-9fce-50d880c41b30",
+  "inv": [
+   201,
+   {
+    "invoice_id": "8f6694ca-bad5-4a40-814f-423c401a7d65",
+    "customer_account_id": "b2921470-c5bd-4773-a7fc-45dcf7ab6ee4",
+    "auto_paid": false,
+    "auto_paid_credit_id": null,
+    "auto_paid_credit_amount": 0,
+    "auto_paid_deposit_amount": 0,
+    "auto_apply_status": null,
+    "remaining_balance": 350
+   }
+  ],
+  "afterInvoice": {
+   "number": "S2-43758",
+   "status": "Invoiced",
+   "inv": true
+  },
+  "acct": "b2921470-c5bd-4773-a7fc-45dcf7ab6ee4",
+  "row": {
+   "id": "5d894349-0a46-4e51-a379-05b8a6fe52f0",
+   "balance": 350,
+   "n": "S2-43758"
+  },
+  "pay": [
+   201,
+   "{\"data\":{\"id\":\"ed39e74d-fdfd-4f21-8859-ae9265eccfb6\",\"bookkeepingSyncDeferred\":false}}"
+  ],
+  "afterPay": {
+   "number": "S2-43758",
+   "status": "Paid",
+   "inv": true
+  },
+  "pid": "ed39e74d-fdfd-4f21-8859-ae9265eccfb6",
+  "rev": [
+   422,
+   "{\"errors\":[{\"paymentReversalReasonRequired\":\"Enter the reason for reversing this payment.\"}]}"
+  ],
+  "afterReverse": {
+   "number": "S2-43758",
+   "status": "Paid",
+   "inv": true
+  },
+  "invoicesAfterReverse": [
+   {
+    "n": "S2-43758",
+    "status": "paid",
+    "id": "8f6694ca-bad5-4a40-814f-423c401a7d65"
+   }
+  ],
+  "addLine": [
+   409,
+   "{\"errors\":[{\"error\":\"Lines cannot be added to an invoiced or paid work order.\"}]}"
+  ],
+  "afterAdd": {
+   "number": "S2-43758",
+   "status": "Paid",
+   "inv": true
+  }
+ },
+ "log": [
+  {
+   "m": "GET",
+   "p": "/api/customers?limit=40",
+   "status": 200,
+   "body": "{\"data\":{\"collection\":[{\"id\":\"70ccb9ae-a766-4572-a083-3fcf2a718a15\",\"name\":\"  ZZBREAK <b>bold</b> \\\"q\\\" & 'x' Superlongunbrokencustomernamewithoutanyspacesatalltotestoverflowandtruncationbehaviouroncardsandheaders\",\"address_1\":null,\"address_2\":null,\"state_or_province\":null,\"postal_code\":null,\"city\":null,\"telephone\":null,\"notes\":null,\"pin_notes\":0,\"sales_rep_first_name\":null,\"sales_rep_last_name\":null,\"sales_rep_id\":null,\"website\":null,\"shop_supplies_charge\":null,\"max_shop_supplies_charge\":null,\"credit_term\":\"COD\",\"organization_id\":\"d55bc308-e61a-438d-b5f1-c7a73c89d49f\",\"ibs\":null,\"labour_type_"
+  },
+  {
+   "m": "GET",
+   "p": "/api/customers/view/72ccef1e-6cf2-4910-a5c6-3e20cbac7e73",
+   "status": 200,
+   "body": "{\"data\":{\"company\":{\"id\":\"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73\",\"name\":\"10 Trucking\",\"address_1\":null,\"address_2\":null,\"state_or_province\":null,\"city\":null,\"postal_code\":null,\"telephone\":\"(403) 555 - 0110\",\"notes\":null,\"pin_notes\":false,\"sales_rep_first_name\":null,\"sales_rep_last_name\":null,\"sales_rep_id\":null,\"website\":null,\"shop_supplies_charge\":0,\"max_shop_supplies_charge\":null,\"min_shop_supplies_charge\":null,\"credit_term\":\"Net 30\",\"organization_id\":\"d55bc308-e61a-438d-b5f1-c7a73c89d49f\",\"ibs\":null,\"labour_type_id\":null,\"require_po\":false,\"country_code\":\"US\",\"tax_exempt_local\":false,\"tax_ex"
+  },
+  {
+   "m": "GET",
+   "p": "/api/vehicles?company_id=72ccef1e-6cf2-4910-a5c6-3e20cbac7e73",
+   "status": 200,
+   "body": "{\"data\":{\"collection\":[{\"id\":\"00052898-8ce9-4bf4-b0be-c3644db57f29\",\"year\":\"2020\",\"engine_hours\":120,\"vin\":\"SVEWU82M5ETEJFWFA\",\"vehicle_maker_id\":\"a41400f2-eceb-42c2-a2b6-23ab9502f90b\",\"vehicle_model_id\":\"6b75ddd9-0ca4-427d-bdbf-7de30ede268b\",\"vehicle_type_id\":null,\"vehicleTypeName\":null,\"mileage\":123456,\"licence_plate\":\"KVQ-2870\",\"unit\":null,\"color\":null,\"created_on\":\"2024-12-28 21:25:18\",\"notes\":null,\"trim\":\"\",\"engine\":\"\",\"drivetrain\":\"\",\"pin_notes\":false,\"vehicle_make\":\"Ford\",\"vehicle_model\":\"Transit\",\"companies\":[],\"deletable\":false},{\"id\":\"0005b6a1-a2a0-4c22-a461-bc58e2d17c1b\",\"year\":\"202"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/create",
+   "status": 201,
+   "body": "{\"data\":{\"work_order_id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\"}}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/547a3f20-7f86-4b39-9fce-50d880c41b30/lines/create-from-canned-line",
+   "status": 201,
+   "body": "{\"data\":{\"line_id\":\"470a8572-9ad8-4aa6-9415-4298df9dd003\",\"warning\":null}}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/change-mileage",
+   "status": 201,
+   "body": "{\"data\":{\"work_order_id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\"}}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/lines/change-story",
+   "status": 201,
+   "body": "{\"data\":{\"line_id\":\"470a8572-9ad8-4aa6-9415-4298df9dd003\"}}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/lines/change-status",
+   "status": 200,
+   "body": "{\"data\":[]}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/change-status",
+   "status": 400,
+   "body": "{\"errors\":[{\"error\":\"Complete work order cannot change its status again.\"}]}"
+  },
+  {
+   "m": "POST",
+   "p": "/api/invoices/create",
+   "status": 201,
+   "body": "{\"data\":{\"invoice_id\":\"8f6694ca-bad5-4a40-814f-423c401a7d65\",\"customer_account_id\":\"b2921470-c5bd-4773-a7fc-45dcf7ab6ee4\",\"auto_paid\":false,\"auto_paid_credit_id\":null,\"auto_paid_credit_amount\":0,\"auto_paid_deposit_amount\":0,\"auto_apply_status\":null,\"remaining_balance\":350}}"
+  },
+  {
+   "m": "GET",
+   "p": "/api/work-orders/view/547a3f20-7f86-4b39-9fce-50d880c41b30",
+   "status": 200,
+   "body": "{\"data\":{\"work_order\":{\"deletable\":false,\"deletable_reason\":\"Work order with an invoice cannot be deleted. Please reverse the invoice first.\",\"editable\":false,\"id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\",\"number\":\"S-43758\",\"display_number\":\"S2-43758\",\"engine_hours\":null,\"tax\":{\"id\":\"0c47b1fb-38bb-4788-8719-6900c365e34c\",\"name\":\"Exempt\",\"isEnabledLabor\":false,\"isEnabledParts\":false,\"isEnabledShopSupplies\":false,\"isDefault\":false,\"isDeletable\":false,\"rates\":[{\"id\":\"55411fe5-4f75-41fb-bd65-255df8dfba0a\",\"name\":\"Exempt\",\"percentage\":0,\"amount\":0}],\"rateTotal\":0,\"amountTotal\":0},\"time_estimate\":\"0.0"
+  },
+  {
+   "m": "GET",
+   "p": "/api/customer-account/list-unpaid-transaction?accountId=b2921470-c5bd-4773-a7fc-45dcf7ab6ee4&openOnly=true",
+   "status": 200,
+   "body": "{\"data\":{\"response\":{\"collection\":[{\"id\":\"2ffb00f9-99d4-4b57-94a4-063d90d2b1cf\",\"customer_account_id\":\"b2921470-c5bd-4773-a7fc-45dcf7ab6ee4\",\"date\":\"2026-11-13 09:58:30\",\"due_date\":\"2026-12-13 09:58:30\",\"description\":null,\"amount\":100,\"balance\":100,\"type\":\"invoice\",\"type_label\":\"Invoice\",\"status\":\"unpaid\",\"status_label\":\"Unpaid\",\"invoice_number\":\"S-40221\",\"ledger_mismatch\":false,\"invoice_display_number\":\"S2-40221\",\"credit_display_number\":null,\"reference_id\":\"772cdcf6-6a0c-484b-9acf-ff6484c00289\",\"payment_method\":null,\"payment_method_label\":null,\"work_order_id\":\"dd5f8bdb-579e-4eff-800c-0d8cf4c2"
+  },
+  {
+   "m": "POST",
+   "p": "/api/customer-account/create-customer-payment",
+   "status": 201,
+   "body": "{\"data\":{\"id\":\"ed39e74d-fdfd-4f21-8859-ae9265eccfb6\",\"bookkeepingSyncDeferred\":false}}"
+  },
+  {
+   "m": "GET",
+   "p": "/api/work-orders/view/547a3f20-7f86-4b39-9fce-50d880c41b30",
+   "status": 200,
+   "body": "{\"data\":{\"work_order\":{\"deletable\":false,\"deletable_reason\":\"Paid work order cannot be deleted.\",\"editable\":false,\"id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\",\"number\":\"S-43758\",\"display_number\":\"S2-43758\",\"engine_hours\":null,\"tax\":{\"id\":\"0c47b1fb-38bb-4788-8719-6900c365e34c\",\"name\":\"Exempt\",\"isEnabledLabor\":false,\"isEnabledParts\":false,\"isEnabledShopSupplies\":false,\"isDefault\":false,\"isDeletable\":false,\"rates\":[{\"id\":\"55411fe5-4f75-41fb-bd65-255df8dfba0a\",\"name\":\"Exempt\",\"percentage\":0,\"amount\":0}],\"rateTotal\":0,\"amountTotal\":0},\"time_estimate\":\"0.00\",\"start_date\":\"2026-12-14 16:00:19\",\"end_da"
+  },
+  {
+   "m": "POST",
+   "p": "/api/customer-account/reverse-customer-payment",
+   "status": 422,
+   "body": "{\"errors\":[{\"paymentReversalReasonRequired\":\"Enter the reason for reversing this payment.\"}]}"
+  },
+  {
+   "m": "GET",
+   "p": "/api/work-orders/view/547a3f20-7f86-4b39-9fce-50d880c41b30",
+   "status": 200,
+   "body": "{\"data\":{\"work_order\":{\"deletable\":false,\"deletable_reason\":\"Paid work order cannot be deleted.\",\"editable\":false,\"id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\",\"number\":\"S-43758\",\"display_number\":\"S2-43758\",\"engine_hours\":null,\"tax\":{\"id\":\"0c47b1fb-38bb-4788-8719-6900c365e34c\",\"name\":\"Exempt\",\"isEnabledLabor\":false,\"isEnabledParts\":false,\"isEnabledShopSupplies\":false,\"isDefault\":false,\"isDeletable\":false,\"rates\":[{\"id\":\"55411fe5-4f75-41fb-bd65-255df8dfba0a\",\"name\":\"Exempt\",\"percentage\":0,\"amount\":0}],\"rateTotal\":0,\"amountTotal\":0},\"time_estimate\":\"0.00\",\"start_date\":\"2026-12-14 16:00:19\",\"end_da"
+  },
+  {
+   "m": "GET",
+   "p": "/api/invoices/list?pagination[page]=1&pagination[rowsPerPage]=100",
+   "status": 200,
+   "body": "{\"data\":{\"collection\":[{\"id\":\"8f6694ca-bad5-4a40-814f-423c401a7d65\",\"invoice_number\":\"S-43758\",\"status\":\"paid\",\"work_order_id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\",\"customer_id\":\"b072856e-6ae1-40b1-bc77-c3d6e7bdf499\",\"company_id\":\"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73\",\"work_place_id\":\"b3c8c820-f815-4cf1-8938-10956c5ee71a\",\"subtotal\":35000,\"subtotal_with_discount\":35000,\"subtotal_with_tax\":35000,\"total_balance\":\"350.00\",\"discount\":\"0.00\",\"work_order_number\":\"S-43758\",\"customer_first_name\":\"Test\",\"customer_last_name\":\"Contact\",\"customer_company_name\":\"10 Trucking\",\"payment_status\":\"paid\",\"invo"
+  },
+  {
+   "m": "POST",
+   "p": "/api/work-orders/547a3f20-7f86-4b39-9fce-50d880c41b30/lines/create-from-canned-line",
+   "status": 409,
+   "body": "{\"errors\":[{\"error\":\"Lines cannot be added to an invoiced or paid work order.\"}]}"
+  },
+  {
+   "m": "GET",
+   "p": "/api/work-orders/view/547a3f20-7f86-4b39-9fce-50d880c41b30",
+   "status": 200,
+   "body": "{\"data\":{\"work_order\":{\"deletable\":false,\"deletable_reason\":\"Paid work order cannot be deleted.\",\"editable\":false,\"id\":\"547a3f20-7f86-4b39-9fce-50d880c41b30\",\"number\":\"S-43758\",\"display_number\":\"S2-43758\",\"engine_hours\":null,\"tax\":{\"id\":\"0c47b1fb-38bb-4788-8719-6900c365e34c\",\"name\":\"Exempt\",\"isEnabledLabor\":false,\"isEnabledParts\":false,\"isEnabledShopSupplies\":false,\"isDefault\":false,\"isDeletable\":false,\"rates\":[{\"id\":\"55411fe5-4f75-41fb-bd65-255df8dfba0a\",\"name\":\"Exempt\",\"percentage\":0,\"amount\":0}],\"rateTotal\":0,\"amountTotal\":0},\"time_estimate\":\"0.00\",\"start_date\":\"2026-12-14 16:00:19\",\"end_da"
+  }
+ ]
+}

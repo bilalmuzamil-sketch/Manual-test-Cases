@@ -70,3 +70,15 @@ creating them, give me the link."
   line after invoicing) — `staging-records-2026-12-14/FINDINGS.md`. Recommendation to the QA lead: a developer sets one staging work order
   into each state; then the three cases get the real numbers, are verified and join run 90.
 - PRD v23 + the four stories updated with it read in full; ticket_sweep rc 0 (19 tickets, PRD 23 handled).
+
+**14 Dec 2026 (evening) — INV-02..INV-06 moved to staging with their "before" pictures (QA lead: "1. Yes").**
+- Rewritten top to bottom around the pictures taken on staging today before the feature reached it (`staging-before-2026-12-14/BEFORE-STATE.md`):
+  12 pictures uploaded (attachments 9095–9106) and attached; INV-02..INV-06 C10006416–C10006420 each read back equal, moved to
+  10000232 "To be Run On Staging", added to run 90 and assigned to Mudassir (user 6). Script `tms-2026-12-14/update_stg_inv.py`.
+- Rule 142: before `snapshot-before-stg-10000216.json` (283 cases, run 90 273 items, 0 results), after `snapshot-after-stg-10000216.json`;
+  compare `compare-stg-2026-12-14.txt`: 0 results added or lost; the only changes are the 5 cases above (v2 → v3, our account, moved) and
+  run 90 273 → 278 items. Nothing to restore.
+- Two-invoice question (QA lead, 14 Dec): the idea comes from PRD v23 S3-R11 / S4-R20 / S4-E8 (Chris Ward), a safety net for records the
+  app cannot make today (Chris's Q13 answer). His route (delete the payment) was tried on staging: the work order goes back to Invoiced,
+  not Approved; only reversing the invoice too (which deletes it) gives Complete → reopen a line → Approved. Proof
+  `staging-records-2026-12-14/probe3*-out.json`, `ui2/`. Facts in `build/APP-ACTIONS-PLAYBOOK.md`.

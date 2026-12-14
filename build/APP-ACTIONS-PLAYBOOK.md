@@ -3342,3 +3342,24 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - `POST /api/iam/change-location {workplace_id, workplace_timezone}` answers 200 but the web app still shows whatever workplace id is saved in the browser's `localStorage.location` (a JSON string, e.g. `"b3c8c820-f815-4cf1-8938-10956c5ee71a"` = Staging Heavy Duty - 9919).
 - In a Playwright run set BOTH, then open the page, then check the header text reads the location name before any screenshot. Without it the same script produced pictures at "ZZAUTOTEST Location Empty", "Staging Lethbridge - 4310" and "DVI Test".
 - Timesheet Activities' date chip is labelled "Date Range:", the other reports' "Date:"; `?range=last_month` on /reports/punch-clock-activities opens it on Last month.
+
+### Putting an invoiced work order back to Approved on staging (proven 14 Dec 2026, FM - Sales by Technician, ZZAUTOTEST WO S2-43758)
+- **Deleting the payment alone is NOT enough.** Customers → the work order's own customer → "Payments (N)" tab → the row's trash icon →
+  dialog "Reverse this payment in Accounting Hub and ShopView? … Reason * … Cancel / Reverse". The status goes Paid → **Invoiced**; the
+  invoice stays and adding a line still answers 409. API: `POST /api/customer-account/reverse-customer-payment {id, reason}` (reason is
+  required: 422 "paymentReversalReasonRequired" without it).
+- **Then reverse the invoice:** Finance → the invoice's ⋮ → "Reverse" (API `POST /api/invoices/reverse-invoice {id}` → 200). The invoice
+  is **deleted** (its view answers 404) and the work order goes to **Complete**. Reopening one line puts it back to **Approved** and new
+  lines are allowed; invoicing again makes a single new invoice.
+- So no app route leaves a work order reopened while it still has a non-void invoice, or with two non-void invoices, or with a line added
+  after its invoice: those states need a database-made record.
+- Pay in full via API: `GET /api/customer-account/list-unpaid-transaction?accountId=..&openOnly=true` → `data.response.collection`, then
+  `POST /api/customer-account/create-customer-payment {account_id, payment_date, payment_method:'CASH', reference_number, description,
+  transactions:[{...row, transaction_payment_amount}], primary_id: row.id, new_credit:0, new_deposit:0, applied_credits:[],
+  applied_deposits:[], ibs_batch_id:null, payment_amount}` → 201.
+
+### Setting a customer's pricing tier on staging (proven 14 Dec 2026, Tiered Pricing)
+- Customer page → the pencil icon (text `edit_note`) → Edit Customer → "Work Order Tier" / "Part Sales Tier" (options read "4 · B08 Release
+  Fleet") → Save. The dialog says "Existing work orders and Part Sales keep their prices and tier." It posts `/api/customers/change` with
+  `workOrderPricingTierId` (and `partSalesPricingTierId`); the customer view returns `workOrderPricingTier` / `partSalesPricingTier`.
+- `GET /api/pricing/matrices/{id}` returns `workOrderSide.defaultColumn.cells` and `tierColumns[].cells` (`ruleType`, `value` in hundredths).
