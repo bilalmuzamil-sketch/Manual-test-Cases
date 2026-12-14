@@ -1447,3 +1447,9 @@
 - c83342.mjs (build/bill-to/run62) checked those exact assets at 1440/1536/1600 px, Search empty and long name picked: one line in all 9 views. Comment 83603 posted (Rule 154, 3 inline pictures), gate OK.
 - Rule to apply: before calling a ticket passed, list the ticket's description AND every QA comment that adds a symptom, and check each one on the assets/data it names.
 - #bill-to #jira #rule-154 #rule-155 → L0836
+
+## L0839 — 2026-12-14 — Rule 155 amended: a passed ticket moved to QA Complete also gets the label QAcomplete
+- QA lead, 14 Dec: every ticket we mark QA passed and move to QA Complete also carries the label `QAcomplete` (his spelling, from his screenshot of the label chip); apply to the ones already moved.
+- MCP: `editJiraIssue` fields `[{"id":"labels","value":[...existing..., "QAcomplete"]}]` — the list is replaced, so send the existing labels too. Applied to SV-14072/77/80/81 (all had no labels); read back `labels: ["QAcomplete"]` on each.
+- Finding "tickets I moved": JQL `status CHANGED TO "QA Complete" BY currentUser() AFTER -30d` (the MCP acts as the QA lead's account, so this also lists any he moved by hand — check before labelling).
+- #jira #rule-155 #labels → L0837

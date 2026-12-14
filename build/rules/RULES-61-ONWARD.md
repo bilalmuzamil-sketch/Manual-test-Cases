@@ -5571,6 +5571,11 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 3. Move the status to **QA Complete**. From **Ready for QA** it takes two moves: Ready for QA → **TESTING QA** → **QA Complete** (QA Complete is not reachable in one hop). From TESTING QA, one move. From any other status (In Progress, Code Review, Merged to Staging, …) do not force it: the work is not with QA yet (Rule 112) — report it.
 4. Read back: `key = <KEY> AND status = "QA Complete" AND cf[10385] is not EMPTY` returns the ticket.
 
+**AMENDED 2026-12-14 (QA lead, same day, permanent): AND THE TICKET GETS THE LABEL `QAcomplete`.** His words: *"Also make a rule that any ticket that we mark as QA pass and move to QA complete should also have a label named as QAcomplete. Do that for the tickets which you have moved to QA Complete."*
+5. Add the label **`QAcomplete`** (exactly that spelling: capital Q and A, no space). `editJiraIssue` REPLACES the whole label list, so read the ticket's current labels first and send them all plus `QAcomplete`; never drop a label someone else put there. Already carries it ⇒ nothing to do.
+6. Read back: `key = <KEY> AND status = "QA Complete" AND cf[10385] is not EMPTY AND labels = QAcomplete` returns the ticket.
+**First applied:** 14 Dec 2026 — SV-14072, SV-14077, SV-14080, SV-14081 (none had any label; each now carries `QAcomplete`). Found with `status CHANGED TO "QA Complete" BY currentUser() AFTER -30d` — exactly these four.
+
 **Not changed:** a Failed result still leaves the status alone and gets a `→ QA Status: Failed` comment (154); the developer **Assignee** field is never touched by this rule; creating a NEW ticket still needs his per-ticket go-ahead (62/113). ⛔ **Supersedes**, for a passed ticket only, the line in Rule 154 / L0131 that "the ticket's status is never touched by us".
 
 **First applied:** 14 Dec 2026 — SV-14072, SV-14077, SV-14080, SV-14081 (all four: QA Assignee was empty → set; three moved Ready for QA → TESTING QA → QA Complete; SV-14072 was already in QA Complete).
