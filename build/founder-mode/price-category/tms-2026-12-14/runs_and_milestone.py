@@ -63,9 +63,9 @@ def main():
         if code >= 300: sys.exit(f"run {run} not updated: {code} {d}")
         if who:
             items = t.get_all(f"/runs/{run}/items")
-            todo = [i["id"] for i in items if i["assigned_to"] != who]
+            todo = [i["case_id"] for i in items if i["assigned_to"] != who]
             for k in range(0, len(todo), 200):
-                code, d = t.call("POST", f"/runs/{run}/items/assign", {"item_ids": todo[k:k + 200], "assigned_to": who})
+                code, d = t.call("POST", f"/runs/{run}/items/assign", {"case_ids": todo[k:k + 200], "assigned_to": who})
                 t.log("assign_items", run, code, f"{len(todo[k:k + 200])} items" + ("" if code < 300 else " " + json.dumps(d)[:300]))
                 if code >= 300: sys.exit(f"assign failed on run {run}: {code} {d}")
     # read back

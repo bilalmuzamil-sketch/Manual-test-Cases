@@ -5,6 +5,7 @@ link. WO/Schedule Updt (prd | des | epic) … Start one by one, and make source 
 three (then FM - Sales by Tech SV-12778, then FM - Pricing/Category SV-11258; FM - Reports Updt ignored for now on his word).
 
 ## Sources (all read in full, 14 Dec 2026)
+- **Runs and milestone, 14 Dec 2026** (QA lead: update the runs, a NEW milestone named after the features, FM suites to Mudassir): milestone 10000001 "WO/Schedule Update | FM - Sales by Technician | FM - Price/Category (Dec 2026)" holds runs 89 (WO/Schedule, Bilal, 230 tests), 90 (Sales By Technician, Mudassir, 267 tests) and 91 (Price/Category Fixed Rules, new, Mudassir, 28 tests; the 6 held and the HOLD case left out). Every test at its latest case version, 0 results, tests in 90 and 91 assigned to Mudassir (TMS cases have no assignee field). Script `founder-mode/price-category/tms-2026-12-14/runs_and_milestone.py`, result `runs-result-2026-12-14.json`. Assign body is {"case_ids": [...], "assigned_to": n}; a section moves with POST /sections/{id}/move {"parent_id": n}.
 
 | Source | Version / date | File |
 |---|---|---|

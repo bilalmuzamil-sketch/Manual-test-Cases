@@ -1,6 +1,7 @@
 # Founder Mode → Price/Category (Settings sorting) — PROJECT-STATE
 
 ## CURRENT STATE — 14 Dec 2026 (read this first)
+- **Runs and milestone, 14 Dec 2026** (QA lead: update the runs, a NEW milestone named after the features, FM suites to Mudassir): milestone 10000001 "WO/Schedule Update | FM - Sales by Technician | FM - Price/Category (Dec 2026)" holds runs 89 (WO/Schedule, Bilal, 230 tests), 90 (Sales By Technician, Mudassir, 267 tests) and 91 (Price/Category Fixed Rules, new, Mudassir, 28 tests; the 6 held and the HOLD case left out). Every test at its latest case version, 0 results, tests in 90 and 91 assigned to Mudassir (TMS cases have no assignee field). Script `founder-mode/price-category/tms-2026-12-14/runs_and_milestone.py`, result `runs-result-2026-12-14.json`. Assign body is {"case_ids": [...], "assigned_to": n}; a section moves with POST /sections/{id}/move {"parent_id": n}.
 - **DONE 14 Dec 2026: full pass written to TMS** (`tms-2026-12-14/write_tms_pc.py`, `write-result-2026-12-14.json`, ops log
   `ops-write-2026-12-14.jsonl`). Folder https://tms.shopview.com/projects/1/library?section=20438 (currency note 12/14/2026):
   S3 Fixed Rules 20467 = 28 cases (13 rewritten C154742-C154751, C573695-C573697; 15 new C10006496-C10006510); "Design — how it looks"
