@@ -13710,6 +13710,7 @@
     "step": 2,
     "results": [
      "The title \"Technician Production\" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, the chips light blue with blue text, as in the attached picture.",
+     "The chips read \"Date: This month\", \"Hours: Estimated time\", \"Lines: All lines\", \"Technician: All technicians\" and \"Labor Rate: All labor rates\" (and the Location chip names the current location, if the account has more than one).",
      "The headers, left to right: the expand-all double chevron, Technician with a small dark ▲, Date, Work Order, Customer, WO Line, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal. No header wraps onto a second line.",
      "Collapsed rows show a › chevron before the bold name; Subtotal is bold on every row.",
      "Unassigned is the first row: Estimated Hrs 1.00, Clocked Hrs 0.00, Labor Delta +1.00, ELR a long dash (—), Subtotal $100.00.",
@@ -15264,6 +15265,180 @@
   "basis": [
    "S8-N2",
    "MSG-4"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-48",
+  "action": "create",
+  "folder_path": "Technician Production (12/14/2026) > Design — how it looks",
+  "title": "Design: The Invoiced Summary PDF uses the Invoiced headers",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
+   "Have technicians \"TP-D-48 Ana\", \"TP-D-48 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-48 Customer\".",
+   "Have work order 1 for \"TP-D-48 Customer\" at this location with one approved line, \"TP-D-48 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+   "TP-D-48 Ana clocked into \"TP-D-48 Line 1\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-D-48 Line 1\" is marked Complete today.",
+   "Have work order 2 for \"TP-D-48 Customer\" at this location with one approved line, \"TP-D-48 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-D-48 Ben clocked into \"TP-D-48 Line 2\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-D-48 Line 2\" is marked Complete today.",
+   "Have work order 3 for \"TP-D-48 Customer\" at this location with one approved line, \"TP-D-48 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
+   "\"TP-D-48 Line 3\" is marked Complete today.",
+   "Work order 1 is invoiced today (status Invoiced).",
+   "Work order 2 is invoiced today (status Invoiced).",
+   "Work order 3 is invoiced today (status Invoiced)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Invoiced tab.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Summary (PDF)\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Invoiced tab shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A PDF downloads."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The header lines read \"Tab: Invoiced\"; the money columns are headed \"Labor Invoiced\" and \"Parts Invoiced\", with the same look as the Completed PDF (zebra rows, green and red Labor Delta)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13756, SV-13761, S8-R9, S3-R7, S8-R14",
+  "pictures": [
+   "build/technician-production/sources/design-7XW1BTKe/blobs/35a02fdb54af61f4877c2e035ee060ab.png"
+  ],
+  "basis": [
+   "S8-R9",
+   "S3-R7",
+   "S8-R14"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-49",
+  "action": "create",
+  "folder_path": "Technician Production (12/14/2026) > Design — how it looks",
+  "title": "Design: Each chip shows its current value and grows with it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → View mode → Full View', at two locations, TP-D-49 Location-A and TP-D-49 Location-B.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Sign in at TP-D-49 Location-A.",
+   "Have technicians \"TP-D-49 Ana\", \"TP-D-49 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-49 Customer\".",
+   "Have work order 1 for \"TP-D-49 Customer\" at this location with one approved line, \"TP-D-49 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+   "TP-D-49 Ana clocked into \"TP-D-49 Line 1\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-D-49 Line 1\" is marked Complete today.",
+   "Have work order 2 for \"TP-D-49 Customer\" at this location with one approved line, \"TP-D-49 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-D-49 Ben clocked into \"TP-D-49 Line 2\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-D-49 Line 2\" is marked Complete today.",
+   "Have work order 3 for \"TP-D-49 Customer\" at this location with one approved line, \"TP-D-49 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
+   "\"TP-D-49 Line 3\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Lines chip.",
+   "Click \"Clocked lines only\".",
+   "Press Escape to close the panel.",
+   "Click the Location chip.",
+   "Tick TP-D-49 Location-B.",
+   "Press Escape to close the panel."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Lines panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The chip reads \"Lines: Clocked lines only\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Lines chip is wider and pushes the Technician and Labor Rate chips to the right; no chip overlaps another."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Location panel opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Both locations are ticked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The chip reads \"Location: All locations\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13758, S5-R6, S5-R18, S5-E3",
+  "pictures": [
+   "build/technician-production/sources/design-7XW1BTKe/blobs/25cd742a69257f9584bf5f802d069dd6.png",
+   "build/technician-production/sources/design-7XW1BTKe/blobs/fe90cd5418feb47e903544e2b64b4ba8.png"
+  ],
+  "basis": [
+   "S5-R6",
+   "S5-R18",
+   "S5-E3"
   ],
   "held": false
  },

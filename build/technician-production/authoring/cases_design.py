@@ -62,6 +62,8 @@ C("D-02", S, "Design: The report page looks as in the design on first opening",
   [["The Reports menu opens."],
    ['The title "Technician Production" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, '
     "the chips light blue with blue text, as in the attached picture.",
+    'The chips read "Date: This month", "Hours: Estimated time", "Lines: All lines", "Technician: All technicians" and '
+    '"Labor Rate: All labor rates" (and the Location chip names the current location, if the account has more than one).',
     "The headers, left to right: the expand-all double chevron, Technician with a small dark ▲, Date, Work Order, Customer, WO Line, "
     "Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal. No header wraps onto a second line.",
     "Collapsed rows show a › chevron before the bold name; Subtotal is bold on every row.",
@@ -283,6 +285,22 @@ C("D-28", S, "Design: The PDF-too-large message is a red toast with a warning ic
               'A solid red toast with white text and a white warning triangle on its left shows "This report is too large for PDF. Export '
               'it as CSV, or narrow the filters, then try again." and fades after about 5 seconds.']],
   ["S8-N2", "MSG-4"], pics=fig(41))
+
+C("D-48", S, "Design: The Invoiced Summary PDF uses the Invoiced headers",
+  [REP, DESK, DEFAULT_COLS] + BASE + [invoiced("1"), invoiced("2"), invoiced("3")],
+  OPEN2 + [INV_TAB, MORE, SUM_PDF, OPEN_FILE],
+  OPEN2_R + [["The Invoiced tab shows."], ["The menu opens."], ["A PDF downloads."],
+             ['The header lines read "Tab: Invoiced"; the money columns are headed "Labor Invoiced" and "Parts Invoiced", with the same '
+              "look as the Completed PDF (zebra rows, green and red Labor Delta)."]],
+  ["S8-R9", "S3-R7", "S8-R14"], pics=fig(37))
+C("D-49", S, "Design: Each chip shows its current value and grows with it",
+  [TWO_LOC, DESK, "Sign in at § Location-A."] + BASE,
+  OPEN2 + [LINES_CHIP, 'Click "Clocked lines only".', CLOSE, LOC_CHIP, "Tick § Location-B.", CLOSE],
+  OPEN2_R + [["The Lines panel opens."], ['The chip reads "Lines: Clocked lines only".'],
+             ["The Lines chip is wider and pushes the Technician and Labor Rate chips to the right; no chip overlaps another."],
+             ["The Location panel opens."], ["Both locations are ticked."],
+             ['The chip reads "Location: All locations".']],
+  ["S5-R6", "S5-R18", "S5-E3"], pics=fig(13, 30))
 
 # ---- Empty and edge states (boards edge-*) --------------------------------------------------------------------------------------------
 C("D-29", S, "Design: The empty state shows a magnifier and two lines of text",
