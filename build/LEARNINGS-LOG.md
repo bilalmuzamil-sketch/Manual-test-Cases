@@ -1453,3 +1453,8 @@
 - MCP: `editJiraIssue` fields `[{"id":"labels","value":[...existing..., "QAcomplete"]}]` — the list is replaced, so send the existing labels too. Applied to SV-14072/77/80/81 (all had no labels); read back `labels: ["QAcomplete"]` on each.
 - Finding "tickets I moved": JQL `status CHANGED TO "QA Complete" BY currentUser() AFTER -30d` (the MCP acts as the QA lead's account, so this also lists any he moved by hand — check before labelling).
 - #jira #rule-155 #labels → L0837
+
+## L0840 — 2026-12-14 — QA lead: no hourly check until he asks
+- His words (14 Dec 2026): "DO not start an hourly check until I ask." Both Bill To scheduled tasks that would have started checks this evening were turned off (not deleted, so they can be switched back on when he asks): trig_017nnHfVEke33hHc5mcaYGGG (this session's hourly check, was due 14 Dec 14:00 UTC) and trig_01TgPreoSUimgKvMQR1rHYoo (the "restart the automatic checks Monday evening" task, which would have re-enabled the Slack hourly check trig_01FJU5kXaTS7H4czCezeRU8X and the daily Staging check trig_01HpPwfTYoXJps2cQo8o3Jkt). Those two stay off. Untouched: Morning brief, Heartbeat, Specs alert, QA dashboard, Custom Roles tracker (not Bill To checks).
+- Do not re-arm any check (send_later / create_trigger / update_trigger enabled=true) for Bill To until he asks.
+- #bill-to #scheduled-tasks #ruling

@@ -174,5 +174,5 @@
 
 ## 2026-12-14 — step in flight
 - DONE: SV-14072/77/80/81 re-verified on qb1 (16 tests pass) and Rule 154 comments 83599–83602 posted with inline annotated pictures; gate OK on all four. All four tickets read live as "Ready for QA".
-- NEXT: hourly check fires Mon 14 Dec 19:00 PKT (trig_017nnHfVEke33hHc5mcaYGGG) — re-arm with run_once_at only. Waiting: 15 Staging tests (Bill To not on Staging yet); 18 failed tests on SV-14092/93/101/102/103/105.
+- HOURLY CHECK OFF (QA lead 14 Dec: "DO not start an hourly check until I ask"): trig_017nnHfVEke33hHc5mcaYGGG and trig_01TgPreoSUimgKvMQR1rHYoo disabled. Do not re-arm until he asks. Waiting: 15 Staging tests (Bill To not on Staging yet); 18 failed tests on SV-14092/93/101/102/103/105.
 - Re-run command: bash build/bill-to/run62/qa154/reverify-2026-12-14.sh (needs /tmp/qa-cookies/qb1-sso.txt).
