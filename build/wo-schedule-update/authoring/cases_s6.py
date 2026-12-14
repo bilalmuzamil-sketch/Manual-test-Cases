@@ -275,12 +275,13 @@ C("S6-35", S, "Moving a whole-work-order shift onto its lead asks nothing about 
    ['A "Reassign shift" card opens with only "Cancel" and "Reassign" buttons.', "It says nothing about the lead technician."],
    ["The shift moves to § Tech A's row.", "No lead technician message shows."]],
   ["S6-E2a"], pics=fig(61, 62))
-C("S6-36", S, "A user who cannot view work orders is asked the lead question on the lead's row",
+C("S6-36", S, "A user who cannot view or edit work orders gets the permission card",
   [signin(SCV, SCE, lacks=WOV), WIDE, TZ, cust(), techs("A"), wo(lead="A"), "Make sure the work order has no shift on the Schedule."],
   [SCHED, DRAG, "Drop it onto § Tech A's cell for tomorrow."],
   [["The Schedule opens."], ["The card moves with the pointer."],
-   ['The "Schedule work order" card opens before anything is placed, as for a technician who is not the lead.']],
-  ["S6-E3"], marker=PO_HOLD(1), held=True)
+   ['The "Schedule work order" card opens before anything is placed and says "You don’t have permission to change the lead technician."',
+    'Its only buttons are "Schedule shift only" and "Cancel".']],
+  ["S6-E3", "S6-N1", "M6"])
 C("S6-37", S, "Scheduling a second technician on another day keeps the first one's shifts",
   [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
   [SCHED, "Click Week in the Schedule toolbar.", DRAG, "Drop it onto § Tech B's cell for the day after tomorrow.", "Click Schedule.", CREATE],
@@ -301,19 +302,19 @@ C("S6-38", S, "Reassigning the lead to the same technician on the List changes n
   [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
   OL + [ROW_MENU, 'Click "Reassign lead technician".', 'Pick "§ Tech A".', SCHED, TOMORROW],
   OL_R + [["The row's menu opens."], ["The list of technicians opens."],
-          ["No question about upcoming shifts opens.", "No error toast shows.", 'The row\'s lead technician still reads "§ Tech A".'],
+          ["No question about upcoming shifts opens.", "No message and no error toast show.", 'The row\'s lead technician still reads "§ Tech A".'],
           ["The Schedule opens."], ["Tomorrow's shift for this work order is still on § Tech A's row."]],
-  ["S6-R10", "S1-R9"], marker=PO_HOLD(7), held=True)
+  ["S6-E4", "S6-R10", "S1-R9"])
 C("S6-39", S, "Reassigning the lead to the same technician in Tech View changes nothing",
   [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
   [OPEN_WO, CLICK_ALL, TECH, SEARCH, TROW_MENU, 'Click "Reassign lead technician".', 'Pick "§ Tech A".'],
   [["The Work Orders screen opens."], ["All work orders are listed."], ["Tech View shows."], ['Only the row of "§ Customer" shows.'],
    ["The row's menu opens."], ["The list of technicians opens."],
-   ["No question about upcoming shifts opens.", "No error toast shows.", "The row still sits under § Tech A."]],
-  ["S6-R12"], marker=PO_HOLD(7), held=True)
+   ["No question about upcoming shifts opens.", "No message and no error toast show.", "The row still sits under § Tech A."]],
+  ["S6-E4", "S6-R12"])
 C("S6-40", S, "Picking the same lead on the work order screen changes nothing",
   [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
   [OPEN_WO_PAGE, "Open the Lead Technician field.", 'Pick "§ Tech A" again.'],
   [["The work order opens."], ["The list of technicians opens."],
-   ["No question about upcoming shifts opens.", "No error toast shows.", lead_reads("A")]],
-  ["S6-R10"], marker=PO_HOLD(7), held=True)
+   ["No question about upcoming shifts opens.", "No message and no error toast show.", lead_reads("A")]],
+  ["S6-E4", "S6-R10"])

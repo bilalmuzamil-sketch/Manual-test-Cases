@@ -179,21 +179,21 @@ C("S8-23", S, "If a note cannot be saved the card shows the note as it was",
    ['The field reads "§ first second".'], ["The computer is offline."],
    ["The app's standard error toast shows.", 'The card shows the note as it was: "§ first".']],
   ["EH-S8-1"])
-C("S8-24", S, "A work order with no time left to schedule still opens the drop card",
+C("S8-24", S, "A work order with no time left to schedule cannot be dropped",
   [SC, WIDE, TZ, TOMORROW_WD, techs("A"), cust(),
    'Have a work order for "§ Customer" in Approved status, led by "§ Tech A", with two approved lines, "§ Line 1" and "§ Line 2", whose labor '
    "adds up to 2 hours (1 hour each).",
    "Have a 2-hour shift for § Tech A on this whole work order today at 12:00 noon, so no time is left to schedule on it."],
-  [SCHED, "Click Week in the Schedule toolbar.", DRAG, "Drop it onto § Tech A's cell for tomorrow.", "Click the Hours + once."],
+  [SCHED, "Click Week in the Schedule toolbar.", DRAG, "Drop it onto § Tech A's cell for tomorrow."],
   [["The Schedule opens."], ["Week view shows."], ["The card moves with the pointer."],
-   ["The drop is not silently ignored: the drop card opens."],
-   ['Under Hours the card says how far Hours is over the time left, for example "0.5h over what’s left to schedule" when Hours reads 0.5.']],
-  ["S8-R7", "S8-R8", "M19"], ticket="SV-9356", marker=PO_HOLD(6), held=True)
+   ["No drop card opens.", 'An info message shows "Nothing left to schedule. There’s no estimated time left to book." and fades.',
+    "§ Tech A's cell for tomorrow has no shift: nothing was placed."]],
+  ["S8-N3", "M24"], ticket="SV-9356")
 
 # ---- Rule 147 (14 Dec 2026): saving a note with nothing changed ----------------------------------------------------------------
 C("S8-25", S, "Saving a shift note with nothing changed keeps the note",
   [SC, WIDE, TZ, techs("A"), cust(), wo(lead="A", lines=1), 'Have a shift for § Tech A on this work order tomorrow at 12:00 noon, with the note "§ first".'],
   [SCHED, "Go to tomorrow with the forward arrow next to Today.", "Click the shift to open it.", "Click the note to edit it.", "Click the note's save button."],
   [["The Schedule opens."], ["Tomorrow shows."], ['The shift card opens showing "§ first".'], ['The note field opens, reading "§ first".'],
-   ["No error toast shows.", 'The card still shows "§ first".']],
-  ["S8-R16"], marker=PO_HOLD(7), held=True)
+   ['No "Note saved." message and no error toast show.', 'The card still shows "§ first".']],
+  ["S8-R16"])

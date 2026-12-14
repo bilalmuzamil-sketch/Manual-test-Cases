@@ -1,7 +1,7 @@
 """Work Order / Scheduler Relationship (epic SV-13008) - case model, checks and TMS rendering (14 Dec 2026).
 
-Source of every expected result: PRD "Work Order / Scheduler Relationship", Confluence 826802177, v16 (2 Dec 2026, Chris Ward),
-saved in sources/CONFLUENCE-826802177-read-2026-12-14.md (Rules 57, 113). The QA lead chose "No" to the quotes block for this suite
+Source of every expected result: PRD "Work Order / Scheduler Relationship", Confluence 826802177, v18 (14 Dec 2026, Chris Ward; v16 until
+14 Dec 2026), saved in sources/CONFLUENCE-826802177-v18-read-2026-12-14.md (Rules 57, 113). The QA lead chose "No" to the quotes block for this suite
 (14 Dec 2026, Rule 117 sixteenth amendment): the Expected Result ends with a blank line and the AUTOMATION line only; design pictures are
 attached; the References field holds the ticket and the PRD requirement codes. Item 6 of that amendment: the basis of every result stays
 in this library - each case lists its PRD codes (checked to exist), and every quoted on-screen text in a step or result is checked word for
@@ -12,7 +12,7 @@ per-case record names ("WSR-S1-3 Customer": write "§" in the source, C() puts t
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-826802177-read-2026-12-14.md"
+PRD_FILE = f"{P}/sources/CONFLUENCE-826802177-v18-read-2026-12-14.md"   # v18 (14 Dec 2026, Chris Ward: QA answers); v16 copy kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-13008"
 TODAY = "12/14/2026"
@@ -45,7 +45,7 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 162: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 162 (PRD v16, 2 Dec 2026)")
+if len(CODE) != 166: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 166 (PRD v18, 14 Dec 2026)")
 
 # ---- §8 messages ---------------------------------------------------------------------------------------------------------------
 MSGS = {}
@@ -54,7 +54,7 @@ for line in PRD_MD.split("## 8. User Feedback Summary")[1].split("\n"):
     if m:
         cells = [ws(_plain(x)) for x in m.group(2).strip().strip("|").split("|")]
         MSGS[m.group(1)] = cells          # trigger, message, behavior
-if len(MSGS) != 23: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 23")
+if len(MSGS) != 24: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 24")
 
 # ---- named PRD items without a code (each covered by a case or listed in NOT_TESTABLE with the reason) --------------------------
 NAMED = {}
@@ -80,7 +80,8 @@ for k, s in [("EH-S2-1", "If saving the color fails"), ("EH-S2-2", "If saving th
              ("OOS-NOFILTER", "Color sort is on the List only. There is no color filter."),
              ("UFS-TITLE", "Buttons are listed as written; they render in Title Case"),
              ("BC-STAY", "Status colors, line assignment rules and logged time stay as they are."),
-             ("JTBD-1", "see the same color on the work order everywhere it appears")]:
+             ("JTBD-1", "see the same color on the work order on the List, Board View, Tech View and the Schedule"),
+             ("OOS-WOSCREEN", "Color on the work order screen, Print Work Order and the Schedule sidebar's work order card.")]:
     _n(k, s)
 COLORS = ["Blue", "Green", "Red", "Yellow", "Purple", "Orange", "Pink", "Gray", "Brown", "Light Blue"]
 COLOR_ROW = {}
@@ -117,7 +118,8 @@ def load_design_text():
 # App labels taken from the build's own wording in our earlier suites (Rule 57: from the build we take on-screen labels only).
 APP_LABELS = {"Board View", "Tech View", "List", "All", "Schedule", "View options", "Filter & display", "Entire work order", "Choose lines",
               "Hours", "Create", "Keep shifts", "Clear shifts", "Cancel", "Save", "Day", "Week", "Month", "Today", "Search",
-              "Column Selection", "Lead Technician", "Unassigned", "Undo", "Retry", "Sort By"}
+              "Column Selection", "Lead Technician", "Unassigned", "Undo", "Retry", "Sort By",
+              "Reset Order"}   # Reset Order: PO answer Q2 (a), Chris Ward 14 Dec 2026 - the PRD's "Reset order" renders in Title Case (UFS-TITLE)
 APP_LABEL_PAT = [r"Clear .+['’]s scheduled shifts\?"]   # the clear-shifts prompt of WO Board (PRD 845185030 S4-R22), "today's clear-shifts prompt"
 
 CASES = []

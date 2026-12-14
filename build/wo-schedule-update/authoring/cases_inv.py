@@ -61,9 +61,9 @@ C("INV-07", S, "A work order's color never shows on its Print Work Order page",
   [WO_EDIT, WIDE, cust(), techs("A"), wo("colored Red (set with Change color)", lead="A")],
   [OPEN_WO_PAGE, "Click the ⋮ menu at the top right of the work order.", "Click Print Work Order."],
   [["The work order opens."], ["The menu opens."], ["The printout shows no red stripe, tint or color name."]],
-  ["JTBD-1", "OOS-DOCS"], marker=PO_HOLD(10), held=True)
+  ["OOS-WOSCREEN", "JTBD-1", "OOS-DOCS"])
 C("INV-08", S, "The work order screen of a colored work order shows no color",
   [WO_EDIT, WIDE, cust(), techs("A"), wo("colored Red (set with Change color)", lead="A")],
   [OPEN_WO_PAGE],
   [["The work order opens.", "The work order screen shows no red stripe, tint or color name."]],
-  ["JTBD-1"], marker=PO_HOLD(10), held=True)
+  ["OOS-WOSCREEN", "JTBD-1"])

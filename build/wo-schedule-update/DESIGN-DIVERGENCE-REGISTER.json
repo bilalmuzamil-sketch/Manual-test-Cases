@@ -236,12 +236,14 @@
   ]
  },
  "S8-R9|Start time": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 3 on the question page https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu (published 14 Dec 2026; private until the QA lead shares it with Chris Ward)",
   "cases": [
    "D-26 (PRD version)",
    "D-91 (design version, held)"
-  ]
+  ],
+  "ruling": "Q3 (b): \"Start time\" as the PRD writes it; the design is corrected | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "D-26 stands; D-91 (design version) deleted"
  },
  "S8-R11|Nothing is free that day. Starts \\[Day\\].": {
   "outcome": "SHOWN-WHEN-DRIVEN",
@@ -263,43 +265,53 @@
   "cases": []
  },
  "S2-R9|Reset order (design: Reset Order)": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 2, https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu",
   "cases": [
    "D-06 (PRD version)",
    "D-90 (held)"
-  ]
+  ],
+  "ruling": "Q2 (a): \"Reset Order\" as the design draws it (buttons render in Title Case) | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "D-90 released; D-06, S2-06, S2-10, D-07 now say \"Reset Order\""
  },
  "M22|No technicians match “[search]”. (design: no full stop)": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 4, https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu",
   "cases": [
    "D-24 (PRD version)",
    "D-92 (held)"
-  ]
+  ],
+  "ruling": "Q4 (a): with the full stop, as the PRD writes it; a developer adds it | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "D-24 stands; D-92 (design version) to be deleted once the QA lead agrees, held until then"
  },
  "S2-E1/M3|red error toast beside the inline message (design entry 21)": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 5, https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu",
   "cases": [
    "S2 race case (PRD version)",
    "D-93 (held)"
-  ]
+  ],
+  "ruling": "Q5 (a): only the inline message, no toast (PRD v18 S2-E1, M3) | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "S2-22 now checks no error toast shows; D-93 (design version) to be deleted once the QA lead agrees, held until then"
  },
  "S6-E3 vs S6-N1|user without Work orders View drops a whole work order": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 1 (PRD-internal), https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu",
   "cases": [
    "S6-36 (held)",
    "S5-22 uses Schedule shift only, present in both versions"
-  ]
+  ],
+  "ruling": "Q1 (a): the permission card (PRD v18 S6-E3 points to S6-N1) | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "S6-36 rewritten and released"
  },
  "SV-9356|drop with no time left to schedule": {
-  "outcome": "QUESTION-READY",
+  "outcome": "PO-RULED",
   "where": "PO question 6 (ticket vs PRD), https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu",
   "cases": [
    "S8-24 (held)"
-  ]
+  ],
+  "ruling": "Q6 (b): the drop is refused with the info message M24 (PRD v18 S8-N3) | Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-11-2026-12-14.md); PRD v18",
+  "case_action": "S8-24 rewritten and released"
  },
  "S5-R11|pencil on the current color in the Schedule's color list (entry 40)": {
   "outcome": "DESIGN-SILENT",

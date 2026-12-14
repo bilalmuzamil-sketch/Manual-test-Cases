@@ -1962,7 +1962,7 @@
     "step": 7,
     "results": [
      "Red moves to the top.",
-     "A \"Reset order\" link shows."
+     "A \"Reset Order\" link shows."
     ]
    },
    {
@@ -1985,7 +1985,7 @@
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
-  "refs": "SV-13652, S2-R6, S2-R9, S2-R8",
+  "refs": "SV-13652, S2-R6, S2-R9, S2-R8, UFS-TITLE",
   "pictures": [
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/5fe752e11bcaf4b4272f176a3ed345e3.png",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/26e0d8f7295ab064ade20199138da885.png"
@@ -1993,7 +1993,8 @@
   "basis": [
    "S2-R6",
    "S2-R9",
-   "S2-R8"
+   "S2-R8",
+   "UFS-TITLE"
   ],
   "held": false
  },
@@ -2256,7 +2257,7 @@
   "key": "S2-10",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 2: Change color - pick, rename, order",
-  "title": "Reset order restores the default color order at once",
+  "title": "Reset Order restores the default color order at once",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -2272,7 +2273,7 @@
    "Type \"WSR-S2-10 Customer\" in Search.",
    "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
    "Click \"Change color\".",
-   "Click \"Reset order\".",
+   "Click \"Reset Order\".",
    "Click Cancel.",
    "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
    "Click \"Change color\"."
@@ -2311,14 +2312,14 @@
    {
     "step": 6,
     "results": [
-     "Brown is first and a \"Reset order\" link shows."
+     "Brown is first and a \"Reset Order\" link shows."
     ]
    },
    {
     "step": 7,
     "results": [
      "The list goes back to Blue, Green, Red, Yellow, Purple, Orange, Pink, Gray, Brown, Light Blue, then No color.",
-     "The \"Reset order\" link is gone."
+     "The \"Reset Order\" link is gone."
     ]
    },
    {
@@ -2341,13 +2342,14 @@
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
-  "refs": "SV-13652, S2-R9, S2-R10",
+  "refs": "SV-13652, S2-R9, S2-R10, UFS-TITLE",
   "pictures": [
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/26e0d8f7295ab064ade20199138da885.png"
   ],
   "basis": [
    "S2-R9",
-   "S2-R10"
+   "S2-R10",
+   "UFS-TITLE"
   ],
   "held": false
  },
@@ -3458,7 +3460,8 @@
     "step": 14,
     "results": [
      "The other browser's field shows \"Return visit\".",
-     "Under the list it shows \"Someone else just renamed this color. The current name is back in the field. Change it again to keep yours.\""
+     "Under the list it shows \"Someone else just renamed this color. The current name is back in the field. Change it again to keep yours.\"",
+     "No error toast shows."
     ]
    }
   ],
@@ -4287,7 +4290,7 @@
     "step": 8,
     "results": [
      "The row reads \"WSR-S2-30 Parts ordered\".",
-     "No error toast and no message show."
+     "No message and no error toast show."
     ]
    },
    {
@@ -4298,14 +4301,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13652, S2-R13, S2-R12",
   "pictures": [],
   "basis": [
    "S2-R13",
    "S2-R12"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S2-31",
@@ -8181,14 +8184,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
-  "refs": "SV-13655, S5-R5, S5-R12",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13655, S5-R14, S5-R5, S5-R12",
   "pictures": [],
   "basis": [
+   "S5-R14",
    "S5-R5",
    "S5-R12"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S5-30",
@@ -8274,14 +8278,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
-  "refs": "SV-13652, SV-13655, S5-R4, S2-R4",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13652, SV-13655, S5-R14, S5-R4, S2-R4",
   "pictures": [],
   "basis": [
+   "S5-R14",
    "S5-R4",
    "S2-R4"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S6-01",
@@ -10607,7 +10612,7 @@
   "key": "S6-36",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 6: Lead technician both ways",
-  "title": "A user who cannot view work orders is asked the lead question on the lead's row",
+  "title": "A user who cannot view or edit work orders gets the permission card",
   "preconditions": [
    "Sign in as a user whose role has Schedule → View and Schedule → Create & Edit but not Work orders → View, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -10638,17 +10643,20 @@
    {
     "step": 3,
     "results": [
-     "The \"Schedule work order\" card opens before anything is placed, as for a technician who is not the lead."
+     "The \"Schedule work order\" card opens before anything is placed and says \"You don’t have permission to change the lead technician.\"",
+     "Its only buttons are \"Schedule shift only\" and \"Cancel\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 1)",
-  "refs": "SV-13656, S6-E3",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13656, S6-E3, S6-N1, M6",
   "pictures": [],
   "basis": [
-   "S6-E3"
+   "S6-E3",
+   "S6-N1",
+   "M6"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S6-37",
@@ -10786,7 +10794,7 @@
     "step": 7,
     "results": [
      "No question about upcoming shifts opens.",
-     "No error toast shows.",
+     "No message and no error toast show.",
      "The row's lead technician still reads \"WSR-S6-38 Tech A\"."
     ]
    },
@@ -10803,14 +10811,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
-  "refs": "SV-13651, SV-13656, S6-R10, S1-R9",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13651, SV-13656, S6-E4, S6-R10, S1-R9",
   "pictures": [],
   "basis": [
+   "S6-E4",
    "S6-R10",
    "S1-R9"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S6-39",
@@ -10876,18 +10885,19 @@
     "step": 7,
     "results": [
      "No question about upcoming shifts opens.",
-     "No error toast shows.",
+     "No message and no error toast show.",
      "The row still sits under WSR-S6-39 Tech A."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
-  "refs": "SV-13656, S6-R12",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13656, S6-E4, S6-R12",
   "pictures": [],
   "basis": [
+   "S6-E4",
    "S6-R12"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S6-40",
@@ -10925,18 +10935,19 @@
     "step": 3,
     "results": [
      "No question about upcoming shifts opens.",
-     "No error toast shows.",
+     "No message and no error toast show.",
      "The work order's Lead Technician reads \"WSR-S6-40 Tech A\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
-  "refs": "SV-13656, S6-R10",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13656, S6-E4, S6-R10",
   "pictures": [],
   "basis": [
+   "S6-E4",
    "S6-R10"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S7-01",
@@ -13026,7 +13037,7 @@
   "key": "S7-23",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 7: Add technician",
-  "title": "A technician added with Add technician can be taken off a line again",
+  "title": "A technician added with Add technician is taken off line by line",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View and Work orders → Create & Edit, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -13079,14 +13090,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
-  "refs": "SV-13657, S7-R7, S7-R8",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13657, S7-E5, S7-R7, S7-R8",
   "pictures": [],
   "basis": [
+   "S7-E5",
    "S7-R7",
    "S7-R8"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S8-01",
@@ -14564,7 +14576,7 @@
   "key": "S8-24",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 8: Schedule improvements",
-  "title": "A work order with no time left to schedule still opens the drop card",
+  "title": "A work order with no time left to schedule cannot be dropped",
   "preconditions": [
    "Sign in as a user whose role has Schedule → View, Schedule → Create & Edit and Work orders → View, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -14579,8 +14591,7 @@
    "Click Schedule in the top menu.",
    "Click Week in the Schedule toolbar.",
    "Drag the work order's card from the Schedule sidebar.",
-   "Drop it onto WSR-S8-24 Tech A's cell for tomorrow.",
-   "Click the Hours + once."
+   "Drop it onto WSR-S8-24 Tech A's cell for tomorrow."
   ],
   "expected": [
    {
@@ -14604,25 +14615,20 @@
    {
     "step": 4,
     "results": [
-     "The drop is not silently ignored: the drop card opens."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "Under Hours the card says how far Hours is over the time left, for example \"0.5h over what’s left to schedule\" when Hours reads 0.5."
+     "No drop card opens.",
+     "An info message shows \"Nothing left to schedule. There’s no estimated time left to book.\" and fades.",
+     "WSR-S8-24 Tech A's cell for tomorrow has no shift: nothing was placed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
-  "refs": "SV-9356, SV-13658, S8-R7, S8-R8, M19",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-9356, SV-13658, S8-N3, M24",
   "pictures": [],
   "basis": [
-   "S8-R7",
-   "S8-R8",
-   "M19"
+   "S8-N3",
+   "M24"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S8-25",
@@ -14673,18 +14679,18 @@
    {
     "step": 5,
     "results": [
-     "No error toast shows.",
+     "No \"Note saved.\" message and no error toast show.",
      "The card still shows \"WSR-S8-25 first\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13658, S8-R16",
   "pictures": [],
   "basis": [
    "S8-R16"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S9-01",
@@ -16148,14 +16154,15 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
-  "refs": "JTBD-1, OOS-DOCS",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "OOS-WOSCREEN, JTBD-1, OOS-DOCS",
   "pictures": [],
   "basis": [
+   "OOS-WOSCREEN",
    "JTBD-1",
    "OOS-DOCS"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "INV-08",
@@ -16181,13 +16188,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
-  "refs": "JTBD-1",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "OOS-WOSCREEN, JTBD-1",
   "pictures": [],
   "basis": [
+   "OOS-WOSCREEN",
    "JTBD-1"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "D-01",
@@ -16637,7 +16645,7 @@
   "key": "D-06",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Design — how it looks",
-  "title": "Design: Dragging a color shows a faded copy, then the Reset order link",
+  "title": "Design: Dragging a color shows a faded copy, then the Reset Order link",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -16691,7 +16699,7 @@
    {
     "step": 6,
     "results": [
-     "The \"Change color\" dialog opens with Blue first and no \"Reset order\" link."
+     "The \"Change color\" dialog opens with Blue first and no \"Reset Order\" link."
     ]
    },
    {
@@ -16710,7 +16718,7 @@
     "step": 9,
     "results": [
      "Red is now first in the list.",
-     "A \"Reset order\" link shows left-aligned under the \"No color\" row, above the buttons."
+     "A \"Reset Order\" link shows left-aligned under the \"No color\" row, above the buttons."
     ]
    }
   ],
@@ -16784,7 +16792,7 @@
      "The hint reads only \"Pick a color.\"",
      "No row has a handle: each color dot stays where it was, with blank space at its left.",
      "The rows run the dialog's full width, the same width as for a user who can reorder.",
-     "No \"Reset order\" link shows."
+     "No \"Reset Order\" link shows."
     ]
    },
    {
@@ -18544,15 +18552,16 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
-  "refs": "SV-13652, S2-R9",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13652, S2-R9, UFS-TITLE",
   "pictures": [
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/26e0d8f7295ab064ade20199138da885.png"
   ],
   "basis": [
-   "S2-R9"
+   "S2-R9",
+   "UFS-TITLE"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "D-91",

@@ -159,10 +159,10 @@ NOT_TESTABLE["M21"] = ("the loading spinner shows only while the technician list
                        "shows it by holding the request in a test browser. For the developers' or the automation owner's check.")
 
 # ---- Rule 147 (14 Dec 2026): the way back from Add technician ------------------------------------------------------------------
-C("S7-23", S, "A technician added with Add technician can be taken off a line again",
+C("S7-23", S, "A technician added with Add technician is taken off line by line",
   [WO_EDIT, WIDE, cust(), techs("A", "B"), wo(lead="A"), 'Add "§ Tech B" to the work order with "Add technician", so § Tech B is on both lines.'],
   [OPEN_WO_PAGE, "Click § Line 1 to open it.", "Click the X on § Tech B in Technicians.", SAVE_LINE, LINES],
   [["The work order opens.", "§ Line 1 and § Line 2 show § Tech B."], ["The line opens.", "Technicians shows § Tech B."],
    ["§ Tech B is gone from Technicians."], ["The line closes.", "No error toast shows."],
    ["§ Line 1 no longer shows § Tech B.", "§ Line 2 still shows § Tech B.", 'Lead Technician still reads "§ Tech A".']],
-  ["S7-R7", "S7-R8"], marker=PO_HOLD(9), held=True)
+  ["S7-E5", "S7-R7", "S7-R8"])

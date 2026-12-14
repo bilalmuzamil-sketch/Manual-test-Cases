@@ -3895,3 +3895,14 @@ snapshots"*. Recorded on his "Record both" after reviewing the wording.
 3. Rule 141 still applies to both sides (same location, user, time zones, one record of each picture).
 4. The "before" picture must exist before the feature reaches staging, so these cases are flagged to the QA lead when the suite is handed over.
 
+
+## 150 · NAME THE FEATURE SQUAD IN EVERY QUESTION AND STATUS LINE WHEN MORE THAN ONE IS IN PLAY (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026: *"I really dont know which feature squad you are referring to, always mention the name of the feature squad
+with your questions when we are working with more than ne feature squad like today."* Recorded on his *"Yeas feature squad naming should be the
+permanent rule"* after reviewing the wording.
+
+1. Whenever the work in a conversation covers more than one feature squad, every question, recommendation, decision request, status line and
+   OUTSTANDING item names its feature squad in his own words (e.g. "WO/Schedule Update", "FM - Sales by Technician", "FM - Price/Category").
+2. A case list, a C-id or a run number is never enough on its own to say which squad it belongs to; the squad name goes beside it.
+3. The closing approval question names the squad too. Rules 70 and 139 still apply.

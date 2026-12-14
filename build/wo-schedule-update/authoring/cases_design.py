@@ -84,15 +84,15 @@ C("D-05", S, "Design: Renaming a color shows a pencil, a field and a check butto
               ['The field reads "§ Comeback".'],
               ['The row reads "§ Comeback" with its light blue dot, as in the attached picture.', "No toast or message shows."]],
   ["S2-R12", "S2-R13"], pics=F(11, 12, 13))
-C("D-06", S, "Design: Dragging a color shows a faded copy, then the Reset order link",
+C("D-06", S, "Design: Dragging a color shows a faded copy, then the Reset Order link",
   [EDITOR, WIDE, LIGHT, cust(), wo(), ORDER_DEFAULT],
   OPEN_L + [ROW_MENU, CHANGE_COLOR, "Press and hold the handle of the Red row.", "Move the pointer above the Blue row, still holding the button.",
             "Release the mouse button."],
-  OPEN_L_R + [["The row's menu opens."], ['The "Change color" dialog opens with Blue first and no "Reset order" link.'],
+  OPEN_L_R + [["The row's menu opens."], ['The "Change color" dialog opens with Blue first and no "Reset Order" link.'],
               ["The Red row is picked up."],
               ["A faded copy of the Red row with a blue outline shows in the place it would drop into."],
               ["Red is now first in the list.",
-               'A "Reset order" link shows left-aligned under the "No color" row, above the buttons.']],
+               'A "Reset Order" link shows left-aligned under the "No color" row, above the buttons.']],
   ["S2-R6", "S2-R9"], pics=F(14, 15))
 C("D-07", S, "Design: Without Schedule Create & Edit the list has no handles or pencils",
   [signin(WOV, WOE, lacks=SCE), WIDE, LIGHT, cust(), wo()],
@@ -101,7 +101,7 @@ C("D-07", S, "Design: Without Schedule Create & Edit the list has no handles or 
               ['The hint reads only "Pick a color."',
                "No row has a handle: each color dot stays where it was, with blank space at its left.",
                "The rows run the dialog's full width, the same width as for a user who can reorder.",
-               'No "Reset order" link shows.'],
+               'No "Reset Order" link shows.'],
               ["No pencil shows on the Red row."]],
   ["S2-N1", "S2-R17"], pics=F(16))
 C("D-08", S, "Design: The Color column is a narrow first column with no header text",
@@ -335,7 +335,7 @@ C("D-90", S, "Design: The color order link reads Reset Order with a capital O",
   OPEN_L + [ROW_MENU, CHANGE_COLOR, "Drag the Red row by its handle above the Blue row."],
   OPEN_L_R + [["The row's menu opens."], ['The "Change color" dialog opens.'],
               ['Red is first and the link under the "No color" row reads "Reset Order", with a capital O, as the design draws it.']],
-  ["S2-R9"], pics=F(15), marker=PO_HOLD(2), held=True, design=True)
+  ["S2-R9", "UFS-TITLE"], pics=F(15), design=True)
 C("D-91", S, "Design: The drop card's start field is labelled Start Time",
   [signin(SCV, SCE, WOV), WIDE, LIGHT, TZ, TOMORROW_WD, techs("A"), HOURS_A, cust(), EST2],
   [SCHED, "Click Day in the Schedule toolbar.", TOMORROW, DRAG, "Drop it onto § Tech A's row at 2:00 PM."],

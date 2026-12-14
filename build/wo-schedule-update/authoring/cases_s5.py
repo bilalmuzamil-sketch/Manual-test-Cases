@@ -249,11 +249,11 @@ C("S5-29", S, "With Sync on re-picking a shift's own color brings its work order
   [["The Schedule opens."], ["Tomorrow shows: the shift is Red."], ["The shift card opens."], ["The color list opens with Red picked."],
    ["No error toast shows.", "The shift is still Red."], ["The Work Orders screen opens."], ["All work orders are listed."], ["The List shows."],
    ["The work order's row shows a red stripe: picking the shift's color again set the work order to Red."]],
-  ["S5-R5", "S5-R12"], marker=PO_HOLD(8), held=True)
+  ["S5-R14", "S5-R5", "S5-R12"])
 C("S5-30", S, "With Sync on saving a work order's own color recolors its later shifts",
   [ALL, WIDE, TZ, cust(), techs("A"), WO1("colored Blue (set with Change color)"), sync(False),
    shifts("tomorrow, colored Red with the shift's color list"), SYNC_ON_AFTER],
   OPEN_LIST + [SAVE, SCHED, "Go to tomorrow with the forward arrow next to Today."],
   OPEN_LIST_R + [["The dialog closes with no message.", "The row still shows a blue stripe."], ["The Schedule opens."],
                  ["Tomorrow's shift for this work order is Blue: saving the work order's color again brought its shift in step."]],
-  ["S5-R4", "S2-R4"], marker=PO_HOLD(8), held=True)
+  ["S5-R14", "S5-R4", "S2-R4"])
