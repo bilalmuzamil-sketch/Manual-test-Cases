@@ -3,7 +3,7 @@ Skipped left out). Reads TMS live (run items + newest result), writes bill-to-ru
 import json, re, sys, csv, html, datetime
 sys.path.insert(0, '../../testing-tools'); import tms_prefix_sweep as t
 N = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
-TK = {'SV-14092': 'Code Review', 'SV-14093': 'Code Review', 'SV-14101': 'Ready to Fix', 'SV-14102': 'Ready to Fix', 'SV-14103': 'Ready to Fix', 'SV-14105': 'Ready to Fix'}  # read live 14 Dec 2026 07:3x UTC
+TK = {'SV-14092': 'Ready for QA', 'SV-14093': 'QA Complete', 'SV-14101': 'Ready to Fix', 'SV-14102': 'Ready to Fix', 'SV-14103': 'Ready to Fix', 'SV-14105': 'Ready to Fix'}  # read live 14 Dec 2026 09:05 UTC
 items = t.items(62); rows = []
 for it in items:
     st = N.get(it.get('current_status'), str(it.get('current_status')))
@@ -17,6 +17,7 @@ for it in items:
     elif st == 'Untested' and staging: state, wait = 'Waiting for Staging', 'Bill To to reach Staging'
     elif st == 'Untested': state, wait = 'Waiting for the portal release', 'The customer portal part of Bill To to be built (SV-12318)'  # 12 Dec: new S16-R2a test
     elif st == 'Failed': state, wait = 'Failed', 'Developer fix (' + ticket + ')'
+    elif st == 'Blocked' and it['id'] in (296922, 296923, 296925): state, wait = 'Blocked', 'Reverse is blocked on paid invoices since Accounting Hub went live (14 Dec)'
     elif st == 'Blocked': state, wait = 'Blocked', 'Cannot run as written (needs Change Customer on an invoiced job)'
     else: state, wait = st, ''
     sec = re.sub(r'^\s*\d+\s*[—\-·.]?\s*', '', it.get('section_name') or '')

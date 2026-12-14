@@ -180,3 +180,7 @@
 ## 2026-12-14 (later) — step in flight: retest SV-14092 + SV-14093 (both Ready for QA, Dipesh comments 83604/83605)
 - Running: bash /tmp/claude-0/rv1409293.sh (sdA 296875,296880,296881,296883,296887 · sdF 296922,296923,296925 · sdG 296926,296940,296943 · sdC 370914). Old evidence kept as ev/<item>-failed-2026-12-10.
 - Then: judge each against its test's Expected + earlier result text (results/<item>-SV-*.txt), annotate.py, post results with tms_plain_result.py (pictures), tms_prefix_sweep.py --run 62, Rule 154 comment per ticket, Rule 155 (QA Assignee, QA Complete, label QAcomplete) only if every check passes; refresh status page.
+
+## 2026-12-14 09:10 UTC — SV-14092/14093 retest done
+- SV-14093 → QA Complete (comment 83609, QA Assignee, label). 9 results posted Passed (96809–96817), 3 Blocked (96818–96820: 296922/23/25, Reverse blocked by Accounting Hub). Status page refreshed (355 passed · 6 failed · 3 blocked · 15 waiting for Staging).
+- SV-14092 stays Ready for QA, no comment yet: question to the QA lead on how to treat its point 4 (Warning window unreachable while Accounting Hub is live).

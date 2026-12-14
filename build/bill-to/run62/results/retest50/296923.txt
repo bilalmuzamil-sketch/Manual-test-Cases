@@ -1,0 +1,5 @@
+Blocked at Step 1 (Screenshots 1-3) on the QA site qb1 (build v26.50.1-3fedf87), 14 Dec 2026.
+- Step 1: on a paid invoice that bills the customer itself (S12289-20327, BT-D-51R Customer), the three dots on the Finance tab show "Reverse" greyed out with "This action is blocked because this transaction is linked to other accounting activity." The Warning window this test checks never opens → Blocked (Screenshots 2, 3)
+- Why: Accounting Hub is now live for this organisation, and it blocks Reverse on any invoice that has a payment linked to it. A brand-new invoice paid today is blocked the same way (Screenshot 3).
+- Comparison: on an invoice that is not paid yet (S12289-20204), Reverse is not greyed out (Screenshot 1), so the menu itself works.
+- The button colours this test checks (filled "Open Payments", outlined "Close", from ticket SV-14092, https://shopview.atlassian.net/browse/SV-14092, Ready for QA) cannot be seen until a paid invoice can be reversed here. Re-test when that is possible.
