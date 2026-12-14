@@ -1421,3 +1421,9 @@
 - I called 536339 "not runnable until the portal's Bill To part ships" from the story's status and the test's precondition line, without trying it. The facts were already in this repo: SV-14101 (filed by us) says the portal shows a billed-to invoice to the work's customer, and `portallib.mjs` signs in as that customer. One run (p192–p194) judged it within an hour.
 - Rule to apply (107/104): "not built yet" is a claim about the product, so it needs the same proof as any negative — try the screen first. A story's status or a precondition sentence decides whether a FAILURE can become a ticket (Rule 112), never whether the test can be RUN. Ask: would this still be blocked for someone who simply tried it? If not, run it.
 - #bill-to #portal #self-imposed-blocker #rule-107 → L0833, L0036
+
+## L0835 — 2026-12-14 — A "fixed, test passes" comment on a Jira ticket must carry its annotated pictures, not only a link to the run
+- 10 Dec I commented "Re-tested … now passes" on SV-14072/77/80/81 with links to run 62; the 16 Passed results in the run carry 1–11 annotated pictures each, but the Jira comments had none. Dipesh (14 Dec) read the comments as "QA pass" and asked to move them to Ready for QA; the QA lead asked why there were no pictures proving the fix.
+- From now on: every "fixed / passes" comment on a ticket embeds the key annotated picture(s) inline (MCP: uploadAttachmentToJiraIssue → curl → addOrEditJiraIssueComment with inline file, L0867) and names build, site and date; a link to the run is extra, never the proof.
+- Re-verifying needs the QA site's sign-in (btapi quick-login rides on /tmp/qa-cookies/qb1-sso.txt); ready to run: /tmp/claude-0/reverify.sh (same scripts as the 10 Dec retest).
+- #bill-to #jira #evidence #rule-130 #rule-136 → L0867, L0834
