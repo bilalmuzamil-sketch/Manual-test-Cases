@@ -3337,3 +3337,8 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Invoice list paging: `GET /api/invoices/list?pagination[page]=N&pagination[rowsPerPage]=1000` (plain `page`/`rowsPerPage` are ignored).
 - So "two non-void invoices", "reopened while invoiced" and "line added after invoicing" can only be made by a developer (database).
   Tools: `build/technician-production/staging-records-2026-12-14/`.
+
+### Staging location in a scripted browser comes from localStorage `location` (proven 14 Dec 2026, FM - Sales by Technician)
+- `POST /api/iam/change-location {workplace_id, workplace_timezone}` answers 200 but the web app still shows whatever workplace id is saved in the browser's `localStorage.location` (a JSON string, e.g. `"b3c8c820-f815-4cf1-8938-10956c5ee71a"` = Staging Heavy Duty - 9919).
+- In a Playwright run set BOTH, then open the page, then check the header text reads the location name before any screenshot. Without it the same script produced pictures at "ZZAUTOTEST Location Empty", "Staging Lethbridge - 4310" and "DVI Test".
+- Timesheet Activities' date chip is labelled "Date Range:", the other reports' "Date:"; `?range=last_month` on /reports/punch-clock-activities opens it on Last month.

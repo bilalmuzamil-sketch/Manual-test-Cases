@@ -4,7 +4,8 @@
 import { bootOrigin } from '/home/user/Manual-test-Cases/build/testing-tools/qa-branch-boot.mjs';
 import fs from 'fs';
 const OUT = '/home/user/Manual-test-Cases/build/technician-production/staging-before-2026-12-14';
-const REPORTS = [['INV-02','Technician Efficiency'],['INV-03','Sales By Customer'],['INV-04','Technician Utilization'],['INV-05','Sales By Representative'],['INV-06','Timesheet Activities']];
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
+const REPORTS = [['INV-02','Technician Efficiency'],['INV-03','Sales By Customer'],['INV-04','Technician Utilization'],['INV-05','Sales By Representative'],['INV-06','Timesheet Activities']].filter(r => !ONLY || ONLY.includes(r[0]));
 const b = await bootOrigin({ app:'https://app.staging.shopview.com', apiHost:'api.staging.shopview.com', ssoFile:'/tmp/qa-cookies/lead-sso.txt', route:'/reports' });
 const { page, ctx } = b;
 const log = { build: null, when_utc: new Date().toISOString(), user: null, location: null, browser_tz: Intl.DateTimeFormat().resolvedOptions().timeZone, reports: [] };
@@ -17,22 +18,25 @@ const resp = [];
 page.on('response', async r => { const u = r.url(); if (u.includes('api.staging') && /report|punch|sales|technician/i.test(u) && r.request().method()==='GET') { try { resp.push({ url: u.replace('https://api.staging.shopview.com',''), status: r.status(), body: await r.text() }); } catch {} } });
 for (const [key, name] of REPORTS) {
   let dateSet = false, attempt = 0, okLoc = false;
-  for (attempt = 1; attempt <= 4; attempt++) {
+  for (attempt = 1; attempt <= 15; attempt++) {
     resp.length = 0;
     // other sessions share this staging admin and switch its location: set it again right before every picture
     await page.evaluate(async () => { await fetch('https://api.staging.shopview.com/api/iam/change-location', { method:'POST', credentials:'include', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ workplace_id:'b3c8c820-f815-4cf1-8938-10956c5ee71a', workplace_timezone:'America/Edmonton' }) }); });
-    await page.goto('https://app.staging.shopview.com/reports', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
-    await page.getByText(name, { exact: true }).first().click(); await page.waitForTimeout(6000);
+    // the app reads the location from localStorage 'location' (proven 14 Dec 2026), so set it too
+    await page.evaluate(() => localStorage.setItem('location', JSON.stringify('b3c8c820-f815-4cf1-8938-10956c5ee71a')));
+    if (process.env.DIRECT && key === 'INV-06') { await page.goto('https://app.staging.shopview.com/reports/punch-clock-activities?range=last_month', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); }
+    else { await page.goto('https://app.staging.shopview.com/reports', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await page.getByText(name, { exact: true }).first().click(); await page.waitForTimeout(6000); }
     dateSet = false;
-    try {
-      const chip = page.locator('button, [role=button], .q-btn, .q-chip').filter({ hasText: /Date:/ }).first();
+    if (!(process.env.DIRECT && key === 'INV-06')) try {
+      const chip = page.locator('button, [role=button], .q-btn, .q-chip').filter({ hasText: /Date( Range)?:/ }).first();
       await chip.click({ timeout: 10000 }); await page.waitForTimeout(1500);
-      await page.getByText('Last month', { exact: true }).first().click({ timeout: 10000 }); await page.waitForTimeout(800);
+      await page.getByText(/^\s*Last month\s*$/i).first().click({ timeout: 10000 }); await page.waitForTimeout(800);
       await page.keyboard.press('Escape').catch(()=>{});
     } catch (e) { await page.keyboard.press('Escape').catch(()=>{}); }
-    await page.waitForTimeout(7000);
+    await page.waitForTimeout(process.env.DIRECT ? 2500 : 7000);
     const t0 = await page.locator('body').innerText();
-    dateSet = /Date: Last month/.test(t0);
+    dateSet = /Date( Range)?:\s*Last month/i.test(t0);
     okLoc = t0.includes('Staging Heavy Duty - 9919');
     console.log(key, 'attempt', attempt, 'location ok', okLoc, 'date last month', dateSet);
     if (okLoc && dateSet) break;
@@ -67,10 +71,10 @@ for (const [key, name] of REPORTS) {
   const tAfter = await page.locator('body').innerText();
   const locAfter = tAfter.includes('Staging Heavy Duty - 9919');
   fs.writeFileSync(`${OUT}/${key}-before-api.json`, JSON.stringify(resp.slice(-6), null, 1));
-  log.reports.push({ key, name, attempts: attempt, location_ok_after_capture: locAfter, location_ok_at_capture: okLoc, file, parts, csv, url: page.url(), date_set_to_last_month: dateSet, shows_last_month: /Date: Last month/i.test(txt), header_location: (txt.match(/Staging Heavy Duty - 9919|ZZAUTOTEST[^\n]*/)||[])[0] || null, error_popups_left: (txt.match(/Oooops/g)||[]).length, text_head: txt.slice(0, 600) });
+  log.reports.push({ key, name, attempts: attempt, location_ok_after_capture: locAfter, location_ok_at_capture: okLoc, file, parts, csv, url: page.url(), date_set_to_last_month: dateSet, shows_last_month: /Date( Range)?:\s*Last month/i.test(txt), header_location: (txt.match(/Staging Heavy Duty - 9919|ZZAUTOTEST[^\n]*/)||[])[0] || null, error_popups_left: (txt.match(/Oooops/g)||[]).length, text_head: txt.slice(0, 600) });
   console.log(key, name, 'dateSet', dateSet, 'parts', parts.length, 'csv', csv, page.url());
 }
 log.user = await page.evaluate(() => { try { const u = JSON.parse(localStorage.getItem('user')||'null'); return [u?.data?.first_name, u?.data?.last_name, u?.data?.email].filter(Boolean).join(' '); } catch { return null; } });
 log.location = await page.evaluate(() => { try { return localStorage.getItem('workplace') || localStorage.getItem('selectedWorkplace'); } catch { return null; } });
-fs.writeFileSync(`${OUT}/before-run.json`, JSON.stringify(log, null, 1));
+fs.writeFileSync(`${OUT}/before-run${ONLY ? '-' + ONLY.join('-') : ''}.json`, JSON.stringify(log, null, 1));
 await b.browser.close();
