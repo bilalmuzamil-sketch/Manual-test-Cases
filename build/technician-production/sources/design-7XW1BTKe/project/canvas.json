@@ -1,0 +1,483 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T23:19:13Z"
+ },
+ "title": "Technician Production",
+ "launch": {
+  "view": "canvas",
+  "page": "find-report"
+ },
+ "pages": [
+  {
+   "id": "find-report",
+   "name": "Find the report"
+  },
+  {
+   "id": "overview",
+   "name": "Report at a glance"
+  },
+  {
+   "id": "tabs",
+   "name": "Invoiced and Completed"
+  },
+  {
+   "id": "filters",
+   "name": "Filters"
+  },
+  {
+   "id": "expand",
+   "name": "Technician lines"
+  },
+  {
+   "id": "columns-sort",
+   "name": "Columns and sorting"
+  },
+  {
+   "id": "exports",
+   "name": "Exports"
+  },
+  {
+   "id": "edge-states",
+   "name": "Edge and permission states"
+  },
+  {
+   "id": "dark-mode",
+   "name": "Dark mode"
+  },
+  {
+   "id": "my-timesheets",
+   "name": "My Timesheets summary"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 854,
+   "title": "Reports menu",
+   "page": "find-report"
+  },
+  "find-report-open.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Opens on the Completed tab",
+   "page": "find-report"
+  },
+  "overview-default.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Default view (Date set to Last year for data)",
+   "page": "overview"
+  },
+  "overview-info.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Title info tooltip",
+   "page": "overview"
+  },
+  "tabs-money.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Same range on both tabs (Last year)",
+   "page": "tabs"
+  },
+  "tabs-dates.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Date column follows the tab",
+   "page": "tabs"
+  },
+  "filters-date.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Date",
+   "page": "filters"
+  },
+  "filters-hours.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Hours",
+   "page": "filters"
+  },
+  "filters-lines.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Lines",
+   "page": "filters"
+  },
+  "filters-technician.dc.html": {
+   "x": 5408,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Technician",
+   "page": "filters"
+  },
+  "filters-labor-rate.dc.html": {
+   "x": 6544,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Labor Rate",
+   "page": "filters"
+  },
+  "filters-location.dc.html": {
+   "x": 7680,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Location",
+   "page": "filters"
+  },
+  "expand-one.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Expand one technician",
+   "page": "expand"
+  },
+  "expand-pinned.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Technician name stays pinned while scrolling",
+   "page": "expand"
+  },
+  "expand-unclocked.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "A line nobody clocked",
+   "page": "expand"
+  },
+  "expand-all.dc.html": {
+   "x": 5408,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Expand all",
+   "page": "expand"
+  },
+  "expand-shared.dc.html": {
+   "x": 6544,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "A shared line, split by clocked time",
+   "page": "expand"
+  },
+  "expand-negative.dc.html": {
+   "x": 8680,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Negative parts are kept",
+   "page": "expand"
+  },
+  "columns-select.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Column Selection",
+   "page": "columns-sort"
+  },
+  "columns-pinned.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Every column on: Subtotal stays pinned",
+   "page": "columns-sort"
+  },
+  "columns-location.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Location column with two locations",
+   "page": "columns-sort"
+  },
+  "columns-sort.dc.html": {
+   "x": 6408,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Sort a heading",
+   "page": "columns-sort"
+  },
+  "exports-menu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Export menu",
+   "page": "exports"
+  },
+  "exports-pdf.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Summary PDF, page 1",
+   "page": "exports"
+  },
+  "exports-csv.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Summary CSV",
+   "page": "exports"
+  },
+  "exports-expanded.dc.html": {
+   "x": 4408,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Expanded View",
+   "page": "exports"
+  },
+  "edge-empty.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "No results",
+   "page": "edge-states"
+  },
+  "edge-permission.dc.html": {
+   "x": 2136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "No tech time permission",
+   "page": "edge-states"
+  },
+  "dark-overview.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Overview",
+   "page": "dark-mode"
+  },
+  "dark-filters.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Filter panels",
+   "page": "dark-mode"
+  },
+  "dark-expand.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 2056,
+   "h": 794,
+   "title": "Expanded technician and export menu",
+   "page": "dark-mode"
+  },
+  "edge-deleted.dc.html": {
+   "x": 4272,
+   "y": 0,
+   "w": 3056,
+   "h": 794,
+   "title": "Deleted technician",
+   "page": "edge-states"
+  },
+  "columns-customer-width.dc.html": {
+   "x": 8544,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Customer column grows first (1920px window)",
+   "page": "columns-sort"
+  },
+  "ts-before.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1056,
+   "h": 860,
+   "title": "Before: no summary card",
+   "page": "my-timesheets"
+  },
+  "ts-full-light.dc.html": {
+   "x": 1136,
+   "y": 0,
+   "w": 2056,
+   "h": 860,
+   "title": "Full View, light",
+   "page": "my-timesheets"
+  },
+  "ts-full-dark.dc.html": {
+   "x": 3272,
+   "y": 0,
+   "w": 1056,
+   "h": 794,
+   "title": "Full View, dark",
+   "page": "my-timesheets"
+  },
+  "ts-phone.dc.html": {
+   "x": 4408,
+   "y": 0,
+   "w": 600,
+   "h": 1180,
+   "title": "Phone, 390 wide",
+   "page": "my-timesheets"
+  },
+  "ts-tech-view.dc.html": {
+   "x": 5088,
+   "y": 0,
+   "w": 1056,
+   "h": 820,
+   "title": "Tech view",
+   "page": "my-timesheets"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "find-report-open.dc.html",
+  "overview-default.dc.html",
+  "overview-info.dc.html",
+  "tabs-money.dc.html",
+  "tabs-dates.dc.html",
+  "filters-date.dc.html",
+  "filters-hours.dc.html",
+  "filters-lines.dc.html",
+  "filters-technician.dc.html",
+  "filters-labor-rate.dc.html",
+  "filters-location.dc.html",
+  "expand-one.dc.html",
+  "expand-pinned.dc.html",
+  "expand-unclocked.dc.html",
+  "expand-all.dc.html",
+  "expand-shared.dc.html",
+  "expand-negative.dc.html",
+  "columns-select.dc.html",
+  "columns-pinned.dc.html",
+  "columns-location.dc.html",
+  "columns-sort.dc.html",
+  "columns-customer-width.dc.html",
+  "exports-menu.dc.html",
+  "exports-pdf.dc.html",
+  "exports-csv.dc.html",
+  "exports-expanded.dc.html",
+  "edge-empty.dc.html",
+  "edge-permission.dc.html",
+  "edge-deleted.dc.html",
+  "dark-overview.dc.html",
+  "dark-filters.dc.html",
+  "dark-expand.dc.html",
+  "ts-before.dc.html",
+  "ts-full-light.dc.html",
+  "ts-full-dark.dc.html",
+  "ts-phone.dc.html",
+  "ts-tech-view.dc.html"
+ ],
+ "notes": {
+  "title-find-report": {
+   "x": 0,
+   "y": -300,
+   "text": "Find the report",
+   "kind": "title1",
+   "maxW": 3192,
+   "page": "find-report"
+  },
+  "title-overview": {
+   "x": 0,
+   "y": -300,
+   "text": "Report at a glance",
+   "kind": "title1",
+   "maxW": 2192,
+   "page": "overview"
+  },
+  "title-tabs": {
+   "x": 0,
+   "y": -300,
+   "text": "Invoiced and Completed",
+   "kind": "title1",
+   "maxW": 4192,
+   "page": "tabs"
+  },
+  "title-filters": {
+   "x": 0,
+   "y": -300,
+   "text": "Filters",
+   "kind": "title1",
+   "maxW": 8736,
+   "page": "filters"
+  },
+  "title-expand": {
+   "x": 0,
+   "y": -300,
+   "text": "Technician lines",
+   "kind": "title1",
+   "maxW": 9736,
+   "page": "expand"
+  },
+  "title-columns-sort": {
+   "x": 0,
+   "y": -300,
+   "text": "Columns and sorting",
+   "kind": "title1",
+   "maxW": 9600,
+   "page": "columns-sort"
+  },
+  "title-exports": {
+   "x": 0,
+   "y": -300,
+   "text": "Exports",
+   "kind": "title1",
+   "maxW": 7464,
+   "page": "exports"
+  },
+  "title-edge-states": {
+   "x": 0,
+   "y": -300,
+   "text": "Edge and permission states",
+   "kind": "title1",
+   "maxW": 7328,
+   "page": "edge-states"
+  },
+  "title-dark-mode": {
+   "x": 0,
+   "y": -300,
+   "text": "Dark mode",
+   "kind": "title1",
+   "maxW": 5328,
+   "page": "dark-mode"
+  },
+  "title-my-timesheets": {
+   "x": 0,
+   "y": -300,
+   "text": "My Timesheets summary",
+   "kind": "title1",
+   "maxW": 6144,
+   "page": "my-timesheets"
+  }
+ },
+ "designSystems": []
+}
