@@ -35,7 +35,7 @@ creating them, give me the link."
   S4-20 C10006263 (Q13: how an invoiced work order is reopened while its invoice stays valid).
 - Other HOLD (8): release-day screenshot cases INV-02..INV-06 C10006416..C10006420; S2-17 C10006222 and S8-22 C10006378 (need very large data
   sets); S6-17 C10006320 (a one-second timing a person cannot judge by eye).
-- Rule 142: before-snapshot of 20434 (3,833 cases, 80 runs, 8,728 results) `tms-2026-12-14/snapshot-before-20434.json.gz`; after-snapshot and compare: see below.
+- Rule 142: before-snapshot of 20434 (3,833 cases, 80 runs, 8,728 results) `tms-2026-12-14/snapshot-before-20434.json.gz`; after-snapshot (4,120 cases, 81 runs, 8,743 results) `tms-2026-12-14/snapshot-after-20434.json.gz`; compare `tms-2026-12-14/compare-2026-12-14.txt`: results lost 0, run items lost 0, cases lost 0; added = our 287 cases and run 90's 267 items. The 37 lines the compare flags are all one other activity: 12 Bill To cases (C10005358, C10005363, C10005364, C10005366, C10005370, C10005405, C10005406, C10005408, C10005409, C10005423, C10005426, C10005522) retested Failed → Passed in run 62 "Bill To - Execution" and their case versions raised, at 09:00:31–09:01:00 and 09:08:58 UTC, by the same TMS account in the app. Our op log (09:01:47–09:03:59 UTC) holds only create_section 14, create_case 287, verify 287, upload_case_image 60, create_run 1, and touches none of those cases or run 62. Nothing to restore.
 
 ## Outstanding
 - Share the question page with Chris Ward; then register rows become QUESTION-SENT.
