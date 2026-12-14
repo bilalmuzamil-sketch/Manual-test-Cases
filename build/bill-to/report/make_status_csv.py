@@ -3,7 +3,7 @@ Skipped left out). Reads TMS live (run items + newest result), writes bill-to-ru
 import json, re, sys, csv, html, datetime
 sys.path.insert(0, '../../testing-tools'); import tms_prefix_sweep as t
 N = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
-TK = {'SV-14092': 'Ready to Fix', 'SV-14093': 'Ready to Fix', 'SV-14101': 'Ready to Fix', 'SV-14102': 'Ready to Fix', 'SV-14103': 'Ready to Fix', 'SV-14105': 'Ready to Fix'}  # read live 11 Dec 16:27 UTC
+TK = {'SV-14092': 'Code Review', 'SV-14093': 'Code Review', 'SV-14101': 'Ready to Fix', 'SV-14102': 'Ready to Fix', 'SV-14103': 'Ready to Fix', 'SV-14105': 'Ready to Fix'}  # read live 14 Dec 2026 07:3x UTC
 items = t.items(62); rows = []
 for it in items:
     st = N.get(it.get('current_status'), str(it.get('current_status')))

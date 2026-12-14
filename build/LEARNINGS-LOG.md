@@ -1458,3 +1458,9 @@
 - His words (14 Dec 2026): "DO not start an hourly check until I ask." Both Bill To scheduled tasks that would have started checks this evening were turned off (not deleted, so they can be switched back on when he asks): trig_017nnHfVEke33hHc5mcaYGGG (this session's hourly check, was due 14 Dec 14:00 UTC) and trig_01TgPreoSUimgKvMQR1rHYoo (the "restart the automatic checks Monday evening" task, which would have re-enabled the Slack hourly check trig_01FJU5kXaTS7H4czCezeRU8X and the daily Staging check trig_01HpPwfTYoXJps2cQo8o3Jkt). Those two stay off. Untouched: Morning brief, Heartbeat, Specs alert, QA dashboard, Custom Roles tracker (not Bill To checks).
 - Do not re-arm any check (send_later / create_trigger / update_trigger enabled=true) for Bill To until he asks.
 - #bill-to #scheduled-tasks #ruling
+
+## L0841 — 2026-12-14 — Bill To status page refreshed (asked "is it updated already?")
+- The page (https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA) had last been refreshed 12 Dec 06:30 UTC (tickets 11 Dec). Re-read TMS run 62 live with make_status_csv.py: 379 tests, 346 Passed · 18 Failed · 15 Waiting for Staging — the same as 12 Dec, no test changed state. Jira read live: SV-14092 and SV-14093 moved Ready to Fix → Code Review (12 failed tests wait on them); SV-14101/02/03/05 still Ready to Fix. New uploads /_blob/33491ee3… (tests) and /_blob/57bbf685… (tickets); datasets updated (versions 5 and 2).
+- The four tickets moved to QA Complete today (SV-14072/77/80/81) are not on the page: it lists only tickets that failed tests still wait on, and their tests were already Passed on 10 Dec.
+- make_status_csv.py keeps ticket statuses in a hand-filled TK dict — read Jira live and update it every refresh.
+- #bill-to #status-page → L0836
