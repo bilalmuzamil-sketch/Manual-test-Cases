@@ -1,0 +1,39 @@
+1d0
+< 
+6c5
+< | **Status** | Draft - 2026-12-13 |
+---
+> | **Status** | Draft - 2026-12-14 |
+137c136
+< - **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
+---
+> - **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored, names starting with punctuation before digits and letters, so "(2025) rate" lists before "\*\*\*old rate"; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
+307c306
+< - **S4-R15:** Parts on an invoiced line are its share of the invoice's parts (after part-line discounts), by its share of the work order's parts price.
+---
+> - **S4-R15:** Parts on an invoiced line are its share of the invoice's parts before part-line discounts, by its share of the work order's parts price, less the part-line discounts on that line's own parts.
+309c308
+< - **S4-R17:** Those discounts are allocated to lines the same way as on an invoiced work order (S4-R15), so a line's Parts Earned does not change when it is invoiced.
+---
+> - **S4-R17:** Each of those discounts stays on the line its part is on, as on an invoiced work order (S4-R15), so a line's Parts Earned does not change when it is invoiced.
+312c311
+< - **S4-R20:** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are two known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice.
+---
+> - **S4-R20:** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are two known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice.
+335a335,336
+> - **S4-E8:** A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it; the invoice's parts are shared only among the lines on it (S4-R15).
+> - **S4-E9:** A part-line discount comes off its own line only: with $300.00 of parts on Line A, $100.00 on Line B and a $40.00 discount on Line A's part, Line A gets $260.00 and Line B $100.00 (S4-R15).
+353c354
+< - **S5-R1:** Filter chips sit on the same row as the tabs, at its right end (S5-E3 covers when they do not fit), in this order: Date, Hours, Lines, Technician, Labor Rate, Location.
+---
+> - **S5-R1:** Filter chips sit on the same row as the tabs, at its right end (S5-E3 covers when they do not fit), in this order: Date, Hours, Lines, Technician, Labor Rate, Location. They look and behave like the filter chips on every other report.
+359,360c360,361
+< - **S5-R7:** "Clocked lines only" drops every line nobody clocked, so no "Not clocked" line and no Unassigned row appear.
+< - **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default; "All technicians" selects them all.
+---
+> - **S5-R7:** "Clocked lines only" drops every line nobody clocked, so no "Not clocked" line and no Unassigned row for unclocked work appear. A line clocked only by another organization's staff stays, in the Unassigned row (S4-E7).
+> - **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default; "All technicians" selects them all. As on every report's filter panels, the top row also shows a grey count of the selected values (for example "9 selected") and there is no "Clear selection" link; Labor Rate and Location work the same way.
+409c410
+< - **S6-R3:** While the user scrolls an expanded technician's lines, that technician's row stays pinned under the column headers, as on the A/R and A/P aging reports.
+---
+> - **S6-R3:** While the user scrolls an expanded technician's lines, that technician's row stays pinned under the column headers, as on the A/R and A/P aging reports. The pinned row shows the chevron and the technician's name in bold, with no figures.
