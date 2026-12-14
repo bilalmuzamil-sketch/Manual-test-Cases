@@ -39,4 +39,4 @@ three (then FM - Sales by Tech SV-12778, then FM - Pricing/Category SV-11258; FM
   (S10-01 C10006151, S10-02 C10006152, S10-03 C10006153, S10-04 C10006154, S10-06 C10006156, S10-08 C10006158). https://tms.shopview.com/runs/89
 - Held on PO questions: S6-36 C10006095 (Q1), D-90 C10006193 (Q2), D-91 C10006194 (Q3), D-92 C10006195 (Q4), D-93 C10006196 (Q5), S8-24 C10006142 (Q6).
 - Rule 142: the write only created new folders, cases and a run. Snapshots of WO Board 13204 and Schedule 4254 taken before and after as a control
-  (`tms-2026-12-14/results-snapshot-*.json`).
+  (`tms-2026-12-14/results-snapshot-*.json`). Compare: 17,402 and 9,882 run items, 0 problems, 0 results changed.
