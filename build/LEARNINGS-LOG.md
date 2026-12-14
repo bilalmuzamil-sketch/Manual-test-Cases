@@ -1441,3 +1441,9 @@
 - Mechanics proven today on SV-14072/77/80/81: QA Assignee = `customfield_10385`, MCP `editJiraIssue` fields `[{"id":"customfield_10385","value":[{"id":"<accountId>"}]}]`; accountId from `atlassianUserInfo`. Status via `transitionJiraIssue` targetStatus "TESTING QA" then "QA Complete" (two hops from Ready for QA). Read back with JQL `status = "QA Complete" AND cf[10385] = currentUser()` — all four returned.
 - An empty QA Assignee shows in getJiraIssue as `"QA Assignee": {"id": "customfield_10385"}` with no value.
 - #jira #rule-155 #qa-complete #qa-assignee → L0836, Rule 154
+
+## L0838 — 2026-12-14 — SV-14081: the second fault in comment 83342 (1440 px, nothing typed) also re-checked and fixed
+- Re-checking a ticket means every fault on it, including ones added later as comments: SV-14081's description is the 1600 px + typed-text case, but comment 83342 added "New" on a second line at 1440 px with nothing typed (BT-S14-7 Unit, BT-S14-5 Unit) and with a long name in the Customer chip. My 14 Dec retest used other assets and missed the chip case until the QA lead asked.
+- c83342.mjs (build/bill-to/run62) checked those exact assets at 1440/1536/1600 px, Search empty and long name picked: one line in all 9 views. Comment 83603 posted (Rule 154, 3 inline pictures), gate OK.
+- Rule to apply: before calling a ticket passed, list the ticket's description AND every QA comment that adds a symptom, and check each one on the assets/data it names.
+- #bill-to #jira #rule-154 #rule-155 → L0836
