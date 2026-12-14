@@ -336,35 +336,9 @@ C("D-90", S, "Design: The color order link reads Reset Order with a capital O",
   OPEN_L_R + [["The row's menu opens."], ['The "Change color" dialog opens.'],
               ['Red is first and the link under the "No color" row reads "Reset Order", with a capital O, as the design draws it.']],
   ["S2-R9", "UFS-TITLE"], pics=F(15), design=True)
-C("D-91", S, "Design: The drop card's start field is labelled Start Time",
-  [signin(SCV, SCE, WOV), WIDE, LIGHT, TZ, TOMORROW_WD, techs("A"), HOURS_A, cust(), EST2],
-  [SCHED, "Click Day in the Schedule toolbar.", TOMORROW, DRAG, "Drop it onto § Tech A's row at 2:00 PM."],
-  [["The Schedule opens."], ["Day view shows."], ["Tomorrow shows."], ["The card moves with the pointer."],
-   ['The drop card\'s field above the time reads "Start Time", with a capital T, as the design draws it.']],
-  ["S8-R9"], pics=F(82), marker=PO_HOLD(3), held=True, design=True)
-C("D-92", S, "Design: The Add technician no-match message has no full stop",
-  [WO_EDIT, WIDE, LIGHT, techs("A"), cust(), wo(lead="A")],
-  OPEN_B + [CARD_MENU, ADD_TECH, 'Type "zzz" in "Search technicians".'],
-  OPEN_B_R + [["The card's menu opens."], ['The "Add technician" dialog opens.'],
-              ['"No technicians match “zzz”" shows, with no full stop at the end, as the design draws it.']],
-  ["M22"], pics=F(72), marker=PO_HOLD(4), held=True, design=True)
-C("D-93", S, "Design: A color rename race also shows a red error toast",
-  ["Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location, "
-   "in one browser; this is user 1.",
-   "In a second browser (or a private window), sign in at the same location as a second user with the same permissions; this is user 2.",
-   WIDE, LIGHT, cust(), wo(), NAMES_DEFAULT],
-  ["As user 1, open the work order's Change color dialog from the List.", "As user 1, click the pencil on the Light Blue row.",
-   "As user 2, open the same work order's Change color dialog from the List.", "As user 2, click the pencil on the Light Blue row.",
-   'As user 1, type "§ Return visit" in place of the name.', "As user 1, press Enter.",
-   'As user 2, type "§ Comeback" in place of the name.', "As user 2, press Enter."],
-  [["User 1's dialog opens."], ["User 1's name field opens."], ["User 2's dialog opens."], ["User 2's name field opens."],
-   ['User 1\'s field reads "§ Return visit".'], ['User 1\'s row reads "§ Return visit".'], ['User 2\'s field reads "§ Comeback".'],
-   ['User 2\'s field shows "§ Return visit" again, with "Someone else just renamed this color. The current name is back in the field. Change it again to keep yours." '
-    "under the list.",
-    'A red toast at the bottom right also shows "Someone else just renamed that color.", "Please try again." and "Please try to resolve this." '
-    "with Close, as the design draws it."]],
-  ["S2-E1", "M3"], pics=F(20, 21), marker=PO_HOLD(5), held=True, design=True)
-
+# D-91 deleted 14 Dec 2026 (design version; Chris Ward ruled for the PRD; QA lead approved). Body kept in git history.
+# D-92 deleted 14 Dec 2026 (design version; Chris Ward ruled for the PRD; QA lead approved). Body kept in git history.
+# D-93 deleted 14 Dec 2026 (design version; Chris Ward ruled for the PRD; QA lead approved). Body kept in git history.
 # every case above is a design case
 import wsr_lib as _L
 for _c in _L.CASES:
