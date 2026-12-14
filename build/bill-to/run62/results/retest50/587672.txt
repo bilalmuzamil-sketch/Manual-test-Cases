@@ -1,0 +1,9 @@
+Passed on the QA site qb1 (build v26.50.1-3fedf87), 14 Dec 2026. Work order S12289-20328 for "BT-S7-3 Work 4661" (Default tier); payer "BT-S7-3 Payer 4661" is on tier 2 "BT-S7-3 Tier ZZAUTOTEST" (10% markup instead of 300%).
+- Title: the work order is priced on the customer's tier, never the Bill To's → Verified/Passed (Screenshots 5, 6, 7)
+- Step 1: work order for "BT-S7-3 Work 4661", Bill To reads "This Customer" → Verified/Passed (Screenshot 1)
+- Step 2: part ZZ-TIER-1, Cost $5.00 → Sell Price $20.00, Priced by "Default" → Verified/Passed (Screenshots 2, 3)
+- Step 3: Bill To changed to "BT-S7-3 Payer 4661" → Verified/Passed (Screenshot 4)
+- Step 4: ZZ-TIER-1 still $20.00, Priced by "Default" after the Bill To change → Verified/Passed (Screenshot 5)
+- Step 5: second part ZZ-TIER-2 added after the change, Cost $5.00 → Sell Price $20.00, Priced by "Default", not the payer's $5.50 → Verified/Passed (Screenshots 6, 7)
+- Step 6: control — the same part on the payer's own work order S12289-20329 → Sell Price $5.50, so the payer's tier really prices differently → Verified/Passed (Screenshot 8)
+- The two customer pages read "Work Order Tier 1 · Default" (BT-S7-3 Work 4661) and "Work Order Tier 2 · BT-S7-3 Tier ZZAUTOTEST" (BT-S7-3 Payer 4661) (Screenshots 9, 10).

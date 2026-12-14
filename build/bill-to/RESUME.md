@@ -191,3 +191,8 @@
 
 ## Watch item (14 Dec 2026) — Tiered Pricing question
 - Dipesh asked Chris in the Bill To Slack thread (https://shopview.slack.com/archives/C0CMD090CSH/p1797031428718689): price on the work customer's tier (as built) or the Bill To's tier? No answer yet; no test covers it. When answered: new test on qb1 (L0845).
+
+## 14 Dec 2026 15:10 UTC — PRD v33 tests (L0848)
+- Six new tests in TMS folder Bill To and run 62 (items 587672–587677), added losslessly (386 → 392, 486 results kept). 587672 (pricing tier) Passed. 587673–587677 (portal) Untested — wait for the portal Bill To release (SV-14101/14102 In Progress, SV-14105 Ready to Fix).
+- Status page refreshed (tests v8, tickets v5).
+- Next: nothing queued for Bill To on qb1; portal tests run when the portal build has S16. Hourly checks stay OFF until the QA lead asks.

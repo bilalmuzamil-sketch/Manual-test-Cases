@@ -5620,3 +5620,16 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 4. Unchanged and still held: no new Jira ticket without his go-ahead where that hold applies (62/113, 140 gate), Expected never edited (114), Vladimir's cases (38), Automated cases (71), secrets (82), payments/contracts/CAPTCHAs (145).
 
 **First applied:** 14 Dec 2026 — 296922, 296923, 296925 passed with Accounting Hub hidden in the test browser only (`NOACCT=1`, sdF.mjs); SV-14092 then signed off (comment 83610, QA Complete, Rule 155). The draft question to the developer was dropped.
+
+---
+
+### STANDING RULE 158 — A NEW TEST IN THE LIBRARY IS NEVER LEFT OUT OF THE RUN SILENTLY: ASK WHETHER IT GOES INTO THE RUN; AND ADDING TESTS TO A RUN MUST NEVER COST AN EXISTING TEST ITS RESULTS (QA lead, 2026-12-14, permanent)
+
+**His words (14 Dec 2026, approving the six Bill To PRD v33 tests):** *"Yes, make sure new tests are added in the bill to folder and in the Run too. There should be no test which you add in the library and not ask me whethe rit needs to be added in the RUN too. But also make sure that when I give you the permission to add a test case to the RUN too you must make sure that adding new tests to the RUN must NEVER cause the existing test cases to loose the results."*
+
+1. **Every test case I create in the library (TMS or TestRail) is followed, in the same report, by the question "Should these also go into run <N>?"** — naming the tests and the run, with my recommendation (Rule 134). A new test that is in the library and not in a run, without that question having been asked, is a breach. Where he has already said yes for that batch (as on 14 Dec), add them and say so.
+2. **Adding to a run is ADD-ONLY and PROVED LOSSLESS.** Before the write, snapshot every test in the run with its status, result count and newest result id (`build/bill-to/run62/run62_snapshot.py <before.json>`, or the run's equivalent); use only the add-only call (TMS: `POST /runs/{id}/items {"selection":{"mode":"ids","case_ids":[…]}}`; TestRail: `update_run` with the FULL UNION of current + new case ids, never a partial list — Rule 34, skill 00 §4.1); after the write, snapshot again with `--compare <before.json>` and require **missing = [] and changed = []** for every pre-existing test, BY ID. Report both numbers (before → after tests, results kept).
+3. **If the compare shows anything missing or changed, stop, say so at once, and restore** (re-post the lost results from the before-snapshot) before any other work.
+4. Unchanged: case writes are still governed by Rules 6/62(a); Vladimir's cases (38) and Automated cases (71) untouched; Expected never edited (114).
+
+**First applied:** 14 Dec 2026 — the six Bill To PRD v33 tests added to TMS folder "Bill To" and to run 62 with a before/after snapshot.

@@ -11,6 +11,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - **QuickBooks** connected: companies **QA 1 CA / QA 1 US** (L0767, L0768, L0803, L0804). First QuickBooks send for a new customer fails once (SV-14103). QuickBooks sign-in is ours to ask for only if a test truly needs QuickBooks itself.
 - Sign-in: dev quick-login with the one `sv_sso_session` cookie (/tmp/qa-cookies/qb1-sso.txt, btapi.mjs); lasts ~9 h. Admin key `admin`; only ONE organization reachable (playbook §X — a second org cannot be signed into).
 - Build changes without notice: read `meta[name=app-version]` before posting results (L0812). 14 Dec 2026: v26.50.1-3fedf87.
+- **Tiered Pricing is live** (14 Dec 2026, L0848): Settings → Pricing (/administration/pricing) → Tiers. Tier 2 "BT-S7-3 Tier ZZAUTOTEST" (General Matrix 10% markup) exists; only "BT-S7-3 Payer 4661" is on it. Every other customer is on "1 · Default".
 - Records: seed*.json in build/bill-to/run62 (BT-<section>-<n> names, ZZAUTOTEST). Data drifts between runs — re-seed before blaming the build (L0836).
 
 ## sv12289 — https://sv12289.qa.shopview.com · same org and backend as qb1, the shop site the Customer Portal accepts
