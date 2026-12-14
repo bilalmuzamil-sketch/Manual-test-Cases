@@ -1,0 +1,425 @@
+{
+ "S1-01": {
+  "fields": {
+   "title": "Technician Production is third in the Performance group",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use an organization whose Reports menu lists Internal Work Orders.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li><li>The Performance group lists, top to bottom: \"Sales\", \"Technician Efficiency\", \"Technician Production\", \"Technician Utilization\", \"Advisor Analysis\", \"Shop Efficiency\", \"Work In Progress\", \"Sales By Customer\", \"Sales By Representative\", \"Internal Work Orders\".</li><li>Technician Production sits directly after Technician Efficiency, and Technician Utilization follows it.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R1, NO-OTHER"
+  }
+ },
+ "S1-02": {
+  "fields": {
+   "title": "Performance keeps the same order without Internal Work Orders",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use an organization whose Reports menu does not list Internal Work Orders.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li><li>The Performance group lists, top to bottom: \"Sales\", \"Technician Efficiency\", \"Technician Production\", \"Technician Utilization\", \"Advisor Analysis\", \"Shop Efficiency\", \"Work In Progress\", \"Sales By Customer\", \"Sales By Representative\".</li><li>Internal Work Orders is not listed.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R1"
+  }
+ },
+ "S1-03": {
+  "fields": {
+   "title": "The phone menu lists the Performance reports in the same order",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a phone, or a browser window narrower than 600 px, so the app shows its phone menu.</li><li>Use an organization whose Reports menu lists Internal Work Orders.</li></ul>",
+   "custom_steps": "<ol><li>Open the app's phone menu.</li><li>Open Reports in the phone menu.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The phone menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Performance group lists, top to bottom: \"Sales\", \"Technician Efficiency\", \"Technician Production\", \"Technician Utilization\", \"Advisor Analysis\", \"Shop Efficiency\", \"Work In Progress\", \"Sales By Customer\", \"Sales By Representative\", \"Internal Work Orders\".</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R1"
+  }
+ },
+ "S1-04": {
+  "fields": {
+   "title": "Technician Production has its own briefcase-with-clock icon",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li><li>Technician Production shows a briefcase with a small clock as its icon.</li><li>No other report in the menu uses that icon.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R2"
+  }
+ },
+ "S1-05": {
+  "fields": {
+   "title": "Selecting Technician Production opens the report with its title",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The page title reads \"Technician Production\".</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R3"
+  }
+ },
+ "S1-06": {
+  "fields": {
+   "title": "The browser tab reads Technician Production - Report",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The browser tab reads \"Technician Production - Report\".</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R4"
+  }
+ },
+ "S1-07": {
+  "fields": {
+   "title": "Hovering the info icon beside the title explains the report",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Point at the info icon beside the title.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>A tooltip reads \"Hours and sales per technician. Shared lines split by clocked time. Lines nobody clocked go to the assigned technician. Credits not included.\"</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-R5"
+  }
+ },
+ "S1-08": {
+  "fields": {
+   "title": "Without Reports page access the report cannot be reached",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has access to Work Orders but not 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have the Technician Production page link, copied from the address bar by a user who can open the report.</li></ul>",
+   "custom_steps": "<ol><li>Open Work Orders from the top menu.</li><li>Paste the Technician Production link into the address bar.</li><li>Press Enter.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>Work Orders opens.</li><li>Reports is not in the top menu.</li></ul><p><strong>Step 2:</strong></p><ul><li>The link is in the address bar.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Technician Production report does not open, and no export menu for it can be reached.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13754, S1-N1, KD-PERM"
+  }
+ },
+ "S1-09": {
+  "fields": {
+   "title": "Every shop has the report with no setting to turn on",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use a second organization (shop) in the test account where nobody has changed any setting for this report.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens and lists Technician Production under Performance.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-12778, ROLL-ALL"
+  }
+ },
+ "S2-01": {
+  "fields": {
+   "title": "The report opens on Completed with its default filters the first time",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → View mode → Full View', at the test location, which has more than one location in the organization.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Completed tab is selected.</li><li>The chips read Date \"This month\", Hours \"Estimated time\" and Lines \"All lines\".</li><li>The Technician and Labor Rate chips show every option selected.</li><li>The Location chip shows only the location you are signed into.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, SV-13756, S2-R1, S3-R1"
+  }
+ },
+ "S2-02": {
+  "fields": {
+   "title": "Each credited technician gets one row with a bold name",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-2 Ana\", \"TP-S2-2 Ben\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-2 Customer\".</li><li>Have work order 1 for \"TP-S2-2 Customer\" at this location with one approved line, \"TP-S2-2 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-2 Ana clocked into \"TP-S2-2 Line 1\" for exactly 2.00 hours and TP-S2-2 Ben clocked into \"TP-S2-2 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-2 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The report shows one \"TP-S2-2 Ana\" row and one \"TP-S2-2 Ben\" row.</li><li>Both names are bold.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R2"
+  }
+ },
+ "S2-03": {
+  "fields": {
+   "title": "A technician with no counted line has no row",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-3 Ana\", \"TP-S2-3 Cara\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-3 Customer\".</li><li>Have work order 1 for \"TP-S2-3 Customer\" at this location with one approved line, \"TP-S2-3 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-3 Ana clocked into \"TP-S2-3 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-3 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-3 Customer\" with one approved line, \"TP-S2-3 Line 2\", that TP-S2-3 Cara clocked into for exactly 1.00 hour today; the line is not marked Complete and the work order is not invoiced.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The TP-S2-3 Ana row shows.</li><li>There is no TP-S2-3 Cara row.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-N1"
+  }
+ },
+ "S2-04": {
+  "fields": {
+   "title": "A line nobody clocked or was assigned to goes on the Unassigned row",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a customer named \"TP-S2-4 Customer\".</li><li>Have work order 1 for \"TP-S2-4 Customer\" at this location with one approved line, \"TP-S2-4 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, with no technician assigned and nobody clocked into it.</li><li>\"TP-S2-4 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the Unassigned row.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>An \"Unassigned\" row is the first row of the table, in bold, and its name is not a link.</li></ul><p><strong>Step 3:</strong></p><ul><li>\"TP-S2-4 Line 1\" is listed under Unassigned with Estimated Hrs 2.00 and the \"Not clocked\" tag.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, SV-13757, S2-R3, S2-R6, S4-R3, KD-UNASSIGNED"
+  }
+ },
+ "S2-05": {
+  "fields": {
+   "title": "Unassigned stays first whatever the sort",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-5 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-5 Customer\".</li><li>Have work order 1 for \"TP-S2-5 Customer\" at this location with one approved line, \"TP-S2-5 Line 1\": Estimated time 3.00 hours, labor $900.00 and no parts.</li><li>TP-S2-5 Ana clocked into \"TP-S2-5 Line 1\" for exactly 3.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-5 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-5 Customer\" at this location with one approved line, \"TP-S2-5 Line 2\": Estimated time 1.00 hours, labor $50.00 and no parts, with no technician assigned and nobody clocked into it.</li><li>\"TP-S2-5 Line 2\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Subtotal column header.</li><li>Click the Subtotal column header again.</li><li>Click the Technician column header.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>Unassigned is the first row.</li></ul><p><strong>Step 3:</strong></p><ul><li>The rows sort by Subtotal, high to low.</li><li>Unassigned is still the first row, although its Subtotal ($50.00) is lower than TP-S2-5 Ana's ($900.00).</li></ul><p><strong>Step 4:</strong></p><ul><li>The rows sort by Subtotal, low to high.</li><li>Unassigned is still the first row.</li></ul><p><strong>Step 5:</strong></p><ul><li>The technicians sort by name.</li><li>Unassigned is still the first row.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, SV-13760, S2-R3, S7-R15"
+  }
+ },
+ "S2-06": {
+  "fields": {
+   "title": "Work of every deleted technician merges onto one Deleted technician row",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-6 Ana\", \"TP-S2-6 Dan\", \"TP-S2-6 Dee\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-6 Customer\".</li><li>Have work order 1 for \"TP-S2-6 Customer\" at this location with one approved line, \"TP-S2-6 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>TP-S2-6 Dan clocked into \"TP-S2-6 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-6 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-6 Customer\" at this location with one approved line, \"TP-S2-6 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S2-6 Dee clocked into \"TP-S2-6 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-6 Line 2\" is marked Complete today.</li><li>After that work, the staff records of TP-S2-6 Dan and TP-S2-6 Dee were deleted (Settings → Staff, Delete).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>One row named \"Deleted technician\" shows Estimated Hrs 3.00, Clocked Hrs 3.00 and Labor Earned $300.00 (the work of both).</li><li>There is no TP-S2-6 Dan row and no TP-S2-6 Dee row.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R4"
+  }
+ },
+ "S2-07": {
+  "fields": {
+   "title": "Deleted technician sits right after Unassigned with a bold name",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-7 Aaron\", \"TP-S2-7 Dan\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-7 Customer\".</li><li>Have work order 1 for \"TP-S2-7 Customer\" at this location with one approved line, \"TP-S2-7 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S2-7 Aaron clocked into \"TP-S2-7 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-7 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-7 Customer\" at this location with one approved line, \"TP-S2-7 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S2-7 Dan clocked into \"TP-S2-7 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-7 Line 2\" is marked Complete today.</li><li>Have work order 3 for \"TP-S2-7 Customer\" at this location with one approved line, \"TP-S2-7 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.</li><li>\"TP-S2-7 Line 3\" is marked Complete today.</li><li>After that work, the staff record of TP-S2-7 Dan was deleted (Settings → Staff, Delete).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Clocked Hrs column header.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The first row is \"Unassigned\", the second is \"Deleted technician\", and the TP-S2-7 Aaron row comes after them.</li><li>Both names are bold, like every technician name.</li></ul><p><strong>Step 3:</strong></p><ul><li>The rows sort by Clocked Hrs, high to low.</li><li>Unassigned (Clocked Hrs 0.00) is still first and Deleted technician still second, ahead of TP-S2-7 Aaron.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, SV-13760, S2-R5, S2-R6, S7-R15"
+  }
+ },
+ "S2-08": {
+  "fields": {
+   "title": "A deactivated technician keeps their own name on the report",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-8 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-8 Customer\".</li><li>Have work order 1 for \"TP-S2-8 Customer\" at this location with one approved line, \"TP-S2-8 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-8 Ana clocked into \"TP-S2-8 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-8 Line 1\" is marked Complete today.</li><li>After that work, TP-S2-8 Ana's staff record was deactivated (not deleted).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The work shows on a \"TP-S2-8 Ana\" row.</li><li>It is not on the \"Deleted technician\" row.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R7, KD-DEACT"
+  }
+ },
+ "S2-09": {
+  "fields": {
+   "title": "A technician row shows hours, delta, ELR, jobs and money correctly",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-9 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-9 Customer\".</li><li>Have work order 1 for \"TP-S2-9 Customer\" at this location with one approved line, \"TP-S2-9 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-9 Ana clocked into \"TP-S2-9 Line 1\" for exactly 2.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-9 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click Column Selection.</li><li>Turn on Jobs.</li><li>Press Escape to close the panel.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Column Selection list opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>Jobs is checked.</li></ul><p><strong>Step 5:</strong></p><ul><li>The TP-S2-9 Ana row reads: Estimated Hrs 3.00, Clocked Hrs 2.50, Labor Delta +0.50 in green, ELR $144.00/hr (360.00 ÷ 2.50), Jobs 1, Labor Earned $360.00, Parts Earned $200.00, Subtotal $560.00 (360.00 + 200.00).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R8, COL-HRS, COL-CLK, COL-LD, COL-ELR, COL-JOBS, COL-LAB, COL-PARTS, COL-SUB"
+  }
+ },
+ "S2-10": {
+  "fields": {
+   "title": "Labor Delta is red below zero and plain at zero",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-10 Ana\", \"TP-S2-10 Ben\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-10 Customer\".</li><li>Have work order 1 for \"TP-S2-10 Customer\" at this location with one approved line, \"TP-S2-10 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.</li><li>TP-S2-10 Ana clocked into \"TP-S2-10 Line 1\" for exactly 4.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-10 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-10 Customer\" at this location with one approved line, \"TP-S2-10 Line 2\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>TP-S2-10 Ben clocked into \"TP-S2-10 Line 2\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-10 Line 2\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>TP-S2-10 Ana's Labor Delta reads -1.00 in red (3.00 - 4.00).</li><li>TP-S2-10 Ben's Labor Delta reads 0.00 in the normal text color (2.00 - 2.00), neither green nor red.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-12778, COL-LD"
+  }
+ },
+ "S2-11": {
+  "fields": {
+   "title": "Hours show two decimals with no thousands separator",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-11 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-11 Customer\".</li><li>Have work order 1 for \"TP-S2-11 Customer\" at this location with one approved line, \"TP-S2-11 Line 1\": Estimated time 1234.50 hours, labor $1,234.56 and parts $1,000.00.</li><li>TP-S2-11 Ana clocked into \"TP-S2-11 Line 1\" for exactly 8.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-11 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>TP-S2-11 Ana's Estimated Hrs reads 1234.50 (no comma).</li><li>Labor Earned reads $1,234.56, Parts Earned $1,000.00 and Subtotal $2,234.56 (money keeps its comma).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-12778, COL-HRS, COL-LAB, COL-SUB"
+  }
+ },
+ "S2-12": {
+  "fields": {
+   "title": "Negative labor and ELR show in brackets with a minus sign",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-12 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-12 Customer\".</li><li>Have work order 1 for \"TP-S2-12 Customer\" at this location with one approved line, \"TP-S2-12 Line 1\": Estimated time 1.00 hours, labor $50.00 and no parts, with a $95.00 labor discount put on \"TP-S2-12 Line 1\", so the line bills -$45.00 labor.</li><li>TP-S2-12 Ana clocked into \"TP-S2-12 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-12 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>TP-S2-12 Ana's Labor Earned reads (-$45.00) and Subtotal (-$45.00).</li><li>ELR reads (-$45.00)/hr.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-12778, COL-LAB, COL-ELR, COL-SUB"
+  }
+ },
+ "S2-13": {
+  "fields": {
+   "title": "The Totals row is bold and adds up the shown technicians",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-13 Ana\", \"TP-S2-13 Ben\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-13 Customer\".</li><li>Have work order 1 for \"TP-S2-13 Customer\" at this location with one approved line, \"TP-S2-13 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-13 Ana clocked into \"TP-S2-13 Line 1\" for exactly 2.00 hours and TP-S2-13 Ben clocked into \"TP-S2-13 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-13 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-13 Customer\" at this location with one approved line, \"TP-S2-13 Line 2\": Estimated time 1.50 hours, labor $150.00 and parts $40.00.</li><li>TP-S2-13 Ben clocked into \"TP-S2-13 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-13 Line 2\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Technician chip.</li><li>In the Technician list, leave only TP-S2-13 Ana and TP-S2-13 Ben selected (clear every other technician).</li><li>Press Escape to close the panel.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Technician panel opens with every technician selected.</li></ul><p><strong>Step 4:</strong></p><ul><li>Only TP-S2-13 Ana and TP-S2-13 Ben are selected.</li></ul><p><strong>Step 5:</strong></p><ul><li>The table shows the TP-S2-13 Ana row, the TP-S2-13 Ben row and a last row labeled \"Totals\" with every figure in bold.</li><li>Totals Estimated Hrs reads 4.50 (TP-S2-13 Ana 2.00 + TP-S2-13 Ben 2.50).</li><li>Totals Labor Earned reads $510.00, Parts Earned $240.00 and Subtotal $750.00 (each the sum of the two rows).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R9, S2-R10, SC-1"
+  }
+ },
+ "S2-14": {
+  "fields": {
+   "title": "Totals ELR divides total labor by total clocked hours",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-14 Ana\", \"TP-S2-14 Ben\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-14 Customer\".</li><li>Have work order 1 for \"TP-S2-14 Customer\" at this location with one approved line, \"TP-S2-14 Line 1\": Estimated time 1.00 hours, labor $300.00 and no parts.</li><li>TP-S2-14 Ana clocked into \"TP-S2-14 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-14 Line 1\" is marked Complete today.</li><li>Have work order 2 for \"TP-S2-14 Customer\" at this location with one approved line, \"TP-S2-14 Line 2\": Estimated time 3.00 hours, labor $100.00 and no parts.</li><li>TP-S2-14 Ben clocked into \"TP-S2-14 Line 2\" for exactly 3.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-14 Line 2\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Technician chip.</li><li>In the Technician list, leave only TP-S2-14 Ana and TP-S2-14 Ben selected (clear every other technician).</li><li>Press Escape to close the panel.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Technician panel opens with every technician selected.</li></ul><p><strong>Step 4:</strong></p><ul><li>Only TP-S2-14 Ana and TP-S2-14 Ben are selected.</li></ul><p><strong>Step 5:</strong></p><ul><li>TP-S2-14 Ana's ELR reads $300.00/hr and TP-S2-14 Ben's $33.33/hr.</li><li>Totals ELR reads $100.00/hr: total labor $400.00 ÷ total Clocked Hrs 4.00. It is not the average of the two rows ($166.67).</li><li>Totals Labor Delta reads 0.00: Totals Estimated Hrs 4.00 minus Totals Clocked Hrs 4.00.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R11"
+  }
+ },
+ "S2-15": {
+  "fields": {
+   "title": "Totals ELR shows a dash when nobody clocked any time",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-15 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-15 Customer\".</li><li>Have work order 1 for \"TP-S2-15 Customer\" at this location with one approved line, \"TP-S2-15 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>\"TP-S2-15 Line 1\" is assigned to TP-S2-15 Ana and nobody clocked it.</li><li>\"TP-S2-15 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Technician chip.</li><li>In the Technician list, leave only TP-S2-15 Ana selected (clear every other technician).</li><li>Press Escape to close the panel.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Technician panel opens with every technician selected.</li></ul><p><strong>Step 4:</strong></p><ul><li>Only TP-S2-15 Ana is selected.</li></ul><p><strong>Step 5:</strong></p><ul><li>Totals Clocked Hrs reads 0.00.</li><li>Totals ELR shows the long dash (—), not $0.00 and not blank.</li><li>Totals Labor Delta reads +2.00.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R11, T-DASH"
+  }
+ },
+ "S2-16": {
+  "fields": {
+   "title": "Totals Jobs counts a work order shared by two technicians once",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have technicians \"TP-S2-16 Ana\", \"TP-S2-16 Ben\": active staff members at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-16 Customer\".</li><li>Have work order 1 for \"TP-S2-16 Customer\" at this location with one approved line, \"TP-S2-16 Line 1\": Estimated time 3.00 hours, labor $360.00 and parts $200.00.</li><li>TP-S2-16 Ana clocked into \"TP-S2-16 Line 1\" for exactly 2.00 hours and TP-S2-16 Ben clocked into \"TP-S2-16 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S2-16 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Technician chip.</li><li>In the Technician list, leave only TP-S2-16 Ana and TP-S2-16 Ben selected (clear every other technician).</li><li>Press Escape to close the panel.</li><li>Click Column Selection.</li><li>Turn on Jobs.</li><li>Press Escape to close the panel.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Technician panel opens with every technician selected.</li></ul><p><strong>Step 4:</strong></p><ul><li>Only TP-S2-16 Ana and TP-S2-16 Ben are selected.</li></ul><p><strong>Step 5:</strong></p><ul><li>The TP-S2-16 Ana and TP-S2-16 Ben rows and the Totals row show.</li></ul><p><strong>Step 6:</strong></p><ul><li>The Column Selection list opens.</li></ul><p><strong>Step 7:</strong></p><ul><li>Jobs is checked.</li></ul><p><strong>Step 8:</strong></p><ul><li>TP-S2-16 Ana's Jobs reads 1 and TP-S2-16 Ben's Jobs reads 1.</li><li>Totals Jobs reads 1, not 2: both worked the same work order.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-R12, COL-JOBS"
+  }
+ },
+ "S2-17": {
+  "fields": {
+   "title": "A year of work at one location loads within 5 seconds",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use a location holding about a year of finished work, about 8,600 counted lines (the size the PRD plans for).</li><li>Have a stopwatch or a clock with seconds.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Date chip.</li><li>Click \"Last year\".</li><li>Start the stopwatch as you close the panel with Escape.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>\"Last year\" is picked.</li></ul><p><strong>Step 5:</strong></p><ul><li>The table finishes showing the technician rows and the Totals row within 5 seconds.</li></ul><p></p><p>AUTOMATION: HOLD - needs a location with about 8,600 counted lines in one year; time it once that data set exists</p>",
+   "refs": "SV-13755, S2-R13"
+  }
+ },
+ "S2-18": {
+  "fields": {
+   "title": "With nothing counted there are no rows and no Totals row",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Date chip.</li><li>Click \"Custom\".</li><li>Pick the first and last days of next month as the range.</li><li>Click Apply.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>The Custom range fields show.</li></ul><p><strong>Step 5:</strong></p><ul><li>Next month's first and last days are picked.</li></ul><p><strong>Step 6:</strong></p><ul><li>No technician row and no Totals row show.</li><li>The table reads \"No record matches these filters\".</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, SV-13762, S2-N2, S9-R1"
+  }
+ },
+ "S2-19": {
+  "fields": {
+   "title": "A technician with only unclocked lines shows a dash in ELR",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S2-19 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S2-19 Customer\".</li><li>Have work order 1 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.</li><li>\"TP-S2-19 Line 1\" is assigned to TP-S2-19 Ana and nobody clocked it.</li><li>\"TP-S2-19 Line 1\" is marked Complete today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>TP-S2-19 Ana's row reads Estimated Hrs 3.00, Clocked Hrs 0.00 and Labor Delta +3.00 in green.</li><li>ELR shows the long dash (—).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13755, S2-E1, T-DASH"
+  }
+ },
+ "S3-01": {
+  "fields": {
+   "title": "The Invoiced and Completed tabs sit at the left of the filter row",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>Two tabs, \"Invoiced\" then \"Completed\", sit at the left end of the filter row, under the title and above the table.</li><li>The filter chips sit on the same row, to the right of the tabs.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, SV-13758, S3-R1, S5-R1"
+  }
+ },
+ "S3-02": {
+  "fields": {
+   "title": "The tab labels are not in capitals and the active one is blue, underlined",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have Work Orders open in a second browser tab, to compare its tabs.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The tabs read \"Invoiced\" and \"Completed\" with only the first letter in capitals, the same lettering as the Work Orders tabs.</li><li>Invoiced is now active: its label is blue, the same blue as an active Work Orders tab, with a thin blue underline exactly as wide as the word.</li><li>Completed is no longer blue or underlined.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R2"
+  }
+ },
+ "S3-03": {
+  "fields": {
+   "title": "Invoiced counts only Invoiced or Paid work orders",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-3 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-3 Customer\".</li><li>Have work order 1 for \"TP-S3-3 Customer\" at this location with one approved line, \"TP-S3-3 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S3-3 Ana clocked into \"TP-S3-3 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-3 Line 1\" is marked Complete today.</li><li>Work order 1 is invoiced today (status Invoiced).</li><li>Have work order 2 for \"TP-S3-3 Customer\" at this location with one approved line, \"TP-S3-3 Line 2\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>TP-S3-3 Ana clocked into \"TP-S3-3 Line 2\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-3 Line 2\" is marked Complete today.</li><li>Work order 2 is invoiced and paid in full today (status Paid).</li><li>Have work order 3 for \"TP-S3-3 Customer\" at this location with one approved line, \"TP-S3-3 Line 3\": Estimated time 4.00 hours, labor $400.00 and no parts.</li><li>TP-S3-3 Ana clocked into \"TP-S3-3 Line 3\" for exactly 4.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-3 Line 3\" is marked Complete today.</li><li>Work order 3 is not invoiced (status Approved or In Progress).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li><li>Click the chevron on the TP-S3-3 Ana row.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Invoiced tab shows.</li><li>TP-S3-3 Ana's Estimated Hrs reads 3.00 and Labor Invoiced $300.00 (work orders 1 and 2 only).</li></ul><p><strong>Step 4:</strong></p><ul><li>Two lines show under TP-S3-3 Ana: TP-S3-3 Line 1 and TP-S3-3 Line 2, each dated today (the invoice date).</li><li>TP-S3-3 Line 3 is not listed.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R3, S3-N4"
+  }
+ },
+ "S3-04": {
+  "fields": {
+   "title": "Completed counts a Complete line on its completion date, invoiced or not",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-4 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-4 Customer\".</li><li>Have work order 1 for \"TP-S3-4 Customer\" at this location with one approved line, \"TP-S3-4 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>TP-S3-4 Ana clocked into \"TP-S3-4 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-4 Line 1\" is marked Complete today.</li><li>Work order 1 is not invoiced.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the TP-S3-4 Ana row.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>\"TP-S3-4 Line 1\" shows under TP-S3-4 Ana, dated today, with Labor Earned $200.00.</li></ul><p><strong>Step 4:</strong></p><ul><li>The Invoiced tab shows no TP-S3-4 Ana row: the work order is not invoiced.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R4, S3-N4"
+  }
+ },
+ "S3-05": {
+  "fields": {
+   "title": "Completed counts lines never marked Complete on the invoice date",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Prepare this case at least one day before you run it: the steps below compare yesterday with today.</li><li>Have a technician \"TP-S3-5 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-5 Customer\".</li><li>Have work order 1 for \"TP-S3-5 Customer\" with two approved lines: \"TP-S3-5 Line 1\" (Estimated time 1.00 hours, labor $100.00) marked Complete yesterday, and \"TP-S3-5 Line 2\" (Estimated time 2.00 hours, labor $200.00) never marked Complete.</li><li>Yesterday TP-S3-5 Ana clocked into each line for exactly the line's Estimated time (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>Work order 1 is invoiced today (status Invoiced).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the TP-S3-5 Ana row.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>\"TP-S3-5 Line 1\" is dated yesterday (its completion date).</li><li>\"TP-S3-5 Line 2\" is dated today (the invoice date).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R5, S3-E1"
+  }
+ },
+ "S3-06": {
+  "fields": {
+   "title": "A Complete line invoiced later counts once, on its completion date",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Prepare this case at least one day before you run it: the steps below compare yesterday with today.</li><li>Have a technician \"TP-S3-6 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-6 Customer\".</li><li>Have work order 1 for \"TP-S3-6 Customer\" at this location with one approved line, \"TP-S3-6 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S3-6 Ana clocked into \"TP-S3-6 Line 1\" for exactly 1.00 hour yesterday (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-6 Line 1\" was marked Complete yesterday.</li><li>Work order 1 is invoiced today (status Invoiced).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Date chip.</li><li>Click \"Yesterday\".</li><li>Click the chevron on the TP-S3-6 Ana row.</li><li>Click the Date chip.</li><li>Click \"Today\".</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>The report shows yesterday.</li></ul><p><strong>Step 5:</strong></p><ul><li>\"TP-S3-6 Line 1\" is listed once under TP-S3-6 Ana, dated yesterday.</li></ul><p><strong>Step 6:</strong></p><ul><li>The Date panel opens.</li></ul><p><strong>Step 7:</strong></p><ul><li>The report shows today.</li><li>\"TP-S3-6 Line 1\" is not counted today: there is no TP-S3-6 Ana row from this work order.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R6, S3-E1"
+  }
+ },
+ "S3-07": {
+  "fields": {
+   "title": "Money headers read Invoiced or Earned while hours and Subtotal stay",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed the money columns read \"Labor Earned\" and \"Parts Earned\"; the hours column reads \"Estimated Hrs\" and the last column \"Subtotal\".</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced the money columns read \"Labor Invoiced\" and \"Parts Invoiced\".</li><li>The hours column still reads \"Estimated Hrs\" and the last column still reads \"Subtotal\".</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R7, S3-R8, OOS-HRSNAME"
+  }
+ },
+ "S3-08": {
+  "fields": {
+   "title": "A shared link opens on the tab it was copied from",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Use a second browser (or a private window) that has never opened Technician Production, to open copied links.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li><li>Copy the page link from the address bar.</li><li>Paste the link into the second browser.</li><li>Press Enter.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Invoiced tab shows.</li></ul><p><strong>Step 4:</strong></p><ul><li>The link is copied.</li></ul><p><strong>Step 5:</strong></p><ul><li>The link is in the second browser's address bar.</li></ul><p><strong>Step 6:</strong></p><ul><li>Technician Production opens on the Invoiced tab.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R9"
+  }
+ },
+ "S3-09": {
+  "fields": {
+   "title": "A tab in the link wins over the tab this browser remembers",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li><li>Copy the page link from the address bar.</li><li>Click the Completed tab.</li><li>Paste the copied link into the address bar.</li><li>Press Enter.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Invoiced tab shows.</li></ul><p><strong>Step 4:</strong></p><ul><li>The link is copied.</li></ul><p><strong>Step 5:</strong></p><ul><li>The Completed tab shows; this browser now remembers Completed.</li></ul><p><strong>Step 6:</strong></p><ul><li>The copied link is in the address bar.</li></ul><p><strong>Step 7:</strong></p><ul><li>The report opens on the Invoiced tab, not the remembered Completed tab.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R9, S3-R9a"
+  }
+ },
+ "S3-10": {
+  "fields": {
+   "title": "A link with filters but no tab opens on Completed and is remembered",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Date chip.</li><li>Click \"Last month\".</li><li>Copy the page link from the address bar.</li><li>Click the Invoiced tab.</li><li>Paste the copied link into the address bar.</li><li>Press Enter.</li><li>Open the Reports menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>The report shows \"Last month\" on the Completed tab.</li></ul><p><strong>Step 5:</strong></p><ul><li>The link is copied.</li></ul><p><strong>Step 6:</strong></p><ul><li>The Invoiced tab shows; this browser now remembers Invoiced.</li></ul><p><strong>Step 7:</strong></p><ul><li>The copied link is in the address bar.</li></ul><p><strong>Step 8:</strong></p><ul><li>The report opens on the Completed tab with Date \"Last month\".</li></ul><p><strong>Step 9:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 10:</strong></p><ul><li>The report opens on the Completed tab: the tab the link opened on is now the remembered one.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R9, S3-R9a, KD-TABREMEMBER"
+  }
+ },
+ "S3-11": {
+  "fields": {
+   "title": "Switching tabs is remembered in this browser at once",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li><li>Open Work Orders from the top menu.</li><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Invoiced tab shows.</li></ul><p><strong>Step 4:</strong></p><ul><li>Work Orders opens.</li></ul><p><strong>Step 5:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 6:</strong></p><ul><li>Technician Production opens on the Invoiced tab.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, SV-13760, S3-R9a, S7-R22"
+  }
+ },
+ "S3-12": {
+  "fields": {
+   "title": "A credit memo does not change the report on either tab",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-12 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-12 Customer\".</li><li>Have work order 1 for \"TP-S3-12 Customer\" at this location with one approved line, \"TP-S3-12 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.</li><li>TP-S3-12 Ana clocked into \"TP-S3-12 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-12 Line 1\" is marked Complete today.</li><li>Work order 1 is invoiced today (status Invoiced).</li><li>Have a $40.00 credit memo issued today for \"TP-S3-12 Customer\" against work order 1's invoice.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed, TP-S3-12 Ana's row reads Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00: the credit is not taken off.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced, TP-S3-12 Ana's row reads Labor Invoiced $200.00, Parts Invoiced $50.00 and Subtotal $250.00.</li><li>No Credits or Net column shows.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R10"
+  }
+ },
+ "S3-13": {
+  "fields": {
+   "title": "Only a work order's latest invoice counts",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-13 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-13 Customer\".</li><li>Have work order 1 for \"TP-S3-13 Customer\" at this location with one approved line, \"TP-S3-13 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>TP-S3-13 Ana clocked into \"TP-S3-13 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-13 Line 1\" is marked Complete today.</li><li>Work order 1 was invoiced, then reopened, its line labor changed to $260.00, then invoiced again today, so it has two invoices that are not void: the first for $200.00 labor and the latest for $260.00.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li><li>Click the chevron on the TP-S3-13 Ana row.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed, TP-S3-13 Ana's Labor Earned reads $260.00.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced, TP-S3-13 Ana's Labor Invoiced reads $260.00 (the latest invoice only, not $460.00).</li></ul><p><strong>Step 4:</strong></p><ul><li>\"TP-S3-13 Line 1\" is listed once, with the latest invoice's number and date.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R11"
+  }
+ },
+ "S3-14": {
+  "fields": {
+   "title": "A work order whose only invoice is void is not on Invoiced",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-14 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-14 Customer\".</li><li>Have work order 1 for \"TP-S3-14 Customer\" with two approved lines: \"TP-S3-14 Line 1\" (Estimated time 1.00 hours, labor $100.00) marked Complete today, and \"TP-S3-14 Line 2\" (Estimated time 2.00 hours, labor $200.00) never marked Complete.</li><li>TP-S3-14 Ana clocked into each line today for exactly the line's Estimated time (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>Work order 1 was invoiced today and that invoice was then voided; it has no other invoice.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the TP-S3-14 Ana row.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Completed only \"TP-S3-14 Line 1\" (marked Complete) is listed; \"TP-S3-14 Line 2\" is not.</li></ul><p><strong>Step 4:</strong></p><ul><li>The Invoiced tab shows no TP-S3-14 Ana row from work order 1.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-R12"
+  }
+ },
+ "S3-15": {
+  "fields": {
+   "title": "A declined line never counts, even when it was clocked",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-15 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-15 Customer\".</li><li>Have work order 1 for \"TP-S3-15 Customer\" with two lines: \"TP-S3-15 Line 1\" approved (Estimated time 1.00 hours, labor $100.00) and \"TP-S3-15 Line 2\" declined (Estimated time 3.00 hours, labor $300.00).</li><li>TP-S3-15 Ana clocked into \"TP-S3-15 Line 1\" for exactly 1.00 hour and into \"TP-S3-15 Line 2\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-15 Line 1\" is marked Complete today.</li><li>Work order 1 is invoiced today (status Invoiced).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the TP-S3-15 Ana row.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The \"Technician Production\" report opens on the Completed tab.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Completed, TP-S3-15 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00 and Labor Earned $100.00.</li><li>\"TP-S3-15 Line 2\" is not listed.</li></ul><p><strong>Step 4:</strong></p><ul><li>On Invoiced, TP-S3-15 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00 and Labor Invoiced $100.00: the declined line adds no hours, no clocked time and no dollars.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-N1"
+  }
+ },
+ "S3-16": {
+  "fields": {
+   "title": "A part sale never counts on either tab",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-16 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-16 Customer\".</li><li>Have work order 1 for \"TP-S3-16 Customer\" at this location with one approved line, \"TP-S3-16 Line 1\": Estimated time 1.00 hours, labor $100.00 and parts $20.00.</li><li>TP-S3-16 Ana clocked into \"TP-S3-16 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li><li>\"TP-S3-16 Line 1\" is marked Complete today.</li><li>Work order 1 is invoiced today (status Invoiced).</li><li>Have a part sale for \"TP-S3-16 Customer\" invoiced today for $500.00 of parts.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed, TP-S3-16 Ana's Parts Earned reads $20.00.</li><li>No row carries the $500.00 part sale, not even Unassigned.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced, TP-S3-16 Ana's Parts Invoiced reads $20.00.</li><li>No row carries the $500.00 part sale.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-N2"
+  }
+ },
+ "S3-17": {
+  "fields": {
+   "title": "An unfinished line on an open work order is not on Completed",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-17 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-17 Customer\".</li><li>Have work order 1 for \"TP-S3-17 Customer\" at this location with one approved line, \"TP-S3-17 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, not marked Complete, on a work order that is not invoiced.</li><li>TP-S3-17 Ana clocked into \"TP-S3-17 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the chevron on the TP-S3-17 Ana row.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>If a TP-S3-17 Ana row shows, \"TP-S3-17 Line 1\" is not among its lines; with no other work, there is no TP-S3-17 Ana row.</li></ul><p><strong>Step 3:</strong></p><ul><li>\"TP-S3-17 Line 1\" is not listed.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-N3"
+  }
+ },
+ "S3-18": {
+  "fields": {
+   "title": "An internal work order never counts on either tab",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-18 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-18 Customer\".</li><li>Have an internal work order with one approved line, \"TP-S3-18 Line 1\" (Estimated time 2.00 hours, labor $200.00), that TP-S3-18 Ana clocked into for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given), marked Complete today, and invoiced today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed there is no TP-S3-18 Ana row: the internal work order's line is not counted.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced there is no TP-S3-18 Ana row either.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-N6"
+  }
+ },
+ "S3-19": {
+  "fields": {
+   "title": "A no-charge work order never counts on either tab",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Page Access → Reports', at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a technician \"TP-S3-19 Ana\": active staff member at this location with Time Clock on.</li><li>Have a customer named \"TP-S3-19 Customer\".</li><li>Have a no-charge work order for \"TP-S3-19 Customer\" with one approved line, \"TP-S3-19 Line 1\" (Estimated time 2.00 hours), that TP-S3-19 Ana clocked into for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given), marked Complete today, and invoiced today.</li></ul>",
+   "custom_steps": "<ol><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li><li>Click the Invoiced tab.</li></ol>",
+   "custom_expected": "<p><strong>Step 1:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>On Completed there is no TP-S3-19 Ana row: the no-charge work order is not counted.</li></ul><p><strong>Step 3:</strong></p><ul><li>On Invoiced there is no TP-S3-19 Ana row either.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026</p>",
+   "refs": "SV-13756, S3-N6"
+  }
+ }
+}
