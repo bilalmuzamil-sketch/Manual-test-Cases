@@ -118,16 +118,16 @@ C("S4-14", S, "Invoice fees, shop supplies and adjustments stay out of the repor
                  ["On Invoiced § Ana reads Labor Invoiced $300.00, Parts Invoiced $100.00 and Subtotal $400.00.",
                   "The shop supplies, the invoice fee and the adjustment are in none of the figures."]],
   ["S4-R14", "OOS-SUPPLIES"])
-C("S4-15", S, "A part discount on one line spreads across lines by parts price",
+C("S4-15", S, "A part discount on one line stays on that line",
   [REP, DESK, techs("Ana"), cust(),
    'Have work order 1 for "§ Customer" at this location with two approved lines: "§ Line A" (Estimated time 1.00 hours, no labor, '
    'parts $300.00) and "§ Line B" (Estimated time 1.00 hours, no labor, parts $100.00).',
    BOTH_CLOCKED, BOTH_DONE, 'A $40.00 part discount is put on "§ Line A"\'s part.', invoiced("1")],
   OPEN2 + [INV_TAB, expand("Ana")],
   OPEN2_R + [["The Invoiced tab shows."],
-                 ['"§ Line A" reads Parts Invoiced $270.00 and "§ Line B" reads $90.00: the invoice\'s $360.00 of parts split 3 to 1 '
-                  "by each line's parts price."]],
-  ["S4-R15"], marker=PO_HOLD(11), held=True)
+                 ['"§ Line A" reads Parts Invoiced $260.00 ($300.00 less its own $40.00 discount) and "§ Line B" reads $100.00: the '
+                  "discount stays on Line A."]],
+  ["S4-R15", "S4-R17", "S4-E9"])
 C("S4-16", S, "Parts Earned does not change when the work order is invoiced",
   [signin(PA, FIN, INVOICE), DESK, techs("Ana"), cust(),
    'Have work order 1 for "§ Customer" at this location with one approved line, "§ Line 1": Estimated time 1.00 hours, no labor, '

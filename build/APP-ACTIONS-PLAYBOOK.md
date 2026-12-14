@@ -3323,3 +3323,17 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
   missing or expired: ask the QA lead, never paste a key into chat.
 - A TMS case delete removes that case's entries from EVERY run, closed runs too; `POST /cases/{id}/restore` brings them back with
   the same ids and assignees (lesson L-24).
+
+#### Invoiced work orders are locked on the server too (proven on staging 14 Dec 2026, FM - Sales by Technician)
+- On an Invoiced work order: line status change → 409 "Lines cannot be changed on an invoiced or paid work order."; add a line
+  (`create-from-canned-line`) → 409 "Lines cannot be added to an invoiced or paid work order."; `change-status` to estimate / approved /
+  in_progress → 409 "Someone else just changed this work order, so it could not be finished." (the guard, also with version fields);
+  a second `invoices/create` → 400 "Work order is not complete." Status names accepted: estimate, approved, in_progress,
+  ready_for_review, complete, invoiced, paid (`GET /api/work-orders/statuses`).
+- A Complete (not invoiced) work order cannot change status directly ("Complete work order cannot change its status again."); it reopens
+  when a line goes back to authorized (work order → Approved).
+- `POST /api/invoices/reverse-invoice {id}` → 200 and the invoice is DELETED (a later reverse answers "Not found"); it never leaves a void
+  invoice behind. No staging location had a work order with two invoices (9 locations, ~9,100 invoices, 14 Dec 2026).
+- Invoice list paging: `GET /api/invoices/list?pagination[page]=N&pagination[rowsPerPage]=1000` (plain `page`/`rowsPerPage` are ignored).
+- So "two non-void invoices", "reopened while invoiced" and "line added after invoicing" can only be made by a developer (database).
+  Tools: `build/technician-production/staging-records-2026-12-14/`.

@@ -61,7 +61,7 @@ C("D-02", S, "Design: The report page looks as in the design on first opening",
   OPEN2,
   [["The Reports menu opens."],
    ['The title "Technician Production" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, '
-    "the chips light blue with blue text, as in the attached picture.",
+    "in the same look as the filter chips on every other report (no colour of this report's own).",
     'The chips read "Date: This month", "Hours: Estimated time", "Lines: All lines", "Technician: All technicians" and '
     '"Labor Rate: All labor rates" (and the Location chip names the current location, if the account has more than one).',
     "The headers, left to right: the expand-all double chevron, Technician with a small dark ▲, Date, Work Order, Customer, WO Line, "
@@ -336,7 +336,7 @@ C("D-32", S, "Design: In dark mode the report, chips and tabs look as in the des
   OPEN2,
   [["The Reports menu opens."],
    ["The page, header, sidebar, toolbar, column headers and rows are dark navy with white text; nothing stays light.",
-    "The filter chips are dark navy with white text and white icons.",
+    "The filter chips follow dark mode like the filter chips on every other report: their text and icons stay readable.",
     "The Completed tab is blue with a blue underline, and Technician Production is blue in the left menu.",
     "§ Ana's +0.50 is green and § Ben's -0.50 is red; Subtotal stays bold."]],
   ["S10-R4", "S10-R5", "S3-R2"], pics=fig(49))
@@ -472,58 +472,43 @@ C("D-50", S, "Design: The Expanded CSV shows Not clocked in the Technician colum
              ['The "§ Line 3" line reads "Not clocked" in the Technician column, with an empty ELR cell.',
               "The other lines leave the Technician column empty under their technician's row."]],
   ["S8-R4", "S8-R16", "S6-R14"], pics=fig(40))
-C("D-90", S, "Design: The menu icon is a wrench and screwdriver",
-  [REP, DESK],
-  OPEN2,
-  [["The Reports menu opens.", "Technician Production's menu icon is a wrench and screwdriver, as most of the design's pictures draw it."],
-   ["The report opens."]],
-  ["S1-R1", "S1-R2", "DD-ICON"], pics=fig(2, 3), marker=PO_HOLD(1), held=True)
-C("D-91", S, "Design: At 1,600 px the default columns fit with no sideways scroll",
-  [REP, W1600, DEFAULT_COLS] + BASE,
-  OPEN2,
-  OPEN2_R[:1] + [["Every default column shows in full with no sideways scroll, as the design draws it at 1,600 px."]],
-  ["S7-R12", "DD-WIDTH"], pics=fig(3), marker=PO_HOLD(2), held=True)
-C("D-92", S, "Design: On Completed the number column is headed Invoice",
-  [REP_ALL, DESK, DEFAULT_COLS] + LINES,
-  OPEN2 + [MORE, EXP_CSV, OPEN_CSV],
-  OPEN2_R + [["The menu opens."], ["A CSV downloads."],
-             ['On the screen and in the file, the number column on the Completed tab is headed "Invoice", as most of the design\'s '
-              "pictures draw it."]],
-  ["S6-R9a", "S7-R4", "S8-R4", "DD-NUMCOL"], pics=fig(3, 39, 40), marker=PO_HOLD(3), held=True)
-C("D-93", S, "Design: The filter panels show Select all and Clear selection",
+# D-90 deleted 14 Dec 2026: Chris Ward ruled for the PRD (FM - Sales by Technician question page); QA lead approved the delete.
+# D-91 deleted 14 Dec 2026: Chris Ward ruled for the PRD (FM - Sales by Technician question page); QA lead approved the delete.
+# D-92 deleted 14 Dec 2026: Chris Ward ruled for the PRD (FM - Sales by Technician question page); QA lead approved the delete.
+C("D-93", S, "Design: Filter panels open on All technicians with a grey count",
   [REP, DESK] + NINE,
-  OPEN2 + [TECH_CHIP],
-  OPEN2_R + [['The top row reads "Select all" with the count of selected technicians beside it in grey (9 selected, with nine technicians), and '
-              '"Clear selection" sits at the bottom of the panel, as the design draws it.']],
-  ["S5-R8", "S5-R12", "S5-R18", "DD-SELALL"], pics=fig(14, 15, 48), marker=PO_HOLD(4), held=True)
+  OPEN2 + [TECH_CHIP, CLOSE, LR_CHIP],
+  OPEN2_R + [['The Technician panel opens. Its top row reads "All technicians", with a grey "9 selected" on the right (nine technicians).',
+              'There is no "Clear selection" link anywhere in the panel.'],
+             ["The panel closes."],
+             ['The Labor Rate panel opens. Its top row reads "All labor rates", with a grey count of the selected labor rates on the right.',
+              'There is no "Clear selection" link anywhere in the panel.']],
+  ["S5-R8", "S5-R12", "S5-R18"], pics=fig(14, 15, 48))
 C("D-94", S, "Design: Labor rates starting with a bracket come before an asterisk",
   [REP, DESK, techs("Ana"), labor_rate("(2025) rate", "150.00"), labor_rate("***old rate", "120.00"), cust(),
    'Have work order 1 for "§ Customer" at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one '
    'on "§ (2025) rate" and one on "§ ***old rate".',
    "§ Ana clocked into both lines for exactly 1.00 hour today " + CLOCK_HOW + "; both lines are marked Complete today."],
   OPEN2 + [LR_CHIP],
-  OPEN2_R + [['"§ (2025) rate" is listed before "§ ***old rate", as the design orders names that start with a bracket and an asterisk.']],
-  ["S5-R12", "DD-ORDER"], pics=fig(15), marker=PO_HOLD(5), held=True)
-C("D-95", S, "Design: With no matching records the Technician chip has no fill",
-  [REP, DESK, "Use a test location where no work order line was marked Complete this month, so the report opens with no rows."],
-  OPEN2,
+  OPEN2_R + [['"§ (2025) rate" is listed before "§ ***old rate": a name starting with a bracket comes before one starting with an asterisk.']],
+  ["S5-R12", "S7-R19", "DD-ORDER"], pics=fig(15))
+C("D-95", S, "Design: With no records the Technician chip looks like other reports' chips",
+  [REP_ALL, DESK, "Use a test location where no work order line was marked Complete this month, so the report opens with no rows."],
+  OPEN2 + [MENU, "Click Sales By Customer."],
   OPEN2_R[:1] + [['The "Technician Production" report opens on the Completed tab and reads "No record matches these filters".',
-                  "The Technician chip has no fill (white, with dark text, icon and chevron), unlike the light blue chips beside it, as the "
-                  "design draws it when no record matches."]],
-  ["S5-R1", "DD-CHIP"], pics=fig(2, 42, 43), marker=PO_HOLD(6), held=True)
-C("D-96", S, "Design: In the Summary PDF the Subtotal column is not bold",
-  [REP, DESK, DEFAULT_COLS] + BASE,
-  OPEN2 + [MORE, SUM_PDF, OPEN_FILE],
-  OPEN2_R + [["The menu opens."], ["A PDF downloads."],
-             ["The Subtotal values are in regular weight, not bold, as the design draws the Summary PDF."]],
-  ["S8-R14", "DD-PDFBOLD"], pics=fig(36, 37), marker=PO_HOLD(7), held=True)
+                  "Note how the Technician chip looks: its fill, text colour and icon colour."],
+                 ["The Reports menu opens."],
+                 ['Sales By Customer opens. Its Customer chip, set to all customers, has the same fill, text colour and icon colour as '
+                  "Technician Production's Technician chip had: neither chip narrows anything."]],
+  ["S5-R1", "DD-CHIP"], pics=fig(2, 42, 43))
+# D-96 deleted 14 Dec 2026: Chris Ward ruled for the PRD (FM - Sales by Technician question page); QA lead approved the delete.
 C("D-97", S, "Design: The pinned technician row shows only the name and chevron",
   [REP, DESK, techs("Ana", "Ben"), many_lines("Ana"), "§ Ben has one counted line finished this month."],
   OPEN2 + [expand("Ana"), "Scroll down through § Ana's lines."],
   OPEN2_R + [["§ Ana's lines show."],
-             ["The pinned § Ana row shows only the chevron and the name, in semi-bold dark grey, with no figures in the other columns, "
-              "as the design draws it."]],
-  ["S6-R3", "S2-R2", "DD-PINNED"], pics=fig(18, 19, 20, 52), marker=PO_HOLD(8), held=True)
+             ["The § Ana row stays pinned under the column headers and shows only the chevron and the name, in bold, with no figures "
+              "in the other columns."]],
+  ["S6-R3", "S2-R2", "DD-PINNED"], pics=fig(18, 19, 20, 52))
 
 # every case above is a design case
 import tp_lib as _L

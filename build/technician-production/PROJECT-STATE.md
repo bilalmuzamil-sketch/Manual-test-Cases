@@ -55,3 +55,18 @@ creating them, give me the link."
 - INV-02..INV-06: someone must take the staging "before" pictures before the feature is deployed to staging (Rule 149).
 
 **14 Dec 2026 — QA lead decisions:** Rule 128 ticket footers (test-case and run links at the bottom of the epic's tickets) are SKIPPED for this suite, by his acceptance of my recommendation. Vlad has already been told about the changes (QA lead, 14 Dec 2026). Staging before-pictures (Rule 149): nothing is waited on from him; the cases tell the tester to take the "before" screenshot on staging before the feature is deployed there.
+
+**14 Dec 2026 (afternoon) — PRD v23 named set DONE (QA lead: "1. Yes 2. Yes 3. ...staging...").**
+- Updated in TMS (top to bottom): D-02 C10006427 and D-32 C10006459 (chip look follows every report's chips, Q6), D-93 C10006479 (Q4: "All
+  technicians" + grey count, no Clear selection), D-94 C10006480 (Q5), D-95 C10006481 (Q6: compared with Sales By Customer's chip), D-97
+  C10006483 (Q8: bold name, no figures), S4-15 C10006258 (Q11: Line A $260.00, Line B $100.00; S4-R15/S4-R17/S4-E9), S9-08 C10006387 (Q9).
+- Deleted (soft, restorable): D-90 C10006476, D-91 C10006477, D-92 C10006478, D-96 C10006482 (Chris ruled for the PRD; in no run).
+- Run 90: 6 released cases added and assigned to Mudassir (user 6); D-02 and D-32 re-pinned; 273 entries, 0 results, nothing lost
+  (tms-2026-12-14/v23-result-2026-12-14.json; Rule 142 compare tms-2026-12-14/compare-v23-2026-12-14.txt).
+- S6-23 (Q10) and the S5-R7 note (Q12) needed no change.
+- **Rule 151 (new, QA lead):** folder 10000232 "To be Run On Staging" created under 10000216; S3-13 C10006237 and S4-20 C10006263 moved
+  there (still held, not in run 90). New case for S4-E8 to be written there once its record exists.
+- Staging records: none exist (9 locations, ~9,100 invoices read) and the server refuses every route to make them (reopen, second invoice,
+  line after invoicing) — `staging-records-2026-12-14/FINDINGS.md`. Recommendation to the QA lead: a developer sets one staging work order
+  into each state; then the three cases get the real numbers, are verified and join run 90.
+- PRD v23 + the four stories updated with it read in full; ticket_sweep rc 0 (19 tickets, PRD 23 handled).

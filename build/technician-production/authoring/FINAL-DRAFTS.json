@@ -3318,7 +3318,7 @@
   "key": "S4-15",
   "action": "create",
   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
-  "title": "A part discount on one line spreads across lines by parts price",
+  "title": "A part discount on one line stays on that line",
   "preconditions": [
    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
@@ -3358,17 +3358,19 @@
    {
     "step": 4,
     "results": [
-     "\"TP-S4-15 Line A\" reads Parts Invoiced $270.00 and \"TP-S4-15 Line B\" reads $90.00: the invoice's $360.00 of parts split 3 to 1 by each line's parts price."
+     "\"TP-S4-15 Line A\" reads Parts Invoiced $260.00 ($300.00 less its own $40.00 discount) and \"TP-S4-15 Line B\" reads $100.00: the discount stays on Line A."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 11)",
-  "refs": "SV-13757, S4-R15",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
   "pictures": [],
   "basis": [
-   "S4-R15"
+   "S4-R15",
+   "S4-R17",
+   "S4-E9"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S4-16",
@@ -11863,14 +11865,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13762, S9-N2, MSG-8",
   "pictures": [],
   "basis": [
    "S9-N2",
    "MSG-8"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S9-09",
@@ -14007,7 +14009,7 @@
    {
     "step": 2,
     "results": [
-     "The title \"Technician Production\" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, the chips light blue with blue text, as in the attached picture.",
+     "The title \"Technician Production\" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, in the same look as the filter chips on every other report (no colour of this report's own).",
      "The chips read \"Date: This month\", \"Hours: Estimated time\", \"Lines: All lines\", \"Technician: All technicians\" and \"Labor Rate: All labor rates\" (and the Location chip names the current location, if the account has more than one).",
      "The headers, left to right: the expand-all double chevron, Technician with a small dark ▲, Date, Work Order, Customer, WO Line, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal. No header wraps onto a second line.",
      "Collapsed rows show a › chevron before the bold name; Subtotal is bold on every row.",
@@ -15973,7 +15975,7 @@
     "step": 2,
     "results": [
      "The page, header, sidebar, toolbar, column headers and rows are dark navy with white text; nothing stays light.",
-     "The filter chips are dark navy with white text and white icons.",
+     "The filter chips follow dark mode like the filter chips on every other report: their text and icons stay readable.",
      "The Completed tab is blue with a blue underline, and Technician Production is blue in the left menu.",
      "TP-D-32 Ana's +0.50 is green and TP-D-32 Ben's -0.50 is red; Subtotal stays bold."
     ]
@@ -16986,170 +16988,10 @@
   "held": false
  },
  {
-  "key": "D-90",
-  "action": "create",
-  "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: The menu icon is a wrench and screwdriver",
-  "preconditions": [
-   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
-   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode."
-  ],
-  "steps": [
-   "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "The Reports menu opens.",
-     "Technician Production's menu icon is a wrench and screwdriver, as most of the design's pictures draw it."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "The report opens."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 1)",
-  "refs": "SV-13754, S1-R1, S1-R2",
-  "pictures": [
-   "build/technician-production/sources/design-7XW1BTKe/blobs/142de857142c4481c9e3bdaeb93ead52.png",
-   "build/technician-production/sources/design-7XW1BTKe/blobs/a67b8b1f73f7b568f0bef3fe3dfbcd96.png"
-  ],
-  "basis": [
-   "S1-R1",
-   "S1-R2",
-   "DD-ICON"
-  ],
-  "held": true
- },
- {
-  "key": "D-91",
-  "action": "create",
-  "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: At 1,600 px the default columns fit with no sideways scroll",
-  "preconditions": [
-   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
-   "Use a desktop browser window 1,600 px wide with the sidebar open, in light mode.",
-   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
-   "Have technicians \"TP-D-91 Ana\", \"TP-D-91 Ben\": active staff members at this location with Time Clock on.",
-   "Have a customer named \"TP-D-91 Customer\".",
-   "Have work order 1 for \"TP-D-91 Customer\" at this location with one approved line, \"TP-D-91 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
-   "TP-D-91 Ana clocked into \"TP-D-91 Line 1\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-D-91 Line 1\" is marked Complete today.",
-   "Have work order 2 for \"TP-D-91 Customer\" at this location with one approved line, \"TP-D-91 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
-   "TP-D-91 Ben clocked into \"TP-D-91 Line 2\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-D-91 Line 2\" is marked Complete today.",
-   "Have work order 3 for \"TP-D-91 Customer\" at this location with one approved line, \"TP-D-91 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
-   "\"TP-D-91 Line 3\" is marked Complete today."
-  ],
-  "steps": [
-   "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "The Reports menu opens."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "Every default column shows in full with no sideways scroll, as the design draws it at 1,600 px."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
-  "refs": "SV-13760, S7-R12",
-  "pictures": [
-   "build/technician-production/sources/design-7XW1BTKe/blobs/a67b8b1f73f7b568f0bef3fe3dfbcd96.png"
-  ],
-  "basis": [
-   "S7-R12",
-   "DD-WIDTH"
-  ],
-  "held": true
- },
- {
-  "key": "D-92",
-  "action": "create",
-  "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: On Completed the number column is headed Invoice",
-  "preconditions": [
-   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at the test location.",
-   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
-   "Have a technician \"TP-D-92 Ana\": active staff member at this location with Time Clock on.",
-   "Have a customer named \"TP-D-92 Customer with a long company name for the cut-off test\".",
-   "Have work order 1 for \"TP-D-92 Customer with a long company name for the cut-off test\" at this location with three approved lines: \"TP-D-92 Line 1 Replace both hoses at the upper radiator pipe\" (Estimated time 1.00 hours, labor $100.00, parts $20.00), \"TP-D-92 Line 2\" (Estimated time 1.00 hours, labor $100.00, no parts) and \"TP-D-92 Line 3\" (Estimated time 1.00 hours, labor $100.00, no parts).",
-   "TP-D-92 Ana clocked into \"TP-D-92 Line 1 Replace both hoses at the upper radiator pipe\" for exactly 0.75 hours and into \"TP-D-92 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-D-92 Line 3\" is assigned to TP-D-92 Ana and nobody clocked it.",
-   "All three lines are marked Complete today."
-  ],
-  "steps": [
-   "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group.",
-   "Click the three dots at the top right of the report.",
-   "Click \"Download Expanded View (CSV)\".",
-   "Open the downloaded file in a spreadsheet app."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "The Reports menu opens."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "The \"Technician Production\" report opens on the Completed tab."
-    ]
-   },
-   {
-    "step": 3,
-    "results": [
-     "The menu opens."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
-     "A CSV downloads."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "On the screen and in the file, the number column on the Completed tab is headed \"Invoice\", as most of the design's pictures draw it."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 3)",
-  "refs": "SV-13759, SV-13760, SV-13761, S6-R9a, S7-R4, S8-R4",
-  "pictures": [
-   "build/technician-production/sources/design-7XW1BTKe/blobs/a67b8b1f73f7b568f0bef3fe3dfbcd96.png",
-   "build/technician-production/sources/design-7XW1BTKe/blobs/473ff51fbe024737370497f62f3dd442.png",
-   "build/technician-production/sources/design-7XW1BTKe/blobs/58284177ac4d2aa136141a17baccaa2a.png"
-  ],
-  "basis": [
-   "S6-R9a",
-   "S7-R4",
-   "S8-R4",
-   "DD-NUMCOL"
-  ],
-  "held": true
- },
- {
   "key": "D-93",
   "action": "create",
   "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: The filter panels show Select all and Clear selection",
+  "title": "Design: Filter panels open on All technicians with a grey count",
   "preconditions": [
    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
@@ -17160,7 +17002,9 @@
   "steps": [
    "Click Reports in the top menu.",
    "Click Technician Production in the Performance group.",
-   "Click the Technician chip."
+   "Click the Technician chip.",
+   "Press Escape to close the panel.",
+   "Click the Labor Rate chip."
   ],
   "expected": [
    {
@@ -17178,11 +17022,25 @@
    {
     "step": 3,
     "results": [
-     "The top row reads \"Select all\" with the count of selected technicians beside it in grey (9 selected, with nine technicians), and \"Clear selection\" sits at the bottom of the panel, as the design draws it."
+     "The Technician panel opens. Its top row reads \"All technicians\", with a grey \"9 selected\" on the right (nine technicians).",
+     "There is no \"Clear selection\" link anywhere in the panel."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The panel closes."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Labor Rate panel opens. Its top row reads \"All labor rates\", with a grey count of the selected labor rates on the right.",
+     "There is no \"Clear selection\" link anywhere in the panel."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13758, S5-R8, S5-R12, S5-R18",
   "pictures": [
    "build/technician-production/sources/design-7XW1BTKe/blobs/9cc5fd99bac130c6ae4dd2e7e061f73f.png",
@@ -17192,10 +17050,9 @@
   "basis": [
    "S5-R8",
    "S5-R12",
-   "S5-R18",
-   "DD-SELALL"
+   "S5-R18"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "D-94",
@@ -17233,34 +17090,37 @@
    {
     "step": 3,
     "results": [
-     "\"TP-D-94 (2025) rate\" is listed before \"TP-D-94 ***old rate\", as the design orders names that start with a bracket and an asterisk."
+     "\"TP-D-94 (2025) rate\" is listed before \"TP-D-94 ***old rate\": a name starting with a bracket comes before one starting with an asterisk."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 5)",
-  "refs": "SV-13758, S5-R12",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13758, SV-13760, S5-R12, S7-R19",
   "pictures": [
    "build/technician-production/sources/design-7XW1BTKe/blobs/669c2cf1da664c9e114bf2f57bf7591c.png"
   ],
   "basis": [
    "S5-R12",
+   "S7-R19",
    "DD-ORDER"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "D-95",
   "action": "create",
   "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: With no matching records the Technician chip has no fill",
+  "title": "Design: With no records the Technician chip looks like other reports' chips",
   "preconditions": [
-   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at the test location.",
    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
    "Use a test location where no work order line was marked Complete this month, so the report opens with no rows."
   ],
   "steps": [
    "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group."
+   "Click Technician Production in the Performance group.",
+   "Click Reports in the top menu.",
+   "Click Sales By Customer."
   ],
   "expected": [
    {
@@ -17273,11 +17133,23 @@
     "step": 2,
     "results": [
      "The \"Technician Production\" report opens on the Completed tab and reads \"No record matches these filters\".",
-     "The Technician chip has no fill (white, with dark text, icon and chevron), unlike the light blue chips beside it, as the design draws it when no record matches."
+     "Note how the Technician chip looks: its fill, text colour and icon colour."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Sales By Customer opens. Its Customer chip, set to all customers, has the same fill, text colour and icon colour as Technician Production's Technician chip had: neither chip narrows anything."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13758, S5-R1",
   "pictures": [
    "build/technician-production/sources/design-7XW1BTKe/blobs/142de857142c4481c9e3bdaeb93ead52.png",
@@ -17288,78 +17160,7 @@
    "S5-R1",
    "DD-CHIP"
   ],
-  "held": true
- },
- {
-  "key": "D-96",
-  "action": "create",
-  "folder_path": "Sales By Technician (12/14/2026) > Design — how it looks",
-  "title": "Design: In the Summary PDF the Subtotal column is not bold",
-  "preconditions": [
-   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
-   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
-   "Have technicians \"TP-D-96 Ana\", \"TP-D-96 Ben\": active staff members at this location with Time Clock on.",
-   "Have a customer named \"TP-D-96 Customer\".",
-   "Have work order 1 for \"TP-D-96 Customer\" at this location with one approved line, \"TP-D-96 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
-   "TP-D-96 Ana clocked into \"TP-D-96 Line 1\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-D-96 Line 1\" is marked Complete today.",
-   "Have work order 2 for \"TP-D-96 Customer\" at this location with one approved line, \"TP-D-96 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
-   "TP-D-96 Ben clocked into \"TP-D-96 Line 2\" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-D-96 Line 2\" is marked Complete today.",
-   "Have work order 3 for \"TP-D-96 Customer\" at this location with one approved line, \"TP-D-96 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
-   "\"TP-D-96 Line 3\" is marked Complete today."
-  ],
-  "steps": [
-   "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group.",
-   "Click the three dots at the top right of the report.",
-   "Click \"Download Summary (PDF)\".",
-   "Open the downloaded file."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "The Reports menu opens."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "The \"Technician Production\" report opens on the Completed tab."
-    ]
-   },
-   {
-    "step": 3,
-    "results": [
-     "The menu opens."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
-     "A PDF downloads."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "The Subtotal values are in regular weight, not bold, as the design draws the Summary PDF."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
-  "refs": "SV-13761, S8-R14",
-  "pictures": [
-   "build/technician-production/sources/design-7XW1BTKe/blobs/b4b69131db1f422116eb84e6b28a51b4.png",
-   "build/technician-production/sources/design-7XW1BTKe/blobs/35a02fdb54af61f4877c2e035ee060ab.png"
-  ],
-  "basis": [
-   "S8-R14",
-   "DD-PDFBOLD"
-  ],
-  "held": true
+  "held": false
  },
  {
   "key": "D-97",
@@ -17401,11 +17202,11 @@
    {
     "step": 4,
     "results": [
-     "The pinned TP-D-97 Ana row shows only the chevron and the name, in semi-bold dark grey, with no figures in the other columns, as the design draws it."
+     "The TP-D-97 Ana row stays pinned under the column headers and shows only the chevron and the name, in bold, with no figures in the other columns."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13755, SV-13759, S6-R3, S2-R2",
   "pictures": [
    "build/technician-production/sources/design-7XW1BTKe/blobs/28c7a5e0853ba0870edda3e9c085acb1.png",
@@ -17418,6 +17219,6 @@
    "S2-R2",
    "DD-PINNED"
   ],
-  "held": true
+  "held": false
  }
 ]

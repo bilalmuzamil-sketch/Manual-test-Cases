@@ -3906,3 +3906,21 @@ permanent rule"* after reviewing the wording.
    OUTSTANDING item names its feature squad in his own words (e.g. "WO/Schedule Update", "FM - Sales by Technician", "FM - Price/Category").
 2. A case list, a C-id or a run number is never enough on its own to say which squad it belongs to; the squad name goes beside it.
 3. The closing approval question names the squad too. Rules 70 and 139 still apply.
+
+## 151 · A CASE THAT NEEDS A RECORD THE APP CAN NO LONGER CREATE IS RUN ON STAGING WITH DATA I SET UP THERE — NEVER BLOCKED, NEVER DROPPED (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026 (FM - Sales by Technician, question 13: a work order reopened while its invoice stays valid, two
+non-void invoices on one work order, a line added after invoicing — states today's app no longer lets a user create): *"SUch cases can be
+tested on staging once the feature deployes to staging alwaqys remember that, set the data on staging and move these/such cases to the
+staging fodler OR create one if that folder does not exist, give that folder an appropriate name like "TO be Run On staging" never block
+yourself, and think out of the box in such situations, you shold be giving me such suggestions instead me giving you such suggestions."*
+
+1. A case whose precondition is a record the UI cannot create (a legacy state, a state a later lock forbids, data from before a change) is
+   NEVER held as untestable, deleted or left out of the run for that reason alone.
+2. I set the data up on staging myself: first look for an existing staging record already in that state (old data); otherwise create it by
+   any route open to me there (API, an earlier step that is still allowed, a second location or user). Record the exact record (number,
+   location, values) in the case's preconditions and in the suite's PROJECT-STATE, and prove it is in that state before writing the case.
+3. The case names staging as its environment and is run there once the feature is deployed to staging.
+4. Such cases live in a folder named "To be Run On Staging" directly under the suite's main folder; I create it if it does not exist and
+   move the cases there. They stay in the suite's test run.
+5. Rule 121 applies: when a case looks blocked, I bring the QA lead the way round it as my recommendation (Rule 139), not the blocker.

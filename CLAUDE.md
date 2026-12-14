@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–150** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–151** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -166,6 +166,10 @@ These are stated here **in full** because a session that gets only this far must
 - **🔴 NAME THE FEATURE SQUAD WHEN MORE THAN ONE IS IN PLAY (150, 14 Dec 2026, PERMANENT).** Every question, recommendation, status line
   and OUTSTANDING item names its feature squad (e.g. "WO/Schedule Update", "FM - Sales by Technician"); a C-id or run number alone never
   says which squad. Read Rule 150 in `build/rules/RULES-61-96.md`.
+- **🔴 A CASE NEEDING A RECORD THE APP CAN NO LONGER CREATE RUNS ON STAGING WITH DATA I SET UP (151, 14 Dec 2026, PERMANENT).** Never held,
+  deleted or left out for that reason: I find or create the record on staging, name it in the case, and move the case to the suite's
+  "To be Run On Staging" folder (created if missing); it stays in the run. I bring the QA lead such ways round a block as my recommendation.
+  Read Rule 151 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.
