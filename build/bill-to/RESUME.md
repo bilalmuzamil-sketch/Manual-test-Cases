@@ -188,3 +188,6 @@
 ## 2026-12-14 09:15 UTC — SV-14092 and SV-14093 both QA Complete
 - All 12 linked tests Passed on v26.50.1-3fedf87 (296922/23/25 via NOACCT=1, Rule 157). Comments 83609 (SV-14093) and 83610 (SV-14092). Status page refreshed.
 - Remaining Bill To work: 6 failed tests wait on SV-14101/02/03/05 (Ready to Fix); 15 Staging tests wait for Bill To on Staging. Hourly check OFF until the QA lead asks.
+
+## Watch item (14 Dec 2026) — Tiered Pricing question
+- Dipesh asked Chris in the Bill To Slack thread (https://shopview.slack.com/archives/C0CMD090CSH/p1797031428718689): price on the work customer's tier (as built) or the Bill To's tier? No answer yet; no test covers it. When answered: new test on qb1 (L0845).
