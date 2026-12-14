@@ -220,11 +220,13 @@ def fig(*ns):
     out = []
     for n in ns:
         x = FIGS[n]
-        out.append(f"build/wo-schedule-update/sources/design-UzkFwP41/blobs/{x['blob'].rsplit('/', 1)[1]}.png")
+        b = x['blob'].rsplit('/', 1)[1]
+        ext = next((x for x in (".png", ".jpg", ".jpeg", ".webp", ".gif") if os.path.exists(f"{P}/sources/design-UzkFwP41/blobs/{b}{x}")), ".png")   # 4 blobs are JPEG (14 Dec 2026)
+        out.append(f"build/wo-schedule-update/sources/design-UzkFwP41/blobs/{b}{ext}")
     return out
 def fig_name(path):
     """A readable upload name for a picture: <board>-<figure number>.png (the design's own board name)."""
-    b = os.path.basename(path)[:-4]
+    b = os.path.splitext(os.path.basename(path))[0]
     for i, x in enumerate(FIGS):
-        if x["blob"].endswith(b): return f"{x['board'].replace('.dc.html', '')}-figure-{i}.png"
+        if x["blob"].endswith(b): return f"{x['board'].replace('.dc.html', '')}-figure-{i}{os.path.splitext(path)[1]}"
     return os.path.basename(path)
