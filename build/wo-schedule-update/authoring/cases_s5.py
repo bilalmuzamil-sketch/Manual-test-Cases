@@ -7,7 +7,7 @@ OFF = "Turn off your computer's network connection (for example switch Wi-Fi off
 SYNC_ON_AFTER = 'After the shifts above exist, turn "Sync colors with work orders" on in the Schedule\'s View options.'
 WO1 = lambda desc="": wo(desc, lines=1, lead="A")
 def shifts(spec):
-    return f'Have these shifts for this work order on § Tech A\'s Schedule row, each booked for the entire work order at 12:00 noon: {spec}.'
+    return f'Have shifts for this work order on § Tech A\'s Schedule row, each booked for the entire work order at 12:00 noon, on these days: {spec}.'
 OPEN_LIST = [OPEN_WO, CLICK_ALL, LIST, SEARCH, ROW_MENU, CHANGE_COLOR]
 OPEN_LIST_R = [["The Work Orders screen opens."], ["All work orders are listed."], ["The List shows."],
                ['Only the work order of "§ Customer" is listed.'], ["The row's menu opens."], ['The "Change color" dialog opens.']]
@@ -65,8 +65,8 @@ C("S5-07", S, "With Sync on a shift recolor sets the work order and its later sh
   [ALL, WIDE, TZ, cust(), techs("A"), WO1("colored Orange (set with Change color)"), sync(False),
    shifts("yesterday, today and tomorrow, each colored Orange"), SYNC_ON_AFTER],
   [SCHED, OPEN_SHIFT, COLOR_LIST, "Pick Red."] + DAY + [OPEN_WO, CLICK_ALL, LIST, SEARCH],
-  [["The Schedule opens on today."], ["Today's shift card opens."], ["The color list opens."],
-   ['A toast reads "Shift color updated." with Undo.', "Today's shift is Red."], ["Day view shows today."],
+  [["The Schedule opens on today."], ["The shift card for today opens."], ["The color list opens."],
+   ['A toast reads "Shift color updated." with Undo.', "The shift for today is Red."], ["Day view shows today."],
    ["Yesterday's shift is still Orange."], ["Tomorrow's shift is Red."], ["The Work Orders screen opens."], ["All work orders are listed."],
    ["The List shows."], ["The work order's row shows a red stripe: the work order is Red."]],
   ["S5-R5", "S5-R12", "M2", "S5-E3"], pics=fig(38, 39, 43))
@@ -108,7 +108,7 @@ C("S5-12", S, "With Sync off a new shift from a colored work order is No color",
    ["A shift for the work order is booked.", "The shift is No color: the plain white surface with a thin outline and a gray left edge, not Blue and not Purple."]],
   ["S5-R9", "S10-R10", "CC-NOSHIFT"])
 C("S5-13", S, "A work order made from a Schedule cell's New Work Order books a No color shift",
-  [ALL, WIDE, cust(), techs("A"), sync(True)],
+  [ALL, WIDE, TZ, cust(), techs("A"), sync(True)],
   [SCHED, "Click § Tech A's cell for tomorrow.", "Click New Work Order in the cell's menu.", 'Pick "§ Customer" as the customer.',
    "Finish creating the work order."],
   [["The Schedule opens."], ["The cell's menu opens."], ["The New Work Order form opens."], ['"§ Customer" is the customer.'],
@@ -129,9 +129,9 @@ C("S5-15", S, "With Sync on Undo puts back the shift, the work order and its oth
    shifts("today and tomorrow, each colored Orange"), SYNC_ON_AFTER],
   [SCHED, OPEN_SHIFT, COLOR_LIST, "Pick Red.", "Click Undo in the toast.", "Go to tomorrow with the forward arrow next to Today.",
    OPEN_WO, CLICK_ALL, LIST, SEARCH],
-  [["The Schedule opens on today."], ["Today's shift card opens."], ["The color list opens."],
-   ['A toast reads "Shift color updated." with Undo.', "Today's shift is Red."],
-   ["The toast closes.", "Today's shift is Orange again."], ["Tomorrow's shift is Orange."], ["The Work Orders screen opens."],
+  [["The Schedule opens on today."], ["The shift card for today opens."], ["The color list opens."],
+   ['A toast reads "Shift color updated." with Undo.', "The shift for today is Red."],
+   ["The toast closes.", "The shift for today is Orange again."], ["Tomorrow's shift is Orange."], ["The Work Orders screen opens."],
    ["All work orders are listed."], ["The List shows."], ["The work order's row shows an orange stripe again."]],
   ["S5-R12a", "S5-R12"], pics=fig(43, 44, 45, 46))
 C("S5-16", S, "With Sync off Undo puts back only the shift's color",

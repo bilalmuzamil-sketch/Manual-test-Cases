@@ -78,7 +78,8 @@ for k, s in [("EH-S2-1", "If saving the color fails"), ("EH-S2-2", "If saving th
              ("AH-3", "In dark mode, AccountingHub's surfaces"),
              ("OOS-DOCS", "Color on estimates, invoices, the customer portal and reports. None of them change."),
              ("OOS-NOFILTER", "Color sort is on the List only. There is no color filter."),
-             ("UFS-TITLE", "Buttons are listed as written; they render in Title Case")]:
+             ("UFS-TITLE", "Buttons are listed as written; they render in Title Case"),
+             ("BC-STAY", "Status colors, line assignment rules and logged time stay as they are.")]:
     _n(k, s)
 COLORS = ["Blue", "Green", "Red", "Yellow", "Purple", "Orange", "Pink", "Gray", "Brown", "Light Blue"]
 COLOR_ROW = {}
