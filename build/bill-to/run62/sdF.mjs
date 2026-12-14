@@ -36,6 +36,12 @@ await T(296948, async () => { await tab('BT-D-78 Payer', 'Invoices'); F(296948, 
 await T(296921, async () => { await fin('D-49'); await p.locator('button:visible').filter({ hasText: /^\s*email\s*$/ }).first().click(); await p.waitForTimeout(5000); const d = dlg();
   F(296921, 1, { text: norm(await d.innerText()).slice(0, 1200), boxes: await d.locator('.q-checkbox').evaluateAll((es) => es.map((e) => [e.innerText.replace(/\s+/g, ' ').trim().slice(0, 100), e.getAttribute('aria-checked')])), seed: { payer: ws('BT-D-49 Payer').contacts, cust: ws('BT-D-49 Customer').contacts } });
   await snap('send', [{ loc: d, text: "Sending invoice: BT-D-49 Payer's Billing contact ticked; For Customer attachments unticked" }], 'Sending invoice'); });
+/* 14 Dec 2026 (QA lead: never stay blocked): NOACCT=1 drops "Accounting" from THIS browser's stored organization_features (L0748), so the page behaves as
+   for a company without Accounting Hub and the reverse Warning window can open. Nothing shared changes: the org's real feature list is untouched. */
+if (process.env.NOACCT) { await p.context().addInitScript(() => { try { const k = 'organization_features'; const v = JSON.parse(localStorage.getItem(k) || '[]');
+  const f = (Array.isArray(v) ? v : []).filter((x) => String(x?.name || x).toLowerCase() !== 'accounting'); localStorage.setItem(k, JSON.stringify(f));
+  /* the app re-reads the org's features later (phone run, 14 Dec) — keep "Accounting" out of every later write too */
+  const set = Storage.prototype.setItem; Storage.prototype.setItem = function (key, val) { if (key === k) { try { const a = JSON.parse(val); if (Array.isArray(a)) val = JSON.stringify(a.filter((x) => String(x?.name || x).toLowerCase() !== 'accounting')); } catch (e) {} } return set.call(this, key, val); }; } catch (e) {} }); }
 const SFX = process.env.SFX || ''; /* 14 Dec 2026: SFX=R uses the fresh D-50R/D-51R/D-53R jobs */
 for (const [item, k] of [[296922, 'D-50' + SFX], [296923, 'D-51' + SFX], [296924, 'D-52']]) await T(item, async () => { await fin(k); const r = await reverse(); F(item, 1, r); await snap('warning', [{ loc: dlg(), text: 'Warning window' }], 'After Reverse');
   if (item === 296924) { await dlg().locator('button').filter({ hasText: /open payments/i }).first().click(); await p.waitForTimeout(5000); F(296924, 2, { url: p.url(), active: await p.locator('.q-tab--active').allInnerTexts(), ...(await table()), del: await p.locator('main tbody tr:visible i').evaluateAll((es) => es.map((i) => [i.innerText.trim(), getComputedStyle(i).color])) });

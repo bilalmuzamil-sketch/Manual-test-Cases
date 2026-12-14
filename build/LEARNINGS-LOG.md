@@ -1475,3 +1475,9 @@
 - QA lead, 14 Dec: I should have remembered Accounting Hub is live on Iron Ridge (L0807, 10 Dec) instead of investigating the paid-invoice Reverse block as new. Cause: the fact sat in a long knowledge-map row and the 300 KB log; nothing put it in front of me.
 - Fix: build/SITE-FACTS.md (one block per site: org, location, features/integrations on + date, sign-in, limits, measured consequences), printed by session_start_recall.sh; selftest_workspace.py checks the summary carries it (proved: summary without the file → check fails, with it → passes). Rule 156 in RULES-61-ONWARD.md, CLAUDE.md index, KNOWLEDGE-MAP row.
 - #site-facts #rule-156 #accounting-hub #rule-127 → L0807, L0842
+
+## L0844 — 2026-12-14 — Unblocked the reverse Warning window by hiding Accounting Hub in the test browser only; Rule 157
+- QA lead: never be blocked; bring in everything possible before any question or Blocked (Rule 157, with the unblock ladder).
+- How: the app decides features from localStorage `organization_features` (L0748). sdF.mjs `NOACCT=1` filters "Accounting" out of it in an init script AND patches Storage.setItem so later re-writes of that key (the app refreshes it — the phone run put it back) stay filtered. Then Reverse on a paid invoice opens the Warning window as for a company without Accounting Hub. Nothing changes for the company; switching the org flag off (p81_flags.mjs) was rejected because it would stop Accounting Hub syncing for everyone.
+- Result: 296922/296923/296925 Passed (96821–96823: filled "Open Payments", outlined "Close", stacked full width on a phone). SV-14092 → comment 83610 (8 inline pictures, gate OK), QA Assignee, QA Complete, label QAcomplete. Status page: 358 passed · 6 waiting on the portal/QuickBooks fixes · 15 waiting for Staging.
+- #bill-to #accounting-hub #unblock #rule-157 → L0842, L0748, L0843

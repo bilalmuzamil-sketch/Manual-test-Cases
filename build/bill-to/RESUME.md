@@ -184,3 +184,7 @@
 ## 2026-12-14 09:10 UTC — SV-14092/14093 retest done
 - SV-14093 → QA Complete (comment 83609, QA Assignee, label). 9 results posted Passed (96809–96817), 3 Blocked (96818–96820: 296922/23/25, Reverse blocked by Accounting Hub). Status page refreshed (355 passed · 6 failed · 3 blocked · 15 waiting for Staging).
 - SV-14092 stays Ready for QA, no comment yet: question to the QA lead on how to treat its point 4 (Warning window unreachable while Accounting Hub is live).
+
+## 2026-12-14 09:15 UTC — SV-14092 and SV-14093 both QA Complete
+- All 12 linked tests Passed on v26.50.1-3fedf87 (296922/23/25 via NOACCT=1, Rule 157). Comments 83609 (SV-14093) and 83610 (SV-14092). Status page refreshed.
+- Remaining Bill To work: 6 failed tests wait on SV-14101/02/03/05 (Ready to Fix); 15 Staging tests wait for Bill To on Staging. Hourly check OFF until the QA lead asks.

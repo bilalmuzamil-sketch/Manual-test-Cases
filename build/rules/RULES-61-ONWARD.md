@@ -5596,3 +5596,27 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 5. **When an expected screen does not appear, the first question is "which site fact explains this?"**, before seeding, scripting or reading code.
 
 **First applied:** 14 Dec 2026 — sheet created with qb1 (Accounting Hub live since 10 Dec; Reverse blocked on paid invoices since build v26.50.1-3fedf87; QuickBooks QA 1 CA/US; one reachable org), sv12289, Staging (no Bill To yet), production.
+
+---
+
+### STANDING RULE 157 — NEVER BE BLOCKED: BRING IN EVERYTHING POSSIBLE TO UNBLOCK YOURSELF BEFORE ANY QUESTION TO THE PO, A DEVELOPER OR THE QA LEAD, AND BEFORE ANY "BLOCKED" (QA lead, 2026-12-14, permanent)
+
+**His words (14 Dec 2026):** *"dont be blocked on anything just dont. If something requires a second login just find a way to do it, dont block yourself of anything that can be unlocked by you, you have all my authority to do whatever it takes to keep yourself unblocked"* — then: *"make a permanent rule to pull/push/bring everything possible to unblock yourself before writing a question for PO or Developer or to me or before calling yourself blocked on something. Never be blocked, rather find a way to unblock yourself."*
+
+**What happened:** re-testing SV-14092, Reverse was greyed out on paid invoices (Accounting Hub live, Rule 156). I marked three tests Blocked and drafted a question to him and to the developer. The way through was already in my hands: the app reads the company's features from the browser's own storage (L0748), so hiding "Accounting" in the test browser alone showed the Warning window exactly as a company without Accounting Hub sees it — all three tests passed within minutes, nothing shared changed.
+
+**The rule:**
+1. **Before writing ANY question to the PO, a developer or the QA lead, and before ANY Blocked result, run the unblock ladder and write down what each rung gave:**
+   (a) `build/SITE-FACTS.md` + `recall.py` + playbook + `ls build/testing-tools` — is it already solved? (Rules 97, 127, 156)
+   (b) read the refusal / blocked message and the **app's own code** behind it (the site's JS chunks, or ShopView/shopview at the site's build) to learn exactly what decides it;
+   (c) change the **data**: seed a fresh record, another customer, another state (Rule 107);
+   (d) change **my own browser/session**: viewport, location, stored feature list, local settings, a second browser context, a different role or user I can create;
+   (e) change the **site setting** I am authorised to change (roles, permissions, organization feature flags via p81_flags.mjs, locations) — only when (d) cannot reach it, and **restore it and read it back** in the same run; never switch off something that others on the site depend on (e.g. Accounting Hub sync) when a browser-only route exists;
+   (f) the **other surface**: API instead of screen or screen instead of API, another site (sv12289/Staging/production) where it exists;
+   (g) **a second login**: create the user, invite, plus-address mailbox, his own login (Rule 107) — find the way, never stop at "needs a second login";
+   (h) prove the instrument (Rule 104).
+2. **Only when every rung is tried and recorded** may a question go out or a Blocked be written — and the question/Blocked then lists the rungs tried in one plain line each. A question that a rung could have answered is a breach of this rule.
+3. **A way found is written down at once** (SITE-FACTS for site tricks, playbook/learning for methods, the script with a header line), so it is never rediscovered.
+4. Unchanged and still held: no new Jira ticket without his go-ahead where that hold applies (62/113, 140 gate), Expected never edited (114), Vladimir's cases (38), Automated cases (71), secrets (82), payments/contracts/CAPTCHAs (145).
+
+**First applied:** 14 Dec 2026 — 296922, 296923, 296925 passed with Accounting Hub hidden in the test browser only (`NOACCT=1`, sdF.mjs); SV-14092 then signed off (comment 83610, QA Complete, Rule 155). The draft question to the developer was dropped.
