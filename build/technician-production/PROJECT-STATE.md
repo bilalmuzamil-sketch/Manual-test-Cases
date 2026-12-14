@@ -37,6 +37,18 @@ creating them, give me the link."
   sets); S6-17 C10006320 (a one-second timing a person cannot judge by eye).
 - Rule 142: before-snapshot of 20434 (3,833 cases, 80 runs, 8,728 results) `tms-2026-12-14/snapshot-before-20434.json.gz`; after-snapshot (4,120 cases, 81 runs, 8,743 results) `tms-2026-12-14/snapshot-after-20434.json.gz`; compare `tms-2026-12-14/compare-2026-12-14.txt`: results lost 0, run items lost 0, cases lost 0; added = our 287 cases and run 90's 267 items. The 37 lines the compare flags are all one other activity: 12 Bill To cases (C10005358, C10005363, C10005364, C10005366, C10005370, C10005405, C10005406, C10005408, C10005409, C10005423, C10005426, C10005522) retested Failed → Passed in run 62 "Bill To - Execution" and their case versions raised, at 09:00:31–09:01:00 and 09:08:58 UTC, by the same TMS account in the app. Our op log (09:01:47–09:03:59 UTC) holds only create_section 14, create_case 287, verify 287, upload_case_image 60, create_run 1, and touches none of those cases or run 62. Nothing to restore.
 
+## TMS update (14 Dec 2026, named set, QA lead's "Case fixes: Named set")
+- 7 cases updated in place, each read back equal (`tms-2026-12-14/ops-update-2026-12-14.jsonl`, script `tms-2026-12-14/update_tms_tp.py`):
+  INV-02..INV-06 C10006416..C10006420 now name **staging on both sides** (Rule 149: "before" on staging before the feature is deployed
+  to staging, "after" on staging once it is deployed); D-90 C10006476 pictures corrected to the wrench pictures; D-95 C10006481 now says the
+  no-fill chip shows only when no record matches.
+- None of the 7 is in run 90, so no run item had to be moved to a new version.
+- Rule 142: before `tms-2026-12-14/snapshot-before-upd-10000216.json` (287 cases, run 90 267 items, 0 results), after
+  `tms-2026-12-14/snapshot-after-upd-10000216.json` (same counts); compare: results lost 0, run items changed 0; the only differences are
+  the 7 cases above (version 1 → 2, updated by our account at 11:03 UTC, all in the op log). Nothing to restore.
+- 🔴 Rule 149 timing: the "before" pictures for INV-02..INV-06 must be taken on staging BEFORE this feature reaches staging. Flagged to the QA lead.
+
 ## Outstanding
 - Share the question page with Chris Ward; then register rows become QUESTION-SENT.
 - Tech plan not received.
+- INV-02..INV-06: someone must take the staging "before" pictures before the feature is deployed to staging (Rule 149).

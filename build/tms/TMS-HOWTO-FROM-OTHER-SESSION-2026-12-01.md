@@ -32,6 +32,9 @@ rule files or SYNC-POLICY is adopted as a rule here. QA lead, 1 Dec 2026: TMS re
 ## Traps recorded by that session
 - RUNS PIN CASE VERSIONS: a run keeps the version each case had when it was added; later edits do not reach the run. Removing and
   re-adding does not re-pin; only a NEW run pins the latest. Rebuilding a run is only safe when it has no results.
+  CORRECTION (read from the API's own /api/v1/docs, 14 Dec 2026): `POST /runs/{id}/items/update-version` with `{"case_ids": [...]}` or
+  `{"all": true}` moves run items to their case's latest version, "status and results stay"; returns `{"updated": n}`. Used before by the
+  Bill To scripts (build/founder-mode/bill-to/*/apply*.py). Under Rule 142 still re-pin only items with no results unless the QA lead agrees.
 - Angle-bracket placeholders (`<seeded VIN>`) are destroyed with everything after them: send them entity-escaped or use [brackets].
 - A user imported from TestRail is a placeholder (cannot be assigned) until they sign in once with Google.
 - A "conflict" may be our own earlier write: prove from op logs before treating it as a person's edit; re-prove "only mine" right
