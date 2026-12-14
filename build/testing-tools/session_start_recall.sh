@@ -10,6 +10,11 @@ Suites with a PROJECT-STATE.md: ${suites}
 Newest learnings (build/LEARNINGS-LOG.md):
 ${newest}
 Whenever something is learned (trap, route, fix, tool, site fact, ruling), save it in the same pass where the map says; a Stop hook (learning_gate.py) checks this."
+# Rule 156 (14 Dec 2026): what is switched on / connected on each test site, so no session treats a known site fact as "new" or "blocked".
+sites=$(grep -E "^## |^- " build/SITE-FACTS.md 2>/dev/null | cut -c1-260)
+[ -n "$sites" ] && ctx="${ctx}
+RULE 156 — SITE FACTS (build/SITE-FACTS.md): read the site's block before any probe, verdict, 'new behaviour' or Blocked; add anything new about a site there in the same pass.
+${sites}"
 over=$(python3 build/testing-tools/knowledge_health.py 2>/dev/null | grep " OVER " | awk '{print $1" ("$2" "$3")"}' | tr '\n' ' ')
 [ -n "$over" ] && ctx="${ctx}
 RULE 128 — files over their size budget (never read them whole; recall.py finds the block, --rule N / --section \"<heading>\" --file F prints just that part; split stores with knowledge_health.py shard F): ${over}"

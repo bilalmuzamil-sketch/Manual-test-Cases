@@ -194,6 +194,8 @@ def main(quick=False):
         check(f'knowledge: part numbers of {stem} are unique', len(nums) == len(set(nums)), str(sorted(n for n in set(nums) if nums.count(n) > 1)))
     rc, out = run(['python3', f'{T}/comparison_gate.py', '--selftest']); check('gates: comparison_gate refuses the SV-12853 shape and accepts a complete comparison (Rule 143)', rc == 0, out[-200:])
     rc, out = run(['python3', f'{T}/genuine_gate.py', '--selftest']); check('gates: genuine_gate refuses each Obsolete cause C1-C11 and accepts a complete form (QA lead 10 Dec 2026)', rc == 0, out[-200:])
+    rc, out = run(['bash', f'{T}/session_start_recall.sh'])
+    check('knowledge: the session-start summary carries build/SITE-FACTS.md (Rule 156, QA lead 14 Dec 2026)', os.path.exists(os.path.join(ROOT, 'build/SITE-FACTS.md')) and 'SITE FACTS' in out and 'Accounting Hub is LIVE' in out, out[-200:])
     hot = len(re.findall(r'^#{2,3} L\d{4}', open(os.path.join(ROOT, 'build/LEARNINGS-LOG.md')).read(), re.M))
     check('knowledge: the learnings log still holds recent entries for the session-start summary', hot > 0, f'{hot} entries', level='WARN')
     for name, ok, detail, level in RESULTS:

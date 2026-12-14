@@ -1,0 +1,25 @@
+# SITE FACTS — what is switched on, connected and different on each test site (Rule 156)
+
+Short, current, one block per site. The session-start hook prints this file, so every session sees it before it touches a site.
+**Read the block for a site before any probe, verdict, "new behaviour" or Blocked on it. Anything new learned about a site goes here in the same pass.**
+Each line: the fact · since when · where it is written up. Keep a line short; the detail lives in the learning it points to.
+
+## qb1 — https://qb1.qa.shopview.com (API sv12289api) · Bill To QA site · TMS run 62
+- Organization: **Iron Ridge Truck & Trailer Repair**; test location **Fort Worth Fleet Center** (pages/records outside it do not open — btui ensureLoc). Same backend and org as sv12289.
+- **Accounting Hub is LIVE** for Iron Ridge (Go live 10 Dec 2026, L0807; Dipesh confirmed in the Bill To Slack thread). New invoices and payments go to Accounting Hub on their own; sync can lag minutes after a big import. Pages: https://qb1.qa.shopview.com/accounting
+- ⇒ **Reverse is blocked on any PAID invoice** ("This action is blocked because this transaction is linked to other accounting activity.") — `GET /api/accounting-restrictions/invoice/<id>` → reverse blocked, kind "dependency". Unpaid invoices can still be reversed. Seen from build v26.50.1-3fedf87 (14 Dec 2026, L0842). The old reverse Warning window ("Open Payments" / "Close") cannot be reached here while Accounting Hub is live.
+- **QuickBooks** connected: companies **QA 1 CA / QA 1 US** (L0767, L0768, L0803, L0804). First QuickBooks send for a new customer fails once (SV-14103). QuickBooks sign-in is ours to ask for only if a test truly needs QuickBooks itself.
+- Sign-in: dev quick-login with the one `sv_sso_session` cookie (/tmp/qa-cookies/qb1-sso.txt, btapi.mjs); lasts ~9 h. Admin key `admin`; only ONE organization reachable (playbook §X — a second org cannot be signed into).
+- Build changes without notice: read `meta[name=app-version]` before posting results (L0812). 14 Dec 2026: v26.50.1-3fedf87.
+- Records: seed*.json in build/bill-to/run62 (BT-<section>-<n> names, ZZAUTOTEST). Data drifts between runs — re-seed before blaming the build (L0836).
+
+## sv12289 — https://sv12289.qa.shopview.com · same org and backend as qb1, the shop site the Customer Portal accepts
+- Everything in qb1 above applies (Accounting Hub live, QuickBooks, Iron Ridge).
+- **Customer Portal** works from here (portal deposit links, sign-ups via plus-addresses + Gmail, L0805, L0811). The portal build behind it does NOT have the Bill To portal changes (S16) — Dipesh, Slack, Dec 2026.
+
+## Staging — https://app.staging.shopview.com
+- **No Bill To yet** (checked 11 Dec 2026, v26.50.1-8b2eb72; billto_on_staging.py). 15 Bill To tests wait as "Staging - …".
+- Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
+
+## Production — https://app.shopview.com
+- Dummy data, CRUD allowed, no cleanup (Rule 107). No Bill To. Used for "same on production?" checks (Rules 121, 143, 146).

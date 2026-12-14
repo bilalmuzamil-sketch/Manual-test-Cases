@@ -5579,3 +5579,20 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 **Not changed:** a Failed result still leaves the status alone and gets a `→ QA Status: Failed` comment (154); the developer **Assignee** field is never touched by this rule; creating a NEW ticket still needs his per-ticket go-ahead (62/113). ⛔ **Supersedes**, for a passed ticket only, the line in Rule 154 / L0131 that "the ticket's status is never touched by us".
 
 **First applied:** 14 Dec 2026 — SV-14072, SV-14077, SV-14080, SV-14081 (all four: QA Assignee was empty → set; three moved Ready for QA → TESTING QA → QA Complete; SV-14072 was already in QA Complete).
+
+---
+
+### STANDING RULE 156 — WHAT IS SWITCHED ON, CONNECTED OR DIFFERENT ON A TEST SITE IS WRITTEN IN `build/SITE-FACTS.md`, READ BEFORE ANY PROBE, VERDICT OR "BLOCKED", AND NEVER TREATED AS NEWS (QA lead, 2026-12-14, permanent)
+
+**His words (14 Dec 2026):** *"I shouldn't need to tell you all this you should have remembered that accounting hub is enabled on Iron Ridge, find a way to remember such information for future and make a rule around such stupid mistakes you make to never make them."*
+
+**What went wrong:** re-testing SV-14092 on qb1, Reverse was blocked on every paid invoice. I spent several probes finding out why and reported it as something new — although our own learning L0807 (10 Dec) recorded that Accounting Hub went live for Iron Ridge on qb1/sv12289, and the Bill To Slack thread had Dipesh confirming it. The fact was buried in a long knowledge-map row and a 300 KB log, so nothing put it in front of me.
+
+**The rule:**
+1. **One sheet, `build/SITE-FACTS.md`, one short block per test site** (qb1, sv12289, Staging, production, and any new site): the organization, the location used, which features and integrations are switched on (Accounting Hub, QuickBooks, Customer Portal, …) with the date, how to sign in, what the site cannot do, and the consequences we have already measured (e.g. "Reverse blocked on paid invoices"). Each line points to the learning that proves it.
+2. **The session-start summary prints it** (`session_start_recall.sh`), so every session sees it before touching a site; `selftest_workspace.py` fails if it stops doing so.
+3. **Before any probe, verdict, "this looks new" or Blocked on a site, read that site's block.** If the behaviour is explained by a site fact, say so in one line and carry on — never present a known site fact as a discovery, and never ask the QA lead about it.
+4. **Anything learned about a site (a feature switched on, a connection, a limit, a sign-in change) is added to its block in the same pass**, with date and learning number — as part of Rule 127, not after.
+5. **When an expected screen does not appear, the first question is "which site fact explains this?"**, before seeding, scripting or reading code.
+
+**First applied:** 14 Dec 2026 — sheet created with qb1 (Accounting Hub live since 10 Dec; Reverse blocked on paid invoices since build v26.50.1-3fedf87; QuickBooks QA 1 CA/US; one reachable org), sv12289, Staging (no Bill To yet), production.

@@ -1470,3 +1470,8 @@
 - WHY Reverse is blocked: the org (Iron Ridge) is live on Accounting Hub; the app asks GET /api/accounting-restrictions/invoice/<invoice_id> and gets actions.reverse {blocked:true, kinds:["dependency"]} for any invoice with a payment applied (unpaid: blocked:false). Menu shows "Reverse — This action is blocked because this transaction is linked to other accounting activity." (code chunk useTransactionRestrictions). A brand-new self-paid invoice is blocked the same way, so it is not old data. A second organisation cannot be signed into on a QA branch (playbook §X), so the Warning window ("Open Payments"/"Close") is unreachable on qb1 while Accounting Hub is on.
 - Fresh paid jobs for later: seedF.json D-50R (S12289-20325, payer BT-D-50R Payer), D-51R (S12289-20327, self), D-53R (S12289-20326); sdF.mjs takes SFX=R.
 - #bill-to #accounting-hub #reverse #rule-154 #rule-155 → L0807, L0836
+
+## L0843 — 2026-12-14 — Rule 156: site facts sheet, printed at session start (after treating Accounting Hub on Iron Ridge as news)
+- QA lead, 14 Dec: I should have remembered Accounting Hub is live on Iron Ridge (L0807, 10 Dec) instead of investigating the paid-invoice Reverse block as new. Cause: the fact sat in a long knowledge-map row and the 300 KB log; nothing put it in front of me.
+- Fix: build/SITE-FACTS.md (one block per site: org, location, features/integrations on + date, sign-in, limits, measured consequences), printed by session_start_recall.sh; selftest_workspace.py checks the summary carries it (proved: summary without the file → check fails, with it → passes). Rule 156 in RULES-61-ONWARD.md, CLAUDE.md index, KNOWLEDGE-MAP row.
+- #site-facts #rule-156 #accounting-hub #rule-127 → L0807, L0842
