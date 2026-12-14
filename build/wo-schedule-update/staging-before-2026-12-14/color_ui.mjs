@@ -10,8 +10,9 @@ for (let i = 0; i < +weeks; i++) { await page.click('[data-test-id="button_sched
 const el = page.locator(`[data-shift-id="${SH}"]`).first();
 await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(800); await el.click({ force: true }); await page.waitForTimeout(2500);
 await page.click('[data-test-id="button_shift_detail_color"]', { force: true }); await page.waitForTimeout(1500);
+// console.log('DOM', await page.evaluate(() => [...[...document.querySelectorAll('.q-menu')].pop().querySelectorAll('[data-test-id],[role]')].map(e=>e.tagName+'.'+e.className.toString().slice(0,40)+'|'+e.getAttribute('data-test-id')+'|'+e.getAttribute('role')+'|'+e.innerText.replace(/\s+/g,' ').slice(0,30)).join('\n')));
 console.log('LIST', await page.evaluate(() => [...document.querySelectorAll('.q-menu')].pop()?.innerText.replace(/\n+/g, ' | ')));
-await page.locator('.q-menu .q-item').filter({ hasText: new RegExp('^\\s*(check)?\\s*' + COLOR + '\\s*(edit)?\\s*$') }).first().click({ force: true });
+await page.click(`[data-test-id="button_color_swatch_${COLOR.toLowerCase()}"]`, { force: true });
 await page.waitForTimeout(3000);
 console.log('NOW', await page.locator('[data-test-id="button_shift_detail_color"]').innerText());
 console.log(JSON.stringify(reqs.filter(r => !/quick-login|change-location|recent-entities/.test(r.u))));

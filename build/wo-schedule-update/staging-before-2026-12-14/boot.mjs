@@ -9,7 +9,7 @@ export const APP = 'https://app.staging.shopview.com';
 export const APIH = 'api.staging.shopview.com';
 export const BROWSER_TZ = 'America/Edmonton';
 
-export async function boot({ route = '/', timezoneId = BROWSER_TZ } = {}) {
+export async function boot({ route = "/", timezoneId = BROWSER_TZ, key = "admin" } = {}) {
   const PORT = fs.readFileSync('/tmp/atlassian/bridge-port.txt', 'utf8').trim();
   const m = /sv_sso_session=([^;\s]+)/.exec(fs.readFileSync('/tmp/qa-cookies/lead-sso.txt', 'utf8'));
   const sso = { name: 'sv_sso_session', value: m[1], path: '/', secure: true, sameSite: 'None' };
@@ -26,7 +26,7 @@ export async function boot({ route = '/', timezoneId = BROWSER_TZ } = {}) {
   const reqs = [];
   page.on('request', r => { if (r.url().includes(APIH) && r.method() !== 'GET' && r.method() !== 'OPTIONS') reqs.push({ m: r.method(), u: r.url().split(APIH)[1], b: r.postData() }); });
   await page.goto(`${APP}/login`, { waitUntil: 'domcontentloaded' });
-  const btn = page.locator('button:has-text("Admin")').first();
+  const btn = page.locator(`button:has-text("${key === "tech" ? "Tech" : "Admin"}")`).first();
   for (let w = 0; w < 20 && !(await btn.count()); w++) await page.waitForTimeout(1500);
   let ok = false;
   for (let a = 1; a <= 3 && !ok; a++) {
