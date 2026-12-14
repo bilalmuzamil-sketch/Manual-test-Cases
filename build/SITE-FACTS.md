@@ -18,6 +18,9 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - Everything in qb1 above applies (Accounting Hub live, QuickBooks, Iron Ridge).
 - **Customer Portal** works from here (portal deposit links, sign-ups via plus-addresses + Gmail, L0805, L0811). The portal build behind it does NOT have the Bill To portal changes (S16) — Dipesh, Slack, Dec 2026.
 
+- **Card reader (14 Dec 2026, L0849):** the portal has a Stripe test-mode simulated reader "ZZ BT simulated reader" for Fort Worth Fleet Center (portal → Settings: Point of Sale). Deposit window → "Charge on terminal" → "Send to Terminal" charges at once with a simulator card (no Interac card offered). Coming back to the tab clears the picked card/reader.
+- **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
+
 ## Staging — https://app.staging.shopview.com
 - **No Bill To yet** (checked 11 Dec 2026, v26.50.1-8b2eb72; billto_on_staging.py). 15 Bill To tests wait as "Staging - …".
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).

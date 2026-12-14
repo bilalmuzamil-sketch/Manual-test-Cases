@@ -1,0 +1,10 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14102
+
+Failed at Step 3 (Screenshot 4).
+Tested on the shop site sv12289 (build v26.48.3-8cd0422) and today's customer portal, 14 Dec 2026, 15:08 UTC. Work order S12289-20330 for "BT-S16-3 Fleet", billed to "BT-S16-10 Payer 8223", which has no contacts at all (Screenshot 1).
+- Title: a Bill To with no portal contacts gets no invoice created email → Failed: the work customer's contact got it (Screenshot 4)
+- Step 1: Finance tab shows "Create Invoice", Bill To "BT-S16-10 Payer 8223" → Verified/Passed (Screenshot 2)
+- Step 2: invoice INV-S12289-20330 created → Verified/Passed (Screenshot 3)
+- **Step 3: the mailbox of "BT-S16-3 Fleet Contact" received "New Invoice Ready - Iron Ridge Truck & Trailer Repair" for invoice S12289-20330 at 15:08:57 UTC, 8 seconds after the invoice; the test expects no email → Failed (Screenshot 4)**
+- Fails against: Bill To PRD v33 (14 Dec 2026), S16-R3: "The "invoice created" email goes to the Bill To's portal contacts only. A Bill To with no portal contacts gets no invoice email, as for any customer today."
+- Same cause as ticket SV-14102 (https://shopview.atlassian.net/browse/SV-14102, In Progress): the portal sends this email to the work customer's contacts instead of the Bill To's. No new ticket. Re-test once SV-14102 is fixed.

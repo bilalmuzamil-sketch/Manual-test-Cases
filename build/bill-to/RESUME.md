@@ -196,3 +196,4 @@
 - Six new tests in TMS folder Bill To and run 62 (items 587672–587677), added losslessly (386 → 392, 486 results kept). 587672 (pricing tier) Passed. 587673–587677 (portal) Untested — wait for the portal Bill To release (SV-14101/14102 In Progress, SV-14105 Ready to Fix).
 - Status page refreshed (tests v8, tickets v5).
 - Next: nothing queued for Bill To on qb1; portal tests run when the portal build has S16. Hourly checks stay OFF until the QA lead asks.
+- 16:05 UTC (L0849): the five portal tests were run on today's portal: 587673 Failed (SV-14102), 587674 Failed (SV-14101), 587675 Failed (SV-14105), 587676 + 587677 Blocked (SV-14105). Re-test all five when those tickets move to Ready for QA.

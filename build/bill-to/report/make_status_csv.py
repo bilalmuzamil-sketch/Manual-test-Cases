@@ -18,6 +18,7 @@ for it in items:
     elif st == 'Untested': state, wait = 'Waiting for the portal release', 'The customer portal part of Bill To to be built (SV-12318)'  # 12 Dec: new S16-R2a test
     elif st == 'Failed': state, wait = 'Failed', 'Developer fix (' + ticket + ')'
     elif st == 'Blocked' and it['id'] in (296922, 296923, 296925): state, wait = 'Blocked', 'Reverse is blocked on paid invoices since Accounting Hub went live (14 Dec)'
+    elif st == 'Blocked' and ticket: state, wait = 'Blocked', 'Developer fix (' + ticket + ')'  # 14 Dec: the v33 portal tests 587676/587677 wait on SV-14105
     elif st == 'Blocked': state, wait = 'Blocked', 'Cannot run as written (needs Change Customer on an invoiced job)'
     else: state, wait = st, ''
     sec = re.sub(r'^\s*\d+\s*[—\-·.]?\s*', '', it.get('section_name') or '')

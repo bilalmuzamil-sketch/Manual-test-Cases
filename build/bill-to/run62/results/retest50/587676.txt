@@ -1,0 +1,10 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14105
+
+Blocked at the precondition: a card that can only be refunded in person (a Canadian Interac card) cannot be presented on this test site.
+Checked on today's customer portal (sv12289's shop site), 14 Dec 2026.
+- What the test needs: a card reader and a Canadian Interac test card, so the automatic refund cannot complete and the deposit stays refundable.
+- What I set up: a Stripe test-mode simulated reader "ZZ BT simulated reader" for Fort Worth Fleet Center (portal → Settings: Point of Sale → Register Simulate, code simulated-wpe) (Screenshot 2).
+- What the reader can present: only the simulator's test cards "4242 4242 4242 4242 — Visa (success)", "4000 0000 0000 0077 — Available balance" and four dispute cards; there is no Interac card (Screenshot 1). There is no physical reader or Interac card here, and no access to Stripe's dashboard.
+- Also: today's portal does not refund a deposit when the Bill To changed at all (ticket SV-14105, https://shopview.atlassian.net/browse/SV-14105, Ready to Fix), so the "refund cannot complete" case cannot happen yet with any card.
+- What would unblock it: SV-14105 built, plus a physical reader with a Canadian Interac test card (or a simulator card of that type) on the test site.
+- Source for this test: Bill To PRD v33 (14 Dec 2026), S16-E1: "A card that can only be refunded in person (such as a Canadian Interac card on the reader) leaves the deposit shown as refundable in the shop's Payments list."

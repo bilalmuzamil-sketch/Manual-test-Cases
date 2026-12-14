@@ -1,0 +1,11 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14101
+
+Failed at Steps 1 and 2 (Screenshots 1, 2, 4).
+Tested on today's customer portal (sv12289's shop site, build v26.48.3-8cd0422), 14 Dec 2026, 15:20 UTC. Work order S12289-20331 for "BT-S16-3 Fleet", billed to "BT-S16-3 Payer", $20.00 Check deposit with reference "CHK-1611" and memo "ZZ deposit memo 1611", invoiced.
+- Title: the portal invoice hides the deposit's reference and memo from everyone; admins see them → Verified/Passed for what can be seen: hidden from the work customer, shown to the admin (Screenshots 4, 6); the payer's contact cannot open the invoice at all (Screenshots 1, 2)
+- **Step 1: as "BT-S16-3 Payer Contact" the invoice is not in the Invoices list, and its own link shows "Error 404 The page you're looking for doesn't exist" → Failed (Screenshots 1, 2)**
+- **Step 2: as "BT-S16-3 Fleet Contact" the invoice opens; "Deposits applied (1)" shows "Dec 14, 2026 · CHECK · DEP-5097 $20.00" with no "CHK-1611" and no memo → Verified/Passed; but it has a "Pay Now" button and no "Billed to" line, so it is not read-only → Failed (Screenshot 4)**
+- Step 3: in the portal's Deposits list (the shop's admin side: Profile menu → Customer Portal → Deposits) the deposit DEP-5097's own page shows "Reference CHK-1611" and "Memo ZZ deposit memo 1611" → Verified/Passed (Screenshots 5, 6)
+- Fails against: Bill To PRD v33 (14 Dec 2026), S16-R1: "The Bill To's portal contacts see the invoice and can pay it." and S16-R2: "The customer's portal contacts see the invoice read-only, with "Billed to [Bill To]" where Pay would be."
+- Same cause as ticket SV-14101 (https://shopview.atlassian.net/browse/SV-14101, In Progress). No new ticket. Re-test once SV-14101 is fixed.
+- Note: the portal has no admin role for a customer's contacts (its Contacts page lists only Name, Customer, Email, Status, Last Login), so step 3 was checked as the shop's admin in the portal.

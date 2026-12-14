@@ -1,0 +1,10 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14105
+
+Blocked at the precondition: the portal does not check with ShopView before charging a deposit, so there is nothing that can be made "unreachable".
+Checked 14 Dec 2026 (Screenshot 1).
+- What the test needs: the customer portal unable to reach ShopView for its deposit check, then a deposit link paid; expected: refused with "Something went wrong, try again", no card charged.
+- ShopView (the shop app) has the deposit check the portal should call (CheckDepositController).
+- The customer portal does not call it: no call on the portal branch for this work (SV-12318-bill-to-customer-portal, latest change 14 Dec 2026, which covers invoices only) nor on the branch running on the test site. Test 296804 already showed a deposit link paid after the Bill To changed being charged and recorded (SV-14105).
+- So the "cannot reach ShopView" case cannot happen until the portal makes the check — that is ticket SV-14105 (https://shopview.atlassian.net/browse/SV-14105, Ready to Fix).
+- What would unblock it: SV-14105 built on the test site; then a developer makes the portal unable to reach ShopView for the check, as the test's precondition says.
+- Source for this test: Bill To PRD v33 (14 Dec 2026), S16-E3: "If the portal cannot reach ShopView for the check in S16-R7, the deposit is refused with G4 and no card is charged." G4: "Something went wrong, try again".

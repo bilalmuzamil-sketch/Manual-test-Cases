@@ -1,0 +1,14 @@
+Follow the status here https://shopview.atlassian.net/browse/SV-14105
+
+Failed at Step 4 (Screenshots 10, 11).
+Tested on today's customer portal (sv12289's shop site, build v26.48.3-8cd0422), 14 Dec 2026, 15:58 UTC, with a Stripe test-mode simulated card reader "ZZ BT simulated reader" registered for Fort Worth Fleet Center (portal → Settings: Point of Sale → Register Simulate). Work order S12289-20335 for "BT-S16-12 Fleet 8223", billed to "BT-S16-12 Payer 8223".
+- Title: a card reader deposit after the Bill To changed is charged, then refunded → Failed: charged and recorded, no refund (Screenshots 10, 11)
+- Step 1: Finance tab, no deposit, Bill To "BT-S16-12 Payer 8223" → Verified/Passed (Screenshot 1)
+- Step 2: "Add Deposit" 25.00 → "Collect In Portal" → "Charge on terminal" → Terminal Payment for $25.00 with the simulated reader, ready to send → Verified/Passed (Screenshots 2–4)
+- Step 3: before the card was presented, the Bill To was changed to "BT-S16-12 New Payer 8223" → Verified/Passed (Screenshot 5)
+- **Step 4: "Send to Terminal" (the simulated reader presents test card 4242 4242 4242 4242 at once): the card was charged $25.00 and NOT refunded → Failed (Screenshots 7, 11)**
+- **Step 5: the deposit DEP-5099 $25.00 is recorded and Held on S12289-20335 (portal Deposits), and the portal's Payments list shows it Succeeded with a $1.33 fee and no refund; the test expects no deposit recorded and the charge refunded → Failed (Screenshots 9, 10, 11)**
+- Step 6: the work customer's contact "BT-S16-12 Fleet Contact" received no email (no refund email, no "payment received" email); the shop's own mailbox cannot be read from here → no refund email, as there was no refund.
+- Fails against: Bill To PRD v33 (14 Dec 2026), S16-E2: "A deposit taken on a card reader is charged first and refunded as in S16-E1 if the Bill To changed." and S16-E1: "the card is charged, ShopView refuses to record the deposit with G3, and the portal refunds the charge automatically."
+- Same cause as ticket SV-14105 (https://shopview.atlassian.net/browse/SV-14105, Ready to Fix): the portal never checks the Bill To before a deposit, so a changed Bill To is charged and recorded. No new ticket. Re-test once SV-14105 is fixed.
+- Note: on the portal, the Terminal Payment window clears the picked test card and reader when you come back to its browser tab; pick both again before "Send to Terminal".
