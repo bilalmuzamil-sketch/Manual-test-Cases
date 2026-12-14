@@ -3836,6 +3836,19 @@ when you need a comparison for anything like asking question to PO or anything e
 4. Production never supplies an expected result (Rules 57/113). If it differs from the sources, that is a PO question, never a case edit.
 5. Lane: the case-creation session does not run case steps on production or any build; that is the Build Verification session's work.
 
+**🔴 AMENDED 14 Dec 2026 (QA lead, PERMANENT; recorded on his "Record both" after reviewing the wording).** His words: *"Production is to use
+as comparison just when needed however, the primary comparison is between design and PRD"* and *"add staging too ... As staging would be needed
+when the other feature is on staging and not on production"*. This replaces point 2 above and the "every" in the heading:
+
+2a. **The design is compared with the PRD first**, for every PO question and every design check (Rules 124, 130). That comparison is the basis of
+    the question; the question names what the PRD says and what the design shows (or that the design draws nothing on the point).
+2b. **The app is opened only when that comparison cannot settle a point** (for example something the design does not show):
+    **production** for how a released feature works today; **staging** when the point needs a feature that is on staging but not yet on
+    production (for example another feature this one builds on or sits beside).
+2c. The question says **which environment was used and why**, with the screen and the date. Production and staging only show today's
+    behaviour; **neither ever gives an expected result** (point 4).
+2d. A production or staging picture that the design-vs-PRD comparison does not need is left out of the question.
+
 ## 147 · ZERO BUG LEAKS — FIVE CHECKS ON EVERY SUITE, LEARNED FROM SV-14088, SV-14111 AND SV-14094 (all projects, permanent)
 
 Asked by the QA lead, 14 Dec 2026 (*"what is your learning/take away from this to ensure that such bug leaks never happen?"*); recorded on his
@@ -3866,3 +3879,19 @@ to that should go under a separate folder of FOUNDER MODE"* — https://tms.shop
    that helps (e.g. "Internal Work order (11/12/2026)", "Ship To"); its subfolders sit under it.
 2. A feature without the "FM" prefix keeps its own top-level folder (e.g. "Work Order / Scheduler Relationship (12/14/2026)").
 3. Before creating the folder, look for an existing one for the same feature under 20434 (e.g. 20438 "Price/Category") and use it.
+
+## 149 · BEFORE-AND-AFTER PICTURES IN A TEST CASE ARE TAKEN ON STAGING, BOTH SIDES (all projects, permanent)
+
+Ordered by the QA lead, 14 Dec 2026: *"confirm that the before snapshots are being ALWAYS be taken from staging as the feature is deployed to
+staging after being verified on the QA branch so any test which you are trying to test on production after the release that actually needs to
+be tested on staging when the feature is deployed to staging, make it as a permanent rule too"* and *"I am referring to the before and after
+snapshots"*. Recorded on his "Record both" after reviewing the wording.
+
+1. A feature goes QA branch → staging → production. Every case that compares a screen before and after the feature (a "must not change" or
+   release-day check) takes its **"before" picture on staging before the feature is deployed to staging**, and its **"after" check on staging
+   once the feature is deployed there** (after it passed on the QA branch).
+2. **Never on production after the release.** Each such case names **staging for both sides** in plain words; "the test environment" or
+   "after the release" alone is not enough.
+3. Rule 141 still applies to both sides (same location, user, time zones, one record of each picture).
+4. The "before" picture must exist before the feature reaches staging, so these cases are flagged to the QA lead when the suite is handed over.
+
