@@ -171,3 +171,8 @@
 1. `cd build/bill-to/run62` · secrets in /tmp (qa cookies `/tmp/qa-cookies/qb1-*.{json,txt}`, TMS `/tmp/tms/token`); if a container restart wiped them, re-login per `build/APP-ACTIONS-PLAYBOOK.md` §A.
 2. Detached runners: `/tmp/claude-0/runner.sh A|B` read `/tmp/claude-0/q.txt` ("tag|command"); never queue a line twice.
 3. Post results: `/usr/bin/python3 ../../credit-terms/run66/tms_plain_result.py <item> <passed|blocked|failed|retest> results/<item>.txt v26.48.3-eb29626 pics…` (use `/usr/bin/python3` — `python3` on PATH is 3.11 with a broken Pillow).
+
+## 2026-12-14 — step in flight
+- DONE: SV-14072/77/80/81 re-verified on qb1 (16 tests pass) and Rule 154 comments 83599–83602 posted with inline annotated pictures; gate OK on all four. All four tickets read live as "Ready for QA".
+- NEXT: hourly check fires Mon 14 Dec 19:00 PKT (trig_017nnHfVEke33hHc5mcaYGGG) — re-arm with run_once_at only. Waiting: 15 Staging tests (Bill To not on Staging yet); 18 failed tests on SV-14092/93/101/102/103/105.
+- Re-run command: bash build/bill-to/run62/qa154/reverify-2026-12-14.sh (needs /tmp/qa-cookies/qb1-sso.txt).

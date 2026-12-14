@@ -1427,3 +1427,11 @@
 - From now on: every "fixed / passes" comment on a ticket embeds the key annotated picture(s) inline (MCP: uploadAttachmentToJiraIssue → curl → addOrEditJiraIssueComment with inline file, L0867) and names build, site and date; a link to the run is extra, never the proof.
 - Re-verifying needs the QA site's sign-in (btapi quick-login rides on /tmp/qa-cookies/qb1-sso.txt); ready to run: /tmp/claude-0/reverify.sh (same scripts as the 10 Dec retest).
 - #bill-to #jira #evidence #rule-130 #rule-136 → L0867, L0834
+
+## L0836 — 2026-12-14 — Re-verify of SV-14072/77/80/81 on qb1 and the four Rule 154 comments
+- All 16 linked tests re-run on qb1 (build v26.48.3-8cd0422) on 14 Dec 2026 with fresh cookies: all pass. Evidence in build/bill-to/run62/ev/<item>/ (the 10 Dec copies kept as ev/<item>-passed-2026-12-10/), pictures in build/bill-to/run62/qa154/, re-run script qa154/reverify-2026-12-14.sh.
+- Data drift trap: 296697 failed first ("Change Bill To" not found) because another run had reset the work order's Bill To to "This Customer" — re-seed the payer (S7-13 → BT-S7-13 Payer, Credit Hold) before blaming the build; first try kept in ev/296697-try1-2026-12-14.
+- Stale marks trap: re-using a test's marks.json from its FAILED run leaves red ✗ labels on a passing picture (296610) — relabel before annotating; scripts that write no marks (296885, 296698) take the 10 Dec marks with paths fixed.
+- Jira comments 83599 (SV-14080), 83600 (SV-14072), 83601 (SV-14077), 83602 (SV-14081) posted in the Rule 154 shape; bodies read back and saved as qa154/SV-*-posted.html; qa_comment_gate.py = OK on all four.
+- Live status 14 Dec: all four "Ready for QA", assigned to Dipesh.
+- #bill-to #jira #rule-154 #reverify → L0835
