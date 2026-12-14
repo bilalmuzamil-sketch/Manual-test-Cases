@@ -1,0 +1,13 @@
+import { boot, uiLocation } from './boot.mjs';
+const SP='/tmp/claude-0/s/009377708766/scratchpad/';
+const { browser, page, reqs } = await boot({ route: '/' });
+await uiLocation(page, 'Staging Lethbridge - 4310');
+const hdr = [];
+page.on('request', r => { if (r.url().includes('schedule/board')) hdr.push(JSON.stringify(r.headers()).replace(/"cookie":"[^"]*"/,'')+' '+r.url().split('?')[1]); });
+await page.goto('https://app.staging.shopview.com/schedule'); await page.waitForTimeout(8000);
+console.log(hdr.slice(0,1).join('\n'));
+console.log('ls tz', await page.evaluate(() => [localStorage.getItem('timezone'), localStorage.getItem('location')?.slice(0,300)]));
+await page.locator('button', { hasText: /^Week$/ }).first().click({ force: true }); await page.waitForTimeout(2000);
+console.log(await page.evaluate(() => [...document.querySelectorAll('[data-test-id]')].map(b=>b.getAttribute('data-test-id')).filter(x=>/date|nav|week|next|prev|search|picker/i.test(x)).slice(0,40).join(',')));
+await page.screenshot({ path: SP+'sched1.png' });
+await browser.close();

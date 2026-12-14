@@ -20,3 +20,8 @@ r = await api(c, 'GET', `/api/work-orders/view/${out.wo_id}`);
 const w = r.body?.data?.work_order || r.body?.data; out.number = w?.number || w?.work_order_number || w?.wo_number; out.status = w?.status;
 console.log('view', r.status, out.number, out.status);
 console.log('OUT ' + JSON.stringify(out));
+// lead technician — the body the Lead Technician select sent (captured on WSR-S10-1, 14 Dec 2026)
+if (process.argv[6]) {
+  const r2 = await api(c, 'POST', '/api/work-orders/change-lead-technician', { work_order_id: out.wo_id, tech_assigned_id: process.argv[6] });
+  console.log('lead', r2.status, JSON.stringify(r2.body).slice(0, 150));
+}
