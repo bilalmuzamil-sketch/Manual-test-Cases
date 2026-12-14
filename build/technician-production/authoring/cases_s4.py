@@ -126,7 +126,7 @@ C("S4-15", S, "A part discount on one line spreads across lines by parts price",
   OPEN2_R + [["The Invoiced tab shows."],
                  ['"§ Line A" reads Parts Invoiced $270.00 and "§ Line B" reads $90.00: the invoice\'s $360.00 of parts split 3 to 1 '
                   "by each line's parts price."]],
-  ["S4-R15"], marker=PO_HOLD(4), held=True)
+  ["S4-R15"], marker=PO_HOLD(11), held=True)
 C("S4-16", S, "Parts Earned does not change when the work order is invoiced",
   [REP, DESK, techs("Ana"), cust(),
    'Have work order 1 for "§ Customer" at this location with one approved line, "§ Line 1": Estimated time 1.00 hours, no labor, '

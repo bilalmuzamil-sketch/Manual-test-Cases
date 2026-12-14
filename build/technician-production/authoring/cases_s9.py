@@ -65,7 +65,7 @@ C("S9-08", S, "A date range over one year sent in a link is refused",
            "In the address bar, change the end date in the link to 2026-01-02.", "Press Enter."],
   OPEN2_R + [["The Date panel opens."], ["The calendar for a custom range shows."], ["The start date is set."], ["The range is applied."],
              ["The link now asks for 367 days."], ['The report refuses the range with "Date range cannot be over one year."']],
-  ["S9-N2", "MSG-8"], marker=PO_HOLD(2), held=True)
+  ["S9-N2", "MSG-8"], marker=PO_HOLD(9), held=True)
 C("S9-09", S, "A line reopened and completed again moves to its new date",
   [REP, DESK, "Prepare this case over two days.", techs("Ana"), cust(), wo(est="1.00", labor="100.00", parts=""), clocked(("Ana", "1.00")),
    '"§ Line 1" was marked Complete yesterday.', "Work order 1 is not invoiced.", "Have work order 1 open in a second browser tab."],

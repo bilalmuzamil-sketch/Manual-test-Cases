@@ -1,0 +1,40 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 9 (Edge cases) and engineering note E5",
+ "title": "Is a 367-day range sent in a link refused?",
+ "stem": "The date picker stops at 366 days. If someone edits the link to ask for 367 days, is it refused?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes: \"Date range cannot be over one year.\", for this report now.",
+   "rec": true,
+   "why": "S9-N2 says a range over one year is refused; letting a hand-made link through would show figures the screen never allows."
+  },
+  {
+   "k": "b",
+   "t": "Leave it as today's shared behaviour for every report and fix it suite-wide later.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S5-R4: \"A Custom range is at most 366 days.\" S9-N2: \"A date range over one year is refused with \"Date range cannot be over one year.\"\" The epic's engineering note E5: \"the shared date resolver lets a hand-built 367-day custom range through (screen caps at 366, S5-R4). Shared with every report; leave or tighten suite-wide.\" Today's reports cap a custom range at 366 days in the date picker. Our test for a 367-day link waits for your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S5-R4, S9-N2; epic SV-12778 engineering note E5",
+ "waiting": 1,
+ "n": 9,
+ "pictures": [
+  {
+   "src": "img/q09-date-panel.png",
+   "board": "Design: Filters · Date"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S9-08"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 5 (Filters)",
+ "title": "Is the Technician chip white or light blue?",
+ "stem": "The design draws the Technician chip with no fill while the chips beside it are light blue. Is that intended?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes: the Technician chip has no fill, as the design draws it.",
+   "rec": true,
+   "why": "the PRD does not describe chip colours (shared chips are out of scope), and production already shows a no-fill chip on A/R Aging Detail (\"Customer: All customers\")."
+  },
+  {
+   "k": "b",
+   "t": "No: every chip on this report looks the same (light blue).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S5-R1 sets the chips' order only: \"Date, Hours, Lines, Technician, Labor Rate, Location.\" Section 2 leaves changes to the shared filter chips out of scope. The design draws the Technician chip white with dark text, and the others light blue. On production today, A/R Aging Detail shows \"Customer: All customers\" with no fill beside light blue chips. A test for the design's version waits for your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S5-R1 and section 2; design page Overview",
+ "waiting": 1,
+ "n": 6,
+ "pictures": [
+  {
+   "src": "img/q06-chip-row.png",
+   "board": "Design: Report at a glance · Default view (Date set to Last year for data)"
+  },
+  {
+   "src": "prod/p-all-customers.png",
+   "board": "Production today (app.shopview.com, seen 14 Dec 2026): A/R Aging Detail chip row"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-95"
+ ]
+}

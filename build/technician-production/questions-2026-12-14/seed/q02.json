@@ -1,0 +1,40 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 7 (Columns)",
+ "title": "At what window width does the table start to scroll sideways?",
+ "stem": "With the default columns, does the table fit at 1,600 px, or does it need about 1,640 px?",
+ "options": [
+  {
+   "k": "a",
+   "t": "About 1,640 px, as the PRD says; below that the table scrolls sideways with Subtotal pinned.",
+   "rec": true,
+   "why": "the PRD gives the number and the rule for narrower windows; the design picture is a single drawing at one width."
+  },
+  {
+   "k": "b",
+   "t": "1,600 px with no sideways scroll, as the design draws it; the PRD's number changes.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S7-R12: \"With the sidebar open and one location selected, the default columns need a window about 1,640px wide; on a narrower window the table scrolls sideways, with Subtotal pinned at the right.\" The design draws the default view at 1,600 px with every default column showing and no sideways scroll. Our test follows the PRD; a test for the design's version waits for your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S7-R12; design page Overview, default view",
+ "waiting": 1,
+ "n": 2,
+ "pictures": [
+  {
+   "src": "img/q02-default-width.png",
+   "board": "Design: Report at a glance · Default view (Date set to Last year for data)"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-91"
+ ]
+}

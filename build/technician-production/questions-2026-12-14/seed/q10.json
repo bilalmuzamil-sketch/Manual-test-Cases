@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 6 (Technician lines) and engineering note E6",
+ "title": "Do work orders with no customer stay in the report?",
+ "stem": "The PRD says a work order with no customer shows \"(No company)\". The epic's engineering note says those work orders drop out. Which is right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "They stay in the report with \"(No company)\" in Customer, as the PRD says.",
+   "rec": true,
+   "why": "the PRD requires it twice and dropping them would break matching Sales By Customer, which today keeps a \"(No company)\" group."
+  },
+  {
+   "k": "b",
+   "t": "They drop out, as the engineering note describes.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S6-N6: \"A work order with no customer shows \"(No company)\" in Customer, as plain text.\" S9-E2 keeps another organization's customer as \"(No company)\" \"so Labor and Parts match Sales By Customer to the cent\". The epic's engineering note E6: \"the customer join is an inner join; a work order with no customer row drops out. Size it first (D3).\" Our tests follow the PRD and are not held.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S6-N6, S9-E2; epic SV-12778 engineering note E6",
+ "waiting": 0,
+ "n": 10,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

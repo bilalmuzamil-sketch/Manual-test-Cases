@@ -1,0 +1,35 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (Who gets credit)",
+ "title": "A part discount on one line: does it stay on that line?",
+ "stem": "A $40.00 part discount is put on Line A's part. Does it come off Line A only, or is it spread across the work order's lines?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Spread across the lines by parts price, exactly as S4-R15 says (Line A $270.00, Line B $90.00 in our example).",
+   "rec": true,
+   "why": "S4-R15 is the only rule for invoiced parts and it is written this way; we only want to be sure it is meant."
+  },
+  {
+   "k": "b",
+   "t": "It stays on Line A (Line A $260.00, Line B $100.00), like a labor discount stays on its line.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-R15: \"Parts on an invoiced line are its share of the invoice's parts (after part-line discounts), by its share of the work order's parts price.\" For labor, the PRD decides the opposite: \"A labor-line fee or discount lands on the line it was put on ... a discount on one work order line should not move another technician's pay.\" With S4-R15, a discount on Line A also lowers Line B's Parts Invoiced, which can move another technician's pay. Our test for it waits for your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) section 4 (labor discounts) and S4-R15",
+ "waiting": 1,
+ "n": 11,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": [
+  "S4-15"
+ ]
+}

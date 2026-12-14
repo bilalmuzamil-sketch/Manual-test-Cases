@@ -477,25 +477,25 @@ C("D-90", S, "Design: The menu icon is a wrench and screwdriver",
   OPEN2,
   [["The Reports menu opens.", "Technician Production's menu icon is a wrench and screwdriver, as most of the design's pictures draw it."],
    ["The report opens."]],
-  ["S1-R1", "S1-R2", "DD-ICON"], pics=fig(1, 2, 34), marker=PO_HOLD("1a"), held=True)
+  ["S1-R1", "S1-R2", "DD-ICON"], pics=fig(1, 2, 34), marker=PO_HOLD(1), held=True)
 C("D-91", S, "Design: At 1,600 px the default columns fit with no sideways scroll",
   [REP, W1600, DEFAULT_COLS] + BASE,
   OPEN2,
   OPEN2_R[:1] + [["Every default column shows in full with no sideways scroll, as the design draws it at 1,600 px."]],
-  ["S7-R12", "DD-WIDTH"], pics=fig(3), marker=PO_HOLD("1b"), held=True)
+  ["S7-R12", "DD-WIDTH"], pics=fig(3), marker=PO_HOLD(2), held=True)
 C("D-92", S, "Design: On Completed the number column is headed Invoice",
   [REP_ALL, DESK, DEFAULT_COLS] + LINES,
   OPEN2 + [MORE, EXP_CSV, OPEN_CSV],
   OPEN2_R + [["The menu opens."], ["A CSV downloads."],
              ['On the screen and in the file, the number column on the Completed tab is headed "Invoice", as most of the design\'s '
               "pictures draw it."]],
-  ["S6-R9a", "S7-R4", "S8-R4", "DD-NUMCOL"], pics=fig(3, 39, 40), marker=PO_HOLD("1c"), held=True)
+  ["S6-R9a", "S7-R4", "S8-R4", "DD-NUMCOL"], pics=fig(3, 39, 40), marker=PO_HOLD(3), held=True)
 C("D-93", S, "Design: The filter panels show Select all and Clear selection",
   [REP, DESK] + NINE,
   OPEN2 + [TECH_CHIP],
   OPEN2_R + [['The top row reads "Select all" with the count of selected technicians beside it in grey (9 selected, with nine technicians), and '
               '"Clear selection" sits at the bottom of the panel, as the design draws it.']],
-  ["S5-R8", "S5-R12", "S5-R18", "DD-SELALL"], pics=fig(14, 15, 48), marker=PO_HOLD("1d"), held=True)
+  ["S5-R8", "S5-R12", "S5-R18", "DD-SELALL"], pics=fig(14, 15, 48), marker=PO_HOLD(4), held=True)
 C("D-94", S, "Design: Labor rates starting with a bracket come before an asterisk",
   [REP, DESK, techs("Ana"), labor_rate("(2025) rate", "150.00"), labor_rate("***old rate", "120.00"), cust(),
    'Have work order 1 for "§ Customer" at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one '
@@ -503,26 +503,26 @@ C("D-94", S, "Design: Labor rates starting with a bracket come before an asteris
    "§ Ana clocked into both lines for exactly 1.00 hour today " + CLOCK_HOW + "; both lines are marked Complete today."],
   OPEN2 + [LR_CHIP],
   OPEN2_R + [['"§ (2025) rate" is listed before "§ ***old rate", as the design orders names that start with a bracket and an asterisk.']],
-  ["S5-R12", "DD-ORDER"], pics=fig(15), marker=PO_HOLD("1e"), held=True)
+  ["S5-R12", "DD-ORDER"], pics=fig(15), marker=PO_HOLD(5), held=True)
 C("D-95", S, "Design: The Technician chip has no fill",
   [REP, DESK],
   OPEN2,
   OPEN2_R[:1] + [["The Technician chip has no fill (white, with dark text, icon and chevron), unlike the light blue chips beside it, as the "
                   "design draws it."]],
-  ["S5-R1", "DD-CHIP"], pics=fig(2, 42, 43), marker=PO_HOLD("1f"), held=True)
+  ["S5-R1", "DD-CHIP"], pics=fig(2, 42, 43), marker=PO_HOLD(6), held=True)
 C("D-96", S, "Design: In the Summary PDF the Subtotal column is not bold",
   [REP, DESK, DEFAULT_COLS] + BASE,
   OPEN2 + [MORE, SUM_PDF, OPEN_FILE],
   OPEN2_R + [["The menu opens."], ["A PDF downloads."],
              ["The Subtotal values are in regular weight, not bold, as the design draws the Summary PDF."]],
-  ["S8-R14", "DD-PDFBOLD"], pics=fig(36, 37), marker=PO_HOLD("1g"), held=True)
+  ["S8-R14", "DD-PDFBOLD"], pics=fig(36, 37), marker=PO_HOLD(7), held=True)
 C("D-97", S, "Design: The pinned technician row shows only the name and chevron",
   [REP, DESK, techs("Ana", "Ben"), many_lines("Ana"), "§ Ben has one counted line finished this month."],
   OPEN2 + [expand("Ana"), "Scroll down through § Ana's lines."],
   OPEN2_R + [["§ Ana's lines show."],
              ["The pinned § Ana row shows only the chevron and the name, in semi-bold dark grey, with no figures in the other columns, "
               "as the design draws it."]],
-  ["S6-R3", "S2-R2", "DD-PINNED"], pics=fig(18, 19, 20, 52), marker=PO_HOLD("1h"), held=True)
+  ["S6-R3", "S2-R2", "DD-PINNED"], pics=fig(18, 19, 20, 52), marker=PO_HOLD(8), held=True)
 
 # every case above is a design case
 import tp_lib as _L

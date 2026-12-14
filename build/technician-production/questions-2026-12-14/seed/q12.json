@@ -1,0 +1,38 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Stories 4 and 5",
+ "title": "\"Clocked lines only\" and work clocked by another organization's staff",
+ "stem": "A line clocked only by a staff member of another organization goes to Unassigned. With \"Clocked lines only\", does that Unassigned row show?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes: the line was clocked, so it stays and its Unassigned row shows; S5-R7's \"no Unassigned row\" covers lines nobody clocked.",
+   "rec": true,
+   "why": "S4-E7 says the work still counts; dropping it would make the hours disappear only under this filter."
+  },
+  {
+   "k": "b",
+   "t": "No: \"Clocked lines only\" never shows an Unassigned row, so the line drops out.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-E7: \"Work on a line whose clock record or assignment names a staff member of another organization goes to Unassigned: its hours and dollars still count, and that person's name and id never show, on screen or in exports.\" S5-R7: \"\"Clocked lines only\" drops every line nobody clocked, so no \"Not clocked\" line and no Unassigned row appear.\" The two meet on a line clocked only by another organization's staff. No test is held on this.",
+ "where": "PRD \"Technician Production Report\" (Confluence, last changed 13 Dec 2026) S4-E7 and S5-R7",
+ "waiting": 0,
+ "n": 12,
+ "pictures": [
+  {
+   "src": "img/q12-lines-panel.png",
+   "board": "Design: Filters · Lines"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": []
+}
