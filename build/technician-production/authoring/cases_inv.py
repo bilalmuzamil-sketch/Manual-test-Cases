@@ -5,8 +5,11 @@ from common import *
 S = "INV"
 SAME = ("Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same "
         "dates, and screenshot both.")
-BEFORE = ("Before the release reaches the test environment, as this same user at this same location and browser time zone, open {r} "
-          "for last month and screenshot it (every row and the totals).")
+BEFORE = ("Before the release reaches the test environment, as this same user at this same location, with the same app time-zone "
+          "setting and browser time zone, open {r} for last month and screenshot it (every row and the totals).")
+SIDE = "Open the before screenshot side by side with the report."
+SHOT = "Take a screenshot of the report and keep both screenshots together."
+SHOT_R = ["Both screenshots are saved for the record."]
 CREDIT_WO = [techs("Ana"), cust(), wo(est="2.00", labor="300.00", parts="100.00"), clocked(("Ana", "2.00")), complete(), invoiced("1")]
 
 C("INV-01", S, "Opening and exporting the report changes no work order or timesheet",
@@ -21,14 +24,15 @@ for n, (rep, extra) in enumerate([("Technician Efficiency", "Its columns, figure
                                   ("Sales By Representative", "Its columns, figures and totals")], start=2):
     C(f"INV-0{n}", S, f"{rep} shows the same figures after the release",
       [REP_ALL, DESK, BEFORE.format(r=rep)],
-      [MENU, f"Click {rep}.", 'Set its date to "Last month".'],
-      [["The Reports menu opens."], [f"{rep} opens."],
-       [f"{extra} match the screenshot taken before the release, row for row."]],
+      [MENU, f"Click {rep}.", 'Set its date to "Last month".', SIDE, SHOT],
+      [["The Reports menu opens."], [f"{rep} opens."], [f"{rep} shows last month."],
+       [f"{extra} match the screenshot taken before the release, row for row."], SHOT_R],
       ["NO-OTHER", "RO"], marker=PRE_REL)
 C("INV-06", S, "Timesheet Activities shows the same records after the release",
   [REP_ALL, DESK, BEFORE.format(r="Reports → Timesheet Activities")],
-  [MENU, "Click Timesheet Activities.", 'Set its date to "Last month".'],
-  [["The Reports menu opens."], ["Timesheet Activities opens."], ["Its rows and totals match the screenshot taken before the release."]],
+  [MENU, "Click Timesheet Activities.", 'Set its date to "Last month".', SIDE, SHOT],
+  [["The Reports menu opens."], ["Timesheet Activities opens."], ["Timesheet Activities shows last month."],
+   ["Its rows and totals match the screenshot taken before the release."], SHOT_R],
   ["NO-OTHER", "RO"], marker=PRE_REL)
 C("INV-07", S, "Tech time with clocked lines only matches Technician Efficiency's hours",
   [REP_ALL, DESK, SAME, techs("Ana"), cust(),
@@ -55,7 +59,7 @@ C("INV-09", S, "Sales takes off credits and supplies that this report leaves out
               "Technician Production's $400.00 does not change."]],
   ["REL-SALES"])
 C("INV-10", S, "Technician Utilization dates clock time by the day it was clocked",
-  [REP_ALL, DESK, SAME, "Prepare this case over two days.", techs("Ana"), cust(), wo(est="2.00", labor="200.00", parts=""),
+  [REP_ALL, DESK, SAME, "Prepare this case over two days.", MIDDAY, techs("Ana"), cust(), wo(est="2.00", labor="200.00", parts=""),
    '§ Ana clocked into "§ Line 1" for exactly 2.00 hours yesterday ' + CLOCK_HOW + ", and 1.00 hour of internal shop time yesterday.",
    complete()],
   OPEN2 + [MENU, "Click Technician Utilization.", 'Set its date to "Yesterday".'],

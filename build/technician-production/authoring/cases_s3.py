@@ -39,7 +39,7 @@ C("S3-04", S, "Completed counts a Complete line on its completion date, invoiced
              ["The Invoiced tab shows no § Ana row: the work order is not invoiced."]],
   ["S3-R4", "S3-N4"], pics=fig(5, 7))
 C("S3-05", S, "Completed counts lines never marked Complete on the invoice date",
-  [REP, DESK, DAY_BEFORE, techs("Ana"), cust(),
+  [REP, DESK, DAY_BEFORE, MIDDAY, techs("Ana"), cust(),
    'Have work order 1 for "§ Customer" with two approved lines: "§ Line 1" (Estimated time 1.00 hours, labor $100.00) marked Complete '
    'yesterday, and "§ Line 2" (Estimated time 2.00 hours, labor $200.00) never marked Complete.',
    'Yesterday § Ana clocked into each line for exactly the line\'s Estimated time ' + CLOCK_HOW + ".",
@@ -48,7 +48,7 @@ C("S3-05", S, "Completed counts lines never marked Complete on the invoice date"
   OPEN2_R + [['"§ Line 1" is dated yesterday (its completion date).', '"§ Line 2" is dated today (the invoice date).']],
   ["S3-R5", "S3-E1"], pics=fig(7, 8))
 C("S3-06", S, "A Complete line invoiced later counts once, on its completion date",
-  [REP, DESK, DAY_BEFORE, techs("Ana"), cust(), wo(est="1.00", labor="100.00", parts=""),
+  [REP, DESK, DAY_BEFORE, MIDDAY, techs("Ana"), cust(), wo(est="1.00", labor="100.00", parts=""),
    '§ Ana clocked into "§ Line 1" for exactly 1.00 hour yesterday ' + CLOCK_HOW + ".",
    '"§ Line 1" was marked Complete yesterday.', "Work order 1 is invoiced today (status Invoiced)."],
   OPEN2 + [DATE_CHIP, 'Click "Yesterday".', expand("Ana"), DATE_CHIP, 'Click "Today".'],
@@ -109,7 +109,7 @@ C("S3-13", S, "Only a work order's latest invoice counts",
   OPEN2_R[:1] + [["On Completed, § Ana's Labor Earned reads $260.00."],
                  ["On Invoiced, § Ana's Labor Invoiced reads $260.00 (the latest invoice only, not $460.00)."],
                  ['"§ Line 1" is listed once, with the latest invoice\'s number and date.']],
-  ["S3-R11"])
+  ["S3-R11"], marker=PO_HOLD(13), held=True)
 C("S3-14", S, "A work order whose only invoice is void is not on Invoiced",
   [REP, DESK, techs("Ana"), cust(),
    'Have work order 1 for "§ Customer" with two approved lines: "§ Line 1" (Estimated time 1.00 hours, labor $100.00) marked Complete '

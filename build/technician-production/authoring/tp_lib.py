@@ -139,7 +139,8 @@ def load_design_text():
 
 # App labels taken from the build's own wording in our earlier suites and the production screenshots of this design
 # (Rule 57: from the build we take on-screen labels only).
-APP_LABELS = {"Reports", "Performance", "Column Selection", "Clock In", "Clock Out", "Timesheet Activities", "My Timesheets", "Work Orders",
+APP_LABELS = {"Save & close", "Save & Close", "Create invoice", "New labor rate", "In Progress",   # ShopView repo labels: LineDialog.vue, LabourTypeDialog.vue, useWorkOrderFinishAction.ts, LabourTypes.vue, line statuses
+              "Reports", "Performance", "Column Selection", "Clock In", "Clock Out", "Timesheet Activities", "My Timesheets", "Work Orders",
               "Invoice", "Complete", "Paid", "Invoiced", "Approved", "Declined", "Sales By Customer", "Technician Efficiency", "Sales",
               "Technician Utilization", "Service Advisor Analysis", "Advisor Analysis", "Labor", "Parts", "Date Range", "Custom", "Apply",
               "Lines", "Finance", "Settings", "Staff", "Roles", "Time Clock", "Delete", "Deactivate", "Void", "Reopen", "No charge",

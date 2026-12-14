@@ -1,0 +1,205 @@
+{
+ "S1-R1|Internal Work Orders": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The design's Reports menu picture draws the state where Internal Work Orders is not listed, which S1-R1 itself allows ('When Internal Work Orders is not listed, ...'); the listed state is cased from the PRD alone.",
+  "cases": [
+   "S1-01",
+   "S1-02"
+  ]
+ },
+ "S1-R2|work\\_history": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 1 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design draws a wrench-and-screwdriver (handyman) icon; PRD names work_history.",
+  "cases": [
+   "D-90",
+   "D-01"
+  ]
+ },
+ "S1-R4|Technician Production - Report": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows the browser tab.",
+  "cases": []
+ },
+ "S5-R14|Deleted labor rate": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The Labor Rate panel picture shows 'No labor rate' first and rates A to Z; no deleted rate is drawn.",
+  "cases": []
+ },
+ "S5-E4|Deleted labor rate": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As S5-R14: no deleted rate is drawn.",
+  "cases": []
+ },
+ "S5-R20|Search locations": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The design draws search in the Technician and Labor Rate panels; the Location panel is not drawn with more than 8 options.",
+  "cases": []
+ },
+ "S5-N4|Range: N days (max 366)": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows a Custom range over 366 days.",
+  "cases": []
+ },
+ "S6-R8|Oct 27 2025": {
+  "outcome": "SHOWN-WHEN-DRIVEN",
+  "where": "Same date form with other sample dates: 'Oct 08 2025' and 'Oct 09 2025' (Completed / Invoiced pictures), 'Sep 05 2025'.",
+  "cases": []
+ },
+ "S6-N6|(No company)": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows a line on a work order without a customer. The epic note E6 vs S6-N6 point is PO question 10 (not a design difference).",
+  "cases": []
+ },
+ "S9-E2|(No company)": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As S6-N6.",
+  "cases": []
+ },
+ "S7-R20|S2-99": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows two numbers of different length side by side (pictures show S2-9800, S2-10485, S2-121...).",
+  "cases": []
+ },
+ "S7-R20|S2-100": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-R9|Date Range: Jan 1, 2026 - Jan 31, 2026": {
+  "outcome": "SHOWN-WHEN-DRIVEN",
+  "where": "Same form with other sample dates in the PDF pictures: 'Date Range: Jan 1, 2025 - Dec 31, 2025', 'Date Range: Dec 29, 2025 - Dec 31, 2025'.",
+  "cases": []
+ },
+ "S8-R10|Technicians:": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The PDF pictures are drawn with all technicians selected, where S8-R10 says no Technicians line is printed; the narrowed state is not drawn.",
+  "cases": []
+ },
+ "S8-R11|Labor Rates:": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As S8-R10: drawn with all labor rates, so no Labor Rates line; the narrowed state is not drawn.",
+  "cases": []
+ },
+ "S8-R12|Locations: All locations": {
+  "outcome": "SHOWN-WHEN-DRIVEN",
+  "where": "The PDF pictures show the 'Locations:' line with one location ('Locations: Staging Heavy Duty - 9919'); the all-locations value is not drawn.",
+  "cases": []
+ },
+ "S8-R14|$123.45/hr": {
+  "outcome": "SHOWN-WHEN-DRIVEN",
+  "where": "Same form with sample values: '$101.41/hr', '$104.90/hr', '$165.57/hr'.",
+  "cases": []
+ },
+ "S8-R18|technician-production-summary-\\<range\\>": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows a downloaded file name.",
+  "cases": []
+ },
+ "S8-R18|technician-production-expanded-\\<range\\>": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-R18|.pdf": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-R18|.csv": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-R19|Success": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows the export success toast.",
+  "cases": []
+ },
+ "S8-R19|Data exported successfully.": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-N1|Empty export": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows an export of an empty report.",
+  "cases": []
+ },
+ "S8-N1|Export didn't yield any results": {
+  "outcome": "DESIGN-SILENT",
+  "where": "As above.",
+  "cases": []
+ },
+ "S8-N3|This report is too large to export. Narrow the date range or filters, then try again.": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The design draws only the PDF refusal, whose words match S8-N2 letter for letter (picture 41); the CSV refusal of S8-N3 is not drawn.",
+  "cases": [
+   "S8-21",
+   "D-28"
+  ]
+ },
+ "S9-N1|Tech time is not available to your role.": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows a role without Tech time.",
+  "cases": []
+ },
+ "S9-N2|Date range cannot be over one year.": {
+  "outcome": "DESIGN-SILENT",
+  "where": "No design picture shows the over-a-year link message.",
+  "cases": []
+ },
+ "S11-N4|Time Clock": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The design names the time clock only in a caption sentence ('does not have the time clock turned on'); no toggle label is drawn, so there is no label to compare.",
+  "cases": []
+ },
+ "S7-R12|1,640 px": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 2 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design scrolls sideways from 1,600 px.",
+  "cases": [
+   "D-91"
+  ]
+ },
+ "S6-R9a|Work Order": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 3 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Most Completed-tab pictures head the number column 'Invoice'; PRD says 'Work Order'.",
+  "cases": [
+   "D-92"
+  ]
+ },
+ "S5-R8|All technicians": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 4 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design panels say 'Select all' with 'N selected' and 'Clear selection'; PRD says 'All technicians' / 'All labor rates' / 'All locations'.",
+  "cases": [
+   "D-93"
+  ]
+ },
+ "S5-R12|punctuation sort order": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 5 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design sorts names starting with a bracket or asterisk differently from the PRD's sorting rule.",
+  "cases": [
+   "D-94"
+  ]
+ },
+ "S5-R1|Technician chip fill": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 6 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design draws the Technician chip light blue; the PRD gives no fill (production chips have none).",
+  "cases": [
+   "D-95"
+  ]
+ },
+ "S8-R14|Subtotal bold": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 7 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design Summary PDF shows Subtotal bold; PRD's bold list does not include it.",
+  "cases": [
+   "D-96"
+  ]
+ },
+ "S2-R2|pinned row": {
+  "outcome": "QUESTION-READY",
+  "where": "PO question 8 on the question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (published 14 Dec 2026; sent once the QA lead shares it with Chris Ward). Design's pinned technician row while scrolling differs from S2-R2 / S6-R3.",
+  "cases": [
+   "D-97"
+  ]
+ }
+}

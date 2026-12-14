@@ -29,7 +29,7 @@ C("S1-04", S, "Technician Production has its own briefcase-with-clock icon",
   [REP, DESK],
   [MENU],
   [["The Reports menu opens.",
-    "Technician Production shows a briefcase with a small clock as its icon.",
+    "The icon beside Technician Production is a briefcase with a small clock.",
     "No other report in the menu uses that icon."]],
   ["S1-R2"])
 C("S1-05", S, "Selecting Technician Production opens the report with its title",

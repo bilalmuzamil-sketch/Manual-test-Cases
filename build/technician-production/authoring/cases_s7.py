@@ -150,29 +150,29 @@ C("S7-19", S, "Names sort ignoring capitals and accents",
   OPEN2_R + [["Z to A: § eve, § Emma, § Émile."], ["A to Z: § Émile, § Emma, § eve."]],
   ["S7-R19"])
 C("S7-20", S, "Dates sort by the day shown",
-  [REP, DESK, "Prepare this case over two days.", techs("Ana"), cust(),
+  [REP, DESK, "Prepare this case over two days.", MIDDAY, techs("Ana"), cust(),
    'Have two work orders for "§ Customer" with one approved line each that § Ana clocked into ' + CLOCK_HOW + ': "§ Line 1" marked '
-   'Complete yesterday afternoon and "§ Line 2" marked Complete this morning.'],
+   'Complete yesterday and "§ Line 2" marked Complete today.'],
   OPEN2 + [expand("Ana"), hdr("Date")],
   OPEN2_R + [["§ Ana's lines show."], ['"§ Line 1" (yesterday) is above "§ Line 2" (today): oldest day first.']],
   ["S7-R19"])
 C("S7-21", S, "Numbers sort by the number after the location prefix",
   [signin(PA, FULL, where="at two locations, § Location-A and § Location-B, whose work order prefixes differ (for example S2 and S3)"),
    DESK, techs("Ana"), cust(),
-   "Have a work order at § Location-A whose number has the larger number part (for example S2-120) and one at § Location-B with the "
-   "smaller (for example S3-99), each with one approved line that § Ana clocked into " + CLOCK_HOW + ", marked Complete today.",
+   "Have a work order at § Location-A whose number has the larger number part (for example S2-10000) and one at § Location-B with the "
+   "smaller (for example S3-9999), each with one approved line that § Ana clocked into " + CLOCK_HOW + ", marked Complete today.",
    "Make sure both locations are selected on the Location chip."],
   OPEN2 + [expand("Ana"), hdr("Work Order")],
   OPEN2_R + [["§ Ana's lines show."],
-             ["The line with the smaller number part (for example S3-99) is above the larger (for example S2-120): the prefix does not "
+             ["The line with the smaller number part (for example S3-9999) is above the larger (for example S2-10000): the prefix does not "
               "change the order."]],
   ["S7-R20"], pics=fig(33))
 C("S7-22", S, "Shorter numbers sort before longer ones",
   [REP, DESK, techs("Ana"), cust(),
-   "Have two work orders at this location whose numbers have the number parts 99 and 100 (for example S2-99 and S2-100), each with "
+   "Have two work orders at this location whose number parts have four and five digits (for example S2-9999 and S2-10000), each with "
    "one approved line that § Ana clocked into " + CLOCK_HOW + ", marked Complete today."],
   OPEN2 + [expand("Ana"), hdr("Work Order")],
-  OPEN2_R + [["§ Ana's lines show."], ["The 99 line is above the 100 line."]],
+  OPEN2_R + [["§ Ana's lines show."], ["The line with the four-digit number (for example S2-9999) is above the five-digit one (for example S2-10000)."]],
   ["S7-R20"])
 C("S7-23", S, "Empty values sort last both ways",
   [REP, DESK, techs("Ana", "Ben"), cust(),

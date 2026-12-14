@@ -68,7 +68,7 @@ C("S8-07", S, "Unassigned is the first row in an export, then Deleted technician
              ['The rows read "Unassigned", then "Deleted technician", then § Ana, labelled as on screen.']],
   ["S8-R7"], pics=fig(47, 48))
 C("S8-08", S, "Export header lines name the range, tab, hours, lines and locations",
-  [REP, DESK] + TWO,
+  [REP, DESK, MIDDAY] + TWO,
   OPEN2 + [MORE, SUM_PDF, OPEN_FILE],
   OPEN2_R + [["The menu opens."], ["A PDF downloads."],
              ['The header lines read, in order: "Date Range:" with this month\'s first and last day (in January 2026 it would read '

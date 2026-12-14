@@ -1,0 +1,237 @@
+cases 287 | hard problems 0 | 'does not / never' results to read for a control 44
+READ-CONTROL S1-02: - Internal Work Orders is not listed.
+READ-CONTROL S1-08: - Reports is not in the top menu.
+READ-CONTROL S1-08: - The Technician Production report does not open, and no export menu for it can be reached.
+READ-CONTROL S2-04: - An "Unassigned" row is the first row of the table, in bold, and its name is not a link.
+READ-CONTROL S2-08: - It is not on the "Deleted technician" row.
+READ-CONTROL S2-14: - Totals ELR reads $100.00/hr: total labor $400.00 ÷ total Clocked Hrs 4.00. It is not the average of the two rows ($166.67).
+READ-CONTROL S3-02: - Completed is no longer blue or underlined.
+READ-CONTROL S3-03: - TP-S3-3 Line 3 is not listed.
+READ-CONTROL S3-04: - The Invoiced tab shows no TP-S3-4 Ana row: the work order is not invoiced.
+READ-CONTROL S3-06: - "TP-S3-6 Line 1" is not counted today: there is no TP-S3-6 Ana row from this work order.
+READ-CONTROL S3-12: - On Completed, TP-S3-12 Ana's row reads Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00: the credit is not taken off.
+READ-CONTROL S3-14: - On Completed only "TP-S3-14 Line 1" (marked Complete) is listed; "TP-S3-14 Line 2" is not.
+READ-CONTROL S3-15: - "TP-S3-15 Line 2" is not listed.
+READ-CONTROL S3-17: - If a TP-S3-17 Ana row shows, "TP-S3-17 Line 1" is not among its lines; with no other work, there is no TP-S3-17 Ana row.
+READ-CONTROL S3-17: - "TP-S3-17 Line 1" is not listed.
+READ-CONTROL S3-18: - On Completed there is no TP-S3-18 Ana row: the internal work order's line is not counted.
+READ-CONTROL S3-19: - On Completed there is no TP-S3-19 Ana row: the no-charge work order is not counted.
+READ-CONTROL S4-27: - It is not under Unassigned.
+READ-CONTROL S5-03: - The report still shows "Today" for both locations, and "TP-S5-3 Line 1" is not listed: at TP-S5-3 Location-A the date has rolled over.
+READ-CONTROL S5-05: - The range is not applied: the Date chip still reads "This month".
+READ-CONTROL S5-12: - "Deleted technician" is not in the list (it has no work last year).
+READ-CONTROL S5-13: - TP-S5-13 Ana is in the list. TP-S5-13 Ben is not.
+READ-CONTROL S5-16: - TP-S5-16 Rate-C is not listed.
+READ-CONTROL S5-30: - TP-S5-30 Rate-B is not selected.
+READ-CONTROL S6-26: - TP-S6-26 Rate-A is not selected.
+READ-CONTROL S7-21: - The line with the smaller number part (for example S3-9999) is above the larger (for example S2-10000): the prefix does not change the order.
+READ-CONTROL S8-10: - TP-S8-10 Rate-C is not selected.
+READ-CONTROL S8-10: - A "Labor Rates:" line lists "No labor rate" first, then TP-S8-10 Rate-A and TP-S8-10 Rate-B, and does not name TP-S8-10 Rate-C.
+READ-CONTROL S8-19: - Nothing happens: only one file downloads.
+READ-CONTROL S9-04: - The report opens. TP-S9-4 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: the TP-S9-4 Location-C line is not counted.
+READ-CONTROL S9-07: - This month's rows stay on screen, never a blank table, until last year's rows replace them.
+READ-CONTROL S11-02: - Clocked Hours shows one row, "WO Hours", reading 2.25. The 1.00 hour of internal time is not in it.
+READ-CONTROL S11-08: - Invoiced Hours reads "0.00" on both rows, never blank.
+READ-CONTROL S11-10: - Nothing opens.
+READ-CONTROL S11-11: - While the figures load each shows a loading placeholder; this month's figures never show for last month.
+READ-CONTROL S11-16: - The card is not shown, and the table shows no rows.
+READ-CONTROL S11-18: - WO Hours on the card and in the Totals row still read 2.25: the running clock-in is not counted.
+READ-CONTROL S11-19: - Work Orders opens at TP-S11-19 Location-B; My Timesheets is not shown with TP-S11-19 Location-B's figures.
+READ-CONTROL INV-09: - Sales for today shows this work with the $40.00 credit taken off and the $15.00 of shop supplies in its Subtotal; Technician Production's $400.00 does not cha
+READ-CONTROL D-10: - The Location chip shows TP-D-10 Location-A, shortened with three dots if it does not fit.
+READ-CONTROL D-11: - "Tech time" is not offered.
+READ-CONTROL D-32: - The page, header, sidebar, toolbar, column headers and rows are dark navy with white text; nothing stays light.
+READ-CONTROL D-40: - The same: the table still scrolls sideways with Subtotal in view, and nothing overlaps.
+READ-CONTROL D-43: - Every long name shows in full, wrapped inside its own cell; nothing runs over the next column or row, and every column is on the page.
+
+=== SAMPLE for the coordinator to read in full (6 cases) ===
+
+----- D-03: Design: The info icon turns blue and shows a dark tooltip
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Point at the info icon beside the title.
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The icon turns blue.
+ - A dark grey box with slightly rounded corners and white text shows "Hours and sales per technician. Shared lines split by clocked time. Lines nobody clocked go to the assigned technician. Credits not included."
+ - The box has no arrow and sits over the tabs and the first chips, as in the attached picture.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S11-05: Completed Hours matches Technician Production's Completed tab
+- Sign in as "TP-S11-5 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports' and 'Work Orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-5 Customer".
+ - Have work order 1 for "TP-S11-5 Customer" at this location with one approved line, "TP-S11-5 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-5 Ana clocked into "TP-S11-5 Line 1" for exactly 2.25 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S11-5 Line 1" is marked Complete today.
+ - Make sure Technician Production is set to this location only and Lines "All lines".
+STEPS
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S11-5 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Hours chip.
+ - Click "Tech time".
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - Completed Hours reads Tech Time 1.50 and Estimated Time 2.00.
+Step 4:
+ - Technician Production opens on Completed.
+Step 5:
+ - The Technician panel opens.
+Step 6:
+ - Only TP-S11-5 Ana is selected.
+Step 7:
+ - TP-S11-5 Ana's Estimated Hrs reads 2.00, as on the card.
+Step 8:
+ - The Hours panel opens.
+Step 9:
+ - TP-S11-5 Ana's Tech Hrs reads 1.50, as on the card.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S8-05: An export follows the screen's filters, sort and shown columns
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-5 Ana", "TP-S8-5 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-5 Customer".
+ - Have work order 1 for "TP-S8-5 Customer" at this location with one approved line, "TP-S8-5 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-5 Ana clocked into "TP-S8-5 Line 1" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S8-5 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-5 Customer" at this location with one approved line, "TP-S8-5 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-5 Ben clocked into "TP-S8-5 Line 2" for exactly 1.50 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S8-5 Line 2" is marked Complete today.
+STEPS
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click Column Selection.
+ - Turn off Labor Delta.
+ - Press Escape to close the panel.
+ - Click the Subtotal column header.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Hours panel opens.
+Step 4:
+ - The hours column reads "Tech Hrs".
+Step 5:
+ - The Column Selection list opens.
+Step 6:
+ - Labor Delta disappears.
+Step 7:
+ - The list closes.
+Step 8:
+ - The table sorts by Subtotal, TP-S8-5 Ana first.
+Step 9:
+ - The menu opens.
+Step 10:
+ - A CSV downloads.
+Step 11:
+ - The CSV has a "Tech Hrs" column and no Labor Delta column, with the rest in the screen's order.
+ - TP-S8-5 Ana's row comes before TP-S8-5 Ben's, as on screen.
+ - Its header lines include "Hours: Tech time".
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S6-23: A work order with no customer shows (No company) as plain text
+- Sign in as a user whose role has 'Page Access → Reports' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-23 Ana": active staff member at this location with Time Clock on.
+ - Have work order 1 at this location with no customer, and one approved line, "TP-S6-23 Line 1": Estimated time 1.00 hours, labor $100.00, no parts, that TP-S6-23 Ana clocked into for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given), marked Complete today.
+STEPS
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-23 Ana row.
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-23 Line 1" shows "(No company)" in Customer, as plain text.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S7-17: A line column sorts lines inside each technician only
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S7-17 Ana", "TP-S7-17 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S7-17 Zeta Co".
+ - Have a customer named "TP-S7-17 Alpha Co".
+ - Have work order 1 for "TP-S7-17 Zeta Co" at this location with one approved line, "TP-S7-17 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S7-17 Ana clocked into "TP-S7-17 Line 1" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S7-17 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S7-17 Alpha Co" at this location with one approved line, "TP-S7-17 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S7-17 Ana clocked into "TP-S7-17 Line 2" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S7-17 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S7-17 Alpha Co" at this location with one approved line, "TP-S7-17 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S7-17 Ben clocked into "TP-S7-17 Line 3" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S7-17 Line 3" is marked Complete today.
+STEPS
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron in the column header row.
+ - Click the Customer column header.
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - Every technician is expanded.
+Step 4:
+ - Under TP-S7-17 Ana, the "TP-S7-17 Alpha Co" line is above the "TP-S7-17 Zeta Co" line.
+ - The technicians stay A to Z: TP-S7-17 Ana, then TP-S7-17 Ben.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026
+
+----- S8-10: A narrowed Labor Rate filter adds a Labor Rates line
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-10 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-10 Customer".
+ - Have a labor rate named "TP-S8-10 Rate-B" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S8-10 Rate-A" at $150.00 per hour at this location.
+ - Have a labor rate named "TP-S8-10 Rate-C" at $90.00 per hour at this location.
+ - Have work order 1 for "TP-S8-10 Customer" at this location with one approved line, "TP-S8-10 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, on labor rate TP-S8-10 Rate-B.
+ - TP-S8-10 Ana clocked into "TP-S8-10 Line 1" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S8-10 Line 1" is marked Complete today.
+STEPS
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Clear TP-S8-10 Rate-C.
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - TP-S8-10 Rate-C is not selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The menu opens.
+Step 7:
+ - A PDF downloads.
+Step 8:
+ - A "Labor Rates:" line lists "No labor rate" first, then TP-S8-10 Rate-A and TP-S8-10 Rate-B, and does not name TP-S8-10 Rate-C.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026

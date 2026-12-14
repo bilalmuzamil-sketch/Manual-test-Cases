@@ -14,6 +14,11 @@ TECHV = "'Work Orders → View mode → Tech view'"
 FIN = "'See Financial Data'"
 WOV = "'Work Orders → View'"
 CUSV = "'Customers → View'"
+LINES_EDIT = "'Work order lines → Create & Edit'"   # role screen grid row "Work order lines", column "Create & Edit" (ShopView PermissionGrid.vue)
+INVOICE = "'Invoicing & payments → Create & Edit'"   # Create invoice needs it and See Financial Data (useCreateInvoiceGate.ts)
+SET_SERVICE = "'Settings → Service'"   # Labor Rates sits in the Service settings group (PageAndSettingsToggles.vue)
+MIDDAY = ("Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can "
+          "fall on the day before or after. Every day named below is the test location's own date, in its time zone.")
 REP = signin(PA)
 REP_FULL = signin(PA, FULL)
 REP_ALL = signin(PA, FULL, FIN, WOV, CUSV)

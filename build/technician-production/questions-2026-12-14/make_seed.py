@@ -97,6 +97,18 @@ Q = [
            ("b", "No: \"Clocked lines only\" never shows an Unassigned row, so the line drops out.", False, ""), OTHER],
   context="PRD S4-E7: \"Work on a line whose clock record or assignment names a staff member of another organization goes to Unassigned: its hours and dollars still count, and that person's name and id never show, on screen or in exports.\" S5-R7: \"\"Clocked lines only\" drops every line nobody clocked, so no \"Not clocked\" line and no Unassigned row appear.\" The two meet on a line clocked only by another organization's staff. No test is held on this.",
   where=f"{PRD} S4-E7 and S5-R7", pics=[(13, "q12-lines-panel")], held=[]),
+ dict(story="Stories 3 and 4 (Invoiced tab)", title="How is an invoiced work order reopened while its invoice stays valid?",
+  stem="Two PRD rules describe a work order that is reopened while its invoice is still valid (not void). How does a user do that today?",
+  options=[("a", "There is a way: please name the button or menu in the note, and we will write the test steps with it.", True,
+            "the PRD names this state twice and compares it with Technician Efficiency, so a path likely exists; the tests only need its name to be runnable."),
+           ("b", "It cannot happen for a billable work order any more (its invoice must be reversed, which voids it); the two PRD sentences will be removed.", False, ""),
+           OTHER],
+  context="PRD S3-R11: \"Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.\" "
+          "S4-R20: \"A work order reopened while it still has a non-void invoice is left out here while it is reopened, as on Technician Efficiency, "
+          "and counts again once it is re-invoiced\". In today's ShopView code the only \"Reopen Work Order\" action is on the closed record of an "
+          "internal or no-charge work order; a billable invoice's menu offers \"Reverse\", which voids the invoice. Two tests are held on this: "
+          "\"Only a work order's latest invoice counts\" and \"A reopened work order leaves Invoiced until it is invoiced again\".",
+  where=f"{PRD} S3-R11 and S4-R20", pics=[], held=["S3-13", "S4-20"]),
 ]
 for i, q in enumerate(Q, 1):
     pics = [pic(p, n) if isinstance(p, int) else prod(p, n) for p, n in q["pics"]]

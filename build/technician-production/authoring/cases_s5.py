@@ -33,7 +33,9 @@ C("S5-03", S, "The date range follows the time zone of the signed-in location",
    "$100.00 and no parts, that § Ana clocked into for exactly 1.00 hour " + CLOCK_HOW + ".",
    '"§ Line 1" was marked Complete between 08:00 and 08:50 UTC (22:00 to 22:50 at § Location-A, 21:00 to 21:50 the day before at '
    "§ Location-B).",
-   "Run the steps between 10:05 and 10:55 UTC on that same day, so the date has rolled over at § Location-A but not at § Location-B."],
+   "Run the steps between 10:05 and 10:55 UTC on that same day, so the date has rolled over at § Location-A but not at § Location-B.",
+   '"§ Line 1" is the control record: its Complete time is fixed in UTC above, so between Step 8 and Step 10 only the signed-in '
+   "location changes."],
   ["Switch to § Location-B in the top bar."] + OPEN2 + [LOC_CHIP, "Tick § Location-A as well, so both are selected.", CLOSE, DATE_CHIP,
    'Click "Today".', "Switch to § Location-A in the top bar.", RELOAD, DATE_CHIP, 'Click "Yesterday".'],
   [["§ Location-B is the active location."], ["The Reports menu opens."], ["Technician Production opens."],
@@ -77,7 +79,7 @@ C("S5-08", S, "A Tech time link opens on Estimated time for a user without Full 
   OPEN2_R + [["The Hours panel opens."], ['The hours column reads "Tech Hrs".'], ["The link is copied."],
              ["The link is in the second browser's address bar."],
              ['§ User-B sees the report with the Hours chip on "Estimated time" and the column "Estimated Hrs".']],
-  ["S5-N2"])
+  ["S5-N2"], pics=fig(45))
 C("S5-09", S, "Lines offers All lines and Clocked lines only, All lines first",
   [REP, DESK, FRESH],
   OPEN2 + [LINES_CHIP],
@@ -243,15 +245,20 @@ C("S5-29", S, "A technician who appears after a date change comes in unselected"
              ["The report shows last month."], ["§ Cal is in the list but not selected."]],
   ["S5-E1"])
 C("S5-30", S, "A labor rate made after a link was narrowed comes in selected",
-  [REP, DESK, techs("Ana"), cust(), labor_rate("Rate-A", "100.00"), labor_rate("Rate-B", "150.00"),
+  [signin(PA, SET_SERVICE, LINES_EDIT), DESK, techs("Ana"), cust(), labor_rate("Rate-A", "100.00"), labor_rate("Rate-B", "150.00"),
    rate_line("1", "Line 1", "Rate-A", "1.00", "100.00"), rate_line("2", "Line 2", "Rate-B", "1.00", "150.00"),
-   "Have Settings open in a second browser tab, and work order 3 for \"§ Customer\" with one approved line (Estimated time 1.00 hours, "
-   "labor $90.00, no parts) that § Ana clocked into for exactly 1.00 hour today " + CLOCK_HOW + ", marked Complete today."],
-  OPEN2 + [LR_CHIP, "Clear § Rate-B.", CLOSE, "Copy the page link from the address bar.",
-           'In the second tab, add a labor rate "§ Rate-New" at this location and set it on work order 3\'s line.',
-           "Go back to the report tab.", "Paste the copied link into the address bar.", "Press Enter.", LR_CHIP],
+   'Have work order 3 for "§ Customer" with one approved line, "§ Line 3" (Estimated time 1.00 hours, labor $90.00, no parts), that '
+   "§ Ana clocked into for exactly 1.00 hour today " + CLOCK_HOW + ", marked Complete today.",
+   "Have Settings → Labor Rates open in a second browser tab, and work order 3 open in a third browser tab."],
+  OPEN2 + [LR_CHIP, "Clear § Rate-B.", CLOSE, "Copy the page link from the address bar.", "Switch to the second tab.",
+           'Click "New labor rate".', 'Type "§ Rate-New" in Name.', "Type 120.00 in Rate.", 'Click "Save & Close".',
+           "Switch to the third tab.", RELOAD, 'Click the "§ Line 3" row.', 'Choose "§ Rate-New" in Labor rate.',
+           'Click "Save & close".', "Go back to the report tab.", "Paste the copied link into the address bar.", "Press Enter.", LR_CHIP],
   OPEN2_R + [["The Labor Rate panel opens."], ["§ Rate-B is not selected."], ["The panel closes."], ["The link is copied."],
-             ["§ Rate-New exists and work order 3's line carries it."], ["The report shows."], ["The link is in the address bar."],
+             ["The Labor Rates page shows."], ["The New Labor Rate dialog opens."], ['Name reads "§ Rate-New".'], ["Rate reads 120.00."],
+             ["The dialog closes and § Rate-New is listed on the Labor Rates page."], ["Work order 3 shows."],
+             ["Work order 3 shows again."], ['The Edit Line dialog for "§ Line 3" opens.'], ['Labor rate reads "§ Rate-New".'],
+             ['The dialog closes and "§ Line 3" carries § Rate-New.'], ["The report shows."], ["The link is in the address bar."],
              ["The report opens."], ["§ Rate-New is listed and selected. § Rate-B is still not selected."]],
   ["S5-E2"])
 C("S5-31", S, "Chips that do not fit move to their own line under the tabs",
