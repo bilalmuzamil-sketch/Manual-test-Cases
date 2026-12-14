@@ -100,6 +100,12 @@ for k, s in [("SC-1", "Scenario 1 (shared clocked line)."), ("SC-2", "Scenario 2
 NOT_TESTABLE = {
     "S3-N5": "needs a line marked Complete that has no completion date; marking a line Complete on screen always records the date, so "
              "no screen can make one (the invoice-date rule it falls back on is checked by the Completed tab cases of Story 3)",
+    "S6-N1a": "needs a work order with no number; every work order made on screen gets a number, so no screen can make one",
+    "EH-S8": "needs an export to fail on the server for a reason other than size; a tester cannot make the server fail by hand",
+    "EH-S9": "needs the report to fail to load because of a server error; a tester cannot make the server fail by hand",
+    "MSG-9": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
+    "EH-S11": "needs the Completed or Invoiced Hours of My Timesheets to fail to load; a tester cannot make the server fail by hand",
+    "MSG-10": "the card message of the loading-failure rule above; it cannot be brought up by hand",
     "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "
              "always records the line's own work order, so no screen can make one",
     "S4-E7": "needs a clock record or line assignment naming a staff member of another organization; the app has no screen that can make one",

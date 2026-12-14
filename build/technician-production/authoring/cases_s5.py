@@ -259,7 +259,7 @@ C("S5-31", S, "Chips that do not fit move to their own line under the tabs",
   OPEN2,
   OPEN2_R[:1] + [["The chips sit on their own line under the tabs, starting at the left edge of the title, and wrap onto a further "
                   "line if needed.", "No chip is hidden and there is no scroll arrow."]],
-  ["S5-E3"], pics=fig(16))
+  ["S5-E3", "KD-WRAP"], pics=fig(16))
 C("S5-32", S, "Another location's labor rate is never called Deleted labor rate",
   [signin(PA, where="at § Location-A only"), DESK, techs("Ana"), cust(),
    'Have a labor rate "§ Rate-B" that belongs to § Location-B, a location this user cannot access.',
