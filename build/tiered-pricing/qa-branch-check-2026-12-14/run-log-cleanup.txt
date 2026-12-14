@@ -1,0 +1,32 @@
+rows [ 'ZZAUTOTEST TP1214 Matrix 1\n\tActive\t\nZZAUTOTEST TP1214 Cat A,' ]
+Matrix 1 MENU: Duplicate | Delete
+Matrix 1 DIALOG: Delete ZZAUTOTEST TP1214 Matrix 1? | close | ZZAUTOTEST TP1214 Matrix 1 prices these categories. Once it's deleted, they use the General Matrix: | ZZAUTOTEST TP1214 Cat A | ZZAUTOTEST TP1214 Cat B | ZZAUTOTEST TP1214 Cat D | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 204 DELETE https://api.staging.shopview.com/api/pricing/matrices/6c35e2b5-79f1-4109-a55a-25542a5f498e 
+NET 200 PUT https://api.staging.shopview.com/api/users/me/preferences/settings-pricing-matrices {"data":{"pageKey":"settings-pricing-matrices","value":{"search":"TP1214 Matrix 2","status":null,"sortBy":"","descending":false},"updatedAt":"2026-12-14T15:11:1
+rows [ 'ZZAUTOTEST TP1214 Matrix 2\n\tActive\t\nZZAUTOTEST TP1214 Cat C\n' ]
+Matrix 2 MENU: Duplicate | Delete
+Matrix 2 DIALOG: Delete ZZAUTOTEST TP1214 Matrix 2? | close | ZZAUTOTEST TP1214 Matrix 2 prices these categories. Once it's deleted, they use the General Matrix: | ZZAUTOTEST TP1214 Cat C | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 204 DELETE https://api.staging.shopview.com/api/pricing/matrices/653e1497-16fe-4ae0-9fa1-9108d2fa7b47 
+Cat A MENU: Audit Log | Delete
+Cat A DIALOG: Delete ZZAUTOTEST TP1214 Cat A? | close | Its parts and lines, invoiced ones included, move to Uncategorized, and its QuickBooks mapping is removed. Invoices already sent aren't sent again; one synced again later books these parts to Uncategorized's QuickBooks item. This can't be undone. | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 200 POST https://api.staging.shopview.com/api/parts-catalogue/categories/b895c409-b646-46d2-8f8e-eba6366a44d4/remove {"data":[]}
+Cat A URL after https://app.staging.shopview.com/administration/categories
+Cat B MENU: Audit Log | Delete
+Cat B DIALOG: Delete ZZAUTOTEST TP1214 Cat B? | close | Its parts and lines, invoiced ones included, move to Uncategorized, and its QuickBooks mapping is removed. Invoices already sent aren't sent again; one synced again later books these parts to Uncategorized's QuickBooks item. This can't be undone. | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 200 POST https://api.staging.shopview.com/api/parts-catalogue/categories/cfb178a2-f657-48ba-b3ba-80e5c1c3fe7c/remove {"data":[]}
+Cat B URL after https://app.staging.shopview.com/administration/categories?search=TP1214
+Cat C MENU: Audit Log | Delete
+Cat C DIALOG: Delete ZZAUTOTEST TP1214 Cat C? | close | Its parts and lines, invoiced ones included, move to Uncategorized, and its QuickBooks mapping is removed. Invoices already sent aren't sent again; one synced again later books these parts to Uncategorized's QuickBooks item. This can't be undone. | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 200 POST https://api.staging.shopview.com/api/parts-catalogue/categories/1d5a28c1-f2e7-4937-85f9-733bf08d1b92/remove {"data":[]}
+Cat C URL after https://app.staging.shopview.com/administration/categories?search=TP1214
+Cat D MENU: Audit Log | Delete
+Cat D DIALOG: Delete ZZAUTOTEST TP1214 Cat D? | close | Its parts and lines, invoiced ones included, move to Uncategorized, and its QuickBooks mapping is removed. Invoices already sent aren't sent again; one synced again later books these parts to Uncategorized's QuickBooks item. This can't be undone. | Cancel | Delete
+buttons [ 'close', 'Cancel', 'Delete' ]
+NET 200 POST https://api.staging.shopview.com/api/parts-catalogue/categories/a4fa37a0-ba8b-4f75-b9f6-2fec777e72a7/remove {"data":[]}
+Cat D URL after https://app.staging.shopview.com/administration/categories?search=TP1214
+LEFT [null,null]
