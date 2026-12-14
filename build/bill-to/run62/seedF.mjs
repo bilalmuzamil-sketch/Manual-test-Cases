@@ -19,4 +19,7 @@ await R('D-78', async () => { await C('BT-D-78 Payer'); await C('BT-D-78 Custome
 await R('D-49', async () => { await C('BT-D-49 Payer'); await C('BT-D-49 Customer'); await CT('BT-D-49 Payer', 'Bea', 'Billing49', 'billing'); await CT('BT-D-49 Customer', 'Cal', 'Customer49'); await J('D-49', 'BT-D-49 Customer', 'BT-D-49 Payer'); });
 for (const n of [50, 52, 53]) await R('D-' + n, async () => { await C(`BT-D-${n} Payer`); await C(`BT-D-${n} Customer`); await J('D-' + n, `BT-D-${n} Customer`, `BT-D-${n} Payer`, { paid: true }); });
 await R('D-51', async () => { await C('BT-D-51 Customer'); await J('D-51', 'BT-D-51 Customer', null, { paid: true }); });
+// 14 Dec 2026: fresh paid jobs for the SV-14092 retest — the 10 Dec ones (D-50/51/53) now show Reverse blocked ("linked to other accounting activity").
+for (const n of ['50R', '53R']) await R('D-' + n, async () => { await C(`BT-D-${n} Payer`); await C(`BT-D-${n} Customer`); await J('D-' + n, `BT-D-${n} Customer`, `BT-D-${n} Payer`, { paid: true }); });
+await R('D-51R', async () => { await C('BT-D-51R Customer'); await J('D-51R', 'BT-D-51R Customer', null, { paid: true }); });
 process.exit(0);
