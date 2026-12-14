@@ -176,3 +176,7 @@
 - DONE: SV-14072/77/80/81 re-verified on qb1 (16 tests pass) and Rule 154 comments 83599–83602 posted with inline annotated pictures; gate OK on all four. All four tickets read live as "Ready for QA".
 - HOURLY CHECK OFF (QA lead 14 Dec: "DO not start an hourly check until I ask"): trig_017nnHfVEke33hHc5mcaYGGG and trig_01TgPreoSUimgKvMQR1rHYoo disabled. Do not re-arm until he asks. Waiting: 15 Staging tests (Bill To not on Staging yet); 18 failed tests on SV-14092/93/101/102/103/105.
 - Re-run command: bash build/bill-to/run62/qa154/reverify-2026-12-14.sh (needs /tmp/qa-cookies/qb1-sso.txt).
+
+## 2026-12-14 (later) — step in flight: retest SV-14092 + SV-14093 (both Ready for QA, Dipesh comments 83604/83605)
+- Running: bash /tmp/claude-0/rv1409293.sh (sdA 296875,296880,296881,296883,296887 · sdF 296922,296923,296925 · sdG 296926,296940,296943 · sdC 370914). Old evidence kept as ev/<item>-failed-2026-12-10.
+- Then: judge each against its test's Expected + earlier result text (results/<item>-SV-*.txt), annotate.py, post results with tms_plain_result.py (pictures), tms_prefix_sweep.py --run 62, Rule 154 comment per ticket, Rule 155 (QA Assignee, QA Complete, label QAcomplete) only if every check passes; refresh status page.
