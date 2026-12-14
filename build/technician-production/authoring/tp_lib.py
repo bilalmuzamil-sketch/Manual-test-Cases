@@ -98,6 +98,10 @@ for k, s in [("SC-1", "Scenario 1 (shared clocked line)."), ("SC-2", "Scenario 2
 
 # PRD items no manual case can check, each with its reason (the build check of these goes to the developers / automation owner).
 NOT_TESTABLE = {
+    "S3-N5": "needs a line marked Complete that has no completion date; marking a line Complete on screen always records the date, so "
+             "no screen can make one (the invoice-date rule it falls back on is checked by the Completed tab cases of Story 3)",
+    "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "
+             "always records the line's own work order, so no screen can make one",
     "S4-E7": "needs a clock record or line assignment naming a staff member of another organization; the app has no screen that can make one",
     "S9-E2": "needs a work order whose customer belongs to another organization; the app has no screen that can make one",
     "S9-N1": "the refusal answers a Tech time request sent without the screen; on screen the option is not offered (covered by the "

@@ -66,6 +66,10 @@ MORE = "Click the three dots at the top right of the report."
 def only(*names):
     return f"In the Technician list, leave only {join(['§ ' + n for n in names])} selected (clear every other technician)."
 CLOSE = "Press Escape to close the panel."
+def only_loc(*names):
+    return f"In the Location list, leave only {join(['§ ' + n for n in names])} selected."
+def only_lr(*names):
+    return f"In the Labor Rate list, leave only {join(['§ ' + n for n in names])} selected."
 def only_r(*names):
     return [["The Technician panel opens with every technician selected."],
             [f"Only {join(['§ ' + n for n in names])} are selected." if len(names) > 1 else f"Only § {names[0]} is selected."],
