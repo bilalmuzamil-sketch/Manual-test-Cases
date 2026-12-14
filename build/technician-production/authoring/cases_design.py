@@ -465,6 +465,13 @@ C("D-47", S, "Design: Changing a filter keeps every column in place",
   ["S7-R11", "S9-R7", "DD-LAYOUT"], pics=fig(3, 11, 13))
 
 # ---- Held design versions (Rule 130): the design differs from the PRD; held until the PO rules on question 1 ----------------------
+C("D-50", S, "Design: The Expanded CSV shows Not clocked in the Technician column",
+  [REP, DESK, DEFAULT_COLS] + LINES,
+  OPEN2 + [MORE, EXP_CSV, OPEN_CSV],
+  OPEN2_R + [["The menu opens."], ["A CSV downloads."],
+             ['The "§ Line 3" line reads "Not clocked" in the Technician column, with an empty ELR cell.',
+              "The other lines leave the Technician column empty under their technician's row."]],
+  ["S8-R4", "S8-R16", "S6-R14"], pics=fig(40))
 C("D-90", S, "Design: The menu icon is a wrench and screwdriver",
   [REP, DESK],
   OPEN2,

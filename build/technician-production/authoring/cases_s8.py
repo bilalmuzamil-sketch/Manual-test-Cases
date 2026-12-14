@@ -174,3 +174,15 @@ C("S8-22", S, "A CSV over 50,000 rows is refused",
              ['No file downloads. The message "This report is too large to export. Narrow the date range or filters, then try again." '
               "shows."]],
   ["S8-N3", "MSG-5"], marker=HOLD("needs over 50,000 rows of seeded work, which no test location holds yet"))
+C("S8-23", S, "The Expanded CSV starts with Unassigned, then Deleted technician",
+  [REP, DESK, techs("Ana", "Dan"), cust(),
+   wo(est="1.00", labor="100.00", parts=""), clocked(("Ana", "1.00")), complete(),
+   wo(num="2", line="Line 2", est="1.00", labor="100.00", parts=""), '"§ Line 2" is assigned to nobody and nobody clocked it.',
+   complete("Line 2"),
+   wo(num="3", line="Line 3", est="1.00", labor="100.00", parts=""), clocked(("Dan", "1.00"), line="Line 3"), complete("Line 3"),
+   "After that work, the staff record of § Dan was deleted (Settings → Staff, Delete)."],
+  OPEN2 + [MORE, EXP_CSV, OPEN_FILE],
+  OPEN2_R + [["The menu opens."], ["A CSV downloads."],
+             ['Below the header lines, the first technician row reads "Unassigned", followed by "§ Line 2".',
+              'The next technician row reads "Deleted technician", followed by "§ Line 3", then § Ana\'s row and "§ Line 1".']],
+  ["S8-R7", "S8-R2"], pics=fig(40))

@@ -11044,6 +11044,78 @@
   "held": false
  },
  {
+  "key": "S8-23",
+  "action": "create",
+  "folder_path": "Technician Production (12/14/2026) > Story 8: Exports",
+  "title": "The Expanded CSV starts with Unassigned, then Deleted technician",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S8-23 Ana\", \"TP-S8-23 Dan\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S8-23 Customer\".",
+   "Have work order 1 for \"TP-S8-23 Customer\" at this location with one approved line, \"TP-S8-23 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S8-23 Ana clocked into \"TP-S8-23 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S8-23 Line 1\" is marked Complete today.",
+   "Have work order 2 for \"TP-S8-23 Customer\" at this location with one approved line, \"TP-S8-23 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "\"TP-S8-23 Line 2\" is assigned to nobody and nobody clocked it.",
+   "\"TP-S8-23 Line 2\" is marked Complete today.",
+   "Have work order 3 for \"TP-S8-23 Customer\" at this location with one approved line, \"TP-S8-23 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S8-23 Dan clocked into \"TP-S8-23 Line 3\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S8-23 Line 3\" is marked Complete today.",
+   "After that work, the staff record of TP-S8-23 Dan was deleted (Settings → Staff, Delete)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Below the header lines, the first technician row reads \"Unassigned\", followed by \"TP-S8-23 Line 2\".",
+     "The next technician row reads \"Deleted technician\", followed by \"TP-S8-23 Line 3\", then TP-S8-23 Ana's row and \"TP-S8-23 Line 1\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13761, S8-R7, S8-R2",
+  "pictures": [
+   "build/technician-production/sources/design-7XW1BTKe/blobs/58284177ac4d2aa136141a17baccaa2a.png"
+  ],
+  "basis": [
+   "S8-R7",
+   "S8-R2"
+  ],
+  "held": false
+ },
+ {
   "key": "S9-01",
   "action": "create",
   "folder_path": "Technician Production (12/14/2026) > Story 9: Edge and permission states",
@@ -16616,6 +16688,74 @@
    "S7-R11",
    "S9-R7",
    "DD-LAYOUT"
+  ],
+  "held": false
+ },
+ {
+  "key": "D-50",
+  "action": "create",
+  "folder_path": "Technician Production (12/14/2026) > Design — how it looks",
+  "title": "Design: The Expanded CSV shows Not clocked in the Technician column",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
+   "Have a technician \"TP-D-50 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-D-50 Customer with a long company name for the cut-off test\".",
+   "Have work order 1 for \"TP-D-50 Customer with a long company name for the cut-off test\" at this location with three approved lines: \"TP-D-50 Line 1 Replace both hoses at the upper radiator pipe\" (Estimated time 1.00 hours, labor $100.00, parts $20.00), \"TP-D-50 Line 2\" (Estimated time 1.00 hours, labor $100.00, no parts) and \"TP-D-50 Line 3\" (Estimated time 1.00 hours, labor $100.00, no parts).",
+   "TP-D-50 Ana clocked into \"TP-D-50 Line 1 Replace both hoses at the upper radiator pipe\" for exactly 0.75 hours and into \"TP-D-50 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-D-50 Line 3\" is assigned to TP-D-50 Ana and nobody clocked it.",
+   "All three lines are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Open the downloaded file in a spreadsheet app."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"TP-D-50 Line 3\" line reads \"Not clocked\" in the Technician column, with an empty ELR cell.",
+     "The other lines leave the Technician column empty under their technician's row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13759, SV-13761, S8-R4, S8-R16, S6-R14",
+  "pictures": [
+   "build/technician-production/sources/design-7XW1BTKe/blobs/58284177ac4d2aa136141a17baccaa2a.png"
+  ],
+  "basis": [
+   "S8-R4",
+   "S8-R16",
+   "S6-R14"
   ],
   "held": false
  },
