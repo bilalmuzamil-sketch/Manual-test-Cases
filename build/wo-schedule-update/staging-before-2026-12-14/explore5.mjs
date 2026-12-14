@@ -1,0 +1,10 @@
+import { boot, uiLocation } from './boot.mjs';
+const SP='/tmp/claude-0/s/009377708766/scratchpad/';
+const { browser, page, reqs } = await boot({ route: '/administration/staff' });
+await page.waitForTimeout(3000);
+console.log(await page.evaluate(() => [...document.querySelectorAll('button,[data-test-id]')].map(b=>(b.getAttribute('data-test-id')||'')+'|'+b.innerText.trim().replace(/\s+/g,' ').slice(0,40)).filter(x=>/add|Add|new|New|create|Create|invite|Invite/.test(x)).join('\n')));
+const add = page.locator('button', { hasText: /Add Staff|Add|New Staff|Invite/ }).first();
+await add.click(); await page.waitForTimeout(3000);
+await page.screenshot({ path: SP+'addstaff.png' });
+console.log(await page.evaluate(() => [...document.querySelectorAll('.q-dialog [data-test-id], .q-dialog label')].map(b=>(b.getAttribute('data-test-id')||'')+'|'+b.innerText.trim().replace(/\s+/g,' ').slice(0,60)).join('\n')));
+await browser.close();

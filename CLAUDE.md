@@ -168,7 +168,8 @@ These are stated here **in full** because a session that gets only this far must
   says which squad. Read Rule 150 in `build/rules/RULES-61-96.md`.
 - **🔴 A CASE NEEDING A RECORD THE APP CAN NO LONGER CREATE RUNS ON STAGING WITH DATA I SET UP (151, 14 Dec 2026, PERMANENT).** Never held,
   deleted or left out for that reason: I find or create the record on staging, name it in the case, and move the case to the suite's
-  "To be Run On Staging" folder (created if missing); it stays in the run. I bring the QA lead such ways round a block as my recommendation.
+  "To be Run On Staging" folder (created if missing); it stays in the run. I bring the QA lead such ways round a block as my recommendation. **Amended 14 Dec 2026 (permanent): for every case there that compares before and after deployment, I take the
+  "before" pictures on staging myself before the feature reaches staging and attach them to the case.**
   Read Rule 151 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,

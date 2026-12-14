@@ -3924,3 +3924,11 @@ yourself, and think out of the box in such situations, you shold be giving me su
 4. Such cases live in a folder named "To be Run On Staging" directly under the suite's main folder; I create it if it does not exist and
    move the cases there. They stay in the suite's test run.
 5. Rule 121 applies: when a case looks blocked, I bring the QA lead the way round it as my recommendation (Rule 139), not the blocker.
+
+**Amendment to Rule 151 (QA lead, 14 Dec 2026, permanent):** *"Make sure that anything you move now or in the future to "To be Run on
+Staging" you always take the snapshot of before/after as needed from staging, if that before/after is needed to test against after the
+feature is deployed to staging."*
+6. Every case in (or moved to) "To be Run On Staging" that compares a screen before and after the feature is deployed gets its "before"
+   pictures taken BY ME on staging before the feature reaches staging (Rule 149): same location, user, settings, records and window size
+   the case names (Rule 141), dated, with the staging build marker, saved in the suite's folder and attached to the case; the case tells the
+   tester to compare against those attached pictures after deployment. If the feature is already on staging, say so at once and ask.
