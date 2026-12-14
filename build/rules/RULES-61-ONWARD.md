@@ -5539,3 +5539,22 @@ Worked example (11 Dec 2026, Bill To run 62): 296631 (old-data add-a-line, Chris
 **Amended 2026-12-11, same day (his answers Q23 and Q24):**
 - *Q23:* *"Just make sure that you are applying this action to the tickets/defects for the Bill to and the feature squads going forward in the future."* — the area word applies to every Bill To ticket and every feature squad's ticket from now on; older tickets of other projects are not swept.
 - *Q24 (Yes):* when the title already starts with the same area under another spelling, the area word REPLACES it instead of doubling it — "QuickBooks – First Invoice …" became "Quick-books - First Invoice …" (SV-14103, 11 Dec 2026).
+
+---
+
+### STANDING RULE 154 — EVERY COMMENT ON A TICKET OR DEFECT OPENS WITH ITS QA STATUS, AND NEVER GOES WITHOUT ANNOTATED SCREENSHOTS (QA lead, 2026-12-14, permanent)
+
+**His words (14 Dec 2026):** *"Make it a rule that no comment in the ticket/defect should ever go without clear wording on the top of the comment whether its QA passed/Failed and never without the annotated screenshots. learn from the session "Test Tickets" how it posts results in the tickets."*
+
+**Why:** on 10 Dec I commented "Re-tested … now passes" on SV-14072, SV-14077, SV-14080 and SV-14081 with only a link to the test run. The run's results carried the annotated pictures; the tickets did not. Dipesh read the comments as "QA pass" and asked whether to move them to Ready for QA; the QA lead asked why nothing on the tickets proved it. Rule 136 already required `→ QA Status: Passed` + pictures on a passed ticket — this rule makes it apply to EVERY comment and to both outcomes.
+
+**The shape of every comment we post on a ticket or defect** (the "Test Tickets" session's house format, L0131/L0572/`post_qa_passed.py`, plus the numbered-check layout QA uses on Jira):
+1. **First line, bold:** `→ QA Status: Passed` or `→ QA Status: Failed`. Nothing comes above it. A comment that is neither (a question, a note) is not posted on the ticket — it goes to the QA lead first.
+2. **Second line:** where and when — the site as a clickable link, the build, the date (e.g. "Retested on the QA site https://qb1.qa.shopview.com (build v26.48.3-8cd0422), 14 Dec 2026").
+3. **The checks, numbered, one per line of the ticket's description / expected result,** each ending **(PASSED)** or **(FAILED)**, in plain words. For Failed, say exactly what is still seen.
+4. **The annotated screenshots, inline in the comment** (never only attached to the issue, never only in the test run): at least one per check, each with its banner. Route without jira.sh: `uploadAttachmentToJiraIssue` → its curl → `addOrEditJiraIssueComment` (HTML, `inlineFileId` / `inlineFileCollection` / `inlineFileName`) — L0757/L0867; with jira.sh: `build/wo-board-tech-view/fix-verify-2026-10-26/post_qa_passed.py`.
+5. Optional last line: the test run link. It is extra, never the proof.
+
+**Gate:** before posting, run `python3 build/testing-tools/qa_comment_gate.py <comment.html>` — it refuses a comment whose first line is not `QA Status: Passed|Failed` or that carries no inline picture. A comment already posted without these is corrected by a follow-up comment in this shape (Jira comments are not silently edited away).
+
+Still unchanged: Passed needs every line × every view observed (L0606 coverage gate); the ticket's title, description and status are never touched by us (L0131); new tickets still need his per-ticket go-ahead (62/113).
