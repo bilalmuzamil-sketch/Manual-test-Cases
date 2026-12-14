@@ -1,0 +1,40 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 8 (Schedule improvements) and SV-9356",
+ "title": "Dropping a work order with no time left to schedule",
+ "stem": "What happens when a work order with no time left to schedule is dropped on a technician?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The drop card opens as usual; Hours can be set from 0.25h and the card shows \"[N]h over what’s left to schedule\".",
+   "rec": true,
+   "why": "the PRD says this release resolves SV-9356 and lets Hours go past the time left (S8-R7), so a drop is never silently ignored."
+  },
+  {
+   "k": "b",
+   "t": "The drop is refused with a message saying there is nothing left to schedule, as SV-9356 asks.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "SV-9356 (Story Defect, open): \"When a work order has no remaining hours to schedule, dropping it on the board silently does nothing\"; its expected result: \"A message stating there is nothing left to schedule on this work order. Drop is rejected explicitly.\" PRD v16 says it \"resolves ... SV-9356\" and S8-R7: \"On the drop card, the Hours + can go past the time left to schedule, up to 24h, in 0.25h steps from a 0.25h floor.\" No requirement says what a drop with nothing left shows, and the design draws no such drop. Our test for it waits for your answer.",
+ "where": "SV-9356; PRD v16 overview, S8-R7, S8-R8",
+ "waiting": 1,
+ "n": 6,
+ "pictures": [
+  {
+   "src": "img/q06-hours-past-time-left.png",
+   "board": "schedule-fixes · schedule-fixes-over"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S8-24"
+ ]
+}

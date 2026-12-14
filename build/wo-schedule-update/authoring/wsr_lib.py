@@ -117,7 +117,7 @@ def load_design_text():
 APP_LABELS = {"Board View", "Tech View", "List", "All", "Schedule", "View options", "Filter & display", "Entire work order", "Choose lines",
               "Hours", "Create", "Keep shifts", "Clear shifts", "Cancel", "Save", "Day", "Week", "Month", "Today", "Search",
               "Column Selection", "Lead Technician", "Unassigned", "Undo", "Retry", "Sort By"}
-APP_LABEL_PAT = [r"Clear .+'s scheduled shifts\?"]   # the clear-shifts prompt of WO Board (PRD 845185030 S4-R22), "today's clear-shifts prompt"
+APP_LABEL_PAT = [r"Clear .+['’]s scheduled shifts\?"]   # the clear-shifts prompt of WO Board (PRD 845185030 S4-R22), "today's clear-shifts prompt"
 
 CASES = []
 KEYS = set()

@@ -1,5 +1,5 @@
 """Story 8 - Schedule improvements (SV-13658)."""
-from wsr_lib import C, fig
+from wsr_lib import C, fig, PO_HOLD
 from common import *
 
 S = "S8"
@@ -9,8 +9,9 @@ HOURS_A = "Give § Tech A working hours of 8:00 AM to 4:00 PM (8 hours) on every
 TOMORROW_WD = "Use a weekday as \"tomorrow\": if tomorrow is a Saturday or Sunday, run this test on another day."
 DAYV = ["Click Day in the Schedule toolbar.", "Go to tomorrow with the forward arrow next to Today."]
 DAYV_R = [["Day view shows."], ["Tomorrow shows."]]
-EST = lambda h: (f'Have a work order for "§ Customer" in Approved status, led by "§ Tech A", with one approved line "§ Line 1" whose labor is '
-                 f'estimated at {h} hours, and no shifts on the Schedule, so {h} hours are left to schedule.')
+EST = lambda h: (f'Have a work order for "§ Customer" in Approved status, led by "§ Tech A", with two approved lines, "§ Line 1" and "§ Line 2", '
+                 f'whose labor adds up to {h} hours ({h/2:g} hours each), and no shifts on the Schedule, so {h} hours are left to schedule. '
+                 f'(Two lines, because a one-line work order dropped on its own lead is placed straight away with no drop card.)')
 DRAG = "Drag the work order's card from the Schedule sidebar."
 OFF = "Turn off your computer's network connection (for example switch Wi-Fi off)."
 
@@ -178,3 +179,13 @@ C("S8-23", S, "If a note cannot be saved the card shows the note as it was",
    ['The field reads "§ first second".'], ["The computer is offline."],
    ["The app's standard error toast shows.", 'The card shows the note as it was: "§ first".']],
   ["EH-S8-1"])
+C("S8-24", S, "A work order with no time left to schedule still opens the drop card",
+  [SC, WIDE, TZ, TOMORROW_WD, techs("A"), cust(),
+   'Have a work order for "§ Customer" in Approved status, led by "§ Tech A", with two approved lines, "§ Line 1" and "§ Line 2", whose labor '
+   "adds up to 2 hours (1 hour each).",
+   "Have a 2-hour shift for § Tech A on this whole work order today at 12:00 noon, so no time is left to schedule on it."],
+  [SCHED, "Click Week in the Schedule toolbar.", DRAG, "Drop it onto § Tech A's cell for tomorrow.", "Click the Hours + once."],
+  [["The Schedule opens."], ["Week view shows."], ["The card moves with the pointer."],
+   ["The drop is not silently ignored: the drop card opens."],
+   ['Under Hours the card says how far Hours is over the time left, for example "0.5h over what’s left to schedule" when Hours reads 0.5.']],
+  ["S8-R7", "S8-R8", "M19"], ticket="SV-9356", marker=PO_HOLD(6), held=True)

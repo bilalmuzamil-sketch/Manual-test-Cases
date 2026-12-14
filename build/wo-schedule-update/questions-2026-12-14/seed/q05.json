@@ -1,0 +1,40 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 2 (Change color: rename)",
+ "title": "Rename clash: is there also a red error toast?",
+ "stem": "When two people name the same color at the same moment, does the second person see only the message under the list, or also a red toast?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Only the message under the list, as the PRD says; no toast.",
+   "rec": true,
+   "why": "the PRD says M3 shows inline and that this feature has no error wording of its own; the toast's words are new and differ from the message (\"that color\" vs \"this color\")."
+  },
+  {
+   "k": "b",
+   "t": "The message under the list and the red toast the design draws (\"Someone else just renamed that color.\" / \"Please try again.\" / \"Please try to resolve this.\").",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD M3: \"Someone else just renamed this color. The current name is back in the field. Change it again to keep yours.\", shown \"Inline under the list, until the next save or cancel\". Section 8 also says: \"Every failure in this feature uses the app's standard error toast; there is no feature-specific error wording (decided).\" The design shows that message and, at the bottom right, a red toast reading \"Someone else just renamed that color.\" / \"Please try again.\" / \"Please try to resolve this.\" with Close. Our test follows the PRD; a test for the design's version waits for your answer.",
+ "where": "PRD v16 S2-E1, section 8 M3; design page 2, color-list-race board",
+ "waiting": 1,
+ "n": 5,
+ "pictures": [
+  {
+   "src": "img/q05-rename-clash.png",
+   "board": "color-list · color-list-race"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-93"
+ ]
+}

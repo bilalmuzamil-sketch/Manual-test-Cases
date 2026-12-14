@@ -1,0 +1,40 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 7 (Add technician)",
+ "title": "Does the no-match message end with a full stop?",
+ "stem": "When a search in Add technician finds nobody, does the message end with a full stop?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes: \"No technicians match “zzz”.\", as the PRD writes it, like \"No technicians to assign.\"",
+   "rec": true,
+   "why": "it matches the PRD's message table and the other empty message in the same dialog."
+  },
+  {
+   "k": "b",
+   "t": "No: \"No technicians match “zzz”\", as the design draws it.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD message M22: \"No technicians match “[search]”.\" (with a full stop). The design shows \"No technicians match “zzz”\" with no full stop. Our test follows the PRD; a test for the design's version waits for your answer.",
+ "where": "PRD v16 section 8, M22; design page 7, add-tech-list-states board",
+ "waiting": 1,
+ "n": 4,
+ "pictures": [
+  {
+   "src": "img/q04-no-match-message.png",
+   "board": "add-tech · add-tech-list-states"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-92"
+ ]
+}

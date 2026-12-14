@@ -1,0 +1,40 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 6 (lead technician from the Schedule)",
+ "title": "A user who cannot view work orders drops a work order: which card?",
+ "stem": "A user without 'Work orders → View' drops a whole work order on a technician. Which card do they see?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The permission card: \"You don’t have permission to change the lead technician.\" with only \"Schedule shift only\" and Cancel, as the permission sentence in Story 6 says.",
+   "rec": true,
+   "why": "a user who cannot view work orders cannot change the lead either, so offering \"Schedule\" would offer a lead change that cannot happen."
+  },
+  {
+   "k": "b",
+   "t": "The normal \"Schedule work order\" question with all three buttons, as the edge case in Story 6 says.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-E3 says: \"If the current lead cannot be read (no 'Work orders → View', or the read fails), the question is asked as in S6-R1.\" S6-R1 and S6-R3 give the three buttons \"Cancel\", \"Schedule shift only\" and \"Schedule\". S6-N1 says: \"Without 'Work orders → Create & Edit', the Schedule cards say \"You don’t have permission to change the lead technician.\" and offer only \"Schedule shift only\" (or \"Reassign shift only\") and Cancel.\" A user without View normally has no Create & Edit either, so both sentences apply and they give different cards. The design draws neither case.",
+ "where": "PRD v16 (2 Dec 2026) Story 6, S6-E3, S6-R1, S6-R3 and S6-N1",
+ "waiting": 1,
+ "n": 1,
+ "pictures": [
+  {
+   "src": "img/q01-schedule-work-order-card.png",
+   "board": "lead-tech · lead-tech-drop"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S6-36"
+ ]
+}

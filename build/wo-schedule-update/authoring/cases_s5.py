@@ -52,7 +52,7 @@ C("S5-05", S, "With Sync on a work order color change recolors its shifts from t
   OPEN_LIST_R + [["Red carries the check."], ['A toast reads "Color updated."'], ["The Schedule opens on today: the shift today at noon is Red."],
                  ["Day view shows today."], ["Yesterday's noon shift is still Orange: it started before today."],
                  ["Tomorrow's noon shift is Red."], ["Month view shows."], ["The shift about three months ahead is Red: there is no forward limit."]],
-  ["S5-R4", "S5-E3", "KD-NOBACKFILL"], pics=fig(41, 42))
+  ["S5-R4", "S5-E3", "KD-NOBACKFILL"], pics=fig(40, 41, 42))
 C("S5-06", S, "At a location with no time zone, today is the UTC date",
   [ALL, WIDE, "Use a location whose time zone setting is empty.", cust(), techs("A"), WO1(), sync(False),
    shifts("yesterday and tomorrow by the UTC date, each colored Orange (book them at 12:00 noon UTC, the control record of the day boundary)"),
@@ -177,12 +177,14 @@ C("S5-21", S, "With Sync on a user without Work orders Create & Edit changes onl
    ["The List shows."], ["The work order's row still shows an orange stripe."]],
   ["S5-N3"])
 C("S5-22", S, "With Sync on a user without Work orders View books No color shifts",
-  [signin(SCV, SCE, lacks=WOV), WIDE, cust(), techs("A"), WO1("colored Purple (set with Change color by another user)"), sync(True),
+  [signin(SCV, SCE, lacks=WOV), WIDE, cust(), techs("A"), wo("colored Purple (set with Change color by another user)", lead="A"), sync(True),
    "Make sure the work order has no shift on the Schedule."],
-  [SCHED, "Drag the work order's card from the Schedule sidebar.", "Drop it onto § Tech A's cell for tomorrow."],
+  [SCHED, "Drag the work order's card from the Schedule sidebar.", "Drop it onto § Tech A's cell for tomorrow.", 'Click "Schedule shift only".',
+   "Click the Create button on the drop card."],
   [["The Schedule opens."], ["The card moves with the pointer."],
+   ['The "Schedule work order" card opens (this user cannot read the work order\'s lead, so the lead question is asked).'], ["The drop card opens."],
    ["A shift is booked.", "The shift is No color: the plain white surface with a thin outline and a gray left edge, not Purple."]],
-  ["S5-N4"])
+  ["S5-N4", "S6-E3"])
 C("S5-23", S, "With Sync on events never take or give a work order color",
   [ALL, WIDE, cust(), techs("A"), WO1("colored Purple (set with Change color)"), sync(True),
    'Have an event (not a shift) on § Tech A\'s row tomorrow, named "§ Event", colored Gray.'],
