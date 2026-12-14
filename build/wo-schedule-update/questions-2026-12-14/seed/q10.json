@@ -1,0 +1,45 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Overview and Out of Scope (where the color shows)",
+ "title": "Which screens show a work order's color?",
+ "stem": "The PRD's goal is to \"see the same color on the work order everywhere it appears\", but it names only the List, Board View, Tech View and the Schedule. Should the color also show on the work order screen, on Print Work Order, and on the Schedule sidebar's work order card?",
+ "options": [
+  {
+   "k": "a",
+   "t": "No. Only the List, Board View, Tech View and the Schedule's shifts show it; the work order screen, Print Work Order and the sidebar card stay as they are.",
+   "rec": true,
+   "why": "that is what section 2, the stories and the design show, and Out of Scope already keeps the color off estimates, invoices, the portal and reports."
+  },
+  {
+   "k": "b",
+   "t": "Yes, the color shows on some or all of them (please say which).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Jobs to be Done: \"When I plan the day on the Schedule, I want to see the same color on the work order everywhere it appears, so I can read priority from any screen without opening the Schedule.\" Section 2 and Stories 1 to 5 add the color only to the List, Board View, Tech View and the Schedule. Out of Scope: \"Color on estimates, invoices, the customer portal and reports. None of them change.\" The work order screen, Print Work Order and the sidebar card are not mentioned anywhere, and the design draws none of them with a work order color: in the second picture every sidebar card has the same blue left edge, whatever the work order, and shows its lead. Our two tests for this wait for your answer.",
+ "where": "PRD v16 section 3 (Jobs to be Done), section 2, Out of Scope; design page 1 Main board and page 6 lead-tech-current board",
+ "waiting": 2,
+ "n": 10,
+ "pictures": [
+  {
+   "src": "img/q10-list-color.png",
+   "board": "list-colors · Main"
+  },
+  {
+   "src": "img/q10-sidebar-card.png",
+   "board": "lead-tech · lead-tech-current"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "INV-07",
+  "INV-08"
+ ]
+}

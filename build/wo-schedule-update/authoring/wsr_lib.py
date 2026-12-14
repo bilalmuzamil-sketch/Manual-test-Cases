@@ -19,7 +19,7 @@ TODAY = "12/14/2026"
 MARKER = f"AUTOMATION: Not available on Build to test Yet - Last checked {TODAY}"   # Rule 69: no QA branch exists for SV-13008 yet
 def HOLD(reason): return "AUTOMATION: HOLD - " + reason
 def PO_HOLD(n): return HOLD(f"waiting on the PO (question {n})")
-PRE_REL = HOLD("needs screenshots taken before the release reaches the test environment; run after the release")
+PRE_REL = HOLD("needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed")
 STORY_TICKET = {1: "SV-13651", 2: "SV-13652", 3: "SV-13653", 4: "SV-13654", 5: "SV-13655", 6: "SV-13656", 7: "SV-13657",
                 8: "SV-13658", 9: "SV-13659", 10: "SV-13660"}
 STORY_NAME = {1: "Work order colors on the List", 2: "Change color: pick, rename, order", 3: "Color column and sort",
@@ -79,7 +79,8 @@ for k, s in [("EH-S2-1", "If saving the color fails"), ("EH-S2-2", "If saving th
              ("OOS-DOCS", "Color on estimates, invoices, the customer portal and reports. None of them change."),
              ("OOS-NOFILTER", "Color sort is on the List only. There is no color filter."),
              ("UFS-TITLE", "Buttons are listed as written; they render in Title Case"),
-             ("BC-STAY", "Status colors, line assignment rules and logged time stay as they are.")]:
+             ("BC-STAY", "Status colors, line assignment rules and logged time stay as they are."),
+             ("JTBD-1", "see the same color on the work order everywhere it appears")]:
     _n(k, s)
 COLORS = ["Blue", "Green", "Red", "Yellow", "Purple", "Orange", "Pink", "Gray", "Brown", "Light Blue"]
 COLOR_ROW = {}

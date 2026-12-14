@@ -1,5 +1,5 @@
 """Story 7 - Add technician (SV-13657)."""
-from wsr_lib import C, fig, NOT_TESTABLE
+from wsr_lib import C, fig, NOT_TESTABLE, PO_HOLD
 from common import *
 
 S = "S7"
@@ -12,6 +12,7 @@ ADD = 'Click "Add technician".'
 CONFIRM = "Click the confirm button at the bottom of the dialog."
 OPEN_WO_PAGE = 'Open the work order of "§ Customer".'
 LINES = "Look at the technicians on each line."
+SAVE_LINE = "Click Save on the line."
 OTHER = ("Have a second user whose role has Work orders → Create & Edit, signed in at this location in another browser, with this work order's "
          "Add technician dialog open there.")
 
@@ -156,3 +157,12 @@ C("S7-22", S, "If saving fails no line changes and the checks are kept",
   ["EH-S7-2"])
 NOT_TESTABLE["M21"] = ("the loading spinner shows only while the technician list is on its way, which a manual tester cannot hold open; the design "
                        "shows it by holding the request in a test browser. For the developers' or the automation owner's check.")
+
+# ---- Rule 147 (14 Dec 2026): the way back from Add technician ------------------------------------------------------------------
+C("S7-23", S, "A technician added with Add technician can be taken off a line again",
+  [WO_EDIT, WIDE, cust(), techs("A", "B"), wo(lead="A"), 'Add "§ Tech B" to the work order with "Add technician", so § Tech B is on both lines.'],
+  [OPEN_WO_PAGE, "Click § Line 1 to open it.", "Click the X on § Tech B in Technicians.", SAVE_LINE, LINES],
+  [["The work order opens.", "§ Line 1 and § Line 2 show § Tech B."], ["The line opens.", "Technicians shows § Tech B."],
+   ["§ Tech B is gone from Technicians."], ["The line closes.", "No error toast shows."],
+   ["§ Line 1 no longer shows § Tech B.", "§ Line 2 still shows § Tech B.", 'Lead Technician still reads "§ Tech A".']],
+  ["S7-R7", "S7-R8"], marker=PO_HOLD(9), held=True)

@@ -1,0 +1,45 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 5 (Sync colors with work orders)",
+ "title": "With Sync on, picking the color that is already set",
+ "stem": "With Sync on, a work order and its shifts can have different colors (turning Sync on recolors nothing). If the user then picks the color that is already set, on the work order or on one shift, does that bring the other side in step?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes. Saving the work order's own color recolors its shifts from today on (the dialog still closes with no message), and picking a shift's own color sets its work order and its later shifts to that color.",
+   "rec": true,
+   "why": "with Sync on the shop has asked for one color per work order (Key Decisions), and otherwise the only way to bring a work order and its shifts back in step is to pick another color and then the right one again."
+  },
+  {
+   "k": "b",
+   "t": "No. Nothing changes on either side, because nothing was changed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S5-R8: \"Turning Sync on or off recolors nothing.\" So a work order can be Blue while its shifts stay Red. S5-R4 and S5-R5 say what happens when a color is changed; S2-R4 says: \"Save with the same pick closes with no message.\" No requirement says whether a same-color pick with Sync on recolors the other side, and the design draws no such pick. Our two tests for it wait for your answer.",
+ "where": "PRD v16 S5-R4, S5-R5, S5-R8, S2-R4 and Key Decisions; design page 5, schedule-sync-on and schedule-sync-recolor boards",
+ "waiting": 2,
+ "n": 8,
+ "pictures": [
+  {
+   "src": "img/q08-sync-on.png",
+   "board": "schedule-sync · schedule-sync-on"
+  },
+  {
+   "src": "img/q08-shift-recolor.png",
+   "board": "schedule-sync · schedule-sync-recolor"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S5-29",
+  "S5-30"
+ ]
+}

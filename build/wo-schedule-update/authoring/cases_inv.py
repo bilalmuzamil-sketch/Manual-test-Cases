@@ -1,6 +1,6 @@
 """What must not change (Rule 96 invariant set): status colors, line assignment rules and logged time (PRD §1), color never on estimates, invoices,
 the customer portal or reports (PRD Out of Scope), and SV-9529's line rule for a lead changed on the Schedule."""
-from wsr_lib import C, fig, NOT_TESTABLE
+from wsr_lib import C, fig, NOT_TESTABLE, PO_HOLD
 from common import *
 
 S = "INV"
@@ -55,3 +55,15 @@ NOT_TESTABLE["AH-1"] = ("what ShopView sends to AccountingHub is not shown on an
                         "setting, shifts, lead changes and line technicians are not sent needs the integration's own records. For the developers' or "
                         "the automation owner's check.")
 NOT_TESTABLE["KD-NOPHONE"] = "a scope statement (v1 is desktop and tablet web only; no phone layout is built), so there is no behaviour to check."
+
+# ---- Rule 147 (14 Dec 2026): the color on the other places a work order shows --------------------------------------------------
+C("INV-07", S, "A work order's color never shows on its Print Work Order page",
+  [WO_EDIT, WIDE, cust(), techs("A"), wo("colored Red (set with Change color)", lead="A")],
+  [OPEN_WO_PAGE, "Click the ⋮ menu at the top right of the work order.", "Click Print Work Order."],
+  [["The work order opens."], ["The menu opens."], ["The printout shows no red stripe, tint or color name."]],
+  ["JTBD-1", "OOS-DOCS"], marker=PO_HOLD(10), held=True)
+C("INV-08", S, "The work order screen of a colored work order shows no color",
+  [WO_EDIT, WIDE, cust(), techs("A"), wo("colored Red (set with Change color)", lead="A")],
+  [OPEN_WO_PAGE],
+  [["The work order opens.", "The work order screen shows no red stripe, tint or color name."]],
+  ["JTBD-1"], marker=PO_HOLD(10), held=True)

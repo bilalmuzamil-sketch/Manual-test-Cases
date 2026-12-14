@@ -20,7 +20,7 @@ TODAY = "12/14/2026"
 MARKER = f"AUTOMATION: Not available on Build to test Yet - Last checked {TODAY}"   # Rules 69/85: no QA branch exists for SV-12778 yet
 def HOLD(reason): return "AUTOMATION: HOLD - " + reason
 def PO_HOLD(n): return HOLD(f"waiting on the PO (question {n})")
-PRE_REL = HOLD("needs screenshots taken before the release reaches the test environment; run after the release")
+PRE_REL = HOLD("needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed")
 STORY_TICKET = {1: "SV-13754", 2: "SV-13755", 3: "SV-13756", 4: "SV-13757", 5: "SV-13758", 6: "SV-13759", 7: "SV-13760",
                 8: "SV-13761", 9: "SV-13762", 10: "SV-13763", 11: "SV-14146"}
 STORY_NAME = {1: "Find the report", 2: "Report at a glance", 3: "Invoiced and Completed tabs", 4: "How a line is credited", 5: "Filters",

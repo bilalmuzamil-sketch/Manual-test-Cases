@@ -1,0 +1,48 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Stories 2, 6 and 8 (saving with nothing changed)",
+ "title": "Saving with nothing changed: what should happen?",
+ "stem": "When a user saves a value that is already there, what should they see? (1) A renamed color: the pencil is clicked and Enter pressed with the name unchanged. (2) \"Reassign lead technician\" on the List or Tech View, or the Lead Technician field on the work order screen, set to the technician who is already the lead, while that lead has upcoming shifts. (3) A shift note saved with no change.",
+ "options": [
+  {
+   "k": "a",
+   "t": "Nothing changes and nothing is shown: no error, no message, and no \"Move upcoming shifts\" question, as when Save is pressed with the same color.",
+   "rec": true,
+   "why": "it matches the one place the PRD does say it (S2-R4: \"Save with the same pick closes with no message\"), and the move question exists only for a change of lead."
+  },
+  {
+   "k": "b",
+   "t": "The save goes through as a normal change: the usual message shows (for example \"Lead technician changed.\" or \"Note saved.\") and, for the lead, the move question opens.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The PRD says what happens for a changed value in each place: S2-R13 (a name saves with the check button or Enter), S6-R10 and S6-R12 (\"changing the lead when the outgoing lead has upcoming shifts opens 'Move upcoming shifts to [New lead]?'\"), S1-R9 (\"a lead change shows 'Lead technician changed.'\"), S8-R16 (\"A saved shift note shows on the open shift card at once, with 'Note saved.'\"). It says what happens with an unchanged value only for the work order color (S2-R4). Saving an unchanged value is where errors such as \"Nothing to update\" have reached customers before, so we test it in each place. The design draws none of these saves. Our five tests for it wait for your answer.",
+ "where": "PRD v16 S2-R4, S2-R13, S1-R9, S6-R10, S6-R12, S8-R16; design page 6, lead-tech-list board",
+ "waiting": 5,
+ "n": 7,
+ "pictures": [
+  {
+   "src": "img/q07-reassign-lead-menu.png",
+   "board": "lead-tech · lead-tech-list"
+  },
+  {
+   "src": "img/q07-rename-enter.png",
+   "board": "color-list · color-list-default"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S2-30",
+  "S6-38",
+  "S6-39",
+  "S6-40",
+  "S8-25"
+ ]
+}

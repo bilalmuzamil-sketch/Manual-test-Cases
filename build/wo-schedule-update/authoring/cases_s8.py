@@ -189,3 +189,11 @@ C("S8-24", S, "A work order with no time left to schedule still opens the drop c
    ["The drop is not silently ignored: the drop card opens."],
    ['Under Hours the card says how far Hours is over the time left, for example "0.5h over what’s left to schedule" when Hours reads 0.5.']],
   ["S8-R7", "S8-R8", "M19"], ticket="SV-9356", marker=PO_HOLD(6), held=True)
+
+# ---- Rule 147 (14 Dec 2026): saving a note with nothing changed ----------------------------------------------------------------
+C("S8-25", S, "Saving a shift note with nothing changed keeps the note",
+  [SC, WIDE, TZ, techs("A"), cust(), wo(lead="A", lines=1), 'Have a shift for § Tech A on this work order tomorrow at 12:00 noon, with the note "§ first".'],
+  [SCHED, "Go to tomorrow with the forward arrow next to Today.", "Click the shift to open it.", "Click the note to edit it.", "Click the note's save button."],
+  [["The Schedule opens."], ["Tomorrow shows."], ['The shift card opens showing "§ first".'], ['The note field opens, reading "§ first".'],
+   ["No error toast shows.", 'The card still shows "§ first".']],
+  ["S8-R16"], marker=PO_HOLD(7), held=True)

@@ -4125,6 +4125,282 @@
   "held": false
  },
  {
+  "key": "S2-29",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 2: Change color - pick, rename, order",
+  "title": "Choosing No color takes a work order's color away",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-S2-29 Customer\".",
+   "Have a work order for \"WSR-S2-29 Customer\" in Approved status with 2 approved lines (\"WSR-S2-29 Line 1\", \"WSR-S2-29 Line 2\"), with no lead technician, colored Red (set with Change color)."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S2-29 Customer\" in Search.",
+   "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
+   "Click \"Change color\".",
+   "Click \"No color\".",
+   "Click Save.",
+   "Reload the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the work order of \"WSR-S2-29 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Red carries the check."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The check moves to \"No color\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A toast reads \"Color updated.\"",
+     "The dialog closes.",
+     "The row has no colored stripe and no tint."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row still has no stripe and no tint after the reload."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13651, SV-13652, S2-R2, S2-R3, S2-R4, M1, S1-R2, CC-NOROW",
+  "pictures": [],
+  "basis": [
+   "S2-R2",
+   "S2-R3",
+   "S2-R4",
+   "M1",
+   "S1-R2",
+   "CC-NOROW"
+  ],
+  "held": false
+ },
+ {
+  "key": "S2-30",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 2: Change color - pick, rename, order",
+  "title": "Saving a renamed color with its name unchanged keeps the name",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-S2-30 Customer\".",
+   "Have a work order for \"WSR-S2-30 Customer\" in Approved status with 2 approved lines (\"WSR-S2-30 Line 1\", \"WSR-S2-30 Line 2\"), with no lead technician, colored Purple (set with Change color).",
+   "Rename Purple to \"WSR-S2-30 Parts ordered\" in the Change color list."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S2-30 Customer\" in Search.",
+   "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
+   "Click \"Change color\".",
+   "Click the pencil on the \"WSR-S2-30 Parts ordered\" row.",
+   "Press Enter.",
+   "Click Cancel."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the work order of \"WSR-S2-30 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Purple row reads \"WSR-S2-30 Parts ordered\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The name field opens, filled with \"WSR-S2-30 Parts ordered\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The row reads \"WSR-S2-30 Parts ordered\".",
+     "No error toast and no message show."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The dialog closes.",
+     "The row still shows a purple stripe."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "refs": "SV-13652, S2-R13, S2-R12",
+  "pictures": [],
+  "basis": [
+   "S2-R13",
+   "S2-R12"
+  ],
+  "held": true
+ },
+ {
+  "key": "S2-31",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 2: Change color - pick, rename, order",
+  "title": "Dropping a color back in its own place leaves the order as it was",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-S2-31 Customer\".",
+   "Have a work order for \"WSR-S2-31 Customer\" in Approved status with 2 approved lines (\"WSR-S2-31 Line 1\", \"WSR-S2-31 Line 2\"), with no lead technician.",
+   "Make sure the color order is the default: open \"Change color\" on any work order and, if a \"Reset order\" link shows, click it.",
+   "Make sure no color has been renamed at this location: every color in the Change color list shows its plain name (Blue, Green, Red and so on)."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S2-31 Customer\" in Search.",
+   "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
+   "Click \"Change color\".",
+   "Press and hold the handle of the Red row.",
+   "Move the pointer a little up and back down over the Red row's own place, still holding the button.",
+   "Release the mouse button."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the work order of \"WSR-S2-31 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The list reads Blue, Green, Red, Yellow, Purple, Orange, Pink, Gray, Brown, Light Blue, then No color.",
+     "No \"Reset order\" link shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Red row is picked up."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Red row is back over its own place, third in the list."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The list still reads Blue, Green, Red, Yellow, Purple, Orange, Pink, Gray, Brown, Light Blue, then No color.",
+     "No \"Reset order\" link shows.",
+     "No error toast shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13652, S2-R6, S2-R9, S2-R10",
+  "pictures": [],
+  "basis": [
+   "S2-R6",
+   "S2-R9",
+   "S2-R10"
+  ],
+  "held": false
+ },
+ {
   "key": "S3-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 3: Color column and sort",
@@ -5432,11 +5708,15 @@
   "title": "In a narrow window Board View keeps its Sort By button",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View and Work orders → Create & Edit, at the test location.",
-   "Use a browser window narrower than 1024 px wide but wide enough for Board View's narrow layout."
+   "Use a browser window narrower than 1024 px wide but wide enough for Board View's narrow layout.",
+   "Have a customer named \"WSR-S4-11 Customer\".",
+   "Have two work orders for \"WSR-S4-11 Customer\" in Approved status, one colored Red and one colored Blue (set with Change color)."
   ],
   "steps": [
    "Open Work Orders.",
-   "Click the All tab."
+   "Click the All tab.",
+   "Type \"WSR-S4-11 Customer\" in Search.",
+   "Click the Sort By button (two arrows) at the right of the toolbar."
   ],
   "expected": [
    {
@@ -5448,7 +5728,20 @@
    {
     "step": 2,
     "results": [
-     "A Sort By button shows on the narrow layout, with its sort choices, and no Color choice is added to it."
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Only the two work orders of \"WSR-S4-11 Customer\" show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Sort By menu opens with its sort choices.",
+     "No Color choice is in it."
     ]
    }
   ],
@@ -5604,7 +5897,7 @@
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
-   "Use a location where nobody has changed the Sync colors with work orders setting since the release (for example a new test location)."
+   "Use a location where nobody has ever changed the Sync colors with work orders setting (for example a new test location)."
   ],
   "steps": [
    "Click Schedule in the top menu.",
@@ -7803,6 +8096,192 @@
    "EH-S5-1"
   ],
   "held": false
+ },
+ {
+  "key": "S5-29",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 5: Schedule - Sync colors with work orders",
+  "title": "With Sync on re-picking a shift's own color brings its work order in step",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a customer named \"WSR-S5-29 Customer\".",
+   "Have a technician \"WSR-S5-29 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S5-29 Customer\" in Approved status with 1 approved line (\"WSR-S5-29 Line 1\"), led by \"WSR-S5-29 Tech A\", colored Blue (set with Change color).",
+   "Make sure \"Sync colors with work orders\" is off in the Schedule's View options at this location.",
+   "Have shifts for this work order on WSR-S5-29 Tech A's Schedule row, each booked for the entire work order at 12:00 noon, on these days: tomorrow and the day after tomorrow, each colored Red with the shift's color list.",
+   "After the shifts above exist, turn \"Sync colors with work orders\" on in the Schedule's View options."
+  ],
+  "steps": [
+   "Click Schedule in the top menu.",
+   "Go to tomorrow with the forward arrow next to Today.",
+   "Click the work order's shift to open it.",
+   "Open the shift's color list.",
+   "Pick Red.",
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S5-29 Customer\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Schedule opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Tomorrow shows: the shift is Red."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The shift card opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The color list opens with Red picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "No error toast shows.",
+     "The shift is still Red."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order's row shows a red stripe: picking the shift's color again set the work order to Red."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
+  "refs": "SV-13655, S5-R5, S5-R12",
+  "pictures": [],
+  "basis": [
+   "S5-R5",
+   "S5-R12"
+  ],
+  "held": true
+ },
+ {
+  "key": "S5-30",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 5: Schedule - Sync colors with work orders",
+  "title": "With Sync on saving a work order's own color recolors its later shifts",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a customer named \"WSR-S5-30 Customer\".",
+   "Have a technician \"WSR-S5-30 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S5-30 Customer\" in Approved status with 1 approved line (\"WSR-S5-30 Line 1\"), led by \"WSR-S5-30 Tech A\", colored Blue (set with Change color).",
+   "Make sure \"Sync colors with work orders\" is off in the Schedule's View options at this location.",
+   "Have shifts for this work order on WSR-S5-30 Tech A's Schedule row, each booked for the entire work order at 12:00 noon, on these days: tomorrow, colored Red with the shift's color list.",
+   "After the shifts above exist, turn \"Sync colors with work orders\" on in the Schedule's View options."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S5-30 Customer\" in Search.",
+   "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
+   "Click \"Change color\".",
+   "Click Save.",
+   "Click Schedule in the top menu.",
+   "Go to tomorrow with the forward arrow next to Today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the work order of \"WSR-S5-30 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The \"Change color\" dialog opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The dialog closes with no message.",
+     "The row still shows a blue stripe."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Schedule opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Tomorrow's shift for this work order is Blue: saving the work order's color again brought its shift in step."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
+  "refs": "SV-13652, SV-13655, S5-R4, S2-R4",
+  "pictures": [],
+  "basis": [
+   "S5-R4",
+   "S2-R4"
+  ],
+  "held": true
  },
  {
   "key": "S6-01",
@@ -10242,6 +10721,224 @@
   "held": false
  },
  {
+  "key": "S6-38",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 6: Lead technician both ways",
+  "title": "Reassigning the lead to the same technician on the List changes nothing",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a customer named \"WSR-S6-38 Customer\".",
+   "Have technicians \"WSR-S6-38 Tech A\", \"WSR-S6-38 Tech B\": active staff members at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S6-38 Customer\" in Approved status with 2 approved lines (\"WSR-S6-38 Line 1\", \"WSR-S6-38 Line 2\"), led by \"WSR-S6-38 Tech A\".",
+   "Have an upcoming shift for WSR-S6-38 Tech A on this work order tomorrow, at 12:00 noon, each booked for the entire work order."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click List in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S6-38 Customer\" in Search.",
+   "Click the ⋯ in the work order's row (last column; it shows when you point at the row).",
+   "Click \"Reassign lead technician\".",
+   "Pick \"WSR-S6-38 Tech A\".",
+   "Click Schedule in the top menu.",
+   "Go to tomorrow with the forward arrow next to Today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The List shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the work order of \"WSR-S6-38 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The list of technicians opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "No question about upcoming shifts opens.",
+     "No error toast shows.",
+     "The row's lead technician still reads \"WSR-S6-38 Tech A\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Schedule opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Tomorrow's shift for this work order is still on WSR-S6-38 Tech A's row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "refs": "SV-13651, SV-13656, S6-R10, S1-R9",
+  "pictures": [],
+  "basis": [
+   "S6-R10",
+   "S1-R9"
+  ],
+  "held": true
+ },
+ {
+  "key": "S6-39",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 6: Lead technician both ways",
+  "title": "Reassigning the lead to the same technician in Tech View changes nothing",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a customer named \"WSR-S6-39 Customer\".",
+   "Have technicians \"WSR-S6-39 Tech A\", \"WSR-S6-39 Tech B\": active staff members at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S6-39 Customer\" in Approved status with 2 approved lines (\"WSR-S6-39 Line 1\", \"WSR-S6-39 Line 2\"), led by \"WSR-S6-39 Tech A\".",
+   "Have an upcoming shift for WSR-S6-39 Tech A on this work order tomorrow, at 12:00 noon, each booked for the entire work order."
+  ],
+  "steps": [
+   "Open Work Orders.",
+   "Click the All tab.",
+   "Click Tech View in the display switcher at the right of the toolbar.",
+   "Type \"WSR-S6-39 Customer\" in Search.",
+   "Click the ⋯ in the work order's Tech View row (it shows when you point at the row).",
+   "Click \"Reassign lead technician\".",
+   "Pick \"WSR-S6-39 Tech A\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Work Orders screen opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "All work orders are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Tech View shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only the row of \"WSR-S6-39 Customer\" shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row's menu opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The list of technicians opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "No question about upcoming shifts opens.",
+     "No error toast shows.",
+     "The row still sits under WSR-S6-39 Tech A."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "refs": "SV-13656, S6-R12",
+  "pictures": [],
+  "basis": [
+   "S6-R12"
+  ],
+  "held": true
+ },
+ {
+  "key": "S6-40",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 6: Lead technician both ways",
+  "title": "Picking the same lead on the work order screen changes nothing",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View and Schedule → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a customer named \"WSR-S6-40 Customer\".",
+   "Have technicians \"WSR-S6-40 Tech A\", \"WSR-S6-40 Tech B\": active staff members at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S6-40 Customer\" in Approved status with 2 approved lines (\"WSR-S6-40 Line 1\", \"WSR-S6-40 Line 2\"), led by \"WSR-S6-40 Tech A\".",
+   "Have an upcoming shift for WSR-S6-40 Tech A on this work order tomorrow, at 12:00 noon, each booked for the entire work order."
+  ],
+  "steps": [
+   "Open the work order of \"WSR-S6-40 Customer\".",
+   "Open the Lead Technician field.",
+   "Pick \"WSR-S6-40 Tech A\" again."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list of technicians opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "No question about upcoming shifts opens.",
+     "No error toast shows.",
+     "The work order's Lead Technician reads \"WSR-S6-40 Tech A\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "refs": "SV-13656, S6-R10",
+  "pictures": [],
+  "basis": [
+   "S6-R10"
+  ],
+  "held": true
+ },
+ {
   "key": "S7-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 7: Add technician",
@@ -12326,6 +13023,72 @@
   "held": false
  },
  {
+  "key": "S7-23",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 7: Add technician",
+  "title": "A technician added with Add technician can be taken off a line again",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View and Work orders → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-S7-23 Customer\".",
+   "Have technicians \"WSR-S7-23 Tech A\", \"WSR-S7-23 Tech B\": active staff members at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-S7-23 Customer\" in Approved status with 2 approved lines (\"WSR-S7-23 Line 1\", \"WSR-S7-23 Line 2\"), led by \"WSR-S7-23 Tech A\".",
+   "Add \"WSR-S7-23 Tech B\" to the work order with \"Add technician\", so WSR-S7-23 Tech B is on both lines."
+  ],
+  "steps": [
+   "Open the work order of \"WSR-S7-23 Customer\".",
+   "Click WSR-S7-23 Line 1 to open it.",
+   "Click the X on WSR-S7-23 Tech B in Technicians.",
+   "Click Save on the line.",
+   "Look at the technicians on each line."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens.",
+     "WSR-S7-23 Line 1 and WSR-S7-23 Line 2 show WSR-S7-23 Tech B."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The line opens.",
+     "Technicians shows WSR-S7-23 Tech B."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "WSR-S7-23 Tech B is gone from Technicians."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The line closes.",
+     "No error toast shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "WSR-S7-23 Line 1 no longer shows WSR-S7-23 Tech B.",
+     "WSR-S7-23 Line 2 still shows WSR-S7-23 Tech B.",
+     "Lead Technician still reads \"WSR-S7-23 Tech A\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
+  "refs": "SV-13657, S7-R7, S7-R8",
+  "pictures": [],
+  "basis": [
+   "S7-R7",
+   "S7-R8"
+  ],
+  "held": true
+ },
+ {
   "key": "S8-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 8: Schedule improvements",
@@ -13862,6 +14625,68 @@
   "held": true
  },
  {
+  "key": "S8-25",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 8: Schedule improvements",
+  "title": "Saving a shift note with nothing changed keeps the note",
+  "preconditions": [
+   "Sign in as a user whose role has Schedule → View, Schedule → Create & Edit and Work orders → View, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Make sure the location's time zone is set (for example Eastern Time). Every day named below is the location's own date, and every shift starts at 12:00 noon so that no shift sits near midnight.",
+   "Have a technician \"WSR-S8-25 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a customer named \"WSR-S8-25 Customer\".",
+   "Have a work order for \"WSR-S8-25 Customer\" in Approved status with 1 approved line (\"WSR-S8-25 Line 1\"), led by \"WSR-S8-25 Tech A\".",
+   "Have a shift for WSR-S8-25 Tech A on this work order tomorrow at 12:00 noon, with the note \"WSR-S8-25 first\"."
+  ],
+  "steps": [
+   "Click Schedule in the top menu.",
+   "Go to tomorrow with the forward arrow next to Today.",
+   "Click the shift to open it.",
+   "Click the note to edit it.",
+   "Click the note's save button."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Schedule opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Tomorrow shows."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The shift card opens showing \"WSR-S8-25 first\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The note field opens, reading \"WSR-S8-25 first\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "No error toast shows.",
+     "The card still shows \"WSR-S8-25 first\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "refs": "SV-13658, S8-R16",
+  "pictures": [],
+  "basis": [
+   "S8-R16"
+  ],
+  "held": true
+ },
+ {
   "key": "S9-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 9: Dark mode",
@@ -14332,18 +15157,18 @@
   "key": "S10-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
-  "title": "Release day keeps every existing shift's saved color",
+  "title": "Existing shifts keep their saved color once the feature is on staging",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
    "Have a technician \"WSR-S10-1 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
    "Have a customer named \"WSR-S10-1 Customer\".",
    "Have a work order for \"WSR-S10-1 Customer\" in Approved status with 1 approved line (\"WSR-S10-1 Line 1\"), led by \"WSR-S10-1 Tech A\".",
-   "Before the release, have five shifts for WSR-S10-1 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet and Grey (the names the color list used before the release).",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on the week that holds those five shifts and take a screenshot. Save the screenshot."
+   "On staging, before this feature is deployed there, have five shifts for WSR-S10-1 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet and Grey (the names the color list uses before this feature).",
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on the week that holds those five shifts and take a screenshot. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Click Week in the Schedule toolbar.",
    "Go to the week that holds the five shifts.",
@@ -14389,7 +15214,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "SV-13660, S10-R1, S10-N1",
   "pictures": [],
   "basis": [
@@ -14402,7 +15227,7 @@
   "key": "S10-02",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
-  "title": "Seven existing colors draw a step deeper after the release",
+  "title": "Seven existing colors draw a step deeper once the feature is on staging",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
@@ -14410,11 +15235,11 @@
    "Have a technician \"WSR-S10-2 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
    "Have a customer named \"WSR-S10-2 Customer\".",
    "Have a work order for \"WSR-S10-2 Customer\" in Approved status with 1 approved line (\"WSR-S10-2 Line 1\"), led by \"WSR-S10-2 Tech A\".",
-   "Before the release, have seven shifts for WSR-S10-2 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet, Pink, Grey and Cyan.",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on that week and take a screenshot. Save the screenshot."
+   "On staging, before this feature is deployed there, have seven shifts for WSR-S10-2 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet, Pink, Grey and Cyan.",
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on that week and take a screenshot. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Click Week in the Schedule toolbar.",
    "Go to the week that holds the seven shifts.",
@@ -14459,7 +15284,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "SV-13660, S10-R2",
   "pictures": [
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/af361d099853327987ffecbbe3178d81.png"
@@ -14480,12 +15305,12 @@
    "Have a technician \"WSR-S10-3 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
    "Have a customer named \"WSR-S10-3 Customer\".",
    "Have a work order for \"WSR-S10-3 Customer\" in Approved status with 1 approved line (\"WSR-S10-3 Line 1\"), led by \"WSR-S10-3 Tech A\".",
-   "Before the release, have a shift for WSR-S10-3 Tech A on this work order next month at 12:00 noon.",
-   "Make sure nobody at this location ever renamed a color before the release.",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
+   "On staging, before this feature is deployed there, have a shift for WSR-S10-3 Tech A on this work order next month at 12:00 noon.",
+   "Make sure nobody at this location has ever renamed a color.",
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Go to the shift's week.",
    "Click the shift to open it.",
@@ -14538,7 +15363,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "SV-13660, S10-R3",
   "pictures": [],
   "basis": [
@@ -14550,19 +15375,19 @@
   "key": "S10-04",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
-  "title": "A color the shop renamed before the release keeps the shop's name",
+  "title": "A color renamed before the feature reached staging keeps its name",
   "preconditions": [
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
    "Have a technician \"WSR-S10-4 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
    "Have a customer named \"WSR-S10-4 Customer\".",
    "Have a work order for \"WSR-S10-4 Customer\" in Approved status with 1 approved line (\"WSR-S10-4 Line 1\"), led by \"WSR-S10-4 Tech A\".",
-   "Before the release, have a shift for WSR-S10-4 Tech A on this work order next month at 12:00 noon.",
-   "Before the release, rename Teal to \"WSR-S10-4 Ready\" in the Schedule's color names.",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
+   "On staging, before this feature is deployed there, have a shift for WSR-S10-4 Tech A on this work order next month at 12:00 noon.",
+   "On staging, before this feature is deployed there, rename Teal to \"WSR-S10-4 Ready\" in the Schedule's color names.",
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Go to the shift's week.",
    "Click the shift to open it.",
@@ -14614,7 +15439,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "SV-13660, S10-R4",
   "pictures": [],
   "basis": [
@@ -14758,11 +15583,11 @@
    "Have a technician \"WSR-S10-6 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
    "Have a customer named \"WSR-S10-6 Customer\".",
    "Have a work order for \"WSR-S10-6 Customer\" in Approved status with 1 approved line (\"WSR-S10-6 Line 1\"), led by \"WSR-S10-6 Tech A\".",
-   "Before the release, have a shift for WSR-S10-6 Tech A on this work order next month at 12:00 noon, colored Violet.",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open Work Orders, find this work order on the List and take a screenshot of its row. Save the screenshot."
+   "On staging, before this feature is deployed there, have a shift for WSR-S10-6 Tech A on this work order next month at 12:00 noon, colored Violet.",
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open Work Orders, find this work order on the List and take a screenshot of its row. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Open Work Orders.",
    "Click the All tab.",
    "Click List in the display switcher at the right of the toolbar.",
@@ -14814,7 +15639,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "SV-13660, S10-R7, KD-NOBACKFILL, S10-N1",
   "pictures": [],
   "basis": [
@@ -14878,10 +15703,10 @@
    "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
    "Use light mode.",
-   "Before the release reaches the test environment: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the module menu and take a screenshot, then in AccountingHub take a screenshot of the Explore AccountingHub page and of a record showing the \"Won't sync to ShopView\" chip. Save the screenshot."
+   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the module menu and take a screenshot, then in AccountingHub take a screenshot of the Explore AccountingHub page and of a record showing the \"Won't sync to ShopView\" chip. Save the screenshot."
   ],
   "steps": [
-   "Sign in after the release at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
+   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Open the module menu at the top of the screen.",
    "Switch to AccountingHub.",
    "Open the Explore AccountingHub page.",
@@ -14934,7 +15759,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs screenshots taken before the release reaches the test environment; run after the release",
+  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
   "refs": "AH-2",
   "pictures": [
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/3e35ba1b0f1d0432ea7ca689b3d4a479.jpg",
@@ -15287,6 +16112,84 @@
   "held": false
  },
  {
+  "key": "INV-07",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > What must not change",
+  "title": "A work order's color never shows on its Print Work Order page",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View and Work orders → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-INV-7 Customer\".",
+   "Have a technician \"WSR-INV-7 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-INV-7 Customer\" in Approved status with 2 approved lines (\"WSR-INV-7 Line 1\", \"WSR-INV-7 Line 2\"), led by \"WSR-INV-7 Tech A\", colored Red (set with Change color)."
+  ],
+  "steps": [
+   "Open the work order of \"WSR-INV-7 Customer\".",
+   "Click the ⋮ menu at the top right of the work order.",
+   "Click Print Work Order."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The printout shows no red stripe, tint or color name."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
+  "refs": "JTBD-1, OOS-DOCS",
+  "pictures": [],
+  "basis": [
+   "JTBD-1",
+   "OOS-DOCS"
+  ],
+  "held": true
+ },
+ {
+  "key": "INV-08",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > What must not change",
+  "title": "The work order screen of a colored work order shows no color",
+  "preconditions": [
+   "Sign in as a user whose role has Work orders → View and Work orders → Create & Edit, at the test location.",
+   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Have a customer named \"WSR-INV-8 Customer\".",
+   "Have a technician \"WSR-INV-8 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
+   "Have a work order for \"WSR-INV-8 Customer\" in Approved status with 2 approved lines (\"WSR-INV-8 Line 1\", \"WSR-INV-8 Line 2\"), led by \"WSR-INV-8 Tech A\", colored Red (set with Change color)."
+  ],
+  "steps": [
+   "Open the work order of \"WSR-INV-8 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens.",
+     "The work order screen shows no red stripe, tint or color name."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
+  "refs": "JTBD-1",
+  "pictures": [],
+  "basis": [
+   "JTBD-1"
+  ],
+  "held": true
+ },
+ {
   "key": "D-01",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Design — how it looks",
@@ -15329,7 +16232,7 @@
      "The eleven work orders show.",
      "Each colored row has a 4 px stripe at its left edge and a tint of its color, solid to the Customer cell's right edge and fading out by the Asset cell's right edge, as in the attached picture.",
      "Design values (light mode): Blue: stripe #175cd3, tint #e2effe; Green: stripe #107569, tint #e6f4d7; Red: stripe #b42318, tint #fef3f2; Yellow: stripe #92610a, tint #fef0c7; Purple: stripe #6927da, tint #eaddff; Orange: stripe #b93815, tint #fef6ee; Pink: stripe #c11574, tint #fee4e2; Gray: stripe #4b5565, tint #f0f0f1; Brown: stripe #5c3f2c, tint #f6f0eb; Light Blue: stripe #0e7090, tint #ecfdff.",
-     "The No color row has no stripe and no tint: it looks like a row did before the release."
+     "The No color row has no stripe and no tint."
     ]
    }
   ],

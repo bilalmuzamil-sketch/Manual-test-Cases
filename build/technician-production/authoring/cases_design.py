@@ -477,7 +477,7 @@ C("D-90", S, "Design: The menu icon is a wrench and screwdriver",
   OPEN2,
   [["The Reports menu opens.", "Technician Production's menu icon is a wrench and screwdriver, as most of the design's pictures draw it."],
    ["The report opens."]],
-  ["S1-R1", "S1-R2", "DD-ICON"], pics=fig(1, 2, 34), marker=PO_HOLD(1), held=True)
+  ["S1-R1", "S1-R2", "DD-ICON"], pics=fig(2, 3), marker=PO_HOLD(1), held=True)
 C("D-91", S, "Design: At 1,600 px the default columns fit with no sideways scroll",
   [REP, W1600, DEFAULT_COLS] + BASE,
   OPEN2,
@@ -504,11 +504,12 @@ C("D-94", S, "Design: Labor rates starting with a bracket come before an asteris
   OPEN2 + [LR_CHIP],
   OPEN2_R + [['"§ (2025) rate" is listed before "§ ***old rate", as the design orders names that start with a bracket and an asterisk.']],
   ["S5-R12", "DD-ORDER"], pics=fig(15), marker=PO_HOLD(5), held=True)
-C("D-95", S, "Design: The Technician chip has no fill",
-  [REP, DESK],
+C("D-95", S, "Design: With no matching records the Technician chip has no fill",
+  [REP, DESK, "Use a test location where no work order line was marked Complete this month, so the report opens with no rows."],
   OPEN2,
-  OPEN2_R[:1] + [["The Technician chip has no fill (white, with dark text, icon and chevron), unlike the light blue chips beside it, as the "
-                  "design draws it."]],
+  OPEN2_R[:1] + [['The "Technician Production" report opens on the Completed tab and reads "No record matches these filters".',
+                  "The Technician chip has no fill (white, with dark text, icon and chevron), unlike the light blue chips beside it, as the "
+                  "design draws it when no record matches."]],
   ["S5-R1", "DD-CHIP"], pics=fig(2, 42, 43), marker=PO_HOLD(6), held=True)
 C("D-96", S, "Design: In the Summary PDF the Subtotal column is not bold",
   [REP, DESK, DEFAULT_COLS] + BASE,

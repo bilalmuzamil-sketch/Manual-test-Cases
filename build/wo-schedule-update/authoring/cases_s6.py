@@ -295,3 +295,25 @@ NOT_TESTABLE["EH-S6-2"] = ("needs the shift move to fail after the lead has chan
 NOT_TESTABLE["M9"] = NOT_TESTABLE["EH-S6-2"]
 NOT_TESTABLE["EH-S6-3"] = ("needs the shift move to fail after the lead has changed on the work order screen; a manual tester cannot make only the "
                            "second save fail. For the developers' or the automation owner's check.")
+
+# ---- Rule 147 (14 Dec 2026): choosing the lead the work order already has -------------------------------------------------------
+C("S6-38", S, "Reassigning the lead to the same technician on the List changes nothing",
+  [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
+  OL + [ROW_MENU, 'Click "Reassign lead technician".', 'Pick "§ Tech A".', SCHED, TOMORROW],
+  OL_R + [["The row's menu opens."], ["The list of technicians opens."],
+          ["No question about upcoming shifts opens.", "No error toast shows.", 'The row\'s lead technician still reads "§ Tech A".'],
+          ["The Schedule opens."], ["Tomorrow's shift for this work order is still on § Tech A's row."]],
+  ["S6-R10", "S1-R9"], marker=PO_HOLD(7), held=True)
+C("S6-39", S, "Reassigning the lead to the same technician in Tech View changes nothing",
+  [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
+  [OPEN_WO, CLICK_ALL, TECH, SEARCH, TROW_MENU, 'Click "Reassign lead technician".', 'Pick "§ Tech A".'],
+  [["The Work Orders screen opens."], ["All work orders are listed."], ["Tech View shows."], ['Only the row of "§ Customer" shows.'],
+   ["The row's menu opens."], ["The list of technicians opens."],
+   ["No question about upcoming shifts opens.", "No error toast shows.", "The row still sits under § Tech A."]],
+  ["S6-R12"], marker=PO_HOLD(7), held=True)
+C("S6-40", S, "Picking the same lead on the work order screen changes nothing",
+  [WO_SCHED, WIDE, TZ, cust(), techs("A", "B"), wo(lead="A"), upcoming(1)],
+  [OPEN_WO_PAGE, "Open the Lead Technician field.", 'Pick "§ Tech A" again.'],
+  [["The work order opens."], ["The list of technicians opens."],
+   ["No question about upcoming shifts opens.", "No error toast shows.", lead_reads("A")]],
+  ["S6-R10"], marker=PO_HOLD(7), held=True)

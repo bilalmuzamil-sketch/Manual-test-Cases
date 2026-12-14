@@ -1,5 +1,5 @@
 """Story 5 - Schedule: Sync colors with work orders (SV-13655)."""
-from wsr_lib import C, fig, NOT_TESTABLE
+from wsr_lib import C, fig, NOT_TESTABLE, PO_HOLD
 from common import *
 
 S = "S5"
@@ -17,7 +17,7 @@ OPEN_SHIFT = "Click the work order's shift to open it."
 COLOR_LIST = "Open the shift's color list."
 
 C("S5-01", S, "View options has Sync colors with work orders, off at a location never changed",
-  [ALL, WIDE, "Use a location where nobody has changed the Sync colors with work orders setting since the release (for example a new test location)."],
+  [ALL, WIDE, "Use a location where nobody has ever changed the Sync colors with work orders setting (for example a new test location)."],
   [SCHED, VIEWOPT],
   [["The Schedule opens."],
    ['View options shows a toggle "Sync colors with work orders" with the caption "Changing a color on the schedule or on a work order updates the other."',
@@ -240,3 +240,20 @@ NOT_TESTABLE["EH-S5-2"] = ("needs the shift recolor to fail after the work order
                            "cannot make only the second save fail. For the developers' or the automation owner's check.")
 NOT_TESTABLE["EH-S5-3"] = ("needs the location's Sync setting to fail to load while the Schedule loads; a manual tester cannot make only that read "
                            "fail. For the developers' or the automation owner's check.")
+
+# ---- Rule 147 (14 Dec 2026): saving the color that is already set, with Sync on ------------------------------------------------
+C("S5-29", S, "With Sync on re-picking a shift's own color brings its work order in step",
+  [ALL, WIDE, TZ, cust(), techs("A"), WO1("colored Blue (set with Change color)"), sync(False),
+   shifts("tomorrow and the day after tomorrow, each colored Red with the shift's color list"), SYNC_ON_AFTER],
+  [SCHED, "Go to tomorrow with the forward arrow next to Today.", OPEN_SHIFT, COLOR_LIST, "Pick Red.", OPEN_WO, CLICK_ALL, LIST, SEARCH],
+  [["The Schedule opens."], ["Tomorrow shows: the shift is Red."], ["The shift card opens."], ["The color list opens with Red picked."],
+   ["No error toast shows.", "The shift is still Red."], ["The Work Orders screen opens."], ["All work orders are listed."], ["The List shows."],
+   ["The work order's row shows a red stripe: picking the shift's color again set the work order to Red."]],
+  ["S5-R5", "S5-R12"], marker=PO_HOLD(8), held=True)
+C("S5-30", S, "With Sync on saving a work order's own color recolors its later shifts",
+  [ALL, WIDE, TZ, cust(), techs("A"), WO1("colored Blue (set with Change color)"), sync(False),
+   shifts("tomorrow, colored Red with the shift's color list"), SYNC_ON_AFTER],
+  OPEN_LIST + [SAVE, SCHED, "Go to tomorrow with the forward arrow next to Today."],
+  OPEN_LIST_R + [["The dialog closes with no message.", "The row still shows a blue stripe."], ["The Schedule opens."],
+                 ["Tomorrow's shift for this work order is Blue: saving the work order's color again brought its shift in step."]],
+  ["S5-R4", "S2-R4"], marker=PO_HOLD(8), held=True)

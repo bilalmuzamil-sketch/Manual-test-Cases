@@ -5,8 +5,9 @@ from common import *
 S = "INV"
 SAME = ("Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same "
         "dates, and screenshot both.")
-BEFORE = ("Before the release reaches the test environment, as this same user at this same location, with the same app time-zone "
+BEFORE = ("On staging, before this feature is deployed to staging, as this same user at this same location, with the same app time-zone "
           "setting and browser time zone, open {r} for last month and screenshot it (every row and the totals).")
+AFTER = "Run the steps below on staging, after this feature is deployed to staging."
 SIDE = "Open the before screenshot side by side with the report."
 SHOT = "Take a screenshot of the report and keep both screenshots together."
 SHOT_R = ["Both screenshots are saved for the record."]
@@ -22,17 +23,17 @@ for n, (rep, extra) in enumerate([("Technician Efficiency", "Its columns, figure
                                   ("Sales By Customer", "Its columns, figures and totals"),
                                   ("Technician Utilization", "Its columns, figures and totals"),
                                   ("Sales By Representative", "Its columns, figures and totals")], start=2):
-    C(f"INV-0{n}", S, f"{rep} shows the same figures after the release",
-      [REP_ALL, DESK, BEFORE.format(r=rep)],
+    C(f"INV-0{n}", S, f"{rep} shows the same figures once the feature is on staging",
+      [REP_ALL, DESK, BEFORE.format(r=rep), AFTER],
       [MENU, f"Click {rep}.", 'Set its date to "Last month".', SIDE, SHOT],
       [["The Reports menu opens."], [f"{rep} opens."], [f"{rep} shows last month."],
-       [f"{extra} match the screenshot taken before the release, row for row."], SHOT_R],
+       [f"{extra} match the screenshot taken on staging before the feature was deployed there, row for row."], SHOT_R],
       ["NO-OTHER", "RO"], marker=PRE_REL)
-C("INV-06", S, "Timesheet Activities shows the same records after the release",
-  [REP_ALL, DESK, BEFORE.format(r="Reports → Timesheet Activities")],
+C("INV-06", S, "Timesheet Activities shows the same records once the feature is on staging",
+  [REP_ALL, DESK, BEFORE.format(r="Reports → Timesheet Activities"), AFTER],
   [MENU, "Click Timesheet Activities.", 'Set its date to "Last month".', SIDE, SHOT],
   [["The Reports menu opens."], ["Timesheet Activities opens."], ["Timesheet Activities shows last month."],
-   ["Its rows and totals match the screenshot taken before the release."], SHOT_R],
+   ["Its rows and totals match the screenshot taken on staging before the feature was deployed there."], SHOT_R],
   ["NO-OTHER", "RO"], marker=PRE_REL)
 C("INV-07", S, "Tech time with clocked lines only matches Technician Efficiency's hours",
   [REP_ALL, DESK, SAME, techs("Ana"), cust(),

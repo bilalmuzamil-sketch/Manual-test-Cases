@@ -1,0 +1,38 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 7 (Add technician)",
+ "title": "\"No per-line technician cap\" and \"at most 50 technicians\"",
+ "stem": "The PRD says Add technician has no per-line technician cap, and also that a line can hold at most 50 technicians. Is 50 the line's own limit, so both are true?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes. 50 is the line's own limit; Add technician adds no lower cap of its own, and a save past 50 is refused with \"A line can have at most 50 technicians.\"",
+   "rec": true,
+   "why": "the Key Decision says Add technician \"follows the line's own roster rule\", and S7-E4 gives that rule; our test already follows S7-E4."
+  },
+  {
+   "k": "b",
+   "t": "No. There is no limit at all; the 50 rule should be removed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Key Decisions: \"Add technician is multi-select with one save, and has no per-line technician cap: it follows the line's own roster rule.\" S7-R7: \"There is no per-line technician cap.\" S7-E4: \"A line can hold at most 50 technicians; a save that would pass that is refused with 'A line can have at most 50 technicians.'\" The words disagree, although the decision's reason makes them fit. We ask every time a decision and a requirement read differently. Our test follows S7-E4 and is not on hold.",
+ "where": "PRD v16 Key Decisions, S7-R7, S7-E4, section 8 M14; design page 7, add-tech-window board",
+ "waiting": 0,
+ "n": 11,
+ "pictures": [
+  {
+   "src": "img/q11-add-technician-window.png",
+   "board": "add-tech · add-tech-window"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": []
+}

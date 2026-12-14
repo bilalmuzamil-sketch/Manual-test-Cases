@@ -1,5 +1,5 @@
 """Story 2 - Change color: pick, rename, order (SV-13652)."""
-from wsr_lib import C, fig
+from wsr_lib import C, fig, PO_HOLD
 from common import *
 
 S = "S2"
@@ -207,3 +207,27 @@ C("S2-28", S, "A color change, a rename and a reorder add no work order history"
                 ["The work order opens."],
                 ["The last history entry is still the one you noted: no entry was added for the color change, the rename or the reorder."]],
   ["KD-HISTORY"])
+
+# ---- Rule 147 (14 Dec 2026): a way back, and saving with nothing changed --------------------------------------------------------
+C("S2-29", S, "Choosing No color takes a work order's color away",
+  [RENAMER, WIDE, cust(), wo("colored Red (set with Change color)")],
+  OPEN + ['Click "No color".', SAVE, RELOAD],
+  OPEN_R[:5] + [["Red carries the check."], ['The check moves to "No color".'],
+                ['A toast reads "Color updated."', "The dialog closes.", "The row has no colored stripe and no tint."],
+                ["The row still has no stripe and no tint after the reload."]],
+  ["S2-R2", "S2-R3", "S2-R4", "M1", "S1-R2", "CC-NOROW"])
+C("S2-30", S, "Saving a renamed color with its name unchanged keeps the name",
+  [RENAMER, WIDE, cust(), wo("colored Purple (set with Change color)"), 'Rename Purple to "§ Parts ordered" in the Change color list.'],
+  OPEN + ['Click the pencil on the "§ Parts ordered" row.', "Press Enter.", "Click Cancel."],
+  OPEN_R[:5] + [['The Purple row reads "§ Parts ordered".'], ['The name field opens, filled with "§ Parts ordered".'],
+                ['The row reads "§ Parts ordered".', "No error toast and no message show."],
+                ["The dialog closes.", "The row still shows a purple stripe."]],
+  ["S2-R13", "S2-R12"], marker=PO_HOLD(7), held=True)
+C("S2-31", S, "Dropping a color back in its own place leaves the order as it was",
+  [RENAMER, WIDE, cust(), wo(), ORDER_DEFAULT, NAMES_DEFAULT],
+  OPEN + ["Press and hold the handle of the Red row.", "Move the pointer a little up and back down over the Red row's own place, still holding the button.",
+          "Release the mouse button."],
+  OPEN_R[:5] + [[f"The list reads {DEFAULT_ORDER}, then No color.", 'No "Reset order" link shows.'], ["The Red row is picked up."],
+                ["The Red row is back over its own place, third in the list."],
+                [f"The list still reads {DEFAULT_ORDER}, then No color.", 'No "Reset order" link shows.', "No error toast shows."]],
+  ["S2-R6", "S2-R9", "S2-R10"])

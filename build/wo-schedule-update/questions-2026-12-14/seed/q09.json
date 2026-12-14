@@ -1,0 +1,40 @@
+{
+ "area": "Work Order / Scheduler Relationship",
+ "story": "Story 7 (Add technician)",
+ "title": "How does a shop undo Add technician?",
+ "stem": "\"Add technician\" puts one or more technicians on every open line in one save, and its message has no Undo. If the wrong technician was added, how does the shop take them off again?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Line by line on the work order screen, as today: open each line and remove the technician from Technicians.",
+   "rec": true,
+   "why": "it needs nothing new, and the PRD keeps line assignment rules as they are; we will test it."
+  },
+  {
+   "k": "b",
+   "t": "An Undo on the \"Added … to N lines.\" message, which takes them off every line they were added to.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S7-R7: \"Confirm adds the checked technicians to every open line they are not on, in the order they were checked.\" Message M10 (\"Added [Who] to 1 line.\" / \"Added [Who] to [N] lines.\") is a success toast with no Undo, and no requirement names a way back. Every change that cannot be reversed is something we ask about before release. Our test for the way back waits for your answer.",
+ "where": "PRD v16 S7-R7, S7-R8, section 8 M10; design page 7, add-tech-confirm board",
+ "waiting": 1,
+ "n": 9,
+ "pictures": [
+  {
+   "src": "img/q09-add-technician-saved.png",
+   "board": "add-tech · add-tech-confirm"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "S7-23"
+ ]
+}

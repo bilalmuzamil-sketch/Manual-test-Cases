@@ -36,7 +36,7 @@ C("D-01", S, "Design: List rows show a 4 px color stripe and a fading tint",
                    "Each colored row has a 4 px stripe at its left edge and a tint of its color, solid to the Customer cell's right edge and "
                    "fading out by the Asset cell's right edge, as in the attached picture.",
                    f"Design values (light mode): {LIGHTS}.",
-                   "The No color row has no stripe and no tint: it looks like a row did before the release."]],
+                   "The No color row has no stripe and no tint."]],
   ["S1-R1", "S1-R2", "CC-LIST", "CC-NOROW"] + ["CC-" + c.upper().replace(" ", "") for c in COLORS], pics=F(1, 2))
 C("D-02", S, "Design: The List row ⋯ menu lists its four items in order",
   [WO_EDIT, WIDE, LIGHT, techs("A"), cust(), wo(lead="A")],
