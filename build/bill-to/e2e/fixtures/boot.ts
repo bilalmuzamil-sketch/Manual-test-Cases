@@ -321,6 +321,25 @@ export async function selectWorkplace(ctx: BrowserContext): Promise<string> {
   });
   if (c.status() !== 200) throw new Error(`could not switch to "${pick.name}" (HTTP ${c.status()})`);
   process.env.BT_WORKPLACE_ID = String(pick.id); // the API helpers (fixtures/api.ts) send it as x-location-id
+  /**
+   * 🔴 THE ACTIVE LOCATION LIVES IN THE BROWSER, NOT ONLY ON THE SERVER (15 Dec 2026, L0859).
+   * The app's own sign-in (usePostLogin → locationService.updateUserWorkplaceData) writes
+   * `location`, `timezone`, `country_code` and `current_shop_id` to localStorage, JSON-encoded.
+   * The change-location call above only tells the SERVER. Without the browser half,
+   * `useLocation()` starts as null and the deposit window's "Collect In Portal" stays greyed out
+   * with "No active location. Reload and pick a location before collecting in the portal."
+   * (app/src/components/ts/billing/CreateDepositDialog.vue). A real user who signed in has these
+   * four values, so writing them here rebuilds the real signed-in state, not a made-up one.
+   */
+  await ctx.addInitScript(([id, tz, cc, shop]: [string, string, string, string]) => {
+    try {
+      localStorage.setItem('location', JSON.stringify(id));
+      localStorage.setItem('timezone', JSON.stringify(tz));
+      localStorage.setItem('country_code', JSON.stringify(cc));
+      localStorage.setItem('current_shop_id', JSON.stringify(shop));
+    } catch { /* storage unavailable */ }
+  }, [String(pick.id), String(pick.timezone || ''), String(pick.country_code || 'CA'),
+    String(pick.shop_id || '')] as any);
   return String(pick.name);
 }
 

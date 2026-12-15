@@ -1,0 +1,6 @@
+Passed (re-tested on the QA site sv12289 and its customer portal, 15 Dec 2026, after the fix for SV-14102 https://shopview.atlassian.net/browse/SV-14102). New record made for this run: work order S12289-20651 for "BT-S16-3 Fleet", billed to "BT-S16-3 Payer".
+- Title: the "invoice created" email goes to the payer's portal contact, not the work customer's → Verified/Passed (Screenshots 2, 3, 4)
+- Step 1: the Finance tab shows "Create Invoice" (Bill To: BT-S16-3 Payer) → Verified/Passed (Screenshot 1)
+- Step 2: clicking "Create Invoice" creates the invoice (the payment window that opens lists S12289-20651, $150.00) → Verified/Passed (Screenshot 2)
+- Step 3: "BT-S16-3 Payer Contact" received "New Invoice Ready" for S12289-20651, 9 seconds later → Verified/Passed (Screenshot 3)
+- Step 4: "BT-S16-3 Fleet Contact" received no "New Invoice Ready" for S12289-20651 (its last ones are from 14 Dec, before the fix) → Verified/Passed (Screenshot 4)

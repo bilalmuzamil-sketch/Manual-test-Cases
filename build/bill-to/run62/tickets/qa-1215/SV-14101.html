@@ -1,0 +1,19 @@
+<p><strong>→ QA Status: Passed</strong></p>
+<p>Retested on the QA site <a href="https://sv12289.qa.shopview.com">https://sv12289.qa.shopview.com</a> (build v26.50.1-896bd82) and its customer portal <a href="https://shopview-portal-feature-branch-xn74b9.laravel.cloud">portal-1</a> (branch SV-12318-bill-to-customer-portal, 6b96c21), 15 Dec 2026.</p>
+<ol>
+<li><p>The payer's portal contact ("BT-S16-1 Payer Contact") now sees the invoice billed to it (S12289-20286, $150.00) with "Pay Now", and "Pay Now" opens the $150.00 payment form. It sees no other job. (PASSED)</p></li>
+</ol>
+<figure data-type="media-single" data-layout="full-width" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="3f490235-ffe1-4a32-8cf9-aa9e65d7ff81" data-collection="upload-user-collection-1343233018" data-file-name="Screenshot-3-invoice.png"></div></figure>
+<ol start="2">
+<li><p>The work customer's contact ("BT-S16-2 Fleet Contact") sees invoices billed to someone else read-only: "Billed to &lt;payer&gt;" in place of the Pay button, a long name with no spaces stays inside the invoice, and the characters &amp; ' &lt; &gt; show as typed. (PASSED)</p></li>
+</ol>
+<figure data-type="media-single" data-layout="full-width" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="c366c3a2-0836-4d50-9f51-f4884e7559f0" data-collection="upload-user-collection-1343233018" data-file-name="Screenshot-2-inv-S12289-20292.png"></div></figure>
+<ol start="3">
+<li><p>"Pay several" for the payer's contact includes the invoice billed to it plus its own ($150.00 + $40.00 = $190.00) and not the work customer's own invoice; for the work customer's contact it offers only its own $60.00 invoice. (PASSED)</p></li>
+</ol>
+<figure data-type="media-single" data-layout="full-width" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="63e38319-01f1-4438-b194-842dcb1abb7c" data-collection="upload-user-collection-1343233018" data-file-name="Screenshot-2-several.png"></div></figure>
+<ol start="4">
+<li><p>A deposit's reference number and memo are hidden on the portal invoice for both contacts; the shop's admin still sees both on the deposit's own page. (PASSED)</p></li>
+</ol>
+<figure data-type="media-single" data-layout="full-width" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="68c1469f-ce7f-4c2c-8608-45f008cd82b4" data-collection="upload-user-collection-1343233018" data-file-name="Screenshot-4-fleet-invoice.png"></div></figure>
+<p>Test run: <a href="https://tms.shopview.com/runs/62">TMS run 62</a>, tests 296798, 296801, 296802, 587674 (each with all its annotated screenshots).</p>

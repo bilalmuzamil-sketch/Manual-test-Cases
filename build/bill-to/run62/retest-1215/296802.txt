@@ -1,0 +1,7 @@
+Passed (re-tested on the customer portal of the QA site sv12289, 15 Dec 2026, after the fix for SV-14101 https://shopview.atlassian.net/browse/SV-14101).
+- Title: the work customer's contact sees invoices billed to someone else read-only and can pay only its own → Verified/Passed (Screenshots 1, 2, 3, 4)
+- Step 1: the portal opens for "BT-S16-2 Fleet Contact" → Verified/Passed (Screenshot 1)
+- Step 2: work order BT-S16-2-1's invoice is read-only: it reads "Billed to BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest" and has no "Pay" button; the long name stays inside the invoice (nothing covered, nothing past the edge) → Verified/Passed (Screenshot 2)
+- Step 3: work order BT-S16-2-2's invoice is read-only with "Billed to BT-S16-2 A&B O'Neil <Parts> & Sons", characters exactly as typed, no "Pay" button → Verified/Passed (Screenshot 3)
+- Step 4: paying several at once offers only work order BT-S16-2-3's $60.00 invoice ("1 invoice selected · $60.00"); the $150.00 and $90.00 invoices are not included → Verified/Passed (Screenshot 4)
+- Before the fix (10 Dec) all three invoices showed "Pay Now".

@@ -1,0 +1,7 @@
+Passed (re-tested on the customer portal of the QA site sv12289, 15 Dec 2026, after the fix for SV-14101 https://shopview.atlassian.net/browse/SV-14101).
+- Title: the payer's portal contact can pay the invoice billed to it and sees no other job → Verified/Passed (Screenshots 1, 2, 3, 4)
+- Step 1: the portal opens for "BT-S16-1 Payer Contact" → Verified/Passed (Screenshot 1)
+- Step 2: work order BT-S16-1-1's invoice (S12289-20286) is listed; work order BT-S16-1-2's invoice (S12289-20287) is not listed, and "BT-S16-1 Other Unit" is not shown under Assets → Verified/Passed (Screenshots 1, 2)
+- Step 3: the $150.00 invoice opens with a "Pay Now" button and no "Billed to" line → Verified/Passed (Screenshot 3)
+- Step 4: "Pay Now" opens the payment form for $150.00 (not paid) → Verified/Passed (Screenshot 4)
+- Before the fix (10 Dec) this payer contact saw no invoice at all.

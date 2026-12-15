@@ -1,0 +1,5 @@
+Passed (re-tested on the customer portal of the QA site sv12289, 15 Dec 2026, after the fix for SV-14101 https://shopview.atlassian.net/browse/SV-14101).
+- Title: the payer's portal contact pays several invoices at once, including the one for the other customer's work → Verified/Passed (Screenshots 1, 2)
+- Step 1: the portal opens for "BT-S16-7 Payer Contact"; its list shows work order BT-S16-7-1's $150.00 invoice (billed to it) and BT-S16-7-2's $40.00 invoice (its own) → Verified/Passed (Screenshot 1)
+- Step 2: ticking every invoice offered gives "2 invoices selected · $190.00" ($150.00 + $40.00); work order BT-S16-7-3's $70.00 invoice is not offered → Verified/Passed (Screenshot 2)
+- Before the fix (10 Dec) only the $40.00 invoice could be chosen.

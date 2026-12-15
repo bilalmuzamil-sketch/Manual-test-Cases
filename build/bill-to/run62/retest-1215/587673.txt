@@ -1,0 +1,6 @@
+Passed (re-tested on the QA site sv12289 and its customer portal, 15 Dec 2026, after the fix for SV-14102 https://shopview.atlassian.net/browse/SV-14102). New records made for this run: "BT-S16-10 Payer R8323" (no contacts) and work order S12289-20652 for "BT-S16-3 Fleet" billed to it (the example the test names).
+- Title: a Bill To with no portal contacts means no "invoice created" email goes to anyone → Verified/Passed (Screenshot 3)
+- Step 1: the Finance tab shows "Create Invoice" (Bill To: BT-S16-10 Payer R8323) → Verified/Passed (Screenshot 1)
+- Step 2: clicking "Create Invoice" creates the invoice (the payment window that opens lists S12289-20652, $150.00) → Verified/Passed (Screenshot 2)
+- Step 3: more than two minutes later, "BT-S16-3 Fleet Contact" (the work customer's portal contact) has no "New Invoice Ready" for S12289-20652 → Verified/Passed (Screenshot 3)
+- Proof the mailbox was receiving: the same minute, the payer contact of test 296803 received its "New Invoice Ready" email.

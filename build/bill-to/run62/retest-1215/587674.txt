@@ -1,0 +1,6 @@
+Passed (re-tested on the customer portal of the QA site sv12289, 15 Dec 2026, after the fix for SV-14101 https://shopview.atlassian.net/browse/SV-14101). Example record used: work order S12289-20331 ("BT-S16-3 Fleet" billed to "BT-S16-3 Payer", $20.00 check deposit).
+- Title: the portal invoice hides the deposit's reference number and memo from everyone; the shop's admin sees them on the deposit's own page → Verified/Passed (Screenshots 1–6)
+- Step 1: as "BT-S16-3 Payer Contact" the invoice opens and shows the $20.00 deposit, but not "CHK-1611" and not "ZZ deposit memo 1611" → Verified/Passed (Screenshots 1, 2)
+- Step 2: as "BT-S16-3 Fleet Contact" the invoice is read-only ("Billed to BT-S16-3 Payer", no Pay button) and shows neither "CHK-1611" nor the memo → Verified/Passed (Screenshots 3, 4)
+- Step 3: in ShopView → initials → Customer Portal → Deposits, the deposit DEP-5097's own page shows "Reference CHK-1611" and "Memo ZZ deposit memo 1611" → Verified/Passed (Screenshots 5, 6)
+- Before the fix (14 Dec) the payer contact could not open this invoice at all.

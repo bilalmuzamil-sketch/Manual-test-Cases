@@ -1,0 +1,13 @@
+Passed (re-tested on the QA site sv12289 and its customer portal, 15 Dec 2026, after the fix for SV-14105 https://shopview.atlassian.net/browse/SV-14105). New record made for this run: work order S12289-20658 for "BT-S16-4 Fleet", Approved, billed to "BT-S16-4 Payer".
+- Title: a deposit link paid after the Bill To changed is refused and records nothing → Verified/Passed (Screenshots 7, 8)
+- Step 1: the Finance tab shows no deposit → Verified/Passed (Screenshot 1)
+- Step 2: "Add Deposit", 25.00, "Collect In Portal" opens the portal's "Collect a deposit" window for S12289-20658 while "BT-S16-4 Payer" is the Bill To → Verified/Passed (Screenshots 2, 3)
+- Step 3: the "Bill To" field reads "BT-S16-4 Payer" → Verified/Passed (Screenshot 4)
+- Step 4: the list opens; the field is not locked → Verified/Passed (Screenshot 5)
+- Step 5: the "Bill To" field reads "BT-S16-4 New Payer" → Verified/Passed (Screenshot 6)
+- Step 6: back in the portal, "Continue online" shows the payment for a total of $25.00 → Verified/Passed (Screenshot 7)
+- Step 7: the payment is refused with "This work order is now billed to another customer. Contact the shop." and no payment confirmation shows → Verified/Passed (Screenshot 7)
+- Step 8: no $25.00 deposit is listed on the Finance tab → Verified/Passed (Screenshot 8)
+
+Note:
+- The refusal now appears as soon as "Continue to checkout" is clicked, before the card page opens, so no card details are typed and nothing is charged. The requirement asks for the deposit to be refused before any charge (PRD v33, S16-R7), so this is the intended behaviour. (Screenshot 7)
