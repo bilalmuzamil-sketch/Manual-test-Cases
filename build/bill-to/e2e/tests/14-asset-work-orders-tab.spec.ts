@@ -19,7 +19,8 @@ async function outside(q: Page) { await q.mouse.click(1000, 700); await q.waitFo
 async function statusImported(q: Page) { await q.locator('main').getByText(/Status/).first().click(); await q.waitForTimeout(1500); await panel(q).getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await outside(q); }
 const chipDisabled = (q: Page) => chip(q).evaluate((e) => { let x: HTMLElement | null = e as HTMLElement; for (let i = 0; i < 5 && x; i++) { if (x.getAttribute('aria-disabled') === 'true' || /disabled/.test(x.className)) return true; x = x.parentElement; } return false; });
 // 15 Dec 2026: the search box now sits behind a "Search" button and the Customer options are checkboxes (role=checkbox, first = "All customers")
-async function toolbarOneLine(q: Page) { const ls = [q.locator('main button:visible').filter({ hasText: /^\s*Search\s*$/ }).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+// The buttons carry icon ligatures in their text ("searchSearch", "addNew"), so they are found by accessible name, not by text.
+async function toolbarOneLine(q: Page) { const m = q.locator('main'); const ls = [m.getByRole('button', { name: 'Search', exact: true }).first(), m.getByRole('button', { name: 'Status', exact: true }).first(), m.getByRole('button', { name: /^Customer:/ }).first(), m.getByRole('button', { name: 'New', exact: true }).first()];
   const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
 /** An asset first owned by `prev` (one work order), then moved to `owner` (one newer work order). */
 async function history(s: any, prev: string, owner: string, unit: string, payer?: string) {

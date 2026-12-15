@@ -18,23 +18,26 @@ async function tab(page: Page, id: string, t: string) { await openCustomer(page,
 const row = (page: Page, num: string) => page.locator('main tbody tr:visible').filter({ hasText: num }).first();
 const tabRows = (page: Page) => page.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
 async function statement(page: Page) { return norm((await printPdf(page, () => page.locator('[data-test-id=button_print_statement]').first().click())).text); }
-async function aging(page: Page, search: string) {   // narrow with the report's own "Customer: All customers" chip (no search box; L0857)
+async function aging(page: Page, names: string[]) {   // narrow with the report's own "Customer: All customers" chip (no search box; L0857)
   // 15 Dec 2026: the chip is a button; its menu takes TYPED text and ticks options (.filter-panel__option / label); the address then carries
-  // ?customerIds= (same recipe as build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
+  // ?customerIds= (same recipe as build/aging-reports/exec/filt.mjs). Each FULL customer name is typed and ticked — a shortened "BT-TOT-1 <stamp>"
+  // matches no customer ("BT-TOT-1 Payer <stamp>"), which is why the earlier version never took. Fails loudly when the filter did not take.
   await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
   await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
-  await m.locator('input').first().pressSequentially(search, { delay: 30 }); await page.waitForTimeout(3500);
-  const opts = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: search }); const n = await opts.count();
-  for (let k = 0; k < n; k++) { await opts.nth(k).click().catch(() => {}); await page.waitForTimeout(600); }
+  let n = 0;
+  for (const name of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(name, { delay: 30 }); await page.waitForTimeout(3500);
+    const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: name }).first(); if (await o.count()) { await o.click(); n++; } await page.waitForTimeout(800); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
-  expect(page.url(), `the Customer filter took (${n} option(s) for "${search}")`).toContain('customerIds='); }
+  expect(page.url(), `the Customer filter took (${n} of ${names.length} customers ticked)`).toContain('customerIds='); }
 const agingRow = (page: Page, name: string) => page.locator('main tbody tr:visible').filter({ hasText: name }).first();
 /** A report page filtered to the given customers with its own Customer filter. */
 async function report(page: Page, path: string, names: string[]) {
   await page.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
   // 15 Dec 2026: the "Customer:" chip is a button; its menu takes TYPED text and ticks .filter-panel__option / label options; the address then carries
   // ?customerIds= (recipe from build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
-  await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
+  // Sales By Representative (15 Dec 2026, v26.50.2) has no Customer chip — only "Date: This month" and "Show Unassigned": read it unfiltered.
+  const chipBtn = page.locator('main button', { hasText: /Customer:/ }); if (!(await chipBtn.count())) return norm(await page.locator('body').innerText());
+  await chipBtn.first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
   for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
     const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(5000); expect(page.url(), 'the Customer filter took').toContain('customerIds='); return norm(await page.locator('body').innerText());
@@ -51,7 +54,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     let st = await statement(page); expect(st).toContain(J1.number); expect(st).toContain(J2.number); expect(st).toContain('305.50');            // step 4
     await tab(page, b, 'Invoices'); const r = await tabRows(page); expect(r.length).toBe(1); expect(r[0]).toContain(J3.number); expect(r[0]).toContain('$40.00');   // step 2
     st = await statement(page); expect(st).toContain(J3.number); expect(st).not.toContain(J1.number); expect(st).toContain('40.00');            // step 5
-    await aging(page, nm('BT-TOT-1')); await expect(agingRow(page, P)).toContainText('$305.50'); await expect(agingRow(page, B)).toContainText('$40.00');   // step 3
+    await aging(page, [P, B]); await expect(agingRow(page, P)).toContainText('$305.50'); await expect(agingRow(page, B)).toContainText('$40.00');   // step 3
   });
 
   test('10000874 · A payer part payment lowers its balance on every screen, not the customer @c10000874', async ({ s, page }) => {
@@ -66,7 +69,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(5000);   // step 6
     expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed/i);
     await page.reload(); await page.waitForTimeout(5000); expect(Number((await view(s, J1.id)).invoice_balance)).toBe(110); await expect(row(page, J1.number)).toContainText('$110.00');   // step 7
-    await aging(page, nm('BT-TOT-2')); await expect(agingRow(page, P)).toContainText('$205.50'); await expect(agingRow(page, B)).toContainText('$40.00');   // step 8
+    await aging(page, [P, B]); await expect(agingRow(page, P)).toContainText('$205.50'); await expect(agingRow(page, B)).toContainText('$40.00');   // step 8
     await tab(page, p, 'Invoices'); expect(await statement(page)).toContain('205.50');                                                          // step 9
     await tab(page, b, 'Invoices'); const r = await tabRows(page); expect(r.length).toBe(1); expect(r[0]).toContain(J3.number); expect(r[0]).toContain('$40.00');   // step 10
     void J2;
@@ -81,7 +84,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);   // step 3
     const v = await view(s, w.id); expect(v.status).toMatch(/invoiced/i); expect(Number(v.invoice_balance)).toBe(160);
     await tab(page, p, 'Invoices'); await expect(row(page, w.number)).toContainText('$210.00'); await expect(row(page, w.number)).toContainText('$160.00'); await expect(row(page, w.number)).toContainText(B);   // step 4
-    await aging(page, nm('BT-TOT-3')); await expect(agingRow(page, P)).toContainText('$160.00');                                               // step 5
+    await aging(page, [P, B]); await expect(agingRow(page, P)).toContainText('$160.00');                                               // step 5
     const br = page.locator('main tbody tr:visible').filter({ hasText: B }); if (await br.count()) await expect(br.first()).not.toContainText('$160.00');
     await tab(page, p, 'Invoices'); expect(await statement(page)).toContain('160.00');                                                          // step 6
   });
@@ -113,7 +116,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
   test('10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184', async ({ s, page }) => {
     const B = nm('BT-TOT-5 Branch'), P = nm('BT-TOT-5 Payer'), NP = nm('BT-TOT-5 New Payer'); const b = await exempt(s, B); const p = await exempt(s, P); const np = await exempt(s, NP);
     const J1 = await invoicedFor(s, b, p, '210.00'), J2 = await invoicedFor(s, p, null, '95.50');
-    await aging(page, nm('BT-TOT-5')); await expect(agingRow(page, P)).toContainText('$305.50');                                                // step 1
+    await aging(page, [P, B, NP]); await expect(agingRow(page, P)).toContainText('$305.50');                                                // step 1
     await openFinance(page, J1.id); await expect(page.locator('main')).toContainText('$210.00');                                               // step 2
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }   // step 3
     await page.waitForTimeout(1500); const cf = page.locator('.q-dialog:visible'); if (await cf.count()) await cf.last().locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click();   // step 4
@@ -123,7 +126,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await expect(woBillTo(page)).toContainText(NP);                                                                                            // step 6
     await openFinance(page, J1.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);   // step 7
     expect((await view(s, J1.id)).status).toMatch(/invoiced/i);
-    await aging(page, nm('BT-TOT-5')); await expect(agingRow(page, P)).toContainText('$95.50'); await expect(agingRow(page, NP)).toContainText('$210.00');   // step 8
+    await aging(page, [P, B, NP]); await expect(agingRow(page, P)).toContainText('$95.50'); await expect(agingRow(page, NP)).toContainText('$210.00');   // step 8
     await tab(page, p, 'Invoices'); const r = await tabRows(page); expect(r.length).toBe(1); expect(r[0]).toContain(J2.number); expect(r[0]).toContain('$95.50');   // step 9
     await tab(page, np, 'Invoices'); const st = await statement(page); expect(st).toContain(J1.number); expect(st).toContain('210.00');        // step 10
   });
