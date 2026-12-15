@@ -6,9 +6,9 @@
 // TRAPS: the Invoices tab's toolbar (New Payment, Print statement) is NOT inside <main>; a row's tick box shows on hover (force click);
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect } from '../fixtures/test.js';
-import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm } from '../fixtures/ui.js';
-import { openFinance, printPdf } from '../fixtures/pdf.js';
+import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
 
@@ -124,4 +124,38 @@ test.describe('10 · Receivables follow the Bill To', () => {
     const h = await heads(page); expect(h).not.toContain('Customer'); expect(h.indexOf('Memo')).toBe(h.indexOf('No.') + 1); await expect(page.locator('main')).not.toContainText(J.number);
     await tab(page, p, 'Invoices'); const h2 = await heads(page); expect(h2.indexOf('Customer')).toBe(h2.indexOf('No.') + 1); expect(await cell(page, J.number, 'Customer')).toBe(S1);   // step 2
   });
+  for (const [id, k, billed] of [['10005341', 'S10-10', false], ['10005943', 'S10-11', true]] as const) {
+    test(`${id} · ${billed ? 'Invoiced bill-to' : 'Self-billed invoiced'} work order: after Reverse and Change Customer, a payment lands on the new ${billed ? 'payer' : 'customer'} @c${id}`, async ({ s, page }) => {
+      const O = nm(billed ? `BT-${k} Branch One` : `BT-${k} Original`), N = nm(billed ? `BT-${k} Branch Two` : `BT-${k} New`), P1 = nm(`BT-${k} Payer One`), P2 = nm(`BT-${k} Payer Two`);
+      const p1 = billed ? await exemptCustomer(s, P1) : null; const p2 = billed ? await exemptCustomer(s, P2) : null;
+      const o = await customer(s, O, p1, { shop_supplies_charge: 0 }); await setCustomer(s, o, O, { shop_supplies_charge: 0, ...(p1 ? { default_bill_to_company_id: p1 } : {}) }, EXEMPT);
+      const n = await customer(s, N, p2, { shop_supplies_charge: 0 }); await setCustomer(s, n, N, { shop_supplies_charge: 0, ...(p2 ? { default_bill_to_company_id: p2 } : {}) }, EXEMPT); await asset(s, n, `BT-${k} New Unit`);
+      const J = await invoicedFor(s, o, null, '100.00'); const BT1 = billed ? P1 : /This customer/i, BT2 = billed ? P2 : /This customer/i, payTo = billed ? p2! : n, notTo = billed ? p1! : o;
+      await openJob(page, J.id); await expect(page.locator('body')).toContainText(O); await expect(page.locator('body')).toContainText(/Invoiced/);   // step 1
+      await expect(woBillTo(page)).toContainText(BT1); expect(norm(await woBillTo(page).innerText())).not.toContain('arrow_drop_down');         // step 2: locked
+      await page.locator(`text=${O}`).first().hover(); await page.waitForTimeout(800); await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);
+      await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000);                                   // step 3
+      const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
+      for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
+      expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const cd = dlg(page); await expect(cd).toBeVisible();
+      await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000);   // step 4
+      expect((await view(s, J.id)).status).toMatch(/complete/i); await expect(woBillTo(page)).toContainText(BT1); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');
+      await page.locator(`text=${O}`).first().hover(); await page.waitForTimeout(800); await page.locator('[data-test-id=customer_card_change_action]').first().click(); await page.waitForTimeout(2500);   // step 5
+      const d = dlg(page); const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(N); await page.waitForTimeout(2500);   // step 6
+      await page.locator('.q-menu:visible .q-item').filter({ hasText: N }).first().click(); await page.waitForTimeout(2000);
+      const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await page.waitForTimeout(2000); const op = page.locator('.q-menu:visible .q-item').first(); if (await op.count()) await op.click(); await page.waitForTimeout(1200); }
+      await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000); await openJob(page, J.id);
+      await expect(page.locator('body')).toContainText(N); await expect(woBillTo(page)).toContainText(BT2);
+      await openFinance(page, J.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);   // step 7
+      expect((await view(s, J.id)).display_number, 'same invoice number').toBe(J.number);
+      await openFinance(page, J.id); const { items } = await printPdf(page); expect(blockOf(items, 'b')).toContain(billed ? P2 : N);           // step 8
+      if (billed) expect(blockOf(items, 'c')).toContain(N); else expect(items.some((i) => /^customer$/i.test(i.str.trim())), 'no Customer block (bills itself)').toBeFalsy();
+      await openFinance(page, J.id); await newPayment(page).click(); await page.waitForTimeout(3000); const pd = dlg(page); await pickMethod(page, pd);   // step 9
+      await submitPayment(pd); await page.waitForTimeout(5000); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed|cannot/i);
+      expect(Number((await view(s, J.id)).invoice_balance), 'Balance $0.00').toBe(0);
+      await tab(page, payTo, 'Payments'); await expect(page.locator('main tbody tr:visible').filter({ hasText: '$100.00' }).first(), 'the $100.00 payment is listed').toBeVisible();   // step 10
+      await tab(page, notTo, 'Payments'); expect(await page.locator('main tbody tr:visible').filter({ hasText: '$100.00' }).count(), 'no payment on the old one').toBe(0);   // step 11
+      await expect(page.locator('main'), 'positive control: the Payments tab loaded').toContainText(/Payment/i);
+    });
+  }
 });
