@@ -90,3 +90,7 @@ not shared yet).
   ticket_sweep exit 0 (TICKET-SWEEP.json added). Plan 8 Dec still newest. Question page unchanged (29, last answer 9 Dec). TMS: 399 live, all ours, none edited since 9 Dec.
 - CHANGE (picture swap; notes about the earlier toast removed): 10005647, 10005702, 10005707, 10005846. `apply_pictures.py` dry run done, readiness 0 problems.
   Waiting on the QA lead's permission before any TMS write (then re-stamp the currency note 12/15/2026).
+- 15 Dec 2026 (QA lead: "Yes, update the 4 cases and the currency note"): written by apply_pictures.py. Picture uploaded as attachment 9171;
+  10005647 (v2), 10005702, 10005707, 10005846 (v3) were read back OK: new picture in, old picture and earlier-toast notes out, other fields unchanged.
+  Folder 10000170 note now reads "current as of 12/15/2026" (read back). Rule 142 before/after compare: 6359 run items, 0 results, 4 flags =
+  exactly our 4 edits, no run item moved to a new version (source-check-2026-12-15/compare-2026-12-15.txt). Run 70 unchanged (399).
