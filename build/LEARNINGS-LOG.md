@@ -1549,3 +1549,11 @@
 - **Seeding helpers** (part sale, canned line, complete, invoice, deposit, pay, reverse, fixed line, exact invoice, customer at another location) are in `e2e/fixtures/api.ts`; org-specific ids overridable by BT_CANNED_LINE / BT_TAX_GST / BT_TAX_GST_RATE / BT_TAX_EXEMPT.
 - `python3 build/bill-to/e2e/make_mapping.py` writes TMS-MAPPING.csv (run item → case → spec file), found by the `@c<case>` tag.
 - #bill-to #playwright #e2e #address-2 #roles #switch-user → L0852
+
+## L0854 — 2026-12-15 — Bill To e2e sections 03–09: three traps worth knowing before writing more specs
+- **Case dumps lost later steps:** a TMS Expected that quotes its source inline ("… Source: Bill To PRD v31 … Step 5: …") was cut at the FIRST "Source:" by the section dump, hiding steps 3+ of reverse/Change-Customer cases. Fixed: strip each "Source: …" segment up to the next "Step N:" (`/tmp/claude-0/sec/dump.py` — copy the regex: `re.sub(r'Source:.*?(?=Step \d+:|Last checked|AUTOMATION:|$)', '', e, flags=re.S)`). Always compare "steps count" with "highest Step N:" before writing a spec.
+- **Restricted users' Bill To is plain text:** the card's `textContent` has no spaces ("AuthorizerNoneBill ToBT-… Payer"), so `toContainText("Bill To <payer>")` fails; compare `innerText` normalised. A read-only Bill To has no drop-down arrow and no `<label>`.
+- **PDF checks by position:** `fixtures/pdf.ts` now returns every text item with x/y (pdf-parse pagerender), so "Customer left of Bill To left of Remit Payment To" and "what each block holds" are tested without pdftotext. Box styling (rounded/border/centred) stays a manual picture check; such tests say "(text)" in their titles.
+- **Never stricter than the case (Rule 137):** 10005179's Expected judges the send window once its list HAS FILLED — a first draft asserted "never, even while loading" and was rewritten.
+- **Org-wide switches restore themselves:** the legacy/modern document design is `invoice-settings/change-design`; tests switch and switch back in `finally`, reading it back.
+- #bill-to #playwright #e2e #pdf #dump → L0853

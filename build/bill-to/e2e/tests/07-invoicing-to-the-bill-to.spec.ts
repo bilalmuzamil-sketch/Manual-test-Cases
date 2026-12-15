@@ -224,7 +224,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     const B = nm('BT-S7-20 Branch'), P = nm('BT-S7-20 Payer'); const b = await cust(s, B); const p = await cust(s, P, HOLDT); const id = await job(s, b, { payer: p, state: 'complete' });
     await asUser(s, 'nojobedit', async (q) => {
       await go(q, `/workorders/${id}`); await expect(banner(q)).toHaveText(HOLD(P)); await expect(cbt(q)).toHaveCount(0);                    // step 1
-      const card = q.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]'); await expect(card).toContainText(`Bill To ${P}`);
+      const card = q.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]'); expect(norm(await card.innerText())).toContain(`Bill To ${P}`);
       expect(norm(await card.innerText())).not.toMatch(/Bill To[^]*?arrow_drop_down/);
     });
   });

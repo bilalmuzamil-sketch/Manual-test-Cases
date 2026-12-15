@@ -192,8 +192,8 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const W1 = await workOrder(s, sh, 'BT-S3-12 Unit'); await billTo(s, W1.id, p); const W2 = await workOrder(s, so, 'BT-S3-12 Solo Unit');
     await asUser(s, 'nojobedit', async (q) => {
       await go(q, woURL(W1.id)); await closePops(q); await expect(body(q)).toContainText(shop);                                               // step 1
-      await expect(card(q)).toContainText(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
-      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); await expect(card(q)).toContainText(`Bill To ${payer}`);   // step 3
+      expect(norm(await card(q).innerText())).toContain(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
+      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); expect(norm(await card(q).innerText())).toContain(`Bill To ${payer}`);   // step 3
       await go(q, woURL(W2.id)); await closePops(q); await expect(body(q)).toContainText(solo);                                               // step 4
       await expect(q.locator('text=Authorizer').first()).toBeVisible(); expect(norm(await card(q).innerText()), 'no Bill To under Authorizer').not.toContain('Bill To');                                  // step 5
     });
@@ -216,8 +216,8 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const P1 = await partSale(s, sh); await billTo(s, P1.id, p); const P2 = await partSale(s, so);
     await asUser(s, 'nojobedit', async (q) => {
       await go(q, psURL(P1.id)); await closePops(q); await expect(body(q)).toContainText(shop);                                               // step 1
-      await expect(card(q)).toContainText(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
-      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); await expect(card(q)).toContainText(`Bill To ${payer}`);   // step 3
+      expect(norm(await card(q).innerText())).toContain(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
+      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); expect(norm(await card(q).innerText())).toContain(`Bill To ${payer}`);   // step 3
       await go(q, psURL(P2.id)); await closePops(q); await expect(body(q)).toContainText(solo);                                               // step 4
       await expect(q.locator('text=Authorizer').first()).toBeVisible(); expect(norm(await card(q).innerText()), 'no Bill To under Authorizer').not.toContain('Bill To');                                  // step 5
     });

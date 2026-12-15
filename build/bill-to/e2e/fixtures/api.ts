@@ -122,3 +122,25 @@ export async function customerAtOtherLocation(s: Session, name: string): Promise
   try { return ok(await call(s, '/api/customers/create', customerBody(name), 'POST', String(other.id)), 'create customer at ' + other.name).j?.data?.company_id; }
   finally { ok(await go(home), 'switch back to ' + home?.name); }
 }
+
+/** Vehicle makes/models of the QA organisation's catalogue (vehicle-makers / vehicle-models ids), as the hand run used them. Override with BT_MM='{"Make":["makerId","modelId"]}'. */
+export const MM: Record<string, [string, string | null]> = { International: ['669ff8b4-ee60-4edd-94a3-8070323fe0d1', '94888172-fc44-4884-8bfe-ea928a654184'], Hyundai: ['e265b7f2-e4f7-4498-a277-8ecd2404442f', '79d6ee0b-5ed4-465c-99fa-4742aa5bd941'], ...(process.env.BT_MM ? JSON.parse(process.env.BT_MM) : {}) };
+/** An asset with Year / Make / Model (create ignores make/model; vehicles/change sets them — playbook). */
+export async function assetYmm(s: Session, company_id: string, unit: string, ymm?: [number, string]) {
+  const a = await asset(s, company_id, unit); const [mk, md] = ymm ? MM[ymm[1]] : ['0464fbc6-ee61-4546-8ad7-4f49626c07a3', null];
+  ok(await call(s, '/api/vehicles/change', { vehicle_id: a.vehicle_id, company_id, customer_id: a.contact_id, unit, year: ymm ? ymm[0] : 2020, vehicle_maker_id: mk, vehicle_model_id: md, vin: 'ZZBT' + (Date.now() % 1e9) }), 'set year/make/model');
+  return a;
+}
+export async function workOrderOn(s: Session, company_id: string, a: { contact_id: string; vehicle_id: string }): Promise<{ id: string; number: string }> {
+  const w = ok(await call(s, '/api/work-orders/create', { company_id, vehicle_id: a.vehicle_id, workplace_id: process.env.BT_WORKPLACE_ID, start_date: new Date().toISOString().slice(0, 10), is_vehicle_here: true, mileage: 1000 }), 'create work order');
+  const id = w.j?.data?.work_order_id; await call(s, '/api/work-orders/change-contact', { work_order_id: id, vehicle_id: a.vehicle_id, contact_id: a.contact_id, update_vehicle: true });
+  return { id, number: (await view(s, id)).display_number };
+}
+/** A part sale with a vehicle attached. */
+export async function partSaleWithVehicle(s: Session, company_id: string, a: { contact_id: string; vehicle_id: string }): Promise<{ id: string }> {
+  const r = ok(await call(s, '/api/part-sales', { customer_id: a.contact_id, contact_id: null, vehicle_id: a.vehicle_id, mileage: null, engine_hours: null, licence_plate: null, vin: null, company_id }), 'create part sale with vehicle');
+  const d0 = r.j?.data; const d = Array.isArray(d0) ? d0[0] || {} : d0 || {}; return { id: d.work_order_id || d.id || d.part_sale_id };
+}
+/** The organisation's document design ('modern' | 'legacy'); setDesign switches it and returns the earlier value. */
+export async function design(s: Session): Promise<string> { return (await call(s, '/api/organizations/invoice-settings/view')).j?.data?.documentDesign; }
+export async function setDesign(s: Session, d: 'modern' | 'legacy'): Promise<string> { const was = await design(s); if (was !== d) ok(await call(s, '/api/organizations/invoice-settings/change-design', { documentDesign: d }), 'design ' + d); return was; }

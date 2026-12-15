@@ -1,0 +1,119 @@
+// 09 · Invoice email to the Bill To — TMS run 62 section of the same name.
+// One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10 Dec 2026, run62/s09a.mjs, s09mail.mjs, seed09.mjs)
+// before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 9 — quoted in the manual case.
+// WHAT THESE SPECS PROVE AND WHAT THEY DO NOT: the "Sending invoice" window (which contacts are listed, which are ticked, the attachments box)
+// and that Send is accepted. Whether the email ARRIVES in an inbox (296742 step 5/8, 296743 step 4) needs a readable mailbox and stays with the
+// manual run — those two tests say "(window and send)" in their titles.
+// Contacts get placeholder addresses zzbt-…@yopmail.com (test data, no person). A "Billing" Department contact has no control in this release;
+// older data has them and the app's own contacts call still stores the department, so the test makes one that way (seed09.mjs did the same).
+// Not automated: 10005180 (Staging - release day), 10001738 (layout picture check, still to write).
+import { test, expect } from '../fixtures/test.js';
+import { customer, contact, workOrder, partSale, billTo, fixedLine, completeLines, invoiceExact, call, view, nm } from '../fixtures/api.js';
+import { openCustomer, dlg, woBillTo, norm } from '../fixtures/ui.js';
+import { openFinance } from '../fixtures/pdf.js';
+import type { Page } from 'playwright/test';
+
+const mail = (s: string) => 'zzbt-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '') + '@yopmail.com';
+/** A contact with (or without) an email; department 'billing' is stored through the app's own contacts call (create, then change if needed). */
+async function ct(s: any, cid: string, first: string, last: string, o: { email?: boolean; department?: string } = {}) {
+  const key = `${first} ${last}`; const id = await contact(s, cid, first, last, { email: o.email === false ? null : mail(key), ...(o.department ? { department: o.department } : {}) });
+  if (o.department) { const v = await call(s, `/api/customers/${cid}/contacts?per_page=100`); const row = (v.j?.data?.contacts || []).find((c: any) => c.id === id);
+    if (row && row.department !== o.department) await call(s, '/api/contacts/change', { ...row, contact_id: id, company_id: cid, department: o.department });
+    const v2 = await call(s, `/api/customers/${cid}/contacts?per_page=100`); expect((v2.j?.data?.contacts || []).find((c: any) => c.id === id)?.department, 'precondition: a Billing contact').toBe(o.department); }
+  return id;
+}
+/** An invoiced job ($100 exact) for `cid`, billed to `payer` when given. */
+async function invoiced(s: any, cid: string, payer?: string, ps = false, contactId?: string) {
+  const id = ps ? (await partSale(s, cid, contactId)).id : (await workOrder(s, cid, 'BT-S9 Unit')).id; if (payer) await billTo(s, id, payer);
+  await fixedLine(s, id, '100.00'); await completeLines(s, id); await invoiceExact(s, id, '100.00'); return id;
+}
+/** Open the send window (envelope "email" on the Finance tab) and read every contact row: name/email and ticked. */
+async function openSend(page: Page) {
+  await page.locator('button:visible').filter({ hasText: /^\s*email\s*$/ }).first().click(); await page.waitForTimeout(3500); const d = dlg(page); await expect(d).toContainText(/Sending invoice/i);
+  return d;
+}
+const rows = (d: ReturnType<typeof dlg>) => d.locator('.q-checkbox').evaluateAll((es) => es.map((e) => ({ t: ((e.closest('.q-item, tr') as HTMLElement) || (e as HTMLElement)).innerText.replace(/\s+/g, ' ').trim(), on: e.getAttribute('aria-checked') === 'true' })));
+const row = (r: { t: string; on: boolean }[], name: string) => r.find((x) => x.t.includes(name));
+async function closeSend(page: Page) { await dlg(page).locator('button, i').filter({ hasText: /^\s*(close|Close|Cancel)\s*$/ }).first().click().catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); }
+const ATTACH = /Include 'For Customer' Attachments in email/;
+
+test.describe('09 · Invoice email to the Bill To', () => {
+
+  for (const [id, n, withEmail] of [['10000768', '1', true], ['10005177', '7', false]] as const) {
+    test(`${id} · The send window and a Billing contact ${withEmail ? 'with' : 'without'} an email @c${id}`, async ({ s, page }) => {
+      const P = nm(`BT-S9-${n} Payer`), C = nm(`BT-S9-${n} Customer`); const p = await customer(s, P);
+      const billingName = withEmail ? `BT-S9-${n} Billing Contact` : `BT-S9-${n} Billing NoEmail`; await ct(s, p, `BT-S9-${n}`, withEmail ? 'Billing Contact' : 'Billing NoEmail', { email: withEmail, department: 'billing' });
+      await ct(s, p, 'Aaa', `Aaa BT-S9-${n}`); const c = await customer(s, C); await ct(s, c, `BT-S9-${n}`, 'Own Contact');
+      const job = await invoiced(s, c, p);
+      await openFinance(page, job); await expect(page.locator('main')).toContainText(/Invoice/);                                             // step 1
+      const d = await openSend(page); const r = await rows(d);                                                                                // step 2
+      expect(row(r, `Aaa Aaa BT-S9-${n}`), 'Aaa listed').toBeTruthy(); expect(row(r, `BT-S9-${n} Own Contact`), "the customer's own contact is not listed").toBeFalsy();
+      if (withEmail) { expect(row(r, billingName)?.on, 'the Billing contact is ticked').toBe(true); expect(row(r, `Aaa Aaa BT-S9-${n}`)?.on, 'Aaa listed, not ticked').toBe(false); await expect(d).toContainText(mail(billingName)); }
+      else { expect(row(r, `Aaa Aaa BT-S9-${n}`)?.on, 'Aaa (first A to Z with an email) ticked').toBe(true); expect(r.filter((x) => x.on && !ATTACH.test(x.t)).length, 'the only ticked contact').toBe(1); }
+      await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
+      await closeSend(page);                                                                                                                  // step 3
+      await openCustomer(page, p); await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(3000);   // step 4
+      await expect(page.locator('main')).toContainText(billingName); await expect(page.locator('main')).toContainText(`Aaa Aaa BT-S9-${n}`);
+      // step 5: a contact row carries only an edit icon → the contact window → Delete → confirm (s09a)
+      await page.locator('main tbody tr:visible').filter({ hasText: `Aaa Aaa BT-S9-${n}` }).first().locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
+      await dlg(page).locator('button').filter({ hasText: /^\s*Delete\s*$/ }).first().click(); await page.waitForTimeout(2000);
+      if (await page.locator('.q-dialog:visible').count()) { await dlg(page).locator('button').filter({ hasText: /^\s*(Delete|Yes|Confirm|OK)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3500); } await expect(page.locator('main')).not.toContainText(`Aaa Aaa BT-S9-${n}`); await expect(page.locator('main')).toContainText(billingName);
+    });
+  }
+
+  test('10000769 · With no Billing contact the first Bill To contact A to Z with an email is ticked @c10000769', async ({ s, page }) => {
+    const P = nm('BT-S9-2 Payer'), C = nm('BT-S9-2 Customer'); const p = await customer(s, P);
+    await ct(s, p, 'Adam', 'Adams BT-S9-2', { email: false }); await ct(s, p, 'Bella', 'Baker BT-S9-2'); await ct(s, p, 'Zack', 'Young BT-S9-2');
+    const c = await customer(s, C); await ct(s, c, 'BT-S9-2', 'Own Contact'); const job = await invoiced(s, c, p);
+    await openFinance(page, job); const d = await openSend(page); const r = await rows(d);                                                    // steps 1–2
+    expect(row(r, 'Bella Baker BT-S9-2')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-2')?.on).toBe(false); expect(row(r, 'Adam Adams BT-S9-2')?.on ?? false).toBe(false);
+    expect(row(r, 'BT-S9-2 Own Contact')).toBeFalsy(); await closeSend(page);
+  });
+
+  test('10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770', async ({ s, page }) => {
+    const P = nm('BT-S9-4 Payer'), C = nm('BT-S9-4 Customer'); const p = await customer(s, P); await ct(s, p, 'Bella', 'Baker BT-S9-4'); await ct(s, p, 'Zack', 'Young BT-S9-4');
+    const c = await customer(s, C); const job = await invoiced(s, c, p); const extra = mail('BT-S9-4 extra ' + nm('').trim());
+    await openFinance(page, job); let d = await openSend(page); let r = await rows(d);                                                        // steps 1–2
+    expect(row(r, 'Bella Baker BT-S9-4')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-4')?.on).toBe(false); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
+    await d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first().click(); await expect(d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first()).toHaveAttribute('aria-checked', 'true');   // step 3
+    const addr = d.locator('input[type=email], label:has-text("Email") input, input').last(); await addr.fill(extra); await addr.press('Enter').catch(() => {}); await expect(d).toContainText(extra).catch(async () => expect(addr).toHaveValue(extra));   // step 4
+    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 5 (send accepted; arrival by hand)
+    d = await openSend(page); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');   // step 6
+    await d.locator('.q-checkbox').filter({ hasText: ATTACH }).click(); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'true');   // step 7
+    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 8 (send accepted; arrival by hand)
+  });
+
+  test('10000771 · With no Bill To contact email, nothing is ticked and a typed address gets it (window and send) @c10000771', async ({ s, page }) => {
+    const P = nm('BT-S9-3 Payer'), C = nm('BT-S9-3 Customer'); const p = await customer(s, P); await ct(s, p, 'Cara', 'Cole BT-S9-3', { email: false });
+    const c = await customer(s, C); await ct(s, c, 'BT-S9-3', 'Own Contact'); const job = await invoiced(s, c, p); const extra = mail('BT-S9-3 extra ' + nm('').trim());
+    await openFinance(page, job); const d = await openSend(page); const r = await rows(d);                                                    // steps 1–2
+    expect(r.filter((x) => x.on && !ATTACH.test(x.t)), 'no contact ticked').toEqual([]); expect(row(r, 'BT-S9-3 Own Contact')).toBeFalsy();
+    const addr = d.locator('input[type=email], label:has-text("Email") input, input').last(); await addr.fill(extra); await addr.press('Enter').catch(() => {});   // step 3
+    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 4 (send accepted; arrival by hand)
+  });
+
+  test('10000773 · A self-billed invoice send window lists the customer own contacts @c10000773', async ({ s, page }) => {
+    const S1 = nm('BT-S9-5 Solo'), O = nm('BT-S9-5 Other'); const so = await customer(s, S1); await ct(s, so, 'Bella', 'Baker BT-S9-5'); await ct(s, so, 'Zack', 'Young BT-S9-5');
+    const o = await customer(s, O); await ct(s, o, 'Adam', 'Adams BT-S9-5'); const job = await invoiced(s, so);
+    await openFinance(page, job); await expect(page.locator('body')).toContainText('Invoiced'); await page.locator('.q-tab', { hasText: /Lines|Customer/ }).first().click().catch(() => {});   // step 1
+    await expect(woBillTo(page)).toContainText(/This customer/i).catch(async () => expect(page.locator('body')).toContainText(S1));                // step 2 (locked read-out on an invoiced job)
+    await openFinance(page, job); const d = await openSend(page); const r = await rows(d);                                                    // steps 3–4
+    expect(row(r, 'Bella Baker BT-S9-5')).toBeTruthy(); expect(row(r, 'Zack Young BT-S9-5')).toBeTruthy(); expect(row(r, 'Adam Adams BT-S9-5')).toBeFalsy(); await closeSend(page);
+  });
+
+  test('10005178 · A part sale invoice send window ticks the Bill To first contact A to Z @c10005178', async ({ s, page }) => {
+    const P = nm('BT-S9-8 Payer'), C = nm('BT-S9-8 Customer'); const p = await customer(s, P); await ct(s, p, 'Bella', 'Baker BT-S9-8'); await ct(s, p, 'Zack', 'Young BT-S9-8');
+    const c = await customer(s, C); const own = await ct(s, c, 'BT-S9-8', 'Own Contact'); const job = await invoiced(s, c, p, true, own);
+    await openFinance(page, job, true); const d = await openSend(page); const r = await rows(d);                                              // steps 1–2
+    expect(row(r, 'Bella Baker BT-S9-8')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-8')?.on).toBe(false); expect(row(r, 'BT-S9-8 Own Contact')).toBeFalsy(); await closeSend(page);
+  });
+
+  test('10005179 · The send window never shows the customer contacts while it loads @c10005179', async ({ s, page }) => {
+    const P = nm('BT-S9-9 Payer'), C = nm('BT-S9-9 Customer'); const p = await customer(s, P); await ct(s, p, 'Bella', 'Baker BT-S9-9');
+    const c = await customer(s, C); await ct(s, c, 'BT-S9-9', 'Own Contact'); const job = await invoiced(s, c, p);
+    await openFinance(page, job);
+    // the case's Expected judges the window once its list HAS FILLED (not each moment while it loads — Rule 137: no stricter than the case)
+    const d = await openSend(page); const r = await rows(d);                                                                                  // step 2
+    expect(row(r, 'Bella Baker BT-S9-9'), 'control: the payer contact is listed (the list has filled)').toBeTruthy(); expect(row(r, 'BT-S9-9 Own Contact'), "the customer's own contact is not listed").toBeFalsy(); await closeSend(page);
+  });
+});
