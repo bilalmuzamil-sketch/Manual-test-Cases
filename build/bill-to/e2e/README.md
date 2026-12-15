@@ -44,13 +44,13 @@ Rule 115: a case is automated only when a test can judge it fairly; otherwise it
 | 10000959 | needs an invoice made before the Bill To release — cannot be created any more |
 | 10005314 | needs a maintenance service set up and back-dated on screen; writing it costs more than running it by hand three times |
 | 10000926, 10000935, 10005339, 10005478, 10005479, and Design 10005390, 10005391, 10005397, 10005399 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
-| 10000839, 10005956 | sign in to the customer portal as a contact — need a portal contact's email + password (invitation arrives by email); to add once a test contact is provided as settings |
 | 10005473 step 3 | the hover tooltip on a long Bill To name did not appear headless in two attempts (the "..." part IS automated) |
-| Credits: 10000778, 10000784, 10000793, 10005340, 10000885 | still to write (credit flows) |
-| 10001737, 10000686 | still to write (two-tab payment refusal; long names desktop + phone) |
+| 10000784, 10000885, 10001737 | still to write (credit in Sales By Customer; goodwill credit; two-tab payment refusal) |
 | 10000887 | an imported historical invoice — needs the Invoices import file |
 | "Staging - …" / release-day cases (10005190, 10000846, 10000857, 10000860, 10005188, 10005345, 10005192 …) | compare with before-values taken on Staging; run on Staging on release day |
 | Design — what stays a glance | the 81 automated Design tests check words, order, placement, colour family and wrapping/overlap (fixtures/design.ts); box borders, roundness and exact likeness to the attached pictures stay a quick human look |
+
+**Customer portal sign-in** (10000839, 10005956) runs when `BT_PORTAL_EMAIL`, `BT_PORTAL_PASS` and `BT_PORTAL_CUSTOMER_ID` name a registered portal contact and its customer (see `.env.example`); otherwise those two tests skip and say why.
 
 Restricted-permission cases ARE automated: `fixtures/roles.ts` runs them as a staff member whose role lacks the permission ("ZZ BT …" roles,
 "zz.bt.…" staff; made once per site through the Roles screen if missing), via the admin's "switch user", and always switches back. Records for
