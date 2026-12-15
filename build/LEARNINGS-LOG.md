@@ -1698,3 +1698,11 @@
 - Customer Contacts rows: first and last name are separate cells, so the row's textContent is "BT-S12-7Contact" — match `/BT-S12-7\s*Contact/`.
 - `main tbody tr` first() can be a hidden row — use `tbody tr:visible`.
 - fix29 (17-accountinghub): invoices 20922–20924 never appeared in AccountingHub → Sales → Invoices within 8 min (filtered list empty). Not yet known whether sync stopped on the new build or the list changed — `run62/ah_newest.mjs` (read-only, API) queued after the e2e queue to tell which. btapi `session()` does a quick-login, so it must NOT run while a queue step is signed in.
+
+## L0875 — 2026-12-15 — Bill To e2e queue: more script-side causes (fix33–fix37) and the 2-hour runner chain
+- `addPart`: a part listed in stock can refuse the pick ("… is not available to pick.") → remove the request (`POST /api/work-orders/part/remove-request/{id}`) and try the next part (fixtures/parts.ts).
+- Portal Pay Now opens "Select a payment method" pre-filled with the amount owed (174.04 for a $150.00 line) — compare with ShopView's invoice balance, never the line amount.
+- A/R Aging Customer chip: type each FULL customer name ("BT-TOT-1 Payer <stamp>"); a shortened "BT-TOT-1 <stamp>" matches nothing and the filter never takes.
+- Sales By Representative has no Customer chip (only "Date: This month", "Show Unassigned").
+- Toolbar buttons carry icon ligatures in their text ("searchSearch", "addNew") — find them with getByRole(name, exact), not hasText /^…$/.
+- Runner chain: each Bash background task stops at 2 h; `/tmp/claude-0/e2e_continue*.sh` wait for the previous queue to exit and rebuild the next queue from the run lines without a "<name> done" line. Start the next continuation before the current one's limit.
