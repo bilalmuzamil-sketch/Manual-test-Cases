@@ -46,10 +46,16 @@ Rule 115: a case is automated only when a test can judge it fairly; otherwise it
 | 10000926, 10000935, 10005339, 10005478, 10005479, and Design 10005390, 10005391, 10005397, 10005399 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
 | 10005473 step 3 | the hover tooltip on a long Bill To name did not appear headless in two attempts (the "..." part IS automated) |
 | 10000887 | an imported historical invoice — needs the Invoices import file |
+| 10000834, 10006518 | the result is the "New Invoice Ready" email in a real mailbox (checked by hand with the mailbox, 15 Dec 2026) |
+| 10006521 | needs a Canadian Interac card on the card reader; the reader simulator offers none |
+| 10006522 | needs a developer to cut the portal off from ShopView for the deposit check |
+| 10006520 step 6 | the refund emails need a real mailbox, and the shop copy needs the portal's Payment Notifications switched on |
 | "Staging - …" / release-day cases (10005190, 10000846, 10000857, 10000860, 10005188, 10005345, 10005192 …) | compare with before-values taken on Staging; run on Staging on release day |
 | Design — what stays a glance | the 81 automated Design tests check words, order, placement, colour family and wrapping/overlap (fixtures/design.ts); box borders, roundness and exact likeness to the attached pictures stay a quick human look |
 
-**Customer portal sign-in** (10000839, 10005956) runs when `BT_PORTAL_EMAIL`, `BT_PORTAL_PASS` and `BT_PORTAL_CUSTOMER_ID` name a registered portal contact and its customer (see `.env.example`); otherwise those two tests skip and say why.
+**Customer portal sign-in** (10000839, 10005956, 10000832, 10005188, 10000833) runs when `BT_PORTAL_EMAIL`, `BT_PORTAL_PASS` and `BT_PORTAL_CUSTOMER_ID` name a registered portal contact and its customer; 10006519 also needs a second contact of another customer (`BT_PORTAL2_EMAIL`, `BT_PORTAL2_PASS`, `BT_PORTAL2_CUSTOMER_ID`). See `.env.example`; without them those tests skip and say why. 10000837 and 10000838 need no contact. 10006520 needs a card reader registered for the location (portal → Settings: Point of Sale; on the QA site the simulated "ZZ BT simulated reader") and holds the portal's own capture call for a few seconds to make the Bill To change land between the check and the charge (the window the PRD accepts) — the request is delayed, never changed.
+
+**"Collect In Portal" greyed out ("No active location")** means the test browser has no active location: the app keeps it in the browser (localStorage `location`, written by the normal sign-in). `fixtures/boot.ts` writes it (15 Dec 2026, L0859); a hand-made sign-in must pick the location from the profile menu once.
 
 Restricted-permission cases ARE automated: `fixtures/roles.ts` runs them as a staff member whose role lacks the permission ("ZZ BT …" roles,
 "zz.bt.…" staff; made once per site through the Roles screen if missing), via the admin's "switch user", and always switches back. Records for
@@ -64,29 +70,29 @@ browser only (`hideAccountingHub()`, L0844) — nothing changes for the company.
 |---|---|---|---|
 | Saved default Bill To on the customer page | 14 | 14 | 14 |
 | Bill Invoices To in New Customer and Edit Customer | 10 | 10 | 10 |
-| Bill To on the work order and part sale Customer card | 24 | 24 | 21 |
+| Bill To on the work order and part sale Customer card | 24 | 24 | 22 |
 | Authorizer list when someone else pays | 10 | 10 | 10 |
 | Locked Bill To - invoiced and deposits | 22 | 20 | 20 |
 | Change Customer with a Bill To | 16 | 16 | 16 |
 | Invoicing to the Bill To | 39 | 38 | 37 |
 | Customer, Bill To and Remit Payment To on invoices and estimates | 23 | 21 | 16 |
 | Invoice email to the Bill To | 10 | 9 | 9 |
-| Receivables follow the Bill To | 12 | 11 | 8 |
-| Reverse and invoice again | 14 | 13 | 11 |
+| Receivables follow the Bill To | 12 | 11 | 11 |
+| Reverse and invoice again | 14 | 13 | 13 |
 | Deleting a customer that pays for others | 12 | 11 | 11 |
 | Work Order Log | 9 | 9 | 9 |
 | Asset Work Orders tab - whole history and Customer filter | 8 | 8 | 8 |
-| Customer portal | 14 | 3 | 1 |
+| Customer portal | 14 | 10 | 9 |
 | QuickBooks sync | 12 | 10 | 1 |
 | AccountingHub | 5 | 5 | 4 |
 | IBS and invoice export | 7 | 5 | 5 |
 | API - Public API Bill To on work orders and invoices | 7 | 7 | 7 |
 | Totals and balances follow the Bill To | 7 | 7 | 7 |
 | Release day | 9 | 1 | 0 |
-| What must not change | 12 | 11 | 9 |
+| What must not change | 12 | 11 | 10 |
 | Internal and No Charge work orders | 11 | 11 | 11 |
-| Design — how it looks | 85 | 85 | 0 |
-| **Total** | **392** | **359** | **245** |
+| Design — how it looks | 85 | 85 | 81 |
+| **Total** | **392** | **366** | **341** |
 
 Verification on the QA site is running section by section; the latest pass/fail of every automated test is in the run log, and any test that
 fails for its own reasons is fixed or, after two attempts, dropped to a hand check (Rule 115).

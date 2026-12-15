@@ -222,18 +222,18 @@ run_item,case_id,section,title,manual_result,automated_in
 296795,10000825,Asset Work Orders tab - whole history and Customer filter,The Bill To column shows even before the rows that bill someone else load,Passed,14-asset-work-orders-tab.spec.ts
 296796,10001742,Asset Work Orders tab - whole history and Customer filter,Design: Long names stay in their asset tab cells and nothing moves sideways,Passed,14-asset-work-orders-tab.spec.ts
 296797,10005344,Asset Work Orders tab - whole history and Customer filter,The Customer filter is not remembered when you come back to the same asset,Passed,14-asset-work-orders-tab.spec.ts
-296798,10000832,Customer portal,SV-14101 - The payer's portal contact can pay its invoice and sees no other job,Failed,
+296798,10000832,Customer portal,The payer's portal contact can pay its invoice and sees no other job,Passed,15-customer-portal.spec.ts
 296799,10000838,Customer portal,A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab,Passed,15-customer-portal.spec.ts
 296800,10000839,Customer portal,A self-billed customer's portal contact sees Pay and no Billed to line,Passed,15-customer-portal.spec.ts
-296801,10005188,Customer portal,"Staging - The payer's portal contact pays several invoices, including one for other work",Failed,
-296802,10000833,Customer portal,SV-14101 - The customer's contact sees bill-to invoices read-only and pays only its own,Failed,
-296803,10000834,Customer portal,"SV-14102 - The invoice created email goes to the payer's portal contact, not the customer's",Failed,
-296804,10000837,Customer portal,SV-14105 - A deposit link paid after the Bill To changed is refused and records nothing,Failed,
+296801,10005188,Customer portal,"Staging - The payer's portal contact pays several invoices, including one for other work",Passed,15-customer-portal.spec.ts
+296802,10000833,Customer portal,The customer's contact sees bill-to invoices read-only and pays only its own,Passed,15-customer-portal.spec.ts
+296803,10000834,Customer portal,"The invoice created email goes to the payer's portal contact, not the customer's",Passed,
+296804,10000837,Customer portal,A deposit link paid after the Bill To changed is refused and records nothing,Passed,15-customer-portal.spec.ts
 296805,10005345,Customer portal,Staging - A deposit link paid after Change Customer on an invoiced work order goes through,Skipped,
 536339,10005956,Customer portal,Portal: the work's customer sees a deposit without its reference number or memo,Passed,15-customer-portal.spec.ts
-587673,10006518,Customer portal,SV-14102 - A Bill To with no portal contacts gets no invoice created email,Failed,
-587674,10006519,Customer portal,SV-14101 - Portal invoice hides deposit reference and memo from all; admins see them,Failed,
-587675,10006520,Customer portal,"SV-14105 - A card reader deposit after the Bill To changed is charged, then refunded",Failed,
+587673,10006518,Customer portal,A Bill To with no portal contacts gets no invoice created email,Passed,
+587674,10006519,Customer portal,Portal invoice hides deposit reference and memo from all; admins see them,Passed,15-customer-portal.spec.ts
+587675,10006520,Customer portal,"SV-14105 - A card reader deposit after the Bill To changed is charged, then refunded",Failed,15-customer-portal.spec.ts
 587676,10006521,Customer portal,SV-14105 - A deposit that can only be refunded in person stays refundable in Payments,Blocked,
 587677,10006522,Customer portal,"SV-14105 - ShopView unreachable: deposit refused with ""Something went wrong, try again""",Blocked,
 296806,10000841,QuickBooks sync,"A linked payer's invoices reach its QuickBooks customer, even after a rename",Passed,

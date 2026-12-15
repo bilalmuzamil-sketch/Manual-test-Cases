@@ -16,9 +16,10 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 
 ## sv12289 — https://sv12289.qa.shopview.com · same org and backend as qb1, the shop site the Customer Portal accepts
 - Everything in qb1 above applies (Accounting Hub live, QuickBooks, Iron Ridge).
-- **Customer Portal** works from here (portal deposit links, sign-ups via plus-addresses + Gmail, L0805, L0811). The portal build behind it does NOT have the Bill To portal changes (S16) — Dipesh, Slack, Dec 2026.
+- **Customer Portal** works from here (portal deposit links, sign-ups via plus-addresses + Gmail, L0805, L0811). **15 Dec 2026: the portal (portal-1 = shopview-portal-feature-branch-xn74b9.laravel.cloud) runs the Bill To branch SV-12318-bill-to-customer-portal (6b96c21) — SV-14101/14102 fixes verified, QA Complete; SV-14105 deposit refusal + automatic reader refund verified (L0859).** Portal Settings: Payments → Payment Notifications switched ON 15 Dec with one test recipient (a plus-address of the QA lead mailbox, tag bt1327shop) so refund/payment emails can be checked.
 
 - **Card reader (14 Dec 2026, L0849):** the portal has a Stripe test-mode simulated reader "ZZ BT simulated reader" for Fort Worth Fleet Center (portal → Settings: Point of Sale). Deposit window → "Charge on terminal" → "Send to Terminal" charges at once with a simulator card (no Interac card offered). Coming back to the tab clears the picked card/reader.
+- **"Collect In Portal" needs an active location IN THE BROWSER** (localStorage `location`, written by the normal sign-in / the profile menu's location picker). A cookie-only quick sign-in leaves it empty → the button is greyed out with "No active location…" (L0859; e2e boot.ts writes it).
 - **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
 
 ## Staging — https://app.staging.shopview.com

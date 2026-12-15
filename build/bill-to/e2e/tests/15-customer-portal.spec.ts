@@ -6,10 +6,15 @@
 // Never bypasses a CAPTCHA: if a challenge shows, the test FAILS saying so (it is never solved or skipped around).
 // 10000839 and 10005956 sign in to the portal AS A CUSTOMER CONTACT, so they need settings (never committed): BT_PORTAL_EMAIL + BT_PORTAL_PASS of a
 // registered portal contact, BT_PORTAL_CUSTOMER_ID = that contact's customer, BT_PORTAL_URL (default the QA portal below). Without them they SKIP and say so.
-// Not automated: the Failed / Blocked portal cases waiting on SV-14101 / SV-14102 / SV-14105.
+// 15 Dec 2026 (after Dipesh's portal fixes SV-14101/14102/14105, portal-1 branch SV-12318 6b96c21, each passed BY HAND first — run62/sp16r.mjs, s33p2.mjs,
+// s20.mjs, sp16t.mjs): 10000832, 10000833, 10005188 and 10006519 sign in as the portal contact of BT_PORTAL_CUSTOMER_ID; 10006519 also needs a SECOND contact
+// of another customer (BT_PORTAL2_EMAIL, BT_PORTAL2_PASS, BT_PORTAL2_CUSTOMER_ID) — without them they SKIP and say so. 10000837 and 10006520 need no contact.
+// 10006520 needs a card reader registered for the location (portal → Settings: Point of Sale; on the QA site the simulated "ZZ BT simulated reader").
+// Not automated (README): 10000834 and 10006518 (the result is an email in a real mailbox), 10006521 (needs an Interac card the reader simulator does not
+// offer), 10006522 (needs a developer to cut the portal off from ShopView).
 import { test, expect } from '../fixtures/test.js';
-import { customer, workOrder, billTo, approve, nm } from '../fixtures/api.js';
-import { openCustomer, norm } from '../fixtures/ui.js';
+import { customer, workOrder, billTo, approve, nm, STAMP, fixedLine, completeLines, invoiceExact, call, makeComplete, invoiceWO, view } from '../fixtures/api.js';
+import { openCustomer, norm, pick } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -48,9 +53,10 @@ test.describe('15 · Customer portal', () => {
   // ---- portal sign-in as a customer contact (fresh browser, no shop cookies) ----
   const PORTAL = process.env.BT_PORTAL_URL || 'https://shopview-portal-feature-branch-xn74b9.laravel.cloud';
   const portalReady = () => !!(process.env.BT_PORTAL_EMAIL && process.env.BT_PORTAL_PASS && process.env.BT_PORTAL_CUSTOMER_ID);
-  async function portalPage(s: any) { const ctx = await s.browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+  const portal2Ready = () => !!(process.env.BT_PORTAL2_EMAIL && process.env.BT_PORTAL2_PASS && process.env.BT_PORTAL2_CUSTOMER_ID);
+  async function portalPage(s: any, who: 1 | 2 = 1) { const E = who === 2 ? process.env.BT_PORTAL2_EMAIL! : process.env.BT_PORTAL_EMAIL!, PW = who === 2 ? process.env.BT_PORTAL2_PASS! : process.env.BT_PORTAL_PASS!; const ctx = await s.browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
     await q.goto(PORTAL + '/login', { waitUntil: 'domcontentloaded', timeout: 60_000 }); await q.waitForTimeout(4000);
-    await q.locator('input[type=email], input[name=email]').first().fill(process.env.BT_PORTAL_EMAIL!); await q.locator('input[type=password]').first().fill(process.env.BT_PORTAL_PASS!);
+    await q.locator('input[type=email], input[name=email]').first().fill(E); await q.locator('input[type=password]').first().fill(PW);
     await q.getByRole('button', { name: /Log in|Sign in|Login/i }).first().click(); await q.waitForTimeout(7000); expect(q.url(), 'signed in to the portal').not.toMatch(/\/login/); return { ctx, q }; }
   async function openPortalInvoice(q: Page, number: string) { let row = q.locator('tr, a, [role=row]').filter({ hasText: number }).first();
     for (let t = 0; t < 8 && !(await row.count()); t++) { await q.goto(PORTAL + '/invoices', { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(8000); row = q.locator('tr, a, [role=row]').filter({ hasText: number }).first(); }
@@ -76,5 +82,131 @@ test.describe('15 · Customer portal', () => {
     try { await openPortalInvoice(q, W.number); const dep = q.getByText(/Deposits applied/).first(); await expect(dep).toBeVisible(); await dep.click().catch(() => {}); await q.waitForTimeout(2500);   // step 2
       const body = norm(await q.locator('body').innerText()); expect(body).toMatch(/20\.00/); expect(body).toMatch(/CHECK|Check/); expect(body, 'no reference number').not.toContain(REF); expect(body, 'no memo').not.toContain(MEMO);
     } finally { await ctx.close(); }
+  });
+
+  // ---- helpers for the 15 Dec cases ----
+  /** A finished invoice of an exact amount: fixed line, completed, invoiced (the screens' own calls). Bill To first when given. */
+  async function invoicedJob(s: any, cust: string, unit: string, amt: string, payer?: string) { const W = await workOrder(s, cust, unit); if (payer) await billTo(s, W.id, payer);
+    await fixedLine(s, W.id, amt); await completeLines(s, W.id); await invoiceExact(s, W.id, amt); return W; }
+  const rowOf = (q: Page, n: string) => q.locator('tbody tr').filter({ hasText: n }).first();
+  async function portalList(q: Page, want: string[]) { for (let t = 0; t < 8; t++) { await q.goto(PORTAL + '/invoices', { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(7000);
+    let all = true; for (const n of want) if (!(await rowOf(q, n).count())) all = false; if (all) return; } }
+  /** "Pay several": tick every invoice offered; return the bar text ("N invoices selected · $X") and the rows that HAD a box. */
+  async function tickAll(q: Page) { const boxed: string[] = []; const rows = q.locator('tbody tr'); for (let i = 0; i < await rows.count(); i++) { const cb = rows.nth(i).locator('[role=checkbox], input[type=checkbox]').first();
+      if (await cb.count()) { boxed.push(norm(await rows.nth(i).innerText())); await cb.click(); await q.waitForTimeout(500); } }
+    return { bar: norm(await q.getByText(/invoices? selected/i).first().innerText().catch(() => '')), boxed }; }
+  /** The shop's admin side of the portal: initials (top right) → "Customer Portal" (opens a new tab). */
+  async function adminPortal(page: Page) { await page.locator('header .q-avatar, header [class*="avatar" i]').last().click(); await page.waitForTimeout(2000);
+    const [np] = await Promise.all([page.context().waitForEvent('page', { timeout: 30_000 }), page.locator('.q-menu:visible .q-item').filter({ hasText: /Customer Portal/i }).first().click()]);
+    await np.waitForLoadState().catch(() => {}); await np.waitForTimeout(8000); return np; }
+  /** Finance → Add Deposit 25.00 → Collect In Portal; returns the portal tab with its "Collect a deposit" window. Fails with the button's own reason when greyed out. */
+  async function collectInPortal(page: Page, id: string) { await openFinance(page, id); await page.locator('button:visible').filter({ hasText: /Add Deposit/ }).first().click(); await page.waitForTimeout(2500);
+    await page.locator('.q-dialog:visible').last().locator('input[aria-label="Deposit Amount"]').first().fill('25.00'); await page.waitForTimeout(800);
+    const btn = page.getByRole('button', { name: 'Collect In Portal' }).first(); expect(await btn.isEnabled(), 'Collect In Portal is enabled (greyed out = no active location in the browser, fixtures/boot.ts)').toBe(true);
+    const pop = page.context().waitForEvent('page', { timeout: 30_000 }); await btn.click(); const np = await pop; await np.waitForLoadState().catch(() => {}); await np.waitForTimeout(9000);
+    await expect(np.getByText('Collect a deposit').first(), 'the portal opens with "Collect a deposit"').toBeVisible(); return np; }
+  async function changeBillTo(page: Page, id: string, to: string) { const { openJob } = await import('../fixtures/ui.js'); await openJob(page, id); await page.waitForTimeout(2000);
+    await pick(page, page.locator('main'), /^\s*Bill To/, to, to); }
+
+  test('10000832 · The payer\'s portal contact can pay its invoice and sees no other job @c10000832', async ({ s }) => {
+    test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
+    const payer = process.env.BT_PORTAL_CUSTOMER_ID!; const fleet = await customer(s, nm('BT-S16-1 Fleet'));
+    const W1 = await invoicedJob(s, fleet, 'BT-S16-1 Unit', '150.00', payer); const W2 = await invoicedJob(s, fleet, 'BT-S16-1 Other Unit', '70.00');
+    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    try { await portalList(q, [W1.number]); await expect(rowOf(q, W1.number), `${W1.number} (billed to the payer) is listed`).toBeVisible();     // step 2
+      expect(await rowOf(q, W2.number).count(), `${W2.number} (the Fleet's own) is not listed`).toBe(0);
+      await q.getByRole('link', { name: /^Assets$/ }).first().click(); await q.waitForTimeout(5000); expect(norm(await q.locator('main').innerText()), 'the Fleet\'s other unit is not shown').not.toContain('BT-S16-1 Other Unit');
+      await portalList(q, [W1.number]); await rowOf(q, W1.number).click(); await q.waitForTimeout(6000);                                        // step 3
+      const t = norm(await q.locator('main').innerText()); expect(t).toContain('$150.00'); expect(t, 'no "Billed to" line for the payer').not.toMatch(/Billed to/i);
+      const pay = q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first(); await expect(pay).toBeVisible(); await pay.click(); await q.waitForTimeout(6000);  // step 4
+      await expect(q.locator('[role=dialog]:visible').last(), 'the payment form for $150.00 opens').toContainText('$150.00');
+    } finally { await ctx.close(); }
+  });
+
+  test('10005188 · The payer\'s portal contact pays several invoices, including one for other work @c10005188', async ({ s }) => {
+    test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
+    const payer = process.env.BT_PORTAL_CUSTOMER_ID!; const fleet = await customer(s, nm('BT-S16-7 Fleet'));
+    const W1 = await invoicedJob(s, fleet, 'BT-S16-7 Unit 1', '150.00', payer); const W2 = await invoicedJob(s, payer, 'BT-S16-7 Unit 2', '40.00'); const W3 = await invoicedJob(s, fleet, 'BT-S16-7 Unit 3', '70.00');
+    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    try { await portalList(q, [W1.number, W2.number]); const { boxed } = await tickAll(q);                                                   // step 2
+      // TRAP: the reused contact's customer has older unpaid invoices too, so the bar's total is not asserted — each row's box is.
+      expect(boxed.some((r) => r.includes(W1.number)), `${W1.number} ($150.00, billed to the payer) can be included`).toBe(true);
+      expect(boxed.some((r) => r.includes(W2.number)), `${W2.number} ($40.00, its own) can be included`).toBe(true);
+      expect(await rowOf(q, W3.number).count(), `${W3.number} ($70.00, the Fleet's own) is not offered`).toBe(0);
+    } finally { await ctx.close(); }
+  });
+
+  test('10000833 · The customer\'s contact sees bill-to invoices read-only and pays only its own @c10000833', async ({ s }) => {
+    test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
+    const fleet = process.env.BT_PORTAL_CUSTOMER_ID!; const LONG = `BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest${STAMP}`, SYM = nm("BT-S16-2 A&B O'Neil <Parts> & Sons");
+    const p1 = await customer(s, LONG), p2 = await customer(s, SYM);
+    const W1 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 1', '150.00', p1), W2 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 2', '90.00', p2), W3 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 3', '60.00');
+    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    try { for (const [W, who] of [[W1, LONG], [W2, SYM]] as const) { await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000);   // steps 2, 3
+        const line = q.locator('main').getByText(/^\s*Billed to/).first(); await expect(line, `"Billed to ${who}"`).toContainText(who);
+        expect(await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).count(), 'no Pay button: read-only').toBe(0);
+        if (who === LONG) { const fit = await line.evaluate((el: Element) => { const r = el.getBoundingClientRect(); const m = (document.querySelector('main') || document.body).getBoundingClientRect(); return r.right <= Math.min(innerWidth, m.right) + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
+          expect(fit, 'the long name stays inside the invoice, nothing past the edge').toBe(true); } }
+      await portalList(q, [W1.number, W2.number, W3.number]); const { boxed } = await tickAll(q);                                             // step 4
+      expect(boxed.some((r) => r.includes(W3.number)), `${W3.number} ($60.00, its own) can be included`).toBe(true);
+      expect(boxed.some((r) => r.includes(W1.number) || r.includes(W2.number)), 'the invoices billed to others cannot be included').toBe(false);
+    } finally { await ctx.close(); }
+  });
+
+  test('10006519 · Portal invoice hides deposit reference and memo from all; admins see them @c10006519', async ({ s, page }) => {
+    test.skip(!portalReady() || !portal2Ready(), 'needs two registered portal contacts of two customers: BT_PORTAL_* (the work customer) and BT_PORTAL2_* (the Bill To)');
+    const fleet = process.env.BT_PORTAL_CUSTOMER_ID!, payer = process.env.BT_PORTAL2_CUSTOMER_ID!; const REF = `CHK-${STAMP}`, MEMO = `ZZ deposit memo ${STAMP}`;
+    const W = await workOrder(s, fleet, 'BT-S16-11 Unit'); await billTo(s, W.id, payer); await approve(s, W.id);
+    expect((await call(s, '/api/deposits', { workOrderId: W.id, amount: 20, paymentMethod: 'CHECK', depositDate: new Date().toISOString(), referenceNumber: REF, memo: MEMO })).status, 'the $20.00 check deposit is recorded').toBeLessThan(300);
+    await makeComplete(s, W.id); await invoiceWO(s, W.id);
+    for (const who of [2, 1] as const) { const { ctx, q } = await portalPage(s, who);                                                        // step 1 (payer), step 2 (work customer)
+      try { await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); const d = q.getByText(/Deposits applied/).first(); await expect(d, 'the deposit shows on the invoice').toBeVisible(); await d.click().catch(() => {}); await q.waitForTimeout(2500);
+        const t = norm(await q.locator('body').innerText()); expect(t).toContain('20.00'); expect(t, 'no reference number').not.toContain(REF); expect(t, 'no memo').not.toContain(MEMO);
+        if (who === 1) expect(await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).count(), 'read-only for the work customer').toBe(0);
+      } finally { await ctx.close(); } }
+    const np = await adminPortal(page); await np.goto(new URL('/deposits', np.url()).href); await np.waitForTimeout(6000);                    // step 3
+    const qbox = np.locator('main input:visible').first(); await qbox.click(); await qbox.pressSequentially(W.number, { delay: 40 }); await np.waitForTimeout(5000);
+    await np.locator('tr').filter({ hasText: W.number }).first().click(); await np.waitForTimeout(6000);
+    const t = norm(await np.locator('body').innerText()); expect(t, 'the deposit\'s own page shows the reference').toContain(REF); expect(t, 'and the memo').toContain(MEMO);
+  });
+
+  test('10000837 · A deposit link paid after the Bill To changed is refused and records nothing @c10000837', async ({ s, page }) => {
+    const F = await customer(s, nm('BT-S16-4 Fleet')), P1 = nm('BT-S16-4 Payer'), P2 = nm('BT-S16-4 New Payer'); const p1 = await customer(s, P1); await customer(s, P2);
+    const W = await workOrder(s, F, 'BT-S16-4 Unit'); await billTo(s, W.id, p1); await approve(s, W.id);
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
+    const np = await collectInPortal(page, W.id);                                                                                              // step 2
+    await page.bringToFront(); await changeBillTo(page, W.id, P2);                                                                            // steps 3-5
+    await np.bringToFront(); await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000);                 // step 6
+    await expect(np.getByText(/Total charge/).first().locator('xpath=..'), 'the payment is for $25.00').toContainText('25.00');
+    const ct = np.getByRole('button', { name: /Continue to checkout/i }).first(); await ct.click(); await np.waitForTimeout(10_000);          // step 7
+    // The portal refuses BEFORE the card page (DepositBillToService::assertStillBilledTo) — nothing can be charged; either place counts as the refusal.
+    const pages = page.context().pages(); const q = pages[pages.length - 1];
+    await expect(q.getByText('This work order is now billed to another customer. Contact the shop.').first(), 'the refusal message').toBeVisible();
+    expect(q.url(), 'no payment confirmation / no checkout').not.toMatch(/checkout\.stripe\.com|success/);
+    await openFinance(page, W.id); const t = norm(await page.locator('main').innerText()); expect(t, 'step 8: no $25.00 deposit').not.toMatch(/DEP-\d+/);
+    expect(t, 'positive control: the Finance tab loaded').toMatch(/Add Deposit|Create Invoice/);
+  });
+
+  test('10006520 · A card reader deposit after the Bill To changed is charged, then refunded @c10006520', async ({ s, page }) => {
+    // HOW THE WINDOW IS MADE: the reader simulator presents the card the instant "Send to Terminal" is pressed, and the portal checks the Bill To at that
+    // moment. The PRD's accepted window (S16-E1) is the few seconds between that check and the charge, so the test HOLDS the portal's own capture call
+    // (POST /terminal/payments/capture) while the Bill To changes, then lets it through unchanged — standing in for a customer slow to tap. Nothing is forged.
+    // Step 6 (refund emails) is checked by hand: it needs a real mailbox, and the shop's copy needs Payment Notifications switched on.
+    const F = await customer(s, nm('BT-S16-12 Fleet')), P1 = nm('BT-S16-12 Payer'), P2 = nm('BT-S16-12 New Payer'); const p1 = await customer(s, P1); await customer(s, P2);
+    const W = await workOrder(s, F, 'BT-S16-12 Unit'); await billTo(s, W.id, p1); await approve(s, W.id);
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
+    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 });                                     // step 2
+    const term = np.getByRole('button', { name: 'Charge on terminal' }); await expect(term, 'the location has a card reader (portal → Settings: Point of Sale)').toBeVisible(); await term.click(); await np.waitForTimeout(4000);
+    await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(5000);
+    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1200);
+    const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(new RegExp(process.env.BT_READER || 'simulated reader')).last().click(); await np.waitForTimeout(2000); }
+    let release!: () => void; const gate = new Promise<void>((r) => (release = r)); let held = false;
+    await np.route('**/terminal/payments/capture', async (route) => { held = true; await gate; await route.continue(); });
+    await send.click(); for (let t = 0; t < 60 && !held; t++) await np.waitForTimeout(1000); expect(held, 'the card was read and the charge reached its last step').toBe(true);
+    await page.bringToFront(); await changeBillTo(page, W.id, P2);                                                                            // step 3
+    release(); await np.bringToFront(); await np.waitForTimeout(25_000);                                                                     // step 4
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/);
+    let row = ''; for (let t = 0; t < 6 && !/Refunded/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: W.number }).first().innerText().catch(() => '')); }
+    expect(row, 'step 4-5: the $25.00 charge shows as refunded in the portal Payments list').toMatch(/Refunded/); expect(row).toContain('$25.00');
   });
 });
