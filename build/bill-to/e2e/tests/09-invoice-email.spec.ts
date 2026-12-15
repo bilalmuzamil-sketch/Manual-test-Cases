@@ -6,6 +6,7 @@
 // manual run — those two tests say "(window and send)" in their titles.
 // Contacts get placeholder addresses zzbt-…@yopmail.com (test data, no person). A "Billing" Department contact has no control in this release;
 // older data has them and the app's own contacts call still stores the department, so the test makes one that way (seed09.mjs did the same).
+// The extra-recipients box is <textarea name=optionalEmails> (SendEmailDialog.vue, run62/s09mail.mjs). Contacts are a [role=tab] on the customer page.
 // Not automated: 10005180 (Staging - release day), 10001738 (layout picture check, still to write).
 import { test, expect } from '../fixtures/test.js';
 import { customer, contact, workOrder, partSale, billTo, fixedLine, completeLines, invoiceExact, call, view, nm } from '../fixtures/api.js';
@@ -52,7 +53,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
       else { expect(row(r, `Aaa Aaa BT-S9-${n}`)?.on, 'Aaa (first A to Z with an email) ticked').toBe(true); expect(r.filter((x) => x.on && !ATTACH.test(x.t)).length, 'the only ticked contact').toBe(1); }
       await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
       await closeSend(page);                                                                                                                  // step 3
-      await openCustomer(page, p); await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(3000);   // step 4
+      await openCustomer(page, p); await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Contacts/ }).first().click(); await page.waitForTimeout(3500);   // step 4
       await expect(page.locator('main')).toContainText(billingName); await expect(page.locator('main')).toContainText(`Aaa Aaa BT-S9-${n}`);
       // step 5: a contact row carries only an edit icon → the contact window → Delete → confirm (s09a)
       await page.locator('main tbody tr:visible').filter({ hasText: `Aaa Aaa BT-S9-${n}` }).first().locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
@@ -76,7 +77,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
     await openFinance(page, job); let d = await openSend(page); let r = await rows(d);                                                        // steps 1–2
     expect(row(r, 'Bella Baker BT-S9-4')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-4')?.on).toBe(false); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
     await d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first().click(); await expect(d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first()).toHaveAttribute('aria-checked', 'true');   // step 3
-    const addr = d.locator('input[type=email], label:has-text("Email") input, input').last(); await addr.fill(extra); await addr.press('Enter').catch(() => {}); await expect(d).toContainText(extra).catch(async () => expect(addr).toHaveValue(extra));   // step 4
+    const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra);   // step 4
     await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 5 (send accepted; arrival by hand)
     d = await openSend(page); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');   // step 6
     await d.locator('.q-checkbox').filter({ hasText: ATTACH }).click(); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'true');   // step 7
@@ -88,7 +89,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
     const c = await customer(s, C); await ct(s, c, 'BT-S9-3', 'Own Contact'); const job = await invoiced(s, c, p); const extra = mail('BT-S9-3 extra ' + nm('').trim());
     await openFinance(page, job); const d = await openSend(page); const r = await rows(d);                                                    // steps 1–2
     expect(r.filter((x) => x.on && !ATTACH.test(x.t)), 'no contact ticked').toEqual([]); expect(row(r, 'BT-S9-3 Own Contact')).toBeFalsy();
-    const addr = d.locator('input[type=email], label:has-text("Email") input, input').last(); await addr.fill(extra); await addr.press('Enter').catch(() => {});   // step 3
+    const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra);   // step 3
     await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 4 (send accepted; arrival by hand)
   });
 

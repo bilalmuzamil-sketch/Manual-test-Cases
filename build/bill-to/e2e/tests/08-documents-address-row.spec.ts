@@ -12,8 +12,8 @@
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, norm } from '../fixtures/ui.js';
-import { openFinance, printPdf, column, xOf, type PdfItem } from '../fixtures/pdf.js';
+import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openFinance, printPdf, column, xOf, type PdfItem, blockOf } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
 const ADDR = (a1: string | null, a2: string | null, city: string | null, prov: string | null, pc: string | null, cc = 'CA') => ({ address_1: a1, address_2: a2, city, state_or_province: prov, postal_code: pc, country_code: cc });
@@ -23,7 +23,7 @@ async function cust(s: any, name: string, extra: Record<string, unknown>) { cons
 /** heading positions (case-insensitive exact match of a whole text run) */
 const hx = (items: PdfItem[], h: RegExp) => items.find((i) => i.page === 1 && h.test(i.str.trim()))?.x ?? -1;
 const H = { c: /^customer$/i, b: /^bill to$/i, r: /^remit payment to$/i };
-const col = (items: PdfItem[], which: 'c' | 'b' | 'r') => { const labels = items.filter((i) => i.page === 1 && Object.values(H).some((re) => re.test(i.str.trim()))).map((i) => i.str.trim()); const me = items.find((i) => i.page === 1 && H[which].test(i.str.trim()))?.str.trim() || ''; return column(items, me, labels.filter((l) => l !== me), 1, 120); };
+const col = (items: PdfItem[], which: 'c' | 'b' | 'r') => blockOf(items, which);   // fixtures/pdf.ts block(): both designs, stops before the unit table
 async function job(s: any, cid: string, unit: string, o: { payer?: string; state: 'approved' | 'invoiced'; ps?: boolean; vehicle?: boolean; ymm?: [number, string] }) {
   let id: string; if (o.ps && !o.vehicle) id = (await partSale(s, cid)).id; else { const a = await assetYmm(s, cid, unit, o.ymm); id = o.ps ? (await partSaleWithVehicle(s, cid, a)).id : (await workOrderOn(s, cid, a)).id; }
   if (o.payer) await billTo(s, id, o.payer); if (o.state === 'approved') await approve(s, id); else { await makeComplete(s, id); await invoiceWO(s, id); } return id;
@@ -93,7 +93,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     let { items } = await pdfOf(page, id); expect(col(items, 'c')).toContain(C); expect(col(items, 'c')).toContain('100 First Avenue'); expect(col(items, 'b')).toContain(P);   // steps 1–2
     await openCustomer(page, c); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(3000); const d = dlg(page);   // steps 3–4
     await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(nm('BT-S8-4 Renamed')); await d.locator('label').filter({ hasText: /^\s*Address 1/ }).locator('input').fill('200 Second Avenue');   // steps 5–6
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3000); await expect(page.locator('main')).toContainText('200 Second Avenue');   // step 7
+    await saveCustomerWindow(page); await expect(page.locator('main')).toContainText('200 Second Avenue');   // step 7
     ({ items } = await pdfOf(page, id)); const cc = col(items, 'c');                                                                          // steps 8–9
     expect(cc).toContain(C); expect(cc).toContain('100 First Avenue'); expect(cc).not.toContain('Renamed'); expect(cc).not.toContain('200 Second Avenue');
     await openJob(page, id); await page.locator(`text=${C}`).first().hover().catch(() => {}); await page.waitForTimeout(800);                // step 10
@@ -113,7 +113,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000);                                     // step 5
     await expect(page.locator('body')).toContainText(O); await expect(woBillTo(page)).toContainText(/This customer/i);
     await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(5000);   // step 6
-    const charge = page.locator('.q-dialog:visible button', { hasText: /Charge Account/ }).first(); if (await charge.count()) { await charge.click(); await page.waitForTimeout(3000); }
+    await settleAfterCreateInvoice(page); await openFinance(page, id);   // never close the payment window (closing cancels the invoice, L0789)
     expect((await view(s, id)).status).toMatch(/invoiced/i);
     pdf = await printPdf(page); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(O); expect(norm(pdf.text)).not.toContain(S1);   // step 7
   });
@@ -142,7 +142,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     let { items } = await pdfOf(page, id); expect(col(items, 'c')).toContain(C); expect(col(items, 'c')).toContain('100 First Avenue');   // steps 1–2
     await openCustomer(page, c); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(3000); const d = dlg(page);   // steps 3–4
     const a1 = d.locator('label').filter({ hasText: /^\s*Address 1/ }).locator('input'); await expect(a1).toHaveValue('100 First Avenue'); await a1.fill('200 Second Avenue');   // step 5
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3000); await expect(page.locator('main')).toContainText('200 Second Avenue');   // step 6
+    await saveCustomerWindow(page); await expect(page.locator('main')).toContainText('200 Second Avenue');   // step 6
     ({ items } = await pdfOf(page, id)); expect(col(items, 'c')).toContain('200 Second Avenue'); expect(col(items, 'c')).not.toContain('100 First Avenue');   // steps 7–8
   });
 

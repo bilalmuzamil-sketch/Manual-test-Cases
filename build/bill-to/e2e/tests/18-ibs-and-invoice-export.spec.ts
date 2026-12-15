@@ -15,14 +15,14 @@
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, makeComplete, invoiceWO, completeLines, fixedLine, STAMP, nm } from '../fixtures/api.js';
 import { openCustomer, dlg, menuItems, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
-import { openFinance, printPdf, column, type PdfItem } from '../fixtures/pdf.js';
+import { openFinance, printPdf, column, type PdfItem, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import fs from 'fs';
 import type { Page } from 'playwright/test';
 
 const ibsNo = (k: number) => `7${STAMP.padStart(5, '0')}${k}`;            // a fresh 7-digit IBS number per run and customer
 const H = { c: /^customer$/i, b: /^bill to$/i, r: /^remit payment to$/i };
-const col = (items: PdfItem[], which: 'c' | 'b' | 'r') => { const labels = items.filter((i) => i.page === 1 && Object.values(H).some((re) => re.test(i.str.trim()))).map((i) => i.str.trim()); const me = items.find((i) => i.page === 1 && H[which].test(i.str.trim()))?.str.trim() || ''; return column(items, me, labels.filter((l) => l !== me), 1, 120); };
+const col = (items: PdfItem[], which: 'c' | 'b' | 'r') => blockOf(items, which);   // fixtures/pdf.ts block(): both designs, stops before the unit table
 async function cust(s: any, name: string, extra: Record<string, unknown> = {}) { const id = await customer(s, name, null, { shop_supplies_charge: 0 }); await setCustomer(s, id, name, { shop_supplies_charge: 0, ...extra }); return id; }
 async function completeJob(s: any, cid: string, unit: string, payer?: string) { const W = await workOrderAt(s, cid, await asset(s, cid, unit)); if (payer) await billTo(s, W.id, payer); await fixedLine(s, W.id, '100.00'); await completeLines(s, W.id); return W; }
 async function pdfOf(page: Page, id: string) { await openFinance(page, id); return printPdf(page); }

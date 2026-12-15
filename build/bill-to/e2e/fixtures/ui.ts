@@ -18,7 +18,10 @@ export const paysFor = (page: Page) => page.locator('text=/Pays for/').first();
 export const counters = (page: Page) => page.locator('text=/^\\s*(Contacts|Assets)\\s*$/');
 export const mainText = async (page: Page) => norm(await page.locator('main').innerText().catch(() => ''));
 /** The work order / part sale Customer card's "Bill To" field. */
-export const woBillTo = (page: Page) => page.locator('label').filter({ hasText: /^\s*Bill To/ }).first();
+/** The job's Bill To: the editable field (a q-select <label>) or, once locked (deposit/invoice), the read-only block
+ *  [data-test-id=button_bill_to_locked] = <label class=static-field__label>Bill To</label> + <div data-test-id=text_bill_to> name (CSS capitalize —
+ *  compare textContent, not innerText). Seen 15 Dec 2026 on v26.50.1-6506083; the bare 'Bill To' label alone carries no name. */
+export const woBillTo = (page: Page) => page.locator('label:not(.static-field__label), [data-test-id=button_bill_to_locked]').filter({ hasText: /^\s*Bill To/ }).first();
 /** Pick an option in a q-select field (label text), typing first when asked; read back that the field shows it (fails loudly otherwise). */
 export async function pick(page: Page, scope: Locator, label: string | RegExp, typed: string | null, option: string | RegExp) {
   const f = scope.locator('label').filter({ hasText: label }).first();
@@ -46,4 +49,11 @@ export async function settleAfterCreateInvoice(page: Page) {
   await page.waitForTimeout(2500);
   if (await page.locator('.q-dialog:visible').count()) { await page.reload(); await page.waitForTimeout(4500); }
   const fin = page.locator('.q-tab', { hasText: 'Finance' }).first(); if (await fin.count()) { await fin.click().catch(() => {}); await page.waitForTimeout(4000); }
+}
+/** Save an Edit Customer / New Customer window. The Address fields are address-search boxes: typing opens a suggestion menu, and the FIRST
+ *  Save click only closes that menu (nothing is saved — 08 run 15 Dec 2026). So: blur with Tab, click Save, and click once more if the window
+ *  is still open. Not for tests that expect Save to be REFUSED (they read the error toast with the window open). */
+export async function saveCustomerWindow(page: Page) {
+  await page.keyboard.press('Tab').catch(() => {}); await page.waitForTimeout(600);
+  for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible').last(); if (!(await d.count())) break; await d.getByRole('button', { name: /^\s*save\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3500); }
 }

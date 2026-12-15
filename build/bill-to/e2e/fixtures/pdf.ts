@@ -44,3 +44,18 @@ export function column(items: PdfItem[], heading: string, nextHeadings: string[]
   const right = Math.min(...nextHeadings.map((n) => xOf(items, n, page)).filter((x) => x > h.x), 1e9);
   return items.filter((i) => i.page === page && i.x >= h.x - 2 && i.x < right - 2 && i.y < h.y && i.y > h.y - depth).sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join(' ').replace(/\s+/g, ' ').trim();
 }
+/** The text of one address block (Customer / Bill To / Remit Payment To), robust to BOTH document designs:
+ *  - legacy CENTRES each block under its heading (values start LEFT of the heading's x), modern left-aligns — so the column runs between the
+ *    midpoints of neighbouring headings, not from the heading's x;
+ *  - the block ends at the first vertical gap > 22 pt (lines are ~14–15 pt apart; the ASSET/UNIT table below starts 30+ pt lower) — so the
+ *    unit table under the blocks is never read as part of a block. Measured 15 Dec 2026 on both designs (qb1/sv12289 v26.50.1-6506083). */
+export function block(items: PdfItem[], heading: RegExp, allHeadings: RegExp[], page = 1) {
+  const hs = allHeadings.map((re) => items.find((i) => i.page === page && re.test(i.str.trim()))).filter(Boolean).sort((a, b) => a!.x - b!.x) as PdfItem[];
+  const h = items.find((i) => i.page === page && heading.test(i.str.trim())); if (!h) return '';
+  const k = hs.findIndex((x) => x === h); const lo = k > 0 ? (hs[k - 1].x + h.x) / 2 : -1e9; const hi = k < hs.length - 1 ? (h.x + hs[k + 1].x) / 2 : 1e9;
+  const inCol = items.filter((i) => i.page === page && i.x >= lo && i.x < hi && i.y < h.y - 2 && i.y > h.y - 200 && i.str.trim()).sort((a, b) => b.y - a.y || a.x - b.x);
+  const out: PdfItem[] = []; let last = h.y; for (const i of inCol) { if (last - i.y > 22) break; out.push(i); last = i.y; }
+  return out.map((i) => i.str).join(' ').replace(/\s+/g, ' ').trim();
+}
+export const BLOCKS = { c: /^customer$/i, b: /^bill\s+to$/i, r: /^remit\s+payment\s+to$/i };
+export const blockOf = (items: PdfItem[], which: 'c' | 'b' | 'r') => block(items, BLOCKS[which], Object.values(BLOCKS));
