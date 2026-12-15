@@ -1,4 +1,4 @@
-# FM - Tiered Pricing: questions 32 and 33, observed on staging 14 Dec 2026
+# Tiered Pricing (epic SV-11692): questions 32 and 33, observed on staging 14 Dec 2026
 
 Observed on one build, one date: staging `v26.50.1-d05a5e0`, 14 Dec 2026, 15:02–15:11 UTC, Staging Heavy Duty - 9919, admin quick-login, 1600×1000.
 **These are observations of the build, not expected results (Rule 57).** Questions 32 and 33 stay open on the PO's sheet; these
