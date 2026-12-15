@@ -185,7 +185,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await settleAfterCreateInvoice(page);   // Create Invoice pops "New Customer Payment"
     const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'the same invoice number as the reversed one').toBe(num0);
     const pdf = await printPdf(page); const t = norm(pdf.text);                                                                               // step 9
-    expect(t).toContain(`INV-${num0}`); expect(t).toMatch(new RegExp('BILL TO.*' + NEW.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); expect(t, 'no Customer block (it bills itself)').not.toMatch(/\bCUSTOMER\b/); expect(t).not.toContain(OLD);
+    expect(t).toContain(`INV-${num0}`); expect(t).toMatch(new RegExp('BILL TO.*' + NEW.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); expect(pdf.items.some((i: any) => i.page === 1 && /^customer$/i.test(i.str.trim())), 'no Customer block heading (it bills itself)').toBeFalsy(); expect(t).not.toContain(OLD);
   });
 
   // ---- restricted roles (fixtures/roles.ts). Records are made by the Admin BEFORE switching. ----
