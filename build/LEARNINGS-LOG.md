@@ -1624,3 +1624,9 @@
 - Fix: start long queues with the Bash tool's `run_in_background: true` (harness-tracked, timeout up to 2 h), not `setsid nohup`; the harness re-invokes the session when it ends. Restarted 11:56 that way. Over 2 h ⇒ split into chunks.
 - Handover sheet for the automation engineer: `build/bill-to/e2e/handover/Bill To Playwright - handover readiness and cloud flakiness (15 Dec 2026).xlsx` (generator in session scratch; per-test history from /tmp/claude-0/q-*.log + e2e0*.log).
 - #playwright #queue #container #rule-105 → L0864
+
+## L0866 — 2026-12-15 — Accounting Hub invoice reference follows the site's invoice prefix: match on the trailing digits
+- 17-accountinghub scripts failed "S-20716 arrived in AccountingHub: 0": on sv12289 (15 Dec) invoices are INV-S12289-NNNNN, while the 10 Dec qb1 hand run saw AccountingHub rows as "S-NNNNN". The script filtered on a hard-coded "S-" prefix.
+- Fix: filter and match AccountingHub rows on the trailing digits only (tests/17-accountinghub.spec.ts ahInvoice + step 8 + the Fleet negative). Re-run queued as fix29.
+- SV-14105 Slack thread: Dipesh answered (12:15 UTC, https://shopview.slack.com/archives/C0CMD090CSH/p1797336944098049?thread_ts=1797315273.577459&cid=C0CMD090CSH) — no Interac on the simulator (would need test-only code), the "portal cannot reach ShopView" state needs Nemanja to block the check on qb1; both covered by developer tests. QA lead asked whether both can be skipped (12:19 UTC); waiting.
+- #playwright #accountinghub #sv-14105 → L0865

@@ -5,7 +5,8 @@
 // SITE PRECONDITION: AccountingHub is LIVE for the organization (qb1/sv12289 went live 10 Dec 2026, L0807) and the signed-in user has
 // Accounting access (the Admin role has every permission). AccountingHub lives in the same app under /accounting.
 // TRAPS encoded below:
-//  - AccountingHub shows ShopView invoice S12289-NNNNN as "S-NNNNN" — rows are matched on the last five digits.
+//  - AccountingHub's invoice reference follows the site's invoice prefix (10 Dec on qb1: "S-NNNNN"; 15 Dec on sv12289 the invoices are
+//    INV-S12289-NNNNN) — so rows are filtered and matched on the trailing digits only, never on a prefix (L0866).
 //  - A new invoice/payment can take MINUTES to arrive (sync) — every AccountingHub read polls (up to ~8 min), so these tests run long.
 //  - Create Invoice opens "New Customer Payment": never close it (closing cancels the invoice, L0789) — settleAfterCreateInvoice reloads.
 //  - Reverse is BLOCKED on a PAID invoice once AccountingHub is live — the reverse case uses an unpaid invoice (as its preconditions say).
@@ -26,7 +27,7 @@ async function createInvoice(page: Page, id: string) {
 async function poll<T>(fn: () => Promise<T>, ok: (v: T) => boolean, tries = 16, wait = 30_000): Promise<T> { let v = await fn(); for (let i = 1; i < tries && !ok(v); i++) { await new Promise((r) => setTimeout(r, wait)); v = await fn(); } return v; }
 /** AccountingHub → Sales → Invoices: the row(s) for S-<tail>, opened → customer and total. */
 async function ahInvoice(page: Page, number: string) {
-  const want = `S-${tail(number)}`;
+  const want = tail(number);
   const n = await poll(async () => { await page.goto(`${APP}/accounting/sales/invoices`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000); const f = page.locator('main input:visible').first(); if (await f.count()) { await f.fill(want); await page.waitForTimeout(4000); } return page.locator('main tbody tr').filter({ hasText: want }).count(); }, (c) => c > 0);
   expect(n, `${want} arrived in AccountingHub`).toBeGreaterThan(0);
   await page.locator('main tbody tr').filter({ hasText: want }).first().click(); await page.waitForTimeout(7000); const t = norm(await page.locator('main').innerText());
@@ -83,7 +84,7 @@ test.describe('17 · AccountingHub', () => {
     await expect(woBillTo(page)).toContainText(NP);                                                                                             // step 5
     await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();         // step 6
     await createInvoice(page, W.id); expect((await view(s, W.id)).display_number || W.number, 'same invoice number').toBe(number);            // step 7
-    const want = `S-${tail(number)}`;                                                                                                          // step 8
+    const want = tail(number);                                                                                                                 // step 8
     const old = await poll(() => ahAccount(page, P), (a) => has(a.history, want), 12); expect(old.history, 'the first invoice stays under the payer (its reversal record)').toContain(want);
     const nw = await poll(() => ahAccount(page, NP), (a) => has(a.history, want), 12); expect(nw.found).toBeTruthy(); expect(nw.history, 'the new invoice is a new entry under the new payer').toContain(want);
   });
@@ -100,6 +101,6 @@ test.describe('17 · AccountingHub', () => {
     v = await view(s, W.id); expect(Number(v.invoice_balance), 'paid: $50.00 deposit + $160.00 payment').toBe(0);
     const acc = await poll(() => ahAccount(page, P), (a) => has(a.history, '50.00', '210.00', '160.00'), 16);                                   // step 4
     expect(acc.found).toBeTruthy(); expect(acc.history).toContain('$50.00'); expect(acc.history).toContain('$210.00'); expect(acc.history).toContain('$160.00');
-    const fl = await ahAccount(page, F); if (fl.found) for (const x of [`S-${tail(v.display_number || W.number)}`, '$160.00']) expect(fl.history, 'the Fleet account shows none of the three').not.toContain(x);   // step 5
+    const fl = await ahAccount(page, F); if (fl.found) for (const x of [tail(v.display_number || W.number), '$160.00']) expect(fl.history, 'the Fleet account shows none of the three').not.toContain(x);   // step 5
   });
 });
