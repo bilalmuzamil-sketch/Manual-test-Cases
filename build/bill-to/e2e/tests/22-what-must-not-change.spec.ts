@@ -1,7 +1,7 @@
 // 22 · What must not change — TMS run 62 section of the same name.
 // One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10 Dec 2026, run62/sregA.mjs, sregB.mjs, sregC.mjs)
 // before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538) "what must not change" list —
-// quoted in the manual case. Not automated yet (see README): 10000885 (goodwill credit — still to write), 10000887 (imported historical invoice —
+// quoted in the manual case. Not automated yet (see README): 10000887 (imported historical invoice —
 // needs the Invoices Import file), 10005354 (Staging - release day). Amounts: Fort Worth parts tax 5%.
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, authorizer, contact, approve, makeComplete, invoiceWO, fixedLine, completeLines, view, call, EXEMPT, nm } from '../fixtures/api.js';
@@ -144,5 +144,19 @@ test.describe('22 · What must not change', () => {
     await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i);   // step 2
     const t = await report(page, '/reports/sales-by-representative', [B]); const i = t.indexOf(W.number); expect(i, 'the invoice is in the report').toBeGreaterThan(-1);   // step 3
     const near = t.slice(Math.max(0, i - 200), i + 200); expect(near).toContain(B); expect(near).not.toContain(P);
+  });
+  // A credit with no invoice ("goodwill"): the customer's Invoices tab → "Issue Credit" → $ Amount, Outcome "Issue Store Credit", Reason → "Issue Credit".
+  // The available credit shows as the tab's "Balance:" (a $15.00 credit = Balance -$15.00) and a Credit row (probed 15 Dec 2026).
+  test('10000885 · A credit with no invoice stays on the one customer it is added to @c10000885', async ({ s, page }) => {
+    const B = nm('BT-REG-4 Branch'), P = nm('BT-REG-4 Payer'); const b = await plain(s, B); const p = await plain(s, P); const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-4 Unit')); await billTo(s, W.id, p);
+    const balance = async () => (norm(await page.locator('main').innerText()).match(/Balance:\s*(-?\$[\d,.]+)/) || [])[1];
+    const credits = async () => (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('15.00'));
+    await tab(page, b, 'Invoices'); expect(await balance(), 'available credit $0.00').toBe('$0.00');                                          // step 1
+    await page.locator('button:visible').filter({ hasText: /Issue Credit/i }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // step 2
+    await d.locator('label').filter({ hasText: /Amount/ }).locator('input').first().fill('15.00'); await d.getByText(/Issue Store Credit/).first().click().catch(() => {}); await page.waitForTimeout(600);
+    await d.locator('label').filter({ hasText: /Reason/ }).locator('input, textarea').first().fill('ZZAUTOTEST goodwill credit'); await d.locator('button:enabled').filter({ hasText: /^\s*Issue Credit\s*$/i }).last().click(); await page.waitForTimeout(5000);
+    await expect(page.locator('.q-notification').filter({ hasText: /Credit issued/ }).first()).toBeAttached();
+    await tab(page, b, 'Invoices'); expect(await balance(), 'available credit $15.00').toBe('-$15.00'); expect((await credits()).length).toBeGreaterThan(0);
+    await tab(page, p, 'Invoices'); expect(await balance(), "the payer's available credit is still $0.00").toBe('$0.00'); expect(await credits()).toHaveLength(0);   // step 3
   });
 });
