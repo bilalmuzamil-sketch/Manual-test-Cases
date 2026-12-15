@@ -205,7 +205,10 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
       const J = await job(s, k, kind === 'invoiced' ? { state: 'invoiced' } : { state: 'approved', deps: [10] });
       const msg = kind === 'invoiced' ? INV : depositMsg('work order', '$10.00', J.P);
       await asUser(s, who, async (q) => {
-        await go(q, `/workorders/${J.id}`); await expect(body(q)).toContainText(kind === 'invoiced' ? 'Invoiced' : J.C);                     // step 1
+        await go(q, `/workorders/${J.id}`);                                                                                                   // step 1
+        // laid-out text (innerText), polled: without Customers View the card is drawn differently (10000712 / 10005316 first run) — print it if the name is missing
+        const want = kind === 'invoiced' ? 'Invoiced' : J.C; let txt = ''; for (let i = 0; i < 10 && !txt.includes(want); i++) { txt = norm(await body(q).innerText()); if (!txt.includes(want)) await q.waitForTimeout(2000); }
+        if (!txt.includes(want)) console.log(`${id} step 1 page text:`, txt.slice(0, 900)); expect(txt, `the work order opens for ${want}`).toContain(want);
         if (opt.phone) { await expect(q.locator('[data-test-id=button_toggle_work_order_details]').first()).toBeVisible(); await q.locator('[data-test-id=button_toggle_work_order_details]').first().click(); await q.waitForTimeout(1500); await BT(q).scrollIntoViewIfNeeded(); }
         await expect(BT(q)).toContainText(J.P);                                                                                               // step 2
         const c = await clickBT(q, !!opt.phone); expectToast(c, msg, btns);                                                                   // step 3
