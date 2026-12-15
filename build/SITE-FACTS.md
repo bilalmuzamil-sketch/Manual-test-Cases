@@ -22,7 +22,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
 
 ## Staging — https://app.staging.shopview.com
-- **No Bill To yet** (checked 11 Dec 2026, v26.50.1-8b2eb72; billto_on_staging.py). 15 Bill To tests wait as "Staging - …".
+- **No Bill To yet** (checked 15 Dec 2026, v26.50.1-cfa5025, `bash build/bill-to/stg/billto_on_staging.sh` — no sign-in needed, qb1 as control; 11 Dec: v26.50.1-8b2eb72). 15 Bill To release-day tests wait as "Staging - …"; their before-values are in build/bill-to/stg/BEFORE-VALUES-STAGING.md.
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
 
 ## Production — https://app.shopview.com

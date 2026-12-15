@@ -5633,3 +5633,16 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 4. Unchanged: case writes are still governed by Rules 6/62(a); Vladimir's cases (38) and Automated cases (71) untouched; Expected never edited (114).
 
 **First applied:** 14 Dec 2026 — the six Bill To PRD v33 tests added to TMS folder "Bill To" and to run 62 with a before/after snapshot.
+
+---
+
+### STANDING RULE 159 — EVERY TEST THAT IS NOT PASSED IS BACKED BY A TICKET; A FAILED, BLOCKED OR UNTESTED TEST WITH NO TICKET BEHIND IT MUST NOT EXIST (QA lead, 2026-12-15, permanent)
+
+**His words (15 Dec 2026):** *"If every ticket is backed by its ticket and that test is in blocked failed status waiting for a ticket to be fixes is OK. however there should be no test which is not blocked by a defect and yet blocked or failed or not tested"*
+
+1. **A Failed or Blocked test is acceptable only while it waits on a named ticket** — its newest result carries "Follow the status here <ticket link>" and its title the ticket prefix (Rule 133), and the ticket is read LIVE as open (not Done/Closed/Obsolete). A ticket that closes ⇒ re-test that day.
+2. **No test is left Failed, Blocked or Untested without a ticket.** Before any report or end of a working day on a run: list every non-Passed test with its ticket and live status (`build/bill-to/report/make_status_csv.py` does it for run 62). Any row with no ticket is work NOW: run it (Rule 157 — find a way), or, if it truly fails, raise the ticket under the usual gates (62/113/140), or, if it truly cannot run, say exactly why and put it to him.
+3. **Tests waiting for a release to reach another site** (Rule 144 "Staging - …" release-day tests) are not defects; until he decides otherwise they are listed separately, never hidden, with the release they wait on (the epic and its live status) and the check that proves the release is not there yet (`bash build/bill-to/stg/billto_on_staging.sh`). First put to him 15 Dec 2026.
+4. Unchanged: tickets are raised only under 62/113/140; Expected never edited (114); Vladimir's (38); Automated (71).
+
+**First applied:** 15 Dec 2026, run 62 — all 11 Failed/Blocked tests wait on SV-14101/14102/14103/14105 (all open); 15 release-day tests wait for Bill To on Staging (no Bill To there on v26.50.1-cfa5025).

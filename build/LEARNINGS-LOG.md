@@ -1519,3 +1519,10 @@
 - Email pictures: mailpic.mjs renders the Gmail HTML body under a header naming the contact, never the mailbox address.
 - Run 62: 392 tests, 492 results, compare vs before: missing [] (only the six new tests changed). Titles prefixed (tms_prefix_sweep). Status page tests v9.
 - #bill-to #portal #card-reader #stripe-terminal #prd-v33 → L0848, L0833, L0811
+
+## L0850 — 2026-12-15 — Rule 159: no non-Passed test without a ticket; run 62 audit; Bill To still not on Staging
+- QA lead (15 Dec): Failed/Blocked waiting on a ticket is fine; "there should be no test which is not blocked by a defect and yet blocked or failed or not tested" → Standing Rule 159.
+- Run 62 audit (make_status_csv.py, live): 385 tests (Skipped left out) — 359 Passed · 9 Failed · 2 Blocked · 15 Untested release-day tests. Every Failed/Blocked waits on an open ticket: SV-14101 (296798, 296801, 296802, 587674), SV-14102 (296803, 587673), SV-14105 (296804, 587675, 587676, 587677), SV-14103 (296815). Live 15 Dec: SV-14101/14102/14105 Code Review, SV-14103 In Progress.
+- The 15 untested (296731 296748 296758 296813 296828 296829 296845 296847 296848 296849 296850 296851 309188 396671 296864) are release-day tests with NO result yet: they need Bill To on Staging (before-values captured in stg/BEFORE-VALUES-STAGING.md). Staging 15 Dec v26.50.1-cfa5025: no Bill To (new tool `bash build/bill-to/stg/billto_on_staging.sh`, reads the public front-end bundle, no sign-in; qb1 = control). The tool SITE-FACTS named on 11 Dec (billto_on_staging.py) was never committed — fixed to the new script. Bill To epic SV-12289 reads "Ready for Development".
+- Question put to the QA lead: how these 15 should stand under Rule 159 (no defect exists for "release not on Staging yet").
+- #bill-to #rule-159 #staging #status-page → L0849, Rule 144
