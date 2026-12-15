@@ -1,0 +1,9 @@
+Corrected copy of the result just above (picture numbers now match the text).
+**Blocked at Step 6 (Screenshot 3): waiting on the product owner (question 45 in "Bill To – questions for Chris Ward") and on ticket SV-14105 (Blocked) https://shopview.atlassian.net/browse/SV-14105.**
+- Re-tested 15 Dec 2026 on the QA site sv12289 (build v26.50.1-896bd82) with the portal fix (portal-1, branch SV-12318 6b96c21). New record: work order S12289-20697 for "BT-S16-12 Fleet 8223", billed to "BT-S16-12 Payer 8223".
+- Title: a card reader deposit after the Bill To changed is charged, then refunded → Verified/Passed (Screenshots 1, 2)
+- Steps 1–3: no deposit; the $25.00 payment was sent to the simulated card reader; the Bill To was changed to "BT-S16-12 New Payer 8223" while the charge was being finished (the simulated reader charges at once, so the portal's last step was held for a few seconds to make the gap) → Verified/Passed (Screenshot 2)
+- Step 4: the card was charged $25.00 and then refunded automatically ("Refunded, 1 refund") → Verified/Passed (Screenshot 1)
+- Step 5: no deposit is recorded on the work order; the charge shows as refunded and the $1.33 platform fee is kept → Verified/Passed (Screenshots 1, 2)
+- Step 6: the shop got "Refund Processing" and "Refund Processed" and no "payment received" email went out, but the customer's contact got no refund email. A card-reader deposit is not linked to a customer contact, so no card-reader refund emails the customer today. Whether it should is question 45 for Chris → Blocked (Screenshot 3)
+- Follow the status here https://shopview.atlassian.net/browse/SV-14105

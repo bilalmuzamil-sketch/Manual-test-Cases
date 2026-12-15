@@ -1598,3 +1598,9 @@
 - (2) "A" → Slack DRAFT (never sent by us, L0774) in Dipesh's own thread asking for an Interac test-card path and a short portal cut-off for S16-E3.
 - (3) "A -> We will retest it after the questions are answered" → SV-14105 held in Ready for QA; 587675/587676/587677 re-tested after the answers.
 - #bill-to #portal #po-question #sv-14105 → L0859, L0783
+
+## L0861 — 2026-12-15 — A ticket QA cannot finish goes to Blocked with the evidence and the asks in the ticket; Slack drafts may not show
+- QA lead: when a fixed ticket still has checks only others can unblock, comment with every check numbered (PASSED / BLOCKED), annotated pictures inline, and @mention who must act (developer for test setup, Chris Ward for the PRD question), then move it to **Blocked** (transition id 12 on SV tickets). The comment opened "→ QA Status: Blocked" at his order (Rule 154's gate only knows Passed/Failed). Example SV-14105 comment 83734.
+- A Slack draft created with slack_send_message_draft (result "Draft created") did NOT show for the QA lead — always also give the text in chat.
+- Jira HTML media node accepts `data-alt`, not `data-file-name` (rejected as unsupported attribute).
+- #jira #blocked #rule-154 #slack-draft #bill-to → L0860, L0859
