@@ -1,0 +1,20 @@
+import { defineConfig } from 'playwright/test';
+/**
+ * Bill To — end-to-end suite for TMS run 62 (https://tms.shopview.com/runs/62).
+ * Every test is named with the TMS CASE id of the manual case it automates, first, and tagged with it (`--grep @c10000626` runs one case);
+ * TMS-MAPPING.csv lists every case → spec → test. Each test makes its own records (names carry a run stamp), so runs never depend on
+ * leftovers. Sign-in: BT_SSO (QA sites / Staging) or BT_USER + BT_PASS (production) — see README.md. Nothing secret is committed.
+ */
+if (process.argv.some((a) => a === '--headed' || a === '--debug' || a === '--ui' || a.startsWith('--ui=')) || process.env.PWDEBUG) process.env.BT_HEADED = '1';
+export default defineConfig({
+  testDir: './tests',
+  globalSetup: './global-setup.ts',
+  timeout: 240_000,
+  expect: { timeout: 20_000 },
+  // One worker: two sign-ins as the same person can end each other's session.
+  workers: 1,
+  fullyParallel: false,
+  retries: 0,
+  reporter: [['list'], ['json', { outputFile: 'results/e2e-results.json' }], ['html', { open: 'never' }]],
+  use: { baseURL: process.env.BT_APP || 'https://sv12289.qa.shopview.com', ignoreHTTPSErrors: true, screenshot: 'only-on-failure', trace: 'retain-on-failure', actionTimeout: 60_000 },
+});

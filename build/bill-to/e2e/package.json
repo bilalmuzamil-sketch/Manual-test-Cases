@@ -1,0 +1,19 @@
+{
+  "name": "shopview-bill-to-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bill To end-to-end suite (TMS run 62). One named test per manual case, case id first. Makes its own data on every run.",
+  "type": "module",
+  "scripts": {
+    "login": "tsx login.ts",
+    "test": "playwright test --workers=1",
+    "list": "playwright test --list",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "1.56.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0"
+  }
+}
