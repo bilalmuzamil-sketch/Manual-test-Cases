@@ -87,13 +87,13 @@ export async function deposit(s: Session, id: string, amount: number) {
   const w = await view(s, id);
   return ok(await call(s, '/api/deposits', { workOrderId: id, amount, paymentMethod: 'CASH', depositDate: new Date().toISOString(), memo: 'Deposit for Work Order ' + w.display_number }), 'deposit').j?.data;
 }
-/** Pay the job's invoice in full from the payer's account (Receive Payment's call). */
-export async function payFull(s: Session, id: string) {
+/** Pay the job's invoice in full (or `amount` of it) from the payer's account (Receive Payment's call). */
+export async function payFull(s: Session, id: string, amount?: number) {
   const w = await view(s, id); const acct = w.customer_account_id;
   const un = await call(s, `/api/customer-account/list-unpaid-transaction?accountId=${acct}&openOnly=true`);
   const rows: any[] = un.j?.response?.collection || un.j?.data?.response?.collection || un.j?.data?.collection || [];
   const row = rows.find((x) => x.reference_id === w.invoice_id) || rows[0]; if (!row) throw new Error('no unpaid row for ' + w.display_number);
-  const amt = Number(row.balance ?? w.invoice_balance);
+  const amt = amount ?? Number(row.balance ?? w.invoice_balance);
   return ok(await call(s, '/api/customer-account/create-customer-payment', { account_id: acct, payment_date: new Date().toISOString().slice(0, 19).replace('T', ' '), payment_method: 'CASH', reference_number: 'ZZPAY', description: 'ZZAUTOTEST Bill To payment', transactions: [{ ...row, transaction_payment_amount: amt }], primary_id: row.id, new_credit: 0, new_deposit: 0, applied_credits: [], applied_deposits: [], ibs_batch_id: null, payment_amount: amt }), 'pay');
 }
 export async function reverseInvoice(s: Session, invoice_id: string) { return ok(await call(s, '/api/invoices/reverse-invoice', { id: invoice_id }), 'reverse'); }
