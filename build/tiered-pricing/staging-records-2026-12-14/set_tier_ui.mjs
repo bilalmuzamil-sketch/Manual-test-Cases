@@ -20,7 +20,7 @@ fs.writeFileSync(`${OUT}/02-edit-customer.txt`, dt); console.log(dt.split('\n').
 if (MODE==='set') {
   const fld = page.locator('.q-dialog').last().locator('label.q-field, .q-field').filter({ hasText: new RegExp(process.env.FIELD||'Work Order', 'i') }).last();
   await fld.click(); await page.waitForTimeout(1200);
-  await page.locator('.q-menu .q-item').filter({ hasText: /B08 Release Fleet\s*$/ }).first().click(); await page.waitForTimeout(800);
+  await page.locator('.q-menu .q-item').filter({ hasText: new RegExp(process.env.OPT||"B08 Release Fleet\\s*$") }).first().click(); await page.waitForTimeout(800);
   await page.screenshot({ path:`${OUT}/03-tier-picked.png`, fullPage:true });
   await page.locator('.q-dialog').last().getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(5000);
   await page.screenshot({ path:`${OUT}/04-after-save.png`, fullPage:true });
