@@ -64,7 +64,7 @@ those tests are made BEFORE switching. Because "switch user" changes the shared 
 **AccountingHub on the QA site:** it blocks Reverse on paid invoices. Tests about the Reverse Warning window hide AccountingHub in THEIR OWN
 browser only (`hideAccountingHub()`, L0844) — nothing changes for the company.
 
-## Status (15 Dec 2026, sv12289 build v26.50.1-6506083)
+## Status (15 Dec 2026, sv12289 builds v26.50.1-6506083 → v26.50.2-ab9ad31)
 
 | Section | Tests in run 62 | Passed by hand | Automated |
 |---|---|---|---|
@@ -93,6 +93,11 @@ browser only (`hideAccountingHub()`, L0844) — nothing changes for the company.
 | Internal and No Charge work orders | 11 | 11 | 11 |
 | Design — how it looks | 85 | 85 | 81 |
 | **Total** | **392** | **366** | **341** |
+
+**Latest run on the QA site (sv12289, build v26.50.2-ab9ad31, finished 15 Dec 2026 ~19:10 UTC):** 341 tests automated — **279 passed their latest run, 62 still fail**; 51 stay hand checks.
+In the kinds of test kept in the hand-over count (customer and work order screens, invoices and money, reverse and invoice again, Public API): **208 of 225 pass**; the 17 left are listed with their reason in
+`handover/Bill To Playwright - handover readiness and cloud flakiness (15 Dec 2026).xlsx` (sheet "Every test"). The 4 Accounting Hub tests cannot pass while the QA site's Accounting Hub service answers
+"The accounting service is currently unavailable." (HTTP 502, checked 19:16 UTC with a positive control — `run62/ah_probe.mjs`). Design (34 failing) is out of the hand-over count.
 
 Verification on the QA site is running section by section; the latest pass/fail of every automated test is in the run log, and any test that
 fails for its own reasons is fixed or, after two attempts, dropped to a hand check (Rule 115).
