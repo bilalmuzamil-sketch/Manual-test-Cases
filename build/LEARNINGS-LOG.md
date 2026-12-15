@@ -1618,3 +1618,9 @@
 - queue5 (setsid nohup) stopped at 10:47 mid-step (s17) with no error line; nothing ran for ~50 min until the check-in noticed. Restarted as e2e_queue6.sh from the first step with no "done" line (header + exports copied).
 - Check-ins now begin with `ps -eo cmd | grep "[p]laywright test"`; dead + no final marker ⇒ rebuild from the first unfinished step and restart.
 - #playwright #queue #rule-105 → L0857
+
+## L0865 — 2026-12-15 — Why the detached queue died: the cloud container is paused/restarted when the session goes idle
+- queue6 (setsid nohup) died at 11:38 the same way as queue5 (10:47) — both right after my turn ended; at 11:56 `uptime` showed "up 2 min" (container restarted; /tmp survived). A detached process does NOT survive the session going idle in this environment.
+- Fix: start long queues with the Bash tool's `run_in_background: true` (harness-tracked, timeout up to 2 h), not `setsid nohup`; the harness re-invokes the session when it ends. Restarted 11:56 that way. Over 2 h ⇒ split into chunks.
+- Handover sheet for the automation engineer: `build/bill-to/e2e/handover/Bill To Playwright - handover readiness and cloud flakiness (15 Dec 2026).xlsx` (generator in session scratch; per-test history from /tmp/claude-0/q-*.log + e2e0*.log).
+- #playwright #queue #container #rule-105 → L0864
