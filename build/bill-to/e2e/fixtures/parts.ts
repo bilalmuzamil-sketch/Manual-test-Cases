@@ -1,0 +1,36 @@
+// parts.ts — part lines and credits for the credit cases (run62/seedcr.mjs, crcred.mjs, crapply.mjs, 10 Dec 2026).
+// A part is added the way the Add Part window does: POST /api/work-orders/part/make-request with an in-stock inventory part (its bin) at a fixed
+// sell price. A credit for a returned part is issued ON SCREEN: Finance tab → the invoice's ⋮ → "Issue Credit" → the part is already ticked
+// (Qty To Credit 1 — clicking its box UNticks it) → "Issue Store Credit" → Reason → "Issue Credit".
+import { expect, type Page } from 'playwright/test';
+import { call } from './api.js';
+import type { Session } from './boot.js';
+
+const used = new Set<string>();
+async function stockPart(s: Session) {
+  const r = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=200&search=filter');
+  const L = (r.j?.data?.collection || []).filter((x: any) => x.part_type === 'inventory_part' && Number(x.quantity) >= 1 && x.binLocations?.some((b: any) => b.quantity >= 1) && !used.has(x.value));
+  if (!L.length) throw new Error('no in-stock inventory part found to sell (search "filter")'); used.add(L[0].value); return L[0];
+}
+/** One inventory part on `lineId` of job `woId`, sold at a fixed `price`. */
+export async function addPart(s: Session, woId: string, lineId: string, price: number) {
+  const x = await stockPart(s); const bin = x.binLocations.find((b: any) => b.quantity >= 1);
+  const body: any = { ...x, purchase_price: x.purchase_price / 100, sell_price: price, cost: x.cost / 100, fixed_sell_price: price, is_fixed_price: true, environmental_charge: null, margin: 45, quantity: 1, optionKey: x.value + '-inventory_part', description: x.name, inventory_part_id: x.value, catalogue_part_id: null, part_source_type: 'inventory', part_category_id: x.category, another: false, line: lineId, work_order: woId, bins: [{ id: bin.binLocationId, name: bin.name, quantity: 1 }] };
+  delete body.binLocations; const r = await call(s, '/api/work-orders/part/make-request', body); if (r.status >= 300) throw new Error('add part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200)); return x.name as string;
+}
+/** A work-order line whose total = labour + parts (a fixed line's total REPLACES its parts otherwise — seedcr note). Returns its line id. */
+export async function partsLine(s: Session, woId: string, labour: number, partsSum: number) {
+  await call(s, '/api/work-orders/lines/create', { work_order_id: woId, line_name: 'ZZAUTOTEST parts line', description: 'ZZAUTOTEST parts line', time_estimate: '0', tech_time: '0', status: 'authorized', is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: true, is_warranty: false, tech_story: '', fixed_line_total: (labour + partsSum).toFixed(2), fixed_line_labor_price: labour.toFixed(2), fixed_line_parts_price: partsSum.toFixed(2), assigned_techs: [], another: false });
+  const L = (await call(s, '/api/work-orders/lines/' + woId)).j?.data?.collection || []; return L[L.length - 1]?.line_id as string;
+}
+/** Issue a store credit for the returned part from the invoice on the Finance tab (on screen). Returns the toasts seen. */
+export async function issueCredit(page: Page, reason = 'ZZAUTOTEST returned part') {
+  await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000);
+  const dots = page.locator('main i:visible').filter({ hasText: /^more_vert$/ }); let ok = false;
+  for (let i = (await dots.count()) - 1; i >= 0 && !ok; i--) { await dots.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /Issue Credit/ }).first(); if (await it.count()) { await it.click(); ok = true; } else await page.keyboard.press('Escape'); }
+  expect(ok, 'the invoice menu offers Issue Credit').toBeTruthy(); await page.waitForTimeout(3000); const d = page.locator('.q-dialog:visible').last();
+  await d.getByText(/Issue Store Credit/).first().click().catch(() => {}); await page.waitForTimeout(800);
+  await d.locator('label').filter({ hasText: /Reason/ }).locator('input, textarea').first().fill(reason).catch(() => {}); await page.waitForTimeout(800);
+  const go = d.locator('button:enabled').filter({ hasText: /^\s*Issue Credit\s*$/i }).last(); await expect(go, 'Issue Credit is enabled').toBeVisible(); await go.click(); await page.waitForTimeout(5000);
+  const toasts = (await page.locator('.q-notification').allInnerTexts()).join(' | '); for (let i = 0; i < 3 && await page.locator('.q-dialog:visible').count(); i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(600); } return toasts;
+}

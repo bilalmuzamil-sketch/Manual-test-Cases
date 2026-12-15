@@ -178,4 +178,36 @@ test.describe('11 · Reverse and invoice again', () => {
       expect((await view(s, J.id)).status).toMatch(/invoiced/i);
     });
   }
+  // ---- credits (fixtures/parts.ts): a $100.00 invoice = $80.00 labour + a $20.00 part; the part's credit is issued on screen ----
+  async function creditedJob(s: any, k: string) { const api = await import('../fixtures/api.js'); const { addPart, partsLine, issueCredit } = await import('../fixtures/parts.js');
+    const B = nm(`BT-${k} Branch`), P = nm(`BT-${k} Payer`); const b = await cust(s, B); const p = await cust(s, P); const w = await workOrder(s, b, `BT-${k} Unit`); await billTo(s, w.id, p);
+    const line = await partsLine(s, w.id, 80, 20); await addPart(s, w.id, line, 20); await completeLines(s, w.id); await api.invoiceWO(s, w.id); return { B, P, b, p, id: w.id, number: (await view(s, w.id)).display_number, issue: issueCredit }; }
+  async function creditRows(page: Page, payerId: string) { await tab(page, payerId, 'Invoices'); return (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('20.00')); }
+
+  test('10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793', async ({ s, page }) => {
+    const J = await creditedJob(s, 'S11-6'); await openFinance(page, J.id); expect(await J.issue(page)).not.toMatch(/error|failed/i);
+    const J2 = await job(s, J.p, {});                                                                                                          // the payer's second invoice ($100.00, any customer)
+    await tab(page, J.p, 'Invoices'); for (const f of [(t: string) => /Credit/i.test(t) && t.includes('20.00'), (t: string) => t.includes(J2.number)]) { const rows = page.locator('main tbody tr:visible'); const n = await rows.count();   // use the credit: tick the CREDIT row and the invoice row → New Payment
+      for (let i = 0; i < n; i++) { if (f(norm(await rows.nth(i).innerText()))) { await rows.nth(i).hover().catch(() => {}); await rows.nth(i).locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); break; } } }
+    await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d = dlg(page);
+    const row = d.locator('tbody tr').filter({ hasText: J2.number }).first(); const box = row.locator('input').last(); await box.fill('20.00'); await box.press('Tab');
+    await d.locator('input[aria-label="Payment method"]').click({ force: true }).catch(() => {}); await page.waitForTimeout(1000); await page.locator('.q-menu:visible .q-item').first().click().catch(() => {});
+    await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Pay)/i }).last().click(); await page.waitForTimeout(5000);
+    await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/); expect((await creditRows(page, J.p)).length, 'the $20.00 credit is listed').toBeGreaterThan(0);   // step 1
+    await openFinance(page, J.id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let offered = false;                    // step 2
+    for (let i = 0; i < await kb.count() && !offered; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { offered = true; const blocked = /blocked|disabled/i.test((await it.getAttribute('class')) || '') || (await it.getAttribute('aria-disabled')) === 'true'; if (!blocked) await it.click().catch(() => {}); } else await page.keyboard.press('Escape'); }
+    await page.waitForTimeout(2000); const msg = norm((await page.locator('.q-notification:visible, .q-dialog:visible').allInnerTexts()).join(' | ')); test.info().annotations.push({ type: 'message shown', description: msg.slice(0, 300) });
+    for (let i = 0; i < 2; i++) { const yes = page.locator('.q-dialog:visible button').filter({ hasText: /^\s*(Yes|Reverse|Confirm)\s*$/i }).last(); if (await yes.count()) { await yes.click().catch(() => {}); await page.waitForTimeout(3000); } }
+    await page.reload(); await page.waitForTimeout(5000); expect((await view(s, J.id)).status, 'still Invoiced: Reverse refused').toMatch(/invoiced/i); await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/);   // step 3
+  });
+
+  test('10005340 · Reverse removes an invoice whose credit was never used, and voids the credit @c10005340', async ({ s, page }) => {
+    await hideAccountingHub(page);   // AccountingHub on this site blocks Reverse once accounting activity is linked; the case is about the product's own rule (L0844)
+    const J = await creditedJob(s, 'S11-10'); await openFinance(page, J.id); expect(await J.issue(page)).not.toMatch(/error|failed/i);
+    expect((await creditRows(page, J.p)).length, 'the $20.00 credit is available').toBeGreaterThan(0);                                         // step 1
+    await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/);                                                   // step 2
+    const d = await reverse(page); await confirmReverse(page); void d; expect((await view(s, J.id)).status, 'Complete').toMatch(/complete/i);    // step 3
+    await tab(page, J.p, 'Invoices'); const rows = (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('20.00'));   // step 4
+    expect(rows.every((t) => /void/i.test(t)), 'the credit is voided or gone').toBeTruthy();
+  });
 });
