@@ -1,0 +1,57 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Stories 3 and 4 (Invoiced tab)",
+ "n": 14,
+ "title": "Should the three rules for work orders the app can no longer make be tested, and how?",
+ "stem": "Three PRD rules describe work orders that today's ShopView cannot produce: one work order with two invoices that are not void (S3-R11), a work order reopened while its invoice is still valid (S4-R20), and a line added to a work order after it was invoiced (S4-E8). No such work order exists on staging, and the app refuses every way we tried to make one (details below). Do you want these three rules tested, and if so, how?",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes, test them on staging: a developer puts one staging work order into each of the three states (a change in the database, as old records would be), and the tester runs the three tests on those work orders.",
+   "why": "these rules decide the Invoiced totals to the cent and the match with Sales By Customer (S4-R20). A rule that is never run can be wrong for exactly the old records it exists for, and there is no other way to see it work before release."
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No hand test: keep the three rules as a safety net only. The tests stay written, are run only if such a work order is ever found, and are skipped on staging and QA, where none exists (as in your answer to question 13).",
+   "why": ""
+  },
+  {
+   "k": "c",
+   "rec": false,
+   "t": "Remove the three rules from the PRD; the tests for them are removed too.",
+   "why": ""
+  },
+  {
+   "k": "d",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ],
+ "context": "What the PRD says (v23, 14 Dec 2026). S3-R11: \"Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.\" S4-R20: \"A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice.\" S4-E8: \"A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it; the invoice's parts are shared only among the lines on it (S4-R15).\" Your answer to question 13 (14 Dec 2026): \"Both rules stay as a safety net for any record already in that state ... Please don't write click steps for them: mark both cases as needing an existing record in that state, and skip them if none exists on the QA site.\" That answer covered S3-R11 and S4-R20; S4-E8 was not asked. What is NOT possible in the app (tried on staging on 14 Dec 2026, Staging Heavy Duty - 9919, with a test work order): on an invoiced or paid work order, reopening a line is refused (\"Lines cannot be changed on an invoiced or paid work order.\"); adding a line is refused (\"Lines cannot be added to an invoiced or paid work order.\"); a second invoice is refused (\"Work order is not complete.\"). The invoice's menu offers only Reverse and Issue Credit. A credit is not an invoice and does not count (S3-R10). Reversing the customer's payment puts the work order back to Invoiced, not Approved. What IS possible: Reverse the invoice, which removes it altogether (it does not stay as a void invoice); the work order goes back to Complete; a line can then be reopened (work order Approved), changed or added, and the work order invoiced again. The result is always one valid invoice holding every line, never two valid invoices, never a reopened work order that keeps its invoice, and never a line missing from its invoice. Existing records: every invoice at all 9 staging locations our test sign-in reaches was read (about 9,100): no work order has more than one invoice. Two tests wait on this answer (\"Only a work order's latest invoice counts\" and \"A reopened work order leaves Invoiced until it is invoiced again\"); a third, for S4-E8, will be written once you decide.",
+ "pictures": [
+  {
+   "src": "img/q14-staging-invoice-menu.png",
+   "board": "Staging, invoice menu",
+   "label": "Staging screen, 14 Dec 2026 (for reference only, not the design): an invoiced work order's invoice menu offers only Reverse and Issue Credit"
+  },
+  {
+   "src": "img/q14-staging-invoiced-lines.png",
+   "board": "Staging, invoiced work order lines",
+   "label": "Staging screen, 14 Dec 2026 (for reference only, not the design): the Lines tab of an invoiced work order: its line is Complete and closed, with no way to reopen it or add a line"
+  }
+ ],
+ "where": "PRD \"Technician Production Report\" (Confluence, v23, 14 Dec 2026) S3-R10, S3-R11, S4-R20 and S4-E8; your answer to question 13 (14 Dec 2026); staging, 14 Dec 2026 (the design cannot show what the app allows, so staging was opened to check it, look only with test records)",
+ "held_cases": [
+  "10006237",
+  "10006263"
+ ],
+ "held_keys": [
+  "S3-13",
+  "S4-20",
+  "S4-E8"
+ ],
+ "waiting": 3
+}

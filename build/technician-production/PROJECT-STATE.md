@@ -82,3 +82,15 @@ creating them, give me the link."
   app cannot make today (Chris's Q13 answer). His route (delete the payment) was tried on staging: the work order goes back to Invoiced,
   not Approved; only reversing the invoice too (which deletes it) gives Complete → reopen a line → Approved. Proof
   `staging-records-2026-12-14/probe3*-out.json`, `ui2/`. Facts in `build/APP-ACTIONS-PLAYBOOK.md`.
+
+**15 Dec 2026 — question 14 added for Chris (QA lead: make the two-invoice cases a question for Chris, with his PRD quotes, what the app can and
+cannot do, and whether he really wants them tested this way).** Double-checked first: PRD v23 S4-R20 itself says "(today's app does not
+reopen an invoiced work order; this covers records already in that state)"; Chris's question 13 note says don't write click steps, mark both
+cases as needing an existing record and skip them if none exists; staging probes (`staging-records-2026-12-14/FINDINGS.md`, probe3*,
+ui1/ui2) confirm no route and no existing record. The developer-record idea was ours (Rule 151), not Chris's.
+- Question page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci version 3 (1797319917-9d44): question 14 (seed/q14.json, read back equal),
+  options (a) a developer sets one staging work order per state [suggested], (b) safety net only, skip where none exists, (c) remove the
+  rules, (d) other; two staging pictures labelled as staging, not design (the page now shows a picture's own label).
+- Waiting on it: S3-13 C10006237, S4-20 C10006263 (both in 10000232, not in run 90) and the S4-E8 case (not written). No TMS change made.
+  Their AUTOMATION line still says "waiting on the PO (question 13)": to be corrected to question 14 when the answer is acted on (TMS write
+  needs the QA lead's go-ahead).
