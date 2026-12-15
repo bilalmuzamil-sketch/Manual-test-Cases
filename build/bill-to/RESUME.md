@@ -220,3 +220,9 @@
 - 15 Dec 2026: QA lead named case 10006521 (test 587676) for a 114(c) Expected change: S16-E1 quote moved to PRD v34 wording (before/after in run62/rule153-1215/).
 - 15 Dec 2026 ~15:36 UTC: SV-14205 closed OBSOLETE on the QA lead's instruction; comment 83768 (QA Passed, 7 annotated pictures) now tags Dipesh (mention added to the same comment — no result changed).
 - 15 Dec 2026: QA lead chose to leave SV-14103 unlinked from SV-12319 (option B).
+
+## 15 Dec 2026 ~16:07 UTC — all 19 Bill To stories moved to QA Complete (QA lead's order)
+- Order: "Assign all the stories of Bill to to bilal muzamil as QA / Put the label QAcomplete / And the story status should be Testing QA -> QA Complete".
+- SV-12304…SV-12321 (18): QA Assignee (customfield_10385) set to the QA lead, label QAcomplete added (no labels existed before), Ready for QA → TESTING QA → QA Complete. SV-12303 was already done.
+- Read back by JQL `parent = SV-12289 AND issuetype = Story`: 19/19 QA Complete, label QAcomplete, QA Assignee = QA lead. Developer assignee left unchanged.
+- No comments were added to the stories (not asked for). Queue8 still running (fix29 onward).
