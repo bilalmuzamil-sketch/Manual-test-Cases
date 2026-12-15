@@ -11,7 +11,7 @@
 import { test, expect } from '../fixtures/test.js';
 import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm } from '../fixtures/api.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm, overflowing } from '../fixtures/ui.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -315,5 +315,24 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       await tapEl(q, el); const pop = q.locator('.q-tooltip:visible, [role=tooltip]:visible, .q-menu:visible, .q-notification:visible, .q-dialog:visible').filter({ hasText: L });   // step 3
       await expect(pop.first(), 'the full name shows on the tap, no hover').toBeVisible();
     }, { phone: true });
+  });
+  test('10000686 · Long and unusual Bill To names stay inside the card and the list @c10000686', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const Sh = nm('BT-S3-19 Shop'), L = nm('BT-S3-19 Northern Plains Heavy Truck and Trailer Repair Services West'), U = `BT-S3-19-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, O = nm(`BT-S3-19 Odd & ' " < >`);
+    const sh = await customer(s, Sh); const ids = [await customer(s, L), await customer(s, U), await customer(s, O)]; const J: { id: string; number: string }[] = [];
+    for (const p of ids) { const w = await workOrder(s, sh, `BT-S3-19 Unit ${J.length + 1}`); await billTo(s, w.id, p); await fixedLine(s, w.id, '100.00'); J.push(w); }
+    const cutInside = async (q: Page) => BT(q).evaluate((e) => { const card = e.closest('.q-card') as HTMLElement; const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]];
+      const x = els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis'); const cr = card.getBoundingClientRect(), xr = (x || (e as HTMLElement)).getBoundingClientRect(); return { cut: x ? x.scrollWidth > x.clientWidth : false, inside: xr.right <= Math.min(cr.right, window.innerWidth) + 1 }; });
+    for (const k of [0, 1]) { await openJob(page, J[k].id); await expect(page.locator('body')).toContainText(Sh); const r = await cutInside(page); expect(r.cut, 'ends in "..."').toBeTruthy(); expect(r.inside, 'stays inside the card').toBeTruthy(); }   // steps 1–4
+    await openJob(page, J[2].id); await expect(page.locator('body')).toContainText(Sh); await expect(BT(page)).toContainText(O);              // steps 5–6: the characters as typed
+    const pos = async () => ({ card: await card(page).locator('label').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().top))), heads: await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))) });
+    const before = await pos();                                                                                                                // step 7
+    await BT(page).click(); await page.waitForTimeout(1800); await BT(page).locator('input').fill('BT-S3-19'); await page.waitForTimeout(2800);   // step 8
+    const its = page.locator('.q-menu:visible .q-item'); for (const n of [L, U, O]) await expect(its.filter({ hasText: n }).first()).toBeVisible();
+    expect(await overflowing(its, page.locator('.q-menu:visible').last()), 'each name inside its own row').toEqual([]); expect(await pos(), 'card rows and table headings unchanged').toEqual(before);
+    await page.mouse.click(1300, 120); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(O); expect(await pos()).toEqual(before);   // step 9
+    const { ctx, q } = await phone(s);                                                                                                         // steps 10–14
+    try { for (const k of [0, 1]) { await q.goto(`${APP}/workorders/${J[k].id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await details(q); const r = await cutInside(q); expect(r.cut, 'phone: ends in "..."').toBeTruthy(); expect(r.inside, 'phone: nothing past the right edge').toBeTruthy(); } }
+    finally { await ctx.close(); }
   });
 });
