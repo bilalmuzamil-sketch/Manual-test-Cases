@@ -9,7 +9,10 @@ import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
 
-async function openLog(q: Page) { await q.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await q.waitForTimeout(1200); await q.locator('.q-menu:visible .q-item').filter({ hasText: /Audit Log|Log/ }).first().click(); await q.waitForTimeout(4000); return dlg(q); }
+async function openLog(q: Page) {   // the page has several ⋮ menus (and a restricted user's page lays them out differently): open each until one offers Audit Log
+  const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); const n = await dots.count(); let ok = false;
+  for (let i = 0; i < n && !ok; i++) { await dots.nth(i).click().catch(() => {}); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /Audit Log/ }).first(); if (await it.count()) { await it.click(); ok = true; } else { await q.keyboard.press('Escape'); await q.waitForTimeout(400); } }
+  expect(ok, 'a menu offers Audit Log').toBeTruthy(); await q.waitForTimeout(3500); return dlg(q); }
 const logRows = (d: ReturnType<typeof dlg>) => d.locator('tbody tr').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim(), links: [...e.querySelectorAll('a')].map((a) => (a as HTMLElement).innerText.trim()) })).filter((r) => r.t));
 async function pickBT(q: Page, name: string) { await woBillTo(q).click(); await q.waitForTimeout(1800); const first = (await menuItems(q))[0]; await woBillTo(q).locator('input').fill(name); await q.waitForTimeout(2500); await q.locator('.q-menu:visible .q-item').filter({ hasText: name }).first().click(); await q.waitForTimeout(2500); return first; }
 async function changeCustomer(q: Page, oldName: string, newName: string) {
@@ -34,7 +37,8 @@ test.describe('13 · Work Order Log', () => {
       await expect(woBillTo(page)).toContainText(P);                                                                                         // step 4
       const d = await openLog(page); const rows = await logRows(d);                                                                          // step 5
       expect(btEntry(B, P)(rows[0]), 'the newest entry is "Bill To changed" from the branch to the payer').toBeTruthy(); expect(rows[0].links).toEqual([B, P]);
-      if (!ps) { await d.locator('tbody tr').first().locator('a').filter({ hasText: P }).first().click(); await page.waitForTimeout(4000); expect(page.url()).toContain(p); await expect(page.locator('main')).toContainText(P); }   // step 6
+      if (!ps) { const a = d.locator('tbody tr').first().locator('a').filter({ hasText: P }).first(); const pop = page.context().waitForEvent('page', { timeout: 6000 }).catch(() => null); await a.click({ force: true }); const np = await pop;   // a link may open a new tab
+        const q = np || page; await q.waitForLoadState().catch(() => {}); await q.waitForTimeout(4000); expect(q.url()).toContain(p); await expect(q.locator('main')).toContainText(P); if (np) await np.close(); }   // step 6
     });
   }
 
