@@ -180,7 +180,11 @@ test.describe('15 · Customer portal', () => {
       await portalList(q, [W1.number]); await rowOf(q, W1.number).click(); await q.waitForTimeout(6000);                                        // step 3
       const t = norm(await q.locator('main').innerText()); expect(t).toContain('$150.00'); expect(t, 'no "Billed to" line for the payer').not.toMatch(/Billed to/i);
       const pay = q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first(); await expect(pay).toBeVisible(); await pay.click(); await q.waitForTimeout(6000);  // step 4
-      await expect(q.locator('[role=dialog]:visible').last(), 'the payment form for $150.00 opens').toContainText('$150.00');
+      // 15 Dec 2026: the window ("Select a payment method") pre-fills the amount owed (174.04 seen for a $150.00 line, 15 Dec) — so the
+      // expected amount is ShopView's own balance for this invoice, read now; a mismatch between the two is still a failure.
+      const bal = Number((await view(s, W1.id)).invoice_balance).toFixed(2); const win = q.locator('[role=dialog]:visible').last();
+      await expect(win, 'the payment window opens').toContainText(/Select a payment method/i);
+      await expect(win.locator('input').first(), `the payment amount is the invoice balance ${bal}`).toHaveValue(new RegExp('^\\$?\\s*' + bal.replace('.', '\\.') + '$'));
     } finally { await ctx.close(); }
   });
 

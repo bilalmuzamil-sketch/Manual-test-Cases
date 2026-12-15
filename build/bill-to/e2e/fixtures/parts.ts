@@ -16,14 +16,22 @@ async function stockPart(s: Session) {
 }
 /** One inventory part on `lineId` of job `woId`, sold at a fixed `price`. */
 export async function addPart(s: Session, woId: string, lineId: string, price: number, pick = true) {
-  const x = await stockPart(s); const bin = x.binLocations.find((b: any) => b.quantity >= 1);
-  const body: any = { ...x, purchase_price: x.purchase_price / 100, sell_price: price, cost: x.cost / 100, fixed_sell_price: price, is_fixed_price: true, environmental_charge: null, margin: 45, quantity: 1, optionKey: x.value + '-inventory_part', description: x.name, inventory_part_id: x.value, catalogue_part_id: null, part_source_type: 'inventory', part_category_id: x.category, another: false, line: lineId, work_order: woId, bins: [{ id: bin.binLocationId, name: bin.name, quantity: 1 }] };
-  delete body.binLocations; const r = await call(s, '/api/work-orders/part/make-request', body); if (r.status >= 300) throw new Error('add part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
-  // 15 Dec 2026: an inventory part must be PICKED before the work order can complete, whatever the "Require picking" setting says
-  // (api LineCompletableValidator: "All inventory and found parts must be picked before completing the work order."). Pick it the way the
-  // completion wizard's Pick All does: POST work-orders/{id}/pick-inventory-parts { partRequestIds }.
-  const prId = r.j?.data?.id; if (prId && pick) { const pk = await call(s, `/api/work-orders/${woId}/pick-inventory-parts`, { partRequestIds: [prId] }); if (pk.status >= 300) throw new Error('pick part: HTTP ' + pk.status + ' ' + JSON.stringify(pk.j).slice(0, 200)); }
-  return x.name as string;
+  // 15 Dec 2026 (v26.50.2): a part listed as in stock can still refuse the pick ("Part … is not available to pick.") — reserved elsewhere or its bin is at
+  // another location. Then the request is removed (POST part/remove-request/{id}) and the next best-stocked part is tried, up to 5 parts.
+  let last = '';
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const x = await stockPart(s); const bin = x.binLocations.find((b: any) => b.quantity >= 1);
+    const body: any = { ...x, purchase_price: x.purchase_price / 100, sell_price: price, cost: x.cost / 100, fixed_sell_price: price, is_fixed_price: true, environmental_charge: null, margin: 45, quantity: 1, optionKey: x.value + '-inventory_part', description: x.name, inventory_part_id: x.value, catalogue_part_id: null, part_source_type: 'inventory', part_category_id: x.category, another: false, line: lineId, work_order: woId, bins: [{ id: bin.binLocationId, name: bin.name, quantity: 1 }] };
+    delete body.binLocations; const r = await call(s, '/api/work-orders/part/make-request', body); if (r.status >= 300) throw new Error('add part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
+    // An inventory part must be PICKED before the work order can complete, whatever the "Require picking" setting says
+    // (api LineCompletableValidator). Pick it the way the completion wizard's Pick All does: POST work-orders/{id}/pick-inventory-parts { partRequestIds }.
+    const prId = r.j?.data?.id; if (!prId || !pick) return x.name as string;
+    const pk = await call(s, `/api/work-orders/${woId}/pick-inventory-parts`, { partRequestIds: [prId] }); if (pk.status < 300) return x.name as string;
+    last = 'pick part: HTTP ' + pk.status + ' ' + JSON.stringify(pk.j).slice(0, 200);
+    if (!/not available to pick/i.test(last)) throw new Error(last);
+    await call(s, `/api/work-orders/part/remove-request/${prId}`, {});
+  }
+  throw new Error(last + ' (5 parts tried)');
 }
 /** A work-order line whose total = labour + parts (a fixed line's total REPLACES its parts otherwise — seedcr note). Returns its line id. */
 export async function partsLine(s: Session, woId: string, labour: number, partsSum: number) {
