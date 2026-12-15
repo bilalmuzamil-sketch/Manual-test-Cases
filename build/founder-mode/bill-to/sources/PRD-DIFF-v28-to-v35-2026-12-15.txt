@@ -1,0 +1,63 @@
+--- v28
++++ v35
+@@ -53 +53 @@
+-- Change Customer is no longer grayed out on a work order that holds a deposit. It is refused only when the change would change the Bill To, so changing only the contact works (S6-R3).
++- Change Customer is no longer grayed out on a work order that holds a deposit. It is refused only when the change would change the Bill To or move the work order to an internal customer, so changing only the contact works (S6-R3).
+@@ -60 +60 @@
+-| Change Customer | Allowed. A default Bill To follows, a picked one stays. Deposits block only if the Bill To would change. | As today; the invoice keeps its Bill To. A self-billed document stays self-billed. | As the Internal Work Orders PRD |
++| Change Customer | Allowed. A default Bill To follows, a picked one stays. Deposits block only if the Bill To would change or the new customer is internal. | As today: an invoiced document has no Change Customer; staff reverse the invoice first. | As the Internal Work Orders PRD |
+@@ -116 +116 @@
+-- **Change Customer never makes a self-billed document bill the old customer.** On an invoiced document the invoice keeps its Bill To; after Reverse, invoicing again bills the new customer, as today. **Rationale:** shops that never use Bill To keep today's correction path. *Basis:* tech review 2026-11-06.
++- **Change Customer never makes a self-billed document bill the old customer.** An invoiced document has no Change Customer, as today; after Reverse and Change Customer, invoicing again bills the new customer's Bill To (S6-R1). **Rationale:** shops that never use Bill To keep today's correction path. *Basis:* tech review 2026-11-06.
+@@ -306,3 +306,3 @@
+-- **S5-R1:** When Invoiced, the Bill To field is read-only with M4 as its tooltip.
+-
+-  **S5-R1a:** While Invoiced, the field shows the invoice's Bill To, even if Change Customer has since moved the work order's Bill To (S6-N1). An invoice that bills the work order's former customer shows that customer's name, never "This customer". After Reverse, it shows the work order's Bill To.
++- **S5-R1:** When Invoiced, the Bill To field is read-only with M4 as its tooltip. When the Bill To name ends in "..." (S3-R10), the tooltip shows the full name first, then M4 on the next line.
++
++  **S5-R1a:** While Invoiced, the field shows the invoice's Bill To. An invoice that bills the work order's former customer shows that customer's name, never "This customer". After Reverse, it shows the work order's Bill To.
+@@ -312 +312 @@
+-- **S5-R5:** Clicking or tapping that field shows M1 as an error toast with an "Open Deposits" button.
++- **S5-R5:** Clicking or tapping that field shows M1 as an error toast with an "Open Deposits" button. The whole message stays inside the toast; a long word wraps onto the next line.
+@@ -345 +345 @@
+-- **S6-R1:** If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer. On an Invoiced document, a self-billed Bill To stays self-billed instead (S6-N1).
++- **S6-R1:** If the Bill To was the old customer or the old customer's saved default, it follows to the new customer's saved default, else the new customer.
+@@ -347,5 +347,5 @@
+-- **S6-R3:** The existing deposit block on Change Customer applies only when the change would change the Bill To.
+-
+-**Negative Cases:**
+-
+-- **S6-N1:** Story 6's rules apply in every status, Invoiced included, but an issued invoice never changes: it keeps its Bill To. Invoicing again after Reverse bills the work order's Bill To. A self-billed document stays self-billed, so invoicing again after Reverse bills the new customer, as today.
++- **S6-R3:** The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.
++
++**Negative Cases:**
++
++- **S6-N1:** An invoiced document has no Change Customer, as today; staff reverse the invoice first. An issued invoice never changes: it keeps its Bill To. Invoicing again after Reverse bills the work order's Bill To. After Reverse, Change Customer follows S6-R1 as on any open document.
+@@ -392 +392 @@
+-- **S7-N4:** Once invoiced, the banner reads as today and shows only when the invoice's Bill To is on Credit Hold; the customer's own Credit Hold shows nothing when someone else is billed.
++- **S7-N4:** Once invoiced, no Credit Hold banner shows, as today.
+@@ -483 +483 @@
+-- **S10-R8:** A credit issued from an invoice created after release reduces the revenue of that invoice's customer.
++- **S10-R8:** A credit issued from an invoice created after release sits on that invoice's Bill To account (S10-R3, S18-R5). Any report that counts credits counts it against the customer the work was for, as it counts the invoice. Invoices with no Bill To count as today.
+@@ -666,2 +666,3 @@
+-- **S16-R3:** The "invoice created" email goes to the Bill To's portal contacts only.
+-- **S16-R4:** Paying several invoices at once includes only invoices the viewer's customer owes.
++- **S16-R2a:** On a deposit, the customer's portal contacts see the amount, date, method and status. On the portal invoice no one sees a deposit's reference number or memo; portal admins see both on the deposit's own page.
++- **S16-R3:** The "invoice created" email goes to the Bill To's portal contacts only. A Bill To with no portal contacts gets no invoice email, as for any customer today.
++- **S16-R4:** Paying several invoices at once includes only invoices the viewer's customer owes, including invoices for different customers billed to it.
+@@ -678 +679,3 @@
+-- **S16-E1:** If the Bill To changes in the few seconds between that check and the charge, the card is charged, ShopView refuses to record the deposit with G3, and the portal refunds the charge automatically. This window is accepted for this release.
++- **S16-E1:** If the Bill To changes between that check and the payment going through (seconds for a card; a bank payment can take days to clear), the payment is taken, ShopView refuses to record the deposit with G3, and the portal refunds it automatically. This window is accepted for this release. The refund emails only the shop, for online and card-reader deposits alike. A deposit collected in the portal is not linked to a customer contact, so the customer gets no deposit emails, as today. No "payment received" email is sent. The platform fee is kept, as on every refund. A card that can only be refunded in person (such as a Canadian Interac card on the reader) leaves the deposit shown as refundable in the shop's Payments list.
++- **S16-E2:** A deposit taken on a card reader is charged first and refunded as in S16-E1 if the Bill To changed. A check before the charge is captured is a follow-up.
++- **S16-E3:** If the portal cannot reach ShopView for the check in S16-R7, the deposit is refused with G4 and no card is charged.
+@@ -806,0 +810 @@
++| G4 | Customer portal: ShopView cannot be reached for the deposit check | "Something went wrong, try again" | Portal payment error; no card is charged |
+@@ -825,0 +830,8 @@
++| 2026-12-10 | Chris Ward | Change Customer on an invoiced document: not available, as today; staff reverse first (summary table, Key Decision, S5-R1a, S6-N1). S5-R1: a long Bill To name on an invoiced document shows the full name, then M4, on hover. S5-R5: M1 wraps inside its toast. S10-R8: a credit belongs to the invoice's customer, never the payer; no report changes how it counts credits. v29. | QA questions 36 to 41 (Bilal), 2026-12-10. Chris ruling. Questions 37 and 40 needed no PRD change. |
++| 2026-12-10 | Chris Ward | S7-N4: once invoiced, no Credit Hold banner shows, as today. v30. | QA questions 42 and 43 (Bilal), 2026-12-10. Chris ruling. Question 42 needed no PRD change (S3-R7 stays). |
++| 2026-12-11 | Chris Ward | S6-R1, S6-N1, summary table, Key Decision "Change Customer never makes a self-billed document bill the old customer": after Reverse, Change Customer follows S6-R1 like any open document, so a self-billed Bill To follows to the new customer's saved default; removed the leftover "stays self-billed" wording for invoiced documents, which have no Change Customer since v29. v31. | QA question 44 (Bilal), 2026-12-11. Chris ruling. |
++| 2026-12-11 | Chris Ward | S10-R8: a credit sits on the Bill To's account; reports count it against the customer the work was for, as they count the invoice. S6-R3, summary table and changes list: Change Customer is also refused while a deposit is held when the new customer is internal. New S16-R2a: on a deposit, the customer's portal contacts never see the reference number or memo. v32. | Nikola's handover questions 1 to 3, 2026-12-11. Chris ruling. |
++| 2026-12-14 | Chris Ward | S16-R4: one payment can cover invoices for different customers billed to the same Bill To. S16-R3: no portal contacts, no invoice email. S16-R2a: reference number and memo hidden on the portal invoice for everyone; admins see them on the deposit page. v33. | Portal build questions 1, 3 and 9 (Dipesh), 2026-12-14. Chris ruling. Question 2 needed no PRD change. |
++| 2026-12-14 | Chris Ward | S16-E1: refund emails, platform fee kept, in-person-only refunds left refundable. New S16-E2 (card reader: charge then refund) and S16-E3 + G4 (deposit check cannot reach ShopView: refused, no charge). v33. | Portal build questions 4 to 8 (Dipesh), 2026-12-14. Chris ruling. |
++| 2026-12-15 | Chris Ward | S16-E1: refund emails follow the payment: online deposits email the customer and the shop; card-reader deposits email only the shop, as every card-reader refund does today. v34. | Bilal question 45 (QA retest of SV-14105), 2026-12-15. Chris ruling. No build change. |
++| 2026-12-15 | Chris Ward | S16-E1 corrected: an automatic deposit refund emails only the shop, online or card reader, because a deposit collected in the portal has no customer contact today. The Bill To can also change while a bank payment clears, which takes days, not seconds. v35. | Portal build question (Dipesh), 2026-12-15. Chris ruling. No build change. Customer deposit receipts and refund emails would be a separate follow-up for every shop. |
