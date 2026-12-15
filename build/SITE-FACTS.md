@@ -23,6 +23,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 
 ## Staging — https://app.staging.shopview.com
 - **No Bill To yet** (checked 15 Dec 2026, v26.50.1-cfa5025, `bash build/bill-to/stg/billto_on_staging.sh` — no sign-in needed, qb1 as control; 11 Dec: v26.50.1-8b2eb72). 15 Bill To release-day tests wait as "Staging - …"; their before-values are in build/bill-to/stg/BEFORE-VALUES-STAGING.md.
+- **Tiered Pricing is on Staging** (customer page shows "Work Order Tier 1 · Default", 15 Dec 2026). Before-data for the Bill To release: build/bill-to/stg/BEFORE-VALUES-STAGING.md §10–§11 (Rule 160); re-read with `node build/bill-to/stg/s03_recheck.mjs`.
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
 
 ## Production — https://app.shopview.com

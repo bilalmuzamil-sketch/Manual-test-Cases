@@ -1526,3 +1526,12 @@
 - The 15 untested (296731 296748 296758 296813 296828 296829 296845 296847 296848 296849 296850 296851 309188 396671 296864) are release-day tests with NO result yet: they need Bill To on Staging (before-values captured in stg/BEFORE-VALUES-STAGING.md). Staging 15 Dec v26.50.1-cfa5025: no Bill To (new tool `bash build/bill-to/stg/billto_on_staging.sh`, reads the public front-end bundle, no sign-in; qb1 = control). The tool SITE-FACTS named on 11 Dec (billto_on_staging.py) was never committed — fixed to the new script. Bill To epic SV-12289 reads "Ready for Development".
 - Question put to the QA lead: how these 15 should stand under Rule 159 (no defect exists for "release not on Staging yet").
 - #bill-to #rule-159 #staging #status-page → L0849, Rule 144
+
+## L0851 — 2026-12-15 — Rule 160/161: Staging "before" data for every Bill To test that needs it; the portal "checked on Staging" stamp was wrong
+- Rule 160 (QA lead): every test needing before/after data has its Staging "before" taken before the feature lands there. Rule 161: every answer starts with his question quoted.
+- The 15 release-day tests: files present, 13 records re-read on Staging today — unchanged, no Bill To field. A 401 "sso_required" first looked like "records not found": always check the sign-in first (signin_check.mjs).
+- Live scan of all 392 run-62 tests found 16 more needing a Staging "before" ("as today" behaviours): captured with stg/s06_astoday.mjs (invoiced → no Change Customer; Reverse → Complete with Change Customer; Credit Hold banner absent on invoiced, present on Complete; Remit Payment To per location), stg/s09_import.mjs (imported invoice ZZBT-AT5-0001 $210 — Staging had none; read the list as data.workOrders). 296757 covered by the BT-REL-10 credit (9 Dec). Details BEFORE-VALUES-STAGING.md §11.
+- Open check: Staging Lethbridge (remits to itself) prints no Remit Payment To today vs 296729's pass on qb1 — compare same location + setting before any claim.
+- Wrong statement corrected: portal deposit tests 296799/296804 were judged on sv12289 (with Bill To), not on Staging; their Expected's "last checked … on staging, before Bill To reached staging" line is misleading — correction put to the QA lead (Expected field → his named go-ahead, Rule 114(c)).
+- Staging sign-in files: /tmp/qa-cookies/staging-sso.txt (+ staging-host.json, staging-full.json, qb1/sv12289 files) all take the same sv_sso_session.
+- #bill-to #rule-160 #rule-161 #staging #before-data → L0850, L0745, L0776

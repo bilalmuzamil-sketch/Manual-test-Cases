@@ -5646,3 +5646,29 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 4. Unchanged: tickets are raised only under 62/113/140; Expected never edited (114); Vladimir's (38); Automated (71).
 
 **First applied:** 15 Dec 2026, run 62 — all 11 Failed/Blocked tests wait on SV-14101/14102/14103/14105 (all open); 15 release-day tests wait for Bill To on Staging (no Bill To there on v26.50.1-cfa5025).
+
+---
+
+### STANDING RULE 160 — EVERY TEST THAT NEEDS BEFORE/AFTER DATA HAS ITS "BEFORE" SNAPSHOT FROM STAGING, TAKEN ALWAYS BEFORE THE FEATURE IS DEPLOYED TO STAGING (QA lead, 2026-12-15, permanent)
+
+**His words (15 Dec 2026):** *"Make sure that they have the REQUIRE before/after data/snapshot from staging, and if any other test case also needs it should have it from staging ALWAYS before the feature is deployed to staging."*
+
+1. **Which tests:** (a) every release-day / after-release test (Rule 144 "Staging - …"); (b) every test whose expected result says the behaviour stays **"as today"**, "unchanged", "as before" or "exactly as today" — the "today" is only proved by a picture of today's Staging; (c) every test that compares a record made before the release with how it reads after. Find them by a live scan of the whole run for those words (`/tmp`-style scan of run items: titles, preconditions, steps, expected), never from memory.
+2. **What is taken, on Staging while the OLD code is still there:** the records the test will use (named, linked, tagged), their values (ShopView, and QuickBooks / AccountingHub where the test touches them — Rule L0776), and annotated pictures/PDFs/CSVs of the screens the test will look at. Recorded in the suite's `stg/BEFORE-VALUES-STAGING.md` with a readiness table: test → before data → where it is held.
+3. **Proved, not assumed:** before reporting a test "ready", the files are listed on disk and the records re-read on Staging (customer, status, totals, no new-feature field) — `stg/s03_recheck.mjs` for Bill To. A failed sign-in is never read as "records gone" (prove the instrument, Rule 104).
+4. **Kept fresh:** re-read every morning until the release lands (with `billto_on_staging.sh`-style proof that the feature is still absent); a changed record is re-captured the same day.
+5. **Too late is never a reason to skip:** if a feature lands before a snapshot, use production (old code) or create the shape another way the same day (L0745), and say so.
+6. A test that needs only the feature to be present (no before data) is not on this list and must never be described as "checked on Staging" when Staging did not have the feature.
+
+**First applied:** 15 Dec 2026, Bill To — the 15 release-day tests' before data re-read on Staging (13 records unchanged since 11 Dec, no Bill To field); "as today" baselines for 16 more tests captured on Staging (stg/s06_astoday.mjs).
+
+---
+
+### STANDING RULE 161 — EVERY ANSWER TO THE QA LEAD STARTS WITH HIS QUESTION QUOTED (QA lead, 2026-12-15, permanent)
+
+**His words (15 Dec 2026):** *"Whenever you asnswer any of my question then quote my question on the top and then answer, becasue currently you are answering my questions randomly and I dont know as to which question a particular answer is for."*
+
+1. Every answer to a question or instruction of his begins with that question quoted word for word (a `>` quote block), then the answer directly under it.
+2. When one message answers several of his questions (including ones he sent while I was working), each answer gets its own quote above it, in the order he asked.
+3. A mid-work reply to a message he sent while I was working also starts with his quote.
+4. Adds to Rules 103/134/141/151 ("A few words used below" still opens a message that uses such words; the quote comes first under it).

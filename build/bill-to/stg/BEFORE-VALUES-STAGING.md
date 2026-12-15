@@ -129,3 +129,23 @@ Copied 11 Dec 2026 from the other session's record (facts only, Rule 119) into `
 | 309188 | S2-43587 $100.00 unpaid (tax exempt) | §7 | AH §8 |
 | 396671 | BT-REL-13 card + Finance tab ($10 deposit) | pictures §9; S2-43599 §7 | — |
 No Customer Portal test runs on Staging after the release (the portal tests run on sv12289).
+
+## 11. 15 Dec 2026 — Rule 160 check (QA lead: every test needing before/after data has it from Staging before Bill To lands)
+Staging v26.50.1-cfa5025, **still no Bill To** (`billto_on_staging.sh`: bill-to-options 0 / pays-for 0; qb1 control 1 / 1). Sign-in: QA lead's fresh export 15 Dec (the 14 Dec one answered 401 sso_required — read as a dead sign-in, not as missing records).
+
+**A. The 15 release-day tests — files listed on disk and records re-read today (`s03_recheck.mjs`, `s03/out.json`, 05:42 UTC):** all 13 work orders found with the same customer, status and balance as §7 (S2-43575 $315 · 43576 $105 · 43577 $160 · 43583 $115.50 · 43585 $84 · 43586 $210 · 43587 $100 · 43588 $84 · 43590 $157.50 estimate · 43594 $52.50 · 43596 $57.75 · 43599 $42.50 · 43600 $63), none with a Bill To field. Files of §9 present: 6 invoice PDFs, the export CSV, send-window pictures (BT-S9-10, BT-REG-13 ×3), BT-REL-5 asset tab, BT-REL-13 card + Finance tab, BT-REL-10 Finance / Invoices tab / Sales By Customer. **All 15 ready.**
+
+**B. Other run-62 tests that need a Staging "before" (live scan of all 392 tests for "as today / unchanged / before the release / existing …", 44 hits, read one by one):**
+| Tests | "As today" behaviour | Before data taken on Staging today | Evidence |
+|---|---|---|---|
+| 296672 296675 296678 296679 296686 296717 296726 296727 296760 396670 296789 (S6-N1, S11-R1) | an invoiced work order has no Change Customer; Reverse takes the work order back to Complete | S3-43760 ("Test-SV-12289 BT-AT-1 Old", Lethbridge): invoiced → Change Customer arrows **absent** (0), Finance ⋮ menu "Reverse · Issue Credit"; after Reverse → Complete, Change Customer **offered** (1) | `s06/B1-1-invoiced-card.png`, `B1-2-finance-menu.png`, `B1-3-after-reverse-card.png`, `s06/out.json` |
+| 296703 296711 (S7-N4) | no Credit Hold banner once invoiced | customer "Test-SV-12289 BT-AT-2 Hold" on Credit Hold: S3-43761 invoiced → **no banner**; S3-43762 Complete → "This customer is on Credit Hold!" (control) | `s06/B2-invoiced.png`, `B2-complete.png` |
+| 296729 296907 296914 (S8) | Remit Payment To prints only when the location has a Remit To | every Staging location has a Remit To; Heavy Duty remits to Lethbridge → its invoices print "BILL TO · REMIT PAYMENT TO Staging Lethbridge…" (§s02, 10 Dec); Lethbridge remits to itself → S3-43760 prints **BILL TO only, no Remit Payment To** | `s06/B3-fw-invoice.pdf/.png/.txt`, `s02/` |
+| 296757 | Sales By Customer does not take credits off sales | already held: BT-REL-10 credit CM2-4788 + Sales By Customer 9 Dec (2 sales, $280.00) | `before-2026-12-09/p17-sbc/`, `p16/`, §7 |
+| 296857 (Out of scope: historical imports unchanged) | an imported historical invoice has no Bill To and keeps its values | Staging had none at Heavy Duty/Lethbridge → imported on screen today: **ZZBT-AT5-0001**, 1 Dec 2026, $210.00, "Test-SV-12289 BT-AT-5 Import", status imported | `s09/BT-AT-5-import.csv`, `s09/1-page.png`…`3-done.png`, `s09/out-readback.json` |
+| 296846 (release day Edit Customer) | — | already held (§2, BT-REL-6 Two Lines / One Line) | `s01/` |
+
+Not needing a Staging before: 296689 / 296825-296827 ("existing" = a record made inside the test or the existing export feature); 296799 / 296804 (portal deposit links — they need only Bill To present; verdicts came from sv12289 on 10 Dec, **not** from Staging); Skipped 396664 396665 370913 296805.
+
+**Open check (not a finding yet):** Lethbridge on Staging (remits to itself) prints no Remit Payment To today, while 296729 passed on qb1 with "To this address" printing the location's own details. On qb1, South Dallas (also remits to itself) prints the block on S-20243 but not on S-20304 / S-20244. To be compared on the same location and setting before anything is said.
+Tried and not needed: `s07_credit.mjs` (new credit on Staging) stopped at the Pick parts window; 296757 is covered by the BT-REL-10 credit above.
