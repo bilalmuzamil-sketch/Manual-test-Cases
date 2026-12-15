@@ -1,5 +1,15 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (15 Dec ~08:30 UTC) — Bill To Playwright suite (build/bill-to/e2e): 245 of 392 run-62 tests automated, verification queued
+- In flight: background queues /tmp/claude-0/e2e_queue3.sh (s12 → fix5 → s13 → s14, writes S14-DONE) then e2e_queue4.sh (waits for S14-DONE; ~25 steps:
+  fix6, s20, s06b, s07b, s19, s06c, s06d, s22, s23, s18, fix7, fix8, s08b, s09b, s10b, s17, s16, s15, s11b, fix9…fix14, s12b; ends with QUEUE4-END in q4.status).
+  Each step: /tmp/claude-0/q-<step>.log + .sum; failure pictures in /tmp/claude-0/out/<step>/. Status: `cat /tmp/claude-0/q3.status /tmp/claude-0/q4.status`.
+- Resume: read each new .sum, fix the spec (or the shared fixture), append a re-run step with `>>` to e2e_queue4.sh (never sed -i a running queue).
+- Big changes today: locked Bill To is now [data-test-id=button_bill_to_locked] (fixtures/ui.ts woBillTo); address blocks read for both designs (pdf.ts block/blockOf/blockOverlaps);
+  reverse-warning tests hide AccountingHub in their own browser (hideAccountingHub, L0844). Learning L0857.
+- Left to write: credits (10000778, 10000784, 10000793, 10005340, 10000885), 10001737, 10000686, and the 85 Design cases. Manual-only list + reasons: e2e/README.md.
+- THEN (QA lead): Dipesh's Slack message above.
+
 **15 Dec 2026 — queued at the QA lead's request, AFTER everything else is done:** read Dipesh's Slack message https://shopview.slack.com/archives/C0CMD090CSH/p1797315273577459 and act on it. In flight: Bill To Playwright suite (build/bill-to/e2e) — queues /tmp/claude-0/e2e_queue{,2,3}.sh running sections 04–09; next to write: sections 10–24 and section-03 leftovers.
 
 
