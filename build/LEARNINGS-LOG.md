@@ -1690,3 +1690,11 @@
 - An internal customer needs a default internal category, or its work orders are ordinary billable ones (internal_category null).
 - Re-runs fix38–fix39 appended to queue8.
 - #playwright → L0872
+
+## L0874 — 2026-12-15 — Bill To e2e on v26.50.2: Reason window, $0.00 deposit payment, split name cells; AccountingHub not showing new invoices
+- Payments tab Delete (v26.50.2-ab9ad31): the row's Delete button opens a "Reason *" window directly; **Reverse stays disabled until a reason is typed** — wait for the box, fill, require Reverse enabled (11-reverse deletePayment).
+- The payment that applied a deposit lists with **Amount $0.00** ("Today payment - - $0.00 Paid") — pick it by type, not by the deposit amount.
+- Warning window buttons: textContent "Close"/"Open Payments" (CSS capitals) — match case-insensitively (Rule 03 label (b)).
+- Customer Contacts rows: first and last name are separate cells, so the row's textContent is "BT-S12-7Contact" — match `/BT-S12-7\s*Contact/`.
+- `main tbody tr` first() can be a hidden row — use `tbody tr:visible`.
+- fix29 (17-accountinghub): invoices 20922–20924 never appeared in AccountingHub → Sales → Invoices within 8 min (filtered list empty). Not yet known whether sync stopped on the new build or the list changed — `run62/ah_newest.mjs` (read-only, API) queued after the e2e queue to tell which. btapi `session()` does a quick-login, so it must NOT run while a queue step is signed in.
