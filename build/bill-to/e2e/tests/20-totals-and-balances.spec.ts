@@ -18,7 +18,11 @@ async function tab(page: Page, id: string, t: string) { await openCustomer(page,
 const row = (page: Page, num: string) => page.locator('main tbody tr:visible').filter({ hasText: num }).first();
 const tabRows = (page: Page) => page.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
 async function statement(page: Page) { return norm((await printPdf(page, () => page.locator('[data-test-id=button_print_statement]').first().click())).text); }
-async function aging(page: Page, search: string) { await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await page.locator('main input[type=search], main input').first().fill(search).catch(() => {}); await page.waitForTimeout(3500); }
+async function aging(page: Page, search: string) {   // narrow with the report's own "Customer: All customers" filter (no search box; L0857)
+  await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
+  await page.locator('main').getByText(/Customer:\s*All customers/).first().click(); await page.waitForTimeout(1500); const f = page.locator('.q-menu:visible input:not([type=checkbox])').first(); await f.fill(search); await page.waitForTimeout(3500);
+  const opts = page.locator('.q-menu:visible [role=checkbox], .q-menu:visible .q-item').filter({ hasText: search }); const n = await opts.count(); for (let k = 0; k < n; k++) { await opts.nth(k).click().catch(() => {}); await page.waitForTimeout(500); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); }
 const agingRow = (page: Page, name: string) => page.locator('main tbody tr:visible').filter({ hasText: name }).first();
 /** A report page filtered to the given customers with its own Customer filter. */
 async function report(page: Page, path: string, names: string[]) {
@@ -49,7 +53,8 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await tab(page, p, 'Invoices'); await expect(row(page, J1.number)).toContainText('$210.00'); await expect(row(page, J2.number)).toContainText('$95.50');   // step 1
     const r1 = row(page, J1.number); await r1.hover().catch(() => {}); await r1.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1200);   // step 2
     await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d = dlg(page); await expect(d).toContainText(J1.number); await expect(d).toContainText('$210.00');   // step 3
-    const amt = d.locator('label').filter({ hasText: /Payment amount/i }).locator('input').first(); await amt.fill('100.00'); await amt.press('Tab'); await expect(amt).toHaveValue(/100(\.00)?/);   // step 4
+    const amt = d.locator('tbody tr').filter({ hasText: J1.number }).first().locator('input').last(); await amt.fill('100.00'); await amt.press('Tab'); await expect(amt).toHaveValue(/100(\.00)?/);   // the invoice row's Payment box ("Payment amount" is a read-out)
+    await expect(d).toContainText(/Payment amount:?\s*\$\s*100\.00/);   // step 4
     await d.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click());   // step 5
     await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(5000);   // step 6
     expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed/i);

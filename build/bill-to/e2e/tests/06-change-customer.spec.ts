@@ -156,9 +156,9 @@ test.describe('06 · Change Customer with a Bill To', () => {
       const d = await startChange(page, OLD, NEW); await finish(page, d);                                                                     // steps 5–6
       await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(after);
       await createInvoice(page, W.id); const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'same invoice number').toBe(num0);   // step 7
-      const t = norm((await printPdf(page)).text);                                                                                            // step 8
+      const pd = await printPdf(page); const t = norm(pd.text);                                                                                // step 8
       expect(t).toMatch(new RegExp('BILL TO.*' + esc(pdfBill)));
-      if (pdfCust) expect(t).toMatch(new RegExp('CUSTOMER.*' + esc(pdfCust))); else expect(t, 'no Customer block (it bills itself)').not.toMatch(/\bCUSTOMER\b/);
+      if (pdfCust) expect(t).toMatch(new RegExp('CUSTOMER.*' + esc(pdfCust))); else expect(pd.items.some((i: any) => i.page === 1 && /^customer$/i.test(i.str.trim())), 'no Customer block heading (it bills itself)').toBeFalsy();
     });
   }
 });

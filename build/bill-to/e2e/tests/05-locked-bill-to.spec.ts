@@ -207,8 +207,9 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
       await asUser(s, who, async (q) => {
         await go(q, `/workorders/${J.id}`);                                                                                                   // step 1
         // laid-out text (innerText), polled: without Customers View the card is drawn differently (10000712 / 10005316 first run) — print it if the name is missing
-        const want = kind === 'invoiced' ? 'Invoiced' : J.C; let txt = ''; for (let i = 0; i < 10 && !txt.includes(want); i++) { txt = norm(await body(q).innerText()); if (!txt.includes(want)) await q.waitForTimeout(2000); }
-        if (!txt.includes(want)) console.log(`${id} step 1 page text:`, txt.slice(0, 900)); expect(txt, `the work order opens for ${want}`).toContain(want);
+        const want = kind === 'invoiced' ? 'Invoiced' : J.C; const seen = (t: string) => t.includes(want) || (kind !== 'invoiced' && t.includes(J.C.split(' ').slice(0, 2).join(' ') + ' ..'));   // this layout shortens the name to "<start> .." (15 Dec)
+        let txt = ''; for (let i = 0; i < 10 && !seen(txt); i++) { txt = norm(await body(q).innerText()); if (!seen(txt)) await q.waitForTimeout(2000); }
+        if (!seen(txt)) console.log(`${id} step 1 page text:`, txt.slice(0, 900)); expect(seen(txt), `the work order opens for ${want}`).toBeTruthy();
         if (opt.phone) { await expect(q.locator('[data-test-id=button_toggle_work_order_details]').first()).toBeVisible(); await q.locator('[data-test-id=button_toggle_work_order_details]').first().click(); await q.waitForTimeout(1500); await BT(q).scrollIntoViewIfNeeded(); }
         await expect(BT(q)).toContainText(J.P);                                                                                               // step 2
         const c = await clickBT(q, !!opt.phone); expectToast(c, msg, btns);                                                                   // step 3
