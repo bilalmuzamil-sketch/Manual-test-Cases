@@ -82,3 +82,11 @@ not shared yet).
 - 9 Dec 2026: question 29 answered (a); S3-R11 stands; no case change; sheet row 22 now group A; nothing waiting on Chris.
 - 9 Dec 2026 (QA lead "Yes"): run 70 now holds all 399 library cases (21 held/not-runnable added; snapshots: 0 results). 10005574 shows its
   old folder in the run (moved to "Not runnable" after it was created; TMS shows the folder of the saved version until the next real edit).
+
+## 15 Dec 2026: V1 source check (QA lead: "V1 (Recommended)")
+- Report `source-check-2026-12-15/REPORT-2026-12-15.md`; per-case verdicts `VERDICTS-2026-12-15.json` (395 CONFIRMED, 4 CHANGE, 0 RETIRE, 0 NEW).
+- PRD still v26. Design moved to 1796968864-d309: only tax-this-customer redrawn ("Tax changed back to your usual tax.", now matching PRD S9-R5).
+  New picture `design-2026-12-15/st-p05-tax-this-customer-1-new-2026-12-15.png`. Tickets: only SV-13856 changed (phone format now matches S3-R11);
+  ticket_sweep exit 0 (TICKET-SWEEP.json added). Plan 8 Dec still newest. Question page unchanged (29, last answer 9 Dec). TMS: 399 live, all ours, none edited since 9 Dec.
+- CHANGE (picture swap; notes about the earlier toast removed): 10005647, 10005702, 10005707, 10005846. `apply_pictures.py` dry run done, readiness 0 problems.
+  Waiting on the QA lead's permission before any TMS write (then re-stamp the currency note 12/15/2026).

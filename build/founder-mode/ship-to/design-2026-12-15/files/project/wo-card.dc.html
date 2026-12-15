@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 3056px; height: 794px; box-sizing: border-box; padding: 48px; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600">Customer card</h2>
+<div style="display: flex; flex-direction: row; gap: 40px; align-items: flex-start">
+<figure style="margin: 0; width: 960px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 15px; font-weight: 600; line-height: 20px; padding: 5px 12px; border-radius: 999px; background: #fef3c7; color: #78350f">Production (v26.48.0)</span>
+<img src="/_blob/419019443a8e46eed48343990cb8945f" alt="Production: S2-19333's customer card ends at Authorizer." style="width: 960px; height: 540px; display: block; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; object-fit: contain; background: #f3f4f6">
+<figcaption style="font-size: 19px; line-height: 26px; color: #1f2937">Production: S2-19333's customer card ends at Authorizer.</figcaption>
+</figure>
+<figure style="margin: 0; width: 960px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 15px; font-weight: 600; line-height: 20px; padding: 5px 12px; border-radius: 999px; background: #dbeafe; color: #1e3a8a">After: this build</span>
+<img src="/_blob/aee2b11336b9c65e54d5e6feac9eff40" alt="Bill To, then Ship To. A Ship To other than This customer shows its name and a hint line, street and city: &quot;1855 Kirschner Road, Kelowna&quot;." style="width: 960px; height: 540px; display: block; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; object-fit: contain; background: #f3f4f6">
+<figcaption style="font-size: 19px; line-height: 26px; color: #1f2937">Bill To, then Ship To. A Ship To other than This customer shows its name and a hint line, street and city: &quot;1855 Kirschner Road, Kelowna&quot;.</figcaption>
+</figure>
+<figure style="margin: 0; width: 960px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 15px; font-weight: 600; line-height: 20px; padding: 5px 12px; border-radius: 999px; background: #f3e8ff; color: #581c87">After: this build, limited user</span>
+<img src="/_blob/21e6eb548c41010bb84bd30bda83cf18" alt="Test role &quot;Ship To test - view only&quot;: no list, just the name and hint line, read only. A user who cannot change it sees Ship To only when it is not This customer." style="width: 960px; height: 540px; display: block; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; object-fit: contain; background: #f3f4f6">
+<figcaption style="font-size: 19px; line-height: 26px; color: #1f2937">Test role &quot;Ship To test - view only&quot;: no list, just the name and hint line, read only. A user who cannot change it sees Ship To only when it is not This customer.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3056,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

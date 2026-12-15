@@ -48,14 +48,21 @@
    "design_words": "Success toasts \"Tax changed to GST (5%).\" and the invoiced red toast carry a \"Close\" at the right",
    "prd_code": "S9-R4, S5-N3, section 8",
    "outcome": "SETTLED",
-   "ruling": "Section 8: \"Toasts fade on their own.\" The PRD says nothing against a Close; the design is the look source where the PRD is silent (Rule 126.5). Cases ST-D-40/44/46 expect both the Close and the fade."
+   "ruling": "Section 8: \"Toasts fade on their own.\" The PRD says nothing against a Close; the design is the look source where the PRD is silent (Rule 126.5). Cases ST-D-40/44/46 expect both the Close and the fade.",
+   "note_2026_12_15": "The tax-this-customer board now shows \"Tax changed back to your usual tax.\" with the same green toast, check-mark and \"Close\"; the wo-pick board still shows \"Tax changed to GST (5%).\". Ruling unchanged."
   },
   {
    "id": "ST-B-S03",
-   "design_words": "\"Tax changed to GST (5%).\" when \"This customer\" moves the tax back to the location tax (tax-this-customer caption)",
+   "design_words": "15 Dec 2026 (design 1796968864-d309): \"S2-19359 on Penticton job site (HST BC); picking \"This customer\" removes the Ship To's tax, so the tax falls back to the location's GST (5%) and the toast reads \"Tax changed back to your usual tax.\" (S9-R5, S9-R6). \"Tax changed to [tax] ([rate]%).\" shows only when a Ship To's own tax is applied (S9-R4).\" (was: \"Tax changed to GST (5%).\")",
    "prd_code": "S9-R4, S9-R5, S9-R6",
    "outcome": "SETTLED",
-   "ruling": "S9-R5 (\"Tax changed back to your usual tax.\") applies only when the document ends with no tax; the location has GST, so S9-R4 applies. Design and PRD agree."
+   "ruling": "15 Dec 2026: PRD v26 S9-R5 (since v23): \"When the tax falls back (picking \"This customer\" or a Ship To with no tax of its own) and the document's tax changes, the toast reads \"Tax changed back to your usual tax.\"\". The designer redrew the board to that toast; design and PRD agree. The 7 Dec ruling (S9-R5 only when no tax is left) read PRD v21 and was overtaken by v23. Cases 10005707 and 10005846 already expect \"Tax changed back to your usual tax.\"; their attached picture and the note that the picture shows the earlier toast are to be replaced (CHANGE list, source-check-2026-12-15).",
+   "ruling_history": [
+    {
+     "date": "2026-12-07",
+     "ruling": "S9-R5 (\"Tax changed back to your usual tax.\") applies only when the document ends with no tax; the location has GST, so S9-R4 applies. Design and PRD agree."
+    }
+   ]
   },
   {
    "id": "ST-B-S04",
@@ -140,8 +147,9 @@
    "id": "ST-B-N09",
    "prd_code": "S9-R5, S9-R7, S9-E1",
    "state": "\"Tax changed back to your usual tax.\" toast, deposits, tax in use",
-   "outcome": "DESIGN-SILENT",
-   "checked": "string on the tokens board only"
+   "outcome": "PARTLY SHOWN (15 Dec 2026)",
+   "checked": "string on the tokens board only",
+   "note_2026_12_15": "The \"Tax changed back to your usual tax.\" toast is now drawn on the tax-this-customer board (design 1796968864-d309, picking \"This customer\"). Deposits and \"tax in use\" are still not drawn."
   },
   {
    "id": "ST-B-N10",
@@ -241,7 +249,8 @@
  },
  "S9-R4|Tax changed to \\[tax name\\] (\\[rate\\]%).": {
   "outcome": "SHOWN-WHEN-DRIVEN",
-  "where": "drawn filled \"Tax changed to GST (5%).\" / \"HST BC (12%).\" (wo-pick, wo-oneoff, tax-this-customer)"
+  "where": "drawn filled \"Tax changed to GST (5%).\" / \"HST BC (12%).\" (wo-pick, wo-oneoff, tax-this-customer)",
+  "where_2026_12_15": "drawn filled \"Tax changed to GST (5%).\" / \"HST BC (12%).\" on wo-pick and wo-oneoff; tax-this-customer now shows \"Tax changed back to your usual tax.\" instead"
  },
  "S10-R1|Work order \\[number\\]": {
   "outcome": "SHOWN-WHEN-DRIVEN",
@@ -270,5 +279,10 @@
  "S12-R4|\\[City\\], \\[State/Province full name\\]": {
   "outcome": "SHOWN-WHEN-DRIVEN",
   "where": "drawn filled \"Calgary, Alberta\" (report-sales-tax fig 2)"
- }
+ },
+ "design_versions_checked": [
+  "1796614122-dde8 (read 7 Dec 2026)",
+  "1796968864-d309 (read 15 Dec 2026): of 66 project files only tax-this-customer.dc.html changed (picture blob 2bee488c… → a67e7138…, caption rewritten); SKILL.md and index.html are design-tool runtime changes, no content"
+ ],
+ "updated": "15 Dec 2026, Ship To V1 source check (source-check-2026-12-15/)"
 }
