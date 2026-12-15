@@ -1,5 +1,8 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+**15 Dec 2026 — queued at the QA lead's request, AFTER everything else is done:** read Dipesh's Slack message https://shopview.slack.com/archives/C0CMD090CSH/p1797315273577459 and act on it. In flight: Bill To Playwright suite (build/bill-to/e2e) — queues /tmp/claude-0/e2e_queue{,2,3}.sh running sections 04–09; next to write: sections 10–24 and section-03 leftovers.
+
+
 **Updated:** 11 Dec 2026 15:05 UTC (read from `date -u`) · run 62 https://tms.shopview.com/runs/62 · QA site qb1.qa.shopview.com · build v26.48.3-8cd0422 · folder `build/bill-to/run62`
 
 ## NOW (11 Dec 17:51 UTC) — unassigned Bill To defects assigned to Dipesh (QA lead)

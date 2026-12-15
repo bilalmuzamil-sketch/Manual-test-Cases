@@ -1557,3 +1557,9 @@
 - **Never stricter than the case (Rule 137):** 10005179's Expected judges the send window once its list HAS FILLED — a first draft asserted "never, even while loading" and was rewritten.
 - **Org-wide switches restore themselves:** the legacy/modern document design is `invoice-settings/change-design`; tests switch and switch back in `finally`, reading it back.
 - #bill-to #playwright #e2e #pdf #dump → L0853
+
+## L0855 — 2026-12-15 — QA lead answers: portal "last checked on staging" line corrected (114(c)); release-day tests are an allowed Rule 159 exception
+- "1. A": cases 10000838 (run item 296799) and 10000837 (296804) — only the sentence "its customer portal steps were checked on staging (build v26.48.3-12d4bd9 …)" was replaced with "… checked from the QA site sv12289, which has Bill To (build v26.48.3-8cd0422), on 12/10/2026." Tool `build/bill-to/run62/expected_line_fix.py` (refuses Vladimir's TMS user 1/2 and automation_status 3; reads back that nothing else changed); run 62 snapshot compare: 392 items, missing [] changed []. Their "AUTOMATION: HOLD - customer portal only exists on staging" marker was NOT touched (not in his instruction) — it is also out of date (the portal runs from sv12289); reported to him.
+- "2. A": Rule 159 amended — tests waiting for a release are an allowed exception tied to the epic (SV-12289) until the release lands.
+- Pending at his request, AFTER everything else: Dipesh's Slack message https://shopview.slack.com/archives/C0CMD090CSH/p1797315273577459 (noted in RESUME.md).
+- #bill-to #rule-114c #rule-159 → L0854

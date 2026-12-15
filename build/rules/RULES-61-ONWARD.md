@@ -5647,6 +5647,8 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 
 **First applied:** 15 Dec 2026, run 62 — all 11 Failed/Blocked tests wait on SV-14101/14102/14103/14105 (all open); 15 release-day tests wait for Bill To on Staging (no Bill To there on v26.50.1-cfa5025).
 
+**Amended 15 Dec 2026 — his decision on clause 3 ("2. A", answering: should the release-day tests be an allowed exception tied to the Bill To epic?): YES.** A test waiting for its feature's release to reach Staging/production is an **allowed exception** to clause 2 — it needs no defect ticket; it is **tied to the feature's epic** (Bill To: SV-12289), read LIVE, and still listed separately in every report with the proof the release has not landed (`billto_on_staging.sh`). The exception ends the day the release lands: then each test is run, and any failure gets its ticket under 62/113/140 like any other.
+
 ---
 
 ### STANDING RULE 160 — EVERY TEST THAT NEEDS BEFORE/AFTER DATA HAS ITS "BEFORE" SNAPSHOT FROM STAGING, TAKEN ALWAYS BEFORE THE FEATURE IS DEPLOYED TO STAGING (QA lead, 2026-12-15, permanent)
