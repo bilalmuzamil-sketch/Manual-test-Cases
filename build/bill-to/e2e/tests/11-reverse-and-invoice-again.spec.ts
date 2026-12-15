@@ -147,6 +147,7 @@ test.describe('11 · Reverse and invoice again', () => {
   }
 
   test('10005909 · Deleting the payment that applied a deposit keeps the deposit on the payer @c10005909', async ({ s, page }) => {
+    await hideAccountingHub(page);   // AccountingHub blocks Reverse on paid invoices on this site (L0844)
     const B = nm('BT-S11-14 Branch'), P = nm('BT-S11-14 Payer'); const b = await cust(s, B); const p = await cust(s, P); const J = await job(s, b, { payer: p, dep: 30 });
     await openFinance(page, J.id); expect(Number((await view(s, J.id)).invoice_balance)).toBe(70);                                             // step 1
     const d = await reverse(page); await expect(d).toContainText(DEP_APPLIED(P)); expect(await warnButtons(d)).toEqual(expect.arrayContaining(['OPEN PAYMENTS', 'CLOSE']));   // step 2
@@ -167,6 +168,7 @@ test.describe('11 · Reverse and invoice again', () => {
       const B = nm(`BT-${k} Branch`), P = nm(`BT-${k} Payer`); const b = await cust(s, B); const p = await cust(s, P);
       const J = await job(s, b, kind === 'paid' ? { payer: p, part: 40 } : { payer: p, dep: 30 });
       await asUser(s, who, async (q) => {
+        await hideAccountingHub(q);   // browser-only (L0844)
         await go(q, `/workorders/${J.id}`); await q.locator('.q-tab', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(5000);     // step 1
         await expect(q.locator('main')).toContainText(kind === 'paid' ? '$60.00' : '$70.00');
         const d = await reverse(q); await expect(d).toContainText(kind === 'paid' ? PAID_BY(P) : DEP_APPLIED(P));                               // step 2
