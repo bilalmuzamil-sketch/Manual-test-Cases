@@ -35,20 +35,62 @@ npm run report                  # HTML report (failures keep a screenshot + trac
 
 ## Not automated (and why)
 
-| Case | Why | How it is tested |
-|---|---|---|
-| 10001726 | long customer names in section 01 — still to write | by hand until written |
+Rule 115: a case is automated only when a test can judge it fairly; otherwise it stays a hand check and is named here.
 
-Restricted-permission cases (e.g. 10000636, 10000637, 10000653, 10000654) ARE automated: `fixtures/roles.ts` runs them as a staff member whose
-role lacks the permission ("ZZ BT …" roles, "zz.bt.…" staff; made once per site through the Roles screen if missing), via the admin's
-"switch user", and always switches back. Records for those tests are made BEFORE switching.
+| Case(s) | Why it stays a hand check |
+|---|---|
+| QuickBooks: 10000841, 10000842, 10000843, 10000844, 10000847, 10005189, 10001745, 10005347, 10005348 | each reads the QuickBooks sandbox company itself (needs an Intuit sign-in a nightly machine does not have; we never type Intuit passwords or pass CAPTCHAs) or needs a "name twin" whose set-up includes a rename INSIDE QuickBooks. A test that skipped those steps would pass while proving nothing. 10000845 (no QuickBooks link) IS automated |
+| 10000673 | needs a paid work order set back to Complete by a developer — a state the product itself refuses to create |
+| 10000959 | needs an invoice made before the Bill To release — cannot be created any more |
+| 10005314 | needs a maintenance service set up and back-dated on screen; writing it costs more than running it by hand three times |
+| 10000926, 10000935, 10005339, 10005478, 10005479 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
+| 10000839, 10005956 | sign in to the customer portal as a contact — need a portal contact's email + password (invitation arrives by email); to add once a test contact is provided as settings |
+| 10005473 step 3 | the hover tooltip on a long Bill To name did not appear headless in two attempts (the "..." part IS automated) |
+| Credits: 10000778, 10000784, 10000793, 10005340, 10000885 | still to write (credit flows) |
+| 10001737, 10000686 | still to write (two-tab payment refusal; long names desktop + phone) |
+| 10000887 | an imported historical invoice — needs the Invoices import file |
+| "Staging - …" / release-day cases (10005190, 10000846, 10000857, 10000860, 10005188, 10005345, 10005192 …) | compare with before-values taken on Staging; run on Staging on release day |
+| Design — how it looks (85 cases) | still to write: colours, sizes and positions from the design, checked through computed styles and element boxes |
 
-## Status
+Restricted-permission cases ARE automated: `fixtures/roles.ts` runs them as a staff member whose role lacks the permission ("ZZ BT …" roles,
+"zz.bt.…" staff; made once per site through the Roles screen if missing), via the admin's "switch user", and always switches back. Records for
+those tests are made BEFORE switching. Because "switch user" changes the shared sign-in, never run two copies of the suite at once.
 
-| Section | Cases | Automated | Verified green on the QA site |
+**AccountingHub on the QA site:** it blocks Reverse on paid invoices. Tests about the Reverse Warning window hide AccountingHub in THEIR OWN
+browser only (`hideAccountingHub()`, L0844) — nothing changes for the company.
+
+## Status (15 Dec 2026, sv12289 build v26.50.1-6506083)
+
+| Section | Tests in run 62 | Passed by hand | Automated |
 |---|---|---|---|
-| 01 Saved default Bill To on the customer page | 14 | 13 (10001726 long names: to do) | 13 / 13 green on sv12289, build v26.50.1-6506083, 15 Dec 2026 |
-| 02 Bill Invoices To in New Customer and Edit Customer | 10 | 10 | 10 / 10 green on sv12289, build v26.50.1-6506083, 15 Dec 2026 |
+| Saved default Bill To on the customer page | 14 | 14 | 14 |
+| Bill Invoices To in New Customer and Edit Customer | 10 | 10 | 10 |
+| Bill To on the work order and part sale Customer card | 24 | 24 | 21 |
+| Authorizer list when someone else pays | 10 | 10 | 10 |
+| Locked Bill To - invoiced and deposits | 22 | 20 | 20 |
+| Change Customer with a Bill To | 16 | 16 | 16 |
+| Invoicing to the Bill To | 39 | 38 | 37 |
+| Customer, Bill To and Remit Payment To on invoices and estimates | 23 | 21 | 16 |
+| Invoice email to the Bill To | 10 | 9 | 9 |
+| Receivables follow the Bill To | 12 | 11 | 8 |
+| Reverse and invoice again | 14 | 13 | 11 |
+| Deleting a customer that pays for others | 12 | 11 | 11 |
+| Work Order Log | 9 | 9 | 9 |
+| Asset Work Orders tab - whole history and Customer filter | 8 | 8 | 8 |
+| Customer portal | 14 | 3 | 1 |
+| QuickBooks sync | 12 | 10 | 1 |
+| AccountingHub | 5 | 5 | 4 |
+| IBS and invoice export | 7 | 5 | 5 |
+| API - Public API Bill To on work orders and invoices | 7 | 7 | 7 |
+| Totals and balances follow the Bill To | 7 | 7 | 7 |
+| Release day | 9 | 1 | 0 |
+| What must not change | 12 | 11 | 9 |
+| Internal and No Charge work orders | 11 | 11 | 11 |
+| Design — how it looks | 85 | 85 | 0 |
+| **Total** | **392** | **359** | **245** |
+
+Verification on the QA site is running section by section; the latest pass/fail of every automated test is in the run log, and any test that
+fails for its own reasons is fixed or, after two attempts, dropped to a hand check (Rule 115).
 
 `TMS-MAPPING.csv` lists every run-62 test: TMS run item, case id, section, title, its manual result, and the spec file + test that automates it
 (regenerate with `python3 make_mapping.py`; needs the TMS token in `/tmp/tms/token`).
