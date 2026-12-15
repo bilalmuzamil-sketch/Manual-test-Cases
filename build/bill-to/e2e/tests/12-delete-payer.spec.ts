@@ -108,10 +108,10 @@ test.describe('12 · Deleting a customer that pays for others', () => {
     let w;
     await openCustomer(page, p); expect(await pays(page)).toContain('1');                                                                        // step 5
     await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(2500);          // step 6: delete the contact on screen
-    await page.locator('main tbody tr:visible').filter({ hasText: 'BT-S12-7 Contact' }).first().locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
+    await page.locator('main tbody tr:visible').filter({ hasText: /BT-S12-7\s*Contact/ }).first()   /* first and last name are separate cells: textContent has no space between them */.locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
     await dlg(page).locator('button').filter({ hasText: /^\s*Delete\s*$/ }).first().click(); await page.waitForTimeout(2000);
     if (await page.locator('.q-dialog:visible').count()) { await dlg(page).locator('button').filter({ hasText: /^\s*(Delete|Yes|Confirm|OK)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3500); }
-    await expect(page.locator('main')).not.toContainText('BT-S12-7 Contact');
+    await expect(page.locator('main tbody tr:visible').filter({ hasText: /BT-S12-7\s*Contact/ })).toHaveCount(0);
     w = await startDelete(page, p);                                                                                                              // steps 7–9
     await expect(w).toContainText(`This customer is the default Bill To for ${B}. Remove it from that customer first.`);
     await w.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); expect(await exists(s, P)).toBeTruthy();      // step 10

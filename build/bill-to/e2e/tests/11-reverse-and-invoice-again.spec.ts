@@ -49,7 +49,11 @@ async function addDeposit(page: Page, amt: string) {
 async function deletePayment(page: Page, rowText: RegExp | string, reason: string) {
   const pr = page.locator('main tbody tr').filter({ hasText: rowText }).first(); await pr.locator('i').filter({ hasText: /more_vert|delete/ }).last().click(); await page.waitForTimeout(1200);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: /Delete/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
-  if (await page.locator('.q-dialog:visible').count()) { const rs = dlg(page).getByRole('textbox', { name: /Reason/ }).first(); if (await rs.count()) { await rs.fill(reason); await page.waitForTimeout(500); } await dlg(page).locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last().click(); await page.waitForTimeout(5000); }
+  // v26.50.2: the row's Delete button opens the "Reason *" window straight away and the Reverse button stays disabled until a reason is typed —
+  // wait for the box (it animates in), fill it, and require Reverse to be enabled before clicking (a click on a disabled Reverse did nothing).
+  const win = page.locator('.q-dialog:visible').last(); await win.waitFor({ timeout: 15000 }).catch(() => {});
+  if (await win.count()) { const rs = win.getByRole('textbox', { name: /Reason/ }).first(); if (await rs.waitFor({ timeout: 10000 }).then(() => true).catch(() => false)) { await rs.fill(reason); await page.waitForTimeout(500); }
+    const go = win.locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last(); await expect(go).toBeEnabled({ timeout: 10000 }); await go.click(); await page.waitForTimeout(5000); }
 }
 
 test.describe('11 · Reverse and invoice again', () => {
@@ -138,11 +142,11 @@ test.describe('11 · Reverse and invoice again', () => {
       if (kind === 'deposit') await expect(d).toContainText(DEP_APPLIED(P)); else { await expect(d).toContainText(PAID_BY(P)); await expect(d).not.toContainText(`This invoice has a deposit from ${P} applied.`); }
       const btns = await warnButtons(d); expect(btns).toEqual(expect.arrayContaining(['OPEN PAYMENTS', 'CLOSE'])); expect(btns).not.toContain('OPEN DEPOSITS');
       if (kind === 'deposit') {
-        await d.locator('button').filter({ hasText: /^\s*CLOSE\s*$/ }).first().click(); await page.waitForTimeout(1500); expect((await view(s, J.id)).status).toMatch(/invoiced/i);   // step 3
+        await d.locator('button').filter({ hasText: /^\s*close\s*$/i }).first().click();   // textContent is "Close"; CSS shows it in capitals await page.waitForTimeout(1500); expect((await view(s, J.id)).status).toMatch(/invoiced/i);   // step 3
         d = await reverse(page); await expect(d).toContainText(DEP_APPLIED(P));                                                                   // step 4
       }
       await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000);                         // step 5 / 3
-      expect(page.url()).toContain(p); await expect(page.locator('main tbody tr').first()).toBeVisible();
+      expect(page.url()).toContain(p); await expect(page.locator('main tbody tr:visible').first()).toBeVisible();
       if (kind !== 'deposit') await expect(page.locator('main tbody tr').filter({ hasText: '20.00' }).first()).toBeVisible();
     });
   }
@@ -154,8 +158,11 @@ test.describe('11 · Reverse and invoice again', () => {
     const d = await reverse(page); await expect(d).toContainText(DEP_APPLIED(P)); expect(await warnButtons(d)).toEqual(expect.arrayContaining(['OPEN PAYMENTS', 'CLOSE']));   // step 2
     await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000); expect(page.url()).toContain(p);   // step 3
     const rowsBefore = await page.locator('main tbody tr').count(); expect(rowsBefore).toBeGreaterThan(0);
-    await deletePayment(page, /30\.00/, 'ZZAUTOTEST Bill To 10005909');                                                                         // step 4
-    await expect(page.locator('main tbody tr').filter({ hasText: /30\.00/ }).filter({ hasNotText: /Reversed/i })).toHaveCount(0);
+    // v26.50.2: the payment that applied the $30 deposit lists with Amount $0.00 (no cash) — the payer's only payment row, so it is picked by type, not amount.
+    const payRow = /payment/i; const before = await page.locator('main tbody tr:visible').filter({ hasText: payRow }).filter({ hasNotText: /Reversed/i }).count(); expect(before).toBeGreaterThan(0);
+    await deletePayment(page, payRow, 'ZZAUTOTEST Bill To 10005909');                                                                           // step 4
+    await page.reload(); await page.waitForTimeout(5000);
+    await expect(page.locator('main tbody tr:visible').filter({ hasText: payRow }).filter({ hasNotText: /Reversed/i })).toHaveCount(before - 1);
     await tab(page, p, 'Deposits'); await expect(page.locator('main tbody tr').filter({ hasText: J.number }).first()).toContainText('$30.00');  // step 5
     await openFinance(page, J.id); expect(Number((await view(s, J.id)).invoice_balance)).toBe(100);                                            // step 6
     await reverse(page); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Warning/ }).filter({ hasText: /paid|deposit/ })).toHaveCount(0);   // step 7
