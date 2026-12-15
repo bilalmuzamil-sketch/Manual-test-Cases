@@ -1592,3 +1592,9 @@
 - **Refund emails:** shop copies ("Refund Processing", "Refund Processed") go only when portal Settings: Payments → Payment Notifications is ON with recipients (it was OFF on the test site — our setup, switched on 15 Dec). The CUSTOMER copy goes to the payment's contact, and a deposit taken on a reader carries no contact (TerminalPaymentService standalone intent), so no reader-deposit refund ever emails the customer — put to the QA lead (587675 step 6).
 - Admin portal Deposits list is paged (10/page): search the work order number in the list's box before looking for the row.
 - #bill-to #portal #collect-in-portal #location #stripe-terminal #refund #playwright → L0849, L0811, L0857
+
+## L0860 — 2026-12-15 — QA lead decisions on the portal retest questions; how a PO question is placed now
+- (1) "Ask question to Chris and wait for his answer" → question 45 in the sheet "Bill To – questions for Chris Ward" (row 52 dated header, row 53 the question, Mint colour added to row 3's guide, title date bumped). Never Slack for PO questions (standing order 10 Dec).
+- (2) "A" → Slack DRAFT (never sent by us, L0774) in Dipesh's own thread asking for an Interac test-card path and a short portal cut-off for S16-E3.
+- (3) "A -> We will retest it after the questions are answered" → SV-14105 held in Ready for QA; 587675/587676/587677 re-tested after the answers.
+- #bill-to #portal #po-question #sv-14105 → L0859, L0783
