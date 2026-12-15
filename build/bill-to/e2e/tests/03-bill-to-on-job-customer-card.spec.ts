@@ -220,4 +220,50 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       await expect(q.locator('text=Authorizer').first()).toBeVisible(); expect(norm(await card(q).innerText()), 'no Bill To under Authorizer').not.toContain('Bill To');                                  // step 5
     });
   });
+  // ---- splitting (run62/s03b.mjs): a line's tick box shows only with the pointer on the row; "Split work order" splits on its SECOND click ----
+  test('10000671 · Splitting a work order copies its Bill To to the new work order @c10000671', async ({ s, page }) => {
+    const Sh = nm('BT-S3-8 Shop'), P = nm('BT-S3-8 Payer'); const sh = await customer(s, Sh); const p = await customer(s, P); const W = await workOrder(s, sh, 'BT-S3-8 Unit'); await billTo(s, W.id, p);
+    for (const n of ['BT-S3-8 Line One', 'BT-S3-8 Line Two']) await call(s, '/api/work-orders/lines/create', { work_order_id: W.id, line_name: n, description: n, time_estimate: '1', tech_time: '0', status: 'authorized', is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: false, is_warranty: false, tech_story: '', fixed_line_total: '50.00', fixed_line_labor_price: '50.00', fixed_line_parts_price: '0', assigned_techs: [], another: false });
+    await call(s, '/api/work-orders/change-status', { id: W.id, status: 'approved' });
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Sh); for (const n of ['BT-S3-8 Line One', 'BT-S3-8 Line Two']) await expect(page.locator('main')).toContainText(n);   // step 1
+    const row = page.locator('main').locator('div, tr').filter({ hasText: 'BT-S3-8 Line Two' }).filter({ has: page.locator('.q-checkbox') }).last();   // step 2
+    await page.locator('main').getByText('BT-S3-8 Line Two').first().hover(); await page.waitForTimeout(800); const cb = row.locator('.q-checkbox').first(); await cb.hover({ force: true }).catch(() => {}); await cb.click({ force: true }); await page.waitForTimeout(1500);
+    const more = page.locator('button:visible').filter({ hasText: /^\s*More/ }).first(); await more.click(); await page.waitForTimeout(1200);
+    const sp = () => page.locator('.q-menu:visible .q-item, .q-menu:visible button').filter({ hasText: /Split work order/i }).first();
+    await sp().click(); await page.waitForTimeout(1500); if (!(await sp().count())) { await more.click(); await page.waitForTimeout(1200); } await sp().click(); await page.waitForTimeout(5000);   // armed, then split
+    const dl = page.locator('.q-dialog:visible'); if (await dl.count()) { await dl.last().locator('button').filter({ hasText: /^\s*(Split|Confirm|Yes|Create|OK|Save)/i }).last().click().catch(() => {}); await page.waitForTimeout(5000); }
+    const hist = await call(s, `/api/work-orders/${W.id}/history?per_page=50`); let nid = (JSON.stringify(hist.j).match(/"splitWorkOrderId":"([0-9a-f-]{36})"/) || [])[1];
+    if (!nid) { const m = page.url().match(/workorders\/([0-9a-f-]{36})/); if (m && m[1] !== W.id) nid = m[1]; } expect(nid, 'a new work order is made by the split').toBeTruthy();
+    await openJob(page, nid!); await expect(page.locator('body')).toContainText(Sh); await expect(page.locator('main')).toContainText('BT-S3-8 Line Two');   // step 3
+    await expect(BT(page)).toContainText(P);                                                                                                    // step 4
+    await openJob(page, W.id); await expect(page.locator('main')).toContainText('BT-S3-8 Line One'); await expect(page.locator('main')).not.toContainText('BT-S3-8 Line Two');   // step 5
+    await expect(BT(page)).toContainText(P);                                                                                                    // step 6
+  });
+
+  test('10000672 · Splitting a part sale copies its Bill To to the new part sale @c10000672', async ({ s, page }) => {
+    const Sh = nm('BT-S3-9 Shop'), P = nm('BT-S3-9 Payer'); const sh = await customer(s, Sh); const p = await customer(s, P); const PS = await partSale(s, sh); await billTo(s, PS.id, p);
+    const url = `${APP}/parts/part-sale/${PS.id}/part-requests`; await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    const parts: string[] = [];
+    for (const k of [0, 1]) { await page.locator('main button').filter({ hasText: /Add Part/ }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // two parts added on screen (the Add Part window)
+      const inp = d.locator('label').filter({ hasText: /Part/ }).first().locator('input'); await inp.click().catch(() => {}); await inp.fill('a').catch(() => {}); await page.waitForTimeout(3000);
+      const opt = page.locator('.q-menu:visible .q-item').nth(k + 1); parts.push(norm(await opt.innerText()).split(' ').slice(0, 3).join(' ')); await opt.click(); await page.waitForTimeout(2000);
+      const am = d.locator('td input:visible').last(); await am.fill('1').catch(() => {}); await am.press('Tab').catch(() => {}); await page.waitForTimeout(800); await page.getByText(/Save\s*&\s*Close/i).last().click(); await page.waitForTimeout(4000);
+      if (await page.locator('.q-dialog:visible').count()) await page.keyboard.press('Escape').catch(() => {}); }
+    await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await expect(page.locator('body')).toContainText(Sh);
+    const lines = page.locator('main tbody tr').filter({ hasText: /delete/ }); expect(await lines.count(), 'both part lines').toBe(2);         // step 1
+    const second = norm(await lines.nth(1).innerText()).slice(0, 25), first = norm(await lines.nth(0).innerText()).slice(0, 25);
+    await page.locator('main .q-checkbox').nth(2).click(); await page.waitForTimeout(1500);                                                     // step 2: tick part line 2
+    await page.locator('[aria-label="Line bulk action"]').first().click(); await page.waitForTimeout(1200); await page.locator('[data-test-id=split_part_bulk_action]').first().click(); await page.waitForTimeout(6000);
+    const dl = page.locator('.q-dialog:visible'); if (await dl.count()) { await dl.last().locator('button').filter({ hasText: /^\s*(Split|Confirm|Yes|Create|OK|Save)/i }).last().click().catch(() => {}); await page.waitForTimeout(6000); }
+    await openCustomer(page, sh); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(4000);
+    const nums = (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).map((t) => (t.match(/P\d+-\d+/) || [])[0]).filter((x) => x && x !== PS.number) as string[];
+    expect(nums.length, 'a new part sale is made by the split').toBeGreaterThan(0);
+    const nid = ((await call(s, `/api/part-sales?search=${encodeURIComponent(nums[0])}`)).j?.data?.collection || []).map((x: any) => x.work_order_id || x.id)[0]
+      || await page.locator('main tbody tr:visible').filter({ hasText: nums[0] }).first().click().then(async () => { await page.waitForTimeout(4000); return (page.url().match(/part-sale\/([0-9a-f-]{36})/) || [])[1]; });
+    await page.goto(`${APP}/parts/part-sale/${nid}/part-requests`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await expect(page.locator('body')).toContainText(Sh); expect(norm(await page.locator('main').innerText())).toContain(second);               // step 3
+    await expect(BT(page)).toContainText(P);                                                                                                    // step 4
+    await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect(norm(await page.locator('main').innerText())).toContain(first);   // step 5
+    expect(await page.locator('main tbody tr').filter({ hasText: /delete/ }).count()).toBe(1); await expect(BT(page)).toContainText(P);          // step 6
+  });
 });
