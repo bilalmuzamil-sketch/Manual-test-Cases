@@ -2,12 +2,12 @@
 // One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10–14 Dec 2026, run62/s12*.mjs) before it was
 // automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 12 — the windows' words are quoted
 // verbatim from the manual cases.
-// Not automated: 10000806 (Skipped in the run); 10001739 (layout picture check, still to write).
+// Not automated: 10000806 (Skipped in the run).
 // TRAPS: a customer can be deleted only with no contacts / work orders / part sales of its own — customer() makes none; the "Pays for" count
 // sits beside its label; the payer's own Delete is the last step, so the test checks "found by search" against a control name that IS found.
 import { test, expect } from '../fixtures/test.js';
 import { customer, contact, workOrder, partSale, billTo, view, call, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, paysFor, counters, bitLine, norm } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, woBillTo, paysFor, counters, bitLine, norm, overflowing } from '../fixtures/ui.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -137,5 +137,25 @@ test.describe('12 · Deleting a customer that pays for others', () => {
       await w.getByRole('link', { name: B }).click(); await q.waitForTimeout(4000);                                                             // step 5
       await expect(q.locator('main')).toContainText(B); await expect(q.locator('text=Bill Invoices To').first()).toBeVisible(); await expect(q.locator('main')).toContainText(P);
     });
+  });
+  test('10001739 · Design: Long and special-character names stay inside the Delete Customer windows @c10001739', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const P = `BT-S12-10NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, L = nm('BT-S12-10 Northern Plains Heavy Truck and Trailer Repair Services West'), SB = nm('BT-S12-10 Short Branch'), Y = nm('BT-S12-10 A&B "Fleet" O\'Neil (1<2) & 3>1 Sons');
+    const p = await customer(s, P); for (const n of [L, SB, Y]) await customer(s, n, p);                                                     // created in this order
+    await openCustomer(page, p); expect(await pays(page)).toContain('3');                                                                       // step 1
+    const w = await startDelete(page, p);                                                                                                       // steps 2–4
+    const card = w.locator('.q-card').first(); await expect(w).toContainText(`${Y}, ${L}, ${SB}`);                                               // A to Z, comma separated, symbols as typed
+    const links = (await w.getByRole('link').allInnerTexts()).map(norm); expect(links.filter((t) => [Y, L, SB].includes(t))).toEqual([Y, L, SB]);
+    expect(await overflowing(w.locator('.q-card').first().locator('xpath=.//*[contains(@class,"q-card__section")]'), card), 'every name stays inside the window').toEqual([]);
+    const fully = async (b: any) => { const bb = await b.boundingBox(), cb = await card.boundingBox(); return !!bb && !!cb && bb.x >= cb.x - 1 && bb.x + bb.width <= cb.x + cb.width + 1 && bb.y + bb.height <= cb.y + cb.height + 1; };
+    for (const name of [/^cancel$/i, /Remove As Default Bill To/i]) expect(await fully(w.getByRole('button', { name })), `${name} fully visible`).toBeTruthy();
+    await w.getByRole('button', { name: /Remove As Default Bill To/i }).click(); await page.waitForTimeout(1500);                            // step 5
+    const r = page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/i }).last(); const rc = r.locator('.q-card').first();
+    await expect(r).toContainText(`Remove ${P} as the default Bill To for 3 customers? Open work orders keep their Bill To.`);
+    expect(await overflowing(rc.locator('xpath=.//*[contains(@class,"q-card__section")]'), rc), 'the question stays inside the window').toEqual([]);
+    for (const name of [/^remove$/i, /^cancel$/i]) { const b = r.getByRole('button', { name }); const bb = await b.boundingBox(), cb = await rc.boundingBox(); expect(!!bb && !!cb && bb.x + bb.width <= cb.x + cb.width + 1, `${name} fully visible`).toBeTruthy(); }
+    await r.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/i })).toHaveCount(0);   // step 6
+    await w.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ })).toHaveCount(0);   // step 7
+    await openCustomer(page, p); await expect(page.locator('main')).toContainText(P); expect(await pays(page)).toContain('3');                 // step 8
   });
 });

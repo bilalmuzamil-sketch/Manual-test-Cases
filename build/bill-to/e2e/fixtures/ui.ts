@@ -70,6 +70,7 @@ export async function hideAccountingHub(page: Page) {
  *  or past `bound` (e.g. the window). An element clipped by an ancestor inside the row (overflow hidden / ellipsis) counts as inside, because
  *  that is what the tester sees. Returns [] when everything stays inside. */
 export async function overflowing(rows: Locator, bound?: Locator): Promise<string[]> {
+  if (!(await rows.count())) throw new Error('overflowing(): no rows matched — the layout check would prove nothing (Rule 104)');
   const b = bound ? await bound.boundingBox() : null;
   return rows.evaluateAll((trs, bb) => trs.flatMap((tr) => { const c = tr.getBoundingClientRect();
     return [...tr.querySelectorAll('*')].filter((el) => !el.children.length && ((el as HTMLElement).innerText || '').trim()).map((el) => {

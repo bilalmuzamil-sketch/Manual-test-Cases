@@ -2,10 +2,10 @@
 // One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10–11 Dec 2026, run62/s14a.mjs, s14b.mjs, seed14.mjs)
 // before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 14 — quoted in the manual case.
 // Route: /customers/vehicle/<asset>/work-orders?companyId=<owner> (the asset's Work Orders tab opened from its owner's customer page).
-// Owner change is the app's own route: the new owner adds the existing VIN (moveAsset). Not automated: 10001742 (layout picture check, to write).
+// Owner change is the app's own route: the new owner adds the existing VIN (moveAsset).
 import { test, expect } from '../fixtures/test.js';
 import { customer, asset, workOrderAt, moveAsset, billTo, otherWorkplace, call, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, woBillTo, norm } from '../fixtures/ui.js';
+import { openCustomer, openJob, woBillTo, norm, overflowing } from '../fixtures/ui.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
 
@@ -119,5 +119,26 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     const first = await rows(page); expect(first.join(' ')).not.toContain(w32.number);
     for (let i = 0; i < 20 && !(await row(page, w32.number).count()); i++) { await page.mouse.move(700, 600); await page.mouse.wheel(0, 1500); await page.waitForTimeout(800); const next = page.locator('button:visible').filter({ hasText: /chevron_right|navigate_next/ }).last(); if (await next.isEnabled().catch(() => false)) { await next.click().catch(() => {}); await page.waitForTimeout(2500); } }
     expect(await cell(page, w31.number, 'Bill To')).toBe(P1); expect(await cell(page, w32.number, 'Bill To')).toBe(P2);                           // step 2
+  });
+  test('10001742 · Design: Long names stay in their asset tab cells and nothing moves sideways @c10001742', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const O = nm('BT-S14-7 Owner'), L = nm('BT-S14-7 Northern Plains Heavy Truck and Trailer Repair Services West'), N = `BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, Y = nm('BT-S14-7 A&B "Fleet" O\'Neil (1<2) & 3>1 Sons');
+    const o = await customer(s, O); const ids: Record<string, string> = {}; for (const n of [L, N, Y]) ids[n] = await customer(s, n);
+    const a = await asset(s, o, 'BT-S14-7 Unit'); const jobs: Record<string, string> = {};
+    jobs.self = (await workOrderAt(s, o, a)).number; for (const n of [L, N, Y]) { const w = await workOrderAt(s, o, a); await billTo(s, w.id, ids[n]); jobs[n] = w.number; }
+    await tab(page, a.vehicle_id, o); const hs = await heads(page); expect(hs.indexOf('Bill To'), 'a Bill To column after Customer').toBe(hs.indexOf('Customer') + 1);   // step 1
+    for (const n of [L, N, Y]) expect(await cell(page, jobs[n], 'Bill To')).toBe(n);                                                          // names exactly as saved
+    const cells = page.locator('main tbody tr:visible td'); expect(await overflowing(cells), 'each long name stays inside its own cell').toEqual([]);
+    const before = await toolbarOneLine(page); expect(before, 'step 2: the toolbar sits on one line').toBeTruthy();                           // step 2 (positions noted)
+    await chip(page).click(); await page.waitForTimeout(1800); const items = (await panel(page).locator('.q-item').allInnerTexts()).map(norm);   // step 3
+    for (const n of [O, L, N, Y]) expect(items.some((t) => t.includes(n)), `${n} listed`).toBeTruthy();
+    expect(await overflowing(panel(page).locator('.q-item'), panel(page)), 'each name stays inside its row').toEqual([]);
+    await tick(page, N);                                                                                                                         // step 4
+    const ticked = await panel(page).locator('.q-item').evaluateAll((es) => es.filter((e) => e.querySelector('[aria-checked="true"], .q-checkbox__inner--truthy')).map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+    expect(ticked.length, 'only one row ticked').toBe(1); expect(ticked[0]).toContain(N);
+    await outside(page); const ct = norm(await chip(page).innerText()); expect(ct).toMatch(/^Customer:/); expect(ct, 'the chip shows the start of the name, shortened').toMatch(/BT-S14-7Northern/);   // step 5
+    const r = await rows(page); expect(r.filter((x) => /\d/.test(x)).length, 'only the work order billed to the long unspaced name').toBe(1); expect(r[0]).toContain(jobs[N]);
+    expect(await toolbarOneLine(page), 'search, Status, chip and New on one line').toBeTruthy(); expect(await overflowing(page.locator('main tbody tr:visible td'))).toEqual([]);
+    await statusImported(page); expect(norm(await chip(page).innerText())).toContain('All customers'); expect(await chipDisabled(page), 'the Customer chip is disabled').toBeTruthy();   // step 6
   });
 });
