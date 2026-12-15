@@ -414,4 +414,44 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await expect(page.locator('.q-dialog:visible')).toHaveCount(0); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/work order/i);
     await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                         // step 5
   });
+  test('10001735 · The Credit Hold banner keeps long or unusual payer names inside it @c10001735', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const B = nm('BT-S7-21 Branch'), L = `BT-S7-21 NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, Y = nm('BT-S7-21 A&B "Fleet" O\'Neil < Parts > & Sons');
+    const b = await cust(s, B); const l = await cust(s, L, HOLDT); const y = await cust(s, Y);
+    const j1 = await job(s, b, { payer: l, state: 'complete' }), j2 = await job(s, b, { payer: y, state: 'complete' });
+    const xs = async () => ({ heads: await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))), tabs: await page.locator('main .q-tab:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))) });
+    await openJob(page, j2); await expect(banner(page), 'no Credit Hold banner').toHaveCount(0); const before = await xs();                   // steps 1–2
+    const d = await editCustomer(page, y); await expect(page.locator('main')).toContainText(Y);                                               // steps 3–4
+    await chooseTerm(page, d, 'Credit Hold');                                                                                                 // step 5
+    await saveDialog(page, d);                                                                                                                 // step 6
+    await openJob(page, j2); await expect(banner(page)).toHaveText(HOLD(Y));                                                                  // step 7: the name exactly as saved
+    expect(await xs(), 'headings and tabs keep their left-right place').toEqual(before);
+    await openJob(page, j1); await expect(banner(page)).toHaveText(HOLD(L));                                                                  // step 8
+    const bb = (await banner(page).boundingBox())!, vw = page.viewportSize()!.width; expect(bb.x + bb.width, 'the banner text stays inside the window').toBeLessThanOrEqual(vw);
+    const cb = (await cbt(page).boundingBox())!; expect(cb.x >= 0 && cb.x + cb.width <= vw, 'Change Bill To fully visible').toBeTruthy();
+    const overlap = !(bb.x + bb.width <= cb.x || cb.x + cb.width <= bb.x || bb.y + bb.height <= cb.y || cb.y + cb.height <= bb.y); expect(overlap, 'the text does not cover Change Bill To').toBeFalsy();
+  });
+
+  test('10005914 · Moving a payer to Credit Hold with Move Customers shows no warning @c10005914', async ({ s, page }) => {
+    const T = nm('BT-S7-33 Term'), B = nm('BT-S7-33 Branch'), P = nm('BT-S7-33 Payer');
+    await page.goto(`${APP}/administration/credit-terms`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500);            // a term made for this run on the Credit Terms page
+    await page.locator('main button[aria-label="New Credit Term"]').first().click(); await page.waitForTimeout(1500); const nd = page.locator('.q-dialog').last();
+    await nd.locator('input[aria-label="Name"]').fill(T); await nd.getByText('Due Net X days').click(); await nd.locator('input[aria-label="Days"]').fill('30');
+    await nd.getByRole('button', { name: 'Create Credit Term' }).click(); await page.waitForTimeout(3000); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
+    const b = await cust(s, B); const p = await cust(s, P, { credit_term: T, credit_limit: 500 }); const id = await job(s, b, { payer: p, state: 'complete' });
+    await page.goto(`${APP}/administration/credit-terms`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500);
+    await page.locator(`main button[aria-label="Actions for ${T}"]`).first().click(); await page.waitForTimeout(1200);                       // step 1
+    await expect(page.locator('.q-menu').last()).toContainText('Move Customers');
+    await page.locator('.q-menu').last().getByText('Move Customers', { exact: true }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // step 2
+    await expect(d).toContainText(`Move Customers from ${T}`); await expect(d).toContainText(P);
+    const mt = d.locator('.q-field').filter({ hasText: 'Move To' }).first(); await mt.click(); await page.waitForTimeout(1500); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: 'Credit Hold' }).first();   // step 3
+    for (let i = 0; i < 40 && !(await it.count()); i++) { const m = page.locator('.q-menu:visible').last(); const bb = await m.boundingBox(); if (!bb) break; await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.wheel(0, 200); await page.waitForTimeout(300); }
+    await it.click(); await page.waitForTimeout(1200); await expect(d).toContainText('Their credit limit will be set to $0.');
+    await d.getByRole('button', { name: /Move 1 Customer/i }).first().click(); await page.waitForTimeout(2000);                                // step 4
+    const c2 = page.locator('.q-dialog:visible').filter({ hasText: "Set 1 customer's credit limit to $0?" }).last(); await expect(c2).toBeVisible(); expect(norm(await c2.innerText())).not.toMatch(/work order/i);
+    await c2.getByRole('button', { name: /Set Limits To \$0 And Move/i }).first().click(); const seen: string[] = [];                          // step 5
+    for (let i = 0; i < 10; i++) { await page.waitForTimeout(400); for (const t of await page.locator('.q-notification:visible, .q-dialog:visible').allInnerTexts()) seen.push(norm(t)); }
+    expect(seen.join(' | ')).toContain('1 customer moved to Credit Hold.'); expect(seen.join(' | '), 'nothing about work orders billed to the payer').not.toMatch(/work order/i);
+    await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                         // step 6
+  });
 });
