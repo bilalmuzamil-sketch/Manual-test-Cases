@@ -31,7 +31,7 @@ async function createInvoice(page: Page, id: string) {
   await ci.click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await openFinance(page, id);
   const inv = norm(await page.locator('main').innerText()).match(/INV-[A-Z0-9-]+/)?.[0]; expect(inv, 'invoice number on the Finance tab').toBeTruthy(); return inv!;
 }
-const ibsTab = async (page: Page, name: string) => { await page.locator('.q-tab').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).first().evaluate((e) => (e as HTMLElement).click()); await page.waitForTimeout(4500); };
+const ibsTab = async (page: Page, name: string) => { await page.locator('.q-tab').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`, 'i') })   /* 15 Dec 2026: the tab now reads "Ready to Send" */.first().evaluate((e) => (e as HTMLElement).click()); await page.waitForTimeout(4500); };
 const rowsWith = async (page: Page, inv: string) => (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((r) => r.includes(inv.replace('INV-', '')));
 /** Reports → IBS Batches: the Ready To Send rows of `invs`; then tick `batch` and Create Batch → the batch CSV text. */
 async function ibs(page: Page, invs: string[], batch: string) {

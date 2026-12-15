@@ -12,9 +12,9 @@
 //    switches back, reading the setting back.
 //  - Amounts owed are made exact with a tax-Exempt customer, no shop supplies and one Fixed Line Total line (owe()).
 import { test, expect } from '../fixtures/test.js';
-import { customer, setCustomer, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm } from '../fixtures/ui.js';
-import { openFinance, printPdf } from '../fixtures/pdf.js';
+import { customer, setCustomer, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow } from '../fixtures/ui.js';
+import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -24,7 +24,9 @@ const SELF_HOLD = 'This customer is on Credit Hold!';
 const BT = woBillTo;
 const body = (q: Page) => q.locator('body');
 const head = (q: Page) => q.locator('main .q-card').first();
-const badges = async (q: Page) => (await head(q).locator('.q-badge, .q-chip').allInnerTexts().catch(() => [])).map(norm);
+// 15 Dec 2026 (v26.50.x): the Credit Hold / Over limit badges are role="status" elements beside the work order number (not .q-badge/.q-chip)
+const badges = async (q: Page) => { const near = q.locator('main h6').first().locator('xpath=..').locator('[role=status], .q-badge, .q-chip');
+  return [...(await head(q).locator('.q-badge, .q-chip, [role=status]').allInnerTexts().catch(() => [])), ...(await near.allInnerTexts().catch(() => []))].map(norm); };
 const banner = (q: Page) => q.locator('main').getByText(/Cannot invoice\. The Bill To customer|This customer is on Credit Hold!/).first();
 const ciBtn = (q: Page) => q.locator('button:visible', { hasText: 'Create Invoice' }).first();
 const cbt = (q: Page) => q.locator('button:visible', { hasText: 'Change Bill To' }).first();
@@ -43,7 +45,8 @@ async function chooseTerm(q: Page, d: ReturnType<typeof dlg>, name: string) {
   throw new Error('Credit Terms has no option ' + name);
 }
 async function editCustomer(q: Page, id: string) { await openCustomer(q, id); await q.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await q.waitForTimeout(3000); const d = dlg(q); await expect(d).toContainText('Edit Customer'); return d; }
-async function saveDialog(q: Page, d: ReturnType<typeof dlg>) { await d.getByRole('button', { name: /^save$/i }).click(); await q.waitForTimeout(3000); await expect(q.locator('.q-dialog:visible')).toHaveCount(0); }
+// 15 Dec 2026: the window's Save can need a second press after the last field loses focus (fixtures/ui.ts saveCustomerWindow, as tests/08 and 10 use)
+async function saveDialog(q: Page, d: ReturnType<typeof dlg>) { void d; await saveCustomerWindow(q); await expect(q.locator('.q-dialog:visible')).toHaveCount(0); }
 const NET = { credit_term: 'Net 30' }, HOLDT = { credit_term: 'Credit Hold' };
 /** A customer with settings; exempt = tax Exempt + no shop supplies (for exact amounts). */
 async function cust(s: any, name: string, extra: Record<string, unknown> = {}, o: { exempt?: boolean; payer?: string } = {}) {
@@ -69,8 +72,10 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await openJob(page, id); await expect(body(page)).toContainText(B);                                                                     // step 1
     await fin(page); await expect(ciBtn(page)).toBeVisible();                                                                                 // step 2
     await createInvoice(page); expect((await view(s, id)).status).toMatch(/invoiced/i);                                                      // step 3
-    const t = norm((await printPdf(page)).text);                                                                                              // step 4
-    expect(t).toMatch(new RegExp('BILL TO.*' + esc(P))); expect(t).toContain('BT-S7-1 Payer Road'); expect(t).toMatch(/555.?0121/); expect(t).not.toContain('BT-S7-1 Branch Road'); expect(t).not.toMatch(/555.?0111/);
+    const pr = await printPdf(page); const t = norm(pr.text); const bt = norm(blockOf(pr.items, 'b'));                                        // step 4
+    // the case speaks of the "Bill To" block only: since v26.50 the invoice also prints a separate Customer block with the branch (Story 8), so the
+    // branch's address may appear elsewhere on the page — it must not be IN the Bill To block
+    expect(bt).toContain(P); expect(bt).toContain('BT-S7-1 Payer Road'); expect(bt).toMatch(/555.?0121/); expect(bt).not.toContain('BT-S7-1 Branch Road'); expect(bt).not.toMatch(/555.?0111/);
     const d = pdfDates(t); expect(d, 'invoice and due dates printed').toBeTruthy();
     expect(Math.abs(d![0].getTime() - Date.now()) / 864e5, 'dated today').toBeLessThan(1.5);
     expect(Math.round((d![1].getTime() - d![0].getTime()) / 864e5), 'due N = 30 days after the invoice date (the payer\'s Net 30)').toBe(30);
@@ -256,8 +261,8 @@ test.describe('07 · Invoicing to the Bill To', () => {
     expect((await call(s, '/api/organizations/invoice-settings/view')).j?.data?.documentDesign, 'precondition: modern design').toBe('modern');
     await openJob(page, id); await expect(body(page)).toContainText(B); await fin(page); await expect(ciBtn(page)).toBeVisible();             // steps 1–2
     await createInvoice(page); expect((await view(s, id)).status).toMatch(/invoiced/i);                                                      // step 3
-    const t = norm((await printPdf(page)).text);                                                                                              // step 4
-    expect(t).toMatch(new RegExp('BILL TO.*' + esc(P))); expect(t).toContain('BT-S7-4 Payer Road'); expect(t).toMatch(/555.?0142/); expect(t).not.toContain('BT-S7-4 Branch Road'); expect(t).not.toMatch(/555.?0141/);
+    const pr = await printPdf(page); const bt = norm(blockOf(pr.items, 'b'));                                                                // step 4: the Bill To block only (Customer block prints the branch, Story 8)
+    expect(bt).toContain(P); expect(bt).toContain('BT-S7-4 Payer Road'); expect(bt).toMatch(/555.?0142/); expect(bt).not.toContain('BT-S7-4 Branch Road'); expect(bt).not.toMatch(/555.?0141/);
   });
 
   test('10005324 · On the legacy design the invoice Bill To block prints no phone @c10005324', async ({ s, page }) => {
@@ -311,6 +316,9 @@ test.describe('07 · Invoicing to the Bill To', () => {
 
   test('10005328 · New Part Sale shows no prompt when the default Bill To is on Credit Hold @c10005328', async ({ s, page }) => {
     const B = nm('BT-S7-26 Branch'), P = nm('BT-S7-26 Hold Payer'); const p = await cust(s, P, HOLDT); const b = await cust(s, B, {}, { payer: p });
+    // 15 Dec 2026: a customer re-saved with a default Bill To through the API can come back with no contact, and New Part Sale then saves nothing
+    // (POST /api/part-sales 400 "Customer not found", customer_id null) — a customer made on screen always has one, so give it one
+    await contact(s, b);
     await openCustomer(page, b); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(2000);
     await page.getByRole('button', { name: /new part sale/i }).first().click(); const d = dlg(page); await expect(d).toBeVisible();            // step 1
     await expect(d).toContainText(B);                                                                                                         // step 2
@@ -469,7 +477,8 @@ test.describe('07 · Invoicing to the Bill To', () => {
       await page.locator('.q-btn').filter({ hasText: 'Save & Add Part' }).first().click(); await page.waitForTimeout(3000);
       await A('Part number').fill(pn); await page.waitForTimeout(1500); await page.keyboard.press('Tab'); await page.waitForTimeout(800); await A('Description').fill('ZZAUTOTEST tier part'); await A('Quantity').fill('1'); await A('Cost').fill('5.00'); await A('Cost').press('Tab'); await page.waitForTimeout(2500);
       const sell = await A('Sell price').inputValue(); await dg().locator('.q-btn').filter({ hasText: 'Save & Close' }).first().click(); await page.waitForTimeout(3500); return sell; };
-    const partRow = async (pn: string) => { await page.locator('main .q-tab').filter({ hasText: /^Parts/ }).first().click(); await page.waitForTimeout(3000); return norm(await page.locator('main tbody tr').filter({ hasText: pn }).first().innerText()); };
+    const partRow = async (pn: string) => { await page.locator('main .q-tab').filter({ hasText: /^Parts/ }).first().click(); await page.waitForTimeout(3000); // 15 Dec 2026: the Parts tab rows are now editable fields — the part number and prices sit in input VALUES, so the row is read as text + values
+      return page.locator('main tbody tr').evaluateAll((rows, want) => { for (const r of rows) { const vals = [...r.querySelectorAll('input')].map((i) => (i as HTMLInputElement).value); const txt = (r as HTMLElement).innerText + ' ' + vals.join(' '); if (txt.includes(want as string)) return txt.replace(/\s+/g, ' ').trim(); } return ''; }, pn); };
     await openJob(page, W.id); await expect(page.locator('body')).toContainText(Wk); await expect(BT(page)).toContainText(/This customer/i);   // step 1
     expect(await addPart('ZZ tier check 1', 'ZZ-TIER-1'), 'Default tier: 300% on $5.00').toMatch(/^\$?\s*20(\.00)?$/);                        // step 2
     let r = await partRow('ZZ-TIER-1'); expect(r).toContain('20.00'); expect(r).toContain('Default');

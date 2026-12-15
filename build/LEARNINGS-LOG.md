@@ -1678,3 +1678,15 @@
 - Stripe checkout screenshots show the paying contact's email — kept out of the repo (/tmp only).
 - Script: 15-customer-portal.spec.ts @sv14205 / @sv14205r / @sv14205s (one-off, env-gated). Evidence run62/ev/SV-14205/.
 - #portal #refund #sv-14205 → L0871
+
+## L0873 — 2026-12-15 — Bill To e2e: more screen changes on v26.50.x (fix26/fix27 causes)
+- Work order header badges (Credit Hold, Over limit) are role="status" elements beside the number, not .q-badge/.q-chip (tests/07 badges()).
+- Invoices now print a separate Customer block (Story 8), so "the branch's address is not printed" checks must read the Bill To block only (blockOf(items,'b')) — the case Expected speaks of the Bill To block.
+- Parts tab rows are editable inputs: part number/prices are input VALUES, not row text.
+- A customer re-saved through the API with a default Bill To can come back with no contact; New Part Sale then posts customer_id null → 400 "Customer not found" (tests/07 10005328 adds a contact first, as a screen-made customer has).
+- Contacts table rows are role=row (not main tbody tr); IBS tab reads "Ready to Send" (case); report Customer chips are typed + ticked buttons (?customerIds=) in tests/20 and 22 too.
+- Work Orders / Customers search matches the typed words as one phrase: "BT-REG-5 <stamp>" finds nothing — search the run stamp alone.
+- The Work Orders list's remembered "Status: Invoiced" chip clears via its nested <button>, not an icon.
+- An internal customer needs a default internal category, or its work orders are ordinary billable ones (internal_category null).
+- Re-runs fix38–fix39 appended to queue8.
+- #playwright → L0872

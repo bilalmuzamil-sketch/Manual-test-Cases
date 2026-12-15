@@ -22,9 +22,12 @@ async function heads(page: Page, mustHave: string) { const h = (await page.locat
 const ci = (page: Page) => page.locator('button:visible', { hasText: 'Create Invoice' }).first();
 async function report(page: Page, path: string, names: string[]) {
   await page.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
-  await page.locator('main').getByText('Customer:', { exact: false }).first().click({ timeout: 6000 }).catch(async () => page.mouse.click(600, 133)); await page.waitForTimeout(2000);
-  const fin = page.locator('.q-menu:visible input').first(); for (const n of names) { await fin.fill(n); await page.waitForTimeout(3000); const o = page.locator('.q-menu:visible').getByText(n, { exact: true }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
-  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); return norm(await page.locator('body').innerText());
+  // 15 Dec 2026: the "Customer:" chip is a button; its menu takes TYPED text and ticks .filter-panel__option / label options; the address then carries
+  // ?customerIds= (recipe from build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
+  await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
+  for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
+    const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); expect(page.url(), 'the Customer filter took').toContain('customerIds='); return norm(await page.locator('body').innerText());
 }
 
 test.describe('22 · What must not change', () => {
@@ -71,9 +74,10 @@ test.describe('22 · What must not change', () => {
     const viewBtn = async (id: string) => { await page.locator(`[data-test-id=display_option_${id}]`).first().click(); await page.waitForTimeout(6000); };
     await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn('list');   // step 1
     // TRAP: the list REMEMBERS a status filter chip from earlier visits ("Status: Invoiced" hides these Approved work orders) — clear it first.
-    const chip = page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }).first(); if (await chip.count()) { await chip.locator('i').filter({ hasText: /^cancel$/ }).first().click().catch(() => {}); await page.waitForTimeout(3000); }
+    const chip = page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }).first(); if (await chip.count()) { await chip.locator('i').filter({ hasText: /^cancel$/ }).first().click({ timeout: 3000 }).catch(async () => { await chip.locator('button').last().click({ timeout: 5000 }).catch(() => {}); }); await page.waitForTimeout(3000); }   // 15 Dec 2026: the clear control is a nested <button> now
+    await expect(page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }), 'the remembered Status filter is cleared').toHaveCount(0);
     await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click().catch(() => {}); await page.waitForTimeout(1200);   // the box opens from "Search"
-    await page.locator('main input:visible').first().fill(nm('BT-REG-5')); await page.waitForTimeout(4000);
+    await page.locator('main input:visible').first().fill(nm('').trim())   /* 15 Dec 2026: the search matches the typed words as one phrase — "BT-REG-5 <stamp>" finds nothing, the run stamp alone finds this run's records */ ; await page.waitForTimeout(4000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: A.number }).first()).toContainText(B); await expect(page.locator('main tbody tr:visible').filter({ hasText: Bj.number }).first()).toContainText(So);
     expect(await heads(page, 'Customer')).not.toContain('Bill To'); await expect(page.locator('main')).not.toContainText(P);
     for (const re of ['board_view', 'tech_view']) {        // steps 2–3
@@ -129,7 +133,7 @@ test.describe('22 · What must not change', () => {
     await makeComplete(s, W.id); await invoiceWO(s, W.id);
     const errs = async () => norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '));
     await page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); expect(await errs()).not.toMatch(/error|failed/i);   // step 1
-    await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click(); await page.waitForTimeout(1200); await page.locator('main input:visible').first().fill(nm('BT-REG-11')); await page.waitForTimeout(4000);   // the box opens from "Search"                                     // step 2
+    await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click(); await page.waitForTimeout(1200); await page.locator('main input:visible').first().fill(nm('').trim())   /* 15 Dec 2026: the search matches the typed words as one phrase — "BT-REG-11 <stamp>" finds nothing, the run stamp alone finds this run's records */ ; await page.waitForTimeout(4000);   // the box opens from "Search"                                     // step 2
     await expect(page.locator('main')).toContainText(B); await expect(page.locator('main')).toContainText(P); expect(await errs()).not.toMatch(/error|failed/i);
     await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);   // step 3
     await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000);

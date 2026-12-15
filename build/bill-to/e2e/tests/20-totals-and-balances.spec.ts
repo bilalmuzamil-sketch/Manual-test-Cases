@@ -32,10 +32,12 @@ const agingRow = (page: Page, name: string) => page.locator('main tbody tr:visib
 /** A report page filtered to the given customers with its own Customer filter. */
 async function report(page: Page, path: string, names: string[]) {
   await page.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
-  await page.locator('main').getByText('Customer:', { exact: false }).first().click({ timeout: 6000 }).catch(async () => page.mouse.click(600, 133)); await page.waitForTimeout(2000);
-  const fin = page.locator('.q-menu:visible input').first();
-  for (const n of names) { await fin.fill(n); await page.waitForTimeout(3000); await page.locator('.q-menu:visible').getByText(n, { exact: true }).first().click(); await page.waitForTimeout(800); }
-  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); return norm(await page.locator('body').innerText());
+  // 15 Dec 2026: the "Customer:" chip is a button; its menu takes TYPED text and ticks .filter-panel__option / label options; the address then carries
+  // ?customerIds= (recipe from build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
+  await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
+  for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
+    const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); expect(page.url(), 'the Customer filter took').toContain('customerIds='); return norm(await page.locator('body').innerText());
 }
 const money = /\$[\d,]+\.\d{2}/g;
 

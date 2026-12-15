@@ -18,9 +18,12 @@ import type { Page } from 'playwright/test';
 const BT = woBillTo;
 const card = (q: Page) => q.locator('.q-card').filter({ hasText: /Authorizer/ }).first();
 const toasts = async (q: Page) => norm((await q.locator('.q-notification:visible').allInnerTexts().catch(() => [])).join(' | '));
+let INTERNAL_KEY: string | null = null;
 async function cust(s: any, name: string, o: { internal?: boolean; payer?: string; unit?: string; withContact?: boolean } = {}) {
   const id = await customer(s, name, o.payer || null, { shop_supplies_charge: 0 });
-  await setCustomer(s, id, name, { shop_supplies_charge: 0, ...(o.payer ? { default_bill_to_company_id: o.payer } : {}), ...(o.internal ? { internal: true, default_internal_category_key: null } : {}) });
+  // 15 Dec 2026: an internal customer with NO default internal category gets ordinary (billable) work orders (internal_category null) — give it the
+  // site's first active internal category, as the Edit Customer window does when "Internal customer" is ticked
+  await setCustomer(s, id, name, { shop_supplies_charge: 0, ...(o.payer ? { default_bill_to_company_id: o.payer } : {}), ...(o.internal ? { internal: true, default_internal_category_key: INTERNAL_KEY } : {}) });
   const a = o.unit ? await asset(s, id, o.unit) : null; if (o.withContact && !a) await contact(s, id, 'ZZ', 'BillTo');
   return { id, a };
 }
@@ -49,7 +52,9 @@ test.describe('23 · Internal and No Charge work orders', () => {
   test.beforeAll(async ({ s }) => {
     const set = (await call(s, '/api/organizations/settings')).j?.data; expect(set?.internalWorkOrders, 'site precondition: Internal Work Orders is ON (Settings → Work Orders)').toBeTruthy();
     for (const list of ['internal', 'no_charge']) { const d = (await call(s, `/api/internal-work-orders/categories?list=${list}&archived=0`)).j?.data;   // data is a list or { collection } (15 Dec 2026)
-      const arr = Array.isArray(d) ? d : (d?.collection || d?.categories || d?.items || []); expect(arr.length, `site precondition: an active ${list} category (got ${JSON.stringify(d).slice(0, 120)})`).toBeGreaterThan(0); }
+      const arr = Array.isArray(d) ? d : (d?.collection || d?.categories || d?.items || []); expect(arr.length, `site precondition: an active ${list} category (got ${JSON.stringify(d).slice(0, 120)})`).toBeGreaterThan(0);
+      if (list === 'internal') INTERNAL_KEY = arr[0].key ?? arr[0].category_key ?? arr[0].value ?? arr[0].id ?? null; }
+    console.log('internal category key used for internal customers:', INTERNAL_KEY);
   });
 
   test('10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826', async ({ s, page }) => {
