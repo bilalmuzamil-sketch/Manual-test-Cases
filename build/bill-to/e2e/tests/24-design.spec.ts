@@ -5,7 +5,7 @@
 // white), font weight, and that nothing wraps, overlaps or runs out of its box. "Looks like the attached picture" stays a human glance (README).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, contact, workOrder, partSale, billTo, call, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, counterSale, paysFor, counters, norm } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, counterSale, paysFor, counters, norm, hideAccountingHub } from '../fixtures/ui.js';
 import { rgb, isBlue, isLightBlue, isGrey, isDarkGrey, isBlackish, isWhite, isRed, weight, box, below, sameLine, leftOf, inside, overlaps, layoutProblems, viewport } from '../fixtures/design.js';
 const isRedBg = (c: [number, number, number, number]) => c[0] > 150 && c[0] > c[1] + 50 && c[0] > c[2] + 50;
 import { asUser, go } from '../fixtures/roles.js';
@@ -398,5 +398,113 @@ test.describe('24 · Design — how it looks', () => {
     const { blockOf, blockOverlaps } = await import('../fixtures/pdf.js');
     for (const [id, n, ibs] of out) { const { items } = await pdf(page, id); const bb = blockOf(items, 'b').replace(/\s+/g, '');                  // steps 1–4
       expect(bb, 'the whole name and its IBS number inside the Bill To box').toContain(`${n}(IBS#:${ibs})`.replace(/\s+/g, '')); expect(blockOverlaps(items), 'nothing runs into the next box').toEqual([]); if (n === L) expect(blockOf(items, 'b'), 'then its address and phone').toMatch(PH); }
+  });
+  // ---------------- Invoices tab, payment and send windows ----------------
+  const heads = (q: Page) => q.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean));
+  async function invTab(q: Page, id: string) { await openCustomer(q, id); await q.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await q.waitForTimeout(5000); }
+  async function invoicedFor(s: any, cid: string, payer: string | null) { const api = await import('../fixtures/api.js'); const w = await workOrder(s, cid, 'BT-D Unit'); if (payer) await billTo(s, w.id, payer); await api.fixedLine(s, w.id, '100.00'); await api.completeLines(s, w.id); await api.invoiceExact(s, w.id, '100.00'); return { id: w.id, number: (await api.view(s, w.id)).display_number }; }
+
+  test('10005401 · Design: Payer\'s Invoices tab shows the Customer column after No. (design) @c10005401', async ({ s, page }) => {
+    const P = nm('BT-D-46 Payer'), C1 = nm('BT-D-46 Customer'), C2 = nm('BT-D-46 Customer Two'); const p = await customer(s, P); const c1 = await customer(s, C1); const c2 = await customer(s, C2);
+    const j1 = await invoicedFor(s, c1, p), j2 = await invoicedFor(s, c2, p); await viewport(page, 1440); await invTab(page, p);                  // steps 1–2
+    expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Customer', 'Memo', 'Total', 'Balance', 'Status', 'Action']);
+    for (const [j, n] of [[j1, C1], [j2, C2]] as const) { const td = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first().locator('td').filter({ hasText: n }).first();
+      await expect(td).toBeVisible(); expect(await td.locator('a').count(), 'plain text, not a link').toBe(0); expect(isBlackish(await rgb(td))).toBeTruthy(); }
+    await viewport(page, 1536); const td = page.locator('main tbody tr:visible').filter({ hasText: j2.number }).first().locator('td').filter({ hasText: C2 }).first(); expect((await box(td)).height, 'one line').toBeLessThan(60);   // step 3
+  });
+
+  test('10005402 · Design: Customer column is hidden when no row is billed for someone else (design) @c10005402', async ({ s, page }) => {
+    const P = nm('BT-D-47 Payer'), C = nm('BT-D-47 Customer'); const p = await customer(s, P); const c = await customer(s, C); const j = await invoicedFor(s, c, p);
+    await invTab(page, p); await expect(page.locator('main tbody tr:visible').filter({ hasText: j.number }).first()).toContainText(C);           // steps 1–2
+    await invTab(page, c); await expect(page.locator('main')).not.toContainText(j.number);                                                    // steps 3–4
+    expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Memo', 'Total', 'Balance', 'Status', 'Action']);
+  });
+
+  test('10005403 · Design: New Customer Payment window keeps its columns for the payer (design) @c10005403', async ({ s, page }) => {
+    const P = nm('BT-D-48 Payer'); const p = await customer(s, P); const j1 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer')), p), j2 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer Two')), p);
+    await invTab(page, p); for (const j of [j1, j2]) { const r = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first(); await r.hover(); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); }   // step 1
+    await expect(page.locator('main')).toContainText(/Totals selected/i); const np = page.locator('button:visible').filter({ hasText: /New Payment/i }).first(); expect(isBlue(await rgb(np, 'background-color')), 'solid blue').toBeTruthy();
+    await np.click(); await page.waitForTimeout(3000); const d = dlg(page);                                                                    // step 2
+    const hs = (await d.locator('thead th').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))).filter(Boolean); expect(hs).toEqual(['No.', 'Date', 'Due', 'Balance', 'Payment']);
+    for (const j of [j1, j2]) await expect(d).toContainText(j.number); await expect(d).toContainText('$200.00');
+  });
+
+  test('10005404 · Design: Sending invoice lists the Bill To\'s Billing contact ticked (design) @c10005404', async ({ s, page }) => {
+    const P = nm('BT-D-49 Payer'), C = nm('BT-D-49 Customer'); const p = await customer(s, P); const c = await customer(s, C);
+    const em = (k: string) => `zzbt-d49-${k}-${nm('').trim()}@yopmail.com`; await contact(s, p, 'BT-D-49', 'Billing', { email: em('b'), department: 'billing' }); await contact(s, c, 'BT-D-49', 'Own', { email: em('o') });
+    const j = await invoicedFor(s, c, p); const { openFinance } = await import('../fixtures/pdf.js'); await openFinance(page, j.id);
+    await page.locator('button:visible').filter({ hasText: /^\s*email\s*$/ }).first().click(); await page.waitForTimeout(3500); const d = dlg(page); await expect(d).toContainText(/Sending invoice/i);   // step 1
+    const row = d.locator('.q-checkbox').filter({ hasText: 'BT-D-49 Billing' }).first(); await expect(row).toHaveAttribute('aria-checked', 'true'); await expect(d).toContainText(em('b')); await expect(d).not.toContainText('BT-D-49 Own');
+    await expect(d.locator('.q-checkbox').filter({ hasText: /Include 'For Customer' Attachments in email/ })).toHaveAttribute('aria-checked', 'false');
+  });
+
+  // ---------------- Reverse warning window (AccountingHub hidden in this browser only — it blocks Reverse on paid invoices, L0844) ----------------
+  async function paidJob(s: any, base: string, payer: boolean) { const api = await import('../fixtures/api.js'); const C = nm(`${base} Customer`), P = nm(`${base} Payer`); const c = await customer(s, C); const p = payer ? await customer(s, P) : null;
+    const w = await workOrder(s, c, `${base} Unit`); if (p) await billTo(s, w.id, p); await api.fixedLine(s, w.id, '100.00'); await api.completeLines(s, w.id); await api.invoiceExact(s, w.id, '100.00'); await api.payFull(s, w.id); return { C, P, c, p, id: w.id }; }
+  async function reverseWarning(q: Page, id: string) { const { openFinance } = await import('../fixtures/pdf.js'); await openFinance(q, id); const kb = q.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
+    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await q.keyboard.press('Escape'); }
+    expect(found, 'the invoice menu offers Reverse').toBeTruthy(); await q.waitForTimeout(2000); const d = q.locator('.q-dialog:visible').last(); await expect(d).toContainText('Warning'); return d; }
+  async function warnButtons(d: ReturnType<typeof dlg>) { const op = d.locator('button').filter({ hasText: /open payments/i }).first(), cl = d.locator('button').filter({ hasText: /^\s*close\s*$/i }).first();
+    expect((await op.innerText()).trim(), 'in capitals').toBe('OPEN PAYMENTS'); expect((await cl.innerText()).trim()).toBe('CLOSE'); expect(isBlue(await rgb(op, 'background-color')), 'OPEN PAYMENTS filled blue').toBeTruthy(); return { op, cl }; }
+
+  test('10005405 · Design: Reversing a paid invoice billed to someone else shows the Warning window (design) @c10005405', async ({ s, page }) => {
+    await hideAccountingHub(page); const { P, id } = await paidJob(s, 'BT-D-50', true); const d = await reverseWarning(page, id);              // step 1
+    await expect(d.locator('i, button').filter({ hasText: /^close$/ }).first()).toBeVisible(); await expect(d).toContainText(`This invoice has been paid by ${P}. Delete the payment before reversing.`);
+    const { op, cl } = await warnButtons(d); expect(await sameLine(op, cl), 'one line').toBeTruthy(); expect(await leftOf(op, cl), 'OPEN PAYMENTS left of CLOSE').toBeTruthy();
+    const db = await box(d.locator('.q-card').first()), vw = page.viewportSize()!.width; expect(Math.abs(db.x + db.width / 2 - vw / 2), 'in the middle').toBeLessThan(60);
+  });
+
+  test('10005406 · Design: Reverse on a paid invoice that bills itself shows Open Payments (design) @c10005406', async ({ s, page }) => {
+    await hideAccountingHub(page); const { id } = await paidJob(s, 'BT-D-51', false); const d = await reverseWarning(page, id);                // step 1
+    await expect(d).toContainText('This invoice has been paid, please delete payment before reversing.'); const { op, cl } = await warnButtons(d); expect(await sameLine(op, cl)).toBeTruthy();
+  });
+
+  test('10005407 · Design: Open Payments lands on the Bill To\'s Payments tab (design) @c10005407', async ({ s, page }) => {
+    await hideAccountingHub(page); const { p, id } = await paidJob(s, 'BT-D-52', true); const d = await reverseWarning(page, id);              // step 1
+    await d.locator('button').filter({ hasText: /open payments/i }).first().click(); await page.waitForTimeout(5000);                         // step 2
+    expect(page.url()).toContain(p!); const tab = page.locator('.q-tab--active, [role=tab][aria-selected="true"]').first(); await expect(tab).toContainText(/Payments/); expect(isBlue(await rgb(tab))).toBeTruthy();
+    expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Memo', 'Amount', 'Status', 'Action']);
+    const del = page.locator('main tbody tr:visible').first().locator('i').filter({ hasText: /^delete$/ }).first(); expect(isRed(await rgb(del)), 'a red delete icon').toBeTruthy();
+  });
+
+  test('10005408 · Design: On a phone the reverse Warning window stacks its buttons (design) @c10005408', async ({ s }) => {
+    const { P, id } = await paidJob(s, 'BT-D-53', true);
+    const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+    try { await hideAccountingHub(q); const d = await reverseWarning(q, id); await expect(d).toContainText(P);                                // step 1
+      const { op, cl } = await warnButtons(d); expect(await below(cl, op), 'CLOSE below OPEN PAYMENTS').toBeTruthy(); const db = await box(d.locator('.q-card').first()); expect((await box(op)).width, 'full width').toBeGreaterThan(db.width * 0.7);
+    } finally { await ctx.close(); }
+  });
+
+  // ---------------- Delete Customer windows ----------------
+  const CONFIRM = 'Are you sure you want to delete this company?';
+  async function startDelete(q: Page, id: string) { await openEdit(q, id); const ed = dlg(q); await expect(ed.getByRole('button', { name: /^delete$/i })).toBeVisible();
+    const cf = q.locator('.q-dialog:visible').filter({ hasText: CONFIRM }).last(); for (let i = 0; i < 2 && !(await cf.count()); i++) { await ed.getByRole('button', { name: /^delete$/i }).click(); await q.waitForTimeout(2500); }
+    await expect(cf).toBeVisible(); return cf; }
+
+  test('10005409 · Design: Delete Customer window names the customer that bills to it (design) @c10005409', async ({ s, page }) => {
+    const { B, p } = await payer(s, 'BT-D-54'); const cf = await startDelete(page, p);                                                        // steps 1–2
+    await expect(cf.getByRole('button', { name: /^cancel$/i })).toBeVisible(); await cf.getByRole('button', { name: /^delete$/i }).click(); await page.waitForTimeout(2500);   // step 3
+    const w = page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ }).last(); await expect(w).toContainText(`This customer is the default Bill To for ${B}. Remove it from that customer first.`);
+    const title = w.getByText('Delete Customer', { exact: true }).first(); const { isYellow } = await import('../fixtures/design.js'); expect(isYellow(await rgb(title, 'background-color')), 'title row on yellow').toBeTruthy();
+    const a = w.getByRole('link', { name: B }); expect(isBlue(await rgb(a))).toBeTruthy(); expect(await a.evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline'); expect(await a.evaluate((e) => !!e.closest('li')), 'bulleted').toBeTruthy();
+    const c = w.getByRole('button', { name: /^cancel$/i }), r = w.getByRole('button', { name: /Remove As Default Bill To/i }); expect(await leftOf(c, r), 'Cancel then Remove As Default Bill To').toBeTruthy(); expect(isBlue(await rgb(r, 'background-color'))).toBeTruthy();
+  });
+
+  test('10005410 · Design: Remove as default Bill To asks its question with Cancel and Remove (design) @c10005410', async ({ s, page }) => {
+    const { P, p } = await payer(s, 'BT-D-55'); const cf = await startDelete(page, p);                                                        // step 1
+    await cf.getByRole('button', { name: /^delete$/i }).click(); await page.waitForTimeout(2500); const w = page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ }).last(); await expect(w).toBeVisible();   // step 2
+    await w.getByRole('button', { name: /Remove As Default Bill To/i }).click(); await page.waitForTimeout(1500); const r = page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/ }).last();   // step 3
+    await expect(r).toContainText(`Remove ${P} as the default Bill To for 1 customer? Open work orders keep their Bill To.`); await expect(r.getByRole('button', { name: /^cancel$/i })).toBeVisible(); await expect(r.getByRole('button', { name: /^remove$/i })).toBeVisible();
+  });
+
+  test('10005411 · Design: After Remove the Confirmation shows again and Pays for is gone (design) @c10005411', async ({ s, page }) => {
+    const { b, p } = await payer(s, 'BT-D-56'); let cf = await startDelete(page, p);                                                          // step 1
+    await cf.getByRole('button', { name: /^delete$/i }).click(); await page.waitForTimeout(2500); const w = page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ }).last(); await expect(w).toBeVisible();   // step 2
+    await w.getByRole('button', { name: /Remove As Default Bill To/i }).click(); await page.waitForTimeout(1500); const r = page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/ }).last(); await expect(r).toBeVisible();   // step 3
+    await r.getByRole('button', { name: /^remove$/i }).click(); await page.waitForTimeout(3000); cf = page.locator('.q-dialog:visible').filter({ hasText: CONFIRM }).last(); await expect(cf, 'the Confirmation shows again').toBeVisible();   // step 4
+    await cf.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: CONFIRM })).toHaveCount(0);   // step 5
+    for (let i = 0; i < 2 && await page.locator('.q-dialog:visible').count(); i++) { await dlg(page).locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(1200); const sure = page.locator('.q-dialog:visible').filter({ hasText: /Are you sure you want to close/ }); if (await sure.count()) await sure.getByRole('button', { name: /^close$/i }).click(); }   // step 6
+    await openCustomer(page, p); await expect(counters(page).first()).toBeVisible(); await expect(paysFor(page), 'no Pays for').toHaveCount(0);
+    await openCustomer(page, b); await expect(page.locator('main').getByText('IBS', { exact: true }).first()).toBeVisible(); await expect(page.locator('main').getByText('Bill Invoices To', { exact: true })).toHaveCount(0);   // step 7
   });
 });
