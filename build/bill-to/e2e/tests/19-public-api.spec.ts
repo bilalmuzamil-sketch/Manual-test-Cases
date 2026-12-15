@@ -47,11 +47,16 @@ test.describe('19 · API - Public API Bill To on work orders and invoices', () =
     r = await api(s, 'GET', `/customers/${P}/invoices?limit=100`); expect(r.status).toBe(200); expect(woIds(r)).toContain(C.id); expect(woIds(r)).not.toContain(A.id);     // step 2
   });
 
-  test('10000868 · The Public API changelog announces the Bill To addition @c10000868', async ({ page }) => {
-    await page.goto(`${APP}/api-docs`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
-    await page.getByText(/changelog/i).first().click(); await page.waitForTimeout(4000);                                                      // step 1
-    const t = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-    expect(t).toMatch(/bill.to/i); expect(t).toMatch(/bill_to_company_id|Bill To filter|filter by Bill To/i);
+  test('10000868 · The Public API changelog announces the Bill To addition @c10000868', async () => {
+    // The Public API changelog is the document docs/api/v1/changelog.md in the ShopView code repository (read at the tested build's commit, L0800);
+    // the in-app API Documentation page does not link it (re-checked 15 Dec 2026: no changelog on /api-docs or Settings → Open API). So this test reads
+    // the document: BT_API_CHANGELOG = its path (in the shopview repo: docs/api/v1/changelog.md). Without it the test SKIPS and says so.
+    const f = process.env.BT_API_CHANGELOG || ''; test.skip(!f, 'needs BT_API_CHANGELOG = path to docs/api/v1/changelog.md of the build under test');
+    const fs = await import('node:fs'); const text = fs.readFileSync(f, 'utf8'); expect(text.length, 'positive control: the changelog was read').toBeGreaterThan(1000);
+    // "Among the newest entries": the changelog is newest-first — look at its first 400 lines only.
+    const head = text.split('\n').slice(0, 400).join('\n');
+    expect(head, 'an entry announces the Bill To added to work orders and invoices').toMatch(/bill[ _-]?to/i);
+    expect(head, 'and the optional Bill To filter on the work order and invoice lists').toMatch(/bill_to_company_id|Bill To filter|filter[^\n]{0,40}bill[ _-]?to/i);
   });
 
   test('10000871 · Public API cannot set a work order Bill To or read a customer saved default @c10000871', async ({ s }) => {

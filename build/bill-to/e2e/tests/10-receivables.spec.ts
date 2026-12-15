@@ -7,7 +7,7 @@
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -112,8 +112,8 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await expect(page.locator('main tbody tr:visible')).toHaveCount(1); expect(await heads(page)).toContain('Customer'); expect(await cell(page, J2.number, 'Customer')).toBe('');
     await sr.fill(''); await page.waitForTimeout(3500); await expect(row(page, J1.number)).toBeVisible(); await expect(row(page, J2.number)).toBeVisible();   // step 3
     await openCustomer(page, b); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // steps 4–5
-    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${B} Renamed`); await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3000);   // steps 6–7
-    await expect(page.locator('main')).toContainText(`${B} Renamed`);
+    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${B} Renamed`); await saveCustomerWindow(page);   // steps 6–7 (Tab, then Save — L0857)
+    await expect(page.locator('main')).toContainText(`${B} Renamed`, { useInnerText: true });
     await tab(page, p, 'Invoices'); expect(await cell(page, J1.number, 'Customer'), 'the name saved on the invoice').toBe(B);                  // step 8
   });
 

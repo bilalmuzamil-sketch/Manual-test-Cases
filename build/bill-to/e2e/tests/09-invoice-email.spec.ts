@@ -54,7 +54,8 @@ test.describe('09 · Invoice email to the Bill To', () => {
       await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
       await closeSend(page);                                                                                                                  // step 3
       await openCustomer(page, p); await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Contacts/ }).first().click(); await page.waitForTimeout(3500);   // step 4
-      await expect(page.locator('main')).toContainText(billingName); await expect(page.locator('main')).toContainText(`Aaa Aaa BT-S9-${n}`);
+      // TRAP: First Name and Last Name are separate table cells — textContent joins them with NO space; read innerText (cells → spaces).
+      await expect(page.locator('main')).toContainText(billingName, { useInnerText: true }); await expect(page.locator('main')).toContainText(`Aaa Aaa BT-S9-${n}`, { useInnerText: true });
       // step 5: a contact row carries only an edit icon → the contact window → Delete → confirm (s09a)
       await page.locator('main tbody tr:visible').filter({ hasText: `Aaa Aaa BT-S9-${n}` }).first().locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
       await dlg(page).locator('button').filter({ hasText: /^\s*Delete\s*$/ }).first().click(); await page.waitForTimeout(2000);
@@ -78,10 +79,10 @@ test.describe('09 · Invoice email to the Bill To', () => {
     expect(row(r, 'Bella Baker BT-S9-4')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-4')?.on).toBe(false); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
     await d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first().click(); await expect(d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first()).toHaveAttribute('aria-checked', 'true');   // step 3
     const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra);   // step 4
-    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 5 (send accepted; arrival by hand)
+    await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 5 (send accepted; arrival by hand)
     d = await openSend(page); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');   // step 6
     await d.locator('.q-checkbox').filter({ hasText: ATTACH }).click(); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'true');   // step 7
-    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 8 (send accepted; arrival by hand)
+    await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 8 (send accepted; arrival by hand)
   });
 
   test('10000771 · With no Bill To contact email, nothing is ticked and a typed address gets it (window and send) @c10000771', async ({ s, page }) => {
@@ -90,7 +91,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
     await openFinance(page, job); const d = await openSend(page); const r = await rows(d);                                                    // steps 1–2
     expect(r.filter((x) => x.on && !ATTACH.test(x.t)), 'no contact ticked').toEqual([]); expect(row(r, 'BT-S9-3 Own Contact')).toBeFalsy();
     const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra);   // step 3
-    await d.getByRole('button', { name: /^send$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 4 (send accepted; arrival by hand)
+    await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0);   // step 4 (send accepted; arrival by hand)
   });
 
   test('10000773 · A self-billed invoice send window lists the customer own contacts @c10000773', async ({ s, page }) => {

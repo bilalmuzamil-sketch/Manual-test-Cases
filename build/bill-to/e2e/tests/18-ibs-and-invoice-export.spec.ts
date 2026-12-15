@@ -75,7 +75,7 @@ test.describe('18 · IBS and invoice export', () => {
   test('10000853 · An estimate and invoice billed to a payer use the payer\'s IBS account and batch @c10000853', async ({ s, page }) => {
     const B = nm('BT-S19-1 Branch'), P = nm('BT-S19-1 Payer'), NB = ibsNo(1), NP = ibsNo(2); const b = await cust(s, B, { ibs: NB }); const p = await cust(s, P, { ibs: NP });
     const W = await completeJob(s, b, 'BT-S19-1 Unit', p);
-    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/Complete/);                                             // step 1
+    await openFinance(page, W.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                             // step 1
     const est = await printPdf(page); const remitE = col(est.items, 'r'); expect(remitE, 'the IBS remit is printed on the estimate').not.toBe(''); expect(est.text).not.toContain(NB);   // step 2
     const inv = await createInvoice(page, W.id);                                                                                              // steps 3–4
     const doc = await printPdf(page); expect(col(doc.items, 'b')).toContain(`${P} (IBS#: ${NP})`); expect(doc.text, 'the branch IBS number appears nowhere').not.toContain(NB);   // step 5
@@ -88,10 +88,10 @@ test.describe('18 · IBS and invoice export', () => {
   test('10000855 · An invoice to a payer without IBS skips IBS, even if the customer has IBS @c10000855', async ({ s, page }) => {
     const B = nm('BT-S19-2 Branch'), P = nm('BT-S19-2 Payer'), NB = ibsNo(3); const b = await cust(s, B, { ibs: NB }); const p = await cust(s, P);
     const W = await completeJob(s, b, 'BT-S19-2 Unit', p), W2 = await completeJob(s, b, 'BT-S19-2b Unit');
-    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/Complete/);                                             // step 1
+    await openFinance(page, W.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                             // step 1
     const inv = await createInvoice(page, W.id);                                                                                              // steps 2–3
     const doc = await printPdf(page); const bt = col(doc.items, 'b'); expect(bt).toContain(P); expect(bt).not.toContain('IBS#'); expect(doc.text).not.toContain(NB);   // step 4
-    await openFinance(page, W2.id); await expect(page.locator('main')).toContainText(/Complete/);                                            // step 5
+    await openFinance(page, W2.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                            // step 5
     const inv2 = await createInvoice(page, W2.id);                                                                                            // steps 6–7
     const { ready, csv } = await ibs(page, [inv, inv2], inv2);                                                                                 // step 8
     expect(ready[inv2].length).toBeGreaterThan(0); expect(ready[inv].length, 'the payer invoice is in no IBS batch').toBe(0);

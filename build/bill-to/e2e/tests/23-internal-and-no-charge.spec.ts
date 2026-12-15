@@ -48,7 +48,8 @@ const refusal = (payer: string) => `${payer} is the Bill To for other customers 
 test.describe('23 · Internal and No Charge work orders', () => {
   test.beforeAll(async ({ s }) => {
     const set = (await call(s, '/api/organizations/settings')).j?.data; expect(set?.internalWorkOrders, 'site precondition: Internal Work Orders is ON (Settings → Work Orders)').toBeTruthy();
-    for (const list of ['internal', 'no_charge']) expect(((await call(s, `/api/internal-work-orders/categories?list=${list}&archived=0`)).j?.data || []).length, `site precondition: an active ${list} category`).toBeGreaterThan(0);
+    for (const list of ['internal', 'no_charge']) { const d = (await call(s, `/api/internal-work-orders/categories?list=${list}&archived=0`)).j?.data;   // data is a list or { collection } (15 Dec 2026)
+      const arr = Array.isArray(d) ? d : (d?.collection || d?.categories || d?.items || []); expect(arr.length, `site precondition: an active ${list} category (got ${JSON.stringify(d).slice(0, 120)})`).toBeGreaterThan(0); }
   });
 
   test('10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826', async ({ s, page }) => {

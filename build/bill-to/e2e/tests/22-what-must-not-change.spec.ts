@@ -67,12 +67,16 @@ test.describe('22 · What must not change', () => {
   test('10000886 · The Work Orders list, Board View and Tech View show no Bill To @c10000886', async ({ s, page }) => {
     const B = nm('BT-REG-5 Branch'), P = nm('BT-REG-5 Payer'), So = nm('BT-REG-5 Solo'); const b = await plain(s, B); const p = await plain(s, P); const so = await plain(s, So);
     const A = await workOrderAt(s, b, await asset(s, b, 'BT-REG-5 Unit')); await billTo(s, A.id, p); await approve(s, A.id); const Bj = await workOrderAt(s, so, await asset(s, so, 'BT-REG-5 Solo Unit')); await approve(s, Bj.id);
-    const viewBtn = async (re: RegExp) => { const b2 = page.locator('button:visible, [role=button]:visible').filter({ has: page.locator('i').filter({ hasText: re }) }).first(); await b2.click(); await page.waitForTimeout(6000); };
-    await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn(/^(view_list|list|format_list_bulleted|table_rows)$/);   // step 1
-    await page.locator('main input:visible').first().fill(nm('BT-REG-5')).catch(() => {}); await page.waitForTimeout(4000);
+    // 15 Dec 2026: the view switches are icon-only buttons with fixed test ids (display_option_list / _tech_view / _board_view), aria-label List / Tech View / Board View.
+    const viewBtn = async (id: string) => { await page.locator(`[data-test-id=display_option_${id}]`).first().click(); await page.waitForTimeout(6000); };
+    await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn('list');   // step 1
+    // TRAP: the list REMEMBERS a status filter chip from earlier visits ("Status: Invoiced" hides these Approved work orders) — clear it first.
+    const chip = page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }).first(); if (await chip.count()) { await chip.locator('i').filter({ hasText: /^cancel$/ }).first().click().catch(() => {}); await page.waitForTimeout(3000); }
+    await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click().catch(() => {}); await page.waitForTimeout(1200);   // the box opens from "Search"
+    await page.locator('main input:visible').first().fill(nm('BT-REG-5')); await page.waitForTimeout(4000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: A.number }).first()).toContainText(B); await expect(page.locator('main tbody tr:visible').filter({ hasText: Bj.number }).first()).toContainText(So);
     expect(await heads(page, 'Customer')).not.toContain('Bill To'); await expect(page.locator('main')).not.toContainText(P);
-    for (const re of [/^(view_kanban|view_column|dashboard|view_week|view_module)$/, /^(engineering|build|handyman|person|groups)$/]) {        // steps 2–3
+    for (const re of ['board_view', 'tech_view']) {        // steps 2–3
       await viewBtn(re); const t = norm(await page.locator('main').innerText()); if (t.includes(A.number.replace(/^S\d+-/, '')) || t.includes(A.number)) { expect(t).toContain(B); } expect(t).not.toContain(P); expect(t).not.toMatch(/Bill To/);
     }
   });
@@ -125,7 +129,7 @@ test.describe('22 · What must not change', () => {
     await makeComplete(s, W.id); await invoiceWO(s, W.id);
     const errs = async () => norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '));
     await page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); expect(await errs()).not.toMatch(/error|failed/i);   // step 1
-    await page.locator('main input:visible').first().fill(nm('BT-REG-11')); await page.waitForTimeout(4000);                                     // step 2
+    await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click(); await page.waitForTimeout(1200); await page.locator('main input:visible').first().fill(nm('BT-REG-11')); await page.waitForTimeout(4000);   // the box opens from "Search"                                     // step 2
     await expect(page.locator('main')).toContainText(B); await expect(page.locator('main')).toContainText(P); expect(await errs()).not.toMatch(/error|failed/i);
     await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);   // step 3
     await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000);
@@ -136,8 +140,12 @@ test.describe('22 · What must not change', () => {
   });
 
   test('10005353 · Sales by Representative names the customer the work was for when another pays @c10005353', async ({ s, page }) => {
-    const em = (process.env.BT_REP_EMAIL || 'admin@shopview.com').toLowerCase(); const st = (await call(s, '/api/staff?limit=50&search=' + encodeURIComponent(em))).j?.data; const row = (st?.collection || st || []).find((x: any) => String(x.email).toLowerCase() === em);   // the quick-login admin as sales representative (seed20.mjs)
-    expect(row, 'a staff member to be the sales representative').toBeTruthy(); const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
+    // Only a staff member marked "Sales Rep" may be a customer's sales representative (api SalesRepresentativeAssignmentPolicy: "The selected staff member
+    // is not a sales representative."; staff.is_sales_rep). BT_REP_EMAIL picks one; otherwise the first active staff member marked Sales Rep.
+    const em = (process.env.BT_REP_EMAIL || '').toLowerCase(); const st = (await call(s, '/api/staff?limit=200' + (em ? '&search=' + encodeURIComponent(em) : ''))).j?.data;
+    const list: any[] = st?.collection || st || []; const isRep = (x: any) => !!(x.is_sales_rep ?? x.isSalesRep ?? x.sales_rep) && x.is_active !== false;
+    const row = list.find((x: any) => (!em || String(x.email).toLowerCase() === em) && isRep(x)) || list.find(isRep);
+    expect(row, 'site precondition: a staff member marked "Sales Rep" (Settings → Staff)').toBeTruthy(); const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
     const B = nm('BT-REG-12 Branch'), P = nm('BT-REG-12 Payer'); const b = await plain(s, B, rep); const p = await plain(s, P);
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-12 Unit')); await partLine(s, W.id); await completeLines(s, W.id); await billTo(s, W.id, p);
     await openFinance(page, W.id); await expect(ci(page)).toBeVisible();                                                                         // step 1
