@@ -1535,3 +1535,9 @@
 - Wrong statement corrected: portal deposit tests 296799/296804 were judged on sv12289 (with Bill To), not on Staging; their Expected's "last checked … on staging, before Bill To reached staging" line is misleading — correction put to the QA lead (Expected field → his named go-ahead, Rule 114(c)).
 - Staging sign-in files: /tmp/qa-cookies/staging-sso.txt (+ staging-host.json, staging-full.json, qb1/sv12289 files) all take the same sv_sso_session.
 - #bill-to #rule-160 #rule-161 #staging #before-data → L0850, L0745, L0776
+
+## L0852 — 2026-12-15 — Bill To Playwright suite started (QA lead: tests for his QA person, Claude and the nightly runs; the automation engineer makes the PR)
+- No Bill To specs existed (Rule 115 not met; the run62 *.mjs scripts are session-bound probes, not portable). New package `build/bill-to/e2e`, built from the proven `build/global-search/e2e` template: fixtures/boot.ts (sign-in: BT_SSO quick-login on QA/Staging, BT_USER/BT_PASS production; QA API host derived sv12289.qa → sv12289api.qa), fixtures/api.ts (seeding with the app's own calls, run stamp in every name), fixtures/ui.ts (screen helpers from s01a/s01b), global-setup (stops if the site has no Bill To), one worker, case id first in every test name + @c<case> tag.
+- Section 01: 11 tests green on sv12289 (v26.50.1-6506083, 15 Dec). Traps fixed on the way: the work order Customer card is OUTSIDE <main> (assert on body); the customer page "Part Sales" tab needs `.q-tab` (a text= match hits something else); case 10000629 step 4 expects "<branch> (this customer)" but the field shows "This Customer" (also on 9 Dec when it passed by hand) — the PRD (S1-R5, S2-R1, S3-R2) does not require the long form, so the spec accepts either (Rule 137) and the wording is reported, not edited.
+- Run: `cd build/bill-to/e2e && npm ci && BT_SSO=… BT_APP=https://sv12289.qa.shopview.com npx playwright test`.
+- #bill-to #playwright #e2e #rule-115 → L0851
