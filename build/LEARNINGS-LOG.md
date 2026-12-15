@@ -1578,3 +1578,9 @@
 - **A/R Aging Summary**: narrow with its own "Customer: All customers" filter, not a search box. **Send window extra recipients**: `textarea[name=optionalEmails]`.
 - **Keep failure pictures**: queue each Playwright step with its own `--output=/tmp/claude-0/out/<step>` — the next run wipes `test-results/`.
 - #bill-to #playwright #locked-bill-to #export #pdf #legacy → L0792, L0856
+
+## L0858 — 2026-12-15 — Bill To e2e: a role test can leave the shared sign-in switched; Design cases automated by measurement, not likeness
+- **Switched sign-in leak:** section 11's last restricted-role test failed inside `asUser`, and all of section 12 then ran as that restricted user (every Delete opened nothing). `e2e/fixtures/test.ts` now records the admin's permission count (`/api/auth/me/fe-permissions`) at worker start and, before every test, calls `/api/exit-switch-user` if the count dropped. `/api/auth/me` itself is 404 — find a user id through `/api/staff?search=<email>`.
+- **Design section (81 of 85 automated):** `fixtures/design.ts` reads colour FAMILY from computed styles (blue / light blue / grey / dark grey / black / white / red / yellow, transparent backgrounds walk up to the painted parent), weight, boxes (below / sameLine / leftOf / inside / overlaps) and `layoutProblems()` (cut off / overlapping labels). PDF design cases use `pdf.ts blockItems()/blockLines()` and run widths (`w`) for left/center/right alignment. Borders, roundness and likeness to the attached picture stay a human glance (README).
+- `overflowing()` refuses an empty row set — a layout check over zero rows passes while proving nothing (Rule 104).
+- #bill-to #playwright #roles #design → L0857, L0844

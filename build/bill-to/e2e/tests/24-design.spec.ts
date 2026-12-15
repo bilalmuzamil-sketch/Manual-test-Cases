@@ -573,4 +573,176 @@ test.describe('24 · Design — how it looks', () => {
     let n = await nums(); const asc = [...n].sort(); expect(n.join() === asc.join() || n.join() === [...asc].reverse().join(), 'in number order').toBeTruthy(); expect(await heads(page)).toContain('Bill To'); expect(await xs(), 'no heading moved').toEqual(x0);
     const first = n.join(); await hdr.click(); await page.waitForTimeout(3000); n = await nums(); expect(n.join(), 'the reverse order').toBe(first.split(',').reverse().join()); expect(await xs()).toEqual(x0);   // step 3
   });
+  // ---------------- placement, buttons, columns that come and go ----------------
+  test('10005419 · Design: Bill To lock tooltip opens under the field with no arrow (design) @c10005419', async ({ s, page }) => {
+    const { W } = await lockedJob(s, 'BT-D-64', 'invoiced'); await openJob(page, W.id); const tip = await hoverTip(page);                    // step 1
+    await expect(tip).toBeVisible(); expect(isDarkGrey(await rgb(tip, 'background-color')) && isWhite(await rgb(tip))).toBeTruthy(); expect(await below(tip, BT(page)), 'just under the field').toBeTruthy();
+    const tb = await box(tip), vw = page.viewportSize()!.width; expect(tb.x >= 0 && tb.x + tb.width <= vw, 'inside the window').toBeTruthy();
+    expect(await tip.evaluate((e) => { const b = getComputedStyle(e, '::before'), a = getComputedStyle(e, '::after'); return [b.content, a.content].some((c) => c && c !== 'none' && c !== 'normal' && c !== '""'); }), 'no arrow').toBeFalsy();
+  });
+
+  test('10005421 · Design: Bill To lock toasts carry a Close button (design) @c10005421', async ({ s, page }) => {
+    const { W } = await lockedJob(s, 'BT-D-68', 'invoiced'); await openJob(page, W.id); await expect(BT(page)).toBeVisible();                // step 1
+    await page.mouse.move(5, 300); await BT(page).click(); await page.waitForTimeout(1500); const t = toast(page);                            // step 2
+    const go = t.locator('button').filter({ hasText: /go to invoice/i }).first(), cl = t.locator('button').filter({ hasText: /^\s*close\s*$/i }).first(); await expect(go).toBeVisible(); await expect(cl).toBeVisible();
+    expect(await leftOf(go, cl) || await below(cl, go), 'Close after Go To Invoice').toBeTruthy(); expect(isWhite(await rgb(cl, 'background-color')) || isWhite(await rgb(cl)), 'a white Close').toBeTruthy();
+  });
+
+  test('10005422 · Design: Bill Invoices To window has Cancel before Save (design) @c10005422', async ({ s, page }) => {
+    const { b } = await payer(s, 'BT-D-69'); await openCustomer(page, b); await page.locator('main').getByText('Change', { exact: true }).first().click(); await page.waitForTimeout(2000);   // step 1
+    const d = dlg(page), c = d.getByRole('button', { name: /^cancel$/i }), sv = d.getByRole('button', { name: /^save$/i }); expect(await leftOf(c, sv), 'Cancel then Save').toBeTruthy();
+    expect(isGrey(await rgb(c, 'background-color')) || isGrey(await rgb(c)), 'grey Cancel').toBeTruthy(); expect(isBlue(await rgb(sv, 'background-color')), 'blue Save').toBeTruthy();
+  });
+
+  test('10005423 · Design: Remove as default Bill To shows Cancel before Remove (design) @c10005423', async ({ s, page }) => {
+    const { p } = await payer(s, 'BT-D-70'); const cf = await startDelete(page, p);                                                           // step 1
+    await cf.getByRole('button', { name: /^delete$/i }).click(); await page.waitForTimeout(2500); const w = page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ }).last(); await expect(w).toBeVisible();   // step 2
+    await w.getByRole('button', { name: /Remove As Default Bill To/i }).click(); await page.waitForTimeout(1500); const r = page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/ }).last();   // step 3
+    const c = r.getByRole('button', { name: /^cancel$/i }), rm = r.getByRole('button', { name: /^remove$/i }); expect(await leftOf(c, rm)).toBeTruthy(); expect(isBlue(await rgb(rm, 'background-color'))).toBeTruthy();
+    expect(isGrey(await rgb(c, 'background-color')) || isGrey(await rgb(c))).toBeTruthy();
+  });
+
+  for (const [cid, base] of [['10005425', 'BT-D-72'], ['10005482', 'BT-D-82']] as const) {
+    test(`${cid} · Design: With a Bill To column the asset ${cid === '10005425' ? 'table scrolls sideways at 1440' : 'page never scrolls sideways'} (design) @c${cid}`, async ({ s, page }) => {
+      const api = await import('../fixtures/api.js'); const C = nm(`${base} Customer`), P = nm(`${base} Payer`); const c = await customer(s, C); const p = await customer(s, P); const as = await api.asset(s, c, `${base} Unit`);
+      const w = await api.workOrderAt(s, c, as); await billTo(s, w.id, p); await viewport(page, 1440); await assetTab(page, as.vehicle_id, c);   // step 1
+      const h = await heads(page); expect(h.indexOf('Bill To')).toBe(h.indexOf('Customer') + 1);
+      const sc = page.locator('main .q-table__middle, main .scroll, main table').first().locator('xpath=ancestor-or-self::*[contains(@class,"q-table__middle") or contains(@class,"scroll")][1]');
+      const tw = await sc.evaluate((e) => ({ sw: e.scrollWidth, cw: e.clientWidth })); const pageScroll = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+      expect(pageScroll, 'the page itself has no sideways scroll bar').toBeFalsy();
+      if (cid === '10005425') expect(tw.sw, 'the last columns run past the table edge').toBeGreaterThan(tw.cw);
+      const hdrBefore = await box(page.locator('header').first()); await sc.evaluate((e) => { e.scrollLeft = e.scrollWidth; }); await page.waitForTimeout(800);   // step 2
+      await expect(page.locator('main thead th:visible').filter({ hasText: /Total Price/ }).first()).toBeInViewport(); expect((await box(page.locator('header').first())).x).toBe(hdrBefore.x);
+      if (cid === '10005482') { await page.mouse.move(600, 30); await page.keyboard.down('Shift'); await page.mouse.wheel(0, 600); await page.keyboard.up('Shift'); await page.waitForTimeout(600);   // step 3
+        expect(await page.evaluate(() => window.scrollX), 'the page does not move sideways').toBe(0); expect((await box(page.locator('header').first())).x).toBe(hdrBefore.x); }
+    });
+  }
+
+  test('10005426 · Design: Bill To list is drawn wider than the card (design) @c10005426', async ({ s, page }) => {
+    const C = nm('BT-D-73 Customer'); const c = await customer(s, C); const W = await workOrder(s, c, 'BT-D-73 Unit'); await openJob(page, W.id);
+    await BT(page).click(); await page.waitForTimeout(1800); expect(norm(await BT(page).innerText())).toMatch(/arrow_drop_up|This customer/i);  // step 1
+    const mb = await box(page.locator('.q-menu:visible').last()), cb = await box(card(page)); expect(mb.width, 'wider than the card').toBeGreaterThan(cb.width); expect(mb.x + mb.width, 'covers the edge of the lines table').toBeGreaterThan(cb.x + cb.width);
+  });
+
+  for (const [cid, base] of [['10005427', 'BT-D-74'], ['10005483', 'BT-D-83']] as const) {
+    test(`${cid} · Design: ${cid === '10005427' ? 'Bill Invoices To list opening upward runs over the top bar' : 'The upward Bill Invoices To list can be read and clicked to its top'} (design) @c${cid}`, async ({ s, page }) => {
+      const { B, b } = await payer(s, base); await viewport(page, 1440); await openCustomer(page, b); await page.locator('main').getByText('Change', { exact: true }).first().click(); await page.waitForTimeout(2000);   // step 1
+      const f = dlg(page).locator('label').filter({ hasText: /^\s*Bill Invoices To/ }).first(); await f.click(); await page.waitForTimeout(2000); const m = page.locator('.q-menu:visible').last();   // step 2
+      const mb = await box(m), fb = await box(f); expect(mb.y + mb.height <= fb.y + 4, 'the list opens above the field').toBeTruthy();
+      if (cid === '10005427') { const hb = await box(page.locator('header').first()); expect(mb.y, 'reaches the top, over the top bar').toBeLessThan(hb.y + hb.height); return; }
+      await m.evaluate((e) => { e.scrollTop = 0; (e.querySelector('.q-virtual-scroll, .scroll') as HTMLElement | null)?.scrollTo?.(0, 0); }); await page.waitForTimeout(800);   // step 3
+      const top = items(page).first(); await expect(top).toHaveText(new RegExp(`${B.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)`)); const tb = await box(top); expect(tb.y, 'fully visible, not cut by the window top').toBeGreaterThanOrEqual(0);
+      const hit = await page.evaluate(([x, y]) => (document.elementFromPoint(x, y) as HTMLElement | null)?.closest('.q-item')?.textContent || '', [tb.x + 20, tb.y + tb.height / 2]); expect(hit, 'nothing covers the first row').toContain(B);
+      await top.click(); await page.waitForTimeout(1200); await expect(f).toContainText(B);                                                   // step 4
+    });
+  }
+
+  async function holdJob(s: any, base: string) { const C = nm(`${base} Customer`), P = nm(`${base} Payer`); const c = await customer(s, C); const p = await customer(s, P, null, { credit_term: 'Credit Hold' }); await setCustomer(s, p, P, { credit_term: 'Credit Hold' }); const W = await workOrder(s, c, `${base} Unit`); await billTo(s, W.id, p); return { C, P, W }; }
+  const banner = (q: Page) => q.locator('main').getByText(/Cannot invoice\. The Bill To customer/).first();
+
+  test('10005428 · Design: Work order Credit Hold banner sits under the tab bar (design) @c10005428', async ({ s, page }) => {
+    const { W } = await holdJob(s, 'BT-D-75'); await openJob(page, W.id); const tabs = page.locator('main .q-tabs').filter({ hasText: /Lines/ }).first();   // step 1
+    expect(await below(banner(page), tabs), 'under the Lines / Parts / Notes / Stats / Finance tab bar').toBeTruthy(); const tb = page.locator('main table').first(); if (await tb.count()) expect(await below(tb, banner(page)), 'above the lines table').toBeTruthy();
+  });
+
+  test('10005429 · Design: Credit Hold banner shows on the work order Finance tab (design) @c10005429', async ({ s, page }) => {
+    const { W } = await holdJob(s, 'BT-D-76'); await openJob(page, W.id); await expect(page.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first()).toBeVisible();   // step 1
+    const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000);   // step 2
+    await expect(banner(page)).toBeVisible(); await expect(page.locator('button:visible', { hasText: 'Change Bill To' }).first()).toBeVisible(); expect(await below(banner(page), ci), 'under the Finance toolbar').toBeTruthy();
+    for (const t of [/Add Deposit/, /Create Invoice/]) await expect(page.locator('button:visible').filter({ hasText: t }).first()).toBeVisible();
+  });
+
+  test('10005430 · Design: Credit Hold banner and Change Bill To on a phone (design) @c10005430', async ({ s }) => {
+    const { C, W } = await holdJob(s, 'BT-D-77'); const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+    try { await q.goto(`${APP}/workorders/${W.id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);                          // step 1
+      const pill = q.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first(); await expect(pill).toBeVisible(); expect((await box(banner(q))).height, 'text wraps over two lines').toBeGreaterThan(28);
+      const cbt = q.locator('button:visible', { hasText: 'Change Bill To' }).first(); await cbt.tap(); await q.waitForTimeout(2500);         // step 2
+      await expect(BT(q)).toBeInViewport(); await expect(q.locator('.q-menu:visible')).toBeVisible(); await expect(items(q).first()).toContainText(`${C} (this customer)`);
+    } finally { await ctx.close(); }
+  });
+
+  test('10005431 · Design: Customer column goes when Open only hides the only such invoice (design) @c10005431', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const P = nm('BT-D-78 Payer'), C = nm('BT-D-78 Customer'); const p = await customer(s, P); const c = await customer(s, C);
+    const j1 = await invoicedFor(s, c, p); await api.payFull(s, j1.id); const j2 = await invoicedFor(s, p, null); await viewport(page, 1440); await invTab(page, p);
+    const tog = page.locator('main .q-toggle').filter({ hasText: /Open only/i }).first(); const on = async () => (await tog.getAttribute('aria-checked')) === 'true'; if (!(await on())) { await tog.click(); await page.waitForTimeout(3000); }
+    const xs = () => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left)));
+    let h = await heads(page); expect(h).not.toContain('Customer'); expect(h[h.indexOf('No.') + 1]).toBe('Memo'); const x0 = await xs(); await expect(page.locator('main')).not.toContainText(j1.number);   // step 1
+    await tog.click(); await page.waitForTimeout(3500); h = await heads(page); expect(h[h.indexOf('No.') + 1], 'Customer right after No.').toBe('Customer');   // step 2
+    await expect(page.locator('main tbody tr:visible').filter({ hasText: j1.number }).first()).toContainText(C);
+    await tog.click(); await page.waitForTimeout(3500); expect(await heads(page)).not.toContain('Customer'); expect(await xs(), 'headings back where they were').toEqual(x0);   // step 3
+    void j2;
+  });
+
+  test('10005432 · Design: Bill To column goes when the filter leaves only self-billed rows (design) @c10005432', async ({ s, page }) => {
+    const x = await twoOwners(s, 'BT-D-79', 'BT-D-79 Earlier Owner', 'BT-D-79 Owner'); const P = nm('BT-D-79 Payer'); const p = await customer(s, P); await billTo(s, x.w2.id, p);
+    await viewport(page, 1440); await assetTab(page, x.as.vehicle_id, x.b); let h = await heads(page); expect(h.indexOf('Bill To')).toBe(h.indexOf('Customer') + 1);   // step 1
+    const x0 = await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left)));
+    await chip(page).click(); await page.waitForTimeout(1800); await expect(panel(page)).toBeVisible();                                        // step 2
+    await panel(page).getByText(x.A, { exact: true }).first().click(); await page.waitForTimeout(1500);                                       // step 3
+    await page.mouse.click(1000, 700); await page.waitForTimeout(3500); const r = await rowsTxt(page); expect(r.some((t) => t.includes(x.w1.number)) && !r.some((t) => t.includes(x.w2.number))).toBeTruthy();   // step 4
+    h = await heads(page); expect(h, 'the Bill To column is gone').not.toContain('Bill To'); const x1 = await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(x1.length).toBe(x0.length - 1);
+  });
+
+  test('10005522 · Design: A locked long Bill To name shows the full name, then the lock reason (design) @c10005522', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const Sh = nm('BT-D-84 Shop'), L = nm('BT-D-84 Northern Plains Heavy Truck and Trailer Repair Services West'); const sh = await customer(s, Sh); const l = await customer(s, L);
+    const W = await workOrder(s, sh, 'BT-D-84 Unit'); await billTo(s, W.id, l); await api.makeComplete(s, W.id); await api.invoiceWO(s, W.id); await openJob(page, W.id); await expect(page.locator('body')).toContainText(Sh);   // step 1
+    const cut = await BT(page).evaluate((e) => { const x = (Array.from(e.querySelectorAll('*')) as HTMLElement[]).find((y) => getComputedStyle(y).textOverflow === 'ellipsis'); return x ? x.scrollWidth > x.clientWidth : false; }); expect(cut, 'ends in "..."').toBeTruthy();   // step 2
+    const tip = await hoverTip(page); await expect(tip).toBeVisible(); expect(await below(tip, BT(page))).toBeTruthy(); const t = norm(await tip.innerText());   // step 3
+    expect(t.indexOf(L), 'the full name first').toBe(0); expect(t).toContain(INV); expect(t.indexOf(INV)).toBeGreaterThan(t.indexOf(L));
+  });
+
+  test('10005523 · Design: Bill To list highlights the current Bill To in its A to Z place (design) @c10005523', async ({ s, page }) => {
+    const Sh = nm('BT-D-85 Shop'), key = nm('BT-D-85 Ref'); const sh = await customer(s, Sh); const ids: Record<string, string> = {}; for (const k of ['Alpha', 'Bravo', 'Charlie']) ids[k] = await customer(s, `${key} ${k}`);
+    const W = await workOrder(s, sh, 'BT-D-85 Unit'); await billTo(s, W.id, ids.Bravo); await openJob(page, W.id); await expect(page.locator('body')).toContainText(Sh);   // step 1
+    await expect(BT(page)).toContainText(`${key} Bravo`);                                                                                     // step 2
+    await BT(page).click(); await page.waitForTimeout(1800); await expect(items(page).first()).toHaveText(new RegExp(`${Sh.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)`));   // step 3
+    await BT(page).locator('input').fill(key); await page.waitForTimeout(2800); const t = (await items(page).allInnerTexts()).map(norm);       // step 4
+    expect(t).toEqual([`${Sh} (this customer)`, `${key} Alpha`, `${key} Bravo`, `${key} Charlie`]);
+    const hl: number[] = []; for (let i = 0; i < 4; i++) { const it = items(page).nth(i); if (isLightBlue(await rgb(it, 'background-color')) && isBlue(await rgb(it))) hl.push(i); } expect(hl, 'only Bravo highlighted').toEqual([2]);
+  });
+
+  // ---------------- province + postal code lines (PDF) ----------------
+  const LONG_C = { address_1: '8237 Brittney Divide Industrial Park Access Road', city: 'Port Peterchester Heights North', state_or_province: 'British Columbia', postal_code: 'P5H 7C4', country_code: 'CA' };
+  const LONG_P = { address_1: '4100 South Lake Tahoe Boulevard Building C', city: 'South Lake Tahoe Junction Crossing', state_or_province: 'California', postal_code: '96150-1234', country_code: 'US' };
+  async function blockLines(items: any[], which: 'c' | 'b' | 'r', page = 1) { const { blockItems, BLOCKS } = await import('../fixtures/pdf.js'); const its = blockItems(items, BLOCKS[which], Object.values(BLOCKS), page); const ys: number[] = [];
+    for (const i of its) if (!ys.some((y) => Math.abs(y - i.y) < 2)) ys.push(i.y); return ys.sort((a, b) => b - a).map((y) => its.filter((i: any) => Math.abs(i.y - y) < 2).sort((a: any, b: any) => a.x - b.x).map((i: any) => i.str).join(' ').replace(/\s+/g, ' ').trim()); }
+  async function postalJob(s: any, base: string, cAddr: any, pAddr: any, o: { state: 'invoiced' | 'approved'; ps?: boolean }) { const api = await import('../fixtures/api.js'); const C = nm(`${base} Customer`), P = nm(`${base} Payer`);
+    const c = await customer(s, C); await setCustomer(s, c, C, cAddr); const p = await customer(s, P); await setCustomer(s, p, P, pAddr); let id: string;
+    if (o.ps) id = (await partSale(s, c)).id; else { const a = await api.assetYmm(s, c, `${base} Unit`); id = (await api.workOrderOn(s, c, a)).id; } await billTo(s, id, p);
+    if (o.state === 'approved') await api.approve(s, id); else { await api.makeComplete(s, id); await api.invoiceWO(s, id); } return { C, P, id }; }
+
+  for (const [cid, base, legacyDoc] of [['10005524', 'BT-D-86', true], ['10005525', 'BT-D-87', false]] as const) {
+    test(`${cid} · Design: ${legacyDoc ? 'Legacy invoice prints the city line, then province, comma, postal code' : 'Modern invoice prints province and postal code with no comma between'} (design, text) @c${cid}`, async ({ s, page }) => {
+      const { id } = await postalJob(s, base, { address_1: '8237 Brittney Divide', city: 'Walshhaven', state_or_province: 'British Columbia', postal_code: 'P5H 7C4', country_code: 'CA' }, { address_1: '2335 Thomas Well', city: 'North Walterberg', state_or_province: 'Yukon', postal_code: 'E1P 1X4', country_code: 'CA' }, { state: 'invoiced' });
+      const run = async () => { const { items } = await pdf(page, id); const cl = await blockLines(items, 'c'), bl = await blockLines(items, 'b'); const sep = legacyDoc ? ', ' : ' ';
+        const ci = cl.findIndex((l) => l.endsWith('Walshhaven,') || l === 'Walshhaven,'); expect(ci, '"Walshhaven," on its own line').toBeGreaterThan(-1); expect(cl[ci + 1]).toBe(`British Columbia${sep}P5H 7C4`);
+        const bi = bl.findIndex((l) => l.endsWith('North Walterberg,')); expect(bi).toBeGreaterThan(-1); expect(bl[bi + 1]).toBe(`Yukon${sep}E1P 1X4`); };
+      if (legacyDoc) await legacyDo(s, run); else await run();
+    });
+  }
+
+  for (const [cid, base, legacyDoc, ps] of [['10005944', 'BT-D-88', true, false], ['10005945', 'BT-D-89', false, true]] as const) {
+    test(`${cid} · Design: ${legacyDoc ? 'Legacy estimate' : 'Modern part sale invoice'} keeps the province and postal code on one line (design, text) @c${cid}`, async ({ s, page }) => {
+      const { C, P, id } = await postalJob(s, base, LONG_C, LONG_P, { state: legacyDoc ? 'approved' : 'invoiced', ps });
+      const run = async () => { const { items } = await pdf(page, id, ps); const { blockOf } = await import('../fixtures/pdf.js'); expect(blockOf(items, 'c')).toContain(C); expect(blockOf(items, 'b')).toContain(P);
+        const cl = await blockLines(items, 'c'), bl = await blockLines(items, 'b'); expect(cl.some((l) => /^British Columbia,? P5H 7C4$/.test(l)), 'province + postal together, breaking before the province').toBeTruthy(); expect(bl.some((l) => /California,? 96150-1234$/.test(l)), 'state + ZIP together').toBeTruthy(); };
+      if (legacyDoc) await legacyDo(s, run); else await run();
+    });
+  }
+
+  test('10005946 · Design: Batch invoice keeps the province and postal code on one line (design, text) @c10005946', async ({ s, page }) => {
+    test.setTimeout(15 * 60_000); const { C, P, id } = await postalJob(s, 'BT-D-90', LONG_C, LONG_P, { state: 'invoiced' }); const api = await import('../fixtures/api.js'); const n = (await api.view(s, id)).display_number;
+    const pid = (await call(s, `/api/customers?search=${encodeURIComponent(P)}`)).j?.data?.collection?.[0]?.company_id || (await call(s, `/api/customers?search=${encodeURIComponent(P)}`)).j?.data?.collection?.[0]?.id;
+    if (pid) { await invTab(page, pid); const r = page.locator('main tbody tr:visible').filter({ hasText: n }).first(); await expect(r).toBeVisible(); await r.locator('.q-checkbox:visible').first().click(); }   // steps 1–3
+    const ah = `S-${n.replace(/^.*-/, '')}`; let ok = false;
+    for (let t = 0; t < 16 && !ok; t++) { await page.goto(`${APP}/accounting/sales/invoices`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(8000); const cf = page.locator('main button').filter({ hasText: /^Customer/ }).first(); await cf.click(); await page.waitForTimeout(2500);
+      const clr = page.locator('.q-menu:visible [data-test-id=filter_clear_selection_customer_id]'); if (await clr.count() && await clr.isEnabled()) { await clr.click().catch(() => {}); await page.waitForTimeout(2500); if (!(await page.locator('.q-menu:visible input').count())) { await cf.click(); await page.waitForTimeout(2500); } }
+      await page.locator('.q-menu:visible input').first().fill(P); await page.waitForTimeout(3500); const opt = page.locator(`.q-menu:visible [role=checkbox][aria-label="${P}"]`).first(); if (await opt.count()) { if ((await opt.getAttribute('aria-checked')) !== 'true') await opt.click(); await page.waitForTimeout(2500); }
+      await page.keyboard.press('Escape'); await page.waitForTimeout(5000); ok = (await page.locator('main tbody tr:visible').allInnerTexts()).join(' ').includes(ah); if (!ok) await page.waitForTimeout(25_000); }
+    expect(ok, 'the invoice arrived in AccountingHub').toBeTruthy(); await page.locator('main tbody tr:visible').filter({ has: page.locator('td').filter({ hasText: new RegExp(`^\\s*${ah}\\s*$`) }) }).first().locator('.q-checkbox, [role=checkbox]').first().click();
+    const { printPdf, blockOf } = await import('../fixtures/pdf.js'); const { items } = await printPdf(page, () => page.getByRole('button', { name: /Print 1 selected/i }).click());   // step 4
+    expect(blockOf(items, 'c')).toContain(C); expect(blockOf(items, 'b')).toContain(P); const cl = await blockLines(items, 'c'), bl = await blockLines(items, 'b');
+    expect(cl.some((l) => /^British Columbia,? P5H 7C4$/.test(l))).toBeTruthy(); expect(bl.some((l) => /California,? 96150-1234$/.test(l))).toBeTruthy();
+  });
 });
