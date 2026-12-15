@@ -73,3 +73,5 @@ AccountingHub step).** Script `tms-2026-12-14/update_stg_s10.py`, result `stg-s1
   case numbers, which the readiness check refuses in tester text.
 - Run 89: the 7 added (none had been in it, all were held), 243 → 250 items, 0 results, nothing lost. Run 93 (nightly, not ours) untouched.
 - Library 250 cases, 0 held, readiness 0 hard problems.
+- Rule 142 check (`compare-stg-2026-12-15.txt`): 7 flags, all intended — the 6 cases edited by us (user 4) and moved to 10000233, and run 89
+  243 → 250 untested. 0 results anywhere before or after, no run item re-pinned, run 93 (nightly, not ours) unchanged.
