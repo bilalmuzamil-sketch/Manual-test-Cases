@@ -141,3 +141,10 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
   EVERY run, closed ones too, so read the before-snapshot for assigned entries before any delete.
 - Run 62: 384 = library minus the dropped folder. Sheets updated (differences sheet TP-20, TP-39, TP-41, totals, summary).
 - Nothing is open on the Bill To question sheet. Chris will correct SV-13229 ("after Country"); the ticket sweep flags it when it changes.
+
+## 15 Dec 2026: currency check and PRD v35 named set (QA lead: "Named set as you suggested but first see if the other session has already updated the test cases")
+- Last done 9 Dec (PRD v27/v28). Now: PRD v35 (15 Dec 16:04Z), design 1796917338-dc76 (10 Dec, one caption on page 4, no case impact), tech plan rev 4 (QA lead 7 Dec: newer copy not needed), 19 stories QA Complete, 11 new defect stories (all QA Complete or Obsolete).
+- Coverage: 198/200 PRD v35 codes named in cases (S3-N3 and S15-N1 justified, as before); SV-12304 covered (11/11 codes, 21 cases). Report: currency-2026-12-15/REPORT-2026-12-15.md.
+- The test-execution lane had kept the cases current to PRD v34 (facts only, Rule 118). Not current to v35: S16-E1 (automatic refund emails only the shop).
+- TMS writes (Rule 142 snapshots before/after of folder 10000040): 10006520 and 10006521 v4 → v5, only the S16-E1 quote and "From" version (v34 → v35) and one "because" clause (run 62 entries keep their pinned versions: both have results); new case 10006526 "An online deposit refunded after the Bill To changed emails only the shop" (card-authentication route, because the test site's checkout offers Card and Apple Pay only), added to run 62; folder 10000025 currency note re-stamped 12/15/2026.
+- TICKET-LEDGER (41 rows) and TICKET-SWEEP (PRD 35) updated; ticket_sweep.py exit 0.
