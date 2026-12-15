@@ -27,8 +27,8 @@ export async function customer(s: Session, name: string, billTo: string | null =
   if (billTo) ok(await call(s, '/api/customers/change', { ...customerBody(name, extra), id, default_bill_to_company_id: billTo, tax: { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null }), 'set Bill Invoices To on ' + name);
   return id;
 }
-export async function setCustomer(s: Session, id: string, name: string, extra: Record<string, unknown> = {}) {
-  return ok(await call(s, '/api/customers/change', { ...customerBody(name, extra), id, tax: { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null }), 'change customer ' + name);
+export async function setCustomer(s: Session, id: string, name: string, extra: Record<string, unknown> = {}, tax: Record<string, unknown> | null = null) {
+  return ok(await call(s, '/api/customers/change', { ...customerBody(name, extra), id, tax: tax || { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null }), 'change customer ' + name);
 }
 export async function contact(s: Session, company_id: string, first = 'ZZ', last = 'BillTo', extra: Record<string, unknown> = {}): Promise<string> {
   return ok(await call(s, '/api/contacts/create', { company_id, first_name: first, last_name: last, ...extra }), 'create contact').j?.data?.contact_id;
@@ -47,3 +47,67 @@ export async function workOrder(s: Session, company_id: string, unit: string): P
 }
 export async function view(s: Session, id: string): Promise<any> { const v = (await call(s, '/api/work-orders/view/' + id)).j?.data; return v?.work_order || v || {}; }
 export async function billTo(s: Session, work_order_id: string, bill_to_company_id: string) { return ok(await call(s, '/api/work-orders/change-bill-to', { work_order_id, bill_to_company_id }), 'change Bill To'); }
+
+// ---- jobs beyond a bare work order (ported from run62/btapi.mjs, each one proven on the QA site 9–10 Dec 2026) ----
+// Org-specific ids: a priced canned line and the GST / Exempt tax rows of Iron Ridge (QA site). On another organisation set the BT_* overrides.
+export const CANNED = process.env.BT_CANNED_LINE || '3a212080-8c00-4981-a46d-de91db43f3e7';
+const GST_ID = process.env.BT_TAX_GST || '819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b', GST_RATE = process.env.BT_TAX_GST_RATE || 'f98f5826-14d7-475e-8d1b-3fc10bf400bc';
+export const EXEMPT = { id: process.env.BT_TAX_EXEMPT || '0c47b1fb-38bb-4788-8719-6900c365e34c', isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false };
+const GST = (amt: number) => ({ id: GST_ID, name: 'GST', isEnabledLabor: true, isEnabledParts: true, isEnabledShopSupplies: true, isDefault: true, isDeletable: false, rates: [{ id: GST_RATE, name: 'GST', percentage: 5, amount: amt }], rateTotal: 5, amountTotal: amt });
+const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, '+00:00');
+
+/** A part sale for the customer (the app's call: POST /api/part-sales with one of the customer's contacts). Returns its id. */
+export async function partSale(s: Session, company_id: string): Promise<{ id: string; number: string }> {
+  const contact_id = await contact(s, company_id);
+  const r = ok(await call(s, '/api/part-sales', { customer_id: contact_id, contact_id: null, vehicle_id: null, mileage: null, engine_hours: null, licence_plate: null, vin: null, company_id }), 'create part sale');
+  const d0 = r.j?.data; const d = Array.isArray(d0) ? d0[0] || {} : d0 || {}; const id = d.work_order_id || d.id || d.part_sale_id;
+  return { id, number: (await view(s, id)).display_number };
+}
+/** A contact that "Approves Work" (shows in the Authorizer list). */
+export async function authorizer(s: Session, company_id: string, first: string, last: string): Promise<string> {
+  return ok(await call(s, '/api/contacts/create', { company_id, first_name: first, last_name: last, is_authorizer: true }), 'create authorizer').j?.data?.contact_id;
+}
+/** Add the priced canned line, authorised. */
+export async function addLine(s: Session, id: string) { return ok(await call(s, `/api/work-orders/${id}/lines/create-from-canned-line`, { canned_line_id: CANNED, status: 'authorized' }), 'add line').j?.data?.line_id; }
+export async function approve(s: Session, id: string) { await addLine(s, id); return ok(await call(s, '/api/work-orders/change-status', { id, status: 'approved' }), 'approve'); }
+/** Canned line → story → line Complete → work order Complete. */
+export async function makeComplete(s: Session, id: string) {
+  const lid = await addLine(s, id);
+  await call(s, '/api/work-orders/lines/change-story', { line_id: lid, tech_story: 'ZZAUTOTEST', work_order_id: id });
+  await call(s, '/api/work-orders/lines/change-status', { line_id: lid, work_order_id: id, status: 'complete' });
+  return ok(await call(s, '/api/work-orders/change-status', { id, status: 'complete' }), 'complete');
+}
+/** Invoice a Complete work order with the body the screen's Create Invoice sends (the canned line: $150 labour, GST). */
+export async function invoiceWO(s: Session, id: string): Promise<string> {
+  const w = await view(s, id); const t = nowIso();
+  const r = ok(await call(s, '/api/invoices/create', { invoice_number: w.display_number, due_date: t, discount: 0, cost: '165.75', customer_id: w.customer_id, company_id: w.company_id, work_order_id: id, work_place_id: process.env.BT_WORKPLACE_ID, work_order_part_cost: '0.00', work_order_labour_cost: '150.00', time_estimate: '0.00', include_declined: false, created_on: t, tax: GST(8.29) }), 'invoice');
+  return r.j?.data?.invoice_id;
+}
+export async function deposit(s: Session, id: string, amount: number) {
+  const w = await view(s, id);
+  return ok(await call(s, '/api/deposits', { workOrderId: id, amount, paymentMethod: 'CASH', depositDate: new Date().toISOString(), memo: 'Deposit for Work Order ' + w.display_number }), 'deposit').j?.data;
+}
+/** Pay the job's invoice in full from the payer's account (Receive Payment's call). */
+export async function payFull(s: Session, id: string) {
+  const w = await view(s, id); const acct = w.customer_account_id;
+  const un = await call(s, `/api/customer-account/list-unpaid-transaction?accountId=${acct}&openOnly=true`);
+  const rows: any[] = un.j?.response?.collection || un.j?.data?.response?.collection || un.j?.data?.collection || [];
+  const row = rows.find((x) => x.reference_id === w.invoice_id) || rows[0]; if (!row) throw new Error('no unpaid row for ' + w.display_number);
+  const amt = Number(row.balance ?? w.invoice_balance);
+  return ok(await call(s, '/api/customer-account/create-customer-payment', { account_id: acct, payment_date: new Date().toISOString().slice(0, 19).replace('T', ' '), payment_method: 'CASH', reference_number: 'ZZPAY', description: 'ZZAUTOTEST Bill To payment', transactions: [{ ...row, transaction_payment_amount: amt }], primary_id: row.id, new_credit: 0, new_deposit: 0, applied_credits: [], applied_deposits: [], ibs_batch_id: null, payment_amount: amt }), 'pay');
+}
+export async function reverseInvoice(s: Session, invoice_id: string) { return ok(await call(s, '/api/invoices/reverse-invoice', { id: invoice_id }), 'reverse'); }
+/** A "Fixed Line Total" line of an exact amount. */
+export async function fixedLine(s: Session, id: string, amt: string, status = 'authorized') {
+  return ok(await call(s, '/api/work-orders/lines/create', { work_order_id: id, line_name: 'ZZAUTOTEST fixed ' + amt, description: 'ZZAUTOTEST fixed ' + amt, time_estimate: '0', tech_time: '0', status, is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: false, is_warranty: false, tech_story: '', fixed_line_total: amt, fixed_line_labor_price: amt, fixed_line_parts_price: '0', assigned_techs: [], another: false }), 'fixed line');
+}
+export async function completeLines(s: Session, id: string) {
+  const L: any[] = (await call(s, '/api/work-orders/lines/' + id)).j?.data?.collection || [];
+  for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
+  return ok(await call(s, '/api/work-orders/change-status', { id, status: 'complete' }), 'complete');
+}
+/** Invoice of an EXACT amount (customer tax Exempt + no shop supplies — setCustomer(s, id, name, { shop_supplies_charge: 0 }) with EXEMPT). */
+export async function invoiceExact(s: Session, id: string, amt: string): Promise<string> {
+  const w = await view(s, id); const t = nowIso();
+  return ok(await call(s, '/api/invoices/create', { invoice_number: w.display_number, due_date: t, discount: 0, cost: amt, customer_id: w.customer_id, company_id: w.company_id, work_order_id: id, work_place_id: process.env.BT_WORKPLACE_ID, work_order_part_cost: '0.00', work_order_labour_cost: amt, time_estimate: '0.00', include_declined: false, created_on: t, tax: { id: EXEMPT.id, name: 'Exempt', rates: [], rateTotal: 0, amountTotal: 0 } }), 'invoice exact').j?.data?.invoice_id;
+}

@@ -37,10 +37,18 @@ npm run report                  # HTML report (failures keep a screenshot + trac
 
 | Case | Why | How it is tested |
 |---|---|---|
-| 10000636, 10000637 | need a second sign-in with a reduced role (no AP/AR access; no Customers Create & Edit) | by hand; automatable once a reduced-role login is provided |
+| 10001726 | long customer names in section 01 — still to write | by hand until written |
+
+Restricted-permission cases (e.g. 10000636, 10000637, 10000653, 10000654) ARE automated: `fixtures/roles.ts` runs them as a staff member whose
+role lacks the permission ("ZZ BT …" roles, "zz.bt.…" staff; made once per site through the Roles screen if missing), via the admin's
+"switch user", and always switches back. Records for those tests are made BEFORE switching.
 
 ## Status
 
 | Section | Cases | Automated | Verified green on the QA site |
 |---|---|---|---|
-| 01 Saved default Bill To on the customer page | 14 | 11 (10001726 long names: to do) | 11 / 11 green on sv12289, build v26.50.1-6506083, 15 Dec 2026 |
+| 01 Saved default Bill To on the customer page | 14 | 13 (10001726 long names: to do) | 13 / 13 green on sv12289, build v26.50.1-6506083, 15 Dec 2026 |
+| 02 Bill Invoices To in New Customer and Edit Customer | 10 | 10 | 10 / 10 green on sv12289, build v26.50.1-6506083, 15 Dec 2026 |
+
+`TMS-MAPPING.csv` lists every run-62 test: TMS run item, case id, section, title, its manual result, and the spec file + test that automates it
+(regenerate with `python3 make_mapping.py`; needs the TMS token in `/tmp/tms/token`).

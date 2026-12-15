@@ -2,9 +2,10 @@
 // One test per manual case, TMS case id FIRST in the name and as a tag. Every case here PASSED by hand on the QA site (qb1/sv12289, 9–10 Dec 2026)
 // before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 1 — quoted in the manual case.
 // Each test makes its own customers ("BT-S1-n … <run stamp>") through the app's own calls, then checks the screen.
-// Not automated here (need a second sign-in with a reduced role): 10000636 (no AP/AR access), 10000637 (no Customers Create & Edit) — see README.
+// 10000636 (no AP/AR access) and 10000637 (no Customers Create & Edit) run AS a restricted staff member (fixtures/roles.ts).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, nm } from '../fixtures/api.js';
+import { asUser, go } from '../fixtures/roles.js';
 import { openCustomer, dlg, menuItems, bitLine, changeLink, paysFor, counters, mainText, woBillTo, pick, openJob, counterSale, norm } from '../fixtures/ui.js';
 
 test.describe('01 · Saved default Bill To on the customer page', () => {
@@ -162,4 +163,18 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.some((t) => t === cs.name || t.startsWith(cs.name + ' ')), 'Counter Sale not offered').toBeFalsy();
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
   });
+
+  // @c10000636 @c10000637 (tags for make_mapping.py) — AS a staff member whose role lacks one permission (fixtures/roles.ts: switch-user, always switched back).
+  for (const [id, who, n, why] of [['10000636', 'noapar', '8', 'AP/AR Data access'], ['10000637', 'nocustce', '9', 'Customers Create & Edit']] as const) {
+    test(`${id} · Without ${why} the Bill Invoices To line shows without Change @c${id}`, async ({ s }) => {
+      const payer = nm(`BT-S1-${n} Payer`), branch = nm(`BT-S1-${n} Branch`); const p = await customer(s, payer); const b = await customer(s, branch, p);   // set by the Admin, BEFORE switching
+      await asUser(s, who, async (q, info) => {
+        expect(info.perms.length, 'the restricted user is signed in').toBeGreaterThan(0);
+        await go(q, `/customers/${b}`);                                                                                                       // step 1
+        await expect(q.locator('main')).toContainText(branch);                     // positive control: the right customer page is open
+        await expect(q.locator('text=Bill Invoices To').first()).toBeVisible(); await expect(q.locator('main')).toContainText(payer);
+        await expect(q.getByText('Change', { exact: true })).toHaveCount(0);
+      });
+    });
+  }
 });
