@@ -6,7 +6,8 @@
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, contact, workOrder, partSale, billTo, call, nm } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, menuItems, woBillTo, counterSale, paysFor, counters, norm } from '../fixtures/ui.js';
-import { rgb, isBlue, isLightBlue, isGrey, isDarkGrey, isBlackish, isWhite, weight, box, below, sameLine, leftOf, inside, layoutProblems, viewport } from '../fixtures/design.js';
+import { rgb, isBlue, isLightBlue, isGrey, isDarkGrey, isBlackish, isWhite, isRed, weight, box, below, sameLine, leftOf, inside, overlaps, layoutProblems, viewport } from '../fixtures/design.js';
+const isRedBg = (c: [number, number, number, number]) => c[0] > 150 && c[0] > c[1] + 50 && c[0] > c[2] + 50;
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -252,5 +253,72 @@ test.describe('24 · Design — how it looks', () => {
     const b = row.getByText('Bill To:', { exact: false }).first(); expect(await weight(b), '"Bill To:" in bold').toBeGreaterThanOrEqual(600);
     for (const n of [C, P]) { const a = row.getByRole('link', { name: n }); await expect(a).toBeVisible(); expect(isBlue(await rgb(a))).toBeTruthy(); expect(await a.evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline'); }
     expect(norm(await row.innerText())).toMatch(new RegExp(`${C.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(→|arrow_forward|->)\\s*${P.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  });
+  // ---------------- locked Bill To: tooltips and toasts ----------------
+  const INV = "Invoiced. Reverse the invoice to change who's billed.";
+  const DEP = (p: string) => `This work order has a $10.00 deposit from ${p}. Reverse it, change the Bill To, then take the deposit again under the new Bill To.`;
+  async function hoverTip(q: Page) { await q.mouse.move(5, 300); await q.waitForTimeout(600); const bb = await box(BT(q)); await q.mouse.move(bb.x + 30, bb.y + bb.height / 2, { steps: 5 }); await q.waitForTimeout(5000); return q.locator('.q-tooltip:visible, [role=tooltip]:visible').first(); }
+  const toast = (q: Page) => q.locator('.q-notification:visible').last();
+  async function lockedJob(s: any, base: string, kind: 'invoiced' | 'deposit') { const C = nm(`${base} Customer`), P = nm(`${base} Payer`); const c = await customer(s, C); const p = await customer(s, P); const W = await workOrder(s, c, `${base} Unit`); await billTo(s, W.id, p);
+    if (kind === 'invoiced') { const { makeComplete, invoiceWO } = await import('../fixtures/api.js'); await makeComplete(s, W.id); await invoiceWO(s, W.id); } else { const { approve, deposit } = await import('../fixtures/api.js'); await approve(s, W.id); await deposit(s, W.id, 10); }
+    return { C, P, p, W }; }
+  async function expectRedToast(q: Page, msg: string, buttons: RegExp[], none: RegExp[] = []) {
+    const t = toast(q); await expect(t).toContainText(msg); expect(isRedBg(await rgb(t, 'background-color')), 'red toast').toBeTruthy();
+    await expect(t.locator('i').filter({ hasText: /^(warning|report_problem|error)$/ }).first(), 'a warning triangle').toBeVisible();
+    const bs = (await t.locator('button').allInnerTexts()).map(norm); for (const b of buttons) expect(bs.some((x) => b.test(x)), `button ${b}`).toBeTruthy(); for (const b of none) expect(bs.some((x) => b.test(x)), `no button ${b}`).toBeFalsy();
+    const vw = q.viewportSize()!.width, tb = await box(t); expect(tb.x + tb.width > vw * 0.55, 'at the bottom right').toBeTruthy(); return t; }
+
+  test('10005380 · Design: Invoiced Bill To shows the Invoiced tooltip (design) @c10005380', async ({ s, page }) => {
+    const { P, W } = await lockedJob(s, 'BT-D-26', 'invoiced'); await openJob(page, W.id); await expect(BT(page)).toContainText(P);            // step 1
+    const tip = await hoverTip(page); await expect(tip).toHaveText(INV); expect(isDarkGrey(await rgb(tip, 'background-color')), 'dark grey').toBeTruthy();   // step 2
+  });
+
+  test('10005381 · Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice (design) @c10005381', async ({ s, page }) => {
+    const { W } = await lockedJob(s, 'BT-D-27', 'invoiced'); await openJob(page, W.id); await page.mouse.move(5, 300); await BT(page).click(); await page.waitForTimeout(1500);   // step 1
+    const t = await expectRedToast(page, INV, [/^go to invoice$/i, /^close$/i]); const gb = t.locator('button').filter({ hasText: /go to invoice/i }).first(); expect(isWhite(await rgb(gb, 'background-color')) || isWhite(await rgb(gb)), 'a white Go To Invoice').toBeTruthy();
+    await gb.click(); await page.waitForTimeout(4000); await expect(page.locator('.q-tab--active, .q-tab[aria-selected="true"]').first()).toContainText(/Finance/); await expect(page.locator('main')).toContainText(/INV-/);   // step 2
+  });
+
+  test('10005382 · Design: Deposit-held Bill To shows the deposit tooltip (design) @c10005382', async ({ s, page }) => {
+    const { C, P, W } = await lockedJob(s, 'BT-D-28', 'deposit'); await openJob(page, W.id); await expect(BT(page)).toContainText(P);         // step 1
+    await page.locator(`text=${C}`).first().hover(); await page.waitForTimeout(800); await expect(page.locator('[data-test-id=customer_card_change_action]').first(), 'Change Customer still shown').toBeAttached();
+    const tip = await hoverTip(page); await expect(tip).toHaveText(DEP(P)); expect(isDarkGrey(await rgb(tip, 'background-color'))).toBeTruthy();   // step 2
+  });
+
+  test('10005383 · Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits (design) @c10005383', async ({ s, page }) => {
+    const { P, p, W } = await lockedJob(s, 'BT-D-29', 'deposit'); await openJob(page, W.id); await page.mouse.move(5, 300); await BT(page).click(); await page.waitForTimeout(1500);   // step 1
+    const t = await expectRedToast(page, DEP(P), [/^open deposits$/i, /^close$/i]); const msg = t.locator('.q-notification__message').first(); if (await msg.count()) expect((await box(msg)).height, 'wrapped over several lines').toBeGreaterThan(30);
+    await t.locator('button').filter({ hasText: /open deposits/i }).first().click(); await page.waitForTimeout(5000); expect(page.url()).toContain(p); await expect(page.locator('.q-tab--active, [role=tab][aria-selected="true"]').first()).toContainText(/Deposits/);   // step 2
+  });
+
+  test('10005384 · Design: Deposit toast has no Open Deposits for a user without AP/AR (design) @c10005384', async ({ s }) => {
+    const { P, W } = await lockedJob(s, 'BT-D-30', 'deposit');
+    await asUser(s, 'noapar', async (q) => { await go(q, `/workorders/${W.id}`); await expect(card(q)).toContainText(P);                    // step 1
+      await q.mouse.move(5, 300); await BT(q).click(); await q.waitForTimeout(1500); await expectRedToast(q, DEP(P), [/^close$/i], [/open deposits/i]); });   // step 2
+  });
+
+  test('10005385 · Design: Tapping a deposit-held Bill To on a phone shows the toast (design) @c10005385', async ({ s }) => {
+    const { P, W } = await lockedJob(s, 'BT-D-31', 'deposit');
+    await asUser(s, 'noapar', async (q) => { await go(q, `/workorders/${W.id}`); await expect(q.locator('body')).toContainText('BT-D-31 Customer');   // step 1
+      const det = q.locator('[data-test-id=button_toggle_work_order_details]').first(); await det.tap(); await q.waitForTimeout(1500); await expect(card(q)).toContainText('Bill To');   // step 2
+      const bb = await box(BT(q)); await q.touchscreen.tap(bb.x + 40, bb.y + bb.height / 2); await q.waitForTimeout(1500);                    // step 3
+      const t = toast(q); await expect(t).toContainText(DEP(P)); expect(isRedBg(await rgb(t, 'background-color'))).toBeTruthy(); const bs = (await t.locator('button').allInnerTexts()).map(norm);
+      expect(bs.some((x) => /^close$/i.test(x))).toBeTruthy(); expect(bs.some((x) => /open deposits/i.test(x))).toBeFalsy(); expect((await box(t)).width, 'spans the screen width').toBeGreaterThan(q.viewportSize()!.width * 0.85); }, { phone: true });
+  });
+
+  test('10005386 · Design: Credit Hold banner and pill show on the work order (design) @c10005386', async ({ s, page }) => {
+    const C = nm('BT-D-32 Customer'), P = nm('BT-D-32 Payer'); const c = await customer(s, C); const p = await customer(s, P, null, { credit_term: 'Credit Hold' }); await setCustomer(s, p, P, { credit_term: 'Credit Hold' });
+    const W = await workOrder(s, c, 'BT-D-32 Unit'); await billTo(s, W.id, p); await viewport(page, 1440); await openJob(page, W.id);          // step 1
+    const pill = page.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first(); await expect(pill).toBeVisible(); expect(isRed(await rgb(pill)) || isRed(await rgb(pill, 'border-color' as any)), 'red outline').toBeTruthy();
+    const ban = page.locator('main').getByText(`Cannot invoice. The Bill To customer, ${P}, is on Credit Hold`, { exact: true }).first(); await expect(ban, 'no full stop').toBeVisible(); expect(isRed(await rgb(ban)), 'red text').toBeTruthy();
+    const tabs = page.locator('main .q-tabs').first(); expect(await below(ban, tabs), 'under the tab bar').toBeTruthy(); const cbt = page.locator('button:visible', { hasText: 'Change Bill To' }).first(); expect(isRed(await rgb(cbt)), 'red Change Bill To').toBeTruthy();
+    await viewport(page, 1536); const bb = await box(ban); expect(bb.height, 'one line').toBeLessThan(30); expect(await overlaps(ban, cbt), 'nothing overlaps').toBeFalsy();   // step 2
+  });
+
+  test('10005387 · Design: Change Bill To opens the card\'s Bill To list (design) @c10005387', async ({ s, page }) => {
+    const C = nm('BT-D-33 Customer'), P = nm('BT-D-33 Payer'); const c = await customer(s, C); const p = await customer(s, P, null, { credit_term: 'Credit Hold' }); await setCustomer(s, p, P, { credit_term: 'Credit Hold' });
+    const W = await workOrder(s, c, 'BT-D-33 Unit'); await billTo(s, W.id, p); await openJob(page, W.id);
+    await page.locator('button:visible', { hasText: 'Change Bill To' }).first().click(); await page.waitForTimeout(2000);                      // step 1
+    await expect(BT(page)).toBeInViewport(); await expect(page.locator('.q-menu:visible')).toBeVisible(); await expect(items(page).first()).toHaveText(new RegExp(`${C.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)`));
   });
 });
