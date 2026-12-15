@@ -14,14 +14,21 @@ export async function openFinance(page: Page, id: string, partSale = false) {
 /** Click `click` (default: the print icon on the page) and return the PDF it opens: { text, bytes }. */
 export type PdfItem = { str: string; x: number; y: number; page: number };
 export async function printPdf(page: Page, click?: () => Promise<void>): Promise<{ text: string; bytes: Buffer; items: PdfItem[] }> {
+  // a print can answer with more than one pdf response (or a cut-off one): keep every body and use the last COMPLETE pdf (%PDF … %%EOF);
+  // if none arrives complete, print once more (15 Dec: "Invalid PDF structure" on an invoice print)
+  const complete = (b: Buffer) => b.subarray(0, 5).toString() === '%PDF-' && b.subarray(Math.max(0, b.length - 1024)).toString('latin1').includes('%%EOF');
   let buf: Buffer | null = null;
-  const h = (r: any) => { if (String(r.headers()['content-type'] || '').includes('pdf')) r.body().then((b: Buffer) => { buf = b; }).catch(() => {}); };
-  page.context().on('response', h);
-  const pop = page.context().waitForEvent('page', { timeout: 15_000 }).catch(() => null);
-  await (click ? click() : page.locator('main i, main button').filter({ hasText: /^print$/ }).first().click());
-  const np = await pop; for (let t = 0; t < 60 && !buf; t++) await page.waitForTimeout(500);
-  page.context().off('response', h); if (np) await np.close().catch(() => {});
-  if (!buf) throw new Error('the print icon opened no PDF');
+  for (let attempt = 0; attempt < 2 && !buf; attempt++) {
+    const got: Buffer[] = [];
+    const h = (r: any) => { if (String(r.headers()['content-type'] || '').includes('pdf')) r.body().then((b: Buffer) => { got.push(b); }).catch(() => {}); };
+    page.context().on('response', h);
+    const pop = page.context().waitForEvent('page', { timeout: 15_000 }).catch(() => null);
+    await (click ? click() : page.locator('main i, main button').filter({ hasText: /^print$/ }).first().click());
+    const np = await pop; for (let t = 0; t < 60 && !got.some(complete); t++) await page.waitForTimeout(500);
+    page.context().off('response', h); if (np) await np.close().catch(() => {});
+    buf = got.filter(complete).pop() || null;
+  }
+  if (!buf) throw new Error('the print icon opened no complete PDF (twice)');
   const items: PdfItem[] = []; let pg = 0;
   // pagerender: keep every text item with its position (x left→right, y bottom→top) so tests can check which block sits left of which
   const pagerender = async (pageData: any) => { pg++; const tc = await pageData.getTextContent(); let out = '';

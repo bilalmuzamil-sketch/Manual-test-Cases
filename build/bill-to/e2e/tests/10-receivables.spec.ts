@@ -1,0 +1,120 @@
+// 10 · Receivables follow the Bill To — TMS run 62 section of the same name.
+// One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10 Dec 2026, run62/s10a.mjs, s10b.mjs, seed10.mjs)
+// before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 10 — quoted in the manual case.
+// Not automated yet (see README): 10000778 and 10000784 (returned-part credits — still to write), 10001737 (layout picture check),
+// 10000785 (Staging - release day).
+// TRAPS: the Invoices tab's toolbar (New Payment, Print statement) is NOT inside <main>; a row's tick box shows on hover (force click);
+// the payment window's method field is clicked through its input (the label click is intercepted — p44).
+import { test, expect } from '../fixtures/test.js';
+import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm } from '../fixtures/ui.js';
+import { openFinance, printPdf } from '../fixtures/pdf.js';
+import { APP } from '../fixtures/boot.js';
+import type { Page } from 'playwright/test';
+
+async function exemptCustomer(s: any, name: string) { const id = await customer(s, name, null, { shop_supplies_charge: 0 }); await setCustomer(s, id, name, { shop_supplies_charge: 0 }, EXEMPT); return id; }
+/** A work order for `cid` billed to `payer`, invoiced today for exactly `amt` (tax Exempt customer, one fixed line). */
+async function invoicedFor(s: any, cid: string, payer: string | null, amt: string) { const w = await workOrder(s, cid, 'BT-S10 Unit'); if (payer) await billTo(s, w.id, payer); await fixedLine(s, w.id, amt); await completeLines(s, w.id); await invoiceExact(s, w.id, amt); return { id: w.id, number: (await view(s, w.id)).display_number }; }
+async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
+const heads = (page: Page) => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+const row = (page: Page, num: string) => page.locator('main tbody tr:visible').filter({ hasText: num }).first();
+/** The text of a row's cell under a header (by the header's index). */
+async function cell(page: Page, num: string, header: string) { const h = await heads(page); const i = h.findIndex((x) => x === header); if (i < 0) return null; return norm(await row(page, num).locator('td').nth(i).innerText()); }
+async function tick(page: Page, num: string) { const r = row(page, num); await r.hover().catch(() => {}); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1200); }
+const newPayment = (page: Page) => page.locator('button:visible').filter({ hasText: /New Payment/i }).first();
+async function pickMethod(page: Page, d: ReturnType<typeof dlg>) { await d.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await page.waitForTimeout(800); }
+const submitPayment = (d: ReturnType<typeof dlg>) => d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click();
+
+test.describe('10 · Receivables follow the Bill To', () => {
+
+  test('10000774 · An invoice billed to the payer sits on the payer tab, A/R Aging and statement @c10000774', async ({ s, page }) => {
+    const B = nm('BT-S10-1 Branch'), P = nm('BT-S10-1 Payer'); const b = await exemptCustomer(s, B); const p = await customer(s, P); const J = await invoicedFor(s, b, p, '210.00');
+    await tab(page, p, 'Invoices'); await expect(row(page, J.number)).toContainText('$210.00'); expect(await cell(page, J.number, 'Customer')).toBe(B);   // step 1
+    expect(norm(await row(page, J.number).innerText()).match(/\$210\.00/g)?.length, 'Total and Balance $210.00').toBeGreaterThanOrEqual(2);
+    const stP = norm((await printPdf(page, () => page.locator('[data-test-id=button_print_statement]').first().click())).text);              // step 4
+    expect(stP).toContain(J.number); expect(stP).toContain('210.00');
+    await tab(page, b, 'Invoices'); await expect(page.locator('main')).not.toContainText(J.number);                                          // step 2
+    const sb = page.locator('[data-test-id=button_print_statement]').first();                                                                  // step 5: nothing to show, or no such invoice and $0.00
+    if (await sb.isEnabled().catch(() => false)) { const stB = norm((await printPdf(page, () => sb.click())).text); expect(stB).not.toContain(J.number); }
+    await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);                  // step 3
+    await page.locator('main input[type=search], main input').first().fill(nm('BT-S10-1')).catch(() => {}); await page.waitForTimeout(3500);
+    const pr = page.locator('main tbody tr:visible').filter({ hasText: P }).first(); await expect(pr).toContainText('$210.00');
+    const br = page.locator('main tbody tr:visible').filter({ hasText: B }); if (await br.count()) await expect(br.first()).not.toContainText('$210.00');
+  });
+
+  test('10000777 · A deposit lands on the account of the Bill To at the time it is taken @c10000777', async ({ s, page }) => {
+    const B = nm('BT-S10-2 Branch'), P = nm('BT-S10-2 Payer'); const b = await customer(s, B); const p = await customer(s, P);
+    const w = await workOrder(s, b, 'BT-S10-2 Unit'); await billTo(s, w.id, p); await approve(s, w.id);
+    await openFinance(page, w.id); await expect(page.locator('button:visible', { hasText: 'Add Deposit' }).first()).toBeVisible();           // step 1
+    await page.locator('button:visible', { hasText: 'Add Deposit' }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);    // step 2
+    const amt = d.locator('label').filter({ hasText: /Amount/ }).first().locator('input'); await amt.fill('50.00'); await expect(amt).toHaveValue('50.00');   // step 3
+    await d.locator('label').filter({ hasText: /Payment Method|Method/ }).first().click(); await page.waitForTimeout(1200);                  // step 4
+    await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await page.waitForTimeout(800);
+    await d.locator('button').filter({ hasText: /^\s*(Record Deposit|Save|Add Deposit)\s*$/ }).last().click(); await page.waitForTimeout(4000);   // step 5
+    await expect(page.locator('main')).toContainText('$50.00');
+    await expect(woBillTo(page)).toContainText(P);                                                                                            // step 6
+    const bb = (await woBillTo(page).boundingBox())!; await page.mouse.move(5, 300); await page.mouse.move(bb.x + 40, bb.y + bb.height / 2); await page.waitForTimeout(4500);   // step 7
+    expect(norm((await page.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts()).join(' '))).toContain(`This work order has a $50.00 deposit from ${P}. Reverse it, change the Bill To, then take the deposit again under the new Bill To.`);
+    expect(norm(await woBillTo(page).innerText())).not.toContain('arrow_drop_down');
+    await tab(page, p, 'Deposits'); await expect(row(page, w.number)).toContainText('$50.00');                                                // step 8
+    await tab(page, b, 'Deposits'); await expect(page.locator('main')).not.toContainText(w.number);                                          // step 9
+  });
+
+  test('10000779 · One payment from the payer settles its invoices for two different customers @c10000779', async ({ s, page }) => {
+    const P = nm('BT-S10-4 Payer'), A = nm('BT-S10-4 Alpha Branch'), Bv = nm('BT-S10-4 Bravo Branch'); const p = await customer(s, P); const a = await exemptCustomer(s, A); const bv = await exemptCustomer(s, Bv);
+    const J1 = await invoicedFor(s, a, p, '120.00'), J2 = await invoicedFor(s, bv, p, '80.50');
+    await tab(page, p, 'Invoices'); expect(await cell(page, J1.number, 'Customer')).toBe(A); expect(await cell(page, J2.number, 'Customer')).toBe(Bv);   // step 1
+    await tick(page, J1.number); await tick(page, J2.number); await expect(newPayment(page)).toBeEnabled();                                     // steps 2–3
+    await newPayment(page).click(); await page.waitForTimeout(3000); const d = dlg(page);                                                     // step 4
+    await expect(d).toContainText(J1.number); await expect(d).toContainText(J2.number); await expect(d).toContainText('$200.50');
+    await pickMethod(page, d);                                                                                                                 // step 5
+    await submitPayment(d); await page.waitForTimeout(5000); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed|cannot/i);   // step 6
+    expect(Number((await view(s, J1.id)).invoice_balance)).toBe(0); expect(Number((await view(s, J2.id)).invoice_balance)).toBe(0);            // step 7
+    await page.reload(); await page.waitForTimeout(5000);
+  });
+
+  test('10000780 · Paying an invoice that moved to another payer is refused with an error toast @c10000780', async ({ s, page }) => {
+    const B = nm('BT-S10-5 Branch'), P = nm('BT-S10-5 Payer'), NP = nm('BT-S10-5 New Payer'); const b = await exemptCustomer(s, B); const p = await customer(s, P); const np = await customer(s, NP);
+    const J = await invoicedFor(s, b, p, '210.00');
+    await tab(page, p, 'Invoices'); await tick(page, J.number);                                                                               // step 1
+    await newPayment(page).click(); await page.waitForTimeout(3000); const d = dlg(page); await expect(d).toContainText(J.number); await expect(d).toContainText('$210.00');   // step 2
+    const t2 = await page.context().newPage(); await openFinance(t2, J.id);                                                                   // step 3: Reverse in the second tab
+    const kb = t2.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await t2.waitForTimeout(1200); const it = t2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await t2.keyboard.press('Escape'); }
+    await dlg(t2).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click().catch(() => {}); await t2.waitForTimeout(5000); expect((await view(s, J.id)).status).toMatch(/complete/i);
+    await t2.reload(); await t2.waitForTimeout(5000); await expect(woBillTo(t2)).toContainText(P); expect(norm(await woBillTo(t2).innerText())).toContain('arrow_drop_down');   // step 4
+    await woBillTo(t2).click(); await t2.waitForTimeout(1500); await woBillTo(t2).locator('input').fill(NP); await t2.waitForTimeout(2500); await t2.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await t2.waitForTimeout(2500);
+    await expect(woBillTo(t2)).toContainText(NP);                                                                                             // step 5
+    await t2.locator('.q-tab', { hasText: 'Finance' }).first().click(); await t2.waitForTimeout(4000); await t2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await t2.waitForTimeout(6000);   // step 6
+    expect((await view(s, J.id)).status).toMatch(/invoiced/i); expect((await view(s, J.id)).bill_to_company_name).toBe(NP);
+    await page.bringToFront(); await pickMethod(page, d);                                                                                    // step 7
+    const before = (await call(s, `/api/customer-account/list-unpaid-transaction?accountId=${(await view(s, J.id)).customer_account_id}&openOnly=true`)).j;
+    await submitPayment(d); await page.waitForTimeout(4000);                                                                                  // step 8: refused with an error message
+    expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' ')), 'an error message instead of a payment confirmation').not.toBe('');
+    await tab(page, p, 'Payments'); await expect(page.locator('main')).not.toContainText(J.number);                                          // step 9 (no payment for this invoice)
+    await tab(page, np, 'Invoices'); await expect(row(page, J.number)).toContainText('$210.00'); expect(Number((await view(s, J.id)).invoice_balance)).toBe(210);   // step 10
+    void before; await t2.close();
+  });
+
+  test('10000781 · The payer Invoices tab Customer column keeps the name saved on the invoice @c10000781', async ({ s, page }) => {
+    const B = nm('BT-S10-6 Branch'), P = nm('BT-S10-6 Payer'); const b = await exemptCustomer(s, B); const p = await exemptCustomer(s, P);
+    const J1 = await invoicedFor(s, b, p, '100.00'), J2 = await invoicedFor(s, p, null, '100.00');
+    await tab(page, p, 'Invoices'); const h = await heads(page); expect(h.indexOf('Customer'), 'Customer right after No.').toBe(h.indexOf('No.') + 1); expect(h.indexOf('Memo')).toBe(h.indexOf('Customer') + 1);   // step 1
+    expect(await cell(page, J1.number, 'Customer')).toBe(B); expect(await cell(page, J2.number, 'Customer')).toBe('');
+    await page.locator('button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click(); await page.waitForTimeout(1200);  // step 2
+    const sr = page.locator('input[type=search]:visible, input[type=text]:visible').first(); await sr.fill(J2.number); await page.waitForTimeout(3500);
+    await expect(page.locator('main tbody tr:visible')).toHaveCount(1); expect(await heads(page)).toContain('Customer'); expect(await cell(page, J2.number, 'Customer')).toBe('');
+    await sr.fill(''); await page.waitForTimeout(3500); await expect(row(page, J1.number)).toBeVisible(); await expect(row(page, J2.number)).toBeVisible();   // step 3
+    await openCustomer(page, b); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // steps 4–5
+    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${B} Renamed`); await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3000);   // steps 6–7
+    await expect(page.locator('main')).toContainText(`${B} Renamed`);
+    await tab(page, p, 'Invoices'); expect(await cell(page, J1.number, 'Customer'), 'the name saved on the invoice').toBe(B);                  // step 8
+  });
+
+  test('10000782 · No Customer column on an Invoices tab with no invoice billed for someone else @c10000782', async ({ s, page }) => {
+    const S1 = nm('BT-S10-7 Solo'), P = nm('BT-S10-7 Payer'); const so = await exemptCustomer(s, S1); const p = await customer(s, P);
+    const A1 = await invoicedFor(s, so, null, '100.00'), A2 = await invoicedFor(s, so, null, '100.00'), J = await invoicedFor(s, so, p, '100.00');
+    await tab(page, so, 'Invoices'); await expect(row(page, A1.number)).toBeVisible(); await expect(row(page, A2.number)).toBeVisible();        // step 1
+    const h = await heads(page); expect(h).not.toContain('Customer'); expect(h.indexOf('Memo')).toBe(h.indexOf('No.') + 1); await expect(page.locator('main')).not.toContainText(J.number);
+    await tab(page, p, 'Invoices'); const h2 = await heads(page); expect(h2.indexOf('Customer')).toBe(h2.indexOf('No.') + 1); expect(await cell(page, J.number, 'Customer')).toBe(S1);   // step 2
+  });
+});

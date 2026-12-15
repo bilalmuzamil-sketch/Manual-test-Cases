@@ -155,7 +155,7 @@ test.describe('04 · Authorizer list when someone else pays', () => {
 
   test('10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast @c10001733', async ({ s, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const C = nm('BT-S4-8 Northern Plains Heavy Truck and Trailer Repair Services West'); const P = `BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest`;
+    const C = nm('BT-S4-8 Northern Plains Heavy Truck and Trailer Repair Services West'); const P = `BT-S4-8 O'Neil & "Fleet" < > NorthernPlainsHeavyTruckandTrailerRepairServicesWest ${nm('').trim()}`;   // run stamp at the end: names must be unique
     const cid = await customer(s, C); const LONG = 'Maximilianbartholomewjohnsonwilliams'; await authorizer(s, cid, LONG, 'BT-S4-8');
     const pid = await customer(s, P); await authorizer(s, pid, 'BT-S4-8', 'Bert');
     const W = await workOrder(s, cid, 'BT-S4-8 Unit'); await billTo(s, W.id, pid); await approve(s, W.id); await deposit(s, W.id, 10);
