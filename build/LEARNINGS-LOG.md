@@ -1613,3 +1613,8 @@
 ## L0863 — 2026-12-15 — Slack: give the exact message permalink (Rule 141 amendment); read the thread before saying a message is or is not there
 - The Dipesh draft (Dr0CSV3PTPD2) ended up as a reply in his thread: https://shopview.slack.com/archives/C0CMD090CSH/p1797333238460319?thread_ts=1797315273.577459&cid=C0CMD090CSH. I had told the QA lead it "was not in the drafts" without reading the thread — wrong. Permalink of a reply = /archives/<C>/p<ts without dot>?thread_ts=<parent ts>&cid=<C>.
 - #slack #permalink #rule-141 → L0861
+
+## L0864 — 2026-12-15 — The detached e2e queue can die silently: every check-in confirms it is alive first
+- queue5 (setsid nohup) stopped at 10:47 mid-step (s17) with no error line; nothing ran for ~50 min until the check-in noticed. Restarted as e2e_queue6.sh from the first step with no "done" line (header + exports copied).
+- Check-ins now begin with `ps -eo cmd | grep "[p]laywright test"`; dead + no final marker ⇒ rebuild from the first unfinished step and restart.
+- #playwright #queue #rule-105 → L0857
