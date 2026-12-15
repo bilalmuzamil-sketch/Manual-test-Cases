@@ -1609,3 +1609,7 @@
 - QA lead: "make a rule to block the tickets and use the same method of splitting the comments based on passed/failed/blocked status and tag the people who can unblock us with complete details exactly the way we did in this ticket … permanent rule." → RULES-61-ONWARD.md rule 162, CLAUDE.md index row 162, skill 06 pointer.
 - `qa_comment_gate.py` now accepts "QA Status: Blocked", refuses a comment that mixes statuses, and requires an @mention + "Information needed" on a Blocked comment; `--selftest` (8 cases) is in selftest_workspace.py (38 passed / 4 pre-existing failures, unchanged).
 - #rule-162 #jira #blocked #qa-comment-gate → L0861
+
+## L0863 — 2026-12-15 — Slack: give the exact message permalink (Rule 141 amendment); read the thread before saying a message is or is not there
+- The Dipesh draft (Dr0CSV3PTPD2) ended up as a reply in his thread: https://shopview.slack.com/archives/C0CMD090CSH/p1797333238460319?thread_ts=1797315273.577459&cid=C0CMD090CSH. I had told the QA lead it "was not in the drafts" without reading the thread — wrong. Permalink of a reply = /archives/<C>/p<ts without dot>?thread_ts=<parent ts>&cid=<C>.
+- #slack #permalink #rule-141 → L0861

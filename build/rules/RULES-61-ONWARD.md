@@ -5695,3 +5695,15 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 10. Every comment still passes `python3 build/testing-tools/qa_comment_gate.py <comment.html>` (status line naming Passed / Failed / Blocked, site link, date, inline picture; a Blocked comment must carry at least one @mention and an "Information needed" list; a comment that mixes statuses is refused).
 
 **Worked example:** SV-14105, 15 Dec 2026 — comment 83734 "→ QA Status: Passed (checks 1 and 2)" (3 pictures) and comment 83735 "→ QA Status: Blocked (checks 3, 4 and 5)" (2 pictures, @Dipesh Changawala ×2, @Chris Ward + question 45), ticket → Blocked; test 587675 → Blocked at step 6. Extends Rules 154/155 (the Blocked status line is added to 154's Passed/Failed); holds 62/113/140 unchanged (this is a comment and a status move on an existing ticket, never a new ticket).
+
+---
+
+### AMENDMENT TO STANDING RULE 141 — A SLACK MESSAGE IS LINKED BY ITS OWN PERMALINK, READ LIVE (QA lead, 2026-12-15, permanent)
+
+**His words (15 Dec 2026):** *"I see the question for Dipesh on slack was posted by claude here: https://shopview.slack.com/archives/C0CMD090CSH/p1797333238460319?thread_ts=1797315273.577459&cid=C0CMD090CSH — You should always give me the correct link of the thread."*
+
+**What went wrong:** I created a Slack draft reply in Dipesh's thread, gave only the thread's parent link, and later said the draft "was not there" without reading the thread. It had been posted as a reply (p1797333238460319).
+
+1. Every Slack message I mention gets its own permalink: `https://shopview.slack.com/archives/<channel>/p<message ts without the dot>?thread_ts=<parent ts>&cid=<channel>` for a thread reply, `…/p<ts>` for a top-level message — never only the parent's link.
+2. Before saying whether a message, draft or reply is or is not in Slack, read the thread or channel LIVE (`slack_read_thread`) and quote what is there; never infer it from a tool's "Draft created" or from someone's not seeing it.
+3. After creating a draft, say plainly that it is a draft, give the thread link, and after it is sent give the message's own permalink read from the thread.
