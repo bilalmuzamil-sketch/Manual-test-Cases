@@ -219,3 +219,4 @@
 - Playwright queue: /tmp/claude-0/e2e_queue7.sh (started ~13:58 UTC under the Bash tool run_in_background, 2 h limit), remaining fixes then fix30–33, design (d1) last; ends with QUEUE7-DONE in /tmp/claude-0/q4.status.
 - 15 Dec 2026: QA lead named case 10006521 (test 587676) for a 114(c) Expected change: S16-E1 quote moved to PRD v34 wording (before/after in run62/rule153-1215/).
 - 15 Dec 2026 ~15:36 UTC: SV-14205 closed OBSOLETE on the QA lead's instruction; comment 83768 (QA Passed, 7 annotated pictures) now tags Dipesh (mention added to the same comment — no result changed).
+- 15 Dec 2026: QA lead chose to leave SV-14103 unlinked from SV-12319 (option B).
