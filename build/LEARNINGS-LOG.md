@@ -1638,3 +1638,11 @@
 - Part sale Add Part window changed (Part number / Save & close): 10000672's two parts are now added the way that window does (fixtures/parts.ts addPart(..., pick=false)); the split stays on screen.
 - Queue: portal contact settings must be exported in the same queue run as the portal spec (fix25 had only the second contact). Re-runs fix30–fix33 appended.
 - #playwright #delete-payer #reverse #portal → L0866
+
+## L0868 — 2026-12-15 — SV-14105 check 5 (portal cannot reach ShopView) tested with an agreed core outage
+- Nemanja took core on sv12289 (and qb1) offline 13:42–13:54 UTC on request (Slack group thread https://shopview.slack.com/archives/C0CSL88EQF5/p1797340274889149). Preparation: shop admin's portal deposit window open BEFORE the outage (shop Finance → Add Deposit → Collect In Portal → Continue online → "Choose a payment method" with "Continue to checkout"), all other testing paused (queue stopped, queue check-ins cancelled), ≤6 tries a minute.
+- Result: 32 tries while down → "Something went wrong, try again", no Stripe page; core health (sv12289api /api/health) went 503 → 401 at 13:54:13 and the next try opened Stripe checkout; no deposit on the work order. Script: e2e/tests/zz-coredown.spec.ts (one-off, BT_COREDOWN=1, control files /tmp/claude-0/coredown/{down,up}); evidence run62/ev/coredown-1215/.
+- Recorded: SV-14105 comments 83734 (Passed, checks 1, 2, 5) and 83735 (Blocked, check 3 only; check 4 not tested by agreement with Dipesh), TMS 587677 Passed (result 99530), title prefix removed.
+- Trap: the core "back" signal can come before the person's Slack message — watching the health endpoint (503 → 401) avoids counting a post-recovery try as a "down" try.
+- Trap: screenshots written into the repo during a long test trip the Stop hook ("untracked files") on every turn — auto-commit them in a background loop while the test runs.
+- #portal #sv-14105 #outage → L0867

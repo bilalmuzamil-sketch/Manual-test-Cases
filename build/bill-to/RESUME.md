@@ -212,3 +212,8 @@
 - Status page refreshed (tests v8, tickets v5).
 - Next: nothing queued for Bill To on qb1; portal tests run when the portal build has S16. Hourly checks stay OFF until the QA lead asks.
 - 16:05 UTC (L0849): the five portal tests were run on today's portal: 587673 Failed (SV-14102), 587674 Failed (SV-14101), 587675 Failed (SV-14105), 587676 + 587677 Blocked (SV-14105). Re-test all five when those tickets move to Ready for QA.
+
+
+## 15 Dec 2026 ~14:00 UTC
+- SV-14105 check 5 PASSED with Nemanja's core outage (L0868); comments 83734/83735 updated; TMS 587677 Passed (99530). Ticket stays Blocked only on check 3 (Chris, Q45 in his sheet). Check 4 (Interac) not tested by agreement with Dipesh; test 587676 still Blocked pending the QA lead's choice (Skipped vs Blocked).
+- Playwright queue: /tmp/claude-0/e2e_queue7.sh (started ~13:58 UTC under the Bash tool run_in_background, 2 h limit), remaining fixes then fix30–33, design (d1) last; ends with QUEUE7-DONE in /tmp/claude-0/q4.status.

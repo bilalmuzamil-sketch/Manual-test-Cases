@@ -1,0 +1,7 @@
+Passed on sv12289 and portal-1 (build v26.50.1-896bd82), 15 Dec 2026, with ShopView taken offline by Nemanja from 13:42 to 13:54 UTC.
+- The test's point holds: while the portal could not reach ShopView, the deposit was refused with "Something went wrong, try again" and no card was charged.
+- Step 1: The portal payment window for the $25.00 deposit opened → Passed (Screenshot 1)
+- Step 2: 32 tries while ShopView was offline; every one showed "Something went wrong, try again" and no card page opened, so no card could be charged → Passed (Screenshot 2)
+- Step 3: After ShopView was back, work order S12289-20781's Finance tab shows no deposit → Passed (Screenshot 4)
+- Note: the payment window was opened from the shop's "Collect In Portal" (the shop admin's portal deposit window), as Nemanja set the test up, instead of a deposit link in a second browser; the refusal comes at the same "Continue to checkout" step. Once ShopView was back, the same click opened the card page (Screenshot 3).
+- Ticket: https://shopview.atlassian.net/browse/SV-14105 (Blocked only on check 3, the refund email question to Chris).
