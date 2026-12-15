@@ -136,7 +136,8 @@ test.describe('22 · What must not change', () => {
   });
 
   test('10005353 · Sales by Representative names the customer the work was for when another pays @c10005353', async ({ s, page }) => {
-    const me = (await call(s, '/api/auth/me')).j?.data; const uid = me?.id || me?.user_id || me?.details?.user_id; const rep = { sales_representatives: [{ side: 'primary', user_id: uid }] };
+    const em = (process.env.BT_REP_EMAIL || 'admin@shopview.com').toLowerCase(); const st = (await call(s, '/api/staff?limit=50&search=' + encodeURIComponent(em))).j?.data; const row = (st?.collection || st || []).find((x: any) => String(x.email).toLowerCase() === em);   // the quick-login admin as sales representative (seed20.mjs)
+    expect(row, 'a staff member to be the sales representative').toBeTruthy(); const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
     const B = nm('BT-REG-12 Branch'), P = nm('BT-REG-12 Payer'); const b = await plain(s, B, rep); const p = await plain(s, P);
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-12 Unit')); await partLine(s, W.id); await completeLines(s, W.id); await billTo(s, W.id, p);
     await openFinance(page, W.id); await expect(ci(page)).toBeVisible();                                                                         // step 1
