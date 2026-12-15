@@ -1,0 +1,256 @@
+// 24 · Design — how it looks — TMS run 62 section of the same name. One test per manual case, TMS case id FIRST, title marked "(design)".
+// Every case PASSED by hand on the QA site (qb1, 9–14 Dec 2026, run62/s24*.mjs, sdF.mjs) before it was automated (Rule 115). Source: the Bill To
+// design (Claude design + PRD v31–v33 screens) quoted in each manual case, and Chris Ward's design rulings quoted there.
+// WHAT IS CHECKED (fixtures/design.ts): words, order, which element sits above/beside which, colour FAMILY from computed styles (blue/grey/black/red/
+// white), font weight, and that nothing wraps, overlaps or runs out of its box. "Looks like the attached picture" stays a human glance (README).
+import { test, expect } from '../fixtures/test.js';
+import { customer, setCustomer, contact, workOrder, partSale, billTo, call, nm } from '../fixtures/api.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, counterSale, paysFor, counters, norm } from '../fixtures/ui.js';
+import { rgb, isBlue, isLightBlue, isGrey, isDarkGrey, isBlackish, isWhite, weight, box, below, sameLine, leftOf, inside, layoutProblems, viewport } from '../fixtures/design.js';
+import { asUser, go } from '../fixtures/roles.js';
+import { APP } from '../fixtures/boot.js';
+import type { Page } from 'playwright/test';
+
+const BT = woBillTo;
+const fld = (page: Page, label: string) => dlg(page).locator('label').filter({ hasText: new RegExp('^\\s*(\\$\\s*)?' + label) }).first();
+const HELP = "New work orders and part sales bill to this customer. Existing ones don't change.";
+const help = (page: Page) => dlg(page).getByText(HELP).first();
+const items = (page: Page) => page.locator('.q-menu:visible .q-item');
+async function settle(page: Page) { for (let i = 0; i < 20; i++) { if (!(await dlg(page).locator('.q-spinner, .q-btn--loading').count().catch(() => 0))) break; await page.waitForTimeout(500); } await page.waitForTimeout(800); }
+async function newCustomer(page: Page) { await page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(2500); await page.getByRole('button', { name: /new customer/i }).first().click(); await page.waitForTimeout(1500); await settle(page); await expect(dlg(page)).toContainText(/New Customer/); }
+async function openEdit(page: Page, id?: string) { if (id) await openCustomer(page, id); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(1500); await settle(page); await expect(dlg(page)).toContainText('Edit Customer'); }
+const order = (page: Page) => dlg(page).locator('label').evaluateAll((es) => es.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
+function expectPlace(o: string[]) {
+  const i = o.findIndex((t) => /^Bill Invoices To/.test(t)), cl = o.findIndex((t) => /Credit Limit/.test(t)), sr = o.findIndex((t) => /^Sales Representative/.test(t)), co = o.findIndex((t) => /^Country|State\/Province/.test(t));
+  expect(i, 'Bill Invoices To is in the window').toBeGreaterThan(-1);
+  if (cl > -1) expect(i, 'directly under Credit Limit').toBe(cl + 1); else expect(i, 'directly under the State/Province and Country row').toBeGreaterThan(co);
+  if (sr > -1) expect(sr, 'Sales Representative directly under it').toBe(i + 1);
+}
+const card = (q: Page) => q.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]');
+const custCard = (q: Page) => q.locator('main').getByText('IBS', { exact: true }).first().locator('xpath=ancestor::div[contains(@class,"q-card") or contains(@class,"card")][1]');
+async function payer(s: any, base: string) { const P = nm(`${base} Payer`), B = nm(`${base} Branch`); const p = await customer(s, P); const b = await customer(s, B, p); return { P, B, p, b }; }
+
+test.describe('24 · Design — how it looks', () => {
+
+  // ---------------- New Customer / Edit Customer ----------------
+  test('10005355 · Design: New Customer shows Bill Invoices To in its place, reading This customer (design) @c10005355', async ({ page }) => {
+    await viewport(page, 1440); await newCustomer(page);                                                                                       // step 1
+    const f = fld(page, 'Bill Invoices To'); await expect(f).toContainText(/This customer/i); expect(norm(await f.innerText())).toContain('arrow_drop_down');
+    const fb = await box(f), db = await box(dlg(page).locator('.q-card').first()); expect(fb.width, 'full-width field').toBeGreaterThan(db.width * 0.8);
+    expectPlace(await order(page)); await expect(help(page), 'no help line in New Customer').toHaveCount(0);
+    await expect(dlg(page).getByRole('textbox', { name: 'Address 2', exact: true }), 'no Address 2 field').toHaveCount(0);
+    await expect(fld(page, 'Address 1').locator('button, i').filter({ hasText: /^add$/ }).first(), 'a + at Address 1').toBeVisible();
+    const before = await order(page); await viewport(page, 1536);                                                                             // step 2
+    expect(await order(page), 'same field order').toEqual(before); expect(await layoutProblems(dlg(page)), 'nothing wraps, overlaps or is cut off').toEqual([]);
+  });
+
+  test('10005356 · Design: New Customer Bill Invoices To list shows the typed name first (design) @c10005356', async ({ page }) => {
+    await viewport(page, 1440); await newCustomer(page); const N = nm('Lone Star Fleet Services');                                             // step 1
+    await fld(page, 'Name').locator('input').fill(N); await expect(fld(page, 'Name').locator('input')).toHaveValue(N);                         // step 2
+    await fld(page, 'Bill Invoices To').click(); await page.waitForTimeout(2000); const it = items(page);                                      // step 3
+    await expect(it.first()).toHaveText(new RegExp(`^\\s*${N.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)\\s*$`));
+    expect(isBlue(await rgb(it.first())), 'first row: blue text').toBeTruthy(); expect(isLightBlue(await rgb(it.first(), 'background-color')), 'on light blue').toBeTruthy();
+    const rest = (await it.allInnerTexts()).slice(1).map(norm).filter(Boolean); expect(rest.length).toBeGreaterThan(3);
+    const az = rest.map((x) => x.toLowerCase()); expect(az.every((x, i) => i === 0 || az[i - 1].localeCompare(x) <= 0), 'other customers A to Z').toBeTruthy();
+    expect(isBlackish(await rgb(it.nth(1))), 'black text').toBeTruthy(); expect(isWhite(await rgb(it.nth(1), 'background-color')), 'on white').toBeTruthy();
+    const mb = await box(page.locator('.q-menu:visible').last()), fb = await box(fld(page, 'Bill Invoices To')); expect(mb.y >= fb.y + fb.height - 2 || mb.y + mb.height <= fb.y + 2, 'the list opens under the field (or above when no room)').toBeTruthy();
+  });
+
+  test('10005357 · Design: Typing in Bill Invoices To narrows the list, this customer stays first (design) @c10005357', async ({ s, page }) => {
+    const O = nm('BT-D-3 A & J Truck & Trailer Repair'); await customer(s, O); await viewport(page, 1440); await newCustomer(page);              // step 1
+    const N = nm('BT-D-3 New'); await fld(page, 'Name').locator('input').fill(N); await expect(fld(page, 'Name').locator('input')).toHaveValue(N);   // step 2
+    await fld(page, 'Bill Invoices To').click(); await page.waitForTimeout(1800); await expect(page.locator('.q-menu:visible')).toBeVisible();    // step 3
+    await fld(page, 'Bill Invoices To').locator('input').fill(O); await page.waitForTimeout(2800); const t = (await items(page).allInnerTexts()).map(norm);   // step 4
+    expect(t).toHaveLength(2); expect(t[0]).toMatch(/\(this customer\)$/); expect(t[1]).toBe(O);
+    await items(page).filter({ hasText: O }).first().click(); await page.waitForTimeout(1200);                                                // step 5
+    await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(fld(page, 'Bill Invoices To')).toContainText(O); await expect(dlg(page)).toContainText('New Customer');
+  });
+
+  test('10005358 · Design: Edit Customer shows the saved Bill Invoices To and its help line (design) @c10005358', async ({ s, page }) => {
+    const P = nm('BT-D-4 Payer'), C = nm('BT-D-4 Customer'); const p = await customer(s, P); const c = await customer(s, C, p, { address_2: 'Apt. 891' }); await setCustomer(s, c, C, { address_2: 'Apt. 891', default_bill_to_company_id: p });
+    await viewport(page, 1440); await openEdit(page, c);                                                                                       // step 1
+    await expect(fld(page, 'Bill Invoices To')).toContainText(P); expectPlace(await order(page));
+    const h = help(page); await expect(h).toBeVisible(); expect(await below(h, fld(page, 'Bill Invoices To')), 'directly under the field').toBeTruthy(); expect(isGrey(await rgb(h)), 'grey').toBeTruthy();
+    const a2 = dlg(page).getByRole('textbox', { name: 'Address 2', exact: true }); await expect(a2).toHaveValue('Apt. 891');
+    await expect(fld(page, 'Address 2').locator('button, i').filter({ hasText: /^(close|cancel|clear)$/ }).first(), 'an x at Address 2').toBeVisible();
+    const pos = async () => [await box(fld(page, 'Bill Invoices To')), await box(h)].map((b) => Math.round(b.x)); const before = await pos(); await viewport(page, 1536);   // step 2
+    expect(await layoutProblems(dlg(page))).toEqual([]); expect((await pos()).length).toBe(before.length);
+  });
+
+  test('10005359 · Design: Edit Customer list keeps the current pick in its A to Z place (design) @c10005359', async ({ s, page }) => {
+    const { P, B, b } = await payer(s, 'BT-D-5'); await viewport(page, 1440); await openEdit(page, b);                                          // step 1
+    await fld(page, 'Bill Invoices To').click(); await page.waitForTimeout(2000); const it = items(page);                                     // step 2
+    await expect(it.first()).toHaveText(new RegExp(`${B.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)`));
+    let row = it.filter({ hasText: P }).first(); for (let i = 0; i < 30 && !(await row.count()); i++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(300); row = it.filter({ hasText: P }).first(); }
+    await expect(row).toBeVisible(); expect((await it.allInnerTexts()).map(norm).indexOf(P), 'not moved to the top').toBeGreaterThan(1);
+    expect(isBlue(await rgb(row)), 'highlighted: blue text').toBeTruthy(); expect(isLightBlue(await rgb(row, 'background-color')), 'light blue background').toBeTruthy();
+    await fld(page, 'Bill Invoices To').locator('input').fill('Vald'); await page.waitForTimeout(2800); const t = (await it.allInnerTexts()).map(norm);   // step 3
+    expect(t[0]).toMatch(/\(this customer\)$/); const az = t.slice(1).map((x) => x.toLowerCase()); expect(az.every((x, i) => i === 0 || az[i - 1].localeCompare(x) <= 0)).toBeTruthy();
+  });
+
+  test('10005360 · Design: Counter Sale customer\'s Edit Customer has no Bill Invoices To field (design) @c10005360', async ({ s, page }) => {
+    const cs = await counterSale(s); await viewport(page, 1440); await openEdit(page, cs.id);                                                  // step 1
+    await expect(fld(page, 'Bill Invoices To')).toHaveCount(0); await expect(help(page)).toHaveCount(0);
+    const fs = dlg(page).locator('.q-field:visible'); const n = await fs.count(); const gaps: number[] = [];
+    for (let i = 1; i < n; i++) { const a = await box(fs.nth(i - 1)), b = await box(fs.nth(i)); if (b.y > a.y + 4) gaps.push(Math.round(b.y - (a.y + a.height))); }
+    expect(Math.max(...gaps), 'no empty gap where the field would be').toBeLessThan(40);
+  });
+
+  // ---------------- customer card ----------------
+  test('10005361 · Design: Customer card shows the Bill Invoices To line with Change under IBS (design) @c10005361', async ({ s, page }) => {
+    const { P, b } = await payer(s, 'BT-D-7'); await viewport(page, 1440); await openCustomer(page, b);                                       // step 1
+    const lab = page.locator('main').getByText('Bill Invoices To', { exact: true }).first(), ibs = page.locator('main').getByText('IBS', { exact: true }).first(), addr = page.locator('main').getByText('Address', { exact: true }).first();
+    const name = page.locator('main').getByText(P, { exact: true }).first(), ch = page.locator('main').getByText('Change', { exact: true }).first();
+    expect(await below(lab, ibs), 'under IBS').toBeTruthy(); expect(await weight(lab), 'bold like Address').toBe(await weight(addr)); expect(await below(name, lab)).toBeTruthy();
+    expect(await below(ch, name), 'Change on its own line under the name').toBeTruthy(); expect(isBlue(await rgb(ch)), 'blue Change').toBeTruthy();
+    expect(await below(counters(page).first(), ch), 'Contacts and Assets below it').toBeTruthy();
+    await viewport(page, 1536); expect(await below(name, lab)).toBeTruthy(); expect(await below(ch, name)).toBeTruthy();                       // step 2
+  });
+
+  test('10005362 · Design: A customer that bills itself shows no Bill Invoices To line (design) @c10005362', async ({ s, page }) => {
+    const C = nm('BT-D-8 Customer'); const c = await customer(s, C); await openCustomer(page, c);                                            // step 1
+    await expect(page.locator('main').getByText('IBS', { exact: true }).first(), 'positive control: the card ends with IBS').toBeVisible(); await expect(counters(page).first()).toBeVisible();
+    await expect(page.locator('main').getByText('Bill Invoices To', { exact: true })).toHaveCount(0); await expect(page.locator('main').getByText('Change', { exact: true })).toHaveCount(0); await expect(paysFor(page)).toHaveCount(0);
+  });
+
+  test('10005363 · Design: Bill Invoices To window shows its help line, field and Save (design) @c10005363', async ({ s, page }) => {
+    const { P, B, b } = await payer(s, 'BT-D-9'); await openCustomer(page, b); await page.locator('main').getByText('Change', { exact: true }).first().click(); await page.waitForTimeout(2000);   // step 1
+    const d = dlg(page); await expect(d).toContainText('Bill Invoices To'); await expect(d.locator('i, button').filter({ hasText: /^close$/ }).first()).toBeVisible();
+    const h = d.getByText(`New work orders and part sales for ${B} will be billed to this customer. Existing ones don't change.`); await expect(h).toBeVisible(); expect(isGrey(await rgb(h))).toBeTruthy();
+    const f = d.locator('label').filter({ hasText: /^\s*Bill Invoices To/ }).first(); await expect(f).toContainText(P); expect(norm(await f.innerText())).toContain('arrow_drop_down');
+    const save = d.getByRole('button', { name: /^save$/i }); expect(isBlue(await rgb(save, 'background-color')), 'blue Save').toBeTruthy(); const sb = await box(save), cb = await box(d.locator('.q-card').first()); expect(sb.x + sb.width > cb.x + cb.width * 0.6, 'bottom right').toBeTruthy();
+  });
+
+  test('10005364 · Design: Pays for counter sits beside Contacts and Assets with a blue number (design) @c10005364', async ({ s, page }) => {
+    const { p } = await payer(s, 'BT-D-10'); await openCustomer(page, p);                                                                      // step 1
+    const lab = (t: string) => page.locator('main').getByText(t, { exact: true }).first(); const num = (t: string) => lab(t).locator('xpath=..').locator('div, span').filter({ hasText: /^\s*\d+\s*$/ }).last();
+    expect(await sameLine(lab('Contacts'), paysFor(page)) && await sameLine(lab('Assets'), paysFor(page)), 'one row').toBeTruthy();
+    await expect(num('Pays for')).toHaveText('1'); expect(isBlue(await rgb(num('Pays for'))), 'blue 1').toBeTruthy(); expect(isBlackish(await rgb(num('Contacts'))) && isBlackish(await rgb(num('Assets'))), 'black numbers').toBeTruthy();
+    expect(await inside(paysFor(page), custCard(page)), 'inside the card').toBeTruthy();
+  });
+
+  test('10005365 · Design: Pays for tooltip reads Customers billed to this customer by default (design) @c10005365', async ({ s, page }) => {
+    const { p } = await payer(s, 'BT-D-11'); await openCustomer(page, p); const pf = paysFor(page); const bb = await box(pf);                  // step 1
+    await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(3000);
+    const tip = page.locator('.q-tooltip:visible').first(); await expect(tip).toHaveText('Customers billed to this customer by default');
+    expect(isDarkGrey(await rgb(tip, 'background-color')), 'dark grey').toBeTruthy(); expect(isWhite(await rgb(tip)), 'white text').toBeTruthy(); expect(await below(tip, pf), 'directly under the counter').toBeTruthy();
+  });
+
+  test('10005366 · Design: Pays for window lists each customer as a link with Close (design) @c10005366', async ({ s, page }) => {
+    const { P, B, p } = await payer(s, 'BT-D-12'); await openCustomer(page, p); await paysFor(page).locator('xpath=..').click(); await page.waitForTimeout(2000);   // step 1
+    const d = dlg(page); await expect(d).toContainText(`${P} pays for`); await expect(d.locator('i, button').filter({ hasText: /^close$/ }).first()).toBeVisible();
+    const g = d.getByText(`These customers bill new work orders and part sales to ${P} by default.`); await expect(g).toBeVisible(); expect(isGrey(await rgb(g))).toBeTruthy();
+    const a = d.getByRole('link', { name: B }); await expect(a).toBeVisible(); expect(isBlue(await rgb(a))).toBeTruthy(); expect(await a.evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline');
+    expect(await a.evaluate((e) => !!e.closest('li'))).toBeTruthy();
+    const close = d.getByRole('button', { name: /^close$/i }); expect(isGrey(await rgb(close, 'background-color')) || isGrey(await rgb(close)), 'grey Close').toBeTruthy();
+  });
+
+  test('10005367 · Design: New Customer has no Bill Invoices To field without AP/AR access (design) @c10005367', async ({ s }) => {
+    await asUser(s, 'noapar', async (q) => { await go(q, '/customers'); await q.getByRole('button', { name: /new customer/i }).first().click(); await q.waitForTimeout(2500);   // step 1
+      const d = q.locator('.q-dialog:visible').last(); await expect(d).toContainText('New Customer'); await expect(d.locator('label').filter({ hasText: /^\s*Bill Invoices To/ })).toHaveCount(0);
+      const fs = d.locator('.q-field:visible'); const n = await fs.count(); const gaps: number[] = []; for (let i = 1; i < n; i++) { const a = await box(fs.nth(i - 1)), b = await box(fs.nth(i)); if (b.y > a.y + 4) gaps.push(Math.round(b.y - (a.y + a.height))); }
+      expect(Math.max(...gaps), 'no empty gap').toBeLessThan(40); });
+  });
+
+  test('10005368 · Design: Card shows Bill Invoices To without Change for a user without AP/AR (design) @c10005368', async ({ s }) => {
+    const { P, b } = await payer(s, 'BT-D-14');
+    await asUser(s, 'noapar', async (q) => { await go(q, `/customers/${b}`); await expect(q.locator('main').getByText('Bill Invoices To', { exact: true }).first()).toBeVisible();   // step 1
+      await expect(q.locator('main')).toContainText(P); await expect(q.locator('main').getByText('Change', { exact: true })).toHaveCount(0);
+      await q.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await q.waitForTimeout(3000); const d = q.locator('.q-dialog:visible').last();   // step 2
+      await expect(d).toContainText('Edit Customer'); await expect(d.locator('label').filter({ hasText: /^\s*Bill Invoices To/ })).toHaveCount(0); await expect(d.getByText(HELP)).toHaveCount(0); });
+  });
+
+  for (const [cid, base, title] of [['10005369', 'BT-D-15', 'Customer page on a phone shows Bill Invoices To and Change'], ['10005370', 'BT-D-16', 'Payer\'s page on a phone shows its own Bill Invoices To and Pays for']] as const) {
+    test(`${cid} · Design: ${title} (design) @c${cid}`, async ({ s }) => {
+      let id: string, shown: string;
+      if (cid === '10005369') { const x = await payer(s, base); id = x.b; shown = x.P; }
+      else { const H = nm(`${base} Head Office`), P = nm(`${base} Payer`), B = nm(`${base} Branch`); const h = await customer(s, H); const p = await customer(s, P, h); await customer(s, B, p); id = p; shown = H; }
+      const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+      try { await q.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);                          // step 1
+        const lab = q.getByText('Bill Invoices To', { exact: true }).first(), name = q.getByText(shown, { exact: true }).first(), ch = q.getByText('Change', { exact: true }).first();
+        expect(await below(lab, q.getByText('IBS', { exact: true }).first()), 'under IBS').toBeTruthy(); expect(await weight(lab)).toBeGreaterThanOrEqual(600);
+        expect(await sameLine(name, ch), 'name and Change on one line').toBeTruthy(); expect(isBlue(await rgb(ch))).toBeTruthy();
+        if (cid === '10005370') { const pf = q.locator('text=/Pays for/').first(); await expect(pf).toBeVisible(); const n = pf.locator('xpath=..').locator('div, span').filter({ hasText: /^\s*1\s*$/ }).last(); expect(isBlue(await rgb(n)), 'blue 1').toBeTruthy(); }
+      } finally { await ctx.close(); }
+    });
+  }
+
+  // ---------------- work order / part sale card ----------------
+  test('10005371 · Design: Work order Customer card shows Bill To This customer under Authorizer (design) @c10005371', async ({ s, page }) => {
+    const C = nm('BT-D-17 Customer'); const c = await customer(s, C); const W = await workOrder(s, c, 'BT-D-17 Unit'); await openJob(page, W.id);   // step 1
+    const t = norm(await card(page).innerText()); const at = (w: string) => t.indexOf(w); expect(at('Contact') < at('Phone') && at('Phone') < at('Authorizer') && at('Authorizer') < at('Bill To'), 'Contact, Phone, Authorizer, Bill To').toBeTruthy();
+    const lab = card(page).getByText('Bill To', { exact: true }).first(), authLab = card(page).getByText('Authorizer', { exact: true }).first(); expect(isGrey(await rgb(lab)), 'small grey label').toBeTruthy();
+    expect(await lab.evaluate((e) => getComputedStyle(e).fontSize)).toBe(await authLab.evaluate((e) => getComputedStyle(e).fontSize));
+    await expect(BT(page)).toContainText(/This customer/i); const bd = await BT(page).evaluate((e) => getComputedStyle(e.querySelector('.q-field__control') || e).borderStyle); expect(bd, 'no border at rest').toMatch(/none|hidden/);
+  });
+
+  test('10005372 · Design: Bill To search keeps this customer first and never shows an empty list (design) @c10005372', async ({ s, page }) => {
+    const C = nm('BT-D-18 Customer'); const c = await customer(s, C); const cs = await counterSale(s); const W = await workOrder(s, c, 'BT-D-18 Unit'); await openJob(page, W.id);
+    await BT(page).click(); await page.waitForTimeout(2000); await expect(page.locator('.q-menu:visible')).toBeVisible();                       // step 1
+    await BT(page).locator('input').fill('Vald'); await page.waitForTimeout(2800); let t = (await items(page).allInnerTexts()).map(norm);       // step 2
+    expect(t[0]).toBe(`${C} (this customer)`); const az = t.slice(1).map((x) => x.toLowerCase()); expect(az.every((x, i) => i === 0 || az[i - 1].localeCompare(x) <= 0)).toBeTruthy();
+    await BT(page).locator('input').fill('zzqx'); await page.waitForTimeout(2800); t = (await items(page).allInnerTexts()).map(norm); expect(t).toEqual([`${C} (this customer)`]);   // step 3
+    await expect(page.locator('.q-menu:visible')).not.toContainText(/no results|no data|nothing/i);
+    await BT(page).locator('input').fill(cs.name); await page.waitForTimeout(2800); t = (await items(page).allInnerTexts()).map(norm); expect(t).toEqual([`${C} (this customer)`]);   // step 4
+  });
+
+  test('10005373 · Design: Picking a Bill To saves at once with no message (design) @c10005373', async ({ s, page }) => {
+    const C = nm('BT-D-19 Customer'), P = nm('BT-D-19 Payer'); const c = await customer(s, C); await customer(s, P); const W = await workOrder(s, c, 'BT-D-19 Unit'); await openJob(page, W.id);
+    const head = norm(await page.locator('main .q-card').first().innerText());
+    await BT(page).click(); await page.waitForTimeout(1800); await expect(page.locator('.q-menu:visible')).toBeVisible();                       // step 1
+    await BT(page).locator('input').fill(P); await page.waitForTimeout(2500); await items(page).filter({ hasText: P }).first().click(); await page.waitForTimeout(1500);   // step 2
+    await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(page.locator('.q-notification:visible'), 'no message and no toast').toHaveCount(0); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
+    await expect(BT(page)).toContainText(P); expect(norm(await page.locator('main .q-card').first().innerText()), 'nothing added to the header').toBe(head);
+  });
+
+  test('10005374 · Design: Authorizer list shows each contact\'s customer on a second line (design) @c10005374', async ({ s, page }) => {
+    const C = nm('BT-D-20 Customer'), P = nm('BT-D-20 Payer'); const c = await customer(s, C); const p = await customer(s, P);
+    await contact(s, c, 'Ann', 'BT-D-20'); await contact(s, c, 'Bob', 'BT-D-20'); await contact(s, p, 'Pat', 'BT-D-20 Payer');
+    const W = await workOrder(s, c, 'BT-D-20 Unit'); await billTo(s, W.id, p); await openJob(page, W.id);
+    const af = card(page).locator('label').filter({ hasText: /^\s*Authorizer/ }).first(); await af.click(); await page.waitForTimeout(2000);   // step 1
+    const it = items(page); await expect(it.first()).toHaveText(/^\s*No authorizer\s*$/);
+    const row = it.filter({ hasText: 'Ann BT-D-20' }).first(); const sub = row.locator('.q-item__label--caption, .q-item__label').filter({ hasText: C }).last(); await expect(sub).toBeVisible();
+    expect(await below(sub, row.getByText('Ann BT-D-20').first()), 'the customer on a second line').toBeTruthy(); expect(isGrey(await rgb(sub)), 'smaller grey text').toBeTruthy();
+    await page.mouse.wheel(0, 2000); await page.waitForTimeout(800); const t = (await it.allInnerTexts()).map(norm);                          // step 2
+    expect(t[t.length - 1]).toContain('Pat BT-D-20 Payer'); expect(t[t.length - 1]).toContain(P);
+  });
+
+  test('10005375 · Design: Authorizer list has one line per contact when the customer pays (design) @c10005375', async ({ s, page }) => {
+    const C = nm('BT-D-21 Customer'); const c = await customer(s, C); await contact(s, c, 'Ann', 'BT-D-21'); const W = await workOrder(s, c, 'BT-D-21 Unit'); await openJob(page, W.id);
+    await card(page).locator('label').filter({ hasText: /^\s*Authorizer/ }).first().click(); await page.waitForTimeout(2000);                 // step 1
+    const t = (await items(page).allInnerTexts()).map((x) => x.trim()); expect(t[0]).toMatch(/^No authorizer$/); for (const x of t) expect(x, 'one line, no customer name under it').not.toContain(C);
+  });
+
+  test('10005376 · Design: Part sale Customer card shows Bill To under Authorizer (design) @c10005376', async ({ s, page }) => {
+    const C = nm('BT-D-22 Customer'), P = nm('BT-D-22 Payer'); const c = await customer(s, C); const p = await customer(s, P); const PS = await partSale(s, c); await billTo(s, PS.id, p);
+    await openJob(page, PS.id, true); const t = norm(await card(page).innerText()); const at = (w: string) => t.indexOf(w);                   // step 1
+    expect(at('Contact') < at('Phone') && at('Phone') < at('Authorizer') && at('Authorizer') < at('Bill To')).toBeTruthy(); await expect(BT(page)).toContainText(P);
+    expect(isGrey(await rgb(card(page).getByText('Bill To', { exact: true }).first())), 'grey label like a work order').toBeTruthy();
+  });
+
+  test('10005377 · Design: New Work Order window has no Bill To (design) @c10005377', async ({ s, page }) => {
+    const B = nm('BT-D-23 Branch'); const b = await customer(s, B, await customer(s, nm('BT-D-23 Payer')));
+    await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000); await page.locator('[data-test-id=button_new_work_order]').first().click(); await page.waitForTimeout(2000);   // step 1
+    const d = dlg(page); for (const w of ['Customer', 'Asset']) await expect(d.locator('label').filter({ hasText: new RegExp('^\\s*' + w) }).first()).toBeVisible(); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible();
+    const cf = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await cf.click(); await page.waitForTimeout(1200); await cf.locator('input').fill(B); await page.waitForTimeout(2500); await items(page).filter({ hasText: B }).first().click(); await page.waitForTimeout(2000);   // step 2
+    await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ }), 'no Bill To field').toHaveCount(0); void b;
+  });
+
+  test('10005378 · Design: Work order on a phone shows Bill To under Authorizer (design) @c10005378', async ({ s }) => {
+    const C = nm('BT-D-24 Customer'), P = nm('BT-D-24 Payer'); const c = await customer(s, C); const p = await customer(s, P); const W = await workOrder(s, c, 'BT-D-24 Unit'); await billTo(s, W.id, p);
+    const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+    try { await q.goto(`${APP}/workorders/${W.id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); const det = q.locator('[data-test-id=button_toggle_work_order_details]').first(); await expect(det, 'phone layout').toBeVisible();   // step 1
+      await det.tap(); await q.waitForTimeout(1500); expect(await below(BT(q), card(q).getByText('Authorizer', { exact: true }).first()), 'Bill To under Authorizer').toBeTruthy(); await expect(BT(q)).toContainText(P);   // step 2
+    } finally { await ctx.close(); }
+  });
+
+  test('10005379 · Design: Work Order Log shows Bill To changed with both customers as links (design) @c10005379', async ({ s, page }) => {
+    const C = nm('BT-D-25 Customer'), P = nm('BT-D-25 Payer'); const c = await customer(s, C); await customer(s, P); const W = await workOrder(s, c, 'BT-D-25 Unit'); await openJob(page, W.id);   // step 1
+    await BT(page).click(); await page.waitForTimeout(1800); await BT(page).locator('input').fill(P); await page.waitForTimeout(2500); await items(page).filter({ hasText: P }).first().click(); await page.waitForTimeout(2500); await expect(BT(page)).toContainText(P);   // step 2
+    await page.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await page.waitForTimeout(1200); await items(page).filter({ hasText: /Audit Log/ }).first().click(); await page.waitForTimeout(3500);   // step 3
+    const row = dlg(page).locator('tbody tr').first(); await expect(row).toContainText('Bill To changed');
+    const b = row.getByText('Bill To:', { exact: false }).first(); expect(await weight(b), '"Bill To:" in bold').toBeGreaterThanOrEqual(600);
+    for (const n of [C, P]) { const a = row.getByRole('link', { name: n }); await expect(a).toBeVisible(); expect(isBlue(await rgb(a))).toBeTruthy(); expect(await a.evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline'); }
+    expect(norm(await row.innerText())).toMatch(new RegExp(`${C.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(→|arrow_forward|->)\\s*${P.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  });
+});
