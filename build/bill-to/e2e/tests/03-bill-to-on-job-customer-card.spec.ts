@@ -1,0 +1,225 @@
+// 03 · Bill To on the work order and part sale Customer card — TMS run 62 section of the same name.
+// One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 9–10 Dec 2026, run62/s03a.mjs, s03b.mjs, srole.mjs)
+// before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 3 — quoted in the manual case.
+// TRAPS encoded below:
+//  - The Customer card sits OUTSIDE <main>: page text is read from <body>.
+//  - A job with no lines pops a "New Line" window on open; openJob() closes it.
+//  - The Bill To list is VIRTUAL (~30 rows drawn at a time): "the whole list" is collected while scrolling it (allRows()).
+//  - A read-only Bill To still looks like a field: read-only = clicking it opens NO list and the value is unchanged (positive control: an
+//    editable field on the same screen DOES open its list for the admin — tests 10000657/10000658).
+//  - The field reads "This Customer" (capital C) where the case says "This customer": capitalisation only, compared case-insensitively.
+import { test, expect } from '../fixtures/test.js';
+import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm } from '../fixtures/api.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm } from '../fixtures/ui.js';
+import { asUser, go } from '../fixtures/roles.js';
+import { APP } from '../fixtures/boot.js';
+import type { Page } from 'playwright/test';
+
+const BT = woBillTo;
+const items = (page: Page) => page.locator('.q-menu:visible .q-item');
+async function openList(page: Page) { await BT(page).click(); await page.waitForTimeout(2200); return menuItems(page); }
+async function typeIn(page: Page, t: string) { await BT(page).locator('input').fill(t); await page.waitForTimeout(2500); return menuItems(page); }
+async function pickOpt(page: Page, t: string) { await items(page).filter({ hasText: t }).first().click(); await page.waitForTimeout(2500); }
+const active = (page: Page) => page.locator('.q-menu:visible .q-item--active, .q-menu:visible [aria-selected=true]').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+/** The labels of the Customer card in screen order, limited to the ones the cases name. */
+const cardOrder = (page: Page) => page.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]').evaluate((c) =>
+  [...c.querySelectorAll('label, .text-caption, .q-field__label, span, div')].filter((e) => !e.children.length).map((e) => (e as HTMLElement).innerText.trim()).filter((t) => /^(Contact|Phone|Authorizer|Bill To|IBS#?)$/.test(t)));
+/** Every row of the (virtual) list, collected while scrolling to its end. */
+async function allRows(page: Page) {
+  const seen: string[] = []; const add = (l: string[]) => { for (const x of l) if (!seen.includes(x)) seen.push(x); }; add(await menuItems(page));
+  for (let k = 0; k < 60; k++) { const b = await page.locator('.q-menu:visible').last().boundingBox(); if (!b) break; await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.wheel(0, 300); await page.waitForTimeout(250); add(await menuItems(page)); }
+  await page.waitForTimeout(600); add(await menuItems(page)); return seen;
+}
+const az = (l: string[]) => [...l].sort((x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' }));
+const body = (page: Page) => page.locator('body');
+/** The Customer card's text (the card that holds "Authorizer"). For a user without Create & Edit, Bill To is plain text there, not a <label>. */
+const card = (q: Page) => q.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]');
+const roBT = (q: Page) => q.locator('xpath=//*[normalize-space(text())="Bill To"]/parent::*').first();
+const woURL = (id: string) => `/workorders/${id}`, psURL = (id: string) => `/parts/part-sale/${id}/part-requests`;
+async function closePops(page: Page) { for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(800); } } }
+
+test.describe('03 · Bill To on the work order and part sale Customer card', () => {
+
+  for (const [id, kind, n] of [['10000657', 'wo', '1'], ['10000658', 'ps', '2']] as const) {
+    test(`${id} · ${kind === 'wo' ? 'Work order' : 'Part sale'} Bill To saves a picked payer at once and resets with this customer @c${id}`, async ({ s, page }) => {
+      const shop = nm(`BT-S3-${n} Shop`), payer = nm(`BT-S3-${n} Payer`); const sh = await customer(s, shop); await customer(s, payer);
+      const J = kind === 'wo' ? await workOrder(s, sh, `BT-S3-${n} Unit`) : await partSale(s, sh);
+      await openJob(page, J.id, kind === 'ps'); await expect(body(page)).toContainText(shop);                                                  // step 1
+      const order = await cardOrder(page); expect(order.indexOf('Bill To'), 'Bill To right under Authorizer').toBe(order.indexOf('Authorizer') + 1);   // step 2
+      if (order.some((t) => /^IBS/.test(t))) expect(order.findIndex((t) => /^IBS/.test(t)), 'above IBS#').toBeGreaterThan(order.indexOf('Bill To'));
+      await expect(BT(page)).toContainText(/This customer/i);
+      const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`);                                                            // step 3 (also the positive control for "read-only")
+      await typeIn(page, payer); await pickOpt(page, payer);                                                                                   // step 4
+      await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(payer); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
+      await expect(body(page)).toContainText(shop);
+      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop);               // step 5
+      await expect(BT(page)).toContainText(payer);                                                                                              // step 6
+      await openList(page); await pickOpt(page, `${shop} (this customer)`); await expect(BT(page)).toContainText(/This customer/i);           // step 7
+      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop);               // step 8
+      await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 9
+    });
+  }
+
+  test('10000659 · A work order billed to someone else shows the payer name in Bill To @c10000659', async ({ s, page }) => {
+    const shop = nm('BT-S3-3 Shop'), payer = nm('BT-S3-3 Zulu Payer'); const sh = await customer(s, shop); const p = await customer(s, payer);
+    const J = await workOrder(s, sh, 'BT-S3-3 Unit'); await billTo(s, J.id, p);
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await expect(BT(page)).toContainText(payer);                                                                                              // step 2
+    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); expect(l).toContain(payer);                               // step 3
+    expect(await active(page), 'the current pick is highlighted').toContain(payer);
+    await page.keyboard.press('Escape');
+  });
+
+  test('10000660 · The Bill To list starts with this customer, sorts A to Z and narrows by typing @c10000660', async ({ s, page }) => {
+    const shop = nm('BT-S3-4 Shop'), fleet = nm('BT-S3-4 Zephyrine Fleet'), haul = nm('BT-S3-4 Zephyrine Haulers'); const STAMPED = fleet.split(' ').pop()!;
+    const sh = await customer(s, shop); await customer(s, fleet); await customerAtOtherLocation(s, haul);                 // Haulers made at the OTHER location
+    const cs = await counterSale(s); const J = await workOrder(s, sh, 'BT-S3-4 Unit');
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
+    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); const rest = l.slice(1);                                   // step 3
+    expect(rest, 'customers A to Z').toEqual(az(rest)); expect(rest.includes(cs.name), 'no Counter Sale').toBeFalsy();
+    // step 4: "Zephyrine" — this run's stamp narrows it to OUR two records (earlier runs left other "Zephyrine" customers; data is never cleaned up)
+    let t = await typeIn(page, 'Zephyrine'); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.slice(1).every((x) => /zephyrine/i.test(x)), 'no name without Zephyrine').toBeTruthy();
+    t = await typeIn(page, `BT-S3-4 Zephyrine`); const ours = t.filter((x) => x.endsWith(' ' + STAMPED)); expect(ours, 'Fleet then Haulers (Haulers made at the other location is found)').toEqual([fleet, haul]);
+    t = await typeIn(page, 'zzqx'); expect(t, 'only (this customer); never empty, no "nothing found" line').toEqual([`${shop} (this customer)`]);   // step 5
+    t = await typeIn(page, cs.name.split(' ')[0]); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.includes(cs.name), 'no Counter Sale').toBeFalsy();   // step 6
+    await page.keyboard.press('Escape');
+  });
+
+  test('10000661 · The Bill To list shows at most the first 50 matching customers, A to Z @c10000661', async ({ s, page }) => {
+    test.setTimeout(480_000);
+    const shop = nm('BT-S3-5 Shop'); const tag = `BT-S3-5 M${nm('').trim()}`;           // a per-run prefix so only THIS run's 55 match
+    const sh = await customer(s, shop); for (let i = 1; i <= 55; i++) await customer(s, `${tag} Match ${String(i).padStart(2, '0')}`);
+    const J = await workOrder(s, sh, 'BT-S3-5 Unit');
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
+    let l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`);                                                              // step 3
+    l = await allRows(page); expect(l.length - 1, 'exactly 50 customers after (this customer)').toBe(50); expect(l.slice(1)).toEqual(az(l.slice(1)));   // step 4
+    await typeIn(page, `${tag} Match`); l = await menuItems(page); expect(l.slice(0, 2)).toEqual([`${shop} (this customer)`, `${tag} Match 01`]);   // step 5
+    l = await allRows(page); expect(l[l.length - 1], 'ends at Match 50').toBe(`${tag} Match 50`); expect(l.filter((x) => /Match 5[1-5]$/.test(x))).toEqual([]);   // step 6
+    l = await typeIn(page, `${tag} Match 55`); expect(l).toEqual([`${shop} (this customer)`, `${tag} Match 55`]);                             // step 7
+    await page.keyboard.press('Escape');
+  });
+
+  for (const [id, kind, n] of [['10000666', 'default', '6'], ['10000668', 'solo', '7']] as const) {
+    test(`${id} · New Work Order and New Part Sale show no Bill To and start billed to ${kind === 'default' ? 'the default' : 'the customer itself'} @c${id}`, async ({ s, page }) => {
+      const cust = nm(kind === 'default' ? 'BT-S3-6 Branch' : 'BT-S3-7 Solo'), payer = nm('BT-S3-6 Payer');
+      const c = kind === 'default' ? await customer(s, cust, await customer(s, payer)) : await customer(s, cust);
+      const unit = `BT-S3-${n} Unit ${nm('').trim()}`; await asset(s, c, unit);
+      const want = kind === 'default' ? payer : /This customer/i;
+      await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000);
+      await page.locator('[data-test-id=button_new_work_order]').first().click(); const d = dlg(page); await expect(d).toBeVisible();      // step 1
+      await pick(page, d, 'Customer', cust, cust);                                                                                              // step 2
+      await pick(page, d, 'Asset', null, unit);                                                                                                 // step 3
+      await expect(d.locator('label').filter({ hasText: /^\s*Bill (To|Invoices To)/ })).toHaveCount(0);
+      await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page);                       // step 4
+      await expect(body(page)).toContainText(cust);
+      await expect(BT(page)).toContainText(want);                                                                                               // step 5
+      await openCustomer(page, c); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(2000);   // `text=Part Sales` hits another element (section 01 trap)                    // step 6 (New Part Sale from the customer page)
+      await page.getByRole('button', { name: /new part sale/i }).first().click(); const d2 = dlg(page); await expect(d2).toBeVisible();
+      await expect(d2).toContainText(cust); await expect(d2.locator('label').filter({ hasText: /^\s*Bill (To|Invoices To)/ })).toHaveCount(0);   // step 7
+      await d2.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page);                      // step 8
+      await expect(body(page)).toContainText(cust);
+      await expect(BT(page)).toContainText(want);                                                                                               // step 9
+    });
+  }
+
+  test('10000674 · A Counter Sale work order and part sale can bill any other customer @c10000674', async ({ s, page }) => {
+    const payer = nm('BT-S3-11 Payer'); await customer(s, payer); const cs = await counterSale(s);
+    const W = await workOrder(s, cs.id, `BT-S3-11 Unit ${nm('').trim()}`); const P = await partSale(s, cs.id);
+    for (const [J, isPs] of [[W, false], [P, true]] as const) {
+      await openJob(page, J.id, isPs); await expect(body(page)).toContainText(cs.name);                                                      // steps 1 / 5
+      await expect(BT(page)).toContainText(/This customer/i);                                                                                 // steps 2 / 6
+      await openList(page); const l = await typeIn(page, payer); expect(l).toEqual([`${cs.name} (this customer)`, payer]);                   // steps 3 / 7
+      await pickOpt(page, payer); await expect(BT(page)).toContainText(payer);                                                                // steps 4 / 8
+    }
+  });
+
+  test('10000684 · A Declined work order Bill To can still be changed @c10000684', async ({ s, page }) => {
+    const shop = nm('BT-S3-17 Shop'), payer = nm('BT-S3-17 Payer'); const sh = await customer(s, shop); await customer(s, payer);
+    const J = await workOrder(s, sh, 'BT-S3-17 Unit'); await fixedLine(s, J.id, '100.00', 'authorization_required');
+    await call(s, '/api/work-orders/change-status', { id: J.id, status: 'declined' }); expect((await view(s, J.id)).status, 'precondition: Declined').toMatch(/declined/i);
+    await openJob(page, J.id); await expect(body(page)).toContainText('Declined');                                                            // step 1
+    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
+    await openList(page); await typeIn(page, payer); await pickOpt(page, payer); await expect(BT(page)).toContainText(payer);               // step 3
+    expect((await view(s, J.id)).bill_to_company_name, 'saved').toBe(payer);
+  });
+
+  test('10005313 · The current Bill To keeps its A to Z place in the Bill To list @c10005313', async ({ s, page }) => {
+    const shop = nm('BT-S3-20 Shop'); const ref = `BT-S3-20 R${nm('').trim()}`; const sh = await customer(s, shop);
+    const ids: Record<string, string> = {}; for (const x of ['Alpha', 'Bravo', 'Charlie', 'Zulu Payer']) ids[x] = await customer(s, `${ref} ${x}`);
+    const J = await workOrder(s, sh, 'BT-S3-20 Unit'); await billTo(s, J.id, ids['Zulu Payer']);
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await expect(BT(page)).toContainText(`${ref} Zulu Payer`);                                                                                // step 2
+    expect((await openList(page))[0]).toBe(`${shop} (this customer)`);                                                                       // step 3
+    const l = await typeIn(page, ref);                                                                                                         // step 4
+    expect(l).toEqual([`${shop} (this customer)`, `${ref} Alpha`, `${ref} Bravo`, `${ref} Charlie`, `${ref} Zulu Payer`]);
+    await page.keyboard.press('Escape');
+  });
+
+  test('10005472 · A current Bill To outside the first 50 matches is listed second @c10005472', async ({ s, page }) => {
+    test.setTimeout(480_000);
+    const shop = nm('BT-S3-22 Shop'); const tag = `BT-S3-22 M${nm('').trim()}`; const sh = await customer(s, shop);
+    let last = ''; for (let i = 1; i <= 51; i++) last = await customer(s, `${tag} Match ${String(i).padStart(2, '0')}`);
+    const J = await workOrder(s, sh, 'BT-S3-22 Unit'); await billTo(s, J.id, last);
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await expect(BT(page)).toContainText(`${tag} Match 51`);                                                                                  // step 2
+    expect((await openList(page))[0]).toBe(`${shop} (this customer)`);                                                                       // step 3
+    let l = await typeIn(page, `${tag} Match`); expect(l.slice(0, 4)).toEqual([`${shop} (this customer)`, `${tag} Match 51`, `${tag} Match 01`, `${tag} Match 02`]);   // step 4
+    l = await allRows(page); expect(l[l.length - 1]).toBe(`${tag} Match 50`); expect(l.filter((x) => x === `${tag} Match 51`).length, 'Match 51 shows once').toBe(1);   // step 5
+    await page.keyboard.press('Escape');
+  });
+
+  test('10005473 · A long Bill To name ends in "..." and hovering shows the full name @c10005473', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const shop = nm('BT-S3-23 Shop'), L = `BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West ${nm('').trim()}`;
+    const sh = await customer(s, shop); const p = await customer(s, L); const J = await workOrder(s, sh, 'BT-S3-23 Unit'); await billTo(s, J.id, p);
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    // the element that cuts the name is the one whose computed text-overflow is "ellipsis" (the label's own text box is not it — 15 Dec trap)
+    const v = await BT(page).evaluate((e) => { const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]]; const el = els.find((x) => getComputedStyle(x).textOverflow === 'ellipsis' && x.scrollWidth > x.clientWidth) || els.find((x) => getComputedStyle(x).textOverflow === 'ellipsis');
+      return el ? { sw: el.scrollWidth, cw: el.clientWidth, ov: getComputedStyle(el).textOverflow, fr: e.getBoundingClientRect().right, er: el.getBoundingClientRect().right } : { sw: 0, cw: 0, ov: 'none', fr: 0, er: 0 }; });
+    expect(v.ov, 'cut with "..."').toBe('ellipsis'); expect(v.sw, 'the name is longer than the box (so it is cut)').toBeGreaterThan(v.cw);   // step 2
+    expect(v.er, 'stays inside the field').toBeLessThanOrEqual(v.fr + 1);
+    // step 3: the tooltip shows once the pointer RESTS on the name (~5 s); enter the field from outside, then a small move, polled 3×
+    const tipLoc = page.locator('.q-tooltip:visible, [role=tooltip]:visible').first(); const bb = (await BT(page).boundingBox())!;
+    for (let k = 0; k < 3 && !(await tipLoc.count()); k++) { await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + 40 + k * 10, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(5000); }
+    await expect(tipLoc).toHaveText(L);
+  });
+
+  // ---- restricted roles (fixtures/roles.ts). Records are made by the Admin BEFORE switching. ----
+  test('10000677 · Without Work orders Create & Edit the Bill To is read-only or hidden @c10000677', async ({ s }) => {
+    const shop = nm('BT-S3-12 Shop'), payer = nm('BT-S3-12 Payer'), solo = nm('BT-S3-12 Solo'); const sh = await customer(s, shop); const p = await customer(s, payer); const so = await customer(s, solo);
+    const W1 = await workOrder(s, sh, 'BT-S3-12 Unit'); await billTo(s, W1.id, p); const W2 = await workOrder(s, so, 'BT-S3-12 Solo Unit');
+    await asUser(s, 'nojobedit', async (q) => {
+      await go(q, woURL(W1.id)); await closePops(q); await expect(body(q)).toContainText(shop);                                               // step 1
+      await expect(card(q)).toContainText(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
+      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); await expect(card(q)).toContainText(`Bill To ${payer}`);   // step 3
+      await go(q, woURL(W2.id)); await closePops(q); await expect(body(q)).toContainText(solo);                                               // step 4
+      await expect(q.locator('text=Authorizer').first()).toBeVisible(); expect(norm(await card(q).innerText()), 'no Bill To under Authorizer').not.toContain('Bill To');                                  // step 5
+    });
+  });
+
+  for (const [id, who, n] of [['10000679', 'psonly', '13'], ['10000680', 'wonops', '14']] as const) {
+    test(`${id} · ${who === 'psonly' ? 'Part sales' : 'Work orders'} Create & Edit alone is enough to change a part sale Bill To @c${id}`, async ({ s }) => {
+      const shop = nm(`BT-S3-${n} Shop`), payer = nm(`BT-S3-${n} Payer`); const sh = await customer(s, shop); await customer(s, payer); const P = await partSale(s, sh);
+      await asUser(s, who, async (q) => {
+        await go(q, psURL(P.id)); await closePops(q); await expect(body(q)).toContainText(shop);                                              // step 1
+        await expect(BT(q)).toContainText(/This customer/i);                                                                                  // step 2
+        await openList(q); await typeIn(q, payer); await pickOpt(q, payer); await expect(BT(q)).toContainText(payer);                       // step 3
+      });
+      expect((await view(s, P.id)).bill_to_company_name, 'saved').toBe(payer);
+    });
+  }
+
+  test('10000681 · Without either Create & Edit right a part sale Bill To is read-only or hidden @c10000681', async ({ s }) => {
+    const shop = nm('BT-S3-15 Shop'), payer = nm('BT-S3-15 Payer'), solo = nm('BT-S3-15 Solo'); const sh = await customer(s, shop); const p = await customer(s, payer); const so = await customer(s, solo);
+    const P1 = await partSale(s, sh); await billTo(s, P1.id, p); const P2 = await partSale(s, so);
+    await asUser(s, 'nojobedit', async (q) => {
+      await go(q, psURL(P1.id)); await closePops(q); await expect(body(q)).toContainText(shop);                                               // step 1
+      await expect(card(q)).toContainText(`Bill To ${payer}`); expect(norm(await card(q).innerText()), 'read-only: no drop-down on Bill To').not.toMatch(/Bill To[^]*?arrow_drop_down/);   // step 2
+      await roBT(q).click({ force: true }); await q.waitForTimeout(2000); await expect(q.locator('.q-menu:visible')).toHaveCount(0); await expect(card(q)).toContainText(`Bill To ${payer}`);   // step 3
+      await go(q, psURL(P2.id)); await closePops(q); await expect(body(q)).toContainText(solo);                                               // step 4
+      await expect(q.locator('text=Authorizer').first()).toBeVisible(); expect(norm(await card(q).innerText()), 'no Bill To under Authorizer').not.toContain('Bill To');                                  // step 5
+    });
+  });
+});

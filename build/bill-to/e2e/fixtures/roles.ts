@@ -25,6 +25,12 @@ export const ROLE_USERS = {
   nojobedit: { role: 'ZZ BT NoJobEdit', off: ['woCE', 'psCE'],    email: 'zz.bt.nojobedit@qa.shopview.local' },
   psonly:    { role: 'ZZ BT PSOnly',    off: ['woCE'],            email: 'zz.bt.psonly@qa.shopview.local' },
   wonops:    { role: 'ZZ BT WONoPS',    off: ['psCE'],            email: 'zz.bt.wonops@qa.shopview.local' },
+  // section 05 (toast buttons) — run62/mkroles5.mjs
+  nosfd:      { role: 'ZZ BT NoSFD',      off: ['sfd'],              email: 'zz.bt.nosfd@qa.shopview.local' },
+  noinvview:  { role: 'ZZ BT NoInvView',  off: ['invView'],          email: 'zz.bt.noinvview@qa.shopview.local' },
+  nocustview: { role: 'ZZ BT NoCustView', off: ['custView'],         email: 'zz.bt.nocustview@qa.shopview.local' },
+  noinvsfd:   { role: 'ZZ BT NoInvSFD',   off: ['invView', 'sfd'],   email: 'zz.bt.noinvsfd@qa.shopview.local' },
+  noaparcust: { role: 'ZZ BT NoAPARCust', off: ['apar', 'custView'], email: 'zz.bt.noaparcust@qa.shopview.local' },
 } as const;
 export type RoleKey = keyof typeof ROLE_USERS;
 

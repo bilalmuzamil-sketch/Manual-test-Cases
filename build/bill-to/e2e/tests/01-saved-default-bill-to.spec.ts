@@ -2,9 +2,10 @@
 // One test per manual case, TMS case id FIRST in the name and as a tag. Every case here PASSED by hand on the QA site (qb1/sv12289, 9–10 Dec 2026)
 // before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 1 — quoted in the manual case.
 // Each test makes its own customers ("BT-S1-n … <run stamp>") through the app's own calls, then checks the screen.
+// 10001726 long names included.
 // 10000636 (no AP/AR access) and 10000637 (no Customers Create & Edit) run AS a restricted staff member (fixtures/roles.ts).
 import { test, expect } from '../fixtures/test.js';
-import { customer, setCustomer, workOrder, nm } from '../fixtures/api.js';
+import { customer, setCustomer, workOrder, call, nm } from '../fixtures/api.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { openCustomer, dlg, menuItems, bitLine, changeLink, paysFor, counters, mainText, woBillTo, pick, openJob, counterSale, norm } from '../fixtures/ui.js';
 
@@ -177,4 +178,40 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
       });
     });
   }
+
+  test('10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });            // 900 tall: less room below the window's field than the list needs
+    const st = nm('').trim(); const LONG = `BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West ${st}`, NOSP = `BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${st}`;
+    const SPEC = `BT-S1-12 A&B "Fleet" O'Neil <3> & Sons ${st}`, BR = `BT-S1-12 Branch ${st}`, BR2 = `BT-S1-12 Second Branch ${st}`;
+    const L = await customer(s, LONG); const N = await customer(s, NOSP, L); const SP = await customer(s, SPEC, L); const B1 = await customer(s, BR, N); const B2 = await customer(s, BR2, SP);
+    // a name "stays inside the card": its element's right edge is inside the card and it does not cover "Change"
+    const inside = () => page.evaluate(() => { const lab = [...document.querySelectorAll('main *')].find((e) => (e as HTMLElement).innerText?.trim() === 'Bill Invoices To' && !e.children.length) as HTMLElement;
+      const row = lab.parentElement!.parentElement as HTMLElement; const card = row.closest('.q-card') as HTMLElement || document.querySelector('main') as HTMLElement; const ch = [...row.querySelectorAll('*')].find((e) => (e as HTMLElement).innerText?.trim() === 'Change') as HTMLElement | undefined;
+      const name = [...row.querySelectorAll('*')].filter((e) => !e.children.length && (e as HTMLElement).innerText?.trim() && !/^(Bill Invoices To|Change)$/.test((e as HTMLElement).innerText.trim())).pop() as HTMLElement;
+      const r = name.getBoundingClientRect(), c = card.getBoundingClientRect(), x = ch?.getBoundingClientRect(); return { inCard: r.right <= c.right + 1, coversChange: !!x && r.right > x.left + 1 && r.top < x.bottom && r.bottom > x.top }; });
+    await openCustomer(page, SP);                                                                                                              // step 1
+    await expect(page.locator('main')).toContainText(/BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West/i); await expect(changeLink(page)).toBeVisible();
+    expect(await inside()).toEqual({ inCard: true, coversChange: false }); await expect(counters(page).first()).toBeVisible(); await expect(counters(page).nth(1)).toBeVisible();
+    await openCustomer(page, B1);   // step 2
+    await expect(page.locator('main')).toContainText(NOSP); expect(await inside()).toEqual({ inCard: true, coversChange: false });
+    await openCustomer(page, B2); await expect(page.locator('main')).toContainText(SPEC);                                                   // step 3: & " ' < > exactly as saved
+    await changeLink(page).click(); const d = dlg(page); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible();             // step 4
+    const f = d.locator('label').filter({ hasText: 'Bill Invoices To' }).first(); await expect(f).toContainText(SPEC);
+    expect(await f.evaluate((e) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].every((c) => { const x = c.getBoundingClientRect(); return !x.width || x.right <= r.right + 1; }); }), 'the name stays inside the field').toBeTruthy();
+    await f.click(); await page.waitForTimeout(1800);                                                                                         // step 5
+    const fb = (await f.boundingBox())!, mb = (await page.locator('.q-menu:visible').last().boundingBox())!; expect(mb.y, 'the list opens ABOVE the field').toBeLessThan(fb.y);
+    expect((await menuItems(page))[0]).toBe(`${BR2} (this customer)`);
+    await d.locator('input').first().fill('BT-S1-12'); await page.waitForTimeout(2500);                                                      // step 6
+    const r6 = await page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.trim(), ok: e.scrollWidth <= e.clientWidth + 1 })));
+    for (const want of [LONG, NOSP]) { const r = r6.find((x) => x.t === want); expect(r, `${want} is listed`).toBeTruthy(); expect(r!.ok, `${want} stays inside its row`).toBeTruthy(); }
+    await page.keyboard.press('Escape'); await d.getByRole('button', { name: /^cancel$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // step 7
+    await expect(page.locator('main')).toContainText(SPEC);
+    await openCustomer(page, L); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('2');                         // step 8 (the count sits beside the label)
+    await paysFor(page).click(); const w = dlg(page); await expect(w).toBeVisible();                                                         // step 9
+    const fits = await w.evaluate((e) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].filter((c) => (c as HTMLElement).innerText?.trim() && !c.children.length).every((c) => { const x = c.getBoundingClientRect(); return x.right <= r.right + 1 && x.left >= r.left - 1; }); });
+    await expect(w).toContainText(`${LONG} pays for`); await expect(w.getByRole('link', { name: NOSP })).toBeVisible(); await expect(w.getByRole('link', { name: SPEC })).toBeVisible();
+    await expect(w).toContainText(`These customers bill new work orders and part sales to ${LONG} by default.`); expect(fits, 'title, names and line stay inside the window').toBeTruthy();
+    await expect(w.getByRole('button', { name: /^close$/i })).toBeInViewport({ ratio: 1 });
+    await w.getByRole('button', { name: /^close$/i }).click();
+  });
 });

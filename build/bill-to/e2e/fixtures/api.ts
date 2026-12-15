@@ -57,8 +57,8 @@ const GST = (amt: number) => ({ id: GST_ID, name: 'GST', isEnabledLabor: true, i
 const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, '+00:00');
 
 /** A part sale for the customer (the app's call: POST /api/part-sales with one of the customer's contacts). Returns its id. */
-export async function partSale(s: Session, company_id: string): Promise<{ id: string; number: string }> {
-  const contact_id = await contact(s, company_id);
+export async function partSale(s: Session, company_id: string, contactId?: string): Promise<{ id: string; number: string }> {
+  const contact_id = contactId || await contact(s, company_id);
   const r = ok(await call(s, '/api/part-sales', { customer_id: contact_id, contact_id: null, vehicle_id: null, mileage: null, engine_hours: null, licence_plate: null, vin: null, company_id }), 'create part sale');
   const d0 = r.j?.data; const d = Array.isArray(d0) ? d0[0] || {} : d0 || {}; const id = d.work_order_id || d.id || d.part_sale_id;
   return { id, number: (await view(s, id)).display_number };
