@@ -41,7 +41,7 @@ run_item,case_id,section,title,manual_result,automated_in
 296637,10000682,Bill To on the work order and part sale Customer card,In history mode the Bill To is read-only with no lock message,Passed,03-bill-to-on-job-customer-card.spec.ts
 296638,10000684,Bill To on the work order and part sale Customer card,A Declined work order's Bill To can still be changed,Passed,03-bill-to-on-job-customer-card.spec.ts
 296639,10000685,Bill To on the work order and part sale Customer card,"On a phone the work order Details show the same Bill To field, set by tapping",Passed,03-bill-to-on-job-customer-card.spec.ts
-296640,10000686,Bill To on the work order and part sale Customer card,Long and unusual Bill To names stay inside the card and the list,Passed,
+296640,10000686,Bill To on the work order and part sale Customer card,Long and unusual Bill To names stay inside the card and the list,Passed,03-bill-to-on-job-customer-card.spec.ts
 296641,10005313,Bill To on the work order and part sale Customer card,The current Bill To keeps its A to Z place in the Bill To list,Passed,03-bill-to-on-job-customer-card.spec.ts
 296642,10005314,Bill To on the work order and part sale Customer card,A work order made from a due maintenance service starts billed to the default,Passed,
 309178,10005472,Bill To on the work order and part sale Customer card,A current Bill To outside the first 50 matches is listed second,Passed,03-bill-to-on-job-customer-card.spec.ts
@@ -169,14 +169,14 @@ run_item,case_id,section,title,manual_result,automated_in
 296749,10001738,Invoice email to the Bill To,Design: Long and special-character contact names stay in their send window rows,Passed,09-invoice-email.spec.ts
 296750,10000774,Receivables follow the Bill To,"An invoice billed to the payer sits on the payer's tab, A/R Aging and statement",Passed,10-receivables.spec.ts
 296751,10000777,Receivables follow the Bill To,A deposit lands on the account of the Bill To at the time it is taken,Passed,10-receivables.spec.ts
-296752,10000778,Receivables follow the Bill To,A credit for a returned part on a part sale goes to the Bill To,Passed,
+296752,10000778,Receivables follow the Bill To,A credit for a returned part on a part sale goes to the Bill To,Passed,10-receivables.spec.ts
 296753,10000779,Receivables follow the Bill To,One payment from the payer settles its invoices for two different customers,Passed,10-receivables.spec.ts
 296754,10000780,Receivables follow the Bill To,Paying an invoice that moved to another payer is refused with an error toast,Passed,10-receivables.spec.ts
 296755,10000781,Receivables follow the Bill To,The payer's Invoices tab Customer column keeps the name saved on the invoice,Passed,10-receivables.spec.ts
 296756,10000782,Receivables follow the Bill To,No Customer column on an Invoices tab with no invoice billed for someone else,Passed,10-receivables.spec.ts
-296757,10000784,Receivables follow the Bill To,A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer,Passed,
+296757,10000784,Receivables follow the Bill To,A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer,Passed,10-receivables.spec.ts
 296758,10000785,Receivables follow the Bill To,Staging - Payments and credits applied before the release stay as they were,Untested,
-296759,10001737,Receivables follow the Bill To,Design: Long names stay inside the Invoices tab cells and the payment toast,Passed,
+296759,10001737,Receivables follow the Bill To,Design: Long names stay inside the Invoices tab cells and the payment toast,Passed,10-receivables.spec.ts
 296760,10005341,Receivables follow the Bill To,"Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer",Passed,10-receivables.spec.ts
 396670,10005943,Receivables follow the Bill To,"Invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer",Passed,10-receivables.spec.ts
 296761,10000786,Reverse and invoice again,Reverse removes the invoice and reopens the work order to Complete,Passed,11-reverse-and-invoice-again.spec.ts
@@ -185,10 +185,10 @@ run_item,case_id,section,title,manual_result,automated_in
 296764,10000790,Reverse and invoice again,Reverse on a partly paid bill-to invoice names the payer with Open Payments,Passed,11-reverse-and-invoice-again.spec.ts
 296765,10000791,Reverse and invoice again,A deposit under the wrong payer is reversed and taken again under the new one,Passed,11-reverse-and-invoice-again.spec.ts
 296766,10000792,Reverse and invoice again,Reverse with only a deposit applied warns and opens the payer's Payments,Passed,11-reverse-and-invoice-again.spec.ts
-296767,10000793,Reverse and invoice again,Reverse is refused once a credit issued from the invoice has been used,Passed,
+296767,10000793,Reverse and invoice again,Reverse is refused once a credit issued from the invoice has been used,Passed,11-reverse-and-invoice-again.spec.ts
 296768,10005181,Reverse and invoice again,Without View and Manage AP/AR Data the Reverse warning shows M6 with Close only,Passed,11-reverse-and-invoice-again.spec.ts
 296769,10005182,Reverse and invoice again,Without Customers View the Reverse warning shows M6 with Close only,Passed,11-reverse-and-invoice-again.spec.ts
-296770,10005340,Reverse and invoice again,"Reverse removes an invoice whose credit was never used, and voids the credit",Passed,
+296770,10005340,Reverse and invoice again,"Reverse removes an invoice whose credit was never used, and voids the credit",Passed,11-reverse-and-invoice-again.spec.ts
 309186,10005480,Reverse and invoice again,Without AP/AR access the deposit reverse warning offers only Close,Passed,11-reverse-and-invoice-again.spec.ts
 309187,10005481,Reverse and invoice again,Reverse with a deposit and a payment applied shows the paid warning,Passed,11-reverse-and-invoice-again.spec.ts
 370913,10005521,Reverse and invoice again,Staging - A deposit from the old payer stays unused when the work order is invoiced again,Skipped,
@@ -224,13 +224,13 @@ run_item,case_id,section,title,manual_result,automated_in
 296797,10005344,Asset Work Orders tab - whole history and Customer filter,The Customer filter is not remembered when you come back to the same asset,Passed,14-asset-work-orders-tab.spec.ts
 296798,10000832,Customer portal,SV-14101 - The payer's portal contact can pay its invoice and sees no other job,Failed,
 296799,10000838,Customer portal,A deposit link paid with the Bill To unchanged lands on the payer's Deposits tab,Passed,15-customer-portal.spec.ts
-296800,10000839,Customer portal,A self-billed customer's portal contact sees Pay and no Billed to line,Passed,
+296800,10000839,Customer portal,A self-billed customer's portal contact sees Pay and no Billed to line,Passed,15-customer-portal.spec.ts
 296801,10005188,Customer portal,"Staging - The payer's portal contact pays several invoices, including one for other work",Failed,
 296802,10000833,Customer portal,SV-14101 - The customer's contact sees bill-to invoices read-only and pays only its own,Failed,
 296803,10000834,Customer portal,"SV-14102 - The invoice created email goes to the payer's portal contact, not the customer's",Failed,
 296804,10000837,Customer portal,SV-14105 - A deposit link paid after the Bill To changed is refused and records nothing,Failed,
 296805,10005345,Customer portal,Staging - A deposit link paid after Change Customer on an invoiced work order goes through,Skipped,
-536339,10005956,Customer portal,Portal: the work's customer sees a deposit without its reference number or memo,Passed,
+536339,10005956,Customer portal,Portal: the work's customer sees a deposit without its reference number or memo,Passed,15-customer-portal.spec.ts
 587673,10006518,Customer portal,SV-14102 - A Bill To with no portal contacts gets no invoice created email,Failed,
 587674,10006519,Customer portal,SV-14101 - Portal invoice hides deposit reference and memo from all; admins see them,Failed,
 587675,10006520,Customer portal,"SV-14105 - A card reader deposit after the Bill To changed is charged, then refunded",Failed,
@@ -286,7 +286,7 @@ run_item,case_id,section,title,manual_result,automated_in
 296852,10000882,What must not change,The truck and its history stay with the customer when someone else pays,Passed,22-what-must-not-change.spec.ts
 296853,10000883,What must not change,Tax follows the customer: a tax-exempt Bill To is still charged tax,Passed,22-what-must-not-change.spec.ts
 296854,10000884,What must not change,Estimate emails still go to the customer's contacts when someone else pays,Passed,22-what-must-not-change.spec.ts
-296855,10000885,What must not change,A credit with no invoice stays on the one customer it is added to,Passed,
+296855,10000885,What must not change,A credit with no invoice stays on the one customer it is added to,Passed,22-what-must-not-change.spec.ts
 296856,10000886,What must not change,"The Work Orders list, Board View and Tech View show no Bill To",Passed,22-what-must-not-change.spec.ts
 296857,10000887,What must not change,An imported historical invoice has no Bill To and keeps its imported values,Passed,
 296858,10000888,What must not change,"New Work Order and New Part Sale add no Bill To field, a default still applies",Passed,22-what-must-not-change.spec.ts
