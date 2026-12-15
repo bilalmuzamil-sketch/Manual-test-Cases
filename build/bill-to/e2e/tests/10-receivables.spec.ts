@@ -7,7 +7,7 @@
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -184,5 +184,31 @@ test.describe('10 · Receivables follow the Bill To', () => {
     expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i);                                                                      // step 3
     await tab(page, p, 'Invoices'); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('40.00')).length, 'the $40.00 credit on the payer').toBeGreaterThan(0);
     r = await sbc(); expect(r.b, 'still $300.00: credits are not taken off sales').toContain('$300.00'); expect(r.p === '' || !/\$[1-9][\d,]*\.\d\d/.test(r.p.replace(/\$0\.00/g, '')), 'not counted against the payer').toBeTruthy();   // step 4
+  });
+  test('10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast @c10001737', async ({ s, page }) => {
+    const N = `BT-S10-9 NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, L = nm('BT-S10-9 Northern Plains Heavy Truck and Trailer Repair Services West'), Y = nm('BT-S10-9 A&B "Fleet" O\'Neil < 2 > Sons'), O = nm('BT-S10-9 Other Payer');
+    const n = await exemptCustomer(s, N); const l = await exemptCustomer(s, L); const y = await exemptCustomer(s, Y); await exemptCustomer(s, O);
+    const J1 = await invoicedFor(s, l, n, '210.00'); const J2 = await invoicedFor(s, y, n, '80.00'); const api = await import('../fixtures/api.js'); await api.payFull(s, J2.id);
+    await page.setViewportSize({ width: 1440, height: 900 }); await tab(page, n, 'Invoices'); const tog = page.locator('main .q-toggle').filter({ hasText: /Open only/i }).first(); if ((await tog.getAttribute('aria-checked')) !== 'true') { await tog.click(); await page.waitForTimeout(3000); }
+    const tab2 = await page.context().newPage(); await openFinance(tab2, J1.id);                                                               // the second browser tab: work order BT-S10-9-1's Finance tab
+    const xs = () => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left)));
+    const noSide = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    await page.setViewportSize({ width: 1536, height: 900 }); await page.waitForTimeout(1500); const rows = page.locator('main tbody tr:visible');   // step 1
+    expect((await rows.allInnerTexts()).filter((t) => /\d/.test(t)).every((t) => t.includes(J1.number)), 'only BT-S10-9-1 listed').toBeTruthy(); expect(await noSide(), 'every header visible without scrolling sideways').toBeTruthy();
+    expect(await overflowing(rows.filter({ hasText: J1.number }).locator('td')), 'the long name stays inside its Customer cell').toEqual([]); const x0 = await xs();
+    await tog.click(); await page.waitForTimeout(3500); const r2 = rows.filter({ hasText: J2.number }).first(); await expect(r2).toContainText(Y);   // step 2: the symbols as typed
+    expect(await overflowing(r2.locator('td'))).toEqual([]); expect(await xs(), 'no header moved').toEqual(x0);
+    await tog.click(); await page.waitForTimeout(3500); expect(await heads(page)).toContain('Customer'); expect(await xs()).toEqual(x0);      // step 3
+    await tick(page, J1.number); await newPayment(page).click(); await page.waitForTimeout(3000); const pd = dlg(page); await expect(pd).toContainText(J1.number);   // steps 4–5
+    await tab2.bringToFront(); await openFinance(tab2, J1.id); const kb = tab2.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;   // step 6
+    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await tab2.waitForTimeout(1200); const it = tab2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await tab2.keyboard.press('Escape'); }
+    expect(found).toBeTruthy(); const cd = tab2.locator('.q-dialog:visible').last(); await cd.locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click(); await tab2.waitForTimeout(5000); expect((await view(s, J1.id)).status).toMatch(/complete/i);
+    await openJob(tab2, J1.id); await expect(woBillTo(tab2)).toContainText(N); expect(norm(await woBillTo(tab2).innerText())).toContain('arrow_drop_down');   // step 7
+    await woBillTo(tab2).click(); await tab2.waitForTimeout(1500); await woBillTo(tab2).locator('input').fill(O); await tab2.waitForTimeout(2500); await tab2.locator('.q-menu:visible .q-item').filter({ hasText: O }).first().click(); await tab2.waitForTimeout(2500); await expect(woBillTo(tab2)).toContainText(O);   // step 8
+    await openFinance(tab2, J1.id); await tab2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await tab2.waitForTimeout(6000); await settleAfterCreateInvoice(tab2); expect((await view(s, J1.id)).status).toMatch(/invoiced/i);   // step 9
+    await page.bringToFront(); await pickMethod(page, pd);                                                                                      // step 10
+    await submitPayment(pd); await page.waitForTimeout(3000); const toasts = page.locator('.q-notification:visible'); await expect(toasts.first(), 'an error message shows').toBeVisible();   // step 11
+    const t = norm((await toasts.allInnerTexts()).join(' | ')); expect(t, 'not a payment confirmation').not.toMatch(/payment (recorded|created|saved)|success/i); expect(Number((await view(s, J1.id)).invoice_balance), 'the payment is not taken').toBe(210);
+    expect(await overflowing(toasts, page.locator('body')), 'every message stays inside its toast and on screen').toEqual([]); await tab2.close();
   });
 });
