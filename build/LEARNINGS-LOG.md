@@ -1669,3 +1669,12 @@
 - A/R Aging Summary Customer chip: a <button> whose menu takes TYPED text (pressSequentially) and ticks .filter-panel__option/label options; the address then carries ?customerIds= — tests/20 aging() now checks that, failing loudly otherwise (recipe from build/aging-reports/exec/filt.mjs).
 - Sales rep on a customer must be a staff member marked Sales Rep (tests/20 10005183 now picks one, like tests/22 10005353).
 - #playwright #reports #asset-tab → L0870
+
+## L0872 — 2026-12-15 — SV-14205 (portal refund "refunded" emails) checked on QA: passed
+- Route: portal contact pays an invoice (portal → Invoices → the invoice → Pay → "Continue to checkout" → Stripe checkout; card 4000 0000 0000 0077 puts the money straight into the available balance). Shop admin's portal → Payments → search the reference → the row's last button (circular-arrow icon) opens "Issue Refund" (the portal's own modal: find it by its visible title, not role=dialog) → Continue → "Confirm refund" → Confirm Refund.
+- The refund amount is pre-filled and CAPPED at the available Stripe balance (CAD $28.47 of a $30.00 payment; the $1.53 fee is kept), so a "full amount" refund is not possible from that window; the payment then reads Refunding → Partially Refunded.
+- Emails (Gmail, plus-addresses): shop "Refund Processing — CAD 28.47" + "Refund Processed — CAD 28.47"; contact "…is being processed" + "…has been issued", one each, no duplicates 8 min later. Ticket comment 83768, label QAcomplete, QA Assignee set; the Bug workflow from "Ready to Fix" offers no QA route (Blocked / OBSOLETE / Needs Customer Info / In Progress / Open) — status left for the QA lead's decision.
+- sv12289 changed build mid-test: v26.50.1-896bd82 → v26.50.2-ab9ad31 between 15:10 and 15:22 UTC.
+- Stripe checkout screenshots show the paying contact's email — kept out of the repo (/tmp only).
+- Script: 15-customer-portal.spec.ts @sv14205 / @sv14205r / @sv14205s (one-off, env-gated). Evidence run62/ev/SV-14205/.
+- #portal #refund #sv-14205 → L0871

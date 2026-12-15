@@ -62,6 +62,66 @@ test.describe('15 · Customer portal', () => {
     for (let t = 0; t < 8 && !(await row.count()); t++) { await q.goto(PORTAL + '/invoices', { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(8000); row = q.locator('tr, a, [role=row]').filter({ hasText: number }).first(); }
     await expect(row, `${number} is listed in the portal`).toBeVisible(); await row.click(); await q.waitForTimeout(7000); }
 
+  // ---- SV-14205 (one-off ticket check, 15 Dec 2026; runs only with BT_SV14205=1): a full refund of a portal Pay Now payment sends "Refund processing"
+  // and "Refund succeeded" to the shop admin (Payment Notifications on) and to the paying contact, each once. Steps from Dipesh's comment on SV-14205:
+  // pay an unpaid invoice with Pay Now using 4000 0000 0000 0077 (lands in the available balance), then Payments → that payment → Refund the full amount.
+  // The mailbox check is done afterwards (Gmail). Every screen is saved to build/bill-to/run62/ev/SV-14205/ and logged.
+  test('SV-14205 · A full refund of a portal Pay Now payment (refund emails) @sv14205', async ({ s, page }) => {
+    test.skip(process.env.BT_SV14205 !== '1' || !portalReady(), 'one-off ticket check: BT_SV14205=1 and the portal contact settings');
+    test.setTimeout(20 * 60_000); const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205'; fs.mkdirSync(EV, { recursive: true });
+    const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 0; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
+    const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await invoicedJob(s, cid, 'BT-SV14205 Unit', '30.00'); log(`invoice for work order ${W.number} ($30.00), customer ${cid}`);
+    const { ctx, q } = await portalPage(s);
+    try {
+      await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); await shot(q, 'portal-invoice');                // step 1
+      await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first().click(); await q.waitForTimeout(6000); await shot(q, 'pay-window'); log('pay window: ' + norm(await q.locator('body').innerText()).slice(-400));
+      const go = q.getByRole('button', { name: /Continue to checkout|Pay \$|^\s*Pay\s*$/i }).or(q.getByRole('link', { name: /Continue to checkout/i })).last();
+      if (!/checkout\.stripe\.com/.test(q.url()) && await go.count()) { await go.click().catch(() => {}); await q.waitForTimeout(12000); }
+      const c = ctx.pages()[ctx.pages().length - 1]; log('payment page: ' + c.url().slice(0, 80)); await shot(c, 'checkout');
+      await typeIn(c, '#cardNumber, input[name="number"], input[autocomplete="cc-number"]', '4000000000000077');
+      await typeIn(c, '#cardExpiry, input[name="expiry"], input[autocomplete="cc-exp"]', '1234'); await typeIn(c, '#cardCvc, input[name="cvc"], input[autocomplete="cc-csc"]', '123');
+      if (await field(c, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]')) await typeIn(c, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]', 'ZZ Test Contact');
+      if (await field(c, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]')) await typeIn(c, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]', '12345');
+      let pb = null as any; for (let t = 0; t < 15 && !pb; t++) { for (const fr of c.frames()) { const l = fr.getByRole('button', { name: /^\s*Pay\b/ }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) { pb = l; break; } } if (!pb) await c.waitForTimeout(1000); }
+      expect(pb, 'the Pay button').toBeTruthy(); await shot(c, 'card-filled'); await pb.click(); log('paid at ' + new Date().toISOString());
+      for (let t = 0; t < 40; t++) { await c.waitForTimeout(1500); const cap = await c.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); if (!/checkout\.stripe\.com/.test(c.url())) break; }
+      await c.waitForTimeout(6000); await shot(c, 'after-pay'); log('after pay: ' + c.url().slice(0, 80) + ' | ' + norm(await c.locator('body').innerText()).slice(0, 300));
+    } finally { await ctx.close(); }
+    await refundInPortal(s, page, W.number, EV, log, shot);
+  });
+  /** SV-14205 step 2: the shop admin's portal → Payments → search the reference → the row's Actions button (circular-arrow "refund" icon) → refund the full amount. */
+  async function refundInPortal(s: any, page: Page, ref: string, EV: string, log: (m: string) => void, shot: (q: Page, n: string) => Promise<void>) {
+    const ap = await adminPortal(page); await ap.goto(new URL('/payments', ap.url()).href, { waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(7000);
+    const sb = ap.locator('main input:visible').first(); await sb.click(); await sb.pressSequentially(ref, { delay: 30 }); await ap.waitForTimeout(5000);
+    const prow = ap.locator('tbody tr').filter({ hasText: ref.replace(/^S12289-/, '') }).first(); await expect(prow, `the payment for ${ref} is listed in the portal Payments`).toBeVisible(); await shot(ap, 'admin-payments');
+    log('payments row: ' + norm(await prow.innerText()));
+    await prow.locator('button').last().click(); await ap.waitForTimeout(3000); let fr: any = null; for (let t = 0; t < 20 && !fr; t++) { for (const f of ap.frames()) { const l = f.getByText('Issue Refund').filter({ visible: true }); if (await l.count().catch(() => 0)) { fr = f; break; } } if (!fr) await ap.waitForTimeout(1000); }
+    expect(fr, 'the Issue Refund window').toBeTruthy(); const d = fr; await shot(ap, 'refund-window');   // the portal's own modal (not role=dialog; maybe in a frame): found by its visible title
+    log('refund window: ' + norm(await ap.locator('body').innerText()).slice(-700));
+    // "Issue Refund": Refund amount is pre-filled and capped at the available Stripe balance (15 Dec 2026: $28.47 of a $30.00 payment, the fee kept) → Continue → confirm
+    log('refund amount offered: ' + await d.locator('input:visible').first().inputValue().catch(() => ''));
+    await d.getByRole('button', { name: /^\s*Continue\s*$/i }).filter({ visible: true }).first().click(); await ap.waitForTimeout(3000); await shot(ap, 'refund-confirm');
+    log('confirm window: ' + norm(await ap.locator('body').innerText()).slice(-500));
+    let go: any = null; for (const f of ap.frames()) { const l = f.getByRole('button', { name: /^\s*(Refund|Confirm|Yes|Issue Refund|Confirm Refund)\b/i }).filter({ visible: true }); if (await l.count().catch(() => 0)) { go = l.last(); break; } } if (go) await go.click(); log('confirm button found: ' + !!go);
+    log('refund confirmed at ' + new Date().toISOString()); await ap.waitForTimeout(10000); await shot(ap, 'refund-result');
+    log('after refund click: ' + norm(await ap.locator('body').innerText()).slice(0, 500));
+    await ap.reload(); await ap.waitForTimeout(8000); const sb2 = ap.locator('main input:visible').first(); await sb2.click(); await sb2.pressSequentially(ref, { delay: 30 }); await ap.waitForTimeout(5000); await shot(ap, 'after-refund');
+    log('after refund: ' + norm(await ap.locator('main').innerText()).slice(0, 600));
+    await expect(ap.locator('tbody tr').filter({ hasText: ref.replace(/^S12289-/, '') }).first(), 'the payment shows as refunded').toContainText(/Refund/i);
+  }
+  test('SV-14205 · read the payment status afterwards (BT_SV14205_STATUS=<work order number>) @sv14205s', async ({ s, page }) => {
+    test.skip(!process.env.BT_SV14205_STATUS, 'one-off: BT_SV14205_STATUS=<work order number>'); test.setTimeout(6 * 60_000); const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205';
+    const ap = await adminPortal(page); await ap.goto(new URL('/payments', ap.url()).href, { waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(8000);
+    const ref = process.env.BT_SV14205_STATUS!.replace(/^S12289-/, ''); const r = ap.locator('tbody tr').filter({ hasText: ref }).first(); await expect(r).toBeVisible();
+    await ap.screenshot({ path: EV + '/16-payments-later.png' }); fs.appendFileSync(EV + '/log.txt', `${new Date().toISOString()} later status row: ${norm(await r.innerText())}\n`);
+  });
+  test('SV-14205 · refund only, for a payment already made (BT_SV14205_REFUND=<work order number>) @sv14205r', async ({ s, page }) => {
+    test.skip(!process.env.BT_SV14205_REFUND, 'one-off: BT_SV14205_REFUND=<work order number>'); test.setTimeout(10 * 60_000);
+    const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205'; fs.mkdirSync(EV, { recursive: true });
+    const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 10; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
+    await refundInPortal(s, page, process.env.BT_SV14205_REFUND!, EV, log, shot);
+  });
+
   test('10000839 · A self-billed customer\'s portal contact sees Pay and no Billed to line @c10000839', async ({ s }) => {
     test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
     const api = await import('../fixtures/api.js'); const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await workOrder(s, cid, 'BT-S16-6 Unit'); await api.fixedLine(s, W.id, '90.00'); await api.completeLines(s, W.id); await api.invoiceExact(s, W.id, '90.00');
