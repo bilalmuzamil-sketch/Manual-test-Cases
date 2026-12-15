@@ -507,4 +507,70 @@ test.describe('24 · Design — how it looks', () => {
     await openCustomer(page, p); await expect(counters(page).first()).toBeVisible(); await expect(paysFor(page), 'no Pays for').toHaveCount(0);
     await openCustomer(page, b); await expect(page.locator('main').getByText('IBS', { exact: true }).first()).toBeVisible(); await expect(page.locator('main').getByText('Bill Invoices To', { exact: true })).toHaveCount(0);   // step 7
   });
+  // ---------------- asset Work Orders tab (route: /customers/vehicle/<asset>/work-orders?companyId=<owner>) ----------------
+  async function assetTab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); }
+  const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
+  const panel = (q: Page) => q.locator('.q-menu:visible').last();
+  const rowsTxt = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
+  async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*(search\s*)?Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+    const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
+  async function twoOwners(s: any, base: string, n1: string, n2: string) { const api = await import('../fixtures/api.js'); const A = nm(n1), B = nm(n2); const a = await customer(s, A); const b = await customer(s, B);
+    const as = await api.asset(s, a, `${base} Unit`); const w1 = await api.workOrderAt(s, a, as); const ct = await api.moveAsset(s, a, b, as, `${base} Unit`); const w2 = await api.workOrderAt(s, b, { contact_id: ct, vehicle_id: as.vehicle_id }); return { A, B, a, b, as, w1, w2 }; }
+
+  test('10005412 · Design: Asset Work Orders tab shows the Customer chip between Status and New (design) @c10005412', async ({ s, page }) => {
+    const x = await twoOwners(s, 'BT-D-57', 'BT-D-57 Earlier Owner', 'BT-D-57 Owner'); await viewport(page, 1440); await assetTab(page, x.as.vehicle_id, x.b);   // step 1
+    const r = await rowsTxt(page); const i1 = r.findIndex((t) => t.includes(x.w1.number)), i2 = r.findIndex((t) => t.includes(x.w2.number)); expect(i1 > -1 && i2 > -1, 'both owners\' work orders').toBeTruthy();
+    await expect(chip(page)).toContainText('Customer: All customers'); expect(norm(await chip(page).locator('xpath=ancestor::*[self::button or contains(@class,"q-btn") or contains(@class,"q-chip")][1]').innerText())).toMatch(/business|apartment|domain|corporate_fare/);
+    const st = page.locator('main').getByText(/Status/).first(), nw = page.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first(); expect(await leftOf(st, chip(page)) && await leftOf(chip(page), nw), 'Status, Customer chip, New').toBeTruthy();
+    expect(await toolbarOneLine(page)).toBeTruthy(); await viewport(page, 1536); expect(await toolbarOneLine(page), 'still one line').toBeTruthy();   // step 2
+  });
+
+  test('10005413 · Design: Customer chip panel lists All customers and each customer A to Z (design) @c10005413', async ({ s, page }) => {
+    const x = await twoOwners(s, 'BT-D-58', 'BT-D-58 Zinnia Fleet', 'BT-D-58 Alder Fleet'); await assetTab(page, x.as.vehicle_id, x.b);
+    await chip(page).click(); await page.waitForTimeout(1800); const t = (await panel(page).locator('.q-item').allInnerTexts()).map(norm).filter(Boolean);   // step 1
+    expect(t[0]).toContain('All customers'); await expect(panel(page).locator('.q-item').first().locator('[aria-checked="true"], .q-checkbox__inner--truthy').first()).toBeVisible();
+    const g = panel(page).getByText('All customers are included. Pick one or more to narrow.'); await expect(g).toBeVisible(); expect(isGrey(await rgb(g))).toBeTruthy();
+    const names = t.filter((x2) => /BT-D-58/.test(x2)); expect(names[0]).toContain(x.B); expect(names[1]).toContain(x.A); await expect(panel(page).locator('input[type=search], input:not([type=checkbox])'), 'no search box').toHaveCount(0);
+  });
+
+  test('10005414 · Design: Picking one customer in the chip shows 1 selected and narrows the list (design) @c10005414', async ({ s, page }) => {
+    const x = await twoOwners(s, 'BT-D-59', 'BT-D-59 Customer', 'BT-D-59 Customer Two'); await assetTab(page, x.as.vehicle_id, x.b);
+    await chip(page).click(); await page.waitForTimeout(1800); await expect(panel(page)).toBeVisible();                                        // step 1
+    await panel(page).getByText(x.A, { exact: true }).first().click(); await page.waitForTimeout(1500);                                       // step 2
+    await expect(panel(page).locator('.q-item').first()).toContainText('1 selected'); const ch = chip(page); await expect(ch).toContainText(/Customer:/); expect(isBlue(await rgb(ch)), 'blue text').toBeTruthy();
+    const chipBox = ch.locator('xpath=ancestor::*[self::button or contains(@class,"q-btn") or contains(@class,"q-chip")][1]'); expect(isLightBlue(await rgb(chipBox, 'background-color')), 'light blue chip').toBeTruthy();
+    await page.mouse.click(1000, 700); await page.waitForTimeout(3500); await expect(page.locator('.q-menu:visible')).toHaveCount(0);           // step 3
+    const r = await rowsTxt(page); expect(r.some((t) => t.includes(x.w1.number))).toBeTruthy(); expect(r.some((t) => t.includes(x.w2.number))).toBeFalsy(); expect(isLightBlue(await rgb(chipBox, 'background-color'))).toBeTruthy();
+  });
+
+  test('10005415 · Design: Asset tab toolbar stays on one line at 1600 with a search (design) @c10005415', async ({ s, page }) => {
+    const x = await twoOwners(s, 'BT-D-60', 'BT-D-60 Customer', 'BT-D-60 Customer Two'); await viewport(page, 1600); await assetTab(page, x.as.vehicle_id, x.b);
+    const pre = x.w1.number.slice(0, 5); expect(x.w2.number.slice(0, 5), 'the two numbers share their first five characters').toBe(pre);
+    await page.locator('main input:visible').first().fill(pre); await page.waitForTimeout(4000); const r = await rowsTxt(page);                // step 1
+    expect(r.some((t) => t.includes(x.w1.number)) && r.some((t) => t.includes(x.w2.number))).toBeTruthy(); expect(await toolbarOneLine(page), 'one line').toBeTruthy();
+  });
+
+  test('10005416 · Design: Asset tab shows a Bill To column right after Customer (design) @c10005416', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const C = nm('BT-D-61 Customer'), P = nm('BT-D-61 Payer'); const c = await customer(s, C); const p = await customer(s, P); const as = await api.asset(s, c, 'BT-D-61 Unit');
+    const w1 = await api.workOrderAt(s, c, as); await billTo(s, w1.id, p); const w2 = await api.workOrderAt(s, c, as), w3 = await api.workOrderAt(s, c, as); await assetTab(page, as.vehicle_id, c);   // step 1
+    const h = await heads(page); expect(h.indexOf('Bill To')).toBe(h.indexOf('Customer') + 1); const bi = h.indexOf('Bill To');
+    const cell = async (n: string) => { const all = await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim())); return norm(await page.locator('main tbody tr:visible').filter({ hasText: n }).first().locator('td').nth(all.indexOf('Bill To')).innerText()); };
+    expect(await cell(w1.number)).toBe(P); expect(await cell(w2.number)).toBe(''); expect(await cell(w3.number)).toBe(''); void bi;
+  });
+
+  test('10005417 · Design: Asset tab shows no Bill To column when every row bills itself (design) @c10005417', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const C = nm('BT-D-62 Customer'); const c = await customer(s, C); const as = await api.asset(s, c, 'BT-D-62 Unit'); await api.workOrderAt(s, c, as); await api.workOrderAt(s, c, as);
+    await assetTab(page, as.vehicle_id, c); const h = await heads(page); expect(h, 'no Bill To column').not.toContain('Bill To'); expect(h[h.indexOf('Customer') + 1], 'Customer followed by Asset').toBe('Asset');   // step 1
+  });
+
+  test('10005418 · Design: Sorting the asset Work Orders tab keeps the Bill To column in place (design) @c10005418', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const O = nm('BT-D-63 Owner'), P = nm('BT-D-63 Payer'); const o = await customer(s, O); const p = await customer(s, P); const as = await api.asset(s, o, 'BT-D-63 Unit');
+    const w1 = await api.workOrderAt(s, o, as); await billTo(s, w1.id, p); const w2 = await api.workOrderAt(s, o, as), w3 = await api.workOrderAt(s, o, as); await viewport(page, 1440); await assetTab(page, as.vehicle_id, o);
+    const xs = () => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left)));
+    const h = await heads(page); expect(h.indexOf('Bill To')).toBe(h.indexOf('Customer') + 1); const x0 = await xs();                          // step 1
+    const nums = async () => (await rowsTxt(page)).map((t) => [w1, w2, w3].find((w) => t.includes(w.number))?.number).filter(Boolean) as string[];
+    const hdr = page.locator('main thead th:visible').filter({ hasText: /Number|No\./ }).first(); await hdr.click(); await page.waitForTimeout(3000);   // step 2
+    let n = await nums(); const asc = [...n].sort(); expect(n.join() === asc.join() || n.join() === [...asc].reverse().join(), 'in number order').toBeTruthy(); expect(await heads(page)).toContain('Bill To'); expect(await xs(), 'no heading moved').toEqual(x0);
+    const first = n.join(); await hdr.click(); await page.waitForTimeout(3000); n = await nums(); expect(n.join(), 'the reverse order').toBe(first.split(',').reverse().join()); expect(await xs()).toEqual(x0);   // step 3
+  });
 });
