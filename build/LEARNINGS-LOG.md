@@ -1563,3 +1563,8 @@
 - "2. A": Rule 159 amended — tests waiting for a release are an allowed exception tied to the epic (SV-12289) until the release lands.
 - Pending at his request, AFTER everything else: Dipesh's Slack message https://shopview.slack.com/archives/C0CMD090CSH/p1797315273577459 (noted in RESUME.md).
 - #bill-to #rule-114c #rule-159 → L0854
+
+## L0856 — 2026-12-15 — Bill To e2e: never close the window Create Invoice opens (it cancels the invoice); shared helper fixed
+- Repeat of L0789 that cost a test round: after "Create Invoice" the app opens "New Customer Payment"; closing it (X/Escape) CANCELS the invoice (work order stays Complete). `e2e/fixtures/ui.ts settleAfterCreateInvoice()` now reloads instead (the invoice stays, Invoiced and unpaid) and returns to the Finance tab. Only a case whose steps say "Charge Account" (296727 / 10005175) clicks that button.
+- Before writing any new flow, `recall.py "<the button or window name>"` — this was already in the log.
+- #bill-to #playwright #create-invoice → L0789, L0855
