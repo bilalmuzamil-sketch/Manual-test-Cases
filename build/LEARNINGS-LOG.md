@@ -1711,3 +1711,7 @@
 - `curl https://<site>/` → `/js/index.*.js`; follow `"./X.js"` imports 4 rounds (~1,300 files) → grep the component (e.g. InvoiceWarningDialog) for its button classes; the CSS is in the index page's `<link href=*.css>`.
 - Found: the app-wide rule `.q-btn .block{text-transform:capitalize!important}` beats a button's `text-uppercase` class — buttons read "Open Payments"/"Close", the same on the QA site and production (15 Dec). So "buttons in capitals" checks fail everywhere, not because of Bill To.
 - Code evidence is not an on-screen production observation (Rule 143); use it to decide whether a production screen check is worth it, never as the screenshot.
+
+## L0877 — 2026-12-15 — "Invoice never reached Accounting Hub" was the Accounting Hub service being down
+- 17-accountinghub failed 4/4 ("20922 arrived in AccountingHub: 0"). `run62/ah_probe.mjs` (read-only, one quick-login — run only when no queue step is signed in): `/api/customers` 200 (positive control), `/api/accounting-onboarding/status` 200, `/api/accounting/invoices` **502 "The accounting service is currently unavailable."** twice. ⇒ environment, not the script and not Bill To; recorded in SITE-FACTS. Probe this first next time an Accounting Hub check finds nothing.
+- Final e2e state 15 Dec ~19:10 UTC: 279/341 latest pass; in hand-over scope (screens, money, reverse, API) 208/225; per-test reasons in the handover sheet.
