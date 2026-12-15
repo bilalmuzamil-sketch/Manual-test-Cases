@@ -53,7 +53,7 @@ test.describe('12 · Deleting a customer that pays for others', () => {
     const btns = (await r.locator('button').allInnerTexts()).map(norm).filter(Boolean); expect(btns.indexOf('Cancel')).toBeLessThan(btns.indexOf('Remove'));
     await r.getByRole('button', { name: /^remove$/i }).click(); await page.waitForTimeout(2500);                                                 // step 6
     const cf = page.locator('.q-dialog:visible').filter({ hasText: CONFIRM }).last(); await expect(cf).toBeVisible();
-    await cf.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // step 7
+    await cf.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: CONFIRM })).toHaveCount(0);   // step 7 (Edit Customer stays open behind it)
     await openCustomer(page, p); await expect(counters(page).first()).toBeVisible(); await expect(paysFor(page)).toHaveCount(0);               // step 8
     for (const c of [a, z]) { await openCustomer(page, c); await expect(counters(page).first()).toBeVisible(); await expect(bitLine(page)).toHaveCount(0); }   // steps 9–10
   });
@@ -100,9 +100,12 @@ test.describe('12 · Deleting a customer that pays for others', () => {
   test('10005185 · A payer with a contact gets the contact refusal before Delete Customer @c10005185', async ({ s, page }) => {
     const P = nm('BT-S12-7 Payer'), B = nm('BT-S12-7 Branch'); const p = await customer(s, P); await customer(s, B, p); await contact(s, p, 'BT-S12-7', 'Contact');
     await openCustomer(page, p); expect(await pays(page)).toContain('1');                                                                        // step 1
-    let w = await startDelete(page, p);                                                                                                          // steps 2–4: the existing refusal for contacts
-    await expect(page.locator('.q-notification:visible').first()).toBeVisible(); await expect(w).toHaveCount(0);
-    console.log('10005185 step 4 refusal:', norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' | ')));
+    // steps 2–4: the existing refusal for contacts IS a greyed-out Delete in Edit Customer with a tooltip (seen by hand 10 Dec, run62/s12c.mjs, and on production)
+    await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2500);
+    const del = dlg(page).getByRole('button', { name: /^delete$/i }); await expect(del).toBeVisible(); await expect(del).toBeDisabled();
+    await del.hover({ force: true }); await expect(page.locator('.q-tooltip:visible, [role=tooltip]:visible').last()).toContainText('Deletion is not possible because this company has related contacts.');
+    await expect(page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ })).toHaveCount(0); await page.keyboard.press('Escape'); await page.waitForTimeout(1000);
+    let w;
     await openCustomer(page, p); expect(await pays(page)).toContain('1');                                                                        // step 5
     await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(2500);          // step 6: delete the contact on screen
     await page.locator('main tbody tr:visible').filter({ hasText: 'BT-S12-7 Contact' }).first().locator('i, button').filter({ hasText: /edit_note/ }).last().click(); await page.waitForTimeout(2500);
@@ -156,7 +159,7 @@ test.describe('12 · Deleting a customer that pays for others', () => {
     await expect(r).toContainText(`Remove ${P} as the default Bill To for 3 customers? Open work orders keep their Bill To.`);
     expect(await overflowing(rc.locator('xpath=.//*[contains(@class,"q-card__section")]'), rc), 'the question stays inside the window').toEqual([]);
     for (const name of [/^remove$/i, /^cancel$/i]) { const b = r.getByRole('button', { name }); const bb = await b.boundingBox(), cb = await rc.boundingBox(); expect(!!bb && !!cb && bb.x + bb.width <= cb.x + cb.width + 1, `${name} fully visible`).toBeTruthy(); }
-    await r.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Remove as default Bill To/i })).toHaveCount(0);   // step 6
+    await r.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: /as the default Bill To for \d+ customers\?/ })).toHaveCount(0);   // step 6 (Delete Customer's own button also reads "Remove As Default Bill To")
     await w.getByRole('button', { name: /^cancel$/i }).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ })).toHaveCount(0);   // step 7
     await openCustomer(page, p); await expect(page.locator('main')).toContainText(P); expect(await pays(page)).toContain('3');                 // step 8
   });

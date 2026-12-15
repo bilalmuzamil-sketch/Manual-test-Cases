@@ -1630,3 +1630,11 @@
 - Fix: filter and match AccountingHub rows on the trailing digits only (tests/17-accountinghub.spec.ts ahInvoice + step 8 + the Fleet negative). Re-run queued as fix29.
 - SV-14105 Slack thread: Dipesh answered (12:15 UTC, https://shopview.slack.com/archives/C0CMD090CSH/p1797336944098049?thread_ts=1797315273.577459&cid=C0CMD090CSH) — no Interac on the simulator (would need test-only code), the "portal cannot reach ShopView" state needs Nemanja to block the check on qb1; both covered by developer tests. QA lead asked whether both can be skipped (12:19 UTC); waiting.
 - #playwright #accountinghub #sv-14105 → L0865
+
+## L0867 — 2026-12-15 — Bill To e2e queue round: script-side causes found in s11b/s12b/s15/fix9–11
+- Delete Payer: a customer with a contact has Edit Customer's Delete GREYED OUT with the tooltip "Deletion is not possible because this company has related contacts." (that IS the existing refusal; seen by hand 10 Dec, run62/s12c.mjs) — not a toast. Cancel on the Confirmation leaves Edit Customer open. Delete Customer's own button reads "Remove As Default Bill To", so the Remove window is matched on its question text.
+- Reverse: the warning buttons now read "Open Payments" / "Close" (title case) — compared in capitals. The payment-delete Confirmation's reason box is found by role (textbox "Reason *"). The payer's Invoices tab has "Open only" ON by default: a used credit is hidden until it is switched off.
+- Work order page: the Customer card (Bill To field) sits OUTSIDE <main>; on a phone a work order with no lines opens "New Line" by itself, covering Details; history mode's "WO History" banner is outside <main>.
+- Part sale Add Part window changed (Part number / Save & close): 10000672's two parts are now added the way that window does (fixtures/parts.ts addPart(..., pick=false)); the split stays on screen.
+- Queue: portal contact settings must be exported in the same queue run as the portal spec (fix25 had only the second contact). Re-runs fix30–fix33 appended.
+- #playwright #delete-payer #reverse #portal → L0866

@@ -33,7 +33,8 @@ async function reverse(page: Page) {
 }
 /** Confirm a plain Reverse (the Warning window that asks "are you sure" has a Reverse button). */
 async function confirmReverse(page: Page) { const d = dlg(page); if (await d.count()) await d.locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(5000); }
-const warnButtons = async (d: ReturnType<typeof dlg>) => (await d.locator('button').allInnerTexts()).map(norm).filter(Boolean);
+// button labels compared in capitals: the window now shows "Open Payments" / "Close" in title case (15 Dec 2026); capitalisation alone is no difference
+const warnButtons = async (d: ReturnType<typeof dlg>) => (await d.locator('button').allInnerTexts()).map(norm).filter(Boolean).map((x) => x.toUpperCase());
 const closeDialogs = (page: Page) => settleAfterCreateInvoice(page);
 async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
 async function hoverTip(page: Page) { await page.mouse.move(5, 300); const bb = (await woBillTo(page).boundingBox())!; await page.mouse.move(bb.x + 40, bb.y + bb.height / 2); await page.waitForTimeout(4500); return norm((await page.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts()).join(' ')); }
@@ -48,7 +49,7 @@ async function addDeposit(page: Page, amt: string) {
 async function deletePayment(page: Page, rowText: RegExp | string, reason: string) {
   const pr = page.locator('main tbody tr').filter({ hasText: rowText }).first(); await pr.locator('i').filter({ hasText: /more_vert|delete/ }).last().click(); await page.waitForTimeout(1200);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: /Delete/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
-  if (await page.locator('.q-dialog:visible').count()) { const rs = dlg(page).locator('label').filter({ hasText: /Reason/ }).first().locator('input, textarea'); if (await rs.count()) await rs.fill(reason); await dlg(page).locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last().click(); await page.waitForTimeout(5000); }
+  if (await page.locator('.q-dialog:visible').count()) { const rs = dlg(page).getByRole('textbox', { name: /Reason/ }).first(); if (await rs.count()) { await rs.fill(reason); await page.waitForTimeout(500); } await dlg(page).locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last().click(); await page.waitForTimeout(5000); }
 }
 
 test.describe('11 · Reverse and invoice again', () => {
@@ -182,7 +183,9 @@ test.describe('11 · Reverse and invoice again', () => {
   async function creditedJob(s: any, k: string) { const api = await import('../fixtures/api.js'); const { addPart, partsLine, issueCredit } = await import('../fixtures/parts.js');
     const B = nm(`BT-${k} Branch`), P = nm(`BT-${k} Payer`); const b = await cust(s, B); const p = await cust(s, P); const w = await workOrder(s, b, `BT-${k} Unit`); await billTo(s, w.id, p);
     const line = await partsLine(s, w.id, 80, 20); await addPart(s, w.id, line, 20); await completeLines(s, w.id); await api.invoiceWO(s, w.id); return { B, P, b, p, id: w.id, number: (await view(s, w.id)).display_number, issue: issueCredit }; }
-  async function creditRows(page: Page, payerId: string) { await tab(page, payerId, 'Invoices'); return (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('20.00')); }
+  // the payer's Invoices tab has an "Open only" switch, ON by default: a credit that has been USED is fully applied and hidden until it is switched off
+  async function creditRows(page: Page, payerId: string) { await tab(page, payerId, 'Invoices'); const oo = page.getByRole('switch', { name: 'Open only' }).first();
+    if (await oo.count() && (await oo.getAttribute('aria-checked')) === 'true') { await oo.click(); await page.waitForTimeout(3000); } return (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('20.00')); }
 
   test('10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793', async ({ s, page }) => {
     const J = await creditedJob(s, 'S11-6'); await openFinance(page, J.id); expect(await J.issue(page)).not.toMatch(/error|failed/i);

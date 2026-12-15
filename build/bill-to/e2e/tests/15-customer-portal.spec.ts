@@ -106,7 +106,8 @@ test.describe('15 · Customer portal', () => {
     const pop = page.context().waitForEvent('page', { timeout: 30_000 }); await btn.click(); const np = await pop; await np.waitForLoadState().catch(() => {}); await np.waitForTimeout(9000);
     await expect(np.getByText('Collect a deposit').first(), 'the portal opens with "Collect a deposit"').toBeVisible(); return np; }
   async function changeBillTo(page: Page, id: string, to: string) { const { openJob } = await import('../fixtures/ui.js'); await openJob(page, id); await page.waitForTimeout(2000);
-    await pick(page, page.locator('main'), /^\s*Bill To/, to, to); }
+    // the Customer card (with the Bill To field) sits OUTSIDE <main> on the work order page — search the whole page (15 Dec 2026)
+    await pick(page, page.locator('body'), /^\s*Bill To/, to, to); }
 
   test('10000832 · The payer\'s portal contact can pay its invoice and sees no other job @c10000832', async ({ s }) => {
     test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
