@@ -2,7 +2,7 @@
 
 ## NOW (15 Dec ~08:45 UTC) — Bill To Playwright suite: ALL automatable cases written (335 of 392); verification running unattended
 - Written today: sections 15–18, 22–24 (Design 81 of 85), credits, portal sign-in (env-gated), layout cases. Manual-only list + reasons: e2e/README.md.
-- In flight: /tmp/claude-0/e2e_queue4.sh (one step at a time — role tests switch the shared sign-in): fix6, s20, s06b, s07b, s19, s06c, s06d, s22, s23, s18,
+- In flight: /tmp/claude-0/e2e_queue5.sh (DETACHED with setsid nohup — queue4 was stopped by the background time limit at s07b, 15 Dec ~09:10; one step at a time — role tests switch the shared sign-in): fix6, s20, s06b, s07b, s19, s06c, s06d, s22, s23, s18,
   fix7, fix8, s08b, s09b, s10b, s17, s16, s15, s11b, fix9–fix14, s12b, QUEUE4-END (wakes monitor b1jnooxqf), then d1 (Design), fix15–fix22, s14b, fix19 (portal, env from /tmp).
   Results: /tmp/claude-0/q-<step>.sum; failure pictures /tmp/claude-0/out/<step>/. QA site build moved to v26.50.1-896bd82 at ~08:37 UTC.
 - Resume: read each .sum, fix the spec or shared fixture, append a re-run with `>>` (never sed -i the running queue). A spec failing twice for its own reasons → manual (Rule 115).
