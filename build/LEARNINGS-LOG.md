@@ -1663,3 +1663,9 @@
 - Long Bill To on the card: the "..." is drawn on the name element (or a parent inside the field); measure that element, not the first ellipsis element.
 - Re-runs fix34–fix36 appended to queue7.
 - #playwright #new-line-window #audit-log → L0869
+
+## L0871 — 2026-12-15 — Bill To e2e: asset tab toolbar and report Customer filter (queue7 s14b/s20b)
+- Asset Work Orders tab: the search box sits behind a "Search" button now; the Customer chip's options are role=checkbox elements (first = "All customers"), no .q-item. tests/14 measures the toolbar with the Search button and counts/reads checkboxes.
+- A/R Aging Summary Customer chip: a <button> whose menu takes TYPED text (pressSequentially) and ticks .filter-panel__option/label options; the address then carries ?customerIds= — tests/20 aging() now checks that, failing loudly otherwise (recipe from build/aging-reports/exec/filt.mjs).
+- Sales rep on a customer must be a staff member marked Sales Rep (tests/20 10005183 now picks one, like tests/22 10005353).
+- #playwright #reports #asset-tab → L0870

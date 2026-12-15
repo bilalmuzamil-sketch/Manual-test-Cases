@@ -18,11 +18,16 @@ async function tab(page: Page, id: string, t: string) { await openCustomer(page,
 const row = (page: Page, num: string) => page.locator('main tbody tr:visible').filter({ hasText: num }).first();
 const tabRows = (page: Page) => page.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
 async function statement(page: Page) { return norm((await printPdf(page, () => page.locator('[data-test-id=button_print_statement]').first().click())).text); }
-async function aging(page: Page, search: string) {   // narrow with the report's own "Customer: All customers" filter (no search box; L0857)
+async function aging(page: Page, search: string) {   // narrow with the report's own "Customer: All customers" chip (no search box; L0857)
+  // 15 Dec 2026: the chip is a button; its menu takes TYPED text and ticks options (.filter-panel__option / label); the address then carries
+  // ?customerIds= (same recipe as build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
   await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
-  await page.locator('main').getByText(/Customer:\s*All customers/).first().click(); await page.waitForTimeout(1500); const f = page.locator('.q-menu:visible input:not([type=checkbox])').first(); await f.fill(search); await page.waitForTimeout(3500);
-  const opts = page.locator('.q-menu:visible [role=checkbox], .q-menu:visible .q-item').filter({ hasText: search }); const n = await opts.count(); for (let k = 0; k < n; k++) { await opts.nth(k).click().catch(() => {}); await page.waitForTimeout(500); }
-  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); }
+  await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
+  await m.locator('input').first().pressSequentially(search, { delay: 30 }); await page.waitForTimeout(3500);
+  const opts = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: search }); const n = await opts.count();
+  for (let k = 0; k < n; k++) { await opts.nth(k).click().catch(() => {}); await page.waitForTimeout(600); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
+  expect(page.url(), `the Customer filter took (${n} option(s) for "${search}")`).toContain('customerIds='); }
 const agingRow = (page: Page, name: string) => page.locator('main tbody tr:visible').filter({ hasText: name }).first();
 /** A report page filtered to the given customers with its own Customer filter. */
 async function report(page: Page, path: string, names: string[]) {
@@ -88,8 +93,13 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
   });
 
   test('10005183 · Sales by Rep credits a payer-billed invoice to the work customer @c10005183', async ({ s, page }) => {
-    const me = (await call(s, '/api/auth/me')).j?.data; const uid = me?.id || me?.user_id || me?.details?.user_id;
-    const rep = { sales_representatives: [{ side: 'primary', user_id: uid }] };
+    // 15 Dec 2026: the signed-in admin is not a "Sales Rep" (and /api/auth/me gives no user id) — use the first active staff member marked Sales Rep,
+    // as tests/22 10005353 does (api SalesRepresentativeAssignmentPolicy); BT_REP_EMAIL picks one.
+    const em = (process.env.BT_REP_EMAIL || '').toLowerCase(); const st = (await call(s, '/api/staff?limit=200' + (em ? '&search=' + encodeURIComponent(em) : ''))).j?.data;
+    const list: any[] = st?.collection || st || []; const isRep = (x: any) => !!(x.is_sales_rep ?? x.isSalesRep ?? x.sales_rep) && x.is_active !== false;
+    const row = list.find((x: any) => (!em || String(x.email).toLowerCase() === em) && isRep(x)) || list.find(isRep);
+    expect(row, 'site precondition: a staff member marked "Sales Rep" (Settings → Staff)').toBeTruthy();
+    const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
     const B = nm('BT-TOT-6 Branch'), P = nm('BT-TOT-6 Payer'); const b = await exempt(s, B, rep); const p = await exempt(s, P, rep);
     const J1 = await invoicedFor(s, b, p, '210.00'), J2 = await invoicedFor(s, p, null, '95.50');
     const t = await report(page, '/reports/sales-by-representative', [B, P]);                                                                   // step 1
