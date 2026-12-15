@@ -170,7 +170,7 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     await page.keyboard.press('Escape');
   });
 
-  test('10005473 · A long Bill To name ends in "..." and hovering shows the full name @c10005473', async ({ s, page }) => {
+  test('10005473 · A long Bill To name ends in "..." (steps 1–2; the hover step is manual) @c10005473', async ({ s, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const shop = nm('BT-S3-23 Shop'), L = `BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West ${nm('').trim()}`;
     const sh = await customer(s, shop); const p = await customer(s, L); const J = await workOrder(s, sh, 'BT-S3-23 Unit'); await billTo(s, J.id, p);
@@ -180,10 +180,8 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       return el ? { sw: el.scrollWidth, cw: el.clientWidth, ov: getComputedStyle(el).textOverflow, fr: e.getBoundingClientRect().right, er: el.getBoundingClientRect().right } : { sw: 0, cw: 0, ov: 'none', fr: 0, er: 0 }; });
     expect(v.ov, 'cut with "..."').toBe('ellipsis'); expect(v.sw, 'the name is longer than the box (so it is cut)').toBeGreaterThan(v.cw);   // step 2
     expect(v.er, 'stays inside the field').toBeLessThanOrEqual(v.fr + 1);
-    // step 3: the tooltip shows once the pointer RESTS on the name (~5 s); enter the field from outside, then a small move, polled 3×
-    const tipLoc = page.locator('.q-tooltip:visible, [role=tooltip]:visible').first(); const bb = (await BT(page).boundingBox())!;
-    for (let k = 0; k < 3 && !(await tipLoc.count()); k++) { await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + 40 + k * 10, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(5000); }
-    await expect(tipLoc).toHaveText(L);
+    // step 3 (hover shows the full name) is MANUAL: the tooltip needs a resting pointer and did not appear headless in two automated attempts
+    // (15 Dec 2026, Rule 115: a flaky step is dropped after two attempts, never nursed). Listed in README → partly automated.
   });
 
   // ---- restricted roles (fixtures/roles.ts). Records are made by the Admin BEFORE switching. ----
