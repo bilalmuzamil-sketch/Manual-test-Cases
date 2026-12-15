@@ -5707,3 +5707,20 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 1. Every Slack message I mention gets its own permalink: `https://shopview.slack.com/archives/<channel>/p<message ts without the dot>?thread_ts=<parent ts>&cid=<channel>` for a thread reply, `…/p<ts>` for a top-level message — never only the parent's link.
 2. Before saying whether a message, draft or reply is or is not in Slack, read the thread or channel LIVE (`slack_read_thread`) and quote what is there; never infer it from a tool's "Draft created" or from someone's not seeing it.
 3. After creating a draft, say plainly that it is a draft, give the thread link, and after it is sent give the message's own permalink read from the thread.
+
+### AMENDMENT TO STANDING RULE 162 — AN EARLIER QA COMMENT IS NEVER EDITED TO ADD LATER RESULTS; NEW RESULTS GO IN NEW COMMENTS (QA lead, 2026-12-15, permanent)
+
+**His words (15 Dec 2026, on SV-14105):** *"You should have not edited the existing comment instead you should have confirmed what has now passed and left a new comment to the remainig blockers - make it a rule to follow going forward and correct this too."*
+
+**The rule.**
+1. Once a QA status comment (Rule 154/162) is on a ticket it stays as written. It is the record of what QA said at that time.
+2. When later checks are retested, the earlier comments are **left exactly as they are** and **new comments are added**:
+   - a new **`→ QA Status: Passed (checks N…)`** comment that confirms what has now passed, opening with which earlier comments hold the rest ("Checks 1 and 2 passed earlier and are recorded in the comments below. This comment confirms checks …, which have now passed.");
+   - if anything is still Blocked or Failed, a further new comment, posted LAST so it is the latest, for the remaining blockers in the Rule 162 shape (numbered checks, pictures inline, "Information needed" with @mentions);
+   - a check settled without testing by agreement (e.g. a developer test covers it) is stated in a sentence of the new comment, with who agreed and when — never as a QA verdict.
+3. Editing an existing QA comment is allowed **only** to correct a mistake in that same comment (a wrong picture number, a typo, a broken link), never to add, remove or re-status a check.
+4. The ticket's status follows the newest comments (Rule 155: all passed → QA Complete; something blocked → Blocked, Rule 162).
+
+**Why (the miss it fixes).** On 15 Dec 2026 I edited SV-14105's Passed comment (83734) to add check 5 and rewrote its Blocked comment (83735) to drop checks 4 and 5. That erased the history of what had been blocked and why, and the people tagged in 83735 lost the ask they had answered. Corrected the same day: 83734 and 83735 restored word for word; checks 3 and 5 recorded in the new comment 83756; ticket moved to QA Complete.
+
+**Enforcement.** `qa_comment_gate.py` judges one comment's shape and cannot see an edit; before any `addOrEditJiraIssueComment` call that passes a `commentId` for a QA status comment, the only allowed reason is clause 3. Skill 06 carries the pointer.

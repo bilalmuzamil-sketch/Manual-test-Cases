@@ -1646,3 +1646,11 @@
 - Trap: the core "back" signal can come before the person's Slack message — watching the health endpoint (503 → 401) avoids counting a post-recovery try as a "down" try.
 - Trap: screenshots written into the repo during a long test trip the Stop hook ("untracked files") on every turn — auto-commit them in a background loop while the test runs.
 - #portal #sv-14105 #outage → L0867
+
+## L0869 — 2026-12-15 — SV-14105 closed out: never edit an earlier QA comment (Rule 162 amendment); Chris Q45 answered; PRD v34
+- QA lead ruling (permanent, recorded as an amendment to Rule 162): an earlier QA status comment is never edited to add later results; add a new "Passed (checks N)" comment and, if needed, a new latest blockers comment. My edits to 83734/83735 were restored word for word; checks 3 and 5 posted in new comment 83756.
+- Chris answered Q45 (a): card-reader refunds email only the shop; PRD v34 (15 Dec 2026 13:18 UTC) S16-E1 reworded. SV-14105 → TESTING QA → QA Complete, label QAcomplete (QA Assignee already set). The Blocked → QA Complete path needs Ready for QA (id 15) → TESTING QA → QA Complete.
+- TMS run 62: 587675 Passed (99531, PO answer + PRD v34 quoted), 587676 Skipped (99532, Dipesh's reason quoted), prefixes removed (587676 by hand: the sweep never touches Skipped). Rule 153 rewrite of case 10006520 (preconditions + Expected step 4/6 to PRD v34, build stamp, automation marker) — before/after in run62/rule153-1215/.
+- Rule 137 topic follow-up: case 10006521 (test 587676, Skipped) still quotes the v33 sentence "The usual refund emails go to the customer and the shop" — reported, not changed.
+- Reading one requirement out of a large PRD: a subagent read the page and saved it to the scratchpad; quote verified by grep before use.
+- #sv-14105 #rule-162 #prd-v34 → L0868
