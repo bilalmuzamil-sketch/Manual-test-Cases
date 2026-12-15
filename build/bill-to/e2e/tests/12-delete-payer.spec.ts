@@ -18,8 +18,10 @@ const pays = async (q: Page) => norm(await paysFor(q).locator('xpath=..').innerT
 async function startDelete(q: Page, id: string) {
   await openCustomer(q, id); await q.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await q.waitForTimeout(2500);
   const ed = dlg(q); await expect(ed.getByRole('button', { name: /^delete$/i })).toBeVisible();                                                // "Delete" is offered
-  await ed.getByRole('button', { name: /^delete$/i }).click(); await q.waitForTimeout(1500);
-  const cf = q.locator('.q-dialog:visible').filter({ hasText: CONFIRM }).last(); await expect(cf).toBeVisible();                                // the Confirmation
+  const cf = q.locator('.q-dialog:visible').filter({ hasText: CONFIRM }).last();
+  // 15 Dec 2026 (v26.50.1-6506083): the first click can land while the window is still settling and open nothing — click again once if so
+  for (let i = 0; i < 2 && !(await cf.count()); i++) { await ed.getByRole('button', { name: /^delete$/i }).click(); await q.waitForTimeout(2500); }
+  await expect(cf).toBeVisible();                                                                                                                // the Confirmation
   await expect(cf.getByRole('button', { name: /^cancel$/i })).toBeVisible(); await expect(cf.getByRole('button', { name: /^delete$/i })).toBeVisible();
   await cf.getByRole('button', { name: /^delete$/i }).click(); await q.waitForTimeout(2500);
   return q.locator('.q-dialog:visible').filter({ hasText: /Delete Customer/ }).last();
