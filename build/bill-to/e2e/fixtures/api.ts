@@ -7,9 +7,9 @@ import { APIH } from './boot.js';
 export const STAMP = process.env.BT_STAMP || String(Date.now() % 100000);   // one stamp per run; names stay unique
 export const nm = (base: string) => `${base} ${STAMP}`;
 
-export async function call(s: Session, path: string, body?: unknown, method?: string): Promise<{ status: number; j: any }> {
+export async function call(s: Session, path: string, body?: unknown, method?: string, loc?: string): Promise<{ status: number; j: any }> {
   const m = method || (body === undefined ? 'GET' : 'POST');
-  const headers: Record<string, string> = { Accept: 'application/json', 'x-location-id': process.env.BT_WORKPLACE_ID || '' };
+  const headers: Record<string, string> = { Accept: 'application/json', 'x-location-id': loc || process.env.BT_WORKPLACE_ID || '' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true });
   const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); }
@@ -110,4 +110,15 @@ export async function completeLines(s: Session, id: string) {
 export async function invoiceExact(s: Session, id: string, amt: string): Promise<string> {
   const w = await view(s, id); const t = nowIso();
   return ok(await call(s, '/api/invoices/create', { invoice_number: w.display_number, due_date: t, discount: 0, cost: amt, customer_id: w.customer_id, company_id: w.company_id, work_order_id: id, work_place_id: process.env.BT_WORKPLACE_ID, work_order_part_cost: '0.00', work_order_labour_cost: amt, time_estimate: '0.00', include_declined: false, created_on: t, tax: { id: EXEMPT.id, name: 'Exempt', rates: [], rateTotal: 0, amountTotal: 0 } }), 'invoice exact').j?.data?.invoice_id;
+}
+
+/** A customer created while working at ANOTHER location of the organisation (switch location, create, switch back — read back). */
+export async function customerAtOtherLocation(s: Session, name: string): Promise<string> {
+  const d = (await call(s, '/api/staff/my-workplaces')).j?.data; const list: any[] = Array.isArray(d) ? d : (d?.workplaces || d?.collection || []);
+  const home = list.find((w) => String(w.id) === process.env.BT_WORKPLACE_ID); const other = list.find((w) => String(w.id) !== process.env.BT_WORKPLACE_ID);
+  if (!other) throw new Error('this organisation has only one location; the test needs a second one');
+  const go = (w: any) => call(s, '/api/iam/change-location', { workplace_id: w.id, workplace_timezone: w.timezone || 'America/Edmonton' }, 'POST', String(w.id));
+  ok(await go(other), 'switch to ' + other.name);
+  try { return ok(await call(s, '/api/customers/create', customerBody(name), 'POST', String(other.id)), 'create customer at ' + other.name).j?.data?.company_id; }
+  finally { ok(await go(home), 'switch back to ' + home?.name); }
 }
