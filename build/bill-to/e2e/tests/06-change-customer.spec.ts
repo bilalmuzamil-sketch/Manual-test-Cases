@@ -82,7 +82,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
 
   for (const [id, k, kind] of [['10005174', 'S6-9', 'default'], ['10005323', 'S6-15', 'picked']] as const) {
     test(`${id} · Change Customer on a part sale ${kind === 'default' ? 'moves a default Bill To to the new default' : 'keeps a Bill To picked on purpose'} @c${id}`, async ({ s, page }) => {
-      const OLD = nm(`BT-${k} Old`), NEW = nm(`BT-${k} New`), NP = nm(`BT-${k} New Payer`); await customer(s, NEW, await customer(s, NP));
+      const OLD = nm(`BT-${k} Old`), NEW = nm(`BT-${k} New`), NP = nm(`BT-${k} New Payer`); const nid = await customer(s, NEW, await customer(s, NP)); await asset(s, nid, `BT-${k} New Unit`);   // with an asset + contact, as seed06 made it (the picker lists customers with a contact)
       let oid: string, before: string, after: string, picked: string | null = null;
       if (kind === 'default') { const OP = nm('BT-S6-9 Old Payer'); oid = await customer(s, OLD, await customer(s, OP)); before = OP; after = NP; }
       else { const PP = nm('BT-S6-15 Picked Payer'); oid = await customer(s, OLD); picked = await customer(s, PP); before = PP; after = PP; }
