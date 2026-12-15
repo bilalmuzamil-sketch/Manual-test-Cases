@@ -8,7 +8,7 @@
 // Create Invoice pops "New Customer Payment", which is closed before anything else.
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, deposit, payFull, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, woBillTo, norm } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, dlg, woBillTo, norm } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go, type RoleKey } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -34,7 +34,7 @@ async function reverse(page: Page) {
 /** Confirm a plain Reverse (the Warning window that asks "are you sure" has a Reverse button). */
 async function confirmReverse(page: Page) { const d = dlg(page); if (await d.count()) await d.locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(5000); }
 const warnButtons = async (d: ReturnType<typeof dlg>) => (await d.locator('button').allInnerTexts()).map(norm).filter(Boolean);
-async function closeDialogs(page: Page) { for (let i = 0; i < 3; i++) { const d = page.locator('.q-dialog:visible'); if (!(await d.count())) break; await d.last().locator('i, button').filter({ hasText: /^close$/i }).first().click().catch(() => {}); await page.waitForTimeout(1200); } }
+const closeDialogs = (page: Page) => settleAfterCreateInvoice(page);
 async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
 async function hoverTip(page: Page) { await page.mouse.move(5, 300); const bb = (await woBillTo(page).boundingBox())!; await page.mouse.move(bb.x + 40, bb.y + bb.height / 2); await page.waitForTimeout(4500); return norm((await page.locator('.q-tooltip:visible, [role=tooltip]:visible').allInnerTexts()).join(' ')); }
 async function pickBT(page: Page, name: string) { await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(name); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: name }).first().click(); await page.waitForTimeout(2500); }
@@ -56,7 +56,7 @@ test.describe('11 · Reverse and invoice again', () => {
   test('10000786 · Reverse removes the invoice and reopens the work order to Complete @c10000786', async ({ s, page }) => {
     const S1 = nm('BT-S11-1 Solo'), B = nm('BT-S11-1 Branch'), P = nm('BT-S11-1 Payer'); const so = await cust(s, S1); const b = await cust(s, B); const p = await cust(s, P);
     const J1 = await job(s, so), J2 = await job(s, b, { payer: p });
-    await tab(page, p, 'Invoices'); await expect(page.locator('main tbody')).toContainText(J2.number);                                         // step 1
+    await tab(page, p, 'Invoices'); await expect(page.locator('main tbody tr').filter({ hasText: J2.number }).first()).toBeVisible();                                         // step 1
     for (const J of [J1, J2]) {                                                                                                                  // steps 2–5
       await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/Invoice/); await reverse(page); await confirmReverse(page);
       expect((await view(s, J.id)).status).toMatch(/complete/i); await page.reload(); await page.waitForTimeout(4000); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();
@@ -91,7 +91,7 @@ test.describe('11 · Reverse and invoice again', () => {
     await openFinance(page, J.id); expect(Number((await view(s, J.id)).invoice_balance)).toBe(0);                                              // step 1
     const d = await reverse(page); await expect(d).toContainText(PAID_SELF); expect((await warnButtons(d)).map((x) => x.toUpperCase())).toEqual(expect.arrayContaining(['OPEN PAYMENTS', 'CLOSE']));   // step 2
     await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000);                          // step 3
-    expect(page.url()).toContain(so); await expect(page.locator('main tbody')).toContainText('$100.00');
+    expect(page.url()).toContain(so); await expect(page.locator('main tbody tr').filter({ hasText: '$100.00' }).first()).toBeVisible();
   });
 
   test('10000790 · Reverse on a partly paid bill-to invoice names the payer with Open Payments @c10000790', async ({ s, page }) => {
@@ -100,7 +100,7 @@ test.describe('11 · Reverse and invoice again', () => {
     let d = await reverse(page); await expect(d).toContainText(PAID_BY(P)); expect((await warnButtons(d)).map((x) => x.toUpperCase())).toEqual(expect.arrayContaining(['OPEN PAYMENTS', 'CLOSE']));   // step 2
     await d.locator('button').filter({ hasText: /^\s*CLOSE\s*$/i }).first().click(); await page.waitForTimeout(1500); expect((await view(s, J.id)).status).toMatch(/invoiced/i);   // step 3
     d = await reverse(page); await expect(d).toContainText(PAID_BY(P));                                                                         // step 4
-    await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000); expect(page.url()).toContain(p); await expect(page.locator('main tbody')).toContainText('40.00');   // step 5
+    await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000); expect(page.url()).toContain(p); await expect(page.locator('main tbody tr').filter({ hasText: '40.00' }).first()).toBeVisible();   // step 5
     await deletePayment(page, /40\.00/, 'ZZAUTOTEST Bill To 10000790'); await expect(page.locator('main tbody tr').filter({ hasText: /40\.00/ }).first()).toContainText(/Reversed/i);   // step 6
     await openFinance(page, J.id); expect(Number((await view(s, J.id)).invoice_balance)).toBe(100);                                            // step 7
     await reverse(page); await confirmReverse(page); expect((await view(s, J.id)).status).toMatch(/complete/i);                                // step 8
@@ -139,7 +139,7 @@ test.describe('11 · Reverse and invoice again', () => {
       }
       await d.locator('button').filter({ hasText: /OPEN PAYMENTS/i }).first().click(); await page.waitForTimeout(5000);                         // step 5 / 3
       expect(page.url()).toContain(p); await expect(page.locator('main tbody tr').first()).toBeVisible();
-      if (kind !== 'deposit') await expect(page.locator('main tbody')).toContainText('20.00');
+      if (kind !== 'deposit') await expect(page.locator('main tbody tr').filter({ hasText: '20.00' }).first()).toBeVisible();
     });
   }
 

@@ -13,7 +13,7 @@
 //  - Amounts owed are made exact with a tax-Exempt customer, no shop supplies and one Fixed Line Total line (owe()).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
@@ -31,7 +31,7 @@ const cbt = (q: Page) => q.locator('button:visible', { hasText: 'Change Bill To'
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 async function fin(q: Page) { await q.locator('.q-tab', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(5000); }
 async function hoverTip(q: Page, loc: ReturnType<Page['locator']>) { const bb = (await loc.boundingBox())!; await q.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await q.waitForTimeout(2500); return norm((await q.locator('.q-tooltip:visible').allInnerTexts()).join(' | ')); }
-async function closeDialogs(q: Page) { for (let i = 0; i < 3; i++) { const d = q.locator('.q-dialog:visible'); if (!(await d.count())) break; await d.last().locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await q.waitForTimeout(1200); } }
+const closeDialogs = (q: Page) => settleAfterCreateInvoice(q);
 async function createInvoice(q: Page) { await ciBtn(q).click(); await q.waitForTimeout(6000); await closeDialogs(q); }
 /** Credit Terms in Edit Customer: a virtual list — wheel over the open menu until the option appears. */
 async function chooseTerm(q: Page, d: ReturnType<typeof dlg>, name: string) {

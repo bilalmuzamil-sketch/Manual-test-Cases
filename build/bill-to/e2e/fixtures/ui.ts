@@ -40,3 +40,13 @@ export async function counterSale(s: Session): Promise<{ id: string; name: strin
   }
   throw new Error('no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name');
 }
+/** After "Create Invoice" the app opens "New Customer Payment": choose "Charge Account" (the invoice goes on the payer's account, unpaid)
+ *  when offered, otherwise close it. 296727's steps name "Charge Account"; closing it is what the hand runs did elsewhere. */
+export async function settleAfterCreateInvoice(page: Page) {
+  for (let i = 0; i < 3; i++) {
+    const d = page.locator('.q-dialog:visible'); if (!(await d.count())) break;
+    const charge = d.last().locator('button', { hasText: /Charge Account/i }).first();
+    if (await charge.count()) { await charge.click(); await page.waitForTimeout(3000); continue; }
+    await d.last().locator('i, button').filter({ hasText: /^close$/i }).first().click().catch(() => {}); await page.waitForTimeout(1200);
+  }
+}

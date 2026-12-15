@@ -9,7 +9,7 @@
 //  - The invoice PDF is read from the network response (fixtures/pdf.ts). Block headings are upper-case in the PDF ("BILL TO", "CUSTOMER").
 import { test, expect } from '../fixtures/test.js';
 import { customer, customerBody, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, view, call, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, norm } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -46,7 +46,7 @@ async function reverseOnFinance(q: Page) {
 }
 async function createInvoice(q: Page, id: string) {
   await openFinance(q, id); await q.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await q.waitForTimeout(6000);
-  for (let i = 0; i < 3; i++) { const d = q.locator('.q-dialog:visible'); if (!(await d.count())) break; await d.last().locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await q.waitForTimeout(1200); }
+  await settleAfterCreateInvoice(q);
 }
 
 test.describe('06 · Change Customer with a Bill To', () => {
@@ -102,7 +102,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
     const d = await startChange(page, OLD, NEW); expect(await finish(page, d)).not.toMatch(/error|refused|cannot/i);                         // steps 3–5
     await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(PP);
     await openCustomer(page, pp); await expect(page.locator('main')).toContainText(PP);                                                     // step 6
-    await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main tbody')).toContainText('$10.00');   // step 7
+    await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main tbody tr').filter({ hasText: '$10.00' }).first()).toBeVisible();   // step 7
   });
 
   test('10005173 · With a deposit held, a contact-only Change Customer goes through @c10005173', async ({ s, page }) => {

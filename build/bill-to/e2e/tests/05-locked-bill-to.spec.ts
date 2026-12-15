@@ -11,7 +11,7 @@
 //  - Deposits are reversed on the HOLDER's customer page, Deposits tab (trash icon) — the work order Finance tab has no reverse control.
 import { test, expect } from '../fixtures/test.js';
 import { customer, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, payFull, view, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, norm } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, norm } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go, type RoleKey } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -100,7 +100,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     const c = await clickBT(page); expectToast(c, msg, ['Open Deposits', 'Close']);                                                         // step 4
     expect(await goneAfter(page, c.at, 10_700)).toBe(0);                                                                                     // step 5
     expectToast(await clickBT(page), msg, ['Open Deposits', 'Close']);                                                                       // step 6
-    await pressToast(page, 'Open Deposits'); expect(page.url()).toContain(J.pid); await expect(page.locator('main tbody')).toContainText('$10.00');   // step 7
+    await pressToast(page, 'Open Deposits'); expect(page.url()).toContain(J.pid); await expect(page.locator('main tbody tr').filter({ hasText: '$10.00' }).first()).toBeVisible();   // step 7
   });
 
   test('10000704 · On a part sale the deposit message says part sale @c10000704', async ({ s, page }) => {
@@ -121,7 +121,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     const rev = async (amt: string) => { await openCustomer(page, J.pid); await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000);
       const row = page.locator('main tbody tr').filter({ hasText: amt }).first(); await row.locator('i, button').filter({ hasText: /^delete$/ }).first().click(); await page.waitForTimeout(2000);
       await dlg(page).locator('button').filter({ hasText: /Reverse|Confirm|Yes/ }).last().click(); await page.waitForTimeout(4000);
-      await expect(page.locator('main tbody tr').filter({ hasText: amt }).first()).toContainText(/revers/i); };
+      await expect(page.locator('main tbody tr').filter({ hasText: amt }).filter({ hasNotText: /revers/i }), `the ${amt} deposit is no longer open`).toHaveCount(0); };
     await rev('$10.00');                                                                                                                       // step 5
     await open(page, J.id); expect(await tip(page)).toContain(depositMsg('work order', '$15.50', J.P));                                       // step 6
     await rev('$15.50');                                                                                                                       // step 7
@@ -182,7 +182,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(/This customer/i);
     const num0 = (await view(s, W.id)).display_number;
     await openFinance(page, W.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000);   // step 8
-    for (let i = 0; i < 3; i++) { const d2 = page.locator('.q-dialog:visible'); if (!(await d2.count())) break; await d2.last().locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(1200); }   // Create Invoice pops "New Customer Payment"
+    await settleAfterCreateInvoice(page);   // Create Invoice pops "New Customer Payment"
     const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'the same invoice number as the reversed one').toBe(num0);
     const pdf = await printPdf(page); const t = norm(pdf.text);                                                                               // step 9
     expect(t).toContain(`INV-${num0}`); expect(t).toMatch(new RegExp('BILL TO.*' + NEW.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); expect(t, 'no Customer block (it bills itself)').not.toMatch(/\bCUSTOMER\b/); expect(t).not.toContain(OLD);
