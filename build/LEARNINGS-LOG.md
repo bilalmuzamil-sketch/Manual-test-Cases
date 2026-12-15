@@ -1706,3 +1706,8 @@
 - Sales By Representative has no Customer chip (only "Date: This month", "Show Unassigned").
 - Toolbar buttons carry icon ligatures in their text ("searchSearch", "addNew") — find them with getByRole(name, exact), not hasText /^…$/.
 - Runner chain: each Bash background task stops at 2 h; `/tmp/claude-0/e2e_continue*.sh` wait for the previous queue to exit and rebuild the next queue from the run lines without a "<name> done" line. Start the next continuation before the current one's limit.
+
+## L0876 — 2026-12-15 — Reading a style question from the public app code (no sign-in, no session clash)
+- `curl https://<site>/` → `/js/index.*.js`; follow `"./X.js"` imports 4 rounds (~1,300 files) → grep the component (e.g. InvoiceWarningDialog) for its button classes; the CSS is in the index page's `<link href=*.css>`.
+- Found: the app-wide rule `.q-btn .block{text-transform:capitalize!important}` beats a button's `text-uppercase` class — buttons read "Open Payments"/"Close", the same on the QA site and production (15 Dec). So "buttons in capitals" checks fail everywhere, not because of Bill To.
+- Code evidence is not an on-screen production observation (Rule 143); use it to decide whether a production screen check is worth it, never as the screenshot.
