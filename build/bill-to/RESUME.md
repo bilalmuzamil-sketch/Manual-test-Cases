@@ -226,3 +226,8 @@
 - SV-12304…SV-12321 (18): QA Assignee (customfield_10385) set to the QA lead, label QAcomplete added (no labels existed before), Ready for QA → TESTING QA → QA Complete. SV-12303 was already done.
 - Read back by JQL `parent = SV-12289 AND issuetype = Story`: 19/19 QA Complete, label QAcomplete, QA Assignee = QA lead. Developer assignee left unchanged.
 - No comments were added to the stories (not asked for). Queue8 still running (fix29 onward).
+
+## 15 Dec 2026 18:30 UTC — e2e runner chain + design batch result
+- Runner chain: queue8 (killed 17:26) → queue9 (d1 + fix38–43, killed 18:25 during fix38) → queue10 (started 18:25: fix38–fix43, then the AccountingHub diagnostic) → continue3 (task bjjic75e8) builds queue11 from whatever is left after ~19:28.
+- d1 (24-design, 81 tests, v26.50.2-ab9ad31): 44 passed, 37 failed. Design scripts are excluded from the hand-off count (QA lead). Not reworked yet.
+- FINDING TO CHECK (not a ticket — Rule 140/143 gates open): the reverse Warning window's buttons now read "Open Payments" / "Close" in title case (innerText, screenshot ev/design-1215/10005405-warning-buttons-title-case.png). PRD Story 11 R6: "The window shows its buttons in capitals, as it does today." Earlier builds showed capitals. Next: check whether every app button changed (global style) and what production shows, before any Failed result or question.
