@@ -169,4 +169,20 @@ test.describe('10 · Receivables follow the Bill To', () => {
     expect((await credits(p)).length, 'the $80.00 credit is on the payer\'s Invoices tab').toBeGreaterThan(0);                               // step 3
     expect(await credits(b), 'no credit on the branch').toHaveLength(0); await expect(page.locator('main'), 'positive control: the tab loaded').toContainText(/Invoice|No data|Memo/i);   // step 4
   });
+  test('10000784 · A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer @c10000784', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const { addPart, partsLine, issueCredit } = await import('../fixtures/parts.js');
+    const B = nm('BT-S10-8 Branch'), P = nm('BT-S10-8 Payer'); const b = await exemptCustomer(s, B); const p = await exemptCustomer(s, P);
+    const w = await workOrder(s, b, 'BT-S10-8 Unit'); await billTo(s, w.id, p); const line = await partsLine(s, w.id, 260, 40); await addPart(s, w.id, line, 40); await completeLines(s, w.id); await api.invoiceWO(s, w.id);
+    expect(Number((await view(s, w.id)).invoice_balance), 'precondition: $300.00 ($260.00 + $40.00)').toBe(300);
+    const sbc = async () => { await page.goto(`${APP}/reports/sales-by-customer`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
+      await page.locator('main').getByText('Customer:', { exact: false }).first().click({ timeout: 6000 }).catch(async () => page.mouse.click(600, 133)); await page.waitForTimeout(2000);
+      const f = page.locator('.q-menu:visible input').first(); for (const n of [B, P]) { await f.fill(n).catch(() => {}); await page.waitForTimeout(3000); const o = page.locator('.q-menu:visible').getByText(n, { exact: true }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
+      await page.keyboard.press('Escape'); await page.waitForTimeout(5000); const row = async (n: string) => { const r = page.locator('tbody tr:visible, .q-tr:visible').filter({ hasText: n }).first(); return (await r.count()) ? norm(await r.innerText()) : ''; };
+      return { b: await row(B), p: await row(P) }; };
+    let r = await sbc(); expect(r.b, 'the branch shows sales of $300.00').toContain('$300.00'); expect(r.p === '' || !/\$[1-9][\d,]*\.\d\d/.test(r.p.replace(/\$0\.00/g, '')), 'the payer has no row, or $0.00').toBeTruthy();   // step 1
+    await openJob(page, w.id); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$300.00');   // step 2
+    expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i);                                                                      // step 3
+    await tab(page, p, 'Invoices'); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('40.00')).length, 'the $40.00 credit on the payer').toBeGreaterThan(0);
+    r = await sbc(); expect(r.b, 'still $300.00: credits are not taken off sales').toContain('$300.00'); expect(r.p === '' || !/\$[1-9][\d,]*\.\d\d/.test(r.p.replace(/\$0\.00/g, '')), 'not counted against the payer').toBeTruthy();   // step 4
+  });
 });
