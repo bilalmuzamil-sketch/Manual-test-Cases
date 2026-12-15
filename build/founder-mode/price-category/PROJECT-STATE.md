@@ -82,3 +82,7 @@ S1-N5). All HOLD until a QA build exists.
 - Nothing else outstanding.
 
 **14 Dec 2026 — QA lead decisions:** Rule 128 ticket footers (test-case and run links at the bottom of the epic's tickets) are SKIPPED for this suite, by his acceptance of my recommendation. Vlad has already been told about the changes (QA lead, 14 Dec 2026). Staging before-pictures (Rule 149): nothing is waited on from him; the cases tell the tester to take the "before" screenshot on staging before the feature is deployed there.
+- **15 Dec 2026 — staging screenshots added to Chris's questions 2, 4 and 6** (QA lead: "Yes" to my recommendation). Page version 2
+  (1797315688-ae63): the page now shows a picture's own label when it has one, so these read "Staging screen, 15 Dec 2026 (for reference
+  only, not the design): …" and never "Design picture". Database: only the pictures field of q02/q04/q06 changed (versions 2 → 3, read back;
+  every other field of all 9 questions identical). Question wording untouched; no answers yet (answers collection empty, 15 Dec).

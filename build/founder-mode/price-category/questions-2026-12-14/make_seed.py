@@ -8,6 +8,9 @@ PRD = "PRD \"Settings \"Pricing\" And \"Categories\" Sorting\" (Confluence, v23,
 TP = "Tiered Pricing PRD (Confluence, last changed 10 Dec 2026)"
 OTHER = ("c", "Something else (please say).", False, "")
 def P(f, board): return {"src": f"img/{f}.png", "board": board}
+# 15 Dec 2026 (QA lead "Yes"): staging screenshots added as reference to questions 2, 4 and 6; the page shows "label" when present.
+STG = "Staging screen, 15 Dec 2026 (for reference only, not the design): "
+def S(f, board, label): return {"src": f"img/{f}.png", "board": board, "label": STG + label}
 DES = "Design (Settings Pricing and Categories Sorting)"
 TPD = "Tiered Pricing design, board 10.12 \"Click the Fixed Rules tab\""
 Q = [
@@ -40,7 +43,7 @@ Q = [
           "S3-R17: \"N is the total number of fixed rules loaded for the tab.\" The Tiered Pricing PRD (S6-R11) replaces today's two tabs with "
           "Tiers, Matrices and Fixed Rules but does not say how the labels read. Our test follows this PRD and waits for your answer.",
   where=f"{PRD} S3-R15 to S3-R17; {TP} S6-R11",
-  pics=[P("q02-design-tab-label", f"{DES}: Fixed rules board, after"), P("q02-tiered-pricing-tabs", TPD)], held=["S3-07"]),
+  pics=[P("q02-design-tab-label", f"{DES}: Fixed rules board, after"), P("q02-tiered-pricing-tabs", TPD), S("staging-2026-12-15-fixed-rules", "Staging, Fixed Rules tab", "the tabs read \"Tiers(32)\", \"Matrices(31)\" and \"Fixed Rules(315)\", with no space before the bracket")], held=["S3-07"]),
  dict(story="Story 3 (Fixed Rules)", title="Does going to the Tiers tab and back keep the Fixed Rules sort?",
   stem="This PRD says switching to the Pricing Matrices tab and back keeps the Fixed Rules sort. With Tiered Pricing the page has a third tab, "
        "Tiers, and opens on it. Does a trip to Tiers and back keep the sort too?",
@@ -63,7 +66,7 @@ Q = [
           "other too, and clearing it clears both.\" Tiered Pricing PRD S6-R2: \"The list has a search that matches matrix and category names, "
           "and a Status filter\"; S6-R6: \"Search and sort are kept when the user comes back.\" Our test of the shared term waits for your answer; "
           "the Fixed Rules search tests are not held.",
-  where=f"{PRD} S3-R18; {TP} S6-R2, S6-R6", pics=[], held=["S3-23"]),
+  where=f"{PRD} S3-R18; {TP} S6-R2, S6-R6", pics=[S("staging-2026-12-15-matrices-search-brake", "Staging, Matrices search", "typing \"Brake\" in the Matrices search narrows the list to 3 matrices"), S("staging-2026-12-15-fixed-rules", "Staging, Fixed Rules after the search", "the Fixed Rules tab opened right after it, with an empty search and all 315 rules")], held=["S3-23"]),
  dict(story="Story 3 (Fixed Rules)", title="In what order should the design's real part numbers sort?",
   stem="The design's \"after\" board and its \"numbers compare as numbers\" board sort the shop's real part numbers in an order that does not "
        "follow the PRD's rule exactly. Which order is right?",
@@ -98,7 +101,7 @@ Q = [
           "on the right with an information icon, part numbers in bold, and no search box or Add button. Our tests follow this PRD; two tests for "
           "the designs' versions (the Tiered Pricing columns, and the fixed-width font) wait for your answer.",
   where=f"{PRD} S3-R1 to S3-R3 and Story 3 \"Design\"; {TP} S6-R11; {TPD}",
-  pics=[P("q06-design-after", f"{DES}: Fixed rules board, after"), P("q06-tiered-pricing-fixed-rules", TPD)], held=["D-06", "D-07"]),
+  pics=[P("q06-design-after", f"{DES}: Fixed rules board, after"), P("q06-tiered-pricing-fixed-rules", TPD), S("staging-2026-12-15-fixed-rules", "Staging, Fixed Rules tab", "columns Part Number, Category and Fixed Price, and part numbers in the normal font, not a fixed-width one")], held=["D-06", "D-07"]),
  dict(story="Epic", title="The epic still says rules for parts with no category are listed",
   stem="The epic's description says the lists sort \"including fixed rules for parts with no category\", but this PRD says those rules are not "
        "listed in this release. Should the epic's description change?",
