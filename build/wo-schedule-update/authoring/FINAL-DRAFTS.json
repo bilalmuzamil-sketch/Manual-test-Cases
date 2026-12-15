@@ -15165,64 +15165,59 @@
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
   "title": "Existing shifts keep their saved color once the feature is on staging",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Lethbridge - 4310 (profile menu → Change Location).",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
-   "Have a technician \"WSR-S10-1 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
-   "Have a customer named \"WSR-S10-1 Customer\".",
-   "Have a work order for \"WSR-S10-1 Customer\" in Approved status with 1 approved line (\"WSR-S10-1 Line 1\"), led by \"WSR-S10-1 Tech A\".",
-   "On staging, before this feature is deployed there, have five shifts for WSR-S10-1 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet and Grey (the names the color list uses before this feature).",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on the week that holds those five shifts and take a screenshot. Save the screenshot."
+   "Use light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Lethbridge - 4310.",
+   "Have technician \"WSR-S10-1 Tech A\", customer \"WSR-S10-1 Customer\" and work order S3-43753 for that customer at Staging Lethbridge - 4310, created on staging on 14 Dec 2026: Approved, one approved line \"WSR-S10-1 Line 1\", led by WSR-S10-1 Tech A.",
+   "WSR-S10-1 Tech A has five shifts on that work order, each 12:00 PM to 1:00 PM, colored before this feature reached staging: Monday January 11, 2027 Blue, Tuesday January 12 Teal, Wednesday January 13 Amber, Thursday January 14 Violet and Friday January 15 Grey.",
+   "The attached picture \"before-schedule-week-jan-11-17.png\" shows the Schedule in Week view, January 11 – 17, 2027, with the WSR-S10-1 Tech A row and its five shifts on staging on 14 Dec 2026, before this feature was deployed there: Staging Lethbridge - 4310, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Click Week in the Schedule toolbar.",
-   "Go to the week that holds the five shifts.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Go to the week of January 11 – 17, 2027.",
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The Schedule opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Schedule opens."
+     "Week view shows."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Week view shows."
+     "The five shifts of WSR-S10-1 Tech A show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The five shifts show."
+     "Each shift still has the same color it had in the before picture: Blue is still blue, Teal is the green one, Amber the yellow one, Violet the purple one, Grey the gray one.",
+     "No shift became No color and none took another color."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Each shift still has the same color it had before: Blue is still blue, Teal is the green one, Amber the yellow one, Violet the purple one, Grey the gray one.",
-     "No shift became No color and none took another color."
-    ]
-   },
-   {
-    "step": 6,
-    "results": [
-     "Both screenshots are saved for the record."
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13660, S10-R1, S10-N1",
-  "pictures": [],
+  "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-schedule-week-jan-11-17.png"
+  ],
   "basis": [
    "S10-R1",
    "S10-N1"
@@ -15235,64 +15230,57 @@
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
   "title": "Seven existing colors draw a step deeper once the feature is on staging",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Lethbridge - 4310 (profile menu → Change Location).",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
    "Use light mode.",
-   "Have a technician \"WSR-S10-2 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
-   "Have a customer named \"WSR-S10-2 Customer\".",
-   "Have a work order for \"WSR-S10-2 Customer\" in Approved status with 1 approved line (\"WSR-S10-2 Line 1\"), led by \"WSR-S10-2 Tech A\".",
-   "On staging, before this feature is deployed there, have seven shifts for WSR-S10-2 Tech A on this work order next month, each at 12:00 noon, colored Blue, Teal, Amber, Violet, Pink, Grey and Cyan.",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the Schedule in Week view on that week and take a screenshot. Save the screenshot."
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Lethbridge - 4310.",
+   "Have technician \"WSR-S10-2 Tech A\", customer \"WSR-S10-2 Customer\" and work order S3-43754 for that customer at Staging Lethbridge - 4310, created on staging on 14 Dec 2026: Approved, one approved line \"WSR-S10-2 Line 1\", led by WSR-S10-2 Tech A.",
+   "WSR-S10-2 Tech A has seven shifts on that work order, each 12:00 PM to 1:00 PM, colored before this feature reached staging: Monday January 18, 2027 Blue, Tuesday January 19 Teal, Wednesday January 20 Amber, Thursday January 21 Violet, Friday January 22 Pink, Saturday January 23 Grey and Sunday January 24 Cyan.",
+   "The attached picture \"before-schedule-week-jan-18-24.png\" shows the Schedule in Week view, January 18 – 24, 2027, with the WSR-S10-2 Tech A row and its seven shifts on staging on 14 Dec 2026, before this feature was deployed there: Staging Lethbridge - 4310, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
    "Click Week in the Schedule toolbar.",
-   "Go to the week that holds the seven shifts.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Go to the week of January 18 – 24, 2027.",
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The Schedule opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Schedule opens."
+     "Week view shows."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Week view shows."
+     "The seven shifts of WSR-S10-2 Tech A show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The seven shifts show."
+     "Blue, Green (was Teal), Yellow (was Amber), Purple (was Violet), Pink, Gray (was Grey) and Light Blue (was Cyan) each draw a step deeper than in the before picture, matching the attached design picture."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Blue, Green (was Teal), Yellow (was Amber), Purple (was Violet), Pink, Gray (was Grey) and Light Blue (was Cyan) each draw a step deeper than in the before screenshot, matching the attached picture."
-    ]
-   },
-   {
-    "step": 6,
-    "results": [
-     "Both screenshots are saved for the record."
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13660, S10-R2",
   "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-schedule-week-jan-18-24.png",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/af361d099853327987ffecbbe3178d81.png"
   ],
   "basis": [
@@ -15306,72 +15294,67 @@
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
   "title": "Colors the shop never renamed show their new default names",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Lethbridge - 4310 (profile menu → Change Location).",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
-   "Have a technician \"WSR-S10-3 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
-   "Have a customer named \"WSR-S10-3 Customer\".",
-   "Have a work order for \"WSR-S10-3 Customer\" in Approved status with 1 approved line (\"WSR-S10-3 Line 1\"), led by \"WSR-S10-3 Tech A\".",
-   "On staging, before this feature is deployed there, have a shift for WSR-S10-3 Tech A on this work order next month at 12:00 noon.",
-   "Make sure nobody at this location has ever renamed a color.",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
+   "Use light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Lethbridge - 4310.",
+   "Have technician \"WSR-S10-3 Tech A\", customer \"WSR-S10-3 Customer\" and work order S3-43755 for that customer at Staging Lethbridge - 4310, created on staging on 14 Dec 2026: Approved, one approved line \"WSR-S10-3 Line 1\", led by WSR-S10-3 Tech A.",
+   "WSR-S10-3 Tech A has one shift on that work order on Tuesday January 12, 2027, 12:00 PM to 1:00 PM, in the default color.",
+   "Make sure no color is renamed at Staging Lethbridge - 4310: in the before picture every color in the list shows its plain name.",
+   "The attached picture \"before-color-list-lethbridge.png\" shows the WSR-S10-3 Tech A shift opened with its color list open: Blue, Teal, Violet, Pink, Cyan, Amber, Grey on staging on 14 Dec 2026, before this feature was deployed there: Staging Lethbridge - 4310, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
-   "Go to the shift's week.",
-   "Click the shift to open it.",
+   "Go to the week of January 11 – 17, 2027.",
+   "Click the WSR-S10-3 Tech A shift on Tuesday January 12 to open it.",
    "Open the shift's color list.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The Schedule opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Schedule opens."
+     "The shift shows."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The shift shows."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
      "The shift card opens."
     ]
    },
    {
-    "step": 5,
+    "step": 4,
     "results": [
      "The list reads Green where it read Teal, Yellow where it read Amber, Purple where it read Violet, Light Blue where it read Cyan, and Gray where it read Grey.",
      "Blue and Pink keep their names."
     ]
    },
    {
-    "step": 6,
+    "step": 5,
     "results": [
-     "The names differ from the before screenshot only as above."
+     "The names differ from the before picture only as above."
     ]
    },
    {
-    "step": 7,
+    "step": 6,
     "results": [
-     "Both screenshots are saved for the record."
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13660, S10-R3",
-  "pictures": [],
+  "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-color-list-lethbridge.png"
+  ],
   "basis": [
    "S10-R3"
   ],
@@ -15383,71 +15366,66 @@
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
   "title": "A color renamed before the feature reached staging keeps its name",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at DVI Test (profile menu → Change Location).",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
-   "Have a technician \"WSR-S10-4 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
-   "Have a customer named \"WSR-S10-4 Customer\".",
-   "Have a work order for \"WSR-S10-4 Customer\" in Approved status with 1 approved line (\"WSR-S10-4 Line 1\"), led by \"WSR-S10-4 Tech A\".",
-   "On staging, before this feature is deployed there, have a shift for WSR-S10-4 Tech A on this work order next month at 12:00 noon.",
-   "On staging, before this feature is deployed there, rename Teal to \"WSR-S10-4 Ready\" in the Schedule's color names.",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open that shift, open its color list and take a screenshot of the names. Save the screenshot."
+   "Use light mode.",
+   "Set your computer's time zone to Fiji (Pacific/Fiji), the time zone of DVI Test.",
+   "Have technician \"WSR-S10-4 Tech A\", customer \"WSR-S10-4 Customer\" and work order S1-43757 for that customer at DVI Test, created on staging on 14 Dec 2026: Approved, one approved line \"WSR-S10-4 Line 1\", led by WSR-S10-4 Tech A.",
+   "WSR-S10-4 Tech A has one shift on that work order on Tuesday January 12, 2027, 12:00 PM to 1:00 PM Fiji time, in the default color.",
+   "Teal was renamed to \"WSR-S10-4 Ready\" in the Schedule's color names at DVI Test on 14 Dec 2026, before this feature reached staging.",
+   "The attached picture \"before-color-list-dvi-test.png\" shows the WSR-S10-4 Tech A shift opened with its color list open: Blue, WSR-S10-4 Ready, Violet, Pink, Cyan, Amber, Grey on staging on 14 Dec 2026, before this feature was deployed there: DVI Test, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone Pacific/Fiji."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Click Schedule in the top menu.",
-   "Go to the shift's week.",
-   "Click the shift to open it.",
+   "Go to the week of January 11 – 17, 2027.",
+   "Click the WSR-S10-4 Tech A shift on Tuesday January 12 to open it.",
    "Open the shift's color list.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The Schedule opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Schedule opens."
+     "The shift shows."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The shift shows."
+     "The shift card opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The shift card opens."
+     "The color that was Teal still reads \"WSR-S10-4 Ready\", not Green."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The color that was Teal still reads \"WSR-S10-4 Ready\", not Green."
+     "The name matches the before picture."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The name matches the before screenshot."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "Both screenshots are saved for the record."
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13660, S10-R4",
-  "pictures": [],
+  "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-color-list-dvi-test.png"
+  ],
   "basis": [
    "S10-R4"
   ],
@@ -15584,70 +15562,66 @@
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
   "title": "Work orders start with No color even when their shifts were colored",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Lethbridge - 4310 (profile menu → Change Location).",
    "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
-   "Have a technician \"WSR-S10-6 Tech A\": active staff member at this location with Time Clock on and a Role other than Office User or Time Clock User.",
-   "Have a customer named \"WSR-S10-6 Customer\".",
-   "Have a work order for \"WSR-S10-6 Customer\" in Approved status with 1 approved line (\"WSR-S10-6 Line 1\"), led by \"WSR-S10-6 Tech A\".",
-   "On staging, before this feature is deployed there, have a shift for WSR-S10-6 Tech A on this work order next month at 12:00 noon, colored Violet.",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open Work Orders, find this work order on the List and take a screenshot of its row. Save the screenshot."
+   "Use light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Lethbridge - 4310.",
+   "Have technician \"WSR-S10-6 Tech A\", customer \"WSR-S10-6 Customer\" and work order S3-43756 for that customer at Staging Lethbridge - 4310, created on staging on 14 Dec 2026: Approved, one approved line \"WSR-S10-6 Line 1\", led by WSR-S10-6 Tech A.",
+   "WSR-S10-6 Tech A has one shift on that work order on Wednesday January 13, 2027, 12:00 PM to 1:00 PM, colored Violet before this feature reached staging.",
+   "The attached picture \"before-work-orders-list-row.png\" shows Work Orders, All tab, List, searched \"WSR-S10-6 Customer\": one row, S3-43756, Approved on staging on 14 Dec 2026, before this feature was deployed there: Staging Lethbridge - 4310, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Open Work Orders.",
    "Click the All tab.",
    "Click List in the display switcher at the right of the toolbar.",
    "Type \"WSR-S10-6 Customer\" in Search.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The Work Orders screen opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Work Orders screen opens."
+     "All work orders are listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "All work orders are listed."
+     "The List shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The List shows."
+     "Only S3-43756 is listed."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The row has no stripe and no tint: the work order has No color, although its shift is Purple."
+     "The row has no stripe and no tint: the work order has No color, although its shift is Purple.",
+     "Apart from the new Color column and ⋯, the row matches the before picture."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Apart from the new Color column and ⋯, the row matches the before screenshot."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "Both screenshots are saved for the record."
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "SV-13660, S10-R7, KD-NOBACKFILL, S10-N1",
-  "pictures": [],
+  "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-work-orders-list-row.png"
+  ],
   "basis": [
    "S10-R7",
    "KD-NOBACKFILL",
@@ -15704,76 +15678,152 @@
   "key": "S10-08",
   "action": "create",
   "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
-  "title": "The module menu tiles and AccountingHub's chip and selected item draw deeper",
+  "title": "The module menu tiles, AccountingHub's selected item and chip draw deeper",
   "preconditions": [
-   "Sign in as a user whose role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings, at the test location.",
-   "Use a desktop browser window at least 1024 px wide, so the display switcher (List, Tech View, Board View) shows on Work Orders.",
+   "Sign in as the DEV MODE \"Admin\" user (Admin Shopview, the user the attached before picture was taken with; its role has Work orders → View, Work orders → Create & Edit, Schedule → View, Schedule → Create & Edit and Settings → App Settings) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Lethbridge - 4310 (profile menu → Change Location).",
    "Use light mode.",
-   "On staging, before this feature is deployed to staging: at the test location, signed in as this same user, write down the app's time-zone setting and your browser's time zone, then open the module menu and take a screenshot, then in AccountingHub take a screenshot of the Explore AccountingHub page and of a record showing the \"Won't sync to ShopView\" chip. Save the screenshot."
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Lethbridge - 4310.",
+   "The attached picture \"before-module-menu-shophub.png\" shows the module menu opened from ShopHub on staging on 14 Dec 2026, before this feature was deployed there: Staging Lethbridge - 4310, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton.",
+   "The attached picture \"before-module-menu-accountinghub.png\" shows the module menu opened from AccountingHub on staging on 14 Dec 2026, before this feature was deployed there: AccountingHub (its header shows no location), signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton.",
+   "The attached picture \"before-accountinghub-dashboard.png\" shows the AccountingHub Dashboard with \"Dashboard\" selected in the side menu on staging on 14 Dec 2026, before this feature was deployed there: AccountingHub, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton.",
+   "The attached picture \"before-new-bill-chip.png\" shows \"New bill\" in AccountingHub, not saved, with the \"Won't sync to ShopView\" chip beside its title on staging on 14 Dec 2026, before this feature was deployed there: AccountingHub, signed in as the DEV MODE Admin user (Admin Shopview), light mode, browser time zone America/Edmonton."
   ],
   "steps": [
-   "On staging, after this feature is deployed to staging, sign in at the same location as the same user, with the same app time-zone setting and the same browser time zone written down before.",
    "Open the module menu at the top of the screen.",
-   "Switch to AccountingHub.",
-   "Open the Explore AccountingHub page.",
-   "Open a record that shows the sync status chip.",
-   "Open the before screenshot side by side with the screen.",
-   "Take a screenshot of the screen and keep both screenshots together."
+   "Click AccountingHub.",
+   "Open the module menu at the top of the screen.",
+   "Press Escape.",
+   "Click Dashboard in the side menu.",
+   "Click Bills in the side menu.",
+   "Click New bill.",
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "You are signed in at the same location as the same user, with both time zones the same as before."
+     "The ShopHub and AccountingHub icon tiles draw a step deeper than in the before picture of the module menu opened from ShopHub, matching the design picture of the deeper tiles."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The ShopHub and AccountingHub icon tiles draw a step deeper than in the before screenshot, matching the attached picture."
+     "AccountingHub opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "AccountingHub opens.",
-     "The module menu's tiles are the same deeper color here too."
+     "The tiles are the same deeper color here too, a step deeper than in the before picture of the module menu opened from AccountingHub."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The selected item in the side menu draws a step deeper than before, matching the attached picture."
+     "The module menu closes."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The sync status chip's gray background draws a step deeper, matching the attached picture."
+     "The selected item (Dashboard) in the side menu draws a step deeper than in the before picture, matching the design picture of the deeper selected item."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Each change matches its attached after picture and nothing else on these screens changed."
+     "The Bills list opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Both screenshots are saved for the record."
+     "The \"Won't sync to ShopView\" chip's gray background draws a step deeper than in the before picture, matching the design picture of the deeper chip."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Nothing else on these screens differs from the before pictures."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The screenshot is saved for the record."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - needs a screenshot taken on staging before the feature is deployed to staging; run on staging after it is deployed",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
   "refs": "AH-2",
   "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-module-menu-shophub.png",
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-module-menu-accountinghub.png",
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-accountinghub-dashboard.png",
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-new-bill-chip.png",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/3e35ba1b0f1d0432ea7ca689b3d4a479.jpg",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/0e371844ae47ceb55f782a295c304ad6.jpg",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/f23006eee92b3faf59a228d937de2bfb.jpg",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/e3f263970801031de23f5022c06e2af4.jpg",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/38bda190e81e33d6621f560ec2419115.png",
    "build/wo-schedule-update/sources/design-UzkFwP41/blobs/6ad7b302bcaa2b0b42dfa5f4c67fc7f2.png"
+  ],
+  "basis": [
+   "AH-2"
+  ],
+  "held": false
+ },
+ {
+  "key": "S10-09",
+  "action": "create",
+  "folder_path": "Work Order / Scheduler Relationship (12/14/2026) > Story 10: Release day",
+  "title": "The Explore AccountingHub page's selected item draws deeper",
+  "preconditions": [
+   "Sign in as the DEV MODE \"Tech\" user (Tech ShopView, the user the attached before picture was taken with) on staging (app.staging.shopview.com), after this feature is deployed to staging, at Staging Heavy Duty - 9919.",
+   "Use light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+   "The attached picture \"before-explore-accountinghub-tech-user.png\" shows the Explore AccountingHub page on staging on 14 Dec 2026, before this feature was deployed there: AccountingHub (its header shows no location; the user's location is Staging Heavy Duty - 9919), signed in as the DEV MODE Tech user (Tech ShopView), light mode, browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open the module menu at the top of the screen.",
+   "Click AccountingHub.",
+   "Open the attached before picture side by side with the screen.",
+   "Take a screenshot of the screen."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The module menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Explore AccountingHub page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The selected item in the side menu draws a step deeper than in the before picture, matching the design picture of the deeper selected item.",
+     "Nothing else on the page differs from the before picture."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The screenshot is saved for the record."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "AH-2",
+  "pictures": [
+   "build/wo-schedule-update/staging-before-2026-12-14/attach/before-explore-accountinghub-tech-user.png",
+   "build/wo-schedule-update/sources/design-UzkFwP41/blobs/f23006eee92b3faf59a228d937de2bfb.jpg",
+   "build/wo-schedule-update/sources/design-UzkFwP41/blobs/e3f263970801031de23f5022c06e2af4.jpg"
   ],
   "basis": [
    "AH-2"
