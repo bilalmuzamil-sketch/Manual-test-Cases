@@ -12,7 +12,7 @@ export async function openFinance(page: Page, id: string, partSale = false) {
   await openJob(page, id, partSale); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000);
 }
 /** Click `click` (default: the print icon on the page) and return the PDF it opens: { text, bytes }. */
-export type PdfItem = { str: string; x: number; y: number; page: number };
+export type PdfItem = { str: string; x: number; y: number; page: number; w?: number };   // w = the text run's width (pdf.js), for overlap checks
 export async function printPdf(page: Page, click?: () => Promise<void>): Promise<{ text: string; bytes: Buffer; items: PdfItem[] }> {
   // a print can answer with more than one pdf response (or a cut-off one): keep every body and use the last COMPLETE pdf (%PDF … %%EOF);
   // if none arrives complete, print once more (15 Dec: "Invalid PDF structure" on an invoice print)
@@ -32,7 +32,7 @@ export async function printPdf(page: Page, click?: () => Promise<void>): Promise
   const items: PdfItem[] = []; let pg = 0;
   // pagerender: keep every text item with its position (x left→right, y bottom→top) so tests can check which block sits left of which
   const pagerender = async (pageData: any) => { pg++; const tc = await pageData.getTextContent(); let out = '';
-    for (const it of tc.items) { items.push({ str: String(it.str), x: it.transform[4], y: it.transform[5], page: pg }); out += it.str + (it.hasEOL ? '\n' : ' '); } return out; };
+    for (const it of tc.items) { items.push({ str: String(it.str), x: it.transform[4], y: it.transform[5], page: pg, w: Number(it.width) || 0 }); out += it.str + (it.hasEOL ? '\n' : ' '); } return out; };
   const d = await pdfParse(buf, { pagerender }); return { text: String(d.text || '').replace(/[ \t]+/g, ' '), bytes: buf, items };
 }
 
@@ -59,3 +59,18 @@ export function block(items: PdfItem[], heading: RegExp, allHeadings: RegExp[], 
 }
 export const BLOCKS = { c: /^customer$/i, b: /^bill\s+to$/i, r: /^remit\s+payment\s+to$/i };
 export const blockOf = (items: PdfItem[], which: 'c' | 'b' | 'r') => block(items, BLOCKS[which], Object.values(BLOCKS));
+/** Items of one address block (same rules as block()). */
+export function blockItems(items: PdfItem[], heading: RegExp, allHeadings: RegExp[], page = 1): PdfItem[] {
+  const hs = allHeadings.map((re) => items.find((i) => i.page === page && re.test(i.str.trim()))).filter(Boolean).sort((a, b) => a!.x - b!.x) as PdfItem[];
+  const h = items.find((i) => i.page === page && heading.test(i.str.trim())); if (!h) return [];
+  const k = hs.findIndex((x) => x === h); const lo = k > 0 ? (hs[k - 1].x + h.x) / 2 : -1e9; const hi = k < hs.length - 1 ? (h.x + hs[k + 1].x) / 2 : 1e9;
+  const inCol = items.filter((i) => i.page === page && i.x >= lo && i.x < hi && i.y < h.y - 2 && i.y > h.y - 200 && i.str.trim()).sort((a, b) => b.y - a.y || a.x - b.x);
+  const out: PdfItem[] = []; let last = h.y; for (const i of inCol) { if (last - i.y > 22) break; out.push(i); last = i.y; } return out;
+}
+/** Pairs of text runs from DIFFERENT address blocks that overlap on the same line ([] = every block keeps to itself). */
+export function blockOverlaps(items: PdfItem[], page = 1): string[] {
+  const bl = (Object.keys(BLOCKS) as ('c' | 'b' | 'r')[]).map((k) => blockItems(items, BLOCKS[k], Object.values(BLOCKS), page)); const out: string[] = [];
+  for (let a = 0; a < bl.length; a++) for (let b = a + 1; b < bl.length; b++) for (const i of bl[a]) for (const j of bl[b]) {
+    if (Math.abs(i.y - j.y) > 3) continue; const [l, r] = i.x <= j.x ? [i, j] : [j, i]; if (l.x + (l.w || 0) > r.x + 0.5) out.push(`"${l.str.trim()}" runs into "${r.str.trim()}"`); }
+  return out;
+}

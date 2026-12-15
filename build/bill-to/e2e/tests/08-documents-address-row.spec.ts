@@ -13,7 +13,8 @@
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow } from '../fixtures/ui.js';
-import { openFinance, printPdf, column, xOf, type PdfItem, blockOf } from '../fixtures/pdf.js';
+import { openFinance, printPdf, column, xOf, type PdfItem, blockOf, block, BLOCKS, blockOverlaps } from '../fixtures/pdf.js';
+import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
 
 const ADDR = (a1: string | null, a2: string | null, city: string | null, prov: string | null, pc: string | null, cc = 'CA') => ({ address_1: a1, address_2: a2, city, state_or_province: prov, postal_code: pc, country_code: cc });
@@ -166,5 +167,42 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
       const heads = (it: PdfItem[]) => it.filter((i) => i.page === 1 && /^[A-Z][A-Z /#]{3,}$/.test(i.str.trim())).map((i) => i.str.trim());
       for (const h of heads(a.items)) expect(heads(b.items), `heading "${h}" still prints`).toContain(h);
     });
+  });
+  test('10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762', async ({ s, page }) => {
+    const LC = `BT-S8-12 NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, SC = nm('BT-S8-12 A&B O\'Neil <1> & Sons') + '"', LP = `BT-S8-12 PrairieRoseOilfieldServicesandHeavyHaulPartnersEast${nm('').trim()}`;
+    const lc = await cust(s, LC, ADDR('8237 Brittney Divide Apartment 463', 'Building 891 Rear Entrance', 'Walshhaven', 'British Columbia', 'P5H 7C4')); const sc = await cust(s, SC, FULL('BT-S8-12 S')); const lp = await cust(s, LP, FULL('BT-S8-12 P'));
+    const j1 = await job(s, lc, 'BT-S8-12-1 Unit', { payer: lp, state: 'invoiced' }), j2 = await job(s, sc, 'BT-S8-12-2 Unit', { payer: lp, state: 'invoiced' });
+    const check = async (id: string, cname: string, d: string) => { const { items } = await pdfOf(page, id); expectThree(items);
+      expect(col(items, 'c').replace(/\s+/g, ''), `${d}: the customer name is printed whole in the Customer block`).toContain(cname.replace(/\s+/g, '')); expect(col(items, 'b').replace(/\s+/g, '')).toContain(LP.replace(/\s+/g, ''));
+      expect(blockOverlaps(items), `${d}: no text runs into the next block`).toEqual([]); };
+    await check(j1, LC, 'modern 1'); await check(j2, SC, 'modern 2');                                                                          // steps 1–4 (symbols as typed: compared character for character)
+    await legacy(s, async () => { await check(j1, LC, 'legacy 1'); await check(j2, SC, 'legacy 2'); });                                       // steps 5–8 (switched back in finally)
+  });
+
+  test('10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764', async ({ s, page }) => {
+    test.setTimeout(15 * 60_000);
+    const P = nm('BT-S8-8 Payer'), C = nm('BT-S8-8 Customer'); const p = await cust(s, P, FULL('BT-S8-8 P')); const c = await cust(s, C, FULL('BT-S8-8 C'));
+    const j1 = await job(s, c, 'BT-S8-8-1 Unit', { payer: p, state: 'invoiced' }), j2 = await job(s, p, 'BT-S8-8-2 Unit', { state: 'invoiced' }); const n1 = (await view(s, j1)).display_number, n2 = (await view(s, j2)).display_number;
+    await openCustomer(page, p); await expect(page.locator('main')).toContainText(P);                                                          // step 1
+    await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(5000);
+    for (const n of [n1, n2]) await expect(page.locator('main tbody tr:visible').filter({ hasText: n }).first()).toBeVisible();               // step 2
+    for (const n of [n1, n2]) { const r = page.locator('main tbody tr:visible').filter({ hasText: n }).first(); await r.locator('.q-checkbox:visible').first().click(); await page.waitForTimeout(1000); await expect(r.locator('.q-checkbox[aria-checked=true]')).toHaveCount(1); }   // steps 3–4
+    // step 5: the batch invoice is printed from AccountingHub (Sales → Invoices, Customer filter, tick, "Print 2 selected") — rows arrive after a sync
+    const ah = (n: string) => `S-${n.replace(/^.*-/, '')}`; let ok = false;
+    for (let t = 0; t < 16 && !ok; t++) { await page.goto(`${APP}/accounting/sales/invoices`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(8000);
+      const cf = page.locator('main button').filter({ hasText: /^Customer/ }).first(); await cf.click(); await page.waitForTimeout(2500);
+      const clr = page.locator('.q-menu:visible [data-test-id=filter_clear_selection_customer_id]'); if (await clr.count() && await clr.isEnabled()) { await clr.click().catch(() => {}); await page.waitForTimeout(2500); if (!(await page.locator('.q-menu:visible input').count())) { await cf.click(); await page.waitForTimeout(2500); } }
+      await page.locator('.q-menu:visible input').first().fill(P); await page.waitForTimeout(3500); const opt = page.locator(`.q-menu:visible [role=checkbox][aria-label="${P}"]`).first();
+      if (await opt.count()) { if ((await opt.getAttribute('aria-checked')) !== 'true') await opt.click(); await page.waitForTimeout(2500); } await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
+      const tx = (await page.locator('main tbody tr:visible').allInnerTexts()).join(' '); ok = tx.includes(ah(n1)) && tx.includes(ah(n2)); if (!ok) await page.waitForTimeout(25_000); }
+    expect(ok, 'both invoices arrived in AccountingHub').toBeTruthy();
+    for (const n of [n1, n2]) await page.locator('main tbody tr:visible').filter({ has: page.locator('td').filter({ hasText: new RegExp(`^\\s*${ah(n)}\\s*$`) }) }).first().locator('.q-checkbox, [role=checkbox]').first().click();
+    const { items } = await printPdf(page, () => page.getByRole('button', { name: /Print 2 selected/i }).click());
+    const pages = [...new Set(items.map((i) => i.page))]; const pageOf = (n: string) => pages.find((pg) => items.some((i) => i.page === pg && i.str.includes(n.replace(/^INV-/, '')))) ?? -1;
+    const p1 = pageOf(n1), p2 = pageOf(n2); expect(p1, `${n1} is in the batch`).toBeGreaterThan(0); expect(p2, `${n2} is in the batch`).toBeGreaterThan(0);
+    const B = (pg: number, k: 'c' | 'b' | 'r') => block(items, BLOCKS[k], Object.values(BLOCKS), pg);
+    expect(B(p1, 'c')).toContain(C); expect(B(p1, 'b')).toContain(P); expect(B(p1, 'r'), 'Remit Payment To filled').not.toBe('');
+    expect(items.some((i) => i.page === p2 && /^customer$/i.test(i.str.trim())), `${n2}: no Customer block`).toBeFalsy(); expect(B(p2, 'b')).toContain(P);
+    for (const pg of [p1, p2]) { const h = items.filter((i) => i.page === pg && /^remit payment to$/i.test(i.str.trim())); expect(h.length).toBeGreaterThan(0); expect(h.every((i) => i.str.trim() === 'Remit Payment To' || i.str.trim() === 'REMIT PAYMENT TO'), 'reads "Remit Payment To", not "Remit payment to"').toBeTruthy(); }
   });
 });
