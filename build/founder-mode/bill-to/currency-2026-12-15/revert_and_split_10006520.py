@@ -18,9 +18,9 @@ old_tail = '<p>Last checked against build v26.50.1-896bd82 (customer portal bran
 assert new['expected'].count(old_tail) == 1
 new['expected'] = new['expected'].replace(old_tail, '<p>Not yet checked against a build.</p><p>AUTOMATION: HOLD - step 6 needs a real mailbox</p>')
 new['refs'] = 'SV-12318 (S16-E1 S16-E2)'
-P = json.load(open('authoring/proposals.json'))
+P = json.load(open('../authoring/proposals.json'))
 P.pop('10006520', None); P['NEW-S16-E1-card-reader'] = {'fields': {k: new[k] for k in ('title','preconditions','steps','expected')}}
-json.dump(P, open('authoring/proposals.json', 'w'), indent=1)
+json.dump(P, open('../authoring/proposals.json', 'w'), indent=1)
 res = {}
 if os.environ.get('APPLY') == '1':
     code, _ = t.update_case(10006520, case_payload(**{k: v4[k] for k in FIELDS})); back = t.case(10006520); back = back.get('data', back)
