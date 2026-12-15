@@ -4,8 +4,9 @@
 // SITE: run with BT_APP = the shop site the portal accepts (sv12289 — the portal's sso-login allows only that origin; qb1 gets "Unable to connect
 // to the Customer Portal", L0811). The card is Stripe's PUBLIC test card in Stripe's "Sandbox" checkout — no real money moves.
 // Never bypasses a CAPTCHA: if a challenge shows, the test FAILS saying so (it is never solved or skipped around).
-// Not automated yet: 10000839 and 10005956 (they sign in to the portal as a contact — need a portal contact's email + password; README),
-// and the Failed / Blocked portal cases waiting on SV-14101 / SV-14102 / SV-14105.
+// 10000839 and 10005956 sign in to the portal AS A CUSTOMER CONTACT, so they need settings (never committed): BT_PORTAL_EMAIL + BT_PORTAL_PASS of a
+// registered portal contact, BT_PORTAL_CUSTOMER_ID = that contact's customer, BT_PORTAL_URL (default the QA portal below). Without them they SKIP and say so.
+// Not automated: the Failed / Blocked portal cases waiting on SV-14101 / SV-14102 / SV-14105.
 import { test, expect } from '../fixtures/test.js';
 import { customer, workOrder, billTo, approve, nm } from '../fixtures/api.js';
 import { openCustomer, norm } from '../fixtures/ui.js';
@@ -43,5 +44,37 @@ test.describe('15 · Customer portal', () => {
     expect(rows.length, 'the $25.00 deposit is on the payer\'s Deposits tab').toBeGreaterThan(0); expect(rows[0]).toContain('$25.00');                // step 5
     await depositsOf(page, f); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((r) => r.includes(W.number)), 'no deposit on the Fleet').toHaveLength(0);   // step 6
     await expect(page.locator('main tbody tr:visible, main').first(), 'positive control: the Deposits tab loaded').toBeVisible();
+  });
+  // ---- portal sign-in as a customer contact (fresh browser, no shop cookies) ----
+  const PORTAL = process.env.BT_PORTAL_URL || 'https://shopview-portal-feature-branch-xn74b9.laravel.cloud';
+  const portalReady = () => !!(process.env.BT_PORTAL_EMAIL && process.env.BT_PORTAL_PASS && process.env.BT_PORTAL_CUSTOMER_ID);
+  async function portalPage(s: any) { const ctx = await s.browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
+    await q.goto(PORTAL + '/login', { waitUntil: 'domcontentloaded', timeout: 60_000 }); await q.waitForTimeout(4000);
+    await q.locator('input[type=email], input[name=email]').first().fill(process.env.BT_PORTAL_EMAIL!); await q.locator('input[type=password]').first().fill(process.env.BT_PORTAL_PASS!);
+    await q.getByRole('button', { name: /Log in|Sign in|Login/i }).first().click(); await q.waitForTimeout(7000); expect(q.url(), 'signed in to the portal').not.toMatch(/\/login/); return { ctx, q }; }
+  async function openPortalInvoice(q: Page, number: string) { let row = q.locator('tr, a, [role=row]').filter({ hasText: number }).first();
+    for (let t = 0; t < 8 && !(await row.count()); t++) { await q.goto(PORTAL + '/invoices', { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(8000); row = q.locator('tr, a, [role=row]').filter({ hasText: number }).first(); }
+    await expect(row, `${number} is listed in the portal`).toBeVisible(); await row.click(); await q.waitForTimeout(7000); }
+
+  test('10000839 · A self-billed customer\'s portal contact sees Pay and no Billed to line @c10000839', async ({ s }) => {
+    test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
+    const api = await import('../fixtures/api.js'); const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await workOrder(s, cid, 'BT-S16-6 Unit'); await api.fixedLine(s, W.id, '90.00'); await api.completeLines(s, W.id); await api.invoiceExact(s, W.id, '90.00');
+    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    try { await openPortalInvoice(q, W.number);                                                                                              // step 2
+      const body = norm(await q.locator('body').innerText()); expect(body).toContain('90.00'); expect(body, 'no "Billed to" line').not.toMatch(/Billed to/i); const pay = q.getByRole('button', { name: /Pay( Now)?/i }).first(); await expect(pay).toBeVisible();
+      await pay.click(); await q.waitForTimeout(6000); await expect(q.locator('body'), 'the payment form for $90.00 opens').toContainText(/90\.00/);   // step 3
+    } finally { await ctx.close(); }
+  });
+
+  test('10005956 · Portal: the work\'s customer sees a deposit without its reference number or memo @c10005956', async ({ s }) => {
+    test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
+    const api = await import('../fixtures/api.js'); const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const P = nm('BT-S16-9 Payer'); const p = await customer(s, P);
+    const W = await workOrder(s, cid, 'BT-S16-9 Unit'); await billTo(s, W.id, p); await api.approve(s, W.id); const REF = `CHK-${nm('').trim()}`, MEMO = `ZZ deposit memo ${nm('').trim()}`;
+    expect((await api.call(s, '/api/deposits', { workOrderId: W.id, amount: 20, paymentMethod: 'CHECK', depositDate: new Date().toISOString(), referenceNumber: REF, memo: MEMO })).status, 'deposit recorded (Check, reference, memo)').toBeLessThan(300);
+    await api.makeComplete(s, W.id); await api.invoiceWO(s, W.id);
+    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    try { await openPortalInvoice(q, W.number); const dep = q.getByText(/Deposits applied/).first(); await expect(dep).toBeVisible(); await dep.click().catch(() => {}); await q.waitForTimeout(2500);   // step 2
+      const body = norm(await q.locator('body').innerText()); expect(body).toMatch(/20\.00/); expect(body).toMatch(/CHECK|Check/); expect(body, 'no reference number').not.toContain(REF); expect(body, 'no memo').not.toContain(MEMO);
+    } finally { await ctx.close(); }
   });
 });
