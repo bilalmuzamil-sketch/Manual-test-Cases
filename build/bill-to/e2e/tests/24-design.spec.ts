@@ -512,7 +512,7 @@ test.describe('24 · Design — how it looks', () => {
   const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
   const panel = (q: Page) => q.locator('.q-menu:visible').last();
   const rowsTxt = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
-  async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*(search\s*)?Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+  async function toolbarOneLine(q: Page) { const ls = [q.locator('main input:visible').first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
     const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
   async function twoOwners(s: any, base: string, n1: string, n2: string) { const api = await import('../fixtures/api.js'); const A = nm(n1), B = nm(n2); const a = await customer(s, A); const b = await customer(s, B);
     const as = await api.asset(s, a, `${base} Unit`); const w1 = await api.workOrderAt(s, a, as); const ct = await api.moveAsset(s, a, b, as, `${base} Unit`); const w2 = await api.workOrderAt(s, b, { contact_id: ct, vehicle_id: as.vehicle_id }); return { A, B, a, b, as, w1, w2 }; }
@@ -530,7 +530,7 @@ test.describe('24 · Design — how it looks', () => {
     await chip(page).click(); await page.waitForTimeout(1800); const t = (await panel(page).locator('.q-item').allInnerTexts()).map(norm).filter(Boolean);   // step 1
     expect(t[0]).toContain('All customers'); await expect(panel(page).locator('.q-item').first().locator('[aria-checked="true"], .q-checkbox__inner--truthy').first()).toBeVisible();
     const g = panel(page).getByText('All customers are included. Pick one or more to narrow.'); await expect(g).toBeVisible(); expect(isGrey(await rgb(g))).toBeTruthy();
-    const names = t.filter((x2) => /BT-D-58/.test(x2)); expect(names[0]).toContain(x.B); expect(names[1]).toContain(x.A); await expect(panel(page).locator('input[type=search], input:not([type=checkbox])'), 'no search box').toHaveCount(0);
+    const names = t.filter((x2) => /BT-D-58/.test(x2)); expect(names[0]).toContain(x.B); expect(names[1]).toContain(x.A); await expect(panel(page).locator('input:not([type=checkbox])'), 'no search box').toHaveCount(0);
   });
 
   test('10005414 · Design: Picking one customer in the chip shows 1 selected and narrows the list (design) @c10005414', async ({ s, page }) => {

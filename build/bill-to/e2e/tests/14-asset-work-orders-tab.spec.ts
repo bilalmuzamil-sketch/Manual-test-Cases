@@ -18,7 +18,7 @@ async function tick(q: Page, name: string) { await panel(q).getByText(name, { ex
 async function outside(q: Page) { await q.mouse.click(1000, 700); await q.waitForTimeout(3500); }
 async function statusImported(q: Page) { await q.locator('main').getByText(/Status/).first().click(); await q.waitForTimeout(1500); await panel(q).getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await outside(q); }
 const chipDisabled = (q: Page) => chip(q).evaluate((e) => { let x: HTMLElement | null = e as HTMLElement; for (let i = 0; i < 5 && x; i++) { if (x.getAttribute('aria-disabled') === 'true' || /disabled/.test(x.className)) return true; x = x.parentElement; } return false; });
-async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*(search\s*)?Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+async function toolbarOneLine(q: Page) { const ls = [q.locator('main input:visible').first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
   const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
 /** An asset first owned by `prev` (one work order), then moved to `owner` (one newer work order). */
 async function history(s: any, prev: string, owner: string, unit: string, payer?: string) {
@@ -60,7 +60,7 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     await tab(page, H.a.vehicle_id, m); const r = await rows(page); expect(r.length).toBe(2);                                                    // step 1
     const hs = await heads(page); expect(hs.indexOf('Bill To'), 'Bill To right after Customer').toBe(hs.indexOf('Customer') + 1); expect(await cell(page, H.w2.number, 'Bill To')).toBe(A); expect(await cell(page, H.w1.number, 'Bill To')).toBe('');
     await chip(page).click(); await page.waitForTimeout(1500); const t = norm(await panel(page).innerText());                                    // step 2
-    expect(t).toMatch(new RegExp(`All customers.*All customers are included\\. Pick one or more to narrow\\..*${A}.*${M}.*${Z}`)); await expect(panel(page).locator('input')).toHaveCount(0);
+    expect(t).toMatch(new RegExp(`All customers.*All customers are included\\. Pick one or more to narrow\\..*${A}.*${M}.*${Z}`)); await expect(panel(page).locator('input:not([type=checkbox])')).toHaveCount(0);
     await tick(page, A); await expect(panel(page)).toContainText('1 selected'); await expect(chip(page)).toContainText(/Customer:/);               // step 3
     await outside(page); let rr = await rows(page); expect(rr.length).toBe(1); expect(rr[0]).toContain(H.w2.number);                            // step 4
     await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page)).toContainText(A);                                      // step 5
@@ -73,13 +73,13 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     const O = nm('BT-S14-5 Owner'), Q = nm('BT-S14-5 Quillfeather Fleet'); const o = await customer(s, O); const payers: string[] = []; for (let i = 1; i <= 7; i++) payers.push(await customer(s, nm(`BT-S14-5 Payer ${i}`))); await customer(s, Q);
     const a = await asset(s, o, `BT-S14-5 Unit ${nm('').trim()}`); await workOrderAt(s, o, a); for (const p of payers) { const w = await workOrderAt(s, o, a); await billTo(s, w.id, p); } const last = await workOrderAt(s, o, a);
     await tab(page, a.vehicle_id, o); expect((await rows(page)).length).toBe(9);                                                                // step 1
-    await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page).locator('input')).toHaveCount(0);                       // step 2: 8 options, no search
+    await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page).locator('input:not([type=checkbox])')).toHaveCount(0);                       // step 2: 8 options, no search
     expect((await panel(page).locator('.q-item').count()) - 1, '8 customer options').toBe(8); await outside(page);
     await openJob(page, last.id); await expect(woBillTo(page)).toContainText(/This customer/i);                                                 // steps 3–4
     await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(Q); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: Q }).first().click(); await page.waitForTimeout(2500);   // step 5
     await expect(woBillTo(page)).toContainText(Q);                                                                                               // step 6
     await tab(page, a.vehicle_id, o); expect((await rows(page)).length).toBe(9); expect(await cell(page, last.number, 'Bill To')).toBe(Q);      // step 7
-    await chip(page).click(); await page.waitForTimeout(1500); const si = panel(page).locator('input').first(); await expect(si).toBeVisible();  // step 8
+    await chip(page).click(); await page.waitForTimeout(1500); const si = panel(page).locator('input:not([type=checkbox])').first(); await expect(si).toBeVisible();  // step 8
     await expect(si).toHaveAttribute('placeholder', /Search customers/i).catch(async () => expect(panel(page)).toContainText('Search customers'));
     await si.fill('Quillfeather'); await page.waitForTimeout(2000); const opts = (await panel(page).locator('.q-item').allInnerTexts()).map(norm).filter((x) => x && !/^All customers/.test(x));   // step 9
     expect(opts.every((x) => x.includes('Quillfeather')), 'only Quillfeather left').toBeTruthy(); expect(opts.length).toBeGreaterThan(0);
@@ -131,7 +131,7 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     const cells = page.locator('main tbody tr:visible td'); expect(await overflowing(cells), 'each long name stays inside its own cell').toEqual([]);
     const before = await toolbarOneLine(page); expect(before, 'step 2: the toolbar sits on one line').toBeTruthy();                           // step 2 (positions noted)
     await chip(page).click(); await page.waitForTimeout(1800); const items = (await panel(page).locator('.q-item').allInnerTexts()).map(norm);   // step 3
-    for (const n of [O, L, N, Y]) expect(items.some((t) => t.includes(n)), `${n} listed`).toBeTruthy();
+    for (const n of [O, L, N, Y]) expect(items.some((t) => t.includes(n)), `${n} listed (panel shows: ${items.join(' | ').slice(0, 400)})`).toBeTruthy();
     expect(await overflowing(panel(page).locator('.q-item'), panel(page)), 'each name stays inside its row').toEqual([]);
     await tick(page, N);                                                                                                                         // step 4
     const ticked = await panel(page).locator('.q-item').evaluateAll((es) => es.filter((e) => e.querySelector('[aria-checked="true"], .q-checkbox__inner--truthy')).map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
