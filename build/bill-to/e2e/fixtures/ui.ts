@@ -57,3 +57,12 @@ export async function saveCustomerWindow(page: Page) {
   await page.keyboard.press('Tab').catch(() => {}); await page.waitForTimeout(600);
   for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible').last(); if (!(await d.count())) break; await d.getByRole('button', { name: /^\s*save\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3500); }
 }
+/** Hide AccountingHub in THIS test's browser only (L0844): drop "Accounting" from the stored organization_features and from every later write
+ *  of it, so the page behaves as for a company without AccountingHub (e.g. the Reverse Warning window "Open Payments"/"Close" opens instead of
+ *  "blocked because this transaction is linked to other accounting activity"). Nothing shared changes — never switch the org feature off.
+ *  Call BEFORE the first page.goto of the test. */
+export async function hideAccountingHub(page: Page) {
+  await page.context().addInitScript(() => { try { const k = 'organization_features'; const drop = (a: any[]) => a.filter((x) => String(x?.name || x).toLowerCase() !== 'accounting');
+    const v = JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify(drop(Array.isArray(v) ? v : [])));
+    const set = Storage.prototype.setItem; Storage.prototype.setItem = function (key: string, val: string) { if (key === k) { try { const a = JSON.parse(val); if (Array.isArray(a)) val = JSON.stringify(drop(a)); } catch (e) { /* keep */ } } return set.call(this, key, val); }; } catch (e) { /* storage blocked */ } });
+}
