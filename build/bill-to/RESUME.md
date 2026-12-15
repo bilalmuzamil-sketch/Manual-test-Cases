@@ -1,5 +1,12 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (15 Dec ~11:10 UTC) — portal fixes retested; e2e queue5 running (detached)
+- Portal (Dipesh, portal-1 = xn74b9, branch SV-12318 6b96c21): 296798 296801 296802 587674 296803 587673 296804 PASSED (TMS 99521–99527); SV-14101 + SV-14102 → QA Complete (comments 83730/83731, QAcomplete, QA Assignee). SV-14105 HELD: questions to the QA lead on 587675 step 6 (reader deposits never email the customer a refund — no contact on reader deposits) and 587676/587677 (Interac card not on the simulator; 587677 needs a developer). 587675 scenario reproduced (sp16t.mjs, capture held): charged, refunded, no deposit; shop refund emails arrive once Payment Notifications are ON (switched on 15 Dec).
+- "Collect In Portal" greyed out = no active location in the browser → e2e boot.ts writes localStorage location (L0859).
+- e2e: 6 new portal specs (fix25), fixes for 09/10/18/19/22/23 failures (fix26), 07 re-run with evidence (fix27). Queue file /tmp/claude-0/e2e_queue5.sh (append with >> only), status /tmp/claude-0/q4.status, summaries /tmp/claude-0/q-<step>.sum, evidence /tmp/claude-0/out/<step>/. Ends with QUEUE5-DONE2.
+- Resume: read each new .sum → fix → append re-runs → when QUEUE5-DONE2: final report (five tables + outstanding), README status, commit.
+- Still to do from the portal work: Rule 136 update of the passed portal cases' "Partly checked…/HOLD - portal only on staging" lines (needs the QA lead's go-ahead on wording for Expected-field provenance lines? — 136 is standing 114(c) for linked cases), and 296805 (Skipped) untouched.
+
 ## NOW (15 Dec ~08:45 UTC) — Bill To Playwright suite: ALL automatable cases written (335 of 392); verification running unattended
 - Written today: sections 15–18, 22–24 (Design 81 of 85), credits, portal sign-in (env-gated), layout cases. Manual-only list + reasons: e2e/README.md.
 - In flight: /tmp/claude-0/e2e_queue5.sh (DETACHED with setsid nohup — queue4 was stopped by the background time limit at s07b, 15 Dec ~09:10; one step at a time — role tests switch the shared sign-in): fix6, s20, s06b, s07b, s19, s06c, s06d, s22, s23, s18,
