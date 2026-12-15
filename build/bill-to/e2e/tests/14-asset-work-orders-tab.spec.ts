@@ -1,0 +1,123 @@
+// 14 · Asset Work Orders tab - whole history and Customer filter — TMS run 62 section of the same name.
+// One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 10–11 Dec 2026, run62/s14a.mjs, s14b.mjs, seed14.mjs)
+// before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 14 — quoted in the manual case.
+// Route: /customers/vehicle/<asset>/work-orders?companyId=<owner> (the asset's Work Orders tab opened from its owner's customer page).
+// Owner change is the app's own route: the new owner adds the existing VIN (moveAsset). Not automated: 10001742 (layout picture check, to write).
+import { test, expect } from '../fixtures/test.js';
+import { customer, asset, workOrderAt, moveAsset, billTo, otherWorkplace, call, nm } from '../fixtures/api.js';
+import { openCustomer, openJob, woBillTo, norm } from '../fixtures/ui.js';
+import { APP } from '../fixtures/boot.js';
+import type { Page } from 'playwright/test';
+
+async function tab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); }
+const rows = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
+const heads = (q: Page) => q.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
+const panel = (q: Page) => q.locator('.q-menu:visible').last();
+async function tick(q: Page, name: string) { await panel(q).getByText(name, { exact: true }).first().click(); await q.waitForTimeout(1500); }
+async function outside(q: Page) { await q.mouse.click(1000, 700); await q.waitForTimeout(3500); }
+async function statusImported(q: Page) { await q.locator('main').getByText(/Status/).first().click(); await q.waitForTimeout(1500); await panel(q).getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await outside(q); }
+const chipDisabled = (q: Page) => chip(q).evaluate((e) => { let x: HTMLElement | null = e as HTMLElement; for (let i = 0; i < 5 && x; i++) { if (x.getAttribute('aria-disabled') === 'true' || /disabled/.test(x.className)) return true; x = x.parentElement; } return false; });
+async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*(search\s*)?Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+  const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
+/** An asset first owned by `prev` (one work order), then moved to `owner` (one newer work order). */
+async function history(s: any, prev: string, owner: string, unit: string, payer?: string) {
+  const a = await asset(s, prev, unit); const w1 = await workOrderAt(s, prev, a); const ct = await moveAsset(s, prev, owner, a, unit);
+  const w2 = await workOrderAt(s, owner, { contact_id: ct, vehicle_id: a.vehicle_id }); if (payer) await billTo(s, w2.id, payer); return { a, ct, w1, w2 };
+}
+const row = (q: Page, num: string) => q.locator('main tbody tr:visible').filter({ hasText: num }).first();
+async function cell(q: Page, num: string, h: string) { const hs = await heads(q); const i = hs.indexOf(h); return i < 0 ? null : norm(await row(q, num).locator('td').nth(i).innerText()); }
+
+test.describe('14 · Asset Work Orders tab - whole history and Customer filter', () => {
+
+  test('10000813 · The asset Work Orders tab lists every owner work orders at this location @c10000813', async ({ s, page }) => {
+    const PO = nm('BT-S14-1 Previous Owner'), O = nm('BT-S14-1 Owner'); const po = await customer(s, PO); const o = await customer(s, O);
+    const H = await history(s, po, o, `BT-S14-1 Unit ${nm('').trim()}`); const B = await otherWorkplace(s); const w3 = await workOrderAt(s, o, { contact_id: H.ct, vehicle_id: H.a.vehicle_id }, B.id);
+    await tab(page, H.a.vehicle_id, o); let r = await rows(page);                                                                                // step 1
+    expect(r.length).toBe(2); expect(r[0], 'oldest first').toContain(H.w1.number); expect(r[1]).toContain(H.w2.number); expect(r.join(' ')).not.toContain(w3.number);
+    expect(await cell(page, H.w1.number, 'Customer')).toBe(PO); expect(await cell(page, H.w2.number, 'Customer')).toBe(O); expect(await heads(page)).not.toContain('Bill To');
+    await expect(chip(page)).toContainText('Customer: All customers'); expect(await toolbarOneLine(page), 'Search, Status, the chip and New on one line').toBeTruthy();
+    await page.setViewportSize({ width: 1600, height: 900 }); await page.waitForTimeout(2000); expect(await toolbarOneLine(page), 'nothing wraps at 1600').toBeTruthy();   // step 2
+    const pre = H.w1.number.replace(/-\d+$/, '-').slice(0, 7); await page.locator('main').getByText(/Search/).first().click().catch(() => {}); await page.waitForTimeout(1000);
+    await page.locator('main input:visible').first().fill(pre); await page.waitForTimeout(4000); r = await rows(page);                            // step 3
+    expect(r.join(' ')).toContain(H.w1.number); expect(r.join(' ')).toContain(H.w2.number); expect(await toolbarOneLine(page)).toBeTruthy();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // step 4: the header's location picker → Change Location → Location B (restored to the home location in finally)
+    const home = process.env.BT_WORKPLACE_ID!;
+    try {
+      const hdr = page.locator('header').getByText(new RegExp((await call(s, '/api/staff/my-workplaces')).j?.data?.find?.((x: any) => String(x.id) === home)?.name?.split(' ')[0] || 'Fort')).first();
+      await hdr.click(); await page.waitForTimeout(1500); await page.locator('.q-menu:visible .q-item').filter({ hasText: 'Change Location' }).first().click(); await page.waitForTimeout(1500);
+      await page.locator('.q-menu:visible').last().getByText(new RegExp('^\\s*' + B.name.split(' ')[0])).first().click(); await page.waitForTimeout(6000);
+      await expect(page.locator('header')).toContainText(B.name.split(' ')[0]);
+      await page.goto(`${APP}/customers/vehicle/${H.a.vehicle_id}/work-orders?companyId=${o}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);   // step 5
+      r = await rows(page); expect(r.join(' ')).toContain(w3.number); expect(r.join(' ')).not.toContain(H.w1.number); expect(r.join(' ')).not.toContain(H.w2.number);
+    } finally { await call(s, '/api/iam/change-location', { workplace_id: home, workplace_timezone: 'America/Chicago' }, 'POST', home); }
+  });
+
+  test('10000816 · The Customer chip lists customers and Bill Tos A to Z and filters by either @c10000816', async ({ s, page }) => {
+    const M = nm('BT-S14-2 Mesa Owner'), A = nm('BT-S14-2 Alder Payer'), Z = nm('BT-S14-2 Zinnia Previous Owner'); const m = await customer(s, M); const al = await customer(s, A); const z = await customer(s, Z);
+    const H = await history(s, z, m, `BT-S14-2 Unit ${nm('').trim()}`, al);
+    await tab(page, H.a.vehicle_id, m); const r = await rows(page); expect(r.length).toBe(2);                                                    // step 1
+    const hs = await heads(page); expect(hs.indexOf('Bill To'), 'Bill To right after Customer').toBe(hs.indexOf('Customer') + 1); expect(await cell(page, H.w2.number, 'Bill To')).toBe(A); expect(await cell(page, H.w1.number, 'Bill To')).toBe('');
+    await chip(page).click(); await page.waitForTimeout(1500); const t = norm(await panel(page).innerText());                                    // step 2
+    expect(t).toMatch(new RegExp(`All customers.*All customers are included\\. Pick one or more to narrow\\..*${A}.*${M}.*${Z}`)); await expect(panel(page).locator('input')).toHaveCount(0);
+    await tick(page, A); await expect(panel(page)).toContainText('1 selected'); await expect(chip(page)).toContainText(/Customer:/);               // step 3
+    await outside(page); let rr = await rows(page); expect(rr.length).toBe(1); expect(rr[0]).toContain(H.w2.number);                            // step 4
+    await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page)).toContainText(A);                                      // step 5
+    await tick(page, Z);                                                                                                                         // step 6
+    await outside(page); rr = await rows(page); expect(rr.length).toBe(2);                                                                       // step 7
+  });
+
+  test('10000819 · The Customer chip offers search only once it has more than 8 options @c10000819', async ({ s, page }) => {
+    test.setTimeout(480_000);
+    const O = nm('BT-S14-5 Owner'), Q = nm('BT-S14-5 Quillfeather Fleet'); const o = await customer(s, O); const payers: string[] = []; for (let i = 1; i <= 7; i++) payers.push(await customer(s, nm(`BT-S14-5 Payer ${i}`))); await customer(s, Q);
+    const a = await asset(s, o, `BT-S14-5 Unit ${nm('').trim()}`); await workOrderAt(s, o, a); for (const p of payers) { const w = await workOrderAt(s, o, a); await billTo(s, w.id, p); } const last = await workOrderAt(s, o, a);
+    await tab(page, a.vehicle_id, o); expect((await rows(page)).length).toBe(9);                                                                // step 1
+    await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page).locator('input')).toHaveCount(0);                       // step 2: 8 options, no search
+    expect((await panel(page).locator('.q-item').count()) - 1, '8 customer options').toBe(8); await outside(page);
+    await openJob(page, last.id); await expect(woBillTo(page)).toContainText(/This customer/i);                                                 // steps 3–4
+    await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(Q); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: Q }).first().click(); await page.waitForTimeout(2500);   // step 5
+    await expect(woBillTo(page)).toContainText(Q);                                                                                               // step 6
+    await tab(page, a.vehicle_id, o); expect((await rows(page)).length).toBe(9); expect(await cell(page, last.number, 'Bill To')).toBe(Q);      // step 7
+    await chip(page).click(); await page.waitForTimeout(1500); const si = panel(page).locator('input').first(); await expect(si).toBeVisible();  // step 8
+    await expect(si).toHaveAttribute('placeholder', /Search customers/i).catch(async () => expect(panel(page)).toContainText('Search customers'));
+    await si.fill('Quillfeather'); await page.waitForTimeout(2000); const opts = (await panel(page).locator('.q-item').allInnerTexts()).map(norm).filter((x) => x && !/^All customers/.test(x));   // step 9
+    expect(opts.every((x) => x.includes('Quillfeather')), 'only Quillfeather left').toBeTruthy(); expect(opts.length).toBeGreaterThan(0);
+  });
+
+  for (const [id, k, mode] of [['10000823', 'S14-3', 'other-asset'], ['10005344', 'S14-8', 'come-back']] as const) {
+    test(`${id} · The Customer filter ${mode === 'other-asset' ? 'resets when another asset is opened' : 'is not remembered when you come back to the same asset'} @c${id}`, async ({ s, page }) => {
+      const PO = nm(`BT-${k} Previous Owner`), O = nm(`BT-${k} Owner`); const po = await customer(s, PO); const o = await customer(s, O);
+      const H = await history(s, po, o, `BT-${k} Unit One ${nm('').trim()}`);
+      await tab(page, H.a.vehicle_id, o); expect((await rows(page)).length).toBe(2);                                                            // step 1
+      await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page)).toContainText('All customers');                     // step 2
+      await tick(page, PO); await expect(panel(page)).toContainText('1 selected');                                                              // step 3
+      await outside(page); const r = await rows(page); expect(r.length).toBe(1); expect(r[0]).toContain(H.w1.number);                          // step 4
+      if (mode === 'other-asset') { const a2 = await asset(s, o, `BT-S14-3 Unit Two ${nm('').trim()}`); const w3 = await workOrderAt(s, o, a2);
+        await tab(page, a2.vehicle_id, o); await expect(chip(page)).toContainText('Customer: All customers'); expect((await rows(page)).join(' ')).toContain(w3.number); }   // step 5
+      else await openCustomer(page, o);                                                                                                           // step 5 (the owner's page)
+      await tab(page, H.a.vehicle_id, o); await expect(chip(page)).toContainText('Customer: All customers'); expect((await rows(page)).length).toBe(2);   // step 6
+    });
+  }
+
+  test('10000824 · Adding Imported to the Status filter disables and clears the Customer filter @c10000824', async ({ s, page }) => {
+    const PO = nm('BT-S14-4 Previous Owner'), O = nm('BT-S14-4 Owner'); const po = await customer(s, PO); const o = await customer(s, O); const H = await history(s, po, o, `BT-S14-4 Unit ${nm('').trim()}`);
+    await tab(page, H.a.vehicle_id, o); expect((await rows(page)).length).toBe(2);                                                              // step 1
+    await chip(page).click(); await page.waitForTimeout(1500); await expect(panel(page)).toContainText('All customers');                       // step 2
+    await tick(page, PO); await outside(page); expect((await rows(page)).length).toBe(1);                                                       // steps 3–4
+    await statusImported(page); await expect(chip(page)).toContainText('Customer: All customers'); expect(await chipDisabled(page), 'the chip is disabled').toBeTruthy();   // step 5
+    await statusImported(page); expect(await chipDisabled(page), 'clickable again').toBeFalsy(); await expect(chip(page)).toContainText('Customer: All customers');   // step 6
+  });
+
+  test('10000825 · The Bill To column shows even before the rows that bill someone else load @c10000825', async ({ s, page }) => {
+    test.setTimeout(600_000);
+    const O = nm('BT-S14-6 Owner'), P1 = nm('BT-S14-6 Payer One'), P2 = nm('BT-S14-6 Payer Two'); const o = await customer(s, O); const p1 = await customer(s, P1); const p2 = await customer(s, P2);
+    const a = await asset(s, o, `BT-S14-6 Unit ${nm('').trim()}`); for (let i = 0; i < 30; i++) await workOrderAt(s, o, a);
+    const w31 = await workOrderAt(s, o, a); await billTo(s, w31.id, p1); const w32 = await workOrderAt(s, o, a); await billTo(s, w32.id, p2);
+    await tab(page, a.vehicle_id, o);                                                                                                            // step 1
+    const hs = await heads(page); expect(hs.indexOf('Bill To'), 'a Bill To column after Customer, already').toBe(hs.indexOf('Customer') + 1);
+    const first = await rows(page); expect(first.join(' ')).not.toContain(w32.number);
+    for (let i = 0; i < 20 && !(await row(page, w32.number).count()); i++) { await page.mouse.move(700, 600); await page.mouse.wheel(0, 1500); await page.waitForTimeout(800); const next = page.locator('button:visible').filter({ hasText: /chevron_right|navigate_next/ }).last(); if (await next.isEnabled().catch(() => false)) { await next.click().catch(() => {}); await page.waitForTimeout(2500); } }
+    expect(await cell(page, w31.number, 'Bill To')).toBe(P1); expect(await cell(page, w32.number, 'Bill To')).toBe(P2);                           // step 2
+  });
+});

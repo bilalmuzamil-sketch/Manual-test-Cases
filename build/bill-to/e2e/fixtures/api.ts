@@ -144,3 +144,24 @@ export async function partSaleWithVehicle(s: Session, company_id: string, a: { c
 /** The organisation's document design ('modern' | 'legacy'); setDesign switches it and returns the earlier value. */
 export async function design(s: Session): Promise<string> { return (await call(s, '/api/organizations/invoice-settings/view')).j?.data?.documentDesign; }
 export async function setDesign(s: Session, d: 'modern' | 'legacy'): Promise<string> { const was = await design(s); if (was !== d) ok(await call(s, '/api/organizations/invoice-settings/change-design', { documentDesign: d }), 'design ' + d); return was; }
+
+/** Other workplaces of the organisation (not the one the session works at). */
+export async function otherWorkplace(s: Session): Promise<{ id: string; name: string; timezone?: string }> {
+  const d = (await call(s, '/api/staff/my-workplaces')).j?.data; const list: any[] = Array.isArray(d) ? d : (d?.workplaces || d?.collection || []);
+  const w = list.find((x) => String(x.id) !== process.env.BT_WORKPLACE_ID); if (!w) throw new Error('the organisation has only one location'); return { id: String(w.id), name: String(w.name), timezone: w.timezone };
+}
+/** A work order on an existing asset, at a given workplace (default: the session's). */
+export async function workOrderAt(s: Session, company_id: string, a: { contact_id: string; vehicle_id: string }, workplace?: string): Promise<{ id: string; number: string }> {
+  const wp = workplace || process.env.BT_WORKPLACE_ID;
+  const w = ok(await call(s, '/api/work-orders/create', { company_id, vehicle_id: a.vehicle_id, workplace_id: wp, start_date: new Date().toISOString().slice(0, 10), is_vehicle_here: true, mileage: 1000 }, 'POST', wp), 'create work order');
+  const id = w.j?.data?.work_order_id; await call(s, '/api/work-orders/change-contact', { work_order_id: id, vehicle_id: a.vehicle_id, contact_id: a.contact_id, update_vehicle: true }, 'POST', wp);
+  return { id, number: (await call(s, '/api/work-orders/view/' + id, undefined, 'GET', wp)).j?.data?.work_order?.display_number || (await view(s, id)).display_number };
+}
+/** Move an asset to a new owner the app's own way (p52_switch.mjs): the new owner "adds" the existing VIN → vehicles/create with that VIN.
+ *  Returns the new owner's contact for the asset. */
+export async function moveAsset(s: Session, from: string, to: string, a: { vehicle_id: string }, unit: string): Promise<string> {
+  const L = await call(s, `/api/customers/${from}/vehicles?per_page=50`); const v = (L.j?.data?.vehicles || L.j?.data?.collection || []).find((x: any) => x.id === a.vehicle_id || x.unit === unit);
+  const ct = await contact(s, to);
+  ok(await call(s, '/api/vehicles/create', { company_id: to, customer_id: ct, engine_hours: '', maker_name: 'WESTERN STAR', mileage: '', notes: null, pin_notes: false, unit, vehicle_id: null, vehicle_maker_id: '0464fbc6-ee61-4546-8ad7-4f49626c07a3', vehicle_type_id: null, vin: v?.vin, shouldChangeAll: false }), 'move asset to new owner');
+  return ct;
+}
