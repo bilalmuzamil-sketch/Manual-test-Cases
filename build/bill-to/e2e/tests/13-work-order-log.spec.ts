@@ -2,10 +2,10 @@
 // One test per manual case, TMS case id FIRST. Every case PASSED by hand on the QA site (qb1, 9–10 Dec 2026, run62/s13a.mjs, s13l.mjs) before it
 // was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538), Story 13 — quoted in the manual case.
 // A log row reads "Bill To changed  <user>  -  Bill To: <from> → <to>  <date>"; the names are links (<a>) when the user may open customers.
-// Not automated: 10001741 (layout picture check, still to write).
 import { test, expect } from '../fixtures/test.js';
-import { customer, asset, workOrder, partSale, billTo, view, nm } from '../fixtures/api.js';
-import { openJob, dlg, menuItems, woBillTo, norm } from '../fixtures/ui.js';
+import { customer, asset, workOrder, partSale, billTo, view, makeComplete, invoiceWO, nm } from '../fixtures/api.js';
+import { openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
 
@@ -80,5 +80,58 @@ test.describe('13 · Work Order Log', () => {
       expect(e, 'the Bill To changed entry with both names').toBeTruthy(); expect(e!.links, 'neither name is a link').toEqual([]);
     });
     void view;
+  });
+  test('10005342 · Picking the current Bill To again adds no Bill To changed entry @c10005342', async ({ s, page }) => {
+    const B = nm('BT-S13-8 Branch'), P = nm('BT-S13-8 Payer'); const b = await customer(s, B); const p = await customer(s, P); const J = await workOrder(s, b, 'BT-S13-8 Unit');
+    await openJob(page, J.id); await pickBT(page, P);                                                                                          // precondition: one change, made on screen
+    await openJob(page, J.id); await expect(page.locator('body')).toContainText(B);                                                           // step 1
+    await expect(woBillTo(page)).toContainText(P);                                                                                              // step 2
+    await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(P); await page.waitForTimeout(2500);
+    expect((await menuItems(page)).some((t) => t.includes(P)), 'the payer is in the list').toBeTruthy();                                       // step 3
+    await page.locator('.q-menu:visible .q-item').filter({ hasText: P }).first().click(); await page.waitForTimeout(2500); await expect(woBillTo(page)).toContainText(P);   // step 4
+    const d = await openLog(page); const rows = await logRows(d); const bt = rows.filter((r) => r.t.startsWith('Bill To changed'));            // step 5
+    expect(bt, 'exactly one Bill To changed entry').toHaveLength(1); expect(bt[0].t).toContain(`Bill To: ${B} → ${P}`);
+  });
+
+  test('10005343 · Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change @c10005343', async ({ s, page }) => {
+    const P1 = nm('BT-S13-9 Payer One'), P2 = nm('BT-S13-9 Payer Two'), B1 = nm('BT-S13-9 Branch One'), B2 = nm('BT-S13-9 Branch Two');
+    const p1 = await customer(s, P1); const p2 = await customer(s, P2); const b1 = await customer(s, B1, p1); const b2 = await customer(s, B2, p2); await asset(s, b2, 'BT-S13-9 Unit Two');
+    const W = await workOrder(s, b1, 'BT-S13-9 Unit'); await makeComplete(s, W.id); await invoiceWO(s, W.id); const number = (await view(s, W.id)).display_number;
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(B1); await expect(page.locator('body')).toContainText(/Invoiced/);   // step 1
+    await expect(woBillTo(page)).toContainText(P1); expect(norm(await woBillTo(page).innerText())).not.toContain('arrow_drop_down');           // step 2: locked
+    await page.locator(`text=${B1}`).first().hover(); await page.waitForTimeout(800); await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);
+    await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000);                                     // step 3
+    const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
+    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
+    expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const cd = dlg(page); await expect(cd).toBeVisible();
+    await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000);   // step 4
+    expect((await view(s, W.id)).status).toMatch(/complete/i); await expect(woBillTo(page)).toContainText(P1); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');
+    await changeCustomer(page, B1, B2); await openJob(page, W.id);                                                                             // steps 5–6
+    await expect(page.locator('body')).toContainText(B2); await expect(woBillTo(page)).toContainText(P2);
+    await openFinance(page, W.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);   // step 7
+    expect((await view(s, W.id)).status).toMatch(/invoiced/i); expect((await view(s, W.id)).display_number, 'same invoice number').toBe(number);
+    await openFinance(page, W.id); const { items } = await printPdf(page); expect(blockOf(items, 'b')).toContain(P2); expect(blockOf(items, 'c')).toContain(B2);   // step 8
+    await openJob(page, W.id); const d = await openLog(page); const rows = await logRows(d);                                                  // step 9
+    expect(rows.some((r) => r.t.includes(`Customer: ${B1} → ${B2}`)), 'the customer change entry').toBeTruthy();
+    const e = rows.find(btEntry(P1, P2)); expect(e, 'Bill To changed from Payer One to Payer Two').toBeTruthy(); expect(e!.links).toEqual(expect.arrayContaining([P1, P2]));
+  });
+
+  test('10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741', async ({ s, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const L = nm('BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West'), N = `BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, Y = nm('BT-S13-6 A&B "Fleet" O\'Neil (1<2) & 3>1 Sons');
+    const l = await customer(s, L); await customer(s, N); await customer(s, Y); const W = await workOrder(s, l, 'BT-S13-6 Unit');
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(L);                                                           // step 1
+    await expect(woBillTo(page)).toContainText(/This customer/i);                                                                             // step 2
+    await pickBT(page, N); await expect(woBillTo(page)).toContainText(N);                                                                     // steps 3–4
+    const card = page.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]');
+    const inside = async (inner: any, outer: any) => { const a = await inner.boundingBox(), b = await outer.boundingBox(); return !!a && !!b && a.x >= b.x - 1 && a.x + a.width <= b.x + b.width + 1; };
+    expect(await inside(woBillTo(page), card), 'the Bill To field stays inside the card').toBeTruthy();
+    await pickBT(page, Y); await expect(woBillTo(page)).toContainText(Y);                                                                     // steps 5–6
+    const d = await openLog(page); const rows = await logRows(d);                                                                              // step 7
+    const bt = rows.filter((r) => r.t.startsWith('Bill To changed')); expect(bt.length).toBeGreaterThanOrEqual(2);
+    expect(bt[0].t).toContain(`Bill To: ${N} → ${Y}`); expect(bt[1].t).toContain(`Bill To: ${L} → ${N}`); expect(bt[0].links).toEqual(expect.arrayContaining([N, Y]));
+    const spill = await d.locator('tbody tr').filter({ hasText: 'Bill To changed' }).evaluateAll((trs) => trs.slice(0, 2).flatMap((tr) => [...tr.querySelectorAll('td')].flatMap((td) => {
+      const c = td.getBoundingClientRect(); return [...td.querySelectorAll('a, span, div')].map((el) => { const r = el.getBoundingClientRect(); return (r.width && (r.right > c.right + 1 || r.bottom > c.bottom + 1)) ? (el as HTMLElement).innerText.slice(0, 40) : null; }).filter(Boolean); })));
+    expect(spill, 'every name stays inside its own Details cell').toEqual([]);
   });
 });

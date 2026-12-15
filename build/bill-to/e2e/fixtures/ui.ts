@@ -66,3 +66,15 @@ export async function hideAccountingHub(page: Page) {
     const v = JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify(drop(Array.isArray(v) ? v : [])));
     const set = Storage.prototype.setItem; Storage.prototype.setItem = function (key: string, val: string) { if (key === k) { try { const a = JSON.parse(val); if (Array.isArray(a)) val = JSON.stringify(drop(a)); } catch (e) { /* keep */ } } return set.call(this, key, val); }; } catch (e) { /* storage blocked */ } });
 }
+/** Layout check for the "long names stay inside" cases: the texts of leaf elements inside `rows` that run past their OWN row (right or bottom)
+ *  or past `bound` (e.g. the window). An element clipped by an ancestor inside the row (overflow hidden / ellipsis) counts as inside, because
+ *  that is what the tester sees. Returns [] when everything stays inside. */
+export async function overflowing(rows: Locator, bound?: Locator): Promise<string[]> {
+  const b = bound ? await bound.boundingBox() : null;
+  return rows.evaluateAll((trs, bb) => trs.flatMap((tr) => { const c = tr.getBoundingClientRect();
+    return [...tr.querySelectorAll('*')].filter((el) => !el.children.length && ((el as HTMLElement).innerText || '').trim()).map((el) => {
+      let r = el.getBoundingClientRect(); let a = el.parentElement;
+      while (a && a !== tr.parentElement) { const st = getComputedStyle(a); if (st.overflow !== 'visible' || st.textOverflow === 'ellipsis') { const ar = a.getBoundingClientRect(); r = { left: Math.max(r.left, ar.left), right: Math.min(r.right, ar.right), top: Math.max(r.top, ar.top), bottom: Math.min(r.bottom, ar.bottom), width: 1, height: 1 } as DOMRect; } a = a.parentElement; }
+      const out = r.right > c.right + 1 || r.bottom > c.bottom + 1 || (bb && r.right > bb.x + bb.width + 1);
+      return out ? ((el as HTMLElement).innerText || '').trim().slice(0, 60) : null; }).filter(Boolean) as string[]; }), b);
+}

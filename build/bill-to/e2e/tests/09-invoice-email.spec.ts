@@ -7,10 +7,10 @@
 // Contacts get placeholder addresses zzbt-…@yopmail.com (test data, no person). A "Billing" Department contact has no control in this release;
 // older data has them and the app's own contacts call still stores the department, so the test makes one that way (seed09.mjs did the same).
 // The extra-recipients box is <textarea name=optionalEmails> (SendEmailDialog.vue, run62/s09mail.mjs). Contacts are a [role=tab] on the customer page.
-// Not automated: 10005180 (Staging - release day), 10001738 (layout picture check, still to write).
+// Not automated: 10005180 (Staging - release day), (none — 10001738's layout is checked by element boxes).
 import { test, expect } from '../fixtures/test.js';
 import { customer, contact, workOrder, partSale, billTo, fixedLine, completeLines, invoiceExact, call, view, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, woBillTo, norm } from '../fixtures/ui.js';
+import { openCustomer, dlg, woBillTo, norm, overflowing } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -116,5 +116,17 @@ test.describe('09 · Invoice email to the Bill To', () => {
     // the case's Expected judges the window once its list HAS FILLED (not each moment while it loads — Rule 137: no stricter than the case)
     const d = await openSend(page); const r = await rows(d);                                                                                  // step 2
     expect(row(r, 'Bella Baker BT-S9-9'), 'control: the payer contact is listed (the list has filled)').toBeTruthy(); expect(row(r, 'BT-S9-9 Own Contact'), "the customer's own contact is not listed").toBeFalsy(); await closeSend(page);
+  });
+  test('10001738 · Design: Long and special-character contact names stay in their send window rows @c10001738', async ({ s, page }) => {
+    const P = nm('BT-S9-6 Payer'), C = nm('BT-S9-6 Customer'); const p = await customer(s, P);
+    const names: [string, string][] = [['Maximiliana Josephine', 'Featherstonehaugh BT-S9-6'], ['Bartholomewjeremiahchristopher', 'BT-S9-6'], ['Cara', 'O\'Neil <1> & Co BT-S9-6"']];
+    for (const [f, l] of names) await ct(s, p, f, l); const c = await customer(s, C); const job = await invoiced(s, c, p);
+    await openFinance(page, job); await expect(page.locator('main')).toContainText(/Invoice/);                                                 // step 1
+    const d = await openSend(page); const r = await rows(d);                                                                                    // step 2
+    for (const [f, l] of names) { const x = row(r, `${f} ${l}`); expect(x, `${f} ${l} is listed exactly as saved`).toBeTruthy(); expect(x!.t).toContain(mail(`${f} ${l}`)); }
+    const rowEls = d.locator('.q-checkbox').locator('xpath=ancestor::*[contains(@class,"q-item") or self::tr][1]');
+    expect(await overflowing(rowEls, d.locator('.q-card').first()), 'every name and email stays inside its own row and the window').toEqual([]);
+    for (const b of await d.locator('button:visible').all()) { const bb = await b.boundingBox(), db = await d.locator('.q-card').first().boundingBox(); expect(bb && db && bb.x >= db.x - 1 && bb.x + bb.width <= db.x + db.width + 1, 'the window\'s buttons are fully visible').toBeTruthy(); }
+    await closeSend(page);
   });
 });
