@@ -1604,3 +1604,8 @@
 - A Slack draft created with slack_send_message_draft (result "Draft created") did NOT show for the QA lead — always also give the text in chat.
 - Jira HTML media node accepts `data-alt`, not `data-file-name` (rejected as unsupported attribute).
 - #jira #blocked #rule-154 #slack-draft #bill-to → L0860, L0859
+
+## L0862 — 2026-12-15 — Standing Rule 162 recorded (QA lead): Blocked tickets, one comment per status, tag who can unblock
+- QA lead: "make a rule to block the tickets and use the same method of splitting the comments based on passed/failed/blocked status and tag the people who can unblock us with complete details exactly the way we did in this ticket … permanent rule." → RULES-61-ONWARD.md rule 162, CLAUDE.md index row 162, skill 06 pointer.
+- `qa_comment_gate.py` now accepts "QA Status: Blocked", refuses a comment that mixes statuses, and requires an @mention + "Information needed" on a Blocked comment; `--selftest` (8 cases) is in selftest_workspace.py (38 passed / 4 pre-existing failures, unchanged).
+- #rule-162 #jira #blocked #qa-comment-gate → L0861

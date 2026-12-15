@@ -193,6 +193,7 @@ def main(quick=False):
         nums = [os.path.basename(x)[:3] for x in glob.glob(os.path.join(ROOT, 'build/kb', stem, '[0-9][0-9][0-9]-*.md'))]
         check(f'knowledge: part numbers of {stem} are unique', len(nums) == len(set(nums)), str(sorted(n for n in set(nums) if nums.count(n) > 1)))
     rc, out = run(['python3', f'{T}/comparison_gate.py', '--selftest']); check('gates: comparison_gate refuses the SV-12853 shape and accepts a complete comparison (Rule 143)', rc == 0, out[-200:])
+    rc, out = run(['python3', f'{T}/qa_comment_gate.py', '--selftest']); check('gates: qa_comment_gate refuses a mixed-status, untagged or ask-less Blocked comment and accepts the SV-14105 shape (Rules 154/162)', rc == 0, out[-200:])
     rc, out = run(['python3', f'{T}/genuine_gate.py', '--selftest']); check('gates: genuine_gate refuses each Obsolete cause C1-C11 and accepts a complete form (QA lead 10 Dec 2026)', rc == 0, out[-200:])
     rc, out = run(['bash', f'{T}/session_start_recall.sh'])
     check('knowledge: the session-start summary carries build/SITE-FACTS.md (Rule 156, QA lead 14 Dec 2026)', os.path.exists(os.path.join(ROOT, 'build/SITE-FACTS.md')) and 'SITE FACTS' in out and 'Accounting Hub is LIVE' in out, out[-200:])
