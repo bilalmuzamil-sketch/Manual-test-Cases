@@ -321,4 +321,82 @@ test.describe('24 · Design — how it looks', () => {
     await page.locator('button:visible', { hasText: 'Change Bill To' }).first().click(); await page.waitForTimeout(2000);                      // step 1
     await expect(BT(page)).toBeInViewport(); await expect(page.locator('.q-menu:visible')).toBeVisible(); await expect(items(page).first()).toHaveText(new RegExp(`${C.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)`));
   });
+  // ---------------- printed documents (text + positions from the PDF; borders, roundness and bold are a human glance) ----------------
+  const ADR = (n: string) => ({ address_1: `${n} Road`, address_2: 'Unit 9', city: 'Calgary', state_or_province: 'Alberta', postal_code: 'T2P 1J9', country_code: 'CA', telephone: '403-555-0199' });
+  async function docJob(s: any, base: string, o: { payer?: boolean; state: 'invoiced' | 'approved'; ps?: boolean; vehicle?: boolean; ibs?: [string, string] }) {
+    const api = await import('../fixtures/api.js'); const C = nm(`${base} Customer`), P = nm(`${base} Payer`);
+    const c = await customer(s, C); await setCustomer(s, c, C, { ...ADR(base + ' C'), ...(o.ibs ? { ibs: o.ibs[0] } : {}) }); let p: string | null = null;
+    if (o.payer) { p = await customer(s, P); await setCustomer(s, p, P, { ...ADR(base + ' P'), ...(o.ibs ? { ibs: o.ibs[1] } : {}) }); }
+    let id: string; if (o.ps && !o.vehicle) id = (await partSale(s, c)).id; else { const a = await api.assetYmm(s, c, `${base} Unit`); id = o.ps ? (await api.partSaleWithVehicle(s, c, a)).id : (await api.workOrderOn(s, c, a)).id; }
+    if (p) await billTo(s, id, p); if (o.state === 'approved') await api.approve(s, id); else { await api.makeComplete(s, id); await api.invoiceWO(s, id); } return { C, P, id };
+  }
+  async function pdf(page: Page, id: string, ps = false) { const { openFinance, printPdf } = await import('../fixtures/pdf.js'); await openFinance(page, id, ps); await expect(page.locator('main')).toContainText(/Invoice|Estimate/); return printPdf(page); }
+  async function legacyDo<T>(s: any, fn: () => Promise<T>) { const api = await import('../fixtures/api.js'); const was = await api.setDesign(s, 'legacy'); try { return await fn(); } finally { await api.setDesign(s, (was as any) || 'modern'); } }
+  const PH = /403.?555.?0199/;
+  /** alignment of a block's text under its heading: 'left' | 'center' | 'right' (from the run widths) */
+  async function align(items: any[], which: 'c' | 'b' | 'r') { const { blockItems, BLOCKS } = await import('../fixtures/pdf.js'); const h = items.find((i) => i.page === 1 && BLOCKS[which].test(i.str.trim())); const its = blockItems(items, BLOCKS[which], Object.values(BLOCKS));
+    if (!h || !its.length) return 'none'; const hc = h.x + (h.w || 0) / 2, hr = h.x + (h.w || 0);
+    const L = its.every((i: any) => Math.abs(i.x - h.x) < 4), C = its.every((i: any) => Math.abs(i.x + (i.w || 0) / 2 - hc) < 6), R = its.every((i: any) => Math.abs(i.x + (i.w || 0) - hr) < 6);
+    return L ? 'left' : C ? 'center' : R ? 'right' : 'mixed'; }
+  async function modernThree(items: any[], C: string, P: string) { const { blockOf } = await import('../fixtures/pdf.js');
+    const heads = items.filter((i) => i.page === 1 && /^(CUSTOMER|BILL TO|REMIT PAYMENT TO)$/.test(i.str.trim())).sort((a, b) => a.x - b.x).map((i) => i.str.trim());
+    expect(heads, 'CUSTOMER, BILL TO, REMIT PAYMENT TO left to right, in capitals').toEqual(['CUSTOMER', 'BILL TO', 'REMIT PAYMENT TO']);
+    const cc = blockOf(items, 'c'), bb = blockOf(items, 'b'); expect(cc).toContain(C); expect(cc, 'no phone in CUSTOMER').not.toMatch(PH); expect(bb).toContain(P); expect(blockOf(items, 'r'), 'Remit Payment To filled').not.toBe('');
+    for (const k of ['c', 'b', 'r'] as const) expect(await align(items, k), `${k}: left aligned`).toBe('left'); return { cc, bb }; }
+  async function legacyThree(items: any[], C: string, P: string) { const { blockOf } = await import('../fixtures/pdf.js');
+    const heads = items.filter((i) => i.page === 1 && /^(Customer|Bill To|Remit Payment To)$/.test(i.str.trim())).sort((a, b) => a.x - b.x).map((i) => i.str.trim());
+    expect(heads, 'title case, left to right').toEqual(['Customer', 'Bill To', 'Remit Payment To']); expect(blockOf(items, 'c')).toContain(C); expect(blockOf(items, 'b')).toContain(P);
+    expect(blockOf(items, 'c') + ' ' + blockOf(items, 'b'), 'no phone in Customer or Bill To').not.toMatch(PH);
+    expect(await align(items, 'c'), 'Customer left aligned').toBe('left'); expect(await align(items, 'b'), 'Bill To centered').toBe('center'); expect(await align(items, 'r'), 'Remit right aligned').toBe('right'); }
+
+  test('10005388 · Design: Modern invoice billed to someone else prints three boxes in one row (design, text) @c10005388', async ({ s, page }) => {
+    const { C, P, id } = await docJob(s, 'BT-D-34', { payer: true, state: 'invoiced' }); const { items, text } = await pdf(page, id);            // steps 1–2
+    expect(items.some((i) => i.str.trim() === 'ADDRESSES')).toBeTruthy(); const { cc, bb } = await modernThree(items, C, P);
+    for (const x of ['BT-D-34 Unit', 'WESTERN', 'STAR']) expect(cc, `no ${x} in CUSTOMER`).not.toContain(x); expect(bb, 'BILL TO prints address and phone').toMatch(PH);
+    const hy = items.find((i) => i.str.trim() === 'CUSTOMER')!.y, asset = items.find((i) => /^(ASSET|UNIT)$/.test(i.str.trim()) && i.y < hy); expect(asset, 'the asset strip below the row').toBeTruthy(); void text;
+  });
+
+  test('10005389 · Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit (design, text) @c10005389', async ({ s, page }) => {
+    const { C, P, id } = await docJob(s, 'BT-D-35', { payer: true, state: 'invoiced' }); await legacyDo(s, async () => { const { items } = await pdf(page, id); await legacyThree(items, C, P);   // steps 1–2
+      const { blockOf } = await import('../fixtures/pdf.js'); for (const k of ['c', 'b'] as const) expect(blockOf(items, k), 'province and postal code together, comma as on Bill To').toMatch(/Alberta,?\s*T2P 1J9/); });
+  });
+
+  for (const [cid, base, legacyDoc] of [['10005392', 'BT-D-38', false], ['10005394', 'BT-D-40', true]] as const) {
+    test(`${cid} · Design: ${legacyDoc ? 'Legacy' : 'Modern'} estimate billed to someone else ${legacyDoc ? 'follows the legacy row' : 'prints the same three boxes'} (design, text) @c${cid}`, async ({ s, page }) => {
+      const { C, P, id } = await docJob(s, base, { payer: true, state: 'approved' }); const run = async () => { const { items, text } = await pdf(page, id); expect(text).toMatch(/Estimate:?/);   // steps 1–2
+        if (legacyDoc) await legacyThree(items, C, P); else { await modernThree(items, C, P); const { blockOf } = await import('../fixtures/pdf.js'); expect(blockOf(items, 'c'), "the customer's address today").toContain(`${base} C Road`); } };
+      if (legacyDoc) await legacyDo(s, run); else await run();
+    });
+  }
+
+  for (const [cid, base, legacyDoc, vehicle] of [['10005393', 'BT-D-39', false, false], ['10005395', 'BT-D-66', true, true]] as const) {
+    test(`${cid} · Design: ${legacyDoc ? 'Legacy' : 'Modern'} part sale invoice billed to someone else ${legacyDoc ? 'follows the legacy row' : 'prints the three boxes'} (design, text) @c${cid}`, async ({ s, page }) => {
+      const { C, P, id } = await docJob(s, base, { payer: true, state: 'invoiced', ps: true, vehicle }); const run = async () => { const { items, text } = await pdf(page, id, true);   // steps 1–2
+        if (legacyDoc) { await legacyThree(items, C, P); const { blockOf } = await import('../fixtures/pdf.js'); for (const x of [`${base} Unit`, 'WESTERN', 'Hyundai']) expect(blockOf(items, 'c'), `no ${x} in Customer`).not.toContain(x); }
+        else { await modernThree(items, C, P); expect(items.some((i) => /^(ASSET|UNIT)$/.test(i.str.trim())), 'no asset strip').toBeFalsy(); expect(text).toMatch(/PARTS/); } };
+      if (legacyDoc) await legacyDo(s, run); else await run();
+    });
+  }
+
+  test('10005396 · Design: Modern invoice that pays for itself keeps one joined Bill To box (design, text) @c10005396', async ({ s, page }) => {
+    const { C, id } = await docJob(s, 'BT-D-41', { state: 'invoiced' }); const { items } = await pdf(page, id); const { blockOf } = await import('../fixtures/pdf.js');   // steps 1–2
+    expect(items.some((i) => i.page === 1 && /^customer$/i.test(i.str.trim())), 'no CUSTOMER box').toBeFalsy(); const bb = blockOf(items, 'b'); expect(bb).toContain(C); expect(bb, 'address and phone').toMatch(PH);
+    const b = items.find((i) => i.str.trim() === 'BILL TO')!, r = items.find((i) => i.str.trim() === 'REMIT PAYMENT TO')!; expect(b.x < r.x, 'BILL TO left, REMIT PAYMENT TO right').toBeTruthy();
+  });
+
+  test('10005398 · Design: Legacy invoice that pays for itself reads Remit Payment To (design, text) @c10005398', async ({ s, page }) => {
+    const { C, id } = await docJob(s, 'BT-D-43', { state: 'invoiced' }); await legacyDo(s, async () => { const { items } = await pdf(page, id); const { blockOf } = await import('../fixtures/pdf.js');   // steps 1–2
+      expect(items.some((i) => i.page === 1 && i.str.trim() === 'Customer'), 'no Customer block').toBeFalsy(); const bb = blockOf(items, 'b'); expect(bb).toContain(C); expect(bb, 'no phone').not.toMatch(PH);
+      expect(items.some((i) => i.str.trim() === 'Remit Payment To'), 'capital P and T').toBeTruthy(); expect(items.some((i) => i.str.trim() === 'Remit payment to')).toBeFalsy();
+      expect(await align(items, 'b'), 'Bill To left aligned').toBe('left'); expect(await align(items, 'r'), 'Remit right aligned').toBe('right'); });
+  });
+
+  test('10005400 · Design: Bill To box prints a long payer name with its IBS number inside (design, text) @c10005400', async ({ s, page }) => {
+    const api = await import('../fixtures/api.js'); const st = api.STAMP.padStart(5, '0'); const C = nm('BT-D-45 Customer'); const c = await customer(s, C); await setCustomer(s, c, C, { ...ADR('BT-D-45 C'), ibs: `8${st}1` });
+    const L = `BT-D-45-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, Y = nm('BT-D-45 A&B "Fleet" O\'Neil <Parts> & Sons'); const out: [string, string, string][] = [];
+    for (const [n, k] of [[L, 2], [Y, 3]] as const) { const p = await customer(s, n); await setCustomer(s, p, n, { ...ADR('BT-D-45 P'), ibs: `8${st}${k}` }); const a = await api.assetYmm(s, c, `BT-D-45-${k} Unit`); const w = await api.workOrderOn(s, c, a); await billTo(s, w.id, p); await api.makeComplete(s, w.id); await api.invoiceWO(s, w.id); out.push([w.id, n, `8${st}${k}`]); }
+    const { blockOf, blockOverlaps } = await import('../fixtures/pdf.js');
+    for (const [id, n, ibs] of out) { const { items } = await pdf(page, id); const bb = blockOf(items, 'b').replace(/\s+/g, '');                  // steps 1–4
+      expect(bb, 'the whole name and its IBS number inside the Bill To box').toContain(`${n}(IBS#:${ibs})`.replace(/\s+/g, '')); expect(blockOverlaps(items), 'nothing runs into the next box').toEqual([]); if (n === L) expect(blockOf(items, 'b'), 'then its address and phone').toMatch(PH); }
+  });
 });
