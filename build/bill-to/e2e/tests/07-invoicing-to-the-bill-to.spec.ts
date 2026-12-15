@@ -25,13 +25,15 @@ const BT = woBillTo;
 const body = (q: Page) => q.locator('body');
 const head = (q: Page) => q.locator('main .q-card').first();
 // 15 Dec 2026 (v26.50.x): the Credit Hold / Over limit badges are role="status" elements beside the work order number (not .q-badge/.q-chip)
-const badges = async (q: Page) => { const near = q.locator('main h6').first().locator('xpath=..').locator('[role=status], .q-badge, .q-chip');
+// 15 Dec 2026 (v26.50.2): the Credit Hold / Over Limit badges arrive a few seconds AFTER the page (they load with the payer) — wait up to 12 s for one
+// before reading, so an early read does not miss them; a check that expects NO badge simply pays the 12 s.
+const badges = async (q: Page) => { await q.locator('main [role=status]').filter({ hasText: /credit hold|over limit/i }).first().waitFor({ timeout: 12000 }).catch(() => {}); const near = q.locator('main h6:visible').first().locator('xpath=..').locator('[role=status], .q-badge, .q-chip');
   return [...(await head(q).locator('.q-badge, .q-chip, [role=status]').allInnerTexts().catch(() => [])), ...(await near.allInnerTexts().catch(() => []))].map(norm); };
 const banner = (q: Page) => q.locator('main').getByText(/Cannot invoice\. The Bill To customer|This customer is on Credit Hold!/).first();
 const ciBtn = (q: Page) => q.locator('button:visible', { hasText: 'Create Invoice' }).first();
 const cbt = (q: Page) => q.locator('button:visible', { hasText: 'Change Bill To' }).first();
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-async function fin(q: Page) { await q.locator('.q-tab', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(5000); }
+async function fin(q: Page) { await q.locator('.q-tab:visible', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(5000); }
 async function hoverTip(q: Page, loc: ReturnType<Page['locator']>) { const bb = (await loc.boundingBox())!; await q.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await q.waitForTimeout(2500); return norm((await q.locator('.q-tooltip:visible').allInnerTexts()).join(' | ')); }
 const closeDialogs = (q: Page) => settleAfterCreateInvoice(q);
 async function createInvoice(q: Page) { await ciBtn(q).click(); await q.waitForTimeout(6000); await closeDialogs(q); }
@@ -250,7 +252,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     let t = norm((await printPdf(page)).text); expect(t).toMatch(new RegExp('BILL TO.*' + esc(S))); expect(t).toMatch(/555.?0131/);          // step 4
     const d = await editCustomer(page, so); await expect(page.locator('main')).toContainText(/555.?0131/);                                   // steps 5–6
     await d.locator('label').filter({ hasText: /^\s*Phone/ }).locator('input').fill('555-0132'); await saveDialog(page, d);                   // steps 7–8
-    await expect(page.locator('main')).toContainText(/555.?0132/);
+    await expect(page.locator('main')).toContainText(/555\D{0,4}013\D{0,4}2/)   /* shown as "(555) 013 - 2" on v26.50.2 */;
     await openFinance(page, id); t = norm((await printPdf(page)).text);                                                                       // steps 9–11
     expect(t).toMatch(/555.?0131/); expect(t).not.toMatch(/555.?0132/);
   });
