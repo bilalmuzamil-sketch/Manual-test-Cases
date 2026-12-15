@@ -75,7 +75,9 @@ export async function makeComplete(s: Session, id: string) {
   const lid = await addLine(s, id);
   await call(s, '/api/work-orders/lines/change-story', { line_id: lid, tech_story: 'ZZAUTOTEST', work_order_id: id });
   await call(s, '/api/work-orders/lines/change-status', { line_id: lid, work_order_id: id, status: 'complete' });
-  return ok(await call(s, '/api/work-orders/change-status', { id, status: 'complete' }), 'complete');
+  // 15 Dec 2026: a work order can already carry another line (e.g. one the asset brings) — every line must be complete first
+  // ("Cannot complete work order with incomplete lines."), so the rest are completed too
+  return completeLines(s, id);
 }
 /** Invoice a Complete work order with the body the screen's Create Invoice sends (the canned line: $150 labour, GST). */
 export async function invoiceWO(s: Session, id: string): Promise<string> {

@@ -10,6 +10,8 @@ import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
 
 async function openLog(q: Page) {   // the page has several ⋮ menus (and a restricted user's page lays them out differently): open each until one offers Audit Log
+  // a work order with no lines opens "New Line" by itself (15 Dec 2026) and it covers the ⋮ menus — close it first
+  const nl = q.locator('.q-dialog:visible').filter({ hasText: 'New Line' }); if (await nl.count()) { await nl.locator('[data-test-id=button_close_dialog]').first().click().catch(() => {}); await q.waitForTimeout(1500); }
   const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); const n = await dots.count(); let ok = false;
   for (let i = 0; i < n && !ok; i++) { await dots.nth(i).click().catch(() => {}); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /Audit Log/ }).first(); if (await it.count()) { await it.click(); ok = true; } else { await q.keyboard.press('Escape'); await q.waitForTimeout(400); } }
   expect(ok, 'a menu offers Audit Log').toBeTruthy(); await q.waitForTimeout(3500); return dlg(q); }
@@ -37,7 +39,8 @@ test.describe('13 · Work Order Log', () => {
       await expect(woBillTo(page)).toContainText(P);                                                                                         // step 4
       const d = await openLog(page); const rows = await logRows(d);                                                                          // step 5
       expect(btEntry(B, P)(rows[0]), 'the newest entry is "Bill To changed" from the branch to the payer').toBeTruthy(); expect(rows[0].links).toEqual([B, P]);
-      if (!ps) { const a = d.locator('tbody tr').first().locator('a').filter({ hasText: P }).first(); const pop = page.context().waitForEvent('page', { timeout: 6000 }).catch(() => null); await a.click({ force: true }); const np = await pop;   // a link may open a new tab
+      // the header row can sit in tbody too, so the entry row is found by its text
+      if (!ps) { const a = d.locator('tbody tr').filter({ hasText: 'Bill To changed' }).first().locator('a').filter({ hasText: P }).first(); const pop = page.context().waitForEvent('page', { timeout: 6000 }).catch(() => null); await a.click({ force: true }); const np = await pop;   // a link may open a new tab
         const q = np || page; await q.waitForLoadState().catch(() => {}); await q.waitForTimeout(4000); expect(q.url()).toContain(p); await expect(q.locator('main')).toContainText(P); if (np) await np.close(); }   // step 6
     });
   }

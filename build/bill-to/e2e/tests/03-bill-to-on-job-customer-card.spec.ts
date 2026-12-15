@@ -324,7 +324,11 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const sh = await customer(s, Sh); const ids = [await customer(s, L), await customer(s, U), await customer(s, O)]; const J: { id: string; number: string }[] = [];
     for (const p of ids) { const w = await workOrder(s, sh, `BT-S3-19 Unit ${J.length + 1}`); await billTo(s, w.id, p); await fixedLine(s, w.id, '100.00'); J.push(w); }
     const cutInside = async (q: Page) => BT(q).evaluate((e) => { const card = e.closest('.q-card') as HTMLElement; const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]];
-      const x = els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis'); const cr = card.getBoundingClientRect(), xr = (x || (e as HTMLElement)).getBoundingClientRect(); return { cut: x ? x.scrollWidth > x.clientWidth : false, inside: xr.right <= Math.min(cr.right, window.innerWidth) + 1 }; });
+      // 15 Dec 2026: the "..." is drawn on the element that holds the name (or one of its parents inside the field), not always the first ellipsis element
+      const named = els.filter((y) => (y.textContent || '').includes('BT-S3-19') && y.clientWidth > 0);
+      const clipped = (y: HTMLElement) => y.scrollWidth > y.clientWidth + 1; const ell = (y: HTMLElement) => { for (let n: HTMLElement | null = y; n && n !== e.parentElement; n = n.parentElement) if (getComputedStyle(n).textOverflow === 'ellipsis') return true; return false; };
+      const x = named.find((y) => clipped(y) && ell(y)) || els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis' && clipped(y));
+      const cr = card.getBoundingClientRect(), xr = (x || (e as HTMLElement)).getBoundingClientRect(); return { cut: !!x, inside: xr.right <= Math.min(cr.right, window.innerWidth) + 1 }; });
     for (const k of [0, 1]) { await openJob(page, J[k].id); await expect(page.locator('body')).toContainText(Sh); const r = await cutInside(page); expect(r.cut, 'ends in "..."').toBeTruthy(); expect(r.inside, 'stays inside the card').toBeTruthy(); }   // steps 1–4
     await openJob(page, J[2].id); await expect(page.locator('body')).toContainText(Sh); await expect(BT(page)).toContainText(O);              // steps 5–6: the characters as typed
     const pos = async () => ({ card: await card(page).locator('label').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().top))), heads: await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))) });

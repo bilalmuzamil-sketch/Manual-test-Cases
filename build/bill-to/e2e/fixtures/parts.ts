@@ -10,6 +10,8 @@ const used = new Set<string>();
 async function stockPart(s: Session) {
   const r = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=200&search=filter');
   const L = (r.j?.data?.collection || []).filter((x: any) => x.part_type === 'inventory_part' && Number(x.quantity) >= 1 && x.binLocations?.some((b: any) => b.quantity >= 1) && !used.has(x.value));
+  // 15 Dec 2026: a part with only one or two left can already be promised to another job and refuses to be picked — take the best-stocked one
+  L.sort((a: any, b: any) => Number(b.quantity) - Number(a.quantity));
   if (!L.length) throw new Error('no in-stock inventory part found to sell (search "filter")'); used.add(L[0].value); return L[0];
 }
 /** One inventory part on `lineId` of job `woId`, sold at a fixed `price`. */

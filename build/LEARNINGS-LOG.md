@@ -1654,3 +1654,12 @@
 - Rule 137 topic follow-up: case 10006521 (test 587676, Skipped) still quotes the v33 sentence "The usual refund emails go to the customer and the shop" — reported, not changed.
 - Reading one requirement out of a large PRD: a subagent read the page and saved it to the scratchpad; quote verified by grep before use.
 - #sv-14105 #rule-162 #prd-v34 → L0868
+
+## L0870 — 2026-12-15 — Bill To e2e: more script-side causes (queue7 fix16–fix19)
+- A work order with NO lines opens the "New Line" window by itself, on desktop as well as on a phone; it covers the ⋮ menus (Audit Log) and Details. Scripts close it via [data-test-id=button_close_dialog] first (13-work-order-log openLog, 03 phone details).
+- The Audit Log window's header row can sit in tbody: find the entry row by its text ("Bill To changed"), not .first().
+- api.makeComplete only completed the line it added; a work order whose asset brings a line then refuses ("Cannot complete work order with incomplete lines.") — it now completes every line.
+- Parts: a low-stock part can refuse picking ("is not available to pick") — stockPart takes the best-stocked candidate.
+- Long Bill To on the card: the "..." is drawn on the name element (or a parent inside the field); measure that element, not the first ellipsis element.
+- Re-runs fix34–fix36 appended to queue7.
+- #playwright #new-line-window #audit-log → L0869
