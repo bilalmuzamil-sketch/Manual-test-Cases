@@ -1568,3 +1568,13 @@
 - Repeat of L0789 that cost a test round: after "Create Invoice" the app opens "New Customer Payment"; closing it (X/Escape) CANCELS the invoice (work order stays Complete). `e2e/fixtures/ui.ts settleAfterCreateInvoice()` now reloads instead (the invoice stays, Invoiced and unpaid) and returns to the Finance tab. Only a case whose steps say "Charge Account" (296727 / 10005175) clicks that button.
 - Before writing any new flow, `recall.py "<the button or window name>"` — this was already in the log.
 - #bill-to #playwright #create-invoice → L0789, L0855
+
+## L0857 — 2026-12-15 — Bill To e2e: locked Bill To is a read-only block now; Export Reports is a window; legacy centres the address blocks; sort-icon words in headings
+- **Locked Bill To (deposit held / invoiced) is now `[data-test-id=button_bill_to_locked]`** = `<label class=static-field__label>Bill To</label>` + `<div data-test-id=text_bill_to class="static-field__value … ellipsis">name</div>` (CSS `capitalize` — compare textContent, not innerText). The bare label carries no name, so a `label` filter read "Bill To" only and ~15 tests failed on sv12289 v26.50.1-6506083. `e2e/fixtures/ui.ts woBillTo()` matches both shapes.
+- **Reports → "Export Reports" opens a WINDOW** (URL stays on the last report). Click the left-menu tab with `evaluate(e => e.click())`. Its labels are lower-case in the DOM ("Date range", capitalised by CSS) — match `/date range/i`; menu items carry a hidden "check" word. Custom range = Start/End text inputs `MM/DD/YYYY`. Export → `customer_invoice.csv`.
+- **Legacy design CENTRES each address block under its heading** (values start LEFT of the heading's x); modern left-aligns. Both put the ASSET/UNIT table 30+ pt below the blocks (lines ~14 pt apart). `fixtures/pdf.ts block()/blockOf()` = midpoints between headings + stop at the first gap > 22 pt.
+- **Table headings carry the sort icon's ligature word** ("No. arrow_drop_up") — strip it before comparing; a "column absent" check without a positive control would pass falsely (Rule 104).
+- **Edit Customer address fields are search boxes**: the first Save click only closes their suggestion menu — `saveCustomerWindow()` (Tab, Save, Save again if still open).
+- **A/R Aging Summary**: narrow with its own "Customer: All customers" filter, not a search box. **Send window extra recipients**: `textarea[name=optionalEmails]`.
+- **Keep failure pictures**: queue each Playwright step with its own `--output=/tmp/claude-0/out/<step>` — the next run wipes `test-results/`.
+- #bill-to #playwright #locked-bill-to #export #pdf #legacy → L0792, L0856

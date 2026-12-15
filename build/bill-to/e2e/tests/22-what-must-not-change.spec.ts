@@ -17,6 +17,8 @@ async function partLine(s: any, id: string) {
 async function plain(s: any, name: string, extra: Record<string, unknown> = {}) { const id = await customer(s, name, null, { shop_supplies_charge: 0, ...extra }); await setCustomer(s, id, name, { shop_supplies_charge: 0, ...extra }); return id; }
 async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
 async function pickBT(page: Page, name: string) { await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(name); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: name }).first().click(); await page.waitForTimeout(2500); }
+/** column headings without the sort icon's ligature word ("No. arrow_drop_up"); a positive control proves the row was read (Rule 104) */
+async function heads(page: Page, mustHave: string) { const h = (await page.locator('main thead th:visible').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))); expect(h, `positive control: the heading row shows "${mustHave}"`).toContain(mustHave); return h; }
 const ci = (page: Page) => page.locator('button:visible', { hasText: 'Create Invoice' }).first();
 async function report(page: Page, path: string, names: string[]) {
   await page.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
@@ -69,7 +71,7 @@ test.describe('22 · What must not change', () => {
     await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn(/^(view_list|list|format_list_bulleted|table_rows)$/);   // step 1
     await page.locator('main input:visible').first().fill(nm('BT-REG-5')).catch(() => {}); await page.waitForTimeout(4000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: A.number }).first()).toContainText(B); await expect(page.locator('main tbody tr:visible').filter({ hasText: Bj.number }).first()).toContainText(So);
-    expect(await page.locator('main thead th:visible').allInnerTexts()).not.toContain('Bill To'); await expect(page.locator('main')).not.toContainText(P);
+    expect(await heads(page, 'Customer')).not.toContain('Bill To'); await expect(page.locator('main')).not.toContainText(P);
     for (const re of [/^(view_kanban|view_column|dashboard|view_week|view_module)$/, /^(engineering|build|handyman|person|groups)$/]) {        // steps 2–3
       await viewBtn(re); const t = norm(await page.locator('main').innerText()); if (t.includes(A.number.replace(/^S\d+-/, '')) || t.includes(A.number)) { expect(t).toContain(B); } expect(t).not.toContain(P); expect(t).not.toMatch(/Bill To/);
     }
@@ -103,7 +105,7 @@ test.describe('22 · What must not change', () => {
     const { items } = await printPdf(page);                                                                                                      // step 3
     expect(items.some((i) => /^customer$/i.test(i.str.trim())), 'no Customer block').toBeFalsy(); expect(items.some((i) => /^bill to$/i.test(i.str.trim()))).toBeTruthy();
     await tab(page, so, 'Invoices'); await expect(page.locator('main tbody tr:visible').filter({ hasText: W.number }).first()).toContainText('$105.00');   // step 4
-    expect(await page.locator('main thead th:visible').allInnerTexts()).not.toContain('Customer');
+    expect(await heads(page, 'Total')).not.toContain('Customer');
   });
 
   test('10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195', async ({ s, page }) => {

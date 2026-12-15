@@ -12,7 +12,7 @@
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, xOf, type PdfItem, blockOf } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -101,7 +101,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
   });
 
   test('10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175', async ({ s, page }) => {
-    const S1 = nm('BT-S8-14 Solo'), O = nm('BT-S8-14 Other'); const so = await cust(s, S1, FULL('BT-S8-14 S')); const o = await cust(s, O, FULL('BT-S8-14 O'));
+    const S1 = nm('BT-S8-14 Solo'), O = nm('BT-S8-14 Other'); const so = await cust(s, S1, FULL('BT-S8-14 S')); const o = await cust(s, O, { ...FULL('BT-S8-14 O'), credit_term: 'Net 30' });   // on Net 30, so its invoice can be charged to its account (case precondition)
     await assetYmm(s, o, 'BT-S8-14 Other Unit');
     const id = await job(s, so, 'BT-S8-14 Unit', { state: 'invoiced' });
     let pdf = await pdfOf(page, id); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(S1);                                 // steps 1–2
@@ -113,7 +113,8 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000);                                     // step 5
     await expect(page.locator('body')).toContainText(O); await expect(woBillTo(page)).toContainText(/This customer/i);
     await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(5000);   // step 6
-    await settleAfterCreateInvoice(page); await openFinance(page, id);   // never close the payment window (closing cancels the invoice, L0789)
+    const charge = page.locator('.q-dialog:visible button', { hasText: /Charge Account/ }).first(); await expect(charge, 'the payment window offers Charge Account (Net 30)').toBeVisible({ timeout: 15000 }); await charge.click(); await page.waitForTimeout(3000);   // the case's own step
+    await openFinance(page, id);
     expect((await view(s, id)).status).toMatch(/invoiced/i);
     pdf = await printPdf(page); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(O); expect(norm(pdf.text)).not.toContain(S1);   // step 7
   });

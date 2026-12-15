@@ -11,7 +11,7 @@ import type { Page } from 'playwright/test';
 
 async function tab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); }
 const rows = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
-const heads = (q: Page) => q.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+const heads = (q: Page) => q.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim()));
 const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
 const panel = (q: Page) => q.locator('.q-menu:visible').last();
 async function tick(q: Page, name: string) { await panel(q).getByText(name, { exact: true }).first().click(); await q.waitForTimeout(1500); }

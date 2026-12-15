@@ -16,7 +16,15 @@ async function exemptCustomer(s: any, name: string) { const id = await customer(
 /** A work order for `cid` billed to `payer`, invoiced today for exactly `amt` (tax Exempt customer, one fixed line). */
 async function invoicedFor(s: any, cid: string, payer: string | null, amt: string) { const w = await workOrder(s, cid, 'BT-S10 Unit'); if (payer) await billTo(s, w.id, payer); await fixedLine(s, w.id, amt); await completeLines(s, w.id); await invoiceExact(s, w.id, amt); return { id: w.id, number: (await view(s, w.id)).display_number }; }
 async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
-const heads = (page: Page) => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
+// headings carry the sort icon's ligature word ("No. arrow_drop_up", run62/ev/296750) — strip it before comparing
+const heads = (page: Page) => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim()));
+/** A/R Aging Summary: narrow to customers with the report's own Customer filter (the list is long; a search box is not there). */
+async function agingFor(page: Page, names: string[]) {
+  await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
+  await page.locator('main').getByText(/Customer:\s*All customers/).first().click(); await page.waitForTimeout(1500); const f = page.locator('.q-menu:visible input').first();
+  for (const n of names) { await f.fill(n); await page.waitForTimeout(3000); const o = page.locator('.q-menu:visible').getByText(n, { exact: true }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
+}
 const row = (page: Page, num: string) => page.locator('main tbody tr:visible').filter({ hasText: num }).first();
 /** The text of a row's cell under a header (by the header's index). */
 async function cell(page: Page, num: string, header: string) { const h = await heads(page); const i = h.findIndex((x) => x === header); if (i < 0) return null; return norm(await row(page, num).locator('td').nth(i).innerText()); }
@@ -36,8 +44,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await tab(page, b, 'Invoices'); await expect(page.locator('main')).not.toContainText(J.number);                                          // step 2
     const sb = page.locator('[data-test-id=button_print_statement]').first();                                                                  // step 5: nothing to show, or no such invoice and $0.00
     if (await sb.isEnabled().catch(() => false)) { const stB = norm((await printPdf(page, () => sb.click())).text); expect(stB).not.toContain(J.number); }
-    await page.goto(`${APP}/reports/ar-aging-summary`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);                  // step 3
-    await page.locator('main input[type=search], main input').first().fill(nm('BT-S10-1')).catch(() => {}); await page.waitForTimeout(3500);
+    await agingFor(page, [P, B]);                                                                                                            // step 3
     const pr = page.locator('main tbody tr:visible').filter({ hasText: P }).first(); await expect(pr).toContainText('$210.00');
     const br = page.locator('main tbody tr:visible').filter({ hasText: B }); if (await br.count()) await expect(br.first()).not.toContainText('$210.00');
   });
