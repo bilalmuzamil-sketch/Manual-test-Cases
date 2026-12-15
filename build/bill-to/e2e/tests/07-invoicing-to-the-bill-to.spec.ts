@@ -454,4 +454,30 @@ test.describe('07 · Invoicing to the Bill To', () => {
     expect(seen.join(' | ')).toContain('1 customer moved to Credit Hold.'); expect(seen.join(' | '), 'nothing about work orders billed to the payer').not.toMatch(/work order/i);
     await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                         // step 6
   });
+  // PRD v33 S7-R3 (run62/s17tier.mjs). SITE PRECONDITION: a second pricing tier (default "BT-S7-3 Tier ZZAUTOTEST", General Matrix 10% markup) whose
+  // price differs from Default (300% for a $0–$10 cost) — Settings → Pricing → Tiers. A $5.00 part: $20.00 on Default, $5.50 on the second tier.
+  test('10006523 · The work order is priced on the customer\'s tier, never the Bill To\'s @c10006523', async ({ s, page }) => {
+    const TIER = process.env.BT_TIER || 'BT-S7-3 Tier ZZAUTOTEST'; const Wk = nm('BT-S7-3 Work'), P = nm('BT-S7-3 Payer'); const w = await customer(s, Wk); const p = await customer(s, P);
+    const d0 = await editCustomer(page, p); const tf = d0.locator('.q-field').filter({ hasText: /Work Order Tier/ }).first(); await tf.click(); await page.waitForTimeout(1500);   // the payer on the second tier
+    const opt = page.locator('.q-menu:visible .q-item').filter({ hasText: TIER }).first(); await expect(opt, `site precondition: pricing tier "${TIER}"`).toBeVisible(); await opt.click(); await page.waitForTimeout(800); await saveDialog(page, d0);
+    await expect(page.locator('main')).toContainText(TIER);
+    const W = await workOrder(s, w, 'BT-S7-3 Unit'), PW = await workOrder(s, p, 'BT-S7-3 Payer Unit');
+    const dg = () => page.locator('.q-dialog:visible').last(); const A = (n: string) => dg().locator(`input[aria-label="${n}"]`).first();
+    const addPart = async (title: string, pn: string) => { await page.locator('main .q-tab').filter({ hasText: /^Lines/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
+      await page.locator('main .q-btn').filter({ hasText: /^New Line$/ }).first().click(); await page.waitForTimeout(2500);
+      const t = dg().locator('label').filter({ hasText: /Title/ }).first().locator('input'); await t.click(); await t.fill(title); await page.waitForTimeout(800); await t.press('Tab'); await page.waitForTimeout(800);
+      await page.locator('.q-btn').filter({ hasText: 'Save & Add Part' }).first().click(); await page.waitForTimeout(3000);
+      await A('Part number').fill(pn); await page.waitForTimeout(1500); await page.keyboard.press('Tab'); await page.waitForTimeout(800); await A('Description').fill('ZZAUTOTEST tier part'); await A('Quantity').fill('1'); await A('Cost').fill('5.00'); await A('Cost').press('Tab'); await page.waitForTimeout(2500);
+      const sell = await A('Sell price').inputValue(); await dg().locator('.q-btn').filter({ hasText: 'Save & Close' }).first().click(); await page.waitForTimeout(3500); return sell; };
+    const partRow = async (pn: string) => { await page.locator('main .q-tab').filter({ hasText: /^Parts/ }).first().click(); await page.waitForTimeout(3000); return norm(await page.locator('main tbody tr').filter({ hasText: pn }).first().innerText()); };
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Wk); await expect(BT(page)).toContainText(/This customer/i);   // step 1
+    expect(await addPart('ZZ tier check 1', 'ZZ-TIER-1'), 'Default tier: 300% on $5.00').toMatch(/^\$?\s*20(\.00)?$/);                        // step 2
+    let r = await partRow('ZZ-TIER-1'); expect(r).toContain('20.00'); expect(r).toContain('Default');
+    await page.locator('main .q-tab').filter({ hasText: /^Lines/ }).first().click(); await page.waitForTimeout(2000);                      // step 3
+    await BT(page).click(); await page.waitForTimeout(1500); await BT(page).locator('input').fill(P); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: P }).first().click(); await page.waitForTimeout(2500); await expect(BT(page)).toContainText(P);
+    r = await partRow('ZZ-TIER-1'); expect(r, 'the Bill To change did not reprice').toContain('20.00'); expect(r).toContain('Default');           // step 4
+    expect(await addPart('ZZ tier check 2', 'ZZ-TIER-2'), "the customer's tier, not the payer's ($5.50)").toMatch(/^\$?\s*20(\.00)?$/);        // step 5
+    expect(await partRow('ZZ-TIER-2')).toContain('Default');
+    await openJob(page, PW.id); expect(await addPart('ZZ tier check control', 'ZZ-TIER-C'), 'positive control: the second tier prices $5.50').toMatch(/^\$?\s*5\.50$/);   // step 6
+  });
 });
