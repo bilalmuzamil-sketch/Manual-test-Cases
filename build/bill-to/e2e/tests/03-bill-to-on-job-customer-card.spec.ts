@@ -10,6 +10,7 @@
 //  - The field reads "This Customer" (capital C) where the case says "This customer": capitalisation only, compared case-insensitively.
 import { test, expect } from '../fixtures/test.js';
 import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm } from '../fixtures/api.js';
+import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm } from '../fixtures/ui.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
@@ -265,5 +266,54 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     await expect(BT(page)).toContainText(P);                                                                                                    // step 4
     await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect(norm(await page.locator('main').innerText())).toContain(first);   // step 5
     expect(await page.locator('main tbody tr').filter({ hasText: /delete/ }).count()).toBe(1); await expect(BT(page)).toContainText(P);          // step 6
+  });
+  // ---- history mode (run62/s03b.mjs): Audit Log → the clock icon [data-test-id=snapshot_icon] ("View snapshot" is only its tooltip) on a row the
+  //      server marks snapshotAvailable — printing the estimate makes one; a later edit gives the "earlier version" ----
+  test('10000682 · In history mode the Bill To is read-only with no lock message @c10000682', async ({ s, page }) => {
+    const Sh = nm('BT-S3-16 Shop'), P = nm('BT-S3-16 Payer'), So = nm('BT-S3-16 Solo'); const sh = await customer(s, Sh); const p = await customer(s, P); const so = await customer(s, So);
+    const A = await workOrder(s, sh, 'BT-S3-16 Unit'); await billTo(s, A.id, p); const B = await workOrder(s, so, 'BT-S3-16 Solo Unit');
+    const editAfterPrint = async (id: string) => { await openFinance(page, id); await printPdf(page); await fixedLine(s, id, '100.00', 'authorization_required'); };
+    const openSnapshot = async (id: string) => { await openJob(page, id); await page.locator('main i:visible').filter({ hasText: /^more_vert$/ }).first().click(); await page.waitForTimeout(1200);
+      await page.locator('.q-menu:visible .q-item').filter({ hasText: 'Audit Log' }).first().click(); await page.waitForTimeout(3500); const d = dlg(page);
+      const icon = d.locator('tbody tr').filter({ has: page.locator('[data-test-id=snapshot_icon]') }).first().locator('[data-test-id=snapshot_icon]').first(); await expect(icon, 'an earlier version is offered').toBeVisible();
+      await icon.click(); await page.waitForTimeout(5000); await expect(page.locator('main').getByText(/history|snapshot|version/i).first(), 'history mode').toBeVisible(); };
+    await editAfterPrint(A.id); await editAfterPrint(B.id);
+    await openSnapshot(A.id);                                                                                                                    // step 1
+    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);                  // step 2
+    const bb = (await roBT(page).boundingBox())!; await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + 30, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(4500);
+    await expect(page.locator('.q-tooltip:visible, [role=tooltip]:visible'), 'no tooltip').toHaveCount(0);                                     // step 3
+    await roBT(page).click({ force: true }); await page.waitForTimeout(2500); await expect(page.locator('.q-menu:visible'), 'no list').toHaveCount(0);   // step 4
+    await expect(page.locator('.q-notification:visible'), 'no error toast').toHaveCount(0); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);
+    await openSnapshot(B.id);                                                                                                                    // step 5
+    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText()), 'no Bill To field').not.toContain('Bill To');   // step 6
+  });
+  // ---- phone layout: 390 px, touch; the Customer card sits behind "Details" ([data-test-id=button_toggle_work_order_details]) ----
+  async function phone(s: any) { const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); return { ctx, q: await ctx.newPage() }; }
+  async function details(q: Page) { const det = q.locator('[data-test-id=button_toggle_work_order_details]').first(); await expect(det, 'the phone layout offers Details').toBeVisible(); await det.tap(); await q.waitForTimeout(1500); }
+  async function tapEl(q: Page, l: ReturnType<Page['locator']>) { await l.scrollIntoViewIfNeeded(); const b = (await l.boundingBox())!; await q.touchscreen.tap(b.x + Math.min(40, b.width / 2), b.y + b.height / 2); await q.waitForTimeout(2000); }
+
+  test('10000685 · On a phone the work order Details show the same Bill To field, set by tapping @c10000685', async ({ s }) => {
+    const Sh = nm('BT-S3-18 Shop'), P = nm('BT-S3-18 Payer'), NP = nm('BT-S3-18 New Payer'); const sh = await customer(s, Sh); const p = await customer(s, P); await customer(s, NP);
+    const W = await workOrder(s, sh, 'BT-S3-18 Unit'); await billTo(s, W.id, p); const { ctx, q } = await phone(s);
+    try {
+      await q.goto(`${APP}/workorders/${W.id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await expect(q.locator('body')).toContainText(Sh);   // step 1
+      await details(q); await expect(BT(q)).toContainText(P); await expect(card(q)).toContainText('Authorizer');                                // step 2
+      await tapEl(q, BT(q)); const it = await menuItems(q); expect(it[0], 'the list opens on the tap, this customer first').toBe(`${Sh} (this customer)`);   // step 3
+      await BT(q).locator('input').fill(NP).catch(() => {}); await q.waitForTimeout(2500); await tapEl(q, q.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first());   // step 4
+      await expect(BT(q)).toContainText(NP);
+    } finally { await ctx.close(); }
+  });
+
+  test('10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474', async ({ s }) => {
+    const Sh = nm('BT-S3-24 Shop'), L = nm('BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West'); const sh = await customer(s, Sh); const l = await customer(s, L);
+    const W = await workOrder(s, sh, 'BT-S3-24 Unit'); await billTo(s, W.id, l);                                                                // set up by the Admin, before switching
+    await asUser(s, 'nojobedit', async (q) => {
+      await go(q, `/workorders/${W.id}`); await expect(q.locator('body')).toContainText(Sh);                                                   // step 1
+      await details(q); const el = roBT(q); await expect(el).toBeVisible();                                                                     // step 2: shortened with "..."
+      const cut = await el.evaluate((e) => { const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]]; const x = els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis'); return x ? x.scrollWidth > x.clientWidth : false; });
+      expect(cut, 'the name is cut with "..."').toBeTruthy();
+      await tapEl(q, el); const pop = q.locator('.q-tooltip:visible, [role=tooltip]:visible, .q-menu:visible, .q-notification:visible, .q-dialog:visible').filter({ hasText: L });   // step 3
+      await expect(pop.first(), 'the full name shows on the tap, no hover').toBeVisible();
+    }, { phone: true });
   });
 });
