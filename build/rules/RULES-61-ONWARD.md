@@ -5724,3 +5724,17 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 **Why (the miss it fixes).** On 15 Dec 2026 I edited SV-14105's Passed comment (83734) to add check 5 and rewrote its Blocked comment (83735) to drop checks 4 and 5. That erased the history of what had been blocked and why, and the people tagged in 83735 lost the ask they had answered. Corrected the same day: 83734 and 83735 restored word for word; checks 3 and 5 recorded in the new comment 83756; ticket moved to QA Complete.
 
 **Enforcement.** `qa_comment_gate.py` judges one comment's shape and cannot see an edit; before any `addOrEditJiraIssueComment` call that passes a `commentId` for a QA status comment, the only allowed reason is clause 3. Skill 06 carries the pointer.
+
+### STANDING RULE 163 — WHEN HE ASKS FOR A STATUS PAGE, FIRST ASK WHICH STYLE, SHOWING THE LINKS OF BOTH BILL TO STATUS PAGES (QA lead, 2026-12-16, permanent)
+
+**His words (16 Dec 2026):** *"I love artifact report which you have created for staging testing status. Please save it and whenever I ask you to create one, ask me a question with the same links of both the artifacts for Bill to which you have created for me to select from what I want."*
+
+**What to do, every time he asks for a status / progress / testing report page (an artifact), on any project:**
+1. Before building anything, ask him ONE question (AskUserQuestion, or a plain question if that tool is not available) — which style he wants — offering the two Bill To status pages as the choices, each with its full link and a one-line plain description:
+   - **"Bill To testing on Staging"** — https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA — progress-first: how many tests are run out of the total with a progress bar, pace over time, which areas are finished / in progress / not started and what is running now, passed / failed / blocked counts, release-day checks, the failed-or-blocked list with tickets, a searchable list of every test. (The one he said he loves.)
+   - **"Bill To testing status (test site)"** — https://claude.ai/artifact/UVnj6Ek1Azt5aZ9RN2w1oD — snapshot-first: where every test stands (passed / failed / waiting / blocked counts and bar), tests by area, what is still open and what each waits on, open tickets holding tests back, a searchable list of every test.
+   - He may also pick "Other" and describe something else.
+2. Build the new page in the style he picks, as a NEW artifact for the new project/run (never overwrite either Bill To page), using the saved sources: `build/bill-to/report/pages/staging/` (index.html + dataset definitions) and `build/bill-to/report/pages/test-site/`, with that project's own data (TMS run read live by a make_*_csv.py like `build/bill-to/report/make_staging_csv.py` / `make_progress_csv.py`).
+3. The question itself follows Rules 103/134/151/161 (plain words, what it is for, options each saying what I will build, my recommendation, the two links in the question).
+
+**Not covered:** questions sheets, design canvases, documents — only status/progress/report pages.

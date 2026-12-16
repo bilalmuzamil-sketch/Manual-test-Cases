@@ -1,0 +1,331 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bt{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl)}
+.bt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:0}
+.bt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.bt h3{font-size:15px;font-weight:600;margin:0}
+.bt .lede{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:68ch}
+.bt .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.45;margin:0 0 var(--cds-gap-md);max-width:75ch}
+.bt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bt .big{display:grid;gap:var(--cds-gap-md)}
+.bt .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.bt .hn{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(44px,7vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.bt .hof{font-size:18px;color:var(--color-fg-muted)}
+.bt .hpct{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.bt .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--color-border-line);min-height:34px}
+.bt .bar span{height:100%;min-width:3px}
+.bt .ov{position:relative;min-height:34px}
+.bt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:var(--cds-gap-md)}
+.bt .kpi{border-top:4px solid var(--k);padding-top:10px}
+.bt .kpi .n{font-family:var(--font-anthropic-serif);font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.bt .kpi .l{font-weight:600;margin-top:6px}
+.bt .kpi .s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4;margin-top:2px}
+.bt .k-pass{--k:var(--color-ok)}.bt .k-fail{--k:var(--color-bad)}.bt .k-todo{--k:var(--color-border-line)}.bt .k-block{--k:var(--color-warn)}
+.bt .s-pass{background:var(--color-ok)}.bt .s-fail{background:var(--color-bad)}.bt .s-todo{background:var(--color-border-line)}.bt .s-block{background:var(--color-warn)}
+.bt .areas{position:relative;display:grid;gap:8px;min-height:200px}
+.bt .arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.bt .arow .nm{font-size:14px;line-height:1.25}
+.bt .arow .nm small{display:block;color:var(--color-fg-muted);font-size:12px;margin-top:1px}
+.bt .arow .ct{font-size:13px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt .arow .bar{height:16px;min-height:16px;border-radius:4px}
+.bt .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--color-fg-muted);margin-bottom:var(--cds-gap-md)}
+.bt .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap;z-index:2}
+.bt .pace{position:relative;min-height:240px}
+.bt .pace svg{display:block;width:100%;overflow:visible}
+.bt .pace .axis text{fill:var(--cds-text-secondary);font-size:12px;font-family:var(--font-anthropic-sans)}
+.bt .pace .axis path,.bt .pace .axis line{stroke:var(--cds-chart-axis)}
+.bt .pace .grid line{stroke:var(--cds-chart-grid)}
+.bt .pace .grid path{display:none}
+.bt .now{font-size:16px;line-height:1.5;margin:0 0 var(--cds-gap-md);padding:12px 14px;border-radius:8px;border-left:4px solid var(--color-ok);background:var(--color-bg)}
+.bt .stages{display:grid;gap:var(--cds-gap-lg)}
+.bt .stages>*,.bt>*{min-width:0}
+.bt .stage .sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:4px}
+.bt .stage .cnt{font-size:13px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.bt .stage .sub{margin-bottom:8px}
+.bt .tw{overflow-x:auto}
+.bt table{width:100%;border-collapse:collapse;font-size:14px}
+.bt th{text-align:left;font-weight:600;color:var(--color-fg-muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.bt td{padding:9px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bt td.num,.bt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bt tr.is-running td{font-weight:600}
+.bt .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;color:#fff}
+.bt .pill.s-todo{color:var(--color-fg)}
+.bt .pill.s-block{color:#1b1400}
+.bt a{color:inherit}
+.bt .search{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:6px;background:var(--color-bg);color:var(--color-fg);width:min(100%,24em);margin:10px 0}
+.bt details summary{cursor:pointer;font-weight:600;font-size:var(--cds-font-size-heading)}
+.bt .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.bt .empty{color:var(--color-fg-muted);font-size:14px}
+@media(max-width:620px){.bt .arow{grid-template-columns:minmax(0,1fr) 5em}.bt .arow .nm{grid-column:1/-1}.bt .kpi .n{font-size:36px}}
+</style>
+<div class="bt">
+  <header id="top">
+    <h1>Bill To testing on Staging</h1>
+    <p class="lede"><b data-draw="done" data-source="stgDone">—</b> of the <b data-draw="total" data-source="stgTotal">—</b> Bill To tests have been run on Staging so far: <b data-draw="passed" data-source="stgCounts" data-field="n" data-where="state=Passed on Staging">—</b> passed, <b data-draw="failed" data-source="stgCounts" data-field="n" data-where="state=Failed on Staging">—</b> failed and <b data-draw="blocked" data-source="stgCounts" data-field="n" data-where="state=Blocked on Staging">—</b> are blocked. Bill To reached Staging on 16 Dec 2026, and every test is being run there again.</p>
+  </header>
+
+  <section class="card big" id="overall" data-embeddable>
+    <h2>Progress on Staging</h2>
+    <div class="head">
+      <span class="hn" data-draw="head-done" data-source="stgDone">—</span>
+      <span class="hof">of <span data-draw="head-total" data-source="stgTotal">—</span> tests run on Staging</span>
+      <span class="hpct" data-draw="head-pct" data-source="stgPct">—</span>
+    </div>
+    <div class="ov" data-draw="overall" data-source="stgCounts" role="img" aria-label="Share of Bill To tests by their state on Staging"></div>
+    <div class="kpis">
+      <div class="kpi k-pass"><div class="n" data-draw="kpi-pass" data-source="stgCounts" data-field="n" data-where="state=Passed on Staging">—</div><div class="l">Passed on Staging</div><div class="s">Checked on Staging and working as the requirements say.</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="stgCounts" data-field="n" data-where="state=Failed on Staging">—</div><div class="l">Failed on Staging</div><div class="s">Does not work as the requirements say; a ticket follows it.</div></div>
+      <div class="kpi k-block"><div class="n" data-draw="kpi-block" data-source="stgCounts" data-field="n" data-where="state=Blocked on Staging">—</div><div class="l">Blocked on Staging</div><div class="s">Cannot be finished yet; the reason is in the test's result.</div></div>
+      <div class="kpi k-block"><div class="n" data-draw="kpi-retest" data-source="stgCounts" data-field="n" data-where="state=Retest on Staging">—</div><div class="l">To check again</div><div class="s">Run on Staging, but needs another look before it can pass.</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="kpi-todo" data-source="stgCounts" data-field="n" data-where="state=Not yet run on Staging">—</div><div class="l">Not yet run on Staging</div><div class="s">Still in the queue for Staging.</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="pace" data-embeddable>
+    <h2>Pace today</h2>
+    <p class="sub">How many tests had a Staging result, hour by hour. Results are added to the test run shortly after each part of the automated run finishes, so the line climbs in steps. The dashed line at the top is all the tests. Times are in your own time zone.</p>
+    <div class="pace" data-draw="pace" data-source="stgPace stgTotal" role="img" aria-label="Running total of Bill To tests with a Staging result, by time of day"></div>
+  </section>
+
+  <section class="card" id="run-now" data-embeddable>
+    <h2>Where the automated run is now</h2>
+    <p class="sub">The automated tests go through the feature one section at a time, in three parts. Sections 1 to 5 run twice: they ran first, before the run took a picture at every step, so they run again at the end to add those pictures. That second run checks the same tests again; it adds no new ones, and the newer result is the one that counts.</p>
+    <span data-draw="now-switch"></span>
+    <p class="now" data-now="running">Working on now: <b data-draw="now-sec" data-source="progressNow" data-field="section" data-row="0">—</b> (<span data-draw="now-stage" data-source="progressNow" data-field="stage" data-row="0">—</span>), started at <b data-draw="now-since" data-source="progressNow" data-field="started_at" data-row="0">—</b>.</p>
+    <p class="now" data-now="between" hidden>Between parts: the next part has not started yet.</p>
+    <p class="now" data-now="finished" hidden>All three parts of the automated run on Staging have finished.</p>
+    <div class="stages">
+      <div class="stage" id="stage-1">
+        <div class="sh"><h3>Part 1 · First run, every section</h3><span class="cnt"><b data-draw="s1-done" data-source="stageSummary" data-field="done" data-where="stage_order=1">—</b> of <span data-draw="s1-total" data-source="stageSummary" data-field="total" data-where="stage_order=1">—</span> sections finished</span></div>
+        <p class="sub">Section 1 ran first on its own as a quick check that everything worked on Staging; the others follow one after another.</p>
+        <div class="tw"><table data-source="progress" data-row-key="step">
+          <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="stage-1"></tbody>
+        </table></div>
+      </div>
+      <div class="stage" id="stage-2">
+        <div class="sh"><h3>Part 2 · Release-day checks</h3><span class="cnt"><span data-draw="s2-state" data-source="progress" data-field="status" data-where="step=2-rd">—</span></span></div>
+        <p class="sub">The tests that compare records made before Bill To reached Staging with the same records now. Their results are in the Release-day checks section further down.</p>
+      </div>
+      <div class="stage" id="stage-3">
+        <div class="sh"><h3>Part 3 · Sections 1 to 5 again, with pictures</h3><span class="cnt"><b data-draw="s3-done" data-source="stageSummary" data-field="done" data-where="stage_order=3">—</b> of <span data-draw="s3-total" data-source="stageSummary" data-field="total" data-where="stage_order=3">—</span> sections finished</span></div>
+        <p class="sub">The same tests as in Part 1, run again so every result has a picture of each step. One test from Change Customer is rerun with them.</p>
+        <div class="tw"><table data-source="progress" data-row-key="step">
+          <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="stage-3"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="note">Passed and Failed here count the automated checks in each section as they ran. A failed check is reviewed by hand before its test is marked in the test run, so these counts can differ from the totals at the top.</p>
+  </section>
+
+  <section class="card" id="by-area" data-embeddable>
+    <h2>By area of the feature</h2>
+    <p class="sub"><b data-draw="ar-fin" data-source="areaStatus" data-field="n" data-where="status=Finished">—</b> areas finished, <b data-draw="ar-prog" data-source="areaStatus" data-field="n" data-where="status=In progress">—</b> in progress and <b data-draw="ar-not" data-source="areaStatus" data-field="n" data-where="status=Not started">—</b> not started. Each bar is one area and its length is the number of tests in it; the numbers on the right are the tests run on Staging out of all the tests in that area.</p>
+    <div class="legend"><span><i class="s-pass"></i>Passed on Staging</span><span><i class="s-fail"></i>Failed on Staging</span><span><i class="s-block"></i>Blocked or to check again</span><span><i class="s-todo"></i>Not yet run on Staging</span></div>
+    <div class="areas" data-draw="areas" data-source="stgByArea" role="img" aria-label="Bill To tests per area, split by their state on Staging"></div>
+  </section>
+
+  <section class="card" id="release-day" data-embeddable>
+    <h2>Release-day checks</h2>
+    <p class="sub">Tests that compare records made before Bill To reached Staging with the same records now. <b data-draw="rd-done" data-source="rdDone">—</b> of <span data-draw="rd-total" data-source="rdTotal">—</span> done.</p>
+    <div class="tw"><table data-source="releaseDay" data-row-key="test">
+      <thead><tr><th data-field="area">Area</th><th data-field="title">Test</th><th data-field="state">State on Staging</th><th data-field="tested_at">Tested</th><th data-field="ticket">Ticket</th></tr></thead>
+      <tbody data-draw="release-day"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="problems" data-embeddable>
+    <h2>Failed or blocked on Staging</h2>
+    <p class="sub">Every test that did not pass on Staging, with the ticket that follows it.</p>
+    <p class="empty" data-draw="problems-empty"></p>
+    <div class="tw"><table data-source="stgProblems" data-row-key="test">
+      <thead><tr><th data-field="area">Area</th><th data-field="title">Test</th><th data-field="state">State</th><th data-field="tested_at">Tested</th><th data-field="ticket">Ticket</th></tr></thead>
+      <tbody data-draw="problems"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="all">
+    <details>
+      <summary>All tests on Staging (search by area, name or ticket)</summary>
+      <input class="search" id="q" type="search" placeholder="Search tests" aria-label="Search tests">
+      <div class="tw"><table data-source="staging" data-row-key="test">
+        <thead><tr><th data-field="test">Test</th><th data-field="area">Area</th><th data-field="title">Name</th><th data-field="state">State on Staging</th><th data-field="tested_at">Tested</th></tr></thead>
+        <tbody data-draw="all"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <p class="note" id="about">Only results from Staging count on this page. A test counts as run on Staging when its newest result in the test run was posted after Bill To reached Staging (16 Dec 2026) and says it was tested on Staging. Tests retired as Skipped are left out. The earlier results from the Bill To test site stay in each test's history in the test run. All times are shown in your own time zone.</p>
+</div>
+<script>
+{
+  const ORDER = ['Passed on Staging', 'Failed on Staging', 'Blocked on Staging', 'Retest on Staging', 'Not yet run on Staging'];
+  const CLS = {'Passed on Staging': 's-pass', 'Failed on Staging': 's-fail', 'Blocked on Staging': 's-block', 'Retest on Staging': 's-block', 'Not yet run on Staging': 's-todo'};
+  window.btOrder = ORDER; window.btCls = CLS;
+  window.btTime = (s) => { if (!s) return null; const t = String(s).trim().replace(' UTC', 'Z').replace(' ', 'T'); const d = new Date(/Z$|[+-]\d\d:?\d\d$/.test(t) ? t : t + 'Z'); return isNaN(d) ? null : d; };
+  dash.calc('stgCounts', {inputs: ['staging'], title: 'Tests per state on Staging', description: 'How many tests are in each state on Staging (Skipped left out).',
+    fn: (staging) => ['Passed on Staging', 'Failed on Staging', 'Blocked on Staging', 'Retest on Staging', 'Not yet run on Staging'].map((state) => ({state, n: staging.filter((t) => t.state === state).length}))});
+  dash.calc('stgTotal', {inputs: ['staging'], title: 'Tests counted', description: 'All tests in the run except Skipped ones.', fn: (staging) => staging.length});
+  dash.calc('stgDone', {inputs: ['staging'], title: 'Tests run on Staging', description: 'Tests whose newest result is from Staging.', fn: (staging) => staging.filter((t) => t.state !== 'Not yet run on Staging').length});
+  dash.calc('stgPct', {inputs: ['staging'], title: 'Share of tests run on Staging', description: 'Tests run on Staging divided by all tests, as a whole percent.',
+    fn: (staging) => staging.length ? Math.round(100 * staging.filter((t) => t.state !== 'Not yet run on Staging').length / staging.length) : 0});
+  dash.calc('stgPace', {inputs: ['staging'], title: 'Running total of Staging results', description: 'For each minute a Staging result was posted, how many tests had a Staging result by then.',
+    fn: (staging) => {
+      const times = staging.map((t) => t.tested_at).filter(Boolean).sort();
+      const out = []; let n = 0;
+      for (const at of times) { n++; if (out.length && out[out.length - 1].at === at) out[out.length - 1].run = n; else out.push({at, run: n}); }
+      return out;
+    }});
+  dash.calc('stgByArea', {inputs: ['staging'], title: 'Tests per area and state on Staging', description: 'For each area, how many tests are in each state on Staging, how many have run, and whether the area is finished, in progress or not started.',
+    fn: (staging) => {
+      const m = new Map();
+      for (const t of staging) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, 'Passed on Staging': 0, 'Failed on Staging': 0, 'Blocked on Staging': 0, 'Retest on Staging': 0, 'Not yet run on Staging': 0, total: 0, run: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; if (t.state !== 'Not yet run on Staging') r.run++; }
+      const rank = {'In progress': 0, 'Finished': 1, 'Not started': 2};
+      return [...m.values()].map((r) => ({...r, status: r.run === r.total ? 'Finished' : r.run > 0 ? 'In progress' : 'Not started'}))
+        .sort((x, y) => rank[x.status] - rank[y.status] || y.total - x.total || x.area.localeCompare(y.area));
+    }});
+  dash.calc('areaStatus', {inputs: ['staging'], title: 'Areas by progress on Staging', description: 'How many areas have every test run on Staging, some run, or none run.',
+    fn: (staging) => {
+      const m = new Map();
+      for (const t of staging) { const a = t.area || 'Other'; const r = m.get(a) || {run: 0, total: 0}; r.total++; if (t.state !== 'Not yet run on Staging') r.run++; m.set(a, r); }
+      const c = {'Finished': 0, 'In progress': 0, 'Not started': 0};
+      for (const r of m.values()) c[r.run === r.total ? 'Finished' : r.run > 0 ? 'In progress' : 'Not started']++;
+      return Object.keys(c).map((status) => ({status, n: c[status]}));
+    }});
+  dash.calc('stageSummary', {inputs: ['progress'], title: 'Sections finished per part', description: 'For each part of the automated run, how many of its sections have finished.',
+    fn: (progress) => [1, 3].map((o) => { const rows = progress.filter((r) => String(r.stage_order) === String(o)); return {stage_order: String(o), done: rows.filter((r) => r.status === 'done').length, total: rows.length}; })});
+  dash.calc('progressNow', {inputs: ['progress'], title: 'Section running now', description: 'The section of the automated run that is running now, if any.',
+    fn: (progress) => progress.filter((r) => r.status === 'running').slice(0, 1)});
+  dash.calc('stgProblems', {inputs: ['staging'], title: 'Tests not passed on Staging', description: 'Every test whose newest Staging result is Failed, Blocked or Retest.',
+    fn: (staging) => staging.filter((t) => /^(Failed|Blocked|Retest) on Staging$/.test(t.state)).sort((a, b) => a.state.localeCompare(b.state) || a.area.localeCompare(b.area))});
+  dash.calc('releaseDay', {inputs: ['staging'], title: 'Release-day checks', description: 'Tests comparing records made before Bill To reached Staging with the same records now.',
+    fn: (staging) => staging.filter((t) => t.kind === 'Release-day check')});
+  dash.calc('rdTotal', {inputs: ['staging'], title: 'Release-day checks counted', description: 'How many release-day checks there are.', fn: (staging) => staging.filter((t) => t.kind === 'Release-day check').length});
+  dash.calc('rdDone', {inputs: ['staging'], title: 'Release-day checks done', description: 'Release-day checks that have a Staging result.', fn: (staging) => staging.filter((t) => t.kind === 'Release-day check' && t.state !== 'Not yet run on Staging').length});
+}
+</script>
+<script>
+{
+  const fmtT = d3.timeFormat('%H:%M'); const fmtDT = d3.timeFormat('%-d %b, %H:%M');
+  const when = (s) => { const d = window.btTime(s); return d ? fmtDT(d) : ''; };
+  const num = (name, src, pick) => dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== 'ok') { el.textContent = '—'; return; } el.textContent = String(pick(d.data)); });
+  const st = (s) => (r) => (r.find((x) => x.state === s) || {n: 0}).n;
+  num('done', 'stgDone', (v) => v); num('total', 'stgTotal', (v) => v);
+  num('head-done', 'stgDone', (v) => v); num('head-total', 'stgTotal', (v) => v); num('head-pct', 'stgPct', (v) => v + '%');
+  num('passed', 'stgCounts', st('Passed on Staging')); num('failed', 'stgCounts', st('Failed on Staging')); num('blocked', 'stgCounts', st('Blocked on Staging'));
+  num('kpi-pass', 'stgCounts', st('Passed on Staging')); num('kpi-fail', 'stgCounts', st('Failed on Staging'));
+  num('kpi-block', 'stgCounts', st('Blocked on Staging')); num('kpi-retest', 'stgCounts', st('Retest on Staging')); num('kpi-todo', 'stgCounts', st('Not yet run on Staging'));
+  num('rd-done', 'rdDone', (v) => v); num('rd-total', 'rdTotal', (v) => v);
+  const ar = (s) => (r) => (r.find((x) => x.status === s) || {n: 0}).n;
+  num('ar-fin', 'areaStatus', ar('Finished')); num('ar-prog', 'areaStatus', ar('In progress')); num('ar-not', 'areaStatus', ar('Not started'));
+  const sg = (o, f) => (r) => (r.find((x) => x.stage_order === o) || {})[f] ?? 0;
+  num('s1-done', 'stageSummary', sg('1', 'done')); num('s1-total', 'stageSummary', sg('1', 'total'));
+  num('s3-done', 'stageSummary', sg('3', 'done')); num('s3-total', 'stageSummary', sg('3', 'total'));
+  const STATUS = {done: 'Finished', running: 'Running now', waiting: 'Waiting'};
+  const SCLS = {done: 's-pass', running: 's-block', waiting: 's-todo'};
+  num('s2-state', 'progress', (rows) => STATUS[(rows.find((r) => r.step === '2-rd') || {}).status] || '—');
+  num('now-sec', 'progressNow', (r) => r.length ? r[0].section : '—');
+  num('now-stage', 'progressNow', (r) => !r.length ? '—' : String(r[0].stage_order) === '1' ? 'Part 1, section ' + r[0].section_no : String(r[0].stage_order) === '3' ? 'Part 3, section ' + parseInt(r[0].section_no, 10) : 'Part 2');
+  num('now-since', 'progressNow', (r) => { const d = r.length && window.btTime(r[0].started_at); return d ? fmtT(d) : '—'; });
+  dash.draw('now-switch', (el) => {
+    const d = dash.data('progress'); if (d.status !== 'ok') return;
+    const rows = d.data; const which = rows.some((r) => r.status === 'running') ? 'running' : rows.length && rows.every((r) => r.status === 'done') ? 'finished' : 'between';
+    for (const p of document.querySelectorAll('.bt [data-now]')) p.hidden = p.getAttribute('data-now') !== which;
+  });
+
+  const tipFor = (box) => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); } return t; };
+  const place = (box, t, e) => { const r = box.getBoundingClientRect(); let x = e.clientX - r.left + 12; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, e.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px'; };
+  const hover = (box, seg, text) => {
+    seg.addEventListener('pointerenter', () => { const t = tipFor(box); t.textContent = text; t.hidden = false; });
+    seg.addEventListener('pointermove', (e) => place(box, tipFor(box), e));
+    seg.addEventListener('pointerleave', () => { tipFor(box).hidden = true; });
+  };
+  const failMsg = (el, what) => { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This ' + what + ' could not load.'; el.appendChild(p); };
+
+  dash.draw('overall', (el) => {
+    const d = dash.data('stgCounts'); el.replaceChildren();
+    if (d.status === 'error') return failMsg(el, 'chart');
+    if (d.status !== 'ok') return;
+    const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
+    const tot = d.data.reduce((s, r) => s + r.n, 0) || 1;
+    for (const r of d.data) { if (!r.n) continue; const s = document.createElement('span'); s.className = window.btCls[r.state]; s.style.width = (100 * r.n / tot) + '%'; hover(el, s, r.state + ': ' + r.n + ' of ' + tot + ' (' + Math.round(100 * r.n / tot) + '%)'); bar.appendChild(s); }
+  });
+
+  dash.draw('pace', (el) => {
+    const d = dash.data('stgPace'); const tt = dash.data('stgTotal'); el.replaceChildren();
+    if (d.status === 'error' || tt.status === 'error') return failMsg(el, 'chart');
+    if (d.status !== 'ok' || tt.status !== 'ok') return;
+    const pts = d.data.map((r) => ({t: window.btTime(r.at), run: +r.run})).filter((p) => p.t);
+    if (!pts.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No test has a Staging result yet.'; el.appendChild(p); return; }
+    const total = +tt.data || d3.max(pts, (p) => p.run);
+    const START = window.btTime('2026-12-16 09:15 UTC'); // Bill To reached Staging
+    const t0 = d3.min([START, pts[0].t]); const t1 = d3.max([pts[pts.length - 1].t, new Date(+t0 + 3600e3)]);
+    const series = [{t: t0, run: 0}, ...pts];
+    const W = Math.max(280, el.clientWidth), H = 240, m = {t: 18, r: 16, b: 28, l: 40};
+    const x = d3.scaleTime().domain([t0, t1]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, total]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Running total of tests with a Staging result: ' + pts[pts.length - 1].run + ' of ' + total);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70))).tickFormat(fmtT));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(total)).attr('y2', y(total)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    svg.append('text').attr('x', W - m.r).attr('y', y(total) - 5).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', '12px').text('All ' + total + ' tests');
+    svg.append('path').datum(series).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2.5).attr('d', d3.line().curve(d3.curveStepAfter).x((p) => x(p.t)).y((p) => y(p.run)));
+    const last = pts[pts.length - 1];
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.run)).attr('r', 4).style('fill', dash.colors[0]);
+    svg.append('text').attr('x', Math.min(x(last.t) + 8, W - m.r)).attr('y', y(last.run) - 8).attr('text-anchor', x(last.t) + 60 > W - m.r ? 'end' : 'start').style('fill', 'var(--color-fg)').style('font-size', '13px').style('font-weight', '600').text(last.run + ' by ' + fmtT(last.t));
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).attr('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const [px] = d3.pointer(e); const t = x.invert(px); const i = d3.bisector((p) => p.t).right(series, t) - 1; const p = series[Math.max(0, i)];
+        dot.attr('cx', x(t)).attr('cy', y(p.run)).attr('opacity', 1);
+        const tip = tipFor(el); tip.textContent = fmtT(t) + ' — ' + p.run + ' of ' + total + ' tests run on Staging'; tip.hidden = false; place(el, tip, e);
+      })
+      .on('pointerleave', () => { dot.attr('opacity', 0); tipFor(el).hidden = true; });
+  });
+
+  dash.draw('areas', (el) => {
+    const d = dash.data('stgByArea'); el.replaceChildren();
+    if (d.status === 'error') return failMsg(el, 'chart');
+    if (d.status !== 'ok') return;
+    const max = Math.max(1, ...d.data.map((r) => r.total));
+    for (const r of d.data) {
+      const row = document.createElement('div'); row.className = 'arow';
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.area; const sm = document.createElement('small'); sm.textContent = r.status; nm.appendChild(sm);
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (100 * r.total / max) + '%';
+      for (const s0 of window.btOrder) { if (!r[s0]) continue; const s = document.createElement('span'); s.className = window.btCls[s0]; s.style.width = (100 * r[s0] / r.total) + '%'; hover(el, s, r.area + ' — ' + s0 + ': ' + r[s0]); bar.appendChild(s); }
+      const ct = document.createElement('div'); ct.className = 'ct'; ct.textContent = r.run + ' / ' + r.total;
+      row.append(nm, bar, ct); el.appendChild(row);
+    }
+  });
+
+  const pill = (text, cls) => { const p = document.createElement('span'); p.className = 'pill ' + (cls || ''); p.textContent = text; return p; };
+  const tlink = (key) => { if (!/^SV-\d+$/.test(key || '')) return document.createTextNode(key || ''); const a = document.createElement('a'); a.href = 'https://shopview.atlassian.net/browse/' + key; a.textContent = key; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const cell = (tr, v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? '' : String(v); tr.appendChild(td); return td; };
+  const table = (name, src, cols, fill, filter) => dash.draw(name, (el) => {
+    const d = dash.data(src); el.replaceChildren();
+    if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'This table could not load.').colSpan = cols; el.appendChild(tr); return; }
+    if (d.status !== 'ok') return;
+    for (const r of d.data) { if (filter && !filter(r)) continue; const tr = document.createElement('tr'); fill(tr, r); el.appendChild(tr); }
+  });
+  const testRow = (tr, r) => { tr.dataset.key = r.test; cell(tr, r.area); cell(tr, r.title); cell(tr, pill(r.state, window.btCls[r.state])); cell(tr, when(r.tested_at)); cell(tr, tlink(r.ticket)); };
+  const stageRow = (tr, r) => { tr.dataset.key = r.step; if (r.status === 'running') tr.className = 'is-running'; cell(tr, (r.section_no ? parseInt(r.section_no, 10) + '. ' : '') + r.section); cell(tr, pill(STATUS[r.status] || r.status, SCLS[r.status])); cell(tr, when(r.finished_at)); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); };
+  table('stage-1', 'progress', 5, stageRow, (r) => String(r.stage_order) === '1');
+  table('stage-3', 'progress', 5, stageRow, (r) => String(r.stage_order) === '3');
+  table('release-day', 'releaseDay', 5, testRow);
+  table('problems', 'stgProblems', 5, testRow);
+  dash.draw('problems-empty', (el) => { const d = dash.data('stgProblems'); el.textContent = d.status === 'ok' && !d.data.length ? 'None so far.' : ''; });
+
+  dash.draw('all', (el) => {
+    const d = dash.data('staging'); el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const qi = document.getElementById('q'); const q = (qi && qi.value || '').trim().toLowerCase();
+    const rows = d.data.filter((r) => !q || [r.area, r.title, r.state, r.ticket, r.test].join(' ').toLowerCase().includes(q));
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.area); cell(tr, r.title); cell(tr, pill(r.state, window.btCls[r.state])); cell(tr, when(r.tested_at)); el.appendChild(tr); }
+  });
+  for (const qi of document.querySelectorAll('#q')) qi.addEventListener('input', () => dash.draw('all'));
+}
+</script>

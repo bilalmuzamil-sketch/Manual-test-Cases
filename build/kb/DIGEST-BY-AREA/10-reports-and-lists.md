@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (104)
+## Facts (105)
 
+- Status pages: he loves the Staging progress page; Rule 163 — ask which style with both Bill To links before building one · Please save it and whenever I ask you to create one, ask me a question with the same links of both the artifacts for Bill to" → Standing Rule 163. (L0885 · 2026-12-16)
 - Bill To e2e: locked Bill To is a read-only block now; Export Reports is a window; legacy centres the address blocks; sort-icon words in headings · Table headings carry the sort icon's ligature word ("No. arrow_drop_up") — strip it before comparing; a "column absent" check without a positive control would pass falsely (Rule 104). (L0857 · 2026-12-15)
 - IBS on Staging works WITHOUT the IBS connection: batches (Reports > IBS Batch Transactions) — what IBS receives is a CSV + an invoice PDF · With shop-own terms (new) the own name reaches IBS via the PDF; S8-R8 says it never should — put to the QA lead (Rule 146: production same mechanism, own terms only exist post-release). (L0753 · 2026-12-07)
 - Credit Terms QA site: what lives only in the Accounting module, the A/P Aging vendor filter, and timing traps · A new invoice CAN be past-dated before it is created (Finance tab "Invoice Date" box, L0725). (L0727 · 2026-12-04)
