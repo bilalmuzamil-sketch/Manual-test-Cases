@@ -1,0 +1,12 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:29 to 14:31 UTC.
+- What the test checks holds: a store credit issued today on an invoice from before the release (BT-REL-3, S2-43575, 9 Dec) does not change that customer's sales for today, as before the release. BT-REL-3 Fleet has no Sales By Customer line today before or after the credit, and no other customer's line moved.
+- Step 1: Sales By Customer for today (Dec 16, 2026), location Staging Heavy Duty - 9919, has no line for "Test-SV-12289 BT-REL-3 Fleet", so its sales are $0.00. All customers: 3 lines, Totals Subtotal $335.75 → Verified (Screenshots 1 and 2)
+- Step 2: the Finance tab shows invoice INV-S2-43575, $300.00 + GST $15.00 = $315.00 → Verified (Screenshot 3)
+- Step 3: the invoice's three-dot menu shows "Reverse" and "Issue Credit" → Verified (Screenshot 4)
+- Step 4: the credit window lists both parts under "Parts to return": 1616-16-16 "1" MALE NPT X 1" MALE NPT STRAIGHT" $260.00 (BT-REL-3 Part One) and 1616-20-20 "1-1/4" MALE NPT X 1-1/4" MALE NPT STRAIGHT" $40.00 (BT-REL-3 Part Two) → Verified (Screenshot 5)
+- Step 5: only 1616-20-20 (Part Two) is ticked → Verified (Screenshot 6)
+- Step 6: "Issue Store Credit" is picked → Verified (Screenshot 7)
+- Step 7: after "Issue Credit" the window closes and "Credit issued" shows. The customer's Invoices tab lists "Credit CM2-4817 - S2-43575, -$42.00, Unapplied": the $40.00 part plus its GST $2.00 → Verified (Screenshots 7 and 8)
+- Step 8: Sales By Customer for today again still has no line for BT-REL-3 Fleet ($0.00, as in step 1). The same 3 lines show with the same figures, and Totals stay at $335.75 → Verified (Screenshots 9 and 10)
+- Note: the credit's total is $42.00 because the part's 5% GST is credited with it. The part itself is $40.00, as the test says.
+- Note: the test ran at about 07:30 in the location's time (Mountain), not around midday. The credit date is 12/16/2026 in both Mountain time and UTC, so it cannot fall on another day.

@@ -1,0 +1,17 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:45 to 14:47 UTC.
+- What the test checks holds: after the release, an invoice keeps the phone saved when it was created. BT-REL-8b, invoiced today while the phone was 555-0101, still prints 555-0101 after the phone changed to 555-0199. An invoice from before the release (BT-REL-8a, 9 Dec) has no saved phone and prints the current one, 555-0199.
+- Step 1: the customer page of "Test-SV-12289 BT-REL-8 Solo" opens → Verified (Screenshot 1)
+- Step 2: the Edit Customer window opens → Verified (Screenshot 2)
+- Step 3: the phone field reads (403) 555 - 0199 → Verified (Screenshot 3)
+- Step 4: after Save, the customer card shows Phone (403) 555 - 0199 → Verified (Screenshot 4)
+- Step 5: the Finance tab of S2-43588 shows BT-REL-8a's invoice INV-S2-43588 → Verified (Screenshot 5)
+- Step 6: BT-REL-8a's "BILL TO" block prints "(403) 555 - 0199", the current phone. The PDF saved on 9 Dec printed the phone then → Verified (Screenshot 6)
+- Step 7: the Finance tab of S2-44225 shows BT-REL-8b's invoice INV-S2-44225 → Verified (Screenshot 7)
+- Step 8: BT-REL-8b's "BILL TO" block prints "(403) 555 - 0101", the phone saved when the invoice was created → Verified (Screenshot 8)
+- Step 9: the customer page opens → Verified (Screenshot 9)
+- Step 10: the Edit Customer window opens → Verified (Screenshot 10)
+- Step 11: the phone field reads (403) 555 - 0101 → Verified (Screenshot 11)
+- Step 12: the customer card shows Phone (403) 555 - 0101 again → Verified (Screenshot 12)
+- Note: BT-REL-8b is work order S2-44225. It was made for BT-REL-8 Solo with one line and invoiced with "Create Invoice" while the phone was (403) 555 - 0101 (Screenshot 13). The document design is modern.
+- Note: the customer card shows its Phone line only when the customer has an address. This rule is in the app code of 10 Dec, before Bill To, and this test customer was made with no address. On the first run (14:27) the card showed no phone, while both PDFs printed exactly as above. City "Calgary" was added (Edit Customer) and the test was run again. The PDFs' Bill To blocks do not print the city.
+- Note: the 9 Dec PDF prints the phone as "(555) 010 - 1", not "(403) 555 - 0101". That is how the phone was formatted on that day's build.
