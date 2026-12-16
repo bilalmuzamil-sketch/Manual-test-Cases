@@ -7,7 +7,7 @@
 //  - The Change Customer two-arrow button is invisible (opacity 0) until the card is hovered; it is ABSENT on an invoiced job.
 //  - Create Invoice pops a "New Customer Payment" window; it is closed before the PDF is printed.
 //  - The invoice PDF is read from the network response (fixtures/pdf.ts). Block headings are upper-case in the PDF ("BILL TO", "CUSTOMER").
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, customerBody, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, view, call, nm } from '../fixtures/api.js';
 import { settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
@@ -71,10 +71,10 @@ test.describe('06 · Change Customer with a Bill To', () => {
       if (k === 'S6-12') { NEW = nm('BT-S6-12 Second Pick'); oid = await customer(s, OLD); jobPayer = await customer(s, NEW); before = NEW; }
       const nid = (await call(s, '/api/customers?pagination%5BrowsPerPage%5D=5&search=' + encodeURIComponent(NEW))).j?.data?.collection?.find((x: any) => x.name === NEW)?.id; if (nid) await asset(s, nid, `BT-${k} New Unit`);
       const W = await workOrder(s, oid, `BT-${k} Unit`); if (jobPayer) await billTo(s, W.id, jobPayer);
-      await openJob(page, W.id); await expect(body(page)).toContainText(OLD);                                                               // step 1
-      await expect(BT(page)).toContainText(before);                                                                                           // step 2
-      const d = await startChange(page, OLD, NEW);                                                                                            // steps 3–4
-      expect(await finish(page, d), 'no error').not.toMatch(/error|refused|cannot/i);                                                         // step 5
+      await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await stepShot(page, 1);                                                               // step 1
+      await expect(BT(page)).toContainText(before); await stepShot(page, 2);                                                                                           // step 2
+      const d = await startChange(page, OLD, NEW); await stepShot(page, 3);                                                                                            // steps 3–4
+      expect(await finish(page, d), 'no error').not.toMatch(/error|refused|cannot/i); await stepShot(page, 5);                                                         // step 5
       await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(after);
       if (typeof after !== 'string') { const w = await view(s, W.id); expect(w.bill_to_company_name ?? NEW).toBe(NEW); }
     });
@@ -87,9 +87,9 @@ test.describe('06 · Change Customer with a Bill To', () => {
       if (kind === 'default') { const OP = nm('BT-S6-9 Old Payer'); oid = await customer(s, OLD, await customer(s, OP)); before = OP; after = NP; }
       else { const PP = nm('BT-S6-15 Picked Payer'); oid = await customer(s, OLD); picked = await customer(s, PP); before = PP; after = PP; }
       const PS = await partSale(s, oid); if (picked) await billTo(s, PS.id, picked);   // a default Bill To comes from the saved default when the part sale is made
-      await openJob(page, PS.id, true); await expect(body(page)).toContainText(OLD);                                                       // step 1
-      await expect(BT(page)).toContainText(before);                                                                                           // step 2
-      const d = await startChange(page, OLD, NEW); expect(await finish(page, d)).not.toMatch(/error|refused|cannot/i);                       // steps 3–5
+      await openJob(page, PS.id, true); await expect(body(page)).toContainText(OLD); await stepShot(page, 1);                                                       // step 1
+      await expect(BT(page)).toContainText(before); await stepShot(page, 2);                                                                                           // step 2
+      const d = await startChange(page, OLD, NEW); expect(await finish(page, d)).not.toMatch(/error|refused|cannot/i); await stepShot(page, 3);                       // steps 3–5
       await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(after); if (kind === 'picked') await expect(BT(page)).not.toContainText(NP);
     });
   }
@@ -97,30 +97,30 @@ test.describe('06 · Change Customer with a Bill To', () => {
   test('10000725 · With a deposit held, Change Customer goes through when the Bill To stays @c10000725', async ({ s, page }) => {
     const OLD = nm('BT-S6-4 Old'), PP = nm('BT-S6-4 Picked Payer'), NEW = nm('BT-S6-4 New'); const oid = await customer(s, OLD); const pp = await customer(s, PP); const nid = await customer(s, NEW); await asset(s, nid, 'BT-S6-4 New Unit');
     const W = await workOrder(s, oid, 'BT-S6-4 Unit'); await billTo(s, W.id, pp); await approve(s, W.id); await deposit(s, W.id, 10);
-    await openJob(page, W.id); await expect(body(page)).toContainText(OLD);                                                                 // step 1
-    await expect(BT(page)).toContainText(PP); expect(norm(await BT(page).innerText())).not.toContain('arrow_drop_down'); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled();   // step 2
-    const d = await startChange(page, OLD, NEW); expect(await finish(page, d)).not.toMatch(/error|refused|cannot/i);                         // steps 3–5
+    await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(PP); expect(norm(await BT(page).innerText())).not.toContain('arrow_drop_down'); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled(); await stepShot(page, 2);   // step 2
+    const d = await startChange(page, OLD, NEW); expect(await finish(page, d)).not.toMatch(/error|refused|cannot/i); await stepShot(page, 3);                         // steps 3–5
     await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(PP);
-    await openCustomer(page, pp); await expect(page.locator('main')).toContainText(PP);                                                     // step 6
-    await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main tbody tr').filter({ hasText: '$10.00' }).first()).toBeVisible();   // step 7
+    await openCustomer(page, pp); await expect(page.locator('main')).toContainText(PP); await stepShot(page, 6);                                                     // step 6
+    await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main tbody tr').filter({ hasText: '$10.00' }).first()).toBeVisible(); await stepShot(page, 7);   // step 7
   });
 
   test('10005173 · With a deposit held, a contact-only Change Customer goes through @c10005173', async ({ s, page }) => {
     const OLD = nm('BT-S6-8 Old'); const oid = await customer(s, OLD); const c1 = await contact(s, oid, 'BT-S6-8', 'Contact 1'); await contact(s, oid, 'BT-S6-8', 'Contact 2');
     const W = await workOrder(s, oid, 'BT-S6-8 Unit'); await call(s, '/api/work-orders/change-contact', { work_order_id: W.id, contact_id: c1 }); await approve(s, W.id); await deposit(s, W.id, 10);
-    await openJob(page, W.id); await expect(body(page)).toContainText(OLD);                                                                 // step 1
-    await expect(body(page)).toContainText('BT-S6-8 Contact 1'); await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled();   // step 2
-    const d = await startChange(page, OLD, null, 'BT-S6-8 Contact 2');                                                                     // steps 3–4
-    expect(await finish(page, d), 'no error').not.toMatch(/error|refused|cannot/i);                                                         // step 5
+    await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await stepShot(page, 1);                                                                 // step 1
+    await expect(body(page)).toContainText('BT-S6-8 Contact 1'); await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled(); await stepShot(page, 2);   // step 2
+    const d = await startChange(page, OLD, null, 'BT-S6-8 Contact 2'); await stepShot(page, 3);                                                                     // steps 3–4
+    expect(await finish(page, d), 'no error').not.toMatch(/error|refused|cannot/i); await stepShot(page, 5);                                                         // step 5
     await expect(body(page)).toContainText('BT-S6-8 Contact 2'); await expect(BT(page)).toContainText(/This customer/i);
   });
 
   test('10005321 · With a deposit held, Change Customer is refused when the Bill To would change @c10005321', async ({ s, page }) => {
     const OLD = nm('BT-S6-13 Old'), NEW = nm('BT-S6-13 New'); const oid = await customer(s, OLD); const nid = await customer(s, NEW); await asset(s, nid, 'BT-S6-13 New Unit');
     const W = await workOrder(s, oid, 'BT-S6-13 Unit'); await approve(s, W.id); await deposit(s, W.id, 10);
-    await openJob(page, W.id); await expect(body(page)).toContainText(OLD);                                                                 // step 1
-    await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled();         // step 2
-    const d = await startChange(page, OLD, NEW); const t = await finish(page, d);                                                          // steps 3–5
+    await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled(); await stepShot(page, 2);         // step 2
+    const d = await startChange(page, OLD, NEW); const t = await finish(page, d); await stepShot(page, 3);                                                          // steps 3–5
     expect(t, 'refused with an error message').not.toBe(''); const w = await view(s, W.id); expect(w.company_name, 'still the old customer').toBe(OLD);
     await page.reload(); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(/This customer/i);
   });
@@ -132,9 +132,9 @@ test.describe('06 · Change Customer with a Bill To', () => {
     expect(r.status, 'precondition: an internal customer (needs "Internal Work Orders" on in Settings › Work Orders)').toBeLessThan(300);
     await asset(s, iid, 'BT-S6-30 Internal Unit');
     const W = await workOrder(s, oid, 'BT-S6-30 Unit'); await billTo(s, W.id, pid); await approve(s, W.id); await deposit(s, W.id, 10);
-    await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);                     // step 1
-    const d = await startChange(page, OLD, INT);                                                                                            // steps 2–3
-    const t = await finish(page, d); expect(t, 'refused with an error message').not.toBe('');                                              // step 4
+    await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY); await stepShot(page, 1);                     // step 1
+    const d = await startChange(page, OLD, INT); await stepShot(page, 2);                                                                                            // steps 2–3
+    const t = await finish(page, d); expect(t, 'refused with an error message').not.toBe(''); await stepShot(page, 4);                                              // step 4
     expect((await view(s, W.id)).company_name).toBe(OLD); await page.reload(); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);
   });
 
@@ -148,15 +148,15 @@ test.describe('06 · Change Customer with a Bill To', () => {
       else { const DP = nm('BT-S6-14 Default Payer'); NEW = nm('BT-S6-14 New With Default'); oid = await customer(s, OLD); await customer(s, NEW, await customer(s, DP)); before = /This customer/i; after = DP; pdfBill = DP; pdfCust = NEW; }
       const nid = (await call(s, '/api/customers?pagination%5BrowsPerPage%5D=5&search=' + encodeURIComponent(NEW))).j?.data?.collection?.find((x: any) => x.name === NEW)?.id; await asset(s, nid, `BT-${k} New Unit`);
       const W = await workOrder(s, oid, `BT-${k} Unit`); if (jobPayer) await billTo(s, W.id, jobPayer); await makeComplete(s, W.id); await invoiceWO(s, W.id); const num0 = (await view(s, W.id)).display_number;
-      await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(body(page)).toContainText('Invoiced');           // step 1
-      await expect(BT(page)).toContainText(before); expect(norm(await BT(page).innerText())).not.toContain('arrow_drop_down');               // step 2: locked
+      await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(body(page)).toContainText('Invoiced'); await stepShot(page, 1);           // step 1
+      await expect(BT(page)).toContainText(before); expect(norm(await BT(page).innerText())).not.toContain('arrow_drop_down'); await stepShot(page, 2);               // step 2: locked
       await hoverCard(page, OLD); await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);                    //         no Change Customer while invoiced
-      await reverseOnFinance(page);                                                                                                           // steps 3–4 (k S6-7 numbering) — confirm, then Complete
+      await reverseOnFinance(page); await stepShot(page, 3);                                                                                                           // steps 3–4 (k S6-7 numbering) — confirm, then Complete
       expect((await view(s, W.id)).status).toMatch(/complete/i); await expect(BT(page)).toContainText(before); expect(norm(await BT(page).innerText()), 'no longer locked').toContain('arrow_drop_down');
-      const d = await startChange(page, OLD, NEW); await finish(page, d);                                                                     // steps 5–6
+      const d = await startChange(page, OLD, NEW); await finish(page, d); await stepShot(page, 5);                                                                     // steps 5–6
       await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(after);
-      await createInvoice(page, W.id); const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'same invoice number').toBe(num0);   // step 7
-      const pd = await printPdf(page); const t = norm(pd.text);                                                                                // step 8
+      await createInvoice(page, W.id); const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'same invoice number').toBe(num0); await stepShot(page, 7);   // step 7
+      const pd = await printPdf(page); const t = norm(pd.text); await stepShot(page, 8);                                                                                // step 8
       expect(t).toMatch(new RegExp('BILL TO.*' + esc(pdfBill)));
       if (pdfCust) expect(t).toMatch(new RegExp('CUSTOMER.*' + esc(pdfCust))); else expect(pd.items.some((i: any) => i.page === 1 && /^customer$/i.test(i.str.trim())), 'no Customer block heading (it bills itself)').toBeFalsy();
     });

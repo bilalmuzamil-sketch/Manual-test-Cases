@@ -4,7 +4,7 @@
 // Each test makes its own customers ("BT-S1-n … <run stamp>") through the app's own calls, then checks the screen.
 // 10001726 long names included.
 // 10000636 (no AP/AR access) and 10000637 (no Customers Create & Edit) run AS a restricted staff member (fixtures/roles.ts).
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, call, nm } from '../fixtures/api.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { openCustomer, dlg, menuItems, bitLine, changeLink, paysFor, counters, mainText, woBillTo, pick, openJob, counterSale, norm } from '../fixtures/ui.js';
@@ -32,14 +32,14 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     const payer = nm('BT-S1-2 Payer'), branch = nm('BT-S1-2 Branch'), zeph = nm('BT-S1-2 Zephyrine Fleet');
     const p = await customer(s, payer); await customer(s, zeph); const b = await customer(s, branch, p);
     await openCustomer(page, b);
-    await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible();   // step 1
-    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible();                                                               // step 2
-    await d.locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await page.waitForTimeout(1800);                              // step 3
+    await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible(); await stepShot(page, 1);   // step 1
+    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 2);                                                               // step 2
+    await d.locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await page.waitForTimeout(1800); await stepShot(page, 3);                              // step 3
     let list = await menuItems(page); expect(list[0], 'first option is this customer').toBe(`${branch} (this customer)`);
     const inp = d.locator('input').first();
-    await inp.fill('BT-S1-2'); await page.waitForTimeout(2200); list = await menuItems(page);                                                      // step 4
+    await inp.fill('BT-S1-2'); await page.waitForTimeout(2200); list = await menuItems(page); await stepShot(page, 4);                                                      // step 4
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.some((t) => t.startsWith(payer)), 'the current pick is listed').toBeTruthy();
-    await inp.fill(zeph); await page.waitForTimeout(2200); list = await menuItems(page);                                                           // step 5
+    await inp.fill(zeph); await page.waitForTimeout(2200); list = await menuItems(page); await stepShot(page, 5);                                                           // step 5
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.slice(1).every((t) => t.includes('Zephyrine')), 'only Zephyrine customers follow').toBeTruthy();
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
   });
@@ -47,31 +47,31 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
   test('10000629 · Saving (this customer) clears the default and the payer\'s Pays for counter @c10000629', async ({ s, page }) => {
     const payer = nm('BT-S1-3 Payer'), branch = nm('BT-S1-3 Branch');
     const p = await customer(s, payer); const b = await customer(s, branch, p);
-    await openCustomer(page, p); await expect(paysFor(page)).toBeVisible(); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('1');   // step 1
-    await openCustomer(page, b); await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer);                          // step 2
-    await changeLink(page).click(); const d = dlg(page); await expect(d.locator('label').filter({ hasText: 'Bill Invoices To' })).toContainText(payer);       // step 3
+    await openCustomer(page, p); await expect(paysFor(page)).toBeVisible(); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('1'); await stepShot(page, 1);   // step 1
+    await openCustomer(page, b); await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer); await stepShot(page, 2);                          // step 2
+    await changeLink(page).click(); const d = dlg(page); await expect(d.locator('label').filter({ hasText: 'Bill Invoices To' })).toContainText(payer); await stepShot(page, 3);       // step 3
     await d.locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await page.waitForTimeout(1500);
     await page.locator('.q-menu:visible .q-item').filter({ hasText: '(this customer)' }).first().click(); await page.waitForTimeout(800);
     // step 4 — the case says the field shows "<branch> (this customer)"; the PRD (S1-R5) only says that option is FIRST and that saving it clears the
     // default, and elsewhere (S2-R1, S3-R2) the field reads "This customer". The app shows "This Customer" (also on 9 Dec, when this case passed by hand).
     // The test follows the PRD's logic (Rule 137): either wording of "this customer" passes. Case wording reported to the QA lead, not edited (Rule 114).
     await expect(d.locator('label').filter({ hasText: 'Bill Invoices To' })).toContainText(new RegExp(`this customer`, 'i'));
-    await d.getByRole('button', { name: /^save$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);                                // step 5
+    await d.getByRole('button', { name: /^save$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 5);                                // step 5
     await expect(counters(page).first()).toBeVisible(); await expect(page.locator('text=Bill Invoices To')).toHaveCount(0); await expect(page.getByText('Change', { exact: true })).toHaveCount(0);
-    await openCustomer(page, p); await expect(counters(page).first()).toBeVisible(); await expect(page.locator('text=/Pays for/')).toHaveCount(0);           // step 6
+    await openCustomer(page, p); await expect(counters(page).first()).toBeVisible(); await expect(page.locator('text=/Pays for/')).toHaveCount(0); await stepShot(page, 6);           // step 6
   });
 
   test('10000630 · A changed default applies only to work orders and part sales created afterwards @c10000630', async ({ s, page }) => {
     const one = nm('BT-S1-4 Payer One'), two = nm('BT-S1-4 Payer Two'), branch = nm('BT-S1-4 Branch');
     const p1 = await customer(s, one); await customer(s, two); const b = await customer(s, branch, p1);
     const wo = await workOrder(s, b, 'BT-S1-4 Unit');   // made while Payer One is the default → its Bill To is Payer One
-    await openCustomer(page, b); await expect(page.locator('main')).toContainText(one);                                                  // step 1
-    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible();                                                  // step 2
-    await pick(page, d, 'Bill Invoices To', two, two);                                                                                    // step 3
-    await d.getByRole('button', { name: /^save$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);            // step 4
+    await openCustomer(page, b); await expect(page.locator('main')).toContainText(one); await stepShot(page, 1);                                                  // step 1
+    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 2);                                                  // step 2
+    await pick(page, d, 'Bill Invoices To', two, two); await stepShot(page, 3);                                                                                    // step 3
+    await d.getByRole('button', { name: /^save$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 4);            // step 4
     await expect(page.locator('main')).toContainText(two);
     await openJob(page, wo.id); await expect(page.locator('body')).toContainText(branch);   // the Customer card sits outside <main>                                                 // step 5
-    await expect(woBillTo(page)).toContainText(one);                                                                                      // step 6: existing work order unchanged
+    await expect(woBillTo(page)).toContainText(one); await stepShot(page, 6);                                                                                      // step 6: existing work order unchanged
     // steps 7–11: a new work order for the branch — no Bill To field in the window; the new work order's Bill To is Payer Two
     await page.goto(`${page.url().replace(/\/workorders.*/, '')}/workorders`); await page.waitForTimeout(3000);
     await page.locator('[data-test-id=button_new_work_order]').first().click(); const nw = dlg(page); await expect(nw).toBeVisible();
@@ -91,26 +91,26 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
   test('10000631 · The Pays for counter, tooltip and window list the customers billed to it @c10000631', async ({ s, page }) => {
     const payer = nm('BT-S1-5 Payer'), zulu = nm('BT-S1-5 Zulu Branch'), alpha = nm('BT-S1-5 Alpha Branch');
     const p = await customer(s, payer); await customer(s, zulu, p); const a = await customer(s, alpha, p);   // Zulu made first, so A to Z differs from creation order
-    await openCustomer(page, p); await expect(paysFor(page)).toBeVisible(); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('2');   // step 1
-    await paysFor(page).hover(); await expect(page.locator('.q-tooltip:visible')).toContainText('Customers billed to this customer by default');               // step 2
-    await paysFor(page).click(); const d = dlg(page);                                                                                                            // step 3
+    await openCustomer(page, p); await expect(paysFor(page)).toBeVisible(); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('2'); await stepShot(page, 1);   // step 1
+    await paysFor(page).hover(); await expect(page.locator('.q-tooltip:visible')).toContainText('Customers billed to this customer by default'); await stepShot(page, 2);               // step 2
+    await paysFor(page).click(); const d = dlg(page); await stepShot(page, 3);                                                                                                            // step 3
     await expect(d).toContainText(`${payer} pays for`);
     const links = await d.locator('a').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.trim()));
     expect(links.slice(0, 2), 'A to Z, each a link').toEqual([alpha, zulu]);
     await expect(d).toContainText(`These customers bill new work orders and part sales to ${payer} by default.`); await expect(d.getByRole('button', { name: /close/i })).toBeVisible();
-    await d.getByRole('button', { name: /close/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await expect(page).toHaveURL(new RegExp(p));   // step 4
-    await paysFor(page).click(); await expect(dlg(page)).toContainText(`${payer} pays for`);                                                                      // step 5
-    await dlg(page).locator('a').filter({ hasText: alpha }).first().click(); await expect(page).toHaveURL(new RegExp(a)); await expect(page.locator('main')).toContainText(alpha);   // step 6
+    await d.getByRole('button', { name: /close/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await expect(page).toHaveURL(new RegExp(p)); await stepShot(page, 4);   // step 4
+    await paysFor(page).click(); await expect(dlg(page)).toContainText(`${payer} pays for`); await stepShot(page, 5);                                                                      // step 5
+    await dlg(page).locator('a').filter({ hasText: alpha }).first().click(); await expect(page).toHaveURL(new RegExp(a)); await expect(page.locator('main')).toContainText(alpha); await stepShot(page, 6);   // step 6
   });
 
   test('10000634 · A long Pays for list scrolls inside its window @c10000634', async ({ s, page }) => {
     const payer = nm('BT-S1-6 Payer'); const p = await customer(s, payer); const N = 22;
     for (let i = 1; i <= N; i++) await customer(s, nm(`BT-S1-6 Branch ${String(i).padStart(2, '0')}`), p);
-    await openCustomer(page, p); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain(String(N));                 // step 1
-    await paysFor(page).click(); const d = dlg(page);                                                                                    // step 2
+    await openCustomer(page, p); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain(String(N)); await stepShot(page, 1);                 // step 1
+    await paysFor(page).click(); const d = dlg(page); await stepShot(page, 2);                                                                                    // step 2
     const links = d.locator('a'); await expect(links.first()).toContainText(nm('BT-S1-6 Branch 01'));
     await expect(d).toContainText(`${payer} pays for`); await expect(d.getByRole('button', { name: /close/i })).toBeVisible();
-    const before = await page.evaluate(() => window.scrollY); const last = links.last(); await last.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 3000); await page.waitForTimeout(800);   // step 3
+    const before = await page.evaluate(() => window.scrollY); const last = links.last(); await last.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 3000); await page.waitForTimeout(800); await stepShot(page, 3);   // step 3
     await expect(last).toContainText(nm(`BT-S1-6 Branch ${N}`)); await expect(last).toBeInViewport();
     expect(await page.evaluate(() => window.scrollY), 'the page behind does not scroll').toBe(before);
     await expect(d.getByRole('button', { name: /close/i })).toBeVisible(); await d.getByRole('button', { name: /close/i }).click();
@@ -118,9 +118,9 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
 
   test('10000635 · A customer that bills itself shows no Bill Invoices To line on its page @c10000635', async ({ s, page }) => {
     const solo = await customer(s, nm('BT-S1-7 Solo'));
-    await openCustomer(page, solo); await expect(counters(page).first()).toBeVisible();                                                  // step 1
+    await openCustomer(page, solo); await expect(counters(page).first()).toBeVisible(); await stepShot(page, 1);                                                  // step 1
     await expect(page.locator('text=Bill Invoices To')).toHaveCount(0); await expect(page.getByText('Change', { exact: true })).toHaveCount(0);
-    await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2000);                         // step 2
+    await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(2000); await stepShot(page, 2);                         // step 2
     await expect(dlg(page).locator('label').filter({ hasText: 'Bill Invoices To' }).first()).toContainText('This customer');
     await page.keyboard.press('Escape');
   });
@@ -135,12 +135,12 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     const pa = await customer(s, parent); const py = await customer(s, payer, pa); const b = await customer(s, branch, py);
     await workOrder(s, b, 'BT-S1-11 Unit');          // gives the branch its asset
     await workOrder(s, py, 'BT-S1-11 Payer Unit');   // "New Work Order" is greyed on a customer with no asset (hand-run finding)
-    await openCustomer(page, py); await expect(page.locator('main')).toContainText(parent); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('1');   // step 1
-    await page.getByRole('button', { name: /new work order/i }).first().click(); const d = dlg(page); await expect(d).toBeVisible();     // step 2
-    await pick(page, d, 'Customer', branch, branch); await pick(page, d, 'Asset', null, 'BT-S1-11 Unit');                                // steps 3–4
+    await openCustomer(page, py); await expect(page.locator('main')).toContainText(parent); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('1'); await stepShot(page, 1);   // step 1
+    await page.getByRole('button', { name: /new work order/i }).first().click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 2);     // step 2
+    await pick(page, d, 'Customer', branch, branch); await pick(page, d, 'Asset', null, 'BT-S1-11 Unit'); await stepShot(page, 3);                                // steps 3–4
     await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ })).toHaveCount(0);
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(branch);   // step 5
-    await expect(woBillTo(page)).toContainText(payer); await expect(woBillTo(page)).not.toContainText(parent);                           // step 6
+    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(branch); await stepShot(page, 5);   // step 5
+    await expect(woBillTo(page)).toContainText(payer); await expect(woBillTo(page)).not.toContainText(parent); await stepShot(page, 6);                           // step 6
   });
 
   test('10000904 · At phone width the customer page shows Bill Invoices To, Change and Pays for @c10000904', async ({ s, page }) => {
@@ -148,19 +148,19 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     const pa = await customer(s, parent); const py = await customer(s, payer + ' ' + Date.now() % 1000, pa); const b = await customer(s, branch, py);
     const vp = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
     try {
-      await openCustomer(page, b); await expect(bitLine(page)).toBeVisible(); await expect(changeLink(page)).toBeInViewport();             // step 1
+      await openCustomer(page, b); await expect(bitLine(page)).toBeVisible(); await expect(changeLink(page)).toBeInViewport(); await stepShot(page, 1);             // step 1
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'no sideways page scroll').toBeTruthy();
-      await openCustomer(page, py); await expect(page.locator('main')).toContainText(parent); await expect(changeLink(page)).toBeVisible(); // step 2
+      await openCustomer(page, py); await expect(page.locator('main')).toContainText(parent); await expect(changeLink(page)).toBeVisible(); await stepShot(page, 2); // step 2
       expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('1');
     } finally { if (vp) await page.setViewportSize(vp); }
   });
 
   test('10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311', async ({ s, page }) => {
     const payer = nm('BT-S1-16 Payer'), branch = nm('BT-S1-16 Branch'); const p = await customer(s, payer); const b = await customer(s, branch, p); const cs = await counterSale(s);
-    await openCustomer(page, b); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible();  // step 1
-    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible();                                                   // step 2
+    await openCustomer(page, b); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible(); await stepShot(page, 1);  // step 1
+    await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 2);                                                   // step 2
     await d.locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await page.waitForTimeout(1000);
-    await d.locator('input').first().fill(cs.name); await page.waitForTimeout(2200); const list = await menuItems(page);                 // step 3
+    await d.locator('input').first().fill(cs.name); await page.waitForTimeout(2200); const list = await menuItems(page); await stepShot(page, 3);                 // step 3
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.some((t) => t === cs.name || t.startsWith(cs.name + ' ')), 'Counter Sale not offered').toBeFalsy();
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
   });
@@ -189,25 +189,25 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
       const row = lab.parentElement!.parentElement as HTMLElement; const card = row.closest('.q-card') as HTMLElement || document.querySelector('main') as HTMLElement; const ch = [...row.querySelectorAll('*')].find((e) => (e as HTMLElement).innerText?.trim() === 'Change') as HTMLElement | undefined;
       const name = [...row.querySelectorAll('*')].filter((e) => !e.children.length && (e as HTMLElement).innerText?.trim() && !/^(Bill Invoices To|Change)$/.test((e as HTMLElement).innerText.trim())).pop() as HTMLElement;
       const r = name.getBoundingClientRect(), c = card.getBoundingClientRect(), x = ch?.getBoundingClientRect(); return { inCard: r.right <= c.right + 1, coversChange: !!x && r.right > x.left + 1 && r.top < x.bottom && r.bottom > x.top }; });
-    await openCustomer(page, SP);                                                                                                              // step 1
+    await openCustomer(page, SP); await stepShot(page, 1);                                                                                                              // step 1
     await expect(page.locator('main')).toContainText(/BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West/i); await expect(changeLink(page)).toBeVisible();
     expect(await inside()).toEqual({ inCard: true, coversChange: false }); await expect(counters(page).first()).toBeVisible(); await expect(counters(page).nth(1)).toBeVisible();
-    await openCustomer(page, B1);   // step 2
+    await openCustomer(page, B1); await stepShot(page, 2);   // step 2
     await expect(page.locator('main')).toContainText(NOSP); expect(await inside()).toEqual({ inCard: true, coversChange: false });
-    await openCustomer(page, B2); await expect(page.locator('main')).toContainText(SPEC);                                                   // step 3: & " ' < > exactly as saved
-    await changeLink(page).click(); const d = dlg(page); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible();             // step 4
+    await openCustomer(page, B2); await expect(page.locator('main')).toContainText(SPEC); await stepShot(page, 3);                                                   // step 3: & " ' < > exactly as saved
+    await changeLink(page).click(); const d = dlg(page); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible(); await stepShot(page, 4);             // step 4
     const f = d.locator('label').filter({ hasText: 'Bill Invoices To' }).first(); await expect(f).toContainText(SPEC);
     expect(await f.evaluate((e) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].every((c) => { const x = c.getBoundingClientRect(); return !x.width || x.right <= r.right + 1; }); }), 'the name stays inside the field').toBeTruthy();
-    await f.click(); await page.waitForTimeout(1800);                                                                                         // step 5
+    await f.click(); await page.waitForTimeout(1800); await stepShot(page, 5);                                                                                         // step 5
     const fb = (await f.boundingBox())!, mb = (await page.locator('.q-menu:visible').last().boundingBox())!; expect(mb.y, 'the list opens ABOVE the field').toBeLessThan(fb.y);
     expect((await menuItems(page))[0]).toBe(`${BR2} (this customer)`);
-    await d.locator('input').first().fill('BT-S1-12'); await page.waitForTimeout(2500);                                                      // step 6
+    await d.locator('input').first().fill('BT-S1-12'); await page.waitForTimeout(2500); await stepShot(page, 6);                                                      // step 6
     const r6 = await page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.trim(), ok: e.scrollWidth <= e.clientWidth + 1 })));
     for (const want of [LONG, NOSP]) { const r = r6.find((x) => x.t === want); expect(r, `${want} is listed`).toBeTruthy(); expect(r!.ok, `${want} stays inside its row`).toBeTruthy(); }
-    await page.keyboard.press('Escape'); await d.getByRole('button', { name: /^cancel$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // step 7
+    await page.keyboard.press('Escape'); await d.getByRole('button', { name: /^cancel$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 7);   // step 7
     await expect(page.locator('main')).toContainText(SPEC);
-    await openCustomer(page, L); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('2');                         // step 8 (the count sits beside the label)
-    await paysFor(page).click(); const w = dlg(page); await expect(w).toBeVisible();                                                         // step 9
+    await openCustomer(page, L); expect(norm(await paysFor(page).locator('xpath=..').innerText())).toContain('2'); await stepShot(page, 8);                         // step 8 (the count sits beside the label)
+    await paysFor(page).click(); const w = dlg(page); await expect(w).toBeVisible(); await stepShot(page, 9);                                                         // step 9
     const fits = await w.evaluate((e) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].filter((c) => (c as HTMLElement).innerText?.trim() && !c.children.length).every((c) => { const x = c.getBoundingClientRect(); return x.right <= r.right + 1 && x.left >= r.left - 1; }); });
     await expect(w).toContainText(`${LONG} pays for`); await expect(w.getByRole('link', { name: NOSP })).toBeVisible(); await expect(w.getByRole('link', { name: SPEC })).toBeVisible();
     await expect(w).toContainText(`These customers bill new work orders and part sales to ${LONG} by default.`); expect(fits, 'title, names and line stay inside the window').toBeTruthy();

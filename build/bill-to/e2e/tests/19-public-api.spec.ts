@@ -4,7 +4,7 @@
 // NEEDS the organisation's Public API key in BT_PUBLIC_API_KEY (Settings → API keys; the organisation must have the "openapi" feature). It is a
 // secret: give it through the environment / CI secret store, never in a file. Without it these tests are SKIPPED with that reason.
 // Requests go to https://<api host>/api/v1 with "Authorization: Bearer <key>" and an Idempotency-Key, as the documentation shows.
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, workOrder, billTo, makeComplete, invoiceWO, authorizer, view, nm } from '../fixtures/api.js';
 import { openJob, woBillTo } from '../fixtures/ui.js';
 import { APIH, APP } from '../fixtures/boot.js';
@@ -70,11 +70,11 @@ test.describe('19 · API - Public API Bill To on work orders and invoices', () =
 
   test('10005349 · A work order created through the Public API starts billed to the saved default @c10005349', async ({ s, page }) => {
     const P = await customer(s, nm('BT-S19-12 Payer')), B = await customer(s, nm('BT-S19-12 Branch'), P); const a = await asset(s, B, `BT-S19-12 Unit ${nm('').trim()}`);
-    let r = await api(s, 'POST', '/work-orders', { location_id: process.env.BT_WORKPLACE_ID, company_id: B, vehicle_id: a.vehicle_id });       // step 1
+    let r = await api(s, 'POST', '/work-orders', { location_id: process.env.BT_WORKPLACE_ID, company_id: B, vehicle_id: a.vehicle_id }); await stepShot(page, 1);       // step 1
     expect(r.status).toBeLessThan(300); const nid = r.d?.id; expect(nid).toBeTruthy();
-    r = await api(s, 'GET', `/work-orders/${nid}`); expect(r.d.bill_to_company_id).toBe(P); expect(r.d.company_id).toBe(B);                    // step 2
-    await openJob(page, nid); await expect(page.locator('body')).toContainText(nm('BT-S19-12 Branch'));                                         // step 3
-    await expect(woBillTo(page)).toContainText(nm('BT-S19-12 Payer'));                                                                           // step 4
+    r = await api(s, 'GET', `/work-orders/${nid}`); expect(r.d.bill_to_company_id).toBe(P); expect(r.d.company_id).toBe(B); await stepShot(page, 2);                    // step 2
+    await openJob(page, nid); await expect(page.locator('body')).toContainText(nm('BT-S19-12 Branch')); await stepShot(page, 3);                                         // step 3
+    await expect(woBillTo(page)).toContainText(nm('BT-S19-12 Payer')); await stepShot(page, 4);                                                                           // step 4
   });
 
   test('10005350 · The Public API accepts a Bill To contact as authorizer and refuses others @c10005350', async ({ s }) => {

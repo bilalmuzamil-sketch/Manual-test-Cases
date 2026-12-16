@@ -12,7 +12,7 @@
 //    capitalised by CSS) — match /…/i; menu items carry a hidden "check" word — match /(^|\s)Customer Invoice\s*$/.
 //  - The export date is the location's date: use Custom from yesterday to tomorrow, never "Today".
 //  - IBS Batches → "Create Batch" moves the ticked invoice to Sent and downloads batch_export.csv (Acct# = the IBS number).
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, makeComplete, invoiceWO, completeLines, fixedLine, STAMP, nm } from '../fixtures/api.js';
 import { openCustomer, dlg, menuItems, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, type PdfItem, blockOf } from '../fixtures/pdf.js';
@@ -76,11 +76,11 @@ test.describe('18 · IBS and invoice export', () => {
     const B = nm('BT-S19-1 Branch'), P = nm('BT-S19-1 Payer'), NB = ibsNo(1), NP = ibsNo(2); const b = await cust(s, B, { ibs: NB }); const p = await cust(s, P, { ibs: NP });
     const W = await completeJob(s, b, 'BT-S19-1 Unit', p);
     await openFinance(page, W.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                             // step 1
-    const est = await printPdf(page); const remitE = col(est.items, 'r'); expect(remitE, 'the IBS remit is printed on the estimate').not.toBe(''); expect(est.text).not.toContain(NB);   // step 2
-    const inv = await createInvoice(page, W.id);                                                                                              // steps 3–4
-    const doc = await printPdf(page); expect(col(doc.items, 'b')).toContain(`${P} (IBS#: ${NP})`); expect(doc.text, 'the branch IBS number appears nowhere').not.toContain(NB);   // step 5
+    const est = await printPdf(page); const remitE = col(est.items, 'r'); expect(remitE, 'the IBS remit is printed on the estimate').not.toBe(''); expect(est.text).not.toContain(NB); await stepShot(page, 2);   // step 2
+    const inv = await createInvoice(page, W.id); await stepShot(page, 3);                                                                                              // steps 3–4
+    const doc = await printPdf(page); expect(col(doc.items, 'b')).toContain(`${P} (IBS#: ${NP})`); expect(doc.text, 'the branch IBS number appears nowhere').not.toContain(NB); await stepShot(page, 5);   // step 5
     expect(col(doc.items, 'r'), 'the invoice remit-to is the same as the estimate\'s').toBe(remitE);
-    const { ready, csv } = await ibs(page, [inv], inv);                                                                                        // step 6
+    const { ready, csv } = await ibs(page, [inv], inv); await stepShot(page, 6);                                                                                        // step 6
     expect(ready[inv].length, 'the invoice is in IBS Batches → Ready To Send').toBeGreaterThan(0); expect(ready[inv][0]).toContain(P);
     expect(csv).toMatch(new RegExp(`^${NP},${inv},`, 'm')); expect(csv).not.toContain(NB);
   });
@@ -89,11 +89,11 @@ test.describe('18 · IBS and invoice export', () => {
     const B = nm('BT-S19-2 Branch'), P = nm('BT-S19-2 Payer'), NB = ibsNo(3); const b = await cust(s, B, { ibs: NB }); const p = await cust(s, P);
     const W = await completeJob(s, b, 'BT-S19-2 Unit', p), W2 = await completeJob(s, b, 'BT-S19-2b Unit');
     await openFinance(page, W.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                             // step 1
-    const inv = await createInvoice(page, W.id);                                                                                              // steps 2–3
-    const doc = await printPdf(page); const bt = col(doc.items, 'b'); expect(bt).toContain(P); expect(bt).not.toContain('IBS#'); expect(doc.text).not.toContain(NB);   // step 4
+    const inv = await createInvoice(page, W.id); await stepShot(page, 2);                                                                                              // steps 2–3
+    const doc = await printPdf(page); const bt = col(doc.items, 'b'); expect(bt).toContain(P); expect(bt).not.toContain('IBS#'); expect(doc.text).not.toContain(NB); await stepShot(page, 4);   // step 4
     await openFinance(page, W2.id); await expect(page.locator('body')).toContainText(/Complete/);   // the status badge is in the side card, outside main                                            // step 5
-    const inv2 = await createInvoice(page, W2.id);                                                                                            // steps 6–7
-    const { ready, csv } = await ibs(page, [inv, inv2], inv2);                                                                                 // step 8
+    const inv2 = await createInvoice(page, W2.id); await stepShot(page, 6);                                                                                            // steps 6–7
+    const { ready, csv } = await ibs(page, [inv, inv2], inv2); await stepShot(page, 8);                                                                                 // step 8
     expect(ready[inv2].length).toBeGreaterThan(0); expect(ready[inv].length, 'the payer invoice is in no IBS batch').toBe(0);
     expect(csv).toMatch(new RegExp(`^${NB},${inv2},`, 'm')); expect(csv).not.toContain(inv);
     await ibsTab(page, 'Sent'); expect(await rowsWith(page, inv), 'not under Sent either').toHaveLength(0);
@@ -102,28 +102,28 @@ test.describe('18 · IBS and invoice export', () => {
   test('10000856 · The payer\'s new IBS number reaches the estimate but not the existing invoice @c10000856', async ({ s, page }) => {
     const B = nm('BT-S19-3 Branch'), P = nm('BT-S19-3 Payer'), OLD = ibsNo(4), NEW = ibsNo(5); const b = await cust(s, B); const p = await cust(s, P, { ibs: OLD });
     const A = await completeJob(s, b, 'BT-S19-3a Unit', p); await invoiceWO(s, A.id); const E = await workOrderAt(s, b, await asset(s, b, 'BT-S19-3b Unit')); await billTo(s, E.id, p); await fixedLine(s, E.id, '100.00');
-    await openCustomer(page, p); await expect(page.locator('main')).toContainText(P);                                                        // step 1
-    const d = await editCustomer(page, p); await expect(d).toBeVisible();                                                                     // step 2
-    const f = d.locator('label').filter({ hasText: /^\s*IBS/ }).first().locator('input'); await f.scrollIntoViewIfNeeded(); await f.fill(NEW); await expect(f).toHaveValue(NEW);   // step 3
-    await d.getByRole('button', { name: /^\s*Save/ }).last().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText(NEW);   // step 4
-    await openFinance(page, A.id); await expect(page.locator('main')).toContainText(/INV-/);                                                 // step 5
-    const inv = await printPdf(page); expect(col(inv.items, 'b')).toContain(`${P} (IBS#: ${OLD})`); expect(inv.text).not.toContain(NEW); const remitI = col(inv.items, 'r');   // step 6
-    await openFinance(page, E.id); await expect(page.locator('main')).toContainText(/Estimate/);                                             // step 7
-    const est = await printPdf(page); expect(col(est.items, 'b')).toContain(`(IBS#: ${NEW})`); expect(col(est.items, 'r'), 'the IBS remit').toBe(remitI);   // step 8
+    await openCustomer(page, p); await expect(page.locator('main')).toContainText(P); await stepShot(page, 1);                                                        // step 1
+    const d = await editCustomer(page, p); await expect(d).toBeVisible(); await stepShot(page, 2);                                                                     // step 2
+    const f = d.locator('label').filter({ hasText: /^\s*IBS/ }).first().locator('input'); await f.scrollIntoViewIfNeeded(); await f.fill(NEW); await expect(f).toHaveValue(NEW); await stepShot(page, 3);   // step 3
+    await d.getByRole('button', { name: /^\s*Save/ }).last().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText(NEW); await stepShot(page, 4);   // step 4
+    await openFinance(page, A.id); await expect(page.locator('main')).toContainText(/INV-/); await stepShot(page, 5);                                                 // step 5
+    const inv = await printPdf(page); expect(col(inv.items, 'b')).toContain(`${P} (IBS#: ${OLD})`); expect(inv.text).not.toContain(NEW); const remitI = col(inv.items, 'r'); await stepShot(page, 6);   // step 6
+    await openFinance(page, E.id); await expect(page.locator('main')).toContainText(/Estimate/); await stepShot(page, 7);                                             // step 7
+    const est = await printPdf(page); expect(col(est.items, 'b')).toContain(`(IBS#: ${NEW})`); expect(col(est.items, 'r'), 'the IBS remit').toBe(remitI); await stepShot(page, 8);   // step 8
   });
 
   test('10000858 · The invoice CSV shows the payer\'s current name and the saved term and customer @c10000858', async ({ s, page }) => {
     const B = nm('BT-S19-5 Branch'), P = nm('BT-S19-5 Payer'), So = nm('BT-S19-5 Solo'); const b = await cust(s, B); const p = await cust(s, P); const so = await cust(s, So);
     const A = await completeJob(s, b, 'BT-S19-5a Unit', p); await invoiceWO(s, A.id); const Bj = await completeJob(s, so, 'BT-S19-5b Unit'); await invoiceWO(s, Bj.id);
-    let d = await editCustomer(page, p); await expect(page.locator('main')).toContainText(P);                                                // steps 1–2
-    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${P} Renamed`); await expect(d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input')).toHaveValue(`${P} Renamed`);   // step 3
-    await chooseTerm(page, d, 'Net 15');                                                                                                      // step 4
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await expect(page.locator('main')).toContainText(`${P} Renamed`);   // step 5
-    d = await editCustomer(page, b); await expect(page.locator('main')).toContainText(B);                                                    // steps 6–7
-    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${B} Renamed`);                                           // step 8
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3500); await expect(page.locator('main')).toContainText(`${B} Renamed`);   // step 9
-    const rows = await exportInvoices(page);                                                                                                  // step 10
-    expect(rows[0][rows[0].length - 1]).toBe('Service Customer');                                                                              // step 11
+    let d = await editCustomer(page, p); await expect(page.locator('main')).toContainText(P); await stepShot(page, 1);                                                // steps 1–2
+    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${P} Renamed`); await expect(d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input')).toHaveValue(`${P} Renamed`); await stepShot(page, 3);   // step 3
+    await chooseTerm(page, d, 'Net 15'); await stepShot(page, 4);                                                                                                      // step 4
+    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await expect(page.locator('main')).toContainText(`${P} Renamed`); await stepShot(page, 5);   // step 5
+    d = await editCustomer(page, b); await expect(page.locator('main')).toContainText(B); await stepShot(page, 6);                                                    // steps 6–7
+    await d.locator('label').filter({ hasText: /^\s*Name/ }).locator('input').fill(`${B} Renamed`); await stepShot(page, 8);                                           // step 8
+    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(3500); await expect(page.locator('main')).toContainText(`${B} Renamed`); await stepShot(page, 9);   // step 9
+    const rows = await exportInvoices(page); await stepShot(page, 10);                                                                                                  // step 10
+    expect(rows[0][rows[0].length - 1]).toBe('Service Customer'); await stepShot(page, 11);                                                                              // step 11
     const a = byInvoice(rows, A.number), c = byInvoice(rows, Bj.number); expect(a.length).toBeGreaterThan(0); expect(c.length).toBeGreaterThan(0);
     for (const r of a) { expect(r.Customer).toBe(`${P} Renamed`); expect(r.Terms).toBe('COD'); expect(r['Service Customer']).toBe(B); }
     for (const r of c) { expect(r.Customer).toBe(So); expect(r['Service Customer']).toBe(''); }
@@ -133,8 +133,8 @@ test.describe('18 · IBS and invoice export', () => {
     const LONG = nm('BT-S19-6 Northern Plains Heavy Truck and Trailer Repair Services West'), SYM = nm('BT-S19-6 Symbols A&B O\'Neil <Parts> "Fleet"'), P = nm('BT-S19-6 Payer');
     const l = await cust(s, LONG); const y = await cust(s, SYM); const p = await cust(s, P);
     const A = await completeJob(s, l, 'BT-S19-6a Unit', p); await invoiceWO(s, A.id); const Bj = await completeJob(s, y, 'BT-S19-6b Unit', p); await invoiceWO(s, Bj.id);
-    const rows = await exportInvoices(page);                                                                                                  // step 1
-    const a = byInvoice(rows, A.number), b = byInvoice(rows, Bj.number); expect(a.length).toBeGreaterThan(0); expect(b.length).toBeGreaterThan(0);   // step 2
+    const rows = await exportInvoices(page); await stepShot(page, 1);                                                                                                  // step 1
+    const a = byInvoice(rows, A.number), b = byInvoice(rows, Bj.number); expect(a.length).toBeGreaterThan(0); expect(b.length).toBeGreaterThan(0); await stepShot(page, 2);   // step 2
     for (const r of a) { expect(r.Customer).toBe(P); expect(r['Service Customer']).toBe(LONG); }
     for (const r of b) { expect(r.Customer).toBe(P); expect(r['Service Customer'], 'the symbols as typed, not codes').toBe(SYM); }
     const n = rows[0].length; for (const r of rows.slice(1).filter((x) => x[0] === A.number || x[0] === Bj.number)) expect(r.length, 'no name split across cells').toBe(n);

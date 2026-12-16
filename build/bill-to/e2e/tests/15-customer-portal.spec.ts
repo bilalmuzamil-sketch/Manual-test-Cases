@@ -12,7 +12,7 @@
 // 10006520 needs a card reader registered for the location (portal → Settings: Point of Sale; on the QA site the simulated "ZZ BT simulated reader").
 // Not automated (README): 10000834 and 10006518 (the result is an email in a real mailbox), 10006521 (needs an Interac card the reader simulator does not
 // offer — 16 Dec: 10006528 below shows how to get one), 10006522 (needs a developer to cut the portal off from ShopView).
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, workOrder, billTo, approve, nm, STAMP, fixedLine, completeLines, invoiceExact, call, makeComplete, invoiceWO, view } from '../fixtures/api.js';
 import { openCustomer, norm, pick } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
@@ -29,16 +29,16 @@ test.describe('15 · Customer portal', () => {
   test('10000838 · A deposit link paid with the Bill To unchanged lands on the payer\'s Deposits tab @c10000838', async ({ s, page }) => {
     const F = nm('BT-S16-5 Fleet'), P = nm('BT-S16-5 Payer'); const f = await customer(s, F); const p = await customer(s, P);
     const W = await workOrder(s, f, 'BT-S16-5 Unit'); await billTo(s, W.id, p); await approve(s, W.id);
-    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText())).not.toMatch(/DEP-\d+/);                               // step 1: no deposit
-    await page.locator('button:visible').filter({ hasText: /Add Deposit/ }).first().click(); await page.waitForTimeout(2500);                 // step 2
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText())).not.toMatch(/DEP-\d+/); await stepShot(page, 1);                               // step 1: no deposit
+    await page.locator('button:visible').filter({ hasText: /Add Deposit/ }).first().click(); await page.waitForTimeout(2500); await stepShot(page, 2);                 // step 2
     const d = page.locator('.q-dialog:visible').last(); await d.locator('input[aria-label="Deposit Amount"]').first().fill('25.00'); await page.waitForTimeout(800);
     const pop = page.context().waitForEvent('page', { timeout: 30_000 }); await page.getByRole('button', { name: 'Collect In Portal' }).first().click(); const np = await pop;
     await np.waitForLoadState().catch(() => {}); await np.waitForTimeout(9000); await expect(np.getByText('Collect a deposit').first(), 'the portal opens with "Collect a deposit"').toBeVisible();
-    await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000);                                         // step 3
+    await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000); await stepShot(page, 3);                                         // step 3
     const ct = np.getByRole('button', { name: /Continue to checkout/i }).or(np.getByRole('link', { name: /Continue to checkout/i })).first(); await expect(ct).toBeVisible(); await ct.click(); await np.waitForTimeout(12000);
     const pages = page.context().pages(); const q = pages[pages.length - 1]; expect(q.url(), 'Stripe checkout').toMatch(/checkout\.stripe\.com/);
     await expect(q.getByText(/CA\$25\.00|\$25\.00/).first(), 'the payment page is for $25.00').toBeVisible();
-    await typeIn(q, '#cardNumber, input[name="number"], input[autocomplete="cc-number"]', '4242424242424242');                                // step 4
+    await typeIn(q, '#cardNumber, input[name="number"], input[autocomplete="cc-number"]', '4242424242424242'); await stepShot(q, 4);                                // step 4
     await typeIn(q, '#cardExpiry, input[name="expiry"], input[autocomplete="cc-exp"]', '1234'); await typeIn(q, '#cardCvc, input[name="cvc"], input[autocomplete="cc-csc"]', '123');
     await typeIn(q, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]', 'ZZ Test Payer');
     if (await field(q, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]')) await typeIn(q, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]', '12345');
@@ -47,8 +47,8 @@ test.describe('15 · Customer portal', () => {
     for (let t = 0; t < 40; t++) { await q.waitForTimeout(1500); const cap = await q.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); if (!/checkout\.stripe\.com/.test(q.url())) break; }
     expect(q.url(), 'the payment went through (left the checkout)').not.toMatch(/checkout\.stripe\.com/);
     let rows: string[] = []; for (let t = 0; t < 6; t++) { await depositsOf(page, p); rows = (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((r) => r.includes(W.number)); if (rows.length) break; await page.waitForTimeout(10_000); }
-    expect(rows.length, 'the $25.00 deposit is on the payer\'s Deposits tab').toBeGreaterThan(0); expect(rows[0]).toContain('$25.00');                // step 5
-    await depositsOf(page, f); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((r) => r.includes(W.number)), 'no deposit on the Fleet').toHaveLength(0);   // step 6
+    expect(rows.length, 'the $25.00 deposit is on the payer\'s Deposits tab').toBeGreaterThan(0); expect(rows[0]).toContain('$25.00'); await stepShot(page, 5);                // step 5
+    await depositsOf(page, f); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((r) => r.includes(W.number)), 'no deposit on the Fleet').toHaveLength(0); await stepShot(page, 6);   // step 6
     await expect(page.locator('main tbody tr:visible, main').first(), 'positive control: the Deposits tab loaded').toBeVisible();
   });
   // ---- portal sign-in as a customer contact (fresh browser, no shop cookies) ----
@@ -74,7 +74,7 @@ test.describe('15 · Customer portal', () => {
     const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await invoicedJob(s, cid, 'BT-SV14205 Unit', '30.00'); log(`invoice for work order ${W.number} ($30.00), customer ${cid}`);
     const { ctx, q } = await portalPage(s);
     try {
-      await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); await shot(q, 'portal-invoice');                // step 1
+      await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); await shot(q, 'portal-invoice'); await stepShot(q, 1);                // step 1
       await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first().click(); await q.waitForTimeout(6000); await shot(q, 'pay-window'); log('pay window: ' + norm(await q.locator('body').innerText()).slice(-400));
       const go = q.getByRole('button', { name: /Continue to checkout|Pay \$|^\s*Pay\s*$/i }).or(q.getByRole('link', { name: /Continue to checkout/i })).last();
       if (!/checkout\.stripe\.com/.test(q.url()) && await go.count()) { await go.click().catch(() => {}); await q.waitForTimeout(12000); }
@@ -225,12 +225,12 @@ test.describe('15 · Customer portal', () => {
     const W = await workOrder(s, fleet, 'BT-S16-11 Unit'); await billTo(s, W.id, payer); await approve(s, W.id);
     expect((await call(s, '/api/deposits', { workOrderId: W.id, amount: 20, paymentMethod: 'CHECK', depositDate: new Date().toISOString(), referenceNumber: REF, memo: MEMO })).status, 'the $20.00 check deposit is recorded').toBeLessThan(300);
     await makeComplete(s, W.id); await invoiceWO(s, W.id);
-    for (const who of [2, 1] as const) { const { ctx, q } = await portalPage(s, who);                                                        // step 1 (payer), step 2 (work customer)
+    for (const who of [2, 1] as const) { const { ctx, q } = await portalPage(s, who); await stepShot(page, 1);                                                        // step 1 (payer), step 2 (work customer)
       try { await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); const d = q.getByText(/Deposits applied/).first(); await expect(d, 'the deposit shows on the invoice').toBeVisible(); await d.click().catch(() => {}); await q.waitForTimeout(2500);
         const t = norm(await q.locator('body').innerText()); expect(t).toContain('20.00'); expect(t, 'no reference number').not.toContain(REF); expect(t, 'no memo').not.toContain(MEMO);
         if (who === 1) expect(await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).count(), 'read-only for the work customer').toBe(0);
       } finally { await ctx.close(); } }
-    const np = await adminPortal(page); await np.goto(new URL('/deposits', np.url()).href); await np.waitForTimeout(6000);                    // step 3
+    const np = await adminPortal(page); await np.goto(new URL('/deposits', np.url()).href); await np.waitForTimeout(6000); await stepShot(page, 3);                    // step 3
     const qbox = np.locator('main input:visible').first(); await qbox.click(); await qbox.pressSequentially(W.number, { delay: 40 }); await np.waitForTimeout(5000);
     await np.locator('tr').filter({ hasText: W.number }).first().click(); await np.waitForTimeout(6000);
     const t = norm(await np.locator('body').innerText()); expect(t, 'the deposit\'s own page shows the reference').toContain(REF); expect(t, 'and the memo').toContain(MEMO);
@@ -240,11 +240,11 @@ test.describe('15 · Customer portal', () => {
     const F = await customer(s, nm('BT-S16-4 Fleet')), P1 = nm('BT-S16-4 Payer'), P2 = nm('BT-S16-4 New Payer'); const p1 = await customer(s, P1); await customer(s, P2);
     const W = await workOrder(s, F, 'BT-S16-4 Unit'); await billTo(s, W.id, p1); await approve(s, W.id);
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
-    const np = await collectInPortal(page, W.id);                                                                                              // step 2
-    await page.bringToFront(); await changeBillTo(page, W.id, P2);                                                                            // steps 3-5
-    await np.bringToFront(); await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000);                 // step 6
+    const np = await collectInPortal(page, W.id); await stepShot(page, 2);                                                                                              // step 2
+    await page.bringToFront(); await changeBillTo(page, W.id, P2); await stepShot(page, 3);                                                                            // steps 3-5
+    await np.bringToFront(); await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000); await stepShot(page, 6);                 // step 6
     await expect(np.getByText(/Total charge/).first().locator('xpath=..'), 'the payment is for $25.00').toContainText('25.00');
-    const ct = np.getByRole('button', { name: /Continue to checkout/i }).first(); await ct.click(); await np.waitForTimeout(10_000);          // step 7
+    const ct = np.getByRole('button', { name: /Continue to checkout/i }).first(); await ct.click(); await np.waitForTimeout(10_000); await stepShot(page, 7);          // step 7
     // The portal refuses BEFORE the card page (DepositBillToService::assertStillBilledTo) — nothing can be charged; either place counts as the refusal.
     const pages = page.context().pages(); const q = pages[pages.length - 1];
     await expect(q.getByText('This work order is now billed to another customer. Contact the shop.').first(), 'the refusal message').toBeVisible();
@@ -261,7 +261,7 @@ test.describe('15 · Customer portal', () => {
     const F = await customer(s, nm('BT-S16-12 Fleet')), P1 = nm('BT-S16-12 Payer'), P2 = nm('BT-S16-12 New Payer'); const p1 = await customer(s, P1); await customer(s, P2);
     const W = await workOrder(s, F, 'BT-S16-12 Unit'); await billTo(s, W.id, p1); await approve(s, W.id);
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
-    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 });                                     // step 2
+    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 }); await stepShot(page, 2);                                     // step 2
     const term = np.getByRole('button', { name: 'Charge on terminal' }); await expect(term, 'the location has a card reader (portal → Settings: Point of Sale)').toBeVisible(); await term.click(); await np.waitForTimeout(4000);
     await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(5000);
     await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1200);
@@ -269,8 +269,8 @@ test.describe('15 · Customer portal', () => {
     let release!: () => void; const gate = new Promise<void>((r) => (release = r)); let held = false;
     await np.route('**/terminal/payments/capture', async (route) => { held = true; await gate; await route.continue(); });
     await send.click(); for (let t = 0; t < 60 && !held; t++) await np.waitForTimeout(1000); expect(held, 'the card was read and the charge reached its last step').toBe(true);
-    await page.bringToFront(); await changeBillTo(page, W.id, P2);                                                                            // step 3
-    release(); await np.bringToFront(); await np.waitForTimeout(25_000);                                                                     // step 4
+    await page.bringToFront(); await changeBillTo(page, W.id, P2); await stepShot(page, 3);                                                                            // step 3
+    release(); await np.bringToFront(); await np.waitForTimeout(25_000); await stepShot(page, 4);                                                                     // step 4
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/);
     let row = ''; for (let t = 0; t < 6 && !/Refunded/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: W.number }).first().innerText().catch(() => '')); }
     expect(row, 'step 4-5: the $25.00 charge shows as refunded in the portal Payments list').toMatch(/Refunded/); expect(row).toContain('$25.00');

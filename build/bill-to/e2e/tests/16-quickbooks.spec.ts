@@ -8,7 +8,7 @@
 //
 // 10000845 runs at a location with NO QuickBooks link (default "South Dallas Service Center" — Settings → QuickBooks there shows
 // "Connect to QuickBooks", ev/qb-link/). The user's current location is server-side: the test switches it and switches back in `finally`.
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, workOrderAt, billTo, fixedLine, completeLines, view, call, nm } from '../fixtures/api.js';
 import { norm, settleAfterCreateInvoice, openCustomer } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
@@ -25,11 +25,11 @@ test.describe('16 · QuickBooks sync', () => {
     try {
       const F = nm('BT-S17-5 Fleet'), P = nm('BT-S17-5 Payer'); const f = await customer(s, F); const p = await customer(s, P);
       const W = await workOrderAt(s, f, await asset(s, f, 'BT-S17-5 Unit')); await billTo(s, W.id, p); await fixedLine(s, W.id, '100.00'); await completeLines(s, W.id);
-      await openFinance(page, W.id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await expect(ci).toBeVisible();   // step 1
+      await openFinance(page, W.id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await expect(ci).toBeVisible(); await stepShot(page, 1);   // step 1
       await ci.click(); await page.waitForTimeout(6000);
       const err = norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' ')); expect(err, 'no error message').not.toMatch(/error|failed|quickbooks/i);
-      await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i); await expect(page.locator('body')).toContainText(/Invoiced/);   // step 2
-      await openCustomer(page, p); await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000);   // step 3
+      await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i); await expect(page.locator('body')).toContainText(/Invoiced/); await stepShot(page, 2);   // step 2
+      await openCustomer(page, p); await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 3);   // step 3
       const h = (await page.locator('main thead th:visible').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))); const ci2 = h.indexOf('Customer'); expect(ci2, 'a Customer column').toBeGreaterThan(-1);
       const r = page.locator('main tbody tr:visible').filter({ hasText: W.number.replace(/^INV-/, '') }).first(); await expect(r).toBeVisible(); expect(norm(await r.locator('td').nth(ci2).innerText())).toBe(F);
     } finally { process.env.BT_WORKPLACE_ID = keep; if (home) await go(home); }

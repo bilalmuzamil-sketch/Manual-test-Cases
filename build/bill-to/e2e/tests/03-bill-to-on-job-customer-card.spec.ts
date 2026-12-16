@@ -8,7 +8,7 @@
 //  - A read-only Bill To still looks like a field: read-only = clicking it opens NO list and the value is unchanged (positive control: an
 //    editable field on the same screen DOES open its list for the admin — tests 10000657/10000658).
 //  - The field reads "This Customer" (capital C) where the case says "This customer": capitalisation only, compared case-insensitively.
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm, paddedNames, billToOptionCounts } from '../fixtures/api.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm, overflowing } from '../fixtures/ui.js';
@@ -45,28 +45,28 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     test(`${id} · ${kind === 'wo' ? 'Work order' : 'Part sale'} Bill To saves a picked payer at once and resets with this customer @c${id}`, async ({ s, page }) => {
       const shop = nm(`BT-S3-${n} Shop`), payer = nm(`BT-S3-${n} Payer`); const sh = await customer(s, shop); await customer(s, payer);
       const J = kind === 'wo' ? await workOrder(s, sh, `BT-S3-${n} Unit`) : await partSale(s, sh);
-      await openJob(page, J.id, kind === 'ps'); await expect(body(page)).toContainText(shop);                                                  // step 1
-      const order = await cardOrder(page); expect(order.indexOf('Bill To'), 'Bill To right under Authorizer').toBe(order.indexOf('Authorizer') + 1);   // step 2
+      await openJob(page, J.id, kind === 'ps'); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                  // step 1
+      const order = await cardOrder(page); expect(order.indexOf('Bill To'), 'Bill To right under Authorizer').toBe(order.indexOf('Authorizer') + 1); await stepShot(page, 2);   // step 2
       if (order.some((t) => /^IBS/.test(t))) expect(order.findIndex((t) => /^IBS/.test(t)), 'above IBS#').toBeGreaterThan(order.indexOf('Bill To'));
       await expect(BT(page)).toContainText(/This customer/i);
-      const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`);                                                            // step 3 (also the positive control for "read-only")
-      await typeIn(page, payer); await pickOpt(page, payer);                                                                                   // step 4
+      const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); await stepShot(page, 3);                                                            // step 3 (also the positive control for "read-only")
+      await typeIn(page, payer); await pickOpt(page, payer); await stepShot(page, 4);                                                                                   // step 4
       await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(payer); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
       await expect(body(page)).toContainText(shop);
-      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop);               // step 5
-      await expect(BT(page)).toContainText(payer);                                                                                              // step 6
-      await openList(page); await pickOpt(page, `${shop} (this customer)`); await expect(BT(page)).toContainText(/This customer/i);           // step 7
-      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop);               // step 8
-      await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 9
+      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 5);               // step 5
+      await expect(BT(page)).toContainText(payer); await stepShot(page, 6);                                                                                              // step 6
+      await openList(page); await pickOpt(page, `${shop} (this customer)`); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 7);           // step 7
+      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 8);               // step 8
+      await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 9);                                                                                   // step 9
     });
   }
 
   test('10000659 · A work order billed to someone else shows the payer name in Bill To @c10000659', async ({ s, page }) => {
     const shop = nm('BT-S3-3 Shop'), payer = nm('BT-S3-3 Zulu Payer'); const sh = await customer(s, shop); const p = await customer(s, payer);
     const J = await workOrder(s, sh, 'BT-S3-3 Unit'); await billTo(s, J.id, p);
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
-    await expect(BT(page)).toContainText(payer);                                                                                              // step 2
-    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); expect(l).toContain(payer);                               // step 3
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(payer); await stepShot(page, 2);                                                                                              // step 2
+    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); expect(l).toContain(payer); await stepShot(page, 3);                               // step 3
     expect(await active(page), 'the current pick is highlighted').toContain(payer);
     await page.keyboard.press('Escape');
   });
@@ -75,15 +75,15 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const shop = nm('BT-S3-4 Shop'), fleet = nm('BT-S3-4 Zephyrine Fleet'), haul = nm('BT-S3-4 Zephyrine Haulers'); const STAMPED = fleet.split(' ').pop()!;
     const sh = await customer(s, shop); await customer(s, fleet); await customerAtOtherLocation(s, haul);                 // Haulers made at the OTHER location
     const cs = await counterSale(s); const J = await workOrder(s, sh, 'BT-S3-4 Unit');
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
-    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
-    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); const rest = l.slice(1);                                   // step 3
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                                                   // step 2
+    const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); const rest = l.slice(1); await stepShot(page, 3);                                   // step 3
     { const pad = await paddedNames(s); const r2 = rest.filter((t) => !pad.has(norm(t))); expect(r2, 'customers A to Z').toEqual(az(r2)); } expect(rest.includes(cs.name), 'no Counter Sale').toBeFalsy();
     // step 4: "Zephyrine" — this run's stamp narrows it to OUR two records (earlier runs left other "Zephyrine" customers; data is never cleaned up)
     let t = await typeIn(page, 'Zephyrine'); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.slice(1).every((x) => /zephyrine/i.test(x)), 'no name without Zephyrine').toBeTruthy();
     t = await typeIn(page, `BT-S3-4 Zephyrine`); const ours = t.filter((x) => x.endsWith(' ' + STAMPED)); expect(ours, 'Fleet then Haulers (Haulers made at the other location is found)').toEqual([fleet, haul]);
-    t = await typeIn(page, 'zzqx'); expect(t, 'only (this customer); never empty, no "nothing found" line').toEqual([`${shop} (this customer)`]);   // step 5
-    t = await typeIn(page, cs.name.split(' ')[0]); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.includes(cs.name), 'no Counter Sale').toBeFalsy();   // step 6
+    t = await typeIn(page, 'zzqx'); expect(t, 'only (this customer); never empty, no "nothing found" line').toEqual([`${shop} (this customer)`]); await stepShot(page, 5);   // step 5
+    t = await typeIn(page, cs.name.split(' ')[0]); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.includes(cs.name), 'no Counter Sale').toBeFalsy(); await stepShot(page, 6);   // step 6
     await page.keyboard.press('Escape');
   });
 
@@ -92,13 +92,13 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const shop = nm('BT-S3-5 Shop'); const tag = `BT-S3-5 M${nm('').trim()}`;           // a per-run prefix so only THIS run's 55 match
     const sh = await customer(s, shop); for (let i = 1; i <= 55; i++) await customer(s, `${tag} Match ${String(i).padStart(2, '0')}`);
     const J = await workOrder(s, sh, 'BT-S3-5 Unit');
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
-    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
-    let l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`);                                                              // step 3
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                                                   // step 2
+    let l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); await stepShot(page, 3);                                                              // step 3
     l = await allRows(page); { const c = await billToOptionCounts(s); expect(c.rows, 'the list asks for at most 50 customers and gets 50').toBe(50); expect(l.length - 1, 'every one of the 50 shows (rows with an identical name read once)').toBe(c.distinct); const pad = await paddedNames(s); const r2 = l.slice(1).filter((t) => !pad.has(norm(t))); expect(r2).toEqual(az(r2)); }   // step 4
-    await typeIn(page, `${tag} Match`); l = await menuItems(page); expect(l.slice(0, 2)).toEqual([`${shop} (this customer)`, `${tag} Match 01`]);   // step 5
-    l = await allRows(page); expect(l[l.length - 1], 'ends at Match 50').toBe(`${tag} Match 50`); expect(l.filter((x) => /Match 5[1-5]$/.test(x))).toEqual([]);   // step 6
-    l = await typeIn(page, `${tag} Match 55`); expect(l).toEqual([`${shop} (this customer)`, `${tag} Match 55`]);                             // step 7
+    await typeIn(page, `${tag} Match`); l = await menuItems(page); expect(l.slice(0, 2)).toEqual([`${shop} (this customer)`, `${tag} Match 01`]); await stepShot(page, 5);   // step 5
+    l = await allRows(page); expect(l[l.length - 1], 'ends at Match 50').toBe(`${tag} Match 50`); expect(l.filter((x) => /Match 5[1-5]$/.test(x))).toEqual([]); await stepShot(page, 6);   // step 6
+    l = await typeIn(page, `${tag} Match 55`); expect(l).toEqual([`${shop} (this customer)`, `${tag} Match 55`]); await stepShot(page, 7);                             // step 7
     await page.keyboard.press('Escape');
   });
 
@@ -109,19 +109,19 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       const unit = `BT-S3-${n} Unit ${nm('').trim()}`; await asset(s, c, unit);
       const want = kind === 'default' ? payer : /This customer/i;
       await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000);
-      await page.locator('[data-test-id=button_new_work_order]').first().click(); const d = dlg(page); await expect(d).toBeVisible();      // step 1
-      await pick(page, d, 'Customer', cust, cust);                                                                                              // step 2
-      await pick(page, d, 'Asset', null, unit);                                                                                                 // step 3
+      await page.locator('[data-test-id=button_new_work_order]').first().click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 1);      // step 1
+      await pick(page, d, 'Customer', cust, cust); await stepShot(page, 2);                                                                                              // step 2
+      await pick(page, d, 'Asset', null, unit); await stepShot(page, 3);                                                                                                 // step 3
       await expect(d.locator('label').filter({ hasText: /^\s*Bill (To|Invoices To)/ })).toHaveCount(0);
-      await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page);                       // step 4
+      await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page); await stepShot(page, 4);                       // step 4
       await expect(body(page)).toContainText(cust);
-      await expect(BT(page)).toContainText(want);                                                                                               // step 5
+      await expect(BT(page)).toContainText(want); await stepShot(page, 5);                                                                                               // step 5
       await openCustomer(page, c); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(2000);   // `text=Part Sales` hits another element (section 01 trap)                    // step 6 (New Part Sale from the customer page)
       await page.getByRole('button', { name: /new part sale/i }).first().click(); const d2 = dlg(page); await expect(d2).toBeVisible();
-      await expect(d2).toContainText(cust); await expect(d2.locator('label').filter({ hasText: /^\s*Bill (To|Invoices To)/ })).toHaveCount(0);   // step 7
-      await d2.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page);                      // step 8
+      await expect(d2).toContainText(cust); await expect(d2.locator('label').filter({ hasText: /^\s*Bill (To|Invoices To)/ })).toHaveCount(0); await stepShot(page, 7);   // step 7
+      await d2.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await closePops(page); await stepShot(page, 8);                      // step 8
       await expect(body(page)).toContainText(cust);
-      await expect(BT(page)).toContainText(want);                                                                                               // step 9
+      await expect(BT(page)).toContainText(want); await stepShot(page, 9);                                                                                               // step 9
     });
   }
 
@@ -129,10 +129,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const payer = nm('BT-S3-11 Payer'); await customer(s, payer); const cs = await counterSale(s);
     const W = await workOrder(s, cs.id, `BT-S3-11 Unit ${nm('').trim()}`); const P = await partSale(s, cs.id);
     for (const [J, isPs] of [[W, false], [P, true]] as const) {
-      await openJob(page, J.id, isPs); await expect(body(page)).toContainText(cs.name);                                                      // steps 1 / 5
-      await expect(BT(page)).toContainText(/This customer/i);                                                                                 // steps 2 / 6
-      await openList(page); const l = await typeIn(page, payer); expect(l).toEqual([`${cs.name} (this customer)`, payer]);                   // steps 3 / 7
-      await pickOpt(page, payer); await expect(BT(page)).toContainText(payer);                                                                // steps 4 / 8
+      await openJob(page, J.id, isPs); await expect(body(page)).toContainText(cs.name); await stepShot(page, 1);                                                      // steps 1 / 5
+      await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                                                 // steps 2 / 6
+      await openList(page); const l = await typeIn(page, payer); expect(l).toEqual([`${cs.name} (this customer)`, payer]); await stepShot(page, 3);                   // steps 3 / 7
+      await pickOpt(page, payer); await expect(BT(page)).toContainText(payer); await stepShot(page, 4);                                                                // steps 4 / 8
     }
   });
 
@@ -140,9 +140,9 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const shop = nm('BT-S3-17 Shop'), payer = nm('BT-S3-17 Payer'); const sh = await customer(s, shop); await customer(s, payer);
     const J = await workOrder(s, sh, 'BT-S3-17 Unit'); await fixedLine(s, J.id, '100.00', 'authorization_required');
     await call(s, '/api/work-orders/change-status', { id: J.id, status: 'declined' }); expect((await view(s, J.id)).status, 'precondition: Declined').toMatch(/declined/i);
-    await openJob(page, J.id); await expect(body(page)).toContainText('Declined');                                                            // step 1
-    await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
-    await openList(page); await typeIn(page, payer); await pickOpt(page, payer); await expect(BT(page)).toContainText(payer);               // step 3
+    await openJob(page, J.id); await expect(body(page)).toContainText('Declined'); await stepShot(page, 1);                                                            // step 1
+    await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                                                   // step 2
+    await openList(page); await typeIn(page, payer); await pickOpt(page, payer); await expect(BT(page)).toContainText(payer); await stepShot(page, 3);               // step 3
     expect((await view(s, J.id)).bill_to_company_name, 'saved').toBe(payer);
   });
 
@@ -150,10 +150,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const shop = nm('BT-S3-20 Shop'); const ref = `BT-S3-20 R${nm('').trim()}`; const sh = await customer(s, shop);
     const ids: Record<string, string> = {}; for (const x of ['Alpha', 'Bravo', 'Charlie', 'Zulu Payer']) ids[x] = await customer(s, `${ref} ${x}`);
     const J = await workOrder(s, sh, 'BT-S3-20 Unit'); await billTo(s, J.id, ids['Zulu Payer']);
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
-    await expect(BT(page)).toContainText(`${ref} Zulu Payer`);                                                                                // step 2
-    expect((await openList(page))[0]).toBe(`${shop} (this customer)`);                                                                       // step 3
-    const l = await typeIn(page, ref);                                                                                                         // step 4
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(`${ref} Zulu Payer`); await stepShot(page, 2);                                                                                // step 2
+    expect((await openList(page))[0]).toBe(`${shop} (this customer)`); await stepShot(page, 3);                                                                       // step 3
+    const l = await typeIn(page, ref); await stepShot(page, 4);                                                                                                         // step 4
     expect(l).toEqual([`${shop} (this customer)`, `${ref} Alpha`, `${ref} Bravo`, `${ref} Charlie`, `${ref} Zulu Payer`]);
     await page.keyboard.press('Escape');
   });
@@ -163,11 +163,11 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const shop = nm('BT-S3-22 Shop'); const tag = `BT-S3-22 M${nm('').trim()}`; const sh = await customer(s, shop);
     let last = ''; for (let i = 1; i <= 51; i++) last = await customer(s, `${tag} Match ${String(i).padStart(2, '0')}`);
     const J = await workOrder(s, sh, 'BT-S3-22 Unit'); await billTo(s, J.id, last);
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
-    await expect(BT(page)).toContainText(`${tag} Match 51`);                                                                                  // step 2
-    expect((await openList(page))[0]).toBe(`${shop} (this customer)`);                                                                       // step 3
-    let l = await typeIn(page, `${tag} Match`); expect(l.slice(0, 4)).toEqual([`${shop} (this customer)`, `${tag} Match 51`, `${tag} Match 01`, `${tag} Match 02`]);   // step 4
-    l = await allRows(page); expect(l[l.length - 1]).toBe(`${tag} Match 50`); expect(l.filter((x) => x === `${tag} Match 51`).length, 'Match 51 shows once').toBe(1);   // step 5
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
+    await expect(BT(page)).toContainText(`${tag} Match 51`); await stepShot(page, 2);                                                                                  // step 2
+    expect((await openList(page))[0]).toBe(`${shop} (this customer)`); await stepShot(page, 3);                                                                       // step 3
+    let l = await typeIn(page, `${tag} Match`); expect(l.slice(0, 4)).toEqual([`${shop} (this customer)`, `${tag} Match 51`, `${tag} Match 01`, `${tag} Match 02`]); await stepShot(page, 4);   // step 4
+    l = await allRows(page); expect(l[l.length - 1]).toBe(`${tag} Match 50`); expect(l.filter((x) => x === `${tag} Match 51`).length, 'Match 51 shows once').toBe(1); await stepShot(page, 5);   // step 5
     await page.keyboard.press('Escape');
   });
 
@@ -175,11 +175,11 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     await page.setViewportSize({ width: 1440, height: 900 });
     const shop = nm('BT-S3-23 Shop'), L = `BT-S3-23 Northern Plains Heavy Truck and Trailer Repair Services West ${nm('').trim()}`;
     const sh = await customer(s, shop); const p = await customer(s, L); const J = await workOrder(s, sh, 'BT-S3-23 Unit'); await billTo(s, J.id, p);
-    await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
+    await openJob(page, J.id); await expect(body(page)).toContainText(shop); await stepShot(page, 1);                                                                 // step 1
     // the element that cuts the name is the one whose computed text-overflow is "ellipsis" (the label's own text box is not it — 15 Dec trap)
     const v = await BT(page).evaluate((e) => { const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]]; const el = els.find((x) => getComputedStyle(x).textOverflow === 'ellipsis' && x.scrollWidth > x.clientWidth) || els.find((x) => getComputedStyle(x).textOverflow === 'ellipsis');
       return el ? { sw: el.scrollWidth, cw: el.clientWidth, ov: getComputedStyle(el).textOverflow, fr: e.getBoundingClientRect().right, er: el.getBoundingClientRect().right } : { sw: 0, cw: 0, ov: 'none', fr: 0, er: 0 }; });
-    expect(v.ov, 'cut with "..."').toBe('ellipsis'); expect(v.sw, 'the name is longer than the box (so it is cut)').toBeGreaterThan(v.cw);   // step 2
+    expect(v.ov, 'cut with "..."').toBe('ellipsis'); expect(v.sw, 'the name is longer than the box (so it is cut)').toBeGreaterThan(v.cw); await stepShot(page, 2);   // step 2
     expect(v.er, 'stays inside the field').toBeLessThanOrEqual(v.fr + 1);
     // step 3 (hover shows the full name) is MANUAL: the tooltip needs a resting pointer and did not appear headless in two automated attempts
     // (15 Dec 2026, Rule 115: a flaky step is dropped after two attempts, never nursed). Listed in README → partly automated.
@@ -226,8 +226,8 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const Sh = nm('BT-S3-8 Shop'), P = nm('BT-S3-8 Payer'); const sh = await customer(s, Sh); const p = await customer(s, P); const W = await workOrder(s, sh, 'BT-S3-8 Unit'); await billTo(s, W.id, p);
     for (const n of ['BT-S3-8 Line One', 'BT-S3-8 Line Two']) await call(s, '/api/work-orders/lines/create', { work_order_id: W.id, line_name: n, description: n, time_estimate: '1', tech_time: '0', status: 'authorized', is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: false, is_warranty: false, tech_story: '', fixed_line_total: '50.00', fixed_line_labor_price: '50.00', fixed_line_parts_price: '0', assigned_techs: [], another: false });
     await call(s, '/api/work-orders/change-status', { id: W.id, status: 'approved' });
-    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Sh); for (const n of ['BT-S3-8 Line One', 'BT-S3-8 Line Two']) await expect(page.locator('main')).toContainText(n);   // step 1
-    const row = page.locator('main').locator('div, tr').filter({ hasText: 'BT-S3-8 Line Two' }).filter({ has: page.locator('.q-checkbox') }).last();   // step 2
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Sh); for (const n of ['BT-S3-8 Line One', 'BT-S3-8 Line Two']) await expect(page.locator('main')).toContainText(n); await stepShot(page, 1);   // step 1
+    const row = page.locator('main').locator('div, tr').filter({ hasText: 'BT-S3-8 Line Two' }).filter({ has: page.locator('.q-checkbox') }).last(); await stepShot(page, 2);   // step 2
     await page.locator('main').getByText('BT-S3-8 Line Two').first().hover(); await page.waitForTimeout(800); const cb = row.locator('.q-checkbox').first(); await cb.hover({ force: true }).catch(() => {}); await cb.click({ force: true }); await page.waitForTimeout(1500);
     const more = page.locator('button:visible').filter({ hasText: /^\s*More/ }).first(); await more.click(); await page.waitForTimeout(1200);
     const sp = () => page.locator('.q-menu:visible .q-item, .q-menu:visible button').filter({ hasText: /Split work order/i }).first();
@@ -235,10 +235,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const dl = page.locator('.q-dialog:visible'); if (await dl.count()) { await dl.last().locator('button').filter({ hasText: /^\s*(Split|Confirm|Yes|Create|OK|Save)/i }).last().click().catch(() => {}); await page.waitForTimeout(5000); }
     const hist = await call(s, `/api/work-orders/${W.id}/history?per_page=50`); let nid = (JSON.stringify(hist.j).match(/"splitWorkOrderId":"([0-9a-f-]{36})"/) || [])[1];
     if (!nid) { const m = page.url().match(/workorders\/([0-9a-f-]{36})/); if (m && m[1] !== W.id) nid = m[1]; } expect(nid, 'a new work order is made by the split').toBeTruthy();
-    await openJob(page, nid!); await expect(page.locator('body')).toContainText(Sh); await expect(page.locator('main')).toContainText('BT-S3-8 Line Two');   // step 3
-    await expect(BT(page)).toContainText(P);                                                                                                    // step 4
-    await openJob(page, W.id); await expect(page.locator('main')).toContainText('BT-S3-8 Line One'); await expect(page.locator('main')).not.toContainText('BT-S3-8 Line Two');   // step 5
-    await expect(BT(page)).toContainText(P);                                                                                                    // step 6
+    await openJob(page, nid!); await expect(page.locator('body')).toContainText(Sh); await expect(page.locator('main')).toContainText('BT-S3-8 Line Two'); await stepShot(page, 3);   // step 3
+    await expect(BT(page)).toContainText(P); await stepShot(page, 4);                                                                                                    // step 4
+    await openJob(page, W.id); await expect(page.locator('main')).toContainText('BT-S3-8 Line One'); await expect(page.locator('main')).not.toContainText('BT-S3-8 Line Two'); await stepShot(page, 5);   // step 5
+    await expect(BT(page)).toContainText(P); await stepShot(page, 6);                                                                                                    // step 6
   });
 
   test('10000672 · Splitting a part sale copies its Bill To to the new part sale @c10000672', async ({ s, page }) => {
@@ -250,9 +250,9 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const { addPart } = await import('../fixtures/parts.js'); await fixedLine(s, PS.id, '0.00'); const PL = (await call(s, '/api/work-orders/lines/' + PS.id)).j?.data?.collection || [];
     for (const k of [0, 1]) parts.push(await addPart(s, PS.id, PL[0].line_id, 10 + k, false));
     await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await expect(page.locator('body')).toContainText(Sh);
-    const lines = page.locator('main tbody tr').filter({ hasText: /delete/ }); expect(await lines.count(), 'both part lines').toBe(2);         // step 1
+    const lines = page.locator('main tbody tr').filter({ hasText: /delete/ }); expect(await lines.count(), 'both part lines').toBe(2); await stepShot(page, 1);         // step 1
     const second = norm(await lines.nth(1).innerText()).slice(0, 25), first = norm(await lines.nth(0).innerText()).slice(0, 25);
-    await page.locator('main .q-checkbox').nth(2).click(); await page.waitForTimeout(1500);                                                     // step 2: tick part line 2
+    await page.locator('main .q-checkbox').nth(2).click(); await page.waitForTimeout(1500); await stepShot(page, 2);                                                     // step 2: tick part line 2
     await page.locator('[aria-label="Line bulk action"]').first().click(); await page.waitForTimeout(1200); await page.locator('[data-test-id=split_part_bulk_action]').first().click(); await page.waitForTimeout(6000);
     const dl = page.locator('.q-dialog:visible'); if (await dl.count()) { await dl.last().locator('button').filter({ hasText: /^\s*(Split|Confirm|Yes|Create|OK|Save)/i }).last().click().catch(() => {}); await page.waitForTimeout(6000); }
     await openCustomer(page, sh); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(4000);
@@ -261,10 +261,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const nid = ((await call(s, `/api/part-sales?search=${encodeURIComponent(nums[0])}`)).j?.data?.collection || []).map((x: any) => x.work_order_id || x.id)[0]
       || await page.locator('main tbody tr:visible').filter({ hasText: nums[0] }).first().click().then(async () => { await page.waitForTimeout(4000); return (page.url().match(/part-sale\/([0-9a-f-]{36})/) || [])[1]; });
     await page.goto(`${APP}/parts/part-sale/${nid}/part-requests`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
-    await expect(page.locator('body')).toContainText(Sh); expect(norm(await page.locator('main').innerText())).toContain(second);               // step 3
-    await expect(BT(page)).toContainText(P);                                                                                                    // step 4
-    await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect(norm(await page.locator('main').innerText())).toContain(first);   // step 5
-    expect(await page.locator('main tbody tr').filter({ hasText: /delete/ }).count()).toBe(1); await expect(BT(page)).toContainText(P);          // step 6
+    await expect(page.locator('body')).toContainText(Sh); expect(norm(await page.locator('main').innerText())).toContain(second); await stepShot(page, 3);               // step 3
+    await expect(BT(page)).toContainText(P); await stepShot(page, 4);                                                                                                    // step 4
+    await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect(norm(await page.locator('main').innerText())).toContain(first); await stepShot(page, 5);   // step 5
+    expect(await page.locator('main tbody tr').filter({ hasText: /delete/ }).count()).toBe(1); await expect(BT(page)).toContainText(P); await stepShot(page, 6);          // step 6
   });
   // ---- history mode (run62/s03b.mjs): Audit Log → the clock icon [data-test-id=snapshot_icon] ("View snapshot" is only its tooltip) on a row the
   //      server marks snapshotAvailable — printing the estimate makes one; a later edit gives the "earlier version" ----
@@ -277,14 +277,14 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       const icon = d.locator('tbody tr').filter({ has: page.locator('[data-test-id=snapshot_icon]') }).first().locator('[data-test-id=snapshot_icon]').first(); await expect(icon, 'an earlier version is offered').toBeVisible();
       await icon.click(); await page.waitForTimeout(5000); await expect(page.getByText(/WO History|history|snapshot|version/i).first(), 'history mode (the "WO History" banner sits outside main)').toBeVisible(); };
     await editAfterPrint(A.id); await editAfterPrint(B.id);
-    await openSnapshot(A.id);                                                                                                                    // step 1
-    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);                  // step 2
+    await openSnapshot(A.id); await stepShot(page, 1);                                                                                                                    // step 1
+    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`); await stepShot(page, 2);                  // step 2
     const bb = (await roBT(page).boundingBox())!; await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + 30, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(4500);
-    await expect(page.locator('.q-tooltip:visible, [role=tooltip]:visible'), 'no tooltip').toHaveCount(0);                                     // step 3
-    await roBT(page).click({ force: true }); await page.waitForTimeout(2500); await expect(page.locator('.q-menu:visible'), 'no list').toHaveCount(0);   // step 4
+    await expect(page.locator('.q-tooltip:visible, [role=tooltip]:visible'), 'no tooltip').toHaveCount(0); await stepShot(page, 3);                                     // step 3
+    await roBT(page).click({ force: true }); await page.waitForTimeout(2500); await expect(page.locator('.q-menu:visible'), 'no list').toHaveCount(0); await stepShot(page, 4);   // step 4
     await expect(page.locator('.q-notification:visible'), 'no error toast').toHaveCount(0); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);
-    await openSnapshot(B.id);                                                                                                                    // step 5
-    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText()), 'no Bill To field').not.toContain('Bill To');   // step 6
+    await openSnapshot(B.id); await stepShot(page, 5);                                                                                                                    // step 5
+    await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText()), 'no Bill To field').not.toContain('Bill To'); await stepShot(page, 6);   // step 6
   });
   // ---- phone layout: 390 px, touch; the Customer card sits behind "Details" ([data-test-id=button_toggle_work_order_details]) ----
   async function phone(s: any) { const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); return { ctx, q: await ctx.newPage() }; }
@@ -330,14 +330,14 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       const x = named.find((y) => clipped(y) && ell(y)) || els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis' && clipped(y));
       const cr = card.getBoundingClientRect(), xr = (x || (e as HTMLElement)).getBoundingClientRect(); return { cut: !!x, inside: xr.right <= Math.min(cr.right, window.innerWidth) + 1 }; });
     for (const k of [0, 1]) { await openJob(page, J[k].id); await expect(page.locator('body')).toContainText(Sh); const r = await cutInside(page); expect(r.cut, 'ends in "..."').toBeTruthy(); expect(r.inside, 'stays inside the card').toBeTruthy(); }   // steps 1–4
-    await openJob(page, J[2].id); await expect(page.locator('body')).toContainText(Sh); await expect(BT(page)).toContainText(O);              // steps 5–6: the characters as typed
+    await openJob(page, J[2].id); await expect(page.locator('body')).toContainText(Sh); await expect(BT(page)).toContainText(O); await stepShot(page, 5);              // steps 5–6: the characters as typed
     const pos = async () => ({ card: await card(page).locator('label').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().top))), heads: await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))) });
-    const before = await pos();                                                                                                                // step 7
-    await BT(page).click(); await page.waitForTimeout(1800); await BT(page).locator('input').fill('BT-S3-19'); await page.waitForTimeout(2800);   // step 8
+    const before = await pos(); await stepShot(page, 7);                                                                                                                // step 7
+    await BT(page).click(); await page.waitForTimeout(1800); await BT(page).locator('input').fill('BT-S3-19'); await page.waitForTimeout(2800); await stepShot(page, 8);   // step 8
     const its = page.locator('.q-menu:visible .q-item'); for (const n of [L, U, O]) await expect(its.filter({ hasText: n }).first()).toBeVisible();
     expect(await overflowing(its, page.locator('.q-menu:visible').last()), 'each name inside its own row').toEqual([]); expect(await pos(), 'card rows and table headings unchanged').toEqual(before);
-    await page.mouse.click(1300, 120); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(O); expect(await pos()).toEqual(before);   // step 9
-    const { ctx, q } = await phone(s);                                                                                                         // steps 10–14
+    await page.mouse.click(1300, 120); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(O); expect(await pos()).toEqual(before); await stepShot(page, 9);   // step 9
+    const { ctx, q } = await phone(s); await stepShot(page, 10);                                                                                                         // steps 10–14
     try { for (const k of [0, 1]) { await q.goto(`${APP}/workorders/${J[k].id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await details(q); const r = await cutInside(q); expect(r.cut, 'phone: ends in "..."').toBeTruthy(); expect(r.inside, 'phone: nothing past the right edge').toBeTruthy(); } }
     finally { await ctx.close(); }
   });

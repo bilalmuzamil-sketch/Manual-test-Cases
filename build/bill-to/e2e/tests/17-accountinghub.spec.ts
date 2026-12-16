@@ -10,7 +10,7 @@
 //  - A new invoice/payment can take MINUTES to arrive (sync) — every AccountingHub read polls (up to ~8 min), so these tests run long.
 //  - Create Invoice opens "New Customer Payment": never close it (closing cancels the invoice, L0789) — settleAfterCreateInvoice reloads.
 //  - Reverse is BLOCKED on a PAID invoice once AccountingHub is live — the reverse case uses an unpaid invoice (as its preconditions say).
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, deposit, view, EXEMPT, nm } from '../fixtures/api.js';
 import { dlg, norm, woBillTo, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
@@ -54,37 +54,37 @@ test.describe('17 · AccountingHub', () => {
 
   test('10000852 · A self-billed invoice reaches AccountingHub on its own customer @c10000852', async ({ s, page }) => {
     const So = nm('BT-S18-4 Solo'); const so = await exempt(s, So); const W = await completeFor(s, so, null, '90.00');
-    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();     // step 1
-    await createInvoice(page, W.id); const v = await view(s, W.id); expect(v.status).toMatch(/invoiced/i); expect(Number(v.invoice_total ?? v.invoice_balance)).toBe(90);   // step 2
-    const a = await ahInvoice(page, v.display_number || W.number); expect(a.customer).toContain(So); expect(a.total).toBe('$90.00');        // step 3
+    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible(); await stepShot(page, 1);     // step 1
+    await createInvoice(page, W.id); const v = await view(s, W.id); expect(v.status).toMatch(/invoiced/i); expect(Number(v.invoice_total ?? v.invoice_balance)).toBe(90); await stepShot(page, 2);   // step 2
+    const a = await ahInvoice(page, v.display_number || W.number); expect(a.customer).toContain(So); expect(a.total).toBe('$90.00'); await stepShot(page, 3);        // step 3
   });
 
   test('10000848 · A bill-to invoice reaches AccountingHub and its AR aging under the payer @c10000848', async ({ s, page }) => {
     const F = nm('BT-S18-1 Fleet'), P = nm('BT-S18-1 Payer'); const f = await exempt(s, F); const p = await exempt(s, P); const W = await completeFor(s, f, p, '210.00');
-    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();     // step 1
-    await createInvoice(page, W.id); const v = await view(s, W.id); expect(Number(v.invoice_balance)).toBe(210);                            // step 2
-    const a = await ahInvoice(page, v.display_number || W.number); expect(a.customer).toContain(P); expect(a.total).toBe('$210.00');          // step 3
+    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible(); await stepShot(page, 1);     // step 1
+    await createInvoice(page, W.id); const v = await view(s, W.id); expect(Number(v.invoice_balance)).toBe(210); await stepShot(page, 2);                            // step 2
+    const a = await ahInvoice(page, v.display_number || W.number); expect(a.customer).toContain(P); expect(a.total).toBe('$210.00'); await stepShot(page, 3);          // step 3
     const d = new Date().toISOString().slice(0, 10);
-    const rows = await poll(async () => { await page.goto(`${APP}/accounting/reports/ar-aging-summary?as_of=${d}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(9000);   // step 4
+    const rows = await poll(async () => { await page.goto(`${APP}/accounting/reports/ar-aging-summary?as_of=${d}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(9000); await stepShot(page, 4);   // step 4
       return { p: (await page.locator('main tr').filter({ hasText: P }).allInnerTexts()).map(norm), f: (await page.locator('main tr').filter({ hasText: F }).allInnerTexts()).map(norm) }; }, (r) => r.p.length > 0, 8);
     await expect(page.locator('main')).toContainText(/aging/i);
-    expect(rows.p.length, 'the payer has a row').toBeGreaterThan(0); expect(rows.p[0].match(/\$210\.00/g)?.length, 'current bucket and balance $210.00').toBeGreaterThanOrEqual(2);   // step 5
-    for (const r of rows.f) expect(r, 'the Fleet row carries nothing for this invoice').not.toContain('$210.00');                            // step 6
+    expect(rows.p.length, 'the payer has a row').toBeGreaterThan(0); expect(rows.p[0].match(/\$210\.00/g)?.length, 'current bucket and balance $210.00').toBeGreaterThanOrEqual(2); await stepShot(page, 5);   // step 5
+    for (const r of rows.f) expect(r, 'the Fleet row carries nothing for this invoice').not.toContain('$210.00'); await stepShot(page, 6);                            // step 6
   });
 
   test('10000850 · Reverse keeps the AccountingHub reversal and the new invoice arrives as new @c10000850', async ({ s, page }) => {
     const F = nm('BT-S18-2 Fleet'), P = nm('BT-S18-2 Payer'), NP = nm('BT-S18-2 New Payer'); const f = await exempt(s, F); const p = await exempt(s, P); await exempt(s, NP);
     const W = await completeFor(s, f, p, '210.00'); await invoiceExact(s, W.id, '210.00'); const number = (await view(s, W.id)).display_number || W.number;
     await ahInvoice(page, number);                                                                                                             // precondition: already in AccountingHub
-    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/INV-/);                                                  // step 1
-    await reverseOnFinance(page); expect((await view(s, W.id)).status).toMatch(/complete/i);                                                  // step 2
-    await page.locator('.q-tab', { hasText: /Lines|Customer/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(P); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');   // step 3: not locked
-    await woBillTo(page).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toBeVisible();              // step 4
+    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/INV-/); await stepShot(page, 1);                                                  // step 1
+    await reverseOnFinance(page); expect((await view(s, W.id)).status).toMatch(/complete/i); await stepShot(page, 2);                                                  // step 2
+    await page.locator('.q-tab', { hasText: /Lines|Customer/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(P); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down'); await stepShot(page, 3);   // step 3: not locked
+    await woBillTo(page).click(); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toBeVisible(); await stepShot(page, 4);              // step 4
     await woBillTo(page).locator('input').fill(NP); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await page.waitForTimeout(2500);
-    await expect(woBillTo(page)).toContainText(NP);                                                                                             // step 5
-    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();         // step 6
-    await createInvoice(page, W.id); expect((await view(s, W.id)).display_number || W.number, 'same invoice number').toBe(number);            // step 7
-    const want = tail(number);                                                                                                                 // step 8
+    await expect(woBillTo(page)).toContainText(NP); await stepShot(page, 5);                                                                                             // step 5
+    await openFinance(page, W.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible(); await stepShot(page, 6);         // step 6
+    await createInvoice(page, W.id); expect((await view(s, W.id)).display_number || W.number, 'same invoice number').toBe(number); await stepShot(page, 7);            // step 7
+    const want = tail(number); await stepShot(page, 8);                                                                                                                 // step 8
     const old = await poll(() => ahAccount(page, P), (a) => has(a.history, want), 12); expect(old.history, 'the first invoice stays under the payer (its reversal record)').toContain(want);
     const nw = await poll(() => ahAccount(page, NP), (a) => has(a.history, want), 12); expect(nw.found).toBeTruthy(); expect(nw.history, 'the new invoice is a new entry under the new payer').toContain(want);
   });
@@ -92,15 +92,15 @@ test.describe('17 · AccountingHub', () => {
   test('10000851 · A deposit, invoice and payment reach AccountingHub under the payer\'s account @c10000851', async ({ s, page }) => {
     const F = nm('BT-S18-3 Fleet'), P = nm('BT-S18-3 Payer'); const f = await exempt(s, F); const p = await exempt(s, P);
     const W = await workOrder(s, f, 'BT-S18-3 Unit'); await billTo(s, W.id, p); await fixedLine(s, W.id, '210.00'); await deposit(s, W.id, 50); await completeLines(s, W.id);
-    await openFinance(page, W.id); await expect(page.locator('main')).toContainText('$50.00');                                                 // step 1
-    await createInvoice(page, W.id); let v = await view(s, W.id); expect(Number(v.invoice_balance), 'Balance $160.00 ($210.00 − $50.00)').toBe(160);   // step 2
-    await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d = dlg(page);   // step 3
+    await openFinance(page, W.id); await expect(page.locator('main')).toContainText('$50.00'); await stepShot(page, 1);                                                 // step 1
+    await createInvoice(page, W.id); let v = await view(s, W.id); expect(Number(v.invoice_balance), 'Balance $160.00 ($210.00 − $50.00)').toBe(160); await stepShot(page, 2);   // step 2
+    await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d = dlg(page); await stepShot(page, 3);   // step 3
     await d.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click());
     const amt = d.locator('label').filter({ hasText: /Payment amount/i }).locator('input').first(); if (await amt.count()) { await amt.fill('160.00'); await amt.press('Tab'); }
     await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(5000);
     v = await view(s, W.id); expect(Number(v.invoice_balance), 'paid: $50.00 deposit + $160.00 payment').toBe(0);
-    const acc = await poll(() => ahAccount(page, P), (a) => has(a.history, '50.00', '210.00', '160.00'), 16);                                   // step 4
+    const acc = await poll(() => ahAccount(page, P), (a) => has(a.history, '50.00', '210.00', '160.00'), 16); await stepShot(page, 4);                                   // step 4
     expect(acc.found).toBeTruthy(); expect(acc.history).toContain('$50.00'); expect(acc.history).toContain('$210.00'); expect(acc.history).toContain('$160.00');
-    const fl = await ahAccount(page, F); if (fl.found) for (const x of [tail(v.display_number || W.number), '$160.00']) expect(fl.history, 'the Fleet account shows none of the three').not.toContain(x);   // step 5
+    const fl = await ahAccount(page, F); if (fl.found) for (const x of [tail(v.display_number || W.number), '$160.00']) expect(fl.history, 'the Fleet account shows none of the three').not.toContain(x); await stepShot(page, 5);   // step 5
   });
 });

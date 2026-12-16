@@ -3,7 +3,7 @@
 // before it was automated (Rule 115). Source of every expected result: the Bill To PRD (Confluence 1003585538) "what must not change" list —
 // quoted in the manual case. Not automated yet (see README): 10000887 (imported historical invoice —
 // needs the Invoices Import file), 10005354 (Staging - release day). Amounts: Fort Worth parts tax 5%.
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, authorizer, contact, approve, makeComplete, invoiceWO, fixedLine, completeLines, view, call, EXEMPT, nm } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, pick, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
@@ -40,20 +40,20 @@ test.describe('22 · What must not change', () => {
     const B = nm('BT-REG-1 Branch'), P = nm('BT-REG-1 Payer'); const b = await plain(s, B); const p = await plain(s, P);
     const U = `BT-REG-1 Unit ${nm('').trim()}`, PU = `BT-REG-1 Payer Unit ${nm('').trim()}`; const a = await asset(s, b, U); await asset(s, p, PU);
     const W = await workOrderAt(s, b, a); await billTo(s, W.id, p); await makeComplete(s, W.id); await invoiceWO(s, W.id);
-    await tab(page, b, 'Assets'); await expect(page.locator('main')).toContainText(U);                                                           // step 1
-    await tab(page, p, 'Assets'); await expect(page.locator('main')).toContainText(PU); await expect(page.locator('main')).not.toContainText(U);  // step 2
-    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);   // step 3
+    await tab(page, b, 'Assets'); await expect(page.locator('main')).toContainText(U); await stepShot(page, 1);                                                           // step 1
+    await tab(page, p, 'Assets'); await expect(page.locator('main')).toContainText(PU); await expect(page.locator('main')).not.toContainText(U); await stepShot(page, 2);  // step 2
+    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await stepShot(page, 3);   // step 3
     const r = page.locator('main tbody tr:visible').filter({ hasText: W.number }).first(); await expect(r).toContainText(B);
   });
 
   test('10000883 · Tax follows the customer: a tax-exempt Bill To is still charged tax @c10000883', async ({ s, page }) => {
     const B = nm('BT-REG-2 Branch'), P = nm('BT-REG-2 Payer'); const b = await plain(s, B); const p = await customer(s, P, null, { shop_supplies_charge: 0 }); await setCustomer(s, p, P, { shop_supplies_charge: 0 }, EXEMPT);
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-2 Unit')); await partLine(s, W.id); await completeLines(s, W.id);
-    await openFinance(page, W.id); let t = norm(await page.locator('main').innerText()); expect(t).toContain('$5.00'); expect(t).toContain('$105.00');   // step 1
-    await page.locator('.q-tab', { hasText: /Lines/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(/This customer/i);   // step 2
-    await pickBT(page, P); await expect(woBillTo(page)).toContainText(P);                                                                        // steps 3–4
-    await openFinance(page, W.id); t = norm(await page.locator('main').innerText()); expect(t).toContain('$5.00'); expect(t).toContain('$105.00');      // step 5
-    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);                                               // step 6
+    await openFinance(page, W.id); let t = norm(await page.locator('main').innerText()); expect(t).toContain('$5.00'); expect(t).toContain('$105.00'); await stepShot(page, 1);   // step 1
+    await page.locator('.q-tab', { hasText: /Lines/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(/This customer/i); await stepShot(page, 2);   // step 2
+    await pickBT(page, P); await expect(woBillTo(page)).toContainText(P); await stepShot(page, 3);                                                                        // steps 3–4
+    await openFinance(page, W.id); t = norm(await page.locator('main').innerText()); expect(t).toContain('$5.00'); expect(t).toContain('$105.00'); await stepShot(page, 5);      // step 5
+    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 6);                                               // step 6
     const v = await view(s, W.id); expect(v.status).toMatch(/invoiced/i); expect(Number(v.invoice_balance)).toBe(105);
   });
 
@@ -62,12 +62,12 @@ test.describe('22 · What must not change', () => {
     await contact(s, b, 'BT-REG-3', 'Branch Contact', { email: 'zzbt-reg-3-branch@yopmail.com' }); await contact(s, p, 'BT-REG-3', 'Payer Contact', { email: 'zzbt-reg-3-payer@yopmail.com' });
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-3 Unit')); await partLine(s, W.id);
     const send = async () => { await page.locator('i:visible').filter({ hasText: /^email$/ }).first().click(); await page.waitForTimeout(4000); return dlg(page); };
-    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/Estimate/);                                                  // step 1
-    let d = await send(); await expect(d).toContainText('BT-REG-3 Branch Contact'); await expect(d).not.toContainText('BT-REG-3 Payer Contact'); // step 2
-    await d.locator('i, button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // step 3
-    await page.locator('.q-tab', { hasText: /Lines/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(/This customer/i);   // step 4
-    await pickBT(page, P); await expect(woBillTo(page)).toContainText(P);                                                                        // steps 5–6
-    await openFinance(page, W.id); d = await send(); await expect(d).toContainText('BT-REG-3 Branch Contact'); await expect(d).not.toContainText('BT-REG-3 Payer Contact');   // step 7
+    await openFinance(page, W.id); await expect(page.locator('main')).toContainText(/Estimate/); await stepShot(page, 1);                                                  // step 1
+    let d = await send(); await expect(d).toContainText('BT-REG-3 Branch Contact'); await expect(d).not.toContainText('BT-REG-3 Payer Contact'); await stepShot(page, 2); // step 2
+    await d.locator('i, button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 3);   // step 3
+    await page.locator('.q-tab', { hasText: /Lines/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(/This customer/i); await stepShot(page, 4);   // step 4
+    await pickBT(page, P); await expect(woBillTo(page)).toContainText(P); await stepShot(page, 5);                                                                        // steps 5–6
+    await openFinance(page, W.id); d = await send(); await expect(d).toContainText('BT-REG-3 Branch Contact'); await expect(d).not.toContainText('BT-REG-3 Payer Contact'); await stepShot(page, 7);   // step 7
     await d.locator('i, button').filter({ hasText: /^close$/ }).first().click();
   });
 
@@ -76,7 +76,7 @@ test.describe('22 · What must not change', () => {
     const A = await workOrderAt(s, b, await asset(s, b, 'BT-REG-5 Unit')); await billTo(s, A.id, p); await approve(s, A.id); const Bj = await workOrderAt(s, so, await asset(s, so, 'BT-REG-5 Solo Unit')); await approve(s, Bj.id);
     // 15 Dec 2026: the view switches are icon-only buttons with fixed test ids (display_option_list / _tech_view / _board_view), aria-label List / Tech View / Board View.
     const viewBtn = async (id: string) => { await page.locator(`[data-test-id=display_option_${id}]`).first().click(); await page.waitForTimeout(6000); };
-    await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn('list');   // step 1
+    await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await viewBtn('list'); await stepShot(page, 1);   // step 1
     // TRAP: the list REMEMBERS a status filter chip from earlier visits ("Status: Invoiced" hides these Approved work orders) — clear it first.
     const chip = page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }).first(); if (await chip.count()) { await chip.locator('i').filter({ hasText: /^cancel$/ }).first().click({ timeout: 3000 }).catch(async () => { await chip.locator('button').last().click({ timeout: 5000 }).catch(() => {}); }); await page.waitForTimeout(3000); }   // 15 Dec 2026: the clear control is a nested <button> now
     await expect(page.locator('main button:visible').filter({ hasText: /^\s*Status:/ }), 'the remembered Status filter is cleared').toHaveCount(0);
@@ -94,39 +94,39 @@ test.describe('22 · What must not change', () => {
     const U = `BT-REG-7 Unit ${nm('').trim()}`, SU = `BT-REG-7 Solo Unit ${nm('').trim()}`; await asset(s, b, U); await asset(s, so, SU);
     const labels = async (d: ReturnType<typeof dlg>) => (await d.locator('label').allInnerTexts()).map((x) => norm(x).replace(/ arrow_drop_down$/, '').split(' ')[0]);
     await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000);
-    await page.locator('[data-test-id=button_new_work_order]').first().click(); let d = dlg(page); await expect(d).toBeVisible();              // step 1
-    await pick(page, d, 'Customer', So, So); await pick(page, d, 'Asset', null, SU); const f1 = await labels(d);                                // steps 2–3
+    await page.locator('[data-test-id=button_new_work_order]').first().click(); let d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 1);              // step 1
+    await pick(page, d, 'Customer', So, So); await pick(page, d, 'Asset', null, SU); const f1 = await labels(d); await stepShot(page, 2);                                // steps 2–3
     await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ })).toHaveCount(0);
-    await d.locator('i, button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(1500);                                 // step 4
+    await d.locator('i, button').filter({ hasText: /^close$/ }).first().click(); await page.waitForTimeout(1500); await stepShot(page, 4);                                 // step 4
     const cf = page.locator('.q-dialog:visible').filter({ hasText: /Are you sure/ }); if (await cf.count()) await cf.getByRole('button', { name: /close|yes|discard/i }).last().click();
-    await page.locator('[data-test-id=button_new_work_order]').first().click(); d = dlg(page); await expect(d).toBeVisible();                    // step 5
-    await pick(page, d, 'Customer', B, B); await pick(page, d, 'Asset', null, U); expect(await labels(d), 'the same fields as step 1').toEqual(f1);   // steps 6–7
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);            // step 8 (closes the New Line pop-up the same way: reload)
-    await expect(page.locator('body')).toContainText(B); await expect(woBillTo(page)).toContainText(P);                                          // step 9
+    await page.locator('[data-test-id=button_new_work_order]').first().click(); d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 5);                    // step 5
+    await pick(page, d, 'Customer', B, B); await pick(page, d, 'Asset', null, U); expect(await labels(d), 'the same fields as step 1').toEqual(f1); await stepShot(page, 6);   // steps 6–7
+    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 8);            // step 8 (closes the New Line pop-up the same way: reload)
+    await expect(page.locator('body')).toContainText(B); await expect(woBillTo(page)).toContainText(P); await stepShot(page, 9);                                          // step 9
     await openCustomer(page, b); await page.locator('.q-tab').filter({ hasText: /^\s*Part Sales/ }).first().click(); await page.waitForTimeout(2000);
-    await page.getByRole('button', { name: /new part sale/i }).first().click(); d = dlg(page); await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ })).toHaveCount(0);   // step 10
-    await expect(d).toContainText(B);                                                                                                            // step 11
-    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);            // step 12
-    await expect(page.locator('body')).toContainText(B); await expect(woBillTo(page)).toContainText(P);                                          // step 13
+    await page.getByRole('button', { name: /new part sale/i }).first().click(); d = dlg(page); await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ })).toHaveCount(0); await stepShot(page, 10);   // step 10
+    await expect(d).toContainText(B); await stepShot(page, 11);                                                                                                            // step 11
+    await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 12);            // step 12
+    await expect(page.locator('body')).toContainText(B); await expect(woBillTo(page)).toContainText(P); await stepShot(page, 13);                                          // step 13
   });
 
   test('10000889 · A self-billed work order invoices with one Bill To block and the same totals @c10000889', async ({ s, page }) => {
     const So = nm('BT-REG-8 Solo'); const so = await plain(s, So); const W = await workOrderAt(s, so, await asset(s, so, 'BT-REG-8 Unit')); await partLine(s, W.id); await completeLines(s, W.id);
-    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText())).toContain('$105.00');                                     // step 1
-    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect(Number((await view(s, W.id)).invoice_balance)).toBe(105);   // step 2
-    const { items } = await printPdf(page);                                                                                                      // step 3
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText())).toContain('$105.00'); await stepShot(page, 1);                                     // step 1
+    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect(Number((await view(s, W.id)).invoice_balance)).toBe(105); await stepShot(page, 2);   // step 2
+    const { items } = await printPdf(page); await stepShot(page, 3);                                                                                                      // step 3
     expect(items.some((i) => /^customer$/i.test(i.str.trim())), 'no Customer block').toBeFalsy(); expect(items.some((i) => /^bill to$/i.test(i.str.trim()))).toBeTruthy();
-    await tab(page, so, 'Invoices'); await expect(page.locator('main tbody tr:visible').filter({ hasText: W.number }).first()).toContainText('$105.00');   // step 4
+    await tab(page, so, 'Invoices'); await expect(page.locator('main tbody tr:visible').filter({ hasText: W.number }).first()).toContainText('$105.00'); await stepShot(page, 4);   // step 4
     expect(await heads(page, 'Total')).not.toContain('Customer');
   });
 
   test('10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195', async ({ s, page }) => {
     const B = nm('BT-REG-9 Branch'), P = nm('BT-REG-9 Payer'); const b = await plain(s, B); const p = await plain(s, P);
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-9 Unit')); await partLine(s, W.id); await completeLines(s, W.id); await billTo(s, W.id, p);
-    let t = await report(page, '/reports/sales-by-customer', [B, P]); expect(t).not.toMatch(new RegExp(`${B}[^$]*\\$100\\.00`));                   // step 1
-    await openFinance(page, W.id); await expect(ci(page)).toBeVisible();                                                                         // step 2
-    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i);   // step 3
-    t = await report(page, '/reports/sales-by-customer', [B, P]);                                                                                // step 4
+    let t = await report(page, '/reports/sales-by-customer', [B, P]); expect(t).not.toMatch(new RegExp(`${B}[^$]*\\$100\\.00`)); await stepShot(page, 1);                   // step 1
+    await openFinance(page, W.id); await expect(ci(page)).toBeVisible(); await stepShot(page, 2);                                                                         // step 2
+    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i); await stepShot(page, 3);   // step 3
+    t = await report(page, '/reports/sales-by-customer', [B, P]); await stepShot(page, 4);                                                                                // step 4
     await expect(page.locator('tbody tr:visible, .q-tr:visible').filter({ hasText: B }).first()).toContainText('$100.00');
     const pr = page.locator('tbody tr:visible, .q-tr:visible').filter({ hasText: P }); if (await pr.count()) await expect(pr.first()).not.toContainText('$100.00');
   });
@@ -136,13 +136,13 @@ test.describe('22 · What must not change', () => {
     const ct = await authorizer(s, b, 'BT-REG-11', 'Branch Contact'); const W = await workOrderAt(s, b, a); await call(s, '/api/work-orders/change-authorizer', { work_order_id: W.id, contact_id: ct }).catch(() => null);
     await makeComplete(s, W.id); await invoiceWO(s, W.id);
     const errs = async () => norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '));
-    await page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); expect(await errs()).not.toMatch(/error|failed/i);   // step 1
+    await page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); expect(await errs()).not.toMatch(/error|failed/i); await stepShot(page, 1);   // step 1
     await page.locator('main button:visible').filter({ hasText: /^\s*(search\s*)?Search\s*$/ }).first().click(); await page.waitForTimeout(1200); await page.locator('main input:visible').first().fill(nm('').trim())   /* 15 Dec 2026: the search matches the typed words as one phrase — "BT-REG-11 <stamp>" finds nothing, the run stamp alone finds this run's records */ ; await page.waitForTimeout(4000);   // the box opens from "Search"                                     // step 2
     await expect(page.locator('main')).toContainText(B); await expect(page.locator('main')).toContainText(P); expect(await errs()).not.toMatch(/error|failed/i);
-    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);   // step 3
+    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await stepShot(page, 3);   // step 3
     await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: W.number }).first()).toBeVisible(); expect(await errs()).not.toMatch(/error|failed/i);
-    await openCustomer(page, b); await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(3000);   // step 4
+    await openCustomer(page, b); await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(3000); await stepShot(page, 4);   // step 4
     await page.locator('main tbody tr:visible').filter({ hasText: /BT-REG-11\s*Branch\s*Contact/ }).first().click(); await page.waitForTimeout(4000);   // first and last name are separate cells
     await expect(page.locator('main')).toContainText('BT-REG-11'); expect(await errs()).not.toMatch(/error|failed/i);
   });
@@ -156,9 +156,9 @@ test.describe('22 · What must not change', () => {
     expect(row, 'site precondition: a staff member marked "Sales Rep" (Settings → Staff)').toBeTruthy(); const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
     const B = nm('BT-REG-12 Branch'), P = nm('BT-REG-12 Payer'); const b = await plain(s, B, rep); const p = await plain(s, P);
     const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-12 Unit')); await partLine(s, W.id); await completeLines(s, W.id); await billTo(s, W.id, p);
-    await openFinance(page, W.id); await expect(ci(page)).toBeVisible();                                                                         // step 1
-    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i);   // step 2
-    const t = await report(page, '/reports/sales-by-representative', [B]); const i = t.indexOf(W.number); expect(i, 'the invoice is in the report').toBeGreaterThan(-1);   // step 3
+    await openFinance(page, W.id); await expect(ci(page)).toBeVisible(); await stepShot(page, 1);                                                                         // step 1
+    await ci(page).click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, W.id)).status).toMatch(/invoiced/i); await stepShot(page, 2);   // step 2
+    const t = await report(page, '/reports/sales-by-representative', [B]); const i = t.indexOf(W.number); expect(i, 'the invoice is in the report').toBeGreaterThan(-1); await stepShot(page, 3);   // step 3
     const near = t.slice(Math.max(0, i - 200), i + 200); expect(near).toContain(B); expect(near).not.toContain(P);
   });
   // A credit with no invoice ("goodwill"): the customer's Invoices tab → "Issue Credit" → $ Amount, Outcome "Issue Store Credit", Reason → "Issue Credit".
@@ -167,12 +167,12 @@ test.describe('22 · What must not change', () => {
     const B = nm('BT-REG-4 Branch'), P = nm('BT-REG-4 Payer'); const b = await plain(s, B); const p = await plain(s, P); const W = await workOrderAt(s, b, await asset(s, b, 'BT-REG-4 Unit')); await billTo(s, W.id, p);
     const balance = async () => (norm(await page.locator('main').innerText()).match(/Balance:\s*(-?\$[\d,.]+)/) || [])[1];
     const credits = async () => (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('15.00'));
-    await tab(page, b, 'Invoices'); expect(await balance(), 'available credit $0.00').toBe('$0.00');                                          // step 1
-    await page.locator('button:visible').filter({ hasText: /Issue Credit/i }).first().click(); await page.waitForTimeout(2500); const d = dlg(page);   // step 2
+    await tab(page, b, 'Invoices'); expect(await balance(), 'available credit $0.00').toBe('$0.00'); await stepShot(page, 1);                                          // step 1
+    await page.locator('button:visible').filter({ hasText: /Issue Credit/i }).first().click(); await page.waitForTimeout(2500); const d = dlg(page); await stepShot(page, 2);   // step 2
     await d.locator('label').filter({ hasText: /Amount/ }).locator('input').first().fill('15.00'); await d.getByText(/Issue Store Credit/).first().click().catch(() => {}); await page.waitForTimeout(600);
     await d.locator('label').filter({ hasText: /Reason/ }).locator('input, textarea').first().fill('ZZAUTOTEST goodwill credit'); await d.locator('button:enabled').filter({ hasText: /^\s*Issue Credit\s*$/i }).last().click(); await page.waitForTimeout(5000);
     await expect(page.locator('.q-notification').filter({ hasText: /Credit issued/ }).first()).toBeAttached();
     await tab(page, b, 'Invoices'); expect(await balance(), 'available credit $15.00').toBe('-$15.00'); expect((await credits()).length).toBeGreaterThan(0);
-    await tab(page, p, 'Invoices'); expect(await balance(), "the payer's available credit is still $0.00").toBe('$0.00'); expect(await credits()).toHaveLength(0);   // step 3
+    await tab(page, p, 'Invoices'); expect(await balance(), "the payer's available credit is still $0.00").toBe('$0.00'); expect(await credits()).toHaveLength(0); await stepShot(page, 3);   // step 3
   });
 });

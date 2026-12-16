@@ -10,7 +10,7 @@
 //    category and its confirm button carries the same words as the menu item.
 //  - The Change Customer button is invisible until the card is hovered; the picker lists only customers that have a contact.
 //  - The Edit Customer window has no Cancel button — it is closed with its X (and an "Are you sure" confirm when something was typed).
-import { test, expect } from '../fixtures/test.js';
+import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, contact, asset, workOrderAt, partSale, billTo, approve, makeComplete, invoiceWO, call, nm , view } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, paysFor, menuItems, norm } from '../fixtures/ui.js';
 import type { Page } from 'playwright/test';
@@ -61,10 +61,10 @@ test.describe('23 · Internal and No Charge work orders', () => {
     const I = nm('BT-S15-1 Internal Shop'), F = nm('BT-S15-1 Fleet'); const i = await cust(s, I, { internal: true, unit: 'BT-S15-1 Shop Truck' }); const f = await cust(s, F, { unit: 'BT-S15-1 Unit' });
     const W1 = await workOrderAt(s, i.id, i.a!), W2 = await workOrderAt(s, f.id, f.a!);
     expect((await view(s, W1.id)).internal_category, 'precondition: the internal customer\'s work order is internal (read back)').toBeTruthy();
-    await openJob(page, W2.id); await expect(page.locator('body')).toContainText(F);                                                          // step 1
-    await expand(page); await expect(card(page)).toContainText('Authorizer'); await expect(BT(page)).toContainText(/This customer/i);          // step 2
-    await openJob(page, W1.id); await expect(page.locator('body')).toContainText(I);                                                          // step 3
-    await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To field on the internal work order').toBeFalsy();   // step 4
+    await openJob(page, W2.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                          // step 1
+    await expand(page); await expect(card(page)).toContainText('Authorizer'); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);          // step 2
+    await openJob(page, W1.id); await expect(page.locator('body')).toContainText(I); await stepShot(page, 3);                                                          // step 3
+    await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To field on the internal work order').toBeFalsy(); await stepShot(page, 4);   // step 4
   });
 
   for (const [cid, title, branchName, picked, defaultPayer] of [
@@ -74,37 +74,37 @@ test.describe('23 · Internal and No Charge work orders', () => {
     const Pk = nm(picked), D = defaultPayer ? nm(defaultPayer) : null, Bn = nm(branchName);
     const pk = await cust(s, Pk); const dp = D ? await cust(s, D) : null; const b = await cust(s, Bn, { unit: `${branchName.replace(/ (Fleet|Branch)$/, '')} Unit`, payer: dp?.id });
     const W = await workOrderAt(s, b.id, b.a!); await billTo(s, W.id, pk.id); await approve(s, W.id);
-    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Bn);                                                          // step 1
-    await expand(page); await expect(BT(page)).toContainText(Pk);                                                                              // step 2
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(Bn); await stepShot(page, 1);                                                          // step 1
+    await expand(page); await expect(BT(page)).toContainText(Pk); await stepShot(page, 2);                                                                              // step 2
     await convert(page, W.id, 'Convert to No Charge'); await expect(page.locator('body')).toContainText(/No Charge/i);   /* the status pill sits in the left card, outside <main>, on v26.50.2 */                        // step 3
     if (!D) { await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To on No Charge').toBeFalsy(); }   // step 4 (10000827)
-    await convert(page, W.id, 'Convert to Billable'); await expect(page.locator('main')).not.toContainText(/^\s*No Charge\s*$/);              // step 5 / 4
-    await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(D || /This customer/i); await expect(BT(page)).not.toContainText(Pk);   // step 6 / 5
+    await convert(page, W.id, 'Convert to Billable'); await expect(page.locator('main')).not.toContainText(/^\s*No Charge\s*$/); await stepShot(page, 5);              // step 5 / 4
+    await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(D || /This customer/i); await expect(BT(page)).not.toContainText(Pk); await stepShot(page, 6);   // step 6 / 5
   });
 
   test('10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829', async ({ s, page }) => {
     const F = nm('BT-S15-4 Fleet'), P = nm('BT-S15-4 Payer'), I = nm('BT-S15-4 Internal Shop'); const f = await cust(s, F, { unit: 'BT-S15-4 Unit' }); const p = await cust(s, P); await cust(s, I, { internal: true, withContact: true });
     const W = await workOrderAt(s, f.id, f.a!); await billTo(s, W.id, p.id); await approve(s, W.id);
-    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F);                                                           // step 1
-    await expand(page); await expect(BT(page)).toContainText(P);                                                                              // step 2
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                           // step 1
+    await expand(page); await expect(BT(page)).toContainText(P); await stepShot(page, 2);                                                                              // step 2
     await card(page).getByText(F).first().hover(); await page.waitForTimeout(800); await page.locator('[data-test-id=customer_card_change_action]').first().click({ force: true }); await page.waitForTimeout(2500);
-    const d = dlg(page); await expect(d).toBeVisible();                                                                                       // step 3
+    const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 3);                                                                                       // step 3
     const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(I); await page.waitForTimeout(2500);
     await page.locator('.q-menu:visible .q-item').filter({ hasText: I }).first().click(); await page.waitForTimeout(2000);
     const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await page.waitForTimeout(2000); const o = page.locator('.q-menu:visible .q-item').first(); if (await o.count()) { await o.click(); await page.waitForTimeout(1500); } else await page.keyboard.press('Escape'); }
-    await expect(cf).toContainText(I);                                                                                                         // step 4
-    await d.getByRole('button', { name: /update customer/i }).last().click(); await page.waitForTimeout(3500);                                // step 5
+    await expect(cf).toContainText(I); await stepShot(page, 4);                                                                                                         // step 4
+    await d.getByRole('button', { name: /update customer/i }).last().click(); await page.waitForTimeout(3500); await stepShot(page, 5);                                // step 5
     for (let i = 0; i < 2; i++) { const cfm = page.locator('.q-dialog:visible'); if (await cfm.count()) { await cfm.last().locator('button').filter({ hasText: /^\s*(Confirm|Yes|OK|Continue|Update|Update Customer)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3000); } }
     await openJob(page, W.id); await expect(card(page)).toContainText(I);
-    await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To after the change').toBeFalsy();   // step 6
+    await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To after the change').toBeFalsy(); await stepShot(page, 6);   // step 6
   });
 
   test('10000830 · An internal customer is never offered in the Bill To list @c10000830', async ({ s, page }) => {
     const key = nm('BT-S15-5'), F = `${key} Fleet`, P = `${key} Payer`, I = `${key} Internal Shop`; const f = await cust(s, F, { unit: 'BT-S15-5 Unit' }); await cust(s, P); await cust(s, I, { internal: true });
     const W = await workOrderAt(s, f.id, f.a!);
-    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F);                                                           // step 1
-    await expand(page); await expect(BT(page)).toContainText(/This customer/i);                                                               // step 2
-    await BT(page).click(); await page.waitForTimeout(1500); await BT(page).locator('input').fill(key); await page.waitForTimeout(2800);      // step 3
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                           // step 1
+    await expand(page); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                               // step 2
+    await BT(page).click(); await page.waitForTimeout(1500); await BT(page).locator('input').fill(key); await page.waitForTimeout(2800); await stepShot(page, 3);      // step 3
     const items = await menuItems(page); expect(items[0]).toContain(F); expect(items[0]).toMatch(/this customer/i);
     expect(items.some((t) => t.includes(P))).toBeTruthy(); expect(items.some((t) => t.includes(I)), 'internal customer not listed').toBeFalsy();
     await page.keyboard.press('Escape');
@@ -113,21 +113,21 @@ test.describe('23 · Internal and No Charge work orders', () => {
   test('10000831 · Billing a payer does not make a billable work order internal @c10000831', async ({ s, page }) => {
     const F = nm('BT-S15-6 Fleet'), P = nm('BT-S15-6 Payer'); const f = await cust(s, F, { unit: 'BT-S15-6 Unit' }); await cust(s, P);
     const W = await workOrderAt(s, f.id, f.a!); await approve(s, W.id);
-    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F);                                                           // step 1
-    await expand(page); await expect(BT(page)).toContainText(/This customer/i);                                                               // step 2
-    await pickBillTo(page, P); await expect(BT(page)).toContainText(P);                                                                        // step 3
-    await page.reload(); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F);                                // step 4
-    await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(P); await expect(card(page)).toContainText(F);   // step 5
+    await openJob(page, W.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                           // step 1
+    await expand(page); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                               // step 2
+    await pickBillTo(page, P); await expect(BT(page)).toContainText(P); await stepShot(page, 3);                                                                        // step 3
+    await page.reload(); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F); await stepShot(page, 4);                                // step 4
+    await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(P); await expect(card(page)).toContainText(F); await stepShot(page, 5);   // step 5
   });
 
   // The manual case carries "AUTOMATION: HOLD - runs only when Internal Work Orders ships with Bill To"; it ships together on this build (passed by hand 10 Dec).
   test('10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187', async ({ s, page }) => {
     const key = nm('BT-S15-7'), F = `${key} Fleet`, P = `${key} Payer`, I = `${key} Internal Shop`; const f = await cust(s, F); await cust(s, P); await cust(s, I, { internal: true });
-    await openCustomer(page, f.id); await expect(page.locator('main')).toContainText(F);                                                     // step 1
-    await openEdit(page); const bit = dlg(page).locator('label').filter({ hasText: /^\s*Bill Invoices To/ }).first(); await expect(bit).toContainText(/This customer/i);   // step 2
-    await bit.click(); await page.waitForTimeout(1500); await bit.locator('input').fill(key); await page.waitForTimeout(2800);                // step 3
+    await openCustomer(page, f.id); await expect(page.locator('main')).toContainText(F); await stepShot(page, 1);                                                     // step 1
+    await openEdit(page); const bit = dlg(page).locator('label').filter({ hasText: /^\s*Bill Invoices To/ }).first(); await expect(bit).toContainText(/This customer/i); await stepShot(page, 2);   // step 2
+    await bit.click(); await page.waitForTimeout(1500); await bit.locator('input').fill(key); await page.waitForTimeout(2800); await stepShot(page, 3);                // step 3
     const items = await menuItems(page); expect(items.some((t) => t.includes(P))).toBeTruthy(); expect(items.some((t) => t.includes(I)), 'internal customer not listed').toBeFalsy();
-    await page.keyboard.press('Escape'); await page.waitForTimeout(600); await closeX(page); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // step 4
+    await page.keyboard.press('Escape'); await page.waitForTimeout(600); await closeX(page); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 4);   // step 4
   });
 
   for (const [cid, title, kind] of [
@@ -141,26 +141,26 @@ test.describe('23 · Internal and No Charge work orders', () => {
     if (kind === 'default') await cust(s, F, { payer: p.id });
     else if (kind === 'ps') { const f = await cust(s, F, { withContact: true }); const J = await partSale(s, f.id); await billTo(s, J.id, p.id); job = { id: J.id, ps: true }; }
     else { const f = await cust(s, F, { unit: `${n} Unit` }); const W = await workOrderAt(s, f.id, f.a!); await billTo(s, W.id, p.id); if (kind === 'invoiced') { await makeComplete(s, W.id); await invoiceWO(s, W.id); } job = { id: W.id }; }
-    await openCustomer(page, p.id); await expect(page.locator('main')).toContainText(P);                                                     // step 1
+    await openCustomer(page, p.id); await expect(page.locator('main')).toContainText(P); await stepShot(page, 1);                                                     // step 1
     if (kind === 'default') await expect(paysFor(page).locator('xpath=..')).toContainText('1');
-    await openEdit(page); expect(await ticked(page), 'Internal customer not ticked').toBeFalsy();                                              // step 2
-    await intBox(page).click(); await page.waitForTimeout(1200); expect(await ticked(page)).toBeTruthy();                                      // step 3
-    await dlg(page).getByRole('button', { name: /^save$/i }).last().click(); await page.waitForTimeout(1500); const t = await toasts(page);  // step 4
+    await openEdit(page); expect(await ticked(page), 'Internal customer not ticked').toBeFalsy(); await stepShot(page, 2);                                              // step 2
+    await intBox(page).click(); await page.waitForTimeout(1200); expect(await ticked(page)).toBeTruthy(); await stepShot(page, 3);                                      // step 3
+    await dlg(page).getByRole('button', { name: /^save$/i }).last().click(); await page.waitForTimeout(1500); const t = await toasts(page); await stepShot(page, 4);  // step 4
     if (kind === 'invoiced') {
       expect(t).not.toMatch(/Bill To for other customers/); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
-      await openEdit(page); expect(await ticked(page), 'now internal').toBeTruthy(); await closeX(page); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // steps 5–6
-      await openJob(page, job!.id); await expect(page.locator('body')).toContainText(F); await expect(page.locator('body')).toContainText(/Invoiced|Paid/);   // step 7
-      await expand(page); await expect(BT(page)).toContainText(P);                                                                             // step 8
+      await openEdit(page); expect(await ticked(page), 'now internal').toBeTruthy(); await closeX(page); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 5);   // steps 5–6
+      await openJob(page, job!.id); await expect(page.locator('body')).toContainText(F); await expect(page.locator('body')).toContainText(/Invoiced|Paid/); await stepShot(page, 7);   // step 7
+      await expand(page); await expect(BT(page)).toContainText(P); await stepShot(page, 8);                                                                             // step 8
       return;
     }
     expect(t).toContain(refusal(P)); await expect(page.locator('.q-dialog:visible')).toHaveCount(1);
     await page.waitForTimeout(1500); await closeX(page).catch(() => {});
     if (kind === 'default') {
-      await openCustomer(page, p.id); await expect(paysFor(page).locator('xpath=..')).toContainText('1');                                     // step 5
-      await openEdit(page); expect(await ticked(page), 'not saved as internal').toBeFalsy(); await closeX(page);                               // step 6
+      await openCustomer(page, p.id); await expect(paysFor(page).locator('xpath=..')).toContainText('1'); await stepShot(page, 5);                                     // step 5
+      await openEdit(page); expect(await ticked(page), 'not saved as internal').toBeFalsy(); await closeX(page); await stepShot(page, 6);                               // step 6
       return;
     }
-    await openJob(page, job!.id, job!.ps); await expect(page.locator('body')).toContainText(F);                                               // step 5
-    await expand(page); await expect(BT(page)).toContainText(P);                                                                               // step 6
+    await openJob(page, job!.id, job!.ps); await expect(page.locator('body')).toContainText(F); await stepShot(page, 5);                                               // step 5
+    await expand(page); await expect(BT(page)).toContainText(P); await stepShot(page, 6);                                                                               // step 6
   });
 });
