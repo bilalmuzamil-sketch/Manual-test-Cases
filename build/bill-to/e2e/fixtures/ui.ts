@@ -48,7 +48,7 @@ export async function counterSale(s: Session): Promise<{ id: string; name: strin
 export async function settleAfterCreateInvoice(page: Page) {
   await page.waitForTimeout(2500);
   if (await page.locator('.q-dialog:visible').count()) { await page.reload(); await page.waitForTimeout(4500); }
-  const fin = page.locator('.q-tab', { hasText: 'Finance' }).first(); if (await fin.count()) { await fin.click().catch(() => {}); await page.waitForTimeout(4000); }
+  const fin = page.getByRole('tab', { name: /^\s*Finance/ }).first(); if (await fin.count()) { await fin.click().catch(() => {}); await page.waitForTimeout(4000); }
 }
 /** Save an Edit Customer / New Customer window. The Address fields are address-search boxes: typing opens a suggestion menu, and the FIRST
  *  Save click only closes that menu (nothing is saved — 08 run 15 Dec 2026). So: blur with Tab, click Save, and click once more if the window

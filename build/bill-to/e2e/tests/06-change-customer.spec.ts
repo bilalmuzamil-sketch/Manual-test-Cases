@@ -38,7 +38,7 @@ async function finish(q: Page, d: ReturnType<typeof dlg>) {
   return seen.filter(Boolean).join(' | ');
 }
 async function reverseOnFinance(q: Page) {
-  await q.locator('.q-tab', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(4000);
+  await q.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await q.waitForTimeout(4000);
   const kb = q.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
   for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await q.keyboard.press('Escape'); }
   expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const d = dlg(q); await expect(d).toBeVisible();                            // a window asks to confirm

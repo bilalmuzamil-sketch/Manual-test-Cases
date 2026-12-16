@@ -653,7 +653,7 @@ test.describe('24 · Design — how it looks', () => {
 
   test('10005429 · Design: Credit Hold banner shows on the work order Finance tab (design) @c10005429', async ({ s, page }) => {
     const { W } = await holdJob(s, 'BT-D-76'); await openJob(page, W.id); await expect(page.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first()).toBeVisible(); await stepShot(page, 1);   // step 1
-    const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 2);   // step 2
+    const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 2);   // step 2
     await expect(banner(page)).toBeVisible(); await expect(page.locator('button:visible', { hasText: 'Change Bill To' }).first()).toBeVisible(); expect(await below(banner(page), ci), 'under the Finance toolbar').toBeTruthy();
     for (const t of [/Add Deposit/, /Create Invoice/]) await expect(page.locator('button:visible').filter({ hasText: t }).first()).toBeVisible();
   });

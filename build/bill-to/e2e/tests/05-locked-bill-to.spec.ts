@@ -63,7 +63,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await open(page, J.id); await expect(body(page)).toContainText('Invoiced'); await stepShot(page, 1);                                                             // step 1
     await expect(BT(page)).toContainText(J.P); await readOnly(page); await stepShot(page, 2);                                                                         // step 2
     expect(await tip(page)).toContain(INV); await stepShot(page, 3);                                                                                                   // step 3
-    await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await expect(body(page)).toContainText(/Invoice/); await stepShot(page, 4);   // step 4
+    await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(body(page)).toContainText(/Invoice/); await stepShot(page, 4);   // step 4
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false; await stepShot(page, 5);                                                // step 5: the invoice's three dots → Reverse
     for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
     expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const d = dlg(page); await expect(d).toBeVisible();
@@ -116,7 +116,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await open(page, J.id); await expect(body(page)).toContainText(J.C); await stepShot(page, 1);                                                                     // step 1
     await expect(BT(page)).toContainText(J.P); await readOnly(page); await stepShot(page, 2);                                                                         // step 2
     expect(await tip(page)).toContain(`This work order has $25.50 in deposits from ${J.P}. Reverse them, change the Bill To, then take the deposits again under the new Bill To.`); await stepShot(page, 3);   // step 3
-    await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // step 4
+    await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // step 4
     await expect(body(page)).toContainText('$10.00'); await expect(body(page)).toContainText('$15.50');
     const rev = async (amt: string) => { await openCustomer(page, J.pid); await page.locator('.q-tab', { hasText: /Deposits/ }).first().click(); await page.waitForTimeout(4000);
       const row = page.locator('main tbody tr').filter({ hasText: amt }).first(); await row.locator('i, button').filter({ hasText: /^delete$/ }).first().click(); await page.waitForTimeout(2000);
@@ -137,7 +137,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
       await open(page, J.id); const p2 = await page.context().newPage(); await open(p2, J.id);
       await page.bringToFront(); await expect(BT(page)).toContainText(J.P); await stepShot(page, 1);                                                                  // step 1
       await p2.bringToFront(); await expect(body(p2)).toContainText(J.C); await stepShot(p2, 2);                                                                    // step 2
-      await p2.locator('.q-tab', { hasText: 'Finance' }).first().click(); await p2.waitForTimeout(4000); await stepShot(p2, 3);                                     // step 3
+      await p2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await p2.waitForTimeout(4000); await stepShot(p2, 3);                                     // step 3
       if (kind === 'invoice') { await p2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await p2.waitForTimeout(6000); expect((await view(s, J.id)).status).toMatch(/invoiced/i); }   // step 4
       else { await p2.locator('button:visible', { hasText: 'Add Deposit' }).first().click(); await p2.waitForTimeout(2500); const d = dlg(p2); await stepShot(p2, 4);                                                              // steps 4–7
         const pm = d.locator('label').filter({ hasText: /Payment Method/ }).first(); await pm.click(); await p2.waitForTimeout(1200); await p2.locator('.q-menu:visible .q-item').first().click(); await p2.waitForTimeout(800);
@@ -169,7 +169,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await page.locator(`text=${OLD}`).first().hover(); await page.waitForTimeout(800);
     await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);
     expect(await tip(page)).toContain(INV); await stepShot(page, 3);                                                                                                   // step 3
-    await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // steps 4–5
+    await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // steps 4–5
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }
     await dlg(page).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); expect((await view(s, W.id)).status).toMatch(/complete/i);
     await page.reload(); await page.waitForTimeout(5000);

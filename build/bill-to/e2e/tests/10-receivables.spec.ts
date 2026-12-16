@@ -91,7 +91,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await t2.reload(); await t2.waitForTimeout(5000); await expect(woBillTo(t2)).toContainText(P); expect(norm(await woBillTo(t2).innerText())).toContain('arrow_drop_down'); await stepShot(page, 4);   // step 4
     await woBillTo(t2).click(); await t2.waitForTimeout(1500); await woBillTo(t2).locator('input').fill(NP); await t2.waitForTimeout(2500); await t2.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await t2.waitForTimeout(2500);
     await expect(woBillTo(t2)).toContainText(NP); await stepShot(page, 5);                                                                                             // step 5
-    await t2.locator('.q-tab', { hasText: 'Finance' }).first().click(); await t2.waitForTimeout(4000); await t2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await t2.waitForTimeout(6000); await stepShot(page, 6);   // step 6
+    await t2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await t2.waitForTimeout(4000); await t2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await t2.waitForTimeout(6000); await stepShot(page, 6);   // step 6
     expect((await view(s, J.id)).status).toMatch(/invoiced/i); expect((await view(s, J.id)).bill_to_company_name).toBe(NP);
     await page.bringToFront(); await pickMethod(page, d); await stepShot(page, 7);                                                                                    // step 7
     const before = (await call(s, `/api/customer-account/list-unpaid-transaction?accountId=${(await view(s, J.id)).customer_account_id}&openOnly=true`)).j;
@@ -134,7 +134,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
       await openJob(page, J.id); await expect(page.locator('body')).toContainText(O); await expect(page.locator('body')).toContainText(/Invoiced/); await stepShot(page, 1);   // step 1
       await expect(woBillTo(page)).toContainText(BT1); expect(norm(await woBillTo(page).innerText())).not.toContain('arrow_drop_down'); await stepShot(page, 2);         // step 2: locked
       await page.locator(`text=${O}`).first().hover(); await page.waitForTimeout(800); await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);
-      await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 3);                                   // step 3
+      await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 3);                                   // step 3
       const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
       for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
       expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const cd = dlg(page); await expect(cd).toBeVisible();
@@ -200,7 +200,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
       await page.keyboard.press('Escape'); await page.waitForTimeout(5000); const row = async (n: string) => { const r = page.locator('tbody tr:visible, .q-tr:visible').filter({ hasText: n }).first(); return (await r.count()) ? norm(await r.innerText()) : ''; };
       return { b: await row(B), p: await row(P) }; };
     let r = await sbc(); expect(r.b, 'the branch shows sales of $300.00').toContain('$300.00'); expect(r.p === '' || !/\$[1-9][\d,]*\.\d\d/.test(r.p.replace(/\$0\.00/g, '')), 'the payer has no row, or $0.00').toBeTruthy(); await stepShot(page, 1);   // step 1
-    await openJob(page, w.id); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$300.00'); await stepShot(page, 2);   // step 2
+    await openJob(page, w.id); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$300.00'); await stepShot(page, 2);   // step 2
     expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i); await stepShot(page, 3);                                                                      // step 3
     await tab(page, p, 'Invoices'); expect((await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('40.00')).length, 'the $40.00 credit on the payer').toBeGreaterThan(0);
     r = await sbc(); expect(r.b, 'still $300.00: credits are not taken off sales').toContain('$300.00'); expect(r.p === '' || !/\$[1-9][\d,]*\.\d\d/.test(r.p.replace(/\$0\.00/g, '')), 'not counted against the payer').toBeTruthy(); await stepShot(page, 4);   // step 4

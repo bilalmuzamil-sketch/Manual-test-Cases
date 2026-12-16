@@ -9,7 +9,7 @@ import pdfParse from 'pdf-parse/lib/pdf-parse.js';
 import { openJob } from './ui.js';
 
 export async function openFinance(page: Page, id: string, partSale = false) {
-  await openJob(page, id, partSale); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000);
+  await openJob(page, id, partSale); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(5000);
 }
 /** Click `click` (default: the print icon on the page) and return the PDF it opens: { text, bytes }. */
 export type PdfItem = { str: string; x: number; y: number; page: number; w?: number };   // w = the text run's width (pdf.js), for overlap checks
