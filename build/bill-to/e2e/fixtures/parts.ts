@@ -7,6 +7,8 @@ import { call } from './api.js';
 import type { Session } from './boot.js';
 
 const used = new Set<string>();
+/** id of the part request addPart made last (16 Dec: a part sale's part is picked only after it is authorized on screen). */
+export let lastPartRequestId = '';
 async function stockPart(s: Session) {
   const r = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=200&search=filter');
   const L = (r.j?.data?.collection || []).filter((x: any) => x.part_type === 'inventory_part' && Number(x.quantity) >= 1 && x.binLocations?.some((b: any) => b.quantity >= 1) && !used.has(x.value));
@@ -48,7 +50,7 @@ export async function addPart(s: Session, woId: string, lineId: string, price: n
     delete body.binLocations; const r = await call(s, '/api/work-orders/part/make-request', body); if (r.status >= 300) throw new Error('add part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
     // An inventory part must be PICKED before the work order can complete, whatever the "Require picking" setting says
     // (api LineCompletableValidator). Pick it the way the completion wizard's Pick All does: POST work-orders/{id}/pick-inventory-parts { partRequestIds }.
-    const prId = r.j?.data?.id; if (!prId || !pick) return x.name as string;
+    const prId = r.j?.data?.id; lastPartRequestId = prId || ''; if (!prId || !pick) return x.name as string;
     const pk = await call(s, `/api/work-orders/${woId}/pick-inventory-parts`, { partRequestIds: [prId] }); if (pk.status < 300) return x.name as string;
     last = 'pick part: HTTP ' + pk.status + ' ' + JSON.stringify(pk.j).slice(0, 200);
     if (!/not available to pick/i.test(last)) throw new Error(last);

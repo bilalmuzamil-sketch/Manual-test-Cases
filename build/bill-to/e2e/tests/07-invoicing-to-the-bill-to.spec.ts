@@ -172,7 +172,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                         // step 1
     expect((await badges(page)).join(' ')).toMatch(/credit hold/i);
     await fin(page); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                                 // step 2
-    await expect(page.getByRole('textbox', { name: /Customer PO/ }).first()).toBeVisible(); expect(await depositOffered(page), 'Add Deposit is still offered').toBeTruthy(); await expect(ciBtn(page)).toBeDisabled();
+    await expect(page.getByRole('textbox', { name: /Customer PO/ }).first()).toBeVisible(); /* case v11 (QA lead 16 Dec 2026): Add Deposit is not expected on a Complete work order — ShopView offers it only while open */ await expect(ciBtn(page)).toBeDisabled();
     expect(await hoverTip(page, ciBtn(page))).toContain(HOLD(P));                                                                             // step 3
   });
 

@@ -500,3 +500,39 @@ any endpoint/ID not recorded here or in `CLAUDE.md`** — if only partly known, 
   - WO Board / Tech View suite — rerun on ANY environment in one command (2026-10-09)
   - Schedule drop-time on production vs QA, by location time zone (measured 12 Oct 2026, Rule 121)
 
+
+## HOW SHOPVIEW WORKS ON v26.50.x — Bill To QA sites, December 2026 (proven live 15–16 Dec 2026, sv12289/qb1)
+QA lead, 16 Dec 2026: *"save the learnings in your playbook … that should be a continuous process … I do not want you to be blocked on something you previously learned or already discovered."* Every bullet was observed on the site; the L-number holds the evidence. Read this before any probe on a v26.50 QA site.
+
+**Signing in and sharing the site**
+- One `sv_sso_session` serves Staging and every QA site; it lasted **~24 h** on 15–16 Dec (L0880). When it dies, every script says "Google session has expired" — swap in a spare the QA lead sent (`/tmp/qa-cookies/*-sso.txt`) and check **which file each tool reads**: btapi/run62 scripts read `qb1-sso.txt`; the e2e queue env `/tmp/claude-0/portal-env.sh` must read `sv12289-sso.txt` (it had pointed at `staging-sso.txt`).
+- **Two quick-login sessions as "admin" end each other.** A parallel worker or probe must wait for the running queue's DONE line (`/tmp/claude-0/q4.status`) before signing in, and vice versa (L0878).
+- **Background runs stop at 2 h** (Bash run_in_background limit). Chain them: a continuation script waits for the queue to exit and rebuilds the next queue from the run lines without a "<name> done" line (L0875).
+- **No sign-in needed to read how a screen is built:** download the site's public code (`/js/index.*.js` + its imports, ~1,300 files) and grep the component — used to compare the QA build with production (L0876).
+
+**Accounting Hub**
+- If an invoice "never reaches Accounting Hub", **probe the service first**: `node build/bill-to/run62/ah_probe.mjs` — `/api/accounting/invoices` 502 "The accounting service is currently unavailable." while `/api/customers` is 200 = the service is down, not the script and not Bill To (L0877).
+- 16 Dec cause (Dipesh): a QA redeploy went out **without the AccountingHub option**; he redeployed with it on. **Any QA redeploy can drop it again** — probe before every Accounting Hub verdict (SITE-FACTS).
+- Accounting Hub blocks Reverse on paid invoices; scripts that test the Reverse *window* hide it in their own browser only (`fixtures/ui.ts hideAccountingHub`, L0844).
+
+**Work order and part sale pages (v26.50.2)**
+- **The left card (number + status pills: Complete, Credit Hold, Over limit, No Charge, Invoiced, Paid) is OUTSIDE the `<main>` tag.** Read pills from the page body (`[role=status]`, with aria-label/title), never `main …` (L0878).
+- **Tabs (Lines, Parts, Finance…)**: click by `getByRole('tab', { name: /^Finance/ })` — `.q-tab:visible` misses the part sale page's tabs.
+- **"Add Deposit"** shows on the Finance tab only while a work order is **estimate / approved / in_progress / ready_for_review** — never once Complete. Same rule on production (InvoiceActionBar). Test C10000737 changed on the QA lead's say-so, 16 Dec.
+- **Saving New Part Sale opens the "Add Part" window by itself**; its backdrop blocks every click until closed.
+- **Parts on a WORK ORDER** go in "In stock" and pick (`POST work-orders/{id}/pick-inventory-parts {partRequestIds}`); a work order with an unpicked inventory part cannot complete ("All inventory and found parts must be picked…").
+- **Parts on a PART SALE go in "Quoted"** (API or the on-screen Add Part window alike — Parts tab shows **Authorize / Decline**). A Quoted part cannot be picked ("… is not available to pick."). **Tick it → Authorize → it shows "In stock" → pick it → picking COMPLETES the part sale by itself** (a later complete call answers "Complete work order cannot change its status again."). Screenshot: `build/bill-to/run62/ev/partsale-1216/` (L0882).
+- **Part Sale Credit (returned part)** needs ALL of: the part authorized + picked, the invoice's customer (the **Bill To**) on payment terms (Net 30) with room under its credit limit, and the invoice **charged to the account** ("Charge Account" button in the window Create Invoice opens). Otherwise Issue Credit opens with **"No parts on this invoice are available for credit."** (playbook part 044 §Z.4 had this since 11 Sep 2026 — search the playbook BEFORE probing; C10000778 cost hours because it was not recalled.)
+- **Stock a part yourself:** `POST /api/inventory/parts/create` with `catalog_part_id`, `part_number`, `description`, `category_id`, `quantity`, `cost`, `bins:[{id, quantity, isDefault}]`; bins come from `GET /api/inventory/bin-locations` → `data.binLocations[]`; a catalogue part already stocked here answers "… already exists at this location." → use an own ZZBT part number (`fixtures/parts.ts freshPart`).
+- **Payments tab → Delete** is two windows: a confirm, then **"Reason *"** whose Reverse button stays disabled until a reason is typed (L0874, L0878).
+- **Reverse warning window** buttons read "Open Payments" / "Close" (site-wide CSS `.q-btn .block{text-transform:capitalize}` beats `text-uppercase`; same on production) (L0876).
+
+**Customers, lists and reports**
+- **Contact names** are two cells (first / last) — a row's text is "BT-S12-7Contact"; match `/BT-S12-7\s*Contact/` (L0874).
+- **Saving a customer as internal** through `/api/customers/change` needs `internal:true` and a `default_internal_category_key` (from `/api/internal-work-orders/categories?list=internal`) — and read the work order's `internal_category` back; `fixtures/api.ts setCustomer` used to force internal off (L0878).
+- **Asset Work Orders tab** remembers the Status filter per user ("No work orders match these filters" = another test left "Imported" ticked); its chip reads "Status: …" while set; the Search button turns into a box once used (L0813, L0880).
+- **A/R Aging "Customer:" chip**: type each FULL customer name and tick it; the address then carries `customerIds=` (L0875). **Sales By Representative** has no Customer chip and folds invoices under each rep — press "Expand all representatives" first (L0878).
+- **Customer portal "Pay Now"** opens "Select a payment method" pre-filled with the amount owed (tax included) — compare with ShopView's invoice balance (L0875).
+
+**Card reader and portal refunds (16 Dec, L0879)**
+- The Stripe test reader charges the instant a deposit is sent; "do not tap yet" and an **Interac** card can both be done from the test browser (simulator settings), nothing changed on the servers. A greyed-out portal refund button can be the test payment account's negative refund balance — a normal test deposit tops it up.

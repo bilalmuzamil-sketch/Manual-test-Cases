@@ -160,14 +160,28 @@ test.describe('10 · Receivables follow the Bill To', () => {
   }
   test('10000778 · A credit for a returned part on a part sale goes to the Bill To @c10000778', async ({ s, page }) => {
     const api = await import('../fixtures/api.js'); const { addPart, issueCredit } = await import('../fixtures/parts.js');
-    const B = nm('BT-S10-3 Branch'), P = nm('BT-S10-3 Payer'); const b = await exemptCustomer(s, B); const p = await exemptCustomer(s, P);
+    // Part Sale Credits need the invoice CHARGED TO THE ACCOUNT of a customer on payment terms (playbook Z.4: otherwise Issue Credit says
+    // "No parts on this invoice are available for credit."). The Bill To's terms apply, so the payer is on Net 30 with room under its limit.
+    const B = nm('BT-S10-3 Branch'), P = nm('BT-S10-3 Payer'); const b = await exemptCustomer(s, B);
+    const NETX = { shop_supplies_charge: 0, credit_term: 'Net 30', credit_limit: 5000 }; const p = await customer(s, P, null, NETX); await setCustomer(s, p, P, NETX, EXEMPT);
     const PS = await api.partSale(s, b); await billTo(s, PS.id, p); await fixedLine(s, PS.id, '0.00'); const L = (await call(s, '/api/work-orders/lines/' + PS.id)).j?.data?.collection || [];
     // 16 Dec 2026: on a PART SALE a part request stays "Quoted" and is never picked (pick-inventory-parts → "not available to pick", even after Approve);
     // a work order's goes in "In stock" and picks (run62/pickprobe.mjs). So: add the part unpicked, complete, and create the invoice ON SCREEN as the
     // 10 Dec hand run did (crui.mjs) — then the invoice is the app's own and Issue Credit is offered.
-    await addPart(s, PS.id, L[0].line_id, 80, false); await api.completeLines(s, PS.id);   // completeLines, not makeComplete (that adds a $150 canned line)
+    await addPart(s, PS.id, L[0].line_id, 80, false);
+    // On a part sale the part goes in "Quoted" with Authorize / Decline buttons on the Parts tab (seen on screen 16 Dec, ev/partsale-1216) — authorize it
+    // the tester's way (tick it, Authorize); only then does it count as sold, so the invoice has a part to credit.
+    await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Parts/ }).first().click(); await page.waitForTimeout(3000);
+    await page.locator('main thead [role=checkbox], main thead .q-checkbox').first().click(); await page.waitForTimeout(800);
+    await page.getByRole('button', { name: /^Authorize$/ }).first().click(); await page.waitForTimeout(4000);
+    await expect(page.locator('main tbody [role=status]').filter({ hasText: /In stock/ }).first(), 'the authorized part shows In stock').toBeVisible();
+    { const prts = await import('../fixtures/parts.js'); const pk = await call(s, `/api/work-orders/${PS.id}/pick-inventory-parts`, { partRequestIds: [prts.lastPartRequestId] });
+      expect(pk.status, 'the authorized part picks: ' + JSON.stringify(pk.j).slice(0, 160)).toBeLessThan(300); }
+    if (!/complete/i.test(String((await view(s, PS.id)).status))) await api.completeLines(s, PS.id);   // picking already completes a part sale; completeLines, not makeComplete (that adds a $150 canned line)
     await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000);
-    await page.locator('button:visible', { hasText: /Create Invoice/i }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);
+    await page.locator('button:visible', { hasText: /Create Invoice/i }).first().click(); await page.waitForTimeout(5000);
+    const charge = page.locator('.q-dialog:visible button', { hasText: /Charge Account/ }).first(); await expect(charge, 'the payment window offers Charge Account (payer on Net 30)').toBeVisible({ timeout: 15000 }); await charge.click(); await page.waitForTimeout(3000);
+    await settleAfterCreateInvoice(page);
     const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
     await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$80.00');   // step 1
     expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i);                                                                      // step 2
