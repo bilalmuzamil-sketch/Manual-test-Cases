@@ -1,0 +1,18 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 13:09 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An online deposit refunded after the Bill To changed emails only the shop.
+- Step 1: The Finance tab shows no deposit. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The "Create Deposit" window opens. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: "Deposit Amount" shows $25.00. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 4: The customer portal opens in a new tab with the "Collect a deposit" window for work order BT-S16-14, "Billed to" "BT-S16-14 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 5: The "Continue to checkout" button shows. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 6: The checkout for $25.00 opens, marked "Sandbox". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 7: The card form is filled in. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 8: The "3D Secure 2 Test Page" window opens with the buttons "FAIL" and "COMPLETE"; the payment has not gone through yet. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 9: The work order shows "Bill To" "BT-S16-14 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 10: The "Bill To" field reads "BT-S16-14 New Payer". It is not locked, because no deposit is recorded yet. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 11: The payment is taken, then refunded automatically, because the Bill To changed before the payment went through. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 11: The portal shows the message "This work order is now billed to another customer. Contact the shop." → Verified (Screenshot 1, the screen at the end of the test)
+- Step 12: No $25.00 deposit is recorded on work order BT-S16-14. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 13: The shop's mailbox has the refund email for the $25.00 deposit. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 13: "BT-S16-14 Fleet Contact" gets no refund email and no deposit email, because a deposit collected in the portal is not linked to a customer contact. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 13: Neither mailbox has a "payment received" email. → Verified (Screenshot 1, the screen at the end of the test)

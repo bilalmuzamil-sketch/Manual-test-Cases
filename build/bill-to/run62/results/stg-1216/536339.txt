@@ -1,0 +1,4 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 13:05 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Portal: the work's customer sees a deposit without its reference number or memo.
+- Step 1: The portal opens for "BT-S16-9 Fleet Contact". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The deposit shows its amount ($20.00), date, method (Check) and status. Its reference number "CHK-1609" and memo "ZZ deposit memo 1609" are not shown anywhere on the page. Source: Bill To PRD v32 (Confluence page 1003585538, 11 Dec 2026), S16-R2a: "On a deposit, the customer's portal contacts see the amount, date, method and status, never the reference number or memo." → Verified (Screenshot 1, the screen at the end of the test)
