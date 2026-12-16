@@ -18,15 +18,20 @@ const rowsOf = (j: any): any[] => { const d = j?.data ?? j; return Array.isArray
 /** 16 Dec 2026: a FRESH inventory part at this location with stock in one bin — POST /api/inventory/parts/create honours `bins`
  *  (build/BLOCKED-sv9315-multibin-part.md, RESOLVED; probe97_createpart.mjs). Used when every listed part refuses the pick. Returns its option row. */
 async function freshPart(s: Session) {
-  const bins = rowsOf((await call(s, '/api/inventory/bin-locations')).j); const bin = bins[0]; if (!bin) throw new Error('no bin location at this shop');
-  let cat = rowsOf((await call(s, '/api/inventory/categories')).j)[0]; if (!cat) cat = rowsOf((await call(s, '/api/parts-catalogue/categories-list')).j)[0];
-  const src = rowsOf((await call(s, '/api/parts-catalogue/catalogue-parts-that-are-not-on-location?pagination[rowsPerPage]=5&pagination[page]=1')).j)[0];
+  // shapes read on the QA site 16 Dec 2026 (run62/binprobe*.mjs): bin-locations → data.binLocations[]; categories → data.collection[{value,label}];
+  // a not-yet-stocked catalogue part comes from the Add Part options list itself (part_type "catalogue_part": value, part_number, category).
+  const bj = (await call(s, '/api/inventory/bin-locations')).j; const bins: any[] = bj?.data?.binLocations || rowsOf(bj); const bin = bins.find((b) => b.isDefault) || bins[0];
+  if (!bin) throw new Error('no bin location at this shop');
+  const opts = (await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=200&search=filter')).j?.data?.collection || [];
+  const src = opts.find((x: any) => x.part_type === 'catalogue_part' && !used.has(x.value));
+  const cat = src?.category || rowsOf((await call(s, '/api/inventory/categories')).j)[0]?.value;
   if (!cat || !src) throw new Error('fresh part: no category or catalogue part to stock');
-  const pn = src.partNumber || src.part_number; const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value || src.id, category_id: cat.value || cat.id, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id || bin.value, quantity: 5, isDefault: true }] });
+  used.add(src.value); const pn = src.part_number;
+  const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value, category_id: cat, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id, quantity: 5, isDefault: true }] });
   if (r.status >= 300) throw new Error('fresh part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
   const o = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=25&search=' + encodeURIComponent(pn));
-  const x = (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part' && (y.partNumber || y.part_number || y.name || '').toString().includes(pn)) || (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part');
-  if (!x) throw new Error('fresh part ' + pn + ' created but not offered'); used.add(x.value); return x;
+  const x = (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part' && y.part_number === pn);
+  if (!x) throw new Error('fresh part ' + pn + ' created but not offered as an inventory part'); used.add(x.value); return x;
 }
 /** One inventory part on `lineId` of job `woId`, sold at a fixed `price`. */
 export async function addPart(s: Session, woId: string, lineId: string, price: number, pick = true) {
