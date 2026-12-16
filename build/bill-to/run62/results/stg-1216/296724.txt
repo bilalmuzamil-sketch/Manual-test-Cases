@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:38 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A batch invoice gives only the invoice billed to someone else a Customer block.
+- Step 1: The customer page of "BT-S8-8 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Invoices tab lists both invoices. → Verified (Screenshot 2)
+- Step 3: Work order BT-S8-8-1's invoice is ticked. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: Work order BT-S8-8-2's invoice is ticked. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 5: Work order BT-S8-8-1's page reads, left to right: "Customer" with "BT-S8-8 Customer" and its address, left aligned; "Bill To" with "BT-S8-8 Payer", its text centered; "Remit Payment To" with Location A's Remit To details, right aligned. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 5: Work order BT-S8-8-2's page has no Customer block: its "Bill To" block names "BT-S8-8 Payer", with "Remit Payment To" on the right. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 5: On both pages the right-hand heading reads "Remit Payment To", not "Remit payment to". → Verified (Screenshot 3, the screen at the end of the test)
