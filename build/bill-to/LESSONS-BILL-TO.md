@@ -26,6 +26,7 @@ QA lead, 16 Dec 2026: *"Save in your learning everything you did for bill to tes
 | 15 Dec | Playwright suite built (`build/bill-to/e2e`), run in queues on the QA site; screen changes on v26.50.x fixed script by script | L0852–L0854, L0856–L0858, L0865–L0867, L0870, L0871, L0873–L0876 |
 | 15 Dec | Portal fixes SV-14101/14102/14105 retested; core outage test with Nemanja; SV-14105 closed with the new "never edit an earlier QA comment" rule; SV-14205 refund emails passed | L0859–L0861, L0868, L0869, L0872 |
 | 15–16 Dec | Accounting Hub service down on the QA site (a redeploy had dropped the option) — found by probe, confirmed by Dipesh | L0877 |
+| 16 Dec | QA site destroyed, Bill To on Staging (v26.50.2-abda213); same sign-in works; suite runs on Staging with BT_APP + BT_WORKPLACE; /api/auth/me is 404 there | L0883 |
 | 16 Dec | Three new portal refund tests passed (card reader "do not tap yet", Interac card); 17 failing scripts fixed to 224 of 225; C10000737's Expected changed on the QA lead's "A"; the part-sale credit chain re-learned from the playbook | L0878–L0882 |
 
 ---

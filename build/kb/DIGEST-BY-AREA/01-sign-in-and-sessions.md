@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (86)
+## Facts (87)
 
+- Bill To moved to Staging: QA site destroyed, the same sign-in works, the suite runs with two variables; /api/auth/me is 404 on Staging · Staging v26.50.2-abda213 (bash build/bill-to/stg/billto_on_staging.sh → bill-to-options=1 pays-for=1); sv12289 no longer answers, qb1 serves a stale page. (L0883 · 2026-12-16)
 - Reading a style question from the public app code (no sign-in, no session clash) · Code evidence is not an on-screen production observation (Rule 143); use it to decide whether a production screen check is worth it, never as the screenshot. (L0876 · 2026-12-15)
 - A saved QuickBooks session can look alive when it is not; check for the Intuit sign-in page · Judge a QuickBooks session by the page URL, never by that cookie; a fresh export from the QA lead is the only fix (no password is ever typed). (L0822 · 2026-12-11)
 - The QA sign-in from 18:10 UTC was still valid at 23:42 UTC · The "~23:40" end time was an estimate, and the saved cookies carry no expiry; judge only by signin_check.mjs, and say "estimate" whenever an end time is given to the QA lead. (L0818 · 2026-12-10)

@@ -68,7 +68,9 @@ async function createRole(page: Page, name: string, off: string[]) {
 /** The staff member for `key`, making the role and the staff member first when this site does not have them yet. Returns the staff row. */
 export async function ensureRoleUser(s: Session, key: RoleKey): Promise<any> {
   const u = ROLE_USERS[key]; let row = await findStaff(s, u.email); if (row) return row;
-  const me = (await call(s, '/api/auth/me')).j?.data; const org = me?.organization_id || me?.details?.organization_id || me?.organization?.id;
+  const me = (await call(s, '/api/auth/me')).j?.data; let org = me?.organization_id || me?.details?.organization_id || me?.organization?.id;
+  // Staging (v26.50.2-abda213, 16 Dec 2026) answers /api/auth/me with 404 — read the organisation from the locations list instead
+  if (!org) org = coll((await call(s, '/api/workplaces?per_page=5')).j?.data)[0]?.organization_id;
   const roles = async () => coll((await call(s, `/api/organizations/${org}/roles?pagination[rowsPerPage]=200`)).j?.data);
   let role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role);
   if (!role) { await createRole(s.page, u.role, [...u.off]); role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role); }

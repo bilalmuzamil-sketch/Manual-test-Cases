@@ -1754,3 +1754,10 @@
 - C10000778 script now passes (10-receivables: payer NETX, authorize on screen, pick, Create Invoice → Charge Account, Issue Credit).
 - C10000737 Expected changed on the QA lead's "A" (16 Dec, 114(c)): Step 2 no longer lists "Add Deposit"; dated note + last-checked line added; run 62 item 296695 updated to case v11; script passes. Before/after JSON: build/bill-to/run62/case-edits-1216/.
 - QA lead 16 Dec: save how-ShopView-works learnings in the playbook continuously, without being asked, retrievable by any session → playbook § "HOW SHOPVIEW WORKS ON v26.50.x" + KNOWLEDGE-MAP row; keep adding to it in the same pass as each discovery.
+
+## L0883 — 2026-12-16 — Bill To moved to Staging: QA site destroyed, the same sign-in works, the suite runs with two variables; /api/auth/me is 404 on Staging
+- QA lead 16 Dec: Bill To deployed to Staging, QA environment destroyed → test every run-62 test on Staging. Staging v26.50.2-abda213 (`bash build/bill-to/stg/billto_on_staging.sh` → bill-to-options=1 pays-for=1); sv12289 no longer answers, qb1 serves a stale page.
+- Sign-in: the same `sv_sso_session` that opened the QA sites opens Staging (quick-login 200, `/api/auth/me/fe-permissions` 200); the 15 Dec Staging value had expired (quick-login 401). Copied to `/tmp/qa-cookies/staging-sso.txt`.
+- Playwright suite on Staging: `BT_APP=https://app.staging.shopview.com BT_WORKPLACE="Staging Lethbridge"` (API host derived app.→api.). Section 01: 12 of 14 passed at once.
+- **Staging answers `GET /api/auth/me` with 404** (the QA site answered it). Anything that read the organisation from it fails — `fixtures/roles.ts` could not list/create roles ("could not make the role ZZ BT NoAPAR"). Fix: take `organization_id` from `/api/workplaces` (any location row). Use `/api/auth/me/fe-permissions` to test the sign-in.
+- Before-values for the 21 "Staging -" tests: `build/bill-to/stg/BEFORE-VALUES-STAGING.md`. Lessons digest: `build/bill-to/LESSONS-BILL-TO.md`.
