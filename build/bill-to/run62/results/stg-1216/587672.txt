@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 19:28 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The work order is priced on the customer's tier, never the Bill To's.
+- Step 1: The work order is for "BT-S7-3 Work" and the "Bill To" reads "This Customer". → Verified (Screenshot 1)
+- Step 2: The Sell Price is $20.00 (the Default tier's 300% markup on $5.00), and on the Parts tab ZZ-TIER-1 shows Sell Price $20.00, Priced by "Default". → Verified (Screenshot 2)
+- Step 3: The "Bill To" reads "BT-S7-3 Payer". → Verified (Screenshot 3)
+- Step 4: ZZ-TIER-1 still shows Sell Price $20.00, Priced by "Default": changing the Bill To did not change its price. → Verified (Screenshot 4)
+- Step 5: The Sell Price is $20.00 and ZZ-TIER-2 shows Priced by "Default": the part is priced on the customer's tier, not the Bill To's ($5.50). Source: Bill To PRD v33 (Confluence page 1003585538, 14 Dec 2026), S7-R3: "Pricing, tax, discounts, fees and shop supplies are the customer's; changing the Bill To never changes the total." Product owner (Chris Ward, PRD comment 1078034436, 14 Dec 2026): "On the Slack question: the work order uses the customer's pricing tier, never the Bill To's (S7-R3)." → Verified (Screenshot 5)
+- Step 6: The Sell Price is $5.50: the second tier really prices differently, so the $20.00 above comes from the customer's tier. → Verified (Screenshot 6)
