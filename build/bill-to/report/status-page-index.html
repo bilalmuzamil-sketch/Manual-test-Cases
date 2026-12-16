@@ -110,8 +110,8 @@
         <p class="sub">The tests that compare records made before Bill To reached Staging with the same records now. Their results are in the Release-day checks section further down.</p>
       </div>
       <div class="stage" id="stage-3">
-        <div class="sh"><h3>Part 3 · Sections 1 to 5 again, with pictures</h3><span class="cnt"><b data-draw="s3-done" data-source="stageSummary" data-field="done" data-where="stage_order=3">—</b> of <span data-draw="s3-total" data-source="stageSummary" data-field="total" data-where="stage_order=3">—</span> sections finished</span></div>
-        <p class="sub">The same tests as in Part 1, run again so every result has a picture of each step. One test from Change Customer is rerun with them.</p>
+        <div class="sh"><h3>Part 3 · Sections 1 to 5 again with pictures, then follow-up checks</h3><span class="cnt"><b data-draw="s3-done" data-source="stageSummary" data-field="done" data-where="stage_order=3">—</b> of <span data-draw="s3-total" data-source="stageSummary" data-field="total" data-where="stage_order=3">—</span> steps finished</span></div>
+        <p class="sub">The tests of sections 1 to 5 from Part 1, run again so every result has a picture of each step. After them come follow-up checks: a few tests from other sections run again, for example after something was put right on Staging or to use another shop's records. The list can grow while the run goes on.</p>
         <div class="tw"><table data-source="progress" data-row-key="step">
           <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
           <tbody data-draw="stage-3"></tbody>
@@ -228,7 +228,7 @@
   const SCLS = {done: 's-pass', running: 's-block', waiting: 's-todo'};
   num('s2-state', 'progress', (rows) => STATUS[(rows.find((r) => r.step === '2-rd') || {}).status] || '—');
   num('now-sec', 'progressNow', (r) => r.length ? r[0].section : '—');
-  num('now-stage', 'progressNow', (r) => !r.length ? '—' : String(r[0].stage_order) === '1' ? 'Part 1, section ' + r[0].section_no : String(r[0].stage_order) === '3' ? 'Part 3, section ' + parseInt(r[0].section_no, 10) : 'Part 2');
+  num('now-stage', 'progressNow', (r) => !r.length ? '—' : String(r[0].stage_order) === '1' ? 'Part 1, section ' + r[0].section_no : String(r[0].stage_order) === '3' ? (r[0].section_no ? 'Part 3, section ' + parseInt(r[0].section_no, 10) : 'Part 3, follow-up checks') : 'Part 2');
   num('now-since', 'progressNow', (r) => { const d = r.length && window.btTime(r[0].started_at); return d ? fmtT(d) : '—'; });
   dash.draw('now-switch', (el) => {
     const d = dash.data('progress'); if (d.status !== 'ok') return;
