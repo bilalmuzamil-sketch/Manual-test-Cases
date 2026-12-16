@@ -28,7 +28,10 @@ async function freshPart(s: Session) {
   for (const src of cands) { used.add(src.value); const cat = src.category || rowsOf((await call(s, '/api/inventory/categories')).j)[0]?.value; if (!cat) continue;
     const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value, part_number: src.part_number, description: src.name, name: src.name, category_id: cat, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id, quantity: 5, isDefault: true }] });
     if (r.status < 300) { pn = src.part_number; break; } err = JSON.stringify(r.j).slice(0, 200); if (!/already exists/i.test(err)) throw new Error('fresh part: HTTP ' + r.status + ' ' + err); }
-  if (!pn) throw new Error('fresh part: no catalogue part could be stocked (' + err + ')');
+  if (!pn) {   // every catalogue part offered is already stocked here — create a ZZAUTOTEST part of our own (no catalogue link)
+    const own = 'ZZBT' + Date.now().toString().slice(-8); const cat = rowsOf((await call(s, '/api/inventory/categories')).j)[0]?.value;
+    const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: null, part_number: own, description: 'ZZAUTOTEST Bill To part', name: 'ZZAUTOTEST Bill To part', category_id: cat, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id, quantity: 5, isDefault: true }] });
+    if (r.status >= 300) throw new Error('fresh part: no catalogue part could be stocked (' + err + '); own part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200)); pn = own; }
   const o = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=25&search=' + encodeURIComponent(pn));
   const x = (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part' && y.part_number === pn);
   if (!x) throw new Error('fresh part ' + pn + ' created but not offered as an inventory part'); used.add(x.value); return x;

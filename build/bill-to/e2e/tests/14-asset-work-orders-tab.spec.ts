@@ -11,7 +11,7 @@ import type { Page } from 'playwright/test';
 
 async function tab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);
   // L0813: the tab REMEMBERS the Status filter per user (another test leaves "Imported" ticked → "No work orders match these filters") — untick it the tester's way
-  if (/status=[^&]*imported/i.test(q.url())) { await q.locator('main').getByRole('button', { name: 'Status', exact: true }).first().click(); await q.waitForTimeout(1500);
+  if (/status=[^&]*imported/i.test(q.url())) { await q.locator('main').getByRole('button', { name: /^Status/ }).first().click();   /* the chip reads "Status: …" while a filter is set */ await q.waitForTimeout(1500);
     await q.locator('.q-menu:visible').last().getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await q.mouse.click(1000, 700); await q.waitForTimeout(3500); } }
 const rows = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
 const heads = (q: Page) => q.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim()));
@@ -23,7 +23,7 @@ async function statusImported(q: Page) { await q.locator('main').getByText(/Stat
 const chipDisabled = (q: Page) => chip(q).evaluate((e) => { let x: HTMLElement | null = e as HTMLElement; for (let i = 0; i < 5 && x; i++) { if (x.getAttribute('aria-disabled') === 'true' || /disabled/.test(x.className)) return true; x = x.parentElement; } return false; });
 // 15 Dec 2026: the search box now sits behind a "Search" button and the Customer options are checkboxes (role=checkbox, first = "All customers")
 // The buttons carry icon ligatures in their text ("searchSearch", "addNew"), so they are found by accessible name, not by text.
-async function toolbarOneLine(q: Page) { const m = q.locator('main'); const ls = [m.getByRole('button', { name: 'Search', exact: true }).or(m.getByRole('textbox', { name: /search/i })).first(),   /* the Search button turns into the box once used */ m.getByRole('button', { name: 'Status', exact: true }).first(), m.getByRole('button', { name: /^Customer:/ }).first(), m.getByRole('button', { name: 'New', exact: true }).first()];
+async function toolbarOneLine(q: Page) { const m = q.locator('main'); const ls = [m.getByRole('button', { name: 'Search', exact: true }).or(m.getByRole('textbox', { name: /search/i })).first(),   /* the Search button turns into the box once used */ m.getByRole('button', { name: /^Status/ }).first(), m.getByRole('button', { name: /^Customer:/ }).first(), m.getByRole('button', { name: 'New', exact: true }).first()];
   const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
 /** An asset first owned by `prev` (one work order), then moved to `owner` (one newer work order). */
 async function history(s: any, prev: string, owner: string, unit: string, payer?: string) {
