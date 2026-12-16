@@ -1,0 +1,13 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 11:34 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: After Remove As Default Bill To, deleting again removes the payer.
+- Step 1: The card shows a "Pays for" counter showing 1. → Verified (Screenshot 1)
+- Step 2: Edit Customer opens and "Delete" is offered. → Verified (Screenshot 2)
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete". → Verified (Screenshot 3, the screen at step 5)
+- Step 4: The "Delete Customer" window reads "This customer is the default Bill To for BT-S12-3 Branch. Remove it from that customer first." → Verified (Screenshot 3, the screen at step 5)
+- Step 5: A window titled "Remove as default Bill To" reads "Remove BT-S12-3 Payer as the default Bill To for 1 customer? Open work orders keep their Bill To." with the buttons "Cancel" and "Remove", in that order from left to right. → Verified (Screenshot 3)
+- Step 6: The window closes and the delete "Confirmation" window shows again. → Verified (Screenshot 4)
+- Step 7: The customer is deleted and no "Delete Customer" window opens. → Verified (Screenshot 5)
+- Step 8: The Customers list opens. → Verified (Screenshot 6)
+- Step 9: No customer named "BT-S12-3 Payer" is found. → Verified (Screenshot 7, the screen at step 11)
+- Step 10: "BT-S12-3 Branch" is found, so the search works. → Verified (Screenshot 7, the screen at step 11)
+- Step 11: The card shows its Contacts and Assets counters and no "Bill Invoices To" line: it bills itself. → Verified (Screenshot 7)
