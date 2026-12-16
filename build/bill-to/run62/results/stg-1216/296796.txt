@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 11:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Long names stay in their asset tab cells and nothing moves sideways.
+- Step 1: A "Bill To" column shows after Customer. Each long name stays inside its own Bill To cell: no part of it covers the next column or the row under it. → Verified (Screenshot 1)
+- Step 1: The symbols customer's name shows exactly as saved: the & " ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes. → Verified (Screenshot 1)
+- Step 2: You have a picture of where each heading and button sits. → Verified (Screenshot 2)
+- Step 3: The panel lists all four customers. Each long name stays inside its own row and does not cover the row under it; every row's tick box is fully visible; the symbols customer's name shows exactly as saved. → Verified (Screenshot 3)
+- Step 3: No long name covers the next column (QA lead decision, 11 Dec 2026: column headings may shift when the list gets shorter or longer, as they do on production; the check is that no name covers the next column.) → Verified (Screenshot 3)
+- Step 4: Only "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is ticked; the rows above and below it stay unticked. The chip reads "Customer:" and the start of that name, shortened with "...". → Verified (Screenshot 4)
+- Step 5: Only the work order billed to "BT-S14-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest" is listed. The search box, Status, the Customer chip and New sit on one line with New fully visible; no long name covers the next column. → Verified (Screenshot 5)
+- Step 6: The "Customer" chip is disabled and reads "Customer: All customers"; nothing covers the next column. → Verified (Screenshot 6)

@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 11:47 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Customer chip lists customers and Bill Tos A to Z and filters by either.
+- Step 1: Work order BT-S14-2-1 and work order BT-S14-2-2 are listed. A "Bill To" column sits right after Customer: work order BT-S14-2-2 reads "BT-S14-2 Alder Payer" and work order BT-S14-2-1's Bill To cell is blank. → Verified (Screenshot 1)
+- Step 2: A panel opens under the chip: "All customers" ticked first, then the line "All customers are included. Pick one or more to narrow.", then "BT-S14-2 Alder Payer", "BT-S14-2 Mesa Owner", "BT-S14-2 Zinnia Previous Owner" in that A to Z order. "BT-S14-2 Alder Payer" is listed although it is only a Bill To. → Verified (Screenshot 2)
+- Step 2: No search box shows (3 customer options). → Verified (Screenshot 2)
+- Step 3: "BT-S14-2 Alder Payer" is ticked and the panel shows "1 selected"; the chip reads "Customer:" and the start of "BT-S14-2 Alder Payer" (shortened with "..." if it does not fit). → Verified (Screenshot 3)
+- Step 4: The panel closes and only work order BT-S14-2-2 is listed ("BT-S14-2 Alder Payer" is its Bill To): 1 row. Work order BT-S14-2-1 is not listed. → Verified (Screenshot 4)
+- Step 5: The panel opens with "BT-S14-2 Alder Payer" ticked. → Verified (Screenshot 5)
+- Step 6: "BT-S14-2 Zinnia Previous Owner" is ticked as well as "BT-S14-2 Alder Payer". → Verified (Screenshot 6)
+- Step 7: Work order BT-S14-2-1 (its customer is "BT-S14-2 Zinnia Previous Owner") and work order BT-S14-2-2 (its Bill To is "BT-S14-2 Alder Payer") are both listed: 2 rows. → Verified (Screenshot 7)
