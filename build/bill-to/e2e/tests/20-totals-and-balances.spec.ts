@@ -26,7 +26,7 @@ async function aging(page: Page, names: string[]) {   // narrow with the report'
   await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
   let n = 0;
   for (const name of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(name, { delay: 30 }); await page.waitForTimeout(3500);
-    const o = m.locator('[role=checkbox], .filter-panel__option, label, .q-item').filter({ hasText: name }).first(); if (await o.count()) { await o.click(); n++; }   // q-checkbox DIVs on Staging (16 Dec) await page.waitForTimeout(800); }
+    const o = m.locator('[role=checkbox], .filter-panel__option, label, .q-item').filter({ hasText: name }).first(); if (await o.count()) { await o.click(); n++; } await page.waitForTimeout(800); }   // q-checkbox DIVs on Staging (16 Dec)
   await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
   expect(page.url(), `the Customer filter took (${n} of ${names.length} customers ticked)`).toContain('customerIds='); }
 const agingRow = (page: Page, name: string) => page.locator('main tbody tr:visible').filter({ hasText: name }).first();
