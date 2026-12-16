@@ -258,6 +258,38 @@ test.describe('Bill To release day on Staging', () => {
     await openFinance(page, id); await toSummary(page); const v3 = await view(s, id); F(I, 's9', { toasts: t9, balance: v3.invoice_balance, summary: summary(await mainText(page)) }); await shot(page, I, 's9-finance-paid');
     for (const [k, nm] of [['s10', O], ['s11', N]] as const) { const c = (await custId(s, nm))!; await tab(page, c, 'Payments'); F(I, k, { heads: await heads(page), rows: (await tableRows(page)).slice(0, 10) }); await shot(page, I, `${k}-payments-${k === 's10' ? 'original' : 'new'}`); } }); });
 
+  // 16 Dec 2026: case 10005484 v5 (QA lead: rewrite like the 10 Dec invoiced-Change-Customer tests) — reverse first, Change Customer, invoice again, pay.
+  test('i309188v5 · reverse, Change Customer, invoice again; the new customer pays @i309188v5', async ({ s, page }) => { const I = 'i309188v5'; await guard(I, page, async () => {
+    const O = 'Test-SV-12289 BT-REL-12 Original', N = 'Test-SV-12289 BT-REL-12 New';
+    const id = (await woId(s, 'S2-43587'))!; const v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, balance: v.invoice_balance });
+    if (!/invoiced/i.test(String(v.status)) || v.company_name !== O) { F(I, 'stop', 'precondition not met (not Invoiced for the Original) — nothing done'); return; }
+    await openJob(page, id); F(I, 's1', (await mainText(page)).slice(0, 220)); await openFinance(page, id); await toSummary(page); F(I, 's1fin', summary(await mainText(page))); await shot(page, I, 's1-invoiced-finance');
+    await openJob(page, id); await hoverCard(page, O); F(I, 's2', { changeCustomerButtons: await changeBtn(page).count(), billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's2-card-no-change');
+    await openFinance(page, id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
+    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
+    F(I, 's3found', found); if (!found) return; await page.waitForTimeout(1500); const rd = dlg(page); F(I, 's3', norm(await rd.innerText()).slice(0, 400)); await shot(page, I, 's3-confirm-reverse');
+    await rd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(6000); const v4 = await view(s, id);
+    await openJob(page, id); F(I, 's4', { status: v4.status, billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's4-complete-unlocked');
+    await hoverCard(page, O); await changeBtn(page).click(); await page.waitForTimeout(2500); const d = dlg(page); F(I, 's5', norm(await d.innerText()).slice(0, 400)); await shot(page, I, 's5-change-window');
+    const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(N); await page.waitForTimeout(2500);
+    await page.locator('.q-menu:visible .q-item').filter({ hasText: N }).first().click(); await page.waitForTimeout(2000);
+    const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await page.waitForTimeout(2000); const op = page.locator('.q-menu:visible .q-item').first(); if (await op.count()) await op.click(); else await page.keyboard.press('Escape'); await page.waitForTimeout(1000); }
+    await d.getByRole('button', { name: /update customer|save|confirm/i }).last().click(); await page.waitForTimeout(1500); const seen = [(await toasts(page)).join(' | ')]; await page.waitForTimeout(2500);
+    for (let i = 0; i < 2; i++) { const c = page.locator('.q-dialog:visible').filter({ hasText: /Confirm|sure|Continue/i }); if (await c.count()) { await c.locator('button').filter({ hasText: /^\s*(Confirm|Yes|OK|Continue|Update)\s*$/ }).last().click().catch(() => {}); await page.waitForTimeout(2500); } }
+    await openJob(page, id); const v6 = await view(s, id); F(I, 's6', { toasts: seen.filter(Boolean), customer: v6.company_name, billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's6-card-new');
+    if (v6.company_name !== N) return;
+    await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000);
+    let pd = dlg(page); const hasWin = await pd.count(); F(I, 's7', { paymentWindow: hasWin, text: hasWin ? norm(await pd.innerText()).slice(0, 600) : '' }); await shot(page, I, 's7-invoice-payment-window');
+    if (!hasWin) { await openFinance(page, id); await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); pd = dlg(page); }
+    await pd.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await page.waitForTimeout(1000);
+    F(I, 's8', await pd.locator('input[aria-label="Payment method"]').inputValue().catch(() => null)); await shot(page, I, 's8-method');
+    const amt = pd.locator('input[aria-label*="Amount" i], label:has-text("Amount") input').first(); if (await amt.count()) { await amt.fill('100.00'); await page.waitForTimeout(800); }
+    F(I, 's9', { amount: await amt.inputValue().catch(() => null), text: norm(await pd.innerText()).slice(0, 500) }); await shot(page, I, 's9-amount');
+    await pd.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(6000); const t10 = await toasts(page);
+    await openFinance(page, id); await toSummary(page); const v10 = await view(s, id); F(I, 's10', { toasts: t10, balance: v10.invoice_balance, status: v10.status, summary: summary(await mainText(page)), invoice: (await mainText(page)).match(/INV-[A-Z0-9-]+/)?.[0] }); await shot(page, I, 's10-finance-paid');
+    for (const [k, nm] of [['s11', N], ['s12', O]] as const) { const c = (await custId(s, nm))!; await tab(page, c, 'Payments'); F(I, k, { heads: await heads(page), rows: (await tableRows(page)).slice(0, 10) }); await shot(page, I, `${k}-payments-${k === 's11' ? 'new' : 'original'}`); }
+  }); });
+
   test('i396671 · Change Customer stays available while a deposit is held @i396671', async ({ s, page }) => { const I = 'i396671'; await guard(I, page, async () => {
     const id = (await woId(s, 'S2-43599'))!; const v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, contact: v.customer_name || v.contact_name });
     await openFinance(page, id); const t = await mainText(page); F(I, 's1', { deposit: (t.match(/\(Deposit\)[^$]*\$[\d.,]+/) || [])[0], summary: summary(t) }); await toSummary(page); await shot(page, I, 's1-finance-deposit'); await toTop(page);

@@ -5738,3 +5738,24 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 3. The question itself follows Rules 103/134/151/161 (plain words, what it is for, options each saying what I will build, my recommendation, the two links in the question).
 
 **Not covered:** questions sheets, design canvases, documents — only status/progress/report pages.
+
+### STANDING RULE 164 — BEFORE ASKING HIM OR CALLING ANYTHING BLOCKED, FIND HOW I HANDLED THE SAME KIND OF SITUATION BEFORE, SAY IT, AND USE IT (QA lead, 2026-12-16, permanent)
+
+**His words (16 Dec 2026):** *"you should have came up and told yourself to me that previously how did you handle similar situation, make a rule and learning to do that by yourself instead of me remembering it and reminding you of something you did to unblock yourself in similar situations, please be proactive towards unblocking yourself and finding the ways to unblock yourself and utilizing your discoveries and learnings from the past to use in the present and future if you are in a similar situations or in a situations where your old learning/work/strategy can help you."*
+
+**The miss:** test 309188 (case 10005484) asked for Change Customer on an invoiced work order. I put options to him as if new; on 10 Dec he had already chosen "rewrite the invoiced Change Customer tests to reverse first, change, invoice again" (Q1 A, Chris Q36, PRD v31 S6-N1) for 15 such tests, which then passed. He had to remind me.
+
+**What to do, every time something is in the way (a test that cannot run as written, a refusal, a missing record, a setting, a question I am about to ask):**
+1. **Search the precedent first, before writing any question or Blocked:** `python3 build/testing-tools/recall.py "<the situation in plain words>"` + the project's `LESSONS-*.md`, `PROJECT-STATE.md`, `RESUME.md`, OPEN-QUESTIONS files, his earlier answers (`find_ruling.py`), and the run's earlier results for the same kind of test. Look for the same SHAPE of problem, not only the same test.
+2. **Found a precedent ⇒ apply it** where his earlier decision or a standing rule already covers it (e.g. his 10 Dec Q1 A covers every invoiced-Change-Customer test), and tell him in the report: "Handled the way we did on <date> for <what> (<his decision / the lesson>)".
+3. **A precedent that needs his word again (e.g. an Expected change under 114(c)) ⇒ the question LEADS with it:** "On <date> you chose <X> for <the similar tests> and they passed — shall I do the same here?" with that as my recommendation. Never present it as a fresh choice.
+4. **No precedent ⇒ say so in the question** ("I searched <where>; nothing similar before").
+5. Every new way through is written down the same pass (Rule 127) so the next similar case finds it.
+
+### STANDING RULE 165 — NEVER EXPLAIN A DISCREPANCY OR STATE A CAUSE FROM AN OLD OBSERVATION; DO A FRESH CHECK FIRST AND REPORT WHAT IT SHOWED (QA lead, 2026-12-16, permanent)
+
+**His words (16 Dec 2026), on my "the helper's earlier search found none; most likely the deploy finished after it looked":** *"Whenever you say something like this make sure that you first do a fresh check and only then say something like this -> Make a rule around it for everything similar."*
+
+**What to do:** before any sentence that guesses a cause or a state ("most likely …", "probably …", "it seems …", "must have …", "the deploy finished after …", "it was down then", "the record has gone", "they have not deployed yet"), re-check NOW on the live system and report the fresh result with its time ("Fresh check at 15:10: …"). If the fresh check cannot be done, say exactly that and why — never a guess in its place. Applies to everything I tell him, every ticket, every result comment and every question.
+
+**Enforced:** `build/testing-tools/plain_check.py` refuses a guess word ("most likely", "probably", "presumably", "it seems", "must have", "my guess", …) in any draft that does not also record a fresh check ("fresh check", "re-checked", "checked again"). Self-test check "plain_check refuses a guessed cause without a fresh check (Rule 165)".

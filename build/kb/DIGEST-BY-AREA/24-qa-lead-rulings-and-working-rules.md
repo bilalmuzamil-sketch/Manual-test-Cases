@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** CLAUDE.md (the rule index) and build/rules/RULES-*.md (recall.py --rule N) · build/skills/00-COMMON-CORE.md · build/OUTSTANDING-ITEMS-REGISTER.md
 
-## Facts (77)
+## Facts (78)
 
+- Rules 164 + 165: use my own precedents before asking; never state a cause without a fresh check. 309188 rewritten like the 10 Dec tests · Self-test trap: a local import tempfile inside the self-test function shadows the module import and breaks every later check that uses it (UnboundLocalError) — never re-import inside main(). (L0890 · 2026-12-16)
 - SV-14105 closed out: never edit an earlier QA comment (Rule 162 amendment); Chris Q45 answered; PRD v34 · The Blocked → QA Complete path needs Ready for QA (id 15) → TESTING QA → QA Complete. (L0869 · 2026-12-15)
 - Rule 151: everything for the QA lead opens with "A few words used below" · Rule 151 (RULES-61-ONWARD.md), CLAUDE.md index row + the Rule 134 sentence in §1, skill 07. (L0819 · 2026-12-11)
 - Rule 149: an extra finding is its own result; a self-contradicting requirement is put to the QA lead first; "behave like <existing page>" = author's intent; a pass says why in line 1 · C723990's "only Settings → Finance" finding (App Settings off ⇒ "Access restricted" on Credit Terms AND Payment Methods) was first folded into the main result as a Note. (L0766 · 2026-12-09)

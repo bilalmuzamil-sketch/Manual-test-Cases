@@ -58,9 +58,23 @@ TALLY = re.compile(r'\d+\s+(?:Passed|Failed|Blocked|Untested)\b.*?\d+\s+(?:Passe
                    re.IGNORECASE)
 
 
+# Rule 165 (QA lead 2026-12-16): a guessed cause ("most likely the deploy finished after it looked") is never sent on an old
+# observation — do a FRESH check first and say so. A guess word with no "fresh check"/"re-checked"/"checked again" in the
+# same message is refused.
+GUESS = re.compile(r"\b(most likely|probably|presumably|it seems|seems to have|must have|my guess|likely because|perhaps because)\b", re.IGNORECASE)
+FRESH = re.compile(r"\b(fresh check|re-?checked|checked again|checked it again|just checked)\b", re.IGNORECASE)
+
+
 def check(text):
     body = text.split('---REFERENCE---')[0]
     problems = []
+    if not FRESH.search(body):
+        for line_no, line in enumerate(body.splitlines(), 1):
+            if line.lstrip().startswith('>'):
+                continue
+            for m in GUESS.finditer(line):
+                problems.append((line_no, m.group(0), 'a guessed cause with no fresh check (Rule 165)',
+                                 'check it again NOW, then state what the fresh check showed, with its time ("Fresh check at 15:10: …")'))
     for line_no, line in enumerate(body.splitlines(), 1):
         if line.lstrip().startswith('>'):      # a quote of his own words is exempt
             continue
