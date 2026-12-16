@@ -1,0 +1,6 @@
+Blocked at Step 2 - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:31 UTC.
+- What the test checks cannot be reached as written: step 2 asks for "Change Customer" on work order BT-REL-12 (S2-43587) while it is Invoiced. Staging shows no "Change Customer" button on an invoiced work order, the same as before the release (seen on Staging on 15 Dec).
+- Step 1: S2-43587 opens, Invoiced, for "Test-SV-12289 BT-REL-12 Original", Balance $100.00 → Verified (Screenshot 1)
+- Step 2: with the pointer on the Customer card, no "Change Customer" button (the two arrows) shows, so the Change Customer window cannot be opened → Blocked (Screenshot 2)
+- Steps 3–11 were not run. Nothing was changed: the work order is still Invoiced for BT-REL-12 Original, unpaid.
+- Note: the run's other tests quote Bill To PRD v31, S6-N1: "An invoiced document has no Change Customer, as today; staff reverse the invoice first." What the screen does matches that sentence. The test's steps have no "Reverse" before "Change Customer", so they need a QA lead decision before this test can be run.
