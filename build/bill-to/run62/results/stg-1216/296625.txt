@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:35 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Bill To list starts with this customer, sorts A to Z and narrows by typing.
+- Step 1: Work order BT-S3-4 opens for "BT-S3-4 Shop". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field under Authorizer reads "This customer". → Verified (Screenshot 2)
+- Step 3: A list opens. Its first row reads "BT-S3-4 Shop (this customer)"; the rows after it are customers A to Z by name, and the Counter Sale customer is not among them. → Verified (Screenshot 3)
+- Step 4: The list shows "BT-S3-4 Shop (this customer)" first, then "BT-S3-4 Zephyrine Fleet", then "BT-S3-4 Zephyrine Haulers". No customer whose name lacks "Zephyrine" is listed. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: Only "BT-S3-4 Shop (this customer)" is listed; the list is never empty and shows no line saying nothing was found. → Verified (Screenshot 4)
+- Step 6: "BT-S3-4 Shop (this customer)" is still listed first, and the Counter Sale customer is not in the list. → Verified (Screenshot 5)
