@@ -33,12 +33,12 @@ iso = lambda hhmm: f'{day.isoformat()}T{hhmm}:00Z' if hhmm else ''
 lines = open(STATUS).read().splitlines() if os.path.exists(STATUS) else []
 marks, done, restarts = {}, {}, {}
 for ln in lines:
-    m = re.match(r'^(STG1|STG2|RELDAY|INV)([a-z]?)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
+    m = re.match(r'^(STG1|STG2|STG3|RELDAY|INV)([a-z]?)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
     if m:
         if m[2] and m[3] == 'START': restarts.setdefault(m[1], []).append(m[4])   # queue picked up again (e.g. STG1b-START) after a stop
         elif not m[2]: marks[f'{m[1]}-{m[3]}'] = m[4]
         continue
-    m = re.match(r'^(stg2?-\S+)\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
+    m = re.match(r'^(stg[23]?-\S+)\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
     if m:
         rest = m[3]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest); mi = re.search(r'\(([\d.]+)m\)', rest)
         z = '0' if (p or f) else ''   # no count at all (the step reported none) stays blank rather than a made-up 0
@@ -83,9 +83,14 @@ extra = re.findall(r'(?:^|\s)run\s+(stg2-\S+)', open(EXTRA).read(), re.M) if os.
 steps3 = ([('stg2-relday-309188v5', '', 'Release-day check (one test, again)')] if 'stg2-relday-309188v5' in done else []) + \
          [(f'stg2-{s}-{SLUG[s]}', int(s), NAMES[s]) for s in Q2] + [(r, '', label(r)) for r in extra]
 stage(3, 'Second run with pictures', steps3, marks.get('STG2-START'), 'STG2')
-if 'STG2-DONE' in marks:
-    for r in rows:
-        if r['stage_order'] == 3 and r['status'] != 'done': r['status'] = 'done'
+if 'STG2-DONE' in marks:   # queue 2 ended: a step it never reached did not run here; queue 3 picks those up again as part 4
+    rows = [r for r in rows if not (r['stage_order'] == 3 and r['status'] != 'done')]
+STG3 = '/tmp/claude-0/e2e_stg3.sh'
+runs4 = re.findall(r'(?:^|\s)run\s+(stg3-\S+)', open(STG3).read(), re.M) if os.path.exists(STG3) else []
+if runs4:
+    stage(4, 'Follow-up reruns', [(r, '', label(r.replace('stg3-', 'stg2-', 1))) for r in runs4], marks.get('STG3-START'), 'STG3')
+    if 'STG3-DONE' in marks:
+        rows = [r for r in rows if not (r['stage_order'] == 4 and r['status'] != 'done')]
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bill-to-staging-progress.csv')
 with open(out, 'w', newline='') as fh:
