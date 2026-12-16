@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 16:01 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A user who cannot change the Bill To gets the Invoiced toast with only Close.
+- Step 1: Work order BT-S5-12 opens with status Invoiced. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The "Bill To" field reads "BT-S5-12 Payer", read-only. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: An error toast shows "Invoiced. Reverse the invoice to change who's billed." → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The toast has no "Go To Invoice" button, even though this role can open the Finance tab. The toast's only button is "Close". No customer list opens. → Verified (Screenshot 1, the screen at the end of the test)

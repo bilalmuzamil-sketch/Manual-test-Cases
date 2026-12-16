@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 16:05 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Without both AP/AR Data and Customers View the deposit toast shows only Close.
+- Step 1: Work order BT-S5-20 opens for "BT-S5-20 Customer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The "Bill To" field reads "BT-S5-20 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: An error toast shows "This work order has a $10.00 deposit from BT-S5-20 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The toast has no "Open Deposits" button. The toast's only button is "Close". No customer list opens. → Verified (Screenshot 1, the screen at the end of the test)
