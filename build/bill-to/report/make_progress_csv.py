@@ -35,7 +35,8 @@ for ln in lines:
     if m:
         rest = m[5]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest); mi = re.search(r'\(([\d.]+)m\)', rest)
         key = (m[1], m[2] + (m[3] or ''))
-        done[key] = {'finished': m[4], 'passed': p[1] if p else '0', 'failed': f[1] if f else '0', 'minutes': mi[1] if mi else ''}
+        z = '0' if (p or f) else ''   # no count at all (the section reported none) stays blank rather than a made-up 0
+        done[key] = {'finished': m[4], 'passed': p[1] if p else z, 'failed': f[1] if f else z, 'minutes': mi[1] if mi else ''}
 
 rows = []
 def stage(order, name, steps, key, start):
