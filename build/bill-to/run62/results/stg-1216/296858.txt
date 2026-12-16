@@ -1,0 +1,15 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:08 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: New Work Order and New Part Sale add no Bill To field, a default still applies.
+- Step 1: The New Work Order window opens. → Verified (Screenshot 1)
+- Step 2: "BT-REG-7 Solo" is picked. → Verified (Screenshot 2)
+- Step 3: "BT-REG-7 Solo Unit" is picked. Note the fields the window shows: there is no "Bill To" field. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: The window closes and no work order is made. → Verified (Screenshot 3)
+- Step 5: The New Work Order window opens. → Verified (Screenshot 4)
+- Step 6: "BT-REG-7 Branch" is picked. → Verified (Screenshot 5)
+- Step 7: The window shows the same fields as in step 1, with no "Bill To" field. → Verified (Screenshot 6, the screen at step 8)
+- Step 8: The work order is created for "BT-REG-7 Branch". → Verified (Screenshot 6)
+- Step 9: The "Bill To" field reads "BT-REG-7 Payer". → Verified (Screenshot 7)
+- Step 10: The window shows no "Bill To" field. → Verified (Screenshot 8)
+- Step 11: "BT-REG-7 Branch" is picked. → Verified (Screenshot 9)
+- Step 12: The part sale is created for "BT-REG-7 Branch". → Verified (Screenshot 10)
+- Step 13: The "Bill To" field reads "BT-REG-7 Payer". → Verified (Screenshot 11)
