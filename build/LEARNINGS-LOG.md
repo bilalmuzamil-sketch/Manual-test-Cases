@@ -1715,3 +1715,12 @@
 ## L0877 — 2026-12-15 — "Invoice never reached Accounting Hub" was the Accounting Hub service being down
 - 17-accountinghub failed 4/4 ("20922 arrived in AccountingHub: 0"). `run62/ah_probe.mjs` (read-only, one quick-login — run only when no queue step is signed in): `/api/customers` 200 (positive control), `/api/accounting-onboarding/status` 200, `/api/accounting/invoices` **502 "The accounting service is currently unavailable."** twice. ⇒ environment, not the script and not Bill To; recorded in SITE-FACTS. Probe this first next time an Accounting Hub check finds nothing.
 - Final e2e state 15 Dec ~19:10 UTC: 279/341 latest pass; in hand-over scope (screens, money, reverse, API) 208/225; per-test reasons in the handover sheet.
+
+## L0878 — 2026-12-16 — v26.50.2 page structure: the work order's left card is OUTSIDE <main>; New Part Sale opens "Add Part"; Add Deposit only before Complete
+- The left card (number + status pills Complete / Credit Hold / Over limit / No Charge / Invoiced) is not inside the `<main>` tag (aria shows role=main elsewhere) — read pills from the page body (`[role=status]`, incl. aria-label/title), never `main …`. This alone fixed 5 invoicing scripts and 3 internal/no-charge scripts.
+- Saving New Part Sale now opens the "Add Part" window by itself; its backdrop blocks every click until it is closed.
+- Payments tab Delete = two windows: a confirm, then "Reason *" whose Reverse stays disabled until a reason is typed.
+- Sales By Representative folds invoices under each rep — press "Expand all representatives" before reading.
+- `fixtures/api.ts setCustomer` used to force internal:false after the caller's extra → "internal" test customers were never internal (their work orders had internal_category null). Fixed; read the work order's internal_category back as a precondition.
+- "Add Deposit" shows only for estimate / approved / in_progress / ready_for_review work orders (InvoiceActionBar, identical on production 16 Dec) — never on Complete. Case 10000737's Expected asks for it on Complete → put to the QA lead, Expected untouched.
+- Two quick-login sessions as "admin" end each other: a parallel worker must wait for the queue's DONE line before signing in (and vice versa).
