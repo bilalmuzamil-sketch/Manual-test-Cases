@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:17 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A payer billed only on an invoiced work order can be made internal.
+- Step 1: The customer page of "BT-S15-11 Payer" opens. → Verified (Screenshot 1)
+- Step 2: Edit Customer opens with "Internal customer" not ticked. → Verified (Screenshot 2)
+- Step 3: "Internal customer" is ticked. → Verified (Screenshot 3)
+- Step 4: The window closes and no error toast shows: the customer is saved. → Verified (Screenshot 4)
+- Step 5: Edit Customer opens with "Internal customer" ticked: the customer is now internal. → Verified (Screenshot 5)
+- Step 6: The window closes. → Verified (Screenshot 6, the screen at step 7)
+- Step 7: Work order BT-S15-11 opens for "BT-S15-11 Fleet", invoiced. → Verified (Screenshot 6)
+- Step 8: The "Bill To" field reads "BT-S15-11 Payer": the invoice keeps its Bill To. → Verified (Screenshot 7)

@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:15 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Billing a payer does not make a billable work order internal.
+- Step 1: Work order BT-S15-6 opens for "BT-S15-6 Fleet". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "BT-S15-6 Payer". → Verified (Screenshot 3)
+- Step 4: Work order BT-S15-6 opens again. → Verified (Screenshot 4)
+- Step 5: The "Bill To" field still shows and reads "BT-S15-6 Payer", so work order BT-S15-6 is still billable (an internal work order shows no "Bill To" field), and "BT-S15-6 Fleet" is still its customer. → Verified (Screenshot 5)
