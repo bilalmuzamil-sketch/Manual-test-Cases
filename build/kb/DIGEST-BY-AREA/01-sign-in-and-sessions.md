@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (88)
+## Facts (89)
 
+- "Use the Claude extension in my browser to get sign-in cookies yourself": not reachable from this cloud session (checked) · If those tools exist, get Staging / QA / QuickBooks cookies through them myself (his already-signed-in tabs; never type an Intuit password, never solve a CAPTCHA) instead of asking him. (L0894 · 2026-12-16)
 - Posting automated Staging passes with one picture per step; Staging data traps; one admin session at a time · QA lead 16 Dec: Staging results go into run 62 (the existing run), release-day tests run too, and the status page shows Staging only. (L0884 · 2026-12-16)
 - Bill To moved to Staging: QA site destroyed, the same sign-in works, the suite runs with two variables; /api/auth/me is 404 on Staging · Staging v26.50.2-abda213 (bash build/bill-to/stg/billto_on_staging.sh → bill-to-options=1 pays-for=1); sv12289 no longer answers, qb1 serves a stale page. (L0883 · 2026-12-16)
 - Reading a style question from the public app code (no sign-in, no session clash) · Code evidence is not an on-screen production observation (Rule 143); use it to decide whether a production screen check is worth it, never as the screenshot. (L0876 · 2026-12-15)
