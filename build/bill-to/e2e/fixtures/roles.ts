@@ -48,7 +48,7 @@ const idxOf = (page: Page, spec: Spec) => page.evaluate((spec) => {
 }, spec);
 
 /** Make the role through the screen (Create Custom Role → Admin template → name → permissions OFF → Create), reading each switch back. */
-async function createRole(page: Page, name: string, off: string[]) {
+async function createRole(page: Page, name: string, off: string[]): Promise<string | null> {
   await page.goto(`${APP}/administration/roles-permissions`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500);
   await page.getByRole('button', { name: /Create Custom Role/i }).first().click(); await page.waitForTimeout(2500);
   const d = page.locator('.q-dialog:visible').last(); await d.getByText('Admin', { exact: true }).first().click(); await page.waitForTimeout(600);
@@ -63,6 +63,13 @@ async function createRole(page: Page, name: string, off: string[]) {
   }
   await page.getByRole('button', { name: /^(Save|Create)$/ }).last().click(); await page.waitForTimeout(1500);
   const cf = page.locator('.q-dialog:visible button', { hasText: /^Confirm$/ }).last(); if (await cf.count()) { await cf.click(); await page.waitForTimeout(2500); }
+  // 16 Dec 2026 (Staging): "Similar role already exists — A role "<name>" with identical permissions already exists." The app refuses a duplicate;
+  // that role HAS exactly the permissions asked for, so its name is returned and ensureRoleUser uses it instead.
+  const dup = page.locator('.q-dialog:visible').filter({ hasText: /identical permissions already exists/i }).last();
+  if (await dup.count()) { const t = await dup.innerText(); const m = t.match(/role\s+["“]([^"”]+)["”]\s+with identical permissions/i);
+    await dup.locator('button').filter({ hasText: /^\s*(Close|Cancel|OK)\s*$/i }).last().click().catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(800);
+    return m ? m[1] : null; }
+  return null;
 }
 
 /** The staff member for `key`, making the role and the staff member first when this site does not have them yet. Returns the staff row. */
@@ -73,7 +80,7 @@ export async function ensureRoleUser(s: Session, key: RoleKey): Promise<any> {
   if (!org) org = coll((await call(s, '/api/workplaces?per_page=5')).j?.data)[0]?.organization_id;
   const roles = async () => coll((await call(s, `/api/organizations/${org}/roles?pagination[rowsPerPage]=200`)).j?.data);
   let role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role);
-  if (!role) { await createRole(s.page, u.role, [...u.off]); role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role); }
+  if (!role) { const same = await createRole(s.page, u.role, [...u.off]); role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role) || (same ? (await roles()).find((x: any) => (x.name ?? x.label) === same) : undefined); }
   if (!role) throw new Error(`could not make the role ${u.role}`);
   const deps = coll((await call(s, '/api/departments')).j?.data); const svc = deps.find((d: any) => (d.name ?? d.label) === 'Service') ?? deps[0];
   const wp = process.env.BT_WORKPLACE_ID;
