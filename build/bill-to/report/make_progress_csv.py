@@ -23,10 +23,14 @@ Q2 = '01 02 03 04 05'.split()
 day = dt.datetime.fromtimestamp(os.path.getmtime(STATUS), dt.timezone.utc).date() if os.path.exists(STATUS) else dt.datetime.now(dt.timezone.utc).date()
 iso = lambda hhmm: f'{day.isoformat()}T{hhmm}:00Z' if hhmm else ''
 lines = open(STATUS).read().splitlines() if os.path.exists(STATUS) else []
-marks, done = {}, {}
+marks, done, restarts = {}, {}, {}
 for ln in lines:
-    m = re.match(r'^(STG1|STG2|RELDAY)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
-    if m: marks[f'{m[1]}-{m[2]}'] = m[3]; continue
+    m = re.match(r'^(STG1|STG2|RELDAY)([a-z]?)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
+    if m:
+        if m[2] and m[3] == 'START': restarts.setdefault(m[1], []).append(m[4])   # queue picked up again (e.g. STG1b-START) after a stop
+        elif not m[2] or m[3] == 'DONE' and m[1] != 'STG1': marks.setdefault(f'{m[1]}-{m[3]}', m[4])
+        if m[1] == 'STG1' and m[3] == 'DONE' and not m[2]: marks['STG1-DONE'] = m[4]
+        continue
     m = re.match(r'^(stg2?)-(\d\d)(-c\d+)?\S*\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
     if m:
         rest = m[5]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest); mi = re.search(r'\(([\d.]+)m\)', rest)
@@ -40,6 +44,8 @@ def stage(order, name, steps, key, start):
         d = done.get((key, sec)); status = 'waiting'
         if d: status = 'done'
         elif start and not running_set: status, running_set = 'running', True
+        if status == 'running':   # a queue restarted after a stop: the running section began at the latest restart, not at the last finish
+            started = max([started] + [t for t in restarts.get({'stg': 'STG1', 'stg2': 'STG2'}[key], []) if t >= (started or '')])
         rows.append({'step': f'{order}-{sec}', 'stage_order': order, 'stage': name, 'section_no': int(sec[:2]), 'section': label, 'status': status,
                      'started_at': iso(started) if status in ('done', 'running') else '', 'finished_at': iso(d['finished']) if d else '',
                      'passed': d['passed'] if d else '', 'failed': d['failed'] if d else '', 'minutes': d['minutes'] if d else ''})
