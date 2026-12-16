@@ -102,7 +102,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
   test('10005183 · Sales by Rep credits a payer-billed invoice to the work customer @c10005183', async ({ s, page }) => {
     // 15 Dec 2026: the signed-in admin is not a "Sales Rep" (and /api/auth/me gives no user id) — use the first active staff member marked Sales Rep,
     // as tests/22 10005353 does (api SalesRepresentativeAssignmentPolicy); BT_REP_EMAIL picks one.
-    const em = (process.env.BT_REP_EMAIL || '').toLowerCase(); const st = (await call(s, '/api/staff?limit=200' + (em ? '&search=' + encodeURIComponent(em) : ''))).j?.data;
+    const em = (process.env.BT_REP_EMAIL || '').toLowerCase(); const st = (await call(s, '/api/staff?pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000&pagination%5BsortBy%5D=first_name&search=' + encodeURIComponent(em))).j?.data;   // 16 Dec 2026: the Staff screen's own call — `limit`/`page` are IGNORED (30 rows of 290 on Staging), pagination[rowsPerPage] is not
     const list: any[] = st?.collection || st || [];
     // 16 Dec 2026 (Staging): more than 200 staff — read every page before deciding none is a Sales Rep
     for (let pg = 2; pg <= 20 && !em && list.length >= (pg - 1) * 200; pg++) { const more = (await call(s, `/api/staff?limit=200&page=${pg}`)).j?.data; const m: any[] = more?.collection || more || []; if (!m.length) break; list.push(...m); }
