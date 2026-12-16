@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:23 to 14:24 UTC.
+- What the test checks holds: the invoices from before the release export exactly as before, with one new last column "Service Customer" that is blank on every row.
+- Step 1: Reports → Export Reports → Report Name "Customer Invoice", Date range Custom, Start 03/03/2022, End 03/03/2022 → Export downloads the CSV file "customer_invoice.csv" → Verified (Screenshots 1 and 2)
+- Step 2: side by side with the before file "BT-S19-2-before-03-03-2022.csv" (9 Dec), the heading row has the same 15 columns in the same order (InvoiceNo … ShopView Products and Services), then one new last column "Service Customer" → Verified (Screenshot 3)
+- Step 2: the 4 rows (S2-43584 ×2, S2-43578 ×2) have the same values as the before file under every other column. That includes Customer "Test-SV-12289 BT-S19-2 Export Customer" and Terms "COD" → Verified (Screenshot 3)
+- Step 2: "Service Customer" is blank on all 4 rows → Verified (Screenshot 3)
