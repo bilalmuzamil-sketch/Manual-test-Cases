@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d, with QuickBooks company "STAGING Canada" - 16 Dec 2026, ShopView 14:02 UTC, QuickBooks 15:05 UTC.
+- What the test checks holds: the invoice sent to QuickBooks before the release was not sent again after Bill To reached Staging.
+- Step 1: work order BT-REL-11, Finance tab - invoice S2-43583 for "Test-SV-12289 BT-REL-11 Customer", total $115.50, the customer and total noted before the release → Verified (Screenshot 1)
+- Step 2: in QuickBooks "STAGING Canada", searching S2-43583 finds exactly 1 invoice ("1 - 1 of 1 Items"), customer "Test-SV-12289 BT-REL-11 Customer", total $115.50, last modified 2026-12-09 17:58:31 - the same single row and the same last-changed time as noted before the release (11 Dec), so no second copy and no change on release day → Verified (Screenshot 2, before and now side by side)
+- Step 2: the one invoice opened in QuickBooks shows balance due $115.50, unchanged → Verified (Screenshot 3)
