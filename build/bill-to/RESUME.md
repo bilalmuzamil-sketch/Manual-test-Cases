@@ -1,5 +1,12 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (16 Dec ~17:20 UTC) — Staging queues 3–5 chained; 309188 steps 7–12 redo; portal seeding next
+- Queue 3 `/tmp/claude-0/e2e_stg3.sh` (reruns: 309188 resume [done, 1 passed], verify-a2b, 05 NoSFD, 02 c10000650, 07 c10006523, 09, 08 Heavy Duty, 14 c10000813 → STG3-DONE); poster `/tmp/claude-0/stg_poster3.sh` posts e2e passes until STG3-DONE.
+- Queue 4 `/tmp/claude-0/e2e_stg4.sh` waits STG3-DONE → relday test @i309188v5r (steps 7–12 again on S2-43587: delete New's $105 payment, Reverse, New → Taxes Exempt, Create Invoice watching 25 s for the payment window, 100.00, Make Payment) → STG4-DONE. Facts/pictures /tmp/claude-0/stg-relday-pics/i309188v5r/; steps 1–6 pictures from i309188v5/ (16:53 + 17:00 runs). Then post item 309188 by hand with stg/r16_post.py (annotate first, /usr/bin/python3 annotate_v2.py); note the first run paid $105 (New not exempt, L0892).
+- Queue 5 `/tmp/claude-0/e2e_stg5.sh` waits STG4-DONE → tests/zz-portal-seed-staging.spec.ts (env /tmp/claude-0/portal-stg.env) → /tmp/claude-0/portal-stg-seed.json. Then: read the two invitation e-mails (Gmail, thread may group), write /tmp/claude-0/portal-invites.json + portal-pass, `cd build/bill-to/run62 && node p89_accept.mjs` (portal = staging.portal.shopview.com), set BT_PORTAL_URL/EMAIL/PASS/CUSTOMER_ID (+ PORTAL2_*) and rerun section 15 + relday 296801; post the 9 Retest portal items (296798 296800 296801 296802 536339 587674 614204 614205 614206).
+- Address 2 candidate CLOSED by fresh check 17:1x: verify-a2b reopen 1 s/3 s after Save without reload → Address 2 gone (field shows only "+"), also after reload. No defect.
+- Status page worker (agent a7ceade42475cf9f6) refreshes until 18:00 UTC: 312 of 387 tests with a Staging result at 16:56 (302 passed, 10 retest).
+
 ## NOW (16 Dec ~10:30 UTC) — Bill To on STAGING: queues + auto-posting into run 62; status page shows Staging only
 - QA lead 16 Dec ~10:00: Staging results go into run 62 (Option A); run the release-day ("Staging - …") tests too; the status page shows Staging only.
 - 11:15 UTC: queue 1 was killed at the 2-hour background limit during section 11 (sections 01–10 done). Continued as `/tmp/claude-0/e2e_stg1b.sh` (11 12 13 14 20 22 23 → STG1b-DONE) and `/tmp/claude-0/e2e_stg1c.sh` (waits for STG1b-DONE; 17 18 16 15 19 24 → STG1-DONE). Every background job (queue 2, poster, committer) dies after 2 h — restart it from its status line when its notice comes.
