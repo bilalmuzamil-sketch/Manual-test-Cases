@@ -94,10 +94,9 @@ browser only (`hideAccountingHub()`, L0844) — nothing changes for the company.
 | Design — how it looks | 85 | 85 | 81 |
 | **Total** | **392** | **366** | **341** |
 
-**Latest run on the QA site (sv12289, build v26.50.2-ab9ad31, finished 15 Dec 2026 ~19:10 UTC):** 341 tests automated — **279 passed their latest run, 62 still fail**; 51 stay hand checks.
-In the kinds of test kept in the hand-over count (customer and work order screens, invoices and money, reverse and invoice again, Public API): **208 of 225 pass**; the 17 left are listed with their reason in
-`handover/Bill To Playwright - handover readiness and cloud flakiness (15 Dec 2026).xlsx` (sheet "Every test"). The 4 Accounting Hub tests cannot pass while the QA site's Accounting Hub service answers
-"The accounting service is currently unavailable." (HTTP 502, checked 19:16 UTC with a positive control — `run62/ah_probe.mjs`). Design (34 failing) is out of the hand-over count.
+**Latest runs on the QA site (sv12289, build v26.50.2-ab9ad31, 16 Dec 2026 ~05:47 UTC):** 344 tests automated — **293 passed their latest run, 48 still fail, 3 new gated portal tests (C10006526/27/28, `BT_NEW1216=1`) have been run by hand-driven worker runs only**; 51 stay hand checks.
+In the kinds of test kept in the hand-over count (customer and work order screens, invoices and money, reverse and invoice again, Public API): **222 of 225 pass**. The 3 left (sheet "Every test" in the hand-over spreadsheet has the reason for each): 10000737 expects "Add Deposit" on a Complete work order, which ShopView shows nowhere (QA lead to decide); 10000813 step 4's header location switch does not take in the script; 10000778 cannot pick any part on the QA site on 16 Dec (even a freshly stocked one). The 4 Accounting Hub tests cannot pass while the QA site's Accounting Hub service answers
+"The accounting service is currently unavailable." (HTTP 502; still so at 03:56 UTC 16 Dec — `run62/ah_probe.mjs`). Design (34 failing) is out of the hand-over count.
 
 Verification on the QA site is running section by section; the latest pass/fail of every automated test is in the run log, and any test that
 fails for its own reasons is fixed or, after two attempts, dropped to a hand check (Rule 115).
