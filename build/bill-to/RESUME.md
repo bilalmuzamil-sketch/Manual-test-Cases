@@ -2,6 +2,7 @@
 
 ## NOW (16 Dec ~10:30 UTC) — Bill To on STAGING: queues + auto-posting into run 62; status page shows Staging only
 - QA lead 16 Dec ~10:00: Staging results go into run 62 (Option A); run the release-day ("Staging - …") tests too; the status page shows Staging only.
+- 11:15 UTC: queue 1 was killed at the 2-hour background limit during section 11 (sections 01–10 done). Continued as `/tmp/claude-0/e2e_stg1b.sh` (11 12 13 14 20 22 23 → STG1b-DONE) and `/tmp/claude-0/e2e_stg1c.sh` (waits for STG1b-DONE; 17 18 16 15 19 24 → STG1-DONE). Every background job (queue 2, poster, committer) dies after 2 h — restart it from its status line when its notice comes.
 - Queue 1 `/tmp/claude-0/e2e_stg1.sh` (sections 02→24, status /tmp/claude-0/stg.status, logs /tmp/claude-0/q-stg-<sec>.log/.sum, output /tmp/claude-0/out/stg-<sec>). Screenshots ON for Staging + a picture at every numbered step (stepShot, commit 3d…); sections 02–05 ran before that → rerun.
 - Release-day tests: background worker (prepares now, signs in only after STG1-DONE, writes RELDAY-START/RELDAY-DONE into stg.status, posts results, texts in build/bill-to/run62/results/stg-1216/relday/).
 - Queue 2 `/tmp/claude-0/e2e_stg2.sh` waits for RELDAY-DONE → reruns 01–05 (output /tmp/claude-0/out/stg2-<sec>); extra reruns can go in /tmp/claude-0/e2e_stg2_extra.sh (sourced at its end). Rerun list /tmp/claude-0/stg-reruns.txt.
