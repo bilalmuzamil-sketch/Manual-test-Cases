@@ -285,6 +285,6 @@ test.describe('Bill To release day on Staging', () => {
     const pb = row.locator('.q-btn, [role=button], button'); F(I, 's11btns', await pb.count());
     if (await pb.count()) await pb.first().click(); else { const bx = await row.boundingBox(); if (bx) await page.mouse.click(bx.x + bx.width - 213, bx.y + bx.height / 2); }   // the phone button (left of "Create work order")
     await page.waitForTimeout(1800); await shot(page, I, 's11b-phone-menu');
-    F(I, 's11menu', await menuItems(page).catch(() => [])); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Send reminder/i }).first().click().catch(() => {}); await page.waitForTimeout(3500); d = dlg(page);
+    F(I, 's11menu', await menuItems(page).catch(() => [])); await page.getByRole('button', { name: /Send reminder/i }).first().click().catch(() => {});   // the phone button opens a card: Call · Send reminder · Change contact await page.waitForTimeout(3500); d = dlg(page);
     F(I, 's11', { text: norm(await d.innerText().catch(() => '')).slice(0, 900), ticks: await ticks(d).catch(() => []) }); await shot(page, I, 's11-reminder-window'); F(I, 's11close', await closeDlg(page)); }); });
 });
