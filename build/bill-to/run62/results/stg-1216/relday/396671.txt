@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:31 UTC.
+- What the test checks holds: on work order BT-REL-13 (S2-43599), which has held a $10.00 deposit since before the release, Change Customer is now available. Before the release it was greyed out ("Cannot change customer while deposits exist"). A contact-only change goes through, and Bill To stays "This customer".
+- Step 1: S2-43599 is for "Test-SV-12289 BT-REL-13 Solo", status Approved. Its Finance tab lists "(Deposit) Dec 9, 2026 - Cash $10.00", not reversed → Verified (Screenshot 1)
+- Step 2: the Customer card shows "Bill To: This Customer" as plain read-only text (no list to pick from). The "Change Customer" button (two arrows, top right of the card) is shown and enabled. In the picture saved before the release it was greyed out with the tip "Cannot change customer while deposits exist" → Verified (Screenshot 2)
+- Step 3: the Change Customer window opens with "Test-SV-12289 BT-REL-13 Solo" picked → Verified (Screenshot 3)
+- Step 4: contact "Test-SV-12289 BT-REL-13 Contact 2" is picked, and the customer stays BT-REL-13 Solo → Verified (Screenshot 4)
+- Step 5: "Update Customer" goes through with no error. The Customer card shows Contact "Test-SV-12289 BT-REL-13 Contact 2", and Bill To still reads "This Customer" → Verified (Screenshot 5)
+- Note: the screen writes "This Customer" with a capital C where the test says "This customer"; only the capital letter differs.

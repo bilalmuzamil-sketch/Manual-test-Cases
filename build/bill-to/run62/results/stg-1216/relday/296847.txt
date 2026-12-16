@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:26 to 14:27 UTC.
+- What the test checks holds: after the release, the invoice CSV export has the same columns as before the release plus one new last column "Service Customer". A self-billed invoice made today reads its own customer under "Customer" and nothing under "Service Customer".
+- Step 1: work order S2-43591 (BT-REL-7 Solo), Complete, Total $73.50. Its Finance tab shows "Create Invoice" → Verified (Screenshot 1)
+- Step 2: "Create Invoice" creates invoice INV-S2-43591, dated Dec 16, 2026, and the work order reads Invoiced → Verified (Screenshots 2 and 3)
+- Step 3: Reports → Export Reports → "Customer Invoice", Custom 12/16/2026 to 12/16/2026 → Export downloads "customer_invoice.csv" → Verified (Screenshots 4 and 5)
+- Step 4: the new file's heading row has the before file's 15 columns in the same order (InvoiceNo … ShopView Products and Services), plus one new last column "Service Customer" → Verified (Screenshot 6)
+- Step 4: both S2-43591 rows read "Test-SV-12289 BT-REL-7 Solo" under "Customer" and are blank under "Service Customer" → Verified (Screenshot 6)
