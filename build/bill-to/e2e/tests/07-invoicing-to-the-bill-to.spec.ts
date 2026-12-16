@@ -340,6 +340,8 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await expect(d).toContainText(B);                                                                                                         // step 2
     await d.getByRole('button', { name: /^save$/i }).click(); await page.waitForTimeout(5000);                                                // step 3
     await expect(page.locator('.q-dialog:visible').filter({ hasText: /Are you sure|Credit Hold|credit limit/i })).toHaveCount(0); await closeDialogs(page);
+    // v26.50.2 (16 Dec): a saved New Part Sale opens the "Add Part" window by itself — close it (nothing added) so the page can be used
+    for (let k = 0; k < 2; k++) { const ap = page.locator('.q-dialog:visible').filter({ hasText: /Add Part/ }).last(); if (!(await ap.count())) break; await ap.locator('i, button').filter({ hasText: /^\s*close\s*$/ }).first().click().catch(async () => page.keyboard.press('Escape')); await page.waitForTimeout(1500); }
     await expect(body(page)).toContainText(B);
     await fin(page); await expect(banner(page)).toHaveText(HOLD(P));                                                                         // step 4
   });

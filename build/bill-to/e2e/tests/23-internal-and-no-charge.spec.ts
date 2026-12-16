@@ -76,7 +76,7 @@ test.describe('23 · Internal and No Charge work orders', () => {
     const W = await workOrderAt(s, b.id, b.a!); await billTo(s, W.id, pk.id); await approve(s, W.id);
     await openJob(page, W.id); await expect(page.locator('body')).toContainText(Bn);                                                          // step 1
     await expand(page); await expect(BT(page)).toContainText(Pk);                                                                              // step 2
-    await convert(page, W.id, 'Convert to No Charge'); await expect(page.locator('main')).toContainText(/No Charge/i);                        // step 3
+    await convert(page, W.id, 'Convert to No Charge'); await expect(page.locator('body')).toContainText(/No Charge/i);   /* the status pill sits in the left card, outside <main>, on v26.50.2 */                        // step 3
     if (!D) { await expand(page); await expect(card(page)).toContainText('Authorizer'); expect(await hasBillTo(page), 'no Bill To on No Charge').toBeFalsy(); }   // step 4 (10000827)
     await convert(page, W.id, 'Convert to Billable'); await expect(page.locator('main')).not.toContainText(/^\s*No Charge\s*$/);              // step 5 / 4
     await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(D || /This customer/i); await expect(BT(page)).not.toContainText(Pk);   // step 6 / 5
@@ -149,7 +149,7 @@ test.describe('23 · Internal and No Charge work orders', () => {
     if (kind === 'invoiced') {
       expect(t).not.toMatch(/Bill To for other customers/); await page.waitForTimeout(1500); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
       await openEdit(page); expect(await ticked(page), 'now internal').toBeTruthy(); await closeX(page); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);   // steps 5–6
-      await openJob(page, job!.id); await expect(page.locator('body')).toContainText(F); await expect(page.locator('main')).toContainText(/Invoiced|Paid/);   // step 7
+      await openJob(page, job!.id); await expect(page.locator('body')).toContainText(F); await expect(page.locator('body')).toContainText(/Invoiced|Paid/);   // step 7
       await expand(page); await expect(BT(page)).toContainText(P);                                                                             // step 8
       return;
     }
