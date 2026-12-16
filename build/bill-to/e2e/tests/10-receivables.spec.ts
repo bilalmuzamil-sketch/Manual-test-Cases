@@ -162,7 +162,13 @@ test.describe('10 · Receivables follow the Bill To', () => {
     const api = await import('../fixtures/api.js'); const { addPart, issueCredit } = await import('../fixtures/parts.js');
     const B = nm('BT-S10-3 Branch'), P = nm('BT-S10-3 Payer'); const b = await exemptCustomer(s, B); const p = await exemptCustomer(s, P);
     const PS = await api.partSale(s, b); await billTo(s, PS.id, p); await fixedLine(s, PS.id, '0.00'); const L = (await call(s, '/api/work-orders/lines/' + PS.id)).j?.data?.collection || [];
-    await addPart(s, PS.id, L[0].line_id, 80); await api.makeComplete(s, PS.id);   // the part must be picked so it can be credited back; addPart stocks a fresh part if the listed ones refuse await api.invoiceWO(s, PS.id); const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
+    // 16 Dec 2026: on a PART SALE a part request stays "Quoted" and is never picked (pick-inventory-parts → "not available to pick", even after Approve);
+    // a work order's goes in "In stock" and picks (run62/pickprobe.mjs). So: add the part unpicked, complete, and create the invoice ON SCREEN as the
+    // 10 Dec hand run did (crui.mjs) — then the invoice is the app's own and Issue Credit is offered.
+    await addPart(s, PS.id, L[0].line_id, 80, false); await api.completeLines(s, PS.id);   // completeLines, not makeComplete (that adds a $150 canned line)
+    await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000);
+    await page.locator('button:visible', { hasText: /Create Invoice/i }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page);
+    const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
     await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$80.00');   // step 1
     expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i);                                                                      // step 2
     const credits = async (id: string) => { await tab(page, id, 'Invoices'); return (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('80.00')); };

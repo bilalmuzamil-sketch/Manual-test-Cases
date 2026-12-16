@@ -1739,3 +1739,8 @@
 - `/tmp/claude-0/portal-env.sh` exported BT_SSO from staging-sso.txt; when the QA value expired (~24 h) every e2e script failed with "Google session has expired" while btapi (qb1-sso.txt) worked. Now it reads sv12289-sso.txt.
 - The asset tab's Status chip is named "Status: …" while a filter is set — match /^Status/. The header location switch in 10000813 step 4 does not take from the script (header stays Fort Worth Fleet Center) — still to fix.
 - Final 16 Dec: 222 of 225 hand-over scripts pass.
+
+## L0881 — 2026-12-16 — Part requests on a PART SALE stay "Quoted"; on a work order they go "In stock" and pick
+- run62/pickprobe.mjs: the same make-request body gives status "quoted" on a part sale (Estimate or Approved) and pick-inventory-parts answers "not available to pick"; on an Approved work order it gives "in_stock" and picks ({"pickedCount":1}). So L0880's "picking refused for every part" was only part sales — not stock, not Accounting Hub.
+- A part sale with its part unpicked completes (completeLines — makeComplete adds a $150 canned line) and invoices on screen, but Issue Credit then says "No parts on this invoice are available for credit." 10000778 passed by hand 10 Dec (v26.48) with the same API part add → next: add the part through the Add Part window on screen.
+- Accounting Hub back 16 Dec (Dipesh: the QA redeploy had gone out without the AccountingHub option); the 4 17-accountinghub scripts pass.

@@ -63,7 +63,7 @@ export async function partsLine(s: Session, woId: string, labour: number, partsS
 }
 /** Issue a store credit for the returned part from the invoice on the Finance tab (on screen). Returns the toasts seen. */
 export async function issueCredit(page: Page, reason = 'ZZAUTOTEST returned part') {
-  await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000);
+  await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(5000);   // role=tab works on part sales too (v26.50.2)
   const dots = page.locator('main i:visible').filter({ hasText: /^more_vert$/ }); let ok = false;
   for (let i = (await dots.count()) - 1; i >= 0 && !ok; i--) { await dots.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /Issue Credit/ }).first(); if (await it.count()) { await it.click(); ok = true; } else await page.keyboard.press('Escape'); }
   expect(ok, 'the invoice menu offers Issue Credit').toBeTruthy(); await page.waitForTimeout(3000); const d = page.locator('.q-dialog:visible').last();
