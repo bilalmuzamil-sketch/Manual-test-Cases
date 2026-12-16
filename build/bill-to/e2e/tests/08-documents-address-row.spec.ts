@@ -102,7 +102,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
   });
 
   test('10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175', async ({ s, page }) => {
-    const S1 = nm('BT-S8-14 Solo'), O = nm('BT-S8-14 Other'); const so = await cust(s, S1, FULL('BT-S8-14 S')); const o = await cust(s, O, { ...FULL('BT-S8-14 O'), credit_term: 'Net 30' });   // on Net 30, so its invoice can be charged to its account (case precondition)
+    const S1 = nm('BT-S8-14 Solo'), O = nm('BT-S8-14 Other'); const so = await cust(s, S1, FULL('BT-S8-14 S')); const o = await cust(s, O, { ...FULL('BT-S8-14 O'), credit_term: 'Net 30', credit_limit: 5000 });   // 16 Dec (Staging): Charge Account needs credit room, else it is greyed out   // on Net 30, so its invoice can be charged to its account (case precondition)
     await assetYmm(s, o, 'BT-S8-14 Other Unit');
     const id = await job(s, so, 'BT-S8-14 Unit', { state: 'invoiced' });
     let pdf = await pdfOf(page, id); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(S1); await stepShot(page, 1);                                 // steps 1–2
