@@ -295,6 +295,48 @@ test.describe('Bill To release day on Staging', () => {
     for (const [k, nm] of [['s11', N], ['s12', O]] as const) { const c = (await custId(s, nm))!; await tab(page, c, 'Payments'); F(I, k, { heads: await heads(page), rows: (await tableRows(page)).slice(0, 10) }); await shot(page, I, `${k}-payments-${k === 's11' ? 'new' : 'original'}`); }
   }); });
 
+  // 16 Dec 2026, redo of steps 7-12 of 10005484 v5 on the SAME work order (the first run waited only 6 s after Create Invoice — the invoice was still being made —
+  // and paid the full $105.00 because BT-REL-12 New is not tax exempt; the case's $100.00 assumes both customers exempt). Steps 1-6 cannot be redone: they need the
+  // invoice made BEFORE the release, already reversed at 16:53. Route: delete New's payment (reason ZZAUTOTEST) -> Reverse -> New's Taxes = Exempt -> Create Invoice
+  // (watch up to 25 s for the payment window) -> 100.00 -> Make Payment -> Payments tabs of New and Original.
+  test('i309188v5r · steps 7-12 again on the same work order, new customer tax exempt @i309188v5r', async ({ s, page }) => { const I = 'i309188v5r'; await guard(I, page, async () => {
+    const O = 'Test-SV-12289 BT-REL-12 Original', N = 'Test-SV-12289 BT-REL-12 New';
+    const id = (await woId(s, 'S2-43587'))!; let v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, balance: v.invoice_balance });
+    if (v.company_name !== N) { F(I, 'stop', 'work order is not on BT-REL-12 New — nothing done'); return; }
+    const ncid = (await custId(s, N))!; const ocid = (await custId(s, O))!;
+    if (/paid/i.test(String(v.status)) || Number(v.invoice_balance) === 0) {
+      await tab(page, ncid, 'Payments'); await shot(page, I, 'r0-payments-before-delete');
+      const pr = page.locator('main tbody tr').filter({ hasText: /105\.00/ }).first(); await pr.locator('i').filter({ hasText: /more_vert|delete/ }).last().click(); await page.waitForTimeout(1200);
+      await page.locator('.q-menu:visible .q-item').filter({ hasText: /Delete/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
+      for (let k = 0; k < 3; k++) { const win = page.locator('.q-dialog:visible').last(); if (!(await win.waitFor({ timeout: k ? 6000 : 15000 }).then(() => true).catch(() => false))) break;
+        const rs = win.getByRole('textbox', { name: /Reason/ }).first(); if (await rs.count()) { await rs.fill('ZZAUTOTEST redo of steps 7-12'); await page.waitForTimeout(500); }
+        const go = win.locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last(); if (!(await go.count())) break; await go.click(); await page.waitForTimeout(4000); }
+      v = await view(s, id); F(I, 'r0', { status: v.status, balance: v.invoice_balance, toasts: await toasts(page) }); await shot(page, I, 'r0-payment-deleted');
+    }
+    if (/invoiced|unpaid/i.test(String(v.status)) || (v.invoice_balance != null && Number(v.invoice_balance) > 0)) {
+      await openFinance(page, id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
+      for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
+      F(I, 'r1found', found); if (!found) { await shot(page, I, 'r1-no-reverse'); return; } await page.waitForTimeout(1500); const rd = dlg(page); F(I, 'r1', norm(await rd.innerText()).slice(0, 300));
+      await rd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(6000); v = await view(s, id); F(I, 'r1after', { status: v.status }); await openJob(page, id); await shot(page, I, 'r1-reversed');
+    }
+    if (!/complete/i.test(String(v.status))) { F(I, 'stop', 'not Complete after delete + reverse: ' + v.status); return; }
+    { const d = await editCustomer(page, ncid); const tf = d.locator('label').filter({ hasText: /Tax/ }).first(); await tf.click(); await page.waitForTimeout(1500);
+      await page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Exempt\s*$/ }).first().click(); await page.waitForTimeout(1000); await shot(page, I, 'r2-new-tax-exempt'); await saveCustomerWindow(page); await page.waitForTimeout(1500);
+      F(I, 'r2', { exempt: /Exempt/.test(JSON.stringify((await call(s, '/api/customers/view/' + ncid)).j?.data || {})) }); }
+    await openJob(page, id); await hoverCard(page, N); F(I, 's6', { customer: (await view(s, id)).company_name, billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's6-card-new');
+    await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click();
+    let pd = dlg(page); let waited = 0; for (; waited < 25 && !(await pd.count()); waited++) await page.waitForTimeout(1000);
+    await page.waitForTimeout(1500); const hasWin = await pd.count(); F(I, 's7', { paymentWindow: hasWin, seconds: waited, text: hasWin ? norm(await pd.innerText()).slice(0, 600) : '', number: (await view(s, id)).display_number }); await shot(page, I, 's7-payment-window');
+    if (!hasWin) { await openFinance(page, id); await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); pd = dlg(page); F(I, 's7fallback', 'opened with New Payment'); }
+    await pd.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await page.waitForTimeout(1000);
+    F(I, 's8', await pd.locator('input[aria-label="Payment method"]').inputValue().catch(() => null)); await shot(page, I, 's8-method');
+    const amt = pd.locator('tbody input:visible').last(); const hasAmt = await amt.count(); if (hasAmt) { await amt.fill('100.00'); await page.waitForTimeout(800); await page.keyboard.press('Tab'); await page.waitForTimeout(800); }
+    F(I, 's9', { amountBox: hasAmt, amount: hasAmt ? await amt.inputValue().catch(() => null) : null, text: norm(await pd.innerText()).slice(0, 500) }); await shot(page, I, 's9-amount');
+    await pd.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(6000); const t10 = await toasts(page);
+    await openFinance(page, id); await toSummary(page); const v10 = await view(s, id); F(I, 's10', { toasts: t10, balance: v10.invoice_balance, status: v10.status, summary: summary(await mainText(page)), invoice: (await mainText(page)).match(/INV-[A-Z0-9-]+/)?.[0] }); await shot(page, I, 's10-finance-paid');
+    for (const [k, c] of [['s11', ncid], ['s12', ocid]] as const) { await tab(page, c, 'Payments'); F(I, k, { heads: await heads(page), rows: (await tableRows(page)).slice(0, 10) }); await shot(page, I, `${k}-payments-${k === 's11' ? 'new' : 'original'}`); }
+  }); });
+
   test('i396671 · Change Customer stays available while a deposit is held @i396671', async ({ s, page }) => { const I = 'i396671'; await guard(I, page, async () => {
     const id = (await woId(s, 'S2-43599'))!; const v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, contact: v.customer_name || v.contact_name });
     await openFinance(page, id); const t = await mainText(page); F(I, 's1', { deposit: (t.match(/\(Deposit\)[^$]*\$[\d.,]+/) || [])[0], summary: summary(t) }); await toSummary(page); await shot(page, I, 's1-finance-deposit'); await toTop(page);
