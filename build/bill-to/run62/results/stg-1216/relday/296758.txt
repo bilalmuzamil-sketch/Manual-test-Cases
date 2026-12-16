@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:02 UTC.
+- What the test checks holds: the payment and the store credit applied on Staging on 9 Dec, before the release, are unchanged after it. The Sales By Customer figure for that day is unchanged too.
+- Step 1: work order BT-REL-10-1 (S2-43577) Finance tab reads Total $210.00, "Payments Dec 9, 2026 - Cash $50.00", Balance $160.00 ($210.00 − $50.00). These are the same values written down before the release. No refusal, warning or error shows → Verified (Screenshot 1)
+- Step 2: the store credit from BT-REL-10-2 (S2-43585) is listed as "Credit CM2-4788 - S2-43585, -$84.00, Unapplied". That is the same amount as in the before picture of 9 Dec. S2-43585 still reads Total $84.00 → Verified (Screenshots 2 and 3)
+- Step 3: Sales By Customer for 12/09/2026, customer "Test-SV-12289 BT-REL-10 Customer", location Staging Heavy Duty - 9919, shows "(2)" sales, Parts Invoiced $280.00, Margin $277.12, Subtotal $280.00. That is exactly the line read before the release → Verified (Screenshot 4)
+- Note: the before picture for step 1 shows the top of the Finance tab. The before values for the totals, payment and balance come from the same page's text, saved with it on 9 Dec and written into the test.
