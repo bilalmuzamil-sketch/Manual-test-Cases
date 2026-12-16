@@ -14,13 +14,28 @@ async function stockPart(s: Session) {
   L.sort((a: any, b: any) => Number(b.quantity) - Number(a.quantity));
   if (!L.length) throw new Error('no in-stock inventory part found to sell (search "filter")'); used.add(L[0].value); return L[0];
 }
+const rowsOf = (j: any): any[] => { const d = j?.data ?? j; return Array.isArray(d) ? d : (d?.collection || d?.items || d?.rows || []); };
+/** 16 Dec 2026: a FRESH inventory part at this location with stock in one bin — POST /api/inventory/parts/create honours `bins`
+ *  (build/BLOCKED-sv9315-multibin-part.md, RESOLVED; probe97_createpart.mjs). Used when every listed part refuses the pick. Returns its option row. */
+async function freshPart(s: Session) {
+  const bins = rowsOf((await call(s, '/api/inventory/bin-locations')).j); const bin = bins[0]; if (!bin) throw new Error('no bin location at this shop');
+  let cat = rowsOf((await call(s, '/api/inventory/categories')).j)[0]; if (!cat) cat = rowsOf((await call(s, '/api/parts-catalogue/categories-list')).j)[0];
+  const src = rowsOf((await call(s, '/api/parts-catalogue/catalogue-parts-that-are-not-on-location?pagination[rowsPerPage]=5&pagination[page]=1')).j)[0];
+  if (!cat || !src) throw new Error('fresh part: no category or catalogue part to stock');
+  const pn = src.partNumber || src.part_number; const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value || src.id, category_id: cat.value || cat.id, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id || bin.value, quantity: 5, isDefault: true }] });
+  if (r.status >= 300) throw new Error('fresh part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
+  const o = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=25&search=' + encodeURIComponent(pn));
+  const x = (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part' && (y.partNumber || y.part_number || y.name || '').toString().includes(pn)) || (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part');
+  if (!x) throw new Error('fresh part ' + pn + ' created but not offered'); used.add(x.value); return x;
+}
 /** One inventory part on `lineId` of job `woId`, sold at a fixed `price`. */
 export async function addPart(s: Session, woId: string, lineId: string, price: number, pick = true) {
   // 15 Dec 2026 (v26.50.2): a part listed as in stock can still refuse the pick ("Part … is not available to pick.") — reserved elsewhere or its bin is at
   // another location. Then the request is removed (POST part/remove-request/{id}) and the next best-stocked part is tried, up to 5 parts.
   let last = '';
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const x = await stockPart(s); const bin = x.binLocations.find((b: any) => b.quantity >= 1);
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const x = attempt < 5 ? await stockPart(s) : await freshPart(s);   // last try: a part this test stocks itself
+    const bin = x.binLocations.find((b: any) => b.quantity >= 1);
     const body: any = { ...x, purchase_price: x.purchase_price / 100, sell_price: price, cost: x.cost / 100, fixed_sell_price: price, is_fixed_price: true, environmental_charge: null, margin: 45, quantity: 1, optionKey: x.value + '-inventory_part', description: x.name, inventory_part_id: x.value, catalogue_part_id: null, part_source_type: 'inventory', part_category_id: x.category, another: false, line: lineId, work_order: woId, bins: [{ id: bin.binLocationId, name: bin.name, quantity: 1 }] };
     delete body.binLocations; const r = await call(s, '/api/work-orders/part/make-request', body); if (r.status >= 300) throw new Error('add part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
     // An inventory part must be PICKED before the work order can complete, whatever the "Require picking" setting says
@@ -31,7 +46,7 @@ export async function addPart(s: Session, woId: string, lineId: string, price: n
     if (!/not available to pick/i.test(last)) throw new Error(last);
     await call(s, `/api/work-orders/part/remove-request/${prId}`, {});
   }
-  throw new Error(last + ' (5 parts tried)');
+  throw new Error(last + ' (5 listed parts and one freshly stocked part tried)');
 }
 /** A work-order line whose total = labour + parts (a fixed line's total REPLACES its parts otherwise — seedcr note). Returns its line id. */
 export async function partsLine(s: Session, woId: string, labour: number, partsSum: number) {
