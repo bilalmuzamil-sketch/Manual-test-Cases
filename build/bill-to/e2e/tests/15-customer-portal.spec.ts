@@ -17,6 +17,7 @@ import { customer, workOrder, billTo, approve, nm, STAMP, fixedLine, completeLin
 import { openCustomer, norm, pick } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
+import * as fsm from 'node:fs';
 
 async function field(q: Page, sel: string) { for (let t = 0; t < 20; t++) { for (const f of q.frames()) { const l = f.locator(sel).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) return l; } await q.waitForTimeout(1000); } return null; }
 async function typeIn(q: Page, sel: string, v: string) { const l = await field(q, sel); expect(l, `checkout field ${sel}`).toBeTruthy(); await l!.click(); await l!.pressSequentially(v, { delay: 40 }); }
@@ -273,5 +274,137 @@ test.describe('15 · Customer portal', () => {
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/);
     let row = ''; for (let t = 0; t < 6 && !/Refunded/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: W.number }).first().innerText().catch(() => '')); }
     expect(row, 'step 4-5: the $25.00 charge shows as refunded in the portal Payments list').toMatch(/Refunded/); expect(row).toContain('$25.00');
+  });
+
+  // ---- 16 Dec 2026: the three S16-E1/E2 refund cases added to run 62 on 15 Dec (C10006526, C10006527, C10006528). Gated: they run only with BT_NEW1216=1,
+  // because each one takes a real (test-mode) payment and the mailbox half (who got which email) is read afterwards by hand in Gmail.
+  // BT_EV1216 = folder for the step pictures (marks.json in the annotate.py shape, DPR 2 → run with BT_DPR=2). BT_MAILBASE = the readable mailbox whose
+  // plus-addresses the Fleet contacts get (never committed). Source of every expected result: Bill To PRD v35 (Confluence 1003585538) S16-E1 / S16-E2 + G3.
+  // HOW "DO NOT TAP THE CARD YET" IS MADE (C10006527/28): the reader simulator would present the card the instant the reader is asked for it. The test wraps
+  // the Stripe Terminal SDK in this browser only (addInitScript): collectPaymentMethod — "wait for the card" — is held until the test "taps", so the portal
+  // really shows "Waiting for card..." while the Bill To changes. Nothing on the server is touched or forged; the card is only presented later.
+  // C10006528's Interac card: the portal's simulator list has no Interac card, so the same wrapper adds Stripe's own simulator setting for an Interac
+  // card (the SDK's SimulatorConfiguration paymentMethodType 'interac_present' + Interac test card 4506 4450 0693 1933) to the simulator configuration the portal already sends.
+  const new1216 = () => process.env.BT_NEW1216 === '1';
+  const EVD = () => (process.env.BT_EV1216 || '/tmp/claude-0/ev1216') + '/';
+  function ev(item: string) { const dir = EVD() + item + '/'; fsm.mkdirSync(dir, { recursive: true }); let n = 0; const marks: any[] = []; const facts: any = { item, t0: new Date().toISOString() };
+    const box = async (l: any) => { try { const b = await l.first().boundingBox({ timeout: 3000 }); return b ? [b.x * 2, b.y * 2, b.width * 2, b.height * 2].map(Math.round) : null; } catch { return null; } };
+    const shot = async (q: Page, tag: string, title: string, m: { loc: any; kind?: string; text: string }[] = [], full = false) => { await q.waitForTimeout(700); n++; const f = `${dir}Screenshot-${n}-${tag}.png`; const mk: any[] = [];
+      for (const x of m) { const b = await box(x.loc); mk.push({ b, kind: x.kind || 'good', text: x.text, missing: !b }); } await q.screenshot({ path: f, fullPage: full }); marks.push({ n, file: f, tag, title, marks: mk });
+      fsm.writeFileSync(dir + 'marks.json', JSON.stringify(marks, null, 1)); return n; };
+    const save = () => fsm.writeFileSync(dir + 'facts.json', JSON.stringify(facts, null, 1)); return { shot, facts, save, dir }; }
+  const HOOK = () => { /* runs in every page of the context, before the page's own scripts */
+    const w: any = window; if (w.__btHook) return; w.__btHook = 1; let real: any;
+    const wrapTerm = (t: any) => new Proxy(t, { get(o: any, k: any) {
+      if (k === 'collectPaymentMethod') return async (...a: any[]) => { w.__collectStarted = new Date().toISOString(); if (w.__holdTap) await new Promise((r) => (w.__tap = r)); w.__tapped = new Date().toISOString(); return o.collectPaymentMethod(...a); };
+      if (k === 'setSimulatorConfiguration') return async (c: any) => { const extra = w.__simCfg; if (!extra) return o.setSimulatorConfiguration(c);
+        for (const v of [{ ...c, ...extra }, { ...c, paymentMethodType: extra.paymentMethodType }, { ...c, testCardNumber: extra.testCardNumber }]) { try { const r = await o.setSimulatorConfiguration(v); w.__simApplied = v; return r; } catch (e: any) { w.__simErr = String(e?.message || e); } } return o.setSimulatorConfiguration(c); };
+      const v = o[k]; return typeof v === 'function' ? v.bind(o) : v; } });
+    Object.defineProperty(w, 'StripeTerminal', { configurable: true, get() { return real; }, set(v: any) { real = v && v.create ? new Proxy(v, { get(o: any, k: any) { if (k === 'create') return (opts: any) => { const t = wrapTerm(o.create(opts)); w.__term = 1; return t; }; const x = o[k]; return typeof x === 'function' ? x.bind(o) : x; } }) : v; } });
+  };
+  async function seed1216(s: any, k: string, contactTag: string | null, portalAccess: boolean) { const api = await import('../fixtures/api.js');
+    const F = nm(`BT-S16-${k} Fleet`), P1 = nm(`BT-S16-${k} Payer`), P2 = nm(`BT-S16-${k} New Payer`); const f = await customer(s, F); const p1 = await customer(s, P1); await customer(s, P2);
+    let contactName = null as string | null; const mb = process.env.BT_MAILBASE; if (contactTag && mb) { const [u, d] = mb.split('@'); contactName = `BT-S16-${k} Fleet Contact`;
+      await api.contact(s, f, `BT-S16-${k} Fleet`, 'Contact', { email: `${u}+${contactTag}@${d}`, ...(portalAccess ? { has_portal_access: true } : {}) }); }
+    const W = await workOrder(s, f, `BT-S16-${k} Unit`); await billTo(s, W.id, p1); await approve(s, W.id); return { F, P1, P2, f, p1, W, contactName }; }
+  const BTF = (page: Page) => page.locator('label').filter({ hasText: /^\s*Bill To/ }).first();
+  async function portalPayRow(np: Page, number: string, want: RegExp, tries = 8) { let row = ''; for (let t = 0; t < tries && !want.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(7000);
+      const box = np.locator('input[type=search], input[placeholder*="Search" i]').first(); if (await box.count()) { await box.fill(number.replace(/^S12289-/, '')); await np.waitForTimeout(4000); }
+      row = norm(await np.locator('tr').filter({ hasText: number.replace(/^S12289-/, '') }).first().innerText().catch(() => '')); } return row; }
+
+  test('10006526 · An online deposit refunded after the Bill To changed emails only the shop @c10006526', async ({ s, page }) => {
+    test.skip(!new1216(), 'takes a real test-mode payment; mailbox half read by hand: BT_NEW1216=1'); test.setTimeout(15 * 60_000);
+    const E = ev('10006526'); const D = await seed1216(s, '14', process.env.BT_TAG1 || 'bt1216s1614fleet', true); Object.assign(E.facts, { wo: D.W.number, woId: D.W.id, payer: D.P1, newPayer: D.P2, fleet: D.F }); E.save();
+    await openFinance(page, D.W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
+    await E.shot(page, 'finance', `Step 1: work order ${D.W.number}, Finance tab - no deposit yet`, [{ loc: page.locator('button:visible').filter({ hasText: /Add Deposit/ }), text: 'No deposit on this work order yet' }]);
+    await page.locator('button:visible').filter({ hasText: /Add Deposit/ }).first().click(); await page.waitForTimeout(2500); const dlg = page.locator('.q-dialog:visible').last();
+    await E.shot(page, 'create-deposit', 'Step 2: the "Create Deposit" window opens', [{ loc: dlg.getByText(/Create Deposit/).first(), text: '"Create Deposit" window' }]);
+    await dlg.locator('input[aria-label="Deposit Amount"]').first().fill('25.00'); await page.waitForTimeout(800);
+    await E.shot(page, 'amount', 'Step 3: Deposit Amount 25.00', [{ loc: dlg.locator('input[aria-label="Deposit Amount"]'), text: 'Deposit Amount: $25.00' }]);
+    const btn = page.getByRole('button', { name: 'Collect In Portal' }).first(); expect(await btn.isEnabled(), 'Collect In Portal is enabled').toBe(true);
+    const pop = page.context().waitForEvent('page', { timeout: 30_000 }); await btn.click(); const np = await pop; await np.waitForLoadState().catch(() => {}); await np.waitForTimeout(9000); await np.setViewportSize({ width: 1440, height: 900 });
+    await expect(np.getByText('Collect a deposit').first()).toBeVisible(); E.facts.s4 = norm(await np.locator('body').innerText()).slice(-700);
+    await E.shot(np, 'collect', `Step 4: the portal's "Collect a deposit" window for ${D.W.number}`, [{ loc: np.getByText('Collect a deposit').first(), text: '"Collect a deposit" window' }, { loc: np.getByText(/Billed to/i).first(), text: `Billed to ${D.P1}` }]);
+    await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000);
+    const ct = np.getByRole('button', { name: /Continue to checkout/i }).or(np.getByRole('link', { name: /Continue to checkout/i })).first();
+    await E.shot(np, 'continue', 'Step 5: "Continue to checkout" shows', [{ loc: ct, text: '"Continue to checkout" button' }]); await ct.click(); await np.waitForTimeout(12000);
+    const pages = page.context().pages(); const q = pages[pages.length - 1]; await q.setViewportSize({ width: 1440, height: 900 }); expect(q.url(), 'Stripe checkout').toMatch(/checkout\.stripe\.com/); E.facts.checkout = q.url().slice(0, 60);
+    await E.shot(q, 'checkout', 'Step 6: the checkout for $25.00, marked "Sandbox"', [{ loc: q.getByText(/Sandbox/i).first(), text: 'Marked "Sandbox" (test checkout)' }, { loc: q.getByText(/CA\$25\.00|\$25\.00/).first(), text: '$25.00' }]);
+    await typeIn(q, '#cardNumber, input[name="number"], input[autocomplete="cc-number"]', '4000002760003184');
+    await typeIn(q, '#cardExpiry, input[name="expiry"], input[autocomplete="cc-exp"]', '1234'); await typeIn(q, '#cardCvc, input[name="cvc"], input[autocomplete="cc-csc"]', '123');
+    await typeIn(q, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]', 'ZZ Test Payer');
+    if (await field(q, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]')) await typeIn(q, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]', '12345');
+    await E.shot(q, 'card', 'Step 7: the card form filled in (the test card that asks for authentication)', [{ loc: q.locator('#cardNumber, input[name="number"]'), text: 'Test card 4000 0027 6000 3184' }]);
+    let pb = null as any; for (let t = 0; t < 15 && !pb; t++) { for (const fr of q.frames()) { const l = fr.getByRole('button', { name: /^\s*Pay\s*$/ }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) { pb = l; break; } } if (!pb) await q.waitForTimeout(1000); }
+    expect(pb, 'the Pay button').toBeTruthy(); await pb.click(); E.facts.payClicked = new Date().toISOString();
+    let done = null as any; const findBtn = async (re: RegExp) => { for (const fr of q.frames()) { const l = fr.getByRole('button', { name: re }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) return l; } return null; };
+    for (let t = 0; t < 45 && !done; t++) { await q.waitForTimeout(1500); const cap = await q.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); done = await findBtn(/^\s*complete\s*$/i); }
+    expect(done, 'step 8: the "3D Secure 2 Test Page" window with COMPLETE').toBeTruthy(); const fail = await findBtn(/^\s*fail\s*$/i);
+    E.facts.s8url = q.url().slice(0, 40); await E.shot(q, '3ds', 'Step 8: the "3D Secure 2 Test Page" window - the payment has not gone through yet', [{ loc: done, text: '"COMPLETE"' }, ...(fail ? [{ loc: fail, text: '"FAIL"' }] : [])]);
+    await page.bringToFront(); const { openJob } = await import('../fixtures/ui.js'); await openJob(page, D.W.id); await page.waitForTimeout(2500); E.facts.s9 = norm(await BTF(page).innerText().catch(() => ''));
+    await E.shot(page, 'wo-billto', `Step 9: work order ${D.W.number} - Bill To "${D.P1}"`, [{ loc: BTF(page), text: `Bill To: ${D.P1}` }]);
+    await changeBillTo(page, D.W.id, D.P2); await page.waitForTimeout(2500); E.facts.s10 = norm(await BTF(page).innerText().catch(() => '')); E.facts.s10locked = await page.locator('[data-test-id=button_bill_to_locked]').count();
+    E.facts.billToChangedAt = new Date().toISOString(); await E.shot(page, 'billto-changed', `Step 10: Bill To now "${D.P2}" - not locked (no deposit yet)`, [{ loc: BTF(page), text: `Bill To: ${D.P2} (still editable)` }]);
+    expect(E.facts.s10, 'step 10').toContain(D.P2); expect(E.facts.s10locked, 'step 10: not locked').toBe(0); E.save();
+    await q.bringToFront(); const done2 = (await findBtn(/^\s*complete\s*$/i)) || done; await done2.click(); E.facts.completeAt = new Date().toISOString();
+    for (let t = 0; t < 40; t++) { await q.waitForTimeout(1500); if (!/checkout\.stripe\.com/.test(q.url())) break; } await q.waitForTimeout(8000);
+    E.facts.s11url = q.url().replace(/\?.*$/, ''); E.facts.s11 = norm(await q.locator('body').innerText().catch(() => '')).slice(0, 1500); E.save();
+    const msg = q.getByText('This work order is now billed to another customer. Contact the shop.').first();
+    await E.shot(q, 'after-complete', 'Step 11: what the portal shows after the payment goes through', [{ loc: msg, text: 'The portal\'s message' }]);
+    const row = await portalPayRow(np, D.W.number, /Refunded/); E.facts.s11pay = row; E.save();
+    await E.shot(np, 'portal-payments', "Step 11: the portal's Payments list - the $25.00 payment", [{ loc: np.locator('tr').filter({ hasText: D.W.number.replace(/^S12289-/, '') }).first(), text: `The $25.00 payment for ${D.W.number}` }]);
+    await page.bringToFront(); await openFinance(page, D.W.id); const fin = norm(await page.locator('main').innerText()); E.facts.s12 = fin.slice(0, 900); E.facts.s12deps = fin.match(/DEP-\d+/g) || []; E.facts.t1 = new Date().toISOString();
+    E.facts.version = await page.locator('meta[name=app-version]').getAttribute('content').catch(() => null); E.save();
+    await E.shot(page, 'finance-after', `Step 12: work order ${D.W.number}, Finance tab after the payment`, [{ loc: page.locator('button:visible').filter({ hasText: /Add Deposit/ }), text: 'No $25.00 deposit recorded' }]);
+    expect(fin, 'positive control: the Finance tab loaded').toMatch(/Add Deposit|Create Invoice/); expect(E.facts.s12deps, 'step 12: no deposit recorded').toHaveLength(0);
+    await expect(msg, 'step 11: the G3 message').toBeVisible(); expect(row, 'step 11: the payment was refunded').toMatch(/Refunded/);
+  });
+
+  async function readerDeposit(s: any, page: Page, E: any, D: any, interac: boolean) {
+    await page.context().addInitScript(HOOK);
+    await openFinance(page, D.W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
+    await E.shot(page, 'finance', `Step 1: work order ${D.W.number}, Finance tab - no deposit yet`, [{ loc: page.locator('button:visible').filter({ hasText: /Add Deposit/ }), text: 'No deposit on this work order yet' }, { loc: BTF(page), text: `Bill To: ${D.P1}` }]);
+    const np = await collectInPortal(page, D.W.id); await np.setViewportSize({ width: 1440, height: 900 });
+    const term = np.getByRole('button', { name: 'Charge on terminal' }); await expect(term, 'the location has a card reader').toBeVisible(); await term.click(); await np.waitForTimeout(4000);
+    await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(6000);
+    if (interac) await np.evaluate(() => { (window as any).__simCfg = { paymentMethodType: 'interac_present', testCardNumber: '4506445006931933' }; });
+    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1500);
+    const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(new RegExp(process.env.BT_READER || 'simulated reader')).last().click(); await np.waitForTimeout(2000); }
+    E.facts.hooked = await np.evaluate(() => !!(window as any).__term); expect(E.facts.hooked, 'the card-tap hold is in place (Stripe Terminal loaded through the hook)').toBe(true);
+    await np.evaluate(() => { (window as any).__holdTap = true; }); await send.click(); E.facts.sentAt = new Date().toISOString();
+    for (let t = 0; t < 40 && !(await np.evaluate(() => (window as any).__collectStarted)); t++) await np.waitForTimeout(1000);
+    await np.waitForTimeout(2500); E.facts.s2 = norm(await np.locator('body').innerText()).slice(-500); E.facts.simApplied = await np.evaluate(() => (window as any).__simApplied || null); E.facts.simErr = await np.evaluate(() => (window as any).__simErr || null); E.save();
+    expect(E.facts.s2, 'step 2: the reader waits for the card').toMatch(/Waiting for card/);
+    await E.shot(np, 'waiting', 'Step 2: the $25.00 deposit is on the reader - "Waiting for card..." (card not tapped yet)', [{ loc: np.getByText(/Waiting for card/).first(), text: 'The reader waits for the card' }]);
+    await page.bringToFront(); await changeBillTo(page, D.W.id, D.P2); await page.waitForTimeout(2500); E.facts.s3 = norm(await BTF(page).innerText().catch(() => '')); E.facts.billToChangedAt = new Date().toISOString();
+    await E.shot(page, 'billto-changed', `Step 3: in the shop's tab, Bill To changed to "${D.P2}"`, [{ loc: BTF(page), text: `Bill To: ${D.P2}` }]); expect(E.facts.s3, 'step 3').toContain(D.P2); E.save();
+    await np.bringToFront(); E.facts.tapAt = new Date().toISOString(); await np.evaluate(() => (window as any).__tap && (window as any).__tap()); await np.waitForTimeout(30_000);
+    E.facts.s4 = norm(await np.locator('body').innerText()).slice(-900); E.save();
+    await E.shot(np, 'tapped', 'Step 4: after the card is tapped', [{ loc: np.getByText(/billed to another customer|success|captured|refund|declin|fail|error/i).last(), text: 'What the portal shows after the tap' }]);
+    await page.bringToFront(); await openFinance(page, D.W.id); const fin = norm(await page.locator('main').innerText()); E.facts.s5fin = fin.slice(0, 900); E.facts.s5deps = fin.match(/DEP-\d+/g) || [];
+    E.facts.version = await page.locator('meta[name=app-version]').getAttribute('content').catch(() => null); E.save();
+    await E.shot(page, 'finance-after', `Step 5: work order ${D.W.number}, Finance tab after the tap`, [{ loc: page.locator('button:visible').filter({ hasText: /Add Deposit/ }), text: 'No deposit recorded' }]);
+    expect(fin, 'positive control: the Finance tab loaded').toMatch(/Add Deposit|Create Invoice/);
+    return np; }
+
+  test('10006527 · A card reader deposit refunded after the Bill To changed emails only the shop @c10006527', async ({ s, page }) => {
+    test.skip(!new1216(), 'takes a real test-mode payment; mailbox half read by hand: BT_NEW1216=1'); test.setTimeout(15 * 60_000);
+    const E = ev('10006527'); const D = await seed1216(s, '15', process.env.BT_TAG2 || 'bt1216s1615fleet', false); Object.assign(E.facts, { wo: D.W.number, woId: D.W.id, payer: D.P1, newPayer: D.P2, fleet: D.F }); E.save();
+    const np = await readerDeposit(s, page, E, D, false);
+    const row = await portalPayRow(np, D.W.number, /Refunded/); E.facts.s5pay = row; E.facts.t1 = new Date().toISOString(); E.save();
+    await E.shot(np, 'portal-payments', "Step 5: the shop's Payments list (portal) - the $25.00 card payment", [{ loc: np.locator('tr').filter({ hasText: D.W.number.replace(/^S12289-/, '') }).first(), text: `The $25.00 card payment for ${D.W.number}` }]);
+    expect(E.facts.s5deps, 'step 5: no deposit recorded').toHaveLength(0); expect(row, 'step 4-5: the charge shows as refunded').toMatch(/Refunded/);
+  });
+
+  test('10006528 · A card reader deposit that can only be refunded in person stays refundable @c10006528', async ({ s, page }) => {
+    test.skip(!new1216(), 'takes a real test-mode payment: BT_NEW1216=1'); test.setTimeout(15 * 60_000);
+    const E = ev('10006528'); const D = await seed1216(s, '16', null, false); Object.assign(E.facts, { wo: D.W.number, woId: D.W.id, payer: D.P1, newPayer: D.P2, fleet: D.F }); E.save();
+    const np = await readerDeposit(s, page, E, D, true);
+    const row = await portalPayRow(np, D.W.number, /Succeeded|Refund this Interac|Refunded|Failed/); E.facts.s5pay = row; E.facts.t1 = new Date().toISOString(); E.save();
+    const r = np.locator('tr').filter({ hasText: D.W.number.replace(/^S12289-/, '') }).first();
+    await E.shot(np, 'portal-payments', "Step 5: the shop's Payments list (portal) - the $25.00 deposit", [{ loc: r, text: `The $25.00 deposit for ${D.W.number}` }, { loc: r.locator('button').last(), text: 'Refund action' }]);
+    E.facts.s5buttons = (await r.locator('button').allInnerTexts().catch(() => [])).map(norm); E.facts.s5title = await r.locator('button').last().getAttribute('title').catch(() => null); E.save();
+    expect(E.facts.simApplied, 'the simulator was set to an Interac card').toBeTruthy();
+    expect(row, 'step 5: the deposit is not refunded automatically').not.toMatch(/Refunded/);
   });
 });
