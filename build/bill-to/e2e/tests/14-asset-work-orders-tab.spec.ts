@@ -51,7 +51,14 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     const home = process.env.BT_WORKPLACE_ID!;
     try {
       const hdr = page.locator('header').getByText(new RegExp((await call(s, '/api/staff/my-workplaces')).j?.data?.find?.((x: any) => String(x.id) === home)?.name?.split(' ')[0] || 'Fort')).first();
-      await hdr.click(); await page.waitForTimeout(1500); await page.locator('.q-menu:visible .q-item').filter({ hasText: 'Change Location' }).first().click(); await page.waitForTimeout(1500);
+      // 16 Dec 2026 (Staging): click the picker BUTTON holding the full home location name (a bare first word can hit another element), and say
+      // what the menu offers when "Change Location" is not in it, so a failure names its cause.
+      const homeName = (await call(s, '/api/staff/my-workplaces')).j?.data?.find?.((x: any) => String(x.id) === home)?.name || '';
+      const pick = homeName ? page.locator('header').locator('button, [role=button], .q-btn, .q-item').filter({ hasText: homeName }).first() : hdr;
+      await (await pick.count() ? pick : hdr).click(); await page.waitForTimeout(1500);
+      const chg = page.locator('.q-menu:visible .q-item').filter({ hasText: 'Change Location' }).first();
+      if (!(await chg.count())) throw new Error('header menu has no "Change Location"; it offers: ' + JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts()));
+      await chg.click(); await page.waitForTimeout(1500);
       await page.locator('.q-menu:visible').last().getByText(new RegExp('^\\s*' + B.name.split(' ')[0])).first().click(); await page.waitForTimeout(6000);
       await expect(page.locator('header')).toContainText(B.name.split(' ')[0]);
       await page.goto(`${APP}/customers/vehicle/${H.a.vehicle_id}/work-orders?companyId=${o}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await stepShot(page, 5);   // step 5
