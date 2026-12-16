@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:36 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Modern invoice billed to someone else prints three boxes in one row.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: Under the label "ADDRESSES", three white boxes with rounded corners and a thin gray border sit side by side in one row, the same width each, as in the picture. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: Left to right their headings read "CUSTOMER", "BILL TO" and "REMIT PAYMENT TO", in capitals; the name in each box is bold and all text is left aligned. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The CUSTOMER box prints "BT-D-34 Customer" and its address line by line, with no phone and no unit, year, make or model. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The BILL TO box prints "BT-D-34 Payer", address and phone. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The REMIT PAYMENT TO box is the rightmost and shows the location's Remit To details. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The asset strip prints below the row, and nothing prints between the row and the asset strip. → Verified (Screenshot 2, the screen at the end of the test)
