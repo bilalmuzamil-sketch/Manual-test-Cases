@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:56 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Splitting a work order copies its Bill To to the new work order.
+- Step 1: Work order BT-S3-8 opens for "BT-S3-8 Shop" with both lines. → Verified (Screenshot 1)
+- Step 2: A new work order is made by the split. → Verified (Screenshot 2)
+- Step 3: The new work order is for "BT-S3-8 Shop" and holds "BT-S3-8 Line Two". → Verified (Screenshot 3)
+- Step 4: The "Bill To" field reads "BT-S3-8 Payer". → Verified (Screenshot 4)
+- Step 5: Work order BT-S3-8 holds "BT-S3-8 Line One". → Verified (Screenshot 5)
+- Step 6: The "Bill To" field still reads "BT-S3-8 Payer". → Verified (Screenshot 6)
