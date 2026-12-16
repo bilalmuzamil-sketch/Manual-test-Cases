@@ -1,0 +1,4 @@
+**Retest on Staging - cannot pass yet.**
+- Correction: the "Passed - Staging" result just above (result 102311) was posted in error by our posting script. On Staging this test did NOT pass.
+- What really happened: the automated test ran at "Staging Lethbridge - 4310". That location sends payments to its own address, so its invoices print no "Remit Payment To" box, and the test needs a location that has a Remit To set (its first precondition). Lethbridge already printed no such box before Bill To reached Staging, so this is how the site is set up, not a Bill To fault.
+- What happens next: the test runs again on Staging at "Staging Heavy Duty - 9919", which remits to Lethbridge, and its real result will be posted here.
