@@ -18,6 +18,7 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 
 | I am about to … | Look here first |
 |---|---|
+| before any probe, test, or 'blocked' on any ShopView area | build/kb/DIGEST-BY-AREA.md (all learnings by area, every L-entry covered — check_digest_coverage.py) then recall.py "<words>" |
 | start a NEW suite / feature | `build/skills/15-NEW-PROJECT-INTAKE.md`; then `recall.py "<feature words>"`; then the "Suites done" table below for the nearest match and its `PROJECT-STATE.md` |
 | run an existing suite on a new build or a new environment | that suite's `PROJECT-STATE.md` → its `run*/STAGING-READY.md` / `RESUME-HERE.md`; WO Board: `build/wo-board-tech-view/run498-2026-10-08/staging-all.sh` + `wob-run.sh` |
 | retest a ticket / judge a test failure and need a FACT about how to test it (route, sign-in, a site's quirk, a ticket's history) | the **"6. Test Tickets"** session (QA lead 12 Nov 2026: "you can learn from the other session which is specialized for testing"), session `session_014ZFsNoTP2SkbapuXd4xY8v`, branch `origin/claude/heic-upload-iphone-test-sz7h5p`: `git fetch origin` then `git grep -n "<words>" origin/claude/heic-upload-iphone-test-sz7h5p -- build/` or `git show <branch>:<path>` — never check it out. **Facts only (Rule 119)**: its rules, ticket layout and skills are not mine |

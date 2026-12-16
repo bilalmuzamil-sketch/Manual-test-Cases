@@ -1,5 +1,8 @@
 # LEARNINGS LOG — the continuous, retrievable ledger of everything we learn
 
+> **DIGEST BY AREA (16 Dec 2026):** every entry here and in `build/kb/LEARNINGS-LOG/` is stated as a fact, by area, in `build/kb/DIGEST-BY-AREA.md`.
+> **Add an L-entry ⇒ in the SAME pass run `python3 build/testing-tools/build_digest.py` then `python3 build/testing-tools/check_digest_coverage.py` (must exit 0).**
+
 > **PURPOSE.** One durable, append-only place where **every** learning is written the moment it happens,
 > so any future session can retrieve **all** learnings in one read or one grep. This complements — does
 > not replace — the rules (`build/rules/RULES-*.md`), the skills (`build/skills/`), the playbook

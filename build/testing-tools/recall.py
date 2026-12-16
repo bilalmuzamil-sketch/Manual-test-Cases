@@ -12,6 +12,7 @@ It searches, without reading anything whole into your context (Rule 88):
   learning  build/LEARNINGS-LOG.md            one block per L-entry
   playbook  build/APP-ACTIONS-PLAYBOOK.md     one block per heading / dated bullet
   map       build/KNOWLEDGE-MAP.md            one row per "I am about to ..." line
+  digest    build/kb/DIGEST-BY-AREA*          one block per bullet: every learning by area, with its L-entries (build_digest.py)
   skill     build/skills/*.md                 one block per heading
   rule      build/rules/RULES-*.md            one block per heading (never the 738 KB archive)
   project   build/*/PROJECT-STATE.md, RESUME-HERE.md, STAGING-READY.md, INTAKE-*.md, ANALYTICS-*.md, *-READY.md
@@ -87,6 +88,7 @@ def files(ref):
         'learning': ['build/LEARNINGS-LOG.md', 'build/kb/LEARNINGS-LOG/[0-9]*.md', 'build/kb/LEARNINGS-LOG/INDEX.md'],
         'playbook': ['build/APP-ACTIONS-PLAYBOOK.md', 'build/kb/APP-ACTIONS-PLAYBOOK/[0-9]*.md'],
         'map': ['build/KNOWLEDGE-MAP.md'],
+        'digest': ['build/kb/DIGEST-BY-AREA.md', 'build/kb/DIGEST-BY-AREA/[0-9]*.md'],   # 16 Dec 2026: every learning by area, one block per bullet
         'skill': ['build/skills/*.md'],
         'rule': ['build/rules/RULES-*.md'],
         'project': ['build/*/PROJECT-STATE.md', 'build/*/*/RESUME-HERE.md', 'build/*/*/STAGING-READY.md',
@@ -128,6 +130,11 @@ def blocks(kind, path, text):
     if kind == 'tool':
         head = '\n'.join(lines[:12])
         yield 1, os.path.basename(path), head
+        return
+    if kind == 'digest':   # one block per bullet, titled with its area, so a hit points at one fact and its L-entries
+        area = next((l[2:] for l in lines if l.startswith('# ')), '')
+        for i, l in enumerate(lines, 1):
+            if l.startswith('- ') or l.startswith('| 0') or l.startswith('| 1') or l.startswith('| 2'): yield i, f'[{area[:40]}] {l[2:160]}', area + '\n' + l
         return
     if kind == 'map':
         for i, l in enumerate(lines, 1):
@@ -182,7 +189,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('query', nargs='*')
     ap.add_argument('--top', type=int, default=15)
-    ap.add_argument('--kind', help='comma list: learning,playbook,map,skill,rule,project,tool')
+    ap.add_argument('--kind', help='comma list: learning,playbook,map,digest,skill,rule,project,tool')
     ap.add_argument('--ref', help='search another branch (git ref) instead of the working tree — facts only (Rule 119)')
     ap.add_argument('--min', type=int, default=2, help='minimum score to show')
     ap.add_argument('--show', type=int, default=0, help='also print the text of the best N blocks (up to 80 lines each)')

@@ -58,6 +58,8 @@ def main(quick=False):
     rc, out = run(['python3', f'{T}/check_knowledge_map.py']); check('knowledge: every file named in KNOWLEDGE-MAP exists', rc == 0, out[-200:])
     # 10 Dec 2026 (QA lead: nothing written may be unretrievable): every committed note/script under build/ must be in recall.py's index
     rc, out = run(['python3', f'{T}/check_recall_coverage.py']); check('knowledge: every committed note and script is searchable by recall.py', rc == 0, out[-300:])
+    # 16 Dec 2026 (QA lead: "no learning should go in waste"): the digest by area cites every L-entry (or lists it as no lasting fact)
+    rc, out = run(['python3', f'{T}/check_digest_coverage.py']); check('knowledge: the digest by area covers every learning (run build_digest.py after a new L-entry)', rc == 0, out[-300:])
     # 3 · search: finds known anchors in every kind of store, rules with amendments, single sections
     for q, want in [('google analytics without access', 'APP-ACTIONS-PLAYBOOK'), ('sign in to staging', 'KNOWLEDGE-MAP'),
                     ('keyword search is not a filter', 'LEARNINGS-LOG'), ('test case link at the bottom of the ticket', 'RULES-61-ONWARD')]:
