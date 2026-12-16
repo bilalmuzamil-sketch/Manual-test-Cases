@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–151** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–152** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -171,6 +171,11 @@ These are stated here **in full** because a session that gets only this far must
   "To be Run On Staging" folder (created if missing); it stays in the run. I bring the QA lead such ways round a block as my recommendation. **Amended 14 Dec 2026 (permanent): for every case there that compares before and after deployment, I take the
   "before" pictures on staging myself before the feature reaches staging and attach them to the case.**
   Read Rule 151 in `build/rules/RULES-61-96.md`.
+- **🔴 THE "STATE CHECK" IS ALWAYS ASKED AS A QUESTION, NEVER ASSUMED (152, 16 Dec 2026, PERMANENT).** Before writing or rewriting cases
+  (new suite, update pass, cases from a ticket) I ask the QA lead whether to check that the product allows each step in the record's state
+  (e.g. Reverse before Change Customer on an invoiced work order): summary, what YES means, whether it moves my work into build
+  verification, my recommendation; options: from the requirements only / also confirm on the app / Build Verification does it / no.
+  Read Rule 152 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.

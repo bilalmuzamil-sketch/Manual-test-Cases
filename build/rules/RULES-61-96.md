@@ -3932,3 +3932,48 @@ feature is deployed to staging."*
    pictures taken BY ME on staging before the feature reaches staging (Rule 149): same location, user, settings, records and window size
    the case names (Rule 141), dated, with the staging build marker, saved in the suite's folder and attached to the case; the case tells the
    tester to compare against those attached pictures after deployment. If the feature is already on staging, say so at once and ask.
+
+---
+
+### Rule 152 — THE "STATE CHECK" IS ALWAYS ASKED AS A QUESTION, NEVER ASSUMED (QA lead, 16 Dec 2026, permanent)
+
+**The method the QA lead gave (16 Dec 2026, verbatim):** *"Before writing any step, make sure the product allows that action in the
+state the test has put the record in. If it doesn't, add the step the product requires first, or don't write the test.
+The pattern: many actions depend on a record's state (Invoiced, Paid, Closed, Locked, Imported, Archived, not yet approved, and so on).
+Requirements state these limits in lines like "not available", "as today", "staff must first …", "only while …", "cannot be changed once
+…". A test that ignores them asks the tester for something impossible and can't run.
+How to write tests from now on:
+1. Track the record's state step by step, from the preconditions onward.
+2. Before each action, look in the requirements for any line limiting that action in that state.
+3. If there is one, write the step the product requires first, in the build's own labels. Examples: "Open the Finance tab, click the three
+dots on the invoice, then Reverse". Give its own expected result, quoting the requirement sentence. Then write the action.
+4. Never write a test that needs a state the product refuses to create. Raise it with the QA lead instead.
+5. The same applies to preconditions: don't ask for a starting state that can't be reached through the product.
+Worked example (Bill To): the requirement says an invoiced work order has no Change Customer and staff reverse the invoice first. 16 tests
+skipped that and couldn't run. The correct shape: 1. Open the work order (Invoiced). 2. Reverse the invoice. Expected: back to Complete,
+Bill To unlocked. 3. Change Customer. 4. Create Invoice. Expected: same invoice number, billed to the work order's Bill To. 5. Check what
+the test is about. Examples: Bill To run 62, case 10000727 and case 10005484."*
+
+**How it is applied (his answer when asked whether to record it as permanent, verbatim):** *"This should be an option and should be ALWAYS
+asked to be as a question: So you can add this as a question for me like :Give the summary of what the question is and what answering yes
+would mean and if that changes your lane to test case creation to build verification and wther I want it or not or if I want this step to
+be done by build verification"*
+
+1. The state check is an OPTION, not a default. I ALWAYS ask it as a question before writing or rewriting cases: at the start of every new
+   suite, every currency check or update pass that writes cases, and every request to create cases from a ticket. I never apply it, or skip
+   it, without his answer for that piece of work.
+2. The question carries (Rule 139): a plain summary of what the state check is; what answering YES means (the five steps above, and that
+   cases gain the "required first" steps such as Reverse before Change Customer, each with its own expected result quoting the requirement);
+   whether it changes my lane from test-case creation towards build verification; my recommendation; and these options:
+   - **Yes, from the requirements only (stays in the case-creation lane):** I read the requirement lines that limit actions by state and
+     write the required steps; I do not try the steps in the app (Rule 147 lane).
+   - **Yes, and also confirm on the app (moves part of the work into build verification):** I also open the QA site or staging to see the
+     refusal and the required step's labels; this is Build Verification's lane, so only on his say-so.
+   - **No, Build Verification does this step:** I write the cases as usual and the build-verification session checks each step's state when
+     it runs them.
+   - **No state check for this piece of work.**
+3. Where a test needs a state the product refuses to create, his point 4 says raise it with him; Rule 151 says set the data up on staging.
+   The question names both and recommends Rule 151's staging route; he decides (Rule 63).
+4. A YES applies to that piece of work only; the next piece of work is asked again. The answer is recorded in the suite's PROJECT-STATE.md.
+
+Lesson: `build/LESSONS-REGISTER.md` L-28.

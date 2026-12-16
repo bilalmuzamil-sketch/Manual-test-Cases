@@ -93,6 +93,15 @@ pictures are attached to the cases and the References field holds the ticket and
 PROJECT-STATE.md before any case is written.
 
 
+## 1b-2 · STATE CHECK — asked before writing or rewriting cases (Rule 152, 16 Dec 2026, permanent)
+
+Ask, with context and a recommendation (Rule 139), before any case is written or rewritten (new suite, update pass, cases from a ticket):
+should I check that the product allows each step in the state the test puts the record in, adding the step the product requires first
+(e.g. Reverse before Change Customer)? Say what YES means and whether it moves work into build verification. Options: from the
+requirements only (case-creation lane) / also confirm on the app (Build Verification's lane) / Build Verification does it / no state
+check. Name Rule 151's staging route for states the product refuses to create. Record the answer in PROJECT-STATE.md.
+
+
 ## 1c · QUESTION FORMAT — asked when the suite's first questions are ready (Rule 131 amendment, 16 Nov 2026, permanent)
 
 Ask: "Google Sheet or question page for this suite's PO questions?" with my recommendation and the page's limits (skill 07 §0-FORMAT).
