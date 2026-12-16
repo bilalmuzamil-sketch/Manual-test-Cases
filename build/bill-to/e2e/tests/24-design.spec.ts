@@ -4,7 +4,7 @@
 // WHAT IS CHECKED (fixtures/design.ts): words, order, which element sits above/beside which, colour FAMILY from computed styles (blue/grey/black/red/
 // white), font weight, and that nothing wraps, overlaps or runs out of its box. "Looks like the attached picture" stays a human glance (README).
 import { test, expect } from '../fixtures/test.js';
-import { customer, setCustomer, contact, workOrder, partSale, billTo, call, nm } from '../fixtures/api.js';
+import { customer, setCustomer, contact, workOrder, partSale, billTo, call, nm, paddedNames } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, menuItems, woBillTo, counterSale, paysFor, counters, norm, hideAccountingHub } from '../fixtures/ui.js';
 import { rgb, isBlue, isLightBlue, isGrey, isDarkGrey, isBlackish, isWhite, isRed, weight, box, below, sameLine, leftOf, inside, overlaps, layoutProblems, viewport } from '../fixtures/design.js';
 const isRedBg = (c: [number, number, number, number]) => c[0] > 150 && c[0] > c[1] + 50 && c[0] > c[2] + 50;
@@ -45,14 +45,14 @@ test.describe('24 · Design — how it looks', () => {
     expect(await order(page), 'same field order').toEqual(before); expect(await layoutProblems(dlg(page)), 'nothing wraps, overlaps or is cut off').toEqual([]);
   });
 
-  test('10005356 · Design: New Customer Bill Invoices To list shows the typed name first (design) @c10005356', async ({ page }) => {
+  test('10005356 · Design: New Customer Bill Invoices To list shows the typed name first (design) @c10005356', async ({ s, page }) => {
     await viewport(page, 1440); await newCustomer(page); const N = nm('Lone Star Fleet Services');                                             // step 1
     await fld(page, 'Name').locator('input').fill(N); await expect(fld(page, 'Name').locator('input')).toHaveValue(N);                         // step 2
     await fld(page, 'Bill Invoices To').click(); await page.waitForTimeout(2000); const it = items(page);                                      // step 3
     await expect(it.first()).toHaveText(new RegExp(`^\\s*${N.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(this customer\\)\\s*$`));
     expect(isBlue(await rgb(it.first())), 'first row: blue text').toBeTruthy(); expect(isLightBlue(await rgb(it.first(), 'background-color')), 'on light blue').toBeTruthy();
     const rest = (await it.allInnerTexts()).slice(1).map(norm).filter(Boolean); expect(rest.length).toBeGreaterThan(3);
-    const az = rest.map((x) => x.toLowerCase()); expect(az.every((x, i) => i === 0 || az[i - 1].localeCompare(x) <= 0), 'other customers A to Z').toBeTruthy();
+    const pad = await paddedNames(s); const az = rest.filter((x) => !pad.has(x)).map((x) => x.toLowerCase()); expect(az.every((x, i) => i === 0 || az[i - 1].localeCompare(x) <= 0), 'other customers A to Z').toBeTruthy();
     expect(isBlackish(await rgb(it.nth(1))), 'black text').toBeTruthy(); expect(isWhite(await rgb(it.nth(1), 'background-color')), 'on white').toBeTruthy();
     const mb = await box(page.locator('.q-menu:visible').last()), fb = await box(fld(page, 'Bill Invoices To')); expect(mb.y >= fb.y + fb.height - 2 || mb.y + mb.height <= fb.y + 2, 'the list opens under the field (or above when no room)').toBeTruthy();
   });

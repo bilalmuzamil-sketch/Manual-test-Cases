@@ -109,7 +109,11 @@ export async function fixedLine(s: Session, id: string, amt: string, status = 'a
 export async function completeLines(s: Session, id: string) {
   const L: any[] = (await call(s, '/api/work-orders/lines/' + id)).j?.data?.collection || [];
   for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
-  return ok(await call(s, '/api/work-orders/change-status', { id, status: 'complete' }), 'complete');
+  const r = await call(s, '/api/work-orders/change-status', { id, status: 'complete' });
+  // 16 Dec 2026 (Staging): completing the last line can complete the work order by itself; the explicit call then answers 400
+  // "Complete work order cannot change its status again." — accept it only when the work order really reads Complete.
+  if (r.status === 400 && /cannot change its status again/i.test(JSON.stringify(r.j)) && /complete/i.test(String((await view(s, id)).status))) return r;
+  return ok(r, 'complete');
 }
 /** Invoice of an EXACT amount (customer tax Exempt + no shop supplies — setCustomer(s, id, name, { shop_supplies_charge: 0 }) with EXEMPT). */
 export async function invoiceExact(s: Session, id: string, amt: string): Promise<string> {
@@ -169,4 +173,19 @@ export async function moveAsset(s: Session, from: string, to: string, a: { vehic
   const ct = await contact(s, to);
   ok(await call(s, '/api/vehicles/create', { company_id: to, customer_id: ct, engine_hours: '', maker_name: 'WESTERN STAR', mileage: '', notes: null, pin_notes: false, unit, vehicle_id: null, vehicle_maker_id: '0464fbc6-ee61-4546-8ad7-4f49626c07a3', vehicle_type_id: null, vin: v?.vin, shouldChangeAll: false }), 'move asset to new owner');
   return ct;
+}
+
+/** 16 Dec 2026 (Staging): some customers are STORED with leading spaces ("  ZZBREAK …"). ShopView sorts the Bill To list by the stored name, so they come
+ *  first, while the screen shows the name trimmed — an A-to-Z check on screen text then fails for our own reason. This returns the trimmed names whose stored
+ *  name starts with whitespace, read from the same call the list makes, so a check can leave them out of its order comparison (they are still listed). */
+export async function paddedNames(s: any): Promise<Set<string>> {
+  const r = await call(s, '/api/customers/bill-to-options?search=');
+  const rows: any[] = Array.isArray(r.j?.data) ? r.j.data : (r.j?.data?.collection ?? []);
+  return new Set(rows.map((x) => String(x.name ?? x.label ?? '')).filter((n) => /^\s/.test(n)).map((n) => n.replace(/\s+/g, ' ').trim()));
+}
+/** How many rows the unfiltered Bill To list holds and how many distinct names among them (Staging has customers with identical names). */
+export async function billToOptionCounts(s: any, search = ''): Promise<{ rows: number; distinct: number }> {
+  const r = await call(s, '/api/customers/bill-to-options?search=' + encodeURIComponent(search));
+  const rows: any[] = Array.isArray(r.j?.data) ? r.j.data : (r.j?.data?.collection ?? []);
+  return { rows: rows.length, distinct: new Set(rows.map((x) => String(x.name ?? x.label ?? '').replace(/\s+/g, ' ').trim())).size };
 }

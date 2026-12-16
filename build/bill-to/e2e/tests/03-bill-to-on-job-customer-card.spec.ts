@@ -9,7 +9,7 @@
 //    editable field on the same screen DOES open its list for the admin — tests 10000657/10000658).
 //  - The field reads "This Customer" (capital C) where the case says "This customer": capitalisation only, compared case-insensitively.
 import { test, expect } from '../fixtures/test.js';
-import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm } from '../fixtures/api.js';
+import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm, paddedNames, billToOptionCounts } from '../fixtures/api.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm, overflowing } from '../fixtures/ui.js';
 import { asUser, go } from '../fixtures/roles.js';
@@ -78,7 +78,7 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
     await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
     const l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`); const rest = l.slice(1);                                   // step 3
-    expect(rest, 'customers A to Z').toEqual(az(rest)); expect(rest.includes(cs.name), 'no Counter Sale').toBeFalsy();
+    { const pad = await paddedNames(s); const r2 = rest.filter((t) => !pad.has(norm(t))); expect(r2, 'customers A to Z').toEqual(az(r2)); } expect(rest.includes(cs.name), 'no Counter Sale').toBeFalsy();
     // step 4: "Zephyrine" — this run's stamp narrows it to OUR two records (earlier runs left other "Zephyrine" customers; data is never cleaned up)
     let t = await typeIn(page, 'Zephyrine'); expect(t[0]).toBe(`${shop} (this customer)`); expect(t.slice(1).every((x) => /zephyrine/i.test(x)), 'no name without Zephyrine').toBeTruthy();
     t = await typeIn(page, `BT-S3-4 Zephyrine`); const ours = t.filter((x) => x.endsWith(' ' + STAMPED)); expect(ours, 'Fleet then Haulers (Haulers made at the other location is found)').toEqual([fleet, haul]);
@@ -95,7 +95,7 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     await openJob(page, J.id); await expect(body(page)).toContainText(shop);                                                                 // step 1
     await expect(BT(page)).toContainText(/This customer/i);                                                                                   // step 2
     let l = await openList(page); expect(l[0]).toBe(`${shop} (this customer)`);                                                              // step 3
-    l = await allRows(page); expect(l.length - 1, 'exactly 50 customers after (this customer)').toBe(50); expect(l.slice(1)).toEqual(az(l.slice(1)));   // step 4
+    l = await allRows(page); { const c = await billToOptionCounts(s); expect(c.rows, 'the list asks for at most 50 customers and gets 50').toBe(50); expect(l.length - 1, 'every one of the 50 shows (rows with an identical name read once)').toBe(c.distinct); const pad = await paddedNames(s); const r2 = l.slice(1).filter((t) => !pad.has(norm(t))); expect(r2).toEqual(az(r2)); }   // step 4
     await typeIn(page, `${tag} Match`); l = await menuItems(page); expect(l.slice(0, 2)).toEqual([`${shop} (this customer)`, `${tag} Match 01`]);   // step 5
     l = await allRows(page); expect(l[l.length - 1], 'ends at Match 50').toBe(`${tag} Match 50`); expect(l.filter((x) => /Match 5[1-5]$/.test(x))).toEqual([]);   // step 6
     l = await typeIn(page, `${tag} Match 55`); expect(l).toEqual([`${shop} (this customer)`, `${tag} Match 55`]);                             // step 7

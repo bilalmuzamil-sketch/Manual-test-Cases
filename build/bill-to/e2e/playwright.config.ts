@@ -16,5 +16,5 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   reporter: [['list'], ['json', { outputFile: 'results/e2e-results.json' }], ['html', { open: 'never' }]],
-  use: { baseURL: process.env.BT_APP || 'https://sv12289.qa.shopview.com', ignoreHTTPSErrors: true, screenshot: 'only-on-failure', trace: 'retain-on-failure', actionTimeout: 60_000 },
+  use: { baseURL: process.env.BT_APP || 'https://sv12289.qa.shopview.com', ignoreHTTPSErrors: true, screenshot: (process.env.BT_SHOTS || (/staging/.test(process.env.BT_APP || '') ? 'on' : 'only-on-failure')) as any /* 16 Dec 2026: every Staging result carries a picture (Rules 130/148) */, trace: 'retain-on-failure', actionTimeout: 60_000 },
 });
