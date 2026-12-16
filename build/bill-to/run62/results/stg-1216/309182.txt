@@ -1,0 +1,4 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:24 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A part sale's Over Limit badge measures its payer.
+- Step 1: Part sale BT-S7-32-2's header shows no "Over Limit" badge: "BT-S7-32 Branch" has no limit and owes nothing. → Verified (Screenshot 1)
+- Step 2: Part sale BT-S7-32-1's header shows an "Over Limit" badge: "BT-S7-32 Payer" owes $600.00 ($600.00 invoice + $0.00 part sale), over its $500.00 limit. → Verified (Screenshot 2)

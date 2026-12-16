@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:20 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Create Invoice on an old page bills the Bill To picked in another tab.
+- Step 1: "Bill To" reads "BT-S7-27 First Payer". → Verified (Screenshot 1)
+- Step 2: "Bill To" reads "BT-S7-27 Second Payer". → Verified (Screenshot 2)
+- Step 3: The first tab still shows the Finance tab with "Create Invoice". → Verified (Screenshot 3)
+- Step 4: The invoice is created; no message asks you to reload. → Verified (Screenshot 4)
+- Step 5: The "Bill To" block names "BT-S7-27 Second Payer", not "BT-S7-27 First Payer". → Verified (Screenshot 5)
+- Step 6: Work order BT-S7-27's invoice is listed there. → Verified (Screenshot 6)

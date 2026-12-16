@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:15 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Invoiced and billed to a payer: no banner for the customer's own Credit Hold.
+- Step 1: Work order BT-S7-23-2 shows status Invoiced and no Credit Hold banner. Source: Bill To PRD v30 (Confluence page 1003585538), S7-N4: "Once invoiced, no Credit Hold banner shows, as today." Chris Ward, Bill To question sheet, question 43, 10 Dec 2026: "Your two tests should check that no banner appears." → Verified (Screenshot 1)
+- Step 2: Work order BT-S7-23-1 shows status Invoiced and no Credit Hold banner: neither "This customer is on Credit Hold!" nor a banner starting "Cannot invoice. The Bill To customer". → Verified (Screenshot 2)
+- Step 2: Its header shows no "Credit Hold" badge. → Verified (Screenshot 2)

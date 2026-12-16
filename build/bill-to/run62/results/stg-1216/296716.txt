@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:21 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Create Invoice on an old page invoices the work order's current customer.
+- Step 1: The customer picker opens. → Verified (Screenshot 1)
+- Step 2: "BT-S7-28 New" is picked. → Verified (Screenshot 2)
+- Step 3: The second tab shows "BT-S7-28 New" as the customer. → Verified (Screenshot 3)
+- Step 4: The first tab still shows the Finance tab with "Create Invoice". → Verified (Screenshot 4)
+- Step 5: The invoice is created for the work order's current Bill To ("BT-S7-28 New", which bills itself); no "Bill To changed, reload" refusal appears. Source: Bill To Technical Implementation Plan (rev 4, 27 Nov 2026), D20: "No new "Bill To changed, reload" refusal at invoice creation. … A stale page simply invoices the current Bill To, which the refreshed page then shows." QA lead decision, 11 Dec 2026: this test follows the technical plan's D20. → Verified (Screenshot 5)
+- Step 6: The Finance tab lists the invoice for work order BT-S7-28, billed to "BT-S7-28 New". → Verified (Screenshot 6)
