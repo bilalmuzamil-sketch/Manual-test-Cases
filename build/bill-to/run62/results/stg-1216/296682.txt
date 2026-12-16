@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 09:53 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Change Customer to a customer with no default keeps the work order self-billed.
+- Step 1: Work order BT-S6-10 opens for "BT-S6-10 Old". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The customer picker opens. → Verified (Screenshot 3)
+- Step 4: "BT-S6-10 New Self" is picked. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The Customer card shows "BT-S6-10 New Self" as the customer, and "Bill To" reads "This customer". → Verified (Screenshot 4)
