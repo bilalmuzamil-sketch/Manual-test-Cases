@@ -11,4 +11,4 @@ Case 10000926 (run 62 item 296729), step 2 expects a REMIT PAYMENT TO box with t
 
 - Source quoted by the case: Bill To PRD v28 S8-R5 "Remit Payment To prints only when the location has a Remit To set, as today." The sentence after it in the case ("With Remit To set to 'To this address' … its own name, address and phone print") is our wording from the QA lead's 10 Dec decision, not the PRD.
 - Production today prints none for a new button-made invoice ⇒ Staging matches "as today" ⇒ NOT a defect (Rules 121, 140 check 4, 146). The case's step 2/4 wording disagrees with today's behaviour ⇒ put to the QA lead; Expected untouched (Rule 114).
-- Tools: `e2e/tests/zz-verify-remit.spec.ts` (Staging, asserts nothing), `prod/pr13_remit_tothis.mjs` (production). Pictures stay in /tmp/claude-0/verify-remit/ and prod/pr13/ (not committed).
+- Tools: `e2e/tests/zz-verify-remit.spec.ts` (Staging, asserts nothing), `prod/pr16_remit_tothis.mjs` (production). Pictures stay in /tmp/claude-0/verify-remit/ and prod/pr16/ (not committed).

@@ -41,5 +41,5 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
 
 ## Production — https://app.shopview.com
-- **16 Dec 2026 20:06 UTC: build v26.50.2-1311e90.** Truck Hill 1 remits to itself ("To this address"); a new button-made modern invoice there (S1-1787) prints NO Remit Payment To (prod/pr13_remit_tothis.mjs, L0898). Sign-in: /tmp/shopview/prod-user.txt + prod-pass.txt (API /api/login).
+- **16 Dec 2026 20:06 UTC: build v26.50.2-1311e90.** Truck Hill 1 remits to itself ("To this address"); a new button-made modern invoice there (S1-1787) prints NO Remit Payment To (prod/pr16_remit_tothis.mjs, L0898). Sign-in: /tmp/shopview/prod-user.txt + prod-pass.txt (API /api/login).
 - Dummy data, CRUD allowed, no cleanup (Rule 107). No Bill To. Used for "same on production?" checks (Rules 121, 143, 146).

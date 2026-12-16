@@ -1,10 +1,10 @@
-// pr13_remit_tothis.mjs — 16 Dec 2026, Bill To case 10000926 (Rules 121/143/146): PRODUCTION TODAY — does a modern invoice made with the
+// pr16_remit_tothis.mjs — 16 Dec 2026, Bill To case 10000926 (Rules 121/143/146): PRODUCTION TODAY — does a modern invoice made with the
 // Create Invoice BUTTON at a location whose Remit To is "To this address" (Truck Hill 1: remit_to = its own id) print "REMIT PAYMENT TO"? Staging (Bill To
 // release, v26.50.2-f74af8d) printed NO remit block on 4 of 4 such invoices at Staging Lethbridge (zz-verify-remit.spec.ts). Takes a Complete work order at
 // Truck Hill 1 (or reverses an UNPAID invoiced one there), presses Create Invoice on screen, reads the Finance tab and the PDF. Dummy data (Rule 107).
-// Sign-in: the production test account (/tmp/shopview/prod-user.txt + prod-pass.txt, never committed). Output prod/pr13/ (pictures git-ignored).
+// Sign-in: the production test account (/tmp/shopview/prod-user.txt + prod-pass.txt, never committed). Output prod/pr16/ (pictures not committed).
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js'; const { chromium } = pkg; import fs from 'fs';
-const OUT = new URL('./pr13/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
+const OUT = new URL('./pr16/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const APP = 'https://app.shopview.com', API = 'https://api.shopview.com', LOC = '555206ea-2a33-4ca1-a29a-5431b0f7648c'; const o = { at: new Date().toISOString() };
 const b = await chromium.launch({ headless: true, proxy: { server: process.env.HTTPS_PROXY || process.env.https_proxy }, args: ['--no-sandbox', '--ignore-certificate-errors'] });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/Edmonton', ignoreHTTPSErrors: true });
 const lr = await ctx.request.post(API + '/api/login', { data: { username: fs.readFileSync('/tmp/shopview/prod-user.txt', 'utf8').trim(), password: fs.readFileSync('/tmp/shopview/prod-pass.txt', 'utf8').trim() }, headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: APP, Referer: APP + '/login' } }); o.login = lr.status(); const user = lr.status() === 200 ? (await lr.json())?.data : null;
