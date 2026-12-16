@@ -57,7 +57,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
       // TRAP: First Name and Last Name are separate table cells — textContent joins them with NO space; read innerText (cells → spaces).
       await expect(page.locator('main')).toContainText(billingName, { useInnerText: true }); await expect(page.locator('main')).toContainText(`Aaa Aaa BT-S9-${n}`, { useInnerText: true });
       // step 5: a contact row carries only an edit icon → the contact window → Delete → confirm (s09a)
-      await page.getByRole('row').filter({ hasText: `Aaa Aaa BT-S9-${n}` }).first().getByRole('button').filter({ hasText: /edit_note/ }).last().click();   // 15 Dec 2026: the Contacts table rows are role=row (not main tbody tr) await page.waitForTimeout(2500);
+      await page.getByRole('row').filter({ hasText: new RegExp(`Aaa\\s*Aaa BT-S9-${n}\\b`) }).first().getByRole('button').filter({ hasText: /edit_note/ }).last().click();   // 15 Dec 2026: the Contacts table rows are role=row (not main tbody tr) await page.waitForTimeout(2500);
       await dlg(page).locator('button').filter({ hasText: /^\s*Delete\s*$/ }).first().click(); await page.waitForTimeout(2000);
       if (await page.locator('.q-dialog:visible').count()) { await dlg(page).locator('button').filter({ hasText: /^\s*(Delete|Yes|Confirm|OK)\s*$/i }).last().click().catch(() => {}); await page.waitForTimeout(3500); } await expect(page.locator('main')).not.toContainText(`Aaa Aaa BT-S9-${n}`); await expect(page.locator('main')).toContainText(billingName);
     });
