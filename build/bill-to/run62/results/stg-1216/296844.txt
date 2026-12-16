@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:01 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The asset's Invoices tab names the customer the work was for, not the payer.
+- Step 1: The asset page opens. → Verified (Screenshot 1)
+- Step 2: Both invoices are listed. → Verified (Screenshot 2)
+- Step 2: The "Customer" column never reads "BT-TOT-7 Payer": both invoices stay with the customer the work was for ("BT-TOT-7 Branch"; the column shows that customer the way it does today). Source: Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), Goals: "The truck's history, pricing and revenue stay with the customer the work was for on every invoice billed to someone else." → Verified (Screenshot 2)
