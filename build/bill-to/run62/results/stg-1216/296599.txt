@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:23 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Saving (this customer) clears the default and the payer's Pays for counter.
+- Step 1: A "Pays for" counter shows 1, beside Contacts and Assets. → Verified (Screenshot 1)
+- Step 2: The left card shows "Bill Invoices To" with "BT-S1-3 Payer" and "Change". → Verified (Screenshot 2)
+- Step 3: The "Bill Invoices To" window opens, its field showing "BT-S1-3 Payer". → Verified (Screenshot 3)
+- Step 4: The field shows "BT-S1-3 Branch (this customer)". → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The window closes. The left card of "BT-S1-3 Branch" still shows its Contacts and Assets counters, and no longer shows a "Bill Invoices To" line or "Change". → Verified (Screenshot 4)
+- Step 6: The card shows Contacts and Assets and no "Pays for" counter. → Verified (Screenshot 5)

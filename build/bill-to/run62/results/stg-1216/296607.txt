@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:26 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A new work order bills the payer, not the payer's own default (one hop).
+- Step 1: The card shows "Bill Invoices To" with "BT-S1-11 Parent" and a "Pays for" counter showing 1. → Verified (Screenshot 1)
+- Step 2: The New Work Order window opens. → Verified (Screenshot 2)
+- Step 3: "BT-S1-11 Branch" is picked. → Verified (Screenshot 3)
+- Step 4: "BT-S1-11 Unit" is picked, and the window shows no "Bill To" field. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The new work order opens for "BT-S1-11 Branch". → Verified (Screenshot 4)
+- Step 6: The "Bill To" field reads "BT-S1-11 Payer", not "BT-S1-11 Parent". → Verified (Screenshot 5)

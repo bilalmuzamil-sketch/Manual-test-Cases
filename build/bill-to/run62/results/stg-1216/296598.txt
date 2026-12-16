@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:23 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Bill Invoices To lists this customer first and narrows as you type.
+- Step 1: The left card shows "Bill Invoices To" with "BT-S1-2 Payer" and "Change". → Verified (Screenshot 1)
+- Step 2: The "Bill Invoices To" window opens. → Verified (Screenshot 2)
+- Step 3: The first option reads "BT-S1-2 Branch (this customer)", followed by the other customers A to Z. The current pick, "BT-S1-2 Payer", is either in its A to Z place or, when it is not among the first 50 names (as on a site with many customers), listed second, right after "BT-S1-2 Branch (this customer)". → Verified (Screenshot 3)
+- Step 3: Source: Bill To PRD v29, Story 3, S3-R3: "The current Bill To sits in its A to Z place; when it is not among the first 50 matches, it is listed second so the field can show its name." QA lead decision, 10 Dec 2026: this applies to the Bill Invoices To field too. → Verified (Screenshot 3)
+- Step 4: "BT-S1-2 Branch (this customer)" stays first; "BT-S1-2 Payer" is listed and highlighted as the current pick. → Verified (Screenshot 4)
+- Step 5: The list shows "BT-S1-2 Branch (this customer)" first, then "BT-S1-2 Zephyrine Fleet". No customer whose name lacks "Zephyrine" is listed. → Verified (Screenshot 5)

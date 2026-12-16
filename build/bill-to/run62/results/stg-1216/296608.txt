@@ -1,0 +1,13 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:27 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Long and unusual names stay inside the customer card and its two windows.
+- Step 1: The left card shows "Bill Invoices To" with the long payer's name and "Change". The name stays inside the card: no part of it runs past the card's right edge or covers "Change", and the Contacts and Assets counters below are fully visible. → Verified (Screenshot 1)
+- Step 2: The left card shows "Bill Invoices To" with the no-space payer's name and "Change". The name stays inside the card and does not cover "Change". → Verified (Screenshot 2)
+- Step 3: The left card shows "Bill Invoices To" with the special-character payer's name exactly as saved: &, double quote, apostrophe, [less-than sign] and [greater-than sign] appear as typed, not turned into other characters or codes. → Verified (Screenshot 3)
+- Step 4: The "Bill Invoices To" window opens with its "Save" button. Its field shows the special-character payer's name exactly as saved, and the name stays inside the field. → Verified (Screenshot 4)
+- Step 5: The list opens above the field, because there is no room below it, with "BT-S1-12 Second Branch (this customer)" as its first row. → Verified (Screenshot 5)
+- Step 6: The long payer's and the no-space payer's rows are listed. Each name stays inside its own row: no part of it covers the row under it, and that row's text can be read. → Verified (Screenshot 6)
+- Step 7: The window closes and the card still shows the special-character payer. → Verified (Screenshot 7)
+- Step 8: The "Pays for" counter shows 2. → Verified (Screenshot 8)
+- Step 9: The window title "BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West pays for" stays inside the window. → Verified (Screenshot 9)
+- Step 9: The no-space payer and the special-character payer are listed as links: the no-space name stays inside its own row and the special-character name shows exactly as saved. → Verified (Screenshot 9)
+- Step 9: The line "These customers bill new work orders and part sales to BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West by default." stays inside the window, and "Close" is fully visible. → Verified (Screenshot 9)

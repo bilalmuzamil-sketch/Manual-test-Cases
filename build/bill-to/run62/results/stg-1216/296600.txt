@@ -1,0 +1,17 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:24 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A changed default applies only to work orders and part sales created afterwards.
+- Step 1: The left card shows "Bill Invoices To" with "BT-S1-4 Payer One". → Verified (Screenshot 1)
+- Step 2: The "Bill Invoices To" window opens. → Verified (Screenshot 2)
+- Step 3: The field shows "BT-S1-4 Payer Two". → Verified (Screenshot 3)
+- Step 4: The window closes and the card shows "Bill Invoices To" with "BT-S1-4 Payer Two". → Verified (Screenshot 4)
+- Step 5: Work order BT-S1-4 opens for "BT-S1-4 Branch". → Verified (Screenshot 5, the screen at step 6)
+- Step 6: The "Bill To" field on work order BT-S1-4 still reads "BT-S1-4 Payer One". → Verified (Screenshot 5)
+- Step 7: The New Work Order window opens with no "Bill To" field. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 8: "BT-S1-4 Branch" is picked. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 9: The window shows "BT-S1-4 Branch" and "BT-S1-4 Unit" picked, and no "Bill To" field. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 10: The new work order opens for "BT-S1-4 Branch". → Verified (Screenshot 6, the screen at the end of the test)
+- Step 11: The "Bill To" field reads "BT-S1-4 Payer Two". → Verified (Screenshot 6, the screen at the end of the test)
+- Step 12: The New Part Sale window opens with no "Bill To" field. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 13: "BT-S1-4 Branch" is picked, and the window shows no "Bill To" field. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 14: The new part sale opens for "BT-S1-4 Branch". → Verified (Screenshot 6, the screen at the end of the test)
+- Step 15: The "Bill To" field reads "BT-S1-4 Payer Two". → Verified (Screenshot 6, the screen at the end of the test)
