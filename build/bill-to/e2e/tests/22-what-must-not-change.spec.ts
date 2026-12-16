@@ -151,7 +151,10 @@ test.describe('22 · What must not change', () => {
     // Only a staff member marked "Sales Rep" may be a customer's sales representative (api SalesRepresentativeAssignmentPolicy: "The selected staff member
     // is not a sales representative."; staff.is_sales_rep). BT_REP_EMAIL picks one; otherwise the first active staff member marked Sales Rep.
     const em = (process.env.BT_REP_EMAIL || '').toLowerCase(); const st = (await call(s, '/api/staff?limit=200' + (em ? '&search=' + encodeURIComponent(em) : ''))).j?.data;
-    const list: any[] = st?.collection || st || []; const isRep = (x: any) => !!(x.is_sales_rep ?? x.isSalesRep ?? x.sales_rep) && x.is_active !== false;
+    const list: any[] = st?.collection || st || [];
+    // 16 Dec 2026 (Staging): more than 200 staff — read every page before deciding none is a Sales Rep
+    for (let pg = 2; pg <= 20 && list.length >= (pg - 1) * 200; pg++) { const more = (await call(s, `/api/staff?limit=200&page=${pg}`)).j?.data; const m: any[] = more?.collection || more || []; if (!m.length) break; list.push(...m); }
+    const isRep = (x: any) => !!(x.is_sales_rep ?? x.isSalesRep ?? x.sales_rep) && x.is_active !== false;
     const row = list.find((x: any) => (!em || String(x.email).toLowerCase() === em) && isRep(x)) || list.find(isRep);
     expect(row, 'site precondition: a staff member marked "Sales Rep" (Settings → Staff)').toBeTruthy(); const rep = { sales_representatives: [{ side: 'primary', user_id: row.user_id || row.id }] };
     const B = nm('BT-REG-12 Branch'), P = nm('BT-REG-12 Payer'); const b = await plain(s, B, rep); const p = await plain(s, P);
