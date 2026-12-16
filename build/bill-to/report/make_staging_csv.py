@@ -1,0 +1,30 @@
+"""make_staging_csv.py — 16 Dec 2026: Bill To run 62 on STAGING for the testing-status page (QA lead: "The artifact should be updated separately for Staging.
+Primarily NOW it should show the updates from staging Only"). Reads TMS live. A test counts as tested on Staging only when its newest result was posted
+after Bill To reached Staging (16 Dec 2026 09:15 UTC) AND that result's comment names Staging; everything else is "Not yet run on Staging".
+Writes bill-to-staging-status.csv (one row per test that is not Skipped). Usage: python3 make_staging_csv.py"""
+import re, sys, csv, html
+sys.path.insert(0, '../../testing-tools'); import tms_prefix_sweep as t
+START = '2026-12-16T09:15'
+N = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
+items = t.items(62); rows = []
+for it in items:
+    if it.get('current_status') == 6: continue
+    title = it.get('title') or ''; m = re.match(r'^\s*(SV-\d+)(?:\s*,\s*SV-\d+)*\s*-\s+', title); clean = title[m.end():] if m else title
+    release = clean.startswith('Staging - '); clean = clean.replace('Staging - ', '', 1)
+    lr = it.get('latest_result') or {}; state, when, ticket = 'Not yet run on Staging', '', ''
+    if (lr.get('created_at') or '') >= START:
+        res = t.c(f"/run-items/{it['id']}/results").get('data', [])
+        top = next((r for r in res if r.get('id') == lr.get('id')), res[0] if res else {})
+        com = html.unescape(re.sub(r'<[^>]+>', ' ', top.get('comment') or ''))
+        if re.search(r'\bStaging\b', com):
+            state = {1: 'Passed on Staging', 5: 'Failed on Staging', 2: 'Blocked on Staging', 4: 'Retest on Staging'}.get(lr.get('status'), 'Not yet run on Staging')
+            when = lr['created_at'][:16].replace('T', ' ') + ' UTC'
+            f = re.search(r'Follow the status here\W+\S*?(SV-\d+)', com) or re.search(r'\b(SV-\d{4,6})\b', com)
+            ticket = (m.group(1) if m else '') or (f.group(1) if f and state != 'Passed on Staging' else '')
+    sec = re.sub(r'^\s*\d+\s*[—\-·.]?\s*', '', it.get('section_name') or '')
+    rows.append({'test': it['id'], 'case': it.get('case_id'), 'area': sec or 'Other', 'title': clean, 'kind': 'Release-day check' if release else 'Bill To check',
+                 'state': state, 'tested_at': when, 'ticket': ticket})
+with open('bill-to-staging-status.csv', 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+from collections import Counter
+print(len(rows), Counter(r['state'] for r in rows), Counter(r['kind'] for r in rows))
