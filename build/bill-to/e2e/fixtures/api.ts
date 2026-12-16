@@ -189,3 +189,12 @@ export async function billToOptionCounts(s: any, search = ''): Promise<{ rows: n
   const rows: any[] = Array.isArray(r.j?.data) ? r.j.data : (r.j?.data?.collection ?? []);
   return { rows: rows.length, distinct: new Set(rows.map((x) => String(x.name ?? x.label ?? '').replace(/\s+/g, ' ').trim())).size };
 }
+
+/** 16 Dec 2026 (Staging): the name the Remit Payment To box prints for the test location — its custom Remit To address's name when it has one,
+ *  else the name of the location it remits to (QA site Fort Worth: "ZZ Remit Fort Worth"; Staging Heavy Duty remits to Staging Lethbridge). */
+export async function remitName(s: any): Promise<string> {
+  const r = await call(s, '/api/workplaces?per_page=100'); const L: any[] = r.j?.data?.collection ?? r.j?.data ?? [];
+  const home = L.find((w) => String(w.id) === process.env.BT_WORKPLACE_ID); if (!home) return 'ZZ Remit';
+  const a = home.remitToAddress; if (a && (a.name || a.company_name)) return String(a.name || a.company_name).trim().split(/\s+/).slice(0, 2).join(' ');
+  const to = L.find((w) => String(w.id) === String(home.remit_to)); return to ? String(to.name).trim().split(/\s+/).slice(0, 2).join(' ') : 'ZZ Remit';
+}

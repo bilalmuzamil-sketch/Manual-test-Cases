@@ -11,7 +11,7 @@
 // TRAPS: the Location must have a Remit To (Fort Worth Fleet Center: "ZZ Remit Fort Worth"); legacy tests switch the organisation's document
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
 import { test, expect, stepShot } from '../fixtures/test.js';
-import { customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm } from '../fixtures/api.js';
+import { customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm, remitName } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, xOf, type PdfItem, blockOf, block, BLOCKS, blockOverlaps } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
@@ -47,13 +47,13 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     expect(cc, 'no phone in the Customer box').not.toMatch(/555.?0181/); for (const x of ['BT-S8-1 Unit', '2024', 'International', 'CV515']) expect(cc, `the Customer box does not print ${x}`).not.toContain(x);
     const bb = col(items, 'b'); expect(bb).toContain(P); expect(bb).toMatch(/555.?0182/);
     expect(norm(text), 'the asset table prints the unit').toContain('BT-S8-1 Unit'); expect(norm(text)).not.toMatch(/ship to/i);
-    expect(col(items, 'r')).toContain('ZZ Remit');
+    expect(col(items, 'r')).toContain(await remitName(s));
   });
 
   test('10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755', async ({ s, page }) => {
     const C = nm('BT-S8-5 Customer'), P = nm('BT-S8-5 Payer'); const c = await cust(s, C, FULL('BT-S8-5 C')); const p = await cust(s, P, FULL('BT-S8-5'));
     const id = await job(s, c, 'BT-S8-5 Unit', { payer: p, state: 'approved' });
-    const { items } = await pdfOf(page, id); expectThree(items); expect(col(items, 'c')).toContain(C); expect(col(items, 'b')).toContain(P); expect(col(items, 'r')).toContain('ZZ Remit');
+    const { items } = await pdfOf(page, id); expectThree(items); expect(col(items, 'c')).toContain(C); expect(col(items, 'b')).toContain(P); expect(col(items, 'r')).toContain(await remitName(s));
   });
 
   test('10000758 · The Customer block drops missing address parts and prints the name alone (text) @c10000758', async ({ s, page }) => {
@@ -84,7 +84,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
   test('10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766', async ({ s, page }) => {
     const P = nm('BT-S8-9 Payer'), C = nm('BT-S8-9 Customer'); const p = await cust(s, P, FULL('BT-S8-9')); const c = await cust(s, C, FULL('BT-S8-9 C'));
     const w1 = await job(s, p, 'BT-S8-9-1 Unit', { state: 'invoiced' }); const w2 = await job(s, c, 'BT-S8-9-2 Unit', { payer: p, state: 'invoiced' });
-    let pdf = await pdfOf(page, w1); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(P); const remit1 = col(pdf.items, 'r'); expect(remit1).toContain('ZZ Remit'); await stepShot(page, 1);   // steps 1–2
+    let pdf = await pdfOf(page, w1); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(P); const remit1 = col(pdf.items, 'r'); expect(remit1).toContain(await remitName(s)); await stepShot(page, 1);   // steps 1–2
     pdf = await pdfOf(page, w2); expectThree(pdf.items); expect(col(pdf.items, 'c')).toContain(C); expect(col(pdf.items, 'b')).toContain(P); expect(col(pdf.items, 'r'), 'the same Remit details').toBe(remit1); await stepShot(page, 3);   // steps 3–4
   });
 
