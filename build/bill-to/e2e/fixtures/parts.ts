@@ -27,7 +27,7 @@ async function freshPart(s: Session) {
   const cat = src?.category || rowsOf((await call(s, '/api/inventory/categories')).j)[0]?.value;
   if (!cat || !src) throw new Error('fresh part: no category or catalogue part to stock');
   used.add(src.value); const pn = src.part_number;
-  const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value, category_id: cat, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id, quantity: 5, isDefault: true }] });
+  const r = await call(s, '/api/inventory/parts/create', { catalog_part_id: src.value, part_number: pn, description: src.name, name: src.name, category_id: cat, quantity: 5, cost: 12.5, tags: [], bins: [{ id: bin.id, quantity: 5, isDefault: true }] });
   if (r.status >= 300) throw new Error('fresh part: HTTP ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 200));
   const o = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=25&search=' + encodeURIComponent(pn));
   const x = (o.j?.data?.collection || []).find((y: any) => y.part_type === 'inventory_part' && y.part_number === pn);
