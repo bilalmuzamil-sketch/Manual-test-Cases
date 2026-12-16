@@ -262,7 +262,11 @@ test.describe('Bill To release day on Staging', () => {
   test('i309188v5 · reverse, Change Customer, invoice again; the new customer pays @i309188v5', async ({ s, page }) => { const I = 'i309188v5'; await guard(I, page, async () => {
     const O = 'Test-SV-12289 BT-REL-12 Original', N = 'Test-SV-12289 BT-REL-12 New';
     const id = (await woId(s, 'S2-43587'))!; const v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, balance: v.invoice_balance });
-    if (!/invoiced/i.test(String(v.status)) || v.company_name !== O) { F(I, 'stop', 'precondition not met (not Invoiced for the Original) — nothing done'); return; }
+    const resumed = /complete/i.test(String(v.status)) && v.company_name === O;   // a run that stopped after Reverse resumes here (16 Dec)
+    if (!resumed && (!/invoiced/i.test(String(v.status)) || v.company_name !== O)) { F(I, 'stop', 'precondition not met (not Invoiced for the Original) — nothing done'); return; }
+    { const ncid = await custId(s, N); if (ncid) { const cs = await call(s, `/api/customers/${ncid}/contacts?per_page=100`); const d = cs.j?.data; const n = (Array.isArray(d) ? d : (d?.collection || d?.data || [])).length; F(I, 'newContacts', n); if (!n) await contact(s, ncid, 'BT-REL-12', 'New Contact'); } else F(I, 'newCustomer', 'not found by name'); }
+    F(I, 'resumed', resumed);
+    if (!resumed) {
     await openJob(page, id); F(I, 's1', (await mainText(page)).slice(0, 220)); await openFinance(page, id); await toSummary(page); F(I, 's1fin', summary(await mainText(page))); await shot(page, I, 's1-invoiced-finance');
     await openJob(page, id); await hoverCard(page, O); F(I, 's2', { changeCustomerButtons: await changeBtn(page).count(), billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's2-card-no-change');
     await openFinance(page, id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
@@ -270,6 +274,7 @@ test.describe('Bill To release day on Staging', () => {
     F(I, 's3found', found); if (!found) return; await page.waitForTimeout(1500); const rd = dlg(page); F(I, 's3', norm(await rd.innerText()).slice(0, 400)); await shot(page, I, 's3-confirm-reverse');
     await rd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(6000); const v4 = await view(s, id);
     await openJob(page, id); F(I, 's4', { status: v4.status, billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's4-complete-unlocked');
+    } else { await openJob(page, id); await shot(page, I, 's4-complete-unlocked'); }
     await hoverCard(page, O); await changeBtn(page).click(); await page.waitForTimeout(2500); const d = dlg(page); F(I, 's5', norm(await d.innerText()).slice(0, 400)); await shot(page, I, 's5-change-window');
     const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(N); await page.waitForTimeout(2500);
     await page.locator('.q-menu:visible .q-item').filter({ hasText: N }).first().click(); await page.waitForTimeout(2000);
