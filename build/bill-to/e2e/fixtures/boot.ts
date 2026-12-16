@@ -333,6 +333,9 @@ export async function selectWorkplace(ctx: BrowserContext): Promise<string> {
    */
   await ctx.addInitScript(([id, tz, cc, shop]: [string, string, string, string]) => {
     try {
+      // 16 Dec 2026: only on a FRESH page store (as a real sign-in). Writing it on every load undid an in-app "Change Location" at the next
+      // reload (14 c10000813 on Staging: the top bar showed Location B, page.goto put Lethbridge back), which a real user never sees.
+      if (localStorage.getItem('location')) return;
       localStorage.setItem('location', JSON.stringify(id));
       localStorage.setItem('timezone', JSON.stringify(tz));
       localStorage.setItem('country_code', JSON.stringify(cc));

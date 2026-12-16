@@ -1844,3 +1844,8 @@
 - **Staging portal card fee**: a $25.00 deposit shows "Total charge $26.13" (4.5% on top) — assert the deposit amount, not the total (15 c10000837).
 - **Portal-page tests had no step pictures** (stepShot only ran on the shop page) → post_staging.py rightly held 5 passes as "unproven"; `stepShot(q, N)` added at each `// step N` on the portal page.
 - Finding the served code: index.js lists ~756 chunks, the payment dialog is two import levels deeper — fetch recursively (`grep -ohE '"\./…\.js"'`), ~2,856 files; keep in /tmp/claude-0/stgjs.
+
+## L0897 — 2026-12-16 — Our own sign-in helper undid "Change Location" on every reload; all Staging locations start with "Staging"
+- `e2e/fixtures/boot.ts` wrote localStorage `location` (the home location) in an init script on EVERY page load, so an in-app "Change Location" lasted only until the next `page.goto` — the asset tab then showed the home location's work orders (14 c10000813 on Staging: top bar read Location B before the reload, "Staging Lethbridge - 4310" after). Fixed: write only when the store is empty (a fresh sign-in, as a real user). Re-checked with controls 15 c10000838 (Collect In Portal needs the stored location) and 01 c10000631 (Rule 129).
+- Every Staging location name starts with "Staging": never pick a location by its first word — the first match is the CURRENT location and a "contains first word" check passes on it. Pick and check the FULL name (the Profile button holds the current one).
+- A background waiter must not `pgrep -f` a script name that appears in its own command line (L0795 again, 16 Dec): wait on the PID (`while kill -0 <pid>`).
