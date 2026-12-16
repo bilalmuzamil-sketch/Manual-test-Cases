@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:36 to 14:39 UTC.
+- What the test checks holds: an invoice from before the release (work order BT-S19-4, S2-43582) prints the customer's CURRENT IBS account number. After the number was changed from 1228904 to 1228905, the PDF reads "(IBS#: 1228905)". The PDF saved before the release read 1228904.
+- Step 1: the customer page of "Test-SV-12289 BT-S19-4 Fleet" opens, and its card shows IBS 1228904 → Verified (Screenshot 1)
+- Step 2: the Edit Customer window opens → Verified (Screenshot 2)
+- Step 3: the IBS field holds the new number 1228905 → Verified (Screenshot 3)
+- Step 4: after Save, the customer card shows 1228905 under IBS → Verified (Screenshot 4)
+- Step 5: the Finance tab of S2-43582 shows invoice INV-S2-43582 → Verified (Screenshot 5)
+- Step 6: the PDF's "BILL TO" block reads "Test-SV-12289 BT-S19-4 Fleet (IBS#: 1228905)", the new number. The PDF saved on 9 Dec reads "(IBS#: 1228904)" there → Verified (Screenshot 6)
+- Note: the customer card shows its Address, Phone, Website and IBS lines only when the customer has an address. This rule is in the app code of 10 Dec, before Bill To. This test customer was made on 9 Dec with no address, so City "Calgary" was added first (Edit Customer). The PDF's Bill To block does not print the city, so the comparison is unchanged. On the first try, without it, the card showed no IBS line, while the PDF already printed 1228905.
+- Note: the IBS number was set back to 1228904 after the test, so the test's starting point holds for the next tester.

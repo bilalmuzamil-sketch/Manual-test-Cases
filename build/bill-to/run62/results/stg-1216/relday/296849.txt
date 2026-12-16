@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 14:39 UTC.
+- What the test checks holds: on release day, the work order and part sale opened before the release (BT-REL-1) show a "Bill To" field reading "This customer" under Authorizer, and their totals are unchanged to the cent.
+- Step 1: work order S2-43590 (Test-SV-12289 BT-REL-1 Fleet), still an Estimate, opens → Verified (Screenshot 1)
+- Step 2: the Customer card shows "Bill To" right under Authorizer, reading "This Customer" → Verified (Screenshot 2)
+- Step 3: the estimate total on the Finance tab is $157.50 ($150.00 + GST $7.50), the same as noted before the release → Verified (Screenshot 3)
+- Step 4: part sale P2-2591 opens. Its Financial Info and its estimate show Total $26.25 ($25.00 + GST $1.25), the same as noted before the release → Verified (Screenshot 4)
+- Step 5: the part sale's Customer card shows "Bill To" right under Authorizer, reading "This Customer" → Verified (Screenshot 5)
+- Note: the screen writes "This Customer" with a capital C where the test says "This customer"; only the capital letter differs.
