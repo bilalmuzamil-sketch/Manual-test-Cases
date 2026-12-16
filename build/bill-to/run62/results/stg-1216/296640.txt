@@ -1,0 +1,17 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:45 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Long and unusual Bill To names stay inside the card and the list.
+- Step 1: Work order BT-S3-19-1 opens for "BT-S3-19 Shop". → Verified (Screenshot 1, the screen at step 5)
+- Step 2: The "Bill To" field shows the start of the long payer's name ending in "...". The name stays inside the field: no part of it runs past the card into the page beside it. → Verified (Screenshot 1, the screen at step 5)
+- Step 3: Work order BT-S3-19-2 opens for "BT-S3-19 Shop". → Verified (Screenshot 1, the screen at step 5)
+- Step 4: The "Bill To" field shows the start of the unbroken payer's name ending in "...", and it stays inside the field: no part of it runs past the card. → Verified (Screenshot 1, the screen at step 5)
+- Step 5: Work order BT-S3-19-3 opens for "BT-S3-19 Shop". → Verified (Screenshot 1)
+- Step 6: The odd payer's name shows its five special characters exactly as typed, not changed into other characters or codes. → Verified (Screenshot 2, the screen at step 7)
+- Step 7: You have a picture of the card and the lines table. → Verified (Screenshot 2)
+- Step 8: The list opens. Each of the four names sits inside its own row, no row covers the one under it, and every row's text can be read. → Verified (Screenshot 3)
+- Step 8: The card's rows and the lines table's headings are where they are in your screenshot. → Verified (Screenshot 3)
+- Step 9: The list closes, the "Bill To" field still shows the odd payer's name, and the card's rows and the table's headings are where they are in your screenshot. → Verified (Screenshot 4)
+- Step 10: The page switches to the phone layout. → Verified (Screenshot 5)
+- Step 11: Work order BT-S3-19-1 opens in the phone layout. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 12: The Customer card in Details shows "Bill To" with the start of the long payer's name ending in "..."; no part of it runs past the right edge of the screen. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 13: Work order BT-S3-19-2 opens in the phone layout. → Verified (Screenshot 6, the screen at the end of the test)
+- Step 14: The unbroken payer's name ends in "..." and stays inside the card; no part of it runs past the right edge of the screen. → Verified (Screenshot 6, the screen at the end of the test)

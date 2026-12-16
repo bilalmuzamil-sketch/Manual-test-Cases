@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:41 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Without either Create & Edit right a part sale's Bill To is read-only or hidden.
+- Step 1: Part sale BT-S3-15-1 opens for "BT-S3-15 Shop". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The "Bill To" field under Authorizer reads "BT-S3-15 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: No list opens and the field still reads "BT-S3-15 Payer": the field is read-only. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 4: Part sale BT-S3-15-2 opens for "BT-S3-15 Solo". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 5: The card shows Authorizer, and no "Bill To" field under it. → Verified (Screenshot 1, the screen at the end of the test)
