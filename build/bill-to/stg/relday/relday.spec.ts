@@ -304,7 +304,7 @@ test.describe('Bill To release day on Staging', () => {
     const id = (await woId(s, 'S2-43587'))!; let v = await view(s, id); F(I, 'pre', { id, status: v.status, customer: v.company_name, balance: v.invoice_balance });
     if (v.company_name !== N) { F(I, 'stop', 'work order is not on BT-REL-12 New — nothing done'); return; }
     const ncid = (await custId(s, N))!; const ocid = (await custId(s, O))!;
-    if (/paid/i.test(String(v.status)) || Number(v.invoice_balance) === 0) {
+    if (/paid/i.test(String(v.status))) {
       await tab(page, ncid, 'Payments'); await shot(page, I, 'r0-payments-before-delete');
       const pr = page.locator('main tbody tr').filter({ hasText: /105\.00/ }).first(); await pr.locator('i').filter({ hasText: /more_vert|delete/ }).last().click(); await page.waitForTimeout(1200);
       await page.locator('.q-menu:visible .q-item').filter({ hasText: /Delete/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
@@ -313,15 +313,16 @@ test.describe('Bill To release day on Staging', () => {
         const go = win.locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last(); if (!(await go.count())) break; await go.click(); await page.waitForTimeout(4000); }
       v = await view(s, id); F(I, 'r0', { status: v.status, balance: v.invoice_balance, toasts: await toasts(page) }); await shot(page, I, 'r0-payment-deleted');
     }
-    if (/invoiced|unpaid/i.test(String(v.status)) || (v.invoice_balance != null && Number(v.invoice_balance) > 0)) {
+    if (/invoiced|unpaid/i.test(String(v.status))) {
       await openFinance(page, id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
       for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
       F(I, 'r1found', found); if (!found) { await shot(page, I, 'r1-no-reverse'); return; } await page.waitForTimeout(1500); const rd = dlg(page); F(I, 'r1', norm(await rd.innerText()).slice(0, 300));
       await rd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(6000); v = await view(s, id); F(I, 'r1after', { status: v.status }); await openJob(page, id); await shot(page, I, 'r1-reversed');
     }
     if (!/complete/i.test(String(v.status))) { F(I, 'stop', 'not Complete after delete + reverse: ' + v.status); return; }
-    { const d = await editCustomer(page, ncid); const tf = d.locator('label').filter({ hasText: /Tax/ }).first(); await tf.click(); await page.waitForTimeout(1500);
-      await page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Exempt\s*$/ }).first().click(); await page.waitForTimeout(1000); await shot(page, I, 'r2-new-tax-exempt'); await saveCustomerWindow(page); await page.waitForTimeout(1500);
+    { const d = await editCustomer(page, ncid); const tf = d.locator('label').filter({ hasText: /^\s*Taxes/ }).first(); await tf.click(); await page.waitForTimeout(1500); await tf.locator('input').first().fill('Exempt').catch(() => {}); await page.waitForTimeout(2000);
+      // the Taxes list is long (E2E taxes first) — filter by typing, then match loosely (16 Dec 18:58: '^Exempt$' found nothing in view)
+      await page.locator('.q-menu:visible .q-item').filter({ hasText: /Exempt/ }).first().click(); await page.waitForTimeout(1000); await shot(page, I, 'r2-new-tax-exempt'); await saveCustomerWindow(page); await page.waitForTimeout(1500);
       F(I, 'r2', { exempt: /Exempt/.test(JSON.stringify((await call(s, '/api/customers/view/' + ncid)).j?.data || {})) }); }
     await openJob(page, id); await hoverCard(page, N); F(I, 's6', { customer: (await view(s, id)).company_name, billTo: await billToState(page), card: await cardText(page) }); await shot(page, I, 's6-card-new');
     await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click();
