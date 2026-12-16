@@ -37,6 +37,20 @@ def steps_of(expected):
     return out
 
 log = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(LOG, errors='ignore').read())
+mp = re.search(r'^\s+(\d+) passed', log, re.M); MAXPASS = int(mp.group(1)) if mp else 0   # never post more passes than the section's own summary counts
+SKIPS = bool(re.search(r'^\s+\d+ skipped', log, re.M))
+JSONST = None
+jf = LOG[:-4] + '.json' if LOG.endswith('.log') else None
+if jf and os.path.exists(jf):
+    JSONST = {}
+    def walk(su):
+        for sp in su.get('specs', []):
+            m = re.search(r'@c(\d{8})', sp.get('title', ''))
+            if m:
+                rs = [r.get('status') for t in sp.get('tests', []) for r in t.get('results', [])]
+                JSONST[m.group(1)] = 'passed' if rs and rs[-1] == 'passed' else (rs[-1] if rs else 'skipped')
+        for x in su.get('suites', []): walk(x)
+    for su in json.load(open(jf)).get('suites', []): walk(su)
 bm = re.findall(r'app-version=(v[\w.\-]+)', log); build = bm[-1] if bm else 'unknown'
 dirs = {}
 for d in glob.glob(os.path.join(OUTD, '*')):
@@ -46,10 +60,18 @@ done = []
 for case, ds in sorted(dirs.items()):
     if ONLY and f'c{case}' not in ONLY: continue
     d = sorted(ds)[-1]
-    if glob.glob(os.path.join(d, 'test-failed-*.png')) or not glob.glob(os.path.join(d, 'test-finished-*.png')): continue
+    # 16 Dec 2026 fix (14 false passes): with screenshots ON a FAILED test also saves test-finished-1.png and no test-failed-*.png — a failure is
+    # recognised by error-context.md / trace.zip (trace is kept only on failure). A SKIPPED test leaves test-finished-1.png and nothing else, so in a
+    # section whose summary counts any skipped test, a test counts as passed only with at least one step picture; a JSON report, when present, decides.
+    if glob.glob(os.path.join(d, 'test-failed-*.png')) or os.path.exists(os.path.join(d, 'error-context.md')) or os.path.exists(os.path.join(d, 'trace.zip')): continue
+    if not glob.glob(os.path.join(d, 'test-finished-*.png')): continue
+    if JSONST is not None:
+        if JSONST.get(case) != 'passed': continue
+    elif SKIPS and not glob.glob(os.path.join(d, 'step-*.png')): print('skipped-or-unproven, not posted:', case); continue
+    if len(done) >= MAXPASS: print('STOP: already as many posts as the summary has passes (', MAXPASS, ') - not posting', case); continue
     item = ITEM.get(case)
     if not item: print('no run item for', case); continue
-    if posted.get(item, {}).get('build') == build: continue
+    if posted.get(item, {}).get('build') == build and not posted[item].get('corrected_by'): continue
     cs = c([f'{B}/cases/{case}']); cs = cs.get('data', cs)
     title = re.sub(r'^(SV-\d+(, SV-\d+)* - )|^Staging - ', '', cs.get('title') or '')
     st = steps_of(cs.get('expected'))

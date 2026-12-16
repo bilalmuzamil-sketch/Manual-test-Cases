@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook INVOICING / PAYMENTS · playbook "CUSTOMER PORTAL (ShopPay) — staging entry"
 
-## Facts (6)
+## Facts (7)
 
+- 14 FALSE PASSES posted by post_staging.py and corrected: with screenshots ON a failed test saves test-finished-1.png, and a skipped test leaves the same file · Rule for any auto-poster: reconcile its post count against the runner's own pass count BEFORE trusting it; a file-presence heuristic is not a verdict. (L0886 · 2026-12-16)
 - Bill To e2e on v26.50.2: Reason window, $0.00 deposit payment, split name cells; AccountingHub not showing new invoices · Not yet known whether sync stopped on the new build or the list changed — run62/ah_newest.mjs (read-only, API) queued after the e2e queue to tell which. btapi session() does a quick-login, so it must NOT run while a queue step is signed in. (L0874 · 2026-12-15)
 - SV-14205 (portal refund "refunded" emails) checked on QA: passed · Shop admin's portal → Payments → search the reference → the row's last button (circular-arrow icon) opens "Issue Refund" (the portal's own modal: find it by its visible title, not role=dialog) → Continue → "Confirm refund" → Confirm Refund. (L0872 · 2026-12-15)
 - An invoice made BEHIND the screen at a "To this address" location prints an empty remit (", ,") — SV-14079 is our own artefact · a remit / address check is judged ONLY on invoices made with the Create Invoice button (or a seeding route proved to print the same); any "empty block" finding is re-made on screen before a ticket (Rule 140). (L0796 · 2026-12-10)
