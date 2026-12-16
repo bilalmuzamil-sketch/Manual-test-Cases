@@ -1,0 +1,12 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:47 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A new Bill To clears a payer's contact as Authorizer but keeps the customer's.
+- Step 1: Work order BT-S4-3 opens for "BT-S4-3 Customer". → Verified (Screenshot 1)
+- Step 2: Authorizer shows "BT-S4-3 Bert" and "Bill To" reads "BT-S4-3 Payer". → Verified (Screenshot 2)
+- Step 3: The Bill To list opens. → Verified (Screenshot 3)
+- Step 4: "Bill To" reads "BT-S4-3 Other". The Authorizer field no longer shows "BT-S4-3 Bert" (it is empty). No message about the Authorizer shows. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The list shows "No authorizer" and "BT-S4-3 Anna" with "BT-S4-3 Customer" on its second line; "BT-S4-3 Bert" is no longer in the list. → Verified (Screenshot 4)
+- Step 6: Authorizer shows "BT-S4-3 Anna". → Verified (Screenshot 5)
+- Step 7: The Bill To list opens. → Verified (Screenshot 6)
+- Step 8: "Bill To" reads "BT-S4-3 Payer" and Authorizer still shows "BT-S4-3 Anna". → Verified (Screenshot 7, the screen at step 9)
+- Step 9: Work order BT-S4-3 opens again. → Verified (Screenshot 7)
+- Step 10: "Bill To" reads "BT-S4-3 Payer" and Authorizer shows "BT-S4-3 Anna". → Verified (Screenshot 8)

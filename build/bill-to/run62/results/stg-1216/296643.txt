@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:46 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Authorizer shows the customer's contacts first, then the payer's.
+- Step 1: Work order BT-S4-1 opens for "BT-S4-1 Customer". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field under Authorizer reads "BT-S4-1 Payer". → Verified (Screenshot 2)
+- Step 3: The list starts with "No authorizer" on one line, followed by "BT-S4-1 Anna" and "BT-S4-1 Abe", each with "BT-S4-1 Customer" on a second line. → Verified (Screenshot 3)
+- Step 4: "BT-S4-1 Bert" and "BT-S4-1 Bea" come last, after both of the customer's contacts, each with "BT-S4-1 Payer" on a second line. → Verified (Screenshot 4, the screen at the end of the test)
