@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 13:59 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Modern part sale invoice keeps the province and postal code on one line.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The "CUSTOMER" box names "BT-D-89 Customer" and the "BILL TO" box names "BT-D-89 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: In the Customer block, "British Columbia" and "P5H 7C4" print together on one line, with no line break inside or between them. Where the address is too long for one line, it breaks before "British Columbia". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: In the Bill To block, "California" and "96150-1234" print together on one line, with no line break inside or between them. → Verified (Screenshot 1, the screen at the end of the test)
