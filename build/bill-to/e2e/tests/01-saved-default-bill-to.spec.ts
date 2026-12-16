@@ -95,6 +95,7 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     await paysFor(page).hover(); await expect(page.locator('.q-tooltip:visible')).toContainText('Customers billed to this customer by default'); await stepShot(page, 2);               // step 2
     await paysFor(page).click(); const d = dlg(page); await stepShot(page, 3);                                                                                                            // step 3
     await expect(d).toContainText(`${payer} pays for`);
+    await expect(d.locator('a').first(), 'the window lists the customers (it loads after it opens; Staging 16 Dec)').toBeVisible({ timeout: 15000 });
     const links = await d.locator('a').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.trim()));
     expect(links.slice(0, 2), 'A to Z, each a link').toEqual([alpha, zulu]);
     await expect(d).toContainText(`These customers bill new work orders and part sales to ${payer} by default.`); await expect(d.getByRole('button', { name: /close/i })).toBeVisible();
