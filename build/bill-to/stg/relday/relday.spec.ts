@@ -50,6 +50,14 @@ const cardOrder = (page: Page) => page.locator('text=Authorizer').first().locato
 const cardText = (page: Page) => page.locator('text=Authorizer').first().locator('xpath=ancestor::div[contains(@class,"q-card")][1]').innerText().then(norm).catch(() => '');
 async function billToState(page: Page) { const b = woBillTo(page); return { text: norm(await b.textContent().catch(() => '')), locked: await page.locator('[data-test-id=button_bill_to_locked]').count(), dropdown: /arrow_drop_down/.test(await b.innerText().catch(() => '')) }; }
 async function finMenu(page: Page) { await page.locator('main i:visible').filter({ hasText: /^more_vert$/ }).last().click(); await page.waitForTimeout(1500); return menuItems(page); }
+/** The customer card shows Address, Phone, Website and IBS only for a customer WITH an address (CustomerLeftSection: address_1||address_2||city||state —
+ *  same code on the QA build of 10 Dec, not Bill To). Release-day customers made on 9 Dec without one can never show them: our data (Rule 140), repaired
+ *  on screen (Rule 107) with Address 1 "1 Test Street", City "Calgary", as every seeded customer. */
+async function addAddress(page: Page, s: any, I: string, cid: string) { const cv0 = (await call(s, '/api/customers/view/' + cid)).j?.data; const had = JSON.stringify(cv0).match(/"address_1":"([^"]+)"/)?.[1]; if (had) { F(I, 'addressAlready', had); return; }
+  const d0 = await editCustomer(page, cid); await shot(page, I, 's0-edit-before-address');
+  await d0.locator('label').filter({ hasText: /^\s*Address( 1| Line 1)?\s*$/i }).locator('input').first().fill('1 Test Street').catch(() => {}); await page.waitForTimeout(1500); await page.keyboard.press('Escape').catch(() => {});
+  await d0.locator('label').filter({ hasText: /^\s*City\s*$/ }).locator('input').first().fill('Calgary').catch(() => {}); await page.waitForTimeout(800); await shot(page, I, 's0-address-typed');
+  await saveCustomerWindow(page); await page.waitForTimeout(1500); const cv = (await call(s, '/api/customers/view/' + cid)).j?.data; F(I, 'addressAdded', JSON.stringify(cv).match(/"address_1":"?([^",]*)"?,/)?.[1] || null); }
 async function editCustomer(page: Page, cid: string) { await openCustomer(page, cid); await page.locator('i').filter({ hasText: /^edit_note$/ }).first().click(); await page.waitForTimeout(3500); return dlg(page); }
 async function createInvoiceOnScreen(page: Page, item: string, id: string, tagWindow: string) {
   await openFinance(page, id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); if (!(await ci.count())) return { created: false, why: 'no Create Invoice button' };
@@ -66,7 +74,8 @@ async function exportCsv(page: Page, item: string, tag: string, start: string, e
   const d = dlg(page); await d.locator('label').filter({ hasText: /report name/i }).first().click(); await page.waitForTimeout(1500);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: /(^|\s)Customer Invoice\s*$/ }).first().click(); await page.waitForTimeout(1200); if (await page.locator('.q-menu:visible').count()) await page.keyboard.press('Escape');
   await page.locator('label:visible').filter({ hasText: /date range/i }).first().click(); await page.waitForTimeout(1500); await page.locator('.q-menu:visible .q-item').filter({ hasText: /(^|\s)custom\s*$/i }).first().click(); await page.waitForTimeout(1500);
-  await page.locator('.q-dialog:visible label').filter({ hasText: /start/i }).locator('input').fill(start); await page.locator('.q-dialog:visible label').filter({ hasText: /end/i }).locator('input').fill(end); await page.waitForTimeout(1000);
+  await page.locator('.q-dialog:visible [data-test-id=date_input_range_start]').fill(start); await page.locator('.q-dialog:visible [data-test-id=date_input_range_end]').fill(end); await page.keyboard.press('Tab').catch(() => {}); await page.waitForTimeout(1000);
+  F(item, tag + '-dates', { start: await page.locator('.q-dialog:visible [data-test-id=date_input_range_start]').inputValue().catch(() => null), end: await page.locator('.q-dialog:visible [data-test-id=date_input_range_end]').inputValue().catch(() => null) });
   await shot(page, item, tag + '-window');
   const dl = page.waitForEvent('download', { timeout: 90_000 }); await page.locator('.q-dialog:visible button').filter({ hasText: /^\s*export\s*$/i }).click(); const x = await dl;
   const f = `${OUT}${item}/${tag}-${x.suggestedFilename()}`; await x.saveAs(f); await page.waitForTimeout(1500); await shot(page, item, tag + '-downloaded');
@@ -131,6 +140,13 @@ test.describe('Bill To release day on Staging', () => {
 
   test('i296828 · invoice from before the release reads the current IBS number @i296828', async ({ s, page }) => { const I = 'i296828'; await guard(I, page, async () => {
     const cid = (await custId(s, 'Test-SV-12289 BT-S19-4 Fleet'))!; F(I, 'cust', cid); const was = (await call(s, '/api/customers/view/' + cid)).j?.data; F(I, 'pre', { ibs: was?.ibs ?? was?.company?.ibs ?? JSON.stringify(was).match(/"ibs":"?([^",]*)/)?.[1] });
+    // The customer card shows its Website/IBS rows only for a customer with an address (CustomerLeftSection: q = address_1||address_2||city||state —
+    // the same code on the QA build of 10 Dec, not Bill To). "Test-SV-12289 BT-S19-4 Fleet" was made without one, so the card can never show IBS:
+    // our data, not the product (Rule 140). Precondition repaired on screen (Rule 107): Address 1 "1 Test Street", City "Calgary", as every seeded customer.
+    if (process.env.RD_ADDR) { const d0 = await editCustomer(page, cid); await shot(page, I, 's0-edit-before-address');
+      await d0.locator('label').filter({ hasText: /^\s*Address( 1| Line 1)?\s*$/i }).locator('input').first().fill('1 Test Street').catch(() => {}); await page.waitForTimeout(1500); await page.keyboard.press('Escape').catch(() => {});
+      await d0.locator('label').filter({ hasText: /^\s*City\s*$/ }).locator('input').first().fill('Calgary').catch(() => {}); await page.waitForTimeout(800); await shot(page, I, 's0-address-typed');
+      await saveCustomerWindow(page); await page.waitForTimeout(1500); const cv = (await call(s, '/api/customers/view/' + cid)).j?.data; F(I, 'addressAdded', JSON.stringify(cv).match(/"address_1":"?([^",]*)"?,/)?.[1] || null); }
     await openCustomer(page, cid); F(I, 's1', (await mainText(page)).slice(0, 300)); await shot(page, I, 's1-customer-page');
     let d = await editCustomer(page, cid); await shot(page, I, 's2-edit-window'); const ibs = d.locator('label').filter({ hasText: /^\s*IBS/ }).locator('input').first();
     F(I, 's3before', await ibs.inputValue().catch(() => null)); await ibs.fill('1228905'); await page.waitForTimeout(800); F(I, 's3', await ibs.inputValue().catch(() => null)); await shot(page, I, 's3-ibs-new');
@@ -138,7 +154,13 @@ test.describe('Bill To release day on Staging', () => {
     const w = (await woId(s, 'S2-43582'))!; await openFinance(page, w); F(I, 's5', (await mainText(page)).match(/INV-[A-Z0-9-]+/)?.[0]); await shot(page, I, 's5-finance');
     F(I, 's6', await pdfFacts(page, I, 's6-pdf'));
     d = await editCustomer(page, cid); const ibs2 = d.locator('label').filter({ hasText: /^\s*IBS/ }).locator('input').first(); await ibs2.fill('1228904'); await saveCustomerWindow(page); await page.waitForTimeout(1500);   // put the precondition back for the next tester
-    await openCustomer(page, cid); F(I, 'restored', ((await mainText(page)).match(/IBS#?:? ?\S*/) || [])[0]); }); });
+    await openCustomer(page, cid); F(I, 'restored', JSON.stringify((await call(s, '/api/customers/view/' + cid)).j?.data).match(/"ibs":"?([^",]*)/)?.[1] || null); }); });
+
+  test('i296851b · the $40 store credit on BT-REL-3 Fleet @i296851b', async ({ s, page }) => { const I = 'i296851'; facts[I] = JSON.parse(fs.readFileSync(`${OUT}${I}/facts.json`, 'utf8'));
+    const cid = (await custId(s, 'Test-SV-12289 BT-REL-3 Fleet'))!; await tab(page, cid, 'Invoices'); F(I, 's7b', { heads: await heads(page), rows: (await tableRows(page)).slice(0, 8) }); await shot(page, I, 's7b-customer-invoices-tab'); });
+
+  test('i296819b · the credit on the payer in ShopView @i296819b', async ({ s, page }) => { const I = 'i296819'; const R = JSON.parse(fs.readFileSync(`${OUT}${I}/facts.json`, 'utf8')).records; facts[I] = JSON.parse(fs.readFileSync(`${OUT}${I}/facts.json`, 'utf8'));
+    await tab(page, R.p, 'Invoices'); F(I, 's2b', { heads: await heads(page), rows: (await tableRows(page)).slice(0, 8) }); await shot(page, I, 's2c-payer-invoices-tab'); });
 
   test('i296829 · export of invoices from before the release @i296829', async ({ page }) => { const I = 'i296829'; await guard(I, page, async () => {
     const x = await exportCsv(page, I, 's1', '03/03/2022', '03/03/2022'); F(I, 's1', { name: x.name, file: x.file, head: x.rows[0], n: x.rows.length - 1, rows: x.rows.slice(1) }); }); });
@@ -147,7 +169,9 @@ test.describe('Bill To release day on Staging', () => {
     const cid = (await custId(s, 'Test-SV-12289 BT-REL-5 New Owner'))!; F(I, 'cust', cid); await tab(page, cid, 'Assets'); await shot(page, I, 's0-assets-tab');
     await page.locator('main tbody tr:visible, main .q-item:visible').filter({ hasText: 'TESTSV12289REL5B' }).first().click(); await page.waitForTimeout(5000); F(I, 'assetUrl', page.url());
     await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Work Orders/ }).first().click(); await page.waitForTimeout(6000); F(I, 'tabUrl', page.url());
-    if (/status=[^&]*imported/i.test(page.url())) F(I, 'statusFilterLeftByOthers', page.url());
+    if (/status=[^&]*imported/i.test(page.url())) { F(I, 'statusFilterLeftByOthers', page.url()); await shot(page, I, 's0b-status-imported-left-by-another-test');   // L0813: the tab remembers the Status filter per user — cleared the tester's way (the chip's cancel cross)
+      await page.locator('main').getByRole('button', { name: /^Status/ }).first().click(); await page.waitForTimeout(1500);
+      await page.locator('.q-menu:visible').last().getByText(/^\s*Imported\s*$/).first().click(); await page.waitForTimeout(1500); await page.mouse.click(1000, 700); await page.waitForTimeout(5000); F(I, 'statusCleared', page.url()); }
     F(I, 's1', { heads: await heads(page), rows: await tableRows(page), chip: norm(await page.locator('main').getByRole('button', { name: /^Customer:/ }).first().innerText().catch(() => '')), status: norm(await page.locator('main').getByRole('button', { name: /^Status/ }).first().innerText().catch(() => '')) }); await shot(page, I, 's1-work-orders-tab');
     await page.locator('main').getByRole('button', { name: /^Customer:/ }).first().click(); await page.waitForTimeout(2000);
     F(I, 's3', (await page.locator('.q-menu:visible').last().innerText().catch(() => '')).split('\n').map((x) => x.trim()).filter(Boolean)); await shot(page, I, 's3-customer-filter'); }); });
@@ -161,7 +185,7 @@ test.describe('Bill To release day on Staging', () => {
 
   test('i296848 · invoice keeps its saved phone, an older one prints the new @i296848', async ({ s, page }) => { const I = 'i296848'; await guard(I, page, async () => {
     const cid = (await custId(s, 'Test-SV-12289 BT-REL-8 Solo'))!; const R = facts[I].records || { cid }; const cv = (await call(s, '/api/customers/view/' + cid)).j?.data; F(I, 'prePhone', JSON.stringify(cv).match(/"telephone":"?([^",]*)/)?.[1]);
-    F(I, 'design', (await call(s, '/api/organizations/invoice-settings/view')).j?.data?.documentDesign);
+    F(I, 'design', (await call(s, '/api/organizations/invoice-settings/view')).j?.data?.documentDesign); if (process.env.RD_ADDR) await addAddress(page, s, I, cid);
     if (!R.b) { const w = await workOrder(s, cid, 'BT-REL-8b Unit ' + (Date.now() % 100000)); await makeComplete(s, w.id); R.b = w.id; R.bnum = w.number; F(I, 'records', R); }
     if (!(await view(s, R.b)).is_invoice_created) F(I, 'pre8b', await createInvoiceOnScreen(page, I, R.b, 'pre-8b-after-create-invoice'));
     const vb = await view(s, R.b); F(I, 'pre8bRead', { number: vb.display_number, invoiced: vb.is_invoice_created, total: vb.total }); R.bnum = vb.display_number; F(I, 'records', R);
@@ -180,11 +204,12 @@ test.describe('Bill To release day on Staging', () => {
     F(I, 's2', { order: await cardOrder(page), billTo: await billToState(page), card: await cardText(page) }); await woBillTo(page).scrollIntoViewIfNeeded().catch(() => {}); await shot(page, I, 's2-customer-card');
     await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000); await toSummary(page); F(I, 's3', summary(await mainText(page))); await shot(page, I, 's3-estimate-summary');
     // part sale P2-2591: found through the app's own list call, else the top search
-    let ps: string | undefined; for (const u of ['/api/part-sales?search=2591&pagination%5BrowsPerPage%5D=10', '/api/part-sales?search=P2-2591']) { const r = await call(s, u); const rows: any[] = r.j?.data?.part_sales || r.j?.data?.collection || r.j?.data || []; const x = Array.isArray(rows) ? rows.find((y) => (y.number || y.display_number) === 'P2-2591') : null; F(I, 'psLookup:' + u, { status: r.status, keys: Object.keys(r.j?.data || {}).slice(0, 8), hit: !!x }); if (x) { ps = x.id; break; } }
+    let ps: string | undefined; for (const u of ['/api/part-sales?search=2591&pagination%5BrowsPerPage%5D=10', '/api/part-sales?search=P2-2591']) { const r = await call(s, u); const rows: any[] = r.j?.data?.partSales || r.j?.data?.part_sales || r.j?.data?.collection || []; const x = Array.isArray(rows) ? rows.find((y) => JSON.stringify(y).includes('P2-2591')) : null; if (Array.isArray(rows) && rows[0]) F(I, 'psSample', JSON.stringify(rows[0]).slice(0, 300)); F(I, 'psLookup:' + u, { status: r.status, keys: Object.keys(r.j?.data || {}).slice(0, 8), hit: !!x }); if (x) { ps = x.id; break; } }
     if (!ps) { await page.locator('header input, input[placeholder*="Search"]').first().click().catch(() => {}); await page.keyboard.type('P2-2591', { delay: 50 }); await page.waitForTimeout(4000); await shot(page, I, 's4a-search');
       await page.locator('.q-menu:visible .q-item, [role=listbox] [role=option], .q-dialog:visible .q-item').filter({ hasText: 'P2-2591' }).first().click().catch(() => {}); await page.waitForTimeout(5000); ps = page.url().match(/part-sale\/([0-9a-f-]{36})/)?.[1]; }
     F(I, 'ps', ps); if (ps) { await openJob(page, ps, true); const t = await mainText(page); F(I, 's4', { url: page.url(), total: (t.match(/Total:? ?\$[\d,.]+/g) || []).slice(0, 4), text: t.slice(0, 600) }); await shot(page, I, 's4-part-sale');
-      F(I, 's5', { order: await cardOrder(page), billTo: await billToState(page), card: await cardText(page) }); await woBillTo(page).scrollIntoViewIfNeeded().catch(() => {}); await shot(page, I, 's5-part-sale-card'); } }); });
+      F(I, 's5', { order: await cardOrder(page), billTo: await billToState(page), card: await cardText(page) }); await woBillTo(page).scrollIntoViewIfNeeded().catch(() => {}); await shot(page, I, 's5-part-sale-card');
+      await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(5000); await toSummary(page); const ft = await mainText(page); F(I, 's4fin', { summary: summary(ft), totals: (ft.match(/Total:? ?\$[\d,.]+/g) || []).slice(0, 4) }); await shot(page, I, 's4b-part-sale-finance'); } }); });
 
   test('i296850 · older invoices keep totals, balances and documents @i296850', async ({ s, page }) => { const I = 'i296850'; await guard(I, page, async () => {
     const cid = (await custId(s, 'Test-SV-12289 BT-REL-2 Fleet'))!; F(I, 'cust', cid); await tab(page, cid, 'Invoices'); F(I, 's1', { heads: await heads(page), rows: (await tableRows(page)).filter((r) => /43586/.test(r)) }); await shot(page, I, 's1-invoices-tab');
@@ -252,10 +277,14 @@ test.describe('Bill To release day on Staging', () => {
     const cid = '5a442c9d-84c6-4db5-b153-0b1e1d0e89b2'; await tab(page, cid, 'Invoices'); await shot(page, I, 's7a-invoices-tab');
     const em = page.locator('[data-test-id=button_email_statement]'); if (await em.count()) await em.first().click(); else await page.locator('button:visible').filter({ hasText: /^\s*email\s*$/ }).first().click(); await page.waitForTimeout(3500); d = dlg(page);
     F(I, 's7', { text: norm(await d.innerText()).slice(0, 700), ticks: await ticks(d) }); await shot(page, I, 's7-statement-window'); F(I, 's8', { open: await closeDlg(page), toasts: await toasts(page) }); await shot(page, I, 's8-statement-closed');
-    await page.goto(`${APP}/customers?tab=maintenance&search=BT-REG-13`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
+    await page.goto(`${APP}/customers?tab=maintenance`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
+    await page.locator('main').getByRole('button', { name: /^\s*(search\s*)?Search\s*$/i }).first().click().catch(() => {}); await page.waitForTimeout(1200);
+    await page.locator('main input:visible').first().fill('BT-REG-13').catch(() => {}); await page.waitForTimeout(5000);
     if (/No reminders match/i.test(await mainText(page))) { await page.getByText(/Clear all filters/i).first().click().catch(() => {}); await page.waitForTimeout(4000); }
     const row = page.locator('main tbody tr:visible').filter({ hasText: 'Test-SV-12289 BT-REG-13 Customer' }).first(); F(I, 's11row', norm(await row.innerText().catch(() => ''))); await shot(page, I, 's11a-reminders');
-    await row.locator('button, i').filter({ hasText: /^\s*(phone|call|phone_in_talk|contact_phone)\s*$/ }).first().click().catch(async () => row.locator('button').last().click()); await page.waitForTimeout(1800);
+    const pb = row.locator('.q-btn, [role=button], button'); F(I, 's11btns', await pb.count());
+    if (await pb.count()) await pb.first().click(); else { const bx = await row.boundingBox(); if (bx) await page.mouse.click(bx.x + bx.width - 213, bx.y + bx.height / 2); }   // the phone button (left of "Create work order")
+    await page.waitForTimeout(1800); await shot(page, I, 's11b-phone-menu');
     F(I, 's11menu', await menuItems(page).catch(() => [])); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Send reminder/i }).first().click().catch(() => {}); await page.waitForTimeout(3500); d = dlg(page);
     F(I, 's11', { text: norm(await d.innerText().catch(() => '')).slice(0, 900), ticks: await ticks(d).catch(() => []) }); await shot(page, I, 's11-reminder-window'); F(I, 's11close', await closeDlg(page)); }); });
 });
