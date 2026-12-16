@@ -42,7 +42,10 @@ test.describe('22 · What must not change', () => {
     const W = await workOrderAt(s, b, a); await billTo(s, W.id, p); await makeComplete(s, W.id); await invoiceWO(s, W.id);
     await tab(page, b, 'Assets'); await expect(page.locator('main')).toContainText(U); await stepShot(page, 1);                                                           // step 1
     await tab(page, p, 'Assets'); await expect(page.locator('main')).toContainText(PU); await expect(page.locator('main')).not.toContainText(U); await stepShot(page, 2);  // step 2
-    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await stepShot(page, 3);   // step 3
+    await page.goto(`${APP}/customers/vehicle/${a.vehicle_id}/work-orders?companyId=${b}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
+    { const st = page.locator('main').getByRole('button', { name: /^Status/ }).first();   // 16 Dec 2026: clear a remembered "Status: Imported" filter (L0813/L0880)
+      if (/status=[^&]*imported/i.test(page.url()) || /Imported/i.test((await st.innerText().catch(() => '')) || '')) { await st.click(); await page.waitForTimeout(1500); await page.locator('.q-menu:visible').last().getByText(/^\s*Imported\s*$/).first().click(); await page.waitForTimeout(1500); await page.mouse.click(1000, 700); await page.waitForTimeout(3500); } }
+    await stepShot(page, 3);   // step 3
     const r = page.locator('main tbody tr:visible').filter({ hasText: W.number }).first(); await expect(r).toContainText(B);
   });
 
