@@ -1,0 +1,16 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, steps 1-6 at 16:53 to 17:01 UTC, steps 7-12 at 19:10 to 19:11 UTC.
+- What the test checks holds: work order BT-REL-12 (S2-43587), invoiced on Staging on 9 Dec before Bill To arrived, could only change customer after Reverse; invoiced again it kept its number, was billed to "BT-REL-12 New", and the new customer's payment landed on BT-REL-12 New, not on the original customer.
+- Step 1: the work order opens for "BT-REL-12 Original", status Invoiced; invoice INV-S2-43587, Total $100.00, unpaid → Verified (Screenshot 1)
+- Step 2: "Bill To" reads "This customer" and is locked; pointing at the Customer card shows no "Change Customer" button → Verified (Screenshot 2)
+- Step 3: Finance tab → three dots → "Reverse" opens a confirm window: "This action will re-open and undo the invoice. Are you sure you want to proceed?" → Verified (Screenshot 3)
+- Step 4: after confirming, the work order is back to Complete; "Bill To" still reads "This customer" and now has its drop-down (unlocked) → Verified (Screenshot 4)
+- Step 5: "Change Customer" opens the Change Customer window → Verified (Screenshot 5)
+- Step 6: after "Update Customer" the Customer card shows "BT-REL-12 New" and "Bill To" reads "This customer" → Verified (Screenshot 6)
+- Step 7: "Create Invoice" makes invoice INV-S2-43587 (the same number) billed to "BT-REL-12 New", and the payment window opens by itself for it → Verified (Screenshot 7)
+- Step 8: payment method Cash picked → Verified (Screenshot 8)
+- Step 9: the amount reads 100.00 → Verified (Screenshot 9)
+- Step 10: the payment is recorded with no error; the invoice shows Cash $100.00 and Balance $0.00 → Verified (Screenshot 10)
+- Step 11: the Payments tab of "BT-REL-12 New" lists the $100.00 payment, Paid → Verified (Screenshot 11)
+- Step 12: the Payments tab of "BT-REL-12 Original" lists no payment → Verified (Screenshot 12)
+- Note: steps 7-12 were done twice. The first time (17:01) the new customer was not tax exempt, so the re-issued invoice came to $105.00 ($100.00 + GST 5%) and the full $105.00 was paid. To match this test's $100.00, that payment was deleted (it shows as "Reversed" in Screenshot 11), the invoice reversed again, "BT-REL-12 New" set to Taxes "Exempt" like the original customer, and steps 7-12 done again at 19:10. Both times the payment landed on "BT-REL-12 New" only.
+- Note: same user (shared Admin) and location (Staging Heavy Duty - 9919) as the before values of 9 Dec, browser on Mountain time (America/Edmonton).
