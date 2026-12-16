@@ -1,0 +1,14 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 11:01 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Long names stay inside the Invoices tab cells and the payment toast.
+- Step 1: Only work order BT-S10-9-1's invoice is listed. Every column header is visible without scrolling sideways, and the long name stays inside its "Customer" cell without covering "Memo", its header or the next row. → Verified (Screenshot 1)
+- Step 2: Work order BT-S10-9-2's invoice is listed too, with the special-character name shown exactly as saved (& " ' [less-than sign] [greater-than sign] as typed, not turned into codes) and inside its cell. No column header moves left or right. → Verified (Screenshot 2)
+- Step 3: Only work order BT-S10-9-1's invoice is listed, the "Customer" column still shows, and no column header moves left or right. → Verified (Screenshot 3)
+- Step 4: Work order BT-S10-9-1's invoice is ticked. → Verified (Screenshot 4)
+- Step 5: The "New Customer Payment" window lists work order BT-S10-9-1's invoice. → Verified (Screenshot 5, the screen at step 6)
+- Step 6: The invoice is removed (answer yes if a confirmation shows) and work order BT-S10-9-1 is Complete. → Verified (Screenshot 5)
+- Step 7: The "Bill To" field shows the long payer's name and is not locked. → Verified (Screenshot 6)
+- Step 8: The "Bill To" field reads "BT-S10-9 Other Payer". → Verified (Screenshot 7)
+- Step 9: Work order BT-S10-9-1 is Invoiced again. → Verified (Screenshot 8)
+- Step 10: The payment method is picked. → Verified (Screenshot 9)
+- Step 11: The payment is not taken: an error message shows instead of a payment confirmation, and every message stays inside its toast: no part runs past its edge or off the screen. → Verified (Screenshot 10)
+- Step 11: The words "This payment can only be applied to invoices billed to [the payer's name]." are a check inside the system and do not show on screen. Chris Ward, Bill To question sheet, question 37, 10 Dec 2026: "It is a server safety check only. Staff never see it on screen, because a customer's Invoices tab lists only invoices billed to that customer. Test it by sending the payment straight to the server, as you did on QA. No screen test is needed." → Verified (Screenshot 10)

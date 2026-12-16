@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:50 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: One payment from the payer settles its invoices for two different customers.
+- Step 1: Both invoices are listed; the "Customer" column reads "BT-S10-4 Alpha Branch" on work order BT-S10-4-1's row and "BT-S10-4 Bravo Branch" on work order BT-S10-4-2's row. → Verified (Screenshot 1)
+- Step 2: Work order BT-S10-4-1's row is ticked. → Verified (Screenshot 2)
+- Step 3: Both rows are ticked and "New Payment" turns on. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: The "New Customer Payment" window lists both invoices, and "Payment amount" reads $200.50 ($120.00 + $80.50). → Verified (Screenshot 3)
+- Step 5: The payment method is picked. → Verified (Screenshot 4)
+- Step 6: The payment is recorded without an error. → Verified (Screenshot 5)
+- Step 7: Both invoices show Balance $0.00 ($120.00 − $120.00 and $80.50 − $80.50). → Verified (Screenshot 6)

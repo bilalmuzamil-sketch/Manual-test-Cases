@@ -1,0 +1,11 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The payer's Invoices tab Customer column keeps the name saved on the invoice.
+- Step 1: A "Customer" column header shows right after "No." and before "Memo". → Verified (Screenshot 1)
+- Step 1: Work order BT-S10-6-1's row reads "BT-S10-6 Branch" under "Customer"; work order BT-S10-6-2's row is blank under "Customer". → Verified (Screenshot 1)
+- Step 2: Only work order BT-S10-6-2's invoice is listed, and the "Customer" column still shows, blank on that row. → Verified (Screenshot 2)
+- Step 3: Both invoices are listed again. → Verified (Screenshot 3)
+- Step 4: The customer page of "BT-S10-6 Branch" opens. → Verified (Screenshot 4)
+- Step 5: The Edit Customer window opens. → Verified (Screenshot 5, the screen at step 6)
+- Step 6: The name field reads "BT-S10-6 Branch Renamed". → Verified (Screenshot 5)
+- Step 7: The window closes and the page shows "BT-S10-6 Branch Renamed". → Verified (Screenshot 6, the screen at step 8)
+- Step 8: Work order BT-S10-6-1's row still reads "BT-S10-6 Branch" under "Customer", the name saved when the invoice was created, not "BT-S10-6 Branch Renamed". → Verified (Screenshot 6)
