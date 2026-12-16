@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:48 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Sales reports still name the customer the work was for when someone else pays.
+- Step 1: Neither "BT-REG-9 Branch" nor "BT-REG-9 Payer" has sales today. → Verified (Screenshot 1)
+- Step 2: The Finance tab shows "Create Invoice". → Verified (Screenshot 2)
+- Step 3: The invoice is created. → Verified (Screenshot 3)
+- Step 4: "BT-REG-9 Branch" shows sales of $100.00 before tax ($0.00 + $100.00); "BT-REG-9 Payer" shows no sales. → Verified (Screenshot 4)
