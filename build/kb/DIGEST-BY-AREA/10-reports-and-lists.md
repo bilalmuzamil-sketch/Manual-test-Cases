@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (106)
+## Facts (107)
 
+- Staging progress page: read the step list live; check a dashboard page locally · A dashboard artifact's own check documents exist only once someone opens the page; check it by drawing it locally (stand-in for the dashboard tools + d3 + Playwright's Chromium) at full and phone width. (L0893 · 2026-12-16)
 - Staging setup findings: staff list paging, AccountingHub remembered Customer filter, Sales By Customer chip, QuickBooks-less locations, Public API key · Use the Staff screen's call: /api/staff?pagination[page]=1&pagination[rowsPerPage]=1000&pagination[sortBy]=first_name&search=. (L0891 · 2026-12-16)
 - Status pages: he loves the Staging progress page; Rule 163 — ask which style with both Bill To links before building one · Please save it and whenever I ask you to create one, ask me a question with the same links of both the artifacts for Bill to" → Standing Rule 163. (L0885 · 2026-12-16)
 - Bill To e2e: locked Bill To is a read-only block now; Export Reports is a window; legacy centres the address blocks; sort-icon words in headings · Table headings carry the sort icon's ligature word ("No. arrow_drop_up") — strip it before comparing; a "column absent" check without a positive control would pass falsely (Rule 104). (L0857 · 2026-12-15)

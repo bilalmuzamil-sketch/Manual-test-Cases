@@ -6,7 +6,7 @@ below with its reason — proved by `python3 build/testing-tools/check_digest_co
 `python3 build/testing-tools/build_digest.py` and the coverage check in the SAME pass.** To move an entry to another area, reword a bullet,
 record a supersession or a "no lasting fact", edit the tables at the top of `build_digest.py` — never these generated files.
 
-Learnings: **892 L-numbers** (905 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
+Learnings: **893 L-numbers** (906 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
 are covered). Superseded entries are cited inside the bullet that replaced them ("supersedes L0xyz"). Near-duplicate entries in one area are one bullet citing all.
 
 | # | Area | Part | Bullets | L-entries |
@@ -20,7 +20,7 @@ are covered). Superseded entries are cited inside the bullet that replaced them 
 | 07 | Payments, deposits, refunds | `build/kb/DIGEST-BY-AREA/07-payments-deposits-refunds.md` | 7 | 7 |
 | 08 | Customers, contacts, Bill To, credit terms | `build/kb/DIGEST-BY-AREA/08-customers-contacts-bill-to-credit-terms.md` | 108 | 108 |
 | 09 | Roles and permissions | `build/kb/DIGEST-BY-AREA/09-roles-and-permissions.md` | 27 | 27 |
-| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 106 | 106 |
+| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 107 | 107 |
 | 11 | Printed documents / PDF | `build/kb/DIGEST-BY-AREA/11-printed-documents-pdf.md` | 11 | 11 |
 | 12 | Customer portal and card reader | `build/kb/DIGEST-BY-AREA/12-customer-portal-and-card-reader.md` | 4 | 4 |
 | 13 | QuickBooks | `build/kb/DIGEST-BY-AREA/13-quickbooks.md` | 4 | 4 |
