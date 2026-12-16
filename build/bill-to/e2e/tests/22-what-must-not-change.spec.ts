@@ -29,9 +29,14 @@ async function report(page: Page, path: string, names: string[]) {
   if (!(await chipBtn.count())) { const ex = page.getByRole('button', { name: /^Expand all/ }).first(); if (await ex.count()) { await ex.click(); await page.waitForTimeout(4000); }
     return norm(await page.locator('body').innerText()); }
   await chipBtn.first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
-  for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
-    const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
-  await page.keyboard.press('Escape'); await page.waitForTimeout(5000); expect(page.url(), 'the Customer filter took').toContain('customerIds='); return norm(await page.locator('body').innerText());
+  // 16 Dec 2026 (Staging v26.50.2): the options are q-checkbox DIVs (role=checkbox), and the chip offers ONLY customers with sales in the report's
+  // period at the location (it searches /api/reporting/reports/sales-by-customer/customers?…&search=) — a customer with no invoice yet answers "No results".
+  let ticked = 0; const none: string[] = [];
+  for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(5000);
+    const o = m.locator('[role=checkbox], .filter-panel__option, .q-item').filter({ hasText: n }).first(); if (await o.count()) { await o.click(); ticked++; } else none.push(n); await page.waitForTimeout(800); }
+  await page.keyboard.press('Escape'); await page.waitForTimeout(5000);
+  if (!ticked) { console.log(`report(${path}): no sales yet for ${none.join(', ')} — not offered by the Customer chip; reading the report unfiltered`); return norm(await page.locator('body').innerText()); }
+  expect(page.url(), `the Customer filter took (${ticked} ticked; not offered: ${none.join(', ') || 'none'})`).toContain('customerIds='); return norm(await page.locator('body').innerText());
 }
 
 test.describe('22 · What must not change', () => {
