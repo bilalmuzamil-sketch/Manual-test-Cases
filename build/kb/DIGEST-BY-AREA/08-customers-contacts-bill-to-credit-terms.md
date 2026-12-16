@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (106)
+## Facts (107)
 
+- Release-day tests on Staging: 14 passed, and what made them work (Staging portal has no Bill To; customer card needs an address; export dates; reminders) · Export Reports window dates: [data-test-id=date_input_range_start] / [data-test-id=date_input_range_end] (a label filter /end/ matches both). (L0888 · 2026-12-16)
 - Bill To e2e: more screen changes on v26.50.x (fix26/fix27 causes) · Invoices now print a separate Customer block (Story 8), so "the branch's address is not printed" checks must read the Bill To block only (blockOf(items,'b')) — the case Expected speaks of the Bill To block. (L0873 · 2026-12-15)
 - A ticket QA cannot finish goes to Blocked with the evidence and the asks in the ticket; Slack drafts may not show · The comment opened "→ QA Status: Blocked" at his order (Rule 154's gate only knows Passed/Failed). (L0861 · 2026-12-15)
 - QA lead decisions on the portal retest questions; how a PO question is placed now · (2) "A" → Slack DRAFT (never sent by us, L0774) in Dipesh's own thread asking for an Interac test-card path and a short portal cut-off for S16-E3. (L0860 · 2026-12-15)
