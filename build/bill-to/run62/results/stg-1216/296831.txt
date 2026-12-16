@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Public API lists filter by Bill To and refuse a malformed id.
+- Step 1: The response is 200. Work order BT-S19-8a is in the list; work order BT-S19-8b, although for the same customer, is not. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 1: Work order BT-S19-8c, which bills "BT-S19-8 Payer" itself, is in the list too. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The response is 200. Work order BT-S19-8a's invoice is in the list; work order BT-S19-8b's invoice is not. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: Work order BT-S19-8c's invoice is in the list too. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The response is 400 and holds no list of work orders. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 4: The response is 400 and holds no list of invoices. → Verified (Screenshot 1, the screen at the end of the test)

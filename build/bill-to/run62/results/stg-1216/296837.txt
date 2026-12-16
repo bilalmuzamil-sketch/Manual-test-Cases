@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Public API accepts a Bill To contact as authorizer and refuses others.
+- Step 1: The request is accepted. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The authorizer is "BT-S19-13 Payer Contact". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The request is refused with an error response. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 4: The authorizer is still "BT-S19-13 Payer Contact". → Verified (Screenshot 1, the screen at the end of the test)

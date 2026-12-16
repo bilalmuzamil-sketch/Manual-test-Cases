@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 16:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A work order created through the Public API starts billed to the saved default.
+- Step 1: The work order is created and the response returns its id. → Verified (Screenshot 1)
+- Step 2: "bill_to_company_id" holds the id of "BT-S19-12 Payer", and the customer fields name "BT-S19-12 Branch". → Verified (Screenshot 2)
+- Step 3: The new work order opens for "BT-S19-12 Branch". → Verified (Screenshot 3)
+- Step 4: The "Bill To" field reads "BT-S19-12 Payer". → Verified (Screenshot 4)
