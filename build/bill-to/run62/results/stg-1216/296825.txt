@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 13:01 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The payer's new IBS number reaches the estimate but not the existing invoice.
+- Step 1: The customer page of "BT-S19-3 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The IBS field holds the new number. → Verified (Screenshot 3)
+- Step 4: The customer card shows the new number under IBS. → Verified (Screenshot 4)
+- Step 5: The Finance tab shows the invoice. → Verified (Screenshot 5)
+- Step 6: The "Bill To" block still shows "BT-S19-3 Payer (IBS#: N)", where N is the old number, and the remit-to is still that of the old account. → Verified (Screenshot 6)
+- Step 7: The Finance tab shows the estimate. → Verified (Screenshot 7)
+- Step 8: The estimate's remit-to is that of the new account, the account "BT-S19-3 Payer" holds now. → Verified (Screenshot 8)

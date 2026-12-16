@@ -1,0 +1,16 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 13:02 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The invoice CSV shows the payer's current name and the saved term and customer.
+- Step 1: The customer page of "BT-S19-5 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The name field reads "BT-S19-5 Payer Renamed". → Verified (Screenshot 2)
+- Step 4: Credit Terms reads the other term. → Verified (Screenshot 3)
+- Step 5: The window closes and the page shows "BT-S19-5 Payer Renamed". → Verified (Screenshot 4)
+- Step 6: The customer page of "BT-S19-5 Branch" opens. → Verified (Screenshot 5)
+- Step 7: The Edit Customer window opens. → Verified (Screenshot 6, the screen at step 8)
+- Step 8: The name field reads "BT-S19-5 Branch Renamed". → Verified (Screenshot 6)
+- Step 9: The window closes and the page shows "BT-S19-5 Branch Renamed". → Verified (Screenshot 7)
+- Step 10: A CSV file downloads. → Verified (Screenshot 8)
+- Step 11: Find the rows of work order BT-S19-5a's and work order BT-S19-5b's invoices. → Verified (Screenshot 9)
+- Step 11: The last column of the heading row is "Service Customer". → Verified (Screenshot 9)
+- Step 11: Work order BT-S19-5a's row reads "BT-S19-5 Payer Renamed" under "Customer", COD under "Terms", and "BT-S19-5 Branch" (the name saved on the invoice, not the new name) under "Service Customer". → Verified (Screenshot 9)
+- Step 11: Work order BT-S19-5b's row reads "BT-S19-5 Solo" under "Customer" and is blank under "Service Customer". → Verified (Screenshot 9)

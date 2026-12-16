@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 13:02 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Invoice CSV export keeps long and unusual customer names whole in their cells.
+- Step 1: A CSV file downloads. → Verified (Screenshot 1)
+- Step 2: Find the rows of work order BT-S19-6a's and work order BT-S19-6b's invoices. → Verified (Screenshot 2)
+- Step 2: Work order BT-S19-6a's row reads "BT-S19-6 Payer" under "Customer" and the long customer's whole name under "Service Customer". → Verified (Screenshot 2)
+- Step 2: Work order BT-S19-6b's row reads "BT-S19-6 Payer" under "Customer" and the symbols customer's name exactly as saved under "Service Customer": the &, ', [less-than sign], [greater-than sign] and double-quote characters appear as typed, not replaced by codes. → Verified (Screenshot 2)
+- Step 2: No name is split across two cells: both rows have their values under the same headings as the heading row. → Verified (Screenshot 2)
