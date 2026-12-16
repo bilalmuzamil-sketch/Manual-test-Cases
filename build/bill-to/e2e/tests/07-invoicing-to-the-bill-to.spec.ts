@@ -481,10 +481,28 @@ test.describe('07 · Invoicing to the Bill To', () => {
     expect(seen.join(' | ')).toContain('1 customer moved to Credit Hold.'); expect(seen.join(' | '), 'nothing about work orders billed to the payer').not.toMatch(/work order/i);
     await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible(); await stepShot(page, 6);                         // step 6
   });
+  /** 16 Dec 2026 (Staging): the site precondition is made here when the site lacks it — tier TIER with General Matrix at 10% markup
+   *  (the route measured on qb1 14 Dec, run62/t05_createtier.mjs + t08_setrule.mjs): Settings → Pricing → New Tier → "Tier name" → Create Tier,
+   *  then General Matrix (edit_note) → the tier's column → Markup % → 10 in every cost range → Save (+ confirm). Read back on the Tiers list. */
+  async function ensureTier(page: Page, TIER: string) {
+    await page.goto(`${APP}/administration/pricing`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    if ((await page.locator('main').innerText()).includes(TIER)) return;
+    await page.goto(`${APP}/administration/pricing/tiers/new`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await page.getByLabel('Tier name').fill(TIER); await page.getByRole('button', { name: 'Create Tier' }).click(); await page.waitForTimeout(5000);
+    await page.locator('tr').filter({ hasText: 'General Matrix' }).first().locator('button').filter({ hasText: 'edit_note' }).first().click(); await page.waitForTimeout(4000);
+    const head = page.locator('th, .q-th').filter({ hasText: TIER }).first(); await head.locator('.q-field, .q-select, [role=combobox], button').first().click(); await page.waitForTimeout(1200);
+    await page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Markup/ }).first().click(); await page.waitForTimeout(1500);
+    const ins = page.locator(`input[aria-label*=" to $"][aria-label*="${TIER}"]`); const k = await ins.count(); expect(k, 'tier cost-range boxes').toBeGreaterThan(0);
+    for (let i = 0; i < k; i++) await ins.nth(i).fill('10');
+    await page.getByRole('button', { name: 'Save' }).click(); await page.waitForTimeout(3000);
+    const conf = page.locator('.q-dialog:visible .q-btn').filter({ hasText: /Save|Confirm|Apply/ }); if (await conf.count()) { await conf.last().click(); await page.waitForTimeout(3000); }
+    await page.goto(`${APP}/administration/pricing`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await expect(page.locator('main'), `tier "${TIER}" made on this site`).toContainText(TIER);
+  }
   // PRD v33 S7-R3 (run62/s17tier.mjs). SITE PRECONDITION: a second pricing tier (default "BT-S7-3 Tier ZZAUTOTEST", General Matrix 10% markup) whose
   // price differs from Default (300% for a $0–$10 cost) — Settings → Pricing → Tiers. A $5.00 part: $20.00 on Default, $5.50 on the second tier.
   test('10006523 · The work order is priced on the customer\'s tier, never the Bill To\'s @c10006523', async ({ s, page }) => {
-    const TIER = process.env.BT_TIER || 'BT-S7-3 Tier ZZAUTOTEST'; const Wk = nm('BT-S7-3 Work'), P = nm('BT-S7-3 Payer'); const w = await customer(s, Wk); const p = await customer(s, P);
+    const TIER = process.env.BT_TIER || 'BT-S7-3 Tier ZZAUTOTEST'; await ensureTier(page, TIER); const Wk = nm('BT-S7-3 Work'), P = nm('BT-S7-3 Payer'); const w = await customer(s, Wk); const p = await customer(s, P);
     const d0 = await editCustomer(page, p); const tf = d0.locator('.q-field').filter({ hasText: /Work Order Tier/ }).first(); await tf.click(); await page.waitForTimeout(1500);   // the payer on the second tier
     const opt = page.locator('.q-menu:visible .q-item').filter({ hasText: TIER }).first(); await expect(opt, `site precondition: pricing tier "${TIER}"`).toBeVisible(); await opt.click(); await page.waitForTimeout(800); await saveDialog(page, d0);
     await expect(page.locator('main')).toContainText(TIER);
