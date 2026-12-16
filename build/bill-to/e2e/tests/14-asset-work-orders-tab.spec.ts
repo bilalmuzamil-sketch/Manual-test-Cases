@@ -55,7 +55,9 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
       // what the menu offers when "Change Location" is not in it, so a failure names its cause.
       const homeName = (await call(s, '/api/staff/my-workplaces')).j?.data?.find?.((x: any) => String(x.id) === home)?.name || '';
       const pick = homeName ? page.locator('header').locator('button, [role=button], .q-btn, .q-item').filter({ hasText: homeName }).first() : hdr;
-      await (await pick.count() ? pick : hdr).click(); await page.waitForTimeout(1500);
+      // 16 Dec 2026 (Staging v26.50.2): the location name sits inside the top bar's "Profile" button (role banner, no <header>) — click that button.
+      const prof = page.getByRole('button', { name: 'Profile' }).first();
+      await (await prof.count() ? prof : (await pick.count() ? pick : hdr)).click(); await page.waitForTimeout(1500);
       const chg = page.locator('.q-menu:visible .q-item').filter({ hasText: 'Change Location' }).first();
       if (!(await chg.count())) throw new Error('header menu has no "Change Location"; it offers: ' + JSON.stringify(await page.locator('.q-menu:visible .q-item').allInnerTexts()));
       await chg.click(); await page.waitForTimeout(1500);

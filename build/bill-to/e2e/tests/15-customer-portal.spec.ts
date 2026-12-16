@@ -126,10 +126,10 @@ test.describe('15 · Customer portal', () => {
   test('10000839 · A self-billed customer\'s portal contact sees Pay and no Billed to line @c10000839', async ({ s }) => {
     test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
     const api = await import('../fixtures/api.js'); const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await workOrder(s, cid, 'BT-S16-6 Unit'); await api.fixedLine(s, W.id, '90.00'); await api.completeLines(s, W.id); await api.invoiceExact(s, W.id, '90.00');
-    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
-    try { await openPortalInvoice(q, W.number);                                                                                              // step 2
+    const { ctx, q } = await portalPage(s); await stepShot(q, 1);                                                                                                   // step 1
+    try { await openPortalInvoice(q, W.number); await stepShot(q, 2);                                                                                              // step 2
       const body = norm(await q.locator('body').innerText()); expect(body).toContain('90.00'); expect(body, 'no "Billed to" line').not.toMatch(/Billed to/i); const pay = q.getByRole('button', { name: /Pay( Now)?/i }).first(); await expect(pay).toBeVisible();
-      await pay.click(); await q.waitForTimeout(6000); await expect(q.locator('body'), 'the payment form for $90.00 opens').toContainText(/90\.00/);   // step 3
+      await pay.click(); await q.waitForTimeout(6000); await expect(q.locator('body'), 'the payment form for $90.00 opens').toContainText(/90\.00/); await stepShot(q, 3);   // step 3
     } finally { await ctx.close(); }
   });
 
@@ -139,8 +139,8 @@ test.describe('15 · Customer portal', () => {
     const W = await workOrder(s, cid, 'BT-S16-9 Unit'); await billTo(s, W.id, p); await api.approve(s, W.id); const REF = `CHK-${nm('').trim()}`, MEMO = `ZZ deposit memo ${nm('').trim()}`;
     expect((await api.call(s, '/api/deposits', { workOrderId: W.id, amount: 20, paymentMethod: 'CHECK', depositDate: new Date().toISOString(), referenceNumber: REF, memo: MEMO })).status, 'deposit recorded (Check, reference, memo)').toBeLessThan(300);
     await api.makeComplete(s, W.id); await api.invoiceWO(s, W.id);
-    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
-    try { await openPortalInvoice(q, W.number); const dep = q.getByText(/Deposits applied/).first(); await expect(dep).toBeVisible(); await dep.click().catch(() => {}); await q.waitForTimeout(2500);   // step 2
+    const { ctx, q } = await portalPage(s); await stepShot(q, 1);                                                                                                   // step 1
+    try { await openPortalInvoice(q, W.number); const dep = q.getByText(/Deposits applied/).first(); await expect(dep).toBeVisible(); await dep.click().catch(() => {}); await q.waitForTimeout(2500); await stepShot(q, 2);   // step 2
       const body = norm(await q.locator('body').innerText()); expect(body).toMatch(/20\.00/); expect(body).toMatch(/CHECK|Check/); expect(body, 'no reference number').not.toContain(REF); expect(body, 'no memo').not.toContain(MEMO);
     } finally { await ctx.close(); }
   });
@@ -174,13 +174,13 @@ test.describe('15 · Customer portal', () => {
     test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
     const payer = process.env.BT_PORTAL_CUSTOMER_ID!; const fleet = await customer(s, nm('BT-S16-1 Fleet'));
     const W1 = await invoicedJob(s, fleet, 'BT-S16-1 Unit', '150.00', payer); const W2 = await invoicedJob(s, fleet, 'BT-S16-1 Other Unit', '70.00');
-    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
-    try { await portalList(q, [W1.number]); await expect(rowOf(q, W1.number), `${W1.number} (billed to the payer) is listed`).toBeVisible();     // step 2
+    const { ctx, q } = await portalPage(s); await stepShot(q, 1);                                                                                                   // step 1
+    try { await portalList(q, [W1.number]); await expect(rowOf(q, W1.number), `${W1.number} (billed to the payer) is listed`).toBeVisible(); await stepShot(q, 2);     // step 2
       expect(await rowOf(q, W2.number).count(), `${W2.number} (the Fleet's own) is not listed`).toBe(0);
       await q.getByRole('link', { name: /^Assets$/ }).first().click(); await q.waitForTimeout(5000); expect(norm(await q.locator('main').innerText()), 'the Fleet\'s other unit is not shown').not.toContain('BT-S16-1 Other Unit');
-      await portalList(q, [W1.number]); await rowOf(q, W1.number).click(); await q.waitForTimeout(6000);                                        // step 3
+      await portalList(q, [W1.number]); await rowOf(q, W1.number).click(); await q.waitForTimeout(6000); await stepShot(q, 3);                                        // step 3
       const t = norm(await q.locator('main').innerText()); expect(t).toContain('$150.00'); expect(t, 'no "Billed to" line for the payer').not.toMatch(/Billed to/i);
-      const pay = q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first(); await expect(pay).toBeVisible(); await pay.click(); await q.waitForTimeout(6000);  // step 4
+      const pay = q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first(); await expect(pay).toBeVisible(); await pay.click(); await q.waitForTimeout(6000); await stepShot(q, 4);  // step 4
       // 15 Dec 2026: the window ("Select a payment method") pre-fills the amount owed (174.04 seen for a $150.00 line, 15 Dec) — so the
       // expected amount is ShopView's own balance for this invoice, read now; a mismatch between the two is still a failure.
       const bal = Number((await view(s, W1.id)).invoice_balance).toFixed(2); const win = q.locator('[role=dialog]:visible').last();
@@ -193,8 +193,8 @@ test.describe('15 · Customer portal', () => {
     test.skip(!portalReady(), 'needs BT_PORTAL_EMAIL, BT_PORTAL_PASS and BT_PORTAL_CUSTOMER_ID (a registered portal contact and its customer)');
     const payer = process.env.BT_PORTAL_CUSTOMER_ID!; const fleet = await customer(s, nm('BT-S16-7 Fleet'));
     const W1 = await invoicedJob(s, fleet, 'BT-S16-7 Unit 1', '150.00', payer); const W2 = await invoicedJob(s, payer, 'BT-S16-7 Unit 2', '40.00'); const W3 = await invoicedJob(s, fleet, 'BT-S16-7 Unit 3', '70.00');
-    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
-    try { await portalList(q, [W1.number, W2.number]); const { boxed } = await tickAll(q);                                                   // step 2
+    const { ctx, q } = await portalPage(s); await stepShot(q, 1);                                                                                                   // step 1
+    try { await portalList(q, [W1.number, W2.number]); const { boxed } = await tickAll(q); await stepShot(q, 2);                                                   // step 2
       // TRAP: the reused contact's customer has older unpaid invoices too, so the bar's total is not asserted — each row's box is.
       expect(boxed.some((r) => r.includes(W1.number)), `${W1.number} ($150.00, billed to the payer) can be included`).toBe(true);
       expect(boxed.some((r) => r.includes(W2.number)), `${W2.number} ($40.00, its own) can be included`).toBe(true);
@@ -207,13 +207,13 @@ test.describe('15 · Customer portal', () => {
     const fleet = process.env.BT_PORTAL_CUSTOMER_ID!; const LONG = `BT-S16-2NorthernPlainsHeavyTruckandTrailerRepairServicesWest${STAMP}`, SYM = nm("BT-S16-2 A&B O'Neil <Parts> & Sons");
     const p1 = await customer(s, LONG), p2 = await customer(s, SYM);
     const W1 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 1', '150.00', p1), W2 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 2', '90.00', p2), W3 = await invoicedJob(s, fleet, 'BT-S16-2 Unit 3', '60.00');
-    const { ctx, q } = await portalPage(s);                                                                                                   // step 1
+    const { ctx, q } = await portalPage(s); await stepShot(q, 1);                                                                                                   // step 1
     try { for (const [W, who] of [[W1, LONG], [W2, SYM]] as const) { await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000);   // steps 2, 3
         const line = q.locator('main').getByText(/^\s*Billed to/).first(); await expect(line, `"Billed to ${who}"`).toContainText(who);
         expect(await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).count(), 'no Pay button: read-only').toBe(0);
         if (who === LONG) { const fit = await line.evaluate((el: Element) => { const r = el.getBoundingClientRect(); const m = (document.querySelector('main') || document.body).getBoundingClientRect(); return r.right <= Math.min(innerWidth, m.right) + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
           expect(fit, 'the long name stays inside the invoice, nothing past the edge').toBe(true); } }
-      await portalList(q, [W1.number, W2.number, W3.number]); const { boxed } = await tickAll(q);                                             // step 4
+      await portalList(q, [W1.number, W2.number, W3.number]); const { boxed } = await tickAll(q); await stepShot(q, 4);                                             // step 4
       expect(boxed.some((r) => r.includes(W3.number)), `${W3.number} ($60.00, its own) can be included`).toBe(true);
       expect(boxed.some((r) => r.includes(W1.number) || r.includes(W2.number)), 'the invoices billed to others cannot be included').toBe(false);
     } finally { await ctx.close(); }
@@ -242,9 +242,10 @@ test.describe('15 · Customer portal', () => {
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
     const np = await collectInPortal(page, W.id); await stepShot(page, 2);                                                                                              // step 2
     await page.bringToFront(); await changeBillTo(page, W.id, P2); await stepShot(page, 3);                                                                            // steps 3-5
-    await np.bringToFront(); await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000); await stepShot(page, 6);                 // step 6
-    await expect(np.getByText(/Total charge/).first().locator('xpath=..'), 'the payment is for $25.00').toContainText('25.00');
-    const ct = np.getByRole('button', { name: /Continue to checkout/i }).first(); await ct.click(); await np.waitForTimeout(10_000); await stepShot(page, 7);          // step 7
+    await np.bringToFront(); await np.getByRole('button', { name: 'Continue online' }).click(); await np.waitForTimeout(6000); await stepShot(np, 6);                 // step 6
+    // 16 Dec 2026 (Staging portal): a card fee is added on top — "Total charge $26.13" for the $25.00 deposit (4.5%); the DEPOSIT amount is what the case states.
+    await expect(np.locator('body'), 'the deposit is for $25.00').toContainText('25.00'); console.log('total charge line:', norm(await np.getByText(/Total charge/).first().locator('xpath=..').innerText().catch(() => '')));
+    const ct = np.getByRole('button', { name: /Continue to checkout/i }).first(); await ct.click(); await np.waitForTimeout(10_000); await stepShot(np, 7);          // step 7
     // The portal refuses BEFORE the card page (DepositBillToService::assertStillBilledTo) — nothing can be charged; either place counts as the refusal.
     const pages = page.context().pages(); const q = pages[pages.length - 1];
     await expect(q.getByText('This work order is now billed to another customer. Contact the shop.').first(), 'the refusal message').toBeVisible();

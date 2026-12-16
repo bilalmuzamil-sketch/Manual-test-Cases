@@ -506,7 +506,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
   // price differs from Default (300% for a $0–$10 cost) — Settings → Pricing → Tiers. A $5.00 part: $20.00 on Default, $5.50 on the second tier.
   test('10006523 · The work order is priced on the customer\'s tier, never the Bill To\'s @c10006523', async ({ s, page }) => {
     const TIER = process.env.BT_TIER || 'BT-S7-3 Tier ZZAUTOTEST'; await ensureTier(page, TIER); const Wk = nm('BT-S7-3 Work'), P = nm('BT-S7-3 Payer'); const w = await customer(s, Wk); const p = await customer(s, P);
-    const d0 = await editCustomer(page, p); const tf = d0.locator('.q-field').filter({ hasText: /Work Order Tier/ }).first(); await tf.click(); await page.waitForTimeout(1500);   // the payer on the second tier
+    const d0 = await editCustomer(page, p); const tf = d0.locator('.q-field').filter({ hasText: /Work Order Tier/ }).first(); await tf.click(); await page.waitForTimeout(1500); await tf.locator('input').first().fill(TIER).catch(() => {}); await page.waitForTimeout(2000);   // the payer on the second tier — 16 Dec (Staging ~90 tiers): type to filter, the list shows only the first ones
     const opt = page.locator('.q-menu:visible .q-item').filter({ hasText: TIER }).first(); await expect(opt, `site precondition: pricing tier "${TIER}"`).toBeVisible(); await opt.click(); await page.waitForTimeout(800); await saveDialog(page, d0);
     await expect(page.locator('main')).toContainText(TIER);
     const W = await workOrder(s, w, 'BT-S7-3 Unit'), PW = await workOrder(s, p, 'BT-S7-3 Payer Unit');

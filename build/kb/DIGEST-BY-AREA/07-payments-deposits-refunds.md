@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook INVOICING / PAYMENTS · playbook "CUSTOMER PORTAL (ShopPay) — staging entry"
 
-## Facts (7)
+## Facts (8)
 
+- Staging v26.50.2-f74af8d script fixes: Charge Account needs its payment method, ~90 tiers need filtering, location picker is the Profile button, portal card fee, portal pictures · Pick Payment Method → "Charge Account" first, then press [data-test-id=button_charge_account]. (L0896 · 2026-12-16)
 - 14 FALSE PASSES posted by post_staging.py and corrected: with screenshots ON a failed test saves test-finished-1.png, and a skipped test leaves the same file · Rule for any auto-poster: reconcile its post count against the runner's own pass count BEFORE trusting it; a file-presence heuristic is not a verdict. (L0886 · 2026-12-16)
 - Bill To e2e on v26.50.2: Reason window, $0.00 deposit payment, split name cells; AccountingHub not showing new invoices · Not yet known whether sync stopped on the new build or the list changed — run62/ah_newest.mjs (read-only, API) queued after the e2e queue to tell which. btapi session() does a quick-login, so it must NOT run while a queue step is signed in. (L0874 · 2026-12-15)
 - SV-14205 (portal refund "refunded" emails) checked on QA: passed · Shop admin's portal → Payments → search the reference → the row's last button (circular-arrow icon) opens "Issue Refund" (the portal's own modal: find it by its visible title, not role=dialog) → Continue → "Confirm refund" → Confirm Refund. (L0872 · 2026-12-15)

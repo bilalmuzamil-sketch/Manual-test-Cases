@@ -180,7 +180,8 @@ test.describe('10 · Receivables follow the Bill To', () => {
     if (!/complete/i.test(String((await view(s, PS.id)).status))) await api.completeLines(s, PS.id);   // picking already completes a part sale; completeLines, not makeComplete (that adds a $150 canned line)
     await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000);
     await page.locator('button:visible', { hasText: /Create Invoice/i }).first().click(); await page.waitForTimeout(5000);
-    const charge = page.locator('.q-dialog:visible button', { hasText: /Charge Account/ }).first(); await expect(charge, 'the payment window offers Charge Account (payer on Net 30)').toBeVisible({ timeout: 15000 }); await charge.click(); await page.waitForTimeout(3000);
+    { const pw = page.locator('.q-dialog:visible').last(); await pw.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Charge Account/i }).first().click().catch(() => {}); await page.waitForTimeout(1000); }   // 16 Dec (Staging): pick the 'Charge Account' payment method first, else the button stays greyed out
+    const charge = page.locator('.q-dialog:visible [data-test-id=button_charge_account]').first(); await expect(charge, 'the payment window offers Charge Account (payer on Net 30)').toBeVisible({ timeout: 15000 }); await charge.click(); await page.waitForTimeout(3000);
     await settleAfterCreateInvoice(page);
     const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
     await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$80.00'); await stepShot(page, 1);   // step 1

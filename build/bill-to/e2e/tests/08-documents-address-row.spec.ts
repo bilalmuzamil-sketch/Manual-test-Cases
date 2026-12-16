@@ -114,7 +114,9 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000); await stepShot(page, 5);                                     // step 5
     await expect(page.locator('body')).toContainText(O); await expect(woBillTo(page)).toContainText(/This customer/i);
     await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(5000); await stepShot(page, 6);   // step 6
-    const charge = page.locator('.q-dialog:visible button', { hasText: /Charge Account/ }).first(); await expect(charge, 'the payment window offers Charge Account (Net 30)').toBeVisible({ timeout: 15000 }); await charge.click(); await page.waitForTimeout(3000);   // the case's own step
+    // 16 Dec 2026 (Staging v26.50.2, read in TransactionsPaymentDialog): the button stays greyed out with "Cannot charge account unless 'charge account' is selected as the payment method" — pick that method first.
+    { const pw = page.locator('.q-dialog:visible').last(); await pw.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Charge Account/i }).first().click(); await page.waitForTimeout(1000); }
+    const charge = page.locator('.q-dialog:visible [data-test-id=button_charge_account]').first(); await expect(charge, 'the payment window offers Charge Account (Net 30)').toBeVisible({ timeout: 15000 }); await expect(charge).toBeEnabled({ timeout: 10000 }); await charge.click(); await page.waitForTimeout(3000);   // the case's own step
     await openFinance(page, id);
     expect((await view(s, id)).status).toMatch(/invoiced/i);
     pdf = await printPdf(page); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(O); expect(norm(pdf.text)).not.toContain(S1); await stepShot(page, 7);   // step 7

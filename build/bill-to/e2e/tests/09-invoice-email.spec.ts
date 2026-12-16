@@ -14,6 +14,7 @@ import { openCustomer, dlg, woBillTo, norm, overflowing } from '../fixtures/ui.j
 import { openFinance } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
+// 16 Dec 2026: the 'For Customer' attachments box is read by its data-test-id — ATTACH also matches the new 'Include Payment Link' box (ticked by default).
 const mail = (s: string) => 'zzbt-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '') + '@yopmail.com';
 /** A contact with (or without) an email; department 'billing' is stored through the app's own contacts call (create, then change if needed). */
 async function ct(s: any, cid: string, first: string, last: string, o: { email?: boolean; department?: string } = {}) {
@@ -51,7 +52,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
       expect(row(r, `Aaa Aaa BT-S9-${n}`), 'Aaa listed').toBeTruthy(); expect(row(r, `BT-S9-${n} Own Contact`), "the customer's own contact is not listed").toBeFalsy();
       if (withEmail) { expect(row(r, billingName)?.on, 'the Billing contact is ticked').toBe(true); expect(row(r, `Aaa Aaa BT-S9-${n}`)?.on, 'Aaa listed, not ticked').toBe(false); await expect(d).toContainText(mail(billingName)); }
       else { expect(row(r, `Aaa Aaa BT-S9-${n}`)?.on, 'Aaa (first A to Z with an email) ticked').toBe(true); expect(r.filter((x) => x.on && !ATTACH.test(x.t)).length, 'the only ticked contact').toBe(1); }
-      await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
+      await expect(d.locator('[data-test-id=checkbox_include_customer_attachments]')).toHaveAttribute('aria-checked', 'false');
       await closeSend(page); await stepShot(page, 3);                                                                                                                  // step 3
       await openCustomer(page, p); await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Contacts/ }).first().click(); await page.waitForTimeout(3500); await stepShot(page, 4);   // step 4
       // TRAP: First Name and Last Name are separate table cells — textContent joins them with NO space; read innerText (cells → spaces).
@@ -76,11 +77,11 @@ test.describe('09 · Invoice email to the Bill To', () => {
     const P = nm('BT-S9-4 Payer'), C = nm('BT-S9-4 Customer'); const p = await customer(s, P); await ct(s, p, 'Bella', 'Baker BT-S9-4'); await ct(s, p, 'Zack', 'Young BT-S9-4');
     const c = await customer(s, C); const job = await invoiced(s, c, p); const extra = mail('BT-S9-4 extra ' + nm('').trim());
     await openFinance(page, job); let d = await openSend(page); let r = await rows(d); await stepShot(page, 1);                                                        // steps 1–2
-    expect(row(r, 'Bella Baker BT-S9-4')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-4')?.on).toBe(false); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false');
+    expect(row(r, 'Bella Baker BT-S9-4')?.on).toBe(true); expect(row(r, 'Zack Young BT-S9-4')?.on).toBe(false); await expect(d.locator('[data-test-id=checkbox_include_customer_attachments]')).toHaveAttribute('aria-checked', 'false');
     await d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first().click(); await expect(d.locator('.q-checkbox').filter({ hasText: 'Zack Young BT-S9-4' }).first()).toHaveAttribute('aria-checked', 'true'); await stepShot(page, 3);   // step 3
     const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra); await stepShot(page, 4);   // step 4
     await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0); await stepShot(page, 5);   // step 5 (send accepted; arrival by hand)
-    d = await openSend(page); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'false'); await stepShot(page, 6);   // step 6
+    d = await openSend(page); await expect(d.locator('[data-test-id=checkbox_include_customer_attachments]')).toHaveAttribute('aria-checked', 'false'); await stepShot(page, 6);   // step 6
     await d.locator('.q-checkbox').filter({ hasText: ATTACH }).click(); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'true'); await stepShot(page, 7);   // step 7
     await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0); await stepShot(page, 8);   // step 8 (send accepted; arrival by hand)
   });
