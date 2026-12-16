@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:11 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The customer's own Credit Hold does not block an invoice billed to someone else.
+- Step 1: Work order BT-S7-17-2 shows the banner "This customer is on Credit Hold!" → Verified (Screenshot 1)
+- Step 2: Work order BT-S7-17-1 shows neither that banner nor a banner starting "Cannot invoice. The Bill To customer". → Verified (Screenshot 2)
+- Step 3: "Create Invoice" is enabled. → Verified (Screenshot 3)
+- Step 4: The invoice is created and listed on the Finance tab. → Verified (Screenshot 4)
+- Step 5: The "Bill To" block names "BT-S7-17 Payer". → Verified (Screenshot 5)

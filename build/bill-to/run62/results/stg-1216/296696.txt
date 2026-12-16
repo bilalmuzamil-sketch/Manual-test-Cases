@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:08 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice.
+- Step 1: Part sale BT-S7-15 opens for "BT-S7-15 Branch". → Verified (Screenshot 1)
+- Step 2: A banner reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold", with a "Change Bill To" button. → Verified (Screenshot 2)
+- Step 3: "Create Invoice" is disabled and its tooltip reads "Cannot invoice. The Bill To customer, BT-S7-15 Payer, is on Credit Hold". → Verified (Screenshot 3)
+- Step 4: The Customer card's "Bill To" field is focused with its list open, "BT-S7-15 Branch (this customer)" first. → Verified (Screenshot 4)

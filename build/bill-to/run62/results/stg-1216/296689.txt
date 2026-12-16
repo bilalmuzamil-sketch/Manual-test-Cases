@@ -1,0 +1,13 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:04 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Later changes to the payer do not change an existing invoice.
+- Step 1: The customer page of "BT-S7-2 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The name field shows "BT-S7-2 Payer Renamed". → Verified (Screenshot 2)
+- Step 4: The address field shows "BT-S7-2 New Street". → Verified (Screenshot 3)
+- Step 5: The phone field shows 555-0172. → Verified (Screenshot 4)
+- Step 6: Credit Terms shows the term with M days. → Verified (Screenshot 5)
+- Step 7: The window closes and the customer page shows "BT-S7-2 Payer Renamed". → Verified (Screenshot 6)
+- Step 8: Work order BT-S7-2 opens. → Verified (Screenshot 7)
+- Step 9: The Finance tab shows the invoice. → Verified (Screenshot 8, the screen at step 10)
+- Step 10: The "Bill To" block still shows "BT-S7-2 Payer", the old first address line and the old phone number, exactly as in your screenshot, not "BT-S7-2 Payer Renamed", "BT-S7-2 New Street" or 555-0172. → Verified (Screenshot 8)
+- Step 10: The due date is still N days after the invoice date, not M. → Verified (Screenshot 8)

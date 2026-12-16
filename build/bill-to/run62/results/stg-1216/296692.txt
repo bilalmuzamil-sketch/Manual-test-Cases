@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:06 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The customer's own PO is required setting does not apply when someone else pays.
+- Step 1: Work order BT-S7-7-2 opens for "BT-S7-7 Branch". → Verified (Screenshot 1)
+- Step 2: Customer PO is empty. → Verified (Screenshot 2)
+- Step 3: Work order BT-S7-7-2's invoice is refused with "Customer PO is required." → Verified (Screenshot 3)
+- Step 4: Work order BT-S7-7-1 opens for "BT-S7-7 Branch". → Verified (Screenshot 4)
+- Step 5: Customer PO is empty. → Verified (Screenshot 5)
+- Step 6: Work order BT-S7-7-1's invoice is created with Customer PO empty and listed on the Finance tab. → Verified (Screenshot 6)

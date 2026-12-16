@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:10 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Create Invoice on a page opened before the payer's Credit Hold is refused.
+- Step 1: The Edit Customer window of "BT-S7-16 Payer" opens. → Verified (Screenshot 1)
+- Step 2: Credit Terms shows Credit Hold. → Verified (Screenshot 2)
+- Step 3: The window closes and the payer is saved on Credit Hold. → Verified (Screenshot 3)
+- Step 4: The first tab still shows "Create Invoice" enabled and no Credit Hold banner. → Verified (Screenshot 4)
+- Step 5: One error toast shows "Cannot invoice. The Bill To customer, BT-S7-16 Payer, is on Credit Hold", with a "Change Bill To" button; no second error toast shows. → Verified (Screenshot 5)
+- Step 6: The Finance tab lists no invoice, the banner "Cannot invoice. The Bill To customer, BT-S7-16 Payer, is on Credit Hold" shows, and "Create Invoice" is disabled. → Verified (Screenshot 6)

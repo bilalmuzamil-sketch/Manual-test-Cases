@@ -1,0 +1,12 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 10:25 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Credit Hold banner keeps long or unusual payer names inside it.
+- Step 1: Work order BT-S7-21-2 shows no Credit Hold banner. → Verified (Screenshot 1)
+- Step 2: You have a picture of work order BT-S7-21-2 without a banner. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The second payer's customer page opens. → Verified (Screenshot 2)
+- Step 4: The Edit Customer window opens. → Verified (Screenshot 3, the screen at step 5)
+- Step 5: Credit Terms shows Credit Hold. → Verified (Screenshot 3)
+- Step 6: The window closes. → Verified (Screenshot 4)
+- Step 7: The Credit Hold banner names the second payer exactly as saved: &, double quotes, apostrophe, [less-than sign] and [greater-than sign] show as typed, not as codes. → Verified (Screenshot 5)
+- Step 7: Every lines-table heading and the work order's tabs are in the same left-right place as in your screenshot; the content only moved down by the banner's height. → Verified (Screenshot 5)
+- Step 8: The banner reads "Cannot invoice. The Bill To customer, BT-S7-21 NorthernPlainsHeavyTruckandTrailerRepairServicesWest, is on Credit Hold", and its text stays inside the banner without running past the window's right edge. → Verified (Screenshot 6)
+- Step 8: The "Change Bill To" button is fully visible and not covered by the text. → Verified (Screenshot 6)
