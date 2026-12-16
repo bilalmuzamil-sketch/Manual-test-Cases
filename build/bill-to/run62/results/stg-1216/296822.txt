@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:55 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A deposit, invoice and payment reach AccountingHub under the payer's account.
+- Step 1: The Finance tab shows the $50.00 deposit. → Verified (Screenshot 1)
+- Step 2: The invoice is created for $210.00 with the $50.00 deposit applied, Balance $160.00 ($210.00 − $50.00). → Verified (Screenshot 2)
+- Step 3: The payment is recorded and the invoice is paid ($50.00 deposit + $160.00 payment = $210.00). → Verified (Screenshot 3)
+- Step 4: The account shows the $50.00 deposit, the $210.00 invoice and the $160.00 payment. → Verified (Screenshot 4)
+- Step 5: "BT-S18-3 Fleet" has no account, or its account shows none of these three. → Verified (Screenshot 5)
