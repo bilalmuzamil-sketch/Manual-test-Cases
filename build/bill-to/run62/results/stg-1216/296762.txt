@@ -1,0 +1,13 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 11:18 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: After Reverse the Bill To unlocks and invoicing again bills the new payer.
+- Step 1: The invoice is listed for $100.00 with its invoice number; remember that number. → Verified (Screenshot 1)
+- Step 2: The "Bill To" block names "BT-S11-2 Payer" and the due date is the invoice date plus the days of the credit term of "BT-S11-2 Payer". → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "BT-S11-2 Payer". → Verified (Screenshot 3)
+- Step 4: The field is read-only and its tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified (Screenshot 4)
+- Step 5: The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-2 is Complete. → Verified (Screenshot 5)
+- Step 6: The list opens: the field is unlocked. → Verified (Screenshot 6)
+- Step 7: The field reads "BT-S11-2 New Payer". → Verified (Screenshot 7)
+- Step 8: The invoice is refused with "Customer PO is required." and work order BT-S11-2 stays Complete. → Verified (Screenshot 8)
+- Step 9: "Customer PO" reads "BT-S11-2-PO". → Verified (Screenshot 9)
+- Step 10: The invoice is created with the same invoice number as in step 1, total $100.00, and work order BT-S11-2 is Invoiced. → Verified (Screenshot 10)
+- Step 11: The "Bill To" block names "BT-S11-2 New Payer", the Customer PO reads "BT-S11-2-PO", and the due date is the invoice date plus the days of the credit term of "BT-S11-2 New Payer", not the date from step 2. → Verified (Screenshot 11)

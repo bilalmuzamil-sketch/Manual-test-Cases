@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 11:32 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Reverse removes an invoice whose credit was never used, and voids the credit.
+- Step 1: The $20.00 credit from work order BT-S11-10's invoice is listed as available to use. → Verified (Screenshot 1)
+- Step 2: The Finance tab shows the invoice; the $20.00 credit is the one listed in step 1. The Finance tab does not list credits, here or on production; credits are checked on the paying customer's Invoices tab (QA lead decision, 10 Dec 2026). → Verified (Screenshot 2)
+- Step 3: The invoice is removed (answer yes if a confirmation shows) and work order BT-S11-10 is Complete. → Verified (Screenshot 3)
+- Step 4: The $20.00 credit is no longer available to use: it shows as voided, or it is gone from the list. → Verified (Screenshot 4)

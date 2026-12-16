@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-abda213 - 16 Dec 2026, 11:23 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Reverse with only a deposit applied warns and opens the payer's Payments.
+- Step 1: The invoice shows Balance $70.00 ($100.00 − $30.00). → Verified (Screenshot 1)
+- Step 2: A "Warning" window opens reading "This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing." → Verified (Screenshot 2)
+- Step 2: Its buttons are "OPEN PAYMENTS" and "CLOSE", side by side, in capitals. There is no "OPEN DEPOSITS" button. → Verified (Screenshot 2)
+- Step 3: The window closes; the invoice is still listed and work order BT-S11-5 is still Invoiced. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: The "Warning" window opens again with the same message and buttons. → Verified (Screenshot 3)
+- Step 5: The Payments tab of "BT-S11-5 Payer" opens. → Verified (Screenshot 4)
+- Step 5: It lists the payment that applied the $30.00 deposit to work order BT-S11-5's invoice. → Verified (Screenshot 4)
