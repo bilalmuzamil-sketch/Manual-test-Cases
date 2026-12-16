@@ -13,7 +13,7 @@
 //  - Amounts owed are made exact with a tax-Exempt customer, no shop supplies and one Fixed Line Total line (owe()).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow , hideAccountingHub } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
@@ -27,13 +27,27 @@ const head = (q: Page) => q.locator('main .q-card').first();
 // 15 Dec 2026 (v26.50.x): the Credit Hold / Over limit badges are role="status" elements beside the work order number (not .q-badge/.q-chip)
 // 15 Dec 2026 (v26.50.2): the Credit Hold / Over Limit badges arrive a few seconds AFTER the page (they load with the payer) — wait up to 12 s for one
 // before reading, so an early read does not miss them; a check that expects NO badge simply pays the 12 s.
-const badges = async (q: Page) => { await q.locator('main [role=status]').filter({ hasText: /credit hold|over limit/i }).first().waitFor({ timeout: 12000 }).catch(() => {}); const near = q.locator('main h6:visible').first().locator('xpath=..').locator('[role=status], .q-badge, .q-chip');
-  return [...(await head(q).locator('.q-badge, .q-chip, [role=status]').allInnerTexts().catch(() => [])), ...(await near.allInnerTexts().catch(() => []))].map(norm); };
+const badges = async (q: Page) => {
+  // 16 Dec 2026: read every visible status pill in the page body. Only the work order / part sale header ever carries "Credit Hold" or "Over limit"
+  // (the line pills say Complete, Approved, AI …), so the whole body is safe for both "shows" and "does not show" checks — the earlier
+  // heading-relative read picked the wrong heading on v26.50.2.
+  // 16 Dec 2026: the left-hand card (number + pills) is NOT inside the <main> tag (aria shows role=main on another element), so read the whole page.
+  // The header pill's NAME can live in aria-label/title with little or no visible text (aria snapshot "status \"Credit Hold\"", innerText missing it),
+  // so each pill is read as innerText + aria-label + title, and the wait polls that same reading.
+  const read = async () => (await q.locator('[role=status], .q-badge').evaluateAll((es) => es.filter((e) => (e as HTMLElement).offsetParent !== null || getComputedStyle(e).position === 'fixed')
+    .map((e) => [(e as HTMLElement).innerText, e.getAttribute('aria-label'), e.getAttribute('title')].filter(Boolean).join(' ')))).map(norm);
+  for (let i = 0; i < 12; i++) { const r = await read(); if (r.some((t) => /credit hold|over limit/i.test(t))) return r; await q.waitForTimeout(1000); }
+  return read(); };
+/** 16 Dec 2026 (v26.50.2): "Add Deposit" may sit in the Finance tab's ⋮ menu beside Customer PO instead of as a button — true when it is offered either way. */
+async function depositOffered(q: Page) { if (await q.locator('button:visible', { hasText: /Add Deposit/i }).count()) return true;
+  const dots = q.locator('main i:visible, main button:visible').filter({ hasText: /^\s*more_vert\s*$/ }); for (let i = 0; i < await dots.count(); i++) { await dots.nth(i).click().catch(() => {}); await q.waitForTimeout(1200);
+    const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /Add Deposit/i }); const n = await it.count(); const all = await q.locator('.q-menu:visible .q-item').allInnerTexts().catch(() => []); await q.keyboard.press('Escape'); await q.waitForTimeout(600);
+    console.log('menu', i, JSON.stringify(all)); if (n) return true; } return false; }
 const banner = (q: Page) => q.locator('main').getByText(/Cannot invoice\. The Bill To customer|This customer is on Credit Hold!/).first();
 const ciBtn = (q: Page) => q.locator('button:visible', { hasText: 'Create Invoice' }).first();
 const cbt = (q: Page) => q.locator('button:visible', { hasText: 'Change Bill To' }).first();
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-async function fin(q: Page) { await q.locator('.q-tab:visible', { hasText: 'Finance' }).first().click(); await q.waitForTimeout(5000); }
+async function fin(q: Page) { await q.getByRole('tab', { name: /^\s*Finance/ }).first().click();   /* role=tab: the part sale page's tabs are not .q-tab:visible on v26.50.2 */ await q.waitForTimeout(5000); }
 async function hoverTip(q: Page, loc: ReturnType<Page['locator']>) { const bb = (await loc.boundingBox())!; await q.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await q.waitForTimeout(2500); return norm((await q.locator('.q-tooltip:visible').allInnerTexts()).join(' | ')); }
 const closeDialogs = (q: Page) => settleAfterCreateInvoice(q);
 async function createInvoice(q: Page) { await ciBtn(q).click(); await q.waitForTimeout(6000); await closeDialogs(q); }
@@ -158,7 +172,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await openJob(page, id); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                         // step 1
     expect((await badges(page)).join(' ')).toMatch(/credit hold/i);
     await fin(page); await expect(banner(page)).toHaveText(HOLD(P)); await expect(cbt(page)).toBeVisible();                                 // step 2
-    await expect(page.locator('label').filter({ hasText: /Customer PO/ }).first()).toBeVisible(); await expect(page.locator('button:visible', { hasText: 'Add Deposit' }).first()).toBeVisible(); await expect(ciBtn(page)).toBeDisabled();
+    await expect(page.getByRole('textbox', { name: /Customer PO/ }).first()).toBeVisible(); expect(await depositOffered(page), 'Add Deposit is still offered').toBeTruthy(); await expect(ciBtn(page)).toBeDisabled();
     expect(await hoverTip(page, ciBtn(page))).toContain(HOLD(P));                                                                             // step 3
   });
 
@@ -366,6 +380,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
   });
 
   test('10005331 · Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer @c10005331', async ({ s, page }) => {
+    await hideAccountingHub(page);   // AccountingHub (live on this site, its service down on 16 Dec) blocks Reverse; the case is about the badge (L0844)
     const OLD = nm('BT-S7-29 Old'), OP = nm('BT-S7-29 Old Payer'), NEW = nm('BT-S7-29 New'), NP = nm('BT-S7-29 New Payer');
     const op = await cust(s, OP, { ...NET, credit_limit: 100 }); const np = await cust(s, NP, { ...NET, credit_limit: 5000 });
     const o = await cust(s, OLD, {}, { payer: op, exempt: true }); const n = await cust(s, NEW, {}, { payer: np }); await asset(s, n, 'BT-S7-29 New Unit');

@@ -24,7 +24,11 @@ async function report(page: Page, path: string, names: string[]) {
   await page.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000);
   // 15 Dec 2026: the "Customer:" chip is a button; its menu takes TYPED text and ticks .filter-panel__option / label options; the address then carries
   // ?customerIds= (recipe from build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
-  await page.locator('main button', { hasText: /Customer:/ }).first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
+  // 16 Dec 2026 (v26.50.2): Sales By Representative has no Customer chip and folds each representative's invoices — expand all and read it unfiltered.
+  const chipBtn = page.locator('main button', { hasText: /Customer:/ });
+  if (!(await chipBtn.count())) { const ex = page.getByRole('button', { name: /^Expand all/ }).first(); if (await ex.count()) { await ex.click(); await page.waitForTimeout(4000); }
+    return norm(await page.locator('body').innerText()); }
+  await chipBtn.first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
   for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
     const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(5000); expect(page.url(), 'the Customer filter took').toContain('customerIds='); return norm(await page.locator('body').innerText());
@@ -139,7 +143,7 @@ test.describe('22 · What must not change', () => {
     await page.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click(); await page.waitForTimeout(4000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: W.number }).first()).toBeVisible(); expect(await errs()).not.toMatch(/error|failed/i);
     await openCustomer(page, b); await page.locator('.q-tab').filter({ hasText: /^\s*Contacts/ }).first().click().catch(() => {}); await page.waitForTimeout(3000);   // step 4
-    await page.locator('main').getByText('BT-REG-11 Branch Contact').first().click(); await page.waitForTimeout(4000);
+    await page.locator('main tbody tr:visible').filter({ hasText: /BT-REG-11\s*Branch\s*Contact/ }).first().click(); await page.waitForTimeout(4000);   // first and last name are separate cells
     await expect(page.locator('main')).toContainText('BT-REG-11'); expect(await errs()).not.toMatch(/error|failed/i);
   });
 

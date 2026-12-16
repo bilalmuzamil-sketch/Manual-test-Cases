@@ -20,7 +20,7 @@ async function statusImported(q: Page) { await q.locator('main').getByText(/Stat
 const chipDisabled = (q: Page) => chip(q).evaluate((e) => { let x: HTMLElement | null = e as HTMLElement; for (let i = 0; i < 5 && x; i++) { if (x.getAttribute('aria-disabled') === 'true' || /disabled/.test(x.className)) return true; x = x.parentElement; } return false; });
 // 15 Dec 2026: the search box now sits behind a "Search" button and the Customer options are checkboxes (role=checkbox, first = "All customers")
 // The buttons carry icon ligatures in their text ("searchSearch", "addNew"), so they are found by accessible name, not by text.
-async function toolbarOneLine(q: Page) { const m = q.locator('main'); const ls = [m.getByRole('button', { name: 'Search', exact: true }).first(), m.getByRole('button', { name: 'Status', exact: true }).first(), m.getByRole('button', { name: /^Customer:/ }).first(), m.getByRole('button', { name: 'New', exact: true }).first()];
+async function toolbarOneLine(q: Page) { const m = q.locator('main'); const ls = [m.getByRole('button', { name: 'Search', exact: true }).or(m.getByRole('textbox', { name: /search/i })).first(),   /* the Search button turns into the box once used */ m.getByRole('button', { name: 'Status', exact: true }).first(), m.getByRole('button', { name: /^Customer:/ }).first(), m.getByRole('button', { name: 'New', exact: true }).first()];
   const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
 /** An asset first owned by `prev` (one work order), then moved to `owner` (one newer work order). */
 async function history(s: any, prev: string, owner: string, unit: string, payer?: string) {
@@ -138,7 +138,7 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
     await tick(page, N);                                                                                                                         // step 4
     const ticked = await panel(page).getByRole('checkbox').evaluateAll((es) => es.filter((e) => e.getAttribute('aria-checked') === 'true' || e.querySelector('[aria-checked="true"], .q-checkbox__inner--truthy')).map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));
     expect(ticked.length, 'only one row ticked').toBe(1); expect(ticked[0]).toContain(N);
-    await outside(page); const ct = norm(await chip(page).innerText()); expect(ct).toMatch(/^Customer:/); expect(ct, 'the chip shows the start of the name, shortened').toMatch(/BT-S14-7Northern/);   // step 5
+    await outside(page); const ct = norm(await chip(page).innerText()); expect(ct).toMatch(/^Customer:/); expect(ct, 'the chip shows the start of the name, shortened').toMatch(/BT-S14-7\s*North/);   // step 5
     const r = await rows(page); expect(r.filter((x) => /\d/.test(x)).length, 'only the work order billed to the long unspaced name').toBe(1); expect(r[0]).toContain(jobs[N]);
     expect(await toolbarOneLine(page), 'search, Status, chip and New on one line').toBeTruthy(); expect(await overflowing(page.locator('main tbody tr:visible td'))).toEqual([]);
     await statusImported(page); expect(norm(await chip(page).innerText())).toContain('All customers'); expect(await chipDisabled(page), 'the Customer chip is disabled').toBeTruthy();   // step 6

@@ -11,7 +11,7 @@
 //  - The Change Customer button is invisible until the card is hovered; the picker lists only customers that have a contact.
 //  - The Edit Customer window has no Cancel button — it is closed with its X (and an "Are you sure" confirm when something was typed).
 import { test, expect } from '../fixtures/test.js';
-import { customer, setCustomer, contact, asset, workOrderAt, partSale, billTo, approve, makeComplete, invoiceWO, call, nm } from '../fixtures/api.js';
+import { customer, setCustomer, contact, asset, workOrderAt, partSale, billTo, approve, makeComplete, invoiceWO, call, nm , view } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, paysFor, menuItems, norm } from '../fixtures/ui.js';
 import type { Page } from 'playwright/test';
 
@@ -60,6 +60,7 @@ test.describe('23 · Internal and No Charge work orders', () => {
   test('10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826', async ({ s, page }) => {
     const I = nm('BT-S15-1 Internal Shop'), F = nm('BT-S15-1 Fleet'); const i = await cust(s, I, { internal: true, unit: 'BT-S15-1 Shop Truck' }); const f = await cust(s, F, { unit: 'BT-S15-1 Unit' });
     const W1 = await workOrderAt(s, i.id, i.a!), W2 = await workOrderAt(s, f.id, f.a!);
+    expect((await view(s, W1.id)).internal_category, 'precondition: the internal customer\'s work order is internal (read back)').toBeTruthy();
     await openJob(page, W2.id); await expect(page.locator('body')).toContainText(F);                                                          // step 1
     await expand(page); await expect(card(page)).toContainText('Authorizer'); await expect(BT(page)).toContainText(/This customer/i);          // step 2
     await openJob(page, W1.id); await expect(page.locator('body')).toContainText(I);                                                          // step 3

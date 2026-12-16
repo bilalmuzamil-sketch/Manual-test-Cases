@@ -7,7 +7,7 @@
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow , hideAccountingHub } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -159,11 +159,12 @@ test.describe('10 · Receivables follow the Bill To', () => {
     });
   }
   test('10000778 · A credit for a returned part on a part sale goes to the Bill To @c10000778', async ({ s, page }) => {
+    await hideAccountingHub(page);   // probe 16 Dec: does the Issue Credit menu item come back without AccountingHub in this browser?
     const api = await import('../fixtures/api.js'); const { addPart, issueCredit } = await import('../fixtures/parts.js');
     const B = nm('BT-S10-3 Branch'), P = nm('BT-S10-3 Payer'); const b = await exemptCustomer(s, B); const p = await exemptCustomer(s, P);
     const PS = await api.partSale(s, b); await billTo(s, PS.id, p); await fixedLine(s, PS.id, '0.00'); const L = (await call(s, '/api/work-orders/lines/' + PS.id)).j?.data?.collection || [];
-    await addPart(s, PS.id, L[0].line_id, 80); await api.makeComplete(s, PS.id); await api.invoiceWO(s, PS.id); const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
-    await openJob(page, PS.id, true); await page.locator('.q-tab', { hasText: 'Finance' }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$80.00');   // step 1
+    await addPart(s, PS.id, L[0].line_id, 80, false); await api.makeComplete(s, PS.id);   // 16 Dec: picking is refused for every stocked part on the QA site; a part sale completes without it await api.invoiceWO(s, PS.id); const v = await view(s, PS.id); expect(Number(v.invoice_balance), 'precondition: invoiced for $80.00').toBe(80);
+    await openJob(page, PS.id, true); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await expect(page.locator('main')).toContainText('$80.00');   // step 1
     expect(await issueCredit(page)).not.toMatch(/error|failed|cannot/i);                                                                      // step 2
     const credits = async (id: string) => { await tab(page, id, 'Invoices'); return (await page.locator('main tbody tr:visible').allInnerTexts()).map(norm).filter((t) => /Credit/i.test(t) && t.includes('80.00')); };
     expect((await credits(p)).length, 'the $80.00 credit is on the payer\'s Invoices tab').toBeGreaterThan(0);                               // step 3

@@ -5,7 +5,7 @@
 // Sales By Customer / Sales by Rep filtered with the report's own Customer filter (the table draws only the rows on screen — rp.mjs).
 import { test, expect } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, fixedLine, completeLines, invoiceExact, payFull, deposit, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice , hideAccountingHub } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -36,7 +36,9 @@ async function report(page: Page, path: string, names: string[]) {
   // 15 Dec 2026: the "Customer:" chip is a button; its menu takes TYPED text and ticks .filter-panel__option / label options; the address then carries
   // ?customerIds= (recipe from build/aging-reports/exec/filt.mjs). Fails loudly when the filter did not take.
   // Sales By Representative (15 Dec 2026, v26.50.2) has no Customer chip — only "Date: This month" and "Show Unassigned": read it unfiltered.
-  const chipBtn = page.locator('main button', { hasText: /Customer:/ }); if (!(await chipBtn.count())) return norm(await page.locator('body').innerText());
+  const chipBtn = page.locator('main button', { hasText: /Customer:/ });
+  if (!(await chipBtn.count())) { const ex = page.getByRole('button', { name: /^Expand all/ }).first(); if (await ex.count()) { await ex.click(); await page.waitForTimeout(4000); }   // rows fold under each representative
+    return norm(await page.locator('body').innerText()); }
   await chipBtn.first().click(); await page.waitForTimeout(1500); const m = page.locator('.q-menu').last();
   for (const n of names) { const inp = m.locator('input').first(); await inp.fill(''); await inp.pressSequentially(n, { delay: 30 }); await page.waitForTimeout(3000);
     const o = m.locator('.filter-panel__option, label, .q-item').filter({ hasText: n }).first(); if (await o.count()) await o.click(); await page.waitForTimeout(800); }
@@ -114,6 +116,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
   });
 
   test('10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184', async ({ s, page }) => {
+    await hideAccountingHub(page);   // AccountingHub blocks Reverse on this site (L0844); the case is about balances
     const B = nm('BT-TOT-5 Branch'), P = nm('BT-TOT-5 Payer'), NP = nm('BT-TOT-5 New Payer'); const b = await exempt(s, B); const p = await exempt(s, P); const np = await exempt(s, NP);
     const J1 = await invoicedFor(s, b, p, '210.00'), J2 = await invoicedFor(s, p, null, '95.50');
     await aging(page, [P, B, NP]); await expect(agingRow(page, P)).toContainText('$305.50');                                                // step 1

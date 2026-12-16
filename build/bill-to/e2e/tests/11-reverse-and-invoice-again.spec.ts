@@ -49,11 +49,14 @@ async function addDeposit(page: Page, amt: string) {
 async function deletePayment(page: Page, rowText: RegExp | string, reason: string) {
   const pr = page.locator('main tbody tr').filter({ hasText: rowText }).first(); await pr.locator('i').filter({ hasText: /more_vert|delete/ }).last().click(); await page.waitForTimeout(1200);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: /Delete/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
-  // v26.50.2: the row's Delete button opens the "Reason *" window straight away and the Reverse button stays disabled until a reason is typed —
-  // wait for the box (it animates in), fill it, and require Reverse to be enabled before clicking (a click on a disabled Reverse did nothing).
-  const win = page.locator('.q-dialog:visible').last(); await win.waitFor({ timeout: 15000 }).catch(() => {});
-  if (await win.count()) { const rs = win.getByRole('textbox', { name: /Reason/ }).first(); if (await rs.waitFor({ timeout: 10000 }).then(() => true).catch(() => false)) { await rs.fill(reason); await page.waitForTimeout(500); }
-    const go = win.locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last(); await expect(go).toBeEnabled({ timeout: 10000 }); await go.click(); await page.waitForTimeout(5000); }
+  // v26.50.2 (16 Dec): Delete can open a confirm window first and THEN the "Reason *" window whose Reverse stays disabled until a reason is typed —
+  // work through up to 3 windows: fill a Reason box when there is one, require the confirm button enabled, click it.
+  for (let k = 0; k < 3; k++) {
+    const win = page.locator('.q-dialog:visible').last(); if (!(await win.waitFor({ timeout: k ? 6000 : 15000 }).then(() => true).catch(() => false))) break;
+    const rs = win.getByRole('textbox', { name: /Reason/ }).first(); if (await rs.count()) { await rs.fill(reason); await page.waitForTimeout(500); }
+    const go = win.locator('button').filter({ hasText: /^\s*(Reverse|Delete|Yes|Confirm)\s*$/i }).last(); if (!(await go.count())) break;
+    await expect(go).toBeEnabled({ timeout: 10000 }); await go.click(); await page.waitForTimeout(4000); }
+  await page.waitForTimeout(2000);
 }
 
 test.describe('11 · Reverse and invoice again', () => {

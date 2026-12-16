@@ -28,7 +28,10 @@ export async function customer(s: Session, name: string, billTo: string | null =
   return id;
 }
 export async function setCustomer(s: Session, id: string, name: string, extra: Record<string, unknown> = {}, tax: Record<string, unknown> | null = null) {
-  return ok(await call(s, '/api/customers/change', { ...customerBody(name, extra), id, tax: tax || { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null }), 'change customer ' + name);
+  // 16 Dec 2026: internal / default_internal_category_key default to off but a caller's `extra` now wins — the old order forced internal:false
+  // AFTER extra, so tests/23 "internal" customers were never internal (their work orders had internal_category null). Callers that pass neither key are unchanged.
+  return ok(await call(s, '/api/customers/change', { ...customerBody(name, extra), id, tax: tax || { id: null, isEnabledLabor: false, isEnabledParts: false, isEnabledShopSupplies: false }, internal: false, default_internal_category_key: null,
+    ...('internal' in extra ? { internal: extra.internal } : {}), ...('default_internal_category_key' in extra ? { default_internal_category_key: extra.default_internal_category_key } : {}) }), 'change customer ' + name);
 }
 export async function contact(s: Session, company_id: string, first = 'ZZ', last = 'BillTo', extra: Record<string, unknown> = {}): Promise<string> {
   return ok(await call(s, '/api/contacts/create', { company_id, first_name: first, last_name: last, ...extra }), 'create contact').j?.data?.contact_id;
