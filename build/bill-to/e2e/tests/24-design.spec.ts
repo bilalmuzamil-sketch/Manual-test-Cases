@@ -508,7 +508,13 @@ test.describe('24 · Design — how it looks', () => {
     await openCustomer(page, b); await expect(page.locator('main').getByText('IBS', { exact: true }).first()).toBeVisible(); await expect(page.locator('main').getByText('Bill Invoices To', { exact: true })).toHaveCount(0); await stepShot(page, 7);   // step 7
   });
   // ---------------- asset Work Orders tab (route: /customers/vehicle/<asset>/work-orders?companyId=<owner>) ----------------
-  async function assetTab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); }
+  async function assetTab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);
+    // 16 Dec 2026 (Staging): the tab REMEMBERS the Status filter per user (L0813/L0880) — another test left "Status: Imported", the list was empty and the
+    // Bill To column (which shows only with rows) was absent. Untick Imported the tester's way, as section 14's tab() does; the chip text, not only the URL.
+    const st = q.locator('main').getByRole('button', { name: /^Status/ }).first();
+    if (/status=[^&]*imported/i.test(q.url()) || /Imported/i.test((await st.innerText().catch(() => '')) || '')) {
+      await st.click(); await q.waitForTimeout(1500); await q.locator('.q-menu:visible').last().getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await q.mouse.click(1000, 700); await q.waitForTimeout(3500);
+    } }
   const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
   const panel = (q: Page) => q.locator('.q-menu:visible').last();
   const rowsTxt = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
