@@ -1,0 +1,9 @@
+Passed - Bill To QA site (sv12289), build v26.50.2-ab9ad31, with the customer portal test site and its test card reader - 16 Dec 2026, 05:04 to 05:17 UTC.
+- What the test checks holds: the card reader deposit tapped after the Bill To changed was charged, refunded on its own and not recorded, and only the shop got the refund emails.
+- Step 1: work order S12289-21230, Finance tab - no deposit → Verified (Screenshot 1)
+- Step 2: the $25.00 deposit is sent to the reader and the portal shows "Waiting for card..." → Verified (Screenshot 2)
+- Step 3: in the shop's tab the Bill To now reads "BT-S16-15 New Payer" → Verified (Screenshot 3)
+- Step 4: after the card is tapped the portal shows "This work order is now billed to another customer. Contact the shop." and the $25.00 charge is refunded on its own → Verified (Screenshots 4 and 6)
+- Step 5: no deposit is recorded on the work order; the Payments list shows the $25.00 card reader payment as "Refunded, 1 refund" and the $1.33 fee is kept → Verified (Screenshots 5 and 6)
+- Step 6: the shop's mailbox has "Refund Processing" and "Refund Processed" for CAD 25.00; "BT-S16-15 Fleet Contact" got no email at all; neither mailbox has a "payment received" email → Verified (Screenshot 7)
+- Note: the test card reader normally reads the card the moment the deposit is sent. For "do not tap the card yet", the test browser held the card back until the Bill To had been changed (the portal showed "Waiting for card..." the whole time), then let it through. Nothing was changed in the shop or the portal.

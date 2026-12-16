@@ -1,0 +1,209 @@
+[
+ {
+  "n": 1,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-1-finance.png",
+  "tag": "finance",
+  "title": "Step 1: work order S12289-21231, Finance tab - no deposit yet",
+  "marks": [
+   {
+    "b": [
+     2676,
+     170,
+     214,
+     71
+    ],
+    "kind": "good",
+    "text": "No deposit on this work order yet",
+    "missing": false
+   },
+   {
+    "b": [
+     82,
+     1202,
+     449,
+     84
+    ],
+    "kind": "good",
+    "text": "Bill To: BT-S16-16 Payer 76143",
+    "missing": false
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-2-waiting.png",
+  "tag": "waiting",
+  "title": "Step 2: the $25.00 deposit is on the reader - \"Waiting for card...\" (card not tapped yet)",
+  "marks": [
+   {
+    "b": [
+     1018,
+     836,
+     844,
+     40
+    ],
+    "kind": "good",
+    "text": "The reader waits for the card",
+    "missing": false
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-3-billto-changed.png",
+  "tag": "billto-changed",
+  "title": "Step 3: in the shop's tab, Bill To changed to \"BT-S16-16 New Payer 76143\"",
+  "marks": [
+   {
+    "b": [
+     82,
+     1202,
+     449,
+     84
+    ],
+    "kind": "good",
+    "text": "Bill To: BT-S16-16 New Payer 76143",
+    "missing": false
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-4-tapped.png",
+  "tag": "tapped",
+  "title": "Step 4: after the card is tapped",
+  "marks": [
+   {
+    "b": [
+     545,
+     178,
+     2285,
+     250
+    ],
+    "kind": "good",
+    "text": "\"This work order is now billed to another customer. Contact the shop.\" - Deposit Not Recorded"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-5-finance-after.png",
+  "tag": "finance-after",
+  "title": "Step 5: work order S12289-21231, Finance tab after the tap",
+  "marks": [
+   {
+    "b": [
+     2676,
+     170,
+     214,
+     71
+    ],
+    "kind": "good",
+    "text": "No deposit recorded",
+    "missing": false
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-6-portal-payments.png",
+  "tag": "portal-payments",
+  "title": "Step 5: the shop's Payments list (portal) - the $25.00 deposit",
+  "marks": [
+   {
+    "b": [
+     544,
+     368,
+     2719,
+     170
+    ],
+    "kind": "good",
+    "text": "The $25.00 Interac deposit for S12289-21231: Succeeded, NOT refunded automatically (fee $0.55)"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-7-row-interac-message.png",
+  "tag": "row-interac-message",
+  "title": "Step 5 (read again 05:11 UTC): the deposit in the Payments list, with its message - the refund button is greyed out only because the test account had no balance for refunds (-$2.36)",
+  "marks": [
+   {
+    "b": [
+     650,
+     339,
+     713,
+     58
+    ],
+    "kind": "good",
+    "text": "The message on the payment: \"Refund this Interac payment in person on the reader.\""
+   },
+   {
+    "b": [
+     856,
+     400,
+     312,
+     95
+    ],
+    "kind": "good",
+    "text": "Still Succeeded - not refunded"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-8-row-refundable.png",
+  "tag": "row-refundable",
+  "title": "Step 5 (05:15 UTC, after $25.00 was added to the test account's balance): the same deposit offers \"Issue Refund\"",
+  "marks": [
+   {
+    "b": [
+     856,
+     368,
+     312,
+     130
+    ],
+    "kind": "good",
+    "text": "Still Succeeded - not refunded"
+   },
+   {
+    "b": [
+     4191,
+     397,
+     72,
+     72
+    ],
+    "kind": "good",
+    "text": "Refund action \"Issue Refund\" - offered for this deposit"
+   },
+   {
+    "b": [
+     3694,
+     198,
+     540,
+     44
+    ],
+    "kind": "good",
+    "text": "Test account balance for refunds after the top-up: $21.31 CAD"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "file": "/home/user/Manual-test-Cases/build/bill-to/run62/ev/new-1216/10006528/Screenshot-9-refund-window.png",
+  "tag": "refund-window",
+  "title": "Step 5: \"Issue Refund\" for this deposit - Remaining refundable CAD $25.00 (closed with Escape, nothing refunded)",
+  "marks": [
+   {
+    "b": [
+     1890,
+     684,
+     462,
+     41
+    ],
+    "kind": "good",
+    "text": "Remaining refundable: CAD $25.00 - the deposit can still be refunded (window closed again, nothing refunded)"
+   }
+  ]
+ }
+]

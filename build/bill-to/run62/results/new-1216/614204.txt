@@ -1,0 +1,17 @@
+Passed - Bill To QA site (sv12289), build v26.50.2-ab9ad31, with the customer portal test site - 16 Dec 2026, 05:02 to 05:17 UTC.
+- What the test checks holds: the online deposit paid after the Bill To changed was taken, refunded on its own and not recorded, and only the shop got the refund emails.
+- Step 1: work order S12289-21229, Finance tab - no deposit → Verified (Screenshot 1)
+- Step 2: the "Create Deposit" window opens → Verified (Screenshot 2)
+- Step 3: "Deposit Amount" shows $25.00 → Verified (Screenshot 3)
+- Step 4: the customer portal opens in a new tab with the "Collect a deposit" window for S12289-21229, "Billed to" BT-S16-14 Payer → Verified (Screenshot 4)
+- Step 5: the "Continue to checkout" button shows → Verified (Screenshot 5)
+- Step 6: the checkout for CA$25.00 opens, marked "Sandbox" → Verified (Screenshot 6)
+- Step 7: the card form is filled in with the test card that asks for authentication → Verified (Screenshot 7)
+- Step 8: the "3D Secure 2 Test Page" window opens with "FAIL" and "COMPLETE"; the payment has not gone through yet → Verified (Screenshot 8)
+- Step 9: the work order shows Bill To "BT-S16-14 Payer" → Verified (Screenshot 9)
+- Step 10: the Bill To now reads "BT-S16-14 New Payer" and is not locked → Verified (Screenshot 10)
+- Step 11: after "COMPLETE" the portal shows "This work order is now billed to another customer. Contact the shop." and the Payments list shows the $25.00 payment as "Refunded, 1 refund" (the $1.33 fee is kept) → Verified (Screenshots 11 and 12)
+- Step 12: no $25.00 deposit is recorded on the work order → Verified (Screenshot 13)
+- Step 13: the shop's mailbox has "Refund Processing" and "Refund Processed" for CAD 25.00; "BT-S16-14 Fleet Contact" got no refund email and no deposit email; neither mailbox has a "payment received" email → Verified (Screenshot 14)
+- Note: the portal's message is longer than the sentence the test quotes. It reads "Deposit Not Recorded - This work order is now billed to another customer. Contact the shop. The charge is refunded automatically where possible. Open it on the Payments page to confirm the refund or see what is left to do." The quoted sentence is there word for word.
+- Note: the Fleet contact's mailbox did get one email, the portal invitation, sent when the contact was set up as a portal contact for this test, before the deposit. A normal deposit that is recorded does send the shop a "Payment Successful" email (seen at 05:15 for another work order), so the missing "payment received" email here is real.

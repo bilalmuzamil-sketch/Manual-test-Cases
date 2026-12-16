@@ -11,7 +11,7 @@
 // of another customer (BT_PORTAL2_EMAIL, BT_PORTAL2_PASS, BT_PORTAL2_CUSTOMER_ID) — without them they SKIP and say so. 10000837 and 10006520 need no contact.
 // 10006520 needs a card reader registered for the location (portal → Settings: Point of Sale; on the QA site the simulated "ZZ BT simulated reader").
 // Not automated (README): 10000834 and 10006518 (the result is an email in a real mailbox), 10006521 (needs an Interac card the reader simulator does not
-// offer), 10006522 (needs a developer to cut the portal off from ShopView).
+// offer — 16 Dec: 10006528 below shows how to get one), 10006522 (needs a developer to cut the portal off from ShopView).
 import { test, expect } from '../fixtures/test.js';
 import { customer, workOrder, billTo, approve, nm, STAMP, fixedLine, completeLines, invoiceExact, call, makeComplete, invoiceWO, view } from '../fixtures/api.js';
 import { openCustomer, norm, pick } from '../fixtures/ui.js';
@@ -338,7 +338,9 @@ test.describe('15 · Customer portal', () => {
     let pb = null as any; for (let t = 0; t < 15 && !pb; t++) { for (const fr of q.frames()) { const l = fr.getByRole('button', { name: /^\s*Pay\s*$/ }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) { pb = l; break; } } if (!pb) await q.waitForTimeout(1000); }
     expect(pb, 'the Pay button').toBeTruthy(); await pb.click(); E.facts.payClicked = new Date().toISOString();
     let done = null as any; const findBtn = async (re: RegExp) => { for (const fr of q.frames()) { const l = fr.getByRole('button', { name: re }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) return l; } return null; };
-    for (let t = 0; t < 45 && !done; t++) { await q.waitForTimeout(1500); const cap = await q.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); done = await findBtn(/^\s*complete\s*$/i); }
+    for (let t = 0; t < 45 && !done; t++) { await q.waitForTimeout(1500); const cap = await q.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); done = await findBtn(/^\s*complete\s*$/i);
+      // 16 Dec rerun: Stripe sometimes shows a longer layout (an Email box above the card) and the first Pay click is lost — press Pay again once if nothing opened
+      if (!done && t === 12 && /checkout\.stripe\.com/.test(q.url())) await pb.click().catch(() => {}); }
     expect(done, 'step 8: the "3D Secure 2 Test Page" window with COMPLETE').toBeTruthy(); const fail = await findBtn(/^\s*fail\s*$/i);
     E.facts.s8url = q.url().slice(0, 40); await E.shot(q, '3ds', 'Step 8: the "3D Secure 2 Test Page" window - the payment has not gone through yet', [{ loc: done, text: '"COMPLETE"' }, ...(fail ? [{ loc: fail, text: '"FAIL"' }] : [])]);
     await page.bringToFront(); const { openJob } = await import('../fixtures/ui.js'); await openJob(page, D.W.id); await page.waitForTimeout(2500); E.facts.s9 = norm(await BTF(page).innerText().catch(() => ''));
@@ -351,13 +353,15 @@ test.describe('15 · Customer portal', () => {
     E.facts.s11url = q.url().replace(/\?.*$/, ''); E.facts.s11 = norm(await q.locator('body').innerText().catch(() => '')).slice(0, 1500); E.save();
     const msg = q.getByText('This work order is now billed to another customer. Contact the shop.').first();
     await E.shot(q, 'after-complete', 'Step 11: what the portal shows after the payment goes through', [{ loc: msg, text: 'The portal\'s message' }]);
+    // the checkout ran in the portal tab itself, so read the message BEFORE that tab moves to Payments (first run 16 Dec read it after and failed itself)
+    await expect(msg, 'step 11: the G3 message').toBeVisible();
     const row = await portalPayRow(np, D.W.number, /Refunded/); E.facts.s11pay = row; E.save();
     await E.shot(np, 'portal-payments', "Step 11: the portal's Payments list - the $25.00 payment", [{ loc: np.locator('tr').filter({ hasText: D.W.number.replace(/^S12289-/, '') }).first(), text: `The $25.00 payment for ${D.W.number}` }]);
     await page.bringToFront(); await openFinance(page, D.W.id); const fin = norm(await page.locator('main').innerText()); E.facts.s12 = fin.slice(0, 900); E.facts.s12deps = fin.match(/DEP-\d+/g) || []; E.facts.t1 = new Date().toISOString();
     E.facts.version = await page.locator('meta[name=app-version]').getAttribute('content').catch(() => null); E.save();
     await E.shot(page, 'finance-after', `Step 12: work order ${D.W.number}, Finance tab after the payment`, [{ loc: page.locator('button:visible').filter({ hasText: /Add Deposit/ }), text: 'No $25.00 deposit recorded' }]);
     expect(fin, 'positive control: the Finance tab loaded').toMatch(/Add Deposit|Create Invoice/); expect(E.facts.s12deps, 'step 12: no deposit recorded').toHaveLength(0);
-    await expect(msg, 'step 11: the G3 message').toBeVisible(); expect(row, 'step 11: the payment was refunded').toMatch(/Refunded/);
+    expect(row, 'step 11: the payment was refunded').toMatch(/Refunded/);
   });
 
   async function readerDeposit(s: any, page: Page, E: any, D: any, interac: boolean) {
@@ -406,5 +410,42 @@ test.describe('15 · Customer portal', () => {
     E.facts.s5buttons = (await r.locator('button').allInnerTexts().catch(() => [])).map(norm); E.facts.s5title = await r.locator('button').last().getAttribute('title').catch(() => null); E.save();
     expect(E.facts.simApplied, 'the simulator was set to an Interac card').toBeTruthy();
     expect(row, 'step 5: the deposit is not refunded automatically').not.toMatch(/Refunded/);
+    await r.locator('svg.text-red-500, [class*="destructive"], [class*="red"]').first().hover().catch(() => {}); await np.waitForTimeout(1200);
+    expect(norm(await np.locator('[role=tooltip]').allInnerTexts().then((a) => a.join(' ')).catch(() => '')), 'step 5: the payment says to refund it in person').toContain('Refund this Interac payment in person on the reader.');
+    // "refundable": the row's refund action. It is greyed out whenever the TEST account's "Available balance for refunds" is below zero (true on 16 Dec,
+    // -$2.36) — then run @c10006528b, which tops the balance up and opens "Issue Refund" for this deposit (Remaining refundable CAD $25.00).
+  });
+
+  test('10006528 · read the Payments row afterwards (BT_1216_WO=<work order number>) @c10006528s', async ({ s, page }) => {
+    test.skip(!process.env.BT_1216_WO, 'one-off read-back: BT_1216_WO=<work order number>'); test.setTimeout(6 * 60_000);
+    const E = ev('10006528-readback'); const num = process.env.BT_1216_WO!.replace(/^S12289-/, ''); const np = await adminPortal(page); await np.setViewportSize({ width: 2200, height: 900 });
+    const row = await portalPayRow(np, num, /Deposit/); E.facts.row = row; const r = np.locator('tr').filter({ hasText: num }).first();
+    await r.scrollIntoViewIfNeeded(); await np.locator('table').first().evaluate((t: any) => { let e = t; while (e && e.scrollWidth <= e.clientWidth) e = e.parentElement; if (e) e.scrollLeft = 10000; }).catch(() => {});
+    const icon = r.locator('svg.text-red-500, [class*="destructive"], [class*="red"]').first(); await icon.hover().catch(() => {}); await np.waitForTimeout(1500);
+    E.facts.tooltip = norm(await np.locator('[role=tooltip], [data-radix-popper-content-wrapper], [data-state="delayed-open"], [data-state="instant-open"]').allInnerTexts().then((a) => a.join(' | ')).catch(() => ''));
+    E.facts.buttons = await r.locator('button').evaluateAll((bs: any[]) => bs.map((b) => ({ t: (b.innerText || '').trim(), title: b.getAttribute('title'), aria: b.getAttribute('aria-label'), dis: b.disabled })));
+    E.save(); await E.shot(np, 'row', `The $25.00 deposit for S12289-${num} in the shop's Payments list`, [{ loc: r, text: `The $25.00 deposit for S12289-${num}` }, { loc: np.locator('[role=tooltip]').first(), text: 'The message on the payment' }]);
+    const rb = r.locator('button:not([disabled])').last(); if (await rb.count()) { await rb.click(); await np.waitForTimeout(3000); E.facts.window = norm(await np.locator('[role=dialog], .fixed').filter({ hasText: /Refund/i }).last().innerText().catch(() => '')).slice(0, 600); E.save();
+      await E.shot(np, 'refund-window', 'The refund action of that payment opens (not confirmed)', [{ loc: np.getByText(/Issue Refund/i).first(), text: 'The refund window opens' }]); await np.keyboard.press('Escape'); }
+  });
+
+  // Rule 157 rung (16 Dec 2026): the refund action of every payment is greyed out while the TEST Stripe account's "Available balance for refunds" is
+  // below zero (PaymentActionButtons.vue refundBlockedByBalance — "No balance available to issue a refund"). This puts $25.00 into the AVAILABLE balance
+  // with the simulator's 4000 0000 0000 0077 card (a normal terminal deposit on a fresh work order, Bill To unchanged), then re-reads the Interac row.
+  test('10006528 · top up the test balance, then read the Payments row (BT_1216_WO) @c10006528b', async ({ s, page }) => {
+    test.skip(!process.env.BT_1216_WO, 'one-off: BT_1216_WO=<work order number>'); test.setTimeout(10 * 60_000);
+    const E = ev('10006528-topup'); const num = process.env.BT_1216_WO!.replace(/^S12289-/, ''); const D = await seed1216(s, '16b', null, false); E.facts.topupWo = D.W.number;
+    const np = await collectInPortal(page, D.W.id); await np.setViewportSize({ width: 2200, height: 900 });
+    await np.getByRole('button', { name: 'Charge on terminal' }).click(); await np.waitForTimeout(4000); await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(6000);
+    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4000 0000 0000 0077/).last().click(); await np.waitForTimeout(1500);
+    const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/simulated reader/).last().click(); await np.waitForTimeout(2000); }
+    await send.click(); await np.waitForTimeout(30_000); E.facts.topup = norm(await np.locator('body').innerText()).slice(-300); E.save();
+    const row = await portalPayRow(np, num, /Deposit/); E.facts.row = row; const r = np.locator('tr').filter({ hasText: num }).first(); E.facts.balance = norm(await np.getByText(/Available balance for refunds/).first().innerText().catch(() => ''));
+    E.facts.buttons = await r.locator('button').evaluateAll((bs: any[]) => bs.map((b) => ({ t: (b.innerText || '').trim(), dis: b.disabled }))); E.save();
+    const act = r.locator('button').last(); await act.hover().catch(() => {}); await np.waitForTimeout(1200); E.facts.actTip = norm(await np.locator('[role=tooltip]').allInnerTexts().then((a) => a.join(' | ')).catch(() => ''));
+    await E.shot(np, 'row', `The $25.00 Interac deposit for S12289-${num} in the shop's Payments list`, [{ loc: r.locator('td').nth(1), text: 'Not refunded: the payment still reads Succeeded' }, { loc: act, text: 'Refund action of this payment' }, { loc: np.getByText(/Available balance for refunds/).first(), text: 'Test account balance for refunds' }]);
+    if (!(await act.isDisabled())) { await act.click(); await np.waitForTimeout(3000); E.facts.window = norm(await np.locator('body').innerText()).match(/Issue Refund.{0,400}/)?.[0] || ''; E.save();
+      await E.shot(np, 'refund-window', `The refund window of the S12289-${num} deposit opens (closed again, nothing refunded)`, [{ loc: np.getByText(/Issue Refund/i).first(), text: '"Issue Refund" window for this payment' }]); await np.keyboard.press('Escape'); await np.waitForTimeout(1500); }
+    E.save();
   });
 });

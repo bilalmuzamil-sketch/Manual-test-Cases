@@ -1,0 +1,10 @@
+Passed - Bill To QA site (sv12289), build v26.50.2-ab9ad31, with the customer portal test site and its test card reader - 16 Dec 2026, 05:07 to 05:16 UTC.
+- What the test checks holds: the Interac deposit tapped after the Bill To changed was charged, was not refunded on its own, and stays in the shop's Payments list as a payment that can be refunded.
+- Step 1: work order S12289-21231, Finance tab - no deposit → Verified (Screenshot 1)
+- Step 2: the $25.00 deposit is sent to the reader and the portal shows "Waiting for card..." → Verified (Screenshot 2)
+- Step 3: in the shop's tab the Bill To now reads "BT-S16-16 New Payer" → Verified (Screenshot 3)
+- Step 4: after the Interac card is tapped the $25.00 is charged (the Payments list shows it "Succeeded", fee $0.55), the portal shows "This work order is now billed to another customer. Contact the shop.", and the automatic refund does not happen; the payment says "Refund this Interac payment in person on the reader." → Verified (Screenshots 4, 6 and 7)
+- Step 5: the $25.00 deposit stays in the shop's Payments list, not refunded, and offers "Issue Refund"; the refund window shows "Remaining refundable: CAD $25.00" → Verified (Screenshots 6, 8 and 9)
+- Note: the test card reader's card list has no Interac card. For this test the browser told the test reader to use the payment provider's own Interac test card instead; the portal then named the payment an Interac payment itself (Screenshot 7).
+- Note: at first the refund button was greyed out, because the test payment account had no money available for refunds ("Available balance for refunds: -$2.36 CAD", Screenshot 7). That greys out the refund button of every payment on the page. After a normal $25.00 test deposit on another work order (S12289-21232) the balance was $21.31 and the button worked (Screenshot 8). The refund window was closed again without refunding anything (Screenshot 9).
+- Note: the shop also got an email "Automatic Deposit Refund Failed - CAD 25.00" for this deposit. The test does not ask about it.
