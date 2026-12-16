@@ -15,7 +15,7 @@ https://qb1.qa.shopview.com/login … Just prepare and don't start now, start wh
   12 HOLD "runs on production after the Bill To release" (Rule 121 now says staging), 1 HOLD too fast to judge by eye,
   1 HOLD Public API invoice creation switched off.
 - Writing session's last state (facts only, branch `claude/slack-session-setup-7v5itm`, `build/founder-mode/bill-to/PROJECT-STATE.md`):
-  PRD Confluence 1003585538 **v27** (8 Dec), tech plan rev 4, design 1796330709-a76b, no open PO question.
+  PRD Confluence 1003585538 **v27** (8 Dec) — **v35 exists (15 Dec); source verification against it is due at the next Bill To feature check (QA lead, 16 Dec), see `build/OUTSTANDING-ITEMS-REGISTER.md` 2026-12-16**, tech plan rev 4, design 1796330709-a76b, no open PO question.
 - This lane has never build-verified Bill To.
 
 **QA lead's answers (9 Dec 2026, before the go-ahead):** documents "Without (Recommended)"; setup "Say what must exist (Recommended)";

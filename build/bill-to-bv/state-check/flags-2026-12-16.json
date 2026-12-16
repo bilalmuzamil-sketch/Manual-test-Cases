@@ -1,1360 +1,932 @@
-[
- {
-  "case": 10005311,
-  "title": "Counter Sale is never offered in the Bill Invoices To window",
-  "section": "/Founder Mode (September 2026)/Bill To/Saved default Bill To on the customer page",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S1-N3",
-    "why": "Change on Counter Sale",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": true
-    },
-    "text": "Click \"Change\" beside \"Bill Invoices To\".",
-    "expected": "The \"Bill Invoices To\" window opens.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000682,
-  "title": "In history mode the Bill To is read-only with no lock message",
-  "section": "/Founder Mode (September 2026)/Bill To/Bill To on the work order and part sale Customer card",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "No error toast and no list shows, and the field still reads \"BT-S3-16 Payer\".",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10001733,
-  "title": "Long and unusual names stay inside the Authorizer list and the deposit toast",
-  "section": "/Founder Mode (September 2026)/Bill To/Authorizer list when someone else pays",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 6,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows the same message with \"Open Deposits\"; the message stays inside the toast, covers no button, and every button in the toast is fully visible.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000695,
-  "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button. No customer list opens.  The toast has two buttons: \"Go To Invoice\" and \"Close\".",
-    "kind": "NEGATIVE-OK"
-   },
-   {
-    "step": 6,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field again.",
-    "expected": "The same toast shows again.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000698,
-  "title": "An invoiced part sale's Bill To is locked and its toast offers Go To Invoice",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000699,
-  "title": "A Paid work order's Bill To is locked like an invoiced one",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000700,
-  "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows the same words with an \"Open Deposits\" button. No customer list opens.  The toast has two buttons: \"Open Deposits\" and \"Close\".",
-    "kind": "NEGATIVE-OK"
-   },
-   {
-    "step": 6,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field again.",
-    "expected": "The same toast shows again.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000704,
-  "title": "On a part sale the deposit message says part sale",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows the same words with an \"Open Deposits\" button and a \"Close\" button. No customer list opens.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000713,
-  "title": "A user who cannot change the Bill To gets the Invoiced toast with only Close",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"  The toast has no \"Go To Invoice\" button, even though this role can open the Finance tab. The toast's only button is \"Close\". No customer list opens.     Last checked against build v2",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000714,
-  "title": "A user who cannot change the Bill To gets the deposit toast with only Close",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-13 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"  The toast has no \"Open Deposits\" button, even though this role can open Deposits. The toast's o",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000715,
-  "title": "A Bill To change after invoicing in another tab is refused and the field locks",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 6,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "The Bill To list opens, because the first tab has not refreshed.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000716,
-  "title": "A Bill To change after a deposit in another tab is refused and the field locks",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 9,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "The Bill To list opens, because the first tab has not refreshed.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000717,
-  "title": "An invoiced work order that also holds a deposit shows the Invoiced message",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "The error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with \"Go To Invoice\" and \"Close\", and no \"Open Deposits\" button.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000718,
-  "title": "On a phone, tapping a deposit-locked Bill To shows the toast without any hover",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Tap the \"Bill To\" field.",
-    "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-17 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\", with no hover needed.  The toast has no \"Open Deposits\" button. The toast's only button is \"Clo",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000709,
-  "title": "Without See Financial Data the Invoiced toast has no Go To Invoice",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"  The toast has no \"Go To Invoice\" button. No customer list opens.  The toast's only button is \"Close\".     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUT",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000710,
-  "title": "Without Invoicing & payments View the Invoiced toast has no Go To Invoice",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"  The toast has no \"Go To Invoice\" button. No customer list opens.  The toast's only button is \"Close\".     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUT",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000711,
-  "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"  The toast has no \"Open Deposits\" button. No customer list opens.  The toast's only button is \"C",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000712,
-  "title": "Without Customers View the deposit toast has no Open Deposits",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-11 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"  The toast has no \"Open Deposits\" button. No customer list opens.  The toast's only button is \"C",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005315,
-  "title": "Without both Invoicing View and See Financial Data the toast shows only Close",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\"  The toast has no \"Go To Invoice\" button. The toast's only button is \"Close\". No customer list opens.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTO",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005316,
-  "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
-  "section": "/Founder Mode (September 2026)/Bill To/Locked Bill To - invoiced and deposits",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-20 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"  The toast has no \"Open Deposits\" button. The toast's only button is \"Close\". No customer list o",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000725,
-  "title": "With a deposit held, Change Customer goes through when the Bill To stays",
-  "section": "/Founder Mode (September 2026)/Bill To/Change Customer with a Bill To",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The customer picker opens.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 4,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the Change Customer window, pick \"BT-S6-4 New\" in the Customer field.",
-    "expected": "\"BT-S6-4 New\" is picked.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10005321,
-  "title": "With a deposit held, Change Customer is refused when the Bill To would change",
-  "section": "/Founder Mode (September 2026)/Bill To/Change Customer with a Bill To",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The customer picker opens.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 4,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the Change Customer window, pick \"BT-S6-13 New\" in the Customer field.",
-    "expected": "\"BT-S6-13 New\" is picked.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10005955,
-  "title": "With a deposit held, Change Customer to an internal customer is refused",
-  "section": "/Founder Mode (September 2026)/Bill To/Change Customer with a Bill To",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": true,
-     "counter": false
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The Change Customer window opens.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 3,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": true,
-     "counter": false
-    },
-    "text": "In the Change Customer window, pick \"BT-S6-30 Internal\" in the Customer field.",
-    "expected": "\"BT-S6-30 Internal\" is picked.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000789,
-  "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
-  "section": "/Founder Mode (September 2026)/Bill To/Reverse and invoice again",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has been paid, please delete payment before reversing.\", word for word, with the buttons \"Open Payments\" and \"Close\" side by side, written as on production today (QA lead decision, 11 Dec 2026: the PRD's \"in capit",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000792,
-  "title": "Reverse with only a deposit applied warns and opens the payer's Payments",
-  "section": "/Founder Mode (September 2026)/Bill To/Reverse and invoice again",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-5 Payer applied. Reverse the payment that applied it before reversing.\"  Its buttons are \"OPEN PAYMENTS\" and \"CLOSE\", side by side, in capitals. There is no \"OPEN DEPOSITS\" button.",
-    "kind": "NEGATIVE-OK"
-   },
-   {
-    "step": 4,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Reverse\" on the invoice again.",
-    "expected": "The \"Warning\" window opens again with the same message and buttons.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005480,
-  "title": "Without AP/AR access the deposit reverse warning offers only Close",
-  "section": "/Founder Mode (September 2026)/Bill To/Reverse and invoice again",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-11 Payer applied. Reverse the payment that applied it before reversing.\"  Its only button is \"CLOSE\": there is no \"OPEN PAYMENTS\" button and no \"OPEN DEPOSITS\" button.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005481,
-  "title": "Reverse with a deposit and a payment applied shows the paid warning",
-  "section": "/Founder Mode (September 2026)/Bill To/Reverse and invoice again",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has been paid by BT-S11-12 Payer. Delete the payment before reversing.\", with the buttons \"OPEN PAYMENTS\" and \"CLOSE\" side by side, in capitals.  It does not show the deposit message \"This invoice has a deposit fr",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005909,
-  "title": "Deleting the payment that applied a deposit keeps the deposit on the payer",
-  "section": "/Founder Mode (September 2026)/Bill To/Reverse and invoice again",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has a deposit from BT-S11-14 Payer applied. Reverse the payment that applied it before reversing.\", with \"OPEN PAYMENTS\" and \"CLOSE\".",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10006526,
-  "title": "An online deposit refunded after the Bill To changed emails only the shop",
-  "section": "/Founder Mode (September 2026)/Bill To/Customer portal",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 10,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the Customer card's \"Bill To\" field and pick \"BT-S16-14 New Payer\".",
-    "expected": "The \"Bill To\" field reads \"BT-S16-14 New Payer\". It is not locked, because no deposit is recorded yet.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000841,
-  "title": "A linked payer's invoices reach its QuickBooks customer, even after a rename",
-  "section": "/Founder Mode (September 2026)/Bill To/QuickBooks sync",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 9,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": false
-    },
-    "text": "Click \"Create Invoice\".",
-    "expected": "Part sale BT-S17-1's invoice is created.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000842,
-  "title": "An unlinked payer is linked to the QuickBooks customer with its exact name",
-  "section": "/Founder Mode (September 2026)/Bill To/QuickBooks sync",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 9,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": false
-    },
-    "text": "Click \"Create Invoice\".",
-    "expected": "Work order BT-S17-2-2's invoice is created.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000855,
-  "title": "An invoice to a payer without IBS skips IBS, even if the customer has IBS",
-  "section": "/Founder Mode (September 2026)/Bill To/IBS and invoice export",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 7,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": false
-    },
-    "text": "Click \"Create Invoice\".",
-    "expected": "Work order BT-S19-2b's invoice is created and its invoice number shows on the Finance tab.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000830,
-  "title": "An internal customer is never offered in the Bill To list",
-  "section": "/Founder Mode (September 2026)/Bill To/Internal and No Charge work orders",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S15-R1",
-    "why": "Bill To on an internal / no charge work order",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": false,
-     "internal": true,
-     "counter": false
-    },
-    "text": "In the \"Bill To\" field, type \"BT-S15-5\".",
-    "expected": "The list shows \"BT-S15-5 Fleet (this customer)\" first and includes \"BT-S15-5 Payer\".  \"BT-S15-5 Internal Shop\" is not listed.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10000831,
-  "title": "Billing a payer does not make a billable work order internal",
-  "section": "/Founder Mode (September 2026)/Bill To/Internal and No Charge work orders",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S15-R1",
-    "why": "Bill To on an internal / no charge work order",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": false,
-     "internal": true,
-     "counter": false
-    },
-    "text": "In the \"Bill To\" field, pick \"BT-S15-6 Payer\".",
-    "expected": "The \"Bill To\" field reads \"BT-S15-6 Payer\".",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10005372,
-  "title": "Design: Bill To search keeps this customer first and never shows an empty list",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": true
-    },
-    "text": "Click the Bill To field on the customer card.",
-    "expected": "The list opens.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10005381,
-  "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field on the work order's Customer card.",
-    "expected": "A red error toast shows at the bottom right with a warning triangle and the white text \"Invoiced. Reverse the invoice to change who's billed.\"  A white \"Go To Invoice\" button shows in the toast.  The toast shows \"Go To Invoice\" and a \"Close\" button, as in the ",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005383,
-  "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field on the work order's Customer card.",
-    "expected": "A red error toast shows at the bottom right with a warning triangle and the deposit message, wrapped over several lines inside the toast.  A white \"Open Deposits\" button shows in the toast.  The toast shows \"Open Deposits\" and a \"Close\" button, as in the attac",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005405,
-  "title": "Design: Reversing a paid invoice billed to someone else shows the Warning window",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A window opens in the middle of the screen with the title \"Warning\" and an x at its top right, as in the picture.  Its text reads \"This invoice has been paid by BT-D-50 Payer. Delete the payment before reversing.\".  Two buttons sit on one line at the bottom ri",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005406,
-  "title": "Design: Reverse on a paid invoice that bills itself shows Open Payments",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A \"Warning\" window opens reading \"This invoice has been paid, please delete payment before reversing.\"  \"OPEN PAYMENTS\" (filled blue) sits beside \"CLOSE\" (outlined) on one line at the bottom right, as in the picture, both in capitals.     Last checked against ",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005407,
-  "title": "Design: Open Payments lands on the Bill To's Payments tab",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "The \"Warning\" window opens.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005408,
-  "title": "Design: On a phone the reverse Warning window stacks its buttons",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 1,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Tap Reverse on the invoice.",
-    "expected": "The \"Warning\" window shows the message naming \"BT-D-53 Payer\".  The two buttons stack full width: OPEN PAYMENTS (filled) on top, CLOSE (outlined) below, as in the picture.  Both buttons read in capitals.     Last checked against build v26.48.3-eb29626 (QA site",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005421,
-  "title": "Design: Bill To lock toasts carry a Close button",
-  "section": "/Founder Mode (September 2026)/Bill To/Design \u2014 how it looks",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 2,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": false,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field on the work order's Customer card.",
-    "expected": "The red toast shows \"Go To Invoice\" and, after it, a white \"Close\" button, as in the picture.     Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/10/2026.  AUTOMATION: READY",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005947,
-  "title": "Staging - On release day Change Customer stays available while a deposit is held",
-  "section": "/Founder Mode (September 2026)/Bill To/Staging - run after the release",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S6-R3",
-    "why": "Change Customer while a deposit is held (allowed only if Bill To stays and new customer not internal)",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The customer picker opens with \"BT-REL-13 Solo\" picked.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000837,
-  "title": "A deposit link paid after the Bill To changed is refused and records nothing",
-  "section": "/Founder Mode (September 2026)/Bill To/Staging - run after the release",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S5-R4/M1",
-    "why": "Bill To change while a deposit is held",
-    "state": {
-     "inv": false,
-     "paid": false,
-     "dep": true,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click the \"Bill To\" field.",
-    "expected": "The list opens: the field is not locked, because no deposit is held.",
-    "kind": "NEGATIVE-OK"
-   }
-  ]
- },
- {
-  "case": 10005345,
-  "title": "Staging - A deposit link paid after Change Customer on an invoiced work order goes through",
-  "section": "/Founder Mode (September 2026)/Bill To/Staging - run after the release",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 4,
-    "rule": "S6-N1",
-    "why": "Change Customer on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": true
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The Change Customer window opens.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 5,
-    "rule": "S6-N1",
-    "why": "Change Customer on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false,
-     "dep_applied": true
-    },
-    "text": "In the Change Customer window, pick \"BT-S16-8 Branch Two\" in the Customer field.",
-    "expected": "\"BT-S16-8 Branch Two\" is picked.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10005341,
-  "title": "Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer",
-  "section": "/Founder Mode (September 2026)/Bill To/Blocked - Change Customer not offered once invoiced",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Open the Finance tab, click the three dots on the invoice, then \"Reverse\".",
-    "expected": "A window asks you to confirm the reverse.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 4,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Confirm the reverse.",
-    "expected": "The invoice is removed and work order BT-S10-10 goes back to Complete. The \"Bill To\" field still reads \"This customer\" and is no longer locked. Source: Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), S11-R1: \"Reverse works exactly as today: the invo",
-    "kind": "NEGATIVE-OK"
-   },
-   {
-    "step": 5,
-    "rule": "S6-N1",
-    "why": "Change Customer on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
-    "expected": "The Change Customer window opens.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 6,
-    "rule": "S6-N1",
-    "why": "Change Customer on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the Change Customer window, pick \"BT-S10-10 New\" in the Customer field (and its asset if asked), then click \"Update Customer\".",
-    "expected": "The Customer card shows \"BT-S10-10 New\" as the customer, and the \"Bill To\" field reads \"This customer\". Source: Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), S6-R1: \"If the Bill To was the old customer or the old customer's saved default, it follo",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 7,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Click \"Create Invoice\" on the Finance tab.",
-    "expected": "A new invoice is created with the same invoice number as the reversed one. Source: Bill To PRD v31 (Confluence page 1003585538, 11 Dec 2026), S11-R4: \"The re-issued invoice keeps the same invoice number.\"",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000780,
-  "title": "Paying an invoice that moved to another payer is refused with an error toast",
-  "section": "/Founder Mode (September 2026)/Bill To/Blocked - payment refused with a different message",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 3,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the second tab, click \"Reverse\" on the invoice.",
-    "expected": "The invoice is removed (answer yes if a confirmation shows) and work order BT-S10-5 is Complete.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 5,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the \"Bill To\" field, pick \"BT-S10-5 New Payer\".",
-    "expected": "The \"Bill To\" field reads \"BT-S10-5 New Payer\".",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 6,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click \"Create Invoice\".",
-    "expected": "Work order BT-S10-5 is Invoiced again and its \"Bill To\" field reads \"BT-S10-5 New Payer\".",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10001737,
-  "title": "Design: Long names stay inside the Invoices tab cells and the payment toast",
-  "section": "/Founder Mode (September 2026)/Bill To/Blocked - payment refused with a different message",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 6,
-    "rule": "S11-N1",
-    "why": "Reverse while a payment, deposit or credit is applied",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the second tab, click \"Reverse\" on the invoice.",
-    "expected": "The invoice is removed (answer yes if a confirmation shows) and work order BT-S10-9-1 is Complete.",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 8,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "Pick \"BT-S10-9 Other Payer\" in the \"Bill To\" field.",
-    "expected": "The \"Bill To\" field reads \"BT-S10-9 Other Payer\".",
-    "kind": "CONFLICT?"
-   },
-   {
-    "step": 9,
-    "rule": "n/a",
-    "why": "Create Invoice on a record that is already invoiced",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "On the Finance tab, click \"Create Invoice\".",
-    "expected": "Work order BT-S10-9-1 is Invoiced again.",
-    "kind": "CONFLICT?"
-   }
-  ]
- },
- {
-  "case": 10000673,
-  "title": "Adding a line to an old paid work order copies its Bill To to the new work order",
-  "section": "/Founder Mode (September 2026)/Bill To/Blocked - the app has no such action",
-  "automation": 1,
-  "flags": [
-   {
-    "step": 5,
-    "rule": "S5-R1/M4",
-    "why": "Bill To change on an invoiced record",
-    "state": {
-     "inv": true,
-     "paid": true,
-     "dep": false,
-     "internal": false,
-     "counter": false
-    },
-    "text": "In the \"Bill To\" field, pick \"BT-S3-10 Other\".",
-    "expected": "The \"Bill To\" field of the new work order reads \"BT-S3-10 Other\".",
-    "kind": "CONFLICT?"
-   }
-  ]
- }
-]
+{
+ "rules": "build/bill-to-bv/state-check/rules-bill-to.json",
+ "source": "Bill To PRD v35 (Confluence page 1003585538, Chris Ward, 15 Dec 2026), read 16 Dec 2026; copy build/bill-to-bv/source-verify-2026-12-16/PRD-bill-to-v35.md",
+ "scanned": 371,
+ "no_step_text": [],
+ "results": [
+  {
+   "case": "10001733",
+   "title": "Long and unusual names stay inside the Authorizer list and the deposit toast",
+   "flags": [
+    {
+     "loc": "step 6",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows the same message with \"Open Deposits\"; the message stays inside the toast, covers no button, and every button in the toast is fully visible. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000695",
+   "title": "An invoiced work order's Bill To is locked and its toast offers Go To Invoice",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button. No customer list opens. The toast has two buttons: \"Go To Invoice\" and \"Close\".",
+     "kind": "NEGATIVE-OK"
+    },
+    {
+     "loc": "step 6",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field again.",
+     "expected": "The same toast shows again.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000698",
+   "title": "An invoiced part sale's Bill To is locked and its toast offers Go To Invoice",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000699",
+   "title": "A Paid work order's Bill To is locked like an invoiced one",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with a \"Go To Invoice\" button and a \"Close\" button. No customer list opens. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000700",
+   "title": "A held deposit locks the Bill To and Open Deposits opens the payer's Deposits",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows the same words with an \"Open Deposits\" button. No customer list opens. The toast has two buttons: \"Open Deposits\" and \"Close\".",
+     "kind": "NEGATIVE-OK"
+    },
+    {
+     "loc": "step 6",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field again.",
+     "expected": "The same toast shows again.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000704",
+   "title": "On a part sale the deposit message says part sale",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows the same words with an \"Open Deposits\" button and a \"Close\" button. No customer list opens. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000714",
+   "title": "A user who cannot change the Bill To gets the deposit toast with only Close",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-13 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" The toast has no \"Open Deposits\" button, even though this role can open Deposits. The toast's only button is \"Close\"",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000715",
+   "title": "A Bill To change after invoicing in another tab is refused and the field locks",
+   "flags": [
+    {
+     "loc": "step 6",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "The Bill To list opens, because the first tab has not refreshed.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000716",
+   "title": "A Bill To change after a deposit in another tab is refused and the field locks",
+   "flags": [
+    {
+     "loc": "step 9",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "The Bill To list opens, because the first tab has not refreshed.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000717",
+   "title": "An invoiced work order that also holds a deposit shows the Invoiced message",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "The error toast shows \"Invoiced. Reverse the invoice to change who's billed.\" with \"Go To Invoice\" and \"Close\", and no \"Open Deposits\" button. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000718",
+   "title": "On a phone, tapping a deposit-locked Bill To shows the toast without any hover",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Tap the \"Bill To\" field.",
+     "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-17 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\", with no hover needed. The toast has no \"Open Deposits\" button. The toast's only button is \"Close\". Last checked aga",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000711",
+   "title": "Without AP/AR Data access the deposit toast has no Open Deposits",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-10 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" The toast has no \"Open Deposits\" button. No customer list opens. The toast's only button is \"Close\".",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000712",
+   "title": "Without Customers View the deposit toast has no Open Deposits",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-11 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" The toast has no \"Open Deposits\" button. No customer list opens. The toast's only button is \"Close\". Last checked ag",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005316",
+   "title": "Without both AP/AR Data and Customers View the deposit toast shows only Close",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows \"This work order has a $10.00 deposit from BT-S5-20 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\" The toast has no \"Open Deposits\" button. The toast's only button is \"Close\". No customer list opens. Last checked ag",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000725",
+   "title": "With a deposit held, Change Customer goes through when the Bill To stays",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The customer picker opens.",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 4",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "In the Change Customer window, pick \"BT-S6-4 New\" in the Customer field.",
+     "expected": "\"BT-S6-4 New\" is picked.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005321",
+   "title": "With a deposit held, Change Customer is refused when the Bill To would change",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The customer picker opens.",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 4",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "In the Change Customer window, pick \"BT-S6-13 New\" in the Customer field.",
+     "expected": "\"BT-S6-13 New\" is picked.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005955",
+   "title": "With a deposit held, Change Customer to an internal customer is refused",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The Change Customer window opens.",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 3",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "In the Change Customer window, pick \"BT-S6-30 Internal\" in the Customer field.",
+     "expected": "\"BT-S6-30 Internal\" is picked.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000735",
+   "title": "The Over Limit badge measures the payer, and invoicing adds no warning",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "n/a",
+     "why": "Create Invoice on a record that is already invoiced",
+     "quote": "(an Invoiced record has no Create Invoice)",
+     "state": {
+      "inv": true
+     },
+     "text": "Click \"Create Invoice\".",
+     "expected": "The invoice is created and listed on the Finance tab with no over-limit warning or window on the way. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000789",
+   "title": "Reverse on a paid self-billed invoice shows the paid warning and Open Payments",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "A \"Warning\" window opens reading \"This invoice has been paid, please delete payment before reversing.\", word for word, with the buttons \"Open Payments\" and \"Close\" side by side, written as on production today (QA lead decision, 11 Dec 2026: the PRD's \"in capitals, as it does toda",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000790",
+   "title": "Reverse on a partly paid bill-to invoice names the payer with Open Payments",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "A \"Warning\" window opens reading \"This invoice has been paid by BT-S11-3 Payer. Delete the payment before reversing.\", with the buttons \"Open Payments\" and \"Close\" side by side, written as on production today (QA lead decision, 11 Dec 2026: the PRD's \"in capitals, as it does toda",
+     "kind": "NEGATIVE-OK"
+    },
+    {
+     "loc": "step 4",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "Click \"Reverse\" on the invoice again.",
+     "expected": "The \"Warning\" window opens again with the same message and buttons.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000793",
+   "title": "Reverse is refused once a credit issued from the invoice has been used",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "Reverse is refused: the invoice stays (answer yes first if a confirmation shows). Write the message shown in the result comment.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005481",
+   "title": "Reverse with a deposit and a payment applied shows the paid warning",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "A \"Warning\" window opens reading \"This invoice has been paid by BT-S11-12 Payer. Delete the payment before reversing.\", with the buttons \"OPEN PAYMENTS\" and \"CLOSE\" side by side, in capitals. It does not show the deposit message \"This invoice has a deposit from BT-S11-12 Payer ap",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10006526",
+   "title": "An online deposit refunded after the Bill To changed emails only the shop",
+   "flags": [
+    {
+     "loc": "step 10",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the Customer card's \"Bill To\" field and pick \"BT-S16-14 New Payer\".",
+     "expected": "The \"Bill To\" field reads \"BT-S16-14 New Payer\". It is not locked, because no deposit is recorded yet.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000841",
+   "title": "A linked payer's invoices reach its QuickBooks customer, even after a rename",
+   "flags": [
+    {
+     "loc": "step 9",
+     "rule": "n/a",
+     "why": "Create Invoice on a record that is already invoiced",
+     "quote": "(an Invoiced record has no Create Invoice)",
+     "state": {
+      "inv": true
+     },
+     "text": "Click \"Create Invoice\".",
+     "expected": "Part sale BT-S17-1's invoice is created.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000842",
+   "title": "An unlinked payer is linked to the QuickBooks customer with its exact name",
+   "flags": [
+    {
+     "loc": "step 9",
+     "rule": "n/a",
+     "why": "Create Invoice on a record that is already invoiced",
+     "quote": "(an Invoiced record has no Create Invoice)",
+     "state": {
+      "inv": true
+     },
+     "text": "Click \"Create Invoice\".",
+     "expected": "Work order BT-S17-2-2's invoice is created.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000855",
+   "title": "An invoice to a payer without IBS skips IBS, even if the customer has IBS",
+   "flags": [
+    {
+     "loc": "step 7",
+     "rule": "n/a",
+     "why": "Create Invoice on a record that is already invoiced",
+     "quote": "(an Invoiced record has no Create Invoice)",
+     "state": {
+      "inv": true
+     },
+     "text": "Click \"Create Invoice\".",
+     "expected": "Work order BT-S19-2b's invoice is created and its invoice number shows on the Finance tab.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005381",
+   "title": "Design: Clicking an invoiced Bill To shows a red toast with Go To Invoice",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field on the work order's Customer card.",
+     "expected": "A red error toast shows at the bottom right with a warning triangle and the white text \"Invoiced. Reverse the invoice to change who's billed.\" A white \"Go To Invoice\" button shows in the toast. The toast shows \"Go To Invoice\" and a \"Close\" button, as in the attached picture.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005383",
+   "title": "Design: Clicking a deposit-held Bill To shows a red toast with Open Deposits",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field on the work order's Customer card.",
+     "expected": "A red error toast shows at the bottom right with a warning triangle and the deposit message, wrapped over several lines inside the toast. A white \"Open Deposits\" button shows in the toast. The toast shows \"Open Deposits\" and a \"Close\" button, as in the attached picture.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005384",
+   "title": "Design: Deposit toast has no Open Deposits for a user without AP/AR",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field on the work order's Customer card.",
+     "expected": "A red error toast shows the deposit message. No \"Open Deposits\" button shows; the toast's only button is \"Close\". Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005405",
+   "title": "Design: Reversing a paid invoice billed to someone else shows the Warning window",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "A window opens in the middle of the screen with the title \"Warning\" and an x at its top right, as in the picture. Its text reads \"This invoice has been paid by BT-D-50 Payer. Delete the payment before reversing.\". Two buttons sit on one line at the bottom right: a filled blue but",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005406",
+   "title": "Design: Reverse on a paid invoice that bills itself shows Open Payments",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "A \"Warning\" window opens reading \"This invoice has been paid, please delete payment before reversing.\" \"OPEN PAYMENTS\" (filled blue) sits beside \"CLOSE\" (outlined) on one line at the bottom right, as in the picture, both in capitals. Last checked against build v26.48.3-eb29626 (Q",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005407",
+   "title": "Design: Open Payments lands on the Bill To's Payments tab",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "The \"Warning\" window opens.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005408",
+   "title": "Design: On a phone the reverse Warning window stacks its buttons",
+   "flags": [
+    {
+     "loc": "step 1",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "Tap Reverse on the invoice.",
+     "expected": "The \"Warning\" window shows the message naming \"BT-D-53 Payer\". The two buttons stack full width: OPEN PAYMENTS (filled) on top, CLOSE (outlined) below, as in the picture. Both buttons read in capitals. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/10/2026. AUTOM",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005421",
+   "title": "Design: Bill To lock toasts carry a Close button",
+   "flags": [
+    {
+     "loc": "step 2",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Bill To\" field on the work order's Customer card.",
+     "expected": "The red toast shows \"Go To Invoice\" and, after it, a white \"Close\" button, as in the picture. Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/10/2026. AUTOMATION: READY",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005947",
+   "title": "Staging - On release day Change Customer stays available while a deposit is held",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S6-R3",
+     "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+     "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The customer picker opens with \"BT-REL-13 Solo\" picked.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10000837",
+   "title": "A deposit link paid after the Bill To changed is refused and records nothing",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-R4/M1",
+     "why": "Bill To change while a deposit is held",
+     "quote": "While deposits are held on an Open document, the field is read-only with M1 as its tooltip.",
+     "state": {
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "The list opens: the field is not locked, because no deposit is held.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005345",
+   "title": "Staging - A deposit link paid after Change Customer on an invoiced work order goes through",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S6-N1",
+     "why": "Change Customer on an invoiced record",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The Change Customer window opens.",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 5",
+     "rule": "S6-N1",
+     "why": "Change Customer on an invoiced record",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "In the Change Customer window, pick \"BT-S16-8 Branch Two\" in the Customer field.",
+     "expected": "\"BT-S16-8 Branch Two\" is picked.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005521",
+   "title": "Staging - A deposit from the old payer stays unused when the work order is invoiced again",
+   "flags": [
+    {
+     "loc": "precondition",
+     "rule": "S6-N1",
+     "why": "Change Customer on an invoiced record",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true,
+      "dep": true
+     },
+     "text": "Then use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S11-13 Branch Two\" and confirm.",
+     "expected": "",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 2",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "On the Finance tab, click the three dots on the invoice, then \"Reverse\".",
+     "expected": "The invoice is removed and work order BT-S11-13 goes back to Complete. The $25.00 deposit from \"BT-S11-13 Payer One\" is still listed.",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 3",
+     "rule": "n/a",
+     "why": "Create Invoice on a record that is already invoiced",
+     "quote": "(an Invoiced record has no Create Invoice)",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "Click \"Create Invoice\".",
+     "expected": "A new invoice is created whose Bill To block names \"BT-S11-13 Payer Two\". The new invoice shows Total $100.00 and Balance $100.00 ($100.00 \u2212 $0.00): the $25.00 deposit from \"BT-S11-13 Payer One\" is not applied to it. The $25.00 deposit from \"BT-S11-13 Payer One\" is still listed o",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005937",
+   "title": "Staging - Deposits from two customers lock the Bill To and open the larger holder",
+   "flags": [
+    {
+     "loc": "precondition",
+     "rule": "S6-N1",
+     "why": "Change Customer on an invoiced record",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true,
+      "dep": true
+     },
+     "text": "Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-22 Branch Two\" and confirm, so its \"Bill To\" moves to \"BT-S5-22 Zinnia Payer\" while the invoice still bills \"BT-S5-22 Alder Payer\".",
+     "expected": "",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "precondition",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "On the Finance tab, click \"Reverse\" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from \"BT-S5-22 Alder Payer\" still held.",
+     "expected": "",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows the same words with \"Open Deposits\" and \"Close\". No customer list opens.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005938",
+   "title": "Staging - On a tie between deposit holders Open Deposits opens the first A to Z",
+   "flags": [
+    {
+     "loc": "precondition",
+     "rule": "S6-N1",
+     "why": "Change Customer on an invoiced record",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true,
+      "dep": true
+     },
+     "text": "Use Change Customer (the two arrows at the top right of the Customer card) to move the work order to \"BT-S5-23 Branch Two\" and confirm, so its \"Bill To\" moves to \"BT-S5-23 Zinnia Payer\" while the invoice still bills \"BT-S5-23 Alder Payer\".",
+     "expected": "",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "precondition",
+     "rule": "S11-N1",
+     "why": "Reverse while a payment, deposit or credit is applied",
+     "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "On the Finance tab, click \"Reverse\" on the invoice and confirm, so the work order is Complete again with the $25.00 deposit from \"BT-S5-23 Alder Payer\" still held.",
+     "expected": "",
+     "kind": "CONFLICT?"
+    },
+    {
+     "loc": "step 4",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true,
+      "paid": true,
+      "dep": true
+     },
+     "text": "Click the \"Bill To\" field.",
+     "expected": "An error toast shows the same words with \"Open Deposits\" and \"Close\". No customer list opens.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10000673",
+   "title": "Adding a line to an old paid work order copies its Bill To to the new work order",
+   "flags": [
+    {
+     "loc": "step 5",
+     "rule": "S5-R1/M4",
+     "why": "Bill To change on an invoiced record",
+     "quote": "When Invoiced, the Bill To field is read-only with M4 as its tooltip.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "In the \"Bill To\" field, pick \"BT-S3-10 Other\".",
+     "expected": "The \"Bill To\" field of the new work order reads \"BT-S3-10 Other\".",
+     "kind": "CONFLICT?"
+    }
+   ]
+  }
+ ]
+}

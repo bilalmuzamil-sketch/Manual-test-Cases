@@ -4452,3 +4452,55 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     a run keeps showing a test under the folder it had when it was added; moving the test does not change that, and the only refresh the
     system offers (remove and add back) would wipe results — so it is never used on an entry with a result. Worked example:
     `build/bill-to-bv/apply/folders_1210.py` and its log.
+
+126. **EVERY STEP IS CHECKED AGAINST THE STATE THE TEST HAS PUT THE RECORD IN — A STEP THE PRODUCT DOES NOT ALLOW IN THAT
+    STATE IS A DEFECT IN THE TEST CASE (QA lead, 2026-12-16; recorded on his answer "1. a" the same day).** Verbatim:
+    > Check every step against the state the test has put the record in. A step that asks for an action the product doesn't allow in that state makes the test impossible to run.
+    > The pattern: the product disables, hides or refuses some actions depending on a record's state. Examples: Invoiced, Paid, Closed, Locked, Imported, Archived, or not yet approved. The requirements usually say so in lines like "not available", "as today", "staff must first …", "only while …", "cannot be changed once …". A test written without noticing such a line has a step the tester can never do. The test then can't run, and the testing session has to stop and ask.
+    > What to check on every case you verify:
+    >
+    > 1. For each step, what state is the record in at that moment, given the preconditions and earlier steps? Is the step's action allowed in that state, according to the requirements and to what the build shows?
+    > 2. If not, the case disagrees with its source. Report it as a defect in the test case, not in the product, and don't mark it verified.
+    > 3. The usual fix: add the step the product itself requires before that action. Examples: "reverse the invoice first", "reopen the work order first", "approve the estimate first". Quote the requirement sentence for each step whose expected result this changes. Changing expected results needs the QA lead's go-ahead for the cases you name.
+    > 4. If no allowed route reaches the state the test needs, it can't be tested as designed. Raise it with the QA lead, who decided in such cases to retire the test. Never invent a route.
+    > 5. Check the same thing for a precondition that asks for a state the product won't create.
+    >
+    > Worked example (Bill To): the requirement says "An invoiced document has no Change Customer, as today; staff reverse the invoice first. … Invoicing again after Reverse bills the work order's Bill To." 16 tests had "Click Change Customer" on an invoiced or paid work order, where that button doesn't exist.
+    >
+    > * The QA lead approved the fix on 10 Dec 2026: reverse the invoice (Finance tab → three dots → "Reverse"), then Change Customer, then "Create Invoice", then check the result. Each expected line quotes the requirement. Cases that needed an impossible state were retired.
+    > * Examples: Bill To run 62, case 10000727 (passed after the rewrite) and case 10005484. Copies before and after the edit are in `build/bill-to/run62/rewrites-2026-12-10/` and `rewrites-2026-12-16/`.
+
+    **Scope, verbatim (same day):** *"Dont change any test case now, this instruction is for the feature build verification"* — so
+    this check is a step of EVERY build verification of a feature, on every case of the suite (101). It is NOT run as a stand-alone
+    sweep, and it never edits a case outside a build verification, unless he asks. **Recorded, verbatim:** *"1. a … Yes, if that
+    looks Logical, I would suggest you to use your own logic too and see if looks right to you too. Also a plus a checklist step,
+    with the tool is must"* — the checklist step is `build/skills/03-RUN-CHECK.md` §8.5, the tool is
+    `build/testing-tools/state_step_check.py`.
+    **Our own logic, added on his "use your own logic too" (each learned on the Bill To read-only pass, 2026-12-16):**
+    **(a) The state moves.** Walk the preconditions IN ORDER — a set-up written into the preconditions ("click Create Invoice, then
+    use Change Customer …") is an action and is checked like a step — then each step; every step can change the state for the next.
+    **(b) A refusal that is expected is not a defect.** A step whose expected result says the action is refused, hidden, locked or
+    greyed out is a deliberate negative test; it passes this check.
+    **(c) The added step must itself be allowed.** "Reverse the invoice first" works only while nothing is applied; on a paid,
+    deposit-applied or credit-applied invoice the product first needs the payments or deposits reversed (Bill To S11-N1). Check the
+    whole chain of required steps, each in its own state.
+    **(d) Read which record each step acts on.** A test with two work orders, or a customer page and a work order, can look like a
+    repeated action on one record.
+    **(e) A fix that flips the outcome is not a fix.** If adding the required step makes the expected result the opposite (for
+    example the payment is now refused instead of going through), the test cannot be run as designed: that is item 4 (raise it; he
+    retires such tests), never a silent rewrite into a different test. Say whether another test already covers the new outcome.
+    **(f) The tool is a finder, never the judge.** Run `state_step_check.py` with the feature's rules file and controls; it refuses
+    to run unless its positive controls pass (104), and refuses cases with no step text (a list call carries none — fetch each case
+    in full). Read EVERY flag by hand against the case and the requirement's verbatim sentence. A feature without a rules file gets
+    one, built from its requirements (`build/<feature>/state-check/rules-<feature>.json` + `controls-<feature>.json`), before its
+    first build verification under this rule; worked example `build/bill-to-bv/state-check/`.
+    **(g) The build answers only "is the action offered in that state".** Where the requirement is silent or unclear about the state,
+    look on the build whether the action is offered (a route check, inside the 115 lane limit); the build never becomes the source
+    (57/58) — source and build disagreeing is 62-b.
+    **(h) Report and hold.** A case with an open state conflict is NOT marked build-verified; it goes in the report with its C-id,
+    the step, the state at that moment, the requirement sentence quoted with page and version, and either the required step to add
+    or "no allowed route — propose retire". Changing a step or an expected result needs his go-ahead for the cases named (106/114);
+    Vladimir's tests (38) and Automated cases (71) as always.
+    Worked example and first findings: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md` (four Bill To staging tests click
+    Change Customer on an invoiced work order; the first version of the tool missed two of them because it did not read set-up
+    inside the preconditions — which is why (a) exists).

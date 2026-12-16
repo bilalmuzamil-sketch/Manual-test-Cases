@@ -1009,3 +1009,12 @@ Dipesh said Accounting Hub works on both qb1 and sv12289. I tried only sv12289 a
 pointed at https://qb1.qa.shopview.com/accounting. It gave the same result (empty, and a new qb1 invoice did not arrive), but the check
 belonged in the blocker proof from the start: a named sibling site is part of "other surface" (Rule 107's seven routes).
 Evidence: `build/bill-to-bv/probe/q44.mjs`, `q45.mjs`.
+
+## L-2026-12-16a — 2026-12-16 — A test can ask for a click the product hides in that state; read set-up inside the preconditions too
+Bill To tests had "Click Change Customer" on a work order that had just been invoiced; the requirement says an invoiced document has no
+Change Customer (staff reverse the invoice first), so the tester can never do the step. Rule 126 now checks every step against the state
+at that moment. Two traps hit while building the check: (1) a TMS list call returns no case text, so a first scan "found nothing" —
+fetch each case in full; the tool now refuses text-less input. (2) The first tool read only the steps and missed two staging tests whose
+PRECONDITIONS say "click Create Invoice … then use Change Customer"; set-up in the preconditions is an action. Also: a role sentence
+("can take deposits") or a field label ("Deposits held") must not set a state — tune the rules file, keep every control passing.
+Evidence: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md`, `rules-bill-to.json`, `controls-bill-to.json`.

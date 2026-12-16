@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **125 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **126 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -223,7 +223,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71). Full text: `build/rules/RULES-21-40.md` rule 38.
 
-## 2 · THE RULE INDEX — all 125 rules, and where each one lives
+## 2 · THE RULE INDEX — all 126 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -304,7 +304,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–102 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–126 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -373,6 +373,7 @@ rule. Generated from the split files' own headers.
 | **123** | ALWAYS STAY UNBLOCKED — the QA lead's full authority covers whatever it takes on the test systems (widens 107/105/118); secrets (82), production, Vladimir's tests unless named (38), Jira/defect filing (62), Automated cases (71) and the session's own permission checks still stand (QA lead, 2026-12-09) |
 | **124** | DO EVERYTHING YOURSELF — no ChatGPT handoffs; QuickBooks work is done in this session, using the QuickBooks of the site the feature is on (QA site's company on a QA branch, staging's company on staging) (QA lead, 2026-12-09) |
 | **125** | NO RUN EVER LOSES A RESULT BECAUSE OF OUR ACTIVITY — never remove a run entry that holds a result, never delete/close/re-create a run with results, never delete a test with results; every write that touches tests in a run is fenced by `tms_results_guard.py snapshot` before and `compare` after (exit 1 = stop, report, restore) (QA lead, 2026-12-10, permanent) |
+| **126** | EVERY STEP IS CHECKED AGAINST THE STATE THE TEST HAS PUT THE RECORD IN — a step the product does not allow in that state (e.g. Change Customer on an invoiced work order) is a defect in the TEST CASE: report it with the requirement quoted, propose the step the product requires first, or "no allowed route — retire"; set-up inside the preconditions counts; never mark it verified; change nothing without his go-ahead for named cases. Part of every feature build verification, not a stand-alone sweep. Checklist: skill 03 §8.5; tool `state_step_check.py` (QA lead, 2026-12-16) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

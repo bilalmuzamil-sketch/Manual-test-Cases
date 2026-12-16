@@ -898,6 +898,21 @@ substance stays the source's (57/114); you fix WORDING and the marker, never the
 flags is reworded/re-marked, never shipped. This came from a real manual-tester complaint on Dashboard
 (C88595, C88631) — **a manual QA tester must never again report a build-verified case as unclear/unrunnable.**
 
+**ALSO RUN THE STATE-vs-STEP CHECK (Rule 126, QA lead 2026-12-16 — checklist step and tool both mandatory).** For every
+case, walk the preconditions in order (set-up written into them is an action) and then each step, and ask: *what state is
+the record in at this moment, and does the requirement allow this action in that state?* (Change Customer on an invoiced
+work order, editing a locked field, reversing an invoice that has a payment applied, …). Run
+`python3 build/testing-tools/state_step_check.py --rules build/<feature>/state-check/rules-<feature>.json --controls
+build/<feature>/state-check/controls-<feature>.json --cases <full case text json> --out <flags.json> --created-by <ours>`
+— it refuses to run unless its positive controls pass and refuses cases with no step text (fetch each case in full; a
+list call has none). No rules file for the feature yet ⇒ write one from the requirements first (verbatim requirement
+sentence in each rule's `quote`), with controls: one case that must flag, one negative-expected copy, one clean copy;
+worked example `build/bill-to-bv/state-check/`. **Read every `CONFLICT?` flag by hand** (Rule 126 (a)–(h)): a real one
+is a defect IN THE TEST CASE — the case is not marked verified; report the C-id, the step, the state, the requirement
+quoted with page and version, and the step the product requires first, or "no allowed route — propose retire". Change
+nothing without the QA lead's go-ahead for the cases named. Record the run and the hand-read verdict of every flag in
+the pass's `FINDINGS.md`.
+
 **RATIONALE, 2026-08-19:** a Report Suite build-verify left **157 cases "present but not individually
 re-stamped"** plus **~30 on `HOLD` for a second sign-in or an "unseedable" data-state** — the product
 of an over-cautious orchestration instruction (no `quick-login`/`switch-user`; accept an honest N-of-M

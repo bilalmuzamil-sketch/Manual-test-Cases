@@ -7,6 +7,18 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-16 — Bill To: state-vs-step check recorded as Rule 126; two items held for the NEXT Bill To feature check
+- **QA lead, 16 Dec:** "Dont change any test case now, this instruction is for the feature build verification" — no test was changed
+  (live versions of all 396 Bill To tests equal the 16 Dec fetch). Answer "1. a": recorded as Rule 126 + skill 03 §8.5 checklist step
+  + `build/testing-tools/state_step_check.py`.
+- **HELD for the next Bill To feature check (Rule 126):** four staging tests click Change Customer on an invoiced work order —
+  C10005345 (step 4), C10005521, C10005937, C10005938 (in their set-up). Likely "no allowed route ⇒ propose retire"; ask him per test
+  then, with the requirement quoted. Detail: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md`.
+- **HELD for the next Bill To feature check (his answer "2. next feature check"):** source verification against Bill To PRD **v35**
+  (15 Dec 2026; the lane README still names v27). A copy read on 16 Dec is at `build/bill-to-bv/source-verify-2026-12-16/PRD-bill-to-v35.md`
+  — re-read the live page then (Rule 59), do not rely on this copy.
+- Not done: admitting Rule 126 to CLAUDE.md §1 (it is at 19,995 of 20,000 bytes; needs a demotion first) — offered to him.
+
 ## 2026-12-10 (17:00) — Accounting Hub now receives our invoices; the four Bill To Accounting Hub tests are ready to run
 
 - Dipesh (Slack thread C0CMD090CSH, 16:xx): Go Live is done; the first sync was copying a backlog, so new invoices waited behind it.

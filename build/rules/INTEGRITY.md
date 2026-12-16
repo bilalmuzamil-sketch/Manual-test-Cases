@@ -550,3 +550,11 @@ Rule count 116 → **117**.
   lane and is done without asking (it applies Rule 123, which already said "stay unblocked"); check the run's own results first. Full text
   in `build/rules/RULES-61-ONWARD.md` just before Rule 116. §1 lane bullet amended in place (not a new bullet): "and setup exist and are
   followable" → "and setup exist, are followable and work (am. 4)". Nothing removed. The bullet label "LANE LIMIT (2026-10-08/09):" became "LANE LIMIT:" to stay under the cap — both dates are evidence, kept in the rule text (amendment 2 dated 2026-10-08, its addition dated 2026-10-09, grep-verified). §1 measured (awk gate) 19,997 → 19,995 bytes.
+- **2026-12-16 — Rule 126 added (QA lead's answer "1. a … Also a plus a checklist step, with the tool is must"):** every step, and
+  every set-up action written into the preconditions, is checked against the state the test has put the record in; a step the product
+  does not allow in that state is a defect in the TEST CASE. Scope ruling the same day: part of every feature build verification, not a
+  stand-alone sweep ("Dont change any test case now, this instruction is for the feature build verification"). Full text with his
+  instruction verbatim and our additions (a)–(h): end of `build/rules/RULES-61-ONWARD.md`. Checklist step: `build/skills/03-RUN-CHECK.md`
+  §8.5. Tool: `build/testing-tools/state_step_check.py` (generic engine; per-feature rules + mandatory positive controls; worked example
+  `build/bill-to-bv/state-check/`). Rule count 125 → **126**. Index row added in CLAUDE.md §2; §1 unchanged (19,995 of 20,000 bytes —
+  admission to §1 needs a demotion first; offered to the QA lead, not done). Nothing removed.
