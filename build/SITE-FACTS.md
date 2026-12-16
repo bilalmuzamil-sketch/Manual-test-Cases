@@ -5,6 +5,7 @@ Short, current, one block per site. The session-start hook prints this file, so 
 Each line: the fact · since when · where it is written up. Keep a line short; the detail lives in the learning it points to.
 
 ## qb1 — https://qb1.qa.shopview.com (API sv12289api) · Bill To QA site · TMS run 62
+- **16 Dec 2026: QA environment DESTROYED** (QA lead: Bill To deployed to Staging, "the QA environment has been destroyed"). ~09:15 UTC sv12289.qa.shopview.com no longer answers; qb1 still serves a stale page (v26.50.1-896bd82). Everything below is history — Bill To testing continues on Staging.
 - Organization: **Iron Ridge Truck & Trailer Repair**; test location **Fort Worth Fleet Center** (pages/records outside it do not open — btui ensureLoc). Same backend and org as sv12289.
 - **Accounting Hub is LIVE** for Iron Ridge (Go live 10 Dec 2026, L0807; Dipesh confirmed in the Bill To Slack thread). New invoices and payments go to Accounting Hub on their own; sync can lag minutes after a big import. Pages: https://qb1.qa.shopview.com/accounting
 - **15 Dec 2026 ~18:00–19:16 UTC: the Accounting Hub service was DOWN on the QA sites** — `GET /api/accounting/invoices` → HTTP 502 "The accounting service is currently unavailable." (twice, 3 s apart; `/api/customers` 200 and `/api/accounting-onboarding/status` 200 "completed" on the same session; `run62/ah_probe.mjs`, ev/ah-probe-1215.txt). New invoices 20922–20924 never reached it. Re-probe before any Accounting Hub verdict.
@@ -26,7 +27,8 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
 
 ## Staging — https://app.staging.shopview.com
-- **No Bill To yet** (checked 15 Dec 2026, v26.50.1-cfa5025, `bash build/bill-to/stg/billto_on_staging.sh` — no sign-in needed, qb1 as control; 11 Dec: v26.50.1-8b2eb72). 15 Bill To release-day tests wait as "Staging - …"; their before-values are in build/bill-to/stg/BEFORE-VALUES-STAGING.md.
+- **16 Dec 2026: BILL TO IS ON STAGING** — build **v26.50.2-abda213**, `billto_on_staging.sh` shows bill-to-options=1 pays-for=1 (~09:15 UTC). QA lead: test every run-62 test on Staging now. Sign-in: the 16 Dec `sv_sso_session` (same value as the QA sites, now also in `/tmp/qa-cookies/staging-sso.txt`) → quick-login 200, `/api/auth/me/fe-permissions` 200; the 15 Dec staging value had expired (quick-login 401). Org d55bc308; locations include Staging Lethbridge - 4310, Staging Heavy Duty - 9919 (QuickBooks → STAGING Canada), QB Location, US Location; GST tax id 819f3c25… is the same id as on the QA site.
+- (history) **No Bill To yet** (checked 15 Dec 2026, v26.50.1-cfa5025, `bash build/bill-to/stg/billto_on_staging.sh` — no sign-in needed, qb1 as control; 11 Dec: v26.50.1-8b2eb72). 15 Bill To release-day tests wait as "Staging - …"; their before-values are in build/bill-to/stg/BEFORE-VALUES-STAGING.md.
 - **Tiered Pricing is on Staging** (customer page shows "Work Order Tier 1 · Default", 15 Dec 2026). Before-data for the Bill To release: build/bill-to/stg/BEFORE-VALUES-STAGING.md §10–§11 (Rule 160); re-read with `node build/bill-to/stg/s03_recheck.mjs`.
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
 
