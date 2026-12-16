@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a727c83 - 16 Dec 2026, 12:13 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: No Charge hides the Bill To, and converting back drops the picked payer.
+- Step 1: Work order BT-S15-2 opens for "BT-S15-2 Fleet". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S15-2 Payer". → Verified (Screenshot 2)
+- Step 3: Work order BT-S15-2 is No Charge. → Verified (Screenshot 3, the screen at step 5)
+- Step 4: The Customer card shows Authorizer, and no "Bill To" field. → Verified (Screenshot 3, the screen at step 5)
+- Step 5: Work order BT-S15-2 is billable again. → Verified (Screenshot 3)
+- Step 6: The "Bill To" field shows again and reads "This customer"; "BT-S15-2 Payer" did not come back. → Verified (Screenshot 4)
