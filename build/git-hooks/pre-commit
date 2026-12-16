@@ -4,7 +4,9 @@
 # a session remembering to run them:
 #   1. the real secret scanner on the staged diff (Rule 82) — this repo is public;
 #   2. the CLAUDE.md §1 CRITICAL CORE size cap (§1 admission gate clause 4) whenever CLAUDE.md is
-#      staged — §1 grew to 31,167 bytes unnoticed before 2026-10-23 because nothing ran the check.
+#      staged — §1 grew to 31,167 bytes unnoticed before 2026-10-23 because nothing ran the check;
+#   3. the CORE GUARD (QA lead 2026-12-16) whenever CLAUDE.md or a rules file is staged: no sentence may
+#      leave §1 without a word-for-word home, rule numbering stays whole, §1 pointers resolve.
 # Over the cap ⇒ demote EVIDENCE to the owning rule/skill (never an imperative), then commit again.
 set -u
 root=$(git rev-parse --show-toplevel) || exit 1
@@ -15,5 +17,11 @@ if git diff --cached --name-only | grep -qx 'CLAUDE.md'; then
     echo "$out" >&2; echo "pre-commit: CLAUDE.md §1 is over its 20,000-byte cap — demote evidence first (see REMEDY above)." >&2; exit 1
   fi
   echo "$out" | grep -E 'size :|head :' >&2
+fi
+if git diff --cached --name-only | grep -qE '^(CLAUDE\.md|build/rules/RULES-[^/]*\.md)$'; then
+  if ! out=$(python3 build/testing-tools/core_guard.py check --staged 2>&1); then
+    echo "$out" >&2; echo "pre-commit: core guard refused — an instruction would be dropped or the rule book's numbering is broken (see above)." >&2; exit 1
+  fi
+  echo "$out" | grep -E 'NOTHING DROPPED|CORE GUARD' >&2
 fi
 exit 0

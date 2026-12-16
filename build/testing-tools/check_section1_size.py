@@ -138,7 +138,8 @@ REMEDY = (
     '  bullet (clause 3) -- that is how the two TestRail-formatting bullets were fixed.\n'
     '  NEVER: delete a ruling, drop an imperative, or trim a QA-lead quote to make the\n'
     '  number. A §1 that is honest at 20 KB beats a §1 that hits 18 KB with a ruling\n'
-    '  weakened. Record the result in build/rules/INTEGRITY.md.'
+    '  weakened. Prove nothing was dropped: python3 build/testing-tools/core_guard.py check\n'
+    '  (the pre-commit hook runs it). Record the result in build/rules/INTEGRITY.md.'
 )
 
 

@@ -558,3 +558,14 @@ Rule count 116 → **117**.
   §8.5. Tool: `build/testing-tools/state_step_check.py` (generic engine; per-feature rules + mandatory positive controls; worked example
   `build/bill-to-bv/state-check/`). Rule count 125 → **126**. Index row added in CLAUDE.md §2; §1 unchanged (19,995 of 20,000 bytes —
   admission to §1 needs a demotion first; offered to the QA lead, not done). Nothing removed.
+- **2026-12-16 (later) — Rule 126 admitted to CLAUDE.md §1, and the CORE GUARD added (QA lead: "Yes, add it to the must-obey list
+  that way. In the future we would add more rules so you should have a nice mechaism to be able to add such rules while ensuring that
+  adding a new rule stays with you without dropping any instructions").** §1 bullet "BUILD-VERIFY MAKES PRECONDITIONS · STEPS ·
+  EXPECTED RUNNABLE (102)" amended in place (heading now "(102 · 126)", one clause added) — no second bullet. Room made by moving
+  EVIDENCE only, each old sentence copied word for word to its home first, marked "§1 text moved here on 2026-12-16": the
+  probe_guard.mjs description → before Rule 105 (end of Rule 104); "Worked miss: rule 38's 2026-09-02 amendment" → skill 00 §5.0;
+  the gate preamble's "(precedent 2026-09-02, the two TestRail formatting halves)" and its "verified by grep" sentence (now "proved by
+  `core_guard.py check`") → end of Rule 72; the old bullet heading → before Rule 103. §1: 19,995 → 19,980 bytes. New tool
+  `build/testing-tools/core_guard.py` (nothing dropped · numbering whole · pointers resolve · size), run by `build/git-hooks/pre-commit`
+  whenever CLAUDE.md or a RULES file is staged; proved by `--selftest` (7 checks) and by refusing a staged §1 with one imperative
+  removed. Mechanism written into Rule 72 (amendment 2026-12-16). Nothing removed.

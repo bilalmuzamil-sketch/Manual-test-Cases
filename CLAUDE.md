@@ -36,8 +36,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
 > **🔒 §1 ADMISSION GATE — approved by the QA lead 2026-09-02, clause 1 amended by him 2026-09-03
 > (Rule 72); recorded in `build/rules/INTEGRITY.md`.** A §1 bullet is **≤ 400 bytes PER SUBJECT and
 > states the IMPERATIVE ONLY**; a **compound standard** whose imperatives alone exceed that is **ONE
-> bullet with LABELLED PARTS** `(a)`/`(b)`/`(c)`, never two bullets (precedent 2026-09-02, the two
-> TestRail formatting halves). **400 IS A BUDGET PER SUBJECT, NOT A CEILING ON A MERGED BULLET — AN
+> bullet with LABELLED PARTS** `(a)`/`(b)`/`(c)`, never two bullets. **400 IS A BUDGET PER SUBJECT, NOT A CEILING ON A MERGED BULLET — AN
 > IMPERATIVE IS NEVER DROPPED TO MEET A BYTE BUDGET** (95 clause 12): demote the evidence and merge the
 > bullets instead. The
 > **verbatim quote, the worked example and the incident history live in the rule or the skill**, reached
@@ -45,7 +44,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
 > A **refinement AMENDS the existing bullet** on that subject; it never adds a second bullet about it.
 > **§1 is hard-capped at 20,000 bytes** — at the cap, the next admission must demote something first.
 > **NOTHING IS DELETED BY THIS GATE:** content is MOVED to its rule/skill and pointed at, and the move is
-> verified by grep before the §1 text is shortened. **A gate that loses a ruling has failed.**
+> proved by `core_guard.py check` before the §1 text is shortened. **A gate that loses a ruling has failed.**
 
 - **NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6).** TestRail is the only real production system.
   No `add_case` / `update_case` / `delete_case` / run write / result write without the QA lead's
@@ -102,7 +101,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   `cases/*.json` or a remembered figure. `build/skills/00-COMMON-CORE.md`.
 - **🛑 A RULE'S AMENDMENT IS PART OF THE RULE.** Read the rule in its file to the END,
   amendments included, and encode the amendment in any check you write — project-scoped, never a
-  blanket allowance. Worked miss: rule 38's 2026-09-02 amendment; `00-COMMON-CORE.md` §5.0.
+  blanket allowance. Worked miss: `00-COMMON-CORE.md` §5.0.
 - **🛑 THE MISTAKE-PREVENTION MECHANISM IS TWO FILES.** Before reporting a suite run
   `python3 build/testing-tools/verify_suite.py`; before reading anything off the build use
   `build/testing-tools/probe_lib.mjs`. A flagged label ⇒ check the reference first. `00-COMMON-CORE.md`.
@@ -133,7 +132,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   about that tool, never the task (68). Solve something new ⇒ write it into the playbook or skill in the same pass (93).
   **(b) Prove the instrument (104).** "Absent · broken · cannot" needs seven proofs: positive control ·
   through the screen · ≥2 attempts on a settled page · navigation and new tab checked · precondition read
-  back · repo searched · "what would make this MY fault?". Probes use `build/testing-tools/probe_guard.mjs` (`assertNegative` throws without a positive control; `afterAction` forbids "nothing happened" unless navigation, new tab, panel, DOM change and server write are all empty); nothing negative
+  back · repo searched · "what would make this MY fault?". Probes use `build/testing-tools/probe_guard.mjs`; nothing negative
   reaches a BLOCKED file, ask or result until `python3 build/testing-tools/blocker_gate.py --check <claim>`
   exits 0; an unclosable proof is an OPEN GAP.
   **(c) Unblock yourself (107).** On QA branches and staging, without asking: create/change/delete test
@@ -157,10 +156,12 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   verify, VIU or re-verify covers the ENTIRE suite on the CURRENT build — never only changed stories or a
   re-stamp standing in for a re-walk; "unchanged, so carried over" is forbidden. 77/80 decide WHETHER to
   run; when you run, it is full. Can't finish ⇒ report the rest NOT VERIFIED THIS BUILD (12).
-- **🛑 BUILD-VERIFY MAKES PRECONDITIONS · STEPS · EXPECTED RUNNABLE (102).** Preconditions reached by UI
+- **🛑 BUILD-VERIFY MAKES PRECONDITIONS · STEPS · EXPECTED RUNNABLE (102 · 126).** Preconditions reached by UI
   clicks; steps followable in the build's labels; the Expected keeps its substance (57) with its WORDING
   aligned to the build glossary (`OBSERVED-UI-LABELS-<env>.md`) — never its asserted outcome (that stays a
-  three-outcomes conflict, 62-b).
+  three-outcomes conflict, 62-b). Check each step against the record's state at that moment (126): a step
+  the product forbids then is a TEST-CASE defect — report it, don't verify, change nothing without his
+  go-ahead; skill 03 §8.5, `state_step_check.py`.
 - **🛑 "DONE" = BUILD-VERIFIED + UNDERSTANDABLE + HAND-RUNNABLE BY THE MANUAL TESTER (115).** In any
   `AUTOMATION: READY` case: (i) no developer jargon in tester text (permission codes, endpoint/API/payload,
   HTTP codes, ms, requirement ids — provenance only, 54/110); (ii) nothing not doable by hand marked READY —
@@ -685,6 +686,7 @@ Compact form — **the rule named in brackets is the authority; read it before r
 | Staging/QA/prod action recipes, TestRail traps | `build/APP-ACTIONS-PLAYBOOK.md` |
 | Durable env facts, IDs, endpoints, auth | `build/APP-ACTIONS-PLAYBOOK.md` + `build/TESTING-RUNBOOK.md` |
 | Everything we are waiting on | `build/OUTSTANDING-ITEMS-REGISTER.md` |
+| How to add a rule to §1 without dropping an instruction | Rule 72 amendment 2026-12-16 in `build/rules/RULES-61-ONWARD.md`; tool `build/testing-tools/core_guard.py` (`plan`, `check`; the pre-commit hook runs `check`) |
 
 **🛑 EACH SESSION HAS ITS OWN RULE BOOK AND FOLLOWS ONLY THAT (QA lead, 2026-10-06).** This session
 (build verification) works only by the rules in its own copy — this index, its `build/rules/` files and

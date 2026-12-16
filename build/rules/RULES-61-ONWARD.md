@@ -1982,6 +1982,27 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     process), 21 (the Process-Authoring Standard), 25 (record his wording verbatim), 32/33 (latest
     authoritative ruling wins; he is the authority on the rules) and 63 (surface a conflict before
     acting).
+    **§1 text moved here on 2026-12-16, word for word, to make room for Rule 126 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):** A §1 bullet is **≤ 400 bytes PER SUBJECT and states the IMPERATIVE ONLY**; a **compound standard** whose imperatives alone exceed that is **ONE bullet with LABELLED PARTS** `(a)`/`(b)`/`(c)`, never two bullets (precedent 2026-09-02, the two TestRail formatting halves).
+
+    **§1 text moved here on 2026-12-16, word for word, to make room for Rule 126 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):** **NOTHING IS DELETED BY THIS GATE:** content is MOVED to its rule/skill and pointed at, and the move is verified by grep before the §1 text is shortened.
+
+    **AMENDMENT 2026-12-16 — THE MECHANISM FOR ADDING A RULE TO CLAUDE.md §1 WITHOUT DROPPING AN INSTRUCTION (QA lead, verbatim):**
+    *"Yes, add it to the must-obey list that way. In the future we would add more rules so you should have a nice mechaism to be able
+    to add such rules while ensuring that adding a new rule stays with you without dropping any instructions"*. The mechanism is
+    `build/testing-tools/core_guard.py`, run by the pre-commit hook on every commit that stages CLAUDE.md or a RULES file:
+    **(1) nothing dropped** — every sentence that leaves §1 must be found word for word (markdown and line wrapping ignored) in its home:
+    a `build/rules/RULES-*.md`, a `build/skills/*.md`, `build/APP-ACTIONS-PLAYBOOK.md` or CLAUDE.md outside §1 (the archive and
+    INTEGRITY.md do not count); a softened or reworded imperative counts as dropped. **(2) numbering whole** — rules 1..N, one §2 row
+    each, both counts in CLAUDE.md say N. **(3) pointers resolve** — rule numbers in §1 bullet headings ≤ N, every `build/…` path in
+    §1 exists. **(4) size** — `check_section1_size.py` (20,000-byte cap). **To add a rule:** write it in full here and add its §2 row
+    and counts → draft the §1 text (imperative only; amend the bullet on that subject if one exists) → if it does not fit, run
+    `core_guard.py plan --need <bytes>`, pick EVIDENCE (a quote, a date, a worked example, how a tool works — never an imperative),
+    copy the old sentence word for word into the rule or skill the bullet points at, marked "§1 text moved here on <date>", then
+    shorten §1 → `core_guard.py check` exits 0 → record it in `build/rules/INTEGRITY.md`. First use: Rule 126's admission, same day.
+    The guard was proved on its own fixtures (`--selftest`: an evidence sentence removed without a home is caught, the same sentence
+    copied and re-wrapped is accepted, a softened imperative is caught, a rule without its index row is caught, a pointer to a missing
+    rule is caught) and on the real file (it refused the Rule 126 admission until the four moved sentences had homes).
+
 73. **WHEN THE HOLD LIFTS, THE GO-AHEAD IS PERMISSION TO RE-VERIFY — NOT TO FILE (all projects;
     reinforces Rules 51/52/53/62).**
     > **🛑 ORIGINAL HEADLINE, PRESERVED VERBATIM AND MARKED SUPERSEDED ON 2026-09-03 — kept so this
@@ -3516,6 +3537,8 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
 
 ---
 
+    **§1 text moved here on 2026-12-16, word for word, to make room for Rule 126 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):** **🛑 BUILD-VERIFY MAKES PRECONDITIONS · STEPS · EXPECTED RUNNABLE (102).**
+
 103. **EVERYTHING THE QA LEAD READS IS WRITTEN IN HIS LANGUAGE, NOT OURS — EVERY MESSAGE, EVERY TIME,
     NOT ONLY THE ASKS (all projects, permanent; QA lead, 2026-09-10, WIDENED THE SAME DAY).**
     **🛑 WIDENED HOURS AFTER IT WAS RECORDED, BECAUSE THE FIRST VERSION SAID "ASK" AND I HID BEHIND THAT.**
@@ -3632,6 +3655,8 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     Rule 97 stays as-is for the "already written down" class. Learning **L0036**.
 
 ---
+
+    **§1 text moved here on 2026-12-16, word for word, to make room for Rule 126 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):** Probes use `build/testing-tools/probe_guard.mjs` (`assertNegative` throws without a positive control; `afterAction` forbids "nothing happened" unless navigation, new tab, panel, DOM change and server write are all empty); nothing negative reaches a BLOCKED file, ask or result until `python3 build/testing-tools/blocker_gate.py --check <claim>` exits 0; an unclosable proof is an OPEN GAP.
 
 105. **NEVER GO IDLE WHILE WORK REMAINS — THE NEXT STEP IS ALREADY RUNNING BEFORE YOU REPORT (all
     projects, permanent; QA lead, 2026-09-10).**

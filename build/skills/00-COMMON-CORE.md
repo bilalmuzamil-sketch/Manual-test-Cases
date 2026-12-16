@@ -893,6 +893,8 @@ contradicts the record — the answer here changed which gate applies to the del
 
 ### 5.0 🔑 THE ONE CARVE-OUT — A CASE BY THE PROJECT'S **MANUAL QA OWNER** IS IN SCOPE, ONCE THE QA LEAD NAMES THEM (added 2026-08-31)
 
+**§1 text moved here on 2026-12-16, word for word, to make room for Rule 126 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):** Worked miss: rule 38's 2026-09-02 amendment; `00-COMMON-CORE.md` §5.0. (In §1 the pointer now reads "Worked miss: `00-COMMON-CORE.md` §5.0."; the worked miss is rule 38's 2026-09-02 amendment, described in this section.)
+
 **QA lead, verbatim:** *"If they are created by Mudassir, then treat them as the test cases which you
 need to build verify too because mudassir is the Manual QA owner for this testing suite/project. Going
 forward for such foreign cases tell me the name of the creator/updater of those test cases and if I
