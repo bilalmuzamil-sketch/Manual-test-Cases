@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:54 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A Paid work order's Bill To is locked like an invoiced one.
+- Step 1: Work order BT-S5-3 opens with status Paid. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S5-3 Payer" and is read-only. → Verified (Screenshot 2)
+- Step 3: The tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified (Screenshot 3)
+- Step 4: An error toast shows "Invoiced. Reverse the invoice to change who's billed." with a "Go To Invoice" button and a "Close" button. No customer list opens. → Verified (Screenshot 4)

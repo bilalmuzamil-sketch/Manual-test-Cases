@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-fc2a00d - 16 Dec 2026, 15:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An invoiced work order's Bill To is locked and its toast offers Go To Invoice.
+- Step 1: Work order BT-S5-1 opens for "BT-S5-1 Customer" with status Invoiced. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S5-1 Payer" and is read-only. → Verified (Screenshot 2)
+- Step 3: A tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified (Screenshot 3)
+- Step 4: An error toast shows "Invoiced. Reverse the invoice to change who's billed." with a "Go To Invoice" button. No customer list opens. → Verified (Screenshot 4)
+- Step 4: The toast has two buttons: "Go To Invoice" and "Close". → Verified (Screenshot 4)
+- Step 5: The toast fades away by itself after 10 seconds. → Verified (Screenshot 5)
+- Step 6: The same toast shows again. → Verified (Screenshot 6)
+- Step 7: Work order BT-S5-1's Finance tab opens. The invoice is still there and the status is still Invoiced. → Verified (Screenshot 7)
