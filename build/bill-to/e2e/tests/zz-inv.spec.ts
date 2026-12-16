@@ -1,14 +1,20 @@
 import { test } from '../fixtures/test.js';
-test('inv ah filter', async ({ page }) => {
-  await page.goto('/accounting/sales/invoices', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(8000);
-  console.log('URL', page.url()); console.log('CHIPS', JSON.stringify(await page.locator('main button, main [role=button]').allInnerTexts()).slice(0, 800));
-  const ls = await page.evaluate(() => Object.keys(localStorage).filter((k) => /filter|account|invoice|list/i.test(k)).map((k) => k + '=' + (localStorage.getItem(k) || '').slice(0, 200)));
-  console.log('LS', JSON.stringify(ls).slice(0, 1500));
-  const chip = page.locator('main button').filter({ hasText: /^\s*Customer/ }).first(); console.log('custchip', await chip.count(), await chip.innerText().catch(() => ''));
-  if (await chip.count()) { await chip.click(); await page.waitForTimeout(2000); const c = page.locator('[data-test-id=filter_clear_selection_customer_id]'); console.log('clear', await c.count(), await c.isVisible().catch(() => false)); if (await c.count()) { await c.first().click(); await page.waitForTimeout(3000); } await page.keyboard.press('Escape'); await page.waitForTimeout(2000); }
-  console.log('CHIPS2', JSON.stringify(await page.locator('main button').allInnerTexts()).slice(0, 600)); console.log('rows', await page.locator('main tbody tr').count(), 'URL', page.url());
-  const f = page.locator('main input:visible').first(); console.log('firstinput', await f.getAttribute('placeholder'), await f.getAttribute('aria-label'));
-  await f.fill('44138'); await page.waitForTimeout(5000); console.log('match', await page.locator('main tbody tr').filter({ hasText: '44138' }).count(), (await page.locator('main tbody tr').first().innerText().catch(() => '')).replace(/\s+/g, ' '));
-  await page.screenshot({ path: '/tmp/claude-0/out/inv-ah.png' });
-  await page.goto('/accounting/sales/invoices', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(8000); console.log('CHIPS3 after revisit', JSON.stringify(await page.locator('main button').allInnerTexts()).slice(0, 400));
+const N = (t: string) => t.replace(/\s+/g, ' ').trim();
+test('inv staff sales rep', async ({ page }) => {
+  await page.goto('/administration/staff', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(8000);
+  console.log('URL', page.url(), N(await page.locator('main').innerText()).slice(0, 300));
+  await page.locator('main button, main [role=button]').filter({ hasText: /^\s*search\s*Search\s*$|^\s*Search\s*$/i }).first().click().catch((e) => console.log('nosearchbtn', String(e).slice(0, 100))); await page.waitForTimeout(1000);
+  const s = page.locator('main input:visible').first(); console.log('inputs', await page.locator('main input:visible').count()); if (await s.count()) { await s.fill('ZZE2E'); await page.waitForTimeout(4000); }
+  const row = page.locator('main tr, main .q-item').filter({ hasText: 'ZZE2E Chris Lee' }).first(); console.log('row', await row.count(), N(await row.innerText().catch(() => '')).slice(0, 200));
+  console.log('rowbtns', JSON.stringify(await row.locator('button').allInnerTexts()));
+  const ed = row.locator('button').filter({ hasText: /edit/ }).first(); if (await ed.count()) await ed.click(); else await row.locator('td').first().click(); await page.waitForTimeout(4000);
+  const d = page.locator('.q-dialog:visible').last(); console.log('URL2', page.url(), 'dlg', await d.count());
+  const box = (await d.count()) ? d : page.locator('main');
+  console.log('TEXT', N(await box.innerText()).slice(0, 1500));
+  const tg = box.locator('.q-toggle, [role=switch], [role=checkbox]').filter({ hasText: /Sales Rep/i }); console.log('toggle', await tg.count(), JSON.stringify(await tg.evaluateAll((es) => es.map((e) => [e.textContent?.trim(), e.getAttribute('aria-checked')]))));
+  await page.screenshot({ path: '/tmp/claude-0/out/inv-staff-1.png' });
+  if (await tg.count() && (await tg.first().getAttribute('aria-checked')) !== 'true') { await tg.first().click(); await page.waitForTimeout(1500); console.log('after click', await tg.first().getAttribute('aria-checked'));
+    console.log('btns', JSON.stringify(await box.locator('button:visible').allInnerTexts()));
+    const sv = box.locator('button:visible').filter({ hasText: /^\s*(Save|Update|Save Changes)\s*$/i }).last(); console.log('save', await sv.count()); if (await sv.count()) { await sv.click(); await page.waitForTimeout(4000); }
+    console.log('notif', JSON.stringify(await page.locator('.q-notification:visible').allInnerTexts())); await page.screenshot({ path: '/tmp/claude-0/out/inv-staff-2.png' }); }
 });

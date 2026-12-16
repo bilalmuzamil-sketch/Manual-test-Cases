@@ -7,6 +7,7 @@
 // TRAPS encoded below:
 //  - AccountingHub's invoice reference follows the site's invoice prefix (10 Dec on qb1: "S-NNNNN"; 15 Dec on sv12289 the invoices are
 //    INV-S12289-NNNNN) — so rows are filtered and matched on the trailing digits only, never on a prefix (L0866).
+//  - The Invoices list remembers its Customer filter between visits — ahInvoice clears it first (clearAhCustomer, L0810).
 //  - A new invoice/payment can take MINUTES to arrive (sync) — every AccountingHub read polls (up to ~8 min), so these tests run long.
 //  - Create Invoice opens "New Customer Payment": never close it (closing cancels the invoice, L0789) — settleAfterCreateInvoice reloads.
 //  - Reverse is BLOCKED on a PAID invoice once AccountingHub is live — the reverse case uses an unpaid invoice (as its preconditions say).
@@ -25,10 +26,18 @@ async function createInvoice(page: Page, id: string) {
   await ci.click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await openFinance(page, id);
 }
 async function poll<T>(fn: () => Promise<T>, ok: (v: T) => boolean, tries = 16, wait = 30_000): Promise<T> { let v = await fn(); for (let i = 1; i < tries && !ok(v); i++) { await new Promise((r) => setTimeout(r, wait)); v = await fn(); } return v; }
+/** The Invoices list REMEMBERS its Customer filter between visits (per user, server-side: a plain /accounting/sales/invoices opens as ?customer_id=…;
+ *  16 Dec 2026 on Staging another test's batch print left "Customer: …" set, so the S-<tail> search matched nothing, L0810). Clear it first. */
+async function clearAhCustomer(page: Page) {
+  const chip = page.locator('main button').filter({ hasText: /^\s*Customer:/ }).first(); if (!(await chip.count())) return;
+  await chip.click(); await page.waitForTimeout(1500); const c = page.locator('[data-test-id=filter_clear_selection_customer_id]');
+  if (await c.count()) { await c.first().click(); await page.waitForTimeout(2500); } await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
+  expect(await page.locator('main button').filter({ hasText: /^\s*Customer:/ }).count(), 'the remembered Customer filter is cleared').toBe(0);
+}
 /** AccountingHub → Sales → Invoices: the row(s) for S-<tail>, opened → customer and total. */
 async function ahInvoice(page: Page, number: string) {
   const want = tail(number);
-  const n = await poll(async () => { await page.goto(`${APP}/accounting/sales/invoices`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000); const f = page.locator('main input:visible').first(); if (await f.count()) { await f.fill(want); await page.waitForTimeout(4000); } return page.locator('main tbody tr').filter({ hasText: want }).count(); }, (c) => c > 0);
+  const n = await poll(async () => { await page.goto(`${APP}/accounting/sales/invoices`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(7000); await clearAhCustomer(page); const f = page.locator('main input:visible').first(); if (await f.count()) { await f.fill(want); await page.waitForTimeout(4000); } return page.locator('main tbody tr').filter({ hasText: want }).count(); }, (c) => c > 0, 24);   // ~15 min: Staging took >10 min once (S-44222)
   expect(n, `${want} arrived in AccountingHub`).toBeGreaterThan(0);
   await page.locator('main tbody tr').filter({ hasText: want }).first().click(); await page.waitForTimeout(7000); const t = norm(await page.locator('main').innerText());
   return { customer: (t.match(/Customer (.+?) Location/) || [])[1] || '', total: (t.match(/Total (\$[\d,.]+)/) || [])[1] || '', text: t };
