@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-f74af8d - 16 Dec 2026, 19:29 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A Billing contact with no email is skipped for the first contact with an email.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: The "Sending invoice" window lists "Aaa Aaa BT-S9-7" with its email address, ticked, and it is the only ticked contact: the Billing contact is not ticked. → Verified (Screenshot 2)
+- Step 2: "BT-S9-7 Own Contact" is not listed. → Verified (Screenshot 2)
+- Step 3: The window closes and no email is sent. → Verified (Screenshot 3)
+- Step 4: The payer's page lists the Billing contact and "Aaa Aaa BT-S9-7". → Verified (Screenshot 4)
+- Step 5: The payer's contacts no longer include "Aaa Aaa BT-S9-7" and still include the Billing contact. → Verified (Screenshot 5, the screen at the end of the test)
