@@ -19,7 +19,9 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // 17 Dec 2026 (hand-over proof h1b, 10000826-829): an Internal or No Charge work order has NO Bill To field by design, so the card's own heading
   // (the work order number, an <h6> in main) also counts as "loaded". A page still on its loading spinner after 30 s is reloaded ONCE (10000786:
   // Staging left the spinner up past 30 s on one visit); a second miss fails the test as before.
-  const card = woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('main h6')).first();
+  // (fix2, same day) Visible-only: an Internal job keeps a HIDDEN Bill To element earlier in the page, and .first() of the plain union locked onto it.
+  // The heading is <h6 data-test-id=text_wo_number> (trace of 10000826 on v26.50.3-d33536d).
+  const card = woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('[data-test-id=text_wo_number], main h6')).filter({ visible: true }).first();
   if (!(await card.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true, () => false))) {
     console.log(`openJob ${id}: card not shown after 30 s — reloading once`); await page.reload({ waitUntil: 'domcontentloaded' });
     await card.waitFor({ state: 'visible', timeout: 30_000 });
