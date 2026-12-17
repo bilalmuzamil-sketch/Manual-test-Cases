@@ -1,0 +1,8 @@
+Failed at Step 1 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:24 UTC, customer page in a desktop window 1440 pixels wide.
+- Fails against: Bill To PRD v36 (Confluence 1003585538, read 17 Dec 2026), S1-R2: "Users who may set the default see "Change" beside the name; it opens the "Bill Invoices To" window."
+- **Step 1: under "Bill Invoices To", the payer's name is on one line and the blue "Change" is on the line under it, not beside the name → Failed (Screenshot 1)**
+- Set up: a customer whose Bill Invoices To is another customer; open its page and look at the left card.
+- It happens with a short name too (a 5-letter payer name was checked the same minute): the name takes the whole width of the card, so "Change" always drops to the next line, on desktop and on a phone.
+- What changed: on the QA site on 10 Dec 2026 "Change" sat beside the name (Screenshot 2).
+- This corrects the Passed result of 16 Dec (102490): its own picture already showed "Change" under the name; the comment said "beside" by mistake.
+- No ticket yet: the design file's desktop picture puts "Change" on its own line under the name (design test 10005361 expects that), while the PRD and the phone picture say beside; the QA lead is asked which one stands before anything is raised.

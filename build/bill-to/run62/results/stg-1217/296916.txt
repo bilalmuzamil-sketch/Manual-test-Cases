@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:22 UTC, location Staging Lethbridge - 4310, legacy layout. Passes because the legacy invoice that pays for itself prints Bill To on the left and Remit Payment To on the right with the shop's own details, and no Customer block.
+- What the test checks: on the legacy layout, an invoice paying for itself shows the Bill To and the shop in Remit Payment To, with no Customer block.
+- Step 1: the Finance tab of work order S3-44524 shows the invoice (legacy layout) → Verified (Screenshot 1)
+- Step 2: the printed invoice reads "Bill To" on the left with "BT-D-42 Customer 54258", and "Remit Payment To" on the right with "Staging Lethbridge - 4310, 4310 9 Avenue North, Lethbridge, Alberta, T1H 6N4, (403) 327 - 3405"; no "Customer" block prints → Verified (Screenshot 2)
+- Source: Bill To PRD v36 S8-R6: "Legacy design: the Customer block prints top left, the Bill To in the middle and Remit Payment To on the right. Remit Payment To always prints, filled with the shop's own details when no Remit To is set, as today. ..."
+- Note: the app has no "no Remit To" choice; as on the QA site on 10 Dec, the test runs at a location whose Remit To is "To this address" (the shop itself). The organisation was switched to legacy for this test and back to modern after it (read back).

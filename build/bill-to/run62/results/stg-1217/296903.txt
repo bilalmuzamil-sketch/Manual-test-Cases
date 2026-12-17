@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:18 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: a work order whose Bill To is on Credit Hold shows a red-outlined "Credit Hold" pill beside its status, and a full-width pink banner with red text and a red "Change Bill To" under the tab bar, on one line with nothing overlapping.
+- Step 1: work order S3-44522 shows the red-outlined "Credit Hold" pill beside "Estimate" under its number; the full-width pink banner under the tab bar, above the lines table, reads in red "Cannot invoice. The Bill To customer, BT-D-32 Payer 81861, is on Credit Hold" with no full stop, and a red "Change Bill To" sits at its bottom right → Verified (Screenshot 1)
+- Step 2: in a window 1536 pixels wide the banner text stays on one line and nothing overlaps → Verified (Screenshot 2)
+- Note: first run at 12:5x stopped on my own test script (it looked for the pill inside the page's main area, where Staging does not put it); fixed and run again at 13:18
