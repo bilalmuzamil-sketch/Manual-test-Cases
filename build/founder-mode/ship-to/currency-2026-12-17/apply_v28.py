@@ -104,7 +104,7 @@ def bodies(att):
                   "The field is labelled \"Ship To\" and reads \"ST-D-4 Penticton job site\", with a down arrow at its right.",
                   "At the bottom right are a grey \"Cancel\" button and a blue \"Save\" button."],
                  ["A list opens under the field: first \"ST-D-4 Marine\" with grey \"This customer\" under it.",
-                  "Then the three saved addresses, each with a pencil icon at its right: \"ST-D-4 Calgary Yard\" with grey \"Calgary, AB · GST (5%)\", \"ST-D-4 Kelowna Yard\" with grey \"Kelowna, BC · HST BC (12%)\" and \"ST-D-4 Penticton job site\" with grey \"Penticton, BC · HST BC (12%)\".",
+                  "Then the saved addresses A to Z, each with a pencil icon at its right: \"ST-D-4 Calgary Yard\" with grey \"Calgary, AB · GST (5%)\", \"ST-D-4 Kelowna Yard\" with grey \"Kelowna, BC · HST BC (12%)\" and \"ST-D-4 Penticton job site\" with grey \"Penticton, BC · HST BC (12%)\".",
                   "\"ST-D-4 Penticton job site\" has a blue check mark at its left, blue text and a light-blue background.",
                   "A thin divider line, then \"+ Add Address\" as the last row."]], AUTO_NA))
     B[10005554] = dict(
