@@ -11,7 +11,16 @@ export async function call(s: Session, path: string, body?: unknown, method?: st
   const m = method || (body === undefined ? 'GET' : 'POST');
   const headers: Record<string, string> = { Accept: 'application/json', 'x-location-id': loc || process.env.BT_WORKPLACE_ID || '' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  const r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true });
+  // 17 Dec 2026 (hand-over proof h2, 10000728): one Staging read never answered (work-orders/view, 60 s). A READ (GET) that times out or gets a
+  // 502/503/504 is asked again, at most twice; a WRITE is never repeated (it may have landed — the test would then make a second record).
+  let r: Awaited<ReturnType<typeof s.ctx.request.fetch>>;
+  for (let i = 0; ; i++) {
+    try {
+      r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: m === 'GET' ? 30_000 : 60_000 });
+      if (m === 'GET' && i < 2 && [502, 503, 504].includes(r.status())) { console.log(`GET ${path}: HTTP ${r.status()} — asking again (${i + 2}/3)`); continue; }
+      break;
+    } catch (e) { if (m !== 'GET' || i >= 2 || !/Timeout/i.test(String(e))) throw e; console.log(`GET ${path}: no answer in 30 s — asking again (${i + 2}/3)`); }
+  }
   const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); }
   return { status: r.status(), j };
 }

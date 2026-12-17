@@ -7,13 +7,36 @@ export const norm = (t: string | null | undefined) => (t || '').replace(/\s+/g, 
 /** 17 Dec 2026 (hand-over): wait for the screen, not the clock — the card's own "Contacts" counter label is on every customer page (computer and phone),
  *  then up to 3 s of network quiet. Replaces a fixed 3.5 s pause (91 uses). */
 export async function settle(page: Page, ms = 3000) { await page.waitForLoadState('networkidle', { timeout: ms }).catch(() => {}); }
-export async function openCustomer(page: Page, id: string) { await page.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Contacts', { exact: true }).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page); }
+/** The app's own "could not load" states (seen on Staging 17 Dec 2026, proof h2: 10000732 "This section could not load…" with a "Reload" button). */
+export const loadError = (page: Page) => page.getByText(/This section could not load|Part of the page failed to load/).first();
+/** 17 Dec 2026 (hand-over proof h2): Staging sometimes leaves a page half-loaded — a request that never answers (10005341: customer page with no
+ *  name, no top menu, empty Payments tab), the app's "This section could not load" screen (10000732), or a work order page that gives up and lands
+ *  on the Work Orders list (10000793, trace: work-orders/view never answered at 21:18:26, list at 21:18:55). Open the address, wait for `ready`;
+ *  a miss or a load-error screen ⇒ open the SAME address again, at most twice more. A real fault still fails: the third miss throws. */
+export async function gotoReady(page: Page, url: string, ready: import('playwright/test').Locator, what: string, ms = 30_000) {
+  for (let i = 0; ; i++) {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const ok = await ready.waitFor({ state: 'visible', timeout: ms }).then(() => true, () => false);
+    const err = await loadError(page).isVisible().catch(() => false);
+    const onUrl = page.url().includes(url.split('?')[0].replace(/\/$/, '').split('/').pop()!);   // the record id is still in the address
+    if (ok && !err && onUrl) return;
+    if (i >= 2) { await ready.waitFor({ state: 'visible', timeout: 1_000 }); if (err) throw new Error(`${what}: the app shows "could not load" after 3 tries`); if (!onUrl) throw new Error(`${what}: the app left the page for ${page.url()} after 3 tries`); return; }
+    console.log(`${what}: not loaded (shown=${ok} loadError=${err} url=${page.url()}) — opening it again (${i + 2}/3)`);
+  }
+}
+export async function openCustomer(page: Page, id: string) {
+  await gotoReady(page, `${APP}/customers/${id}`, page.getByText('Contacts', { exact: true }).first(), `openCustomer ${id}`);
+  // (h2, 10005341) "Contacts" shows before the customer's data: the tabs get their counts ("Contacts (1)") only once it has loaded. Wait for that
+  // too (soft — up to 30 s more; a page without a count simply goes on as before).
+  await page.locator('[role=tab], .q-tab').filter({ hasText: /^\s*Contacts\s*\(\d+\)/ }).first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {});
+  await settle(page);
+}
 /** Open a work order / part sale page; a job with no lines pops a "New Line" window — closed. */
 const autoNewLine = new WeakMap<Page, import('playwright/test').Locator>();
 /** Stop openJob()'s automatic closing of the "New Line" window — call it before opening "New Line" on purpose. */
 export async function stopAutoNewLine(page: Page) { const l = autoNewLine.get(page); if (l) { autoNewLine.delete(page); await page.removeLocatorHandler(l).catch(() => {}); } }
 export async function openJob(page: Page, id: string, partSale = false) {
-  await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' });
+
   // 17 Dec 2026 (hand-over): wait for the job card itself (the Bill To field, or the phone's details toggle), then for network quiet, then give the
   // "New Line" window up to 2.5 s to pop on an empty job — replaces a fixed 4 s pause (127 uses).
   // 17 Dec 2026 (hand-over proof h1b, 10000826-829): an Internal or No Charge work order has NO Bill To field by design, so the card's own heading
@@ -22,10 +45,8 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // (fix2, same day) Visible-only: an Internal job keeps a HIDDEN Bill To element earlier in the page, and .first() of the plain union locked onto it.
   // The heading is <h6 data-test-id=text_wo_number> (trace of 10000826 on v26.50.3-d33536d).
   const card = woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('[data-test-id=text_wo_number], main h6')).filter({ visible: true }).first();
-  if (!(await card.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true, () => false))) {
-    console.log(`openJob ${id}: card not shown after 30 s — reloading once`); await page.reload({ waitUntil: 'domcontentloaded' });
-    await card.waitFor({ state: 'visible', timeout: 30_000 });
-  }
+  // (h2, same day) the single reload became gotoReady(): up to three opens of the same address, also when the app lands on the list or shows "could not load".
+  await gotoReady(page, `${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, card, `openJob ${id}`);
   // The heading can show before the Bill To field: on a billable job give the field up to 10 s more (an Internal / No Charge job just spends the 10 s).
   await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
   await settle(page);

@@ -7,7 +7,7 @@
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow , hideAccountingHub } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow , hideAccountingHub, settle } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -15,7 +15,7 @@ import type { Page } from 'playwright/test';
 async function exemptCustomer(s: any, name: string) { const id = await customer(s, name, null, { shop_supplies_charge: 0 }); await setCustomer(s, id, name, { shop_supplies_charge: 0 }, EXEMPT); return id; }
 /** A work order for `cid` billed to `payer`, invoiced today for exactly `amt` (tax Exempt customer, one fixed line). */
 async function invoicedFor(s: any, cid: string, payer: string | null, amt: string) { const w = await workOrder(s, cid, 'BT-S10 Unit'); if (payer) await billTo(s, w.id, payer); await fixedLine(s, w.id, amt); await completeLines(s, w.id); await invoiceExact(s, w.id, amt); return { id: w.id, number: (await view(s, w.id)).display_number }; }
-async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(4000); }
+async function tab(page: Page, id: string, t: string) { await openCustomer(page, id); await page.locator('.q-tab, [role=tab]').filter({ hasText: new RegExp('^\\s*' + t) }).first().click(); await page.waitForTimeout(2000); await settle(page, 15_000); }   // (h2) network quiet up to 15 s, not a fixed 4 s
 // headings carry the sort icon's ligature word ("No. arrow_drop_up", run62/ev/296750) — strip it before comparing
 const heads = (page: Page) => page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, '').replace(/\s+/g, ' ').trim()));
 /** A/R Aging Summary: narrow to customers with the report's own Customer filter (the list is long; a search box is not there). */

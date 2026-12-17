@@ -11,7 +11,12 @@ export const test = base.extend<{ page: import('playwright/test').Page }, { s: S
   // Playwright then starts a fresh worker (sign-in) for it. Section 08 needs a location that remits to ANOTHER location (PRD v36 S8-R5: a location
   // set to "To this address" prints no Remit Payment To box), and Staging's home location remits to itself.
   workplace: [undefined, { scope: 'worker', option: true }],
-  s: [async ({ workplace }, use) => { if (workplace) process.env.BT_WORKPLACE = workplace; const s = await boot('/customers'); (s as any).adminPerms = await perms(s); await use(s); await s.browser.close(); }, { scope: 'worker' }],
+  s: [async ({ workplace }, use) => { if (workplace) process.env.BT_WORKPLACE = workplace; const s = await boot('/customers'); (s as any).adminPerms = await perms(s);
+    // 17 Dec 2026 (hand-over proof h2, 10000732): Staging can answer a page with the app's own "This section could not load … Reload" screen. Whenever
+    // that screen is up before a test's next action or check, reload the page (the address keeps the tab, e.g. …/finance) and go on.
+    await s.page.addLocatorHandler(s.page.getByText(/This section could not load|Part of the page failed to load/).first(), async () => {
+      console.log(`load-error guard: "could not load" on ${s.page.url()} — reloading`); await s.page.reload({ waitUntil: 'domcontentloaded' }); await s.page.waitForTimeout(3000); });
+    await use(s); await s.browser.close(); }, { scope: 'worker' }],
   // Guard (15 Dec 2026): a restricted-role test that died mid-way could leave the shared sign-in SWITCHED to that user, and every later test then
   // ran as them (all of section 12 failed that way). Each test starts by checking the admin's permission count and switches back if it dropped.
   page: async ({ s }, use) => { const want = (s as any).adminPerms || 0; if (want && (await perms(s)) < want) { await call(s, '/api/exit-switch-user', {}); if ((await perms(s)) < want) throw new Error('the shared sign-in is switched to another user and could not be switched back'); }

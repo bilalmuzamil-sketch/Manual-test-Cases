@@ -1,7 +1,7 @@
 #!/bin/bash
 # proof.sh — 17 Dec 2026: one proof pass of the Mudassir hand-over set on Staging (our own runner; Mudassir uses `npm run handover`).
 # Usage: handover/proof.sh <pass-name> [headed|-] [test files…]   e.g. h1, h2, h3, headed; extra args narrow the pass to those files.
-# Run it detached (setsid nohup … &) — a full pass takes ~3 h and a tool time limit must not kill it. Raw results stay in /tmp (they can hold page text); the committed
+# Run it detached (setsid nohup … &) — a full pass takes ~3–3.5 h (limit 5 h; 10000 s cut h1 and h2 short) and a tool time limit must not kill it. Raw results stay in /tmp (they can hold page text); the committed
 # summary is handover/PROOF.md (proof_summary.py). Waits for any other Staging browser job first (one sign-in, one job at a time).
 cd "$(dirname "$0")/.."
 P=$1; H=$2; shift; [ $# -gt 0 ] && shift
@@ -13,6 +13,6 @@ export BT_PUBLIC_API_KEY=${BT_PUBLIC_API_KEY:-$(cat /tmp/svapi/staging-key 2>/de
 mkdir -p /tmp/claude-0/proof; export PLAYWRIGHT_JSON_OUTPUT_FILE=/tmp/claude-0/proof/$P.json
 echo "PROOF-$P-START $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
 if [ "$H" = headed ]; then RUN="xvfb-run -a npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0 --headed"; else RUN="npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0"; fi
-timeout 10000 $RUN --output=/tmp/claude-0/out/proof-$P --reporter=line,json "$@" > /tmp/claude-0/proof/$P.log 2>&1
+timeout 18000 $RUN --output=/tmp/claude-0/out/proof-$P --reporter=line,json "$@" > /tmp/claude-0/proof/$P.log 2>&1
 echo "proof-$P done $(date -u +%H:%M) $(grep -aoE '[0-9]+ (passed|failed|flaky|skipped|did not run)' /tmp/claude-0/proof/$P.log | tr '\n' ' ')" >> /tmp/claude-0/stg.status
 python3 handover/proof_summary.py
