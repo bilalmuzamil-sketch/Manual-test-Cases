@@ -8,6 +8,8 @@ P=$1; H=$2; shift; [ $# -gt 0 ] && shift
 while pgrep -f "playwright test" >/dev/null; do sleep 30; done
 export BT_APP=https://app.staging.shopview.com BT_WORKPLACE="Staging Lethbridge" BT_DPR=2 BT_API_CHANGELOG=/tmp/claude-0/bt-docs/changelog.md
 source /tmp/claude-0/portal-stg-run.env; unset BT_ONEOFFS; export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/staging-sso.txt)
+# The Public API tests (file 19) need the organisation key; on this machine it sits in /tmp/svapi/staging-key (never in the repo — Rule 82).
+export BT_PUBLIC_API_KEY=${BT_PUBLIC_API_KEY:-$(cat /tmp/svapi/staging-key 2>/dev/null)}
 mkdir -p /tmp/claude-0/proof; export PLAYWRIGHT_JSON_OUTPUT_FILE=/tmp/claude-0/proof/$P.json
 echo "PROOF-$P-START $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
 if [ "$H" = headed ]; then RUN="xvfb-run -a npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0 --headed"; else RUN="npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0"; fi

@@ -65,6 +65,8 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
       const esc = B.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); await page.locator('.q-menu:visible').last().getByText(new RegExp('^\\s*' + esc + '\\s*$')).first().click(); await page.waitForTimeout(6000);
       await expect(page.getByRole('button', { name: 'Profile' }).first(), 'the top bar now shows Location B').toContainText(B.name);
       await page.goto(`${APP}/customers/vehicle/${H.a.vehicle_id}/work-orders?companyId=${o}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await stepShot(page, 5);   // step 5
+      // 17 Dec 2026 (hand-over proof h1b): the list can take longer than the fixed 6 s after a location switch (rows were still empty) — poll for it.
+      await expect.poll(async () => (await rows(page)).join(' '), { timeout: 30_000, message: 'Location B work order listed' }).toContain(w3.number);
       r = await rows(page); expect(r.join(' ')).toContain(w3.number); expect(r.join(' ')).not.toContain(H.w1.number); expect(r.join(' ')).not.toContain(H.w2.number);
     } finally { await call(s, '/api/iam/change-location', { workplace_id: home, workplace_timezone: 'America/Chicago' }, 'POST', home); }
   });

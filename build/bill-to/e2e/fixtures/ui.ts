@@ -16,7 +16,17 @@ export async function openJob(page: Page, id: string, partSale = false) {
   await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' });
   // 17 Dec 2026 (hand-over): wait for the job card itself (the Bill To field, or the phone's details toggle), then for network quiet, then give the
   // "New Line" window up to 2.5 s to pop on an empty job — replaces a fixed 4 s pause (127 uses).
-  await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page);
+  // 17 Dec 2026 (hand-over proof h1b, 10000826-829): an Internal or No Charge work order has NO Bill To field by design, so the card's own heading
+  // (the work order number, an <h6> in main) also counts as "loaded". A page still on its loading spinner after 30 s is reloaded ONCE (10000786:
+  // Staging left the spinner up past 30 s on one visit); a second miss fails the test as before.
+  const card = woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('main h6')).first();
+  if (!(await card.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true, () => false))) {
+    console.log(`openJob ${id}: card not shown after 30 s — reloading once`); await page.reload({ waitUntil: 'domcontentloaded' });
+    await card.waitFor({ state: 'visible', timeout: 30_000 });
+  }
+  // The heading can show before the Bill To field: on a billable job give the field up to 10 s more (an Internal / No Charge job just spends the 10 s).
+  await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
+  await settle(page);
   // 17 Dec 2026 (hand-over proof h1, 10000689): the "New Line" window can pop LATER than any fixed wait and then covers the next click. A locator
   // handler closes it whenever it shows up before this test's next action or assertion (once). A test that opens "New Line" on purpose calls
   // stopAutoNewLine(page) first.
