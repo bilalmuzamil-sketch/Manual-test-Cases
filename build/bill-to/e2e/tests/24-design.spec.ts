@@ -236,7 +236,7 @@ test.describe('24 · Design — how it looks', () => {
   });
 
   test('10005377 · Design: New Work Order window has no Bill To (design) @c10005377', async ({ s, page }) => {
-    const B = nm('BT-D-23 Branch'); const b = await customer(s, B, await customer(s, nm('BT-D-23 Payer')));
+    const B = nm('BT-D-23 Branch'); const b = await customer(s, B, await customer(s, nm('BT-D-23 Payer'))); await contact(s, b);   // Staging 17 Dec: the New Work Order customer list shows only customers that have a contact
     await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000); await page.locator('[data-test-id=button_new_work_order]').first().click(); await page.waitForTimeout(2000); await stepShot(page, 1);   // step 1
     const d = dlg(page); for (const w of ['Customer', 'Asset']) await expect(d.locator('label').filter({ hasText: new RegExp('^\\s*' + w) }).first()).toBeVisible(); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible();
     const cf = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await cf.click(); await page.waitForTimeout(1200); let pick = B; for (let i = 0; i < 4; i++) { await cf.locator('input').fill(''); await cf.locator('input').fill(B); await page.waitForTimeout(3000); if (await items(page).filter({ hasText: B }).count()) break; }

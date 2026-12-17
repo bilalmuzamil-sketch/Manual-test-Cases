@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:40 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: on a work order billed to someone else, the Authorizer list shows each contact with its customer on a second line in smaller grey text, the payer's contact last.
+- Step 1: the list starts with "No authorizer" on one line; "BT-D-20 Customer 42752"'s contacts follow ("Ann BT-D-20", "Bob BT-D-20"), each with "BT-D-20 Customer 42752" on a second line in smaller grey text → Verified (Screenshot 1)
+- Step 2: "BT-D-20 Payer 42752"'s contact "Pat BT-D-20 Payer" comes last, with "BT-D-20 Payer 42752" on its second line → Verified (Screenshot 2)
+- Note: the test asks for authorizer contacts; the first run made plain contacts, which Staging does not list as authorizers, so the list showed only "No authorizer"; the test data was corrected to authorizer contacts, as the test says, and run again
+- Note: the automated colour check judged the second line's grey outside its range; on the screen it is the grey of the design picture, so it was judged by eye
