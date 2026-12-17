@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:30 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: an asset's Work Orders tab lists both owners' work orders, and its toolbar reads Search, Status, the building-icon chip "Customer: All customers" with a down arrow, then New, on one line.
+- Step 1: the Work Orders tab of "BT-D-57 Unit" lists both owners' work orders, oldest first (S3-44532 for "BT-D-57 Earlier Owner 72803", then S3-44533 for "BT-D-57 Owner 72803"); the toolbar reads Search, Status, a chip with a building icon reading "Customer: All customers" with a down arrow, then New at the right edge, on one line, as in the picture → Verified (Screenshot 1)
+- Step 2: in a window 1536 pixels wide the toolbar stays on one line and nothing wraps → Verified (Screenshot 2)
+- Note: first run at 12:5x stopped on my own test script (it looked for a search box; on Staging "Search" is a button that opens one); fixed and run again at 13:30

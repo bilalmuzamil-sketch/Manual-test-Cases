@@ -62,6 +62,9 @@ export async function saveCustomerWindow(page: Page) {
  *  "blocked because this transaction is linked to other accounting activity"). Nothing shared changes — never switch the org feature off.
  *  Call BEFORE the first page.goto of the test. */
 export async function hideAccountingHub(page: Page) {
+  // Staging build v26.50.3-d33536d (17 Dec): the feature list alone no longer stops the invoice menu asking Accounting Hub whether Reverse is
+  // blocked, so the same browser-only hide also answers that one question as a company without Accounting Hub would get it (nothing shared changes).
+  await page.context().route(/\/api\/accounting-restrictions\//, (r) => r.fulfill({ status: 403, contentType: 'application/json', body: '{"message":"hidden in this test browser"}' }));
   await page.context().addInitScript(() => { try { const k = 'organization_features'; const drop = (a: any[]) => a.filter((x) => String(x?.name || x).toLowerCase() !== 'accounting');
     const v = JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify(drop(Array.isArray(v) ? v : [])));
     const set = Storage.prototype.setItem; Storage.prototype.setItem = function (key: string, val: string) { if (key === k) { try { const a = JSON.parse(val); if (Array.isArray(a)) val = JSON.stringify(drop(a)); } catch (e) { /* keep */ } } return set.call(this, key, val); }; } catch (e) { /* storage blocked */ } });

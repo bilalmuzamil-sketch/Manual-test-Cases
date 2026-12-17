@@ -443,6 +443,7 @@ test.describe('24 · Design — how it looks', () => {
     const P = nm('BT-D-48 Payer'); const p = await customer(s, P); const j1 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer')), p), j2 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer Two')), p);
     await invTab(page, p); for (const j of [j1, j2]) { const r = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first(); await r.hover(); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); }   // step 1
     await expect(page.locator('main')).toContainText(/Totals selected/i); const np = page.locator('button:visible').filter({ hasText: /New Payment/i }).first(); expect(isBlue(await rgb(np, 'background-color')), 'solid blue').toBeTruthy();
+    await stepShot(page, 1);   // 17 Dec: step 1 was never pictured
     await np.click(); await page.waitForTimeout(3000); const d = dlg(page); await stepShot(page, 2);                                                                    // step 2
     const hs = (await d.locator('thead th').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))).filter(Boolean); expect(hs).toEqual(['No.', 'Date', 'Due', 'Balance', 'Payment']);
     for (const j of [j1, j2]) await expect(d).toContainText(j.number); await expect(d).toContainText('$200.00');

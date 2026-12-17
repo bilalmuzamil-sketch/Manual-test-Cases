@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:37 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: on the modern invoice, each address box keeps the province and the postal code together on one line with no comma before the postal code.
+- Step 1: the Finance tab of work order S3-44539 shows the invoice → Verified (Screenshot 1)
+- Step 2: the printed CUSTOMER box reads "Walshhaven, British Columbia P5H 7C4" and the BILL TO box "North Walterberg, Yukon E1P 1X4": in both, the province and the postal code sit together on one line with no comma before the postal code → Verified (Screenshot 2)
+- Note: the test words the city on its own line ("Walshhaven,") with the province and postal code on the next; on Staging the whole line fits in the box, so it does not wrap at all; PRD v36 S8-R3a asks only that "the province or state and the postal or ZIP code stay together on one line; a long address wraps before them, never inside them", which holds; the two-line split the test describes is stricter than that sentence, so it is a note, not a fail
+- Note: first run stopped on my own PDF reading (non-breaking spaces); fixed and run again
+- Note: this result replaces the one posted a minute earlier for this test, whose note gave a reason for the QA site's two-line split that was not checked.
