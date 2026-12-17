@@ -5,8 +5,9 @@
 import { qbStart } from '../credit-terms/run66/qblib.mjs'; import fs from 'fs';
 const HOST = 'https://sandbox.qbo.intuit.com';
 export const CUST_INPUT = 'input[aria-label*="ustomer" i], [data-automation-id*="ustomer" i] input, [data-testid*="ustomer" i] input';
-export async function qb(OUT, PICK = 'QA 1 CA') { // OUT may be replaced per test by setNumbering(u)
-  process.env.ALLOWSIGNIN = '1'; const q = await qbStart(OUT, 'billto-qa-1-ca'); const p = q.page; let n = 0;
+// 17 Dec 2026: WHICH = the saved Intuit session name (/tmp/intuit/qb-<WHICH>.json), default unchanged ('billto-qa-1-ca'); env QBWHICH / QBPICK also work (Staging: 'stg-1217', 'STAGING Canada').
+export async function qb(OUT, PICK = process.env.QBPICK || 'QA 1 CA', WHICH = process.env.QBWHICH || 'billto-qa-1-ca') { // OUT may be replaced per test by setNumbering(u)
+  process.env.ALLOWSIGNIN = '1'; const q = await qbStart(OUT, WHICH); const p = q.page; let n = 0;
   // shot(tag): picture in OUT. With setNumbering(u) (a btui test) the picture takes the test's next Screenshot number and joins its marks.json
   // (marks: [{ text: string|RegExp, kind, label }] boxed at 1x) so annotate.py banners it; the file stays QB-*.png (git-ignored, TMS only).
   let U = null; const setNumbering = (ui) => { U = ui; OUT = ui.dirOf().replace(/\/$/, ''); };
