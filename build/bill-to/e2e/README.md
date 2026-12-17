@@ -108,3 +108,19 @@ fails for its own reasons is fixed or, after two attempts, dropped to a hand che
 His words: *"exclude it from playwrite automated script too while excluding the design and post release and Quick books and portal related tests and all those tests in which we required help from the developers"* ("it" = 10000673, the old paid work order).
 - The list is `handover-scope.csv` (made by `build/bill-to/report/handover_scope.py` from the live run-62 list): **258 tests in the hand-over suite, 129 left out** — 85 design · 18 post-release (release-day) · 14 Customer portal · 11 QuickBooks · 1 that needed a developer (10000673; 10006522 also needs one and is in the portal group). Developer help was found by scanning every run-62 result comment for "developer"/"Dipesh"; the three AccountingHub tests only quote a developer's explanation of a sync delay and stay in.
 - The left-out tests' spec files stay in this folder (Rule 115); the hand-over run simply does not select them.
+
+### Running the hand-over set (17 Dec 2026)
+
+```bash
+npm run handover            # the hand-over set only, headless (251 tests in 20 files)
+npm run handover:headed     # the same with the browser on screen
+```
+
+- `playwright.handover.config.ts` selects the cases in `handover/handover-cases.txt` (no shell variables, so it runs the same on Windows, macOS, Linux and CI).
+- **7 of the 258 hand-over cases are not in this set yet**: they need data the product cannot make on demand or a special location setup.
+  They stay hand checks for now: 10000959 (invoice from before the Bill To release), 10000887 (imported historical invoice),
+  10005314 (work order made from a due maintenance service — written as a one-off Staging check, `tests/zz-stg-old.spec.ts`),
+  10000935 (batch invoice from AccountingHub), 10005339 / 10005478 / 10005479 (need a location with a specific Remit To setup).
+- Extra evidence files (PDFs, notes) go to `test-results/evidence/` unless `BT_EVDIR` names another folder.
+- The `zz-*` files are our own one-off Staging checks; they are skipped unless `BT_ONEOFFS=1`.
+- How steady it is: `handover/PROOF.md` — the whole set run three times headless and once headed on Staging, every test's result per run.

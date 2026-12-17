@@ -8,7 +8,9 @@
     "login": "tsx login.ts",
     "test": "playwright test --workers=1",
     "list": "playwright test --list",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "handover": "playwright test -c playwright.handover.config.ts --workers=1",
+    "handover:headed": "playwright test -c playwright.handover.config.ts --workers=1 --headed"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

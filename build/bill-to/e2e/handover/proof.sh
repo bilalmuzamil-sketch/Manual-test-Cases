@@ -1,0 +1,15 @@
+#!/bin/bash
+# proof.sh — 17 Dec 2026: one proof pass of the Mudassir hand-over set on Staging (our own runner; Mudassir uses `npm run handover`).
+# Usage: handover/proof.sh <pass-name> [headed]   e.g. h1, h2, h3, headed. Raw results stay in /tmp (they can hold page text); the committed
+# summary is handover/PROOF.md (proof_summary.py). Waits for any other Staging browser job first (one sign-in, one job at a time).
+cd "$(dirname "$0")/.."
+P=$1; H=$2
+while pgrep -f "playwright test" >/dev/null; do sleep 30; done
+export BT_APP=https://app.staging.shopview.com BT_WORKPLACE="Staging Lethbridge" BT_DPR=2 BT_API_CHANGELOG=/tmp/claude-0/bt-docs/changelog.md
+source /tmp/claude-0/portal-stg-run.env; unset BT_ONEOFFS; export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/staging-sso.txt)
+mkdir -p /tmp/claude-0/proof; export PLAYWRIGHT_JSON_OUTPUT_FILE=/tmp/claude-0/proof/$P.json
+echo "PROOF-$P-START $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
+if [ "$H" = headed ]; then RUN="xvfb-run -a npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0 --headed"; else RUN="npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0"; fi
+timeout 10000 $RUN --output=/tmp/claude-0/out/proof-$P --reporter=line,json > /tmp/claude-0/proof/$P.log 2>&1
+echo "proof-$P done $(date -u +%H:%M) $(grep -aoE '[0-9]+ (passed|failed|flaky|skipped|did not run)' /tmp/claude-0/proof/$P.log | tr '\n' ' ')" >> /tmp/claude-0/stg.status
+python3 handover/proof_summary.py
