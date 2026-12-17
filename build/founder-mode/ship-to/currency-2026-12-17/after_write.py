@@ -8,6 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APPLY = os.environ.get('APPLY') == '1'
 res = json.load(open(os.path.join(HERE, 'apply-result-2026-12-17.json')))
 NEW = res['new']['id']; IDS = [int(k) for k in res['cases']]
+if os.path.exists(os.path.join(HERE, 'apply-pictures-result-2026-12-17.json')):
+    IDS += [int(k) for k in json.load(open(os.path.join(HERE, 'apply-pictures-result-2026-12-17.json')))]
 t = TMS(log_path=os.path.join(HERE, 'ops-2026-12-17.jsonl'))
 items = t.get_all('/runs/70/items')
 byc = {it.get('case_id'): it for it in items}
