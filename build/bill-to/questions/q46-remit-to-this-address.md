@@ -1,4 +1,4 @@
-# Question 46 for Chris (DRAFT, 17 Dec 2026, not yet in the sheet)
+# Question 46 for Chris — ADDED to the sheet 17 Dec 2026 (row 55, header row 54, Coral; QA lead: "Yes, add question 46 to Chris's sheet")
 
 Sheet: "Bill To – questions for Chris Ward" — row 54 = dated header, row 55 = the question (columns # · Topic · Question for you · What we know today · Your answer · Where we found it).
 
