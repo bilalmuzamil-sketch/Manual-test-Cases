@@ -701,3 +701,8 @@ PRODUCTION; check the production build first.
 
 
 > **Rule 143 (2026-11-18):** before any ticket, any ask or any Failed result that rests on a comparison (staging vs production, after vs before a release), fill `COMPARISON.json` and run `python3 build/testing-tools/comparison_gate.py --check <dir>` — exit 0 or it does not go out. Full text: `build/rules/RULES-61-ONWARD.md` rule 143.
+
+## Rule 167 (QA lead 2026-12-17) — testing status pages: automatic, hourly 7 AM–10 PM his time, Monday–Friday, until done
+- When testing of a NEW suite starts on a QA site → create its QA-site status page (style https://claude.ai/artifact/UVnj6Ek1Azt5aZ9RN2w1oD, build from `build/bill-to/report/pages/`); when it starts on Staging → a separate Staging page (style https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA). Give him both links.
+- For each page: one scheduled task bound to the working session, `CRON_TZ=Asia/Karachi 58 6-21 * * 1-5`, prompt = the refresh recipe + "delete this task when the testing is complete". No weekend refresh. Silent refresh. Delete the task when that page's testing is complete and say so.
+- Full text: `build/rules/RULES-61-ONWARD.md` rule 167.

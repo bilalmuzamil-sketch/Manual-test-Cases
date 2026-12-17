@@ -2,7 +2,7 @@
 (index.html → /js/index.<hash>.js → chunk names found inside fetched chunks, repeated until nothing new), so a control/route can be found with grep.
 Usage: /usr/bin/python3 fetch_chunks.py [site]   then   grep -l "<text>" /tmp/claude-0/qb1js/*.js"""
 import re, sys, os, subprocess, concurrent.futures as cf
-SITE = sys.argv[1] if len(sys.argv) > 1 else 'https://qb1.qa.shopview.com'; OUT = '/tmp/claude-0/qb1js'; os.makedirs(OUT, exist_ok=True)
+SITE = sys.argv[1] if len(sys.argv) > 1 else 'https://qb1.qa.shopview.com'; OUT = os.environ.get('OUTJS', '/tmp/claude-0/qb1js'); os.makedirs(OUT, exist_ok=True)
 def get(u): return subprocess.run(['curl', '-s', '--max-time', '30', '--cacert', '/root/.ccr/ca-bundle.crt', u], capture_output=True, text=True).stdout
 html = get(SITE + '/'); seen = set(); todo = set(re.findall(r'/(?:js|assets)/[\w.\-]+\.js', html))
 for rnd in range(8):

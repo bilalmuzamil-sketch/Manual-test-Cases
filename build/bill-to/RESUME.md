@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW — 17 Dec 11:20 UTC
+- Passed + posted today since 10:15: 296803, 587673 (invoice emails), 296730, 296739, 309184, 309185 (Remit To), 296846, 296857 (release-day / imported), 296705, 296642 (old invoice phone, maintenance). Staging: 354 Passed / 33 left.
+- 296631 waits on W4 (old paid-then-Complete record; ask Dipesh?). 296729 waits on Chris Q46 (W2).
+- Left: 587677 (deposit check can't reach ShopView), 296631, 296729, 30 design tests (judge from pictures) — then the Playwright hand-over to Mudassir (QUEUED NEXT).
+- Rule 167: status page refreshed hourly by trig_018JN5Y9Axdt5NM7L9q1iK7z (Mon–Fri 7–22 Karachi); delete it when Staging testing is complete.
+
 ## NOW — 17 Dec 10:15 UTC
 - Refund tests 614204/614205/614206 Passed and posted (TMS 105264-6). Live: 334 Passed / 53 not run of 387.
 - Status page refreshed 10:07 (progress v33, staging v38).

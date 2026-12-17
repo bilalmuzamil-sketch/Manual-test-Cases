@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a - 17 Dec 2026, about 11:10 UTC, run by the automated test at Staging Lethbridge - 4310.
+- What the test checks holds: a work order made from a due maintenance service starts billed to the customer's saved "Bill Invoices To".
+- Setup: "BT-S3-21 Branch 2689" with "Bill Invoices To" saved as "BT-S3-21 Payer 2689"; its asset "BT-S3-21 Unit 2689" enrolled in maintenance schedule "ZZ BT Schedule" (service "ZZ BT Service", every 1 month) and marked done on 10/01/2026, so the service reads Overdue (due Nov 1, 2026).
+- Step 1: From the asset's Maintenance tab, the service row's menu → "Create work order" opens a new work order (S3-44469) for "BT-S3-21 Branch 2689". → Verified (Screenshots 1, 2 and 3)
+- Step 2: The new work order's Customer card "Bill To" field reads "BT-S3-21 Payer 2689". → Verified (Screenshot 4)
