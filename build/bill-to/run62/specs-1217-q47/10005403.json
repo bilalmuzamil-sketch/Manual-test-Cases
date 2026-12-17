@@ -1,0 +1,35 @@
+{
+ "item": 296920,
+ "case": "10005403",
+ "status": "passed",
+ "again": true,
+ "against": "this test's expected results as reworded today on the QA lead's decision (17 Dec 2026)",
+ "when": "about 13:46 UTC",
+ "core": "the payer's New Customer Payment window lists invoices of different customers billed to it with the same columns as any customer's window, and no Customer column",
+ "steps": [
+  {
+   "n": 1,
+   "text": "with both invoices ticked, the Totals selected row shows and New Payment turns solid blue",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/stg43/24-design-24-\u00b7-Design-\u2014-ho-73799--the-payer-design-c10005403/step-1.png",
+   "banner": "both invoices ticked"
+  },
+  {
+   "n": 2,
+   "text": "the New Customer Payment window lists both invoices (S3-44545, S3-44546), with no Customer column, and the payment amount totals both balances ($232.06)",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/stg43/24-design-24-\u00b7-Design-\u2014-ho-73799--the-payer-design-c10005403/step-2.png",
+   "banner": "payer's window - both invoices, no Customer column"
+  },
+  {
+   "n": 3,
+   "text": "the same window for a customer that pays its own invoices shows the same columns (\"Invoice / Date / Location\", \"Balance\", \"Amount To Settle (Includes Credits)\")",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/stg39/24-design-24-\u00b7-Design-\u2014-ho-52c40-ng-customer-columns-paycols/step-1.png",
+   "banner": "self-paying customer's window - same columns"
+  }
+ ],
+ "notes": [
+  "this test was Failed earlier today only because separate work (Payment Links) changed the window's columns for every customer; on the QA lead's decision the step now compares with a self-paying customer's window instead of the older pictures."
+ ]
+}

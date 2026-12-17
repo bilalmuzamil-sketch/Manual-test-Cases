@@ -1,8 +1,5 @@
-Failed at Step 1 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 12:40 UTC, customer page in a browser window 390 pixels wide (a phone).
-- Fails against: Bill To PRD v35 (Confluence 1003585538), S1-R2: "Users who may set the default see "Change" beside the name; it opens the "Bill Invoices To" window." and the test's design picture for a phone, where the name and "Change" share one line (Screenshot 2).
-- **Step 1: under the bold "Bill Invoices To" label, "BT-D-16 Head Office 84937" is on one line and the blue "Change" is on the next line, not beside the name → Failed (Screenshot 1)**
-- Set up: a customer whose Bill Invoices To is another customer and who itself pays for one customer; open its page on a phone-sized window (390 pixels wide) and look at its card.
-- There is room for both on one line; the name is short.
-- What changed: on the QA site on 9 Dec 2026 the same test passed with the name and "Change" on one line.
-- Same fault as the phone test for a customer page without "Pays for" (run 62, test 296886).
-- Note: this result replaces the one posted a few minutes earlier for this test, which named the wrong build (v26.50.3-d69db05); the run was on v26.50.3-d33536d.
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 14:12 UTC, phone size (390 wide), run by the automated test (every step pictured), judged by hand against this test's expected results as reworded today (PRD v37 S1-R2, the Product Owner's answer to question 47).
+- What the test checks: on a phone, a payer's own page shows its own "Bill Invoices To" with "Change", and a "Pays for" counter.
+- Step 1: the card shows "Bill Invoices To" with "BT-D-16 Head Office" under it and a blue "Change" on its own line under the name → Verified (Screenshot 1)
+- Step 1: the counters show Contacts, Assets and "Pays for" with a blue 1 → Verified (Screenshot 2)
+- Note: the phone picture attached to the test still shows "Change" beside the name; the Product Owner said on 17 Dec 2026 that this picture is out of date and will be corrected.

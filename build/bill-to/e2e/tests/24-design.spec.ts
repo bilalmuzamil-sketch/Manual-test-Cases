@@ -173,8 +173,8 @@ test.describe('24 · Design — how it looks', () => {
       try { await q.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);                          // step 1
         const lab = q.getByText('Bill Invoices To', { exact: true }).first(), name = q.getByText(shown, { exact: true }).first(), ch = q.getByText('Change', { exact: true }).first();
         expect(await below(lab, q.getByText('IBS', { exact: true }).first()), 'under IBS').toBeTruthy(); expect(await weight(lab)).toBeGreaterThanOrEqual(600);
-        expect(await sameLine(name, ch), 'name and Change on one line').toBeTruthy(); expect(isBlue(await rgb(ch))).toBeTruthy();
-        if (cid === '10005370') { const pf = q.locator('text=/Pays for/').first(); await expect(pf).toBeVisible(); const n = pf.locator('xpath=..').locator('div, span').filter({ hasText: /^\s*1\s*$/ }).last(); expect(isBlue(await rgb(n)), 'blue 1').toBeTruthy(); }
+        expect(await below(ch, name), 'PRD v37 S1-R2: Change on its own line under the name').toBeTruthy(); expect(isBlue(await rgb(ch))).toBeTruthy(); await lab.scrollIntoViewIfNeeded(); await stepShot(q, 1);
+        if (cid === '10005370') { const pf = q.locator('text=/Pays for/').first(); await pf.scrollIntoViewIfNeeded(); await q.waitForTimeout(600); await stepShot(q, 2); await expect(pf).toBeVisible(); const n = pf.locator('xpath=..').locator('div, span').filter({ hasText: /^\s*1\s*$/ }).last(); expect(isBlue(await rgb(n)), 'blue 1').toBeTruthy(); }
       } finally { await ctx.close(); }
     });
   }
@@ -236,13 +236,20 @@ test.describe('24 · Design — how it looks', () => {
   });
 
   test('10005377 · Design: New Work Order window has no Bill To (design) @c10005377', async ({ s, page }) => {
-    const B = nm('BT-D-23 Branch'); const b = await customer(s, B, await customer(s, nm('BT-D-23 Payer'))); await (await import('../fixtures/api.js')).asset(s, b, 'BT-D-23 Unit');   // Staging 17 Dec: the New Work Order list shows only customers with a contact, and a customer with no asset opens "New Asset" at once — give it a contact + asset, as in the design picture
+    const B = nm('BT-D-23 Branch'), PN = nm('BT-D-23 Payer'); const pc = await customer(s, PN); const b = await customer(s, B, pc); const { asset } = await import('../fixtures/api.js'); await asset(s, b, 'BT-D-23 Unit'); await asset(s, pc, 'BT-D-23 Payer Unit');   // payer = a customer with no Bill Invoices To, for the comparison (QA lead 17 Dec, W7 = A)   // Staging 17 Dec: the New Work Order list shows only customers with a contact, and a customer with no asset opens "New Asset" at once — give it a contact + asset, as in the design picture
     await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000); await page.locator('[data-test-id=button_new_work_order]').first().click(); await page.waitForTimeout(2000); await stepShot(page, 1);   // step 1
     const d = dlg(page); for (const w of ['Customer', 'Asset']) await expect(d.locator('label').filter({ hasText: new RegExp('^\\s*' + w) }).first()).toBeVisible(); await expect(d.getByRole('button', { name: /^save$/i })).toBeVisible();
     const cf = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await cf.click(); await page.waitForTimeout(1200); let pick = B; for (let i = 0; i < 4; i++) { await cf.locator('input').fill(''); await cf.locator('input').fill(B); await page.waitForTimeout(3000); if (await items(page).filter({ hasText: B }).count()) break; }
     if (!(await items(page).filter({ hasText: B }).count())) { pick = 'BT-D-23 Branch'; await cf.locator('input').fill(''); await cf.locator('input').fill(pick); await page.waitForTimeout(3500); }   // Staging 17 Dec: the New Work Order search does not find a customer made a minute ago; an earlier run's BT-D-23 Branch (same set-up: a Bill To saved) is found
     console.log('NEWWO-PICK ' + ((await items(page).filter({ hasText: pick }).first().innerText().catch(() => '')) || 'none')); await items(page).filter({ hasText: pick }).first().click(); await page.waitForTimeout(2000); await stepShot(page, 2);   // step 2
     await expect(d.locator('label').filter({ hasText: /^\s*Bill To/ }), 'no Bill To field').toHaveCount(0); void b;
+    // Step 2 (reworded 17 Dec, QA lead W7 = A): the same fields as the window shows for a customer with no Bill Invoices To.
+    const labs = async () => (await d.locator('label:visible, .q-checkbox:visible, .q-toggle:visible').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim().split(' ')[0]).filter(Boolean).join('|');
+    const withBillTo = await labs(); await page.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000); await page.locator('[data-test-id=button_new_work_order]').first().click(); await page.waitForTimeout(2000);
+    const cf2 = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await cf2.click(); await page.waitForTimeout(1200);
+    for (let i = 0; i < 6; i++) { await cf2.locator('input').fill(''); await cf2.locator('input').fill(PN); await page.waitForTimeout(3000); if (await items(page).filter({ hasText: PN }).count()) break; }
+    await items(page).filter({ hasText: PN }).first().click(); await page.waitForTimeout(2000); await stepShot(page, 3);
+    const own = await labs(); console.log('NEWWO-FIELDS with-bill-to=' + withBillTo + ' own=' + own); expect(withBillTo, 'same fields as for a customer with no Bill Invoices To').toBe(own);
   });
 
   test('10005378 · Design: Work order on a phone shows Bill To under Authorizer (design) @c10005378', async ({ s }) => {

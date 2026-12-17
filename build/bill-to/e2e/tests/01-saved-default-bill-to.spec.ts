@@ -7,6 +7,7 @@
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, call, nm } from '../fixtures/api.js';
 import { asUser, go } from '../fixtures/roles.js';
+import { below } from '../fixtures/design.js';
 import { openCustomer, dlg, menuItems, bitLine, changeLink, paysFor, counters, mainText, woBillTo, pick, openJob, counterSale, norm } from '../fixtures/ui.js';
 
 test.describe('01 · Saved default Bill To on the customer page', () => {
@@ -17,6 +18,9 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     await openCustomer(page, b);
     // Step 1: "Bill Invoices To" with the payer and "Change"; the line sits under IBS, Contacts and Assets below it.
     await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible();
+    // PRD v37 S1-R2 (Chris, Q47, 17 Dec 2026): "Change" sits on its own line under the name, on a computer and on a phone.
+    expect(await below(changeLink(page), page.locator('main').getByText(payer, { exact: true }).first()), 'PRD v37 S1-R2: Change on its own line under the name').toBeTruthy();
+    await stepShot(page, 1);
     const yIbs = (await page.locator('text=IBS').first().boundingBox())!.y, yBit = (await bitLine(page).boundingBox())!.y, yCnt = (await counters(page).first().boundingBox())!.y;
     expect(yBit, '"Bill Invoices To" sits under IBS').toBeGreaterThan(yIbs); expect(yCnt, 'Contacts/Assets below it').toBeGreaterThan(yBit);
     // Step 2: the window — title, explanation line, field showing the payer, Cancel and Save.

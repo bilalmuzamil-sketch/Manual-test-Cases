@@ -1,8 +1,7 @@
-Failed at Step 2 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:53 UTC, Work Orders > Create Work Order, customer "BT-D-23 Branch 52791" (its Bill Invoices To is "BT-D-23 Payer").
-- Fails against: this test's own Step 2, "the window has the same fields and layout as in the attached pictures" (Screenshot 2).
-- **Step 2: with "BT-D-23 Branch 52791" picked, no Bill To field appears (what the test is about), but the window has a "No Charge" box beside "Asset Here?" that the design picture does not have → Failed (Screenshot 1)**
-- Set up: a customer with a saved Bill Invoices To and an asset; open Create Work Order and pick that customer.
-- Not caused by Bill To: "No Charge" is part of the New Work Order window for every customer on Staging today (separate work).
-- "View open work orders" does not show here because this new customer has no open work order: the window shows it only after an asset is chosen and the customer has open work orders (Staging app code, WorkOrderDialog, read 17 Dec).
-- What changed: on the QA site on 9 Dec the window had no "No Charge" box.
-- No ticket: the difference is not Bill To's; the QA lead is asked how this test should read.
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 14:14 UTC, run by the automated test (every step pictured), judged by hand against this test's expected results as reworded today on the QA lead's decision (17 Dec 2026).
+- What the test checks: the New Work Order window has no Bill To field and shows the same fields for a customer with a saved Bill Invoices To as for one without.
+- Step 1: the New Work Order window opens with Customer, Asset, Asset Here? and Save → Verified (Screenshot 1)
+- Step 2: with "BT-D-23 Branch 47883" (Bill Invoices To saved) picked, no Bill To field appears → Verified (Screenshot 2)
+- Step 3: with "BT-D-23 Payer 47883" (no Bill Invoices To) picked, the window shows the same fields: Customer, Asset, Asset Here?, No Charge and Save → Verified (Screenshot 3)
+- Note: this test was Failed earlier today only because separate work added a "No Charge" box to this window for every customer; on the QA lead's decision the step now compares with a customer that has no Bill Invoices To instead of the older pictures.
+- Note: "View open work orders" shows only once an asset is chosen and the customer has open work orders, so it is not in these pictures.

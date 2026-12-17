@@ -1,0 +1,28 @@
+{
+ "item": 296610,
+ "case": "10000626",
+ "status": "passed",
+ "again": true,
+ "against": "this test's expected results as reworded today (PRD v37 S1-R2, the Product Owner's answer to question 47)",
+ "when": "about 14:12 UTC",
+ "core": "a customer whose invoices go to another customer shows \"Bill Invoices To\" with that customer and \"Change\" on the customer page, and \"Change\" opens the \"Bill Invoices To\" window",
+ "steps": [
+  {
+   "n": 1,
+   "text": "the left card shows \"Bill Invoices To\" with \"BT-S1-1 Payer 25358\", \"Change\" on its own line under the name, the line under IBS and the Contacts and Assets counters below it",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/stg45/01-saved-default-bill-to-0-e2ee6-es-To-with-Change-c10000626/step-1.png",
+   "banner": "Change on its own line under the payer's name"
+  },
+  {
+   "n": 2,
+   "text": "the \"Bill Invoices To\" window opens with the line \"New work orders and part sales for BT-S1-1 Branch 25358 will be billed to this customer. Existing ones don't change.\", the field showing \"BT-S1-1 Payer 25358\", and Cancel and Save",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/stg45/01-saved-default-bill-to-0-e2ee6-es-To-with-Change-c10000626/test-finished-1.png",
+   "banner": "the Bill Invoices To window"
+  }
+ ],
+ "notes": [
+  "this test was Failed earlier today because it said \"Change\" sits beside the name; the Product Owner answered (question 47) that it sits on its own line under the name, as Staging shows, and the PRD now says so (v37), so the test was reworded and run again."
+ ]
+}

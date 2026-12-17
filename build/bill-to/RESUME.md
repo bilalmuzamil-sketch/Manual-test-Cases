@@ -1,5 +1,10 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec 14:25 UTC)
+- Staging testing COMPLETE: run 62 = 387/387 Passed on Staging (live, 14:18). Status page refreshed (staging v46 /_blob/194f6abe…, progress v41 /_blob/311d7670…). Hourly refresh task already deleted (Rule 167 stop condition).
+- Q47 (PRD v37) and W7 handled: 10000626/10005369/10005370/10005403/10005377 rewritten + Passed (TMS 105352–105356). Nothing open in WAITING-ON-QA-LEAD.md.
+- NEXT: Mudassir hand-over (task #22, `e2e/HANDOVER-PREP.md`): replace fixed pauses file by file (worst: 07, 10, 03, 05, 22, 11, 08), remove machine paths, prove each file 3x headless + 1x headed. Needs a NEW Staging sign-in — the current one ends ~14:34 UTC 17 Dec (ask with https://app.staging.shopview.com, Rule 138). Static work (pauses, paths, tsc) can go ahead without it.
+
 ## NOW — 17 Dec 14:00 UTC — every run-62 test has a Staging result: 382 Passed, 5 Failed (all waiting on a decision)
 - Failed, no ticket: 296610, 296886, 296887 ("Change" beside/under the name) → Chris question 47 (sheet row 56, W6); his answer = ticket (a) or Rule 153 rewrite (b). 296920 (payment window columns, Payment Links) + 296894 ("No Charge" box) → W7 to the QA lead (recommended: reword those steps under 114(c)).
 - Rewritten today under Rule 153: 10000926, 10005390, 10005397 (Q46, PRD v36 S8-R5), 10005405/06/08, 10000792, 10005481 (capitals decision 11 Dec). Before/after JSON in run62/rewrites-2026-12-17-q46 and -caps.

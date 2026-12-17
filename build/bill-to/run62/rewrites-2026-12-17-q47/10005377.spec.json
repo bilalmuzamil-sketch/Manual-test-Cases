@@ -1,0 +1,24 @@
+{
+ "preconditions": [
+  [
+   "Have a new customer for this test, &#34;BT-D-23 Payer&#34;.</li>",
+   "Have a new customer for this test, &#34;BT-D-23 Payer&#34;, with an asset (it has no Bill Invoices To of its own).</li>"
+  ]
+ ],
+ "steps": [
+  [
+   "<li>Pick &#34;BT-D-23 Branch&#34; in Customer.</li></ol>",
+   "<li>Pick &#34;BT-D-23 Branch&#34; in Customer.</li><li>Close the window, click &#34;Create Work Order&#34; again and pick &#34;BT-D-23 Payer&#34; in Customer.</li></ol>"
+  ]
+ ],
+ "expected": [
+  [
+   "No Bill To field appears; the window has the same fields and layout as in the attached pictures.</li></ul>",
+   "No Bill To field appears.</li></ul><p><strong>Step 3:</strong></p><ul><li>The window shows the same fields as in Step 2: a saved Bill Invoices To adds nothing to it and takes nothing away.</li></ul>"
+  ],
+  [
+   "<p>Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.</p>",
+   "<p>QA lead, 17 Dec 2026: separate work added a &#34;No Charge&#34; box to this window for every customer, so the attached pictures are older; this test checks only that a customer with a saved Bill Invoices To gets the same fields as one without, and no Bill To field.</p><p>Last checked against build v26.50.3-d33536d (Staging) on 12/17/2026.</p>"
+  ]
+ ]
+}

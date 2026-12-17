@@ -2,6 +2,7 @@
 Input: a JSON file {"item": 296872, "case": "10005355", "status": "passed|failed", "core": "<what the test checks, plain>",
  "steps": [{"n": 1, "text": "<what was seen>", "verdict": "Verified|Failed", "pic": "<png>", "banner": "<what the picture shows>"}],
  "notes": ["<plain note>", …], "when": "about 12:35 UTC"}
+Optional "against": what it was judged against (17 Dec: tests reworded under a ruling); "again": true re-posts over an earlier result (post_one --again).
 Pictures get banners "Screenshot k: Step n - <banner>" (annotate_v2.py, --scale 2) into ev/stg-design-1217/<case>/; the comment follows Rule 148
 ("Step N: … → Verified (Screenshot k)"); posting + read-back is post_one.py. Usage: /usr/bin/python3 design_post.py <spec.json> [--dry]"""
 import json, os, subprocess, sys
@@ -20,8 +21,8 @@ for st in S['steps']:
         seen[st['pic']] = k; pics.append(dst)
     lines.append(f"- Step {st['n']}: {st['text']} → {st['verdict']} (Screenshot {seen[st['pic']]})")
 head = ('Passed' if S['status'] == 'passed' else 'Failed at ' + ', '.join(f"Step {s['n']} (Screenshot {seen[s['pic']]})" for s in S['steps'] if s['verdict'] == 'Failed') + '.') + \
-       f" - Staging (app.staging.shopview.com), build {BUILD} - 17 Dec 2026, {S.get('when', '')}, run by the automated test (every step pictured), judged by hand against this test's own design pictures."
+       f" - Staging (app.staging.shopview.com), build {BUILD} - 17 Dec 2026, {S.get('when', '')}, run by the automated test (every step pictured), judged by hand against {S.get('against', "this test's own design pictures")}."
 body = '\n'.join([head, f"- What the test checks: {S['core']}."] + lines + [f"- Note: {n}" for n in S.get('notes', [])])
 txt = os.path.join(HERE, 'results/stg-1217', f"{S['item']}.txt"); open(txt, 'w').write(body + '\n'); print(body)
 if not DRY:
-    r = subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'post_one.py'), str(S['item']), S['status'], BUILD, txt] + pics, capture_output=True, text=True); print(r.stdout.strip() or r.stderr[-400:])
+    r = subprocess.run(['/usr/bin/python3', os.path.join(HERE, 'post_one.py'), str(S['item']), S['status'], BUILD, txt] + pics + (['--again'] if S.get('again') else []), capture_output=True, text=True); print(r.stdout.strip() or r.stderr[-400:])

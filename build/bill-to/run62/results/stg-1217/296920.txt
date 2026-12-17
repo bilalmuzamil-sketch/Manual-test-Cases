@@ -1,7 +1,6 @@
-Failed at Step 2 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:46 UTC, customer "BT-D-48 Payer 70257", Invoices tab, two invoices ticked.
-- Fails against: this test's own Step 2 and its design pictures, which list the window's columns as "No., Date, Due, Balance and Payment". The PRD does not describe this window's columns.
-- **Step 2: the New Customer Payment window lists both invoices (S3-44545, S3-44546) and totals both balances ($232.06), with no Customer column, but its columns read "Invoice / Date / Location", "Balance" and "Amount To Settle (Includes Credits)" → Failed (Screenshot 1)**
-- Set up: two invoices billed to the same payer for two different customers; tick both on the payer's Invoices tab, then New Payment.
-- Not caused by Bill To: the same window for a customer who pays its own invoices shows the same three columns (Screenshot 2). The window was changed for every customer by separate work (the Payment Links stories, e.g. SV-13012, describe "Amount to settle").
-- What changed: on the QA site on 9 Dec the window still had the columns the test lists.
-- No ticket: the fault is not Bill To's and the window is the Payment Links work's new design; the QA lead is asked how this test should read.
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:46 UTC, run by the automated test (every step pictured), judged by hand against this test's expected results as reworded today on the QA lead's decision (17 Dec 2026).
+- What the test checks: the payer's New Customer Payment window lists invoices of different customers billed to it with the same columns as any customer's window, and no Customer column.
+- Step 1: with both invoices ticked, the Totals selected row shows and New Payment turns solid blue → Verified (Screenshot 1)
+- Step 2: the New Customer Payment window lists both invoices (S3-44545, S3-44546), with no Customer column, and the payment amount totals both balances ($232.06) → Verified (Screenshot 2)
+- Step 3: the same window for a customer that pays its own invoices shows the same columns ("Invoice / Date / Location", "Balance", "Amount To Settle (Includes Credits)") → Verified (Screenshot 3)
+- Note: this test was Failed earlier today only because separate work (Payment Links) changed the window's columns for every customer; on the QA lead's decision the step now compares with a self-paying customer's window instead of the older pictures.

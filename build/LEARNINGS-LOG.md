@@ -1978,3 +1978,10 @@
 - Unchecked causes are not written into results (Rule 165): a reason for the QA site's two-line postal split was removed and the result reposted (370917).
 - `make_progress_csv.py` now reads the later queues' `stgNN done` / `stgNN-chunkK done` / `stgNN stopped` lines (they showed as "running" for ever).
 - #bill-to #staging #design #accounting-hub #rule-153 #rule-165 → L0914, L0913, L0844
+
+## L0916 — 2026-12-17 — Bill To Staging complete (387/387 Passed): Chris Q47 → PRD v37 S1-R2 "Change" under the name; two tests reworded to compare with a no-Bill-To customer
+- Q47 (b): "Change" sits on its own line under the payer's name on a computer and a phone (PRD v37 S1-R2, change-log row 839; Chris also said on Slack the design file was out of sync and he is fixing it). Tests 10000626, 10005369, 10005370 rewritten under Rule 153 (`run62/rewrites-2026-12-17-q47/`), the out-of-date phone picture flagged in the precondition, Expected quoting S1-R2 + the answer verbatim; specs assert `below(Change, name)` (tests/01 and tests/24).
+- W7 = A (QA lead): when separate work changes a window for every customer, reword the step to "the same columns/fields as for a customer with no Bill To" and ADD a step that shows that comparison, so a new tester can pass it from the test alone; 10005377's spec now opens the window for the payer (given an asset) and compares the field lists (`NEWWO-FIELDS` log line).
+- `design_post.py` takes `"against"` (what the result was judged against) and `"again": true` (re-post over an earlier result).
+- After a topic search on "Change beside": 10000636/10000637 say "No "Change" shows beside the name" for restricted users — still true (no Change at all), wording only, left alone.
+- #bill-to #staging #rule-153 #114c #design → L0915, L0914

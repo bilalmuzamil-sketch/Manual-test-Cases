@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (117)
+## Facts (118)
 
+- Bill To Staging complete (387/387 Passed): Chris Q47 → PRD v37 S1-R2 "Change" under the name; two tests reworded to compare with a no-Bill-To customer (L0916 · 2026-12-17)
 - Q46 answered → PRD v36 + three tests rewritten (Rule 153); a false pass found on "Change"; build named from the log, not a constant; Staging data traps · Take the build from the run log's app-version= line. (L0914 · 2026-12-17)
 - Judging the soft-mode design run on Staging: what an automated "fail" usually is, three Staging-only traps, and the phone "Change" line · design_post.py (run62) posts a hand-judged design test from a small JSON (status, core, steps with picture + banner, notes) — Rule 148 lines, banners, read-back; scale picked from picture width. (L0913 · 2026-12-17)
 - Second test handled by the W4 precedent (Rule 164); design tests judged in soft mode on Staging · The hard-stop spec stops at the first failed measurement, so later steps get no picture. (L0912 · 2026-12-17)

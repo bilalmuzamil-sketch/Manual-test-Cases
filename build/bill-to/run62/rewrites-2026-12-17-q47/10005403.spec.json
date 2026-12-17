@@ -1,0 +1,22 @@
+{
+ "steps": [
+  [
+   "<li>Click New Payment.</li></ol>",
+   "<li>Click New Payment.</li><li>Close the window. Open any customer that pays its own invoices and has an unpaid invoice (for example a new customer with one invoiced work order), tick that invoice on its Invoices tab and click New Payment.</li></ol>"
+  ]
+ ],
+ "expected": [
+  [
+   "The New Customer Payment window lists both invoices with the columns No., Date, Due, Balance and Payment, with no Customer column, as in the pictures.",
+   "The New Customer Payment window lists both invoices, with no Customer column."
+  ],
+  [
+   "<li>Payment amount totals both balances.</li></ul>",
+   "<li>Payment amount totals both balances.</li></ul><p><strong>Step 3:</strong></p><ul><li>The window shows the same columns as in Step 2: paying for other customers adds no column and takes none away.</li></ul>"
+  ],
+  [
+   "<p>Last checked against build v26.48.3-eb29626 (QA site qb1) on 12/9/2026.</p>",
+   "<p>QA lead, 17 Dec 2026: separate work (Payment Links) changed this window&#039;s columns for every customer, so the attached pictures show older columns; this test checks only that the payer&#039;s window has the same columns as a self-paying customer&#039;s, both invoices, their total, and no Customer column.</p><p>Last checked against build v26.50.3-d33536d (Staging) on 12/17/2026.</p>"
+  ]
+ ]
+}
