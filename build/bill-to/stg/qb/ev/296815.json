@@ -1,0 +1,107 @@
+{
+ "item": "296815",
+ "build": "v26.50.2-a88001a",
+ "start": "2026-12-17T05:32:47.244Z",
+ "facts": {
+  "s1": 1,
+  "s2": {
+   "rounds": [
+    "createInvoice"
+   ],
+   "status": "Invoiced",
+   "number": "S2-44427",
+   "total": "100.00",
+   "balance": 100,
+   "invoice_id": "c4624f0c-9679-4f7b-b8ff-5fd89e0699cb",
+   "bill_to": "BT-S17-9 Twin Fleet"
+  },
+  "s3": {
+   "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount To Settle (Includes Credits) S2-44427 Today · Staging Heavy Duty - 9919 $100.00 $ Amount to credit: $ Payment amount: $100.00 Send Payment LinkNew Make Payment Send to Terminal",
+   "toasts": [
+    "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+   ],
+   "open": 0,
+   "balance": 0
+  },
+  "s4api": [
+   {
+    "type": "customer_payment_create",
+    "number": "",
+    "customer": "BT-S17-9 Twin Fleet",
+    "reason": "Waiting for invoice S2-44427 to be sent to QuickBooks. It is sent once that invoice is."
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S2-44427",
+    "customer": "BT-S17-9 Twin Fleet",
+    "reason": "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer."
+   }
+  ],
+  "resumedAt": "2026-12-17T05:37:52.151Z",
+  "s4": [
+   {
+    "match": "/Invoice Create\\s*S2-44427/",
+    "rows": 1,
+    "ok": true,
+    "hover": "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer.",
+    "title": ""
+   },
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-44427/",
+    "rows": 1,
+    "ok": true,
+    "hover": "Waiting for invoice S2-44427 to be sent to QuickBooks. It is sent once that invoice is.",
+    "title": ""
+   }
+  ],
+  "s5": {
+   "id": "1423",
+   "named": true,
+   "has": false,
+   "payment": false
+  },
+  "s6_9": {
+   "dialog": "Edit Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code St",
+   "typed": "BT-S17-9 Payer Unique",
+   "closed": true,
+   "shown": 1
+  },
+  "s10": {
+   "clicked": true,
+   "row": "Today Invoice Create S2-44427 BT-S17-9 Twin Fleet QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "confirm": null,
+   "toasts": []
+  },
+  "s10api": [],
+  "s11": [
+   {
+    "match": "/Invoice Create\\s*S2-44427/",
+    "rows": 0,
+    "ok": true
+   },
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-44427/",
+    "rows": 0,
+    "ok": true
+   }
+  ],
+  "s12": {
+   "found": true,
+   "listCustomer": "BT-S17-9 Payer Unique",
+   "listAmount": "$100.00",
+   "customer": "BT-S17-9 Payer Unique",
+   "total": "100.00",
+   "paid": true
+  },
+  "s12b": {
+   "has": false,
+   "named": true
+  },
+  "s12c": {
+   "id": "1427",
+   "has": true,
+   "payment": true
+  },
+  "end": "2026-12-17T05:42:17.395Z"
+ }
+}

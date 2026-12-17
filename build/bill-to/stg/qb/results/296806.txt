@@ -1,0 +1,15 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:08 to 05:13 UTC (invoice total pictures taken again at 05:48 UTC).
+- What the test checks holds: after the linked payer "BT-S17-1 Payer" was renamed, both of its invoices (a work order and a part sale) reached the same QuickBooks customer record it was linked to (record 1416), and no new QuickBooks customer was made.
+- Before the test: "BT-S17-1 Payer" is linked to QuickBooks customer record 1416 → noted (Screenshot 1)
+- Step 1: the customer page of "BT-S17-1 Payer" opens → Verified (Screenshot 2)
+- Step 2: the Edit Customer window opens → Verified (Screenshot 3)
+- Step 3: the name field reads "BT-S17-1 Payer Renamed" → Verified (Screenshot 4)
+- Step 4: the window closes and the customer page shows "BT-S17-1 Payer Renamed" → Verified (Screenshot 5)
+- Step 5: work order BT-S17-1 (S2-44418), Finance tab shows "Create Invoice" → Verified (Screenshot 6)
+- Step 6: the invoice INV-S2-44418 is created, billed to "BT-S17-1 Payer Renamed"; its total is $150.00 → Verified (Screenshots 7 and 8)
+- Step 7: in QuickBooks S2-44418 is on record 1416 (now named "BT-S17-1 Payer Renamed"), not on "BT-S17-1 Fleet" (QuickBooks has no customer of that name); its total is $150.00, the same as in ShopView → Verified (Screenshots 9, 10, 16 and 17)
+- Step 8: part sale BT-S17-1 (P2-2674), Finance tab shows "Create Invoice" → Verified (Screenshot 11)
+- Step 9: the part sale invoice P2-2674 is created, billed to "BT-S17-1 Payer Renamed" ($150.00) → Verified (Screenshots 12 and 13)
+- Step 10: in QuickBooks P2-2674 is on the same record 1416, not on "BT-S17-1 Fleet" → Verified (Screenshots 14, 15, 16 and 17)
+- Step 11: QuickBooks customers matching "BT-S17-1 Payer" show one record only ("1 - 1 of 1 items"): no new customer was made → Verified (Screenshot 18)
+- Note: QuickBooks renamed record 1416 to "BT-S17-1 Payer Renamed" together with ShopView, so the search in step 11 finds it under the new name.

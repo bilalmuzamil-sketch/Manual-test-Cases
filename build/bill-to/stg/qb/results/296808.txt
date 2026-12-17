@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:19 to 05:21 UTC (report picture with the reason in view taken again at 05:47 UTC).
+- What the test checks holds: an invoice billed to "BT-S17-3 Twin Fleet", whose name is already taken in QuickBooks by the customer linked to "BT-S17-3 Owner", was not sent to QuickBooks (company STAGING Canada); it waits on the QB Unexported report with the "already linked" reason.
+- Step 1: work order BT-S17-3 (S2-44421), Finance tab shows "Create Invoice" → Verified (Screenshot 1)
+- Step 2: the invoice INV-S2-44421 is created in ShopView, billed to "BT-S17-3 Twin Fleet" → Verified (Screenshot 2)
+- Step 3: S2-44421 is listed with the reason "QuickBooks customer BT-S17-3 Twin Fleet is already linked to another ShopView customer." and the row names "BT-S17-3 Twin Fleet" as its customer → Verified (Screenshots 3, 4 and 5)
+- Step 4: QuickBooks search for S2-44421: "No results found" → Verified (Screenshot 6)
+- Step 5: the QuickBooks customer "BT-S17-3 Twin Fleet" has no invoice S2-44421; it lists only its earlier invoice S2-44412 → Verified (Screenshot 7)
+- Note: at a window 1440 pixels wide the report opens with the Error column off to the right and cuts a long reason with "…"; the full reason shows on hover (Screenshots 4 and 5). The same search box found the other test invoices of this run, so "No results found" is a real answer.

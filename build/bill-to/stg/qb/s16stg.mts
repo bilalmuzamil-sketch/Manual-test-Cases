@@ -30,7 +30,9 @@ const PUB = HERE + 'ev/'; fs.mkdirSync(PUB, { recursive: true });
 const pubFacts = () => { const strip = (v: any): any => { if (Array.isArray(v)) return v.map(strip); if (v && typeof v === 'object') { const o: any = {}; for (const [k, x] of Object.entries(v)) if (!/text|detail|url|shot|list$/i.test(k) || typeof x !== 'string') o[k] = strip(x); return o; } return v; };
   fs.writeFileSync(PUB + item + '.json', JSON.stringify({ item, build: version, start: t0, facts: strip(facts) }, null, 1)); };
 const F = (k: string, v: any) => { facts[k] = v; fs.writeFileSync(dir + 'facts.json', JSON.stringify({ item, build: version, start: t0, facts }, null, 1)); pubFacts(); log(item, k, JSON.stringify(v).slice(0, 400)); };
-const begin = (i: string) => { item = i; dir = `/tmp/claude-0/stgqb/ev/${i}/`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); n = 0; marks = []; facts = {}; t0 = new Date().toISOString(); Q.setNumbering(U); };
+const begin = (i: string) => { if (/^\d+b$/.test(i)) { item = i.slice(0, -1); dir = `/tmp/claude-0/stgqb/ev/${item}/`; marks = JSON.parse(fs.readFileSync(dir + 'marks.json', 'utf8')); n = marks.reduce((a: number, x: any) => Math.max(a, x.n), 0);
+    const old = JSON.parse(fs.readFileSync(dir + 'facts.json', 'utf8')); facts = { ...old.facts, resumedAt: new Date().toISOString() }; t0 = old.start; Q.setNumbering(U); return; } // "<item>b": carry on a stopped test (same folder, numbering, facts)
+  item = i; dir = `/tmp/claude-0/stgqb/ev/${i}/`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); n = 0; marks = []; facts = {}; t0 = new Date().toISOString(); Q.setNumbering(U); };
 const saveMarks = () => fs.writeFileSync(dir + 'marks.json', JSON.stringify(marks, null, 1));
 const U = { dirOf: () => dir, next: () => ++n, push: (m: any) => { marks.push(m); saveMarks(); } };
 async function box(loc: any) { try { const b = await loc.first().boundingBox({ timeout: 3000 }); return b ? [b.x * DPR, b.y * DPR, b.width * DPR, b.height * DPR].map(Math.round) : null; } catch { return null; } }
@@ -83,8 +85,13 @@ async function unexported(title: string, rows: Row[]) { await p.goto(`${process.
   for (const r of rows) { const tr = p.locator('main tr').filter({ hasText: r.match }); const c = await tr.count(); const txt = c ? norm(await tr.first().innerText()) : ''; const ok = r.absent ? c === 0 : c > 0 && (!r.want || r.want.test(txt));
     const cell = c ? tr.first().locator('td').filter({ hasText: REASON }).first() : null; const hasCell = cell ? (await cell.count()) > 0 : false;
     if (hasCell && !scrolled) { await cell!.evaluate((e: any) => e.scrollIntoView({ block: 'center', inline: 'center' })).catch(() => {}); await p.waitForTimeout(800); scrolled = true; }
-    out.push({ match: String(r.match), rows: c, text: txt, ok }); m.push({ loc: hasCell ? cell : c ? tr.first() : p.locator('main table').first(), kind: ok ? 'good' : 'bad', text: r.label + (ok ? '' : ' — NOT as expected') }); }
-  await snap('unexported', m, title); return out; }
+    out.push({ match: String(r.match), rows: c, text: txt, ok, cell: hasCell ? cell : null, label: r.label }); m.push({ loc: hasCell ? cell : c ? tr.first() : p.locator('main table').first(), kind: ok ? 'good' : 'bad', text: r.label + (ok ? '' : ' — NOT as expected') }); }
+  await snap('unexported', m, title);
+  // 17 Dec (Staging): the Error cell cuts a long reason with "…" — hover each listed reason and picture the full sentence
+  for (const o of out) { if (!o.cell) continue; await o.cell.hover().catch(() => {}); await p.waitForTimeout(1800); const tip = p.locator('.q-tooltip:visible, [role=tooltip]:visible').last(); const tc = await tip.count();
+    o.hover = tc ? norm(await tip.innerText().catch(() => '')) : ''; o.title = await o.cell.evaluate((e: any) => e.getAttribute('title') || e.querySelector('[title]')?.getAttribute('title') || '').catch(() => '');
+    await snap('ux-hover', [{ loc: tc ? tip : o.cell, kind: o.ok ? 'good' : 'bad', text: o.hover ? 'full reason on hover' : 'no tooltip' }], `${o.label} — the full reason, shown on hover`); await p.mouse.move(5, 5); await p.waitForTimeout(500); }
+  for (const o of out) { delete o.cell; delete o.label; } return out; }
 async function uxButton(match: any, label: string, title: string) { await p.goto(`${process.env.BT_APP}/reports/unexported-items`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); const tr = p.locator('main tr').filter({ hasText: match }).first();
   const b = tr.locator('button').filter({ hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).first(); const c = await b.count(); const rowText = norm(await tr.innerText().catch(() => ''));
   await b.scrollIntoViewIfNeeded().catch(() => {}); await snap('ux-' + label.replace(/\W+/g, '-').toLowerCase(), [{ loc: b, kind: c ? 'good' : 'bad', text: `"${label}"` }], title); if (!c) return { clicked: false, row: rowText };
@@ -114,6 +121,14 @@ async function payFromTab(custKey: string, num: string, amt: string, woId: strin
   const v = await view(woId); await p.reload(); await p.waitForTimeout(4500); await p.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Invoices/ }).first().click().catch(() => {}); await p.waitForTimeout(4500);
   await snap('paid', [{ loc: row(num), kind: Number(v.invoice_balance) === 0 ? 'good' : 'bad', text: `${num}: balance $${Number(v.invoice_balance).toFixed(2)}` }], `Payment recorded: ${num} balance $${Number(v.invoice_balance).toFixed(2)}`); return { ...pay, balance: v.invoice_balance }; }
 const qbRec = (id: string, title: string) => Q.customerById(id, { title });
+async function paidPic(label: string, nums: string[], texts: string[], key?: string) { const c = S[key || label]; await tab(c.id, 'Invoices'); const tg = p.locator('.q-toggle').filter({ hasText: /Open only/ }).first();
+  const on = await tg.getAttribute('aria-checked').catch(() => null); if (on !== 'false') { await tg.click().catch(() => {}); await p.waitForTimeout(4000); }
+  const rows: any = {}; for (const x of nums) rows[x] = norm(await row(x).innerText().catch(() => ''));
+  F('invoicesOpenOnlyOff', { toggle: await tg.getAttribute('aria-checked').catch(() => null), rows });
+  await snap('paid-invoices', nums.map((x, i) => ({ loc: row(x), kind: /\$0\.00/.test(rows[x]) ? 'good' : 'bad', text: texts[i] })), `"${c.name}" - Invoices tab with "Open only" switched off: the paid invoice${nums.length > 1 ? 's' : ''}`);
+  await p.locator('.q-tab, [role=tab]').filter({ hasText: /^\s*Payments/ }).first().click().catch(() => {}); await p.waitForTimeout(4500);
+  const prow = p.locator('main tbody tr:visible').first(); F('payments', (await p.locator('main tbody tr:visible').allInnerTexts()).map(norm).slice(0, 5));
+  await snap('payments', [{ loc: prow, text: 'the payment' }], `"${c.name}" - Payments tab: the payment`); }
 const has = (t: string, x: string) => (t || '').includes(x);
 
 const T: Record<string, () => Promise<void>> = {
@@ -121,6 +136,33 @@ const T: Record<string, () => Promise<void>> = {
   // "<item>u": the Unexported report picture again with the reason column in view (17 Dec: the first pictures of 296808/296812 showed the rows, the reason was off to the right)
   async '296808u'() { const n = S['BT-S17-3'].number; F('s3', await unexported(`QB Unexported report: ${n} waits with the "already linked" reason (reason column in view)`, [{ match: IR(n), want: RQ('BT-S17-3 Twin Fleet'), label: 'reason: "QuickBooks customer BT-S17-3 Twin Fleet is already linked to another ShopView customer."' }])); },
   async '296812u'() { const n1 = S['BT-S17-8-1'].number, n2 = S['BT-S17-8-2'].number; F('s6', await unexported(`QB Unexported report: only ${n1} waits (reason column in view)`, [{ match: IR(n1), want: RQ('BT-S17-8 Twin Fleet'), label: `${n1}: "already linked" reason` }, { match: IR(n2), absent: true, label: `${n2} not listed` }, { match: PR(n2), absent: true, label: 'its payment not listed' }])); },
+  // 296815 was stopped on 17 Dec 05:35 right after step 3 (to add the hover pictures); steps 4-12 carried on from the same state (invoice + payment waiting)
+  async '296815b'() { const inv = facts.s2; await sleep(5000);
+    F('s4', await unexported('QB Unexported report: the invoice and its $100.00 payment both wait', [{ match: IR(inv.number), want: RQ('BT-S17-9 Twin Fleet'), label: 'invoice: "already linked" reason' }, { match: PR(inv.number), want: new RegExp(`Waiting for invoice ${inv.number} to be sent to QuickBooks\\. It is sent once that invoice is\\.`), label: `payment: "Waiting for invoice ${inv.number} to be sent…"` }]));
+    const oid = S['BT-S17-9 Owner'].qb.id; const c = await qbRec(oid, `QuickBooks customer "BT-S17-9 Twin Fleet" (record ${oid}), Transaction List: neither the invoice nor a $100.00 payment`); F('s5', { id: oid, named: has(c.text, 'BT-S17-9 Twin Fleet'), has: has(c.text, inv.number), payment: /Payment/.test(c.text) });
+    F('s6_9', await custEdit('BT-S17-9 Twin', 'BT-S17-9 Payer Unique'));
+    F('s10', await uxButton(IR(inv.number), 'Export', `QB Unexported report: Export on ${inv.number}`)); await sleep(60000); F('s10api', await uxOf(inv.number));
+    F('s11', await unexported('QB Unexported report again: neither the invoice nor its payment is listed', [{ match: IR(inv.number), absent: true, label: `${inv.number} not listed` }, { match: PR(inv.number), absent: true, label: 'its payment not listed' }]));
+    if ((facts.s11 || []).some((x: any) => !x.ok)) { F('s10b', await uxButton(IR(inv.number), 'Export', `QB Unexported report: Export pressed a second time on ${inv.number}`)); await sleep(60000); F('s10bapi', await uxOf(inv.number));
+      F('s11b', await unexported('QB Unexported report after the second Export', [{ match: IR(inv.number), absent: true, label: `${inv.number} not listed` }, { match: PR(inv.number), absent: true, label: 'its payment not listed' }])); }
+    const q = await qInv(inv.number, true, { detailMarks: [{ sel: CUST_INPUT, label: 'Customer' }, { text: /PAID|Paid|Balance due/i, label: 'paid' }] }); F('s12', { found: q.found, listCustomer: q.listCustomer, listAmount: q.listAmount, customer: q.customer, total: q.total, paid: /PAID|Paid/.test(q.detailText || '') });
+    const c2 = await qbRec(oid, `QuickBooks customer "BT-S17-9 Twin Fleet" (record ${oid}) still has neither`); F('s12b', { has: has(c2.text, inv.number), named: has(c2.text, 'BT-S17-9 Twin Fleet') });
+    const pu = await Q.customer('BT-S17-9 Payer Unique', { detailTitle: 'QuickBooks customer "BT-S17-9 Payer Unique": the invoice and the $100.00 payment' }); F('s12c', { id: pu.id, has: has(pu.detailText, inv.number), payment: /Payment/.test(pu.detailText || '') }); },
+  async '296814u'() { const n = S['BT-S17-7'].number, L = 'BT-S17-7NorthernPlainsHeavyTruckandTrailerRepairServicesWest'; F('s3', await unexported(`QB Unexported report: ${n}'s reason with the long name, inside its own cell`, [{ match: IR(n), want: RQ(L), label: 'reason with the long name, inside its own cell' }])); },
+  // 296814 steps 3-4 as a tester sees them: the report as it opens (table scrolled fully left), then the table scrolled sideways to its right edge (p109_ux_scroll.mjs route)
+  async '296814v'() { const n = S['BT-S17-7'].number; await p.goto(`${process.env.BT_APP}/reports/unexported-items`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); const tr = p.locator('main tr').filter({ hasText: IR(n) }).first();
+    const sc = await p.evaluate(() => { const t = document.querySelector('main table'); let e: any = t; while (e && e !== document.body) { const s = getComputedStyle(e); if ((s.overflowX === 'auto' || s.overflowX === 'scroll') && e.scrollWidth > e.clientWidth) { e.setAttribute('data-zz-scroll', '1'); return { sw: e.scrollWidth, cw: e.clientWidth, left: e.scrollLeft }; } e = e.parentElement; } return null; });
+    const heads = async () => (await p.locator('main th').evaluateAll((es) => es.map((h: any) => { const r = h.getBoundingClientRect(); return [h.innerText.trim(), Math.round(r.left), Math.round(r.right)]; })));
+    await tr.evaluate((e: any) => e.scrollIntoView({ block: 'center', inline: 'nearest' })).catch(() => {}); await p.evaluate(() => { const e: any = document.querySelector('[data-zz-scroll]'); if (e) e.scrollLeft = 0; }); await p.waitForTimeout(1000);
+    F('before', { box: sc, heads: await heads() }); await snap('before-scroll', [{ loc: tr.locator('td').nth(3), text: `${n}: the long name in the Customer column; the Error, Export Manually and Mark As Exported columns start beyond the right edge` }], `Step 3: the report as it opens at 1440 px — ${n}'s row, before scrolling the table sideways`);
+    await p.evaluate(() => { const e: any = document.querySelector('[data-zz-scroll]'); if (e) e.scrollLeft = e.scrollWidth; }); await p.waitForTimeout(1500);
+    const bx = tr.locator('button').filter({ hasText: /^\s*Export\s*$/i }).first(), bm = tr.locator('button').filter({ hasText: /^\s*Mark As Exported\s*$/i }).first(); F('after', { heads: await heads(), export: await bx.boundingBox(), mark: await bm.boundingBox() });
+    await snap('after-scroll', [{ loc: bx, text: '"Export" in full' }, { loc: bm, text: '"Mark As Exported" in full' }], `Step 4: after scrolling the table sideways to its right edge — every column, ${n}'s buttons in full`); },
+  // "<item>p": the paid invoices as a tester checks them — the payer's Invoices tab hides paid invoices while "Open only" is on (17 Dec, Staging), so
+  // switch "Open only" off and picture the rows (Balance $0.00 / Paid), plus the Payments tab
+  async '296812p'() { await paidPic('BT-S17-8 Twin', [S['BT-S17-8-2'].number], ['S2-44426: Balance $0.00, paid']); },
+  async '296815p'() { await paidPic('BT-S17-9 Payer Unique', [S['BT-S17-9'].number], [`${S['BT-S17-9'].number}: Balance $0.00, paid`], 'BT-S17-9 Twin'); },
+  async '296816p'() { await paidPic('BT-S17-10 Twin', [S['BT-S17-10-1'].number, S['BT-S17-10-2'].number], ['Balance $0.00', 'Balance $0.00']); },
   async '296811t'() { const W = S['BT-S17-6']; await openJob(p, W.id); await finance(); F('total', { number: W.number, total: await totalShot(`Work order BT-S17-6 (${W.number}), Finance tab: the invoice total`) }); },
   async '296806t'() { const W = S['BT-S17-1'], P = S['BT-S17-1 PS']; await openJob(p, W.id); await finance(); F('totalWO', { number: W.number, total: await totalShot(`Work order BT-S17-1 (${W.number}), Finance tab: the invoice total`) });
     await openJob(p, P.id, true); await finance(); F('totalPS', { number: P.number, total: await totalShot(`Part sale BT-S17-1 (${P.number}), Finance tab: the invoice total`) }); },

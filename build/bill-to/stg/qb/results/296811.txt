@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:05 to 05:07 UTC (invoice total picture taken again at 05:48 UTC).
+- What the test checks holds: a work order whose customer bills itself was invoiced at Staging Heavy Duty - 9919, and the invoice reached QuickBooks (company STAGING Canada) under that customer's own linked QuickBooks customer, for the same total.
+- Step 1: work order BT-S17-6 (S2-44423), Finance tab shows "Create Invoice" → Verified (Screenshot 1)
+- Step 2: the invoice INV-S2-44423 is created, Bill To "BT-S17-6 Solo" (the customer itself); its total is $150.00 → Verified (Screenshots 2 and 3)
+- Step 3: in QuickBooks the search for S2-44423 finds the invoice; it is on the QuickBooks customer "BT-S17-6 Solo" and its total is $150.00, the same as in ShopView; the customer "BT-S17-6 Solo" lists S2-44423 → Verified (Screenshots 4, 5 and 6)
+- Note: "BT-S17-6 Solo" was linked to its QuickBooks customer before the test by one earlier invoice of its own (S2-44411), as the test's set-up asks; that earlier invoice is the second row in Screenshot 6.
