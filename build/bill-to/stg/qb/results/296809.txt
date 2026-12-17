@@ -1,0 +1,12 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:20 to 05:25 UTC.
+- What the test checks holds: reversing the invoice deleted it from QuickBooks (company STAGING Canada), and after the Bill To was changed the new invoice, with the same number, went to the new payer's QuickBooks customer.
+- Before the test: work order BT-S17-4's invoice S2-44422 is in QuickBooks on "BT-S17-4 Payer", with no payment → noted (Screenshots 1 and 2)
+- Step 1: work order BT-S17-4 (S2-44422), Finance tab shows the invoice → Verified (Screenshot 3)
+- Step 2: after Reverse, work order BT-S17-4 is back to Complete → Verified (Screenshots 4 and 5)
+- Step 3: QuickBooks no longer has an invoice S2-44422 ("No results found"), and "BT-S17-4 Payer" has no invoice S2-44422: it was deleted → Verified (Screenshots 6 and 7)
+- Step 4: the "Bill To" field reads "BT-S17-4 Payer" and is not locked → Verified (Screenshot 8)
+- Step 5: the list opens → Verified (Screenshot 9)
+- Step 6: the "Bill To" field reads "BT-S17-4 New Payer" → Verified (Screenshot 10)
+- Step 7: the Finance tab shows "Create Invoice" → Verified (Screenshot 11)
+- Step 8: the invoice is created again with the same number as the reversed one, INV-S2-44422 → Verified (Screenshot 12)
+- Step 9: QuickBooks has invoice S2-44422 on the customer "BT-S17-4 New Payer" → Verified (Screenshots 13, 14 and 15)

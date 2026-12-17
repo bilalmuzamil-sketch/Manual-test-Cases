@@ -62,7 +62,14 @@ async function createInvoice(id: string, title: string, ps = false) { const roun
     rounds.push('stuck'); break; }
   const v = await view(id); const r = { rounds, status: v.status, number: v.display_number, total: v.total_cost, balance: v.invoice_balance, invoice_id: v.invoice_id, bill_to: v.bill_to_company_name };
   await p.reload(); await p.waitForTimeout(4500); await finance();
-  await snap(ps ? 'ps-invoiced' : 'invoiced', [{ loc: p.locator('main').getByText(/Invoice\s*#|INV-|Invoiced/i), kind: r.invoice_id ? 'good' : 'bad', text: r.invoice_id ? `invoice ${r.number}${r.total ? `, total $${Number(r.total).toFixed(2)}` : ''}` : 'no invoice' }], title); return r; }
+  await snap(ps ? 'ps-invoiced' : 'invoiced', [{ loc: p.locator('main').getByText(/Invoice\s*#|INV-|Invoiced/i), kind: r.invoice_id ? 'good' : 'bad', text: r.invoice_id ? `invoice ${r.number}${r.total ? `, total $${Number(r.total).toFixed(2)}` : ''}` : 'no invoice' }], title);
+  if (r.invoice_id) await totalShot(`Invoice ${r.number}: its total on the invoice`); return r; }
+// the invoice's total, scrolled into view on the Finance tab's invoice (a claim about a total needs it on screen)
+async function totalShot(title: string) { const t = p.locator('main').getByText(/^\s*Total\s*$/).last(); await t.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(800);
+  const up = (e: any) => { let x = e; for (let i = 0; i < 4 && x.parentElement; i++) { x = x.parentElement; if (/\$\s*[\d,]+\.\d\d/.test(x.innerText || '')) break; } return x; };
+  const info = await t.evaluate((e: any, f: string) => { const x = (new Function('return ' + f)())(e); const r = x.getBoundingClientRect(); return { b: [r.x, r.y, r.width, r.height], txt: x.innerText }; }, up.toString()).catch(() => null);
+  const txt = info ? norm(info.txt) : '';
+  await snap('total', [{ box: info ? info.b.map((v: number) => Math.round(v * DPR)) : undefined, text: txt ? `"${txt}"` : 'Total', kind: txt ? 'good' : 'bad' }], title); return txt; }
 const uxApi = async () => ((await api('/api/bookkeeping/unexported-items?page=1&per_page=100')).j?.data?.collection || []);
 const uxOf = async (num: string) => (await uxApi()).filter((y: any) => y.number === num || (y.errorMessage || '').includes(num)).map((y: any) => ({ type: y.type, number: y.number, customer: y.customer, reason: y.errorMessage }));
 const waitUx = async (num: string, want = true, secs = 150) => { for (let t = 0; t < secs; t += 10) { const x = (await uxOf(num)).filter((y) => want || y.number === num); if (!!x.length === want) return x; await sleep(10000); } return 'timeout: ' + JSON.stringify(await uxOf(num)); };
@@ -70,8 +77,13 @@ const IR = (x: string) => new RegExp(`Invoice Create\\s*${x}`); const PR = (x: s
 const RQ = (P: string) => new RegExp(`QuickBooks customer ${P} is already linked to another ShopView customer\\.`);
 type Row = { match: any; want?: RegExp; label: string; absent?: boolean };
 async function unexported(title: string, rows: Row[]) { await p.goto(`${process.env.BT_APP}/reports/unexported-items`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); const out: any[] = []; const m: M[] = [];
+  // 17 Dec (Staging, 1440 px): the reason column sits to the right of a wide Customer column, OUT OF VIEW — scroll the table sideways to the first
+  // listed row's reason cell before the picture, and box the reason cell itself (the whole row's box would point at text nobody can see)
+  const REASON = /already linked|Waiting for invoice|was marked as exported|error|QuickBooks/i; let scrolled = false;
   for (const r of rows) { const tr = p.locator('main tr').filter({ hasText: r.match }); const c = await tr.count(); const txt = c ? norm(await tr.first().innerText()) : ''; const ok = r.absent ? c === 0 : c > 0 && (!r.want || r.want.test(txt));
-    out.push({ match: String(r.match), rows: c, text: txt, ok }); m.push({ loc: c ? tr.first() : p.locator('main table').first(), kind: ok ? 'good' : 'bad', text: r.label + (ok ? '' : ' — NOT as expected') }); }
+    const cell = c ? tr.first().locator('td').filter({ hasText: REASON }).first() : null; const hasCell = cell ? (await cell.count()) > 0 : false;
+    if (hasCell && !scrolled) { await cell!.evaluate((e: any) => e.scrollIntoView({ block: 'center', inline: 'center' })).catch(() => {}); await p.waitForTimeout(800); scrolled = true; }
+    out.push({ match: String(r.match), rows: c, text: txt, ok }); m.push({ loc: hasCell ? cell : c ? tr.first() : p.locator('main table').first(), kind: ok ? 'good' : 'bad', text: r.label + (ok ? '' : ' — NOT as expected') }); }
   await snap('unexported', m, title); return out; }
 async function uxButton(match: any, label: string, title: string) { await p.goto(`${process.env.BT_APP}/reports/unexported-items`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); const tr = p.locator('main tr').filter({ hasText: match }).first();
   const b = tr.locator('button').filter({ hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).first(); const c = await b.count(); const rowText = norm(await tr.innerText().catch(() => ''));
@@ -105,6 +117,13 @@ const qbRec = (id: string, title: string) => Q.customerById(id, { title });
 const has = (t: string, x: string) => (t || '').includes(x);
 
 const T: Record<string, () => Promise<void>> = {
+  // "<item>t": the invoice total pictures for a test run before totalShot existed (17 Dec: 296811, 296806) — the same invoices, read again on screen
+  // "<item>u": the Unexported report picture again with the reason column in view (17 Dec: the first pictures of 296808/296812 showed the rows, the reason was off to the right)
+  async '296808u'() { const n = S['BT-S17-3'].number; F('s3', await unexported(`QB Unexported report: ${n} waits with the "already linked" reason (reason column in view)`, [{ match: IR(n), want: RQ('BT-S17-3 Twin Fleet'), label: 'reason: "QuickBooks customer BT-S17-3 Twin Fleet is already linked to another ShopView customer."' }])); },
+  async '296812u'() { const n1 = S['BT-S17-8-1'].number, n2 = S['BT-S17-8-2'].number; F('s6', await unexported(`QB Unexported report: only ${n1} waits (reason column in view)`, [{ match: IR(n1), want: RQ('BT-S17-8 Twin Fleet'), label: `${n1}: "already linked" reason` }, { match: IR(n2), absent: true, label: `${n2} not listed` }, { match: PR(n2), absent: true, label: 'its payment not listed' }])); },
+  async '296811t'() { const W = S['BT-S17-6']; await openJob(p, W.id); await finance(); F('total', { number: W.number, total: await totalShot(`Work order BT-S17-6 (${W.number}), Finance tab: the invoice total`) }); },
+  async '296806t'() { const W = S['BT-S17-1'], P = S['BT-S17-1 PS']; await openJob(p, W.id); await finance(); F('totalWO', { number: W.number, total: await totalShot(`Work order BT-S17-1 (${W.number}), Finance tab: the invoice total`) });
+    await openJob(p, P.id, true); await finance(); F('totalPS', { number: P.number, total: await totalShot(`Part sale BT-S17-1 (${P.number}), Finance tab: the invoice total`) }); },
   async 296811() { const k = 'BT-S17-6', W = S[k]; F('s1', await fin(W.id, `Work order BT-S17-6 (${W.number}), Finance tab: "Create Invoice"`));
     const inv = await createInvoice(W.id, 'Invoice created, BT-S17-6 Solo bills itself; total noted'); F('s2', inv); F('s2ux', await waitUx(inv.number, false, 150));
     const q = await qInv(inv.number, true, { detailMarks: [{ sel: CUST_INPUT, label: 'Customer: BT-S17-6 Solo' }, { text: /Balance due|Total/i, label: 'total' }] }); F('s3', { found: q.found, listCustomer: q.listCustomer, listAmount: q.listAmount, customer: q.customer, total: q.total, url: q.url });

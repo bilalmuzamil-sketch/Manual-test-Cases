@@ -1,0 +1,14 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:14 to 05:19 UTC.
+- What the test checks holds: the payer "BT-S17-2 Payer", not linked to QuickBooks, was linked by its first invoice to the QuickBooks customer with exactly its name (company STAGING Canada), and after the payer was renamed its second invoice went to that same QuickBooks customer; no new QuickBooks customer was made.
+- Before the test: QuickBooks has exactly one customer "BT-S17-2 Payer" (record 1426), made in QuickBooks and linked to no ShopView customer → noted (Screenshots 1 and 2)
+- Step 1: work order BT-S17-2-1 (S2-44419), Finance tab shows "Create Invoice" → Verified (Screenshot 3)
+- Step 2: the invoice INV-S2-44419 is created, billed to "BT-S17-2 Payer" → Verified (Screenshot 4)
+- Step 3: in QuickBooks S2-44419 is on the customer "BT-S17-2 Payer"; the record noted is 1426 → Verified (Screenshots 5, 6 and 7)
+- Step 4: the customer page of "BT-S17-2 Payer" opens → Verified (Screenshot 8)
+- Step 5: the Edit Customer window opens → Verified (Screenshot 9)
+- Step 6: the name field reads "BT-S17-2 Payer Renamed" → Verified (Screenshot 10)
+- Step 7: the window closes and the customer page shows "BT-S17-2 Payer Renamed" → Verified (Screenshot 11)
+- Step 8: work order BT-S17-2-2 (S2-44420), Finance tab shows "Create Invoice" → Verified (Screenshot 12)
+- Step 9: the invoice INV-S2-44420 is created (the payer bills itself) → Verified (Screenshot 13)
+- Step 10: S2-44420 is on the same QuickBooks record 1426 as S2-44419 (now named "BT-S17-2 Payer Renamed"), and the QuickBooks customers matching "BT-S17-2 Payer" are still one record ("1 - 1 of 1 items"): no new customer was made → Verified (Screenshots 14, 15, 16 and 17)
+- Step 11: the QB Unexported report lists neither S2-44419 nor S2-44420 → Verified (Screenshot 18)
