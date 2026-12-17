@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (120)
+## Facts (121)
 
+- Hand-over proof h2: Staging half-loads pages now and then; a hand-over suite must re-open them, and a pass needs a 5-h limit · Lesson: on a shared Staging, "not flaky" means recovering from the site's own slow moments inside the helpers (open, read), never by retrying whole tests; each recovery logs a line, so a run shows how often Staging needed it. (L0920 · 2026-12-17)
 - Hand-over proof h1b: a "job loaded" wait must hold for EVERY kind of job; the Public API tests need the key in the run · A "page is loaded" marker must exist on every variant of the page — openJob now also accepts the card heading (main h6, the work order number), then gives the Bill To field 10 s more so a billable job never reads it too early. (L0919 · 2026-12-17)
 - Bill To hand-over proof h1: a full pass is ~3 h (run it detached); twelve failures, five causes, all ours or the site's · Every earlier Staging run of 08 set BT_WORKPLACE="Staging Heavy Duty" in the queue script — knowledge that lived only in /tmp queue files, so the hand-over suite (one default location) failed 7 tests. (L0918 · 2026-12-17)
 - Bill To Staging complete (387/387 Passed): Chris Q47 → PRD v37 S1-R2 "Change" under the name; two tests reworded to compare with a no-Bill-To customer (L0916 · 2026-12-17)

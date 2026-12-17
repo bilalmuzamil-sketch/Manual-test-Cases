@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec 21:40 UTC) — hand-over proof passes (task #22)
+- h2 (full, started 19:18) at 161/251 by 21:19 with 4 failures (10000728, 10000732, 10000793, 10005341) — all Staging pages/requests that answered late or never (L0920). Fixed in 2e65f751b: GET retry in api.call, gotoReady() re-open in openJob/openCustomer, tab-count wait, worker "could not load" handler. proof.sh limit now 5 h.
+- h2 itself runs under the OLD 10000-s limit, so it will be cut at ~22:04 (~220 tests). chain4 then starts h3 (full, NEW code, 5 h) and headed (Xvfb). h3 is the proof of the fixes. Watch for log lines "opening it again", "asking again", "load-error guard" = a recovery fired.
+- After a restart: `pgrep -af "proof-chain|playwright test"`; re-launch passes not yet "done": `cd build/bill-to/e2e && setsid nohup handover/proof.sh <pass> [headed|-] [files|--grep …] &`.
+- Sign-in valid to 18 Dec 14:37 UTC. h3 ≈ 22:05–01:30, headed ≈ 01:30–05:00. End: ONE message to the QA lead.
+
 ## NOW (17 Dec 18:45 UTC) — hand-over proof passes (task #22)
 - h1b done 18:34: 83 passed, 6 failed, 7 skipped (Public API, no key). Fixed in 187e61542 (L0919): openJob accepts Internal/No Charge jobs + reloads a stuck page once; file 14 polls; proof.sh exports the key from /tmp/svapi/staging-key.
 - fix1 18:47: 12/12 passed. fix2 18:59: 8 passed, 5 failed (openJob union locked on a hidden Bill To — fixed ddaf855da, visible-only). h2 started on the broken code was STOPPED 19:03.
