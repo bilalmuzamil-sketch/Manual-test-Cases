@@ -6677,3 +6677,10 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 | QuickBooks "Sandbox Company US f5a8" (9341457694439760) | — | — | Linked to nothing seen (no invoices); his developer sandbox | |
 
 **Re-measure before relying on any row older than a week.** Branches get redeployed onto the QA hostnames, and links change.
+
+### §BI. Production invoice Print / Download on a phone-sized browser (SV-14250, proven 17 Dec 2026)
+- Prod work-order list API: `GET /api/work-orders?pagination[page]=1&pagination[rowsPerPage]=30&filters[0][field]=status&filters[0][value]=complete` → `data.work_orders[].id` (the phone layout has no `/workorders/<id>` links to scrape).
+- Finance tab: `/workorders/<id>/finance`. Print = `[data-test-id="button_print_invoice"]` (opens a new window: "Preparing preview…" then a `blob:` PDF). Download = `[data-test-id="button_download_invoice"]` (Playwright `download` event, real `%PDF-`).
+- Linux WebKit (`engine:'webkit'`) has no PDF viewer: the blob PDF becomes a download ("Frame load interrupted") and the window stays on "Preparing preview…" — that is the test browser, not ShopView. Use Chromium to see the PDF load.
+- `qa-session.mjs` `dir` must exist before `open()` (else ENOENT on port.txt); `s.go()` can race the post-login redirect — wait 3 s or catch and retry.
+- Script: `build/sv14250-iphone-print-2026-12-17/` (findings) — prod login reads credentials from `/tmp/prod/creds`.
