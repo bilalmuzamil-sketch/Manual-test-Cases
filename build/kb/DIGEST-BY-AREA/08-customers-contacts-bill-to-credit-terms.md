@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (109)
+## Facts (110)
 
+- SV-14207 closed out on Dipesh's confirmation; 10006520 step 6 rewritten to PRD v35 under the QA lead's "A"; Blocked has no way back to the Staging track · Recorded as comment 83867 "→ QA Status: Passed (checks 4 and 5)", each (PASSED — on the developer's …; not visible on any screen) in bold green, handled as SV-14105 check 4 on 15 Dec. (L0903 · 2026-12-17)
 - Bill To QuickBooks tests on Staging: all ten Passed in one pass (seeder + runner reused from the QA site, four Staging traps) (L0901 · 2026-12-17)
 - Release-day 309188 on Staging: resume after a half-finished run; the payment window needs time; a changed customer changes the tax · When a run stops midway, RESUME from the state it left (relday.spec.ts resumed flag: status Complete + still the Original customer → skip steps 1–4, reuse their pictures from the first run) instead of re-seeding. (L0892 · 2026-12-16)
 - Release-day tests on Staging: 14 passed, and what made them work (Staging portal has no Bill To; customer card needs an address; export dates; reminders) · Export Reports window dates: [data-test-id=date_input_range_start] / [data-test-id=date_input_range_end] (a label filter /end/ matches both). (L0888 · 2026-12-16)
