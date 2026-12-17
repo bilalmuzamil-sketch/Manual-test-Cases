@@ -21,7 +21,7 @@ import { rememberSession } from './seedwork.js';
  * its own browser, and credentials come from environment variables first. Nothing is committed.
  */
 
-export const APP  = (process.env.BT_APP  || 'https://sv12289.qa.shopview.com').replace(/\/$/, ''); // Bill To lives on the QA site until it reaches Staging
+export const APP  = (process.env.BT_APP  || 'https://app.staging.shopview.com').replace(/\/$/, ''); // 17 Dec 2026: the hand-over suite runs on Staging (cloud: headed AND headless); the QA sites were retired 16 Dec
 // app.x -> api.x for staging and production; a QA branch is <branch>.qa.shopview.com and its API is
 // <branch>api.qa.shopview.com (measured on sv10043, 2026-10-08: posting the sign-in to the app host itself
 // answers 403, which reads like a dead cookie and is not). BT_API still overrides both.

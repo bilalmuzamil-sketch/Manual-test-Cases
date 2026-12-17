@@ -20,8 +20,7 @@ npx playwright test --headed    # watch it
 npm run report                  # HTML report (failures keep a screenshot + trace)
 ```
 
-- **Which site:** `BT_APP`. Bill To is on `https://sv12289.qa.shopview.com` today; switch to `https://app.staging.shopview.com` once it lands there.
-  The run first checks the site HAS Bill To and stops with that sentence if not.
+- **Which site:** `BT_APP`, default `https://app.staging.shopview.com` (17 Dec 2026: the suite runs on Staging, in the cloud both headless and headed; the QA sites were retired on 16 Dec). The run first checks the site HAS Bill To and stops with that sentence if not.
 - **Sign-in:** `BT_SSO` = the `sv_sso_session` cookie of a browser signed in to that site (no password exists for Google sign-in). It lasts about
   two days. **For a nightly run** keep it in the CI secret store and refresh it, or give the suite a non-Google login — see "For the nightly run".
 - **Data:** each test creates its own records (`BT-S<section>-<n> … <run stamp>`) through the app's own calls, so runs never depend on
