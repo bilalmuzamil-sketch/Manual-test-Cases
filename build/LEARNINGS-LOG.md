@@ -2015,3 +2015,10 @@
 - A full pass is 251 tests × ~42–48 s ≈ 3–3.5 h: `timeout 10000` in proof.sh cut h2 at ~220 as it had cut h1. Limit now 18000 s. A pass that is killed writes no JSON — the log is then the record.
 - Lesson: on a shared Staging, "not flaky" means recovering from the site's own slow moments inside the helpers (open, read), never by retrying whole tests; each recovery logs a line, so a run shows how often Staging needed it.
 - #bill-to #handover #playwright #staging #flaky → L0919
+
+## L0921 — 2026-12-17 — Staging got 3–8× slower at 22:17 UTC: measure the site's speed from the traces before blaming code, and let fixed pauses follow it
+- h2's last two failures: 10005184 — a bare page.reload() left the job on its spinner past the next 20 s check → every test reload now goes through `reloadPage()` (re-open + wait for the page's own marker, soft on the last try); 10000813 — the asset Work Orders tab REMEMBERS the search typed in it (step 3's "S3-" was still there at Location B, whose numbers start "SMQ…") → `clearSearch()` like the remembered Status filter (L0813).
+- fix5 (the six alone, 22:17) then failed three at NEW, random steps. Fresh measurement (Rule 165) from the traces' API timings: median 470–620 ms / p90 ~1 s in every trace 19:02–21:34, then 1.3–4.1 s median / p90 up to 10 s at 22:17–22:22. Only one browser of mine was running (ps), so the load was not ours.
+- `fixtures/pace.ts`: every API answer (browser + call()) is timed; page.waitForTimeout(ms) waits ms × clamp(median of last 40 ÷ 600 ms, 1, 3) and the test time limit grows the same; logs "pace: …" when it applies; BT_PACE=0 off. Checked: empty/healthy → 1, 1.8 s or 4.1 s → 3, off → 1. Condition waits are untouched — the lasting fix is still replacing fixed pauses with waits for what the screen shows.
+- How to measure Staging speed from any failed trace: unzip trace.zip, read `*.network` lines, keep `snapshot.request.url` on api.staging and `snapshot.time` > 0, print median/p90 by start time.
+- #bill-to #handover #playwright #staging #flaky #rule-165 → L0920

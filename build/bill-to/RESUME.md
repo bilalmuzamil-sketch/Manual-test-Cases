@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec 22:45 UTC) — hand-over proof passes (task #22)
+- h2 cut at 22:05 (old 10000-s limit) at ~215/251: 6 failures — all Staging load/speed (L0920, L0921). Fixes: 2e65f751b (GET retry, gotoReady, load-error handler), 4dcaa139c (reloadPage everywhere, file 14 clearSearch), 20eb2e414 (pace.ts: fixed pauses follow Staging's measured speed, ×1–3).
+- Staging measured 3–8× slower from 22:17. fix5 (pre-pace) failed 3 of 6 at random steps. h3 started 22:05 was stopped (old code); chain5 stopped.
+- RUNNING detached: `/tmp/claude-0/proof-chain6.sh` → fix6 (the six) → h3 → headed → h4. A slow Staging can make a pass take up to ~3× longer (6–9 h); sign-in ends 18 Dec 14:37 UTC.
+- After a restart: `pgrep -af "proof-chain|playwright test"`; re-launch passes not yet "done": `cd build/bill-to/e2e && setsid nohup handover/proof.sh <pass> [headed|-] [files|--grep …] &`. End: ONE message to the QA lead.
+
 ## NOW (17 Dec 21:40 UTC) — hand-over proof passes (task #22)
 - h2 (full, started 19:18) at 161/251 by 21:19 with 4 failures (10000728, 10000732, 10000793, 10005341) — all Staging pages/requests that answered late or never (L0920). Fixed in 2e65f751b: GET retry in api.call, gotoReady() re-open in openJob/openCustomer, tab-count wait, worker "could not load" handler. proof.sh limit now 5 h.
 - h2 itself runs under the OLD 10000-s limit, so it will be cut at ~22:04 (~220 tests). chain4 then starts h3 (full, NEW code, 5 h) and headed (Xvfb). h3 is the proof of the fixes. Watch for log lines "opening it again", "asking again", "load-error guard" = a recovery fired.
