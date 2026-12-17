@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d69db05 - 17 Dec 2026, about 12:46 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: after the Bill To on a work order is changed, the Work Order Log shows a "Bill To changed" row with both customer names as links.
+- Step 1: the work order S3-44496 for "BT-D-25 Customer 31839" opens → Verified (Screenshot 1)
+- Step 2: after picking the payer, the card's Bill To shows "BT-D-25 Payer 31839" → Verified (Screenshot 2)
+- Step 3: the newest row of the Work Order Log reads Event "Bill To changed"; its Details read "Bill To:" in bold, then "BT-D-25 Customer 31839", an arrow, then "BT-D-25 Payer 31839", each name an underlined blue link, as in the design picture → Verified (Screenshot 3)

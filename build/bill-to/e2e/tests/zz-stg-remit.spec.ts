@@ -116,3 +116,31 @@ for (const [cid, tag, legacyDesign] of [['10005478', 'BT-S8-22', false], ['10005
     for (const pr of F.pairs) { expect(pr.runs.length, `${pr.block}: "${pr.a}" / "${pr.b}" printed in the block`).toBeGreaterThan(0); expect(pr.together, `${pr.block}: "${pr.a}" and "${pr.b}" on one line`).toBeTruthy(); }
   });
 }
+
+// @dremit — 17 Dec 2026: the four print-layout DESIGN tests (run 62 items 296907 / 296908 / 296914 / 296916) on the current Staging build, at
+// "Staging Lethbridge - 4310" (Remit To "To this address" — the "no Remit To" of the legacy tests is handled as on the QA site 10 Dec, see header):
+//   10005390 modern, billed to someone else → three boxes CUSTOMER / BILL TO / REMIT PAYMENT TO (shop)   · 10005397 modern, pays for itself → BILL TO + REMIT, no CUSTOMER
+//   10005391 legacy, billed to someone else → Customer left, Bill To centred, Remit right (shop)          · 10005399 legacy, pays for itself → Bill To left, Remit right, no Customer
+// The PDFs are kept for the hand judgement against each test's design picture (pdfpic.py); the expects below only check the facts.
+test('Design print layouts, modern and legacy, two-party and one-party @dremit', async ({ s, page }) => {
+  test.setTimeout(20 * 60_000); const D = EV('design-remit'); const F: any = { loc: process.env.BT_WORKPLACE };
+  const ph = { telephone: '4035550136' };
+  const C = nm('BT-D-36 Customer'), P = nm('BT-D-36 Payer'), S1 = nm('BT-D-42 Customer');
+  const c = await cust(s, C, { ...ADDR('36 Customer Road', 'Calgary', 'Alberta', 'T2P 3J1'), address_2: 'Unit 36', ...ph }); const p = await cust(s, P, { ...ADDR('36 Payer Road', 'Calgary', 'Alberta', 'T2P 3J2'), ...ph });
+  const so = await cust(s, S1, { ...ADDR('42 Solo Road', 'Calgary', 'Alberta', 'T2P 3J3'), ...ph });
+  const j1 = await jobOnScreen(s, page, c, 'BT-D-36 Unit', p); const j2 = await jobOnScreen(s, page, so, 'BT-D-42 Unit'); Object.assign(F, { C, P, S1, n1: j1.number, n2: j2.number, design0: await design(s) });
+  const shoot = async (tag: string) => {
+    for (const [k, j] of [['two', j1], ['one', j2]] as const) {
+      await openFinance(page, j.id); await page.waitForTimeout(2000); await page.screenshot({ path: `${D}screen-${tag}-${k}-finance.png` });
+      const pdf = await printPdf(page); fs.writeFileSync(`${D}pdf-${tag}-${k}.pdf`, pdf.bytes); fs.writeFileSync(`${D}items-${tag}-${k}.json`, JSON.stringify(pdf.items));
+      F[`${tag}-${k}`] = { c: heads(pdf.items, 1, BLOCKS.c).length ? lines(pdf.items, 'c') : '', b: lines(pdf.items, 'b'), r: lines(pdf.items, 'r'), x: ['c', 'b', 'r'].map((q) => heads(pdf.items, 1, (BLOCKS as any)[q])[0]?.x ?? -1) };
+    }
+  };
+  if (F.design0 !== 'legacy') await shoot('modern'); else { await setDesign(s, 'modern'); try { await shoot('modern'); } finally { await setDesign(s, 'legacy'); } }
+  await legacy(s, () => shoot('legacy'));
+  fs.writeFileSync(D + 'facts.json', JSON.stringify(F, null, 1));
+  for (const tag of ['modern', 'legacy']) {
+    expect(F[`${tag}-two`].c, `${tag} two-party: Customer block`).toContain(C); expect(F[`${tag}-two`].b, `${tag} two-party: Bill To block`).toContain(P); expect(F[`${tag}-two`].r, `${tag} two-party: Remit = the shop`).toMatch(/Lethbridge|4310/);
+    expect(F[`${tag}-one`].c, `${tag} one-party: no Customer block`).toBe(''); expect(F[`${tag}-one`].b).toContain(S1); expect(F[`${tag}-one`].r, `${tag} one-party: Remit = the shop`).toMatch(/Lethbridge|4310/);
+  }
+});
