@@ -7,8 +7,11 @@ sys.path.insert(0, '../../testing-tools'); import tms_prefix_sweep as t
 START = '2026-12-16T09:15'
 N = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
 items = t.items(62); rows = []
+# Not run on Staging by the QA lead's decision (17 Dec 2026: "if that has been tested on the QA branch and it passed the test then no need to run it on staging"):
+# 296631 / case 10000673 (old paid work order needs a developer-prepared record; Passed on the QA site 11 Dec, TMS 94117). Left off the Staging list; the page says so.
+NOT_ON_STAGING = {296631}
 for it in items:
-    if it.get('current_status') == 6: continue
+    if it.get('current_status') == 6 or it['id'] in NOT_ON_STAGING: continue
     title = it.get('title') or ''; m = re.match(r'^\s*(SV-\d+)(?:\s*,\s*SV-\d+)*\s*-\s+', title); clean = title[m.end():] if m else title
     release = clean.startswith('Staging - '); clean = clean.replace('Staging - ', '', 1)
     lr = it.get('latest_result') or {}; state, when, ticket = 'Not yet run on Staging', '', ''

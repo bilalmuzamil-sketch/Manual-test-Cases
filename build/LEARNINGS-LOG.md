@@ -1940,3 +1940,10 @@
 - Long queues are split into resumable chunks that each write a done line (e.g. `build/bill-to/stg/queues/e2e_stg34r.sh`): a restart then costs one chunk, not the whole run. Two restarts (11:24, ~11:58 UTC) killed the 36-test design run twice.
 - QA lead on W4 (296631): "Have we tested the same on the QA Branch too ?" → yes, Passed 11 Dec on qb1, TMS 94117, on a developer-prepared old record (S12289-20317). W2: "OK" (still waiting on Chris).
 - #bill-to #staging #build #restart #rule-150 → L0909, L0826
+
+## L0911 — 2026-12-17 — QA lead: a test that passed on the QA site needs no Staging run when Staging can't reach its state; the Mudassir hand-over suite leaves out design, post-release, QuickBooks, portal and developer-help tests
+- "W4: if that has been tested on the QA branch and it passed the test then no need to run it on staging." → 296631 (10000673) left off the Staging status list (`make_staging_csv.py` NOT_ON_STAGING) with a one-line note on the page (store files/index.html v11; repo pages/staging/index.html). W4 closed (C7).
+- "exclude it from playwrite automated script too while excluding the design and post release and Quick books and portal related tests and all those tests in which we required help from the developers" → `build/bill-to/report/handover_scope.py` → `build/bill-to/e2e/handover-scope.csv`: 258 in / 129 out. Spec files kept (Rule 115); the hand-over run selects only "yes" rows.
+- Read as: the design tests are still run on Staging for run 62 (pictures judged by hand); they are only left out of the scripts handed over.
+- Status page counts at 12:09 UTC: 386 tests, 344 Passed on Staging, 42 not yet (40 design, 587677, 296729).
+- #bill-to #handover #mudassir #playwright #staging → L0910, L0826

@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (113)
+## Facts (114)
 
+- QA lead: a test that passed on the QA site needs no Staging run when Staging can't reach its state; the Mudassir hand-over suite leaves out design, post-release, QuickBooks, portal and developer-help tests · Read as: the design tests are still run on Staging for run 62 (pictures judged by hand); they are only left out of the scripts handed over. (L0911 · 2026-12-17)
 - Rule 167 (hourly status-page refresh, weekdays 7–22 his time, automatic pages for new suites); release-day/old-data Staging tests; 296631's old state cannot be made on Staging · Rule 167 recorded (RULES-61-ONWARD, CLAUDE.md index, skill 09). (L0909 · 2026-12-17)
 - Staging Remit To tests 296730 / 296739 / 309184 / 309185 Passed; two traps in my own PDF checks (non-breaking spaces, centred columns) · Queue scripts' rc=$? after $(date) always prints 0 — read the log, never the rc. (L0908 · 2026-12-17)
 - Staging "invoice created" email tests (296803 / 587673) Passed; portal contact registered end-to-end from the invitation · the test fixture's browser launches Playwright's own headless shell, which is not installed here → launch chromium with executablePath '/opt/pw-browsers/chromium' inside the test. (L0907 · 2026-12-17)

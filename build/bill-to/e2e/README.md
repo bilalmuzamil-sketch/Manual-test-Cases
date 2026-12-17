@@ -103,3 +103,8 @@ fails for its own reasons is fixed or, after two attempts, dropped to a hand che
 
 `TMS-MAPPING.csv` lists every run-62 test: TMS run item, case id, section, title, its manual result, and the spec file + test that automates it
 (regenerate with `python3 make_mapping.py`; needs the TMS token in `/tmp/tms/token`).
+
+## Hand-over scope for Mudassir (QA lead, 17 Dec 2026)
+His words: *"exclude it from playwrite automated script too while excluding the design and post release and Quick books and portal related tests and all those tests in which we required help from the developers"* ("it" = 10000673, the old paid work order).
+- The list is `handover-scope.csv` (made by `build/bill-to/report/handover_scope.py` from the live run-62 list): **258 tests in the hand-over suite, 129 left out** — 85 design · 18 post-release (release-day) · 14 Customer portal · 11 QuickBooks · 1 that needed a developer (10000673; 10006522 also needs one and is in the portal group). Developer help was found by scanning every run-62 result comment for "developer"/"Dipesh"; the three AccountingHub tests only quote a developer's explanation of a sync delay and stay in.
+- The left-out tests' spec files stay in this folder (Rule 115); the hand-over run simply does not select them.
