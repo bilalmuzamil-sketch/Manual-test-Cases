@@ -111,3 +111,5 @@ not shared yet).
   own line; old dark picture off). `apply_pictures_v28.py` with TWO=1.
 - Chris's 3 defect requests (answers 6, 7, 14; DEFECT-NOTES-2026-12-07.md): still not filed (QA lead 7 Dec "Wait for a QA build"); Jira
   search 17 Dec found no existing ticket.
+- Rule 142 final compare (before vs final, compare-final-2026-12-17.txt): 7556 run items, 0 results added or lost; 21 flags = our 20 edited
+  cases + run 70 total 399 -> 400 (new 10006532); 20 run items repointed, all ours in run 70; nightly runs untouched.
