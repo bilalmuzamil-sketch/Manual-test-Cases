@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (44)
+## Facts (45)
 
+- SV-14207 on Staging; pictures placed by hand in a Jira comment are NOT attached; (PASSED) is bold green; automatic reader refund sends the shop one email, not two · AC2 (real Stripe failure = 500) and AC3 (terminal_refused/terminal_failed log) are server-only — no screen shows them (portal bundle searched, 160 chunks) → Blocked comment @Dipesh, ticket → Blocked (transition id 7 on this ticket, not 12). (L0902 · 2026-12-17)
 - QA lead: a real verified Staging defect → Story Defect, posted in the Story Defects Slack thread with Dipesh tagged · Script or setup failures (most Staging failures today) are never defects. (L0887 · 2026-12-16)
 - Standing Rule 162 recorded (QA lead): Blocked tickets, one comment per status, tag who can unblock (L0862 · 2026-12-15)
 - Rule 155: a ticket that passes QA moves Ready for QA → TESTING QA → QA Complete, an empty QA Assignee is set to the signed-in QA lead, and the label QAcomplete is added (existing labels kept); read it back (L0837, L0839 · 2026-12-14)

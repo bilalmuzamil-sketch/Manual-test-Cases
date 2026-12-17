@@ -366,10 +366,10 @@ test.describe('15 · Customer portal', () => {
     const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/stg-reader-refund-1217'; fs.mkdirSync(EV, { recursive: true });
     const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 0; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
     const FN = nm('BT-RR Fleet'); const F = await customer(s, FN); const W = await workOrder(s, F, 'BT-RR Unit'); await approve(s, W.id); log('work order ' + W.number);
-    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 });
+    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 2200, height: 900 });
     await np.getByRole('button', { name: 'Charge on terminal' }).click(); await np.waitForTimeout(4000);
     await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(5000);
-    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1200);
+    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4000 0000 0000 0077/).last().click(); /* funds available at once, so the refund balance covers it */ await np.waitForTimeout(1200);
     const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(new RegExp(process.env.BT_READER || 'simulated reader')).last().click(); await np.waitForTimeout(2000); }
     await shot(np, 'reader-ready'); await send.click(); log('sent to terminal'); await np.waitForTimeout(25_000); await shot(np, 'after-charge');
     let row = ''; for (let t = 0; t < 6 && !/DEP-\d+/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: FN }).first().innerText().catch(() => '')); }

@@ -5561,6 +5561,12 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 
 ---
 
+**AMENDED 17 Dec 2026 (QA lead, permanent): *"Also note when you say (PASSED) for anything it should be in Green and blolded And you must never miss the annotated Screenshots"*.**
+- **Every `(PASSED)` is bold green:** in Jira HTML `<strong><span style="color: #36b37e">(PASSED)</span></strong>`. `(FAILED)` and `(BLOCKED)` stay bold.
+- **Pictures go in ONLY through `inlineFileId`** (upload → curl → `addOrEditJiraIssueComment` with `inlineFileId` / `inlineFileCollection` / `inlineFileName`); they are appended, then moved under their checks by an edit of the posted HTML (the ids are kept). **A hand-built media node carrying an upload id is NOT attached to the issue** — on SV-14207 (17 Dec) the first two comments were posted that way, the issue's attachment list stayed empty, and the QA lead could not find the pictures.
+- **After posting, read the issue's attachment list back:** every picture must be there; then read the comment back.
+- **Gate:** `qa_comment_gate.py <draft> --inline-files N` refuses a plain `(PASSED)` and a hand-built media node in a new comment (`--edit-of-posted` when moving already-attached media).
+
 ### STANDING RULE 155 — A TICKET THAT PASSES QA IS MOVED TO **QA Complete**, AND AN EMPTY **QA Assignee** IS SET TO THE QA LEAD (QA lead, 2026-12-14, permanent)
 
 **His words (14 Dec 2026, answering "should I move the four tickets to QA Complete?"):** *"Yes if the ticket passed the QA always move them to QA complete and if the QA assignee field is empty you must always assign the ticket/defect to [the QA lead] -> Also make this as a permanent rule"*

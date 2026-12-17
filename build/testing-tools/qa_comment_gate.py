@@ -6,11 +6,20 @@ Rule 162: ONE STATUS PER COMMENT — a Passed comment may list no (FAILED)/(BLOC
 Blocked comment no (PASSED)/(FAILED) check; a Blocked comment must @mention at least one person (Jira mention node, [~accountid] or @Name)
 and carry an "Information needed" list.
 Exit 0 = may post, 1 = refused (reasons printed).
-Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt>      ·      --selftest (proves the refusals and an accept)"""
+17 Dec 2026 (QA lead, Rule 154 amendment): every "(PASSED)" must be BOLD GREEN in the Jira HTML —
+<strong><span style="color: #36b37e">(PASSED)</span></strong> — and pictures go in ONLY through addOrEditJiraIssueComment's inlineFileId
+(a hand-built media node with an upload id is NOT attached to the issue: SV-14207, 17 Dec). So the gate REFUSES a hand-built media node
+(data-type="media" with a data-id) in a draft that has not been posted, unless --edit-of-posted is given (moving media that is already attached),
+and counts --inline-files N as the pictures that will be appended.
+After posting, read the issue's attachment list back: it must hold every picture.
+Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> [--inline-files N] [--edit-of-posted]   ·   --selftest"""
 import re, sys, html, os, tempfile
 
 
-def judge(raw):
+GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>', re.I)
+
+
+def judge(raw, inline_files=0, edit_of_posted=False):
     text = html.unescape(re.sub(r'<[^>]+>', '\n', raw)); lines = [l.strip() for l in text.splitlines() if l.strip()]
     bad = []
     first = re.sub(r'[*_→\->\s]+', ' ', lines[0]).strip() if lines else ''
@@ -19,7 +28,12 @@ def judge(raw):
     if not re.search(r'https?://\S+', raw): bad.append('no site link (where it was tested)')
     if not re.search(r'\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d\b|\b20\d\d-\d\d-\d\d\b', text): bad.append('no date')
     pics = len(re.findall(r'data-type="media"', raw)) + len(re.findall(r'![^!\s|]+\.(?:png|jpe?g)(?:\|[^!]*)?!', raw, re.I)) + len(re.findall(r'!\[[^\]]*\]\([^)]+\)', raw))
+    if not edit_of_posted and re.search(r'data-type="media"[^>]*data-id="', raw):
+        bad.append('hand-built media node in a new comment: it will NOT be attached — upload, then pass the ids as inlineFileId (Rule 154, 17 Dec)')
+    pics += inline_files
     if pics == 0: bad.append('no inline annotated picture')
+    n_passed = len(re.findall(r'\(PASSED\b', text)); n_green = len(GREEN.findall(raw))
+    if n_passed != n_green: bad.append(f'{n_passed - n_green} "(PASSED)" not bold green — write <strong><span style="color: #36b37e">(PASSED)</span></strong> (QA lead, 17 Dec)')
     st = m.group(1) if m else None
     other = {'Passed': ('FAILED', 'BLOCKED'), 'Failed': ('PASSED', 'BLOCKED'), 'Blocked': ('PASSED', 'FAILED')}.get(st, ())
     for o in other:
@@ -32,10 +46,12 @@ def judge(raw):
 
 def selftest():
     pic = '<figure data-type="media-single"><div data-type="media" data-id="x"></div></figure>'
+    G = '<strong><span style="color: #36b37e">(PASSED)</span></strong>'
     site = '<p>Retested on https://sv12289.qa.shopview.com, 15 Dec 2026.</p>'
     ment = '<span data-type="mention" data-user-id="1">@Dipesh</span>'
     cases = [
-        ('accept Passed', f'<p><strong>→ QA Status: Passed</strong> (checks 1 and 2)</p>{site}<ol><li>a (PASSED)</li></ol>{pic}', True),
+        ('accept Passed', f'<p><strong>→ QA Status: Passed</strong> (checks 1 and 2)</p>{site}<ol><li>a {G}</li></ol>{pic}', True),
+        ('refuse plain (PASSED)', f'<p><strong>→ QA Status: Passed</strong></p>{site}<ol><li>a (PASSED)</li></ol>{pic}', False),
         ('accept Blocked', f'<p><strong>→ QA Status: Blocked</strong> (checks 3)</p><p>Checks 1 and 2 have passed QA and are recorded in the comment below.</p>{site}<ol start="3"><li>c (BLOCKED)</li></ol>{pic}<p>Information needed:</p><ul><li>{ment} check 3: ...</li></ul>', True),
         ('refuse mixed Passed+Blocked', f'<p>→ QA Status: Passed</p>{site}<ol><li>a (PASSED)</li><li>b (BLOCKED)</li></ol>{pic}', False),
         ('refuse Blocked with a passed check', f'<p>→ QA Status: Blocked</p>{site}<ol><li>a (PASSED)</li><li>b (BLOCKED)</li></ol>{pic}<p>Information needed:</p>{ment}', False),
@@ -44,16 +60,21 @@ def selftest():
         ('refuse no status line', f'<p>Retest done</p>{site}{pic}', False),
         ('refuse no picture', f'<p>→ QA Status: Passed</p>{site}', False),
     ]
+    b1, _ = judge(f'<p>→ QA Status: Passed</p>{site}<ol><li>a {G}</li></ol>{pic}'); ok0 = bool(b1)
+    print(('PASS ' if ok0 else 'FAIL ') + 'refuse hand-built media node in a new comment')
+    b2, _ = judge(f'<p>→ QA Status: Passed</p>{site}<ol><li>a {G}</li></ol>', inline_files=2); ok1 = not b2
+    print(('PASS ' if ok1 else 'FAIL ') + 'accept pictures given as --inline-files' + ('' if ok1 else f' — {b2}'))
     ok = True
     for name, body, want in cases:
-        bad, _ = judge(body); got = not bad
+        bad, _ = judge(body, edit_of_posted=True); got = not bad
         print(('PASS ' if got == want else 'FAIL ') + name + ('' if got == want else f'  — {bad}')); ok &= got == want
-    return 0 if ok else 1
+    return 0 if (ok and ok0 and ok1) else 1
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest': sys.exit(selftest())
-    raw = open(sys.argv[1], encoding='utf-8').read()
-    bad, pics = judge(raw)
+    a = sys.argv[1:]; raw = open(a[0], encoding='utf-8').read()
+    nf = int(a[a.index('--inline-files') + 1]) if '--inline-files' in a else 0
+    bad, pics = judge(raw, nf, '--edit-of-posted' in a)
     if bad: print('REFUSED (Rules 154/162):\n- ' + '\n- '.join(bad)); sys.exit(1)
     print(f'OK (Rules 154/162): status line, link, date, {pics} picture(s)')
