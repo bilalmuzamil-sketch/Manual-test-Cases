@@ -12,7 +12,7 @@
 //  - The Edit Customer window has no Cancel button — it is closed with its X (and an "Are you sure" confirm when something was typed).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, contact, asset, workOrderAt, partSale, billTo, approve, makeComplete, invoiceWO, call, nm , view } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, paysFor, menuItems, norm } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, woBillTo, paysFor, menuItems, norm, reloadPage } from '../fixtures/ui.js';
 import type { Page } from 'playwright/test';
 
 const BT = woBillTo;
@@ -116,7 +116,7 @@ test.describe('23 · Internal and No Charge work orders', () => {
     await openJob(page, W.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                           // step 1
     await expand(page); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                               // step 2
     await pickBillTo(page, P); await expect(BT(page)).toContainText(P); await stepShot(page, 3);                                                                        // step 3
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F); await stepShot(page, 4);                                // step 4
+    await reloadPage(page); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F); await stepShot(page, 4);                                // step 4
     await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(P); await expect(card(page)).toContainText(F); await stepShot(page, 5);   // step 5
   });
 

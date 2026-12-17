@@ -11,7 +11,7 @@
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, customerAtOtherLocation, workOrder, partSale, billTo, fixedLine, call, view, nm, paddedNames, billToOptionCounts } from '../fixtures/api.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm, overflowing } from '../fixtures/ui.js';
+import { openCustomer, openJob, dlg, menuItems, woBillTo, pick, counterSale, norm, overflowing, reloadPage } from '../fixtures/ui.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -53,10 +53,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       await typeIn(page, payer); await pickOpt(page, payer); await stepShot(page, 4);                                                                                   // step 4
       await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(payer); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
       await expect(body(page)).toContainText(shop);
-      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 5);               // step 5
+      await reloadPage(page); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 5);               // step 5
       await expect(BT(page)).toContainText(payer); await stepShot(page, 6);                                                                                              // step 6
       await openList(page); await pickOpt(page, `${shop} (this customer)`); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 7);           // step 7
-      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 8);               // step 8
+      await reloadPage(page); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 8);               // step 8
       await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 9);                                                                                   // step 9
     });
   }

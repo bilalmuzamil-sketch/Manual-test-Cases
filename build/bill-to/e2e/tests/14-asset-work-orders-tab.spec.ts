@@ -9,7 +9,10 @@ import { openCustomer, openJob, woBillTo, norm, overflowing } from '../fixtures/
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
 
-async function tab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);
+/** 17 Dec 2026 (hand-over proof h2, 10000813): the tab also REMEMBERS the search typed in it — step 3's "S3-" was still in the box at Location B
+ *  (numbers there start "SMQ…"), so the list read "No work orders match the search". Clear a remembered search the tester's way (empty the box). */
+async function clearSearch(q: Page) { const box = q.locator('main input:visible').first(); if (await box.count() && (await box.inputValue().catch(() => ''))) { await box.fill(''); await q.waitForTimeout(3000); } }
+async function tab(q: Page, vehicle: string, owner: string) { await openCustomer(q, owner); await q.goto(`${APP}/customers/vehicle/${vehicle}/work-orders?companyId=${owner}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await clearSearch(q);
   // L0813: the tab REMEMBERS the Status filter per user (another test leaves "Imported" ticked → "No work orders match these filters") — untick it the tester's way
   if (/status=[^&]*imported/i.test(q.url()) || /Imported/i.test((await q.locator('main').getByRole('button', { name: /^Status/ }).first().innerText().catch(() => '')) || '')) { await q.locator('main').getByRole('button', { name: /^Status/ }).first().click();   /* the chip reads "Status: …" while a filter is set */ await q.waitForTimeout(1500);
     await q.locator('.q-menu:visible').last().getByText(/^\s*Imported\s*$/).first().click(); await q.waitForTimeout(1500); await q.mouse.click(1000, 700); await q.waitForTimeout(3500); } }
@@ -64,7 +67,7 @@ test.describe('14 · Asset Work Orders tab - whole history and Customer filter',
       // 16 Dec 2026 (Staging): every location starts with "Staging", so the first word picked the CURRENT location again and the check passed on it — use the FULL name.
       const esc = B.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); await page.locator('.q-menu:visible').last().getByText(new RegExp('^\\s*' + esc + '\\s*$')).first().click(); await page.waitForTimeout(6000);
       await expect(page.getByRole('button', { name: 'Profile' }).first(), 'the top bar now shows Location B').toContainText(B.name);
-      await page.goto(`${APP}/customers/vehicle/${H.a.vehicle_id}/work-orders?companyId=${o}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await stepShot(page, 5);   // step 5
+      await page.goto(`${APP}/customers/vehicle/${H.a.vehicle_id}/work-orders?companyId=${o}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await clearSearch(page); await stepShot(page, 5);   // step 5
       // 17 Dec 2026 (hand-over proof h1b): the list can take longer than the fixed 6 s after a location switch (rows were still empty) — poll for it.
       await expect.poll(async () => (await rows(page)).join(' '), { timeout: 30_000, message: 'Location B work order listed' }).toContain(w3.number);
       r = await rows(page); expect(r.join(' ')).toContain(w3.number); expect(r.join(' ')).not.toContain(H.w1.number); expect(r.join(' ')).not.toContain(H.w2.number);

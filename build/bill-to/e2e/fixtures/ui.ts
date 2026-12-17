@@ -24,6 +24,17 @@ export async function gotoReady(page: Page, url: string, ready: import('playwrig
     console.log(`${what}: not loaded (shown=${ok} loadError=${err} url=${page.url()}) — opening it again (${i + 2}/3)`);
   }
 }
+/** The work order / part sale card is on screen (Bill To field, the phone's details toggle, or the card heading — visible ones only). */
+export const jobCard = (page: Page) => woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('[data-test-id=text_wo_number], main h6')).filter({ visible: true }).first();
+/** 17 Dec 2026 (hand-over proof h2, 10005184): a bare page.reload() left the job on its loading spinner past the test's next 20 s check. Every reload in
+ *  the tests now goes through here: re-open the same address and wait for the page's own marker (job card · customer tabs · else main content), up
+ *  to three opens (gotoReady). */
+export async function reloadPage(page: Page) {
+  const u = page.url();
+  const ready = /\/(workorders|part-sale)\/[0-9a-f-]{36}/.test(u) ? jobCard(page) : /\/customers\/[0-9a-f-]{36}/.test(u) ? page.getByText('Contacts', { exact: true }).first() : page.locator('main').first();
+  // Soft on the last try: a reload never failed a test by itself before, so the test's own next check still decides.
+  await gotoReady(page, u, ready, `reload ${u.replace(/^https?:\/\/[^/]+/, '')}`).catch((e) => console.log(String(e).split('\n')[0]));
+}
 export async function openCustomer(page: Page, id: string) {
   await gotoReady(page, `${APP}/customers/${id}`, page.getByText('Contacts', { exact: true }).first(), `openCustomer ${id}`);
   // (h2, 10005341) "Contacts" shows before the customer's data: the tabs get their counts ("Contacts (1)") only once it has loaded. Wait for that
@@ -44,7 +55,7 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // Staging left the spinner up past 30 s on one visit); a second miss fails the test as before.
   // (fix2, same day) Visible-only: an Internal job keeps a HIDDEN Bill To element earlier in the page, and .first() of the plain union locked onto it.
   // The heading is <h6 data-test-id=text_wo_number> (trace of 10000826 on v26.50.3-d33536d).
-  const card = woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).or(page.locator('[data-test-id=text_wo_number], main h6')).filter({ visible: true }).first();
+  const card = jobCard(page);
   // (h2, same day) the single reload became gotoReady(): up to three opens of the same address, also when the app lands on the list or shows "could not load".
   await gotoReady(page, `${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, card, `openJob ${id}`);
   // The heading can show before the Bill To field: on a billable job give the field up to 10 s more (an Internal / No Charge job just spends the 10 s).
@@ -95,7 +106,7 @@ export async function counterSale(s: Session): Promise<{ id: string; name: strin
  *  leaving it open and navigating away keeps the invoice (Invoiced, unpaid). So: wait for the invoice, reload, and return to the Finance tab. */
 export async function settleAfterCreateInvoice(page: Page) {
   await page.waitForTimeout(2500);
-  if (await page.locator('.q-dialog:visible').count()) { await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); }
+  if (await page.locator('.q-dialog:visible').count()) { await reloadPage(page); await page.waitForTimeout(4500); }
   const fin = page.getByRole('tab', { name: /^\s*Finance/ }).first(); if (await fin.count()) { await fin.click().catch(() => {}); await page.waitForTimeout(4000); }
 }
 /** Save an Edit Customer / New Customer window. The Address fields are address-search boxes: typing opens a suggestion menu, and the FIRST

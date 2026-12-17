@@ -9,7 +9,7 @@
 //  - The invoice PDF is read from the network response (fixtures/pdf.ts). Block headings are upper-case in the PDF ("BILL TO", "CUSTOMER").
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, customerBody, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, view, call, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -122,7 +122,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
     await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled(); await stepShot(page, 2);         // step 2
     const d = await startChange(page, OLD, NEW); const t = await finish(page, d); await stepShot(page, 3);                                                          // steps 3–5
     expect(t, 'refused with an error message').not.toBe(''); const w = await view(s, W.id); expect(w.company_name, 'still the old customer').toBe(OLD);
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(/This customer/i);
+    await reloadPage(page); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(/This customer/i);
   });
 
   test('10005955 · With a deposit held, Change Customer to an internal customer is refused @c10005955', async ({ s, page }) => {
@@ -135,7 +135,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
     await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY); await stepShot(page, 1);                     // step 1
     const d = await startChange(page, OLD, INT); await stepShot(page, 2);                                                                                            // steps 2–3
     const t = await finish(page, d); expect(t, 'refused with an error message').not.toBe(''); await stepShot(page, 4);                                              // step 4
-    expect((await view(s, W.id)).company_name).toBe(OLD); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);
+    expect((await view(s, W.id)).company_name).toBe(OLD); await reloadPage(page); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);
   });
 
   // Invoiced: reverse, Change Customer, invoice again — [case, k, setup, Bill To before, Bill To after, PDF Bill To, PDF Customer (null = no block)]

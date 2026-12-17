@@ -5,7 +5,7 @@
 // Sales By Customer / Sales by Rep filtered with the report's own Customer filter (the table draws only the rows on screen — rp.mjs).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, fixedLine, completeLines, invoiceExact, payFull, deposit, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice , hideAccountingHub } from '../fixtures/ui.js';
+import { openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice , hideAccountingHub, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -75,7 +75,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await d.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await stepShot(page, 5);   // step 5
     await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click(); await page.waitForTimeout(5000); await stepShot(page, 6);   // step 6
     expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed/i);
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect(Number((await view(s, J1.id)).invoice_balance)).toBe(110); await expect(row(page, J1.number)).toContainText('$110.00'); await stepShot(page, 7);   // step 7
+    await reloadPage(page); await page.waitForTimeout(5000); expect(Number((await view(s, J1.id)).invoice_balance)).toBe(110); await expect(row(page, J1.number)).toContainText('$110.00'); await stepShot(page, 7);   // step 7
     await aging(page, [P, B]); await expect(agingRow(page, P)).toContainText('$205.50'); await expect(agingRow(page, B)).toContainText('$40.00'); await stepShot(page, 8);   // step 8
     await tab(page, p, 'Invoices'); expect(await statement(page)).toContain('205.50'); await stepShot(page, 9);                                                          // step 9
     await tab(page, b, 'Invoices'); const r = await tabRows(page); expect(r.length).toBe(1); expect(r[0]).toContain(J3.number); expect(r[0]).toContain('$40.00'); await stepShot(page, 10);   // step 10
@@ -131,7 +131,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await openFinance(page, J1.id); await expect(page.locator('main')).toContainText('$210.00'); await stepShot(page, 2);                                               // step 2
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }   // step 3
     await page.waitForTimeout(1500); const cf = page.locator('.q-dialog:visible'); if (await cf.count()) await cf.last().locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click(); await stepShot(page, 4);   // step 4
-    await page.waitForTimeout(5000); expect((await view(s, J1.id)).status).toMatch(/complete/i); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await page.waitForTimeout(5000); expect((await view(s, J1.id)).status).toMatch(/complete/i); await reloadPage(page); await page.waitForTimeout(5000);
     await expect(woBillTo(page)).toContainText(P); await stepShot(page, 5);                                                                                             // step 5
     await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(NP); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await page.waitForTimeout(2500);
     await expect(woBillTo(page)).toContainText(NP); await stepShot(page, 6);                                                                                            // step 6

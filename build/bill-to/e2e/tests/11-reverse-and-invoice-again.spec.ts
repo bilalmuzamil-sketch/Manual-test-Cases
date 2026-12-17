@@ -8,7 +8,7 @@
 // Create Invoice pops "New Customer Payment", which is closed before anything else.
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, deposit, payFull, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, dlg, woBillTo, norm, hideAccountingHub } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, dlg, woBillTo, norm, hideAccountingHub, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go, type RoleKey } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -67,7 +67,7 @@ test.describe('11 · Reverse and invoice again', () => {
     await tab(page, p, 'Invoices'); await expect(page.locator('main tbody tr').filter({ hasText: J2.number }).first()).toBeVisible(); await stepShot(page, 1);                                         // step 1
     for (const J of [J1, J2]) {                                                                                                                  // steps 2–5
       await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/Invoice/); await reverse(page); await confirmReverse(page);
-      expect((await view(s, J.id)).status).toMatch(/complete/i); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();
+      expect((await view(s, J.id)).status).toMatch(/complete/i); await reloadPage(page); await page.waitForTimeout(4000); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible();
     }
     await expect(woBillTo(page)).toContainText(P); await stepShot(page, 6);                                                                                              // step 6
     await tab(page, p, 'Invoices'); await expect(page.locator('main')).not.toContainText(J2.number); await stepShot(page, 7);                                           // step 7
@@ -82,7 +82,7 @@ test.describe('11 · Reverse and invoice again', () => {
     await page.locator('.q-tab', { hasText: /Lines/ }).first().click().catch(() => {}); await expect(woBillTo(page)).toContainText(P); await stepShot(page, 3);         // step 3
     expect(await hoverTip(page)).toContain(INV); await stepShot(page, 4);                                                                                                // step 4
     await openFinance(page, J.id); await reverse(page); await confirmReverse(page); expect((await view(s, J.id)).status).toMatch(/complete/i); await stepShot(page, 5);   // step 5
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000);
+    await reloadPage(page); await page.waitForTimeout(4000);
     await woBillTo(page).click(); await page.waitForTimeout(1800); expect(await page.locator('.q-menu:visible .q-item').count(), 'the list opens: unlocked').toBeGreaterThan(0); await stepShot(page, 6);   // step 6
     await woBillTo(page).locator('input').fill(NP); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await page.waitForTimeout(2500);
     await expect(woBillTo(page)).toContainText(NP); await stepShot(page, 7);                                                                                             // step 7
@@ -164,7 +164,7 @@ test.describe('11 · Reverse and invoice again', () => {
     // v26.50.2: the payment that applied the $30 deposit lists with Amount $0.00 (no cash) — the payer's only payment row, so it is picked by type, not amount.
     const payRow = /payment/i; const before = await page.locator('main tbody tr:visible').filter({ hasText: payRow }).filter({ hasNotText: /Reversed/i }).count(); expect(before).toBeGreaterThan(0);
     await deletePayment(page, payRow, 'ZZAUTOTEST Bill To 10005909'); await stepShot(page, 4);                                                                           // step 4
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+    await reloadPage(page); await page.waitForTimeout(5000);
     await expect(page.locator('main tbody tr:visible').filter({ hasText: payRow }).filter({ hasNotText: /Reversed/i })).toHaveCount(before - 1);
     await tab(page, p, 'Deposits'); await expect(page.locator('main tbody tr').filter({ hasText: J.number }).first()).toContainText('$30.00'); await stepShot(page, 5);  // step 5
     await openFinance(page, J.id); expect(Number((await view(s, J.id)).invoice_balance)).toBe(100); await stepShot(page, 6);                                            // step 6
@@ -211,7 +211,7 @@ test.describe('11 · Reverse and invoice again', () => {
     for (let i = 0; i < await kb.count() && !offered; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { offered = true; const blocked = /blocked|disabled/i.test((await it.getAttribute('class')) || '') || (await it.getAttribute('aria-disabled')) === 'true'; if (!blocked) await it.click().catch(() => {}); } else await page.keyboard.press('Escape'); }
     await page.waitForTimeout(2000); const msg = norm((await page.locator('.q-notification:visible, .q-dialog:visible').allInnerTexts()).join(' | ')); test.info().annotations.push({ type: 'message shown', description: msg.slice(0, 300) });
     for (let i = 0; i < 2; i++) { const yes = page.locator('.q-dialog:visible button').filter({ hasText: /^\s*(Yes|Reverse|Confirm)\s*$/i }).last(); if (await yes.count()) { await yes.click().catch(() => {}); await page.waitForTimeout(3000); } }
-    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); expect((await view(s, J.id)).status, 'still Invoiced: Reverse refused').toMatch(/invoiced/i); await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/); await stepShot(page, 3);   // step 3
+    await reloadPage(page); await page.waitForTimeout(5000); expect((await view(s, J.id)).status, 'still Invoiced: Reverse refused').toMatch(/invoiced/i); await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/); await stepShot(page, 3);   // step 3
   });
 
   test('10005340 · Reverse removes an invoice whose credit was never used, and voids the credit @c10005340', async ({ s, page }) => {
