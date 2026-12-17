@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:46 to 05:47 UTC (payment picture taken again at 05:51 UTC).
+- What the test checks holds: marking the held invoice S2-44430 as exported removed it from the QB Unexported report and left its $100.00 payment there, not sent, with the new reason; QuickBooks (company STAGING Canada) has neither.
+- Before the test: S2-44430 ($100.00) was paid in full by "BT-S17-11 Twin Fleet" → noted (Screenshot 1)
+- Step 1: S2-44430 is listed with "QuickBooks customer BT-S17-11 Twin Fleet is already linked to another ShopView customer."; the $100.00 payment is listed with "Waiting for invoice S2-44430 to be sent to QuickBooks. It is sent once that invoice is." → Verified (Screenshots 2, 3 and 4)
+- Step 2: the invoice is marked as exported → Verified (Screenshots 5 and 6)
+- Step 3: S2-44430 is no longer listed; the payment is still listed, not sent, with "Invoice S2-44430 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported." → Verified (Screenshots 7 and 8)
+- Step 4: the QuickBooks customer "BT-S17-11 Twin Fleet" shows neither S2-44430 nor the $100.00 payment (only its earlier invoice S2-44417) → Verified (Screenshot 9)

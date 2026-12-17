@@ -162,6 +162,8 @@ const T: Record<string, () => Promise<void>> = {
   // switch "Open only" off and picture the rows (Balance $0.00 / Paid), plus the Payments tab
   async '296812p'() { await paidPic('BT-S17-8 Twin', [S['BT-S17-8-2'].number], ['S2-44426: Balance $0.00, paid']); },
   async '296815p'() { await paidPic('BT-S17-9 Payer Unique', [S['BT-S17-9'].number], [`${S['BT-S17-9'].number}: Balance $0.00, paid`], 'BT-S17-9 Twin'); },
+  async '296817p'() { await paidPic('BT-S17-11 Twin', [S['BT-S17-11'].number], [`${S['BT-S17-11'].number}: Balance $0.00, paid`]); },
+  async '296816q'() { const n2 = S['BT-S17-10-2'].number; const q = await qInv(n2, true, { detailTitle: `QuickBooks invoice ${n2}: still $80.00 due there`, detailMarks: [{ sel: CUST_INPUT, label: 'Customer: BT-S17-10 Twin Fleet' }, { text: /Balance due/i, label: 'balance due $80.00' }] }); F('s7inv', { found: q.found, customer: q.customer, total: q.total, listAmount: q.listAmount, due80: /BALANCE DUE\s*\$80\.00|Balance due\s*\$?80\.00/i.test(q.detailText || '') }); },
   async '296816p'() { await paidPic('BT-S17-10 Twin', [S['BT-S17-10-1'].number, S['BT-S17-10-2'].number], ['Balance $0.00', 'Balance $0.00']); },
   async '296811t'() { const W = S['BT-S17-6']; await openJob(p, W.id); await finance(); F('total', { number: W.number, total: await totalShot(`Work order BT-S17-6 (${W.number}), Finance tab: the invoice total`) }); },
   async '296806t'() { const W = S['BT-S17-1'], P = S['BT-S17-1 PS']; await openJob(p, W.id); await finance(); F('totalWO', { number: W.number, total: await totalShot(`Work order BT-S17-1 (${W.number}), Finance tab: the invoice total`) });

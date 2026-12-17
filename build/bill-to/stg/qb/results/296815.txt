@@ -1,0 +1,16 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:32 to 05:42 UTC (paid-invoice pictures taken again at 05:50 UTC).
+- What the test checks holds: a $100.00 payment on an invoice held for the name twin "BT-S17-9 Twin Fleet" waited on the QB Unexported report and was not posted to QuickBooks on its own; once the twin was renamed and the invoice exported, the invoice reached QuickBooks (company STAGING Canada) with the payment applied, and "BT-S17-9 Twin Fleet" in QuickBooks still has neither.
+- Step 1: work order BT-S17-9 (S2-44427), Finance tab shows "Create Invoice" → Verified (Screenshot 1)
+- Step 2: the invoice INV-S2-44427 is created in ShopView, $100.00; number noted S2-44427 → Verified (Screenshots 2 and 3)
+- Step 3: a payment of $100.00 from "BT-S17-9 Twin Fleet" is recorded and the invoice is paid → Verified (Screenshots 4, 5, 6 and 7)
+- Step 4: the report lists S2-44427 with "QuickBooks customer BT-S17-9 Twin Fleet is already linked to another ShopView customer." and the $100.00 payment with "Waiting for invoice S2-44427 to be sent to QuickBooks. It is sent once that invoice is." → Verified (Screenshots 8, 9 and 10)
+- Step 5: the QuickBooks customer "BT-S17-9 Twin Fleet" has neither S2-44427 nor a $100.00 payment → Verified (Screenshot 11)
+- Step 6: the customer page of "BT-S17-9 Twin Fleet" opens → Verified (Screenshot 12)
+- Step 7: the Edit Customer window opens → Verified (Screenshot 13)
+- Step 8: the name field reads "BT-S17-9 Payer Unique" → Verified (Screenshot 14)
+- Step 9: the window closes and the page shows "BT-S17-9 Payer Unique" → Verified (Screenshot 15)
+- Step 10: Export on S2-44427 sent the invoice with no error, the first time → Verified (Screenshots 16 and 17)
+- Step 11: neither S2-44427 nor its $100.00 payment is listed any more → Verified (Screenshot 17)
+- Step 12: QuickBooks has S2-44427 on "BT-S17-9 Payer Unique", PAID by the $100.00 payment; "BT-S17-9 Twin Fleet" still has neither → Verified (Screenshots 18, 19, 20 and 21)
+- Note: on the test site (10 Dec) step 10 failed the first time with "System Failure Error" (ticket SV-14103, https://shopview.atlassian.net/browse/SV-14103). Today on Staging the first Export worked, and none of the ten new QuickBooks customers made for these tests failed on their first send.
+- Note: the paid invoice and the payment are shown after the test (Screenshots 6 and 7), when the payer was already renamed "BT-S17-9 Payer Unique"; the Invoices tab hides paid invoices while "Open only" is on.

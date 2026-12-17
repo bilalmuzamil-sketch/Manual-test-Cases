@@ -1,0 +1,10 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.2-a88001a, 17 Dec 2026, 05:42 to 05:46 UTC (paid-invoice and QuickBooks invoice pictures taken again at 05:50 to 05:52 UTC).
+- What the test checks holds: one $180.00 payment that pays both a held invoice (S2-44428) and an invoice already in QuickBooks (S2-44429) waits on the QB Unexported report as a whole; no part of it reached QuickBooks (company STAGING Canada), where S2-44429 is still $80.00 due.
+- Step 1: both invoices are listed on the Invoices tab of "BT-S17-10 Twin Fleet"; S2-44428's row reads "BT-S17-10 Fleet" under "Customer" → Verified (Screenshot 1)
+- Step 2: S2-44428 is ticked → Verified (Screenshot 2)
+- Step 3: S2-44429 is ticked → Verified (Screenshot 3)
+- Step 4: the "New Customer Payment" window lists both invoices and "Payment amount" reads $180.00 ($100.00 + $80.00) → Verified (Screenshot 4)
+- Step 5: the payment is recorded and both invoices show Balance $0.00 → Verified (Screenshots 5 and 6)
+- Step 6: the $180.00 payment is listed once, as a whole, with "Waiting for invoice S2-44428 to be sent to QuickBooks. It is sent once that invoice is."; S2-44428 is listed with "QuickBooks customer BT-S17-10 Twin Fleet is already linked to another ShopView customer." → Verified (Screenshots 7, 8 and 9)
+- Step 7: the QuickBooks customer "BT-S17-10 Twin Fleet" shows S2-44429 ($80.00), still unpaid there (balance due $80.00), and no part of the $180.00 payment → Verified (Screenshots 10 and 11)
+- Note: the Invoices tab hides paid invoices while "Open only" is on, so the paid invoices are shown with "Open only" switched off (Screenshot 5).
