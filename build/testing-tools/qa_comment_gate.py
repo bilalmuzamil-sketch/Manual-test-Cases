@@ -16,7 +16,7 @@ Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> [-
 import re, sys, html, os, tempfile
 
 
-GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>', re.I)
+GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>|<span style="color:\s*#36b37e">\s*<strong>\s*\(PASSED\b[^)]*\)\s*</strong>\s*</span>', re.I)  # either order: Jira stores span>strong
 
 
 def judge(raw, inline_files=0, edit_of_posted=False):
