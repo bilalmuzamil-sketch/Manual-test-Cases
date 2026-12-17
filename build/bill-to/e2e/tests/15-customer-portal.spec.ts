@@ -170,7 +170,7 @@ test.describe('15 · Customer portal', () => {
     const sb = ap.locator('main input:visible').first(); await sb.click(); await sb.pressSequentially(ref, { delay: 30 }); await ap.waitForTimeout(5000);
     const prow = ap.locator('tbody tr').filter({ hasText: ref.replace(/^S12289-/, '') }).first(); await expect(prow, `the payment for ${ref} is listed in the portal Payments`).toBeVisible(); await shot(ap, 'admin-payments');
     log('payments row: ' + norm(await prow.innerText()));
-    await prow.locator('button').last().click(); await ap.waitForTimeout(3000); let fr: any = null; for (let t = 0; t < 20 && !fr; t++) { for (const f of ap.frames()) { const l = f.getByText('Issue Refund').filter({ visible: true }); if (await l.count().catch(() => 0)) { fr = f; break; } } if (!fr) await ap.waitForTimeout(1000); }
+    await prow.locator('button').last().click(); await ap.waitForTimeout(3000); let fr: any = null; for (let t = 0; t < 20 && !fr; t++) { for (const f of ap.frames()) { const l = f.getByText(/Issue Refund|Refund Deposit DEP-/).filter({ visible: true }); if (await l.count().catch(() => 0)) { fr = f; break; } } if (!fr) await ap.waitForTimeout(1000); }   // 17 Dec 2026: a deposit's window is titled "Refund Deposit DEP-…"
     expect(fr, 'the Issue Refund window').toBeTruthy(); const d = fr; await shot(ap, 'refund-window');   // the portal's own modal (not role=dialog; maybe in a frame): found by its visible title
     log('refund window: ' + norm(await ap.locator('body').innerText()).slice(-700));
     // "Issue Refund": Refund amount is pre-filled and capped at the available Stripe balance (15 Dec 2026: $28.47 of a $30.00 payment, the fee kept) → Continue → confirm
@@ -343,12 +343,13 @@ test.describe('15 · Customer portal', () => {
     await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(5000);
     await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1200);
     const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(new RegExp(process.env.BT_READER || 'simulated reader')).last().click(); await np.waitForTimeout(2000); }
+    await np.screenshot({ path: test.info().outputPath('step-2b-reader-ready.png') });                                                                            // step 2: reader + amount
     let release!: () => void; const gate = new Promise<void>((r) => (release = r)); let held = false;
     await np.route('**/terminal/payments/capture', async (route) => { held = true; await gate; await route.continue(); });
-    await send.click(); for (let t = 0; t < 60 && !held; t++) await np.waitForTimeout(1000); expect(held, 'the card was read and the charge reached its last step').toBe(true);
+    await send.click(); for (let t = 0; t < 60 && !held; t++) await np.waitForTimeout(1000); await np.screenshot({ path: test.info().outputPath('step-2c-card-read.png') }); expect(held, 'the card was read and the charge reached its last step').toBe(true);
     await page.bringToFront(); await changeBillTo(page, W.id, P2); await stepShot(page, 3);                                                                            // step 3
     release(); await np.bringToFront(); await np.waitForTimeout(25_000); await stepShot(page, 4);                                                                     // step 4
-    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/);
+    await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/); await page.screenshot({ path: test.info().outputPath('step-5a-finance-no-deposit.png') });
     let row = ''; for (let t = 0; t < 6 && !/Refunded/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: W.number }).first().innerText().catch(() => '')); }
     expect(row, 'step 4-5: the charge shows as refunded in the portal Payments list').toMatch(/Refunded/); console.log('10006520 payments row:', row);
     // 17 Dec 2026 (Staging): the shop adds its card fee on top of the $25.00 deposit, so the GROSS is $26.13 (as 10000837's "Total charge $26.13", 16 Dec);
