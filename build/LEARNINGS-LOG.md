@@ -1933,3 +1933,9 @@
 - 296631 (10000673): needs a Complete work order whose invoice is paid (pre-change data). Staging has none: all 399 Complete work orders across Lethbridge + Heavy Duty checked one by one (9,038 work orders scanned by number range), none carries an invoice; the product refuses to move a paid work order back (`change-status` → 409 "Someone else just changed this work order, so it could not be finished."). On the QA site a developer set the state (11 Dec, S12289-20317). Put to the QA lead (W4): ask Dipesh to set paid work order S3-44467 back to Complete.
 - Work-order list API: `page` is ignored (100 rows); `search=<prefix>` returns up to 100 matches — scan by number prefixes to cover a location.
 - #bill-to #staging #rule-167 #status-page #maintenance #old-data → L0908, L0905, L0826
+
+## L0910 — 2026-12-17 — Staging build changed to v26.50.3-d69db05 mid-day; a session restart killed the background design queue
+- ~11:23 UTC Staging moved v26.50.2-a88001a → v26.50.3-d69db05 (Bill To present). The session restarted ~11:24 and the detached design queue (stg34) died at test 13/36 with no "done" line. Restarted 11:37 on the new build (all 36 again, so every design result names one build). SITE-FACTS Staging block updated.
+- After ANY session restart: `tail /tmp/claude-0/stg.status` + `pgrep -fa "playwright test"`; a START line with no done line and no process = restart it (Rule 150).
+- QA lead on W4 (296631): "Have we tested the same on the QA Branch too ?" → yes, Passed 11 Dec on qb1, TMS 94117, on a developer-prepared old record (S12289-20317). W2: "OK" (still waiting on Chris).
+- #bill-to #staging #build #restart #rule-150 → L0909, L0826

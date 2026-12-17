@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (35)
+## Facts (36)
 
+- Staging build changed to v26.50.3-d69db05 mid-day; a session restart killed the background design queue · After ANY session restart: tail /tmp/claude-0/stg.status + pgrep -fa "playwright test"; a START line with no done line and no process = restart it (Rule 150). (L0910 · 2026-12-17)
 - A ticket that passes QA on Staging goes to Ready for Production (the QA lead moved SV-14207 himself) · Precedent for Staging-stage tickets (was TESTING STAGE): the next status is Ready for Production, not QA Complete (Rule 155 is written for the QA-branch stage). (L0904 · 2026-12-17)
 - "Claimed on Staging but not there" → defect with annotated evidence, then tag Dipesh; but RE-CHECK first (the portal deploy landed between two checks) · The QA lead had ordered the defect on the earlier finding; it was NOT filed because the re-check showed the claim true (Rule 140: never file what would close as "not a bug"). (L0889 · 2026-12-16)
 - The app's source code is reachable, and an ORGANIZATION feature (e.g. Public API "openapi") CAN be switched on a QA site · Facts only — the product repo's CLAUDE.md is not my rule book (Rule 119); never push there. (L0799 · 2026-12-10; supersedes part of L0791)
