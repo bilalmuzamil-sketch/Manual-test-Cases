@@ -43,6 +43,7 @@ for _ln in lines:
 iso = lambda t: (t if (t and 'T' in t) else (f'{START.isoformat()}T{t}:00Z' if t else ''))
 stamp = lambda d, hhmm: f'{d.isoformat()}T{hhmm}:00Z'
 marks, done, restarts = {}, {}, {}
+qdone = []
 later, later_marks = [], {}
 for ln, d0 in DATED:
     m = re.match(r'^(STG1|STG2|STG3|RELDAY|INV)([a-z]?)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
@@ -52,6 +53,12 @@ for ln, d0 in DATED:
         continue
     m = re.match(r'^(STG\d+)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
     if m: later_marks[f'{m[1]}-{m[2]}'] = stamp(d0, m[3]); continue
+    m = re.match(r'^stg(\d+)[a-z]?(?:-chunk\d+)?\s+(done|stopped)\s+(\d\d:\d\d)(.*)$', ln.strip())   # 17 Dec: queues 34+ write "stg36 done 13:20  3 failed 1 passed" / "stg35-chunk2 done …" / "stg34 stopped …"
+    if m:
+        later_marks[f'STG{m[1]}-DONE'] = stamp(d0, m[3]); rest = m[4]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest)
+        qdone.append({'step': f'5-q{m[1]}-{len(qdone)}', 'stage_order': 5, 'stage': 'Later checks', 'section_no': '', 'section': 'Design checks and re-runs (one queue)' if m[2] == 'done' else 'Queue stopped and replaced',
+                      'status': 'done', 'started_at': '', 'finished_at': stamp(d0, m[3]), 'passed': p[1] if p else ('0' if f else ''), 'failed': f[1] if f else ('0' if p else ''), 'minutes': ''})
+        continue
     m = re.match(r'^(stg\d*-\S+)\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
     if m:
         rest = m[3]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest); mi = re.search(r'\(([\d.]+)m\)', rest)
@@ -127,6 +134,7 @@ for k, t in sorted(later_marks.items()):
     if k.endswith('START') and f'{q}-DONE' not in later_marks:
         rows.append({'step': f'5-{q}-running', 'stage_order': 5, 'stage': 'Later checks', 'section_no': '', 'section': 'Check running now', 'status': 'running',
                      'started_at': t, 'finished_at': '', 'passed': '', 'failed': '', 'minutes': ''})
+rows.extend(qdone)
 QBR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stg', 'qb', 'results')
 if os.path.isdir(QBR):
     fs = [os.path.join(QBR, f) for f in os.listdir(QBR) if f.endswith('.txt')]

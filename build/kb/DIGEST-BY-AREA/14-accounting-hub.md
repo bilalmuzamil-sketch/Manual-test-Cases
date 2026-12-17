@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (Accounting Hub per site) · build/bill-to/LESSONS-BILL-TO.md
 
-## Facts (3)
+## Facts (4)
 
+- Staging design run finished: 382/387 passed; how the last ones were unblocked; when another feature changes a window (L0915 · 2026-12-17)
 - Accounting Hub invoice reference follows the site's invoice prefix: match on the trailing digits · 17-accountinghub scripts failed "S-20716 arrived in AccountingHub: 0": on sv12289 (15 Dec) invoices are INV-S12289-NNNNN, while the 10 Dec qb1 hand run saw AccountingHub rows as "S-NNNNN". (L0866 · 2026-12-15)
 - Unblocked the reverse Warning window by hiding Accounting Hub in the test browser only; Rule 157 · QA lead: never be blocked; bring in everything possible before any question or Blocked (Rule 157, with the unblock ladder). (L0844 · 2026-12-14)
 - Rule 156: site facts sheet, printed at session start (after treating Accounting Hub on Iron Ridge as news) · QA lead, 14 Dec: I should have remembered Accounting Hub is live on Iron Ridge (L0807, 10 Dec) instead of investigating the paid-invoice Reverse block as new. (L0843 · 2026-12-14)

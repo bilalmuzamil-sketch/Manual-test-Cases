@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW — 17 Dec 14:00 UTC — every run-62 test has a Staging result: 382 Passed, 5 Failed (all waiting on a decision)
+- Failed, no ticket: 296610, 296886, 296887 ("Change" beside/under the name) → Chris question 47 (sheet row 56, W6); his answer = ticket (a) or Rule 153 rewrite (b). 296920 (payment window columns, Payment Links) + 296894 ("No Charge" box) → W7 to the QA lead (recommended: reword those steps under 114(c)).
+- Rewritten today under Rule 153: 10000926, 10005390, 10005397 (Q46, PRD v36 S8-R5), 10005405/06/08, 10000792, 10005481 (capitals decision 11 Dec). Before/after JSON in run62/rewrites-2026-12-17-q46 and -caps.
+- Status page refreshed 14:00 (staging v45, progress v40); hourly task trig_018JN5Y9Axdt5NM7L9q1iK7z stays until the 5 are settled.
+- NEXT: the Mudassir hand-over (build/bill-to/e2e/HANDOVER-PREP.md, scope handover-scope.csv) — offline work first (fixed pauses → waits, machine paths → env vars); Staging runs need a new sign-in after ~14:34 UTC.
+
 ## NOW — 17 Dec 12:58 UTC (QA lead travelling: "Continue unattended")
 - Design tests on Staging, soft mode: queue 35 (`stg/queues/e2e_stg35.sh`, 4 chunks) — chunks 1–2 done and judged; chunk 3 running (12:50), chunk 4 next. After a restart: re-run e2e_stg35.sh, then e2e_stg36.sh, e2e_stg37.sh, e2e_stg38.sh (each waits for the one before; status lines in /tmp/claude-0/stg.status).
 - Judge: `/usr/bin/python3 run62/design_judge_prep.py <chunk>` → /tmp/claude-0/judge/<case>.md; post: `run62/design_post.py <spec.json>` (passed) or a Rule 135 txt + `run62/post_one.py <item> failed …` (failed). Case→item map: report/bill-to-staging-status.csv.
