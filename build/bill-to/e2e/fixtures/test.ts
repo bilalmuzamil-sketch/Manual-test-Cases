@@ -26,3 +26,9 @@ export async function stepShot(page: import('playwright/test').Page, n: number) 
     await page.screenshot({ path: f, timeout: 8000 });
   } catch { /* a picture is evidence, never a reason to fail */ }
 }
+
+/** 17 Dec 2026 (hand-over to Mudassir): where a test writes extra evidence files (PDFs, facts.json, pictures beyond step shots).
+ *  Default: test-results/evidence/<name> under this folder, so it runs on any machine. BT_EVDIR=<folder> sends them elsewhere
+ *  (our own runs set BT_EVDIR to build/bill-to/run62/ev so the result-posting scripts find them). */
+import path from 'path';
+export function evDir(name: string) { const d = path.resolve(process.env.BT_EVDIR || path.join(process.cwd(), 'test-results', 'evidence'), name); fs.mkdirSync(d, { recursive: true }); return d; }

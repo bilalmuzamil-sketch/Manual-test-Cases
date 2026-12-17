@@ -8,6 +8,8 @@ import { defineConfig } from 'playwright/test';
 if (process.argv.some((a) => a === '--headed' || a === '--debug' || a === '--ui' || a.startsWith('--ui=')) || process.env.PWDEBUG) process.env.BT_HEADED = '1';
 export default defineConfig({
   testDir: './tests',
+  // 17 Dec 2026 (hand-over): the zz-* files are our own one-off Staging checks, not part of the suite Mudassir runs; BT_ONEOFFS=1 includes them.
+  testIgnore: process.env.BT_ONEOFFS ? [] : ['**/zz-*.spec.ts'],
   globalSetup: './global-setup.ts',
   timeout: 240_000,
   expect: { timeout: 20_000 },

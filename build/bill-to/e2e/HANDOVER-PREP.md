@@ -20,3 +20,8 @@ helpers and are counted when their file is worked on. Inside the 187: **467 fixe
 02-customer-windows (22) · 12-delete-payer (22) · 14-asset-tab (20) · 23-internal-no-charge (19) · 01, 04, 20 (16 each) · 13 (9) · 17 (7) · 06, 09, 18 (3) · 19 (0).
 Method per file: replace each pause with a wait on what the next line needs (a visible element, a response, a value read back); run the file 3×
 headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope with its reason in the README.
+
+
+## Progress
+- 17 Dec 14:35 UTC — finding 2 DONE: evidence folders go through `evDir()` (fixtures/test.ts; default `test-results/evidence/<name>`, `BT_EVDIR` overrides); tests 08 and 15 changed; the zz-* one-off files are left out by `testIgnore` unless `BT_ONEOFFS=1` (354 tests in 23 files without them, 387 in 36 with). tsc clean. Our own runs set BT_ONEOFFS=1 and BT_EVDIR in /tmp/claude-0/portal-stg-run.env.
+- Next: finding 1 (fixed pauses), worst files first: 07, 10, 03, 05, 22, 11, 08.

@@ -12,7 +12,7 @@
 // 10006520 needs a card reader registered for the location (portal → Settings: Point of Sale; on the QA site the simulated "ZZ BT simulated reader").
 // Not automated (README): 10000834 and 10006518 (the result is an email in a real mailbox), 10006521 (needs an Interac card the reader simulator does not
 // offer — 16 Dec: 10006528 below shows how to get one), 10006522 (needs a developer to cut the portal off from ShopView).
-import { test, expect, stepShot } from '../fixtures/test.js';
+import { test, expect, stepShot, evDir } from '../fixtures/test.js';
 import { customer, workOrder, billTo, approve, nm, STAMP, fixedLine, completeLines, invoiceExact, call, makeComplete, invoiceWO, view } from '../fixtures/api.js';
 import { openCustomer, norm, pick } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
@@ -70,7 +70,7 @@ test.describe('15 · Customer portal', () => {
   // ---- SV-14207 (17 Dec 2026, Staging): portal terminal invoice payment for a REFUSED invoice must answer 4xx with the real reason, never 500
   // "Unable to create terminal payment. Please try again." One-off, env-gated: BT_SV14207=1 (+ the portal contact settings). Evidence → run62/ev/SV-14207/.
   // Part 0 registers Stripe's simulated reader (test mode, registration code simulated-wpe) for this location on the portal, as p302_pos.mjs did on the QA site.
-  const EV207 = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14207';
+  const EV207 = evDir('SV-14207');
   const log207 = (m: string) => { fsm.mkdirSync(EV207, { recursive: true }); const l = `${new Date().toISOString()} ${m}`; fsm.appendFileSync(EV207 + '/log.txt', l + '\n'); console.log(l); };
   let n207 = 0; const shot207 = async (q: Page, name: string) => { fsm.mkdirSync(EV207, { recursive: true }); n207++; await q.screenshot({ path: `${EV207}/${String(n207).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
 
@@ -143,7 +143,7 @@ test.describe('15 · Customer portal', () => {
 
   test('SV-14205 · A full refund of a portal Pay Now payment (refund emails) @sv14205', async ({ s, page }) => {
     test.skip(process.env.BT_SV14205 !== '1' || !portalReady(), 'one-off ticket check: BT_SV14205=1 and the portal contact settings');
-    test.setTimeout(20 * 60_000); const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205'; fs.mkdirSync(EV, { recursive: true });
+    test.setTimeout(20 * 60_000); const fs = await import('node:fs'); const EV = evDir('SV-14205'); fs.mkdirSync(EV, { recursive: true });
     const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 0; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
     const cid = process.env.BT_PORTAL_CUSTOMER_ID!; const W = await invoicedJob(s, cid, 'BT-SV14205 Unit', '30.00'); log(`invoice for work order ${W.number} ($30.00), customer ${cid}`);
     const { ctx, q } = await portalPage(s);
@@ -185,14 +185,14 @@ test.describe('15 · Customer portal', () => {
     await expect(ap.locator('tbody tr').filter({ hasText: ref.replace(/^S12289-/, '') }).first(), 'the payment shows as refunded').toContainText(/Refund/i);
   }
   test('SV-14205 · read the payment status afterwards (BT_SV14205_STATUS=<work order number>) @sv14205s', async ({ s, page }) => {
-    test.skip(!process.env.BT_SV14205_STATUS, 'one-off: BT_SV14205_STATUS=<work order number>'); test.setTimeout(6 * 60_000); const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205';
+    test.skip(!process.env.BT_SV14205_STATUS, 'one-off: BT_SV14205_STATUS=<work order number>'); test.setTimeout(6 * 60_000); const fs = await import('node:fs'); const EV = evDir('SV-14205');
     const ap = await adminPortal(page); await ap.goto(new URL('/payments', ap.url()).href, { waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(8000);
     const ref = process.env.BT_SV14205_STATUS!.replace(/^S12289-/, ''); const r = ap.locator('tbody tr').filter({ hasText: ref }).first(); await expect(r).toBeVisible();
     await ap.screenshot({ path: EV + '/16-payments-later.png' }); fs.appendFileSync(EV + '/log.txt', `${new Date().toISOString()} later status row: ${norm(await r.innerText())}\n`);
   });
   test('SV-14205 · refund only, for a payment already made (BT_SV14205_REFUND=<work order number>) @sv14205r', async ({ s, page }) => {
     test.skip(!process.env.BT_SV14205_REFUND, 'one-off: BT_SV14205_REFUND=<work order number>'); test.setTimeout(10 * 60_000);
-    const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205'; fs.mkdirSync(EV, { recursive: true });
+    const fs = await import('node:fs'); const EV = evDir('SV-14205'); fs.mkdirSync(EV, { recursive: true });
     const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 10; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
     await refundInPortal(s, page, process.env.BT_SV14205_REFUND!, EV, log, shot);
   });
@@ -364,7 +364,7 @@ test.describe('15 · Customer portal', () => {
   // emails a refund of that payment sends today"). Evidence → run62/ev/stg-reader-refund-1217/. The shop mailbox is the Payment Notifications recipient.
   test('comparison · normal card-reader deposit refunded by hand @readerrefund', async ({ s, page }) => {
     test.skip(process.env.BT_READERREFUND !== '1', 'one-off comparison: BT_READERREFUND=1'); test.setTimeout(15 * 60_000);
-    const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/stg-reader-refund-1217'; fs.mkdirSync(EV, { recursive: true });
+    const fs = await import('node:fs'); const EV = evDir('stg-reader-refund-1217'); fs.mkdirSync(EV, { recursive: true });
     const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 0; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
     const FN = nm('BT-RR Fleet'); const F = await customer(s, FN); const W = await workOrder(s, F, 'BT-RR Unit'); await approve(s, W.id); log('work order ' + W.number);
     const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 2200, height: 900 });
@@ -388,7 +388,7 @@ test.describe('15 · Customer portal', () => {
   // C10006528's Interac card: the portal's simulator list has no Interac card, so the same wrapper adds Stripe's own simulator setting for an Interac
   // card (the SDK's SimulatorConfiguration paymentMethodType 'interac_present' + Interac test card 4506 4450 0693 1933) to the simulator configuration the portal already sends.
   const new1216 = () => process.env.BT_NEW1216 === '1';
-  const EVD = () => (process.env.BT_EV1216 || '/tmp/claude-0/ev1216') + '/';
+  const EVD = () => (process.env.BT_EV1216 || evDir('ev1216')) + '/';
   function ev(item: string) { const dir = EVD() + item + '/'; fsm.mkdirSync(dir, { recursive: true }); let n = 0; const marks: any[] = []; const facts: any = { item, t0: new Date().toISOString() };
     const box = async (l: any) => { try { const b = await l.first().boundingBox({ timeout: 3000 }); return b ? [b.x * 2, b.y * 2, b.width * 2, b.height * 2].map(Math.round) : null; } catch { return null; } };
     const shot = async (q: Page, tag: string, title: string, m: { loc: any; kind?: string; text: string }[] = [], full = false) => { await q.waitForTimeout(700); n++; const f = `${dir}Screenshot-${n}-${tag}.png`; const mk: any[] = [];

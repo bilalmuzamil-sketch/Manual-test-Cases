@@ -10,7 +10,7 @@
 // 10000767 (Staging - release day); 10001762 (layout overflow inside boxes — picture check).
 // TRAPS: the Location must have a Remit To (Fort Worth Fleet Center: "ZZ Remit Fort Worth"); legacy tests switch the organisation's document
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
-import { test, expect, stepShot } from '../fixtures/test.js';
+import { test, expect, stepShot, evDir } from '../fixtures/test.js';
 import { call, customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm, remitName } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, xOf, type PdfItem, blockOf, block, BLOCKS, blockOverlaps } from '../fixtures/pdf.js';
@@ -69,7 +69,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     for (const id of [id1, id2]) { await makeComplete(s, id); await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, id)).status, 'invoiced on screen').toMatch(/invoiced/i); }
     const locName = String(home.name); const locWord = locName.split(' - ')[0];
     await openFinance(page, id1); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 1);                                              // step 1
-    let pdf = await printPdf(page); const F926: Record<string, unknown> = { loc: locName, inv1: (await view(s, id1)).display_number, inv2: (await view(s, id2)).display_number, heads1: pdf.items.filter((i: any) => /^(customer|bill to|remit payment to)$/i.test(i.str.trim())).map((i: any) => i.str), remit1: col(pdf.items, 'r'), text1: norm(pdf.text).slice(0, 900) }; fs.mkdirSync('/tmp/claude-0/c926', { recursive: true }); fs.writeFileSync(`/tmp/claude-0/c926/facts-${Date.now()}.json`, JSON.stringify(F926, null, 1)); await stepShot(page, 2);
+    let pdf = await printPdf(page); const F926: Record<string, unknown> = { loc: locName, inv1: (await view(s, id1)).display_number, inv2: (await view(s, id2)).display_number, heads1: pdf.items.filter((i: any) => /^(customer|bill to|remit payment to)$/i.test(i.str.trim())).map((i: any) => i.str), remit1: col(pdf.items, 'r'), text1: norm(pdf.text).slice(0, 900) }; fs.mkdirSync(evDir('c926'), { recursive: true }); fs.writeFileSync(`/tmp/claude-0/c926/facts-${Date.now()}.json`, JSON.stringify(F926, null, 1)); await stepShot(page, 2);
     expectThree(pdf.items); expect(col(pdf.items, 'c')).toContain(C); expect(col(pdf.items, 'b')).toContain(P); expect(col(pdf.items, 'r'), "Remit Payment To = the location's own name").toContain(locWord); await stepShot(page, 2);   // step 2
     console.log('remit block (1):', col(pdf.items, 'r'));
     await openFinance(page, id2); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 3);                                              // step 3
