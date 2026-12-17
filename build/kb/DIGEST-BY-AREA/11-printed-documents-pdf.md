@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/printer-friendly-wo/PROJECT-STATE.md · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS"
 
-## Facts (11)
+## Facts (12)
 
+- A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it") (L0900 · 2026-12-17)
 - Where a batch invoice is printed; AccountingHub list filters; boxing PDF blocks for pictures · Runner: run62/s19.mjs (ONLY=296724 | 296730 with WANT_LOC='South Dallas Service Center' | 396674). (L0810 · 2026-12-10)
 - Read the existing ticket's comments before re-diagnosing: the QA PDF 30-second limit was already confirmed there · Before measuring a failure that resembles an open ticket: listJiraIssueComments on that ticket first (Rule 140 check 5 is also where the cause is often written). (L0691 · 2026-11-12)
 - PDF checks: word positions prove "on one line"; pdftoppm names pages by page-count width · "Heading on one line" in a PDF: pdftotext -bbox -f 1 -l 1 <pdf> - and compare the yMin of the words ("91", "And", "Over" all at 139 = one line) — exact, no picture reading needed (d3a C715524/C715525). (L0675 · 2026-11-11)
