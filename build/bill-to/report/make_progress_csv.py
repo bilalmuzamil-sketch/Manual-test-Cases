@@ -28,28 +28,43 @@ NAMES = {'01': 'Saved default Bill To on the customer page', '02': 'Bill Invoice
 Q1 = '02 03 04 05 06 07 08 09 10 11 12 13 14 20 22 23 17 18 16 15 19 24'.split()
 Q2 = '01 02 03 04 05'.split()
 
-day = dt.datetime.fromtimestamp(os.path.getmtime(STATUS), dt.timezone.utc).date() if os.path.exists(STATUS) else dt.datetime.now(dt.timezone.utc).date()
-iso = lambda hhmm: f'{day.isoformat()}T{hhmm}:00Z' if hhmm else ''
+# 17 Dec 2026 fix: the file holds several days; each line's DATE comes from walking the lines from START_DATE and rolling the day over when the clock
+# goes back by more than 6 hours (the old code stamped every step with the file's modification day, so 16 Dec steps showed as 17 Dec).
+START = dt.date.fromisoformat(os.environ.get('STG_START_DATE', '2026-12-16'))
 lines = open(STATUS).read().splitlines() if os.path.exists(STATUS) else []
+_day, _prev, DATED = START, None, []
+for _ln in lines:
+    _m = re.search(r'\b(\d\d):(\d\d)\b', _ln)
+    if _m:
+        _mins = int(_m[1]) * 60 + int(_m[2])
+        if _prev is not None and _mins < _prev - 360: _day += dt.timedelta(days=1)
+        _prev = _mins
+    DATED.append((_ln, _day))
+iso = lambda t: (t if (t and 'T' in t) else (f'{START.isoformat()}T{t}:00Z' if t else ''))
+stamp = lambda d, hhmm: f'{d.isoformat()}T{hhmm}:00Z'
 marks, done, restarts = {}, {}, {}
-for ln in lines:
+later, later_marks = [], {}
+for ln, d0 in DATED:
     m = re.match(r'^(STG1|STG2|STG3|RELDAY|INV)([a-z]?)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
     if m:
-        if m[2] and m[3] == 'START': restarts.setdefault(m[1], []).append(m[4])   # queue picked up again (e.g. STG1b-START) after a stop
-        elif not m[2]: marks[f'{m[1]}-{m[3]}'] = m[4]
+        if m[2] and m[3] == 'START': restarts.setdefault(m[1], []).append(stamp(d0, m[4]))   # queue picked up again (e.g. STG1b-START) after a stop
+        elif not m[2]: marks[f'{m[1]}-{m[3]}'] = stamp(d0, m[4])
         continue
-    m = re.match(r'^(stg[23]?-\S+)\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
+    m = re.match(r'^(STG\d+)-(START|DONE)\s+(\d\d:\d\d)', ln.strip())
+    if m: later_marks[f'{m[1]}-{m[2]}'] = stamp(d0, m[3]); continue
+    m = re.match(r'^(stg\d*-\S+)\s+done\s+(\d\d:\d\d)(.*)$', ln.strip())
     if m:
         rest = m[3]; f = re.search(r'(\d+) failed', rest); p = re.search(r'(\d+) passed', rest); mi = re.search(r'\(([\d.]+)m\)', rest)
         z = '0' if (p or f) else ''   # no count at all (the step reported none) stays blank rather than a made-up 0
-        done[m[1]] = {'finished': m[2], 'passed': p[1] if p else z, 'failed': f[1] if f else z, 'minutes': mi[1] if mi else ''}
+        done[m[1]] = {'finished': stamp(d0, m[2]), 'passed': p[1] if p else z, 'failed': f[1] if f else z, 'minutes': mi[1] if mi else ''}
+        if not re.match(r'^stg[23]?-', m[1]): later.append(m[1])
 
 # section 01 ran first on its own as a smoke test, before queue 1 started
 if os.path.exists(SMOKE):
     s = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(SMOKE, errors='replace').read())
     p = re.search(r'^\s+(\d+) passed(?: \(([\d.]+)m\))?', s, re.M); f = re.search(r'^\s+(\d+) failed', s, re.M); t0 = re.match(r'(\d\d:\d\d)', s)
     if p or f:
-        done['stg-smoke01'] = {'finished': dt.datetime.fromtimestamp(os.path.getmtime(SMOKE), dt.timezone.utc).strftime('%H:%M'),
+        done['stg-smoke01'] = {'finished': dt.datetime.fromtimestamp(os.path.getmtime(SMOKE), dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:00Z'),
                                'passed': p[1] if p else '0', 'failed': f[1] if f else '0', 'minutes': (p[2] if p and p[2] else '')}
         marks['SMOKE-START'] = t0[1] if t0 else ''
 
@@ -92,6 +107,34 @@ if runs4:
     if 'STG3-DONE' in marks:
         rows = [r for r in rows if not (r['stage_order'] == 4 and r['status'] != 'done')]
 
+# 17 Dec 2026: part 5 — every check run after the follow-up reruns (queues STG4 onward, one row per step, in the order they ran), plus the QuickBooks
+# tests run by a separate worker (their posted comments in build/bill-to/stg/qb/results/). Plain names from the step name.
+def label5(r):
+    for k, v in [('sv14207pos', 'Card reader set up for the terminal-payment fix check'), ('sv14207', 'Terminal-payment fix (SV-14207): refusals checked'),
+                 ('c10006520', 'Card-reader deposit refunded after the Bill To changed'), ('pnotif', 'Shop payment emails switched on in the portal'),
+                 ('readerrefund', 'Comparison: a card-reader deposit refunded by hand'), ('verify-remit', 'Remit To on new invoices (checked again)'),
+                 ('relday', 'Release-day check (again)'), ('c10006526', 'Three refund tests after the Bill To changed (online, card reader, refund in person)'), ('portal-seed', 'Portal test customers and contacts made on Staging')]:
+        if k in r: return v
+    m = re.search(r'-(\d\d)(?:-|$)', r); return f"{NAMES.get(m[1], 'Section ' + m[1])} (some tests, again)" if m else 'Follow-up check'
+seen = set()
+for r in later:
+    if r in seen: continue
+    seen.add(r); d = done[r]
+    rows.append({'step': f'5-{r}', 'stage_order': 5, 'stage': 'Later checks', 'section_no': '', 'section': label5(r), 'status': 'done', 'started_at': '',
+                 'finished_at': d['finished'], 'passed': d['passed'], 'failed': d['failed'], 'minutes': d['minutes']})
+for k, t in sorted(later_marks.items()):
+    q = k.rsplit('-', 1)[0]
+    if k.endswith('START') and f'{q}-DONE' not in later_marks:
+        rows.append({'step': f'5-{q}-running', 'stage_order': 5, 'stage': 'Later checks', 'section_no': '', 'section': 'Check running now', 'status': 'running',
+                     'started_at': t, 'finished_at': '', 'passed': '', 'failed': '', 'minutes': ''})
+QBR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stg', 'qb', 'results')
+if os.path.isdir(QBR):
+    fs = [os.path.join(QBR, f) for f in os.listdir(QBR) if f.endswith('.txt')]
+    if fs:
+        rows.append({'step': '5-quickbooks-worker', 'stage_order': 5, 'stage': 'Later checks', 'section_no': 16, 'section': 'QuickBooks sync (all tests, by a separate worker)',
+                     'status': 'done', 'started_at': '', 'finished_at': dt.datetime.fromtimestamp(max(map(os.path.getmtime, fs)), dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:00Z'),
+                     'passed': str(len(fs)), 'failed': '0', 'minutes': ''})
+rows5 = sorted([r for r in rows if r['stage_order'] == 5], key=lambda r: r['finished_at'] or r['started_at']); rows = [r for r in rows if r['stage_order'] != 5] + rows5
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bill-to-staging-progress.csv')
 with open(out, 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

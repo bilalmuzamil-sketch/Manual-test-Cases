@@ -58,7 +58,7 @@
 .bt details summary{cursor:pointer;font-weight:600;font-size:var(--cds-font-size-heading)}
 .bt .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
 .bt .empty{color:var(--color-fg-muted);font-size:14px}
-@media(max-width:620px){.bt .arow{grid-template-columns:minmax(0,1fr) 5em}.bt .arow .nm{grid-column:1/-1}.bt .kpi .n{font-size:36px}}
+@media(max-width:620px){.bt .arow{grid-template-columns:minmax(0,1fr) 5em}.bt .arow .nm{grid-column:1/-1}.bt .kpi .n{font-size:36px}.bt .tw table{min-width:540px}}
 </style>
 <div class="bt">
   <header id="top">
@@ -91,11 +91,11 @@
 
   <section class="card" id="run-now" data-embeddable>
     <h2>Where the automated run is now</h2>
-    <p class="sub">The automated tests go through the feature one section at a time, in three parts. Sections 1 to 5 run twice: they ran first, before the run took a picture at every step, so they run again at the end to add those pictures. That second run checks the same tests again; it adds no new ones, and the newer result is the one that counts.</p>
+    <p class="sub">The automated tests go through the feature one section at a time, in several parts. Sections 1 to 5 run twice: they ran first, before the run took a picture at every step, so they run again at the end to add those pictures. That second run checks the same tests again; it adds no new ones, and the newer result is the one that counts.</p>
     <span data-draw="now-switch"></span>
     <p class="now" data-now="running">Working on now: <b data-draw="now-sec" data-source="progressNow" data-field="section" data-row="0">—</b> (<span data-draw="now-stage" data-source="progressNow" data-field="stage" data-row="0">—</span>), started at <b data-draw="now-since" data-source="progressNow" data-field="started_at" data-row="0">—</b>.</p>
     <p class="now" data-now="between" hidden>Between parts: the next part has not started yet.</p>
-    <p class="now" data-now="finished" hidden>All three parts of the automated run on Staging have finished.</p>
+    <p class="now" data-now="finished" hidden>All parts of the automated run on Staging have finished.</p>
     <div class="stages">
       <div class="stage" id="stage-1">
         <div class="sh"><h3>Part 1 · First run, every section</h3><span class="cnt"><b data-draw="s1-done" data-source="stageSummary" data-field="done" data-where="stage_order=1">—</b> of <span data-draw="s1-total" data-source="stageSummary" data-field="total" data-where="stage_order=1">—</span> sections finished</span></div>
@@ -110,11 +110,27 @@
         <p class="sub">The tests that compare records made before Bill To reached Staging with the same records now. Their results are in the Release-day checks section further down.</p>
       </div>
       <div class="stage" id="stage-3">
-        <div class="sh"><h3>Part 3 · Sections 1 to 5 again, with pictures</h3><span class="cnt"><b data-draw="s3-done" data-source="stageSummary" data-field="done" data-where="stage_order=3">—</b> of <span data-draw="s3-total" data-source="stageSummary" data-field="total" data-where="stage_order=3">—</span> sections finished</span></div>
-        <p class="sub">The same tests as in Part 1, run again so every result has a picture of each step. One test from Change Customer is rerun with them.</p>
+        <div class="sh"><h3>Part 3 · Sections 1 to 5 again with pictures, then follow-up checks</h3><span class="cnt"><b data-draw="s3-done" data-source="stageSummary" data-field="done" data-where="stage_order=3">—</b> of <span data-draw="s3-total" data-source="stageSummary" data-field="total" data-where="stage_order=3">—</span> steps finished</span></div>
+        <p class="sub">The tests of sections 1 to 5 from Part 1, run again so every result has a picture of each step. After them come follow-up checks: a few tests from other sections run again, for example after something was put right on Staging or to use another shop's records. The list can grow while the run goes on.</p>
         <div class="tw"><table data-source="progress" data-row-key="step">
           <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
           <tbody data-draw="stage-3"></tbody>
+        </table></div>
+      </div>
+      <div class="stage" id="stage-4">
+        <div class="sh"><h3>Part 4 · Follow-up checks the second run did not reach</h3><span class="cnt"><b data-draw="s4-done" data-source="stageSummary" data-field="done" data-where="stage_order=4">—</b> of <span data-draw="s4-total" data-source="stageSummary" data-field="total" data-where="stage_order=4">—</span> steps finished</span></div>
+        <p class="sub">The second run stopped before it reached a few of its follow-up checks, so they run here instead.</p>
+        <div class="tw"><table data-source="progress" data-row-key="step">
+          <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="stage-4"></tbody>
+        </table></div>
+      </div>
+      <div class="stage" id="stage-5">
+        <div class="sh"><h3>Part 5 · Later checks (from the evening of 16 Dec onward)</h3><span class="cnt"><b data-draw="s5-done" data-source="stageSummary" data-field="done" data-where="stage_order=5">—</b> of <span data-draw="s5-total" data-source="stageSummary" data-field="total" data-where="stage_order=5">—</span> steps finished</span></div>
+        <p class="sub">Every check run after the follow-up reruns, newest last: single tests run again after a fix, the QuickBooks tests, ticket checks and the refund tests. A row marked as running is a check in progress now.</p>
+        <div class="tw"><table data-source="progress" data-row-key="step">
+          <thead><tr><th data-field="section">Section</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="stage-5"></tbody>
         </table></div>
       </div>
     </div>
@@ -196,7 +212,7 @@
       return Object.keys(c).map((status) => ({status, n: c[status]}));
     }});
   dash.calc('stageSummary', {inputs: ['progress'], title: 'Sections finished per part', description: 'For each part of the automated run, how many of its sections have finished.',
-    fn: (progress) => [1, 3].map((o) => { const rows = progress.filter((r) => String(r.stage_order) === String(o)); return {stage_order: String(o), done: rows.filter((r) => r.status === 'done').length, total: rows.length}; })});
+    fn: (progress) => [1, 3, 4, 5].map((o) => { const rows = progress.filter((r) => String(r.stage_order) === String(o)); return {stage_order: String(o), done: rows.filter((r) => r.status === 'done').length, total: rows.length}; })});
   dash.calc('progressNow', {inputs: ['progress'], title: 'Section running now', description: 'The section of the automated run that is running now, if any.',
     fn: (progress) => progress.filter((r) => r.status === 'running').slice(0, 1)});
   dash.calc('stgProblems', {inputs: ['staging'], title: 'Tests not passed on Staging', description: 'Every test whose newest Staging result is Failed, Blocked or Retest.',
@@ -224,11 +240,13 @@
   const sg = (o, f) => (r) => (r.find((x) => x.stage_order === o) || {})[f] ?? 0;
   num('s1-done', 'stageSummary', sg('1', 'done')); num('s1-total', 'stageSummary', sg('1', 'total'));
   num('s3-done', 'stageSummary', sg('3', 'done')); num('s3-total', 'stageSummary', sg('3', 'total'));
+  num('s4-done', 'stageSummary', sg('4', 'done')); num('s4-total', 'stageSummary', sg('4', 'total'));
+  num('s5-done', 'stageSummary', sg('5', 'done')); num('s5-total', 'stageSummary', sg('5', 'total'));
   const STATUS = {done: 'Finished', running: 'Running now', waiting: 'Waiting'};
   const SCLS = {done: 's-pass', running: 's-block', waiting: 's-todo'};
   num('s2-state', 'progress', (rows) => STATUS[(rows.find((r) => r.step === '2-rd') || {}).status] || '—');
   num('now-sec', 'progressNow', (r) => r.length ? r[0].section : '—');
-  num('now-stage', 'progressNow', (r) => !r.length ? '—' : String(r[0].stage_order) === '1' ? 'Part 1, section ' + r[0].section_no : String(r[0].stage_order) === '3' ? 'Part 3, section ' + parseInt(r[0].section_no, 10) : 'Part 2');
+  num('now-stage', 'progressNow', (r) => !r.length ? '—' : String(r[0].stage_order) === '1' ? 'Part 1, section ' + r[0].section_no : String(r[0].stage_order) === '3' ? (r[0].section_no ? 'Part 3, section ' + parseInt(r[0].section_no, 10) : 'Part 3, follow-up checks') : String(r[0].stage_order) === '4' ? 'Part 4, follow-up checks' : String(r[0].stage_order) === '5' ? 'Part 5, later checks' : 'Part 2');
   num('now-since', 'progressNow', (r) => { const d = r.length && window.btTime(r[0].started_at); return d ? fmtT(d) : '—'; });
   dash.draw('now-switch', (el) => {
     const d = dash.data('progress'); if (d.status !== 'ok') return;
@@ -315,6 +333,8 @@
   const stageRow = (tr, r) => { tr.dataset.key = r.step; if (r.status === 'running') tr.className = 'is-running'; cell(tr, (r.section_no ? parseInt(r.section_no, 10) + '. ' : '') + r.section); cell(tr, pill(STATUS[r.status] || r.status, SCLS[r.status])); cell(tr, when(r.finished_at)); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); };
   table('stage-1', 'progress', 5, stageRow, (r) => String(r.stage_order) === '1');
   table('stage-3', 'progress', 5, stageRow, (r) => String(r.stage_order) === '3');
+  table('stage-4', 'progress', 5, stageRow, (r) => String(r.stage_order) === '4');
+  table('stage-5', 'progress', 5, stageRow, (r) => String(r.stage_order) === '5');
   table('release-day', 'releaseDay', 5, testRow);
   table('problems', 'stgProblems', 5, testRow);
   dash.draw('problems-empty', (el) => { const d = dash.data('stgProblems'); el.textContent = d.status === 'ok' && !d.data.length ? 'None so far.' : ''; });
