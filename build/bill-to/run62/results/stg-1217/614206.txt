@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com) and its customer portal (staging.portal.shopview.com), build v26.50.2-a88001a - 17 Dec 2026, 09:07-09:09 UTC (refund window opened again at 10:03 UTC), run by the automated test with Stripe's simulated card reader and its Interac test card.
+- What the test checks holds: a card-reader deposit on a card that can only be refunded in person is charged, the automatic refund cannot complete, and the deposit stays refundable in the shop's Payments list.
+- Step 1: Work order S3-44445's Finance tab shows no deposit. → Verified (Screenshot 1)
+- Step 2: The $25.00 deposit is on the reader: "Waiting for card..." (card not tapped yet). → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "BT-S16-16 New Payer". → Verified (Screenshot 3)
+- Step 4: The card is charged and the automatic refund does not complete: the portal shows "Deposit Not Recorded", the Payments list still reads Succeeded (not refunded), and the shop got "Automatic Deposit Refund Failed — CAD 26.13". → Verified (Screenshots 4, 6 and 9)
+- Step 5: The deposit is shown as refundable in the shop's Payments list: the payment reads Succeeded with its "Issue Refund" action, and the refund window shows "Remaining refundable: CAD $26.13" ($25.00 plus this Staging shop's card fee; the window was closed again, nothing refunded). → Verified (Screenshots 7 and 8)

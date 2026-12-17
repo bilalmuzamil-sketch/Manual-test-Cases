@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW — 17 Dec 10:15 UTC
+- Refund tests 614204/614205/614206 Passed and posted (TMS 105264-6). Live: 334 Passed / 53 not run of 387.
+- Status page refreshed 10:07 (progress v33, staging v38).
+- Next: portal mailbox tests 296803, 587673; then Remit To 296730/296739/309184/309185; then 296631, 296642, 296705, 296846, 296857; 40 design tests from pictures.
+- Staging sign-in expires ~14:34 UTC.
+
 ## NOW (17 Dec ~09:05 UTC) — 331/387 passed on Staging; queue 22 running (3 refund tests)
 - Running: `/tmp/claude-0/e2e_stg22.sh` (cases 10006526/27/28 = run 62 items 614204-06, BT_NEW1216=1, evidence /tmp/claude-0/ev1217/<case>/, log /tmp/claude-0/q-stg22.log). Then read Gmail (shop recipient tag btstg1217shop, Fleet contacts) and post with r16_post.py + annotated pictures (bold-green rule is for Jira; TMS bullets "→ Verified (Screenshot N)").
 - Done today: QuickBooks 10 passed (worker); SV-14207 all checks passed, QA lead moved it to Ready for Production (precedent: a Staging-passed ticket goes Ready for Production — Blocked offers no way back); 587675 Passed; 10006520 step 6 Expected → PRD v35 (114(c) "A").

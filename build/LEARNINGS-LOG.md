@@ -1899,3 +1899,12 @@
 - Built: `build/WAITING-ON-QA-LEAD.md` (W = open, C = closed with how), `build/testing-tools/waiting_on_you.py` (prints open rows; `--check-draft` refuses a message without "Still waiting on you" + every open row; `--selftest` in selftest_workspace), session-start summary prints the open rows. Rule 166 in RULES-61-ONWARD.md + CLAUDE.md index.
 - How to find unanswered asks in a transcript: scan assistant text lines ending "?" (>40 chars) and interleave with genuine user messages by timestamp; then grep LEARNINGS for what closed each.
 - #rule-166 #questions #qa-lead #bill-to → L0900, L0904
+
+## L0906 — 2026-12-17 — Staging refund tests (3 Passed), the "frozen" status page, and Q46 re-checked the same morning
+- Refund tests on Staging (queue 22 + 24): 614204/10006526 online deposit refunded, shop "Refund Processed — CAD 26.13"; 614205/10006527 reader deposit refunded, shop email only (PRD v35 S16-E1 — the test still names two emails, Note on the result, W3 asks to reword); 614206/10006528 Interac card → shop "Automatic Deposit Refund Failed", Issue Refund shows "Remaining refundable: CAD $26.13" (closed without refunding). TMS 105264/105265/105266.
+- Staging card fee: a $25.00 deposit is charged $26.13 (4.5%); every amount check must accept both.
+- A deposit's refund window is titled "Refund Deposit DEP-…", not "Issue Refund" — matcher `/Issue Refund|Refund Deposit DEP-/`.
+- Shop-mail check: add a mailbase plus-tag to portal Settings → Payments → Payment Notifications (other recipients are there — never commit them); mail pictures are rendered tables with no addresses.
+- Status page looked 17 h stale: make_progress_csv.py dated every line "today" and had no part after stage 4. Fixed: real dates from STG_START_DATE, day roll-over when the clock goes back > 6 h, Part 5 "Later checks". Refresh BOTH datasets (progress + staging) after every posting batch.
+- Q46 (Remit To "To this address"): same-morning production (Truck Hill 1, no box) vs Staging (Lethbridge no box; Heavy Duty control box printed) vs PRD v35 S8-R5 "as today" → reworded simply in Chris's sheet row 55.
+- #bill-to #staging #refund #status-page #q46 → L0898, L0902, L0905
