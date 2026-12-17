@@ -25,3 +25,5 @@ headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope 
 ## Progress
 - 17 Dec 14:35 UTC — finding 2 DONE: evidence folders go through `evDir()` (fixtures/test.ts; default `test-results/evidence/<name>`, `BT_EVDIR` overrides); tests 08 and 15 changed; the zz-* one-off files are left out by `testIgnore` unless `BT_ONEOFFS=1` (354 tests in 23 files without them, 387 in 36 with). tsc clean. Our own runs set BT_ONEOFFS=1 and BT_EVDIR in /tmp/claude-0/portal-stg-run.env.
 - Next: finding 1 (fixed pauses), worst files first: 07, 10, 03, 05, 22, 11, 08.
+- 17 Dec 14:30 UTC — `openCustomer` (91 uses) now waits for the card's "Contacts" label + up to 3 s network quiet (`settle()` in fixtures/ui.ts) instead of a fixed 3.5 s. Proved once: tests/01 on Staging 14 passed (log /tmp/claude-0/q-ho1.log). Still owed: the 3x headless + 1x headed proof, on the next sign-in.
+- Edits made after the 14:34 sign-in expiry are listed here as UNPROVED until run.

@@ -4,7 +4,10 @@ import { APP } from './boot.js';
 import { call } from './api.js';
 import type { Session } from './boot.js';
 export const norm = (t: string | null | undefined) => (t || '').replace(/\s+/g, ' ').trim();
-export async function openCustomer(page: Page, id: string) { await page.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3500); }
+/** 17 Dec 2026 (hand-over): wait for the screen, not the clock — the card's own "Contacts" counter label is on every customer page (computer and phone),
+ *  then up to 3 s of network quiet. Replaces a fixed 3.5 s pause (91 uses). */
+export async function settle(page: Page, ms = 3000) { await page.waitForLoadState('networkidle', { timeout: ms }).catch(() => {}); }
+export async function openCustomer(page: Page, id: string) { await page.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Contacts', { exact: true }).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page); }
 /** Open a work order / part sale page; a job with no lines pops a "New Line" window — closed. */
 export async function openJob(page: Page, id: string, partSale = false) {
   await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000);
