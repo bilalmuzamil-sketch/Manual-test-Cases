@@ -111,7 +111,7 @@ His words: *"exclude it from playwrite automated script too while excluding the 
 ### Running the hand-over set (17 Dec 2026)
 
 ```bash
-npm run handover            # the hand-over set only, headless (251 tests in 20 files)
+npm run handover            # the hand-over set only, headless (251 tests in 21 files)
 npm run handover:headed     # the same with the browser on screen
 ```
 

@@ -6,7 +6,7 @@
 // what each block holds and does not hold, headings' exact wording, lines kept together. The box STYLING (rounded corners, gray border, centred
 // text) is a picture check and stays with the manual run; each test names it in its title as "(text)".
 // Not automated here (see README): 10000764 and 10000935 (batch invoice printed from AccountingHub, needs the accounting role and its service);
-// 10000926, 10005339, 10005478, 10005479 (need a location with a specific Remit To setup — still to write); 10005176 (Skipped);
+// 10005339, 10005478, 10005479 (need a location with a specific Remit To setup — still to write); 10000926 is in 08b-remit-to-this-address.spec.ts; 10005176 (Skipped);
 // 10000767 (Staging - release day); 10001762 (layout overflow inside boxes — picture check).
 // TRAPS: the Location must have a Remit To (Fort Worth Fleet Center: "ZZ Remit Fort Worth"); legacy tests switch the organisation's document
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
@@ -14,7 +14,7 @@ import { test, expect, stepShot, evDir } from '../fixtures/test.js';
 import { call, customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm, remitName } from '../fixtures/api.js';
 import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, xOf, type PdfItem, blockOf, block, BLOCKS, blockOverlaps } from '../fixtures/pdf.js';
-import { APP } from '../fixtures/boot.js';
+import { APP, IS_STAGING } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
 import fs from 'fs';
 
@@ -36,6 +36,12 @@ function expectThree(items: PdfItem[]) { const c = hx(items, H.c), b = hx(items,
 function expectNoCustomer(items: PdfItem[]) { expect(hx(items, H.c), 'no Customer block').toBe(-1); expect(hx(items, H.b)).toBeGreaterThan(-1); }
 async function legacy<T>(s: any, fn: () => Promise<T>) { const was = await setDesign(s, 'legacy'); try { expect(await design(s)).toBe('legacy'); return await fn(); } finally { await setDesign(s, (was as any) || 'modern'); expect(await design(s)).toBe(was || 'modern'); } }
 
+// 17 Dec 2026 (hand-over proof h1): every test in this file needs a Remit Payment To box, which prints only when the location remits to
+// ANOTHER location or a custom address (PRD v36 S8-R5). Staging's home location "Staging Lethbridge" remits to itself, so these run at
+// "Staging Heavy Duty" (remits to Staging Lethbridge) — as every earlier Staging run of this file did. BT_REMIT_WORKPLACE overrides.
+test.use({ workplace: process.env.BT_REMIT_WORKPLACE || (IS_STAGING ? 'Staging Heavy Duty' : undefined) });
+// 10000926 (a location that remits to ITSELF) lives in 08b-remit-to-this-address.spec.ts, which signs in at Staging Lethbridge.
+
 test.describe('08 · Customer, Bill To and Remit Payment To on invoices and estimates', () => {
   test.beforeAll(async ({ s }) => { expect(await design(s), 'precondition: the organisation document design is modern').toBe('modern'); });
 
@@ -55,26 +61,6 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     const C = nm('BT-S8-5 Customer'), P = nm('BT-S8-5 Payer'); const c = await cust(s, C, FULL('BT-S8-5 C')); const p = await cust(s, P, FULL('BT-S8-5'));
     const id = await job(s, c, 'BT-S8-5 Unit', { payer: p, state: 'approved' });
     const { items } = await pdfOf(page, id); expectThree(items); expect(col(items, 'c')).toContain(C); expect(col(items, 'b')).toContain(P); expect(col(items, 'r')).toContain(await remitName(s));
-  });
-
-  // 16 Dec 2026 (Staging): 10000926 was manual-only on the QA site because it needs a location whose Remit To is "To this address". On Staging the home
-  // location "Staging Lethbridge - 4310" already remits to itself (remit_to = its own id, remit_to_type 1 = "To this address" in WorkplaceDialog) — nothing to change.
-  test('10000926 · Modern prints the location\'s own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926', async ({ s, page }) => {
-    const wp = (await call(s, '/api/workplaces?per_page=100')).j?.data; const L: any[] = wp?.collection ?? wp ?? []; const home = L.find((w: any) => String(w.id) === process.env.BT_WORKPLACE_ID);
-    expect(home && String(home.remit_to) === String(home.id), 'site precondition: this location\'s Remit To is "To this address"').toBeTruthy();
-    expect(await setDesign(s, 'modern')).toBeTruthy(); expect(await design(s)).toBe('modern');
-    const C = nm('BT-S8-2 Customer'), P = nm('BT-S8-2 Payer'), S1 = nm('BT-S8-2 Solo'); const c = await cust(s, C, FULL('BT-S8-2 C')); const p = await cust(s, P, FULL('BT-S8-2 P')); const so = await cust(s, S1, FULL('BT-S8-2 S'));
-    // L0796: an invoice made BEHIND the screen at a "To this address" location saves an empty remit — make both invoices with the Create Invoice button.
-    const id1 = await job(s, c, 'BT-S8-2 Unit', { payer: p, state: 'approved' }); const id2 = await job(s, so, 'BT-S8-2 Solo Unit', { state: 'approved' });
-    for (const id of [id1, id2]) { await makeComplete(s, id); await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, id)).status, 'invoiced on screen').toMatch(/invoiced/i); }
-    const locName = String(home.name); const locWord = locName.split(' - ')[0];
-    await openFinance(page, id1); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 1);                                              // step 1
-    let pdf = await printPdf(page); const F926: Record<string, unknown> = { loc: locName, inv1: (await view(s, id1)).display_number, inv2: (await view(s, id2)).display_number, heads1: pdf.items.filter((i: any) => /^(customer|bill to|remit payment to)$/i.test(i.str.trim())).map((i: any) => i.str), remit1: col(pdf.items, 'r'), text1: norm(pdf.text).slice(0, 900) }; fs.mkdirSync(evDir('c926'), { recursive: true }); fs.writeFileSync(`/tmp/claude-0/c926/facts-${Date.now()}.json`, JSON.stringify(F926, null, 1)); await stepShot(page, 2);
-    expectThree(pdf.items); expect(col(pdf.items, 'c')).toContain(C); expect(col(pdf.items, 'b')).toContain(P); expect(col(pdf.items, 'r'), "Remit Payment To = the location's own name").toContain(locWord); await stepShot(page, 2);   // step 2
-    console.log('remit block (1):', col(pdf.items, 'r'));
-    await openFinance(page, id2); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 3);                                              // step 3
-    pdf = await printPdf(page); console.log('heads2', JSON.stringify(pdf.items.filter((i: any) => /^(customer|bill to|remit payment to)$/i.test(i.str.trim())).map((i: any) => i.str)), 'text2', norm(pdf.text).slice(0, 600)); expectNoCustomer(pdf.items); expect(col(pdf.items, 'b')).toContain(S1); expect(col(pdf.items, 'r'), "Remit Payment To = the location's own name").toContain(locWord); await stepShot(page, 4);   // step 4
-    console.log('remit block (2):', col(pdf.items, 'r'));
   });
 
   test('10000758 · The Customer block drops missing address parts and prints the name alone (text) @c10000758', async ({ s, page }) => {

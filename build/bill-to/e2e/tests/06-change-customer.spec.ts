@@ -42,7 +42,7 @@ async function reverseOnFinance(q: Page) {
   const kb = q.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
   for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await q.keyboard.press('Escape'); }
   expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const d = dlg(q); await expect(d).toBeVisible();                            // a window asks to confirm
-  await d.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await q.waitForTimeout(5000); await q.reload(); await q.waitForTimeout(5000);
+  await d.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await q.waitForTimeout(5000); await q.reload({ waitUntil: 'domcontentloaded' }); await q.waitForTimeout(5000);
 }
 async function createInvoice(q: Page, id: string) {
   await openFinance(q, id); await q.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await q.waitForTimeout(6000);
@@ -122,7 +122,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
     await expect(BT(page)).toContainText(/This customer/i); await hoverCard(page, OLD); await expect(changeBtn(page)).toBeEnabled(); await stepShot(page, 2);         // step 2
     const d = await startChange(page, OLD, NEW); const t = await finish(page, d); await stepShot(page, 3);                                                          // steps 3–5
     expect(t, 'refused with an error message').not.toBe(''); const w = await view(s, W.id); expect(w.company_name, 'still the old customer').toBe(OLD);
-    await page.reload(); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(/This customer/i);
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(/This customer/i);
   });
 
   test('10005955 · With a deposit held, Change Customer to an internal customer is refused @c10005955', async ({ s, page }) => {
@@ -135,7 +135,7 @@ test.describe('06 · Change Customer with a Bill To', () => {
     await openJob(page, W.id); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY); await stepShot(page, 1);                     // step 1
     const d = await startChange(page, OLD, INT); await stepShot(page, 2);                                                                                            // steps 2–3
     const t = await finish(page, d); expect(t, 'refused with an error message').not.toBe(''); await stepShot(page, 4);                                              // step 4
-    expect((await view(s, W.id)).company_name).toBe(OLD); await page.reload(); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);
+    expect((await view(s, W.id)).company_name).toBe(OLD); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await expect(body(page)).toContainText(OLD); await expect(BT(page)).toContainText(PAY);
   });
 
   // Invoiced: reverse, Change Customer, invoice again — [case, k, setup, Bill To before, Bill To after, PDF Bill To, PDF Customer (null = no block)]

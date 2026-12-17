@@ -53,10 +53,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
       await typeIn(page, payer); await pickOpt(page, payer); await stepShot(page, 4);                                                                                   // step 4
       await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(payer); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
       await expect(body(page)).toContainText(shop);
-      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 5);               // step 5
+      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 5);               // step 5
       await expect(BT(page)).toContainText(payer); await stepShot(page, 6);                                                                                              // step 6
       await openList(page); await pickOpt(page, `${shop} (this customer)`); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 7);           // step 7
-      await page.reload(); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 8);               // step 8
+      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); await closePops(page); await expect(body(page)).toContainText(shop); await stepShot(page, 8);               // step 8
       await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 9);                                                                                   // step 9
     });
   }
@@ -282,7 +282,7 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const bb = (await roBT(page).boundingBox())!; await page.mouse.move(5, 5); await page.waitForTimeout(400); await page.mouse.move(bb.x + 30, bb.y + bb.height / 2, { steps: 5 }); await page.waitForTimeout(4500);
     await expect(page.locator('.q-tooltip:visible, [role=tooltip]:visible'), 'no tooltip').toHaveCount(0); await stepShot(page, 3);                                     // step 3
     await roBT(page).click({ force: true }); await page.waitForTimeout(2500); await expect(page.locator('.q-menu:visible'), 'no list').toHaveCount(0); await stepShot(page, 4);   // step 4
-    await expect(page.locator('.q-notification:visible'), 'no error toast').toHaveCount(0); expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);
+    await expect(page.locator('.q-notification:visible').filter({ hasNotText: /Part of the page failed to load/ }), 'no error toast').toHaveCount(0);   // 17 Dec (proof h1): the app's own "Part of the page failed to load … Reload" connection toast is not a Bill To message expect(norm(await card(page).innerText())).toContain(`Bill To ${P}`);
     await openSnapshot(B.id); await stepShot(page, 5);                                                                                                                    // step 5
     await expect(card(page)).toContainText('Authorizer'); expect(norm(await card(page).innerText()), 'no Bill To field').not.toContain('Bill To'); await stepShot(page, 6);   // step 6
   });

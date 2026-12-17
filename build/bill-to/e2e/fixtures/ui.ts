@@ -9,11 +9,19 @@ export const norm = (t: string | null | undefined) => (t || '').replace(/\s+/g, 
 export async function settle(page: Page, ms = 3000) { await page.waitForLoadState('networkidle', { timeout: ms }).catch(() => {}); }
 export async function openCustomer(page: Page, id: string) { await page.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Contacts', { exact: true }).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page); }
 /** Open a work order / part sale page; a job with no lines pops a "New Line" window — closed. */
+const autoNewLine = new WeakMap<Page, import('playwright/test').Locator>();
+/** Stop openJob()'s automatic closing of the "New Line" window — call it before opening "New Line" on purpose. */
+export async function stopAutoNewLine(page: Page) { const l = autoNewLine.get(page); if (l) { autoNewLine.delete(page); await page.removeLocatorHandler(l).catch(() => {}); } }
 export async function openJob(page: Page, id: string, partSale = false) {
   await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' });
   // 17 Dec 2026 (hand-over): wait for the job card itself (the Bill To field, or the phone's details toggle), then for network quiet, then give the
   // "New Line" window up to 2.5 s to pop on an empty job — replaces a fixed 4 s pause (127 uses).
   await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page);
+  // 17 Dec 2026 (hand-over proof h1, 10000689): the "New Line" window can pop LATER than any fixed wait and then covers the next click. A locator
+  // handler closes it whenever it shows up before this test's next action or assertion (once). A test that opens "New Line" on purpose calls
+  // stopAutoNewLine(page) first.
+  await stopAutoNewLine(page); const nl = page.locator('.q-dialog').filter({ hasText: 'New Line' }).filter({ has: page.locator('[data-test-id=button_close_dialog]') });
+  await page.addLocatorHandler(nl, async (d) => { await d.locator('[data-test-id=button_close_dialog]').first().click(); }, { times: 1 }); autoNewLine.set(page, nl);
   await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
   for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(600); } }
 }
@@ -54,7 +62,7 @@ export async function counterSale(s: Session): Promise<{ id: string; name: strin
  *  leaving it open and navigating away keeps the invoice (Invoiced, unpaid). So: wait for the invoice, reload, and return to the Finance tab. */
 export async function settleAfterCreateInvoice(page: Page) {
   await page.waitForTimeout(2500);
-  if (await page.locator('.q-dialog:visible').count()) { await page.reload(); await page.waitForTimeout(4500); }
+  if (await page.locator('.q-dialog:visible').count()) { await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4500); }
   const fin = page.getByRole('tab', { name: /^\s*Finance/ }).first(); if (await fin.count()) { await fin.click().catch(() => {}); await page.waitForTimeout(4000); }
 }
 /** Save an Edit Customer / New Customer window. The Address fields are address-search boxes: typing opens a suggestion menu, and the FIRST

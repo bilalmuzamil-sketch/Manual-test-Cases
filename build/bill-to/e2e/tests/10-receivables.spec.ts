@@ -77,7 +77,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await pickMethod(page, d); await stepShot(page, 5);                                                                                                                 // step 5
     await submitPayment(d); await page.waitForTimeout(5000); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed|cannot/i); await stepShot(page, 6);   // step 6
     expect(Number((await view(s, J1.id)).invoice_balance)).toBe(0); expect(Number((await view(s, J2.id)).invoice_balance)).toBe(0); await stepShot(page, 7);            // step 7
-    await page.reload(); await page.waitForTimeout(5000);
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
   });
 
   test('10000780 · Paying an invoice that moved to another payer is refused with an error toast @c10000780', async ({ s, page }) => {
@@ -88,7 +88,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     const t2 = await page.context().newPage(); await openFinance(t2, J.id); await stepShot(page, 3);                                                                   // step 3: Reverse in the second tab
     const kb = t2.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await t2.waitForTimeout(1200); const it = t2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await t2.keyboard.press('Escape'); }
     await dlg(t2).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click().catch(() => {}); await t2.waitForTimeout(5000); expect((await view(s, J.id)).status).toMatch(/complete/i);
-    await t2.reload(); await t2.waitForTimeout(5000); await expect(woBillTo(t2)).toContainText(P); expect(norm(await woBillTo(t2).innerText())).toContain('arrow_drop_down'); await stepShot(page, 4);   // step 4
+    await t2.reload({ waitUntil: 'domcontentloaded' }); await t2.waitForTimeout(5000); await expect(woBillTo(t2)).toContainText(P); expect(norm(await woBillTo(t2).innerText())).toContain('arrow_drop_down'); await stepShot(page, 4);   // step 4
     await woBillTo(t2).click(); await t2.waitForTimeout(1500); await woBillTo(t2).locator('input').fill(NP); await t2.waitForTimeout(2500); await t2.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await t2.waitForTimeout(2500);
     await expect(woBillTo(t2)).toContainText(NP); await stepShot(page, 5);                                                                                             // step 5
     await t2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await t2.waitForTimeout(4000); await t2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await t2.waitForTimeout(6000); await stepShot(page, 6);   // step 6
@@ -138,7 +138,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
       const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
       for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
       expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const cd = dlg(page); await expect(cd).toBeVisible();
-      await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000); await stepShot(page, 4);   // step 4
+      await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await stepShot(page, 4);   // step 4
       expect((await view(s, J.id)).status).toMatch(/complete/i); await expect(woBillTo(page)).toContainText(BT1); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');
       await page.locator(`text=${O}`).first().hover(); await page.waitForTimeout(800); await page.locator('[data-test-id=customer_card_change_action]').first().click(); await page.waitForTimeout(2500); await stepShot(page, 5);   // step 5
       const d = dlg(page); const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(N); await page.waitForTimeout(2500); await stepShot(page, 6);   // step 6

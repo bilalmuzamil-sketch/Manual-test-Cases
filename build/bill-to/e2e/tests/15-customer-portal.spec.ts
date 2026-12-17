@@ -180,7 +180,7 @@ test.describe('15 · Customer portal', () => {
     let go: any = null; for (const f of ap.frames()) { const l = f.getByRole('button', { name: /^\s*(Refund|Confirm|Yes|Issue Refund|Confirm Refund)\b/i }).filter({ visible: true }); if (await l.count().catch(() => 0)) { go = l.last(); break; } } if (go) await go.click(); log('confirm button found: ' + !!go);
     log('refund confirmed at ' + new Date().toISOString()); await ap.waitForTimeout(10000); await shot(ap, 'refund-result');
     log('after refund click: ' + norm(await ap.locator('body').innerText()).slice(0, 500));
-    await ap.reload(); await ap.waitForTimeout(8000); const sb2 = ap.locator('main input:visible').first(); await sb2.click(); await sb2.pressSequentially(ref, { delay: 30 }); await ap.waitForTimeout(5000); await shot(ap, 'after-refund');
+    await ap.reload({ waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(8000); const sb2 = ap.locator('main input:visible').first(); await sb2.click(); await sb2.pressSequentially(ref, { delay: 30 }); await ap.waitForTimeout(5000); await shot(ap, 'after-refund');
     log('after refund: ' + norm(await ap.locator('main').innerText()).slice(0, 600));
     await expect(ap.locator('tbody tr').filter({ hasText: ref.replace(/^S12289-/, '') }).first(), 'the payment shows as refunded').toContainText(/Refund/i);
   }

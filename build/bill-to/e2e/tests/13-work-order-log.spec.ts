@@ -111,7 +111,7 @@ test.describe('13 · Work Order Log', () => {
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
     for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
     expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const cd = dlg(page); await expect(cd).toBeVisible();
-    await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000); await stepShot(page, 4);   // step 4
+    await cd.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await stepShot(page, 4);   // step 4
     expect((await view(s, W.id)).status).toMatch(/complete/i); await expect(woBillTo(page)).toContainText(P1); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');
     await changeCustomer(page, B1, B2); await openJob(page, W.id); await stepShot(page, 5);                                                                             // steps 5–6
     await expect(page.locator('body')).toContainText(B2); await expect(woBillTo(page)).toContainText(P2);

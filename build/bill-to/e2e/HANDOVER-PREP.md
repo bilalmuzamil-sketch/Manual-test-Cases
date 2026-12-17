@@ -31,3 +31,16 @@ headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope 
 - 17 Dec 15:05 UTC — `openJob` change PROVED: tests/03 + tests/05 on Staging, 42 passed (27.2 min, log /tmp/claude-0/q-ho2b.log).
 - 17 Dec 15:06 UTC — `npm run handover` (playwright.handover.config.ts, 251 tests in 20 files) added; proof pass h1 queued (`handover/proof.sh h1`), results → handover/PROOF.md.
 - 17 Dec ~15:20 UTC — QA lead: *"on cloud all those tests are run in headed and headless mode both and they run on staging"*. Defaults now Staging (fixtures/boot.ts APP, playwright.config baseURL, .env.example); `ci/github-actions-example.yml` rewritten for Bill To (matrix headless + headed under Xvfb, one after the other). Proof passes: h1/h2/h3 headless + `headed` under xvfb-run, all on Staging.
+- 17 Dec 16:58 UTC — proof pass h1 was stopped by a 2-hour tool time limit at test 163 of 251 (163 run, 12 failed). Lesson: a full pass takes ~3 h —
+  `proof.sh` is now started DETACHED (`setsid nohup handover/proof.sh … &`) and takes optional test files (`proof.sh h1b - tests/10… tests/23`).
+  The remaining 96 tests run as h1b from 16:59.
+- The 12 h1 failures, root-caused from each test's error-context (page snapshot) — fixed in code, to be proved one by one after h1b:
+  | Test | What the page showed | Fix |
+  |---|---|---|
+  | 08: 10000753, 10000755, 10000762, 10000763, 10000766, 10001762, 10000764 | no "REMIT PAYMENT TO" on the PDF — Staging's home location "Staging Lethbridge" remits to ITSELF, and PRD v36 S8-R5 (Q46, 17 Dec) says such a location prints no box; every earlier Staging run of file 08 used "Staging Heavy Duty" | new worker option `workplace` (fixtures/test.ts); file 08 does `test.use({ workplace: 'Staging Heavy Duty' })` on Staging (`BT_REMIT_WORKPLACE` overrides) |
+  | 08: 10000926 | evidence written to a machine path | moved to `tests/08b-remit-to-this-address.spec.ts` (signs in at Staging Lethbridge, `BT_SELF_REMIT_WORKPLACE`), rewritten to the Q46 Expected: Customer + Bill To boxes, NO Remit Payment To box; evidence through evDir |
+  | 04: 10000689 | the "New Line" window popped up AFTER openJob's 2.5 s wait and covered the Authorizer list (my own 17 Dec pause replacement — Rule 129 miss) | openJob registers a Playwright locator handler that closes "New Line" whenever it appears (once); `stopAutoNewLine(page)` before opening it on purpose (07 10006523) |
+  | 03: 10000682 | the app's own toast "Part of the page failed to load. Your connection may have dropped. Reload" | the "no error toast" check ignores that connection toast (it is not a Bill To message) |
+  | 06: 10000727 | `page.reload()` waited 60 s for the page "load" event | every `reload()` in the hand-over files now waits for `domcontentloaded` (each is already followed by a 4–8 s wait) |
+  | 09: 10000770 | the attachments pattern also matched the new "Include Payment Link" box (strict-mode clash) | click the box by `data-test-id=checkbox_include_customer_attachments` |
+- The hand-over set is now 251 tests in 21 files (08b added).

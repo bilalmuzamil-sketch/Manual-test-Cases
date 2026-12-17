@@ -23,7 +23,7 @@ async function pickBT(q: Page, name: string) { await BT(q).click(); await q.wait
 async function pickAu(q: Page, name: string) { await AU(q).click(); await q.waitForTimeout(2000); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: name }).first();
   for (let k = 0; k < 8 && !(await it.count()); k++) { const b = (await q.locator('.q-menu:visible').last().boundingBox())!; await q.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await q.mouse.wheel(0, 300); await q.waitForTimeout(300); }
   await it.click(); await q.waitForTimeout(2500); }
-async function reload(q: Page) { await q.reload(); await q.waitForTimeout(4500); for (let i = 0; i < 2; i++) { const d = q.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await q.waitForTimeout(800); } } }
+async function reload(q: Page) { await q.reload({ waitUntil: 'domcontentloaded' }); await q.waitForTimeout(4500); for (let i = 0; i < 2; i++) { const d = q.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await q.waitForTimeout(800); } } }
 const body = (q: Page) => q.locator('body');
 const toasts = async (q: Page) => norm((await q.locator('.q-notification').allInnerTexts().catch(() => [])).join(' | '));
 /** A customer with authorizer contacts; returns ids. Contact names are "<stamp-free name>" so the case's names read as written. */

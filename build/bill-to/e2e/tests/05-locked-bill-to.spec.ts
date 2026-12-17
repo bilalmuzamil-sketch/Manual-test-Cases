@@ -68,7 +68,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await page.keyboard.press('Escape'); }
     expect(found, 'the invoice menu offers Reverse').toBeTruthy(); const d = dlg(page); await expect(d).toBeVisible();
     await d.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await stepShot(page, 6);                              // step 6
-    expect((await view(s, J.id)).status, 'Complete after the reverse').toMatch(/complete/i); await page.reload(); await page.waitForTimeout(5000);
+    expect((await view(s, J.id)).status, 'Complete after the reverse').toMatch(/complete/i); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
     const c = await clickBT(page); expect(c.text, 'no toast').toBe(''); expect((await menuItems(page))[0]).toBe(`${J.C} (this customer)`); await stepShot(page, 7);  // step 7
     await BT(page).locator('input').fill(J.O); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: J.O }).first().click(); await page.waitForTimeout(2500);
     await expect(BT(page)).toContainText(J.O); await stepShot(page, 8);                                                                                               // step 8
@@ -172,7 +172,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // steps 4–5
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }
     await dlg(page).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); expect((await view(s, W.id)).status).toMatch(/complete/i);
-    await page.reload(); await page.waitForTimeout(5000);
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
     await page.locator(`text=${OLD}`).first().hover(); await page.waitForTimeout(800); await page.locator('[data-test-id=customer_card_change_action]').first().click(); await page.waitForTimeout(2500); await stepShot(page, 6);   // step 6
     const d = dlg(page); const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(NEW); await page.waitForTimeout(2500); await stepShot(page, 7);   // step 7
     await page.locator('.q-menu:visible .q-item').filter({ hasText: NEW }).first().click(); await page.waitForTimeout(2000);

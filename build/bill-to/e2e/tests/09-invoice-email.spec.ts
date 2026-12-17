@@ -82,7 +82,7 @@ test.describe('09 · Invoice email to the Bill To', () => {
     const addr = d.locator('textarea[name=optionalEmails], [name=optionalEmails] textarea, textarea').first(); await addr.click(); await addr.fill(extra); await expect(addr).toHaveValue(extra); await stepShot(page, 4);   // step 4
     await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0); await stepShot(page, 5);   // step 5 (send accepted; arrival by hand)
     d = await openSend(page); await expect(d.locator('[data-test-id=checkbox_include_customer_attachments]')).toHaveAttribute('aria-checked', 'false'); await stepShot(page, 6);   // step 6
-    await d.locator('.q-checkbox').filter({ hasText: ATTACH }).click(); await expect(d.locator('.q-checkbox').filter({ hasText: ATTACH })).toHaveAttribute('aria-checked', 'true'); await stepShot(page, 7);   // step 7
+    const fc = d.locator('[data-test-id=checkbox_include_customer_attachments]'); await fc.click(); await expect(fc).toHaveAttribute('aria-checked', 'true');   // 17 Dec (proof h1): ATTACH also matches "Include Payment Link" — strict-mode clash await stepShot(page, 7);   // step 7
     await d.getByRole('button', { name: /^\s*send( email)?\s*$/i }).click(); await page.waitForTimeout(4000); await expect(page.locator('.q-dialog:visible').filter({ hasText: /Sending invoice/i })).toHaveCount(0); await stepShot(page, 8);   // step 8 (send accepted; arrival by hand)
   });
 

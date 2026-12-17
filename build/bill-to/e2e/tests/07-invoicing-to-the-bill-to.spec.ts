@@ -13,7 +13,7 @@
 //  - Amounts owed are made exact with a tax-Exempt customer, no shop supplies and one Fixed Line Total line (owe()).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow , hideAccountingHub } from '../fixtures/ui.js';
+import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow , hideAccountingHub, stopAutoNewLine } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
@@ -217,7 +217,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await page.bringToFront(); await expect(ciBtn(page)).toBeEnabled(); await expect(banner(page)).toHaveCount(0); await stepShot(page, 4);                            // step 4
     await ciBtn(page).click(); await page.waitForTimeout(3000); await stepShot(page, 5);                                                                               // step 5
     const toasts = page.locator('.q-notification:visible').filter({ hasText: HOLD(P) }); await expect(toasts).toHaveCount(1); await expect(toasts.first().getByRole('button', { name: /Change Bill To/ })).toBeVisible();
-    await page.reload(); await page.waitForTimeout(5000); await stepShot(page, 6);                                                                                     // step 6
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await stepShot(page, 6);                                                                                     // step 6
     expect((await view(s, id)).invoice_id ?? null, 'no invoice').toBeFalsy(); await expect(banner(page)).toHaveText(HOLD(P)); await expect(ciBtn(page)).toBeDisabled();
     await p2.close();
   });
@@ -376,7 +376,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await ciBtn(page).click(); await page.waitForTimeout(5000); await stepShot(page, 5);                                                                               // step 5
     expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/reload/i); await closeDialogs(page);
     const w = await view(s, id); expect(w.status).toMatch(/invoiced/i); expect(w.company_name).toBe(NEW);
-    await page.reload(); await page.waitForTimeout(5000); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 6);                       // step 6
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 6);                       // step 6
     expect(norm((await printPdf(page)).text)).toMatch(new RegExp('BILL TO.*' + esc(NEW)));
     await t2.close();
   });
@@ -392,7 +392,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     expect((await badges(page)).join(' ')).toMatch(/over limit/i); await stepShot(page, 3);                                                                            // step 3
     await fin(page); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); await stepShot(page, 4);                                                    // steps 4–5
     for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }
-    await dlg(page).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload(); await page.waitForTimeout(5000);
+    await dlg(page).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
     expect((await view(s, W.id)).status).toMatch(/complete/i); await expect(BT(page)).toContainText(OP);
     await page.locator(`text=${OLD}`).first().hover(); await page.waitForTimeout(800); await page.locator('[data-test-id=customer_card_change_action]').first().click(); await page.waitForTimeout(2500); await stepShot(page, 6);   // step 6
     const d = dlg(page); const cf = d.locator('label').filter({ hasText: /Customer/ }).first(); await cf.click(); await page.waitForTimeout(1500); await cf.locator('input').fill(NEW); await page.waitForTimeout(2500);
@@ -413,7 +413,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     await ciBtn(page).click(); await page.waitForTimeout(3000); await stepShot(page, 7);                                                                               // step 7
     await expect(page.locator('.q-notification:visible').filter({ hasText: 'Cannot invoice this customer. Customer is on Credit Hold' }).first()).toBeVisible();
     expect((await view(s, id)).invoice_id ?? null).toBeFalsy();
-    await page.reload(); await page.waitForTimeout(5000); await expect(banner(page)).toHaveText(SELF_HOLD); await expect(cbt(page)).toHaveCount(0); await stepShot(page, 8);   // step 8
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000); await expect(banner(page)).toHaveText(SELF_HOLD); await expect(cbt(page)).toHaveCount(0); await stepShot(page, 8);   // step 8
     expect((await view(s, id)).status).toMatch(/complete/i);
     await t2.close();
   });
@@ -512,7 +512,7 @@ test.describe('07 · Invoicing to the Bill To', () => {
     const W = await workOrder(s, w, 'BT-S7-3 Unit'), PW = await workOrder(s, p, 'BT-S7-3 Payer Unit');
     const dg = () => page.locator('.q-dialog:visible').last(); const A = (n: string) => dg().locator(`input[aria-label="${n}"]`).first();
     const addPart = async (title: string, pn: string) => { await page.locator('main .q-tab').filter({ hasText: /^Lines/ }).first().click().catch(() => {}); await page.waitForTimeout(2000);
-      await page.locator('main .q-btn').filter({ hasText: /^New Line$/ }).first().click(); await page.waitForTimeout(2500);
+      await stopAutoNewLine(page); await page.locator('main .q-btn').filter({ hasText: /^New Line$/ }).first().click(); await page.waitForTimeout(2500);
       const t = dg().locator('label').filter({ hasText: /Title/ }).first().locator('input'); await t.click(); await t.fill(title); await page.waitForTimeout(800); await t.press('Tab'); await page.waitForTimeout(800);
       await page.locator('.q-btn').filter({ hasText: 'Save & Add Part' }).first().click(); await page.waitForTimeout(3000);
       await A('Part number').fill(pn); await page.waitForTimeout(1500); await page.keyboard.press('Tab'); await page.waitForTimeout(800); await A('Description').fill('ZZAUTOTEST tier part'); await A('Quantity').fill('1'); await A('Cost').fill('5.00'); await A('Cost').press('Tab'); await page.waitForTimeout(2500);

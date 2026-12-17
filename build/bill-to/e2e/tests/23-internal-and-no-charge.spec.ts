@@ -116,7 +116,7 @@ test.describe('23 · Internal and No Charge work orders', () => {
     await openJob(page, W.id); await expect(page.locator('body')).toContainText(F); await stepShot(page, 1);                                                           // step 1
     await expand(page); await expect(BT(page)).toContainText(/This customer/i); await stepShot(page, 2);                                                               // step 2
     await pickBillTo(page, P); await expect(BT(page)).toContainText(P); await stepShot(page, 3);                                                                        // step 3
-    await page.reload(); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F); await stepShot(page, 4);                                // step 4
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000); await expect(page.locator('body')).toContainText(F); await stepShot(page, 4);                                // step 4
     await expand(page); expect(await hasBillTo(page)).toBeTruthy(); await expect(BT(page)).toContainText(P); await expect(card(page)).toContainText(F); await stepShot(page, 5);   // step 5
   });
 
