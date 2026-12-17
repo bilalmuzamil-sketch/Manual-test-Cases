@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook INVOICING / PAYMENTS · playbook "CUSTOMER PORTAL (ShopPay) — staging entry"
 
-## Facts (9)
+## Facts (10)
 
+- Staging refund tests (3 Passed), the "frozen" status page, and Q46 re-checked the same morning · Shop-mail check: add a mailbase plus-tag to portal Settings → Payments → Payment Notifications (other recipients are there — never commit them); mail pictures are rendered tables with no addresses. (L0906 · 2026-12-17)
 - "To this address" prints no Remit Payment To on new invoices — on Staging AND production today; not a defect, a case-wording question · The 10 Dec production read that printed Truck Hill 1's details was an OLD invoice (4 Sep) — an invoice keeps the remit it was made with (L0779), so an old invoice is no evidence of today's behaviour: compare NEW invoices only. (L0898 · 2026-12-16)
 - Staging v26.50.2-f74af8d script fixes: Charge Account needs its payment method, ~90 tiers need filtering, location picker is the Profile button, portal card fee, portal pictures · Pick Payment Method → "Charge Account" first, then press [data-test-id=button_charge_account]. (L0896 · 2026-12-16)
 - 14 FALSE PASSES posted by post_staging.py and corrected: with screenshots ON a failed test saves test-finished-1.png, and a skipped test leaves the same file · Rule for any auto-poster: reconcile its post count against the runner's own pass count BEFORE trusting it; a file-presence heuristic is not a verdict. (L0886 · 2026-12-16)

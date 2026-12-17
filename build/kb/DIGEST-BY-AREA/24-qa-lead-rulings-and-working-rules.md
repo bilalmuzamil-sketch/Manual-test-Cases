@@ -99,7 +99,7 @@ These entries carry a QA-lead ruling or a method lesson but were filed with the 
 - **Work orders and lines:** L0042
 - **Parts, part sales, inventory, picking:** L0019, L0210
 - **Invoices, credits, reverse:** L0829
-- **Customers, contacts, Bill To, credit terms:** L0741, L0745, L0750, L0759, L0763, L0769, L0774, L0776, L0782, L0783, L0788, L0801, L0806, L0825, L0828, L0830, L0832, L0836, L0840, L0848, L0850, L0851, L0852, L0855, L0860, L0903
+- **Customers, contacts, Bill To, credit terms:** L0741, L0745, L0750, L0759, L0763, L0769, L0774, L0776, L0782, L0783, L0788, L0801, L0806, L0825, L0828, L0830, L0832, L0836, L0840, L0848, L0850, L0851, L0852, L0855, L0860, L0903, L0909
 - **Roles and permissions:** L0006, L0008, L0203
 - **Reports and lists:** L0387, L0395, L0624, L0631, L0661, L0663, L0699, L0707, L0712, L0716, L0885
 - **Printed documents / PDF:** L0036, L0900
