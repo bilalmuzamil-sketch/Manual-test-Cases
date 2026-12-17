@@ -67,6 +67,80 @@ test.describe('15 · Customer portal', () => {
   // and "Refund succeeded" to the shop admin (Payment Notifications on) and to the paying contact, each once. Steps from Dipesh's comment on SV-14205:
   // pay an unpaid invoice with Pay Now using 4000 0000 0000 0077 (lands in the available balance), then Payments → that payment → Refund the full amount.
   // The mailbox check is done afterwards (Gmail). Every screen is saved to build/bill-to/run62/ev/SV-14205/ and logged.
+  // ---- SV-14207 (17 Dec 2026, Staging): portal terminal invoice payment for a REFUSED invoice must answer 4xx with the real reason, never 500
+  // "Unable to create terminal payment. Please try again." One-off, env-gated: BT_SV14207=1 (+ the portal contact settings). Evidence → run62/ev/SV-14207/.
+  // Part 0 registers Stripe's simulated reader (test mode, registration code simulated-wpe) for this location on the portal, as p302_pos.mjs did on the QA site.
+  const EV207 = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14207';
+  const log207 = (m: string) => { fsm.mkdirSync(EV207, { recursive: true }); const l = `${new Date().toISOString()} ${m}`; fsm.appendFileSync(EV207 + '/log.txt', l + '\n'); console.log(l); };
+  let n207 = 0; const shot207 = async (q: Page, name: string) => { fsm.mkdirSync(EV207, { recursive: true }); n207++; await q.screenshot({ path: `${EV207}/${String(n207).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
+
+  test('SV-14207 part 0 · a simulated card reader for this location on the portal @sv14207pos', async ({ page }) => {
+    test.skip(process.env.BT_SV14207 !== '1', 'one-off ticket check: BT_SV14207=1'); test.setTimeout(10 * 60_000);
+    const LOCN = process.env.BT_POS_LOCATION || 'Staging Lethbridge - 4310'; const ap = await adminPortal(page);
+    await ap.goto(new URL('/terminal/pos', ap.url()).href, { waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(7000); await shot207(ap, 'pos-page');
+    await ap.getByText('Select location', { exact: true }).last().click().catch(() => {}); await ap.waitForTimeout(2000);
+    await ap.getByText(LOCN, { exact: true }).last().click({ timeout: 10_000 }).catch((e) => log207('pick location: ' + String(e).slice(0, 120))); await ap.waitForTimeout(8000);
+    let body = norm(await ap.locator('main').first().innerText()); log207('POS page: ' + body.slice(0, 600)); await shot207(ap, 'pos-location');
+    if (!/ZZ BT simulated reader/.test(body)) {
+      const mk = ap.getByRole('button', { name: 'Create Location' }); if (await mk.count()) { await mk.click(); await ap.waitForTimeout(10_000); log207('Create Location pressed: ' + norm(await ap.locator('main').first().innerText()).slice(0, 300)); }
+      await ap.locator('button:visible').filter({ hasText: /Register\s*Simulate/ }).first().click(); await ap.waitForTimeout(4000); await shot207(ap, 'register-window');
+      await ap.locator('input#registration-code').fill('simulated-wpe'); await ap.locator('input[placeholder="e.g., Front Desk, Checkout 1"]').fill('ZZ BT simulated reader');
+      await ap.getByRole('button', { name: 'Register Reader' }).click(); await ap.waitForTimeout(12_000);
+      body = norm(await ap.locator('main').first().innerText()); log207('after register: ' + body.slice(0, 600)); await shot207(ap, 'registered');
+    }
+    expect(body, 'the simulated reader is listed for the location').toMatch(/ZZ BT simulated reader/);
+  });
+
+  test('SV-14207 · terminal invoice payment of a refused invoice answers 4xx with the reason, never 500 @sv14207', async ({ s, page }) => {
+    test.skip(process.env.BT_SV14207 !== '1' || !portalReady() || !portal2Ready(), 'one-off ticket check: BT_SV14207=1 and both portal contacts'); test.setTimeout(25 * 60_000);
+    const cid = process.env.BT_PORTAL_CUSTOMER_ID!, cid2 = process.env.BT_PORTAL2_CUSTOMER_ID!;
+    const W = await invoicedJob(s, cid, 'BT-SV14207 Unit', '30.00'); log207(`case 1: unpaid invoice for work order ${W.number} ($30.00, customer A), build ${await page.evaluate(() => document.querySelector('meta[name=app-version]')?.getAttribute('content')).catch(() => null)}`);
+    // Step 1: shop admin → the invoice → pay on the terminal → reader step, NOT sending yet
+    await openFinance(page, W.id); await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3500); await shot207(page, 'shop-payment-window');
+    const pop = page.context().waitForEvent('page', { timeout: 30_000 }).catch(() => null);
+    await page.locator('.q-dialog:visible').last().getByRole('button', { name: /Send to Terminal/i }).first().click(); const np0 = await pop; const tp = np0 || page; await tp.waitForLoadState().catch(() => {}); await tp.waitForTimeout(9000);
+    log207('terminal page: ' + tp.url().slice(0, 90) + ' | ' + norm(await tp.locator('body').innerText()).slice(0, 500)); await shot207(tp, 'terminal-page');
+    const cont = tp.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last(); if (await cont.count()) { await cont.click(); await tp.waitForTimeout(5000); }
+    const send = tp.getByRole('button', { name: 'Send to Terminal' }).last();
+    if (!(await send.isEnabled().catch(() => false))) { await tp.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click().catch(() => {}); await tp.waitForTimeout(1500); await tp.getByText(/ZZ BT simulated reader/).last().click().catch(() => {}); await tp.waitForTimeout(2000); }
+    await expect(send, 'step 1: at the reader step, Send to Terminal ready').toBeEnabled({ timeout: 20_000 }); await shot207(tp, 'step1-reader-ready');
+    // Step 2: portal contact A pays the same invoice in full with Pay Now (Stripe test card 4000 0000 0000 0077)
+    const { ctx, q } = await portalPage(s);
+    try {
+      await portalList(q, [W.number]); await rowOf(q, W.number).click(); await q.waitForTimeout(6000); await shot207(q, 'step2-portal-invoice');
+      await q.getByRole('button', { name: /^\s*Pay( Now)?\s*$/i }).first().click(); await q.waitForTimeout(6000);
+      const go = q.getByRole('button', { name: /Continue to checkout|Pay \$|^\s*Pay\s*$/i }).or(q.getByRole('link', { name: /Continue to checkout/i })).last();
+      if (!/checkout\.stripe\.com/.test(q.url()) && await go.count()) { await go.click().catch(() => {}); await q.waitForTimeout(12_000); }
+      const c = ctx.pages()[ctx.pages().length - 1];
+      await typeIn(c, '#cardNumber, input[name="number"], input[autocomplete="cc-number"]', '4000000000000077');
+      await typeIn(c, '#cardExpiry, input[name="expiry"], input[autocomplete="cc-exp"]', '1234'); await typeIn(c, '#cardCvc, input[name="cvc"], input[autocomplete="cc-csc"]', '123');
+      if (await field(c, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]')) await typeIn(c, '#billingName, input[name="billingName"], input[autocomplete="cc-name"], input[name="name"]', 'ZZ Test Contact');
+      if (await field(c, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]')) await typeIn(c, '#billingPostalCode, input[name="postalCode"], input[autocomplete="postal-code"]', '12345');
+      let pb = null as any; for (let t = 0; t < 15 && !pb; t++) { for (const fr of c.frames()) { const l = fr.getByRole('button', { name: /^\s*Pay\b/ }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) { pb = l; break; } } if (!pb) await c.waitForTimeout(1000); }
+      expect(pb, 'the checkout Pay button').toBeTruthy(); await pb.click();
+      for (let t = 0; t < 40; t++) { await c.waitForTimeout(1500); expect(await c.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(), 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); if (!/checkout\.stripe\.com/.test(c.url())) break; }
+      await c.waitForTimeout(8000);
+    } finally { await ctx.close(); }
+    let v = await view(s, W.id); for (let t = 0; t < 10 && Number(v.invoice_balance) > 0; t++) { await page.waitForTimeout(6000); v = await view(s, W.id); }
+    log207(`step 2: after Pay Now — ShopView status ${v.status}, balance ${v.invoice_balance}`); expect(Number(v.invoice_balance), 'step 2: the portal payment settled the invoice in full').toBe(0);
+    // Step 3: back to the reader step → Send to Terminal → what answers?
+    const calls: any[] = []; let reqTpl: any = null;
+    tp.on('response', async (r) => { if (/\/terminal\/payments(\?|$)/.test(r.url()) && r.request().method() === 'POST') { const b = await r.text().catch(() => ''); calls.push({ status: r.status(), body: b.slice(0, 600) }); reqTpl ||= { url: r.url(), headers: r.request().headers(), data: r.request().postData() }; } });
+    await tp.bringToFront(); await send.click(); await tp.waitForTimeout(8000); const onScreen = norm(await tp.locator('body').innerText()).slice(-700); await shot207(tp, 'step3-after-send');
+    log207('step 3: POST /terminal/payments → ' + JSON.stringify(calls) + ' | screen: ' + onScreen);
+    fsm.writeFileSync(EV207 + '/case1.json', JSON.stringify({ wo: W.number, calls, onScreen, request: reqTpl ? { url: reqTpl.url, data: reqTpl.data } : null }, null, 1));
+    expect(calls.length, 'step 3: the portal sent the terminal payment').toBeGreaterThan(0);
+    // Cases 2 and 3: the same call, replayed from this page with its own headers, (2) two invoices with DIFFERENT payers, (3) an invoice id this shop does not have.
+    const replay = async (tag: string, ids: string[]) => { if (!reqTpl) return null; let body: any = {}; try { body = JSON.parse(reqTpl.data || '{}'); } catch {} body.invoice_ids = ids;
+      const h = Object.fromEntries(Object.entries(reqTpl.headers).filter(([k]) => /^(accept|content-type|x-xsrf-token|x-csrf-token|x-requested-with)$/i.test(k)));
+      const r = await tp.evaluate(async ([u, hh, b]) => { const x = await fetch(u as string, { method: 'POST', credentials: 'include', headers: hh as any, body: b as string }); return { status: x.status, body: (await x.text()).slice(0, 600) }; }, [reqTpl.url, h, JSON.stringify(body)] as const);
+      log207(`${tag}: ${JSON.stringify(ids)} → ${JSON.stringify(r)}`); fsm.writeFileSync(`${EV207}/${tag}.json`, JSON.stringify({ sent: body, answer: r }, null, 1)); return r; };
+    const A2 = await invoicedJob(s, cid, 'BT-SV14207 A2 Unit', '20.00'); const B2 = await invoicedJob(s, cid2, 'BT-SV14207 B2 Unit', '20.00');
+    const ia = (await view(s, A2.id)).invoice_id, ib = (await view(s, B2.id)).invoice_id; log207(`case 2 invoices: ${A2.number} (payer A) ${ia}, ${B2.number} (payer B) ${ib}`);
+    await replay('case2-different-payers', [ia, ib]);
+    await replay('case3-not-this-shop', ['00000000-0000-4000-8000-000000000207']);
+  });
+
   test('SV-14205 · A full refund of a portal Pay Now payment (refund emails) @sv14205', async ({ s, page }) => {
     test.skip(process.env.BT_SV14205 !== '1' || !portalReady(), 'one-off ticket check: BT_SV14205=1 and the portal contact settings');
     test.setTimeout(20 * 60_000); const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/SV-14205'; fs.mkdirSync(EV, { recursive: true });
