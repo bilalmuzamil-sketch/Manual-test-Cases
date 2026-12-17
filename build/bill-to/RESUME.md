@@ -1,5 +1,13 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec 17:25 UTC) — Mudassir hand-over proof passes running DETACHED (task #22)
+- h1 (15:05) was killed by a 2-h tool limit at 163/251: 12 failed, all root-caused and fixed in ead38e962 (table in e2e/HANDOVER-PREP.md, learning L0918).
+- h1b = the remaining 96 tests (files 10–23), running since 16:59 (`/tmp/claude-0/proof/h1b.log`).
+- Queued behind it, detached: `/tmp/claude-0/proof-chain.sh` → fix1 (the 12 fixed tests alone) → h2 → h3 (full, headless) → headed (Xvfb). Each line lands in /tmp/claude-0/stg.status ("proof-<pass> done …"); handover/PROOF.md is rebuilt after each pass (commit it).
+- After a restart: `pgrep -af "proof-chain|playwright test"`; if nothing runs, re-launch the passes not yet "done": `cd build/bill-to/e2e && setsid nohup handover/proof.sh <pass> [headed|-] [files|--grep …] &`.
+- Sign-in (QA lead's export 14:38) valid to 18 Dec 14:37 UTC. After that ask with https://app.staging.shopview.com (Rule 138) and cmp it with the saved one (L0917).
+- At the end: ONE message to the QA lead (A few words used below · his question quoted · plain_check · waiting_on_you).
+
 ## NOW (17 Dec 14:25 UTC)
 - Staging testing COMPLETE: run 62 = 387/387 Passed on Staging (live, 14:18). Status page refreshed (staging v46 /_blob/194f6abe…, progress v41 /_blob/311d7670…). Hourly refresh task already deleted (Rule 167 stop condition).
 - Q47 (PRD v37) and W7 handled: 10000626/10005369/10005370/10005403/10005377 rewritten + Passed (TMS 105352–105356). Nothing open in WAITING-ON-QA-LEAD.md.
