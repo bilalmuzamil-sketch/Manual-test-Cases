@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (115)
+## Facts (116)
 
+- Judging the soft-mode design run on Staging: what an automated "fail" usually is, three Staging-only traps, and the phone "Change" line · design_post.py (run62) posts a hand-judged design test from a small JSON (status, core, steps with picture + banner, notes) — Rule 148 lines, banners, read-back; scale picked from picture width. (L0913 · 2026-12-17)
 - Second test handled by the W4 precedent (Rule 164); design tests judged in soft mode on Staging · The hard-stop spec stops at the first failed measurement, so later steps get no picture. (L0912 · 2026-12-17)
 - QA lead: a test that passed on the QA site needs no Staging run when Staging can't reach its state; the Mudassir hand-over suite leaves out design, post-release, QuickBooks, portal and developer-help tests · Read as: the design tests are still run on Staging for run 62 (pictures judged by hand); they are only left out of the scripts handed over. (L0911 · 2026-12-17)
 - Rule 167 (hourly status-page refresh, weekdays 7–22 his time, automatic pages for new suites); release-day/old-data Staging tests; 296631's old state cannot be made on Staging · Rule 167 recorded (RULES-61-ONWARD, CLAUDE.md index, skill 09). (L0909 · 2026-12-17)

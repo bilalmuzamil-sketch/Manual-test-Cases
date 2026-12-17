@@ -1,5 +1,13 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW — 17 Dec 12:58 UTC (QA lead travelling: "Continue unattended")
+- Design tests on Staging, soft mode: queue 35 (`stg/queues/e2e_stg35.sh`, 4 chunks) — chunks 1–2 done and judged; chunk 3 running (12:50), chunk 4 next. After a restart: re-run e2e_stg35.sh, then e2e_stg36.sh, e2e_stg37.sh, e2e_stg38.sh (each waits for the one before; status lines in /tmp/claude-0/stg.status).
+- Judge: `/usr/bin/python3 run62/design_judge_prep.py <chunk>` → /tmp/claude-0/judge/<case>.md; post: `run62/design_post.py <spec.json>` (passed) or a Rule 135 txt + `run62/post_one.py <item> failed …` (failed). Case→item map: report/bill-to-staging-status.csv.
+- Posted 17 Dec design: 296872–296884 (Passed, 9), 296886 FAILED (105302), 296887 FAILED (105304), 296888 / 296896 / 296897 / 296899 Passed (105305–105308).
+- Queue 36: re-run 10005374 / 10005377 / 10005378 / 10005386 after spec fixes (Staging traps, L0913). Queue 37: @dremit — the 4 print-layout design tests 10005390/91/97/99 (items 296907/296908/296914/296916), evidence /tmp/claude-0/ev-remit/design-remit/, judge PDFs with run62/pdfpic.py vs design pictures. Queue 38: @chg — short vs long payer name, "Change" position (decides whether 296886/296887 become a ticket; Rules 140/165; evidence /tmp/claude-0/ev-change/).
+- Staging sign-in expires ~14:34 UTC — anything not run by then waits for a new one (ask with the full address https://app.staging.shopview.com, Rule 138).
+- Still to tell the QA lead: 587677 handled as the W4 precedent; design results; possible false pass 296610 (desktop picture 16 Dec shows "Change" under the name — re-judge after queue 38).
+
 ## NOW — 17 Dec 12:01 UTC
 - Design tests (40, all 'Not yet run on Staging'): resumable queue `build/bill-to/stg/queues/e2e_stg34r.sh` (copy in /tmp/claude-0/) — 4 chunks of 10, each writes `stg34-chunkN done` to /tmp/claude-0/stg.status; after a session restart just run it again (finished chunks are skipped). Outputs /tmp/claude-0/out/stg34-c1..4, logs q-stg34-c1..4.log. Staging build v26.50.3-d69db05.
 - Correct count 12:00 UTC: 344 Passed on Staging / 43 left (40 design + 587677 + 296631 (W4) + 296729 (W2)). The 11:20 message said 354/33 — wrong, to be corrected to the QA lead.
