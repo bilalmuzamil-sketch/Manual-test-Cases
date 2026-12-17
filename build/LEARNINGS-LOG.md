@@ -1889,3 +1889,7 @@
 - From **Blocked** this ticket offers only Ready to Fix / Needs Customer Info / OBSOLETE — no way back to TESTING STAGE, Ready for Production or QA Complete. Moving a TESTING STAGE ticket to Blocked takes it off the Staging track; the status after a Staging pass was put to the QA lead (SV-13892 precedent: a Staging-verified ticket went Ready for Production).
 - QA lead answered "A" (17 Dec): 10006520 step 6 Expected rewritten to PRD v35 S16-E1 verbatim (one email to the shop, none to the contact, no "payment received"); title/preconditions/steps byte-identical; case v6→v7; run 62 item 587675 updated to v7 and kept its 5 results (newest 105263 Passed). Tool: run62/tms_expected_114c.py (114(c) only; refuses Vladimir's TMS user 2).
 - #bill-to #sv-14207 #rule-114c #rule-155 #rule-162 #jira-workflow → L0902, L0869
+
+## L0904 — 2026-12-17 — A ticket that passes QA on Staging goes to Ready for Production (the QA lead moved SV-14207 himself)
+- After all SV-14207 checks passed on Staging, the QA lead moved it from Blocked to **Ready for Production** (17 Dec ~09:00 UTC). Precedent for Staging-stage tickets (was TESTING STAGE): the next status is Ready for Production, not QA Complete (Rule 155 is written for the QA-branch stage). Avoid moving a TESTING STAGE ticket to Blocked if possible — from Blocked, QA's account sees only Ready to Fix / Needs Customer Info / OBSOLETE.
+- #jira-workflow #rule-155 #staging #sv-14207 → L0903, L0861

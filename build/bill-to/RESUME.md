@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec ~09:05 UTC) — 331/387 passed on Staging; queue 22 running (3 refund tests)
+- Running: `/tmp/claude-0/e2e_stg22.sh` (cases 10006526/27/28 = run 62 items 614204-06, BT_NEW1216=1, evidence /tmp/claude-0/ev1217/<case>/, log /tmp/claude-0/q-stg22.log). Then read Gmail (shop recipient tag btstg1217shop, Fleet contacts) and post with r16_post.py + annotated pictures (bold-green rule is for Jira; TMS bullets "→ Verified (Screenshot N)").
+- Done today: QuickBooks 10 passed (worker); SV-14207 all checks passed, QA lead moved it to Ready for Production (precedent: a Staging-passed ticket goes Ready for Production — Blocked offers no way back); 587675 Passed; 10006520 step 6 Expected → PRD v35 (114(c) "A").
+- Left: portal mailbox items 296803, 587673 (Gmail works); 587677 (deposit check unreachable — developer or 15 Dec agreement); 40 design (judge from pictures); remit 296730 296739 309184 309185 (two need a long BC custom Remit To location: run62/p62_loc.mjs route; two need "no Remit To"); 296729 waits Chris Q46; 296631 296642 296705 296846 296857.
+- Staging sign-in expires ~13:14 UTC 17 Dec — new one asked for ~13:00 (https://app.staging.shopview.com, sv_sso_session).
+
 ## NOW (17 Dec ~04:45 UTC) — QuickBooks 10 running (worker); question 46 drafted; SV-14207 queued
 - QuickBooks: fresh Intuit session /tmp/intuit/qb-stg-1217.json (works). A background worker runs the 10 QuickBooks tests at Staging Heavy Duty and posts passes; candidates → build/bill-to/stg/qb/CANDIDATES.md. It owns the Staging sign-in while it runs — no other Staging browser work until it reports.
 - Question 46 for Chris (Remit To "To this address") ADDED to his sheet 17 Dec ~04:50 UTC (row 55; answer cell E55), QA lead's go-ahead. Run 62 item 296729 (case 10000926) waits on his answer — then run it on Staging (Lethbridge) and, if (a), the Expected change for that case is his ruling (Rule 153).
