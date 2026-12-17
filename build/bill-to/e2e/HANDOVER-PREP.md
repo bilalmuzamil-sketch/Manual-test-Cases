@@ -27,3 +27,4 @@ headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope 
 - Next: finding 1 (fixed pauses), worst files first: 07, 10, 03, 05, 22, 11, 08.
 - 17 Dec 14:30 UTC — `openCustomer` (91 uses) now waits for the card's "Contacts" label + up to 3 s network quiet (`settle()` in fixtures/ui.ts) instead of a fixed 3.5 s. Proved once: tests/01 on Staging 14 passed (log /tmp/claude-0/q-ho1.log). Still owed: the 3x headless + 1x headed proof, on the next sign-in.
 - Edits made after the 14:34 sign-in expiry are listed here as UNPROVED until run.
+- 17 Dec 14:36 UTC — `openJob` (127 uses) changed to wait for the job card (Bill To field or phone details toggle) + network quiet + up to 2.5 s for the "New Line" window. UNPROVED: the proof run (tests/03 + 05) was cut by the sign-in expiring (40 tests 'Google session has expired'); rerun tests/03 + 05 on the next sign-in before going further.

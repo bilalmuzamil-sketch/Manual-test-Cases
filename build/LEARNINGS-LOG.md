@@ -1985,3 +1985,8 @@
 - `design_post.py` takes `"against"` (what the result was judged against) and `"again": true` (re-post over an earlier result).
 - After a topic search on "Change beside": 10000636/10000637 say "No "Change" shows beside the name" for restricted users — still true (no Change at all), wording only, left alone.
 - #bill-to #staging #rule-153 #114c #design → L0915, L0914
+
+## L0917 — 2026-12-17 — A "new" Staging sign-in can be the old session: compare it with the saved one before saying it works
+- The cookie the QA lead sent at ~14:32 was byte-identical to the 09:53 one (`cmp /tmp/qa-cookies/staging-sso.txt <backup>`), so it passed a test at 14:33 and died at ~14:34 with the old session — a 40-test run then failed on "Google session has expired". Before announcing a new sign-in as working: `cmp` it with the last saved one; identical ⇒ ask him to sign out and sign in again (https://app.staging.shopview.com), then copy sv_sso_session.
+- Hand-over waits: `openCustomer` (proved, tests/01 14 passed) and `openJob` (waits for the Bill To field or the phone details toggle + network quiet + up to 2.5 s for "New Line"; UNPROVED — its run was cut by the expired sign-in, the one test that ran got through its first four steps) in fixtures/ui.ts.
+- #bill-to #staging #sign-in #handover #playwright → L0880, L0916

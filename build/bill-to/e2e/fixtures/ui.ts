@@ -10,7 +10,11 @@ export async function settle(page: Page, ms = 3000) { await page.waitForLoadStat
 export async function openCustomer(page: Page, id: string) { await page.goto(`${APP}/customers/${id}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Contacts', { exact: true }).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page); }
 /** Open a work order / part sale page; a job with no lines pops a "New Line" window — closed. */
 export async function openJob(page: Page, id: string, partSale = false) {
-  await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000);
+  await page.goto(`${APP}${partSale ? '/parts/part-sale' : '/workorders'}/${id}`, { waitUntil: 'domcontentloaded' });
+  // 17 Dec 2026 (hand-over): wait for the job card itself (the Bill To field, or the phone's details toggle), then for network quiet, then give the
+  // "New Line" window up to 2.5 s to pop on an empty job — replaces a fixed 4 s pause (127 uses).
+  await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 30_000 }); await settle(page);
+  await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
   for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(600); } }
 }
 export const dlg = (page: Page) => page.locator('.q-dialog:visible').last();
