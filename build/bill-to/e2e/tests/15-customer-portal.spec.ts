@@ -334,7 +334,9 @@ test.describe('15 · Customer portal', () => {
     // (POST /terminal/payments/capture) while the Bill To changes, then lets it through unchanged — standing in for a customer slow to tap. Nothing is forged.
     // Step 6 (refund emails) is checked by hand: it needs a real mailbox, and the shop's copy needs Payment Notifications switched on.
     const F = await customer(s, nm('BT-S16-12 Fleet')), P1 = nm('BT-S16-12 Payer'), P2 = nm('BT-S16-12 New Payer'); const p1 = await customer(s, P1); await customer(s, P2);
-    const W = await workOrder(s, F, 'BT-S16-12 Unit'); await billTo(s, W.id, p1); await approve(s, W.id);
+    // 17 Dec 2026 (Staging): with BT_MAILBASE set, "BT-S16-12 Fleet" gets the readable contact the precondition asks for (step 6 is still read by hand).
+    const mb12 = process.env.BT_MAILBASE; if (mb12) { const api = await import('../fixtures/api.js'); const [u, d] = mb12.split('@'); await api.contact(s, F, 'BT-S16-12 Fleet', 'Contact', { email: `${u}+${process.env.BT_TAG12 || 'btstg1217f12'}@${d}` }); }
+    const W = await workOrder(s, F, 'BT-S16-12 Unit'); await billTo(s, W.id, p1); await approve(s, W.id); console.log('10006520 work order', W.number, new Date().toISOString());
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 1: no deposit').not.toMatch(/DEP-\d+/);
     const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 }); await stepShot(page, 2);                                     // step 2
     const term = np.getByRole('button', { name: 'Charge on terminal' }); await expect(term, 'the location has a card reader (portal → Settings: Point of Sale)').toBeVisible(); await term.click(); await np.waitForTimeout(4000);
@@ -348,7 +350,12 @@ test.describe('15 · Customer portal', () => {
     release(); await np.bringToFront(); await np.waitForTimeout(25_000); await stepShot(page, 4);                                                                     // step 4
     await openFinance(page, W.id); expect(norm(await page.locator('main').innerText()), 'step 5: no deposit is recorded').not.toMatch(/DEP-\d+/);
     let row = ''; for (let t = 0; t < 6 && !/Refunded/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: W.number }).first().innerText().catch(() => '')); }
-    expect(row, 'step 4-5: the $25.00 charge shows as refunded in the portal Payments list').toMatch(/Refunded/); expect(row).toContain('$25.00');
+    expect(row, 'step 4-5: the charge shows as refunded in the portal Payments list').toMatch(/Refunded/); console.log('10006520 payments row:', row);
+    // 17 Dec 2026 (Staging): the shop adds its card fee on top of the $25.00 deposit, so the GROSS is $26.13 (as 10000837's "Total charge $26.13", 16 Dec);
+    // the deposit the case states is $25.00. Accept the deposit alone (QA site) or deposit + 4.5% card fee (Staging), nothing else.
+    expect(row, 'gross = the $25.00 deposit, or $25.00 + the shop card fee').toMatch(/\$25\.00|\$26\.13/);
+    const r = np.locator('tr').filter({ hasText: W.number.replace(/^S\d+-/, '') }).first(); await r.getByText(/1 refund/).first().click().catch(() => {}); await np.waitForTimeout(2500);
+    console.log('10006520 refund detail:', norm(await np.locator('main').innerText()).replace(/.*?1 refund/, '1 refund').slice(0, 600)); await np.screenshot({ path: test.info().outputPath('step-5-refund-detail.png') });
   });
 
   // ---- 16 Dec 2026: the three S16-E1/E2 refund cases added to run 62 on 15 Dec (C10006526, C10006527, C10006528). Gated: they run only with BT_NEW1216=1,
