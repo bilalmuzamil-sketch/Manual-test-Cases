@@ -36,6 +36,10 @@ def new_fields(c):
         if blk in f['preconditions']:
             f['preconditions'] = f['preconditions'].replace(blk, f'<p>{nname}</p><p><img src="/api/v1/attachments/{att[key]}" alt="{nname}" /></p>')
             for k in ('preconditions', 'steps', 'expected'): f[k] = f[k].replace(oname, nname); n += 1
+    if c['id'] in (10005529, 10005553):  # the dark-mode pictures still show "Change" after the address; these light-mode cases do not need them
+        for oid, oname in (('6344', 'st-p11-dark-window-2-dark.png'), ('6343', 'st-p11-dark-window-1-dark.png')):
+            blk = f'<p>{oname}</p><p><img src="/api/v1/attachments/{oid}" alt="{oname}" /></p>'
+            assert f['preconditions'].count(blk) == 1, (c['id'], oname); f['preconditions'] = f['preconditions'].replace(blk, '')
     assert n, (c['id'], 'no picture swapped')
     return f
 t = TMS(log_path=os.path.join(HERE, 'ops-2026-12-17.jsonl'))
