@@ -3,6 +3,7 @@
 // plus a run stamp so each run makes its own data and never depends on what an earlier run left (the QA site's data drifts, L0836).
 import type { Session } from './boot.js';
 import { APIH } from './boot.js';
+import { record as paceRecord } from './pace.js';
 
 export const STAMP = process.env.BT_STAMP || String(Date.now() % 100000);   // one stamp per run; names stay unique
 export const nm = (base: string) => `${base} ${STAMP}`;
@@ -16,7 +17,9 @@ export async function call(s: Session, path: string, body?: unknown, method?: st
   let r: Awaited<ReturnType<typeof s.ctx.request.fetch>>;
   for (let i = 0; ; i++) {
     try {
+      const t0 = Date.now();
       r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: m === 'GET' ? 30_000 : 60_000 });
+      paceRecord(Date.now() - t0);
       if (m === 'GET' && i < 2 && [502, 503, 504].includes(r.status())) { console.log(`GET ${path}: HTTP ${r.status()} — asking again (${i + 2}/3)`); continue; }
       break;
     } catch (e) { if (m !== 'GET' || i >= 2 || !/Timeout/i.test(String(e))) throw e; console.log(`GET ${path}: no answer in 30 s — asking again (${i + 2}/3)`); }
