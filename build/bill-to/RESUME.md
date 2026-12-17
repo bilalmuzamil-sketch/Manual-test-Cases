@@ -1,5 +1,10 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW — 17 Dec 12:01 UTC
+- Design tests (40, all 'Not yet run on Staging'): resumable queue `build/bill-to/stg/queues/e2e_stg34r.sh` (copy in /tmp/claude-0/) — 4 chunks of 10, each writes `stg34-chunkN done` to /tmp/claude-0/stg.status; after a session restart just run it again (finished chunks are skipped). Outputs /tmp/claude-0/out/stg34-c1..4, logs q-stg34-c1..4.log. Staging build v26.50.3-d69db05.
+- Correct count 12:00 UTC: 344 Passed on Staging / 43 left (40 design + 587677 + 296631 (W4) + 296729 (W2)). The 11:20 message said 354/33 — wrong, to be corrected to the QA lead.
+- Status page refreshed 12:00 (staging v40, progress v35) by the Rule 167 schedule.
+
 ## NOW — 17 Dec 11:20 UTC
 - Passed + posted today since 10:15: 296803, 587673 (invoice emails), 296730, 296739, 309184, 309185 (Remit To), 296846, 296857 (release-day / imported), 296705, 296642 (old invoice phone, maintenance). Staging: 354 Passed / 33 left.
 - 296631 waits on W4 (old paid-then-Complete record; ask Dipesh?). 296729 waits on Chris Q46 (W2).

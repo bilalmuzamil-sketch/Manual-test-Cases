@@ -1937,5 +1937,6 @@
 ## L0910 — 2026-12-17 — Staging build changed to v26.50.3-d69db05 mid-day; a session restart killed the background design queue
 - ~11:23 UTC Staging moved v26.50.2-a88001a → v26.50.3-d69db05 (Bill To present). The session restarted ~11:24 and the detached design queue (stg34) died at test 13/36 with no "done" line. Restarted 11:37 on the new build (all 36 again, so every design result names one build). SITE-FACTS Staging block updated.
 - After ANY session restart: `tail /tmp/claude-0/stg.status` + `pgrep -fa "playwright test"`; a START line with no done line and no process = restart it (Rule 150).
+- Long queues are split into resumable chunks that each write a done line (e.g. `build/bill-to/stg/queues/e2e_stg34r.sh`): a restart then costs one chunk, not the whole run. Two restarts (11:24, ~11:58 UTC) killed the 36-test design run twice.
 - QA lead on W4 (296631): "Have we tested the same on the QA Branch too ?" → yes, Passed 11 Dec on qb1, TMS 94117, on a developer-prepared old record (S12289-20317). W2: "OK" (still waiting on Chris).
 - #bill-to #staging #build #restart #rule-150 → L0909, L0826
