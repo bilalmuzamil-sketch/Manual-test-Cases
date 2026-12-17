@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (90)
+## Facts (91)
 
+- Fresh QuickBooks sign-in works; a PO question drafted so it cannot look careless; QuickBooks tests handed to a worker · Staging location ids equal the QA site's (Lethbridge = f8a8b802… = qb1 "Fort Worth", Heavy Duty = b3c8c820… = "South Dallas"): the run62 QA scripts port to Staging by host + sign-in file only. (L0899 · 2026-12-17)
 - Our own sign-in helper undid "Change Location" on every reload; all Staging locations start with "Staging" · Every Staging location name starts with "Staging": never pick a location by its first word — the first match is the CURRENT location and a "contains first word" check passes on it. (L0897 · 2026-12-16)
 - "Use the Claude extension in my browser to get sign-in cookies yourself": not reachable from this cloud session (checked) · If those tools exist, get Staging / QA / QuickBooks cookies through them myself (his already-signed-in tabs; never type an Intuit password, never solve a CAPTCHA) instead of asking him. (L0894 · 2026-12-16)
 - Posting automated Staging passes with one picture per step; Staging data traps; one admin session at a time · QA lead 16 Dec: Staging results go into run 62 (the existing run), release-day tests run too, and the status page shows Staging only. (L0884 · 2026-12-16)
