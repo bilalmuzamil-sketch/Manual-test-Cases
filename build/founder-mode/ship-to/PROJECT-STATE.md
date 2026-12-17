@@ -107,7 +107,7 @@ not shared yet).
   New attachments in apply-result-2026-12-17.json. All read back OK. Run 70 = 400 (10006532 added); 18 untested entries repointed to the new
   version. Folder 10000170 note "current as of 12/17/2026".
 - Question 30 (list order) NOT sent: the design caption says saved addresses list "A to Z"; 10005804 keeps A to Z.
-- Missed in the morning findings, drafted and waiting on the QA lead: 10005805 ("beside" -> "under") and 10005877 ("follows the last word" ->
+- Missed in the morning findings; QA lead 17 Dec "Yes, fix both" -> written (10005805 v2, 10005877 v4, run 70 entries repointed): 10005805 ("beside" -> "under") and 10005877 ("follows the last word" ->
   own line; old dark picture off). `apply_pictures_v28.py` with TWO=1.
 - Chris's 3 defect requests (answers 6, 7, 14; DEFECT-NOTES-2026-12-07.md): still not filed (QA lead 7 Dec "Wait for a QA build"); Jira
   search 17 Dec found no existing ticket.

@@ -23,7 +23,8 @@ WORDS = {
                               ('<p>st-p11-dark-window-2-dark.png</p><p><img src="/api/v1/attachments/6344" alt="st-p11-dark-window-2-dark.png" /></p>', '')],
             'expected': [('The blue &#34;Change&#34; follows the last word.', 'The blue &#34;Change&#34; shows on its own line under the address, not after its last word.')]},
 }
-IDS = PIC_ONLY + (list(WORDS) if TWO else [])
+IDS = (list(WORDS) if os.environ.get('ONLY_TWO') == '1' else PIC_ONLY + (list(WORDS) if TWO else []))
+RESULT = 'apply-pictures-result-2-2026-12-17.json' if os.environ.get('ONLY_TWO') == '1' else 'apply-pictures-result-2026-12-17.json'
 live = {c['id']: c for c in json.load(open(os.path.join(HERE, 'tms-live-2026-12-17.json')))}
 def new_fields(c):
     f = {k: c[k] for k in ('title', 'preconditions', 'steps', 'expected')}
@@ -68,4 +69,4 @@ for cid in IDS:
     diff = [k for k in ('title', 'preconditions', 'steps', 'expected') if U(g.get(k)) != U(f[k])] + ([] if U(g.get('refs')) == U(c['refs']) else ['refs'])
     t.log('verify', cid, code, 'OK' if not diff else 'MISMATCH ' + ','.join(diff)); res[cid] = {'code': code, 'diff': diff, 'version': g['version_no']}
     print(cid, code, diff or 'OK', 'v', g['version_no'])
-json.dump(res, open(os.path.join(HERE, 'apply-pictures-result-2026-12-17.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, RESULT), 'w'), indent=1)
