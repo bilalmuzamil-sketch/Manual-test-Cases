@@ -1,0 +1,5 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:07 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: on a work order whose Bill To is on Credit Hold, the Finance tab shows the same pink banner with "Change Bill To" under its toolbar, and the toolbar keeps its place.
+- Step 1: work order S3-44516 opens with the red-outlined "Credit Hold" pill beside "Estimate" → Verified (Screenshot 1)
+- Step 2: on the Finance tab the pink banner "Cannot invoice. The Bill To customer, BT-D-76 Payer 10012, is on Credit Hold" with the red "Change Bill To" shows under the toolbar; the toolbar (Customer PO, the icons, Add Deposit, Create Invoice) keeps its place, as in the picture → Verified (Screenshot 2)
+- Note: the automated check looked for the pill inside the page's main area; on Staging the left cards sit outside it, so it found nothing; judged by eye from the pictures

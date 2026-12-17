@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 13:06 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: in a 1440 by 900 window, the Bill Invoices To list in the Change window opens upward and reaches the top of the window, covering part of the top bar.
+- Step 1: clicking "Change" under Bill Invoices To opens the "Bill Invoices To" window → Verified (Screenshot 1)
+- Step 2: clicking the field opens the list ABOVE it; the list reaches the top of the browser window and covers part of the app's top bar, as in the picture → Verified (Screenshot 2)
+- Note: the list is wider than the field and runs to the window's right edge: Staging has a customer with a very long name with no spaces ("ZZBREAK … Superlongunbrokencustomername…", test data made by another tester), and the list widens to fit it; this test does not cover the list's width, and the design picture has no such name
+- Note: the automated check measured the list's position differently; judged by eye from the picture

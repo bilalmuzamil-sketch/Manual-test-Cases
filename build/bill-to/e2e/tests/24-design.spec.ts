@@ -535,7 +535,7 @@ test.describe('24 · Design — how it looks', () => {
   const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
   const panel = (q: Page) => q.locator('.q-menu:visible').last();
   const rowsTxt = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
-  async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+  async function toolbarOneLine(q: Page) { const ls = [(await q.locator('main input:visible').count()) ? q.locator('main input:visible').first() : q.locator('main').getByText(/^\s*Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
     const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox({ timeout: 10000 }).catch(() => null); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
   async function twoOwners(s: any, base: string, n1: string, n2: string) { const api = await import('../fixtures/api.js'); const A = nm(n1), B = nm(n2); const a = await customer(s, A); const b = await customer(s, B);
     const as = await api.asset(s, a, `${base} Unit`); const w1 = await api.workOrderAt(s, a, as); const ct = await api.moveAsset(s, a, b, as, `${base} Unit`); const w2 = await api.workOrderAt(s, b, { contact_id: ct, vehicle_id: as.vehicle_id }); return { A, B, a, b, as, w1, w2 }; }
@@ -569,6 +569,7 @@ test.describe('24 · Design — how it looks', () => {
   test('10005415 · Design: Asset tab toolbar stays on one line at 1600 with a search (design) @c10005415', async ({ s, page }) => {
     const x = await twoOwners(s, 'BT-D-60', 'BT-D-60 Customer', 'BT-D-60 Customer Two'); await viewport(page, 1600); await assetTab(page, x.as.vehicle_id, x.b);
     const pre = x.w1.number.slice(0, 5); expect(x.w2.number.slice(0, 5), 'the two numbers share their first five characters').toBe(pre);
+    if (!(await page.locator('main input:visible').count())) { await page.locator('main').getByText(/^\s*Search\s*$/).first().click(); await page.waitForTimeout(800); }   // Staging 17 Dec: Search is a button that opens the box
     await page.locator('main input:visible').first().fill(pre); await page.waitForTimeout(4000); const r = await rowsTxt(page); await stepShot(page, 1);                // step 1
     expect(r.some((t) => t.includes(x.w1.number)) && r.some((t) => t.includes(x.w2.number))).toBeTruthy(); expect(await toolbarOneLine(page), 'one line').toBeTruthy();
   });
@@ -634,7 +635,10 @@ test.describe('24 · Design — how it looks', () => {
       const tw = await sc.evaluate((e) => ({ sw: e.scrollWidth, cw: e.clientWidth })); const pageScroll = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       expect(pageScroll, 'the page itself has no sideways scroll bar').toBeFalsy();
       if (cid === '10005425') expect(tw.sw, 'the last columns run past the table edge').toBeGreaterThan(tw.cw);
-      const hdrBefore = await box(page.locator('header').first()); await sc.evaluate((e) => { e.scrollLeft = e.scrollWidth; }); await page.waitForTimeout(800); await stepShot(page, 2);   // step 2
+      // Staging 17 Dec: record every ancestor of the table that is wider inside than out (the real sideways scroller), then scroll it the way a person does — Shift + wheel over the table
+      const anc = await page.locator('main table').first().evaluate((t) => { const out: string[] = []; let x: HTMLElement | null = t as HTMLElement; while (x && x.tagName !== 'MAIN') { const cs = getComputedStyle(x); out.push(`${x.tagName}.${String(x.className).slice(0, 60)} sw=${x.scrollWidth} cw=${x.clientWidth} ox=${cs.overflowX}`); x = x.parentElement; } return out; }); console.log('SCROLLERS ' + JSON.stringify(anc));
+      const hdrBefore = await box(page.locator('header').first()); const tb = await box(page.locator('main table').first()); await page.mouse.move(tb.x + tb.width / 2, tb.y + 40); await page.keyboard.down('Shift'); await page.mouse.wheel(0, 2000); await page.keyboard.up('Shift'); await page.waitForTimeout(800);
+      await sc.evaluate((e) => { e.scrollLeft = e.scrollWidth; }).catch(() => {}); await page.waitForTimeout(800); await stepShot(page, 2);   // step 2
       await expect(page.locator('main thead th:visible').filter({ hasText: /Total Price/ }).first()).toBeInViewport(); expect((await box(page.locator('header').first())).x).toBe(hdrBefore.x);
       if (cid === '10005482') { await page.mouse.move(600, 30); await page.keyboard.down('Shift'); await page.mouse.wheel(0, 600); await page.keyboard.up('Shift'); await page.waitForTimeout(600); await stepShot(page, 3);   // step 3
         expect(await page.evaluate(() => window.scrollX), 'the page does not move sideways').toBe(0); expect((await box(page.locator('header').first())).x).toBe(hdrBefore.x); }
@@ -669,7 +673,7 @@ test.describe('24 · Design — how it looks', () => {
   });
 
   test('10005429 · Design: Credit Hold banner shows on the work order Finance tab (design) @c10005429', async ({ s, page }) => {
-    const { W } = await holdJob(s, 'BT-D-76'); await openJob(page, W.id); await expect(page.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first()).toBeVisible(); await stepShot(page, 1);   // step 1
+    const { W } = await holdJob(s, 'BT-D-76'); await openJob(page, W.id); await expect(page.locator('.q-badge:visible, .q-chip:visible').filter({ hasText: /^\s*Credit Hold\s*$/ }).first()).toBeVisible(); await stepShot(page, 1);   // step 1
     const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 2);   // step 2
     await expect(banner(page)).toBeVisible(); await expect(page.locator('button:visible', { hasText: 'Change Bill To' }).first()).toBeVisible(); expect(await below(banner(page), ci), 'under the Finance toolbar').toBeTruthy();
     for (const t of [/Add Deposit/, /Create Invoice/]) await expect(page.locator('button:visible').filter({ hasText: t }).first()).toBeVisible();
@@ -678,7 +682,8 @@ test.describe('24 · Design — how it looks', () => {
   test('10005430 · Design: Credit Hold banner and Change Bill To on a phone (design) @c10005430', async ({ s }) => {
     const { C, W } = await holdJob(s, 'BT-D-77'); const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
     try { await q.goto(`${APP}/workorders/${W.id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000);                          // step 1
-      const pill = q.locator('main .q-badge, main .q-chip').filter({ hasText: /^\s*Credit Hold\s*$/ }).first(); await expect(pill).toBeVisible(); expect((await box(banner(q))).height, 'text wraps over two lines').toBeGreaterThan(28);
+      if (await q.locator('.q-dialog:visible').filter({ hasText: 'New Line' }).count()) { await q.keyboard.press('Escape'); await q.waitForTimeout(1500); }   // Staging opens New Line by itself on an empty work order on a phone (17 Dec)
+      await stepShot(q, 1); const pill = q.locator('.q-badge:visible, .q-chip:visible').filter({ hasText: /^\s*Credit Hold\s*$/ }).first(); await expect(pill).toBeVisible(); expect((await box(banner(q))).height, 'text wraps over two lines').toBeGreaterThan(28);
       const cbt = q.locator('button:visible', { hasText: 'Change Bill To' }).first(); await cbt.tap(); await q.waitForTimeout(2500);         // step 2
       await expect(BT(q)).toBeInViewport(); await expect(q.locator('.q-menu:visible')).toBeVisible(); await expect(items(q).first()).toContainText(`${C} (this customer)`);
     } finally { await ctx.close(); }
@@ -738,7 +743,9 @@ test.describe('24 · Design — how it looks', () => {
   for (const [cid, base, legacyDoc] of [['10005524', 'BT-D-86', true], ['10005525', 'BT-D-87', false]] as const) {
     test(`${cid} · Design: ${legacyDoc ? 'Legacy invoice prints the city line, then province, comma, postal code' : 'Modern invoice prints province and postal code with no comma between'} (design, text) @c${cid}`, async ({ s, page }) => {
       const { id } = await postalJob(s, base, { address_1: '8237 Brittney Divide', city: 'Walshhaven', state_or_province: 'British Columbia', postal_code: 'P5H 7C4', country_code: 'CA' }, { address_1: '2335 Thomas Well', city: 'North Walterberg', state_or_province: 'Yukon', postal_code: 'E1P 1X4', country_code: 'CA' }, { state: 'invoiced' });
-      const run = async () => { const { items } = await pdf(page, id); const cl = await blockLines(items, 'c'), bl = await blockLines(items, 'b'); const sep = legacyDoc ? ', ' : ' ';
+      const run = async () => { const got: any = await pdf(page, id); const { items } = got; if (got.bytes) (await import('node:fs')).writeFileSync(test.info().outputPath('invoice.pdf'), got.bytes);
+        const nb = (a: string[]) => a.map((l) => l.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim());   // PDF text carries non-breaking spaces (L0908)
+        const cl = nb(await blockLines(items, 'c')), bl = nb(await blockLines(items, 'b')); console.log('POSTAL-LINES ' + JSON.stringify({ cl, bl })); const sep = legacyDoc ? ', ' : ' ';
         const ci = cl.findIndex((l) => l.endsWith('Walshhaven,') || l === 'Walshhaven,'); expect(ci, '"Walshhaven," on its own line').toBeGreaterThan(-1); expect(cl[ci + 1]).toBe(`British Columbia${sep}P5H 7C4`);
         const bi = bl.findIndex((l) => l.endsWith('North Walterberg,')); expect(bi).toBeGreaterThan(-1); expect(bl[bi + 1]).toBe(`Yukon${sep}E1P 1X4`); };
       if (legacyDoc) await legacyDo(s, run); else await run();
