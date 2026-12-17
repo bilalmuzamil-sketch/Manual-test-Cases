@@ -15,6 +15,11 @@ sites=$(grep -E "^## |^- " build/SITE-FACTS.md 2>/dev/null | cut -c1-260)
 [ -n "$sites" ] && ctx="${ctx}
 RULE 156 — SITE FACTS (build/SITE-FACTS.md): read the site's block before any probe, verdict, 'new behaviour' or Blocked; add anything new about a site there in the same pass.
 ${sites}"
+# Rule 166 (17 Dec 2026): everything I am waiting on the QA lead (or others) for — repeat it at the end of every message until answered.
+waits=$(python3 build/testing-tools/waiting_on_you.py 2>/dev/null | cut -c1-300)
+[ -n "$waits" ] && ctx="${ctx}
+RULE 166 — STILL WAITING ON THE QA LEAD / OTHERS (build/WAITING-ON-QA-LEAD.md): end every message to him with 'Still waiting on you' listing each open item in full; add a row the moment you ask; close rows only by his answer or by events.
+${waits}"
 over=$(python3 build/testing-tools/knowledge_health.py 2>/dev/null | grep " OVER " | awk '{print $1" ("$2" "$3")"}' | tr '\n' ' ')
 [ -n "$over" ] && ctx="${ctx}
 RULE 128 — files over their size budget (never read them whole; recall.py finds the block, --rule N / --section \"<heading>\" --file F prints just that part; split stores with knowledge_health.py shard F): ${over}"

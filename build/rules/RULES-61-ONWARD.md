@@ -5765,3 +5765,19 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 **What to do:** before any sentence that guesses a cause or a state ("most likely …", "probably …", "it seems …", "must have …", "the deploy finished after …", "it was down then", "the record has gone", "they have not deployed yet"), re-check NOW on the live system and report the fresh result with its time ("Fresh check at 15:10: …"). If the fresh check cannot be done, say exactly that and why — never a guess in its place. Applies to everything I tell him, every ticket, every result comment and every question.
 
 **Enforced:** `build/testing-tools/plain_check.py` refuses a guess word ("most likely", "probably", "presumably", "it seems", "must have", "my guess", …) in any draft that does not also record a fresh check ("fresh check", "re-checked", "checked again"). Self-test check "plain_check refuses a guessed cause without a fresh check (Rule 165)".
+
+---
+
+### STANDING RULE 166 — EVERYTHING I AM WAITING ON HIM FOR IS KEPT IN ONE REGISTER AND REPEATED AT THE END OF EVERY MESSAGE UNTIL IT IS ANSWERED (QA lead, 2026-12-17, permanent)
+
+**His words (17 Dec 2026):** *"If I have not responded to this and not sure how many questions I have missed to respond to why have you not reminded me of them? Make a rule to remind me of the questions I have not responded to or on anythinig you waited on me or are still waiting on me to respond to, so that I can do that."*
+
+**Why:** three questions I put to him (11 and 14 Dec) were never answered and were later closed by events; nothing reminded him, and he could not tell how many he had missed.
+
+**What to do:**
+1. **The moment I ask him anything, or start waiting on him (a sign-in, a decision, a go-ahead), add a row to `build/WAITING-ON-QA-LEAD.md`** — date/time, project, what I am waiting for in plain words, where it was asked. Items waiting on **others** (Chris, Dipesh, Nemanja…) get a row too, marked with who, so he can chase them.
+2. **Every message to him ends with a "Still waiting on you" section** listing EVERY open row in full (Rule 134: what it is, why it is a question, the options, my recommendation, the cost of silence) — never a one-line recap — or the words *"Nothing — I am not waiting on you for anything."* Items waiting on others are listed under it, separately.
+3. **A row closes only by his answer (quoted short) or by events (say what happened)**, with the date. A question that events made unnecessary is TOLD to him as closed, never dropped silently.
+4. **Before sending, run `python3 build/testing-tools/waiting_on_you.py --check-draft <draft>`** — it refuses a draft without the section or missing an open row. `waiting_on_you.py` prints the open rows; the session-start summary prints them too.
+
+Still unchanged: Rules 103/134/141/151/161 (plain words, full questions, ticket + run links, a few words used below, his question quoted first).

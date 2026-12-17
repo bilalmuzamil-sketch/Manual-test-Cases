@@ -1893,3 +1893,9 @@
 ## L0904 — 2026-12-17 — A ticket that passes QA on Staging goes to Ready for Production (the QA lead moved SV-14207 himself)
 - After all SV-14207 checks passed on Staging, the QA lead moved it from Blocked to **Ready for Production** (17 Dec ~09:00 UTC). Precedent for Staging-stage tickets (was TESTING STAGE): the next status is Ready for Production, not QA Complete (Rule 155 is written for the QA-branch stage). Avoid moving a TESTING STAGE ticket to Blocked if possible — from Blocked, QA's account sees only Ready to Fix / Needs Customer Info / OBSOLETE.
 - #jira-workflow #rule-155 #staging #sv-14207 → L0903, L0861
+
+## L0905 — 2026-12-17 — Rule 166: one register of everything I wait on the QA lead (or others) for, repeated at the end of every message
+- QA lead: "why have you not reminded me of them? Make a rule…". Scan of every question since 9 Dec (session transcript): three were never answered and were closed later by events without telling him clearly — re-check of 16 failed tests on the newer QA-site version (11 Dec), asking Dipesh about the reverse Warning window (14 Dec; I unblocked myself, L0844), posting the "point 3" finding in Slack (14 Dec; PRD v33 made it unnecessary, L0847). Chris's sheet: 45 of 46 answered; only question 46 open.
+- Built: `build/WAITING-ON-QA-LEAD.md` (W = open, C = closed with how), `build/testing-tools/waiting_on_you.py` (prints open rows; `--check-draft` refuses a message without "Still waiting on you" + every open row; `--selftest` in selftest_workspace), session-start summary prints the open rows. Rule 166 in RULES-61-ONWARD.md + CLAUDE.md index.
+- How to find unanswered asks in a transcript: scan assistant text lines ending "?" (>40 chars) and interleave with genuine user messages by timestamp; then grep LEARNINGS for what closed each.
+- #rule-166 #questions #qa-lead #bill-to → L0900, L0904

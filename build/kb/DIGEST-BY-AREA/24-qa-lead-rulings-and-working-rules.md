@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** CLAUDE.md (the rule index) and build/rules/RULES-*.md (recall.py --rule N) · build/skills/00-COMMON-CORE.md · build/OUTSTANDING-ITEMS-REGISTER.md
 
-## Facts (78)
+## Facts (79)
 
+- Rule 166: one register of everything I wait on the QA lead (or others) for, repeated at the end of every message · Chris's sheet: 45 of 46 answered; only question 46 open. (L0905 · 2026-12-17)
 - Rules 164 + 165: use my own precedents before asking; never state a cause without a fresh check. 309188 rewritten like the 10 Dec tests · Self-test trap: a local import tempfile inside the self-test function shadows the module import and breaks every later check that uses it (UnboundLocalError) — never re-import inside main(). (L0890 · 2026-12-16)
 - SV-14105 closed out: never edit an earlier QA comment (Rule 162 amendment); Chris Q45 answered; PRD v34 · The Blocked → QA Complete path needs Ready for QA (id 15) → TESTING QA → QA Complete. (L0869 · 2026-12-15)
 - Rule 151: everything for the QA lead opens with "A few words used below" · Rule 151 (RULES-61-ONWARD.md), CLAUDE.md index row + the Rule 134 sentence in §1, skill 07. (L0819 · 2026-12-11)
