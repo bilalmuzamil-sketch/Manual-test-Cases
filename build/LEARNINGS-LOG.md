@@ -1948,3 +1948,9 @@
 - QA lead, same exchange: "Also confirm in the above W4 we are referring to one test case only ? If that is the case consider that test in TMS as passed too" → yes, one test (296631); TMS already Passed (result 94117, 11 Dec, QA site), nothing to write there. The status page now COUNTS it as passed with its QA-site date and the note says so (store index.html v12).
 - Status page counts at 12:13 UTC: 387 tests, 345 Passed, 42 not yet (40 design, 587677, 296729).
 - #bill-to #handover #mudassir #playwright #staging → L0910, L0826
+
+## L0912 — 2026-12-17 — Second test handled by the W4 precedent (Rule 164); design tests judged in soft mode on Staging
+- 587677 / 10006522 (portal deposit refused while ShopView is unreachable) passed on the QA site 15 Dec only because a developer (Nemanja) took ShopView offline (TMS 99530) — same shape as 296631 → handled as the QA lead's 17 Dec ruling: not run on Staging, counted as passed on the page (make_staging_csv NOT_ON_STAGING), page note "Two tests …" (store index.html v13). Told to him as "handled as on 17 Dec".
+- Design tests: all 40 remaining were Passed by hand on the QA site (9–14 Dec). The hard-stop spec stops at the first failed measurement, so later steps get no picture. `BT_SOFT=1` (fixtures/test.ts: `expect.configure({soft:true})`) records every check and pictures every step; queue 35 (`build/bill-to/stg/queues/e2e_stg35.sh`) runs all 40 that way for judging by hand against each case's own design pictures (`/tmp/claude-0/design-ref/<case>/`, fetched from the TMS case attachments — never committed).
+- Page 12:40 UTC: 387 tests, 346 counted passed, 41 not yet (40 design + 296729 waiting on Chris).
+- #bill-to #design #soft-mode #rule-164 #staging → L0911, L0794

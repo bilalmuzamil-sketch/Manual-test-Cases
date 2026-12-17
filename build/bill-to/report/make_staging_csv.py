@@ -10,7 +10,7 @@ items = t.items(62); rows = []
 # Not run on Staging by the QA lead's decision (17 Dec 2026: "if that has been tested on the QA branch and it passed the test then no need to run it on staging"):
 # 296631 / case 10000673 (old paid work order needs a developer-prepared record; Passed on the QA site 11 Dec, TMS 94117). QA lead, same day: "consider that test in TMS
 # as passed too" → counted as Passed with its QA-site date; the page's note says it passed on the QA site.
-NOT_ON_STAGING = {296631}
+NOT_ON_STAGING = {296631, 587677}  # 587677 / 10006522 (ShopView taken offline by a developer, Passed on the QA site 15 Dec, TMS 99530): same shape, handled as the 17 Dec ruling (Rule 164)
 for it in items:
     if it.get('current_status') == 6: continue
     title = it.get('title') or ''; m = re.match(r'^\s*(SV-\d+)(?:\s*,\s*SV-\d+)*\s*-\s+', title); clean = title[m.end():] if m else title
