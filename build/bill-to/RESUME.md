@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (17 Dec 18:45 UTC) — hand-over proof passes (task #22)
+- h1b done 18:34: 83 passed, 6 failed, 7 skipped (Public API, no key). Fixed in 187e61542 (L0919): openJob accepts Internal/No Charge jobs + reloads a stuck page once; file 14 polls; proof.sh exports the key from /tmp/svapi/staging-key.
+- RUNNING detached: fix1 (the 12 h1 fixes, started 18:34). The old proof-chain.sh was stopped; `/tmp/claude-0/proof-chain2.sh` (pid 17403) waits behind fix1 → fix2 (the 6 + file 19's 7) → h2 → h3 → headed. Status lines in /tmp/claude-0/stg.status; PROOF.md rebuilt after each pass (commit it).
+- After a restart: `pgrep -af "proof-chain|playwright test"`; re-launch the passes not yet "done" with `cd build/bill-to/e2e && setsid nohup handover/proof.sh <pass> [headed|-] [files|--grep …] &`.
+- Sign-in valid to 18 Dec 14:37 UTC (then Rule 138 ask with https://app.staging.shopview.com + L0917 compare). End: ONE message to the QA lead.
+
 ## NOW (17 Dec 17:25 UTC) — Mudassir hand-over proof passes running DETACHED (task #22)
 - h1 (15:05) was killed by a 2-h tool limit at 163/251: 12 failed, all root-caused and fixed in ead38e962 (table in e2e/HANDOVER-PREP.md, learning L0918).
 - h1b = the remaining 96 tests (files 10–23), running since 16:59 (`/tmp/claude-0/proof/h1b.log`).

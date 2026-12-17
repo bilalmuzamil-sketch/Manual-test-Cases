@@ -1997,3 +1997,11 @@
 - "New Line" pops on an empty job LATER than a short fixed wait (my 17 Dec 2.5 s replacement of a 4 s pause broke 10000689 — Rule 129). `page.addLocatorHandler(newLineDialog, close, { times: 1 })` in openJob closes it whenever it appears; `stopAutoNewLine(page)` before opening it on purpose.
 - Staging: `page.reload()` can wait 60 s for the "load" event — reload with `waitUntil: 'domcontentloaded'`. The app's toast "Part of the page failed to load. Your connection may have dropped." appeared once mid-test; a "no error toast" check must name the message it is about.
 - #bill-to #handover #playwright #staging #rule-129 → L0917, L0914, L0796
+
+## L0919 — 2026-12-17 — Hand-over proof h1b: a "job loaded" wait must hold for EVERY kind of job; the Public API tests need the key in the run
+- h1b (the 96 tests h1 never reached): 83 passed, 6 failed, 7 skipped. Four failures (10000826–829) were my openJob change again (Rule 129): it waited for the Bill To field, and an Internal or No Charge work order has NO Bill To field by design, so the wait always ran out. A "page is loaded" marker must exist on every variant of the page — openJob now also accepts the card heading (`main h6`, the work order number), then gives the Bill To field 10 s more so a billable job never reads it too early.
+- 10000786: Staging left the loading spinner up for more than 30 s on one visit (snapshot: main = one img). openJob now reloads ONCE and logs it; a second miss still fails. 10000813: the asset list was still empty 6 s after a location switch — `expect.poll` on the rows instead of a fixed pause.
+- The 7 skipped are file 19 (Public API): they skip without `BT_PUBLIC_API_KEY`. Earlier Staging queues exported it from /tmp/svapi/staging-key; proof.sh did not. A hand-over runner must give it from the CI secret store (README says so). Key checked 18:38 UTC (200).
+- A chain script that is RUNNING must not be edited in place (bash reads it as it goes): write the new copy and mv it, or stop the chain's own bash pid (its running child carries on) and start a new chain.
+- #bill-to #handover #playwright #staging #rule-129 → L0918
+
