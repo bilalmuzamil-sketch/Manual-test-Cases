@@ -1945,5 +1945,6 @@
 - "W4: if that has been tested on the QA branch and it passed the test then no need to run it on staging." → 296631 (10000673) left off the Staging status list (`make_staging_csv.py` NOT_ON_STAGING) with a one-line note on the page (store files/index.html v11; repo pages/staging/index.html). W4 closed (C7).
 - "exclude it from playwrite automated script too while excluding the design and post release and Quick books and portal related tests and all those tests in which we required help from the developers" → `build/bill-to/report/handover_scope.py` → `build/bill-to/e2e/handover-scope.csv`: 258 in / 129 out. Spec files kept (Rule 115); the hand-over run selects only "yes" rows.
 - Read as: the design tests are still run on Staging for run 62 (pictures judged by hand); they are only left out of the scripts handed over.
-- Status page counts at 12:09 UTC: 386 tests, 344 Passed on Staging, 42 not yet (40 design, 587677, 296729).
+- QA lead, same exchange: "Also confirm in the above W4 we are referring to one test case only ? If that is the case consider that test in TMS as passed too" → yes, one test (296631); TMS already Passed (result 94117, 11 Dec, QA site), nothing to write there. The status page now COUNTS it as passed with its QA-site date and the note says so (store index.html v12).
+- Status page counts at 12:13 UTC: 387 tests, 345 Passed, 42 not yet (40 design, 587677, 296729).
 - #bill-to #handover #mudassir #playwright #staging → L0910, L0826

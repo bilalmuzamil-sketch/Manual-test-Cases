@@ -8,10 +8,11 @@ START = '2026-12-16T09:15'
 N = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
 items = t.items(62); rows = []
 # Not run on Staging by the QA lead's decision (17 Dec 2026: "if that has been tested on the QA branch and it passed the test then no need to run it on staging"):
-# 296631 / case 10000673 (old paid work order needs a developer-prepared record; Passed on the QA site 11 Dec, TMS 94117). Left off the Staging list; the page says so.
+# 296631 / case 10000673 (old paid work order needs a developer-prepared record; Passed on the QA site 11 Dec, TMS 94117). QA lead, same day: "consider that test in TMS
+# as passed too" → counted as Passed with its QA-site date; the page's note says it passed on the QA site.
 NOT_ON_STAGING = {296631}
 for it in items:
-    if it.get('current_status') == 6 or it['id'] in NOT_ON_STAGING: continue
+    if it.get('current_status') == 6: continue
     title = it.get('title') or ''; m = re.match(r'^\s*(SV-\d+)(?:\s*,\s*SV-\d+)*\s*-\s+', title); clean = title[m.end():] if m else title
     release = clean.startswith('Staging - '); clean = clean.replace('Staging - ', '', 1)
     lr = it.get('latest_result') or {}; state, when, ticket = 'Not yet run on Staging', '', ''
@@ -24,6 +25,7 @@ for it in items:
             when = lr['created_at'][:16].replace('T', ' ') + ' UTC'
             f = re.search(r'Follow the status here\W+\S*?(SV-\d+)', com) or re.search(r'\b(SV-\d{4,6})\b', com)
             ticket = (m.group(1) if m else '') or (f.group(1) if f and state != 'Passed on Staging' else '')
+    if it['id'] in NOT_ON_STAGING and it.get('current_status') == 1: state, when = 'Passed on Staging', (lr.get('created_at') or '')[:16].replace('T', ' ') + ' UTC (QA site)'
     sec = re.sub(r'^\s*\d+\s*[—\-·.]?\s*', '', it.get('section_name') or '')
     rows.append({'test': it['id'], 'case': it.get('case_id'), 'area': sec or 'Other', 'title': clean, 'kind': 'Release-day check' if release else 'Bill To check',
                  'state': state, 'tested_at': when, 'ticket': ticket})
