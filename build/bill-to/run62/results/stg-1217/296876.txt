@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.50.3-d69db05 - 17 Dec 2026, about 12:36 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: the Edit Customer list keeps the current pick where the product document puts it, not at the top.
+- Step 1: Edit Customer opens → Verified (Screenshot 1)
+- Step 2: The list opens with "BT-D-5 Branch 40503 (this customer)" as the first row; "BT-D-5 Payer 40503" is highlighted (blue text, light blue background) and is listed second, as the product document says for a Bill To outside the first 50 customers → Verified (Screenshot 2)
+- Step 3: After typing "Vald" the "(this customer)" row stays first and the matching customers follow A to Z (Uvalde Estates Truck Centre, Valders Diesel & Fleet Repair) → Verified (Screenshot 3)
+- Note: Before typing (Step 2), "BT-D-5 Payer 40503" is listed second, right after "(this customer)", not in its A to Z place, because Staging has far more than 50 customers and it is not among the first 50 A to Z. Bill To PRD v35 (Confluence 1003585538), S3-R3: "The current Bill To sits in its A to Z place; when it is not among the first 50 matches, it is listed second so the field can show its name." The same was seen and passed on the QA site on 10 Dec. (Screenshot 2)
+- Note: The automated colour check did not count the highlight's background as light blue (its threshold); the picture shows the light blue band (Screenshot 2).
