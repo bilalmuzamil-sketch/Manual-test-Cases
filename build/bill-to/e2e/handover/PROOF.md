@@ -1,6 +1,6 @@
 # Hand-over proof — Bill To suite on Staging (109 tests)
 
-Updated 2026-12-17 19:18 UTC from passes: fix1, fix2, fix3, fix4, h1b. Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb).
+Updated 2026-12-17 22:05 UTC from passes: fix1, fix2, fix3, fix4, h1b. Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb).
 
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
