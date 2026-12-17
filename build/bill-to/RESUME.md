@@ -3,7 +3,7 @@
 ## NOW — 17 Dec 14:00 UTC — every run-62 test has a Staging result: 382 Passed, 5 Failed (all waiting on a decision)
 - Failed, no ticket: 296610, 296886, 296887 ("Change" beside/under the name) → Chris question 47 (sheet row 56, W6); his answer = ticket (a) or Rule 153 rewrite (b). 296920 (payment window columns, Payment Links) + 296894 ("No Charge" box) → W7 to the QA lead (recommended: reword those steps under 114(c)).
 - Rewritten today under Rule 153: 10000926, 10005390, 10005397 (Q46, PRD v36 S8-R5), 10005405/06/08, 10000792, 10005481 (capitals decision 11 Dec). Before/after JSON in run62/rewrites-2026-12-17-q46 and -caps.
-- Status page refreshed 14:00 (staging v45, progress v40); hourly task trig_018JN5Y9Axdt5NM7L9q1iK7z stays until the 5 are settled.
+- Status page refreshed 14:00 (staging v45, progress v40). Hourly task trig_018JN5Y9Axdt5NM7L9q1iK7z DELETED 14:02 UTC (its stop condition met: nothing left un-run on Staging, nothing queued; Rule 167). When Chris/the QA lead decide the 5, refresh the page by hand with the same recipe.
 - NEXT: the Mudassir hand-over (build/bill-to/e2e/HANDOVER-PREP.md, scope handover-scope.csv) — offline work first (fixed pauses → waits, machine paths → env vars); Staging runs need a new sign-in after ~14:34 UTC.
 
 ## NOW — 17 Dec 12:58 UTC (QA lead travelling: "Continue unattended")
