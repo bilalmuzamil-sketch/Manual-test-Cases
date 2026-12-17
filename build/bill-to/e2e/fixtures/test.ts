@@ -3,7 +3,7 @@ import { test as base, expect as baseExpect } from 'playwright/test';
 // BT_SOFT=1 (17 Dec 2026, design judging on Staging): every expect is soft, so a test records each failed check and goes on to picture every step
 // (stepShot) instead of stopping at the first one. Never used for a pass/fail run by itself — the pictures are then judged by hand.
 const expect = process.env.BT_SOFT === '1' ? baseExpect.configure({ soft: true }) : baseExpect;
-import { boot, type Session } from './boot.js';
+import { boot, APP, type Session } from './boot.js';
 import { call } from './api.js';
 const perms = async (s: Session) => (((await call(s, '/api/auth/me/fe-permissions')).j?.data?.fe_permissions) || []).length;
 export const test = base.extend<{ page: import('playwright/test').Page }, { s: Session; workplace: string | undefined }>({
@@ -15,7 +15,19 @@ export const test = base.extend<{ page: import('playwright/test').Page }, { s: S
   // Guard (15 Dec 2026): a restricted-role test that died mid-way could leave the shared sign-in SWITCHED to that user, and every later test then
   // ran as them (all of section 12 failed that way). Each test starts by checking the admin's permission count and switches back if it dropped.
   page: async ({ s }, use) => { const want = (s as any).adminPerms || 0; if (want && (await perms(s)) < want) { await call(s, '/api/exit-switch-user', {}); if ((await perms(s)) < want) throw new Error('the shared sign-in is switched to another user and could not be switched back'); }
-    await use(s.page); },
+    // Guard (17 Dec 2026, hand-over proof fix3): the active location lives in the browser's storage (boot.ts). A test that switches location in
+    // the app (14 c10000813) left the shared page on Location B, and the NEXT test (19 c10005349) made its work order at the home location and
+    // got "WorkOrder not found" opening it. Each test's starting location is saved here and put back after it, whatever the test did.
+    const KEYS = ['location', 'timezone', 'country_code', 'current_shop_id'];
+    const onApp = () => s.page.url().startsWith(APP);
+    const saved: [string, string | null][] | null = onApp() ? await s.page.evaluate((k) => k.map((x) => [x, localStorage.getItem(x)] as [string, string | null]), KEYS).catch(() => null) : null;
+    try { await use(s.page); } finally {
+      if (saved && onApp()) {
+        const now = await s.page.evaluate(() => localStorage.getItem('location')).catch(() => null);
+        if (now !== saved[0][1]) { console.log(`location guard: test left the browser on ${now}; restoring ${saved[0][1]}`);
+          await s.page.evaluate((kv) => kv.forEach(([k, v]) => (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v))), saved).catch(() => {}); }
+      }
+    } },
 });
 export { expect };
 
