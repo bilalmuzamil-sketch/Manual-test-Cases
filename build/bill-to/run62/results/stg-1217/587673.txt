@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com) and its customer portal (staging.portal.shopview.com), build v26.50.2-a88001a - 17 Dec 2026, invoice created on screen at 10:18:07 UTC; mailbox read at about 10:21 UTC (more than two minutes later).
+- What the test checks holds: a Bill To with no portal contacts gets no "invoice created" email, and the email does not go to the work customer's contact instead.
+- Setup: "BT-S16-10 Fleet 3198" (the customer the work is for) has a contact with Customer Portal Access, registered from the portal invitation; "BT-S16-10 Payer 3198" (the Bill To) has no contacts; work order S3-44454 is for BT-S16-10 Fleet 3198, billed to BT-S16-10 Payer 3198, Complete.
+- Step 1: Work order S3-44454's Finance tab shows "Create Invoice"; Bill To reads "BT-S16-10 Payer 3198". → Verified (Screenshot 1)
+- Step 2: After "Create Invoice", the work order reads Invoiced and the invoice INV-S3-44454 shows. → Verified (Screenshot 2)
+- Step 3: Two minutes later, "BT-S16-10 Fleet Contact" has no "invoice created" email for S3-44454 (its only email today is the portal invitation from the setup). Bill To PRD v35 (Confluence page 1003585538), S16-R3: "The "invoice created" email goes to the Bill To's portal contacts only. A Bill To with no portal contacts gets no invoice email, as for any customer today." → Verified (Screenshot 3)

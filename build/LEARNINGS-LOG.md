@@ -1908,3 +1908,11 @@
 - Status page looked 17 h stale: make_progress_csv.py dated every line "today" and had no part after stage 4. Fixed: real dates from STG_START_DATE, day roll-over when the clock goes back > 6 h, Part 5 "Later checks". Refresh BOTH datasets (progress + staging) after every posting batch.
 - Q46 (Remit To "To this address"): same-morning production (Truck Hill 1, no box) vs Staging (Lethbridge no box; Heavy Duty control box printed) vs PRD v35 S8-R5 "as today" → reworded simply in Chris's sheet row 55.
 - #bill-to #staging #refund #status-page #q46 → L0898, L0902, L0905
+
+## L0907 — 2026-12-17 — Staging "invoice created" email tests (296803 / 587673) Passed; portal contact registered end-to-end from the invitation
+- Route that works on Staging: `/api/contacts/create` with `has_portal_access: true` + a mailbase plus-address → the portal invitation arrives within ~5 s ("<shop> has invited you to their ShopView Customer Portal", link `staging.portal.shopview.com/invite/<token>`) → open the link, two password boxes, "Register" → the portal opens on Invoices. Spec: `build/bill-to/e2e/tests/zz-stg-invmail.spec.ts` (@invmailseed / @invmailreg with BT_INVITES / @invmailinv); invite links + password in /tmp only.
+- Trap: the test fixture's `browser` launches Playwright's own headless shell, which is not installed here → launch `chromium` with executablePath '/opt/pw-browsers/chromium' inside the test.
+- Result: "New Invoice Ready" reached only the Bill To's contact (10:17:47, 11 s after Create Invoice); the work customer's contacts got nothing; a payer with no contacts → nobody emailed (PRD v35 S16-R3 unchanged since v33). Also seen: a "Late Fees Reminder" (due today) went to the payer's contact 3 minutes later — not part of either test.
+- New tools: `run62/mailtable.mjs` (mailbox picture as a table, contact names only), `run62/post_one.py` (post one hand-judged result + pictures + read-back into the relday ledger).
+- TMS results 105267 (296803, 4 pictures) and 105268 (587673, 3 pictures).
+- #bill-to #staging #portal #email #invitation #s16-r3 → L0906, L0859, L0849

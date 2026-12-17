@@ -46,7 +46,7 @@ Rule 115: a case is automated only when a test can judge it fairly; otherwise it
 | 10000926, 10000935, 10005339, 10005478, 10005479, and Design 10005390, 10005391, 10005397, 10005399 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
 | 10005473 step 3 | the hover tooltip on a long Bill To name did not appear headless in two attempts (the "..." part IS automated) |
 | 10000887 | an imported historical invoice — needs the Invoices import file |
-| 10000834, 10006518 | the result is the "New Invoice Ready" email in a real mailbox (checked by hand with the mailbox, 15 Dec 2026) |
+| 10000834, 10006518 | the result is the "New Invoice Ready" email in a real mailbox — steps 1-2 and the setup ARE automated since 17 Dec 2026 in `tests/zz-stg-invmail.spec.ts` (seed → register from the invitation → invoice on screen); the mailbox step is read by hand with Gmail and drawn with `run62/mailtable.mjs` |
 | 10006521 | needs a Canadian Interac card on the card reader; the portal's simulator list offers none. 16 Dec 2026: the Stripe Terminal SDK's own simulator setting (paymentMethodType interac_present) gives one — see 10006528 in 15-customer-portal.spec.ts (BT_NEW1216=1); 10006521 not converted yet |
 | 10006522 | needs a developer to cut the portal off from ShopView for the deposit check |
 | 10006520 step 6 | the refund emails need a real mailbox, and the shop copy needs the portal's Payment Notifications switched on |
