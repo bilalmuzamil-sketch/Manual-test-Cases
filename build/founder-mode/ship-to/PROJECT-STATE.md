@@ -94,3 +94,20 @@ not shared yet).
   10005647 (v2), 10005702, 10005707, 10005846 (v3) were read back OK: new picture in, old picture and earlier-toast notes out, other fields unchanged.
   Folder 10000170 note now reads "current as of 12/15/2026" (read back). Rule 142 before/after compare: 6359 run items, 0 results, 4 flags =
   exactly our 4 edits, no run item moved to a new version (source-check-2026-12-15/compare-2026-12-15.txt). Run 70 unchanged (399).
+
+## 17 Dec 2026: PRD v27/v28 and design 1797517748-0a6c (Dipesh's Counter Sale question to Chris)
+- Sources: PRD v28 (S1-N2: Counter Sale's Edit Customer shows no Ship To field; v27 S2-R2: "Change" on its own line under the address,
+  computer and phone). Chris's Confluence reply 1089830913. Design: only customer-change, customer-counter, customer-page changed. Findings
+  `currency-2026-12-17/FINDINGS-2026-12-17.md`.
+- QA lead: "Just the 11 (Recommended)"; state check "Requirements only (Recommended)". Re-read: 10005628 and 10005850 need no change (no quotes
+  block in this suite; behaviour and pictures unchanged), so not written. QA lead "OK" to swapping the older pictures on 12 more cases.
+- Written (Rule 142 before snapshot: 7556 run items, 0 results): rewritten 10005549, 10005809, 10005550, 10005552, 10005801, 10005804,
+  10005554, 10005872; NEW 10006532 "On a phone, Change shows on its own line under the Ship To address" (S2-R2); pictures swapped on 10005528,
+  10005529, 10005553, 10005557, 10005559, 10005560, 10005614, 10005636, 10005637, 10005660 (10005529/10005553 also lost the old dark pictures).
+  New attachments in apply-result-2026-12-17.json. All read back OK. Run 70 = 400 (10006532 added); 18 untested entries repointed to the new
+  version. Folder 10000170 note "current as of 12/17/2026".
+- Question 30 (list order) NOT sent: the design caption says saved addresses list "A to Z"; 10005804 keeps A to Z.
+- Missed in the morning findings, drafted and waiting on the QA lead: 10005805 ("beside" -> "under") and 10005877 ("follows the last word" ->
+  own line; old dark picture off). `apply_pictures_v28.py` with TWO=1.
+- Chris's 3 defect requests (answers 6, 7, 14; DEFECT-NOTES-2026-12-07.md): still not filed (QA lead 7 Dec "Wait for a QA build"); Jira
+  search 17 Dec found no existing ticket.
