@@ -12,3 +12,11 @@ This job starts **after** Staging testing is finished (his order). These are the
 | 4 | sign-in by a cookie copied into an env var (`BT_SSO`) | fixtures/boot.ts | document the env vars in the README (`.env.example`, never a real value), and the login path he uses |
 | 5 | Staging-only traps found today (L0913): New Line window on a phone, slow lists | tests/24-design.spec.ts | design is out of scope, but the same retry helpers go into fixtures/ui.ts for the in-scope tests |
 | 6 | flakiness proof | — | each in-scope test run 3× headless + 1× headed on Staging; anything not 4/4 is fixed or moved out with the reason |
+
+## Step 1 — inventory of fixed pauses (17 Dec 2026, 14:03 UTC)
+187 of the 258 hand-over tests are written as one `test('<case> …')` each and were counted directly; the other 71 are built in loops or shared
+helpers and are counted when their file is worked on. Inside the 187: **467 fixed pauses**. Worst files first (work order):
+07-invoicing (86) · 10-receivables (65) · 03-job-customer-card (38) · 05-locked (38) · 22-must-not-change (30) · 11-reverse (28) · 08-documents (26) ·
+02-customer-windows (22) · 12-delete-payer (22) · 14-asset-tab (20) · 23-internal-no-charge (19) · 01, 04, 20 (16 each) · 13 (9) · 17 (7) · 06, 09, 18 (3) · 19 (0).
+Method per file: replace each pause with a wait on what the next line needs (a visible element, a response, a value read back); run the file 3×
+headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope with its reason in the README.
