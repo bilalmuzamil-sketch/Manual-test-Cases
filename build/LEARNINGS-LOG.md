@@ -1916,3 +1916,12 @@
 - New tools: `run62/mailtable.mjs` (mailbox picture as a table, contact names only), `run62/post_one.py` (post one hand-judged result + pictures + read-back into the relday ledger).
 - TMS results 105267 (296803, 4 pictures) and 105268 (587673, 3 pictures).
 - #bill-to #staging #portal #email #invitation #s16-r3 → L0906, L0859, L0849
+
+## L0908 — 2026-12-17 — Staging Remit To tests 296730 / 296739 / 309184 / 309185 Passed; two traps in my own PDF checks (non-breaking spaces, centred columns)
+- 296730 (10000935, batch invoice via AccountingHub "Print 2 selected") and 296739 (10005339, legacy) run at Staging Lethbridge ("To this address") — the location form has no "none", handled as on the QA site 10 Dec (results 91427/91324). The AccountingHub batch PDF uses its own legacy-looking layout and prints NO Remit block; a single legacy invoice at the same location prints the shop's details (S8-R6). Both noted on the results.
+- 309184/309185: Coast locations made by API with the exact payload the New Location window sent on the QA site (`/api/remit-to-address/create` → `/api/workplaces/create`, remit_to_type 2); quick-login can then pick them by `BT_WORKPLACE`. Invoice numbers there are "S-NNNNN".
+- Traps (instrument, not product): the PDF joins "British Columbia P5H 7C4" with U+00A0 — normalise before matching; legacy prints "California, 96150-1234" with a comma; legacy centres Bill To / right-aligns Remit so "column = left edge" fails — assign a run to the heading whose centre is nearest; the shop header ("Victoria, British Columbia") sits above the headings — only look below the Customer heading. First runs failed on these and were re-run after fixing the spec (both green, modern re-checked with the new rule).
+- Legacy shop header splits its own postal code ("V8W" / "2B1") — PRD v35 S8-R3a: "The shop's own address at the top of the document is unchanged." → a Note, not a finding.
+- New tool `run62/pdfpic.py`: annotated picture of one PDF page with boxes found from the test's saved text items ('=exact', 'a+b' block box, later needles matched below the first). Queue scripts' `rc=$?` after `$(date)` always prints 0 — read the log, never the rc.
+- TMS 105269 (296730, 7 pictures), 105270 (296739, 4), 105271 (309184, 2), 105272 (309185, 2).
+- #bill-to #staging #remit #pdf #legacy #batch-invoice → L0898, L0796, L0907

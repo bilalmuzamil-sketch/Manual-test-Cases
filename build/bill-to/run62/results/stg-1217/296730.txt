@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com) and its AccountingHub, build v26.50.2-a88001a - 17 Dec 2026, about 10:26-10:29 UTC, run by the automated test; both invoices made with the Finance tab's "Create Invoice" button at Staging Lethbridge - 4310.
+- What the test checks holds: the batch invoice prints no Remit Payment To block on either invoice's page.
+- Step 1: The customer page of "BT-S8-10 Payer 60817" opens. → Verified (Screenshot 1)
+- Step 2: Its Invoices tab lists both invoices, S3-44455 and S3-44456. → Verified (Screenshot 2)
+- Step 3: Work order S3-44455's invoice (for "BT-S8-10 Customer 60817", billed to the Payer) is ticked. → Verified (Screenshot 3)
+- Step 4: Work order S3-44456's invoice (the Payer billing itself) is ticked. → Verified (Screenshot 4)
+- Step 5: Printed from AccountingHub (Sales > Invoices, Customer "BT-S8-10 Payer 60817", both ticked, "Print 2 selected"). S3-44455's page shows a "Customer" block with "BT-S8-10 Customer 60817" and its address, then the "Bill To" block with "BT-S8-10 Payer 60817"; no Remit Payment To block. S3-44456's page shows one "Bill To" block naming "BT-S8-10 Payer 60817", no Customer block and no Remit Payment To block. → Verified (Screenshots 5, 6 and 7)
+- Note: the location form has no "no Remit To" choice, so, as on the QA site on 10 Dec, the test ran at a location whose Remit To is "To this address" (Staging Lethbridge - 4310). Whether "To this address" should print the box on a modern invoice is Chris's open question 46.
+- Note: the batch invoice is printed in AccountingHub's own layout, which looks like the legacy layout; a single legacy invoice at the same location does print Remit Payment To with the shop's details (test 10005339, same run). (Screenshots 6 and 7)

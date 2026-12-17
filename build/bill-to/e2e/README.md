@@ -43,7 +43,7 @@ Rule 115: a case is automated only when a test can judge it fairly; otherwise it
 | 10000673 | needs a paid work order set back to Complete by a developer — a state the product itself refuses to create |
 | 10000959 | needs an invoice made before the Bill To release — cannot be created any more |
 | 10005314 | needs a maintenance service set up and back-dated on screen; writing it costs more than running it by hand three times |
-| 10000926, 10000935, 10005339, 10005478, 10005479, and Design 10005390, 10005391, 10005397, 10005399 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
+| 10000926 (waits on Chris question 46), and Design 10005390, 10005391, 10005397, 10005399 | need a location's "Remit To" set a particular way (or a new location) on the Settings screen — an org-wide change that alters every other document test; costlier to automate safely than to run by hand |
 | 10005473 step 3 | the hover tooltip on a long Bill To name did not appear headless in two attempts (the "..." part IS automated) |
 | 10000887 | an imported historical invoice — needs the Invoices import file |
 | 10000834, 10006518 | the result is the "New Invoice Ready" email in a real mailbox — steps 1-2 and the setup ARE automated since 17 Dec 2026 in `tests/zz-stg-invmail.spec.ts` (seed → register from the invitation → invoice on screen); the mailbox step is read by hand with Gmail and drawn with `run62/mailtable.mjs` |
