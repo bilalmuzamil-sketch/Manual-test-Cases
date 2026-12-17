@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colors and exact strings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 2056px; height: 1500px; box-sizing: border-box; padding: 48px; background: #ffffff; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600">Colors and exact strings</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; font-size: 16px; line-height: 23px; color: #1f2937"><div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Ship To adds <strong>no new color</strong>. Each color below is an existing app style it reuses, measured in the running build (light mode unless marked).</p>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 130px; gap: 10px 16px; align-items: center">
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #757575;"></div><div>Help lines under fields, the “Used before in” hint and the “Copied from” line, 12px</div><div><strong>#757575</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #424242;"></div><div>Customer name in bold inside “Copied from”, light mode</div><div><strong>#424242</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #EEEEEE; border: 1px solid #d1d5db;"></div><div>Customer name in bold inside “Copied from”, dark mode</div><div><strong>#EEEEEE</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: rgba(0,0,0,0.54); border: 1px solid #d1d5db;"></div><div>Card hint line (11px) and list row captions (12.8px): black at 54%</div><div><strong>#0000008A</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #697586;"></div><div>“From other customers” heading (12px) and line 2 of each suggestion (13.1px)</div><div><strong>#697586</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #3874ff;"></div><div>Selected row in the Ship To list</div><div><strong>#3874FF</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #2276da;"></div><div>Change link on the customer card</div><div><strong>#2276DA</strong></div>
+<div style="width: 56px; height: 36px; border-radius: 6px; background: #c10015;"></div><div>Delete button in Edit Address (white text #FFFFFF)</div><div><strong>#C10015</strong></div>
+</div>
+<p style="margin: 0">Dark mode: card hint white at 70% (#FFFFFFB3), row captions white at 80% (#FFFFFFCC).</p>
+<p style="margin: 0"><strong>Rows and lines</strong></p>
+<ul style="margin: 0; padding-left: 22px">
+<li>List row: name, then “&lt;City&gt;, &lt;ST&gt; · &lt;tax&gt;”, e.g. “Kelowna, BC · HST BC (12%)”. Card list 320px wide; line 2 wraps.</li>
+<li>Card hint under the name: “&lt;street&gt;, &lt;city&gt;”, e.g. “1855 Kirschner Road, Kelowna”.</li>
+<li>Suggestion: line 1 bold customer, then “ · &lt;saved address name&gt;”; line 2 “&lt;street&gt;, &lt;city&gt;, &lt;ST&gt;” then “ · Tax: &lt;tax&gt;”.</li>
+<li>Heading “From other customers”, shown in capitals by its style.</li>
+</ul>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0"><strong>Strings as shown on screen</strong> (buttons as written, Title Case)</p>
+<ul style="margin: 0; padding-left: 22px">
+<li>Field “Ship To”; rows “This customer”, “Add Address” (last). Windows “Add Address”, “Edit Address”, “Ship To”.</li>
+<li>Fields “Name *”, “Address 1 *”, “Address 2”, “City *”, “ZIP/Postal Code *”, “State/Province *”, “Country”, “Contact Phone”, “Taxes” (first option “Default Tax Settings”).</li>
+<li>Work order and part sale card: “Save to this customer's Ship To addresses”, ticked by default.</li>
+<li>After a pick: “Copied from &lt;customer&gt;. Edit anything; &lt;customer&gt; won't change.”</li>
+<li>Help: “New work orders and part sales ship to this address. Existing ones don't change.” / “New work orders and part sales with this asset ship to this address. Existing ones don't change.” / “New work orders and part sales for &lt;customer&gt; will ship to this address. Existing ones don't change.”</li>
+<li>Toasts: “Tax changed to &lt;tax&gt; (&lt;rate&gt;%).” / “Tax changed back to your usual tax.”</li>
+<li>Invoiced (tooltip and red toast): “This document is invoiced, so its Ship To can no longer change.”</li>
+<li>Hint: “Used before in &lt;ZIP/Postal&gt;: &lt;tax&gt;”</li>
+<li>Delete: “Are you sure you want to delete the Ship To address "&lt;name&gt;"? Documents that already use it keep it.”</li>
+<li>Open documents: “&lt;N&gt; open work orders, &lt;N&gt; estimates and &lt;N&gt; part sales use &lt;name&gt;. Update them too?” (kinds present only, singular for 1; one document: “…uses &lt;name&gt;. Update it too?”), “Invoiced documents never change.”, “(you can't edit it, so it keeps the old address)”, “Just The Saved Address”, “Update All” (written in Title Case).</li>
+<li>Own address: “This is the customer's own address. Use This customer instead?” with “Keep This Address”, “Use This Customer”.</li>
+<li>Close: “Are you sure you want to close this dialog?”</li>
+<li>Field errors: “Required”, “Enter a valid ZIP code”, “Enter a valid postal code”, “Already saved as &lt;name&gt;”.</li>
+<li>Server refusals: “Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.”, “Choose a country.”, “Choose a State/Province in the chosen country.”, “You need permission to change a work order's tax to set the tax on a Ship To.”, “That tax no longer exists. Choose another tax.”, “Counter Sale has no saved Ship To addresses. Type a one-off Ship To on the document instead.”, “Choose one of this customer's saved Ship To addresses, or This customer.”</li>
+<li>Work Order Log: “Ship To changed”, “&lt;old&gt; → &lt;new&gt;”. Report column and printout row: “Ship To”.</li>
+</ul></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2056,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
