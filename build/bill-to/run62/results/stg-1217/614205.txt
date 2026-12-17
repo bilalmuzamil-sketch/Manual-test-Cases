@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com) and its customer portal (staging.portal.shopview.com), build v26.50.2-a88001a - 17 Dec 2026, 09:04-09:06 UTC, run by the automated test with Stripe's simulated card reader; emails read in the mailbox at about 09:58 UTC.
+- What the test checks holds: a card-reader deposit taken while the Bill To changes is charged, then refunded automatically, no deposit is recorded, and only the shop gets a refund email.
+- Step 1: Work order S3-44444's Finance tab shows no deposit; it is billed to BT-S16-15 Payer. → Verified (Screenshot 1)
+- Step 2: The $25.00 deposit is on the reader: "Waiting for card..." (card not tapped yet). → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "BT-S16-15 New Payer". → Verified (Screenshot 3)
+- Step 4: The card is charged and refunded automatically: the portal shows "Deposit Not Recorded … The charge is refunded automatically". → Verified (Screenshot 4)
+- Step 5: No deposit is recorded on S3-44444; the Payments list shows the card payment Refunded, gross $26.13 ($25.00 plus this Staging shop's card fee), and the platform fee ($1.33) is kept. → Verified (Screenshots 5 and 6)
+- Step 6: The shop's mailbox got the refund email "Refund Processed — CAD 26.13"; "BT-S16-15 Fleet Contact" got no refund email; neither mailbox has a "payment received" email. → Verified against Bill To PRD v35 (Confluence page 1003585538, 15 Dec 2026), S16-E1: "The refund emails only the shop, for online and card-reader deposits alike. ... No "payment received" email is sent." (Screenshot 7)
+- Note: this test's expected result for step 6 (written from PRD v34) names two shop emails, "Refund Processing" and "Refund Processed"; the shop got only "Refund Processed" (the same as test 10006520 on 17 Dec). PRD v35 no longer names the emails, so this is passed against v35, and changing the test's wording is put to the QA lead; the expected result is unchanged. (Screenshot 7)

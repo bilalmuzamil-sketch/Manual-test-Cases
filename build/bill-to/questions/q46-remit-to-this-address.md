@@ -23,3 +23,10 @@ Spec version 35, S8-R5: "Remit Payment To prints only when the location has a Re
 
 
 **Corrected 17 Dec 2026 ~05:05 UTC (QA lead: "Are you sure that the behaior was different on the QA branch? I doubt it"):** the QA-site sentence was removed from the sheet (D55) before any answer. Its only modern evidence (INV-S12289-20235, 10 Dec) was an invoice made BEHIND the screen by seedE.mjs (`invoiceWO`), not with the Create Invoice button; the 10 Dec "side by side" check (p79) ran on the LEGACY design; South Dallas's Remit To was never read back that day (only a script comment says "To this address"). The QA site is destroyed, so it cannot be re-checked: the claim is unproven, not disproven.
+
+## 17 Dec 2026 ~10:00 UTC — reworded simply (QA lead: "keep the question simple … production VS staging VS the PRD quotation")
+Fresh checks the same morning (Rule 143/146):
+- Production 09:54 UTC (v26.50.3-108db2b): Truck Hill 1, Remit To "To this address", new button-made invoice S1-1064 → no Remit Payment To box (prod/pr17/out.json).
+- Staging 09:56 UTC (v26.50.2-a88001a): Staging Lethbridge "To this address" → S3-44448 (payer-billed) and S3-44449 (self-billed): no box. Control: Staging Heavy Duty (remits to Lethbridge) → S2-44450, S2-44451: box printed.
+- PRD v35 S8-R5 (read 17 Dec): "Remit Payment To prints only when the location has a Remit To set, as today." Following "as today" → no box = what Staging does.
+Sheet row 55 C/D rewritten to: the question + (a) no box as today (suggested) / (b) show the box with the location's own details (a change) / (c) other; D = today's production and Staging results + the quote + what following it means.
