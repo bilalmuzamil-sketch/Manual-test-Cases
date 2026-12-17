@@ -3,7 +3,7 @@
 ## NOW (17 Dec 22:45 UTC) — hand-over proof passes (task #22)
 - h2 cut at 22:05 (old 10000-s limit) at ~215/251: 6 failures — all Staging load/speed (L0920, L0921). Fixes: 2e65f751b (GET retry, gotoReady, load-error handler), 4dcaa139c (reloadPage everywhere, file 14 clearSearch), 20eb2e414 (pace.ts: fixed pauses follow Staging's measured speed, ×1–3).
 - Staging measured 3–8× slower from 22:17. fix5 (pre-pace) failed 3 of 6 at random steps. h3 started 22:05 was stopped (old code); chain5 stopped.
-- RUNNING detached: `/tmp/claude-0/proof-chain6.sh` → fix6 (the six) → h3 → headed → h4. A slow Staging can make a pass take up to ~3× longer (6–9 h); sign-in ends 18 Dec 14:37 UTC.
+- fix6 22:56: 6/6 PASSED on a still-slow Staging (pace ×2–3 fired; load-error guard reloaded once and the test went on). RUNNING detached: `/tmp/claude-0/proof-chain6.sh` → h3 (started 22:56) → headed → h4. A slow Staging can make a pass take up to ~3× longer (6–9 h); sign-in ends 18 Dec 14:37 UTC.
 - After a restart: `pgrep -af "proof-chain|playwright test"`; re-launch passes not yet "done": `cd build/bill-to/e2e && setsid nohup handover/proof.sh <pass> [headed|-] [files|--grep …] &`. End: ONE message to the QA lead.
 
 ## NOW (17 Dec 21:40 UTC) — hand-over proof passes (task #22)
