@@ -6,7 +6,7 @@ Pictures get banners "Screenshot k: Step n - <banner>" (annotate_v2.py, --scale 
 ("Step N: … → Verified (Screenshot k)"); posting + read-back is post_one.py. Usage: /usr/bin/python3 design_post.py <spec.json> [--dry]"""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '../../testing-tools/annotate_v2.py')
-S = json.load(open(sys.argv[1])); DRY = '--dry' in sys.argv; BUILD = 'v26.50.3-d69db05'
+S = json.load(open(sys.argv[1])); DRY = '--dry' in sys.argv; BUILD = 'v26.50.3-d33536d'  # 17 Dec: queue 35 ran on d33536d (L0914); the build changed between 12:13 and 12:32 UTC
 out = os.path.join(HERE, 'ev/stg-design-1217', S['case']); os.makedirs(out, exist_ok=True)
 from PIL import Image
 def scale_of(p):  # phone/test-end pictures are taken at 1x, step pictures at 2x (17 Dec: a 1x picture annotated at 2 came out tiny)

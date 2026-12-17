@@ -1,6 +1,7 @@
-Failed at Step 1 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d69db05 - 17 Dec 2026, about 12:38 UTC, customer page in a browser window 390 pixels wide (a phone).
+Failed at Step 1 (Screenshot 1). - Staging (app.staging.shopview.com), build v26.50.3-d33536d - 17 Dec 2026, about 12:38 UTC, customer page in a browser window 390 pixels wide (a phone).
 - Fails against: Bill To PRD v35 (Confluence 1003585538), S1-R2: "Users who may set the default see "Change" beside the name; it opens the "Bill Invoices To" window." and the test's design picture for a phone, where the name and "Change" share one line (Screenshot 2).
 - **Step 1: under the bold "Bill Invoices To" label (which sits under IBS, as expected), "BT-D-15 Payer 40282" is on one line and the blue "Change" is on the next line, not beside the name → Failed (Screenshot 1)**
 - Set up: a customer whose Bill Invoices To is another customer; open its page on a phone-sized window (390 pixels wide) and look at its card.
 - There is room for both on one line; the name is short.
 - What changed: on the QA site on 10 Dec 2026 the same test passed with the name and "Change" on one line.
+- Note: this result replaces the one posted a few minutes earlier for this test, which named the wrong build (v26.50.3-d69db05); the run was on v26.50.3-d33536d.

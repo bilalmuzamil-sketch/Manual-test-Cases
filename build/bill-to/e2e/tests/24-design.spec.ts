@@ -424,6 +424,16 @@ test.describe('24 · Design — how it looks', () => {
     expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Memo', 'Total', 'Balance', 'Status', 'Action']);
   });
 
+  // @paycols — 17 Dec 2026, Staging only: the SAME window for a customer that pays its own invoices (no Bill To anywhere), to tell whether
+  // a column change seen in 10005403 belongs to Bill To or to the payment window itself (Rules 140/165: a fresh side-by-side check, not a guess).
+  test('Staging check: New Customer Payment window for a self-paying customer (columns) @paycols', async ({ s, page }) => {
+    const C = nm('BT-PAYCOLS Self'); const c = await customer(s, C); const j1 = await invoicedFor(s, c, null), j2 = await invoicedFor(s, c, null);
+    await invTab(page, c); for (const j of [j1, j2]) { const r = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first(); await r.hover(); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); }
+    const np = page.locator('button:visible').filter({ hasText: /New Payment/i }).first(); await np.click(); await page.waitForTimeout(3000); const d = dlg(page); await stepShot(page, 1);
+    const hs = (await d.locator('thead th').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))).filter(Boolean); console.log('PAYCOLS ' + JSON.stringify(hs));
+    for (const j of [j1, j2]) await expect(d).toContainText(j.number);
+  });
+
   test('10005403 · Design: New Customer Payment window keeps its columns for the payer (design) @c10005403', async ({ s, page }) => {
     const P = nm('BT-D-48 Payer'); const p = await customer(s, P); const j1 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer')), p), j2 = await invoicedFor(s, await customer(s, nm('BT-D-48 Customer Two')), p);
     await invTab(page, p); for (const j of [j1, j2]) { const r = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first(); await r.hover(); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); }   // step 1
@@ -446,8 +456,11 @@ test.describe('24 · Design — how it looks', () => {
   async function paidJob(s: any, base: string, payer: boolean) { const api = await import('../fixtures/api.js'); const C = nm(`${base} Customer`), P = nm(`${base} Payer`); const c = await customer(s, C); const p = payer ? await customer(s, P) : null;
     const w = await workOrder(s, c, `${base} Unit`); if (p) await billTo(s, w.id, p); await api.fixedLine(s, w.id, '100.00'); await api.completeLines(s, w.id); await api.invoiceExact(s, w.id, '100.00'); await api.payFull(s, w.id); return { C, P, c, p, id: w.id }; }
   async function reverseWarning(q: Page, id: string) { const { openFinance } = await import('../fixtures/pdf.js'); await openFinance(q, id); const kb = q.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false;
-    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await q.keyboard.press('Escape'); }
-    expect(found, 'the invoice menu offers Reverse').toBeTruthy(); await q.waitForTimeout(2000); const d = q.locator('.q-dialog:visible').last(); await expect(d).toContainText('Warning'); return d; }
+    await q.waitForTimeout(2500); const seen: string[] = [];   // Staging 17 Dec: record every menu's items, so a missing Reverse is evidence, not a blind fail
+    for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await q.waitForTimeout(2000); const all = q.locator('.q-menu:visible .q-item'); seen.push(`menu ${i + 1}: ` + (await all.allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim()).join(' | '));
+      if (await all.count()) await q.screenshot({ path: test.info().outputPath(`menu-${i + 1}.png`) });
+      const it = all.filter({ hasText: /^\s*Reverse(\s+invoice)?\s*$/i }); if (await it.count()) { await it.first().click(); found = true; } else await q.keyboard.press('Escape'); }
+    console.log('REVERSE-MENUS ' + JSON.stringify(seen)); expect(found, 'the invoice menu offers Reverse').toBeTruthy(); await q.waitForTimeout(2000); const d = q.locator('.q-dialog:visible').last(); await expect(d).toContainText('Warning'); return d; }
   async function warnButtons(d: ReturnType<typeof dlg>) { const op = d.locator('button').filter({ hasText: /open payments/i }).first(), cl = d.locator('button').filter({ hasText: /^\s*close\s*$/i }).first();
     expect((await op.innerText()).trim(), 'in capitals').toBe('OPEN PAYMENTS'); expect((await cl.innerText()).trim()).toBe('CLOSE'); expect(isBlue(await rgb(op, 'background-color')), 'OPEN PAYMENTS filled blue').toBeTruthy(); return { op, cl }; }
 
@@ -522,8 +535,8 @@ test.describe('24 · Design — how it looks', () => {
   const chip = (q: Page) => q.locator('main').getByText(/Customer:/).first();
   const panel = (q: Page) => q.locator('.q-menu:visible').last();
   const rowsTxt = (q: Page) => q.locator('main tbody tr:visible').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
-  async function toolbarOneLine(q: Page) { const ls = [q.locator('main input:visible').first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
-    const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox(); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
+  async function toolbarOneLine(q: Page) { const ls = [q.locator('main').getByText(/^\s*Search\s*$/).first(), q.locator('main').getByText(/Status/).first(), chip(q), q.locator('main button:visible').filter({ hasText: /^\s*New\s*$/ }).first()];
+    const ys: number[] = []; for (const l of ls) { const b = await l.boundingBox({ timeout: 10000 }).catch(() => null); if (b) ys.push(b.y + b.height / 2); } return ys.length === 4 && Math.max(...ys) - Math.min(...ys) < 12; }
   async function twoOwners(s: any, base: string, n1: string, n2: string) { const api = await import('../fixtures/api.js'); const A = nm(n1), B = nm(n2); const a = await customer(s, A); const b = await customer(s, B);
     const as = await api.asset(s, a, `${base} Unit`); const w1 = await api.workOrderAt(s, a, as); const ct = await api.moveAsset(s, a, b, as, `${base} Unit`); const w2 = await api.workOrderAt(s, b, { contact_id: ct, vehicle_id: as.vehicle_id }); return { A, B, a, b, as, w1, w2 }; }
 
