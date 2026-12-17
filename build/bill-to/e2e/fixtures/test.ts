@@ -1,5 +1,8 @@
 // test.ts — the shared fixture: ONE signed-in browser per worker (`s`), reused by every test in the file, plus `page` = its page.
-import { test as base, expect } from 'playwright/test';
+import { test as base, expect as baseExpect } from 'playwright/test';
+// BT_SOFT=1 (17 Dec 2026, design judging on Staging): every expect is soft, so a test records each failed check and goes on to picture every step
+// (stepShot) instead of stopping at the first one. Never used for a pass/fail run by itself — the pictures are then judged by hand.
+const expect = process.env.BT_SOFT === '1' ? baseExpect.configure({ soft: true }) : baseExpect;
 import { boot, type Session } from './boot.js';
 import { call } from './api.js';
 const perms = async (s: Session) => (((await call(s, '/api/auth/me/fe-permissions')).j?.data?.fe_permissions) || []).length;
