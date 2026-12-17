@@ -358,6 +358,25 @@ test.describe('15 · Customer portal', () => {
     console.log('10006520 refund detail:', norm(await np.locator('main').innerText()).replace(/.*?1 refund/, '1 refund').slice(0, 600)); await np.screenshot({ path: test.info().outputPath('step-5-refund-detail.png') });
   });
 
+  // 17 Dec 2026 (Staging, one-off, BT_READERREFUND=1): COMPARISON for 10006520 step 6. A normal card-reader deposit (Bill To NOT changed) is taken and then
+  // refunded by hand in the portal, so we can see which emails a card-reader refund sends the shop TODAY (PRD v35 S16-E1: the automatic refund "sends the
+  // emails a refund of that payment sends today"). Evidence → run62/ev/stg-reader-refund-1217/. The shop mailbox is the Payment Notifications recipient.
+  test('comparison · normal card-reader deposit refunded by hand @readerrefund', async ({ s, page }) => {
+    test.skip(process.env.BT_READERREFUND !== '1', 'one-off comparison: BT_READERREFUND=1'); test.setTimeout(15 * 60_000);
+    const fs = await import('node:fs'); const EV = '/home/user/Manual-test-Cases/build/bill-to/run62/ev/stg-reader-refund-1217'; fs.mkdirSync(EV, { recursive: true });
+    const log = (m: string) => { const l = `${new Date().toISOString()} ${m}`; fs.appendFileSync(EV + '/log.txt', l + '\n'); console.log(l); }; let n = 0; const shot = async (q: Page, name: string) => { n++; await q.screenshot({ path: `${EV}/${String(n).padStart(2, '0')}-${name}.png` }).catch(() => {}); };
+    const FN = nm('BT-RR Fleet'); const F = await customer(s, FN); const W = await workOrder(s, F, 'BT-RR Unit'); await approve(s, W.id); log('work order ' + W.number);
+    const np = await collectInPortal(page, W.id); await np.setViewportSize({ width: 1440, height: 900 });
+    await np.getByRole('button', { name: 'Charge on terminal' }).click(); await np.waitForTimeout(4000);
+    await np.locator('button:visible').filter({ hasText: /^\s*Continue\s*$/ }).last().click(); await np.waitForTimeout(5000);
+    await np.locator('button:visible').filter({ hasText: /Select test card|\d{4} \d{4}/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(/^\s*4242 4242 4242 4242/).last().click(); await np.waitForTimeout(1200);
+    const send = np.getByRole('button', { name: 'Send to Terminal' }); if (!(await send.isEnabled())) { await np.locator('button:visible, [role=combobox]:visible').filter({ hasText: /Select reader/ }).first().click(); await np.waitForTimeout(1500); await np.getByText(new RegExp(process.env.BT_READER || 'simulated reader')).last().click(); await np.waitForTimeout(2000); }
+    await shot(np, 'reader-ready'); await send.click(); log('sent to terminal'); await np.waitForTimeout(25_000); await shot(np, 'after-charge');
+    let row = ''; for (let t = 0; t < 6 && !/DEP-\d+/.test(row); t++) { await np.goto(new URL('/payments', np.url()).href); await np.waitForTimeout(6000); row = norm(await np.locator('tr').filter({ hasText: FN }).first().innerText().catch(() => '')); }
+    log('deposit row: ' + row); await shot(np, 'payments-deposit'); const dep = (row.match(/DEP-\d+/) || [])[0]; expect(dep, 'a recorded card-reader deposit (DEP-…) is listed').toBeTruthy();
+    log('refunding ' + dep + ' by hand at ' + new Date().toISOString()); await refundInPortal(s, page, dep!, EV, log, shot);
+  });
+
   // ---- 16 Dec 2026: the three S16-E1/E2 refund cases added to run 62 on 15 Dec (C10006526, C10006527, C10006528). Gated: they run only with BT_NEW1216=1,
   // because each one takes a real (test-mode) payment and the mailbox half (who got which email) is read afterwards by hand in Gmail.
   // BT_EV1216 = folder for the step pictures (marks.json in the annotate.py shape, DPR 2 → run with BT_DPR=2). BT_MAILBASE = the readable mailbox whose
