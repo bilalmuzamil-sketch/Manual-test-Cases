@@ -47,3 +47,24 @@ Code (ShopView/shopview @ d33536deb3cc0ecb0f6fa51e7b415d81fc84448d = the staging
 - A real slow connection (only simulated by delaying two requests in the test browser).
 - Two browser tabs changing Bill To at the same time (a different problem).
 - Production (Bill To is not released there yet — "ahead of the Bill To release").
+
+## Update 18 Dec 2026 ~05:45 UTC — how Goku found it, and screen-only attempts
+
+### How Goku found it: automated code review, not a test
+Finding **SR-55** in the automated self-review (Claude + Codex reviewers) on Damjan's PR #4999 [SV-4235], posted 16 Dec 2026 and repeated in later rounds:
+> 🟠 **SR-55** `app/src/components/ts/billing/Invoice.vue:720` — The discount warning can release the Bill To lock before confirmation _(pre-existing)_
+
+https://github.com/ShopView/shopview/pull/4999#issuecomment-7765856271 — listed under "Follow-ups — do not block this PR". No reproduction steps, no API call, no screen test are given there. Slack (#fs-bill-to-ship-to, 18 Dec): Dipesh could not reproduce either and has asked Goku how he produced it; no reply yet.
+
+### Screen-only attempts (Chrome's own DevTools network throttling, human-paced clicks)
+Method: open the Bill To list once and close it (ordinary click, so the names load instantly later), turn on Chrome network throttling, click Create Invoice, open Bill To the moment it unlocks, pick, press Continue when the warning shows.
+
+| Run | Throttling | What happened | Reproduced? |
+|---|---|---|---|
+| ui-slow3g (S4-45647) | Chrome "Slow 3G" (2 s latency) | picker unlocked at 15.6 s; with a 0.6 s pause the warning was already up | No |
+| ui-slow3g-fast (S4-45649) | Chrome "Slow 3G" | picked 10 Trucking at 15.7 s (save started), warning at 17.6 s, **save finished 0.17 s later**, Continue at 0.25 s → invoice created | No — missed by 0.17 s |
+| ui-custom4s (S4-45651) | custom 4 s latency | page too slow to respond: the pick landed after the warning covered the list | No |
+
+Why uniform throttling rarely hits it: Chrome slows the warning's download and the Bill To save equally, so the save finishes almost exactly when the warning appears. The failure needs the **Bill To save to be slower than the warning** (e.g. a slow server response to that one request) — which is what the earlier targeted runs did (2 of 2 reproduced).
+
+Honest status: **reproduced 2/2 only with the Bill To save delayed on its own (simulated in the test browser); 0/3 with screen-only means; 0/many at normal speed.** The code path is real (SR-55 + `initCreateInvoiceImpl` silent return), but an ordinary user is very unlikely to hit it.

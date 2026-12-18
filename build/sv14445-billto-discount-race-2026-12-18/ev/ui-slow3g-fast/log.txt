@@ -1,0 +1,21 @@
+2.17 APPVER v26.50.3-d33536d
+12.74 warm-up: opened and closed the Bill To list
+12.74 STATE start {"url":"lines","billTo":"This Customer","selDis":false,"dialog":[],"toasts":[]}
+12.78 Chrome network throttling ON: slow3g {"latency":2000,"downloadThroughput":50000,"uploadThroughput":50000}
+12.81 clicked Create Invoice
+27.87 timeline [warningShown, pickerLocked, pickerClickable]: [{"ms":10,"k":"[false,true,false]"},{"ms":15052,"k":"[false,false,true]"}]
+28.12 after human pause, warning shown? false
+28.17 human: opened Bill To at 15354 ms
+28.42 option {"x":100,"y":366.8125,"clickable":true,"dlg":false}
+28.53 human: picked 10 Trucking at 15719 ms
+28.54 REQ POST /work-orders/change-bill-to {"work_order_id":"cb1250a4-fb8e-4f6f-849f-58e5b8ae6e40","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac
+28.55 STATE after-pick {"url":"finance","billTo":"This Customer","selDis":true,"dialog":[],"toasts":[]}
+30.44 warning visible
+30.61 RES 200 /work-orders/change-bill-to
+30.70 STATE before-continue {"url":"finance","billTo":"This Customer","selDis":true,"dialog":["Discount exceeds subtotal close The total discount exceeds t"],"toasts":[]}
+30.85 REQ POST /invoices/create {"invoice_number":"S4-45649","due_date":"2026-12-18T05:39:20+00:00","discount":0,"cost":"0.00","customer_id":"
+30.86 human: clicked Continue at 18042 ms
+31.66 STATE continue+0.8 {"url":"finance","billTo":"This Customer","selDis":true,"dialog":[],"toasts":[]}
+32.92 RES 201 /invoices/create
+46.74 STATE settled {"url":"finance","dialog":["New Customer Payment close event Payment Date Payment Method"],"toasts":[]}
+46.99 RESULT WO   invoice_id=undefined billTo=undefined
