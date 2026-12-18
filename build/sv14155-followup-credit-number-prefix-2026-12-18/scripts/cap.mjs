@@ -1,0 +1,26 @@
+// production capture: Invoices tab credit number -> payment using the credit (+$5 extra -> deposit) -> Deposits tab -> reverse window (Cancel)
+import fs from 'fs';
+import {start,custTab,txIdByNumber,pickMethod} from '/home/user/Manual-test-Cases/build/sv14155-tenant-ratchet-customer-lookups-2026-12-18/scripts/lib.mjs';
+import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const EV='/home/user/Manual-test-Cases/build/sv14155-followup-credit-number-prefix-2026-12-18/ev'; const E=process.env;
+const s=await start('/tmp/qafu',{width:1600,height:1000},2); const p=s.page; const t=x=>new Date().toISOString().slice(11,19)+' '+x; 
+const mk=await p.evaluate(()=>document.querySelector('meta[name="app-version"]')?.content); console.log(t('build '+mk));
+await custTab(s,'invoices');
+await shotWithRects(p,EV+'/p1-invoices-tab.png',{num:{text:/^CM1-4419$/},row:{text:/^CM1-4419$/,closest:'tr'}},2);
+const inv=await txIdByNumber(s,'S1-2055'); const cr=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id^="checkbox_transaction_"]')].find(c=>/CM1-4419/.test(c.closest('tr')?.innerText||''))?.getAttribute('data-test-id'));
+await p.click(`[data-test-id="checkbox_transaction_${inv}"]`); await p.waitForTimeout(500); await p.click(`[data-test-id="${cr}"]`); await p.waitForTimeout(500);
+await p.click('[data-test-id="button_new_payment"]'); await p.waitForSelector('[data-test-id="button_make_payment"]',{timeout:20000}); await p.waitForTimeout(2000);
+console.log(t('payment dialog: '+(await p.$eval('.q-dialog .q-card',e=>e.innerText)).replace(/\s+/g,' ').slice(0,500)));
+await pickMethod(s,'Cash'); await p.fill('[data-test-id="input_manually_entered_credit"]','5'); await p.waitForTimeout(800);
+await shotWithRects(p,EV+'/p2-payment-dialog.png',{dlg:{sel:'.q-dialog .q-card'}},2);
+await p.click('[data-test-id="button_make_payment"]'); await p.waitForTimeout(6000);
+await custTab(s,'deposits'); const dn=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id^="deposit_number_"]')].map(e=>[e.getAttribute('data-test-id'),e.innerText])); console.log(t('deposits '+JSON.stringify(dn)));
+if(dn[0]) await shotWithRects(p,EV+'/p3-deposits-tab.png',{num:{sel:`[data-test-id="${dn[0][0]}"]`},row:{sel:`[data-test-id="${dn[0][0].replace('deposit_number_','deposit_row_')}"]`}},2);
+await custTab(s,'payments'); const pid=await p.evaluate(()=>{ for(const r of document.querySelectorAll('[data-test-id^="row_payment_"]')) if(/Paid/.test(r.innerText)) return r.getAttribute('data-test-id').replace('row_payment_',''); return null;}); console.log(t('payment '+pid));
+await shotWithRects(p,EV+'/p4-payments-row.png',{row:{sel:`[data-test-id="row_payment_${pid}"]`},bin:{sel:`[data-test-id="button_remove_payment_${pid}"]`}},2);
+await p.click(`[data-test-id="button_remove_payment_${pid}"]`); await p.waitForSelector('.q-dialog .q-card',{timeout:15000}); await p.waitForTimeout(1500);
+console.log(t('reverse window: '+(await p.$eval('.q-dialog .q-card',e=>e.innerText)).replace(/\s+/g,' ')));
+await shotWithRects(p,EV+'/p5-reverse-window.png',{dlg:{sel:'.q-dialog .q-card'},credit:{text:/^Credit CM1?-4419 restored$/},dep:{text:/^Deposit DEP\d*-\d+ restored$/}},2);
+await p.click('[data-test-id="button_cancel_dialog"]'); await p.waitForTimeout(1500);
+fs.writeFileSync(EV+'/prod-capture.json',JSON.stringify({build:mk,at:new Date().toISOString(),payment:pid,deposits:dn},null,1));
+await s.close();

@@ -6744,3 +6744,6 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - Switching the "customer payment reverse" sync OFF does NOT make a retryable row (it is skipped). "reconcile"/"closed period" QuickBooks messages are routed to an offset journal entry, not a failure row.
 - IBS batches only list invoices whose customer had an IBS number when the invoice was made (Edit Customer → `input_customer_ibs`). A credit can only join a batch when the batch is created (tick the credit row on Ready To Send). Reversed IBS batch payments drop off the Payments tab by design (SV-8376).
 - A second staging company for cross-company checks: `/tmp/orgb/cookie` (PHPSESSID) + the staging `sv_sso_session`.
+- **Spent credits are still on the Invoices tab:** switch off `Open only` (`toggle_filter_open_invoices`) and applied credits appear with their number (`CM1-xxxx`). The Payments tab row opens with `button_toggle_payment_expansion_<paymentId>` and lists the credit it used (`CM-xxxx`). (SV-14463, 18 Dec 2026)
+- **annotate_exact.py on a grey table row:** the payment window's credit/deposit rows have a grey background, so no box line can sit on blank pixels and the tool refuses. Show such a row as a crop of its measured `closest:'tr'` rect with no box.
+- **New Payment with a $0 total:** the Payment Method select is disabled when credits cover the whole balance.

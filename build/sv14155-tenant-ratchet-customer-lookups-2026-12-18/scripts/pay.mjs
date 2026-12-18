@@ -13,8 +13,8 @@ console.log('sources',(await p.$eval('[data-test-id="card_payment_sources"]',e=>
 console.log('dialog text',(await p.$eval('.q-dialog .q-card',e=>e.innerText)).replace(/\s+/g,' ').slice(0,700));
 if(E.UNTICK) for(const t of E.UNTICK.split(',')){ const el=await p.$(`.q-dialog [data-test-id^="${t}"]`); if(el){ await el.click(); await p.waitForTimeout(700); console.log('untick',t);} }
 if(E.TICK) for(const t of E.TICK.split(',')){ const el=await p.$(`.q-dialog [data-test-id^="${t}"]`); if(el){ await el.click(); await p.waitForTimeout(700); console.log('tick',t);} }
-await pickMethod(s,E.METHOD||'Cash');
 if(E.EXTRA){ await p.fill('[data-test-id="input_manually_entered_credit"]',E.EXTRA); await p.waitForTimeout(800); }
+await pickMethod(s,E.METHOD||'Cash');
 console.log('amount',await p.$eval('[data-test-id="text_payment_amount"]',e=>e.innerText).catch(()=>'?'));
 await shotWithRects(p,EV+`/${E.TAG}-pay-01-dialog.png`,{dlg:{sel:'.q-dialog .q-card'},amt:{sel:'[data-test-id="text_payment_amount"]'}},2);
 if(!E.DRY){ await p.click('[data-test-id="button_make_payment"]'); await p.waitForTimeout(6000); }
