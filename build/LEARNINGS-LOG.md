@@ -2088,6 +2088,7 @@
   e2e/README "What the nightly run needs to stay steady" now says so (plus BT_SSO fixed end / private window, BT_PUBLIC_API_KEY, pace, unique names).
   Not excused in the "ready" count: the strict rule stands; the test needs clean passes in every current run.
 - **L0925 addendum 8 (09:55):** 10000628 (h4-01): a Quasar select list with many matches opens SCROLLED TO THE CURRENT PICK and draws only the rows near it
+- **L0925 addendum 9 (12:05):** 10005175 (h4-08): `click({force:true})` on a Quasar select's hidden `q-select__focus-target` input failed in 0.2 s with "Element is outside of the viewport" 7 s after the payment window opened and while it was fully on screen (failure screenshot). Force skips the checks but still needs the element's own box in view, and the hidden focus input's box is not reliable. Click the visible `label` that contains the input, and re-open until `.q-menu .q-item` shows. Same pattern sits in tests 10/11/17/20, which passed; they were left alone (no speculative change) and are watched in this proof.
   (virtual scroll) — the pinned first row ("(this customer)") is not in the DOM at all, so "the first item" is wrong. Step-4 picture: list showing
   "Payer 31612" highlighted at the top of the view. Fix (tests/01 only): topItems() sets the menu's scrollTop to 0, waits 0.7 s, then reads. Another
   face of the data pile-up (L0925): any "first item" read must scroll to the top first.
