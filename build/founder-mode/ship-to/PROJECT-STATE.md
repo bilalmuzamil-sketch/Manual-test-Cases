@@ -113,3 +113,14 @@ not shared yet).
   search 17 Dec found no existing ticket.
 - Rule 142 final compare (before vs final, compare-final-2026-12-17.txt): 7556 run items, 0 results added or lost; 21 flags = our 20 edited
   cases + run 70 total 399 -> 400 (new 10006532); 20 run items repointed, all ours in run 70; nightly runs untouched.
+
+## 18 Dec 2026: PRD v29 (Chris Ward's review answers) — named set written
+
+- Source: Chris Ward's review sheet (claude.ai artifact D96vmL5PwxUjYoHpeFc8CP, rev 5) and PRD Confluence 1044676610 v29 (2026-12-17). Findings: `currency-2026-12-18/FINDINGS-2026-12-18.md`.
+- QA lead, 18 Dec: "Named set: 1 + 12 (Recommended)"; state check "Requirements only (Recommended)".
+- Case-creation answers (Rule 153 did not apply: update, not a new feature): scope named set; state check requirements only.
+- Rewritten top to bottom: C10005742 (v2; adds "every header label stays on one line", S11-R9).
+- New: C10006533 (N1, S9-N2 0% tax) · C10006534 (N2, S9-N2 all settings off) · C10006535 (N3, S9-R8 labor off for customer) · C10006536 (N4, S9-R8 off in both) · C10006537 (N5, S9-R8 Ship To tax's own Tax Parts) · C10006538 (N6, S9-E1 invoiced no longer blocks delete) · C10006539 (N7, S8-R5 reopen after tax deleted) · C10006540 (N8, S11-R9 matches own address) · C10006541 (N9, S11-R9 matches only Bill To) · C10006542 (N10, S11-R9 header labels) · C10006543 (N11, S12-R3 one tax entry) · C10006544 (N12, S12-R3 Ship To unchanged).
+- Tax setting labels from the ShopView code (TaxDialog.vue, CustomerDialog.vue): "Tax Labor", "Tax Parts", "Tax Shop Supplies"; "Edit Tax" with "Delete".
+- Run 70: 400 → 412 (union only); C10005742's untested entry repointed; folder note "current as of 12/18/2026".
+- Rule 142 snapshots: before 400 cases, 20 runs, 7957 run items, 0 results; after/compare in `currency-2026-12-18/`.
