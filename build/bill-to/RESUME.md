@@ -1,5 +1,9 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 13:42 UTC)
+- 13:37 commit c54344c74 changed SHARED code (fixtures/test.ts signInAgain, after h4-13 10005342 lost the sign-in on switch-back) — proved by tests/zz-guard-check.spec.ts (BT_ONEOFFS=1). Every READY count resets: all files need a headed + headless part started after 13:37; proof_repair.sh rounds do this after the chain.
+- h4-14 went VOID at 13:33 (this container's relay died on a worker restart: "relay: connect ECONNREFUSED 127.0.0.1"), retried by the chain after 13:38. Self-test 41/4 before and after (the 4 are unrelated, pre-existing).
+
 ## NOW (18 Dec 11:40 UTC)
 - Hand-over proof: run 4 (with a screen, headed-NN) DONE 09:35; run 5 (no screen, h4-NN) in flight, h4-01..07 done (only 10000628 failed in h4-01 -> fixed by topItems in tests/01; file 02 passed, so left unchanged).
 - Chain: after-chain10 runs proof-chain-resumable.sh (h3-08, h3-08b) then proof_repair.sh. If the container restarted: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`
