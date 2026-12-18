@@ -1,0 +1,48 @@
+11:05:27 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:05:36 ROW history | ZZ13949F09220-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:05:36 ROW history | ZZ13949F09220-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:05:36 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:05:36 API parts [{"pn":"ZZ13949F09220-A","qty":0,"cost":5,"id":"47c0f1af-5afd-4251-ab94-1f1032818fab"},{"pn":"ZZ13949F09220-B","qty":0,"cost":7,"id":"819946ed-c0d4-445e-b3e2-5e43995d50b7"}]
+11:05:51 dialog fields 7
+11:05:51 cost field value 25.00000
+11:05:52 REQ /inventory/orders/change-item {"order_id":"2093963a-71f8-498a-9dc3-6d2016e6d75d","part_number":"ZZ13949F09220-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":25,"core":null,"category":"0044fbd9-5ce3-4d33-9b27-b2db6a6ba075","manufacturer_id":"","item_id":"ff4123f0-88fd-4daa-930f-c518a705f14e"}
+11:05:52 RES 200 /inventory/orders/change-item {"data":[]}
+11:06:03 REQ /inventory/orders/receive-view {"orderIds":["2093963a-71f8-498a-9dc3-6d2016e6d75d"]}
+11:06:03 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"2093963a-71f8-498a-9dc3-6d2016e6d75d","orderNumbe
+11:06:06 url https://app.staging.shopview.com/order/2093963a-71f8-498a-9dc3-6d2016e6d75d?receive=1&returnTo=Order
+11:06:06 receive ids ["text_receive_page_title","input_invoice_2093963a-71f8-498a-9dc3-6d2016e6d75d","date_icon_invoice_date_2093963a-71f8-498a-9dc3-6d2016e6d75d","date_input_invoice_date_2093963a-71f8-498a-9dc3-6d2016e6d75d","panel_receive_parts_2093963a-71f8-498a-9dc3-6d2016e6d75d","checkbox_item_ff4123f0-88fd-4daa-930f-c518a705f14e","currency_text_cost_ff4123f0-88fd-4daa-930f-c518a705f14e","input_qty_ff4123f0-88fd-4daa-930f-c518a705f14e","input_tax_2093963a-71f8-498a-9dc3-6d2016e6d75d","button_receive_po_2093963a-71f8-498a-9dc3-6d2016e6d75d"]
+11:06:07 receive button button_receive_po_2093963a-71f8-498a-9dc3-6d2016e6d75d
+11:06:08 REQ /inventory/orders/accept {"id":"2093963a-71f8-498a-9dc3-6d2016e6d75d","invoiceNumber":"ZZ13949-967102","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"ff4123f0-88fd-4daa-930f-c518a705f14e\",\"part_number\":\"ZZ13949F09220-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invo
+11:06:09 REQ /inventory/orders/receive-view {"orderIds":["2093963a-71f8-498a-9dc3-6d2016e6d75d"]}
+11:06:09 RES 201 /inventory/orders/accept {"data":[]}
+11:06:09 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:06:09 confirm steps {"steps":[[]]}
+11:06:13 url after https://app.staging.shopview.com/parts/delivery/f3e4bd5e-b9a3-412d-be30-238498836fa3
+11:06:22 ROW history | ZZ13949F09220-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:06:22 ROW history | ZZ13949F09220-B | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:06:22 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:06:22 API parts [{"pn":"ZZ13949F09220-A","qty":0,"cost":5,"id":"47c0f1af-5afd-4251-ab94-1f1032818fab"},{"pn":"ZZ13949F09220-B","qty":1,"cost":25,"id":"819946ed-c0d4-445e-b3e2-5e43995d50b7"}]

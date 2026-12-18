@@ -1,0 +1,44 @@
+11:08:43 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:08:52 ROW history | ZZ13949G94433-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:08:52 ROW history | ZZ13949G94433-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:08:52 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:08:52 API parts [{"pn":"ZZ13949G94433-A","qty":0,"cost":5,"id":"5c33e395-2dee-4c8f-af91-98e5c2e63e7a"},{"pn":"ZZ13949G94433-B","qty":0,"cost":7,"id":"2baa43a9-271a-421d-b800-ef4f19ddf9de"}]
+11:09:01 REQ /inventory/orders/receive-view {"orderIds":["b7a6722b-bede-475b-8ec9-c41348dd61b2"]}
+11:09:03 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"b7a6722b-bede-475b-8ec9-c41348dd61b2","orderNumbe
+11:09:04 url https://app.staging.shopview.com/order/b7a6722b-bede-475b-8ec9-c41348dd61b2?receive=1&returnTo=Order
+11:09:04 receive ids ["text_receive_page_title","input_invoice_b7a6722b-bede-475b-8ec9-c41348dd61b2","date_icon_invoice_date_b7a6722b-bede-475b-8ec9-c41348dd61b2","date_input_invoice_date_b7a6722b-bede-475b-8ec9-c41348dd61b2","panel_receive_parts_b7a6722b-bede-475b-8ec9-c41348dd61b2","checkbox_item_22374443-46c9-41e3-bf90-d63a60d56ecb","currency_text_cost_22374443-46c9-41e3-bf90-d63a60d56ecb","input_qty_22374443-46c9-41e3-bf90-d63a60d56ecb","input_tax_b7a6722b-bede-475b-8ec9-c41348dd61b2","button_receive_po_b7a6722b-bede-475b-8ec9-c41348dd61b2"]
+11:09:05 receive button button_receive_po_b7a6722b-bede-475b-8ec9-c41348dd61b2
+11:09:06 REQ /inventory/orders/accept {"id":"b7a6722b-bede-475b-8ec9-c41348dd61b2","invoiceNumber":"ZZ13949-145078","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"22374443-46c9-41e3-bf90-d63a60d56ecb\",\"part_number\":\"ZZ13949G94433-A\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part A\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invo
+11:09:07 REQ /inventory/orders/receive-view {"orderIds":["b7a6722b-bede-475b-8ec9-c41348dd61b2"]}
+11:09:07 RES 201 /inventory/orders/accept {"data":[]}
+11:09:07 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:09:07 confirm steps {"steps":[[]]}
+11:09:11 url after https://app.staging.shopview.com/parts/delivery/aac978b8-37d6-48a5-926d-ba1aa5309c71
+11:09:20 ROW history | ZZ13949G94433-A | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:09:20 ROW history | ZZ13949G94433-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:09:20 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:09:21 API parts [{"pn":"ZZ13949G94433-A","qty":1,"cost":25,"id":"5c33e395-2dee-4c8f-af91-98e5c2e63e7a"},{"pn":"ZZ13949G94433-B","qty":0,"cost":7,"id":"2baa43a9-271a-421d-b800-ef4f19ddf9de"}]

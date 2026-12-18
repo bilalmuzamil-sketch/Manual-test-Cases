@@ -1,0 +1,46 @@
+11:03:53 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:04:05 ROW history | ZZ13949E94256-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:04:05 ROW history | ZZ13949E94256-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:04:05 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:04:05 API parts []
+11:04:20 REQ /inventory/orders/change-item {"order_id":"d41796ff-4ce8-4c26-a7da-f84baf24dac7","part_number":"ZZ13949E94256-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":7,"core":null,"category":"0044fbd9-5ce3-4d33-9b27-b2db6a6ba075","manufacturer_id":"","item_id":"27090e78-641e-49db-b3d3-ae7c64973f9f"}
+11:04:20 RES 200 /inventory/orders/change-item {"data":[]}
+11:04:32 REQ /inventory/orders/receive-view {"orderIds":["d41796ff-4ce8-4c26-a7da-f84baf24dac7"]}
+11:04:33 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"d41796ff-4ce8-4c26-a7da-f84baf24dac7","orderNumbe
+11:04:36 url https://app.staging.shopview.com/order/d41796ff-4ce8-4c26-a7da-f84baf24dac7?receive=1&returnTo=Order
+11:04:36 receive ids ["text_receive_page_title","input_invoice_d41796ff-4ce8-4c26-a7da-f84baf24dac7","date_icon_invoice_date_d41796ff-4ce8-4c26-a7da-f84baf24dac7","date_input_invoice_date_d41796ff-4ce8-4c26-a7da-f84baf24dac7","panel_receive_parts_d41796ff-4ce8-4c26-a7da-f84baf24dac7","checkbox_item_27090e78-641e-49db-b3d3-ae7c64973f9f","currency_text_cost_27090e78-641e-49db-b3d3-ae7c64973f9f","input_qty_27090e78-641e-49db-b3d3-ae7c64973f9f","input_tax_d41796ff-4ce8-4c26-a7da-f84baf24dac7","button_receive_po_d41796ff-4ce8-4c26-a7da-f84baf24dac7"]
+11:04:37 receive button button_receive_po_d41796ff-4ce8-4c26-a7da-f84baf24dac7
+11:04:37 REQ /inventory/orders/accept {"id":"d41796ff-4ce8-4c26-a7da-f84baf24dac7","invoiceNumber":"ZZ13949-876491","note":"","total":7.84,"tax":0.84,"items":"[{\"order_item_id\":\"27090e78-641e-49db-b3d3-ae7c64973f9f\",\"part_number\":\"ZZ13949E94256-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]",
+11:04:38 REQ /inventory/orders/receive-view {"orderIds":["d41796ff-4ce8-4c26-a7da-f84baf24dac7"]}
+11:04:38 RES 201 /inventory/orders/accept {"data":[]}
+11:04:39 confirm steps {"steps":[[]]}
+11:04:39 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:04:43 url after https://app.staging.shopview.com/parts/delivery/8bc7094d-a618-482d-a3f8-a05645a2b088
+11:04:51 ROW history | ZZ13949E94256-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:04:51 ROW history | ZZ13949E94256-B | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:04:51 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:04:52 API parts []

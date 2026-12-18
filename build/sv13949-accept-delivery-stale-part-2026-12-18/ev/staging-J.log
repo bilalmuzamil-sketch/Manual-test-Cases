@@ -1,0 +1,50 @@
+(node:3263) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+11:11:54 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:12:02 ROW history | ZZ13949J03111-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:12:02 ROW history | ZZ13949J03111-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:12:02 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:12:03 API parts [{"pn":"ZZ13949J03111-A","qty":0,"cost":5,"id":"63e018f9-0bd1-449f-8dc1-4aca24b7d97b"},{"pn":"ZZ13949J03111-B","qty":0,"cost":7,"id":"4ca5ff86-11e0-4f4b-96d4-7033354855f9"}]
+11:12:17 dialog fields 7
+11:12:18 cost field value 25.00000
+11:12:18 REQ /inventory/orders/change-item {"order_id":"5991c59b-36fd-4de6-bb5f-3f20d4194e20","part_number":"ZZ13949J03111-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":25,"core":null,"category":"0044fbd9-5ce3-4d33-9b27-b2db6a6ba075","manufacturer_id":"","item_id":"80862abd-347e-464a-a7a5-f0a6791333d7"}
+11:12:18 RES 200 /inventory/orders/change-item {"data":[]}
+11:12:29 REQ /inventory/orders/receive-view {"orderIds":["5991c59b-36fd-4de6-bb5f-3f20d4194e20"]}
+11:12:29 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"5991c59b-36fd-4de6-bb5f-3f20d4194e20","orderNumbe
+11:12:33 url https://app.staging.shopview.com/order/5991c59b-36fd-4de6-bb5f-3f20d4194e20?receive=1&returnTo=Order
+11:12:33 receive ids ["text_receive_page_title","input_invoice_5991c59b-36fd-4de6-bb5f-3f20d4194e20","date_icon_invoice_date_5991c59b-36fd-4de6-bb5f-3f20d4194e20","date_input_invoice_date_5991c59b-36fd-4de6-bb5f-3f20d4194e20","panel_receive_parts_5991c59b-36fd-4de6-bb5f-3f20d4194e20","checkbox_item_80862abd-347e-464a-a7a5-f0a6791333d7","currency_text_cost_80862abd-347e-464a-a7a5-f0a6791333d7","input_qty_80862abd-347e-464a-a7a5-f0a6791333d7","input_tax_5991c59b-36fd-4de6-bb5f-3f20d4194e20","button_receive_po_5991c59b-36fd-4de6-bb5f-3f20d4194e20"]
+11:12:34 receive button button_receive_po_5991c59b-36fd-4de6-bb5f-3f20d4194e20
+11:12:34 REQ /inventory/orders/accept {"id":"5991c59b-36fd-4de6-bb5f-3f20d4194e20","invoiceNumber":"ZZ13949-353467","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"80862abd-347e-464a-a7a5-f0a6791333d7\",\"part_number\":\"ZZ13949J03111-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invo
+11:12:35 REQ /inventory/orders/receive-view {"orderIds":["5991c59b-36fd-4de6-bb5f-3f20d4194e20"]}
+11:12:35 RES 201 /inventory/orders/accept {"data":[]}
+11:12:35 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:12:36 confirm steps {"steps":[[]]}
+11:12:40 url after https://app.staging.shopview.com/parts/delivery/ea323232-6639-4ef3-aeae-55d7c260e953
+11:12:49 ROW history | ZZ13949J03111-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:12:49 ROW history | ZZ13949J03111-B | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:12:49 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:12:50 API parts [{"pn":"ZZ13949J03111-A","qty":0,"cost":5,"id":"63e018f9-0bd1-449f-8dc1-4aca24b7d97b"},{"pn":"ZZ13949J03111-B","qty":1,"cost":25,"id":"4ca5ff86-11e0-4f4b-96d4-7033354855f9"}]

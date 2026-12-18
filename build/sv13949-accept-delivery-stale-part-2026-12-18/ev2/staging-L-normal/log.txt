@@ -1,0 +1,48 @@
+11:17:53 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:18:02 marks 00-inventory-before rowA,qtyA,costA,pnA,rowB,qtyB,costB,pnB
+11:18:02 ROW history | ZZ13949L66595-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:18:02 ROW history | ZZ13949L66595-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:18:02 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:18:03 api raw {"status":200,"json":{"data":{"collection":[],"pagination":{"sortBy":null,"descending":false,"page":1,"rowsPerPage":100}}}}
+11:18:03 API parts []
+11:18:12 REQ /inventory/orders/receive-view {"orderIds":["ebd6b0a0-f071-4848-b892-20946ee700cc"]}
+11:18:12 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"ebd6b0a0-f071-4848-b892-20946ee700cc","orderNumbe
+11:18:15 url https://app.staging.shopview.com/order/ebd6b0a0-f071-4848-b892-20946ee700cc?receive=1&returnTo=Order
+11:18:15 receive ids ["text_receive_page_title","input_invoice_ebd6b0a0-f071-4848-b892-20946ee700cc","date_icon_invoice_date_ebd6b0a0-f071-4848-b892-20946ee700cc","date_input_invoice_date_ebd6b0a0-f071-4848-b892-20946ee700cc","panel_receive_parts_ebd6b0a0-f071-4848-b892-20946ee700cc","checkbox_item_343c6d6a-7fa0-4f8e-9176-b8db7a33c73a","currency_text_cost_343c6d6a-7fa0-4f8e-9176-b8db7a33c73a","input_qty_343c6d6a-7fa0-4f8e-9176-b8db7a33c73a","input_tax_ebd6b0a0-f071-4848-b892-20946ee700cc","button_receive_po_ebd6b0a0-f071-4848-b892-20946ee700cc"]
+11:18:17 receive button button_receive_po_ebd6b0a0-f071-4848-b892-20946ee700cc
+11:18:17 REQ /inventory/orders/accept {"id":"ebd6b0a0-f071-4848-b892-20946ee700cc","invoiceNumber":"ZZ13949-696159","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"343c6d6a-7fa0-4f8e-9176-b8db7a33c73a\",\"part_number\":\"ZZ13949L66595-A\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part A\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invo
+11:18:18 REQ /inventory/orders/receive-view {"orderIds":["ebd6b0a0-f071-4848-b892-20946ee700cc"]}
+11:18:18 RES 201 /inventory/orders/accept {"data":[]}
+11:18:18 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:18:18 confirm steps {"steps":[[]]}
+11:18:22 url after https://app.staging.shopview.com/parts/delivery/a3b8dbaa-01c9-4d12-be17-3f8731a7eba5
+11:18:31 marks 08-inventory-after rowA,qtyA,costA,pnA,rowB,qtyB,costB,pnB
+11:18:31 ROW history | ZZ13949L66595-A | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:18:31 ROW history | ZZ13949L66595-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:18:31 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:18:31 api raw {"status":200,"json":{"data":{"collection":[],"pagination":{"sortBy":null,"descending":false,"page":1,"rowsPerPage":100}}}}
+11:18:31 API parts []

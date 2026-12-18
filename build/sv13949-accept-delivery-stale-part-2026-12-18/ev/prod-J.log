@@ -1,0 +1,52 @@
+(node:3262) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+11:12:52 MARKER {"version":"v26.50.3-108db2b","lastModified":"Thu, 17 Dec 2026 09:40:57 GMT","etag":"W/\"3a6f3a203dc97ef0cbfbbea69d4d5a64\""}
+11:13:00 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949J97445-A | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $45.00 | 0 | 0 | -
+11:13:00 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949J97445-B | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $63.00 | 0 | 0 | -
+11:13:00 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:13:00 API parts [{"pn":"ZZ13949J97445-A","qty":0,"cost":5,"id":"51e71daa-be75-4eb4-8537-c598c4028d16"},{"pn":"ZZ13949J97445-B","qty":0,"cost":7,"id":"2b18f104-8ed2-4690-aff9-e064f6470877"}]
+11:13:13 dialog fields 7
+11:13:14 cost field value 25.00000
+11:13:14 REQ /inventory/orders/change-item {"order_id":"70cfe406-19d6-465b-bb8f-969a38035c2d","part_number":"ZZ13949J97445-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":25,"core":null,"category":"00e200b1-59fe-4c4a-88a1-952a6d38fee0","manufacturer_id":"","item_id":"95e50349-eb85-4a08-a014-51ba38383049"}
+11:13:14 RES 200 /inventory/orders/change-item {"data":[]}
+11:13:24 REQ /inventory/orders/receive-view {"orderIds":["70cfe406-19d6-465b-bb8f-969a38035c2d"]}
+11:13:24 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"baac5a2a-3750-400e-895b-f3352ce99fba","vendorName":"-Test Vendor","vendorMissing":false,"purchaseOrders":[{"id":"70cfe406-19d6-465b-bb8f-969a38035c2d","orderNumber":"I
+11:13:28 url https://app.shopview.com/order/70cfe406-19d6-465b-bb8f-969a38035c2d?receive=1&returnTo=Order
+11:13:28 receive ids ["text_receive_page_title","input_invoice_70cfe406-19d6-465b-bb8f-969a38035c2d","date_icon_invoice_date_70cfe406-19d6-465b-bb8f-969a38035c2d","date_input_invoice_date_70cfe406-19d6-465b-bb8f-969a38035c2d","panel_receive_parts_70cfe406-19d6-465b-bb8f-969a38035c2d","checkbox_item_95e50349-eb85-4a08-a014-51ba38383049","currency_text_cost_95e50349-eb85-4a08-a014-51ba38383049","input_qty_95e50349-eb85-4a08-a014-51ba38383049","input_tax_70cfe406-19d6-465b-bb8f-969a38035c2d","button_receive_po_70cfe406-19d6-465b-bb8f-969a38035c2d"]
+11:13:29 receive button button_receive_po_70cfe406-19d6-465b-bb8f-969a38035c2d
+11:13:29 REQ /inventory/orders/accept {"id":"70cfe406-19d6-465b-bb8f-969a38035c2d","invoiceNumber":"ZZ13949-408516","note":"","total":27.5,"tax":2.5,"items":"[{\"order_item_id\":\"95e50349-eb85-4a08-a014-51ba38383049\",\"part_number\":\"ZZ13949J97445-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","
+11:13:30 REQ /inventory/orders/receive-view {"orderIds":["70cfe406-19d6-465b-bb8f-969a38035c2d"]}
+11:13:30 RES 201 /inventory/orders/accept {"data":[]}
+11:13:30 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:13:31 confirm steps {"steps":[[]]}
+11:13:35 url after https://app.shopview.com/parts/delivery/89e6b617-9ff8-4f55-9544-527d2ad62ca7
+11:13:42 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949J97445-A | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $25.00 | $0 | $225.00 | 0 | 0 | -
+11:13:42 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949J97445-B | Uncategorized | - | -Test | Vendor | General | Storage | 1 | 1 | Available | $7.00 | $0 | $63.00 | 0 | 0 | -
+11:13:42 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:13:42 API parts [{"pn":"ZZ13949J97445-A","qty":0,"cost":25,"id":"51e71daa-be75-4eb4-8537-c598c4028d16"},{"pn":"ZZ13949J97445-B","qty":1,"cost":7,"id":"2b18f104-8ed2-4690-aff9-e064f6470877"}]

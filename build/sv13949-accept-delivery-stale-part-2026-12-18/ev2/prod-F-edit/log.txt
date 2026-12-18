@@ -1,0 +1,50 @@
+11:07:53 MARKER {"version":"v26.50.3-108db2b","lastModified":"Thu, 17 Dec 2026 09:40:57 GMT","etag":"W/\"3a6f3a203dc97ef0cbfbbea69d4d5a64\""}
+11:08:01 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949F96818-A | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $45.00 | 0 | 0 | -
+11:08:01 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949F96818-B | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $63.00 | 0 | 0 | -
+11:08:01 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:08:02 API parts [{"pn":"ZZ13949F96818-A","qty":0,"cost":5,"id":"6f1924a2-66e0-4a50-ac54-f801485fda23"},{"pn":"ZZ13949F96818-B","qty":0,"cost":7,"id":"c7244eaf-90ed-491f-86a9-ba07c3807039"}]
+11:08:15 dialog fields 7
+11:08:16 cost field value 25.00000
+11:08:16 REQ /inventory/orders/change-item {"order_id":"af3854f4-39d2-4923-b47e-21fa33be9257","part_number":"ZZ13949F96818-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":25,"core":null,"category":"00e200b1-59fe-4c4a-88a1-952a6d38fee0","manufacturer_id":"","item_id":"e8642dd3-8b1c-4174-94da-d50607424a1a"}
+11:08:17 RES 200 /inventory/orders/change-item {"data":[]}
+11:08:26 REQ /inventory/orders/receive-view {"orderIds":["af3854f4-39d2-4923-b47e-21fa33be9257"]}
+11:08:26 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"baac5a2a-3750-400e-895b-f3352ce99fba","vendorName":"-Test Vendor","vendorMissing":false,"purchaseOrders":[{"id":"af3854f4-39d2-4923-b47e-21fa33be9257","orderNumber":"I
+11:08:30 url https://app.shopview.com/order/af3854f4-39d2-4923-b47e-21fa33be9257?receive=1&returnTo=Order
+11:08:30 receive ids ["text_receive_page_title","input_invoice_af3854f4-39d2-4923-b47e-21fa33be9257","date_icon_invoice_date_af3854f4-39d2-4923-b47e-21fa33be9257","date_input_invoice_date_af3854f4-39d2-4923-b47e-21fa33be9257","panel_receive_parts_af3854f4-39d2-4923-b47e-21fa33be9257","checkbox_item_e8642dd3-8b1c-4174-94da-d50607424a1a","currency_text_cost_e8642dd3-8b1c-4174-94da-d50607424a1a","input_qty_e8642dd3-8b1c-4174-94da-d50607424a1a","input_tax_af3854f4-39d2-4923-b47e-21fa33be9257","button_receive_po_af3854f4-39d2-4923-b47e-21fa33be9257"]
+11:08:31 receive button button_receive_po_af3854f4-39d2-4923-b47e-21fa33be9257
+11:08:31 REQ /inventory/orders/accept {"id":"af3854f4-39d2-4923-b47e-21fa33be9257","invoiceNumber":"ZZ13949-110756","note":"","total":27.5,"tax":2.5,"items":"[{\"order_item_id\":\"e8642dd3-8b1c-4174-94da-d50607424a1a\",\"part_number\":\"ZZ13949F96818-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","
+11:08:32 REQ /inventory/orders/receive-view {"orderIds":["af3854f4-39d2-4923-b47e-21fa33be9257"]}
+11:08:32 RES 201 /inventory/orders/accept {"data":[]}
+11:08:32 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:08:33 confirm steps {"steps":[[]]}
+11:08:37 url after https://app.shopview.com/parts/delivery/f78d8fa5-b973-4e93-92a4-a8d6ead95435
+11:08:44 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949F96818-A | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $45.00 | 0 | 0 | -
+11:08:44 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949F96818-B | Uncategorized | - | -Test | Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $225.00 | 0 | 0 | -
+11:08:44 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:08:45 API parts [{"pn":"ZZ13949F96818-A","qty":0,"cost":5,"id":"6f1924a2-66e0-4a50-ac54-f801485fda23"},{"pn":"ZZ13949F96818-B","qty":1,"cost":25,"id":"c7244eaf-90ed-491f-86a9-ba07c3807039"}]

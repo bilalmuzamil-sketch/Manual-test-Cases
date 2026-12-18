@@ -1,0 +1,50 @@
+11:18:39 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:18:48 marks 00-inventory-before rowA,qtyA,costA,pnA,rowB,qtyB,costB,pnB
+11:18:48 ROW history | ZZ49M656-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:18:48 ROW history | ZZ49M656-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:18:48 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:18:48 API parts [{"pn":"ZZ49M656-A","qty":0,"cost":5,"id":"7122fca1-d6ef-4c16-b239-1291adecac2f"},{"pn":"ZZ49M656-B","qty":0,"cost":7,"id":"92c26964-7004-438c-844e-b372213e77d0"}]
+11:19:03 dialog fields 7
+11:19:03 cost field value 25.00000
+11:19:04 REQ /inventory/orders/change-item {"order_id":"352007d6-a90c-44d7-a0a1-803ddff7adba","part_number":"ZZ49M656-B","description":"Part B ZZAUTOTEST SV-13949","quantity_ordered":1,"price":25,"core":null,"category":"0044fbd9-5ce3-4d33-9b27-b2db6a6ba075","manufacturer_id":"","item_id":"3fb59e4b-b428-4688-9129-895a2ee8e25f"}
+11:19:04 RES 200 /inventory/orders/change-item {"data":[]}
+11:19:15 REQ /inventory/orders/receive-view {"orderIds":["352007d6-a90c-44d7-a0a1-803ddff7adba"]}
+11:19:15 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"352007d6-a90c-44d7-a0a1-803ddff7adba","orderNumbe
+11:19:19 url https://app.staging.shopview.com/order/352007d6-a90c-44d7-a0a1-803ddff7adba?receive=1&returnTo=Order
+11:19:19 receive ids ["text_receive_page_title","input_invoice_352007d6-a90c-44d7-a0a1-803ddff7adba","date_icon_invoice_date_352007d6-a90c-44d7-a0a1-803ddff7adba","date_input_invoice_date_352007d6-a90c-44d7-a0a1-803ddff7adba","panel_receive_parts_352007d6-a90c-44d7-a0a1-803ddff7adba","checkbox_item_3fb59e4b-b428-4688-9129-895a2ee8e25f","currency_text_cost_3fb59e4b-b428-4688-9129-895a2ee8e25f","input_qty_3fb59e4b-b428-4688-9129-895a2ee8e25f","input_tax_352007d6-a90c-44d7-a0a1-803ddff7adba","button_receive_po_352007d6-a90c-44d7-a0a1-803ddff7adba"]
+11:19:20 receive button button_receive_po_352007d6-a90c-44d7-a0a1-803ddff7adba
+11:19:20 REQ /inventory/orders/accept {"id":"352007d6-a90c-44d7-a0a1-803ddff7adba","invoiceNumber":"ZZ13949-759201","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"3fb59e4b-b428-4688-9129-895a2ee8e25f\",\"part_number\":\"ZZ49M656-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"Part B ZZAUTOTEST SV-13949\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invoiceDa
+11:19:21 REQ /inventory/orders/receive-view {"orderIds":["352007d6-a90c-44d7-a0a1-803ddff7adba"]}
+11:19:21 RES 201 /inventory/orders/accept {"data":[]}
+11:19:21 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:19:21 confirm steps {"steps":[[]]}
+11:19:25 url after https://app.staging.shopview.com/parts/delivery/3841c954-7991-4103-aa3b-7e8513a4f2ff
+11:19:36 marks 08-inventory-after rowA,qtyA,costA,pnA,rowB,qtyB,costB,pnB
+11:19:36 ROW history | ZZ49M656-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:19:36 ROW history | ZZ49M656-B | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:19:36 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:19:36 API parts [{"pn":"ZZ49M656-A","qty":0,"cost":5,"id":"7122fca1-d6ef-4c16-b239-1291adecac2f"},{"pn":"ZZ49M656-B","qty":1,"cost":25,"id":"92c26964-7004-438c-844e-b372213e77d0"}]

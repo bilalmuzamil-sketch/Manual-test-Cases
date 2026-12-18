@@ -1,0 +1,48 @@
+11:18:52 MARKER {"version":"v26.50.3-108db2b","lastModified":"Thu, 17 Dec 2026 09:40:57 GMT","etag":"W/\"3a6f3a203dc97ef0cbfbbea69d4d5a64\""}
+11:18:59 marks 00-inventory-before rowA,qtyA,costA,pnA,descA,rowB,qtyB,costB,pnB,descB
+11:18:59 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949L58837-A | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $45.00 | 0 | 0 | -
+11:18:59 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949L58837-B | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $63.00 | 0 | 0 | -
+11:18:59 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:19:00 API parts [{"pn":"ZZ13949L58837-A","qty":0,"cost":5,"id":"2bcabff7-0eb4-4d8b-ae57-ef541c9f16b2"},{"pn":"ZZ13949L58837-B","qty":0,"cost":7,"id":"4384436b-75d9-4e0d-b8e1-31a37ff1826a"}]
+11:19:07 REQ /inventory/orders/receive-view {"orderIds":["e0b315d4-86e6-4027-a65f-2ebef78d79c7"]}
+11:19:07 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"baac5a2a-3750-400e-895b-f3352ce99fba","vendorName":"-Test Vendor","vendorMissing":false,"purchaseOrders":[{"id":"e0b315d4-86e6-4027-a65f-2ebef78d79c7","orderNumber":"I
+11:19:10 url https://app.shopview.com/order/e0b315d4-86e6-4027-a65f-2ebef78d79c7?receive=1&returnTo=Order
+11:19:10 receive ids ["text_receive_page_title","input_invoice_e0b315d4-86e6-4027-a65f-2ebef78d79c7","date_icon_invoice_date_e0b315d4-86e6-4027-a65f-2ebef78d79c7","date_input_invoice_date_e0b315d4-86e6-4027-a65f-2ebef78d79c7","panel_receive_parts_e0b315d4-86e6-4027-a65f-2ebef78d79c7","checkbox_item_38c86d14-dae3-4756-833a-15758482d993","currency_text_cost_38c86d14-dae3-4756-833a-15758482d993","input_qty_38c86d14-dae3-4756-833a-15758482d993","input_tax_e0b315d4-86e6-4027-a65f-2ebef78d79c7","button_receive_po_e0b315d4-86e6-4027-a65f-2ebef78d79c7"]
+11:19:11 receive button button_receive_po_e0b315d4-86e6-4027-a65f-2ebef78d79c7
+11:19:12 REQ /inventory/orders/accept {"id":"e0b315d4-86e6-4027-a65f-2ebef78d79c7","invoiceNumber":"ZZ13949-751056","note":"","total":27.5,"tax":2.5,"items":"[{\"order_item_id\":\"38c86d14-dae3-4756-833a-15758482d993\",\"part_number\":\"ZZ13949L58837-A\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part A\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","
+11:19:13 REQ /inventory/orders/receive-view {"orderIds":["e0b315d4-86e6-4027-a65f-2ebef78d79c7"]}
+11:19:13 RES 201 /inventory/orders/accept {"data":[]}
+11:19:13 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:19:13 confirm steps {"steps":[[]]}
+11:19:17 url after https://app.shopview.com/parts/delivery/476eb3e0-dc77-497d-9f3a-a656b5f06830
+11:19:24 marks 08-inventory-after rowB,qtyB,costB,pnB,descB,rowA,qtyA,costA,pnA,descA
+11:19:24 ROW history | ZZAUTOTEST | SV-13949 | part | B | ZZ13949L58837-B | Uncategorized | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $63.00 | 0 | 0 | -
+11:19:24 ROW history | ZZAUTOTEST | SV-13949 | part | A | ZZ13949L58837-A | Uncategorized | - | -Test | Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $225.00 | 0 | 0 | -
+11:19:24 HEADER  | Description
+arrow_drop_up | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:19:25 API parts [{"pn":"ZZ13949L58837-A","qty":1,"cost":25,"id":"2bcabff7-0eb4-4d8b-ae57-ef541c9f16b2"},{"pn":"ZZ13949L58837-B","qty":0,"cost":7,"id":"4384436b-75d9-4e0d-b8e1-31a37ff1826a"}]

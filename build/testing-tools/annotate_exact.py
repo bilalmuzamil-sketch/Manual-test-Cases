@@ -46,7 +46,9 @@ class Shot:
         self.mask = (lum < ink_lum) | ((a.max(-1) - a.min(-1)) > sat)
         # 'loose' also counts light borders, field outlines and shadows (for tightening to a field's
         # own outline, and so a crop edge never slices a border or a shadow)
-        self.loose = (lum < 242) | ((a.max(-1) - a.min(-1)) > 12)
+        # < 246: a field fill of exactly 242 must count (SV-13949, 18 Dec 2026: a box was drawn INSIDE a 242-grey
+        # Part Number field and passed); page backgrounds (~249-250) and white stay blank.
+        self.loose = (lum < 246) | ((a.max(-1) - a.min(-1)) > 12)
         self.marks = dict(marks or {})
         if marks_json:
             self.marks.update(json.load(open(marks_json)))

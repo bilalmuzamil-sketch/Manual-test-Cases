@@ -1,0 +1,55 @@
+11:09:31 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+11:09:39 ROW history | ZZ13949H97917-A | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $5.00 | $0 | $5.75 | 0 | 0 | -
+11:09:39 ROW history | ZZ13949H97917-B | HD-Fasteners | - | - | General | Storage | 0 | 0 | Available | $7.00 | $0 | $8.05 | 0 | 0 | -
+11:09:39 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:09:40 api raw {"status":200,"json":{"data":{"collection":[],"pagination":{"sortBy":null,"descending":false,"page":1,"rowsPerPage":100}}}}
+11:09:40 API parts []
+11:09:55 dialog fields 7
+11:09:55 cost field value 25.00000
+11:09:56 REQ /inventory/orders/change-item {"order_id":"8838560b-b912-4be5-b11c-e426963b1176","part_number":"ZZ13949H97917-B","description":"ZZAUTOTEST SV-13949 part B","quantity_ordered":1,"price":25,"core":null,"category":"0044fbd9-5ce3-4d33-9b27-b2db6a6ba075","manufacturer_id":"","item_id":"b9d72473-7758-4a38-bd6c-6af48c3a4913"}
+11:09:56 RES 200 /inventory/orders/change-item {"data":[]}
+11:10:07 history btn {"x":274,"y":305.328125,"bx":260,"by":290,"bw":28,"bh":31}
+11:10:10 REQ /inventory/parts/delete {"id":"de047623-96c0-4c4e-a51a-14017a40710e"}
+11:10:10 RES 201 /inventory/parts/delete {"data":{"part_id":"de047623-96c0-4c4e-a51a-14017a40710e"}}
+11:10:11 delete confirm {"steps":[[]]}
+11:10:15 api raw {"status":200,"json":{"data":{"collection":[],"pagination":{"sortBy":null,"descending":false,"page":1,"rowsPerPage":100}}}}
+11:10:15 API parts after delete []
+11:10:23 REQ /inventory/orders/receive-view {"orderIds":["8838560b-b912-4be5-b11c-e426963b1176"]}
+11:10:23 RES 200 /inventory/orders/receive-view {"data":{"vendors":[{"vendorId":"d4bf010d-0a38-4c89-ac2f-2fa5168b8604","vendorName":"1-1ABC-New-Vendor","vendorMissing":false,"purchaseOrders":[{"id":"8838560b-b912-4be5-b11c-e426963b1176","orderNumbe
+11:10:27 url https://app.staging.shopview.com/order/8838560b-b912-4be5-b11c-e426963b1176?receive=1&returnTo=Order
+11:10:27 receive ids ["text_receive_page_title","input_invoice_8838560b-b912-4be5-b11c-e426963b1176","date_icon_invoice_date_8838560b-b912-4be5-b11c-e426963b1176","date_input_invoice_date_8838560b-b912-4be5-b11c-e426963b1176","panel_receive_parts_8838560b-b912-4be5-b11c-e426963b1176","checkbox_item_b9d72473-7758-4a38-bd6c-6af48c3a4913","currency_text_cost_b9d72473-7758-4a38-bd6c-6af48c3a4913","input_qty_b9d72473-7758-4a38-bd6c-6af48c3a4913","input_tax_8838560b-b912-4be5-b11c-e426963b1176","button_receive_po_8838560b-b912-4be5-b11c-e426963b1176"]
+11:10:28 receive button button_receive_po_8838560b-b912-4be5-b11c-e426963b1176
+11:10:28 REQ /inventory/orders/accept {"id":"8838560b-b912-4be5-b11c-e426963b1176","invoiceNumber":"ZZ13949-227623","note":"","total":28,"tax":3,"items":"[{\"order_item_id\":\"b9d72473-7758-4a38-bd6c-6af48c3a4913\",\"part_number\":\"ZZ13949H97917-B\",\"quantity_received\":1,\"sell_price\":\"0\",\"core_charge\":\"0\",\"description\":\"ZZAUTOTEST SV-13949 part B\",\"parent_part_number\":\"\",\"part_request_status\":\"received\"}]","invo
+11:10:29 REQ /inventory/orders/receive-view {"orderIds":["8838560b-b912-4be5-b11c-e426963b1176"]}
+11:10:29 RES 201 /inventory/orders/accept {"data":[]}
+11:10:29 RES 200 /inventory/orders/receive-view {"data":{"vendors":[]}}
+11:10:30 confirm steps {"steps":[[]]}
+11:10:34 url after https://app.staging.shopview.com/parts/delivery/5231e82e-6abe-44d9-a303-b5127048181d
+11:10:42 ROW history | ZZ13949H97917-B | HD-Fasteners | - | 1-1ABC-New-Vendor | General | Storage | 1 | 1 | Available | $25.00 | $0 | $28.75 | 0 | 0 | -
+11:10:42 HEADER  | Part Number
+arrow_drop_up | Tags | Category
+arrow_drop_up | Manufacturer
+arrow_drop_up | Vendor
+arrow_drop_up | Bin Location / Qty
+arrow_drop_up | Total Qty
+arrow_drop_up | Avg Cost
+arrow_drop_up | Core
+arrow_drop_up | Sell Price
+arrow_drop_up | Min
+arrow_drop_up | Max
+arrow_drop_up | Last Count Date
+arrow_drop_up
+11:10:43 api raw {"status":200,"json":{"data":{"collection":[],"pagination":{"sortBy":null,"descending":false,"page":1,"rowsPerPage":100}}}}
+11:10:43 API parts []
