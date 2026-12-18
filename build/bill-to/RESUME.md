@@ -11,6 +11,7 @@
 
 - 17:07: headed2-07 10000734 failed: the connection was cut on the Complete write. Fixed with a read-back retry (commit a55d837b9, fixtures/api.ts). That resets readiness: proof_repair round 2 re-proves all files. If round 2 still leaves files, run another round. Watcher b5uwdszfr.
 - 18:28: page refreshed: parts v8 → /_blob/d80911ac4afe8c9a7c43622d0d236b7e, tests v8 → /_blob/18a1d55ef990564b128993dddcd23c78, fixes v7 → /_blob/963c472ab699f2abc3f116cb61045e33. Old blobs deleted.
+- 21:28: page refreshed: parts v9 → /_blob/9c5c0a327b69439cd7259347e40917ab, tests v9 → /_blob/c4e87a86ccb1fe5afd125da0e3736732, fixes v8 → /_blob/8bc82714d564ce3254fe6375dd012f1a. Old blobs deleted.
 - 19:55: headed2-22 10005352 failed: a one-off "Network Error" (feature-flags request ERR_FAILED). Fixed in tests/22 with a single redo (noErrors). The guard's deliberate-failure proof (abort feature-flags once with page.route) is still to run AFTER the proof chain ends: quick-login would end the chain's session.
 - 20:46: h5-03 10005474 failed: the New Line window covered the phone page. tests/03 phone tests now use openJob().
 
