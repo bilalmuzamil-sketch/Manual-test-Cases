@@ -102,6 +102,7 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
+> - **SCREENSHOT ANNOTATIONS: ZERO MARGIN OF ERROR — boxes only from measured element positions (`mark_rects.mjs`), drawn by `annotate_exact.py` (refuses to save if a line touches content), every mark viewed full size before posting (Standing Rule 131).**
 > - **"DIFFERENT FROM PRODUCTION" MUST BE READ ON PRODUCTION THE SAME DAY, SAME RECORD/LOCATION/TIME ZONE, ONLY THE BUILD CHANGED (Standing Rule 130).**
 > - **EVERY SENTENCE IN A TICKET IS A CLAIM — PROVE THE "SUPPORTING" LINES TOO; CLICK A BUTTON BEFORE SAYING WHAT IT CAN'T DO (Standing Rule 129).**
 > - **A FOLLOW-UP TICKET IS TRIED ON THE QA ENV AND ON PRODUCTION; IT SAYS "ONLY ON QA <link>" OR "PRODUCTION TOO", AND WHEN PRODUCTION TOO ALL STEPS + PICTURES COME FROM PRODUCTION (Standing Rule 128).**
@@ -4119,6 +4120,7 @@ deliver the 7-tab management report.
     (the priority rule).
     **(7a) CODE REFERENCE (Rule 124)** — every failed item, developer question or follow-up ticket whose cause is in the code names the file + lines (commit-pinned link) and the PR that did or did not change it.
     **(7b) THE VERDICT RESTS ON A FINISHED MATRIX (Rule 106)** — every point's cells observed, and every failing example was built using screens only (how it was built is written in the findings doc).
+    **(3b) EVERY ANNOTATION IS EXACT (Rule 131)** — boxes from measured element positions drawn by `annotate_exact.py` (its checks passed), every mark's full-size review crop opened, and the findings doc says so.
     **(7c) THE STATE WAS CHECKED EVERYWHERE IT SHOWS (Rule 119)** — the findings doc lists the surfaces opened, the sums run, every handoff list walked (hotspots included) and the bug-family tickets read.
     **(8) READ IT BACK AFTER POSTING** — re-fetch the posted comment/ticket and verify the first line,
     the media count AND order, and the row counts against what was sent (the write response only echoes
@@ -5860,6 +5862,16 @@ deliver the 7-tab management report.
     **(c) A date or time shift is a time-zone question first.** Before calling a one-day difference a defect, read the location's time zone, the user's/app's time-zone setting and the stored timestamp on both sides (Rule 75: configuration first).
     **(d) Before tagging a PO with "confirm before the release", every sentence passes Rule 129.** A wrong urgent question to a PO costs a PO ruling, a developer assignment and a public reversal.
     Ties to Rules 12, 64, 73, 75, 86, 126, 128 and 129.
+
+131. **SCREENSHOT ANNOTATIONS HAVE ZERO MARGIN OF ERROR — EVERY BOX, BADGE AND CAPTION COMES FROM A MEASURED ELEMENT POSITION, IS CHECKED BY TOOL, AND IS LOOKED AT FULL SIZE BEFORE IT IS POSTED (all projects).**
+    USER DIRECTIVE (2026-12-18, verbatim): *"You annotates looks off see the screenshots from the last ticket and otehr tickets too, such issues you should identify by ourself, there should be ZERO tolerance and margin of error in the screenshots. Correct them all in other tickets too and make sure you dont make similar mistakes ever again and I do not need to repeat myself"*.
+    **(a) NO ESTIMATED COORDINATES — EVER.** A box is drawn only from the element's real position, read from the page at the moment of the screenshot (`getBoundingClientRect` x pixel ratio), saved next to the picture by `build/testing-tools/mark_rects.mjs` (`shotWithRects`) or `cap_shot.mjs`. Hand-typed x/y numbers, "about here" offsets and fixed positions copied from another picture are banned. If a picture was taken without positions, take it again.
+    **(b) CAPTURE AT 2x, AND NEVER SHRINK THE SCREEN BELOW ITS OWN SIZE IN THE EXHIBIT.** Crop instead of resizing.
+    **(c) DRAW WITH `build/testing-tools/annotate_exact.py` ONLY.** It tightens each box to the element's actual text or shape, picks a padding where the box line runs over blank pixels only, and REFUSES to save if: a box line touches text, a value or a button; two boxes cross; a badge has no blank spot beside its box; a crop would cut a box or badge; or a crop edge slices through text. Captions go in a band OUTSIDE the screenshot (`caption_band`), never on top of it.
+    **(d) LOOK AT EVERY MARK FULL SIZE, THEN THE WHOLE PICTURE, BEFORE UPLOADING.** `Shot.review()` writes one full-size crop per mark — open every one. Check: the box hugs only the thing it names; nothing it should show is cut; the badge covers nothing; the caption names exactly what the box shows. Then view the whole exhibit at half size the way Jira shows it. Write in the findings doc: "annotation check: N marks, N review crops viewed, all clean".
+    **(e) A WRONG PICTURE ALREADY POSTED IS REPLACED, NOT LEFT:** upload the corrected image as a new attachment, edit the comment in place to point at it with a dated note (Rule 100), and read the comment back.
+    **(f) THE PRE-POST GATE (Rule 72) CHECKS IT** (item 3b).
+    **RATIONALE (18 Dec 2026, SV-13947 / SV-14000 / SV-14053):** all three QA comments carried pictures whose boxes were placed at coordinates I estimated by eye. On SV-13947 the "$60.00" box overlapped the blue Receive button and the next row, a row box ran past the table, and the column box cut through the Cost values and the header with a badge on top of numbers. I posted them without looking at them full size; the QA lead found it. Ties to Rules 12, 50, 64, 65, 72, 73, 81, 100 and 101.
 
 ## Project purpose (Custom Roles project)
 Manual test-case authoring + live staging (Verify-in-UI) verification + TestRail

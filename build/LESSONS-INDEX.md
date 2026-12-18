@@ -40,6 +40,7 @@ if you need it.
 
 | Date | What went wrong | What we do now | Where it lives |
 |---|---|---|---|
+| 2026-12-18 | Posted annotated pictures on SV-13947, SV-14000 and SV-14053 whose boxes were placed at coordinates I estimated by eye: a box over the Receive button and the next row, a column box cutting through values and the header, badges on top of numbers, captions on top of the screen. I never looked at them full size. The QA lead found it. | Boxes come only from measured element positions saved with the screenshot (`mark_rects.mjs`), are drawn by `annotate_exact.py` (refuses to save if any line, badge or crop edge touches content; captions go in a band outside the screen), captured at 2x, and every mark's full-size crop is opened before upload. Wrong pictures already posted are replaced in place with a dated note. | Rule 131; `build/testing-tools/annotate_exact.py`, `mark_rects.mjs`; playbook §BL |
 | 2026-10-17 | Posted two voiced films (SV-11397, SV-11420) with `width=1280` but no `height`, so Jira stored them 1280 x 183 (squashed) — a REPEAT of a lesson already in the playbook | Every embed carries both width and height; `jira_post_qa.py` now STOPS on any png/mp4 embed without `height=`. Film height = 1280 x (video h / video w), read from the file | `build/testing-tools/jira_post_qa.py`; playbook §V.0 |
 | 2026-09-15 | Reported the production "before" capture as blocked because the **cookies** had expired (409), and asked for a fresh cookie set — when production is not a cookie environment at all. | **Production = log in with username + password at app.shopview.com.** Ask for credentials, never cookies; cookies are only for the `sv####.qa.shopview.com` branches. Keep the credentials in `/tmp`, never in this public repo. | playbook §K.1 |
 | 2026-09-13 | Declared two builds' printed logos **identical** while the two shops had **different logo files**. The equality was an artefact of the confounder, not a finding — with one file held constant production prints the logo **10.7% smaller**. | Before declaring two things equal, **hold every input constant and say which one you held**. If a variable cannot be controlled, the honest output is "not comparable", never "identical". | `build/invoice-legacy-qa-vs-prod-2026-09-12/SV-9979-FONT-SIZE-CHECK.md` (same-logo sections) |
@@ -118,7 +119,7 @@ if you need it.
 
 | 2026-11-11 | SV-12540 filed as "open group shows every document at once" because no loading row appeared and the 101st–105th rows were there when we reached them; Nemanja showed the page adds them 100 at a time | To test "show N, then the next N as the user scrolls": count the rows that exist in the page right after opening (before any scroll) and after each scroll to the end, on a group of 2×N+ documents; no loading row ≠ all loaded | build/sv12540-aging-100-at-a-time-2026-11-11/FINDINGS.md |
 
-## The shape of the mistakes, in five lines
+## The shape of the mistakes, in six lines
 
 Read these before trusting any verdict you are about to give:
 
@@ -132,6 +133,8 @@ Read these before trusting any verdict you are about to give:
    moves between pass start and write start, not just between sessions.
 5. **Testing the screen instead of the state** — the ticket's own screen passes while another place that
    shows the same data (the document, the print, the other tab) is wrong, and no sum was run to notice.
+6. **Placing by eye what can be measured** — a box drawn at estimated coordinates, a picture never opened
+   full size before posting. If a number can be read from the page, read it.
 | 2026-09-17 | Reported a branch "issue" without checking production, risking a false regression | For any behaviour found while testing a fix, reproduce it on the pre-fix environment BEFORE raising it, and say in the ticket whether the fix introduced it (SV-10160: identical message on production, so pre-existing) | Rule 75; `build/sv9013-note-attachments-2026-09-17/FINDINGS.md` |
 | 2026-09-18 | Posted a long "Technical details for developers" block on every QA comment, in front of non-technical senior readers | The section is NOT posted by default — the technical record goes in the findings doc, and I ASK per ticket whether he wants one (a yes on one ticket is not a yes on the next) | Standing Rule 84; the Jira comment-format convention in CLAUDE.md |
 | 2026-09-18 | A return "vanished" on the fix branch and looked like the bug surviving — it was my own quantity not landing in the field | Read the accepted-quantity back before posting and abort if wrong; when something vanishes, check the posted amount before calling it a regression | Rule 75; playbook §AE; `build/sv9610-return-credit-instalments-2026-09-18/FINDINGS.md` |

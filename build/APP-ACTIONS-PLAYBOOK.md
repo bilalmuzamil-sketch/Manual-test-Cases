@@ -6699,3 +6699,12 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - Clear a date the way users hit the bug: open the calendar, pick a day, reopen, click the SAME day again (deselect → null).
 - Two vendor parts on the same WO land on ONE purchase order (multi-vendor PO). Vendor invoice numbers must be unique per vendor ("There is already invoice with number: …" 400).
 - Seed script: `build/sv14000-receive-date-cleared-2026-12-18/scripts/seed_po.mjs staging|prod <nVendors>`.
+
+
+### §BL. Exact screenshot annotation — measured boxes, tool-checked, reviewed full size (Rule 131, 18 Dec 2026)
+- Capture: `open({... dpr:2})`, then `import {shotWithRects} from 'build/testing-tools/mark_rects.mjs'`; `await shotWithRects(page, OUT+'/03.png', {btn:{sel:'[data-test-id="..."]'}, total:{text:/^\$\d/, within:'tr *'}, row:{text:'S1-2035', closest:'tr'}}, 2)` writes `03.json` with each element's exact box in picture pixels. `text` picks the smallest visible element whose own text matches; `closest` climbs to a container; `within` limits the search.
+- For a table value, measure the TEXT, not the cell: a Range over the text node (`range.selectNodeContents(node).getBoundingClientRect()`) — see `sv13947-po-deadlock-2026-12-18/scripts/cap2x.mjs`.
+- Draw: `from annotate_exact import *`; `s=Shot('03.png','03.json'); s.box('total',n=1); s.render(); s.review(dir)`; `crop_safe(s, rect)` (refuses to cut a mark or slice text at an edge); `caption_band(img, [(text,bold,color),...])`; `header()`, `frame()`, `vstack()`/`hstack()`, `title_band()`. Canonical generator: `sv13947-po-deadlock-2026-12-18/scripts/exhibit2x.py`.
+- If `box()` raises "no padding gives a box line on blank pixels", the target rect is wrong (too wide, or includes a neighbour) — measure a tighter element; never force it.
+- Crop to whole rows: use the row's own top/bottom +- one row height so no row is half cut.
+- Lay BEFORE above AFTER (vertical) for wide screens so text stays readable when Jira shows the picture at about 1100 px wide.

@@ -1,8 +1,8 @@
 import fs from 'fs';
 import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
 const [ENV,MODE,WO,PO,TAG]=process.argv.slice(2);
-const OUT=`/home/user/Manual-test-Cases/build/sv14000-receive-date-cleared-2026-12-18/ev/${ENV}-${MODE}${TAG?'-'+TAG:''}`; fs.mkdirSync(OUT,{recursive:true});
-const opts={env:ENV,dir:'/tmp/qa14000'+ENV,vp:{width:Number(process.env.VPW||1440),height:900}};
+const DPR=Number(process.env.DPR||1); const OUT=`/home/user/Manual-test-Cases/build/sv14000-receive-date-cleared-2026-12-18/${DPR>1?'ev2':'ev'}/${ENV}-${MODE}${TAG?'-'+TAG:''}`; fs.mkdirSync(OUT,{recursive:true});
+const opts={env:ENV,dir:'/tmp/qa14000'+ENV,vp:{width:Number(process.env.VPW||1440),height:900},dpr:DPR};
 if(ENV==='staging') opts.cookies=JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')); else { const [u,p]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n'); opts.user=u; opts.pw=p; }
 const s=await open(opts); const p=s.page; const T0=Date.now(); const t=()=>((Date.now()-T0)/1000).toFixed(2); const log=[]; const L=(...a)=>{const m=t()+' '+a.join(' ');log.push(m);console.log(m);};
 if(ENV==='staging') await p.evaluate(async()=>{await fetch('https://api.staging.shopview.com/api/iam/change-location',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({workplace_id:'41369a91-00f8-4cef-95e3-cd0fe3cdaea3',workplace_timezone:'America/Los_Angeles'})}); localStorage.setItem('location','41369a91-00f8-4cef-95e3-cd0fe3cdaea3');localStorage.setItem('timezone','America/Los_Angeles');localStorage.setItem('country_code','US');});
@@ -12,6 +12,16 @@ p.on('console',m=>{ if(m.type()==='error') L('console.error',m.text().slice(0,16
 const recv=[]; p.on('request',r=>{const u=new URL(r.url()); if(r.method()==='POST'&&/receive/.test(u.pathname)&&!/receive-view/.test(u.pathname)){recv.push(u.pathname); L('RECEIVE REQUEST',u.pathname,(r.postData()||'').slice(0,200));}});
 p.on('response',r=>{const u=new URL(r.url()); if(r.request().method()==='POST'&&/receive/.test(u.pathname)) L('RES',r.status(),u.pathname);});
 const ids=async re=>p.evaluate(r=>[...document.querySelectorAll('[data-test-id]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('data-test-id')).filter(x=>new RegExp(r).test(x)),re);
+// exact element boxes for annotation (Rule 131), in screenshot px
+const marks=async(file)=>{ const m=await p.evaluate(({sfx,inv,bs})=>{const R=e=>{if(!e) return null; const b=e.getBoundingClientRect(); return b.width?[b.x,b.y,b.right,b.bottom]:null;};
+  const dw=sfx&&document.querySelector(`[data-test-id="date_input_invoice_date_${sfx}"]`); const iw=inv&&document.querySelector(`[data-test-id="${inv}"]`);
+  const btn=[...document.querySelectorAll(bs)].find(b=>b.getBoundingClientRect().width>0);
+  const msg=[...document.querySelectorAll('div,p,span')].filter(e=>/^Something went wrong loading this section$/.test((e.innerText||'').trim())&&e.getBoundingClientRect().width>0).pop();
+  let crash=null; if(msg){ let c=msg; while(c&&!(c.innerText||'').includes('Retry')) c=c.parentElement; crash=R(c); }
+  const dmsg=dw&&dw.closest('.q-field')?.querySelector('.q-field__messages');
+  return {date:R(dw&&dw.closest('.q-field')), date_msg:R(dmsg&&dmsg.innerText.trim()?dmsg:null), invoice:R(iw&&(iw.closest('.q-field')||iw)), button:R(btn), crash, crash_msg:R(msg)};},{sfx:suffix,inv:invIdG,bs:btnSelG});
+  const o={}; for(const [k,v] of Object.entries(m)) if(v) o[k]=v.map(x=>x*DPR); fs.writeFileSync(OUT+'/'+file+'.json',JSON.stringify(o,null,1)); L('marks',file,Object.keys(o).join(',')); };
+let invIdG=null; const btnSelG=MODE==='modal'?`[data-test-id^="button_receive_vendor"]`:`[data-test-id^="button_receive"]`;
 let suffix;
 if(MODE==='po'||MODE==='bulk'){ await s.go(MODE==='po'?`/order/${PO}?receive=1&workOrderId=${WO}`:`/bulk-receive?ids=${PO}`); await p.waitForTimeout(3500);
   if(MODE==='bulk'){ const tg=p.locator('[data-test-id*="toggle_po_"]').first(); L('toggle ids',JSON.stringify(await ids('toggle_'))); if(await tg.count()){ await tg.click(); L('expanded the first PO row (chevron)'); await p.waitForTimeout(1500);}
@@ -31,7 +41,7 @@ else { await s.go(`/workorders/${WO}/lines`); await p.waitForTimeout(3500);
   const di=(await ids('^date_input_invoice_date_'))[0]; suffix=di?di.replace('date_input_invoice_date_',''):null; }
 L('suffix',suffix);
 await p.screenshot({path:OUT+'/01-open.png'});
-const invId=(await ids(`^input_(invoice_|invoice_number_)${suffix}$`))[0]||(await ids('^input_invoice'))[0]; L('invoice # field',invId);
+const invId=(await ids(`^input_(invoice_|invoice_number_)${suffix}$`))[0]||(await ids('^input_invoice'))[0]; L('invoice # field',invId); invIdG=invId;
 if(invId){ await p.click(`[data-test-id="${invId}"]`); await p.keyboard.type('ZZ14000-'+Date.now().toString().slice(-6)); }
 // cost/sell so that the date is the only missing thing
 const cost=await ids('^input_(cost|sell)_'); L('cost/sell fields',JSON.stringify(cost));
@@ -51,7 +61,7 @@ const sel=p.locator('.q-date__calendar-item--in button').filter({hasText:/^15$/}
 await p.keyboard.press('Escape'); await p.waitForTimeout(800);
 const after=await dateVal(); const inv=invId?await p.inputValue(`[data-test-id="${invId}"]`).catch(()=>null):null;
 L('after clear: date',JSON.stringify(after),'invoice # kept:',inv,'buttons',JSON.stringify(await btnState()));
-await p.screenshot({path:OUT+'/03-date-cleared.png'});
+await p.screenshot({path:OUT+'/03-date-cleared.png'}); await marks('03-date-cleared');
 // try to submit
 const b=await p.evaluate(s=>{const e=[...document.querySelectorAll(s)].find(b=>b.getBoundingClientRect().width>0); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};},btnSel);
 if(b){ await p.mouse.click(b.x,b.y); L('clicked Receive with no date'); await p.waitForTimeout(2500); }
@@ -59,7 +69,7 @@ L('receive requests sent:',recv.length,'page errors:',errs.length,JSON.stringify
 await p.screenshot({path:OUT+'/04-after-submit-attempt.png'});
 // click away (blur) and read the field again
 if(MODE==='modal') await p.mouse.click(300,143); else await p.mouse.click(200,860); await p.waitForTimeout(800); L('after clicking away: date',JSON.stringify(await dateVal()));
-await p.screenshot({path:OUT+'/05-blurred.png'});
+await p.screenshot({path:OUT+'/05-blurred.png'}); await marks('05-blurred');
 if(TAG==='full'){
   await p.click(`[data-test-id="date_icon_invoice_date_${suffix}"]`); await p.waitForTimeout(800);
   await p.locator('.q-date__calendar-item--in button').filter({hasText:/^16$/}).first().click(); await p.waitForTimeout(800); await p.keyboard.press('Escape'); await p.waitForTimeout(500);
