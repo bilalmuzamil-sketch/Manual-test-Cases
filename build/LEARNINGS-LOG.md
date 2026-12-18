@@ -2072,3 +2072,6 @@
   waits, within 15 min of /tmp/qa-cookies/staging-sso.expires, until a DIFFERENT cookie is saved and a later end written (stg.status "WAITING for a new
   Staging sign-in"). Without it, parts after the end VOID, burn their 4 retries in 20 min, and the chain "finishes" with nothing. When saving a new cookie,
   write its expirationDate to staging-sso.expires (chmod 600). Gate proved on a throwaway copy (waits; releases on a new cookie + later end; passes at once otherwise).
+- **L0925 addendum 4 (07:35):** Staging: a PHPSESSID alone answers 401 `sso_required` (GET /api/auth/me/fe-permissions; with sv_sso_session added: 200) —
+  EVERY call needs the Google-session cookie, so nothing outlives its end; only signing OUT and in again at the site gives a later end. Values sent
+  without names: compare each with the saved ones before using any (the sv_sso_session was the same one again).
