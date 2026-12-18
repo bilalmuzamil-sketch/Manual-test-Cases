@@ -2,6 +2,7 @@
 
 ## NOW (18 Dec 13:42 UTC)
 - 13:37 commit c54344c74 changed SHARED code (fixtures/test.ts signInAgain, after h4-13 10005342 lost the sign-in on switch-back) — proved by tests/zz-guard-check.spec.ts (BT_ONEOFFS=1). Every READY count resets: all files need a headed + headless part started after 13:37; proof_repair.sh rounds do this after the chain.
+- 13:39 AFTER ANY WORKER RESTART: the old chain keeps a dead proxy port (L0925 add. 11) — kill it and relaunch from a fresh shell: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`. Relaunched 13:39 (h3-08 first, then h4-14…23, then proof_repair).
 - h4-14 went VOID at 13:33 (this container's relay died on a worker restart: "relay: connect ECONNREFUSED 127.0.0.1"), retried by the chain after 13:38. Self-test 41/4 before and after (the 4 are unrelated, pre-existing).
 
 ## NOW (18 Dec 11:40 UTC)
