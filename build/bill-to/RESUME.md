@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 00:15 UTC) — hand-over proof passes (task #22)
+- h3 (started 22:56, all fixes incl. pace) reached 94/251 with NO failures, then the CONTAINER RESTARTED (~00:10) and killed every detached process. /tmp survived (sign-in, API key, logs).
+- RUNNING: `/tmp/claude-0/proof-chain7.sh` → h3b (files 07–23 = the 159 h3 never reached, 07 again in full; started 00:12) → headed → h4.
+- A container restart kills detached chains too (setsid is no protection) — after any restart: `pgrep -af "proof-chain|playwright test"`; if empty, read the last `[n/251]` line of the running pass's log and resume from that FILE (`handover/proof.sh <pass>b - tests/NN- …`).
+- Earlier this night: fix6 6/6 on slow Staging; h2's six failures were all Staging speed/stalls (L0920, L0921). Sign-in valid to 18 Dec 14:37 UTC. End: ONE message to the QA lead.
+
 ## NOW (17 Dec 22:45 UTC) — hand-over proof passes (task #22)
 - h2 cut at 22:05 (old 10000-s limit) at ~215/251: 6 failures — all Staging load/speed (L0920, L0921). Fixes: 2e65f751b (GET retry, gotoReady, load-error handler), 4dcaa139c (reloadPage everywhere, file 14 clearSearch), 20eb2e414 (pace.ts: fixed pauses follow Staging's measured speed, ×1–3).
 - Staging measured 3–8× slower from 22:17. fix5 (pre-pace) failed 3 of 6 at random steps. h3 started 22:05 was stopped (old code); chain5 stopped.
