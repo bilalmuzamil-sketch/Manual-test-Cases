@@ -92,14 +92,23 @@ export async function pick(page: Page, scope: Locator, label: string | RegExp, t
   }
   throw new Error(`could not pick ${option} in ${label}: the field reads ${norm(await f.innerText())}`);
 }
-/** The organization's Counter Sale customer (is_system_default = 1; it may have been renamed). BT_COUNTER_SALE (a name) skips the search. */
+/** The organization's Counter Sale customer (is_system_default = 1; it may have been renamed). BT_COUNTER_SALE (a name) skips the search.
+ *  18 Dec 2026 (hand-over Run 4, 10000638/10005311): the shop's customer list passed 8,000 (every run creates customers) and a scan capped at
+ *  80 pages of 100 never reached it. Now: ask the search for "Counter Sale" first (the usual name), then scan every page with no cap. Found once per worker. */
+let counterSaleHit: { id: string; name: string } | null = null;
 export async function counterSale(s: Session): Promise<{ id: string; name: string }> {
+  if (counterSaleHit) return counterSaleHit;
   const want = process.env.BT_COUNTER_SALE;
-  for (let pg = 1; pg <= 80; pg++) {
-    const r = await call(s, `/api/customers?${want ? 'search=' + encodeURIComponent(want) + '&' : ''}pagination%5BrowsPerPage%5D=100&pagination%5Bpage%5D=${pg}`);
-    const rows: any[] = r.j?.data?.collection || []; const hit = rows.find((c) => Number(c.is_system_default) === 1 || (want && c.name === want));
-    if (hit) return { id: hit.id, name: hit.name }; if (rows.length < 100) break;
-  }
+  const look = async (search: string | null, maxPages: number) => {
+    for (let pg = 1; pg <= maxPages; pg++) {
+      const r = await call(s, `/api/customers?${search ? 'search=' + encodeURIComponent(search) + '&' : ''}pagination%5BrowsPerPage%5D=100&pagination%5Bpage%5D=${pg}`);
+      const rows: any[] = r.j?.data?.collection || []; const hit = rows.find((c) => Number(c.is_system_default) === 1 || (want && c.name === want));
+      if (hit) return { id: String(hit.id), name: String(hit.name) }; if (rows.length < 100) return null;
+    }
+    return null;
+  };
+  counterSaleHit = (want ? await look(want, 5) : null) || await look('Counter Sale', 5) || await look(null, 100000);
+  if (counterSaleHit) return counterSaleHit;
   throw new Error('no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name');
 }
 /** After "Create Invoice" the app opens "New Customer Payment". NEVER close it: closing it (X / Escape) CANCELS the invoice (L0789, run62/s08d.mjs);
