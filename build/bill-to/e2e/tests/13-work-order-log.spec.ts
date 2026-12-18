@@ -10,10 +10,18 @@ import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
 
 async function openLog(q: Page) {   // the page has several ⋮ menus (and a restricted user's page lays them out differently): open each until one offers Audit Log
-  // a work order with no lines opens "New Line" by itself (15 Dec 2026) and it covers the ⋮ menus — close it first
-  const nl = q.locator('.q-dialog:visible').filter({ hasText: 'New Line' }); if (await nl.count()) { await nl.locator('[data-test-id=button_close_dialog]').first().click().catch(() => {}); await q.waitForTimeout(1500); }
-  const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); const n = await dots.count(); let ok = false;
-  for (let i = 0; i < n && !ok; i++) { await dots.nth(i).click().catch(() => {}); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /Audit Log/ }).first(); if (await it.count()) { await it.click(); ok = true; } else { await q.keyboard.press('Escape'); await q.waitForTimeout(400); } }
+  // a work order with no lines opens "New Line" by itself (15 Dec 2026) and it covers the ⋮ menus — close it first.
+  // 18 Dec 2026 (hand-over proof h3-13, Staging median ~1 s): on a slow site the window opens AFTER a one-time check and covers the menus,
+  // so it is waited for (up to 4 s), closed before every ⋮ click, and the round is tried twice.
+  const nl = q.locator('.q-dialog:visible').filter({ hasText: 'New Line' });
+  const closeNL = async (wait: number) => { await nl.first().waitFor({ state: 'visible', timeout: wait }).catch(() => {}); if (await nl.count()) { await nl.locator('[data-test-id=button_close_dialog]').first().click().catch(() => {}); await q.waitForTimeout(1500); } };
+  await closeNL(4000);
+  const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); let ok = false;
+  for (let round = 0; round < 2 && !ok; round++) {
+    if (round) { console.log('openLog: no menu offered Audit Log — closing any window and trying again'); await q.keyboard.press('Escape').catch(() => {}); await closeNL(3000); }
+    const n = await dots.count();
+    for (let i = 0; i < n && !ok; i++) { await closeNL(0); await dots.nth(i).click().catch(() => {}); await q.waitForTimeout(1200); const it = q.locator('.q-menu:visible .q-item').filter({ hasText: /Audit Log/ }).first(); if (await it.count()) { await it.click(); ok = true; } else { await q.keyboard.press('Escape'); await q.waitForTimeout(400); } }
+  }
   expect(ok, 'a menu offers Audit Log').toBeTruthy(); await q.waitForTimeout(3500); return dlg(q); }
 const logRows = (d: ReturnType<typeof dlg>) => d.locator('tbody tr').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim(), links: [...e.querySelectorAll('a')].map((a) => (a as HTMLElement).innerText.trim()) })).filter((r) => r.t));
 async function pickBT(q: Page, name: string) { await woBillTo(q).click(); await q.waitForTimeout(1800); const first = (await menuItems(q))[0]; await woBillTo(q).locator('input').fill(name); await q.waitForTimeout(2500); await q.locator('.q-menu:visible .q-item').filter({ hasText: name }).first().click(); await q.waitForTimeout(2500); return first; }

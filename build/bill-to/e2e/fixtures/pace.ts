@@ -18,5 +18,11 @@ export function attach(page: Page) {
   if (attached.has(page)) return; attached.add(page);
   page.on('requestfinished', (req) => { try { if (!/^api\./.test(new URL(req.url()).host)) return; const t = req.timing(); if (t.responseEnd > 0) record(t.responseEnd); } catch { /* ignore */ } });
   const orig = page.waitForTimeout.bind(page);
-  (page as any).waitForTimeout = (ms: number) => orig(Math.round(ms * factor()));
+  // 18 Dec 2026 (hand-over proof h3-12): a stretched pause after a click outlived a pop-up message (Staging shows them ~5 s): the
+  // 2.5 s pause became 7.5 s and the message was gone before the test looked for it. So only the ORIGINAL pause is fixed; the extra
+  // part ends at once when a pop-up message (.q-notification) is on screen, so the test reads it while it is still there.
+  (page as any).waitForTimeout = async (ms: number) => {
+    const f = factor(); await orig(ms); const extra = Math.round(ms * (f - 1)); if (extra <= 0) return;
+    await page.locator('.q-notification:visible').first().waitFor({ state: 'visible', timeout: extra }).catch(() => {});
+  };
 }

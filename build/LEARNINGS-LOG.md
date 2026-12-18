@@ -2029,3 +2029,12 @@
 - `proof_summary.py` groups parts under their pass (h3/h3b/h3c, headed-07 …) and reads a killed part's line-reporter log: a test counts as passed only when the next test started and no failure block names it; the one running at the kill is left out.
 - #bill-to #handover #playwright #container-restart #rule-150 → L0921
 - (01:05, same night) Staging answered the quick-login with HTTP 502 for a few minutes and a whole part "failed" 84/96 — every one at sign-in. A run where the SIGN-IN was refused is no test result: proof.sh now moves it to proof/void/ and exits 3, and the resumable chain tries that part again after 5 min.
+
+## L0923 — 2026-12-18 — Stretching fixed pauses can hide a pop-up message; a window that opens by itself must be waited for, not checked once
+- **Where:** Bill To hand-over proof h3 (parts h3-12, h3-13), Staging v26.50.3-d33536d, median API answer ~1.0–1.4 s (02:00–02:40 UTC).
+- **h3-12 / 10000803:** the refusal message appeared 0.3 s after Delete (server 400 at 02:15:49.3), but the 2.5 s pause after the click had been
+  stretched by pace.ts to 7.5 s; Staging's pop-up messages last ~5 s, so it was gone when the test looked (02:15:56.8). Measured from trace action
+  times + network. **Fix (fixtures/pace.ts):** the original pause always runs; the EXTRA part ends as soon as a `.q-notification` is on screen.
+- **h3-13 / 10000812:** on the no-Customers-View user's page the empty work order's "New Line" window opened AFTER openLog's one-time check and covered
+  the ⋮ menus (screenshot test-failed-2). **Fix (tests/13 openLog):** wait up to 4 s for it, close it before every ⋮ click, try the round twice (logs it).
+- **General:** any slowness aid that lengthens pauses must not outlast short-lived screen elements; anything the app opens by itself is waited for.
