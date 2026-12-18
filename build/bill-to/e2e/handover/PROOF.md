@@ -1,11 +1,11 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 09:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12, headed-13, headed-14, headed-15, headed-16, headed-17, headed-18, headed-19, headed-20, headed-22). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 09:35 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12, headed-13, headed-14, headed-15, headed-16, headed-17, headed-18, headed-19, headed-20, headed-22, headed-23). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
 - **h3**: 2 failed, 232 passed
-- **headed**: 8 failed, 223 passed, 9 timedOut
+- **headed**: 8 failed, 234 passed, 9 timedOut
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -41,10 +41,10 @@ Updated 2026-12-18 09:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000811 · Plain Change Customer on a self-billed work order logs only the customer change @c10000811 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
 | 10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812 | 13-work-order-log.spec.ts | passed | passed | failed | timedOut | - | - | - | - | - | - | Error: a menu offers Audit Log |
 | 10000813 · The asset Work Orders tab lists every owner work orders at this location @c10000813 | 14-asset-work-orders-tab.spec.ts | failed | failed | passed | passed | - | passed | passed | passed | passed | passed | Error: expect(received).toContain(expected) // indexOf |
-| 10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
-| 10000827 · No Charge hides the Bill To, and converting back drops the picked payer @c10000827 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
-| 10000828 · Converting a No Charge work order back to billable starts from the default @c10000828 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
-| 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| 10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826 | 23-internal-and-no-charge.spec.ts | failed | - | passed | passed | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| 10000827 · No Charge hides the Bill To, and converting back drops the picked payer @c10000827 | 23-internal-and-no-charge.spec.ts | failed | - | passed | passed | - | failed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| 10000828 · Converting a No Charge work order back to billable starts from the default @c10000828 | 23-internal-and-no-charge.spec.ts | failed | - | passed | passed | - | failed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | 23-internal-and-no-charge.spec.ts | failed | - | passed | passed | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000873 · The payer balance matches on its Invoices tab, A/R Aging and statement @c10000873 | 20-totals-and-balances.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: create customer BT-TOT-1 Branch 73482: HTTP 401 {"errors":[{"error":"session_expired"}]} |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | 08-documents-address-row.spec.ts | failed | - | - | - | - | - | - | - | - | - | see log |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest74586 is listed |
@@ -196,12 +196,12 @@ Updated 2026-12-18 09:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000823 · The Customer filter resets when another asset is opened @c10000823 | passed 48 | passed 0 | passed 59 | passed 60 | - | - | - | - | - | - |
 | 10000824 · Adding Imported to the Status filter disables and clears the Customer filter @c10000824 | passed 37 | passed 0 | passed 49 | passed 53 | - | - | - | - | - | - |
 | 10000825 · The Bill To column shows even before the rows that bill someone else load @c10000825 | passed 120 | passed 0 | passed 124 | passed 119 | - | - | - | - | - | - |
-| 10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826 | failed 48 | - | passed 32 | - | - | failed 77 | passed 32 | passed 33 | - | - |
-| 10000827 · No Charge hides the Bill To, and converting back drops the picked payer @c10000827 | failed 54 | - | passed 67 | - | - | failed 87 | passed 58 | - | - | - |
-| 10000828 · Converting a No Charge work order back to billable starts from the default @c10000828 | failed 57 | - | passed 68 | - | - | failed 88 | passed 59 | - | - | - |
-| 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | failed 61 | - | passed 59 | - | - | failed 91 | passed 47 | passed 48 | - | - |
-| 10000830 · An internal customer is never offered in the Bill To list @c10000830 | passed 18 | - | passed 21 | - | - | - | - | - | - | - |
-| 10000831 · Billing a payer does not make a billable work order internal @c10000831 | passed 27 | - | passed 38 | - | - | - | - | - | - | - |
+| 10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826 | failed 48 | - | passed 32 | passed 33 | - | failed 77 | passed 32 | passed 33 | - | - |
+| 10000827 · No Charge hides the Bill To, and converting back drops the picked payer @c10000827 | failed 54 | - | passed 67 | passed 63 | - | failed 87 | passed 58 | - | - | - |
+| 10000828 · Converting a No Charge work order back to billable starts from the default @c10000828 | failed 57 | - | passed 68 | passed 67 | - | failed 88 | passed 59 | - | - | - |
+| 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | failed 61 | - | passed 59 | passed 48 | - | failed 91 | passed 47 | passed 48 | - | - |
+| 10000830 · An internal customer is never offered in the Bill To list @c10000830 | passed 18 | - | passed 21 | passed 22 | - | - | - | - | - | - |
+| 10000831 · Billing a payer does not make a billable work order internal @c10000831 | passed 27 | - | passed 38 | passed 38 | - | - | - | - | - | - |
 | 10000848 · A bill-to invoice reaches AccountingHub and its AR aging under the payer @c10000848 | passed 97 | passed 0 | passed 143 | passed 121 | - | - | - | - | - | - |
 | 10000850 · Reverse keeps the AccountingHub reversal and the new invoice arrives as new @c10000850 | passed 168 | passed 0 | passed 248 | passed 241 | - | - | - | - | - | - |
 | 10000851 · A deposit, invoice and payment reach AccountingHub under the payer's account @c10000851 | passed 117 | passed 0 | passed 189 | passed 160 | - | - | - | - | - | - |
@@ -257,7 +257,7 @@ Updated 2026-12-18 09:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184 | passed 165 | failed 0 | passed 230 | passed 220 | - | - | - | - | failed 212 | passed 313 |
 | 10005185 · A payer with a contact gets the contact refusal before Delete Customer @c10005185 | passed 39 | passed 0 | passed 102 | passed 84 | - | - | - | - | - | - |
 | 10005186 · Change Customer to a customer with a default adds a Bill To changed entry @c10005186 | passed 32 | passed 0 | passed 68 | timedOut 240 | - | - | - | - | - | - |
-| 10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187 | passed 18 | - | passed 51 | - | - | - | - | - | - | - |
+| 10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187 | passed 18 | - | passed 51 | passed 51 | - | - | - | - | - | - |
 | 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | passed 137 | passed 126 | - | - | - | - | - | - |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | passed 0 | passed 0 | passed 0 | failed 46 | - | - | - | - | - | - |
 | 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | passed 0 | passed 0 | passed 0 | failed 45 | - | - | - | - | - | - |
@@ -302,13 +302,13 @@ Updated 2026-12-18 09:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005481 · Reverse with a deposit and a payment applied shows the paid warning and opens the payer Payments @c10005481 | passed 36 | passed 0 | passed 75 | passed 45 | - | - | - | - | - | - |
 | 10005909 · Deleting the payment that applied a deposit keeps the deposit on the payer @c10005909 | passed 151 | passed 0 | passed 201 | passed 224 | - | - | - | - | - | - |
 | 10005910 · Delete Customer names the first three dependents A to Z and how many more @c10005910 | passed 25 | passed 0 | passed 91 | passed 91 | - | - | - | - | - | - |
-| 10005911 · Making a payer internal is refused while it is another customer's default @c10005911 | passed 26 | - | passed 91 | - | - | - | - | - | - | - |
-| 10005912 · Making a payer internal is refused while it bills an open work order @c10005912 | passed 28 | - | passed 58 | - | - | - | - | - | - | - |
+| 10005911 · Making a payer internal is refused while it is another customer's default @c10005911 | passed 26 | - | passed 91 | passed 90 | - | - | - | - | - | - |
+| 10005912 · Making a payer internal is refused while it bills an open work order @c10005912 | passed 28 | - | passed 58 | passed 59 | - | - | - | - | - | - |
 | 10005913 · Putting a payer on Credit Hold in Edit Customer shows no warning @c10005913 | passed 0 | passed 0 | passed 0 | passed 61 | - | - | - | - | - | - |
 | 10005914 · Moving a payer to Credit Hold with Move Customers shows no warning @c10005914 | passed 0 | passed 0 | passed 0 | passed 51 | - | - | - | - | - | - |
 | 10005922 · Delete Customer names all three dependents A to Z @c10005922 | passed 20 | passed 0 | passed 86 | passed 87 | - | - | - | - | - | - |
-| 10005923 · Making a payer internal is refused while it bills an open part sale @c10005923 | passed 25 | - | passed 56 | - | - | - | - | - | - | - |
-| 10005924 · A payer billed only on an invoiced work order can be made internal @c10005924 | passed 33 | - | passed 64 | - | - | - | - | - | - | - |
+| 10005923 · Making a payer internal is refused while it bills an open part sale @c10005923 | passed 25 | - | passed 56 | passed 58 | - | - | - | - | - | - |
+| 10005924 · A payer billed only on an invoiced work order can be made internal @c10005924 | passed 33 | - | passed 64 | passed 73 | - | - | - | - | - | - |
 | 10005939 · New Work Order credit prompt (self-hold) @c10005939 | passed 0 | passed 0 | passed 0 | passed 24 | - | - | - | - | - | - |
 | 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | passed 0 | passed 0 | passed 0 | failed 41 | - | - | - | - | - | - |
 | 10005941 · New Work Order credit prompt (self-over) @c10005941 | passed 0 | passed 0 | passed 0 | passed 46 | - | - | - | - | - | - |
