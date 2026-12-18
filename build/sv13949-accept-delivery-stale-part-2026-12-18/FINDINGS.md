@@ -44,3 +44,13 @@ as a fill, so a box drawn INSIDE the grey Part Number field passed; `annotate_ex
 (page backgrounds ~250 stay blank); the picture was redrawn with the box around the whole field.
 
 Test data left in place (no cleanup per ruling): ZZ49*/ZZ13949* parts and POs on staging US Location and production Truck Hill 1.
+
+## Posted (18 Dec 2026)
+Comment **84013** (OVERALL QA STATUS: PASSED, 5 of 5). Pre-post gate 11:29:50Z: staging v26.50.3-4c1633a / production
+v26.50.3-108db2b, both unchanged since the runs; ticket still TESTING STAGE with 1 comment; QA Assignee empty. Read back:
+first line PASSED, 2 attachments 66329 (before-after, 416119 B) + 66330 (step, 72206 B) in that order, 5 table rows; no
+technical section, no recording (QA lead's batch defaults). Then label QAcomplete, QA Assignee Bilal Muzamil,
+transition 9 → Ready for Production (re-read: all three confirmed).
+Learning check: playbook §BM (PO line edit keeps the old part link; create order needs `part_id`; receive button label;
+inventory delete; core not in picker), lessons row (verify the seeded state before trusting a "no bug" result), and the
+annotate_exact 242-grey fix.
