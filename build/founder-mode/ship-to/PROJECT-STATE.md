@@ -138,3 +138,13 @@ not shared yet).
 - New: C10006557 "Picking a saved address right after editing it uses the edited address" (folder 10000175; held on question 33, added to the
   question page 18 Dec). Readiness 0 hard problems; `timing_coverage_check.py` PASS (6 timing cases). Run 70 419 -> 420, union only, none lost.
 - `TECH-PLAN-RISK-MAP.json` line 1240 recorded as agreed; `PATH-MAP.md` S5-R9 row now names C10006557. Files and Rule 142 photos: `s5r9-2026-12-18/`.
+
+## 18 Dec 2026 (evening): PRD v30 (Chris Ward's review answers Q7-Q9) — named set written
+- Sources: review sheet D96vmL5PwxUjYoHpeFc8CP revision 12 (Q1-Q9 answered, text fixes 1-5, "What stays the same"); PRD v30 (18 Dec, 4 changes:
+  S8-R5, S12-R4 export shift and search, S13-R3 wording, release-day list). Findings: `currency-v30-2026-12-18/FINDINGS-2026-12-18.md`.
+- QA lead: "Named set (Recommended)", state check "Requirements only (Recommended)", "No, case writing only (Recommended)".
+- Rewritten top to bottom: C10005758 v2 (export: Ship To after Customer, then Labor Total; run 70 entry repointed, no result).
+- New: C10006560 (S8-R5 split with a hand-picked tax takes the Ship To tax), C10006561 (S12-R4 report search ignores the Ship To; labels
+  "Search"/"Type to search", "No record matches the search ..." from ShopView 9bacf397), C10006562 (S10-R7 invoiced work order unchanged when its
+  saved address is deleted; the review found the build marks such jobs as changed).
+- Run 70: 420 -> 423, union only, none lost; folder note re-stamped 12/18/2026. Questions 30-33 on the Ship To question page still unanswered.
