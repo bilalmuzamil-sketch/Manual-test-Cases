@@ -1,0 +1,19 @@
+45c45,46
+< - The Sales Tax report's invoice list and its export gain a "Ship To" column after Customer, blank on every invoice (Story 12).
+---
+> - The Sales Tax report's invoice list and its export gain a "Ship To" column after Customer, blank on every invoice. In the export, every column from Labor Total on moves one place right (Story 12).
+> - The Print Work Order header keeps each label on one line and wraps long values beside it, on every work order, with or without a Ship To (S11-R9).
+437c438
+< - **S8-R5:** Splitting a work order, splitting a part sale, or reopening a paid work order onto a new one copies the parent's Ship To and its tax; no default applies. If that tax was deleted since, the new document has no Ship To tax and its tax falls back as in S9-R3, with no message and no extra Work Order Log entry.
+---
+> - **S8-R5:** Splitting a work order, splitting a part sale, or reopening a paid work order onto a new one copies the parent's Ship To and its tax; no default applies. If that tax was deleted since, the new document has no Ship To tax and its tax falls back as in S9-R3, with no message and no extra Work Order Log entry. A tax picked by hand on the parent is not copied, as today: the new document takes the copied Ship To's tax.
+573c574
+< - **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable. The list keeps its rows as today: invoice rows, and the row for an earlier invoice with a credit applied or reversed in the period. That credit row shows a blank Ship To.
+---
+> - **S12-R4:** The Sales Tax report's invoice list and its export gain a "Ship To" column right after Customer: "\[City\], \[State/Province full name\]" of the invoice's Ship To (e.g. "Kelowna, British Columbia"), blank when it has none, sortable. The list keeps its rows as today: invoice rows, and the row for an earlier invoice with a credit applied or reversed in the period. That credit row shows a blank Ship To. In the export, every column from Labor Total on moves one place right. The report's search still finds invoices by invoice number and customer name only; it does not search the Ship To.
+600c601
+< - **S13-R3:** The tax code and tax amount sent are exactly what ShopView sends without a Ship To; the shipping address never changes ShopView's tax.
+---
+> - **S13-R3:** The tax code and tax amount sent are the invoice's own tax, worked out by ShopView as in Story 9; the shipping address never changes ShopView's tax.
+701a703
+> | 2026-12-18 | Chris Ward | S8-R5: a tax picked by hand on the parent is not copied; the new document takes the copied Ship To's tax. S12-R4: in the export every column from Labor Total on moves one place right; the report search does not search the Ship To. S13-R3: the tax sent is the invoice's own tax, worked out as in Story 9. Release day list: export column shift and the Print Work Order header added. v30. | QA questions (Bilal), 2026-12-18. Chris ruling. No build change. |
