@@ -2075,3 +2075,7 @@
 - **L0925 addendum 4 (07:35):** Staging: a PHPSESSID alone answers 401 `sso_required` (GET /api/auth/me/fe-permissions; with sv_sso_session added: 200) —
   EVERY call needs the Google-session cookie, so nothing outlives its end; only signing OUT and in again at the site gives a later end. Values sent
   without names: compare each with the saved ones before using any (the sv_sso_session was the same one again).
+- **L0925 addendum 5 (07:36):** Staging's Google-session code has a FIXED end (~24 h from when it was made); signing out of the app and in again hands back
+  the SAME code (QA lead tested it repeatedly). A new code before the old one ends: sign in from a PRIVATE (Incognito) window — worked 18 Dec 07:3x
+  (new code, end 19 Dec 07:33 UTC). Check a cookie without disturbing a running job: GET /api/auth/me/fe-permissions with only sv_sso_session →
+  `not_authenticated` = Google gate passed (code alive); `sso_required` = code dead. (A quick-login to check would end the running job's session.)
