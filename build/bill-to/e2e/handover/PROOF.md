@@ -1,11 +1,11 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
 - **h3**: 2 failed, 232 passed
-- **headed**: 3 failed, 11 passed
+- **headed**: 5 failed, 19 passed
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -13,11 +13,12 @@ Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 - **fix5**: 3 failed, 2 passed, 1 timedOut
 - **fix6**: 6 passed
 
-## Failed in at least one pass (29)
+## Failed in at least one pass (31)
 
 | Test | File | h1 | h2 | h3 | headed | fix1 | fix2 | fix3 | fix4 | fix5 | fix6 | First error |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 10000638 · The Counter Sale customer's page offers no way to set Bill Invoices To @c10000638 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
+| 10000655 · Neither customer window offers Counter Sale in Bill Invoices To @c10000655 | 02-bill-invoices-to-in-customer-windows.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10000682 · In history mode the Bill To is read-only with no lock message @c10000682 | 03-bill-to-on-job-customer-card.spec.ts | failed | passed | passed | - | passed | - | - | - | - | - | see log |
 | 10000689 · A new Bill To clears a payer contact as Authorizer but keeps the customer contact @c10000689 | 04-authorizer-list.spec.ts | failed | passed | passed | - | passed | - | passed | - | - | - | see log |
 | 10000727 · Invoiced work order: reverse, Change Customer, invoice again (S6-16) @c10000727 | 06-change-customer.spec.ts | failed | passed | passed | - | passed | - | - | - | - | - | see log |
@@ -44,6 +45,7 @@ Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
 | 10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184 | 20-totals-and-balances.spec.ts | passed | failed | passed | - | - | - | - | - | failed | passed | see log |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
+| 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | 02-bill-invoices-to-in-customer-windows.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10005341 · Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer @c10005341 | 10-receivables.spec.ts | passed | failed | passed | - | - | - | - | - | failed | passed | see log |
 | 10005349 · A work order created through the Public API starts billed to the saved default @c10005349 | 19-public-api.spec.ts | skipped | passed | passed | - | - | failed | failed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 
@@ -62,14 +64,14 @@ Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000637 · Without Customers Create & Edit the Bill Invoices To line shows without Change @c10000637 | passed 0 | passed 0 | passed 0 | passed 8 | - | - | - | - | - | - |
 | 10000638 · The Counter Sale customer's page offers no way to set Bill Invoices To @c10000638 | passed 0 | passed 0 | passed 0 | failed 44 | - | - | - | - | - | - |
 | 10000641 · A new work order bills the payer, not the payer's own default (one hop) @c10000641 | passed 0 | passed 0 | passed 0 | passed 46 | - | - | - | - | - | - |
-| 10000642 · New Customer offers Bill Invoices To and saves the pick with the window Save @c10000642 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000644 · Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save @c10000644 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000649 · New Customer hides an empty Address 2 behind a + and the x clears and hides it @c10000649 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000650 · Removing Address 2 in Edit Customer saves nothing until Save @c10000650 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000652 · Edit Customer shows Address 2 when only Address 2 holds a value @c10000652 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000653 · Without AP/AR Data access New Customer has no Bill Invoices To field @c10000653 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000654 · Without AP/AR Data access Edit Customer hides the field and keeps the default @c10000654 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000655 · Neither customer window offers Counter Sale in Bill Invoices To @c10000655 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10000642 · New Customer offers Bill Invoices To and saves the pick with the window Save @c10000642 | passed 0 | passed 0 | passed 0 | passed 79 | - | - | - | - | - | - |
+| 10000644 · Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save @c10000644 | passed 0 | passed 0 | passed 0 | passed 69 | - | - | - | - | - | - |
+| 10000649 · New Customer hides an empty Address 2 behind a + and the x clears and hides it @c10000649 | passed 0 | passed 0 | passed 0 | passed 11 | - | - | - | - | - | - |
+| 10000650 · Removing Address 2 in Edit Customer saves nothing until Save @c10000650 | passed 0 | passed 0 | passed 0 | passed 54 | - | - | - | - | - | - |
+| 10000652 · Edit Customer shows Address 2 when only Address 2 holds a value @c10000652 | passed 0 | passed 0 | passed 0 | passed 40 | - | - | - | - | - | - |
+| 10000653 · Without AP/AR Data access New Customer has no Bill Invoices To field @c10000653 | passed 0 | passed 0 | passed 0 | passed 28 | - | - | - | - | - | - |
+| 10000654 · Without AP/AR Data access Edit Customer hides the field and keeps the default @c10000654 | passed 0 | passed 0 | passed 0 | passed 43 | - | - | - | - | - | - |
+| 10000655 · Neither customer window offers Counter Sale in Bill Invoices To @c10000655 | passed 0 | passed 0 | passed 0 | failed 45 | - | - | - | - | - | - |
 | 10000657 · Work order Bill To saves a picked payer at once and resets with this customer @c10000657 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000658 · Part sale Bill To saves a picked payer at once and resets with this customer @c10000658 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000659 · A work order billed to someone else shows the payer name in Bill To @c10000659 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
@@ -219,7 +221,7 @@ Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000926 · Modern prints no Remit Payment To box when the location's Remit To is "To this address" (text) @c10000926 | - | - | - | - | passed 123 | - | - | - | - | - |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | failed 0 | - | - | - | - | - | - | - | - | - |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | passed 0 | passed 0 | passed 0 | failed 114 | - | - | - | - | - | - |
-| 10001729 · New Customer: fields stay put when Address 2 or the list opens @c10001729 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10001729 · New Customer: fields stay put when Address 2 or the list opens @c10001729 | passed 0 | passed 0 | passed 0 | passed 36 | - | - | - | - | - | - |
 | 10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast @c10001733 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10001735 · The Credit Hold banner keeps long or unusual payer names inside it @c10001735 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast @c10001737 | passed 128 | passed 0 | passed 211 | - | - | - | - | - | - | - |
@@ -247,7 +249,7 @@ Updated 2026-12-18 04:03 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187 | passed 18 | - | passed 51 | - | - | - | - | - | - | - |
 | 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | passed 137 | - | - | - | - | - | - | - |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | passed 0 | passed 0 | passed 0 | failed 46 | - | - | - | - | - | - |
-| 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | passed 0 | passed 0 | passed 0 | failed 45 | - | - | - | - | - | - |
 | 10005313 · The current Bill To keeps its A to Z place in the Bill To list @c10005313 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005315 · As a user without the right (nosfd) the Invoiced toast shows only Close @c10005315 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005316 · As a user without the right (noaparcust) the deposit toast shows only Close @c10005316 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
