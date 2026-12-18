@@ -1,6 +1,8 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
 ## NOW (18 Dec 13:42 UTC)
+- 15:20 UTC: QA lead sent a NEW Staging sign-in (differs from the saved one; sso-only GET → 401 not_authenticated = alive). Saved to /tmp/qa-cookies/staging-sso.txt (old kept as staging-sso.prev-*.txt). Its end is not in bare values: staging-sso.expires set to an ESTIMATE 19 Dec 14:19 UTC (made ≤1 h before he sent it; fixed ~24 h life). The h4 parts finished 15:07; proof_repair round 1 started 15:07 (headed2-01 first).
+
 - 13:37 commit c54344c74 changed SHARED code (fixtures/test.ts signInAgain, after h4-13 10005342 lost the sign-in on switch-back) — proved by tests/zz-guard-check.spec.ts (BT_ONEOFFS=1). Every READY count resets: all files need a headed + headless part started after 13:37; proof_repair.sh rounds do this after the chain.
 - 13:39 AFTER ANY WORKER RESTART: the old chain keeps a dead proxy port (L0925 add. 11) — kill it and relaunch from a fresh shell: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`. Relaunched 13:39 (h3-08 first, then h4-14…23, then proof_repair).
 - h4-14 went VOID at 13:33 (this container's relay died on a worker restart: "relay: connect ECONNREFUSED 127.0.0.1"), retried by the chain after 13:38. Self-test 41/4 before and after (the 4 are unrelated, pre-existing).
