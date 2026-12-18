@@ -16,3 +16,9 @@ Location US Location (41369a91), customer BT-S10-10 Original 73506, picker targe
 | 8 connection lost right after save | S4-46266/67/68 + S4-46279 | "…connection was lost before the work order could be reloaded." no invoice; Bill To 10 Trucking. 4/4 PASS |
 Final state of every work order: ev/final-state.txt. Before (staging 4c1633a, same steps, no invoice no message): exhibit from this morning's pass (build/sv14445-fix-qa-2026-12-18/ev/SV-14445_before-staging.png).
 Annotation check: 3 marks (Continue spinner, CUSTOMER, BILL TO), 3 review crops viewed full size; messages shown as measured toast crops from 2800-px-wide runs (no text sliced).
+
+## Posting (18 Dec 2026)
+- Pre-post gate: staging marker re-read v26.50.3-f5bc1a7 (15:13:50 GMT) unchanged; ticket re-read (Merged to Staging, no new comments); every figure from final-state.txt / matrix.log; 2 new pictures uploaded as attachments + this morning's before picture reused; voice scan clean; no technical section.
+- Comment **84151** posted, read back: verdict first, 3 pictures, 8 rows. Ready-made work order for the steps: S4-46287 (not invoiced).
+- Transitions: Merged to Staging → TESTING STAGE (14) → Ready for Production (9). QAcomplete label already present; QA Assignee Bilal already set.
+- Learning: from "Merged to Staging" the only route on is TESTING STAGE; race.mjs `pickfirstnormal` mode added (pick Bill To at normal speed, wait for Create Invoice to be enabled).
