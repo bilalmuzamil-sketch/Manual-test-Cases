@@ -2064,3 +2064,7 @@
 - **L0925 addendum (04:40):** 10000694 (phone, headed-04): the empty work order's "New Line" window popped at 04:34:52 (handler closed it) and AGAIN after the
   details toggle; the locator handler had `times: 1`, so the second pop covered the Authorizer field for 60 s. fixtures/ui.ts openJob: handler now unlimited
   (stopAutoNewLine still removes it for tests that open New Line on purpose). Shared change ⇒ headed parts started before 04:39 are re-run by proof_repair.sh.
+- **L0925 addendum 2 (06:03):** 10005940 (headed-07): the locator handler clicked "New Line"'s close button ~0.1 s after the window appeared (trace:
+  found 1542974, click done 1543073), while Quasar was still sliding it in — the click was ignored and the window stayed 20 s. A window that opens by
+  itself must be allowed to FINISH opening before it is closed, and the close must be CHECKED (hidden) and retried: fixtures/ui.ts closeNewLine()
+  (700 ms settle, click, wait hidden 3 s, 4 tries), used by openJob's handler and tests/13 openLog. Commit 580726128 (shared ⇒ reset; repair rounds re-prove).
