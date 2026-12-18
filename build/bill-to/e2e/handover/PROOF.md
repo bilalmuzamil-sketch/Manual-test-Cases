@@ -1,11 +1,11 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 06:24 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
 - **h3**: 2 failed, 232 passed
-- **headed**: 7 failed, 122 passed
+- **headed**: 7 failed, 139 passed
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -25,12 +25,12 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000727 · Invoiced work order: reverse, Change Customer, invoice again (S6-16) @c10000727 | 06-change-customer.spec.ts | failed | passed | passed | passed | passed | - | - | - | - | - | see log |
 | 10000728 · Invoiced work order: reverse, Change Customer, invoice again (S6-6) @c10000728 | 06-change-customer.spec.ts | passed | failed | passed | passed | - | - | - | - | timedOut | passed | see log |
 | 10000732 · Changing the Bill To does not change the work order total @c10000732 | 07-invoicing-to-the-bill-to.spec.ts | passed | failed | passed | passed | - | - | - | - | failed | passed | see log |
-| 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
-| 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
-| 10000762 · A part sale invoice with a vehicle prints Customer, Bill To and Remit boxes (text) @c10000762 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
-| 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
-| 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
-| 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
+| 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
+| 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
+| 10000762 · A part sale invoice with a vehicle prints Customer, Bill To and Remit boxes (text) @c10000762 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
+| 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
+| 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
+| 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
 | 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | 09-invoice-email.spec.ts | failed | passed | passed | - | passed | - | - | - | - | - | see log |
 | 10000786 · Reverse removes the invoice and reopens the work order to Complete @c10000786 | 11-reverse-and-invoice-again.spec.ts | failed | passed | passed | - | - | passed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793 | 11-reverse-and-invoice-again.spec.ts | passed | failed | passed | - | - | - | - | - | passed | passed | see log |
@@ -43,7 +43,7 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | 08-documents-address-row.spec.ts | failed | - | - | - | - | - | - | - | - | - | see log |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest74586 is listed |
-| 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | 08-documents-address-row.spec.ts | failed | - | - | - | passed | - | - | - | - | - | see log |
+| 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
 | 10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184 | 20-totals-and-balances.spec.ts | passed | failed | passed | - | - | - | - | - | failed | passed | see log |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | 02-bill-invoices-to-in-customer-windows.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
@@ -142,13 +142,13 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000750 · New Work Order credit prompt (payer-hold) @c10000750 | passed 0 | passed 0 | passed 0 | passed 28 | - | - | - | - | - | - |
 | 10000751 · The modern invoice Bill To block prints the payer name, address and phone @c10000751 | passed 0 | passed 0 | passed 0 | passed 89 | - | - | - | - | - | - |
 | 10000752 · A self-billed invoice keeps the phone it was created with @c10000752 | passed 0 | passed 0 | passed 0 | passed 127 | - | - | - | - | - | - |
-| 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | failed 0 | - | - | - | passed 35 | - | - | - | - | - |
-| 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | failed 0 | - | - | - | passed 25 | - | - | - | - | - |
-| 10000758 · The Customer block drops missing address parts and prints the name alone (text) @c10000758 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10000762 · A part sale invoice with a vehicle prints Customer, Bill To and Remit boxes (text) @c10000762 | failed 0 | - | - | - | passed 30 | - | - | - | - | - |
-| 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | failed 0 | - | - | - | passed 29 | - | - | - | - | - |
-| 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | failed 0 | - | - | - | passed 79 | - | - | - | - | - |
-| 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | failed 0 | - | - | - | passed 63 | - | - | - | - | - |
+| 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | failed 0 | - | - | passed 37 | passed 35 | - | - | - | - | - |
+| 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | failed 0 | - | - | passed 27 | passed 25 | - | - | - | - | - |
+| 10000758 · The Customer block drops missing address parts and prints the name alone (text) @c10000758 | passed 0 | - | - | passed 114 | - | - | - | - | - | - |
+| 10000762 · A part sale invoice with a vehicle prints Customer, Bill To and Remit boxes (text) @c10000762 | failed 0 | - | - | passed 43 | passed 30 | - | - | - | - | - |
+| 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | failed 0 | - | - | passed 35 | passed 29 | - | - | - | - | - |
+| 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | failed 0 | - | - | passed 87 | passed 79 | - | - | - | - | - |
+| 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | failed 0 | - | - | passed 74 | passed 63 | - | - | - | - | - |
 | 10000768 · The send window and a Billing contact with an email @c10000768 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000769 · With no Billing contact the first Bill To contact A to Z with an email is ticked @c10000769 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | failed 0 | passed 0 | passed 0 | - | passed 38 | - | - | - | - | - |
@@ -220,7 +220,7 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000889 · A self-billed work order invoices with one Bill To block and the same totals @c10000889 | passed 53 | - | passed 73 | - | - | - | - | - | - | - |
 | 10000904 · At phone width the customer page shows Bill Invoices To, Change and Pays for @c10000904 | passed 0 | passed 0 | passed 0 | passed 71 | - | - | - | - | - | - |
 | 10000922 · New Work Order credit prompt (payer-over) @c10000922 | passed 0 | passed 0 | passed 0 | passed 32 | - | - | - | - | - | - |
-| 10000926 · Modern prints no Remit Payment To box when the location's Remit To is "To this address" (text) @c10000926 | - | - | - | - | passed 123 | - | - | - | - | - |
+| 10000926 · Modern prints no Remit Payment To box when the location's Remit To is "To this address" (text) @c10000926 | - | - | - | passed 181 | passed 123 | - | - | - | - | - |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | failed 0 | - | - | - | - | - | - | - | - | - |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | passed 0 | passed 0 | passed 0 | failed 114 | - | - | - | - | - | - |
 | 10001729 · New Customer: fields stay put when Address 2 or the list opens @c10001729 | passed 0 | passed 0 | passed 0 | passed 36 | - | - | - | - | - | - |
@@ -232,13 +232,13 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741 | passed 32 | passed 0 | passed 73 | - | - | - | - | - | - | - |
 | 10001742 · Design: Long names stay in their asset tab cells and nothing moves sideways @c10001742 | passed 36 | passed 0 | passed 50 | - | - | - | - | - | - | - |
 | 10001756 · Invoice CSV export keeps long and unusual customer names whole in their cells @c10001756 | passed 33 | passed 0 | passed 34 | - | - | - | - | - | - | - |
-| 10001759 · An invoice keeps its saved customer name and address after a rename (text) @c10001759 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | failed 0 | - | - | - | passed 94 | - | - | - | - | - |
+| 10001759 · An invoice keeps its saved customer name and address after a rename (text) @c10001759 | passed 0 | - | - | passed 156 | - | - | - | - | - | - |
+| 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | failed 0 | - | - | passed 119 | passed 94 | - | - | - | - | - |
 | 10005171 · On a part sale, Authorizer lists the customer then the payer contacts @c10005171 | passed 0 | passed 0 | passed 0 | passed 37 | - | - | - | - | - | - |
 | 10005172 · A Bill To contact saved as Authorizer prints as the authorizer on the invoice @c10005172 | passed 0 | passed 0 | passed 0 | passed 66 | - | - | - | - | - | - |
 | 10005173 · With a deposit held, a contact-only Change Customer goes through @c10005173 | passed 0 | passed 0 | passed 0 | passed 42 | - | - | - | - | - | - |
 | 10005174 · Change Customer on a part sale moves a default Bill To to the new default @c10005174 | passed 0 | passed 0 | passed 0 | passed 37 | - | - | - | - | - | - |
-| 10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175 | passed 0 | - | - | - | - | - | - | - | - | - |
+| 10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175 | passed 0 | - | - | passed 151 | - | - | - | - | - | - |
 | 10005177 · The send window and a Billing contact without an email @c10005177 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005178 · A part sale invoice send window ticks the Bill To first contact A to Z @c10005178 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005179 · The send window never shows the customer contacts while it loads @c10005179 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
@@ -269,12 +269,12 @@ Updated 2026-12-18 06:01 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005330 · Create Invoice on an old page invoices the work order current customer @c10005330 | passed 0 | passed 0 | passed 0 | passed 92 | - | - | - | - | - | - |
 | 10005331 · Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer @c10005331 | passed 0 | passed 0 | passed 0 | passed 120 | - | - | - | - | - | - |
 | 10005332 · The asset Invoices tab names the customer the work was for, not the payer @c10005332 | passed 30 | passed 0 | passed 30 | - | - | - | - | - | - | - |
-| 10005333 · Legacy invoice billed to someone else prints Customer, Bill To, Remit (text) @c10005333 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10005334 · Legacy estimate billed to someone else prints Customer, Bill To, Remit (text) @c10005334 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10005335 · An estimate Customer block shows the customer current address (text) @c10005335 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10005336 · Legacy part sale invoice with a vehicle prints the three address blocks (text) @c10005336 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10005337 · Legacy part sale invoice without a vehicle prints the three address blocks (text) @c10005337 | passed 0 | - | - | - | - | - | - | - | - | - |
-| 10005338 · On legacy a Customer block moves no existing block and Remit stays in place (text) @c10005338 | passed 0 | - | - | - | - | - | - | - | - | - |
+| 10005333 · Legacy invoice billed to someone else prints Customer, Bill To, Remit (text) @c10005333 | passed 0 | - | - | passed 39 | - | - | - | - | - | - |
+| 10005334 · Legacy estimate billed to someone else prints Customer, Bill To, Remit (text) @c10005334 | passed 0 | - | - | passed 33 | - | - | - | - | - | - |
+| 10005335 · An estimate Customer block shows the customer current address (text) @c10005335 | passed 0 | - | - | passed 92 | - | - | - | - | - | - |
+| 10005336 · Legacy part sale invoice with a vehicle prints the three address blocks (text) @c10005336 | passed 0 | - | - | passed 37 | - | - | - | - | - | - |
+| 10005337 · Legacy part sale invoice without a vehicle prints the three address blocks (text) @c10005337 | passed 0 | - | - | passed 32 | - | - | - | - | - | - |
+| 10005338 · On legacy a Customer block moves no existing block and Remit stays in place (text) @c10005338 | passed 0 | - | - | passed 75 | - | - | - | - | - | - |
 | 10005340 · Reverse removes an invoice whose credit was never used, and voids the credit @c10005340 | passed 84 | passed 0 | passed 171 | - | - | - | - | - | - | - |
 | 10005341 · Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer @c10005341 | passed 150 | failed 0 | passed 252 | - | - | - | - | - | failed 173 | passed 319 |
 | 10005342 · Picking the current Bill To again adds no Bill To changed entry @c10005342 | passed 39 | passed 0 | passed 67 | - | - | - | - | - | - | - |
