@@ -2028,3 +2028,4 @@
 - Resume a cut pass from the FILE of its last `[n/N]` line (`proof.sh h3b - tests/07- …`). The headed pass and h4 now run one file per part (`proof-chain-resumable.sh`), skipping parts whose JSON exists — re-launching the same script after a restart carries on.
 - `proof_summary.py` groups parts under their pass (h3/h3b/h3c, headed-07 …) and reads a killed part's line-reporter log: a test counts as passed only when the next test started and no failure block names it; the one running at the kill is left out.
 - #bill-to #handover #playwright #container-restart #rule-150 → L0921
+- (01:05, same night) Staging answered the quick-login with HTTP 502 for a few minutes and a whole part "failed" 84/96 — every one at sign-in. A run where the SIGN-IN was refused is no test result: proof.sh now moves it to proof/void/ and exits 3, and the resumable chain tries that part again after 5 min.

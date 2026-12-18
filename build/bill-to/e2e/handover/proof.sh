@@ -14,5 +14,9 @@ mkdir -p /tmp/claude-0/proof; export PLAYWRIGHT_JSON_OUTPUT_FILE=/tmp/claude-0/p
 echo "PROOF-$P-START $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
 if [ "$H" = headed ]; then RUN="xvfb-run -a npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0 --headed"; else RUN="npx playwright test -c playwright.handover.config.ts --workers=1 --retries=0"; fi
 timeout 18000 $RUN --output=/tmp/claude-0/out/proof-$P --reporter=line,json "$@" > /tmp/claude-0/proof/$P.log 2>&1
+# 18 Dec 2026 01:05: Staging answered the sign-in with HTTP 502 for a few minutes and a whole pass "failed" (83 of 84 at sign-in). A pass whose
+# log shows a sign-in refusal is VOID — its results go to proof/void/ (kept, not counted) and the pass exits 3 so a chain can try it again.
+if grep -aq "Could not sign in to" /tmp/claude-0/proof/$P.log; then mkdir -p /tmp/claude-0/proof/void; mv -f /tmp/claude-0/proof/$P.json /tmp/claude-0/proof/void/ 2>/dev/null; mv -f /tmp/claude-0/proof/$P.log /tmp/claude-0/proof/void/
+  echo "proof-$P VOID $(date -u +%H:%M) — Staging refused the sign-in (see proof/void/$P.log); to be run again" >> /tmp/claude-0/stg.status; exit 3; fi
 echo "proof-$P done $(date -u +%H:%M) $(grep -aoE '[0-9]+ (passed|failed|flaky|skipped|did not run)' /tmp/claude-0/proof/$P.log | tr '\n' ' ')" >> /tmp/claude-0/stg.status
 python3 handover/proof_summary.py

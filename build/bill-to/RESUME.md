@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 01:10 UTC) — hand-over proof passes (task #22)
+- h3c (00:59) "failed" 84/96 in 5 min: Staging answered the SIGN-IN with HTTP 502 for a few minutes (83 × "quick-login answered HTTP 502"). Not a test result — moved to /tmp/claude-0/proof/void/. Staging answered again at 01:05 (fresh check).
+- proof.sh now voids any pass whose log shows a sign-in refusal (exit 3); the chain retries that part after 5 min (max 4).
+- RUNNING: `/tmp/claude-0/proof-chain10.sh` (committed copy e2e/handover/proof-chain-resumable.sh): h3 rest (files 10–23, one file per part h3-NN) → headed-NN (all files) → h4-NN. Parts with JSON are skipped — after ANY restart just start it again: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`.
+- h3 so far 139/139 passed (files 01–09). Sign-in valid to 18 Dec 14:37 UTC. End: ONE message to the QA lead.
+
 ## NOW (18 Dec 01:05 UTC) — hand-over proof passes (task #22)
 - Container restarted TWICE (~00:10 at h3 94/251, ~00:56 at h3b 48/159). h3 so far: 139 passed, 0 failed (PROOF.md merges h3+h3b+h3c and reads killed passes from their logs).
 - RUNNING: h3c (files 10–23, 96 tests, started 00:59) and, queued behind it, the RESUMABLE chain `/tmp/claude-0/proof-chain9.sh` (copy committed as e2e/handover/proof-chain-resumable.sh): headed then h4, ONE FILE PER PART, skipping parts whose JSON exists.
