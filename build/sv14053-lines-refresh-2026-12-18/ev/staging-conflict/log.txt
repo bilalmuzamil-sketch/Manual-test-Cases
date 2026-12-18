@@ -1,0 +1,10 @@
+1.07 GET /api/work-orders/view/6f772c90-e4fd-49fc-b773-90c07a9b5705
+1.07 GET /api/work-orders/lines/6f772c90-e4fd-49fc-b773-90c07a9b5705
+2.96 GET /api/work-orders/lines/6f772c90-e4fd-49fc-b773-90c07a9b5705
+8.37 page shows status ["Review","Complete"]
+10.40 background: another session completed it -> 201
+10.40 page still shows ["Review","Complete"]
+11.28 clicked Mark Reviewed on the stale page
+11.71 REQ POST /api/work-orders/change-status
+12.04 RES 400 {"errors":[{"error":"Complete work order cannot change its status again."}]}
+15.29 message shown: ["warning Complete work order cannot change its status again. Please try to resolve this. Close"] status now ["Review","Complete"]

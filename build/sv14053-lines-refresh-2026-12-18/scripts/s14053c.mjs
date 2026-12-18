@@ -1,0 +1,21 @@
+import fs from 'fs';
+import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+import {login,changeLocation,api} from '/home/user/Manual-test-Cases/build/testing-tools/staging-admin.mjs';
+const WO=process.argv[2]; const OUT='/home/user/Manual-test-Cases/build/sv14053-lines-refresh-2026-12-18/ev/staging-conflict-409'; fs.mkdirSync(OUT,{recursive:true});
+const s=await open({env:'staging',cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),dir:'/tmp/qa14053staging',vp:{width:1440,height:900}}); const p=s.page;
+const T0=Date.now(); const t=()=>((Date.now()-T0)/1000).toFixed(2); const log=[]; const L=(...a)=>{const m=t()+' '+a.join(' ');log.push(m);console.log(m);};
+await p.evaluate(async()=>{await fetch('https://api.staging.shopview.com/api/iam/change-location',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({workplace_id:'41369a91-00f8-4cef-95e3-cd0fe3cdaea3',workplace_timezone:'America/Los_Angeles'})}); localStorage.setItem('location','41369a91-00f8-4cef-95e3-cd0fe3cdaea3');localStorage.setItem('timezone','America/Los_Angeles');localStorage.setItem('country_code','US');});
+p.on('request',r=>{const u=new URL(r.url()); if(r.method()==='GET'&&/\/api\/work-orders\/(lines|view)/.test(u.pathname)) L('GET',u.pathname); if(/change-status/.test(u.pathname)) L('REQ',r.method(),u.pathname);});
+p.on('response',async r=>{const u=new URL(r.url()); if(/change-status/.test(u.pathname)) L('RES',r.status(),(await r.text().catch(()=>'')).slice(0,200));});
+await s.go('/workorders/'+WO+'/lines'); await p.waitForTimeout(2500);
+const st=()=>p.evaluate(()=>[...document.querySelectorAll('.q-badge,.q-chip')].map(e=>e.innerText.trim()).filter(x=>/Review|Complete|Progress/.test(x)).slice(0,2));
+L('page shows status',JSON.stringify(await st()));
+// someone else completes it in the background (separate API session)
+const {sessCookie:c}=await login('admin'); await changeLocation(c,'41369a91-00f8-4cef-95e3-cd0fe3cdaea3','America/Los_Angeles');
+const r=await api(c,'POST','/api/work-orders/change-status',{id:WO,status:'complete'}); const iv=await api(c,'POST','/api/invoices/create',{work_order_id:WO,issue_date:new Date().toISOString(),due_date:new Date().toISOString()}); L('background: another session completed ->',r.status,'and invoiced ->',iv.status,JSON.stringify(iv.body).slice(0,120));
+L('page still shows',JSON.stringify(await st())); await p.screenshot({path:OUT+'/01-stale-page.png'});
+await s.glideClick('button_mark_reviewed'); L('clicked Mark Reviewed on the stale page');
+await p.waitForTimeout(4000);
+const toasts=await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(n=>n.innerText.replace(/\s+/g,' ')));
+L('message shown:',JSON.stringify(toasts),'status now',JSON.stringify(await st())); await p.screenshot({path:OUT+'/02-after-click.png'});
+fs.writeFileSync(OUT+'/log.txt',log.join('\n')); await s.browser.close();

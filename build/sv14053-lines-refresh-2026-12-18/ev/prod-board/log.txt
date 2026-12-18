@@ -1,0 +1,21 @@
+0.12 MARKER {"version":"v26.50.3-108db2b","lastModified":"Thu, 17 Dec 2026 09:40:57 GMT","etag":"W/\"3a6f3a203dc97ef0cbfbbea69d4d5a64\""}
+1.00 GET /api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4
+1.67 GET /api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4
+6.38 mark reviewed button {"x":1333.078125,"y":104.5078125,"bx":1255,"by":87,"bw":156,"bh":36}
+7.17 clicked Mark Reviewed
+7.40 clicked Work Orders (top menu)
+7.53 REQ POST /api/work-orders/change-status {"id":"a918abc1-d81a-4e45-aad1-1769dc0bfdd4","status":"complete","work_order_part_cost":0,"work_order_labour_cost":100,"
+7.53 status change held 4000 ms (COMPARISON ONLY)
+11.98 RES 201 /api/work-orders/change-status
+11.98 GET /api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4
+11.98 GET /api/work-orders/lines/
+12.07 EMPTY-ID RESPONSE 404 /api/work-orders/lines/
+12.07 console.error Failed to load resource: the server responded with a status of 404 ()
+16.48 clicked Create Work Order
+17.95 X button {"x":989.4296875,"y":333.2109375,"label":"close"}
+17.96 clicked the dialog X
+18.04 second confirmation shown: true
+18.38 clicked Close
+19.89 New Work Order dialog closed: true
+19.95 LINE GETs [{"t":"1.00","after":false,"path":"/api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4"},{"t":"1.67","after":false,"path":"/api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4"},{"t":"11.98","after":true,"path":"/api/work-orders/lines/a918abc1-d81a-4e45-aad1-1769dc0bfdd4"},{"t":"11.98","after":true,"path":"/api/work-orders/lines/"}]
+19.95 EMPTY-ID line requests: 1
