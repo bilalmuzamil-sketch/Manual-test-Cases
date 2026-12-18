@@ -11,6 +11,7 @@
 
 - 17:07: headed2-07 10000734 failed: the connection was cut on the Complete write. Fixed with a read-back retry (commit a55d837b9, fixtures/api.ts). That resets readiness: proof_repair round 2 re-proves all files. If round 2 still leaves files, run another round. Watcher b5uwdszfr.
 - 18:28: page refreshed: parts v8 → /_blob/d80911ac4afe8c9a7c43622d0d236b7e, tests v8 → /_blob/18a1d55ef990564b128993dddcd23c78, fixes v7 → /_blob/963c472ab699f2abc3f116cb61045e33. Old blobs deleted.
+- 19:55: headed2-22 10005352 failed: a one-off "Network Error" (feature-flags request ERR_FAILED). Fixed in tests/22 with a single redo (noErrors). The guard's deliberate-failure proof (abort feature-flags once with page.route) is still to run AFTER the proof chain ends: quick-login would end the chain's session.
 
 ## NOW (18 Dec 11:40 UTC)
 - Hand-over proof: run 4 (with a screen, headed-NN) DONE 09:35; run 5 (no screen, h4-NN) in flight, h4-01..07 done (only 10000628 failed in h4-01 -> fixed by topItems in tests/01; file 02 passed, so left unchanged).
