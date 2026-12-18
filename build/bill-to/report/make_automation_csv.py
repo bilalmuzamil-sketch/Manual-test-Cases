@@ -23,15 +23,16 @@ for s in lst.get('suites', []):
     f = s.get('file', ''); fn = re.match(r'^(\d+b?)-', f).group(1)
     tops = [c.get('title', '') for c in s.get('suites', [])]; top = re.sub(r'^\d+ · ', '', tops[0]) if tops else f
     sect[fn] = top; walk_list(s, f, top)
-def base(p): m = re.match(r'^(h\d+|headed|fix\d+)(?:[a-z]|-.+)?$', p); return m.group(1) if m else p
-res = {}   # (run, id) -> 'Passed' / 'Failed'
-def put(P, title, st):
+def base(p): m = re.match(r'^(h\d+|headed\d*|fix\d+)(?:[a-z]|-.+)?$', p); return m.group(1) if m else p
+res = {}    # (run, id) -> 'Passed' / 'Failed'
+where = {}  # (run, id) -> the part (log/json name) that gave that result
+def put(P, title, st, part=None):
     m = re.match(r'^(\d+) · ', title.strip())
-    if m: res[(P, m.group(1))] = 'Passed' if st in ('passed', 'expected') else 'Skipped' if st == 'skipped' else 'Failed'
-def walk(s, P):
+    if m: res[(P, m.group(1))] = 'Passed' if st in ('passed', 'expected') else 'Skipped' if st == 'skipped' else 'Failed'; where[(P, m.group(1))] = part
+def walk(s, P, part=None):
     for sp in s.get('specs', []):
-        for t in sp.get('tests', []): put(P, sp['title'], (t.get('results') or [{}])[-1].get('status', t.get('status', '?')))
-    for c in s.get('suites', []): walk(c, P)
+        for t in sp.get('tests', []): put(P, sp['title'], (t.get('results') or [{}])[-1].get('status', t.get('status', '?')), part)
+    for c in s.get('suites', []): walk(c, P, part)
 def strip(t): return re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', t)
 partinfo = {}   # part -> dict(start, end, json?)
 for f in sorted(glob.glob(f'{D}/*.log')):
@@ -40,14 +41,14 @@ for f in sorted(glob.glob(f'{D}/*.log')):
     P = base(part); j = f[:-4] + '.json'; pi = {'P': part}
     if os.path.exists(j):
         try:
-            jj = json.load(open(j)); [walk(s, P) for s in jj.get('suites', [])]
+            jj = json.load(open(j)); [walk(s, P, part) for s in jj.get('suites', [])]
             st = datetime.datetime.fromisoformat(jj['stats']['startTime'].replace('Z', '+00:00')); pi['start'] = st; pi['end'] = st + datetime.timedelta(milliseconds=jj['stats']['duration']); pi['done'] = True
         except Exception: pass
     if not pi.get('done'):
         t = strip(open(f, errors='replace').read())
         started = [m.group(1) for m in re.finditer(r'^\[\d+/\d+\] tests/[^:]+:\d+:\d+ › .* › ([^›\n]+?)\s*$', t, re.M)]
         failed = {m.group(1).strip() for m in re.finditer(r'^\s+\d+\) tests/[^\n]* › ([^›\n]+?)\s*$', t, re.M)}
-        for title in started[:-1]: put(P, title, 'failed' if title.strip() in failed else 'passed')
+        for title in started[:-1]: put(P, title, 'failed' if title.strip() in failed else 'passed', part)
         mt = datetime.datetime.fromtimestamp(os.path.getmtime(f), datetime.timezone.utc); m = re.search(r'^(\d\d):(\d\d):(\d\d) ', t, re.M)
         if m:
             st = mt.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=int(m.group(3)), microsecond=0)
@@ -77,6 +78,16 @@ for code, order, label, mode in RUNS:
                      'status': state, 'started_at': iso(st), 'finished_at': iso(en), 'passed': p, 'failed': fl, 'minutes': mins})
 with open(os.path.join(HERE, 'automation-parts.csv'), 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+SHARED = ['fixtures', 'global-setup.ts', 'login.ts', 'playwright.config.ts', 'playwright.handover.config.ts', 'package-lock.json']
+_ct = {}
+def changed_at(fn):
+    if fn not in _ct:
+        f = [os.path.relpath(x, E2E) for x in glob.glob(os.path.join(E2E, 'tests', f'{fn}-*.spec.ts'))]
+        out = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', *SHARED, *f], cwd=E2E, capture_output=True, text=True).stdout.strip()
+        # an uncommitted change to those files counts as made now
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', *SHARED, *f], cwd=E2E, capture_output=True, text=True).stdout.strip()
+        _ct[fn] = now if dirty else datetime.datetime.fromtimestamp(int(out or 0), datetime.timezone.utc)
+    return _ct[fn]
 trows = []
 for i in ids:
     r = {'test': i, 'file_no': re.match(r'^(\d+b?)-', os.path.basename(info.get(i, {}).get('file', '00-'))).group(1), 'section': info.get(i, {}).get('section', ''), 'title': info.get(i, {}).get('title', '')}
@@ -86,7 +97,20 @@ for i in ids:
         if v in ('Passed', 'Failed'): newest, newest_run = v, label
         if v == 'Failed': nf += 1
     r['newest'] = newest or 'Not run yet'; r['newest_run'] = newest_run; r['runs_failed'] = nf
+    # READY TO HAND OVER (QA lead 18 Dec: the % must mean "tested and verified to run in the nightly cloud run, headless and headed, not flaky"):
+    # a result counts only if it came from a WHOLE-FILE part of a full run (as the nightly run runs it) that STARTED after the last change to this
+    # test's file or to the shared code; ready = such a pass with the browser on screen AND such a pass without a screen, and no such failure.
+    since = changed_at(r['file_no']); hl = hd = bad = False
+    for code, order, label, mode in RUNS:
+        v = res.get((code, i)); part = where.get((code, i)); st0 = partinfo.get(part, {}).get('start') if part else None
+        if v not in ('Passed', 'Failed') or not st0 or st0 < since: continue
+        if v == 'Failed': bad = True
+        elif mode == 'With the browser on screen': hd = True
+        else: hl = True
+    r['current_headless'] = 'Passed' if hl else ''; r['current_headed'] = 'Passed' if hd else ''
+    r['ready'] = 'Failed on the current tests' if bad else 'Ready to hand over' if (hl and hd) else 'Passed without a screen; needs the on-screen run' if hl else 'Passed on screen; needs the run without a screen' if hd else 'Not yet run on the current tests'
+    r['code_changed'] = since.strftime('%Y-%m-%dT%H:%M:%SZ')
     trows.append(r)
 with open(os.path.join(HERE, 'automation-tests.csv'), 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(trows[0])); w.writeheader(); w.writerows(trows)
-print('parts', len(rows), 'running', sorted(running), 'tests', len(trows), 'newest:', {k: sum(1 for t in trows if t['newest'] == k) for k in ('Passed', 'Failed', 'Not run yet')})
+print('ready:', {k: sum(1 for t in trows if t['ready'] == k) for k in sorted({t['ready'] for t in trows})}); print('parts', len(rows), 'running', sorted(running), 'tests', len(trows), 'newest:', {k: sum(1 for t in trows if t['newest'] == k) for k in ('Passed', 'Failed', 'Not run yet')})

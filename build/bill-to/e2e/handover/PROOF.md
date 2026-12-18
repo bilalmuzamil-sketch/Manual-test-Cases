@@ -1,10 +1,10 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 03:25 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3b). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 03:39 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3b). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
-- **h3**: 2 failed, 211 passed
+- **h3**: 2 failed, 221 passed
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -203,13 +203,13 @@ Updated 2026-12-18 03:25 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fi
 | 10000875 · A deposit taken under the payer lowers what the payer owes on every screen @c10000875 | passed 93 | passed 0 | passed 195 | - | - | - | - | - | - |
 | 10000876 · Sales by Customer counts a payer-billed invoice as the work customer sale @c10000876 | passed 49 | passed 0 | passed 55 | - | - | - | - | - | - |
 | 10000881 · A self-billed customer on Credit Hold is refused an invoice with its own message @c10000881 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
-| 10000882 · The truck and its history stay with the customer when someone else pays @c10000882 | passed 42 | passed 0 | - | - | - | - | - | - | - |
-| 10000883 · Tax follows the customer: a tax-exempt Bill To is still charged tax @c10000883 | passed 62 | - | - | - | - | - | - | - | - |
-| 10000884 · Estimate emails still go to the customer contacts when someone else pays @c10000884 | passed 52 | - | - | - | - | - | - | - | - |
-| 10000885 · A credit with no invoice stays on the one customer it is added to @c10000885 | passed 39 | - | - | - | - | - | - | - | - |
-| 10000886 · The Work Orders list, Board View and Tech View show no Bill To @c10000886 | passed 39 | - | - | - | - | - | - | - | - |
-| 10000888 · New Work Order and New Part Sale add no Bill To field, a default still applies @c10000888 | passed 138 | - | - | - | - | - | - | - | - |
-| 10000889 · A self-billed work order invoices with one Bill To block and the same totals @c10000889 | passed 53 | - | - | - | - | - | - | - | - |
+| 10000882 · The truck and its history stay with the customer when someone else pays @c10000882 | passed 42 | passed 0 | passed 70 | - | - | - | - | - | - |
+| 10000883 · Tax follows the customer: a tax-exempt Bill To is still charged tax @c10000883 | passed 62 | - | passed 79 | - | - | - | - | - | - |
+| 10000884 · Estimate emails still go to the customer contacts when someone else pays @c10000884 | passed 52 | - | passed 65 | - | - | - | - | - | - |
+| 10000885 · A credit with no invoice stays on the one customer it is added to @c10000885 | passed 39 | - | passed 72 | - | - | - | - | - | - |
+| 10000886 · The Work Orders list, Board View and Tech View show no Bill To @c10000886 | passed 39 | - | passed 38 | - | - | - | - | - | - |
+| 10000888 · New Work Order and New Part Sale add no Bill To field, a default still applies @c10000888 | passed 138 | - | passed 151 | - | - | - | - | - | - |
+| 10000889 · A self-billed work order invoices with one Bill To block and the same totals @c10000889 | passed 53 | - | passed 73 | - | - | - | - | - | - |
 | 10000904 · At phone width the customer page shows Bill Invoices To, Change and Pays for @c10000904 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10000922 · New Work Order credit prompt (payer-over) @c10000922 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10000926 · Modern prints no Remit Payment To box when the location's Remit To is "To this address" (text) @c10000926 | - | - | - | passed 123 | - | - | - | - | - |
@@ -241,7 +241,7 @@ Updated 2026-12-18 03:25 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fi
 | 10005185 · A payer with a contact gets the contact refusal before Delete Customer @c10005185 | passed 39 | passed 0 | passed 102 | - | - | - | - | - | - |
 | 10005186 · Change Customer to a customer with a default adds a Bill To changed entry @c10005186 | passed 32 | passed 0 | passed 68 | - | - | - | - | - | - |
 | 10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187 | passed 18 | - | - | - | - | - | - | - | - |
-| 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | - | - | - | - | - | - | - |
+| 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | passed 137 | - | - | - | - | - | - |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10005313 · The current Bill To keeps its A to Z place in the Bill To list @c10005313 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
@@ -274,8 +274,8 @@ Updated 2026-12-18 03:25 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fi
 | 10005344 · The Customer filter is not remembered when you come back to the same asset @c10005344 | passed 38 | passed 0 | passed 44 | - | - | - | - | - | - |
 | 10005349 · A work order created through the Public API starts billed to the saved default @c10005349 | skipped 0 | passed 0 | passed 12 | - | failed 65 | failed 65 | passed 13 | - | - |
 | 10005350 · The Public API accepts a Bill To contact as authorizer and refuses others @c10005350 | skipped 0 | passed 0 | passed 5 | - | passed 21 | - | - | - | - |
-| 10005352 · The Customers list, asset Invoices tab and a contact page load with Bill To data @c10005352 | passed 41 | - | - | - | - | - | - | - | - |
-| 10005353 · Sales by Representative names the customer the work was for when another pays @c10005353 | passed 55 | - | - | - | - | - | - | - | - |
+| 10005352 · The Customers list, asset Invoices tab and a contact page load with Bill To data @c10005352 | passed 41 | - | passed 44 | - | - | - | - | - | - |
+| 10005353 · Sales by Representative names the customer the work was for when another pays @c10005353 | passed 55 | - | passed 96 | - | - | - | - | - | - |
 | 10005472 · A current Bill To outside the first 50 matches is listed second @c10005472 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10005473 · A long Bill To name ends in "..." (steps 1–2; the hover step is manual) @c10005473 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |
 | 10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - |

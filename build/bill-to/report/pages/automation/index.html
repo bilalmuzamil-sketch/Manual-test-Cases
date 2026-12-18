@@ -72,23 +72,25 @@
 <div class="bt">
   <header id="top">
     <h1>Bill To automation on Staging</h1>
-    <p class="lede">The <b data-draw="total" data-source="total">—</b> automated Bill To tests being handed to Mudassir run from start to finish on Staging, again and again — without a screen and with the browser on screen — to prove they pass every time. In each test's newest result, <b data-draw="passed" data-source="newestCounts" data-field="n" data-where="state=Passed">—</b> passed and <b data-draw="failed" data-source="newestCounts" data-field="n" data-where="state=Failed">—</b> failed.</p>
+    <p class="lede"><b data-draw="ready-n" data-source="readyCounts" data-field="n" data-where="state=Ready to hand over">—</b> of the <b data-draw="total" data-source="total">—</b> automated Bill To tests are ready to hand over to the automation engineer for the nightly cloud run (<b data-draw="ready-pct" data-source="readyPct">—</b>). The rest are still being proved, or fixed and proved again.</p>
   </header>
 
   <section class="card big" id="overall" data-embeddable>
-    <h2>Newest result of each test</h2>
+    <h2>Ready to hand over</h2>
     <div class="head">
-      <span class="hn" data-draw="head-passed" data-source="newestCounts" data-field="n" data-where="state=Passed">—</span>
-      <span class="hof">of <span data-draw="head-total" data-source="total">—</span> tests passed in their newest run</span>
-      <span class="hpct" data-draw="head-pct" data-source="pct">—</span>
+      <span class="hn" data-draw="head-ready" data-source="readyCounts" data-field="n" data-where="state=Ready to hand over">—</span>
+      <span class="hof">of <span data-draw="head-total" data-source="total">—</span> tests are proved ready for the nightly run</span>
+      <span class="hpct" data-draw="head-pct" data-source="readyPct">—</span>
     </div>
-    <div class="ov" data-draw="overall" data-source="newestCounts" role="img" aria-label="Share of automated tests by their newest result"></div>
+    <p class="now">What the percentage means: <b>this share of the tests has been tested and verified to run successfully in the nightly cloud run, both without a screen and with the browser on screen.</b> A test counts only when (1) it passed in a whole run with the browser on screen, (2) it passed in a whole run without a screen, (3) both runs were of the tests exactly as they will be handed over (a test run before its last change, or before a change to the shared code, does not count), and (4) it has not failed in any such run. A test that has failed even once on the final tests is not counted until it is fixed and passes both runs again.</p>
+    <div class="ov" data-draw="overall" data-source="readyCounts" role="img" aria-label="Share of automated tests by how far they are proved ready"></div>
     <div class="kpis">
-      <div class="kpi k-pass"><div class="n" data-draw="kpi-pass" data-source="newestCounts" data-field="n" data-where="state=Passed">—</div><div class="l">Passed</div><div class="s">The newest run of the test went through every step.</div></div>
-      <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="newestCounts" data-field="n" data-where="state=Failed">—</div><div class="l">Failed</div><div class="s">The newest run of the test stopped at a step. Each one is looked into and the cause is listed further down.</div></div>
-      <div class="kpi k-todo"><div class="n" data-draw="kpi-todo" data-source="newestCounts" data-field="n" data-where="state=Not run yet">—</div><div class="l">Not run yet</div><div class="s">Waiting for its first run.</div></div>
+      <div class="kpi k-pass"><div class="n" data-draw="kpi-ready" data-source="readyCounts" data-field="n" data-where="state=Ready to hand over">—</div><div class="l">Ready to hand over</div><div class="s">Passed a whole run on screen and a whole run without a screen, on the final tests, and never failed on them.</div></div>
+      <div class="kpi k-block"><div class="n" data-draw="kpi-half" data-source="readyHalf">—</div><div class="l">Half proved</div><div class="s">Passed on the final tests in one of the two ways; waiting for the other run.</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="kpi-none" data-source="readyCounts" data-field="n" data-where="state=Not yet run on the current tests">—</div><div class="l">Not yet proved</div><div class="s">Has not run since the tests last changed; the runs in the queue will reach it.</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="kpi-bad" data-source="readyCounts" data-field="n" data-where="state=Failed on the current tests">—</div><div class="l">Failed on the final tests</div><div class="s">Being looked into; after a fix it has to pass both runs again.</div></div>
     </div>
-    <p class="note">A failure here is about the automated test, not the feature: every Bill To test has already passed by hand on Staging. The goal is that every test passes in a whole run without a screen and in a whole run with the browser on screen.</p>
+    <p class="note">Two passing runs, one of each kind, are strong evidence that a test is not flaky, but they are not a guarantee. Every failure so far is listed further down with its cause; none was a fault in the Bill To feature.</p>
   </section>
 
   <section class="card" id="by-run" data-embeddable>
@@ -156,12 +158,23 @@
     </table></div>
   </section>
 
+  <section class="card" id="ready-list" data-embeddable>
+    <details>
+      <summary>The tests ready to hand over (<span data-draw="rl-n" data-source="readyCounts" data-field="n" data-where="state=Ready to hand over">—</span>)</summary>
+      <p class="sub">This is the list to give the automation engineer. Each one passed a whole run on screen and a whole run without a screen on the final tests.</p>
+      <div class="tw"><table data-source="readyList" data-row-key="test">
+        <thead><tr><th data-field="test">Test</th><th data-field="section">Area</th><th data-field="title">Name</th><th data-field="file_no">Test file</th></tr></thead>
+        <tbody data-draw="ready-list"></tbody>
+      </table></div>
+    </details>
+  </section>
+
   <section class="card" id="all">
     <details>
       <summary>All automated tests (search by area or name)</summary>
       <input class="search" id="q" type="search" placeholder="Search tests" aria-label="Search tests">
       <div class="tw"><table data-source="tests" data-row-key="test">
-        <thead><tr><th data-field="test">Test</th><th data-field="section">Area</th><th data-field="title">Name</th><th data-field="newest">Newest result</th><th data-field="newest_run">In</th></tr></thead>
+        <thead><tr><th data-field="test">Test</th><th data-field="section">Area</th><th data-field="title">Name</th><th data-field="ready">Hand-over state</th><th data-field="newest">Newest result</th></tr></thead>
         <tbody data-draw="all"></tbody>
       </table></div>
     </details>
@@ -173,12 +186,19 @@
 {
   const CLS = {Passed: 's-pass', Failed: 's-fail', 'Not run yet': 's-todo', 'Not run': 's-todo', Skipped: 's-todo'};
   window.atCls = CLS;
+  const RSTATES = ['Ready to hand over', 'Passed without a screen; needs the on-screen run', 'Passed on screen; needs the run without a screen', 'Not yet run on the current tests', 'Failed on the current tests'];
+  window.atRStates = RSTATES;
+  window.atRCls = {'Ready to hand over': 's-pass', 'Passed without a screen; needs the on-screen run': 's-block', 'Passed on screen; needs the run without a screen': 's-block', 'Not yet run on the current tests': 's-todo', 'Failed on the current tests': 's-fail'};
+  dash.calc('readyCounts', {inputs: ['tests'], title: 'Tests per hand-over state', description: 'How many tests are ready to hand over, half proved, not yet proved, or failed on the final tests.',
+    fn: (tests) => RSTATES.map((state) => ({state, n: tests.filter((t) => t.ready === state).length}))});
+  dash.calc('readyPct', {inputs: ['tests'], title: 'Share ready to hand over', description: 'Tests ready to hand over divided by all tests, as a whole percent.',
+    fn: (tests) => tests.length ? Math.floor(100 * tests.filter((t) => t.ready === 'Ready to hand over').length / tests.length) + '%' : '0%'});
+  dash.calc('readyHalf', {inputs: ['tests'], title: 'Half proved', description: 'Tests that passed on the final tests in only one of the two ways (on screen or without a screen).',
+    fn: (tests) => tests.filter((t) => /^Passed (without a screen|on screen);/.test(t.ready)).length});
+  dash.calc('readyList', {inputs: ['tests'], title: 'Tests ready to hand over', description: 'Every test that passed a whole run on screen and a whole run without a screen on the final tests, with no failure.',
+    fn: (tests) => tests.filter((t) => t.ready === 'Ready to hand over')});
   window.atTime = (s) => { if (!s) return null; const d = new Date(String(s).trim()); return isNaN(d) ? null : d; };
   dash.calc('total', {inputs: ['tests'], title: 'Automated tests', description: 'All tests in the hand-over set.', fn: (tests) => tests.length});
-  dash.calc('newestCounts', {inputs: ['tests'], title: 'Tests per newest result', description: 'How many tests passed, failed or have not run, by their newest run.',
-    fn: (tests) => ['Passed', 'Failed', 'Not run yet'].map((state) => ({state, n: tests.filter((t) => t.newest === state).length}))});
-  dash.calc('pct', {inputs: ['tests'], title: 'Share passed in newest run', description: 'Tests whose newest result is Passed, divided by all tests, as a whole percent.',
-    fn: (tests) => tests.length ? Math.round(100 * tests.filter((t) => t.newest === 'Passed').length / tests.length) + '%' : '0%'});
   dash.calc('runSummary', {inputs: ['tests', 'parts'], title: 'Results per full run', description: 'For each full run, how many tests passed, failed or were not reached, and how it was run.',
     fn: (tests, parts) => [1, 2, 3, 4, 5].map((o) => {
       const k = 'run' + o; const p = parts.find((r) => String(r.run_order) === String(o)) || {};
@@ -200,8 +220,9 @@
   const when = (s) => { const d = window.atTime(s); return d ? fmtDT(d) : ''; };
   const num = (name, src, pick) => dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== 'ok') { el.textContent = '—'; return; } el.textContent = String(pick(d.data)); });
   const st = (s) => (r) => (r.find((x) => x.state === s) || {n: 0}).n;
-  num('total', 'total', (v) => v); num('head-total', 'total', (v) => v); num('head-pct', 'pct', (v) => v);
-  for (const [n, s] of [['passed', 'Passed'], ['failed', 'Failed'], ['head-passed', 'Passed'], ['kpi-pass', 'Passed'], ['kpi-fail', 'Failed'], ['kpi-todo', 'Not run yet']]) num(n, 'newestCounts', st(s));
+  num('total', 'total', (v) => v); num('head-total', 'total', (v) => v); num('head-pct', 'readyPct', (v) => v); num('ready-pct', 'readyPct', (v) => v);
+  for (const [n, s] of [['ready-n', 'Ready to hand over'], ['head-ready', 'Ready to hand over'], ['kpi-ready', 'Ready to hand over'], ['rl-n', 'Ready to hand over'], ['kpi-none', 'Not yet run on the current tests'], ['kpi-bad', 'Failed on the current tests']]) num(n, 'readyCounts', st(s));
+  num('kpi-half', 'readyHalf', (v) => v);
   num('ever-n', 'everFailedCount', (v) => v);
   const ps = (o, f) => (r) => (r.find((x) => x.run_order === o) || {})[f] ?? 0;
   for (const o of ['3', '4', '5']) { num('r' + o + '-done', 'partSummary', ps(o, 'done')); num('r' + o + '-total', 'partSummary', ps(o, 'total')); }
@@ -223,11 +244,11 @@
   };
   const failMsg = (el, what) => { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This ' + what + ' could not load.'; el.appendChild(p); };
   dash.draw('overall', (el) => {
-    const d = dash.data('newestCounts'); el.replaceChildren();
+    const d = dash.data('readyCounts'); el.replaceChildren();
     if (d.status === 'error') return failMsg(el, 'chart'); if (d.status !== 'ok') return;
     const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
     const tot = d.data.reduce((s, r) => s + r.n, 0) || 1;
-    for (const r of d.data) { if (!r.n) continue; const s = document.createElement('span'); s.className = window.atCls[r.state]; s.style.width = (100 * r.n / tot) + '%'; hover(el, s, r.state + ': ' + r.n + ' of ' + tot + ' (' + Math.round(100 * r.n / tot) + '%)'); bar.appendChild(s); }
+    for (const r of d.data) { if (!r.n) continue; const s = document.createElement('span'); s.className = window.atRCls[r.state]; s.style.width = (100 * r.n / tot) + '%'; hover(el, s, r.state + ': ' + r.n + ' of ' + tot + ' (' + Math.round(100 * r.n / tot) + '%)'); bar.appendChild(s); }
   });
   dash.draw('runs', (el) => {
     const d = dash.data('runSummary'); el.replaceChildren();
@@ -256,11 +277,12 @@
   for (const o of ['3', '4', '5']) table('parts-' + o, 'parts', 5, partRow, (r) => String(r.run_order) === o);
   table('parts-early', 'parts', 5, (tr, r) => { tr.dataset.key = r.step; cell(tr, r.run); cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); }, (r) => +r.run_order <= 2);
   table('fixes', 'fixes', 5, (tr, r) => { tr.dataset.key = r.what_happened; cell(tr, r.found); cell(tr, r.tests); cell(tr, r.what_happened); cell(tr, r.what_changed); cell(tr, r.shown_working); });
+  table('ready-list', 'readyList', 4, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, r.file_no); });
   table('problems', 'everFailed', 7, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.section); cell(tr, r.test + ' · ' + r.title); for (const k of ['run1', 'run2', 'run3', 'run4', 'run5']) cell(tr, pill(r[k], window.atCls[r[k]])); });
   dash.draw('all', (el) => {
     const d = dash.data('tests'); el.replaceChildren(); if (d.status !== 'ok') return;
     const qi = document.getElementById('q'); const q = (qi && qi.value || '').trim().toLowerCase();
-    for (const r of d.data.filter((r) => !q || [r.section, r.title, r.test, r.newest].join(' ').toLowerCase().includes(q))) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, pill(r.newest, window.atCls[r.newest])); cell(tr, r.newest_run); el.appendChild(tr); }
+    for (const r of d.data.filter((r) => !q || [r.section, r.title, r.test, r.newest, r.ready].join(' ').toLowerCase().includes(q))) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, pill(r.ready, window.atRCls[r.ready])); cell(tr, r.newest + (r.newest_run ? ' (' + r.newest_run + ')' : '')); el.appendChild(tr); }
   });
   for (const qi of document.querySelectorAll('#q')) qi.addEventListener('input', () => dash.draw('all'));
 }
