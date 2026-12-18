@@ -17,3 +17,6 @@ Script `scripts/race13947.mjs <env> <rounds>`: per round A = new WO + 1 part, th
 On screen: Parts > Orders list total + order page lines for S1-2035 ($60 vs 6 lines = $75) and S4-45900 ($75). Other bursts checked from PO records (stated in the comment).
 Not tested (question for QA lead): the 409 "busy" path (a queued request waiting > 5 s) — needs a very large burst; not in Stefan's QA note.
 Learning: Jira on this site shows −0500 in December; write edit notes as "(UTC-5)", read from the comment's `updated` field, not guessed.
+
+## Picture replaced, 18 Dec 2026 (Rule 131)
+The first posted picture used box positions estimated by eye (boxes overlapping buttons/values, badges on text). Re-captured live at 2x with each element's measured position saved beside the screenshot, drawn with `build/testing-tools/annotate_exact.py` (all its checks passed: box lines on blank pixels only, no crossing boxes, badges with 8 px clear space, captions outside the screen, crop edges with no text or shape cut). Every mark's full-size review crop (`ev2/review/`) was opened and is clean. Builds at capture: production v26.50.3-108db2b, staging v26.50.3-4c1633a. Fresh test data was seeded for the re-capture (named in the picture's captions).

@@ -1,13 +1,16 @@
-0.44 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
-3.13 RECEIVE REQUEST /api/inventory/orders/receive-view {"workOrderId":"bb88187d-750a-4a75-bcac-7359e0c12ee7"}
-3.41 RES 200 /api/inventory/orders/receive-view
-9.25 suffix 883200b3-9614-4bca-8dd5-54f7f805c8ef
-9.32 invoice # field input_invoice_883200b3-9614-4bca-8dd5-54f7f805c8ef
-9.42 cost/sell fields ["input_cost_d33bc3c4-3cca-4d42-8977-c7028845161e"]
-9.44 before: date {"value":"12/18/2026","error":false,"msg":""} buttons ["button_receive_po_883200b3-9614-4bca-8dd5-54f7f805c8ef:enabled"]
-10.38 picked day 15
-11.18 after pick: date {"value":"12/15/2026","error":false,"msg":""} buttons ["button_receive_po_883200b3-9614-4bca-8dd5-54f7f805c8ef:enabled"]
-12.18 clicked the selected day 15 again (clears the date)
-14.20 after clear: date {"value":"","error":false,"msg":""} invoice # ZZ14000-INV buttons ["button_receive_po_883200b3-9614-4bca-8dd5-54f7f805c8ef:disabled"]
-14.25 clicked Receive with no date
-16.75 receive requests sent: 1 page errors: 0 []
+0.69 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+2.84 RES 200 /api/inventory/orders/receive-view
+8.60 date fields on page ["date_input_invoice_date_aa2a9e1a-9bc7-43f5-a355-dd823e05d914"]
+8.60 suffix aa2a9e1a-9bc7-43f5-a355-dd823e05d914
+8.64 invoice # field input_invoice_aa2a9e1a-9bc7-43f5-a355-dd823e05d914
+8.76 cost/sell fields ["input_cost_66e0ff49-c68d-43c8-8c44-d3b3470c80ee"]
+8.77 before: date {"value":"12/18/2026","error":false,"msg":""} buttons ["button_receive_po_aa2a9e1a-9bc7-43f5-a355-dd823e05d914:enabled"]
+9.70 picked day 15
+10.51 after pick: date {"value":"12/15/2026","error":false,"msg":""} buttons ["button_receive_po_aa2a9e1a-9bc7-43f5-a355-dd823e05d914:enabled"]
+11.45 clicked the selected day 15 again (clears the date)
+13.46 after clear: date {"value":"","error":false,"msg":""} invoice # kept: ZZ14000-025807 buttons ["button_receive_po_aa2a9e1a-9bc7-43f5-a355-dd823e05d914:disabled"]
+13.51 marks 03-date-cleared date,invoice,button
+13.51 clicked Receive with no date
+16.01 receive requests sent: 0 page errors: 0 []
+16.86 after clicking away: date {"value":"","error":true,"msg":"Invoice date is a required field"}
+16.90 marks 05-blurred date,date_msg,invoice,button

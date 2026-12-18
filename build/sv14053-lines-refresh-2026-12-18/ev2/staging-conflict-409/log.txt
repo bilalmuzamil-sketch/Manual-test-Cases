@@ -1,0 +1,9 @@
+0.72 GET /api/work-orders/view/dca46c01-d7d8-466f-a57a-d801d0ddb723
+0.72 GET /api/work-orders/lines/dca46c01-d7d8-466f-a57a-d801d0ddb723
+7.85 page shows status ["Review","Complete"]
+12.27 background: another session completed -> 201 and invoiced -> 201 {"data":{"invoice_id":"8276f312-492f-4e08-92b7-46c71eb0c360","customer_account_id":"0fffb263-946c-433f-9423-e7cb6080014a
+12.28 page still shows ["Review","Complete"]
+13.24 clicked Mark Reviewed on the stale page
+13.48 GET /api/work-orders/lines/dca46c01-d7d8-466f-a57a-d801d0ddb723
+13.48 GET /api/work-orders/view/dca46c01-d7d8-466f-a57a-d801d0ddb723
+16.89 message shown: ["warning Someone else just changed this work order, so it could not be finished. Please try to resolve this. Close"] status now ["Complete"]

@@ -20,3 +20,6 @@ Production: no uncaught page error was captured — the app's error boundary sho
 
 Test data (left in place): Staging US Location S-45871, S-45875, S-45876 (received); Production Truck Hill 1 S-2030, S-2031, S-2032 (not received; pages crashed).
 Pre-post gate: staging marker 4c1633a at post time = all runs; ticket unchanged; read-back OK. Learning: WO "Parts" tab route is `/workorders/{id}/part-requests` (not `/parts`); Bulk receive rows start collapsed and unticked (button disabled before any test) — tick first or the disabled-state check proves nothing.
+
+## Picture replaced, 18 Dec 2026 (Rule 131)
+The first posted picture used box positions estimated by eye (boxes overlapping buttons/values, badges on text). Re-captured live at 2x with each element's measured position saved beside the screenshot, drawn with `build/testing-tools/annotate_exact.py` (all its checks passed: box lines on blank pixels only, no crossing boxes, badges with 8 px clear space, captions outside the screen, crop edges with no text or shape cut). Every mark's full-size review crop (`ev2/review/`) was opened and is clean. Builds at capture: production v26.50.3-108db2b, staging v26.50.3-4c1633a. Fresh test data was seeded for the re-capture (named in the picture's captions).

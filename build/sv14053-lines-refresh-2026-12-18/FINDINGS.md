@@ -28,3 +28,6 @@ Setup: staging org `requireReview` was **false** (Mark Reviewed never appears; f
 Staging US Location, customer BT-S10-10 Original 73506: S-45829…S-45863 (lines "ZZAUTOTEST SV-14053 line"); S-45840 left in Ready For Review (aborted run). Production Truck Hill 1, customer Ahsan: S-2028, S-2029 (now complete).
 
 Pre-post gate: marker re-read (moved → re-ran), ticket state re-read (TESTING STAGE, no new comments), media read back, text scan clean. Learning: a staging redeploy can land mid-pass — read the marker at every run start (done in logs) and compare before posting.
+
+## Picture replaced, 18 Dec 2026 (Rule 131)
+The first posted picture used box positions estimated by eye (boxes overlapping buttons/values, badges on text). Re-captured live at 2x with each element's measured position saved beside the screenshot, drawn with `build/testing-tools/annotate_exact.py` (all its checks passed: box lines on blank pixels only, no crossing boxes, badges with 8 px clear space, captions outside the screen, crop edges with no text or shape cut). Every mark's full-size review crop (`ev2/review/`) was opened and is clean. Builds at capture: production v26.50.3-108db2b, staging v26.50.3-4c1633a. Fresh test data was seeded for the re-capture (named in the picture's captions).

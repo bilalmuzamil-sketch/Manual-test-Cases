@@ -16,7 +16,8 @@ const {sessCookie:c}=await login('admin'); await changeLocation(c,'41369a91-00f8
 const r=await api(c,'POST','/api/work-orders/change-status',{id:WO,status:'complete'}); const iv=await api(c,'POST','/api/invoices/create',{work_order_id:WO,issue_date:new Date().toISOString(),due_date:new Date().toISOString()}); L('background: another session completed ->',r.status,'and invoiced ->',iv.status,JSON.stringify(iv.body).slice(0,120));
 L('page still shows',JSON.stringify(await st())); await SR(p,OUT+'/01-stale-page.png',MK,DPR);
 await s.glideClick('button_mark_reviewed'); L('clicked Mark Reviewed on the stale page');
-await p.waitForTimeout(4000);
+await p.waitForSelector('.q-notification',{timeout:8000}).catch(()=>{}); await p.waitForTimeout(700); await SR(p,OUT+'/02a-toast.png',MK,DPR);
+await p.waitForTimeout(2500);
 const toasts=await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(n=>n.innerText.replace(/\s+/g,' ')));
 L('message shown:',JSON.stringify(toasts),'status now',JSON.stringify(await st())); await SR(p,OUT+'/02-after-click.png',MK,DPR);
 fs.writeFileSync(OUT+'/log.txt',log.join('\n')); await s.browser.close();

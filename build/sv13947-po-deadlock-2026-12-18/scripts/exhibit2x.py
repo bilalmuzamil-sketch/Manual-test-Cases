@@ -13,10 +13,10 @@ for env, title, sub, col, cap in [
       ('Total matches the parts (16 of 16 bursts on Staging)', True, GRN)])]:
     L = Shot(E + f'{env}-list.png', E + f'{env}-list.json'); L.box('value', n=1, color=RED); L.render()
     L.review(E + f'review/{env}-list')
-    row = L.marks['row']; rh = row[3] - row[1]; li = crop_safe(L, (row[0], row[1] - rh, row[2], row[3] + rh))
+    row = L.marks['row']; rh = row[3] - row[1]; li = crop_snap(L, (row[0], row[1] - rh, row[2], row[3] + rh))
     P = Shot(E + f'{env}-page.png', E + f'{env}-page.json'); P.box('col', n=2, color=RED); P.render()
     P.review(E + f'review/{env}-page')
-    t = P.marks['table']; pg = crop_safe(P, (t[0] - 2, t[1], t[2] + 2, t[3] + 6))
+    t = P.marks['table']; pg = crop_snap(P, (t[0] - 2, t[1], t[2] + 2, t[3] + 6))
     W = max(li.width, pg.width)
     body = vstack([frame(li), frame(pg)])
     body = caption_band(body, cap, size=34)

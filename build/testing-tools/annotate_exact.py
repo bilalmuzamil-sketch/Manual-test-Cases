@@ -44,6 +44,9 @@ class Shot:
         a = np.asarray(self.src).astype(int)
         lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
         self.mask = (lum < ink_lum) | ((a.max(-1) - a.min(-1)) > sat)
+        # 'loose' also counts light borders, field outlines and shadows (for tightening to a field's
+        # own outline, and so a crop edge never slices a border or a shadow)
+        self.loose = (lum < 242) | ((a.max(-1) - a.min(-1)) > 12)
         self.marks = dict(marks or {})
         if marks_json:
             self.marks.update(json.load(open(marks_json)))
@@ -59,15 +62,40 @@ class Shot:
             return 0
         return int(self.mask[y0:y1, x0:x1].sum())
 
-    def ink_bbox(self, r):
+    def ink_bbox(self, r, loose=False):
         import numpy as np
         x0, y0, x1, y1 = [int(round(v)) for v in r]
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(self.W, x1), min(self.H, y1)
-        sub = self.mask[y0:y1, x0:x1]
+        sub = (self.loose if loose else self.mask)[y0:y1, x0:x1]
         ys, xs = np.nonzero(sub)
         if not len(xs):
             raise AnnotError(f'no ink inside rect {r}')
         return [x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1]
+
+    def _grow_to_shape(self, r, reach=40):
+        """Grow a box outward while its edge line still lies on a light fill/border, so a box around the text
+        of a pill or button ends up around the pill itself, not inside it."""
+        x0, y0, x1, y1 = r; L = self.loose
+        for _ in range(reach):
+            moved = False
+            if y0 > 0 and _wide(L[y0 - 1, x0:x1]) > (x1 - x0) * 0.3: y0 -= 1; moved = True
+            if y1 < self.H and _wide(L[y1, x0:x1]) > (x1 - x0) * 0.3: y1 += 1; moved = True
+            if x0 > 0 and L[y0:y1, x0 - 1].sum() > (y1 - y0) * 0.3: x0 -= 1; moved = True
+            if x1 < self.W and L[y0:y1, x1].sum() > (y1 - y0) * 0.3: x1 += 1; moved = True
+            if not moved: break
+        return [x0, y0, x1, y1]
+
+    def ring_clean(self, br, w):
+        """Box line: no strict ink at all, and no light fill/border running ALONG the line
+        (thin crossings of the line are fine)."""
+        if sum(self.ink_count(*seg) for seg in self.ring(br, w)):
+            return False
+        x0, y0, x1, y1 = [int(v) for v in br]; L = self.loose
+        for y in list(range(y0 - w, y0)) + list(range(y1, y1 + w)):
+            if _wide(L[y, max(0, x0 - w):x1 + w]): return False
+        for x in list(range(x0 - w, x0)) + list(range(x1, x1 + w)):
+            if _wide(L[max(0, y0 - w):y1 + w, x]): return False
+        return True
 
     def ring(self, r, w):
         x0, y0, x1, y1 = r
@@ -75,18 +103,23 @@ class Shot:
                 (x0 - w, y0, x0, y1), (x1, y0, x1 + w, y1)]
 
     # ---- API --------------------------------------------------------------
-    def box(self, name, n=None, color=RED, ink=True, pad=None, width=4, badge_side=None, rect=None):
+    def box(self, name, n=None, color=RED, ink=True, pad=None, width=4, badge_side=None, rect=None, max_pad=10):
         r = rect or self.marks.get(name)
         if r is None:
             raise AnnotError(f'mark {name!r} was not measured')
-        tgt = self.ink_bbox(r) if ink else [int(round(v)) for v in r]
-        pads = [pad] if pad is not None else list(range(10, 2, -1))
+        tgt = self.ink_bbox(r, loose=(ink == 'outline')) if ink else [int(round(v)) for v in r]
+        if ink == 'outline':
+            tgt = self._grow_to_shape(tgt)
+        pads = [pad] if pad is not None else list(range(max_pad, 2, -1))
         chosen = None
         for pd in pads:
             br = [tgt[0] - pd, tgt[1] - pd, tgt[2] + pd, tgt[3] + pd]
             if br[0] - width < 0 or br[1] - width < 0 or br[2] + width > self.W or br[3] + width > self.H:
                 continue
-            if sum(self.ink_count(*seg) for seg in self.ring(br, width)) == 0:
+            others = [_grow(i['rect'], i['width'] + 4) for i in self.items if i['kind'] == 'box']
+            if any(_overlap(_grow(br, width), o) for o in others):
+                continue
+            if self.ring_clean(br, width):
                 chosen = br; break
         if chosen is None:
             raise AnnotError(f'{name}: no padding 3-10px gives a box line on blank pixels around {tgt} '
@@ -106,9 +139,10 @@ class Shot:
         for k in order:
             cx, cy = cands[k]
             bb = (cx - rad - 2, cy - rad - 2, cx + rad + 2, cy + rad + 2)
-            if bb[0] < 0 or bb[1] < 0 or bb[2] > self.W or bb[3] > self.H:
+            clear = (cx - rad - 8, cy - rad - 8, cx + rad + 8, cy + rad + 8)
+            if clear[0] < 0 or clear[1] < 0 or clear[2] > self.W or clear[3] > self.H:
                 continue
-            if self.ink_count(*bb):
+            if self.ink_count(*clear) or (self.loose[int(clear[1]):int(clear[3]), int(clear[0]):int(clear[2])].sum() > 0.15 * (clear[2]-clear[0]) * (clear[3]-clear[1])):
                 continue
             if any(_overlap(bb, t) for t in taken):
                 continue
@@ -158,6 +192,18 @@ class Shot:
         return files
 
 
+def _wide(line, thin=4):
+    """Pixels on a crop edge that belong to runs wider than `thin` (a crossing border line is <= 4px
+    and is allowed; text, shapes and shadows make wider runs and are not)."""
+    tot = 0; run = 0
+    for v in list(line) + [False]:
+        if v: run += 1
+        else:
+            if run > thin: tot += run
+            run = 0
+    return tot
+
+
 def _grow(r, w):
     return (r[0] - w, r[1] - w, r[2] + w, r[3] + w)
 
@@ -197,10 +243,12 @@ def crop_safe(shot, rect, margin=0):
             if not (e[0] >= x0 + margin and e[1] >= y0 + margin and e[2] <= x1 - margin and e[3] <= y1 - margin):
                 raise AnnotError(f"crop {rect} cuts mark {b['name']} {e}")
     # a crop edge must not slice through text, a value or a button (half-cut rows look sloppy)
-    m = shot.mask
-    edges = {'top': m[y0, x0:x1].sum(), 'bottom': m[y1 - 1, x0:x1].sum(),
-             'left': m[y0:y1, x0].sum(), 'right': m[y0:y1, x1 - 1].sum()}
-    bad = {k: int(v) for k, v in edges.items() if v}
+    m = shot.loose
+    k = shot.mask   # dark ink (text, values, icons): not even one pixel may sit on a cut edge
+    edges = {'top': _wide(m[y0, x0:x1]) + k[y0, x0:x1].sum(), 'bottom': _wide(m[y1 - 1, x0:x1]) + k[y1 - 1, x0:x1].sum(),
+             'left': _wide(m[y0:y1, x0]) + k[y0:y1, x0].sum(), 'right': _wide(m[y0:y1, x1 - 1]) + k[y0:y1, x1 - 1].sum()}
+    at_img = {'top': y0 == 0, 'bottom': y1 == shot.H, 'left': x0 == 0, 'right': x1 == shot.W}
+    bad = {k: int(v) for k, v in edges.items() if v and not at_img[k]}   # the picture's own edge is not a cut
     if bad:
         raise AnnotError(f'crop {rect} edge cuts content: {bad}')
     return shot.img.crop((x0, y0, x1, y1))
@@ -243,3 +291,20 @@ def title_band(img, text, size=32):
     if d.textlength(text, font=f) > img.width - 28:
         raise AnnotError('title too long')
     d.text((14, int(size * 0.4)), text, font=f, fill=(20, 20, 20)); return out
+
+
+def crop_snap(shot, rect, reach=120):
+    """Move each crop edge to the nearest line (outward first, then inward) that touches no content,
+    then crop with every safety check. Never type crop edges by eye."""
+    m = shot.loose; x0, y0, x1, y1 = [int(v) for v in rect]
+    k = shot.mask
+    def row_ok(y, a, b): return 0 <= y < shot.H and not _wide(m[y, max(0, a):min(shot.W, b)]) and not k[y, max(0, a):min(shot.W, b)].any()
+    def col_ok(x, a, b): return 0 <= x < shot.W and not _wide(m[max(0, a):min(shot.H, b), x]) and not k[max(0, a):min(shot.H, b), x].any()
+    def find(start, step_out, ok):
+        for d in range(0, reach):
+            for c in (start + d * step_out, start - d * step_out):
+                if ok(c): return c
+        raise AnnotError(f'no blank line within {reach}px of {start}')
+    y0 = find(y0, -1, lambda y: row_ok(y, x0, x1)); y1 = find(y1 - 1, 1, lambda y: row_ok(y, x0, x1)) + 1
+    x0 = find(x0, -1, lambda x: col_ok(x, y0, y1)); x1 = find(x1 - 1, 1, lambda x: col_ok(x, y0, y1)) + 1
+    return crop_safe(shot, (x0, y0, x1, y1))
