@@ -3869,6 +3869,34 @@ Asked by the QA lead, 14 Dec 2026 (*"what is your learning/take away from this t
    repository (`/home/user/shopview` when cloned); anything that cannot be traced becomes a question. The repository never supplies an expected
    result (Rules 57/96). Each pass report ticks the five checks.
 
+### Rule 147 — AMENDMENT, PERMANENT (QA lead, 18 Dec 2026): checks 6 and 7, the path map and the coverage script, learned from SV-14445
+
+Asked by the QA lead, 18 Dec 2026 (*"See why did we miss to cover this scenario and how are we ensuting that in future for the new features you
+wont miss to cover such scenarios or edge cases in your tests"*); recorded on his "Record all, PERMANENT (Recommended)". Analysis:
+`build/founder-mode/bill-to/SV-14445-MISS-ANALYSIS-2026-12-18.md`; lesson L-29. The five checks become seven; the old item 6 (trace every
+precondition and step) stays and is renumbered 8.
+
+6. **Timing on one page.** For every action that saves at once (a pick, a toggle, an inline edit) and every action that starts a process
+   (Create Invoice, Create Deposit, Change Customer, Print, Split, Reopen, a dialog's Save or Continue), write the cases a person can cause by
+   acting quickly on the same page: the next action started before the save finishes; a dialog confirmed or cancelled while a save is still
+   running; the same button clicked twice; two values picked one after the other. Expected: the last saved value is used, or a message says why
+   not, never nothing; a source silent on which value wins is a PO question and the case is held on it. Two-tab races are still written as
+   before, but they do not count for this check. "A tester cannot cause it" is allowed only for a window no person can hit by hand, and only
+   with the QA lead's agreement.
+7. **No silent failure.** Every action the feature adds or changes has a case where it fails or is refused; the expected result is the
+   source's error message (or the standard error toast the source names) and the page keeps its previous state. Every tech-plan line that says
+   "no catch", "race", "lock", "serialize", "retry", "409", "stale" or "refetch" is turned into a case or a PO question and listed in the
+   suite's `TECH-PLAN-RISK-MAP.json` (line → case or question); it is never left as background.
+- **Path map.** For each flow the feature changes, list every dialog, warning, prompt and gate that already sits on that flow, from any PRD or
+  from the ShopView repository's labels (for example the over-discount warning before Create Invoice, the Credit Hold and over-limit prompts,
+  the "customer changed" refusal). Each gets at least one case that combines it with the new feature. The map is kept in the suite folder as
+  `PATH-MAP.md` (skill 01 §5a).
+- **Coverage script.** `build/testing-tools/timing_coverage_check.py <suite folder> --prd <file> [--tech-plan <file>] [--cases <live.json>]`
+  exits 1 when the PRD has an immediate-save line and the suite has no "before the save finishes" case, when the suite has no double-click
+  case for a process action, when it has no failure-message case, when `PATH-MAP.md` is missing, or when a tech-plan risk line is missing
+  from `TECH-PLAN-RISK-MAP.json`. Every new or updated suite's write script runs it next to the tester-readiness check and refuses on exit 1.
+- Each pass report ticks the seven checks and the path map.
+
 ## 148 · A FEATURE SQUAD WITH THE "FM" PREFIX GOES UNDER THE FOUNDER MODE FOLDER IN TMS (all projects, permanent)
 
 Ordered by the QA lead, 14 Dec 2026: *"any test cases which you create for a feature SQUAD which starts with a prefix FM, the test cases related

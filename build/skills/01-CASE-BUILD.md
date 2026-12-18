@@ -197,6 +197,16 @@ surface link.
 times** in it. Two cases kept enumerating CSV headers *"exactly"* without Location, so **a tester on a
 correct build would have failed a passing build**, and the same split existed on four more reports.
 
+### 5a · Path map, timing and failure cases (Rule 147 amendment, 18 Dec 2026, PERMANENT; L-29, SV-14445)
+
+Before authoring, write `PATH-MAP.md` in the suite folder: for each flow the feature changes (e.g. Create Invoice, Create Deposit,
+Change Customer, Print, Split, Reopen), list every dialog, warning, prompt and gate already on that flow, from any PRD or the ShopView
+repository's labels, and the case that combines each with the new feature. Then, for every immediate save and every process action,
+write the one-page timing cases (act before the save finishes, confirm or cancel a dialog during a save, double-click, pick twice) and a
+failure case whose result is the source's error message. Map every tech-plan "no catch / race / lock / serialize / retry / 409 / stale /
+refetch" line to a case or PO question in `TECH-PLAN-RISK-MAP.json`. Run `build/testing-tools/timing_coverage_check.py` before the write;
+exit 1 means the suite is not complete. Read Rule 147 and its amendment in `build/rules/RULES-61-96.md`.
+
 ### 5 · Author the missing cases
 
 - **Every case is learned from the sources.** **The build never authors coverage** — a pass that walks

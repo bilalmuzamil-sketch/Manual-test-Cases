@@ -1,0 +1,14 @@
+{
+ "_source": "sources/TECH-PLAN-Ship-To-2026-12-09.md, risk lines found by timing_coverage_check.py on 18 Dec 2026",
+ "50": "Change-history row (PRD v23 to v24 rulings); no behaviour of its own",
+ "635": "Server re-checks the Invoiced lock under the row lock (M1, S5-E2): C10005629 (invoiced in another tab), ST-T7 (refused change keeps the old value)",
+ "714": "D19 Invoiced lock and Change Customer's re-check: C10005629; Change Customer on an invoiced document is not offered (reverse first)",
+ "766": "No backfill, release day: no data changes; covered by the release-day cases (every document reads This customer)",
+ "786": "Change Ship To endpoint permission gate: C10005621 (without the permission, read-only)",
+ "994": "Handler: invoiced between check and lock -> C10005629; same value writes nothing -> ST-T6 (double-click writes one entry); a tax move writes both entries -> C10006543, ST-T6",
+ "1152": "CustomerCard Ship To block (immediate save, read-only states): ST-T1, ST-T3, ST-T7, C10005621, C10005623",
+ "1162": "CustomerCard tests: immediate save -> ST-T1, ST-T3, ST-T6; 409 refetch -> ST-T7, C10005629; both toasts -> Story 9 cases",
+ "1240": "Read replica lag (max about 183 ms) for other-customer suggestions; a stale hit is refused by S3-N3. Window below what a person can hit by hand: NOT HAND-TESTABLE, pending the QA lead's agreement (Rule 147 check 6)",
+ "1242": "Suggestions debounced 250 ms, need 3 characters: C10005638, C10005639",
+ "1247": "Locks enforced on the server: Invoiced -> C10005629, ST-T7; Counter Sale -> C10005628; asset pointer -> C10005677"
+}

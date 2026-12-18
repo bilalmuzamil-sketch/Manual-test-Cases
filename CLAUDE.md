@@ -158,6 +158,7 @@ These are stated here **in full** because a session that gets only this far must
   change; a new status on every surface in the new state; "unchanged" checked in the new states; a PRD decision that conflicts with a requirement
   goes to the PO. Preconditions and steps are traced to the PRD, design or the ShopView repository's labels, never assumed; I stay in the
   case-creation lane (no live step runs — that is Build Verification's).
+  **Amended 18 Dec 2026 (QA lead, permanent; L-29, SV-14445): checks 6 timing on one page (act before a save finishes, confirm a dialog during a save, double-click, pick twice) and 7 no silent failure (every action has a failure case with the source's message; every tech-plan race/"no catch" line becomes a case or PO question), plus a PATH-MAP.md of every existing dialog on each changed flow; `timing_coverage_check.py` must pass before a write.**
 - **🔴 "FM" FEATURE SQUADS GO UNDER THE FOUNDER MODE FOLDER (148, 14 Dec 2026, PERMANENT).** TMS section 20434 "Founder Mode (September 2026)";
   the feature's folder is a direct child, named like its neighbours; reuse an existing one.
 - **🔴 BEFORE-AND-AFTER PICTURES ARE TAKEN ON STAGING, BOTH SIDES (149, 14 Dec 2026, PERMANENT).** A case comparing a screen before and after

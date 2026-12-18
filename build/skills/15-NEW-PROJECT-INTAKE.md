@@ -124,6 +124,10 @@ the PRD Validation sheet if one exists. Whenever the situation arises: TMS write
 (62/51), rule change (72/117), conflict with a rule (63), skipping a source (119), release blockers (141). If any rule says ask, I ask.
 Full text: Rule 153 amendment.
 
+**Rule 147 amendment (18 Dec 2026, PERMANENT):** at intake, list the feature's immediate saves, its process actions and every existing
+dialog on the flows it changes (`PATH-MAP.md`), and its tech-plan risk lines (`TECH-PLAN-RISK-MAP.json`); the suite needs timing cases on
+one page and failure-message cases for them before it is complete (`timing_coverage_check.py`).
+
 ## 2 · THE INTAKE CHECKLIST — filled in, committed, and honest
 
 Write `build/<project-slug>/INTAKE-<date>.md` and **commit it**. One row per input, and the verdict is
