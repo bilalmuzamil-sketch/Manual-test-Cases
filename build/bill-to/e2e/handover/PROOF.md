@@ -1,6 +1,6 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fix3, fix4, fix5, fix6, h5, headed2 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-08, h3-08b, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, h4-01, h4-02, h4-03, h4-04, h4-05, h4-06, h4-07, h4-08, h4-08b, h4-09, h4-10, h4-11, h4-12, h4-13, h4-14, h4-15, h4-16, h4-17, h4-18, h4-19, h4-20, h4-22, h4-23, h5-01, h5-02, h5-03, h5-04, h5-05, h5-06, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12, headed-13, headed-14, headed-15, headed-16, headed-17, headed-18, headed-19, headed-20, headed-22, headed-23, headed2-01, headed2-02, headed2-03, headed2-04, headed2-05, headed2-06, headed2-07, headed2-08, headed2-08b, headed2-09, headed2-10, headed2-11, headed2-12, headed2-13, headed2-14, headed2-17, headed2-18, headed2-19, headed2-20, headed2-22, headed2-23). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 22:10 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fix3, fix4, fix5, fix6, h5, headed2 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-08, h3-08b, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, h4-01, h4-02, h4-03, h4-04, h4-05, h4-06, h4-07, h4-08, h4-08b, h4-09, h4-10, h4-11, h4-12, h4-13, h4-14, h4-15, h4-16, h4-17, h4-18, h4-19, h4-20, h4-22, h4-23, h5-01, h5-02, h5-03, h5-04, h5-05, h5-06, h5-07, h5-09, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12, headed-13, headed-14, headed-15, headed-16, headed-17, headed-18, headed-19, headed-20, headed-22, headed-23, headed2-01, headed2-02, headed2-03, headed2-04, headed2-05, headed2-06, headed2-07, headed2-08, headed2-08b, headed2-09, headed2-10, headed2-11, headed2-12, headed2-13, headed2-14, headed2-17, headed2-18, headed2-19, headed2-20, headed2-22, headed2-23). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
@@ -13,7 +13,7 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 - **fix4**: 5 passed
 - **fix5**: 3 failed, 2 passed, 1 timedOut
 - **fix6**: 6 passed
-- **h5**: 1 failed, 91 passed
+- **h5**: 1 failed, 137 passed
 - **headed2**: 2 failed, 249 passed
 
 ## Failed in at least one pass (47)
@@ -28,15 +28,15 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10000694 · On a phone the Authorizer list shows the payer contacts with its name @c10000694 | 04-authorizer-list.spec.ts | passed | passed | passed | failed | passed | - | - | - | - | - | - | passed | passed | TimeoutError: locator.click: Timeout 60000ms exceeded. |
 | 10000727 · Invoiced work order: reverse, Change Customer, invoice again (S6-16) @c10000727 | 06-change-customer.spec.ts | failed | passed | passed | passed | passed | passed | - | - | - | - | - | passed | passed | see log |
 | 10000728 · Invoiced work order: reverse, Change Customer, invoice again (S6-6) @c10000728 | 06-change-customer.spec.ts | passed | failed | passed | passed | passed | - | - | - | - | timedOut | passed | passed | passed | see log |
-| 10000732 · Changing the Bill To does not change the work order total @c10000732 | 07-invoicing-to-the-bill-to.spec.ts | passed | failed | passed | passed | passed | - | - | - | - | failed | passed | - | passed | see log |
-| 10000734 · The customer own PO is required setting does not apply when someone else pays @c10000734 | 07-invoicing-to-the-bill-to.spec.ts | passed | passed | passed | passed | passed | - | - | - | - | - | - | - | failed | Error: complete: HTTP 502 "relay: read ECONNRESET" |
+| 10000732 · Changing the Bill To does not change the work order total @c10000732 | 07-invoicing-to-the-bill-to.spec.ts | passed | failed | passed | passed | passed | - | - | - | - | failed | passed | passed | passed | see log |
+| 10000734 · The customer own PO is required setting does not apply when someone else pays @c10000734 | 07-invoicing-to-the-bill-to.spec.ts | passed | passed | passed | passed | passed | - | - | - | - | - | - | passed | failed | Error: complete: HTTP 502 "relay: read ECONNRESET" |
 | 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
 | 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
 | 10000762 · A part sale invoice with a vehicle prints Customer, Bill To and Remit boxes (text) @c10000762 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
 | 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
 | 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
 | 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | 08-documents-address-row.spec.ts | failed | - | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
-| 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | 09-invoice-email.spec.ts | failed | passed | passed | passed | passed | passed | - | - | - | - | - | - | passed | see log |
+| 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | 09-invoice-email.spec.ts | failed | passed | passed | passed | passed | passed | - | - | - | - | - | passed | passed | see log |
 | 10000786 · Reverse removes the invoice and reopens the work order to Complete @c10000786 | 11-reverse-and-invoice-again.spec.ts | failed | passed | passed | passed | passed | - | passed | passed | - | - | - | - | passed | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793 | 11-reverse-and-invoice-again.spec.ts | passed | failed | passed | passed | passed | - | - | - | - | passed | passed | - | passed | see log |
 | 10000803 · A customer that is the Bill To on a part sale cannot be deleted @c10000803 | 12-delete-payer.spec.ts | passed | passed | failed | passed | passed | - | - | - | - | - | - | - | passed | Error: expect(locator).toBeVisible() failed |
@@ -66,7 +66,7 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10005349 · A work order created through the Public API starts billed to the saved default @c10005349 | 19-public-api.spec.ts | skipped | passed | passed | passed | passed | - | failed | failed | passed | - | - | - | passed | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10005352 · The Customers list, asset Invoices tab and a contact page load with Bill To data @c10005352 | 22-what-must-not-change.spec.ts | passed | - | passed | passed | passed | - | - | - | - | - | - | - | failed | Error: expect(received).not.toMatch(expected) |
 | 10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474 | 03-bill-to-on-job-customer-card.spec.ts | passed | passed | passed | passed | passed | - | - | - | - | - | - | failed | passed | Error: the full name shows on the tap, no hover |
-| 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | 07-invoicing-to-the-bill-to.spec.ts | passed | passed | passed | failed | passed | - | - | - | - | - | - | - | passed | Error: no prompt: only the customer is on hold/over, not its default |
+| 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | 07-invoicing-to-the-bill-to.spec.ts | passed | passed | passed | failed | passed | - | - | - | - | - | - | passed | passed | Error: no prompt: only the customer is on hold/over, not its default |
 
 ## Every test
 
@@ -140,25 +140,25 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10000725 · With a deposit held, Change Customer goes through when the Bill To stays @c10000725 | passed 0 | passed 0 | passed 0 | passed 77 | passed 85 | - | - | - | - | - | - | passed 82 | passed 76 |
 | 10000727 · Invoiced work order: reverse, Change Customer, invoice again (S6-16) @c10000727 | failed 0 | passed 0 | passed 0 | passed 150 | passed 109 | passed 85 | - | - | - | - | - | passed 116 | passed 113 |
 | 10000728 · Invoiced work order: reverse, Change Customer, invoice again (S6-6) @c10000728 | passed 0 | failed 0 | passed 0 | passed 174 | passed 122 | - | - | - | - | timedOut 240 | passed 217 | passed 113 | passed 116 |
-| 10000729 · A new invoice prints the payer details and the due date from its credit term @c10000729 | passed 0 | passed 0 | passed 0 | passed 89 | passed 74 | - | - | - | - | - | - | - | passed 76 |
-| 10000730 · Later changes to the payer do not change an existing invoice @c10000730 | passed 0 | passed 0 | passed 0 | passed 116 | passed 100 | - | - | - | - | - | - | - | passed 100 |
-| 10000732 · Changing the Bill To does not change the work order total @c10000732 | passed 0 | failed 0 | passed 0 | passed 52 | passed 43 | - | - | - | - | failed 64 | passed 62 | - | passed 41 |
-| 10000733 · The payer PO is required setting refuses an invoice with an empty Customer PO @c10000733 | passed 0 | passed 0 | passed 0 | passed 69 | passed 71 | - | - | - | - | - | - | - | passed 64 |
-| 10000734 · The customer own PO is required setting does not apply when someone else pays @c10000734 | passed 0 | passed 0 | passed 0 | passed 101 | passed 91 | - | - | - | - | - | - | - | failed 11 |
-| 10000735 · The Over Limit badge measures the payer, and invoicing adds no warning @c10000735 | passed 0 | passed 0 | passed 0 | passed 108 | passed 104 | - | - | - | - | - | - | - | passed 113 |
-| 10000736 · An over-limit customer shows no Over Limit badge when its payer is under limit @c10000736 | passed 0 | passed 0 | passed 0 | passed 66 | passed 55 | - | - | - | - | - | - | - | passed 58 |
-| 10000737 · Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice @c10000737 | passed 0 | passed 0 | passed 0 | passed 29 | passed 28 | - | - | - | - | - | - | - | passed 26 |
-| 10000738 · Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice @c10000738 | passed 0 | passed 0 | passed 0 | passed 28 | passed 26 | - | - | - | - | - | - | - | passed 26 |
-| 10000739 · Change Bill To opens the Bill To list, and picking the customer clears the hold @c10000739 | passed 0 | passed 0 | passed 0 | passed 57 | passed 60 | - | - | - | - | - | - | - | passed 46 |
-| 10000740 · On a phone, Change Bill To opens the Details at the Bill To list @c10000740 | passed 0 | passed 0 | passed 0 | passed 21 | passed 21 | - | - | - | - | - | - | - | passed 18 |
-| 10000742 · Create Invoice on a page opened before the payer Credit Hold is refused @c10000742 | passed 0 | passed 0 | passed 0 | passed 96 | passed 88 | - | - | - | - | - | - | - | passed 84 |
-| 10000745 · The customer own Credit Hold does not block an invoice billed to someone else @c10000745 | passed 0 | passed 0 | passed 0 | passed 82 | passed 81 | - | - | - | - | - | - | - | passed 72 |
-| 10000746 · A self-billed customer on Credit Hold keeps its own Credit Hold messages @c10000746 | passed 0 | passed 0 | passed 0 | passed 43 | passed 29 | - | - | - | - | - | - | - | passed 30 |
-| 10000747 · Without Work orders Create & Edit the payer hold banner has no Change Bill To @c10000747 | passed 0 | passed 0 | passed 0 | passed 14 | passed 13 | - | - | - | - | - | - | - | passed 13 |
-| 10000748 · Once invoiced, a payer on Credit Hold shows no Credit Hold banner @c10000748 | passed 0 | passed 0 | passed 0 | passed 86 | passed 75 | - | - | - | - | - | - | - | passed 76 |
-| 10000750 · New Work Order credit prompt (payer-hold) @c10000750 | passed 0 | passed 0 | passed 0 | passed 28 | passed 30 | - | - | - | - | - | - | - | passed 29 |
-| 10000751 · The modern invoice Bill To block prints the payer name, address and phone @c10000751 | passed 0 | passed 0 | passed 0 | passed 89 | passed 65 | - | - | - | - | - | - | - | passed 60 |
-| 10000752 · A self-billed invoice keeps the phone it was created with @c10000752 | passed 0 | passed 0 | passed 0 | passed 127 | passed 99 | - | - | - | - | - | - | - | passed 97 |
+| 10000729 · A new invoice prints the payer details and the due date from its credit term @c10000729 | passed 0 | passed 0 | passed 0 | passed 89 | passed 74 | - | - | - | - | - | - | passed 81 | passed 76 |
+| 10000730 · Later changes to the payer do not change an existing invoice @c10000730 | passed 0 | passed 0 | passed 0 | passed 116 | passed 100 | - | - | - | - | - | - | passed 99 | passed 100 |
+| 10000732 · Changing the Bill To does not change the work order total @c10000732 | passed 0 | failed 0 | passed 0 | passed 52 | passed 43 | - | - | - | - | failed 64 | passed 62 | passed 41 | passed 41 |
+| 10000733 · The payer PO is required setting refuses an invoice with an empty Customer PO @c10000733 | passed 0 | passed 0 | passed 0 | passed 69 | passed 71 | - | - | - | - | - | - | passed 64 | passed 64 |
+| 10000734 · The customer own PO is required setting does not apply when someone else pays @c10000734 | passed 0 | passed 0 | passed 0 | passed 101 | passed 91 | - | - | - | - | - | - | passed 85 | failed 11 |
+| 10000735 · The Over Limit badge measures the payer, and invoicing adds no warning @c10000735 | passed 0 | passed 0 | passed 0 | passed 108 | passed 104 | - | - | - | - | - | - | passed 91 | passed 113 |
+| 10000736 · An over-limit customer shows no Over Limit badge when its payer is under limit @c10000736 | passed 0 | passed 0 | passed 0 | passed 66 | passed 55 | - | - | - | - | - | - | passed 61 | passed 58 |
+| 10000737 · Payer on Credit Hold: banner, Credit Hold badge and a disabled Create Invoice @c10000737 | passed 0 | passed 0 | passed 0 | passed 29 | passed 28 | - | - | - | - | - | - | passed 27 | passed 26 |
+| 10000738 · Part sale with a payer on Credit Hold shows the banner and blocks Create Invoice @c10000738 | passed 0 | passed 0 | passed 0 | passed 28 | passed 26 | - | - | - | - | - | - | passed 27 | passed 26 |
+| 10000739 · Change Bill To opens the Bill To list, and picking the customer clears the hold @c10000739 | passed 0 | passed 0 | passed 0 | passed 57 | passed 60 | - | - | - | - | - | - | passed 53 | passed 46 |
+| 10000740 · On a phone, Change Bill To opens the Details at the Bill To list @c10000740 | passed 0 | passed 0 | passed 0 | passed 21 | passed 21 | - | - | - | - | - | - | passed 18 | passed 18 |
+| 10000742 · Create Invoice on a page opened before the payer Credit Hold is refused @c10000742 | passed 0 | passed 0 | passed 0 | passed 96 | passed 88 | - | - | - | - | - | - | passed 83 | passed 84 |
+| 10000745 · The customer own Credit Hold does not block an invoice billed to someone else @c10000745 | passed 0 | passed 0 | passed 0 | passed 82 | passed 81 | - | - | - | - | - | - | passed 71 | passed 72 |
+| 10000746 · A self-billed customer on Credit Hold keeps its own Credit Hold messages @c10000746 | passed 0 | passed 0 | passed 0 | passed 43 | passed 29 | - | - | - | - | - | - | passed 28 | passed 30 |
+| 10000747 · Without Work orders Create & Edit the payer hold banner has no Change Bill To @c10000747 | passed 0 | passed 0 | passed 0 | passed 14 | passed 13 | - | - | - | - | - | - | passed 13 | passed 13 |
+| 10000748 · Once invoiced, a payer on Credit Hold shows no Credit Hold banner @c10000748 | passed 0 | passed 0 | passed 0 | passed 86 | passed 75 | - | - | - | - | - | - | passed 75 | passed 76 |
+| 10000750 · New Work Order credit prompt (payer-hold) @c10000750 | passed 0 | passed 0 | passed 0 | passed 28 | passed 30 | - | - | - | - | - | - | passed 27 | passed 29 |
+| 10000751 · The modern invoice Bill To block prints the payer name, address and phone @c10000751 | passed 0 | passed 0 | passed 0 | passed 89 | passed 65 | - | - | - | - | - | - | passed 57 | passed 60 |
+| 10000752 · A self-billed invoice keeps the phone it was created with @c10000752 | passed 0 | passed 0 | passed 0 | passed 127 | passed 99 | - | - | - | - | - | - | passed 94 | passed 97 |
 | 10000753 · An invoice billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000753 | failed 0 | - | passed 37 | passed 37 | passed 36 | passed 35 | - | - | - | - | - | - | passed 39 |
 | 10000755 · An estimate billed to someone else prints Customer, Bill To and Remit boxes (text) @c10000755 | failed 0 | - | passed 27 | passed 27 | passed 27 | passed 25 | - | - | - | - | - | - | passed 28 |
 | 10000758 · The Customer block drops missing address parts and prints the name alone (text) @c10000758 | passed 0 | - | passed 107 | passed 114 | passed 100 | - | - | - | - | - | - | - | passed 102 |
@@ -166,11 +166,11 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10000763 · A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes (text) @c10000763 | failed 0 | - | passed 29 | passed 35 | passed 29 | passed 29 | - | - | - | - | - | - | passed 28 |
 | 10000764 · A batch invoice gives only the invoice billed to someone else a Customer block (text) @c10000764 | failed 0 | - | passed 85 | passed 87 | passed 82 | passed 79 | - | - | - | - | - | - | passed 80 |
 | 10000766 · A self-billed invoice keeps one joined Bill To and Remit box (text) @c10000766 | failed 0 | - | passed 67 | passed 74 | passed 67 | passed 63 | - | - | - | - | - | - | passed 66 |
-| 10000768 · The send window and a Billing contact with an email @c10000768 | passed 0 | passed 0 | passed 0 | passed 74 | passed 76 | - | - | - | - | - | - | - | passed 69 |
-| 10000769 · With no Billing contact the first Bill To contact A to Z with an email is ticked @c10000769 | passed 0 | passed 0 | passed 0 | passed 36 | passed 41 | - | - | - | - | - | - | - | passed 33 |
-| 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | failed 0 | passed 0 | passed 0 | passed 45 | passed 46 | passed 38 | - | - | - | - | - | - | passed 42 |
-| 10000771 · With no Bill To contact email, nothing is ticked and a typed address gets it (window and send) @c10000771 | passed 0 | passed 0 | passed 0 | passed 36 | passed 37 | - | - | - | - | - | - | - | passed 40 |
-| 10000773 · A self-billed invoice send window lists the customer own contacts @c10000773 | passed 0 | passed 0 | passed 0 | passed 50 | passed 52 | - | - | - | - | - | - | - | passed 50 |
+| 10000768 · The send window and a Billing contact with an email @c10000768 | passed 0 | passed 0 | passed 0 | passed 74 | passed 76 | - | - | - | - | - | - | passed 66 | passed 69 |
+| 10000769 · With no Billing contact the first Bill To contact A to Z with an email is ticked @c10000769 | passed 0 | passed 0 | passed 0 | passed 36 | passed 41 | - | - | - | - | - | - | passed 35 | passed 33 |
+| 10000770 · Extra recipients and For Customer attachments are sent only when chosen (window and send) @c10000770 | failed 0 | passed 0 | passed 0 | passed 45 | passed 46 | passed 38 | - | - | - | - | - | passed 46 | passed 42 |
+| 10000771 · With no Bill To contact email, nothing is ticked and a typed address gets it (window and send) @c10000771 | passed 0 | passed 0 | passed 0 | passed 36 | passed 37 | - | - | - | - | - | - | passed 36 | passed 40 |
+| 10000773 · A self-billed invoice send window lists the customer own contacts @c10000773 | passed 0 | passed 0 | passed 0 | passed 50 | passed 52 | - | - | - | - | - | - | passed 50 | passed 50 |
 | 10000774 · An invoice billed to the payer sits on the payer tab, A/R Aging and statement @c10000774 | passed 63 | passed 0 | passed 0 | passed 130 | passed 129 | - | - | - | - | - | - | - | passed 126 |
 | 10000777 · A deposit lands on the account of the Bill To at the time it is taken @c10000777 | passed 49 | passed 0 | passed 112 | passed 120 | passed 113 | - | - | - | - | - | - | - | passed 118 |
 | 10000778 · A credit for a returned part on a part sale goes to the Bill To @c10000778 | passed 99 | passed 0 | passed 168 | passed 175 | passed 175 | - | - | - | - | - | - | - | passed 163 |
@@ -227,7 +227,7 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10000874 · A payer part payment lowers its balance on every screen, not the customer @c10000874 | passed 92 | passed 0 | passed 114 | passed 125 | passed 102 | - | - | - | - | - | - | - | passed 101 |
 | 10000875 · A deposit taken under the payer lowers what the payer owes on every screen @c10000875 | passed 93 | passed 0 | passed 195 | passed 215 | passed 200 | - | - | - | - | - | - | - | passed 199 |
 | 10000876 · Sales by Customer counts a payer-billed invoice as the work customer sale @c10000876 | passed 49 | passed 0 | passed 55 | passed 51 | passed 48 | - | - | - | - | - | - | - | passed 50 |
-| 10000881 · A self-billed customer on Credit Hold is refused an invoice with its own message @c10000881 | passed 0 | passed 0 | passed 0 | passed 55 | passed 53 | - | - | - | - | - | - | - | passed 55 |
+| 10000881 · A self-billed customer on Credit Hold is refused an invoice with its own message @c10000881 | passed 0 | passed 0 | passed 0 | passed 55 | passed 53 | - | - | - | - | - | - | passed 52 | passed 55 |
 | 10000882 · The truck and its history stay with the customer when someone else pays @c10000882 | passed 42 | passed 0 | passed 70 | passed 63 | passed 66 | - | - | - | - | - | - | - | passed 64 |
 | 10000883 · Tax follows the customer: a tax-exempt Bill To is still charged tax @c10000883 | passed 62 | - | passed 79 | passed 77 | passed 83 | - | - | - | - | - | - | - | passed 76 |
 | 10000884 · Estimate emails still go to the customer contacts when someone else pays @c10000884 | passed 52 | - | passed 65 | passed 68 | passed 61 | - | - | - | - | - | - | - | passed 65 |
@@ -236,15 +236,15 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10000888 · New Work Order and New Part Sale add no Bill To field, a default still applies @c10000888 | passed 138 | - | passed 151 | passed 157 | passed 148 | - | - | - | - | - | - | - | passed 150 |
 | 10000889 · A self-billed work order invoices with one Bill To block and the same totals @c10000889 | passed 53 | - | passed 73 | passed 66 | passed 61 | - | - | - | - | - | - | - | passed 72 |
 | 10000904 · At phone width the customer page shows Bill Invoices To, Change and Pays for @c10000904 | passed 0 | passed 0 | passed 0 | passed 71 | passed 70 | - | - | - | - | - | - | passed 71 | passed 73 |
-| 10000922 · New Work Order credit prompt (payer-over) @c10000922 | passed 0 | passed 0 | passed 0 | passed 32 | passed 33 | - | - | - | - | - | - | - | passed 31 |
+| 10000922 · New Work Order credit prompt (payer-over) @c10000922 | passed 0 | passed 0 | passed 0 | passed 32 | passed 33 | - | - | - | - | - | - | passed 31 | passed 31 |
 | 10000926 · Modern prints no Remit Payment To box when the location's Remit To is "To this address" (text) @c10000926 | - | - | passed 157 | passed 181 | passed 158 | passed 123 | - | - | - | - | - | - | passed 166 |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | failed 0 | - | - | - | - | - | - | - | - | - | - | - | - |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | passed 0 | passed 0 | passed 0 | failed 114 | passed 155 | - | - | - | - | - | - | passed 155 | passed 162 |
 | 10001729 · New Customer: fields stay put when Address 2 or the list opens @c10001729 | passed 0 | passed 0 | passed 0 | passed 36 | passed 21 | - | - | - | - | - | - | passed 23 | passed 34 |
 | 10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast @c10001733 | passed 0 | passed 0 | passed 0 | passed 33 | passed 31 | - | - | - | - | - | - | passed 34 | passed 33 |
-| 10001735 · The Credit Hold banner keeps long or unusual payer names inside it @c10001735 | passed 0 | passed 0 | passed 0 | passed 88 | passed 88 | - | - | - | - | - | - | - | passed 88 |
+| 10001735 · The Credit Hold banner keeps long or unusual payer names inside it @c10001735 | passed 0 | passed 0 | passed 0 | passed 88 | passed 88 | - | - | - | - | - | - | passed 87 | passed 88 |
 | 10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast @c10001737 | passed 128 | passed 0 | passed 211 | passed 181 | passed 171 | - | - | - | - | - | - | - | passed 177 |
-| 10001738 · Design: Long and special-character contact names stay in their send window rows @c10001738 | passed 0 | passed 0 | passed 0 | passed 34 | passed 37 | - | - | - | - | - | - | - | passed 36 |
+| 10001738 · Design: Long and special-character contact names stay in their send window rows @c10001738 | passed 0 | passed 0 | passed 0 | passed 34 | passed 37 | - | - | - | - | - | - | passed 31 | passed 36 |
 | 10001739 · Design: Long and special-character names stay inside the Delete Customer windows @c10001739 | passed 29 | passed 0 | passed 127 | passed 125 | passed 131 | - | - | - | - | - | - | - | passed 127 |
 | 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741 | passed 32 | passed 0 | passed 73 | timedOut 240 | passed 50 | - | - | - | - | - | - | - | passed 50 |
 | 10001742 · Design: Long names stay in their asset tab cells and nothing moves sideways @c10001742 | passed 36 | passed 0 | passed 50 | passed 40 | passed 41 | - | - | - | - | - | - | - | passed 40 |
@@ -256,9 +256,9 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10005173 · With a deposit held, a contact-only Change Customer goes through @c10005173 | passed 0 | passed 0 | passed 0 | passed 42 | passed 35 | - | - | - | - | - | - | passed 28 | passed 37 |
 | 10005174 · Change Customer on a part sale moves a default Bill To to the new default @c10005174 | passed 0 | passed 0 | passed 0 | passed 37 | passed 28 | - | - | - | - | - | - | passed 27 | passed 28 |
 | 10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175 | passed 0 | - | passed 120 | passed 151 | failed 94 | - | - | - | - | - | - | - | passed 122 |
-| 10005177 · The send window and a Billing contact without an email @c10005177 | passed 0 | passed 0 | passed 0 | passed 51 | passed 74 | - | - | - | - | - | - | - | passed 51 |
-| 10005178 · A part sale invoice send window ticks the Bill To first contact A to Z @c10005178 | passed 0 | passed 0 | passed 0 | passed 30 | passed 32 | - | - | - | - | - | - | - | passed 29 |
-| 10005179 · The send window never shows the customer contacts while it loads @c10005179 | passed 0 | passed 0 | passed 0 | passed 32 | passed 38 | - | - | - | - | - | - | - | passed 34 |
+| 10005177 · The send window and a Billing contact without an email @c10005177 | passed 0 | passed 0 | passed 0 | passed 51 | passed 74 | - | - | - | - | - | - | passed 55 | passed 51 |
+| 10005178 · A part sale invoice send window ticks the Bill To first contact A to Z @c10005178 | passed 0 | passed 0 | passed 0 | passed 30 | passed 32 | - | - | - | - | - | - | passed 24 | passed 29 |
+| 10005179 · The send window never shows the customer contacts while it loads @c10005179 | passed 0 | passed 0 | passed 0 | passed 32 | passed 38 | - | - | - | - | - | - | passed 32 | passed 34 |
 | 10005181 · As a user without the right (noapar) the Reverse warning offers only Close @c10005181 | passed 27 | passed 0 | passed 27 | passed 27 | passed 29 | - | - | - | - | - | - | - | passed 26 |
 | 10005182 · As a user without the right (nocustview) the Reverse warning offers only Close @c10005182 | passed 27 | passed 0 | passed 26 | passed 27 | passed 26 | - | - | - | - | - | - | - | passed 27 |
 | 10005183 · Sales by Rep credits a payer-billed invoice to the work customer @c10005183 | passed 31 | passed 0 | passed 33 | passed 29 | passed 30 | - | - | - | - | - | - | - | passed 31 |
@@ -279,12 +279,12 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10005321 · With a deposit held, Change Customer is refused when the Bill To would change @c10005321 | passed 0 | passed 0 | passed 0 | passed 51 | passed 50 | - | - | - | - | - | - | passed 46 | passed 40 |
 | 10005322 · Invoiced work order: reverse, Change Customer, invoice again (S6-14) @c10005322 | passed 0 | passed 0 | passed 0 | passed 173 | passed 117 | - | - | - | - | - | - | passed 110 | passed 115 |
 | 10005323 · Change Customer on a part sale keeps a Bill To picked on purpose @c10005323 | passed 0 | passed 0 | passed 0 | passed 38 | passed 29 | - | - | - | - | - | - | passed 25 | passed 25 |
-| 10005324 · On the legacy design the invoice Bill To block prints no phone @c10005324 | passed 0 | passed 0 | passed 0 | passed 93 | passed 64 | - | - | - | - | - | - | - | passed 53 |
-| 10005325 · Invoiced and billed to a payer: no banner for the customer own Credit Hold @c10005325 | passed 0 | passed 0 | passed 0 | passed 54 | passed 56 | - | - | - | - | - | - | - | passed 55 |
-| 10005328 · New Part Sale shows no prompt when the default Bill To is on Credit Hold @c10005328 | passed 0 | passed 0 | passed 0 | passed 104 | passed 99 | - | - | - | - | - | - | - | passed 102 |
-| 10005329 · Create Invoice on an old page bills the Bill To picked in another tab @c10005329 | passed 0 | passed 0 | passed 0 | passed 113 | passed 113 | - | - | - | - | - | - | - | passed 107 |
-| 10005330 · Create Invoice on an old page invoices the work order current customer @c10005330 | passed 0 | passed 0 | passed 0 | passed 92 | passed 106 | - | - | - | - | - | - | - | passed 100 |
-| 10005331 · Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer @c10005331 | passed 0 | passed 0 | passed 0 | passed 120 | passed 126 | - | - | - | - | - | - | - | passed 114 |
+| 10005324 · On the legacy design the invoice Bill To block prints no phone @c10005324 | passed 0 | passed 0 | passed 0 | passed 93 | passed 64 | - | - | - | - | - | - | passed 57 | passed 53 |
+| 10005325 · Invoiced and billed to a payer: no banner for the customer own Credit Hold @c10005325 | passed 0 | passed 0 | passed 0 | passed 54 | passed 56 | - | - | - | - | - | - | passed 50 | passed 55 |
+| 10005328 · New Part Sale shows no prompt when the default Bill To is on Credit Hold @c10005328 | passed 0 | passed 0 | passed 0 | passed 104 | passed 99 | - | - | - | - | - | - | passed 103 | passed 102 |
+| 10005329 · Create Invoice on an old page bills the Bill To picked in another tab @c10005329 | passed 0 | passed 0 | passed 0 | passed 113 | passed 113 | - | - | - | - | - | - | passed 108 | passed 107 |
+| 10005330 · Create Invoice on an old page invoices the work order current customer @c10005330 | passed 0 | passed 0 | passed 0 | passed 92 | passed 106 | - | - | - | - | - | - | passed 91 | passed 100 |
+| 10005331 · Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer @c10005331 | passed 0 | passed 0 | passed 0 | passed 120 | passed 126 | - | - | - | - | - | - | passed 114 | passed 114 |
 | 10005332 · The asset Invoices tab names the customer the work was for, not the payer @c10005332 | passed 30 | passed 0 | passed 30 | passed 28 | passed 29 | - | - | - | - | - | - | - | passed 30 |
 | 10005333 · Legacy invoice billed to someone else prints Customer, Bill To, Remit (text) @c10005333 | passed 0 | - | passed 36 | passed 39 | passed 35 | - | - | - | - | - | - | - | passed 34 |
 | 10005334 · Legacy estimate billed to someone else prints Customer, Bill To, Remit (text) @c10005334 | passed 0 | - | passed 26 | passed 33 | passed 27 | - | - | - | - | - | - | - | passed 27 |
@@ -304,23 +304,23 @@ Updated 2026-12-18 21:25 UTC from passes: h1, h2, h3, headed, h4, fix1, fix2, fi
 | 10005472 · A current Bill To outside the first 50 matches is listed second @c10005472 | passed 0 | passed 0 | passed 0 | passed 73 | passed 69 | - | - | - | - | - | - | passed 60 | passed 59 |
 | 10005473 · A long Bill To name ends in "..." (steps 1–2; the hover step is manual) @c10005473 | passed 0 | passed 0 | passed 0 | passed 11 | passed 11 | - | - | - | - | - | - | passed 12 | passed 12 |
 | 10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474 | passed 0 | passed 0 | passed 0 | passed 15 | passed 15 | - | - | - | - | - | - | failed 34 | passed 14 |
-| 10005475 · A part sale Credit Hold badge describes its payer @c10005475 | passed 0 | passed 0 | passed 0 | passed 36 | passed 38 | - | - | - | - | - | - | - | passed 31 |
-| 10005476 · A part sale Over Limit badge measures its payer @c10005476 | passed 0 | passed 0 | passed 0 | passed 40 | passed 35 | - | - | - | - | - | - | - | passed 37 |
+| 10005475 · A part sale Credit Hold badge describes its payer @c10005475 | passed 0 | passed 0 | passed 0 | passed 36 | passed 38 | - | - | - | - | - | - | passed 31 | passed 31 |
+| 10005476 · A part sale Over Limit badge measures its payer @c10005476 | passed 0 | passed 0 | passed 0 | passed 40 | passed 35 | - | - | - | - | - | - | passed 34 | passed 37 |
 | 10005480 · As a user without the right (noapar) the Reverse warning offers only Close @c10005480 | passed 29 | passed 0 | passed 28 | passed 28 | passed 31 | - | - | - | - | - | - | - | passed 28 |
 | 10005481 · Reverse with a deposit and a payment applied shows the paid warning and opens the payer Payments @c10005481 | passed 36 | passed 0 | passed 75 | passed 45 | passed 46 | - | - | - | - | - | - | - | passed 55 |
 | 10005909 · Deleting the payment that applied a deposit keeps the deposit on the payer @c10005909 | passed 151 | passed 0 | passed 201 | passed 224 | passed 202 | - | - | - | - | - | - | - | passed 197 |
 | 10005910 · Delete Customer names the first three dependents A to Z and how many more @c10005910 | passed 25 | passed 0 | passed 91 | passed 91 | passed 93 | - | - | - | - | - | - | - | passed 92 |
 | 10005911 · Making a payer internal is refused while it is another customer's default @c10005911 | passed 26 | - | passed 91 | passed 90 | passed 89 | - | - | - | - | - | - | - | passed 90 |
 | 10005912 · Making a payer internal is refused while it bills an open work order @c10005912 | passed 28 | - | passed 58 | passed 59 | passed 59 | - | - | - | - | - | - | - | passed 58 |
-| 10005913 · Putting a payer on Credit Hold in Edit Customer shows no warning @c10005913 | passed 0 | passed 0 | passed 0 | passed 61 | passed 65 | - | - | - | - | - | - | - | passed 62 |
-| 10005914 · Moving a payer to Credit Hold with Move Customers shows no warning @c10005914 | passed 0 | passed 0 | passed 0 | passed 51 | passed 53 | - | - | - | - | - | - | - | passed 49 |
+| 10005913 · Putting a payer on Credit Hold in Edit Customer shows no warning @c10005913 | passed 0 | passed 0 | passed 0 | passed 61 | passed 65 | - | - | - | - | - | - | passed 60 | passed 62 |
+| 10005914 · Moving a payer to Credit Hold with Move Customers shows no warning @c10005914 | passed 0 | passed 0 | passed 0 | passed 51 | passed 53 | - | - | - | - | - | - | passed 52 | passed 49 |
 | 10005922 · Delete Customer names all three dependents A to Z @c10005922 | passed 20 | passed 0 | passed 86 | passed 87 | passed 87 | - | - | - | - | - | - | - | passed 85 |
 | 10005923 · Making a payer internal is refused while it bills an open part sale @c10005923 | passed 25 | - | passed 56 | passed 58 | passed 56 | - | - | - | - | - | - | - | passed 59 |
 | 10005924 · A payer billed only on an invoiced work order can be made internal @c10005924 | passed 33 | - | passed 64 | passed 73 | passed 66 | - | - | - | - | - | - | - | passed 65 |
-| 10005939 · New Work Order credit prompt (self-hold) @c10005939 | passed 0 | passed 0 | passed 0 | passed 24 | passed 27 | - | - | - | - | - | - | - | passed 24 |
-| 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | passed 0 | passed 0 | passed 0 | failed 41 | passed 21 | - | - | - | - | - | - | - | passed 20 |
-| 10005941 · New Work Order credit prompt (self-over) @c10005941 | passed 0 | passed 0 | passed 0 | passed 46 | passed 31 | - | - | - | - | - | - | - | passed 31 |
-| 10005942 · New Work Order credit prompt (self-over-default-ok) @c10005942 | passed 0 | passed 0 | passed 0 | passed 28 | passed 27 | - | - | - | - | - | - | - | passed 28 |
+| 10005939 · New Work Order credit prompt (self-hold) @c10005939 | passed 0 | passed 0 | passed 0 | passed 24 | passed 27 | - | - | - | - | - | - | passed 23 | passed 24 |
+| 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | passed 0 | passed 0 | passed 0 | failed 41 | passed 21 | - | - | - | - | - | - | passed 20 | passed 20 |
+| 10005941 · New Work Order credit prompt (self-over) @c10005941 | passed 0 | passed 0 | passed 0 | passed 46 | passed 31 | - | - | - | - | - | - | passed 30 | passed 31 |
+| 10005942 · New Work Order credit prompt (self-over-default-ok) @c10005942 | passed 0 | passed 0 | passed 0 | passed 28 | passed 27 | - | - | - | - | - | - | passed 28 | passed 28 |
 | 10005943 · Invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer @c10005943 | passed 153 | passed 0 | passed 318 | passed 299 | passed 316 | - | - | - | - | - | - | - | passed 291 |
 | 10005955 · With a deposit held, Change Customer to an internal customer is refused @c10005955 | passed 0 | passed 0 | passed 0 | passed 57 | passed 47 | - | - | - | - | - | - | passed 40 | passed 47 |
-| 10006523 · The work order is priced on the customer's tier, never the Bill To's @c10006523 | passed 0 | passed 0 | passed 0 | passed 213 | passed 203 | - | - | passed 125 | - | - | - | - | passed 183 |
+| 10006523 · The work order is priced on the customer's tier, never the Bill To's @c10006523 | passed 0 | passed 0 | passed 0 | passed 213 | passed 203 | - | - | passed 125 | - | - | - | passed 179 | passed 183 |
