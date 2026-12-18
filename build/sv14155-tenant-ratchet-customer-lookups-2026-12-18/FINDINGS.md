@@ -38,3 +38,12 @@ QuickBooks changes made: DEP-5103 "Deposit to" set to Undeposited Funds (receipt
 - Number prefix differs between screens: payment window and Invoices tab show CM2-4858 / DEP2-5103, the reverse window and Deposits tab show CM-4858 / DEP-5103. Same on production (CM-4419). Not changed by this ticket (no screen code).
 
 ## Pre-post gate — see bottom (filled at posting time)
+
+## Pre-post gate (18 Dec 2026, 13:57 UTC) and posting
+- Build marker re-read: v26.50.3-4c1633a, last-modified 09:08:19 GMT, etag a2099cfb… — unchanged since testing.
+- Ticket re-read: TESTING STAGE, last comment Stefan 83999 (03:50 CST), no labels. Nothing new.
+- Every figure in the comment traced to a live read this pass (batch 5b37f5bf re-read: $153.16, balance 0, paid).
+- Pictures uploaded as Jira attachments (4); voice scan clean; no technical section (QA lead); annotation check: no boxes drawn, 9 crops cut inside measured dialog rects, all exhibits viewed full size.
+- Posted comment **84044** (09:00 CST); read back: verdict first, 4 media in order, 15 table rows.
+- Label QAcomplete + QA assignee Bilal Muzamil set; transition 5 → **Ready for Production**.
+- Learning check: new recipe (QuickBooks failed-reverse + retry) → playbook §BP.

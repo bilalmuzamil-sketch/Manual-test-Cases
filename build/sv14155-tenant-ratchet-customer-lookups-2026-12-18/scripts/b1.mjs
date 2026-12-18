@@ -1,0 +1,4 @@
+import {login,api,changeLocation} from '/home/user/Manual-test-Cases/build/testing-tools/staging-admin.mjs';
+const {sessCookie:c}=await login('admin'); await changeLocation(c,'b3c8c820-f815-4cf1-8938-10956c5ee71a');
+for(let pg=1;pg<=5;pg++){ const r=await api(c,'GET',`/api/customers/ibs/list-batches?pagination[page]=${pg}&pagination[rowsPerPage]=10`); const l=r.body.data.response||[]; for(const b of l) if(b.id.startsWith('5b37')) console.log('FOUND',b.amount,b.balance,b.status,b.transactions.map(t=>t.invoice_display_number+':'+t.status).join(',')); if(!l.length) break; }
+const st=await api(c,'GET','/api/customer-account/list-unpaid-transaction?accountId=e6906033-d1a9-4459-8ee0-5eb6637ff6b0'); console.log('unpaid has 46096/46097?',JSON.stringify(st.body).includes('S2-46096'),JSON.stringify(st.body).includes('S2-46097'));
