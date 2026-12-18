@@ -1,0 +1,174 @@
+{
+ "ids": {
+  "payment": "8e5bc916-282a-4b8f-8b9a-74e60178025f",
+  "ibsPayment": "4f6f2b4f-83be-479d-a3ea-373dfc97d769",
+  "batchTx": "cf263059-f4bc-47a2-8a06-11369d6a85ba",
+  "invoiceTx": "67b4d9ac-cc6c-4422-be40-136bd13f4678",
+  "credit": "aebaec82-9370-44d2-a1d6-171aef4ff429",
+  "deposit": "a258f1c3-36e7-45c6-9b8a-3f717f7663fd"
+ },
+ "out": [
+  {
+   "name": "reverse customer payment",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reverse IBS batch payment",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "remove invoice from IBS batch",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "customer_transaction_id": "Not found"
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "customer_transaction_id": "Not found"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "remove invoice from payment (rollback)",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "id": "Not found"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cash out credit memo",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "error": "Credit memo not found."
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "error": "Credit memo not found."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cash out deposit",
+   "orgA": [
+    404,
+    {
+     "errors": [
+      {
+       "error": "'resource' was not found."
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    404,
+    {
+     "errors": [
+      {
+       "error": "'resource' was not found."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reverse deposit",
+   "orgA": [
+    400,
+    {
+     "errors": [
+      {
+       "error": "Deposit not found."
+      }
+     ]
+    }
+   ],
+   "unknown": [
+    400,
+    {
+     "errors": [
+      {
+       "error": "Deposit not found."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "at": "2026-12-18T13:17:19.428Z"
+}
