@@ -14,7 +14,8 @@ async function openLog(q: Page) {   // the page has several ⋮ menus (and a res
   // 18 Dec 2026 (hand-over proof h3-13, Staging median ~1 s): on a slow site the window opens AFTER a one-time check and covers the menus,
   // so it is waited for (up to 4 s), closed before every ⋮ click, and the round is tried twice.
   const nl = q.locator('.q-dialog:visible').filter({ hasText: 'New Line' });
-  const closeNL = async (wait: number) => { await nl.first().waitFor({ state: 'visible', timeout: wait }).catch(() => {}); if (await nl.count()) await closeNewLine(nl.first()); };
+  // closeNL(0) only LOOKS — in Playwright a waitFor timeout of 0 means "wait for ever", which hung every test in headed-13 (18 Dec 08:26).
+  const closeNL = async (wait: number) => { if (wait > 0) await nl.first().waitFor({ state: 'visible', timeout: wait }).catch(() => {}); if (await nl.count()) await closeNewLine(nl.first()); };
   await closeNL(4000);
   const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); let ok = false;
   for (let round = 0; round < 2 && !ok; round++) {

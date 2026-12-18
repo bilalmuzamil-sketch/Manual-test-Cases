@@ -2079,3 +2079,7 @@
   the SAME code (QA lead tested it repeatedly). A new code before the old one ends: sign in from a PRIVATE (Incognito) window — worked 18 Dec 07:3x
   (new code, end 19 Dec 07:33 UTC). Check a cookie without disturbing a running job: GET /api/auth/me/fe-permissions with only sv_sso_session →
   `not_authenticated` = Google gate passed (code alive); `sso_required` = code dead. (A quick-login to check would end the running job's session.)
+- **L0925 addendum 6 (08:30):** Playwright `waitFor({ timeout: 0 })` (and every action/expect timeout of 0) means NO LIMIT, not "do not wait". tests/13 openLog
+  called closeNL(0) "just look" → waited for ever for a New Line window that never came; all 9 file-13 tests hit the 240 s limit (headed-13). Fix: skip the
+  wait when the time is 0 (`if (wait > 0)`). Rule for helpers taking a wait time: a 0 must mean "look only" in code, never be passed to Playwright.
+  Swept the suite for variable timeouts (api, pace, ui settle/gotoReady, tests/11): none can be 0.

@@ -1,11 +1,11 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 08:26 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04, headed-05, headed-06, headed-07, headed-08, headed-08b, headed-09, headed-10, headed-11, headed-12, headed-13). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
 - **h3**: 2 failed, 232 passed
-- **headed**: 7 failed, 183 passed
+- **headed**: 7 failed, 183 passed, 9 timedOut
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -13,7 +13,7 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 - **fix5**: 3 failed, 2 passed, 1 timedOut
 - **fix6**: 6 passed
 
-## Failed in at least one pass (33)
+## Failed in at least one pass (41)
 
 | Test | File | h1 | h2 | h3 | headed | fix1 | fix2 | fix3 | fix4 | fix5 | fix6 | First error |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -35,7 +35,11 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000786 · Reverse removes the invoice and reopens the work order to Complete @c10000786 | 11-reverse-and-invoice-again.spec.ts | failed | passed | passed | passed | - | passed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793 | 11-reverse-and-invoice-again.spec.ts | passed | failed | passed | passed | - | - | - | - | passed | passed | see log |
 | 10000803 · A customer that is the Bill To on a part sale cannot be deleted @c10000803 | 12-delete-payer.spec.ts | passed | passed | failed | passed | - | - | - | - | - | - | Error: expect(locator).toBeVisible() failed |
-| 10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812 | 13-work-order-log.spec.ts | passed | passed | failed | - | - | - | - | - | - | - | Error: a menu offers Audit Log |
+| 10000807 · Changing a work order Bill To adds a Bill To changed entry with both links @c10000807 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | passed | - | - | - | Test timeout of 240000ms exceeded. |
+| 10000809 · Changing a part sale Bill To adds a Bill To changed entry with both links @c10000809 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | passed | - | - | - | Test timeout of 240000ms exceeded. |
+| 10000810 · Change Customer that moves the Bill To to the new default adds a log entry @c10000810 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
+| 10000811 · Plain Change Customer on a self-billed work order logs only the customer change @c10000811 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
+| 10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812 | 13-work-order-log.spec.ts | passed | passed | failed | timedOut | - | - | - | - | - | - | Error: a menu offers Audit Log |
 | 10000813 · The asset Work Orders tab lists every owner work orders at this location @c10000813 | 14-asset-work-orders-tab.spec.ts | failed | failed | passed | - | - | passed | passed | passed | passed | passed | Error: expect(received).toContain(expected) // indexOf |
 | 10000826 · An internal work order shows no Bill To field, while a billable work order does @c10000826 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000827 · No Charge hides the Bill To, and converting back drops the picked payer @c10000827 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | - | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
@@ -43,11 +47,15 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000829 · Changing to an internal customer removes the Bill To, even one picked by hand @c10000829 | 23-internal-and-no-charge.spec.ts | failed | - | passed | - | - | failed | passed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | 08-documents-address-row.spec.ts | failed | - | - | - | - | - | - | - | - | - | see log |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest74586 is listed |
+| 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
 | 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | 08-documents-address-row.spec.ts | failed | - | - | passed | passed | - | - | - | - | - | see log |
 | 10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184 | 20-totals-and-balances.spec.ts | passed | failed | passed | - | - | - | - | - | failed | passed | see log |
+| 10005186 · Change Customer to a customer with a default adds a Bill To changed entry @c10005186 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | 02-bill-invoices-to-in-customer-windows.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10005341 · Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer @c10005341 | 10-receivables.spec.ts | passed | failed | passed | passed | - | - | - | - | failed | passed | see log |
+| 10005342 · Picking the current Bill To again adds no Bill To changed entry @c10005342 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
+| 10005343 · Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change @c10005343 | 13-work-order-log.spec.ts | passed | passed | passed | timedOut | - | - | - | - | - | - | Test timeout of 240000ms exceeded. |
 | 10005349 · A work order created through the Public API starts billed to the saved default @c10005349 | 19-public-api.spec.ts | skipped | passed | passed | - | - | failed | failed | passed | - | - | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
 | 10005940 · New Work Order credit prompt (self-hold-default-ok) @c10005940 | 07-invoicing-to-the-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no prompt: only the customer is on hold/over, not its default |
 
@@ -176,11 +184,11 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000803 · A customer that is the Bill To on a part sale cannot be deleted @c10000803 | passed 23 | passed 0 | failed 114 | passed 117 | - | - | - | - | - | - |
 | 10000804 · A payer on a work order gets the work order refusal before Delete Customer @c10000804 | passed 47 | passed 0 | passed 173 | passed 143 | - | - | - | - | - | - |
 | 10000805 · Without AP/AR Data, Delete Customer has no Remove As Default Bill To @c10000805 | passed 24 | passed 0 | passed 54 | passed 55 | - | - | - | - | - | - |
-| 10000807 · Changing a work order Bill To adds a Bill To changed entry with both links @c10000807 | passed 35 | passed 0 | passed 68 | - | - | - | passed 35 | - | - | - |
-| 10000809 · Changing a part sale Bill To adds a Bill To changed entry with both links @c10000809 | passed 21 | passed 0 | passed 32 | - | - | - | passed 22 | - | - | - |
-| 10000810 · Change Customer that moves the Bill To to the new default adds a log entry @c10000810 | passed 36 | passed 0 | passed 55 | - | - | - | - | - | - | - |
-| 10000811 · Plain Change Customer on a self-billed work order logs only the customer change @c10000811 | passed 31 | passed 0 | passed 46 | - | - | - | - | - | - | - |
-| 10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812 | passed 15 | passed 0 | failed 34 | - | - | - | - | - | - | - |
+| 10000807 · Changing a work order Bill To adds a Bill To changed entry with both links @c10000807 | passed 35 | passed 0 | passed 68 | timedOut 240 | - | - | passed 35 | - | - | - |
+| 10000809 · Changing a part sale Bill To adds a Bill To changed entry with both links @c10000809 | passed 21 | passed 0 | passed 32 | timedOut 240 | - | - | passed 22 | - | - | - |
+| 10000810 · Change Customer that moves the Bill To to the new default adds a log entry @c10000810 | passed 36 | passed 0 | passed 55 | timedOut 240 | - | - | - | - | - | - |
+| 10000811 · Plain Change Customer on a self-billed work order logs only the customer change @c10000811 | passed 31 | passed 0 | passed 46 | timedOut 240 | - | - | - | - | - | - |
+| 10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812 | passed 15 | passed 0 | failed 34 | timedOut 240 | - | - | - | - | - | - |
 | 10000813 · The asset Work Orders tab lists every owner work orders at this location @c10000813 | failed 42 | failed 0 | passed 119 | - | - | passed 42 | passed 42 | passed 57 | passed 56 | passed 90 |
 | 10000816 · The Customer chip lists customers and Bill Tos A to Z and filters by either @c10000816 | passed 48 | passed 0 | passed 39 | - | - | - | - | - | - | - |
 | 10000819 · The Customer chip offers search only once it has more than 8 options @c10000819 | passed 66 | passed 0 | passed 79 | - | - | - | - | - | - | - |
@@ -229,7 +237,7 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast @c10001737 | passed 128 | passed 0 | passed 211 | passed 181 | - | - | - | - | - | - |
 | 10001738 · Design: Long and special-character contact names stay in their send window rows @c10001738 | passed 0 | passed 0 | passed 0 | passed 34 | - | - | - | - | - | - |
 | 10001739 · Design: Long and special-character names stay inside the Delete Customer windows @c10001739 | passed 29 | passed 0 | passed 127 | passed 125 | - | - | - | - | - | - |
-| 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741 | passed 32 | passed 0 | passed 73 | - | - | - | - | - | - | - |
+| 10001741 · Long and unusual customer names stay inside the Work Order Log Details cell @c10001741 | passed 32 | passed 0 | passed 73 | timedOut 240 | - | - | - | - | - | - |
 | 10001742 · Design: Long names stay in their asset tab cells and nothing moves sideways @c10001742 | passed 36 | passed 0 | passed 50 | - | - | - | - | - | - | - |
 | 10001756 · Invoice CSV export keeps long and unusual customer names whole in their cells @c10001756 | passed 33 | passed 0 | passed 34 | - | - | - | - | - | - | - |
 | 10001759 · An invoice keeps its saved customer name and address after a rename (text) @c10001759 | passed 0 | - | - | passed 156 | - | - | - | - | - | - |
@@ -247,7 +255,7 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005183 · Sales by Rep credits a payer-billed invoice to the work customer @c10005183 | passed 31 | passed 0 | passed 33 | - | - | - | - | - | - | - |
 | 10005184 · Reversing and invoicing a new payer moves the balance off the old payer @c10005184 | passed 165 | failed 0 | passed 230 | - | - | - | - | - | failed 212 | passed 313 |
 | 10005185 · A payer with a contact gets the contact refusal before Delete Customer @c10005185 | passed 39 | passed 0 | passed 102 | passed 84 | - | - | - | - | - | - |
-| 10005186 · Change Customer to a customer with a default adds a Bill To changed entry @c10005186 | passed 32 | passed 0 | passed 68 | - | - | - | - | - | - | - |
+| 10005186 · Change Customer to a customer with a default adds a Bill To changed entry @c10005186 | passed 32 | passed 0 | passed 68 | timedOut 240 | - | - | - | - | - | - |
 | 10005187 · Bill Invoices To in Edit Customer never offers an internal customer @c10005187 | passed 18 | - | passed 51 | - | - | - | - | - | - | - |
 | 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | passed 137 | - | - | - | - | - | - | - |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | passed 0 | passed 0 | passed 0 | failed 46 | - | - | - | - | - | - |
@@ -277,8 +285,8 @@ Updated 2026-12-18 07:49 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005338 · On legacy a Customer block moves no existing block and Remit stays in place (text) @c10005338 | passed 0 | - | - | passed 75 | - | - | - | - | - | - |
 | 10005340 · Reverse removes an invoice whose credit was never used, and voids the credit @c10005340 | passed 84 | passed 0 | passed 171 | passed 160 | - | - | - | - | - | - |
 | 10005341 · Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer @c10005341 | passed 150 | failed 0 | passed 252 | passed 235 | - | - | - | - | failed 173 | passed 319 |
-| 10005342 · Picking the current Bill To again adds no Bill To changed entry @c10005342 | passed 39 | passed 0 | passed 67 | - | - | - | - | - | - | - |
-| 10005343 · Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change @c10005343 | passed 127 | passed 0 | passed 213 | - | - | - | - | - | - | - |
+| 10005342 · Picking the current Bill To again adds no Bill To changed entry @c10005342 | passed 39 | passed 0 | passed 67 | timedOut 240 | - | - | - | - | - | - |
+| 10005343 · Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change @c10005343 | passed 127 | passed 0 | passed 213 | timedOut 240 | - | - | - | - | - | - |
 | 10005344 · The Customer filter is not remembered when you come back to the same asset @c10005344 | passed 38 | passed 0 | passed 44 | - | - | - | - | - | - | - |
 | 10005349 · A work order created through the Public API starts billed to the saved default @c10005349 | skipped 0 | passed 0 | passed 12 | - | - | failed 65 | failed 65 | passed 13 | - | - |
 | 10005350 · The Public API accepts a Bill To contact as authorizer and refuses others @c10005350 | skipped 0 | passed 0 | passed 5 | - | - | passed 21 | - | - | - | - |
