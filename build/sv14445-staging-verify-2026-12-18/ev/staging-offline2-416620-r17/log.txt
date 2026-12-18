@@ -1,0 +1,22 @@
+0.68 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.36 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+10.58 clicked Create Invoice
+12.62 warning code held 3000 ms (COMPARISON ONLY)
+12.69 opened Bill To in the gap at 2103 ms
+13.03 option text 10 Trucking
+13.11 REQ POST /work-orders/change-bill-to {"work_order_id":"416620a8-999b-4c1a-8518-1b3a158759b6","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+13.11 save request reached the network layer offline2
+13.11 BILLTO save held 6000 ms (COMPARISON ONLY)
+13.11 picked 10 Trucking at 2531 ms
+13.13 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+15.96 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+16.30 clicked Continue at 5717 ms
+16.90 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+19.27 WENT OFFLINE right after the Bill To save returned (COMPARISON ONLY)
+19.36 RES 200 /work-orders/change-bill-to
+19.95 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+20.37 toast fully opaque and inside the window {"o":1,"b":990,"h":1000}
+27.31 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+27.51 BACK ONLINE
+35.52 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+35.74 SUMMARY invoice-create requests: 0 [] bill-to saves: [["13.11","POST","/work-orders/change-bill-to"]]

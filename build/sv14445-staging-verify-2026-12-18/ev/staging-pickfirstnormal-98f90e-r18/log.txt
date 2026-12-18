@@ -1,0 +1,15 @@
+0.94 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.22 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+11.25 option text 10 Trucking
+11.32 REQ POST /work-orders/change-bill-to {"work_order_id":"98f90eb2-53ae-49d9-b706-129c2818b970","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+11.33 picked Bill To first
+11.62 RES 200 /work-orders/change-bill-to
+11.84 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"enabled","dialog":[],"toasts":[]}
+11.87 clicked Create Invoice
+14.26 STATE warning {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+14.54 clicked Continue at 2674 ms
+14.84 REQ POST /invoices/create {"invoice_number":"S4-46272","due_date":"2027-01-17T15:33:58+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-83dd-449d-a7b7-6c4723aeb890","company_id"
+15.14 STATE continue+0.6 {"billTo":"10 Trucking","selDis":true,"create":"none","dialog":[],"toasts":[]}
+16.74 RES 201 /invoices/create
+30.43 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+30.79 SUMMARY invoice-create requests: 1 [["14.84","POST","/invoices/create"]] bill-to saves: [["11.32","POST","/work-orders/change-bill-to"]]

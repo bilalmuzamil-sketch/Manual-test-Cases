@@ -1,0 +1,22 @@
+0.98 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+12.55 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+12.80 clicked Create Invoice
+14.69 warning code held 3000 ms (COMPARISON ONLY)
+14.75 opened Bill To in the gap at 1946 ms
+15.09 option text 10 Trucking
+15.10 WENT OFFLINE before picking (COMPARISON ONLY)
+15.18 picked 10 Trucking at 2374 ms
+15.18 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+18.00 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.41 clicked Continue at 5608 ms
+19.02 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+19.98 message seen warning Invoice not created. The Bill To change is waiting for a connection. Close
+19.98 toast fully opaque and inside the window {"o":1,"b":990,"h":1000}
+26.95 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+27.26 BACK ONLINE
+27.27 REQ POST /work-orders/change-bill-to {"work_order_id":"2b053b1a-7a4f-4ab8-b6f4-7db862078b2c","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+27.27 save request reached the network layer offline1
+27.27 BILLTO save held 6000 ms (COMPARISON ONLY)
+33.55 RES 200 /work-orders/change-bill-to
+35.26 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+35.57 SUMMARY invoice-create requests: 0 [] bill-to saves: [["27.27","POST","/work-orders/change-bill-to"]]

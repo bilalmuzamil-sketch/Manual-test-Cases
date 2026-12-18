@@ -1,0 +1,10 @@
+0.66 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+9.40 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.59 clicked Create Invoice
+12.43 STATE warning {"billTo":"This Customer","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+12.66 clicked Continue at 3070 ms
+12.97 REQ POST /invoices/create {"invoice_number":"S4-46253","due_date":"2026-12-18T15:22:04+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-83dd-449d-a7b7-6c4723aeb890","company_id"
+13.26 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+14.64 RES 201 /invoices/create
+33.54 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+33.76 SUMMARY invoice-create requests: 1 [["12.97","POST","/invoices/create"]] bill-to saves: []

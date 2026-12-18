@@ -1,0 +1,179 @@
+=== 1 gap bdb9b681-f7bb-4d30-9626-3cc3a8c2e929
+0.84 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.22 clicked Create Invoice
+12.62 picked 10 Trucking at 2394 ms
+16.24 clicked Continue at 6016 ms
+16.84 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.85 RES 200 /work-orders/change-bill-to
+21.15 RES 201 /invoices/create
+37.15 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+37.38 SUMMARY invoice-create requests: 1 [["19.24","POST","/invoices/create"]] bill-to saves: [["12.60","POST","/work-orders/change-bill-to"]]
+=== 2 normal 5aba2ca4-e91f-4488-8c8e-206785c7887f
+0.66 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+9.59 clicked Create Invoice
+12.66 clicked Continue at 3070 ms
+13.26 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+14.64 RES 201 /invoices/create
+33.54 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+33.76 SUMMARY invoice-create requests: 1 [["12.97","POST","/invoices/create"]] bill-to saves: []
+=== 3 pickfirst f9212350-8c51-45b2-a67c-26b584a7aea4
+0.93 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.68 picked Bill To first
+13.70 clicked Create Invoice
+16.93 RES 200 /work-orders/change-bill-to
+17.41 picked 10 Trucking at 3711 ms
+23.64 RES 200 /work-orders/change-bill-to
+33.20 STATE continue+0.6 {"billTo":"10 Trucking","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+53.44 STATE settled {"billTo":"10 Trucking","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+53.60 SUMMARY invoice-create requests: 0 [] bill-to saves: [["10.67","POST","/work-orders/change-bill-to"],["17.40","POST","/work-orders/change-bill-to"]]
+=== 4 cancel 31591052-b3b0-41e9-960c-21944c5636d6
+0.84 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.07 clicked Create Invoice
+12.39 picked 10 Trucking at 2322 ms
+16.01 clicked Cancel
+16.61 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+18.63 RES 200 /work-orders/change-bill-to
+36.89 STATE settled {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+37.11 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.38","POST","/work-orders/change-bill-to"]]
+=== 5 cancel 81aa31e7-8d12-4e3a-a608-88f68ba444b1
+0.40 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+9.57 clicked Create Invoice
+12.00 picked 10 Trucking at 2425 ms
+15.15 clicked Cancel
+15.76 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+18.23 RES 200 /work-orders/change-bill-to
+36.08 STATE settled {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+36.32 SUMMARY invoice-create requests: 0 [] bill-to saves: [["11.98","POST","/work-orders/change-bill-to"]]
+=== 6 fail de706332-dddf-41b0-b959-db0608c3a754
+0.62 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+11.65 clicked Create Invoice
+15.68 picked 10 Trucking at 4033 ms
+18.91 clicked Continue at 7265 ms
+19.52 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+21.68 RES 500 /work-orders/change-bill-to
+21.87 message seen warning Invoice not created. The Bill To change could not be saved. Close
+29.61 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+29.82 SUMMARY invoice-create requests: 0 [] bill-to saves: [["15.67","POST","/work-orders/change-bill-to"]]
+=== 7 fail f7984951-6ec9-489b-b991-3d00ae82814a
+0.78 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.16 clicked Create Invoice
+12.57 picked 10 Trucking at 2407 ms
+16.17 clicked Continue at 6011 ms
+16.77 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.56 RES 500 /work-orders/change-bill-to
+19.10 message seen warning Invoice not created. The Bill To change could not be saved. Close
+26.51 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+26.69 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.55","POST","/work-orders/change-bill-to"]]
+=== 8 fail fc442467-01ab-4063-ae60-634390fce218
+0.85 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.36 clicked Create Invoice
+12.71 picked 10 Trucking at 2352 ms
+15.82 clicked Continue at 5453 ms
+16.42 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.72 RES 500 /work-orders/change-bill-to
+18.78 message seen warning Invoice not created. The Bill To change could not be saved. Close
+26.60 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+26.77 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.71","POST","/work-orders/change-bill-to"]]
+=== 9 failbefore 58a506ab-72a7-413f-9d43-69c0819eb115
+0.72 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.08 clicked Create Invoice
+12.41 picked 10 Trucking at 2334 ms
+15.53 clicked Continue at 5447 ms
+16.13 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.41 RES 500 /work-orders/change-bill-to
+18.48 message seen warning Invoice not created. The Bill To change could not be saved. Close
+26.33 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+26.50 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.40","POST","/work-orders/change-bill-to"]]
+=== 10 failbefore 37abdb7b-d000-4fe7-9656-3aefb299272b
+0.77 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+11.92 clicked Create Invoice
+14.35 picked 10 Trucking at 2434 ms
+17.48 clicked Continue at 5559 ms
+18.08 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+20.35 RES 500 /work-orders/change-bill-to
+20.41 message seen warning Invoice not created. The Bill To change could not be saved. Close
+28.27 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+28.45 SUMMARY invoice-create requests: 0 [] bill-to saves: [["14.34","POST","/work-orders/change-bill-to"]]
+=== 11 failbefore cbdbd6fb-ef7b-4c65-a2d1-f65d84f5479b
+0.69 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.14 clicked Create Invoice
+12.43 picked 10 Trucking at 2286 ms
+15.57 clicked Continue at 5421 ms
+16.17 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.43 RES 500 /work-orders/change-bill-to
+18.50 message seen warning Invoice not created. The Bill To change could not be saved. Close
+26.34 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+26.51 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.42","POST","/work-orders/change-bill-to"]]
+=== 12 offline1 1ccc5dca-3191-4d5c-9077-28caef621a39
+1.16 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.48 clicked Create Invoice
+12.98 picked 10 Trucking at 2504 ms
+16.10 clicked Continue at 5625 ms
+16.71 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+17.61 message seen warning Invoice not created. The Bill To change is waiting for a connection. Close
+24.49 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+24.70 BACK ONLINE
+31.07 RES 200 /work-orders/change-bill-to
+32.70 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+32.90 SUMMARY invoice-create requests: 0 [] bill-to saves: [["24.70","POST","/work-orders/change-bill-to"]]
+=== 13 offline1 c621b944-a7f7-4864-806c-2b07b8c9d18f
+0.47 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.61 clicked Create Invoice
+12.91 picked 10 Trucking at 2303 ms
+16.54 clicked Continue at 5932 ms
+17.14 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+18.04 message seen warning Invoice not created. The Bill To change is waiting for a connection. Close
+24.96 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+25.20 BACK ONLINE
+31.44 RES 200 /work-orders/change-bill-to
+33.20 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+33.43 SUMMARY invoice-create requests: 0 [] bill-to saves: [["25.20","POST","/work-orders/change-bill-to"]]
+=== 14 offline1 61561f8e-b804-4696-88b0-d3b29da3edc9
+0.91 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+11.24 clicked Create Invoice
+14.47 picked 10 Trucking at 3229 ms
+17.61 clicked Continue at 6372 ms
+18.22 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+19.16 message seen warning Invoice not created. The Bill To change is waiting for a connection. Close
+26.11 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+26.35 BACK ONLINE
+33.05 RES 200 /work-orders/change-bill-to
+34.35 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+34.59 SUMMARY invoice-create requests: 0 [] bill-to saves: [["26.35","POST","/work-orders/change-bill-to"]]
+=== 15 offline2 1537a037-62b3-4a16-9d86-9db7d7a11e9d
+0.52 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.01 clicked Create Invoice
+12.94 picked 10 Trucking at 2927 ms
+16.09 clicked Continue at 6080 ms
+16.69 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+19.17 RES 200 /work-orders/change-bill-to
+19.78 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+27.09 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+27.26 BACK ONLINE
+35.27 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+35.51 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.92","POST","/work-orders/change-bill-to"]]
+=== 16 offline2 5c3b28ab-2e7f-4045-82bc-8071b6ee590e
+0.73 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.42 clicked Create Invoice
+14.25 picked 10 Trucking at 3831 ms
+17.92 clicked Continue at 7505 ms
+18.53 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+20.50 RES 200 /work-orders/change-bill-to
+20.87 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+28.42 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+28.62 BACK ONLINE
+36.63 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+36.87 SUMMARY invoice-create requests: 0 [] bill-to saves: [["14.24","POST","/work-orders/change-bill-to"]]
+=== 17 offline2 416620a8-999b-4c1a-8518-1b3a158759b6
+0.68 MARKER {"version":"v26.50.3-f5bc1a7","lastModified":"Fri, 18 Dec 2026 15:13:50 GMT","etag":"W/\"2d7f1b9dd73ed970e3262dc799507e74\""}
+10.58 clicked Create Invoice
+13.11 picked 10 Trucking at 2531 ms
+16.30 clicked Continue at 5717 ms
+16.90 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+19.36 RES 200 /work-orders/change-bill-to
+19.95 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+27.31 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+27.51 BACK ONLINE
+35.52 STATE online-again {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+35.74 SUMMARY invoice-create requests: 0 [] bill-to saves: [["13.11","POST","/work-orders/change-bill-to"]]
+DONE
