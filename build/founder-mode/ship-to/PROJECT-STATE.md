@@ -132,3 +132,9 @@ not shared yet).
   change keeps the old Ship To without a reload. Question page questions 30-32 added 18 Dec. `PATH-MAP.md`, `TECH-PLAN-RISK-MAP.json`
   (11 lines; line 1240 replica-lag window marked not hand-testable pending the QA lead); `timing_coverage_check.py` PASS.
 - Not covered yet (check 6): S5-R9 saved-address edit on the card then picking it before the save ends — put to the QA lead.
+
+## 18 Dec 2026 (later): S5-R9 timing case and tech plan line 1240
+- QA lead, 18 Dec: "2. Yes" (add the S5-R9 case to run 70), "3. AGree" (line 1240 not hand-testable). Same named-set pass: state check requirements only, no live-build check.
+- New: C10006557 "Picking a saved address right after editing it uses the edited address" (folder 10000175; held on question 33, added to the
+  question page 18 Dec). Readiness 0 hard problems; `timing_coverage_check.py` PASS (6 timing cases). Run 70 419 -> 420, union only, none lost.
+- `TECH-PLAN-RISK-MAP.json` line 1240 recorded as agreed; `PATH-MAP.md` S5-R9 row now names C10006557. Files and Rule 142 photos: `s5r9-2026-12-18/`.

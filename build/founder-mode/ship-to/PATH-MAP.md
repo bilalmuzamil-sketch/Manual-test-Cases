@@ -16,5 +16,5 @@ Discounts PRD S6-R12 (over-discount warning), Bill To PRD v35 (Credit Hold M2), 
 | Change Customer (resets the Ship To, S8-R4) | Change Customer window; Customer warning prompts (Credit Hold, over limit) in edit mode | C10005692, C10005693, C10006543, C10006554 (right after a Ship To change) |
 | Print Work Order (S11-R9) | none besides the print itself | C10006540-C10006542, C10006553 (held, question 32) |
 | Split / Reopen (S8, copy Ship To and tax) | Split window; reopen action | C10005696, C10005697, C10005698, C10006539 |
-| Saved address add / edit / delete on the card (saves at once, S5-R9) | Edit Address window, Delete, "Update All" question (S10) | Story 5/10 cases. **Timing on one page not yet covered** (edit a saved address, then pick it before the save ends): listed for the QA lead, 18 Dec 2026 |
+| Saved address add / edit / delete on the card (saves at once, S5-R9) | Edit Address window, Delete, "Update All" question (S10) | Story 5/10 cases; C10006557 (edit a saved address, then pick it before the save ends; held, question 33; added 18 Dec 2026 on the QA lead's "Yes") |
 | Asset Ship To pointer (S7) | Asset Save; refusal for another customer's address | C10005677 |
