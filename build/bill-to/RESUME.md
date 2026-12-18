@@ -1,6 +1,8 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
 ## NOW (18 Dec 13:42 UTC)
+- 15:28 UTC page refresh: parts v7 → /_blob/845c689b…, tests v7 → /_blob/dc530662…, fixes v6 → /_blob/c6727c40… (old blobs deleted; page check passed). Ready count low by design: all readiness reset by the 13:37 shared change; repair round 1 re-proves every file.
+
 - 15:20 UTC: QA lead sent a NEW Staging sign-in (differs from the saved one; sso-only GET → 401 not_authenticated = alive). Saved to /tmp/qa-cookies/staging-sso.txt (old kept as staging-sso.prev-*.txt). Its end is not in bare values: staging-sso.expires set to an ESTIMATE 19 Dec 14:19 UTC (made ≤1 h before he sent it; fixed ~24 h life). The h4 parts finished 15:07; proof_repair round 1 started 15:07 (headed2-01 first).
 
 - 13:37 commit c54344c74 changed SHARED code (fixtures/test.ts signInAgain, after h4-13 10005342 lost the sign-in on switch-back) — proved by tests/zz-guard-check.spec.ts (BT_ONEOFFS=1). Every READY count resets: all files need a headed + headless part started after 13:37; proof_repair.sh rounds do this after the chain.
