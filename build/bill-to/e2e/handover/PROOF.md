@@ -1,6 +1,6 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 01:00 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3b, h3c). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 01:06 UTC from passes: h1, h2, h3, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3b). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
