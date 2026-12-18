@@ -186,7 +186,8 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
 
   test('10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726', async ({ s, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });            // 900 tall: less room below the window's field than the list needs
-    const st = nm('').trim(); const LONG = `BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West ${st}`, NOSP = `BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${st}`;
+    const st = nm('').trim(); const tok = 'q' + Date.now().toString(36);   // tok: a word only this test's two long names share (step 6 fallback search)
+    const LONG = `${tok} BT-S1-12 Northern Plains Heavy Truck and Trailer Repair Services West ${st}`, NOSP = `${tok}-BT-S1-12-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${st}`;   // tok first: found by a search that matches the start or any part
     const SPEC = `BT-S1-12 A&B "Fleet" O'Neil <3> & Sons ${st}`, BR = `BT-S1-12 Branch ${st}`, BR2 = `BT-S1-12 Second Branch ${st}`;
     const L = await customer(s, LONG); const N = await customer(s, NOSP, L); const SP = await customer(s, SPEC, L); const B1 = await customer(s, BR, N); const B2 = await customer(s, BR2, SP);
     // a name "stays inside the card": its element's right edge is inside the card and it does not cover "Change"
@@ -207,7 +208,11 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     const fb = (await f.boundingBox())!, mb = (await page.locator('.q-menu:visible').last().boundingBox())!; expect(mb.y, 'the list opens ABOVE the field').toBeLessThan(fb.y);
     expect((await menuItems(page))[0]).toBe(`${BR2} (this customer)`);
     await d.locator('input').first().fill('BT-S1-12'); await page.waitForTimeout(2500); await stepShot(page, 6);                                                      // step 6
-    const r6 = await page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.trim(), ok: e.scrollWidth <= e.clientWidth + 1 })));
+    const read6 = () => page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText.trim(), ok: e.scrollWidth <= e.clientWidth + 1 })));
+    let r6 = await read6();
+    // 18 Dec 2026 (hand-over Run 4): earlier runs left well over a hundred "BT-S1-12 …" customers, and the list shows only the first matches, so
+    // today's two can be missing. Then type the word only these two names share (tok) and read the list again.
+    if (![LONG, NOSP].every((w) => r6.some((x) => x.t === w))) { console.log('step 6: today\'s names not in the first matches — typing their shared word ' + tok); await d.locator('input').first().fill(tok); await page.waitForTimeout(2500); r6 = await read6(); }
     for (const want of [LONG, NOSP]) { const r = r6.find((x) => x.t === want); expect(r, `${want} is listed`).toBeTruthy(); expect(r!.ok, `${want} stays inside its row`).toBeTruthy(); }
     await page.keyboard.press('Escape'); await d.getByRole('button', { name: /^cancel$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0); await stepShot(page, 7);   // step 7
     await expect(page.locator('main')).toContainText(SPEC);
