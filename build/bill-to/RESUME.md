@@ -1,5 +1,10 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 03:05 UTC)
+- chain10 running (h3 rest → headed 01–23 → h4 01–23). h3 so far: 193 passed, 2 failed (10000803 in h3-12, 10000812 in h3-13) — both root-caused and
+  fixed in c2b77649a (L0923: pace extra pause ends on a pop-up message; openLog waits for the self-opening New Line window). The headed and h4 passes
+  run on the fixed code and are the proof. Resume command unchanged (below). Rebuild PROOF.md with `python3 handover/proof_summary.py` (no redirect).
+
 ## NOW (18 Dec 01:10 UTC) — hand-over proof passes (task #22)
 - h3c (00:59) "failed" 84/96 in 5 min: Staging answered the SIGN-IN with HTTP 502 for a few minutes (83 × "quick-login answered HTTP 502"). Not a test result — moved to /tmp/claude-0/proof/void/. Staging answered again at 01:05 (fresh check).
 - proof.sh now voids any pass whose log shows a sign-in refusal (exit 3); the chain retries that part after 5 min (max 4).
