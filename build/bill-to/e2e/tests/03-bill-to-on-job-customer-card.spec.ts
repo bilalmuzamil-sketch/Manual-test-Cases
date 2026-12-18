@@ -298,7 +298,9 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const Sh = nm('BT-S3-18 Shop'), P = nm('BT-S3-18 Payer'), NP = nm('BT-S3-18 New Payer'); const sh = await customer(s, Sh); const p = await customer(s, P); await customer(s, NP);
     const W = await workOrder(s, sh, 'BT-S3-18 Unit'); await billTo(s, W.id, p); const { ctx, q } = await phone(s);
     try {
-      await q.goto(`${APP}/workorders/${W.id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await expect(q.locator('body')).toContainText(Sh);   // step 1
+      // 18 Dec 2026 (hand-over proof h5-03, 10005474): the empty estimate popped its "New Line" window on the phone, covering the name, and the tap
+      // landed on the window. openJob() closes that window whenever it shows (the go()/goto() used before did not).
+      await openJob(q, W.id); await expect(q.locator('body')).toContainText(Sh);   // step 1
       await details(q); await expect(BT(q)).toContainText(P); await expect(card(q)).toContainText('Authorizer');                                // step 2
       await tapEl(q, BT(q)); const it = await menuItems(q); expect(it[0], 'the list opens on the tap, this customer first').toBe(`${Sh} (this customer)`);   // step 3
       await BT(q).locator('input').fill(NP).catch(() => {}); await q.waitForTimeout(2500); await tapEl(q, q.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first());   // step 4
@@ -310,7 +312,9 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const Sh = nm('BT-S3-24 Shop'), L = nm('BT-S3-24 Northern Plains Heavy Truck and Trailer Repair Services West'); const sh = await customer(s, Sh); const l = await customer(s, L);
     const W = await workOrder(s, sh, 'BT-S3-24 Unit'); await billTo(s, W.id, l);                                                                // set up by the Admin, before switching
     await asUser(s, 'nojobedit', async (q) => {
-      await go(q, `/workorders/${W.id}`); await expect(q.locator('body')).toContainText(Sh);                                                   // step 1
+      // 18 Dec 2026 (hand-over proof h5-03, 10005474): the empty estimate popped its "New Line" window on the phone, covering the name, and the tap
+      // landed on the window. openJob() closes that window whenever it shows (the go()/goto() used before did not).
+      await openJob(q, W.id); await expect(q.locator('body')).toContainText(Sh);                                                                // step 1
       await details(q); const el = roBT(q); await expect(el).toBeVisible();                                                                     // step 2: shortened with "..."
       const cut = await el.evaluate((e) => { const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]]; const x = els.find((y) => getComputedStyle(y).textOverflow === 'ellipsis'); return x ? x.scrollWidth > x.clientWidth : false; });
       expect(cut, 'the name is cut with "..."').toBeTruthy();
