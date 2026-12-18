@@ -33,3 +33,9 @@ The same faults repeat in every faulty picture (one generator, positions placed 
 ## What can be re-taken
 - Pictures of the FIXED behaviour (SV-14207 4; the Bill To retest pictures named Screenshot-* / SV-140xx-*-2026-12-14, 37 files) can be re-captured on staging, where the fixes now are. Exception: SV-14105 66171 shows behaviour during a core outage that cannot be reproduced at will.
 - Pictures of the BUG before the fix (T*-named and S06, 19 files) cannot be re-taken: the Bill To QA branch has moved on, staging has the fixes, and Bill To is not on production. The raw screenshots were not saved anywhere in git.
+
+## QA lead's scope ruling (18 Dec 2026)
+- "Leave Bill To tickets": the 9 Bill To tickets' pictures stay as they are.
+- Then clarified, verbatim: *"I was referring to the screenshots correction for the tickets from this task and to ensure that you are not making the same mistake of doing wrong annotations again like you did on this task"* (filter 10069, Stefan Mitrovic's TESTING STAGE tickets).
+- So the correction scope is this batch only: SV-14053 (84003), SV-14000 (84008), SV-13947 (84009). All three were already rebuilt per Rule 131, posted and read back. **SV-14207 is out of scope and was NOT changed** (re-capture work was stopped before anything was written to Jira).
+- Remaining tickets in the batch (SV-13949, SV-14179, SV-14155, SV-11149) are annotated with annotate_exact.py from the start.
