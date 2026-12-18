@@ -91,7 +91,7 @@ test.describe('13 · Work Order Log', () => {
   test('10000812 · Without Customers View the Bill To changed entry shows the names without links @c10000812', async ({ s }) => {
     const B = nm('BT-S13-5 Branch'), P = nm('BT-S13-5 Payer'); const b = await customer(s, B); const p = await customer(s, P); const W = await workOrder(s, b, 'BT-S13-5 Unit'); await billTo(s, W.id, p);   // changed by the Admin
     await asUser(s, 'nocustview', async (q) => {
-      await go(q, `/workorders/${W.id}`); await expect(q.locator('body')).toContainText(W.number);                                           // step 1
+      await openJob(q, W.id); await expect(q.locator('body')).toContainText(W.number);   // step 1 — openJob closes the empty job's New Line window (L0925 add. 14)
       const rows = await logRows(await openLog(q)); const e = rows.find(btEntry(B, P));                                                      // step 2
       expect(e, 'the Bill To changed entry with both names').toBeTruthy(); expect(e!.links, 'neither name is a link').toEqual([]);
     });

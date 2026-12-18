@@ -342,7 +342,7 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     expect(await overflowing(its, page.locator('.q-menu:visible').last()), 'each name inside its own row').toEqual([]); expect(await pos(), 'card rows and table headings unchanged').toEqual(before);
     await page.mouse.click(1300, 120); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(O); expect(await pos()).toEqual(before); await stepShot(page, 9);   // step 9
     const { ctx, q } = await phone(s); await stepShot(page, 10);                                                                                                         // steps 10–14
-    try { for (const k of [0, 1]) { await q.goto(`${APP}/workorders/${J[k].id}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(6000); await details(q); const r = await cutInside(q); expect(r.cut, 'phone: ends in "..."').toBeTruthy(); expect(r.inside, 'phone: nothing past the right edge').toBeTruthy(); } }
+    try { for (const k of [0, 1]) { await openJob(q, J[k].id); await details(q);   /* openJob closes the New Line window (see 10005474) */ const r = await cutInside(q); expect(r.cut, 'phone: ends in "..."').toBeTruthy(); expect(r.inside, 'phone: nothing past the right edge').toBeTruthy(); } }
     finally { await ctx.close(); }
   });
 });
