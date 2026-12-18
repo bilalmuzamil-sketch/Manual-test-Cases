@@ -11,7 +11,7 @@
 //  - Deposits are reversed on the HOLDER's customer page, Deposits tab (trash icon) — the work order Finance tab has no reverse control.
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, payFull, view, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, norm, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, norm, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go, type RoleKey } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -138,7 +138,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
       await page.bringToFront(); await expect(BT(page)).toContainText(J.P); await stepShot(page, 1);                                                                  // step 1
       await p2.bringToFront(); await expect(body(p2)).toContainText(J.C); await stepShot(p2, 2);                                                                    // step 2
       await p2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await p2.waitForTimeout(4000); await stepShot(p2, 3);                                     // step 3
-      if (kind === 'invoice') { await p2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await p2.waitForTimeout(6000); expect((await view(s, J.id)).status).toMatch(/invoiced/i); }   // step 4
+      if (kind === 'invoice') { await clickCreateInvoice(p2); expect((await view(s, J.id)).status).toMatch(/invoiced/i); }   // step 4
       else { await p2.locator('button:visible', { hasText: 'Add Deposit' }).first().click(); await p2.waitForTimeout(2500); const d = dlg(p2); await stepShot(p2, 4);                                                              // steps 4–7
         const pm = d.locator('label').filter({ hasText: /Payment Method/ }).first(); await pm.click(); await p2.waitForTimeout(1200); await p2.locator('.q-menu:visible .q-item').first().click(); await p2.waitForTimeout(800);
         const am = d.locator('label').filter({ hasText: /Deposit Amount/ }).locator('input').first(); await am.fill('10.00'); await expect(am).toHaveValue('10.00');
@@ -181,7 +181,7 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     for (let i = 0; i < 2; i++) { const cfm = page.locator('.q-dialog:visible').filter({ hasText: /Confirm|sure|Continue/i }); if (await cfm.count()) { await cfm.locator('button').filter({ hasText: /^\s*(Confirm|Yes|OK|Continue|Update)\s*$/ }).last().click().catch(() => {}); await page.waitForTimeout(3000); } }
     await expect(body(page)).toContainText(NEW); await expect(BT(page)).toContainText(/This customer/i);
     const num0 = (await view(s, W.id)).display_number;
-    await openFinance(page, W.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await stepShot(page, 8);   // step 8
+    await openFinance(page, W.id); await clickCreateInvoice(page); await stepShot(page, 8);   // step 8
     await settleAfterCreateInvoice(page);   // Create Invoice pops "New Customer Payment"
     const w = await view(s, W.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number, 'the same invoice number as the reversed one').toBe(num0);
     const pdf = await printPdf(page); const t = norm(pdf.text); await stepShot(page, 9);                                                                               // step 9

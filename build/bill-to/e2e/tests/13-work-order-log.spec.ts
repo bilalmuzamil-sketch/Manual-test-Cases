@@ -4,7 +4,7 @@
 // A log row reads "Bill To changed  <user>  -  Bill To: <from> → <to>  <date>"; the names are links (<a>) when the user may open customers.
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, workOrder, partSale, billTo, view, makeComplete, invoiceWO, nm } from '../fixtures/api.js';
-import { openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, reloadPage, closeNewLine } from '../fixtures/ui.js';
+import { clickCreateInvoice, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, reloadPage, closeNewLine } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -124,7 +124,7 @@ test.describe('13 · Work Order Log', () => {
     expect((await view(s, W.id)).status).toMatch(/complete/i); await expect(woBillTo(page)).toContainText(P1); expect(norm(await woBillTo(page).innerText())).toContain('arrow_drop_down');
     await changeCustomer(page, B1, B2); await openJob(page, W.id); await stepShot(page, 5);                                                                             // steps 5–6
     await expect(page.locator('body')).toContainText(B2); await expect(woBillTo(page)).toContainText(P2);
-    await openFinance(page, W.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
+    await openFinance(page, W.id); await clickCreateInvoice(page); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
     expect((await view(s, W.id)).status).toMatch(/invoiced/i); expect((await view(s, W.id)).display_number, 'same invoice number').toBe(number);
     await openFinance(page, W.id); const { items } = await printPdf(page); expect(blockOf(items, 'b')).toContain(P2); expect(blockOf(items, 'c')).toContain(B2); await stepShot(page, 8);   // step 8
     await openJob(page, W.id); const d = await openLog(page); const rows = await logRows(d); await stepShot(page, 9);                                                  // step 9

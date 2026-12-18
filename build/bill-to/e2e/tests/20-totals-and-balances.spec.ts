@@ -5,7 +5,7 @@
 // Sales By Customer / Sales by Rep filtered with the report's own Customer filter (the table draws only the rows on screen — rp.mjs).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, fixedLine, completeLines, invoiceExact, payFull, deposit, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice , hideAccountingHub, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, openCustomer, dlg, woBillTo, norm, settleAfterCreateInvoice , hideAccountingHub, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -88,7 +88,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await call(s, '/api/work-orders/change-status', { id: w.id, status: 'approved' }); await deposit(s, w.id, 50); await completeLines(s, w.id);
     await tab(page, p, 'Deposits'); await expect(row(page, w.number)).toContainText('$50.00'); await stepShot(page, 1);                                                  // step 1
     await openFinance(page, w.id); await expect(page.locator('button:visible', { hasText: 'Create Invoice' }).first()).toBeVisible(); await expect(page.locator('main')).toContainText('$50.00'); await stepShot(page, 2);   // step 2
-    await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 3);   // step 3
+    await clickCreateInvoice(page); await settleAfterCreateInvoice(page); await stepShot(page, 3);   // step 3
     const v = await view(s, w.id); expect(v.status).toMatch(/invoiced/i); expect(Number(v.invoice_balance)).toBe(160);
     await tab(page, p, 'Invoices'); await expect(row(page, w.number)).toContainText('$210.00'); await expect(row(page, w.number)).toContainText('$160.00'); await expect(row(page, w.number)).toContainText(B); await stepShot(page, 4);   // step 4
     await aging(page, [P, B]); await expect(agingRow(page, P)).toContainText('$160.00'); await stepShot(page, 5);                                               // step 5
@@ -135,7 +135,7 @@ test.describe('20 · Totals and balances follow the Bill To', () => {
     await expect(woBillTo(page)).toContainText(P); await stepShot(page, 5);                                                                                             // step 5
     await woBillTo(page).click(); await page.waitForTimeout(1800); await woBillTo(page).locator('input').fill(NP); await page.waitForTimeout(2500); await page.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await page.waitForTimeout(2500);
     await expect(woBillTo(page)).toContainText(NP); await stepShot(page, 6);                                                                                            // step 6
-    await openFinance(page, J1.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
+    await openFinance(page, J1.id); await clickCreateInvoice(page); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
     expect((await view(s, J1.id)).status).toMatch(/invoiced/i);
     await aging(page, [P, B, NP]); await expect(agingRow(page, P)).toContainText('$95.50'); await expect(agingRow(page, NP)).toContainText('$210.00'); await stepShot(page, 8);   // step 8
     await tab(page, p, 'Invoices'); const r = await tabRows(page); expect(r.length).toBe(1); expect(r[0]).toContain(J2.number); expect(r[0]).toContain('$95.50'); await stepShot(page, 9);   // step 9

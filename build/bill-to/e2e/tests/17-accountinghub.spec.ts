@@ -13,7 +13,7 @@
 //  - Reverse is BLOCKED on a PAID invoice once AccountingHub is live — the reverse case uses an unpaid invoice (as its preconditions say).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, deposit, view, EXEMPT, nm } from '../fixtures/api.js';
-import { dlg, norm, woBillTo, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { clickCreateInvoice, dlg, norm, woBillTo, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -23,7 +23,7 @@ async function exempt(s: any, name: string) { const id = await customer(s, name,
 async function completeFor(s: any, cid: string, payer: string | null, amt: string) { const w = await workOrder(s, cid, 'BT-S18 Unit'); if (payer) await billTo(s, w.id, payer); await fixedLine(s, w.id, amt); await completeLines(s, w.id); return w; }
 async function createInvoice(page: Page, id: string) {
   await openFinance(page, id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await expect(ci).toBeVisible();
-  await ci.click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await openFinance(page, id);
+  await clickCreateInvoice(page, ci); await settleAfterCreateInvoice(page); await openFinance(page, id);
 }
 async function poll<T>(fn: () => Promise<T>, ok: (v: T) => boolean, tries = 16, wait = 30_000): Promise<T> { let v = await fn(); for (let i = 1; i < tries && !ok(v); i++) { await new Promise((r) => setTimeout(r, wait)); v = await fn(); } return v; }
 /** The Invoices list REMEMBERS its Customer filter between visits (per user, server-side: a plain /accounting/sales/invoices opens as ?customer_id=…;

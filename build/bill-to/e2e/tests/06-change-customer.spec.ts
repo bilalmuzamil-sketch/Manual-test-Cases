@@ -9,7 +9,7 @@
 //  - The invoice PDF is read from the network response (fixtures/pdf.ts). Block headings are upper-case in the PDF ("BILL TO", "CUSTOMER").
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, customerBody, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, deposit, view, call, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, settleAfterCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import type { Page } from 'playwright/test';
 
@@ -45,7 +45,7 @@ async function reverseOnFinance(q: Page) {
   await d.locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await q.waitForTimeout(5000); await q.reload({ waitUntil: 'domcontentloaded' }); await q.waitForTimeout(5000);
 }
 async function createInvoice(q: Page, id: string) {
-  await openFinance(q, id); await q.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await q.waitForTimeout(6000);
+  await openFinance(q, id); await clickCreateInvoice(q);
   await settleAfterCreateInvoice(q);
 }
 

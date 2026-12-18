@@ -12,7 +12,7 @@
 // design and ALWAYS switch it back (read back); Create Invoice pops a payment window that is closed before printing.
 import { test, expect, stepShot, evDir } from '../fixtures/test.js';
 import { call, customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, reverseInvoice, view, setDesign, design, nm, remitName } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { clickCreateInvoice, openCustomer, openJob, dlg, woBillTo, norm, saveCustomerWindow, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, xOf, type PdfItem, blockOf, block, BLOCKS, blockOverlaps } from '../fixtures/pdf.js';
 import { APP, IS_STAGING } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -120,7 +120,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await page.waitForTimeout(2000); const op = page.locator('.q-menu:visible .q-item').first(); if (await op.count()) await op.click(); await page.waitForTimeout(1200); }
     await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000); await stepShot(page, 5);                                     // step 5
     await expect(page.locator('body')).toContainText(O); await expect(woBillTo(page)).toContainText(/This customer/i);
-    await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(5000); await stepShot(page, 6);   // step 6
+    await openFinance(page, id); await clickCreateInvoice(page); await stepShot(page, 6);   // step 6
     // 16 Dec 2026 (Staging v26.50.2, read in TransactionsPaymentDialog): the button stays greyed out with "Cannot charge account unless 'charge account' is selected as the payment method" — pick that method first.
     { const pw = page.locator('.q-dialog:visible').last();
       // 18 Dec (hand-over proof h4-08): a forced click on the select's hidden focus input can fail with "outside of the viewport" even with the window fully shown — click the visible field box instead, and re-open until the list shows.

@@ -14,7 +14,7 @@
 //  - IBS Batches → "Create Batch" moves the ticked invoice to Sent and downloads batch_export.csv (Acct# = the IBS number).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrderAt, billTo, makeComplete, invoiceWO, completeLines, fixedLine, STAMP, nm } from '../fixtures/api.js';
-import { openCustomer, dlg, menuItems, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { clickCreateInvoice, openCustomer, dlg, menuItems, norm, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, column, type PdfItem, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import fs from 'fs';
@@ -28,7 +28,7 @@ async function completeJob(s: any, cid: string, unit: string, payer?: string) { 
 async function pdfOf(page: Page, id: string) { await openFinance(page, id); return printPdf(page); }
 async function createInvoice(page: Page, id: string) {
   await openFinance(page, id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await expect(ci).toBeVisible();
-  await ci.click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await openFinance(page, id);
+  await clickCreateInvoice(page, ci); await settleAfterCreateInvoice(page); await openFinance(page, id);
   const inv = norm(await page.locator('main').innerText()).match(/INV-[A-Z0-9-]+/)?.[0]; expect(inv, 'invoice number on the Finance tab').toBeTruthy(); return inv!;
 }
 const ibsTab = async (page: Page, name: string) => { await page.locator('.q-tab').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`, 'i') })   /* 15 Dec 2026: the tab now reads "Ready to Send" */.first().evaluate((e) => (e as HTMLElement).click()); await page.waitForTimeout(4500); };

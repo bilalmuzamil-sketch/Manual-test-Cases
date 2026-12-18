@@ -8,7 +8,7 @@
 // Create Invoice pops "New Customer Payment", which is closed before anything else.
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, workOrder, billTo, fixedLine, completeLines, invoiceExact, deposit, payFull, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, dlg, woBillTo, norm, hideAccountingHub, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, settleAfterCreateInvoice, openCustomer, dlg, woBillTo, norm, hideAccountingHub, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf } from '../fixtures/pdf.js';
 import { asUser, go, type RoleKey } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -89,7 +89,7 @@ test.describe('11 · Reverse and invoice again', () => {
     await openFinance(page, J.id); const ci = page.locator('button:visible', { hasText: 'Create Invoice' }).first(); await stepShot(page, 8);                            // step 8: refused while Customer PO is empty
     await expect(ci).toBeDisabled(); expect((await view(s, J.id)).status).toMatch(/complete/i);
     const po = page.locator('label').filter({ hasText: /Customer PO/ }).locator('input').first(); await po.fill('BT-S11-2-PO'); await po.press('Tab'); await page.waitForTimeout(2500); await expect(po).toHaveValue('BT-S11-2-PO'); await stepShot(page, 9);   // step 9
-    await ci.click(); await page.waitForTimeout(6000); await closeDialogs(page); await stepShot(page, 10);                                                                // step 10
+    await clickCreateInvoice(page, ci); await closeDialogs(page); await stepShot(page, 10);                                                                // step 10
     const w = await view(s, J.id); expect(w.status).toMatch(/invoiced/i); expect(w.display_number).toBe(J.number);
     t = norm((await printPdf(page)).text); expect(t).toContain(NP); expect(t).toContain('BT-S11-2-PO'); expect(days(t), "the new payer's Net 15").toBe(15); await stepShot(page, 11);   // step 11
   });

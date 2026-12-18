@@ -7,7 +7,7 @@
 // an empty remit, so both invoices are made with the Create Invoice button.
 import { test, expect, stepShot, evDir } from '../fixtures/test.js';
 import { call, customer, setCustomer, assetYmm, workOrderOn, partSale, partSaleWithVehicle, billTo, approve, makeComplete, invoiceWO, view, setDesign, design, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice } from '../fixtures/ui.js';
+import { clickCreateInvoice, settleAfterCreateInvoice } from '../fixtures/ui.js';
 import { openFinance, printPdf, type PdfItem, blockOf } from '../fixtures/pdf.js';
 import { IS_STAGING } from '../fixtures/boot.js';
 import fs from 'fs';
@@ -33,7 +33,7 @@ test.describe('08 · Customer, Bill To and Remit Payment To on invoices and esti
     expect(await setDesign(s, 'modern')).toBeTruthy(); expect(await design(s)).toBe('modern');
     const C = nm('BT-S8-2 Customer'), P = nm('BT-S8-2 Payer'), S1 = nm('BT-S8-2 Solo'); const c = await cust(s, C, FULL('BT-S8-2 C')); const p = await cust(s, P, FULL('BT-S8-2 P')); const so = await cust(s, S1, FULL('BT-S8-2 S'));
     const id1 = await job(s, c, 'BT-S8-2 Unit', { payer: p, state: 'approved' }); const id2 = await job(s, so, 'BT-S8-2 Solo Unit', { state: 'approved' });
-    for (const id of [id1, id2]) { await makeComplete(s, id); await openFinance(page, id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); expect((await view(s, id)).status, 'invoiced on screen').toMatch(/invoiced/i); }
+    for (const id of [id1, id2]) { await makeComplete(s, id); await openFinance(page, id); await clickCreateInvoice(page); await settleAfterCreateInvoice(page); expect((await view(s, id)).status, 'invoiced on screen').toMatch(/invoiced/i); }
     await openFinance(page, id1); await expect(page.locator('main')).toContainText(/Invoice/); await stepShot(page, 1);                                              // step 1
     let pdf = await printPdf(page);
     fs.writeFileSync(`${evDir('c926')}/facts-${Date.now()}.json`, JSON.stringify({ loc: String(home.name), inv1: (await view(s, id1)).display_number, inv2: (await view(s, id2)).display_number, heads1: pdf.items.filter((i: any) => /^(customer|bill to|remit payment to)$/i.test(i.str.trim())).map((i: any) => i.str) }, null, 1));

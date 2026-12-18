@@ -7,7 +7,7 @@
 // the payment window's method field is clicked through its input (the label click is intercepted — p44).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, asset, workOrder, billTo, fixedLine, completeLines, invoiceExact, approve, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow , hideAccountingHub, settle, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, overflowing, saveCustomerWindow , hideAccountingHub, settle, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { APP } from '../fixtures/boot.js';
 import type { Page } from 'playwright/test';
@@ -91,7 +91,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await t2.reload({ waitUntil: 'domcontentloaded' }); await t2.waitForTimeout(5000); await expect(woBillTo(t2)).toContainText(P); expect(norm(await woBillTo(t2).innerText())).toContain('arrow_drop_down'); await stepShot(page, 4);   // step 4
     await woBillTo(t2).click(); await t2.waitForTimeout(1500); await woBillTo(t2).locator('input').fill(NP); await t2.waitForTimeout(2500); await t2.locator('.q-menu:visible .q-item').filter({ hasText: NP }).first().click(); await t2.waitForTimeout(2500);
     await expect(woBillTo(t2)).toContainText(NP); await stepShot(page, 5);                                                                                             // step 5
-    await t2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await t2.waitForTimeout(4000); await t2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await t2.waitForTimeout(6000); await stepShot(page, 6);   // step 6
+    await t2.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await t2.waitForTimeout(4000); await clickCreateInvoice(t2); await stepShot(page, 6);   // step 6
     expect((await view(s, J.id)).status).toMatch(/invoiced/i); expect((await view(s, J.id)).bill_to_company_name).toBe(NP);
     await page.bringToFront(); await pickMethod(page, d); await stepShot(page, 7);                                                                                    // step 7
     const before = (await call(s, `/api/customer-account/list-unpaid-transaction?accountId=${(await view(s, J.id)).customer_account_id}&openOnly=true`)).j;
@@ -146,7 +146,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
       const af = d.locator('label').filter({ hasText: /Asset/ }).first(); if (await af.count()) { await af.click(); await page.waitForTimeout(2000); const op = page.locator('.q-menu:visible .q-item').first(); if (await op.count()) await op.click(); await page.waitForTimeout(1200); }
       await d.getByRole('button', { name: /update customer/i }).click(); await page.waitForTimeout(4000); await openJob(page, J.id);
       await expect(page.locator('body')).toContainText(N); await expect(woBillTo(page)).toContainText(BT2);
-      await openFinance(page, J.id); await page.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await page.waitForTimeout(6000); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
+      await openFinance(page, J.id); await clickCreateInvoice(page); await settleAfterCreateInvoice(page); await stepShot(page, 7);   // step 7
       expect((await view(s, J.id)).display_number, 'same invoice number').toBe(J.number);
       await openFinance(page, J.id); const { items } = await printPdf(page); expect(blockOf(items, 'b')).toContain(billed ? P2 : N); await stepShot(page, 8);           // step 8
       if (billed) expect(blockOf(items, 'c')).toContain(N); else expect(items.some((i) => /^customer$/i.test(i.str.trim())), 'no Customer block (bills itself)').toBeFalsy();
@@ -226,7 +226,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     expect(found).toBeTruthy(); const cd = tab2.locator('.q-dialog:visible').last(); await cd.locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click(); await tab2.waitForTimeout(5000); expect((await view(s, J1.id)).status).toMatch(/complete/i);
     await openJob(tab2, J1.id); await expect(woBillTo(tab2)).toContainText(N); expect(norm(await woBillTo(tab2).innerText())).toContain('arrow_drop_down'); await stepShot(page, 7);   // step 7
     await woBillTo(tab2).click(); await tab2.waitForTimeout(1500); await woBillTo(tab2).locator('input').fill(O); await tab2.waitForTimeout(2500); await tab2.locator('.q-menu:visible .q-item').filter({ hasText: O }).first().click(); await tab2.waitForTimeout(2500); await expect(woBillTo(tab2)).toContainText(O); await stepShot(page, 8);   // step 8
-    await openFinance(tab2, J1.id); await tab2.locator('button:visible', { hasText: 'Create Invoice' }).first().click(); await tab2.waitForTimeout(6000); await settleAfterCreateInvoice(tab2); expect((await view(s, J1.id)).status).toMatch(/invoiced/i); await stepShot(page, 9);   // step 9
+    await openFinance(tab2, J1.id); await clickCreateInvoice(tab2); await settleAfterCreateInvoice(tab2); expect((await view(s, J1.id)).status).toMatch(/invoiced/i); await stepShot(page, 9);   // step 9
     await page.bringToFront(); await pickMethod(page, pd); await stepShot(page, 10);                                                                                      // step 10
     await submitPayment(pd); await page.waitForTimeout(3000); const toasts = page.locator('.q-notification:visible'); await expect(toasts.first(), 'an error message shows').toBeVisible(); await stepShot(page, 11);   // step 11
     const t = norm((await toasts.allInnerTexts()).join(' | ')); expect(t, 'not a payment confirmation').not.toMatch(/payment (recorded|created|saved)|success/i); expect(Number((await view(s, J1.id)).invoice_balance), 'the payment is not taken').toBe(210);

@@ -12,7 +12,7 @@ export const loadError = (page: Page) => page.getByText(/This section could not 
 /** 17 Dec 2026 (hand-over proof h2): Staging sometimes leaves a page half-loaded — a request that never answers (10005341: customer page with no
  *  name, no top menu, empty Payments tab), the app's "This section could not load" screen (10000732), or a work order page that gives up and lands
  *  on the Work Orders list (10000793, trace: work-orders/view never answered at 21:18:26, list at 21:18:55). Open the address, wait for `ready`;
- *  a miss or a load-error screen ⇒ open the SAME address again, at most twice more. A real fault still fails: the third miss throws. */
+ *  a miss or a load-error screen ⇒ open the SAME address again, at most four more times (the last two after a 20 s pause). A real fault still fails: the fifth miss throws. */
 export async function gotoReady(page: Page, url: string, ready: import('playwright/test').Locator, what: string, ms = 30_000) {
   for (let i = 0; ; i++) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -20,8 +20,11 @@ export async function gotoReady(page: Page, url: string, ready: import('playwrig
     const err = await loadError(page).isVisible().catch(() => false);
     const onUrl = page.url().includes(url.split('?')[0].replace(/\/$/, '').split('/').pop()!);   // the record id is still in the address
     if (ok && !err && onUrl) return;
-    if (i >= 2) { await ready.waitFor({ state: 'visible', timeout: 1_000 }); if (err) throw new Error(`${what}: the app shows "could not load" after 3 tries`); if (!onUrl) throw new Error(`${what}: the app left the page for ${page.url()} after 3 tries`); return; }
-    console.log(`${what}: not loaded (shown=${ok} loadError=${err} url=${page.url()}) — opening it again (${i + 2}/3)`);
+    if (i >= 4) { await ready.waitFor({ state: 'visible', timeout: 1_000 }); if (err) throw new Error(`${what}: the app shows "could not load" after 5 tries`); if (!onUrl) throw new Error(`${what}: the app left the page for ${page.url()} after 5 tries`); return; }
+    // 18 Dec 2026 (proof h5-10, 10001737): from 22:49:48 to past 22:50:51 UTC NO Staging request got an answer (trace: 64 requests, none answered),
+    // so three 30 s tries back to back all landed inside one gap. Tries 4 and 5 come after a 20 s pause, spreading the five tries over ~3.5 min.
+    if (i >= 2) await page.waitForTimeout(20_000);
+    console.log(`${what}: not loaded (shown=${ok} loadError=${err} url=${page.url()}) — opening it again (${i + 2}/5)`);
   }
 }
 /** The work order / part sale card is on screen (Bill To field, the phone's details toggle, or the card heading — visible ones only). */
@@ -123,6 +126,13 @@ export async function counterSale(s: Session): Promise<{ id: string; name: strin
   counterSaleHit = (want ? await look(want, 5) : null) || await look('Counter Sale', 5) || await look(null, 100000);
   if (counterSaleHit) return counterSaleHit;
   throw new Error('no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name');
+}
+/** 18 Dec 2026 (hand-over proof h5-10, 10000780): on Staging "Create Invoice" took 9.3 s to answer, and a fixed 6 s pause then read the work order
+ *  as still "Complete". Click it and wait for the app's own invoices/create answer (up to 60 s), then 1.5 s for the screen. No answer at all
+ *  (a refused click that sends nothing) falls back to the old 6 s pause, so the test's own check still decides. */
+export async function clickCreateInvoice(page: Page, btn: Locator = page.locator('button:visible', { hasText: 'Create Invoice' }).first()) {
+  const done = page.waitForResponse((r) => r.url().includes('/api/invoices/create') && r.request().method() === 'POST', { timeout: 60_000 }).catch(() => null);
+  await btn.click(); const r = await done; await page.waitForTimeout(r ? 1500 : 6000);
 }
 /** After "Create Invoice" the app opens "New Customer Payment". NEVER close it: closing it (X / Escape) CANCELS the invoice (L0789, run62/s08d.mjs);
  *  leaving it open and navigating away keeps the invoice (Invoiced, unpaid). So: wait for the invoice, reload, and return to the Finance tab. */

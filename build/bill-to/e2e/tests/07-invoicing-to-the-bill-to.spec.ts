@@ -13,7 +13,7 @@
 //  - Amounts owed are made exact with a tax-Exempt customer, no shop supplies and one Fixed Line Total line (owe()).
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, setCustomer, contact, asset, workOrder, partSale, billTo, approve, makeComplete, invoiceWO, fixedLine, completeLines, invoiceExact, view, call, EXEMPT, nm } from '../fixtures/api.js';
-import { settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow , hideAccountingHub, stopAutoNewLine, reloadPage } from '../fixtures/ui.js';
+import { clickCreateInvoice, settleAfterCreateInvoice, openCustomer, openJob, dlg, menuItems, woBillTo, pick, norm, saveCustomerWindow , hideAccountingHub, stopAutoNewLine, reloadPage } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { APP } from '../fixtures/boot.js';
@@ -50,7 +50,7 @@ const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 async function fin(q: Page) { await q.getByRole('tab', { name: /^\s*Finance/ }).first().click();   /* role=tab: the part sale page's tabs are not .q-tab:visible on v26.50.2 */ await q.waitForTimeout(5000); }
 async function hoverTip(q: Page, loc: ReturnType<Page['locator']>) { const bb = (await loc.boundingBox())!; await q.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await q.waitForTimeout(2500); return norm((await q.locator('.q-tooltip:visible').allInnerTexts()).join(' | ')); }
 const closeDialogs = (q: Page) => settleAfterCreateInvoice(q);
-async function createInvoice(q: Page) { await ciBtn(q).click(); await q.waitForTimeout(6000); await closeDialogs(q); }
+async function createInvoice(q: Page) { await clickCreateInvoice(q, ciBtn(q)); await closeDialogs(q); }
 /** Credit Terms in Edit Customer: a virtual list — wheel over the open menu until the option appears. */
 async function chooseTerm(q: Page, d: ReturnType<typeof dlg>, name: string) {
   const f = d.locator('.q-field:has(.q-field__label:text-is("Credit Terms"))').first(); await f.click(); await q.waitForTimeout(1200);
