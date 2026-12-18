@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 01:05 UTC) — hand-over proof passes (task #22)
+- Container restarted TWICE (~00:10 at h3 94/251, ~00:56 at h3b 48/159). h3 so far: 139 passed, 0 failed (PROOF.md merges h3+h3b+h3c and reads killed passes from their logs).
+- RUNNING: h3c (files 10–23, 96 tests, started 00:59) and, queued behind it, the RESUMABLE chain `/tmp/claude-0/proof-chain9.sh` (copy committed as e2e/handover/proof-chain-resumable.sh): headed then h4, ONE FILE PER PART, skipping parts whose JSON exists.
+- After a restart: (1) if h3c's log has no "proof-h3c done" in stg.status, resume it from the file of its last `[n/96]` line: `cd build/bill-to/e2e && setsid nohup handover/proof.sh h3d - tests/NN- … &`; (2) `setsid nohup /tmp/claude-0/proof-chain9.sh &` (or the committed copy) — it continues where it stopped.
+- Sign-in valid to 18 Dec 14:37 UTC. End: ONE message to the QA lead.
+
 ## NOW (18 Dec 00:15 UTC) — hand-over proof passes (task #22)
 - h3 (started 22:56, all fixes incl. pace) reached 94/251 with NO failures, then the CONTAINER RESTARTED (~00:10) and killed every detached process. /tmp survived (sign-in, API key, logs).
 - RUNNING: `/tmp/claude-0/proof-chain7.sh` → h3b (files 07–23 = the 159 h3 never reached, 07 again in full; started 00:12) → headed → h4.

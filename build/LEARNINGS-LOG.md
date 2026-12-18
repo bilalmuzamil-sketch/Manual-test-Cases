@@ -2022,3 +2022,9 @@
 - `fixtures/pace.ts`: every API answer (browser + call()) is timed; page.waitForTimeout(ms) waits ms × clamp(median of last 40 ÷ 600 ms, 1, 3) and the test time limit grows the same; logs "pace: …" when it applies; BT_PACE=0 off. Checked: empty/healthy → 1, 1.8 s or 4.1 s → 3, off → 1. Condition waits are untouched — the lasting fix is still replacing fixed pauses with waits for what the screen shows.
 - How to measure Staging speed from any failed trace: unzip trace.zip, read `*.network` lines, keep `snapshot.request.url` on api.staging and `snapshot.time` > 0, print median/p90 by start time.
 - #bill-to #handover #playwright #staging #flaky #rule-165 → L0920
+
+## L0922 — 2026-12-18 — The cloud container can restart mid-run (twice in 50 min): a long proof must be resumable in parts
+- 18 Dec 00:10 and 00:56 UTC the session's container restarted and every detached process died with it (setsid/nohup do not survive a restart); /tmp survived (sign-in, keys, logs). h3 was cut at 94/251, h3b at 48/159 — both clean so far.
+- Resume a cut pass from the FILE of its last `[n/N]` line (`proof.sh h3b - tests/07- …`). The headed pass and h4 now run one file per part (`proof-chain-resumable.sh`), skipping parts whose JSON exists — re-launching the same script after a restart carries on.
+- `proof_summary.py` groups parts under their pass (h3/h3b/h3c, headed-07 …) and reads a killed part's line-reporter log: a test counts as passed only when the next test started and no failure block names it; the one running at the kill is left out.
+- #bill-to #handover #playwright #container-restart #rule-150 → L0921
