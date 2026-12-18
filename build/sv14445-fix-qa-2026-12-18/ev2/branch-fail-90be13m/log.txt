@@ -1,0 +1,20 @@
+0.12 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.50 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.71 clicked Create Invoice
+11.67 warning code held 3000 ms (COMPARISON ONLY)
+11.74 opened Bill To in the gap at 2034 ms
+11.98 option text Abbott & Sons Well Drilling
+12.07 REQ POST /work-orders/change-bill-to {"work_order_id":"90be131e-8a3e-4d4f-84ac-38871bb052fc","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.07 save request reached the network layer fail
+12.07 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.09 picked FIRST at 2377 ms
+12.09 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.42 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.73 clicked Continue at 6022 ms
+16.34 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.07 BILLTO save answered 500 (COMPARISON ONLY - induced failure)
+18.08 RES 500 /work-orders/change-bill-to
+18.71 message seen warning Invoice not created. The Bill To change could not be saved. Close
+19.13 toast fully opaque and inside the window {"o":1,"b":1140,"h":1150}
+25.75 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close"]}
+25.98 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.07","POST","/work-orders/change-bill-to"]]

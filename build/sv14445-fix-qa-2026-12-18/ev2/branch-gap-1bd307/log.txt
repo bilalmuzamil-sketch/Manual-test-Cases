@@ -1,0 +1,18 @@
+0.14 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.56 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.75 clicked Create Invoice
+11.70 warning code held 3000 ms (COMPARISON ONLY)
+11.73 opened Bill To in the gap at 1978 ms
+12.06 option text Abbott & Sons Well Drilling
+12.14 REQ POST /work-orders/change-bill-to {"work_order_id":"1bd30767-f8fd-4f96-b2fd-b5b557b72561","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.14 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.16 picked FIRST at 2405 ms
+12.16 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+14.97 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.27 clicked Continue at 5514 ms
+15.87 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+18.33 RES 200 /work-orders/change-bill-to
+18.70 REQ POST /invoices/create {"invoice_number":"S14445-19852","due_date":"2027-02-16T11:48:38+00:00","discount":0,"cost":"0.00","customer_id":"104c16d4-52a6-4510-8ad7-661859f01bdd","company
+19.53 RES 201 /invoices/create
+36.16 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+36.35 SUMMARY invoice-create requests: 1 [["18.70","POST","/invoices/create"]] bill-to saves: [["12.14","POST","/work-orders/change-bill-to"]]

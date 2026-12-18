@@ -1,0 +1,17 @@
+0.94 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 09:08:19 GMT","etag":"W/\"a2099cfbd2c6880770e6ff912f1781b7\""}
+10.82 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+11.10 clicked Create Invoice
+12.91 warning code held 3000 ms (COMPARISON ONLY)
+12.99 opened Bill To in the gap at 1890 ms
+13.31 option text 10 Trucking
+13.41 REQ POST /work-orders/change-bill-to {"work_order_id":"eba944a4-02f9-4ea3-be66-a4a25ac8f830","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+13.41 save request reached the network layer gap
+13.41 BILLTO save held 6000 ms (COMPARISON ONLY)
+13.41 picked 10 Trucking at 2314 ms
+13.42 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+16.75 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+17.09 clicked Continue at 5988 ms
+17.69 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+19.67 RES 200 /work-orders/change-bill-to
+38.02 STATE settled {"billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}
+38.22 SUMMARY invoice-create requests: 0 [] bill-to saves: [["13.41","POST","/work-orders/change-bill-to"]]

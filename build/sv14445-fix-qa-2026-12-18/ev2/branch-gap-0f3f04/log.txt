@@ -1,0 +1,19 @@
+0.13 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+11.88 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+12.07 clicked Create Invoice
+14.19 warning code held 3000 ms (COMPARISON ONLY)
+14.22 opened Bill To in the gap at 2150 ms
+22.22 option not found
+52.23 pick failed locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('
+52.23 picked Anchor Point Trucking at 40155 ms
+52.23 STATE after-pick {"billTo":"This Customer","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+52.24 STATE warning {"billTo":"This Customer","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+52.55 clicked Continue at 40474 ms
+52.79 REQ POST /invoices/create {"invoice_number":"S14445-19850","due_date":"2027-02-16T11:44:45+00:00","discount":0,"cost":"0.00","customer_id":"104c16d4-52a6-4510-8ad7-661859f01bdd","company
+53.15 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+53.91 RES 201 /invoices/create
+54.79 message seen warning IBS Location ID is not configured for location "South Dallas Service Center". Please try to resolve this. Close
+61.05 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close 3"]}
+61.27 SUMMARY invoice-create requests: 1 [["52.78","POST","/invoices/create"]] bill-to saves: []

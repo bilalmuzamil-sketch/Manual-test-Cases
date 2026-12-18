@@ -1,0 +1,43 @@
+// ENV staging|branch, MODE gap|normal|fail|cancel, WO id, PICK name, SAVE delay ms
+import fs from 'fs';
+import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+import {rects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const [ENV,MODE,WO,PICK]=process.argv.slice(2); const DELAY=Number(process.argv[6]||6000); const DPR=Number(process.env.DPR||2);
+const OUT=`/home/user/Manual-test-Cases/build/sv14445-fix-qa-2026-12-18/ev2/${ENV}-${MODE}-${WO.slice(0,6)}${process.env.TAG||''}`; fs.mkdirSync(OUT,{recursive:true});
+const cookies=JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8'));
+const s=await open(ENV==='staging'?{env:'staging',cookies,dir:'/tmp/qa14445s',vp:{width:Number(process.env.VPW||1600),height:Number(process.env.VPH||1000)},dpr:DPR}:{env:'branch',ticket:'14445',cookies,dir:'/tmp/qa14445b',vp:{width:Number(process.env.VPW||1600),height:Number(process.env.VPH||1000)},dpr:DPR});
+const p=s.page; const T0=Date.now(); const t=()=>((Date.now()-T0)/1000).toFixed(2); const log=[]; const L=(...a)=>{const m=t()+' '+a.join(' ');log.push(m);console.log(m);};
+if(ENV==='staging') await p.evaluate(async()=>{await fetch('https://api.staging.shopview.com/api/iam/change-location',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({workplace_id:'41369a91-00f8-4cef-95e3-cd0fe3cdaea3',workplace_timezone:'America/Los_Angeles'})}); localStorage.setItem('location','41369a91-00f8-4cef-95e3-cd0fe3cdaea3');localStorage.setItem('timezone','America/Los_Angeles');localStorage.setItem('country_code','US');});
+L('MARKER',JSON.stringify(await s.marker()));
+const slow = MODE!=='normal'; const FAILMODE = MODE.startsWith('fail');
+if(slow) await p.route(/OverDiscountWarningDialog.*\.js/,async r=>{L('warning code held 3000 ms (COMPARISON ONLY)'); const resp=await r.fetch(); const body=await resp.body(); await new Promise(x=>setTimeout(x,3000)); await r.fulfill({response:resp,body});});
+if(slow) await p.route('**/api/work-orders/change-bill-to',async r=>{ L('save request reached the network layer', MODE);L('BILLTO save held',DELAY,'ms (COMPARISON ONLY)'); await new Promise(x=>setTimeout(x,DELAY)); if(FAILMODE){ L('BILLTO save answered 500 (COMPARISON ONLY - induced failure)'); await r.fulfill({status:500,contentType:'application/json',body:'{"errors":[{"error":"ZZAUTOTEST induced failure"}]}'}); } else { await r.continue().catch(e=>L('save continue failed',e.message.slice(0,80))); if(MODE==='offline2'){ await new Promise(x=>setTimeout(x,150)); await p.context().setOffline(true); L('WENT OFFLINE right after the Bill To save returned (COMPARISON ONLY)'); } } });
+const reqs=[]; p.on('request',r=>{const u=r.url(); if(/change-bill-to|invoices\/create|work-orders\/view/.test(u)&&!/\.js/.test(u)){ if(r.method()!=='GET'||/view/.test(u)) { reqs.push([t(),r.method(),u.replace(/.*\/api/,'')]); if(r.method()!=='GET') L('REQ',r.method(),u.replace(/.*\/api/,''),(r.postData()||'').slice(0,160)); } }});
+p.on('response',r=>{const u=r.url(); if(/change-bill-to|invoices\/create/.test(u)) L('RES',r.status(),u.replace(/.*\/api/,''));});
+const SPEC={billto:{sel:'[data-test-id="text_bill_to_selected"]'},picker:{sel:'[data-test-id="select_bill_to"]',closest:'.q-field'},create:{sel:'[data-test-id="button_create_invoice_header"]'},dialog:{sel:'.q-dialog .q-card'},cont:{text:/^Continue$/,within:'.q-dialog button'},msg:{text:/^Invoice not created/,within:'.q-notification *',closest:'.q-notification'},invno:{text:/^INV-S/},createbtn:{text:/^Create Invoice$/,within:'button *',closest:'button'},newpay:{text:/^New Payment$/,within:'button *',closest:'button'},billtocard:{text:/^BILL TO$/},spin:{sel:'.q-dialog button .q-spinner'}};
+const shot=async(name)=>{ const o=await rects(p,SPEC,DPR); await p.screenshot({path:`${OUT}/${name}.png`}); fs.writeFileSync(`${OUT}/${name}.json`,JSON.stringify(o,null,1)); };
+const state=async tag=>{const x=await p.evaluate(()=>({billTo:document.querySelector('[data-test-id="text_bill_to_selected"]')?.innerText, selDis:document.querySelector('[data-test-id="select_bill_to"]')?.closest('.q-field')?.className.includes('disabled'), create:(b=>b?(b.disabled||b.getAttribute('aria-disabled')==='true'?'disabled':'enabled'):'none')(document.querySelector('[data-test-id="button_create_invoice_header"]')), dialog:[...document.querySelectorAll('.q-dialog')].map(d=>d.innerText.replace(/\s+/g,' ').slice(0,120)), toasts:[...document.querySelectorAll('.q-notification')].map(n=>n.innerText.replace(/\s+/g,' ').slice(0,200))})); L('STATE',tag,JSON.stringify(x)); return x;};
+await s.go('/workorders/'+WO+'/lines'); await p.waitForTimeout(3500);
+await state('start'); await shot('01-start');
+if(MODE==='pickfirst'){ const sb=await s.box('select_bill_to'); await p.mouse.click(sb.x,sb.y); const o=p.locator('.q-menu .q-item').filter({hasNotText:/this customer/i}).first(); L('option text',(await o.innerText()).replace(/\s+/g,' ')); await o.click(); L('picked Bill To first'); await p.waitForTimeout(3000); await state('after-pick'); }
+const cb=await s.box('button_create_invoice_header'); await p.mouse.click(cb.x,cb.y); const tc=Date.now(); L('clicked Create Invoice');
+let got=null;
+if(slow){ while(Date.now()-tc<15000){ const st=await p.evaluate(()=>{const f=document.querySelector('[data-test-id="select_bill_to"]'); const fld=f?.closest('.q-field'); const dlg=!!document.querySelector('.q-dialog'); let free=false,x=0,y=0; if(f&&!fld.className.includes('disabled')){const r=f.getBoundingClientRect(); x=r.x+r.width/2;y=r.y+r.height/2; const top=document.elementFromPoint(x,y); free=f.contains(top)||fld.contains(top);} return {dlg,free,x,y};}); if(st.free&&!st.dlg){got=st;break;} if(st.dlg) break; await p.waitForTimeout(15);} 
+  if(!got){ L('NO GAP'); } else { await p.mouse.click(got.x,got.y); L('opened Bill To in the gap at',Date.now()-tc,'ms');
+    const opt=PICK==='FIRST'?p.locator('.q-menu .q-item').filter({hasNotText:/this customer/i}).first():p.locator('.q-menu .q-item').filter({hasText:PICK}).first(); const optText=await opt.innerText({timeout:8000}).catch(()=>'?'); L('option text',optText.replace(/\s+/g,' ')); await opt.waitFor({timeout:8000}).catch(()=>L('option not found'));
+    if(MODE==='offline1'){ await p.context().setOffline(true); L('WENT OFFLINE before picking (COMPARISON ONLY)'); } await opt.click().catch(e=>L('pick failed',e.message.slice(0,80))); L('picked',PICK,'at',Date.now()-tc,'ms'); await state('after-pick'); } }
+const cont=p.locator('.q-dialog button').filter({hasText:/^Continue$/}).first(); const seen=await cont.waitFor({timeout:15000}).then(()=>true).catch(()=>false);
+await state('warning'); await shot('02-warning');
+if(MODE==='cancel'){ await p.locator('.q-dialog button').filter({hasText:/^Cancel$/}).first().click(); L('clicked Cancel'); }
+else if(seen){ await cont.click(); L('clicked Continue at',Date.now()-tc,'ms'); }
+await p.waitForTimeout(600); await state('continue+0.6'); await shot('03-right-after');
+// poll until settled
+for(let i=0;i<20;i++){ await p.waitForTimeout(700); const x=await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(n=>n.innerText.replace(/\s+/g,' ')).filter(t=>/Invoice not created/.test(t)).join('|')); if(x) { L('message seen',x.slice(0,200));
+    for(let k=0;k<30;k++){ const op=await p.evaluate(()=>{const n=[...document.querySelectorAll('.q-notification')].find(n=>/Invoice not created/.test(n.innerText)); if(!n) return null; let o=1,e=n; while(e){o*=Number(getComputedStyle(e).opacity); e=e.parentElement;} const r=n.getBoundingClientRect(); return {o:Math.round(o*100)/100,b:Math.round(r.bottom),h:innerHeight};}); if(op&&op.o===1&&op.b<=op.h){ L('toast fully opaque and inside the window',JSON.stringify(op)); break;} await p.waitForTimeout(100); }
+    await p.evaluate(()=>{ for(const e of [document.scrollingElement,...document.querySelectorAll('.q-page-container,.q-layout,.scroll,main')]) { if(e&&e.scrollHeight>e.clientHeight) e.scrollTop=e.scrollHeight; } });
+    await p.waitForTimeout(700); await shot('04-message'); break; } }
+await p.waitForTimeout(Math.max(DELAY,1000)); await state('settled'); await shot('05-settled');
+if(MODE.startsWith('offline')){ await p.context().setOffline(false); L('BACK ONLINE'); await p.waitForTimeout(8000); await state('online-again'); await shot('06-online-again'); }
+const inv=reqs.filter(r=>/invoices\/create/.test(r[2])); const bt=reqs.filter(r=>/change-bill-to/.test(r[2]));
+L('SUMMARY invoice-create requests:',inv.length,JSON.stringify(inv),'bill-to saves:',JSON.stringify(bt));
+fs.writeFileSync(OUT+'/log.txt',log.join('\n')); await s.close();

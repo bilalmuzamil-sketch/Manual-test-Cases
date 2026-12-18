@@ -302,11 +302,23 @@ def crop_snap(shot, rect, reach=120):
     k = shot.mask
     def row_ok(y, a, b): return 0 <= y < shot.H and not _wide(m[y, max(0, a):min(shot.W, b)]) and not k[y, max(0, a):min(shot.W, b)].any()
     def col_ok(x, a, b): return 0 <= x < shot.W and not _wide(m[max(0, a):min(shot.H, b), x]) and not k[max(0, a):min(shot.H, b), x].any()
-    def find(start, step_out, ok):
+    # SV-14445 (18 Dec 2026): the old search alternated outward/inward, so an edge could jump INWARD across the
+    # whole target (a toast) and leave a 6 px strip. Now: outward first over the full reach (the picture's own
+    # edge counts as a boundary), then at most `inward` px inward, and the result must keep >= 75% of the rect.
+    inward = 16
+    def find(start, step_out, ok, limit):
         for d in range(0, reach):
-            for c in (start + d * step_out, start - d * step_out):
-                if ok(c): return c
-        raise AnnotError(f'no blank line within {reach}px of {start}')
-    y0 = find(y0, -1, lambda y: row_ok(y, x0, x1)); y1 = find(y1 - 1, 1, lambda y: row_ok(y, x0, x1)) + 1
-    x0 = find(x0, -1, lambda x: col_ok(x, y0, y1)); x1 = find(x1 - 1, 1, lambda x: col_ok(x, y0, y1)) + 1
+            c = start + d * step_out
+            if c == limit: return c
+            if ok(c): return c
+        for d in range(1, inward + 1):
+            c = start - d * step_out
+            if ok(c): return c
+        raise AnnotError(f'no blank line within {reach}px outward / {inward}px inward of {start}')
+    ry0, ry1, rx0, rx1 = y0, y1, x0, x1
+    y0 = find(y0, -1, lambda y: row_ok(y, x0, x1), 0); y1 = find(y1 - 1, 1, lambda y: row_ok(y, x0, x1), shot.H - 1) + 1
+    x0 = find(x0, -1, lambda x: col_ok(x, y0, y1), 0); x1 = find(x1 - 1, 1, lambda x: col_ok(x, y0, y1), shot.W - 1) + 1
+    keep_h = (min(y1, ry1) - max(y0, ry0)) / max(1, ry1 - ry0); keep_w = (min(x1, rx1) - max(x0, rx0)) / max(1, rx1 - rx0)
+    if keep_h < 0.75 or keep_w < 0.75:
+        raise AnnotError(f'snapped crop {(x0, y0, x1, y1)} keeps too little of the requested {rect}')
     return crop_safe(shot, (x0, y0, x1, y1))

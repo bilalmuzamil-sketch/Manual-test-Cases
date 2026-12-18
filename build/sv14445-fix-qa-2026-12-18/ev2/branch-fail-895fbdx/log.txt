@@ -1,0 +1,19 @@
+0.13 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.58 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.78 clicked Create Invoice
+11.77 warning code held 3000 ms (COMPARISON ONLY)
+11.83 opened Bill To in the gap at 2049 ms
+12.16 option text Abbott & Sons Well Drilling
+12.24 REQ POST /work-orders/change-bill-to {"work_order_id":"895fbd3d-b410-4c97-92a3-38df4c0b5de7","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.24 save request reached the network layer fail
+12.24 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.25 picked FIRST at 2473 ms
+12.26 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.07 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.39 clicked Continue at 5607 ms
+15.99 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+18.24 BILLTO save answered 500 (COMPARISON ONLY - induced failure)
+18.25 RES 500 /work-orders/change-bill-to
+18.33 message seen warning Invoice not created. The Bill To change could not be saved. Close
+24.55 STATE settled {"billTo":"This Customer","selDis":false,"create":"none","dialog":[],"toasts":["warning Ooooops! An error occurred Close","warning Invoice not created. The Bill To change could not be saved. Close"]}
+24.77 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.24","POST","/work-orders/change-bill-to"]]

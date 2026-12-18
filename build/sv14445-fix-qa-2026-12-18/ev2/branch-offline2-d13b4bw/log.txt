@@ -1,0 +1,22 @@
+0.13 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.65 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.99 clicked Create Invoice
+11.95 warning code held 3000 ms (COMPARISON ONLY)
+12.02 opened Bill To in the gap at 2023 ms
+12.36 option text Abbott & Sons Well Drilling
+12.45 REQ POST /work-orders/change-bill-to {"work_order_id":"d13b4b68-e2cc-4c89-b6ad-ce717df58065","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.45 save request reached the network layer offline2
+12.45 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.46 picked FIRST at 2468 ms
+12.47 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.29 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.71 clicked Continue at 5717 ms
+16.32 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+18.60 WENT OFFLINE right after the Bill To save returned (COMPARISON ONLY)
+18.64 RES 200 /work-orders/change-bill-to
+18.79 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+19.62 toast fully opaque and inside the window {"o":1,"b":1140,"h":1150}
+26.62 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+26.95 BACK ONLINE
+34.96 STATE online-again {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":[],"toasts":[]}
+35.28 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.45","POST","/work-orders/change-bill-to"]]

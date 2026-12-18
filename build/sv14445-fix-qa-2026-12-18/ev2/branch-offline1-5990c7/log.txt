@@ -1,0 +1,21 @@
+0.15 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.69 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.88 clicked Create Invoice
+11.84 warning code held 3000 ms (COMPARISON ONLY)
+11.90 opened Bill To in the gap at 2014 ms
+12.15 option text Abbott & Sons Well Drilling
+12.16 WENT OFFLINE before picking (COMPARISON ONLY)
+12.25 picked FIRST at 2368 ms
+12.26 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.59 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.92 clicked Continue at 6036 ms
+16.53 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+17.44 message seen warning Invoice not created. The Bill To change is waiting for a connection. Close
+18.67 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning Invoice not created. The Bill To change is waiting for a connection. Close"]}
+18.86 BACK ONLINE
+18.86 REQ POST /work-orders/change-bill-to {"work_order_id":"5990c71e-9b3f-4dc2-ace3-045efd837bbd","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+18.86 save request reached the network layer offline1
+18.86 BILLTO save held 300 ms (COMPARISON ONLY)
+19.36 RES 200 /work-orders/change-bill-to
+26.87 STATE online-again {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":[],"toasts":[]}
+27.07 SUMMARY invoice-create requests: 0 [] bill-to saves: [["18.86","POST","/work-orders/change-bill-to"]]

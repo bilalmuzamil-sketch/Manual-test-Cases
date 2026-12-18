@@ -1,0 +1,22 @@
+0.13 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.63 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.86 clicked Create Invoice
+11.76 warning code held 3000 ms (COMPARISON ONLY)
+11.81 opened Bill To in the gap at 1959 ms
+12.05 option text Abbott & Sons Well Drilling
+12.14 REQ POST /work-orders/change-bill-to {"work_order_id":"027a371f-55cc-44ba-b55f-ea2ae4618670","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.14 save request reached the network layer offline2
+12.14 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.15 picked FIRST at 2295 ms
+12.15 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.48 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.79 clicked Continue at 5939 ms
+16.40 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.29 WENT OFFLINE right after the Bill To save returned (COMPARISON ONLY)
+18.33 RES 200 /work-orders/change-bill-to
+18.75 message seen warning Invoice not created. The connection was lost before the work order could be reloaded. Close
+19.37 toast fully opaque and inside the window {"o":1,"b":1140,"h":1150}
+25.99 STATE settled {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+26.24 BACK ONLINE
+34.25 STATE online-again {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":[],"toasts":[]}
+34.48 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.14","POST","/work-orders/change-bill-to"]]

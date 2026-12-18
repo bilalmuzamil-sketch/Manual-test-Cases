@@ -1,0 +1,22 @@
+0.12 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.66 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+10.07 option text Abbott & Sons Well Drilling
+10.14 REQ POST /work-orders/change-bill-to {"work_order_id":"cc644dce-c299-43dd-9040-c7414ee1d0b2","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+10.14 save request reached the network layer pickfirst
+10.14 BILLTO save held 0 ms (COMPARISON ONLY)
+10.15 picked Bill To first
+10.34 RES 200 /work-orders/change-bill-to
+13.16 STATE after-pick {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+13.19 clicked Create Invoice
+14.83 warning code held 3000 ms (COMPARISON ONLY)
+14.89 opened Bill To in the gap at 1704 ms
+14.93 option text Abbott & Sons Well Drilling
+15.03 picked FIRST at 1840 ms
+15.03 STATE after-pick {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":[],"toasts":[]}
+18.37 STATE warning {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":[]}
+18.68 clicked Continue at 5490 ms
+18.89 REQ POST /invoices/create {"invoice_number":"S14445-19859","due_date":"2026-12-18T11:58:06+00:00","discount":0,"cost":"0.00","customer_id":"104c16d4-52a6-4510-8ad7-661859f01bdd","company
+19.28 STATE continue+0.6 {"billTo":"Abbott & Sons Well Drilling","selDis":true,"create":"none","dialog":[],"toasts":[]}
+19.61 RES 201 /invoices/create
+34.56 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+34.78 SUMMARY invoice-create requests: 1 [["18.89","POST","/invoices/create"]] bill-to saves: [["10.14","POST","/work-orders/change-bill-to"]]

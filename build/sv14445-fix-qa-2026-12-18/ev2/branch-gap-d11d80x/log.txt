@@ -1,0 +1,19 @@
+0.12 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.68 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.90 clicked Create Invoice
+11.93 warning code held 3000 ms (COMPARISON ONLY)
+11.98 opened Bill To in the gap at 2088 ms
+12.32 option text Abbott & Sons Well Drilling
+12.41 REQ POST /work-orders/change-bill-to {"work_order_id":"d11d803c-d305-45e7-8fc8-0600ceb70fa8","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.41 save request reached the network layer gap
+12.41 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.43 picked FIRST at 2531 ms
+12.43 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.25 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.60 clicked Continue at 5708 ms
+16.21 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+18.59 RES 200 /work-orders/change-bill-to
+19.00 REQ POST /invoices/create {"invoice_number":"S14445-19860","due_date":"2027-02-16T12:01:05+00:00","discount":0,"cost":"0.00","customer_id":"104c16d4-52a6-4510-8ad7-661859f01bdd","company
+19.81 RES 201 /invoices/create
+36.53 STATE settled {"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Loca"],"toasts":[]}
+36.80 SUMMARY invoice-create requests: 1 [["19.00","POST","/invoices/create"]] bill-to saves: [["12.41","POST","/work-orders/change-bill-to"]]

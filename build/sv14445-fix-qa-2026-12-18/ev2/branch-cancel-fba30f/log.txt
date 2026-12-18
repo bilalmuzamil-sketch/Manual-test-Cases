@@ -1,0 +1,16 @@
+0.12 MARKER {"version":"v26.50.3-4c1633a","lastModified":"Fri, 18 Dec 2026 10:36:20 GMT","etag":"W/\"25ce1d9af0e930eb6883740aaea4d70c\""}
+9.46 STATE start {"billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.65 clicked Create Invoice
+11.68 warning code held 3000 ms (COMPARISON ONLY)
+11.72 opened Bill To in the gap at 2072 ms
+12.04 option text Abbott & Sons Well Drilling
+12.13 REQ POST /work-orders/change-bill-to {"work_order_id":"fba30f06-6a3b-4b2a-83ab-1ca4625153fd","bill_to_company_id":"8ea22ffd-c3ce-4af5-bc62-b0018a4ccee8"}
+12.13 BILLTO save held 6000 ms (COMPARISON ONLY)
+12.14 picked FIRST at 2487 ms
+12.14 STATE after-pick {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+14.96 STATE warning {"billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $"],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+15.26 clicked Cancel
+15.86 STATE continue+0.6 {"billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":["warning IBS Location ID is not configured for location \"South Dallas Service Center\". Please try to resolve this. Close"]}
+18.32 RES 200 /work-orders/change-bill-to
+36.13 STATE settled {"billTo":"Abbott & Sons Well Drilling","selDis":false,"create":"none","dialog":[],"toasts":[]}
+36.33 SUMMARY invoice-create requests: 0 [] bill-to saves: [["12.13","POST","/work-orders/change-bill-to"]]
