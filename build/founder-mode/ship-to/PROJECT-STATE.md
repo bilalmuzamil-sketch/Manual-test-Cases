@@ -148,3 +148,10 @@ not shared yet).
   "Search"/"Type to search", "No record matches the search ..." from ShopView 9bacf397), C10006562 (S10-R7 invoiced work order unchanged when its
   saved address is deleted; the review found the build marks such jobs as changed).
 - Run 70: 420 -> 423, union only, none lost; folder note re-stamped 12/18/2026. Questions 30-33 on the Ship To question page still unanswered.
+
+## 18 Dec 2026 (late): questions 30-33 answered (all (a)), PRD v31/v32 — 6 cases rewritten
+- Chris Ward on the question page, 18 Dec 17:30 UTC: 30 (a) "Same as the Bill To fix in SV-14445...", 31-33 (a) "Added to PRD v32."
+  PRD v32 (15:59 UTC): S5-E3, S5-E4, S5-E5 added, S11-R9 extended. PRD v31: the portal's invoice page shows the printed invoice (Dipesh).
+- QA lead: named set, requirements only, case writing only. Rewritten (v2, each read back equal, run 70 entries repointed, no results):
+  C10006550, C10006551 (S5-E3), C10006552 (S5-E4), C10006553 (S11-R9), C10006557 (S5-E5) released from hold; C10005777 now expects the
+  Ship To on the portal invoice page. Run 70 stays 423, none lost. No Ship To PO question is open now.
