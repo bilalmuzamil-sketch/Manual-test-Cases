@@ -1,11 +1,11 @@
 # Hand-over proof — Bill To suite on Staging (252 tests)
 
-Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
+Updated 2026-12-18 04:38 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, fix4, fix5, fix6 (parts: fix1, fix2, fix3, fix4, fix5, fix6, h1, h1b, h2, h3, h3-10, h3-11, h3-12, h3-13, h3-14, h3-15, h3-16, h3-17, h3-18, h3-19, h3-20, h3-22, h3-23, h3b, headed-01, headed-02, headed-03, headed-04). Each pass = the whole hand-over set (`playwright.handover.config.ts`), one worker, no retries; `headed` runs with the browser on screen (Xvfb). A pass cut by a container restart is resumed from the file it stopped in (h3b, h3c …); a time of 0 s means the result was read from the log.
 
 - **h1**: 18 failed, 226 passed, 7 skipped
 - **h2**: 6 failed, 208 passed
 - **h3**: 2 failed, 232 passed
-- **headed**: 5 failed, 19 passed
+- **headed**: 6 failed, 50 passed
 - **fix1**: 12 passed
 - **fix2**: 5 failed, 8 passed
 - **fix3**: 1 failed, 10 passed
@@ -13,14 +13,15 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 - **fix5**: 3 failed, 2 passed, 1 timedOut
 - **fix6**: 6 passed
 
-## Failed in at least one pass (31)
+## Failed in at least one pass (32)
 
 | Test | File | h1 | h2 | h3 | headed | fix1 | fix2 | fix3 | fix4 | fix5 | fix6 | First error |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 10000638 · The Counter Sale customer's page offers no way to set Bill Invoices To @c10000638 | 01-saved-default-bill-to.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
 | 10000655 · Neither customer window offers Counter Sale in Bill Invoices To @c10000655 | 02-bill-invoices-to-in-customer-windows.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | Error: no Counter Sale customer (is_system_default) found — set BT_COUNTER_SALE to its name |
-| 10000682 · In history mode the Bill To is read-only with no lock message @c10000682 | 03-bill-to-on-job-customer-card.spec.ts | failed | passed | passed | - | passed | - | - | - | - | - | see log |
-| 10000689 · A new Bill To clears a payer contact as Authorizer but keeps the customer contact @c10000689 | 04-authorizer-list.spec.ts | failed | passed | passed | - | passed | - | passed | - | - | - | see log |
+| 10000682 · In history mode the Bill To is read-only with no lock message @c10000682 | 03-bill-to-on-job-customer-card.spec.ts | failed | passed | passed | passed | passed | - | - | - | - | - | see log |
+| 10000689 · A new Bill To clears a payer contact as Authorizer but keeps the customer contact @c10000689 | 04-authorizer-list.spec.ts | failed | passed | passed | passed | passed | - | passed | - | - | - | see log |
+| 10000694 · On a phone the Authorizer list shows the payer contacts with its name @c10000694 | 04-authorizer-list.spec.ts | passed | passed | passed | failed | - | - | - | - | - | - | TimeoutError: locator.click: Timeout 60000ms exceeded. |
 | 10000727 · Invoiced work order: reverse, Change Customer, invoice again (S6-16) @c10000727 | 06-change-customer.spec.ts | failed | passed | passed | - | passed | - | - | - | - | - | see log |
 | 10000728 · Invoiced work order: reverse, Change Customer, invoice again (S6-6) @c10000728 | 06-change-customer.spec.ts | passed | failed | passed | - | - | - | - | - | timedOut | passed | see log |
 | 10000732 · Changing the Bill To does not change the work order total @c10000732 | 07-invoicing-to-the-bill-to.spec.ts | passed | failed | passed | - | - | - | - | - | failed | passed | see log |
@@ -72,31 +73,31 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000653 · Without AP/AR Data access New Customer has no Bill Invoices To field @c10000653 | passed 0 | passed 0 | passed 0 | passed 28 | - | - | - | - | - | - |
 | 10000654 · Without AP/AR Data access Edit Customer hides the field and keeps the default @c10000654 | passed 0 | passed 0 | passed 0 | passed 43 | - | - | - | - | - | - |
 | 10000655 · Neither customer window offers Counter Sale in Bill Invoices To @c10000655 | passed 0 | passed 0 | passed 0 | failed 45 | - | - | - | - | - | - |
-| 10000657 · Work order Bill To saves a picked payer at once and resets with this customer @c10000657 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000658 · Part sale Bill To saves a picked payer at once and resets with this customer @c10000658 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000659 · A work order billed to someone else shows the payer name in Bill To @c10000659 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000660 · The Bill To list starts with this customer, sorts A to Z and narrows by typing @c10000660 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000661 · The Bill To list shows at most the first 50 matching customers, A to Z @c10000661 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000666 · New Work Order and New Part Sale show no Bill To and start billed to the default @c10000666 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000668 · New Work Order and New Part Sale show no Bill To and start billed to the customer itself @c10000668 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000671 · Splitting a work order copies its Bill To to the new work order @c10000671 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000672 · Splitting a part sale copies its Bill To to the new part sale @c10000672 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000674 · A Counter Sale work order and part sale can bill any other customer @c10000674 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000677 · Without Work orders Create & Edit the Bill To is read-only or hidden @c10000677 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000679 · Part sales Create & Edit alone is enough to change a part sale Bill To @c10000679 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000680 · Work orders Create & Edit alone is enough to change a part sale Bill To @c10000680 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000681 · Without either Create & Edit right a part sale Bill To is read-only or hidden @c10000681 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000682 · In history mode the Bill To is read-only with no lock message @c10000682 | failed 0 | passed 0 | passed 0 | - | passed 100 | - | - | - | - | - |
-| 10000684 · A Declined work order Bill To can still be changed @c10000684 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000685 · On a phone the work order Details show the same Bill To field, set by tapping @c10000685 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000686 · Long and unusual Bill To names stay inside the card and the list @c10000686 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000687 · Authorizer shows the customer contacts first, then the payer contacts @c10000687 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000688 · A payer contact saved as Authorizer prints as the authorizer on the estimate @c10000688 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000689 · A new Bill To clears a payer contact as Authorizer but keeps the customer contact @c10000689 | failed 0 | passed 0 | passed 0 | - | passed 55 | - | passed 70 | - | - | - |
-| 10000690 · Change Customer clears an Authorizer who is a contact of a Bill To that stays @c10000690 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000691 · Authorizer has one line per contact until someone else pays @c10000691 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000693 · A contact of a customer that is no longer the Bill To is refused as Authorizer @c10000693 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10000694 · On a phone the Authorizer list shows the payer contacts with its name @c10000694 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10000657 · Work order Bill To saves a picked payer at once and resets with this customer @c10000657 | passed 0 | passed 0 | passed 0 | passed 73 | - | - | - | - | - | - |
+| 10000658 · Part sale Bill To saves a picked payer at once and resets with this customer @c10000658 | passed 0 | passed 0 | passed 0 | passed 44 | - | - | - | - | - | - |
+| 10000659 · A work order billed to someone else shows the payer name in Bill To @c10000659 | passed 0 | passed 0 | passed 0 | passed 16 | - | - | - | - | - | - |
+| 10000660 · The Bill To list starts with this customer, sorts A to Z and narrows by typing @c10000660 | passed 0 | passed 0 | passed 0 | passed 80 | - | - | - | - | - | - |
+| 10000661 · The Bill To list shows at most the first 50 matching customers, A to Z @c10000661 | passed 0 | passed 0 | passed 0 | passed 128 | - | - | - | - | - | - |
+| 10000666 · New Work Order and New Part Sale show no Bill To and start billed to the default @c10000666 | passed 0 | passed 0 | passed 0 | passed 52 | - | - | - | - | - | - |
+| 10000668 · New Work Order and New Part Sale show no Bill To and start billed to the customer itself @c10000668 | passed 0 | passed 0 | passed 0 | passed 41 | - | - | - | - | - | - |
+| 10000671 · Splitting a work order copies its Bill To to the new work order @c10000671 | passed 0 | passed 0 | passed 0 | passed 47 | - | - | - | - | - | - |
+| 10000672 · Splitting a part sale copies its Bill To to the new part sale @c10000672 | passed 0 | passed 0 | passed 0 | passed 60 | - | - | - | - | - | - |
+| 10000674 · A Counter Sale work order and part sale can bill any other customer @c10000674 | passed 0 | passed 0 | passed 0 | passed 45 | - | - | - | - | - | - |
+| 10000677 · Without Work orders Create & Edit the Bill To is read-only or hidden @c10000677 | passed 0 | passed 0 | passed 0 | passed 22 | - | - | - | - | - | - |
+| 10000679 · Part sales Create & Edit alone is enough to change a part sale Bill To @c10000679 | passed 0 | passed 0 | passed 0 | passed 17 | - | - | - | - | - | - |
+| 10000680 · Work orders Create & Edit alone is enough to change a part sale Bill To @c10000680 | passed 0 | passed 0 | passed 0 | passed 16 | - | - | - | - | - | - |
+| 10000681 · Without either Create & Edit right a part sale Bill To is read-only or hidden @c10000681 | passed 0 | passed 0 | passed 0 | passed 17 | - | - | - | - | - | - |
+| 10000682 · In history mode the Bill To is read-only with no lock message @c10000682 | failed 0 | passed 0 | passed 0 | passed 109 | passed 100 | - | - | - | - | - |
+| 10000684 · A Declined work order Bill To can still be changed @c10000684 | passed 0 | passed 0 | passed 0 | passed 25 | - | - | - | - | - | - |
+| 10000685 · On a phone the work order Details show the same Bill To field, set by tapping @c10000685 | passed 0 | passed 0 | passed 0 | passed 21 | - | - | - | - | - | - |
+| 10000686 · Long and unusual Bill To names stay inside the card and the list @c10000686 | passed 0 | passed 0 | passed 0 | passed 63 | - | - | - | - | - | - |
+| 10000687 · Authorizer shows the customer contacts first, then the payer contacts @c10000687 | passed 0 | passed 0 | passed 0 | passed 41 | - | - | - | - | - | - |
+| 10000688 · A payer contact saved as Authorizer prints as the authorizer on the estimate @c10000688 | passed 0 | passed 0 | passed 0 | passed 63 | - | - | - | - | - | - |
+| 10000689 · A new Bill To clears a payer contact as Authorizer but keeps the customer contact @c10000689 | failed 0 | passed 0 | passed 0 | passed 87 | passed 55 | - | passed 70 | - | - | - |
+| 10000690 · Change Customer clears an Authorizer who is a contact of a Bill To that stays @c10000690 | passed 0 | passed 0 | passed 0 | passed 65 | - | - | - | - | - | - |
+| 10000691 · Authorizer has one line per contact until someone else pays @c10000691 | passed 0 | passed 0 | passed 0 | passed 47 | - | - | - | - | - | - |
+| 10000693 · A contact of a customer that is no longer the Bill To is refused as Authorizer @c10000693 | passed 0 | passed 0 | passed 0 | passed 56 | - | - | - | - | - | - |
+| 10000694 · On a phone the Authorizer list shows the payer contacts with its name @c10000694 | passed 0 | passed 0 | passed 0 | failed 73 | - | - | - | - | - | - |
 | 10000695 · An invoiced work order Bill To is locked and its toast offers Go To Invoice @c10000695 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000697 · After the invoice is reversed the Bill To unlocks and can be changed @c10000697 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10000698 · An invoiced part sale Bill To is locked and its toast offers Go To Invoice @c10000698 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
@@ -222,7 +223,7 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10000926 · Modern prints the location's own details in Remit Payment To when its Remit To is "To this address" (text) @c10000926 | failed 0 | - | - | - | - | - | - | - | - | - |
 | 10001726 · Long and unusual names stay inside the customer card and its two windows @c10001726 | passed 0 | passed 0 | passed 0 | failed 114 | - | - | - | - | - | - |
 | 10001729 · New Customer: fields stay put when Address 2 or the list opens @c10001729 | passed 0 | passed 0 | passed 0 | passed 36 | - | - | - | - | - | - |
-| 10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast @c10001733 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10001733 · Long and unusual names stay inside the Authorizer list and the deposit toast @c10001733 | passed 0 | passed 0 | passed 0 | passed 33 | - | - | - | - | - | - |
 | 10001735 · The Credit Hold banner keeps long or unusual payer names inside it @c10001735 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10001737 · Design: Long names stay inside the Invoices tab cells and the payment toast @c10001737 | passed 128 | passed 0 | passed 211 | - | - | - | - | - | - | - |
 | 10001738 · Design: Long and special-character contact names stay in their send window rows @c10001738 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
@@ -232,8 +233,8 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10001756 · Invoice CSV export keeps long and unusual customer names whole in their cells @c10001756 | passed 33 | passed 0 | passed 34 | - | - | - | - | - | - | - |
 | 10001759 · An invoice keeps its saved customer name and address after a rename (text) @c10001759 | passed 0 | - | - | - | - | - | - | - | - | - |
 | 10001762 · Design: Long and special-character names stay inside their address blocks (text) @c10001762 | failed 0 | - | - | - | passed 94 | - | - | - | - | - |
-| 10005171 · On a part sale, Authorizer lists the customer then the payer contacts @c10005171 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10005172 · A Bill To contact saved as Authorizer prints as the authorizer on the invoice @c10005172 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10005171 · On a part sale, Authorizer lists the customer then the payer contacts @c10005171 | passed 0 | passed 0 | passed 0 | passed 37 | - | - | - | - | - | - |
+| 10005172 · A Bill To contact saved as Authorizer prints as the authorizer on the invoice @c10005172 | passed 0 | passed 0 | passed 0 | passed 66 | - | - | - | - | - | - |
 | 10005173 · With a deposit held, a contact-only Change Customer goes through @c10005173 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005174 · Change Customer on a part sale moves a default Bill To to the new default @c10005174 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005175 · A self-billed invoice keeps one Bill To block after Reverse and Change Customer (text) @c10005175 | passed 0 | - | - | - | - | - | - | - | - | - |
@@ -250,7 +251,7 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005195 · Sales reports still name the customer the work was for when someone else pays @c10005195 | passed 96 | - | passed 137 | - | - | - | - | - | - | - |
 | 10005311 · Counter Sale is never offered in the Bill Invoices To window @c10005311 | passed 0 | passed 0 | passed 0 | failed 46 | - | - | - | - | - | - |
 | 10005312 · Counter Sale Edit Customer window has no Bill Invoices To field @c10005312 | passed 0 | passed 0 | passed 0 | failed 45 | - | - | - | - | - | - |
-| 10005313 · The current Bill To keeps its A to Z place in the Bill To list @c10005313 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10005313 · The current Bill To keeps its A to Z place in the Bill To list @c10005313 | passed 0 | passed 0 | passed 0 | passed 20 | - | - | - | - | - | - |
 | 10005315 · As a user without the right (nosfd) the Invoiced toast shows only Close @c10005315 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005316 · As a user without the right (noaparcust) the deposit toast shows only Close @c10005316 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005317 · An invoiced self-billed work order has no Change Customer; after Reverse it moves and bills the new customer @c10005317 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
@@ -282,9 +283,9 @@ Updated 2026-12-18 04:11 UTC from passes: h1, h2, h3, headed, fix1, fix2, fix3, 
 | 10005350 · The Public API accepts a Bill To contact as authorizer and refuses others @c10005350 | skipped 0 | passed 0 | passed 5 | - | - | passed 21 | - | - | - | - |
 | 10005352 · The Customers list, asset Invoices tab and a contact page load with Bill To data @c10005352 | passed 41 | - | passed 44 | - | - | - | - | - | - | - |
 | 10005353 · Sales by Representative names the customer the work was for when another pays @c10005353 | passed 55 | - | passed 96 | - | - | - | - | - | - | - |
-| 10005472 · A current Bill To outside the first 50 matches is listed second @c10005472 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10005473 · A long Bill To name ends in "..." (steps 1–2; the hover step is manual) @c10005473 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
-| 10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
+| 10005472 · A current Bill To outside the first 50 matches is listed second @c10005472 | passed 0 | passed 0 | passed 0 | passed 73 | - | - | - | - | - | - |
+| 10005473 · A long Bill To name ends in "..." (steps 1–2; the hover step is manual) @c10005473 | passed 0 | passed 0 | passed 0 | passed 11 | - | - | - | - | - | - |
+| 10005474 · On a phone, tapping a long Bill To name shows the full name @c10005474 | passed 0 | passed 0 | passed 0 | passed 15 | - | - | - | - | - | - |
 | 10005475 · A part sale Credit Hold badge describes its payer @c10005475 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005476 · A part sale Over Limit badge measures its payer @c10005476 | passed 0 | passed 0 | passed 0 | - | - | - | - | - | - | - |
 | 10005480 · As a user without the right (noapar) the Reverse warning offers only Close @c10005480 | passed 29 | passed 0 | passed 28 | - | - | - | - | - | - | - |

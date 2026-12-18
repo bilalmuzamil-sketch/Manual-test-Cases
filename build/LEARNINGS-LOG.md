@@ -2061,3 +2061,6 @@
   records a unique word, and assume the site's lists grow without end.
 - The shared-code change (fixtures) reset "Ready to hand over" for all 251 tests (by the L0924 rule) — so after Run 5, handover/proof_repair.sh
   re-runs whole files lacking a current pass in either way (headed2-NN / h5-NN, max 2 rounds); make_automation_csv.py picks the new runs up by name.
+- **L0925 addendum (04:40):** 10000694 (phone, headed-04): the empty work order's "New Line" window popped at 04:34:52 (handler closed it) and AGAIN after the
+  details toggle; the locator handler had `times: 1`, so the second pop covered the Authorizer field for 60 s. fixtures/ui.ts openJob: handler now unlimited
+  (stopAutoNewLine still removes it for tests that open New Line on purpose). Shared change ⇒ headed parts started before 04:39 are re-run by proof_repair.sh.
