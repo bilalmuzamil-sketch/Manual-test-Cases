@@ -72,3 +72,13 @@ Method: open the Bill To list once and close it (ordinary click, so the names lo
 Why uniform throttling rarely hits it: Chrome slows the warning's download and the Bill To save equally, so the save finishes almost exactly when the warning appears. The failure needs the **Bill To save to be slower than the warning** (e.g. a slow server response to that one request) — which is what the earlier targeted runs did (2 of 2 reproduced).
 
 Honest status: **reproduced 2/2 only with the Bill To save delayed on its own (simulated in the test browser); 0/3 with screen-only means; 0/many at normal speed.** The code path is real (SR-55 + `initCreateInvoiceImpl` silent return), but an ordinary user is very unlikely to hit it.
+
+## Jira comment posted — SV-14445 comment 83994 (18 Dec 2026, ~07:00 UTC)
+QA lead asked for: what we tried, the PR reference, reachability (screen / API), the only way to reproduce, and a screen recording. Recording: QA lead said yes; voice-over: NO; technical section: NO (one-line code reference kept per Rule 124).
+- Recording 1 `rec/SV-14445_1_normal-speed_protections.mp4` (S-45731): 29.4 s → 20.8 s, 7 still stretches cut, idle removed 8.6 s.
+- Recording 2 `rec/SV-14445_2_reproduction_slow-save.mp4` (S-45732, comparison only: warning code held 3 s, Bill To save held 6 s): 37.4 s → 26.8 s, 11 cut, idle removed 10.6 s. Log: Continue 23.37 s, no invoice request until the retry at 32.01 s; afterwards S-45732 invoiced, Bill To 10 Trucking.
+- Frame grids checked for both (every step + caption visible).
+
+Pre-post gate: staging marker re-read at post time = v26.50.3-d33536d, last-modified Thu 17 Dec 2026 12:22:08 GMT, etag 5b7a817b… (same as all runs). Ticket re-read: moved to **Code Review** (01:54 CST) with test case C10006545 + run 62 added; 0 comments before ours. Dipesh's fix **PR #5071** "[SV-14445] Wait for Bill To before creating a discounted invoice" (opened 06:54 UTC) reproduced locally "with delayed warning and save requests" — same method as ours. Production: `POST /api/work-orders/change-bill-to` → 404 on v26.50.3-108db2b (Bill To not released). Text scan: no AI/tool names. Read-back: attachments 66317 png 554,964 B · 66318 mp4 754,286 B · 66319 mp4 611,118 B (all equal local sizes); comment media order png → recording 1 → recording 2.
+
+Learning check: new facts already in playbook §BJ (seed recipe, US Location discount item, contact gate, test ids). New: per-request network holding is what reproduces front-end races; Chrome uniform throttling slows both sides equally (recorded in findings). Nothing else new.

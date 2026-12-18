@@ -1,0 +1,43 @@
+<p><strong>Reproduction on Staging: reproduced, but only when the Bill To save is slower than the discount warning. Not reachable at normal speed, not reachable through the API, and not on Production yet.</strong></p>
+<p>Tested on Staging (build v26.50.3-d33536d), US Location, 18 Dec 2026. Two screen recordings and an annotated picture are below.</p>
+<h3>Where this came from</h3>
+<p>The same issue is listed in the automated code review on Goku's PR #4999 (finding SR-55, 16 Dec 2026, marked "pre-existing"):</p>
+<blockquote><p>The discount warning can release the Bill To lock before confirmation (<code>app/src/components/ts/billing/Invoice.vue:720</code>)</p></blockquote>
+<p><a href="https://github.com/ShopView/shopview/pull/4999#issuecomment-7765856271">PR #4999, review comment with SR-55</a>. I could not confirm whether Goku's report came from this review or from seeing it on screen; Goku can confirm.</p>
+<h3>What I tried</h3>
+<table><tbody>
+<tr><th><p>Attempt (Staging)</p></th><th><p>Result</p></th></tr>
+<tr><td><p>Ticket steps at normal speed: Create Invoice, then change Bill To while the warning opens</p></td><td><p>Not possible. While Create Invoice runs, the Bill To picker is locked (greyed out).</p></td></tr>
+<tr><td><p>Change Bill To once the warning is open</p></td><td><p>Not possible. The warning's grey background covers the page, including an open Bill To list.</p></td></tr>
+<tr><td><p>Reach Bill To with the keyboard while the warning is open</p></td><td><p>Not possible. Tab only moves between Continue and Cancel.</p></td></tr>
+<tr><td><p>Change Bill To first, then click Create Invoice</p></td><td><p>Not possible. Create Invoice is greyed out until the Bill To save finishes (about 0.3 s).</p></td></tr>
+<tr><td><p>Chrome network throttling "Slow 3G", human-paced clicks</p></td><td><p>Not reproduced. Bill To can be changed in a short gap before the warning appears, but the save finished 0.17 s after the warning showed, so Continue still created the invoice.</p></td></tr>
+<tr><td><p>Chrome custom throttling, 4 s delay on every request</p></td><td><p>Not reproduced. The page was too slow to respond and the warning covered the list first.</p></td></tr>
+<tr><td><p>Only the Bill To save held back</p></td><td><p>Not reproduced. The warning appeared before the Bill To list filled.</p></td></tr>
+<tr><td><p>Bill To save held back AND the warning's first load slowed</p></td><td><p><strong>Reproduced, 3 of 3</strong> (S-45635, S-45640, S-45732).</p></td></tr>
+</tbody></table>
+<h3>Can a customer hit this?</h3>
+<ul>
+<li><p><strong>On screen:</strong> only if the Bill To save takes longer than the warning takes to appear (for example a slow server reply to that one save), the user changes Bill To in the roughly one-second gap after clicking Create Invoice and before the warning appears, and then presses Continue while the save is still running. At normal speed the protections above stop it.</p></li>
+<li><p><strong>Through the API:</strong> no. The invoice is dropped by the screen itself before any invoice request is sent, so there is nothing to send to the server that would produce it.</p></li>
+<li><p><strong>Production:</strong> not reachable today. Bill To is not on Production yet (build v26.50.3-108db2b answers "not found" for the Bill To save).</p></li>
+</ul>
+<h3>The only way to reproduce it</h3>
+<p><strong>Comparison only:</strong> the delays below were made in our test browser to imitate a slow server. They are not a ShopView feature and users cannot do this. It is the same method described in the test plan of PR #5071 ("delayed warning and save requests").</p>
+<ol>
+<li><p>On Staging, switch to <strong>US Location</strong> (top right).</p></li>
+<li><p>Open a completed work order whose discount is bigger than its subtotal. I used <strong>S-45732</strong>: customer <strong>BT-S10-10 Original 73506</strong>, one $100 line, discount <strong>ZZAUTOTEST big discount</strong> of $90,000. Bill To shows <strong>This Customer</strong>.</p></li>
+<li><p>Hold back the <strong>Bill To save</strong> request for about 6 seconds and the first load of the discount warning for about 3 seconds.</p></li>
+<li><p>Click <strong>Create Invoice</strong> (top right).</p></li>
+<li><p>As soon as the <strong>Bill To</strong> field on the customer card (left side) is no longer greyed out, about 2 seconds later and before the warning appears, open it and pick <strong>10 Trucking</strong>.</p></li>
+<li><p>When <strong>Discount exceeds subtotal</strong> appears (the card still shows <strong>This Customer</strong> because the save is still running), click <strong>Continue</strong>.</p></li>
+</ol>
+<p><strong>Current:</strong> the warning closes, no invoice is created and no message appears. When the save finishes, Bill To shows 10 Trucking and Create Invoice is still offered. Clicking it again creates the invoice.</p>
+<p><strong>Expected (from this ticket):</strong> "Wait for the Bill To change to finish saving, then create the invoice using the saved Bill To. If the change cannot be saved or the invoice cannot be created, explain why so the user can take action."</p>
+<figure data-type="media-single" data-layout="center" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="a3dc5be9-fcd2-4ede-b379-c020c73404a4" data-collection="upload-user-collection-1343233018" data-alt="SV-14445_staging-reproduction_annotated.png"></div><figcaption>1. Bill To picked while the warning is still loading. 2. Warning appears while the save is running; Continue clicked. 3. Warning closes, no invoice, no message. 4. Save finishes: Bill To = 10 Trucking, still no invoice (S-45635).</figcaption></figure>
+<h3>Screen recordings</h3>
+<p><strong>Recording 1: normal speed (S-45731).</strong> The Bill To picker is locked while the warning loads, the warning covers Bill To, and Continue creates the invoice normally.</p>
+<figure data-type="media-single" data-layout="center" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="e6a4ff50-9923-448a-81ac-4ffe7efe713b" data-collection="upload-user-collection-1343233018" data-alt="SV-14445_1_normal-speed_protections.mp4"></div></figure>
+<p><strong>Recording 2: reproduction with the slow Bill To save (S-45732, comparison only).</strong> Bill To changed in the gap, Continue clicked while saving, no invoice and no message; the second try creates the invoice.</p>
+<figure data-type="media-single" data-layout="center" data-width="100" data-width-type="percentage"><div data-type="media" data-media-type="file" data-id="7c0ade43-cf8d-4529-a6db-d5a681b9e22f" data-collection="upload-user-collection-1343233018" data-alt="SV-14445_2_reproduction_slow-save.mp4"></div></figure>
+<p>Code reference: the silent stop is in <a href="https://github.com/ShopView/shopview/blob/d33536deb3cc0ecb0f6fa51e7b415d81fc84448d/app/src/components/ts/billing/Invoice.vue#L1957-L1967">Invoice.vue L1957-1967</a> (it skips the invoice when a Bill To save is still running). The lock is released early in <a href="https://github.com/ShopView/shopview/blob/d33536deb3cc0ecb0f6fa51e7b415d81fc84448d/app/src/components/ts/billing/Invoice.vue#L2166-L2173">Invoice.vue L2166-2173</a>, where opening the warning ends the Create Invoice run. PR #5071 changes this file.</p>
