@@ -6,6 +6,14 @@
 cd "$(dirname "$0")/.."
 P=$1; H=$2; shift; [ $# -gt 0 ] && shift
 while pgrep -f "playwright test" >/dev/null; do sleep 30; done
+# 18 Dec 2026: the Staging sign-in has a known end (/tmp/qa-cookies/staging-sso.expires, epoch, written when a cookie is saved). Within 15 min of
+# it, a part does not start: it waits until a DIFFERENT cookie is saved (and a new end written), so no part is burnt on a dead sign-in.
+EXP=/tmp/qa-cookies/staging-sso.expires
+if [ -s $EXP ] && [ $(( $(date +%s) + 900 )) -ge $(cat $EXP) ]; then
+  OLD=$(md5sum < /tmp/qa-cookies/staging-sso.txt); echo "proof-$P WAITING for a new Staging sign-in $(date -u +%H:%M) (the saved one ends $(date -u -d @$(cat $EXP) +%H:%M))" >> /tmp/claude-0/stg.status
+  while [ "$(md5sum < /tmp/qa-cookies/staging-sso.txt)" = "$OLD" ] || [ $(( $(date +%s) + 900 )) -ge $(cat $EXP) ]; do sleep 60; done
+  echo "proof-$P new sign-in found $(date -u +%H:%M); starting" >> /tmp/claude-0/stg.status
+fi
 export BT_APP=https://app.staging.shopview.com BT_WORKPLACE="Staging Lethbridge" BT_DPR=2 BT_API_CHANGELOG=/tmp/claude-0/bt-docs/changelog.md
 source /tmp/claude-0/portal-stg-run.env; unset BT_ONEOFFS; export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/staging-sso.txt)
 # The Public API tests (file 19) need the organisation key; on this machine it sits in /tmp/svapi/staging-key (never in the repo — Rule 82).

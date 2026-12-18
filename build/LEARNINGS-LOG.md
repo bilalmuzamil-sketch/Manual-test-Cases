@@ -2068,3 +2068,7 @@
   found 1542974, click done 1543073), while Quasar was still sliding it in — the click was ignored and the window stayed 20 s. A window that opens by
   itself must be allowed to FINISH opening before it is closed, and the close must be CHECKED (hidden) and retried: fixtures/ui.ts closeNewLine()
   (700 ms settle, click, wait hidden 3 s, 4 tries), used by openJob's handler and tests/13 openLog. Commit 580726128 (shared ⇒ reset; repair rounds re-prove).
+- **L0925 addendum 3 (07:25):** a sign-in with a KNOWN end (Staging SSO cookie: expiry in the cookie export) must gate every part: handover/proof.sh now
+  waits, within 15 min of /tmp/qa-cookies/staging-sso.expires, until a DIFFERENT cookie is saved and a later end written (stg.status "WAITING for a new
+  Staging sign-in"). Without it, parts after the end VOID, burn their 4 retries in 20 min, and the chain "finishes" with nothing. When saving a new cookie,
+  write its expirationDate to staging-sso.expires (chmod 600). Gate proved on a throwaway copy (waits; releases on a new cookie + later end; passes at once otherwise).
