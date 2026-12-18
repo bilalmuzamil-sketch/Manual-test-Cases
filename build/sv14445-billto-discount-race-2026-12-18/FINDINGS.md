@@ -50,11 +50,15 @@ Code (ShopView/shopview @ d33536deb3cc0ecb0f6fa51e7b415d81fc84448d = the staging
 
 ## Update 18 Dec 2026 ~05:45 UTC — how Goku found it, and screen-only attempts
 
-### How Goku found it: automated code review, not a test
-Finding **SR-55** in the automated self-review (Claude + Codex reviewers) on Damjan's PR #4999 [SV-4235], posted 16 Dec 2026 and repeated in later rounds:
+### How Goku found it — MOST LIKELY the automated code review, NOT CONFIRMED
+_Corrected 18 Dec 2026 ~05:55 UTC: an earlier version of this section stated it as fact._
+
+Most likely source (circumstantial — same problem, same code, Goku = Damjan): finding **SR-55** in the automated self-review (Claude + Codex reviewers) on Damjan's PR #4999 [SV-4235], posted 16 Dec 2026 and repeated in later rounds:
 > 🟠 **SR-55** `app/src/components/ts/billing/Invoice.vue:720` — The discount warning can release the Bill To lock before confirmation _(pre-existing)_
 
-https://github.com/ShopView/shopview/pull/4999#issuecomment-7765856271 — listed under "Follow-ups — do not block this PR". No reproduction steps, no API call, no screen test are given there. Slack (#fs-bill-to-ship-to, 18 Dec): Dipesh could not reproduce either and has asked Goku how he produced it; no reply yet.
+https://github.com/ShopView/shopview/pull/4999#issuecomment-7765856271 — listed under "Follow-ups — do not block this PR". No reproduction steps, no API call, no screen test are given there.
+
+Not proven: that this is what Goku reported. The ticket says he reported it on 17 Dec (SR-55 first appeared 16 Dec); his message to Dipesh is not visible to us (probably a DM). SR-55 is not mentioned anywhere else on GitHub or in searchable Slack. Dipesh (Slack, 18 Dec) could not reproduce either and has asked Goku how he produced it; no reply seen yet. **Only Goku can confirm.**
 
 ### Screen-only attempts (Chrome's own DevTools network throttling, human-paced clicks)
 Method: open the Bill To list once and close it (ordinary click, so the names load instantly later), turn on Chrome network throttling, click Create Invoice, open Bill To the moment it unlocks, pick, press Continue when the warning shows.
