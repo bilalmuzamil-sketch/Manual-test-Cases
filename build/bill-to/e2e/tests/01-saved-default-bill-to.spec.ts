@@ -9,6 +9,7 @@ import { customer, setCustomer, workOrder, call, nm } from '../fixtures/api.js';
 import { asUser, go } from '../fixtures/roles.js';
 import { below } from '../fixtures/design.js';
 import { openCustomer, dlg, menuItems, bitLine, changeLink, paysFor, counters, mainText, woBillTo, pick, openJob, counterSale, norm } from '../fixtures/ui.js';
+import type { Page } from 'playwright/test';
 
 test.describe('01 · Saved default Bill To on the customer page', () => {
 
@@ -32,6 +33,12 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     await page.keyboard.press('Escape');
   });
 
+// 18 Dec 2026 (Run 5, h4-01): with hundreds of earlier "BT-S1-2 …" customers on Staging the list opens scrolled to the CURRENT pick and only draws the
+// rows around it, so the pinned "(this customer)" row at the top was not drawn at all. Scroll the list to its top before reading it.
+async function topItems(page: Page) {
+  await page.locator('.q-menu:visible').last().evaluate((m: HTMLElement) => { m.scrollTop = 0; (m.querySelector('.q-virtual-scroll') as HTMLElement | null)?.scrollTo?.(0, 0); }).catch(() => {});
+  await page.waitForTimeout(700); return menuItems(page);
+}
   test('10000628 · Bill Invoices To lists this customer first and narrows as you type @c10000628', async ({ s, page }) => {
     const payer = nm('BT-S1-2 Payer'), branch = nm('BT-S1-2 Branch'), zeph = nm('BT-S1-2 Zephyrine Fleet');
     const p = await customer(s, payer); await customer(s, zeph); const b = await customer(s, branch, p);
@@ -39,11 +46,11 @@ test.describe('01 · Saved default Bill To on the customer page', () => {
     await expect(bitLine(page)).toBeVisible(); await expect(page.locator('main')).toContainText(payer); await expect(changeLink(page)).toBeVisible(); await stepShot(page, 1);   // step 1
     await changeLink(page).click(); const d = dlg(page); await expect(d).toBeVisible(); await stepShot(page, 2);                                                               // step 2
     await d.locator('label').filter({ hasText: 'Bill Invoices To' }).first().click(); await page.waitForTimeout(1800); await stepShot(page, 3);                              // step 3
-    let list = await menuItems(page); expect(list[0], 'first option is this customer').toBe(`${branch} (this customer)`);
+    let list = await topItems(page); expect(list[0], 'first option is this customer').toBe(`${branch} (this customer)`);
     const inp = d.locator('input').first();
-    await inp.fill('BT-S1-2'); await page.waitForTimeout(2200); list = await menuItems(page); await stepShot(page, 4);                                                      // step 4
+    await inp.fill('BT-S1-2'); await page.waitForTimeout(2200); list = await topItems(page); await stepShot(page, 4);                                                      // step 4
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.some((t) => t.startsWith(payer)), 'the current pick is listed').toBeTruthy();
-    await inp.fill(zeph); await page.waitForTimeout(2200); list = await menuItems(page); await stepShot(page, 5);                                                           // step 5
+    await inp.fill(zeph); await page.waitForTimeout(2200); list = await topItems(page); await stepShot(page, 5);                                                           // step 5
     expect(list[0]).toBe(`${branch} (this customer)`); expect(list.slice(1).every((t) => t.includes('Zephyrine')), 'only Zephyrine customers follow').toBeTruthy();
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
   });

@@ -2087,3 +2087,7 @@
   no sign-in from our run in between, so another quick-login as `admin` (someone else) ended it. A shared quick-login account is a nightly-run hazard:
   e2e/README "What the nightly run needs to stay steady" now says so (plus BT_SSO fixed end / private window, BT_PUBLIC_API_KEY, pace, unique names).
   Not excused in the "ready" count: the strict rule stands; the test needs clean passes in every current run.
+- **L0925 addendum 8 (09:55):** 10000628 (h4-01): a Quasar select list with many matches opens SCROLLED TO THE CURRENT PICK and draws only the rows near it
+  (virtual scroll) — the pinned first row ("(this customer)") is not in the DOM at all, so "the first item" is wrong. Step-4 picture: list showing
+  "Payer 31612" highlighted at the top of the view. Fix (tests/01 only): topItems() sets the menu's scrollTop to 0, waits 0.7 s, then reads. Another
+  face of the data pile-up (L0925): any "first item" read must scroll to the top first.
