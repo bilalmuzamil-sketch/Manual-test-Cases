@@ -1,0 +1,19 @@
+35c35
+< - **Customer portal:** no display change in this release. The printed invoice and its PDF show the Ship To; showing it in the portal is a follow-up (Story 15).
+---
+> - **Customer portal:** no display change in this release. The printed invoice and its PDF show the Ship To, and so does the portal's invoice page, which shows the printed invoice; a Ship To field of its own in the portal is a follow-up (Story 15).
+329a330,332
+> - **S5-E3:** If Create Invoice (or Continue in the "Discount exceeds subtotal" window) is clicked while a Ship To change is still saving, the invoice waits for the save and takes the newly picked Ship To and its tax. If the change cannot be saved or the invoice cannot be created, a message says why.
+> - **S5-E4:** If a second Ship To is picked before the first has finished saving, the last pick is kept: the field, the tax and the printouts show the second address. A tax toast shows for each pick that moves the tax; the last one names the final tax.
+> - **S5-E5:** If a saved address is edited on the Customer card (S5-R9) and picked before the edit has finished saving, the work order takes the edited address and its tax, the tax toast names the new tax, and a reload shows the same. If that cannot happen, a message says why.
+545c548
+< - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line. One that matches only the Bill To still prints, because this printout shows no Bill To. In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To.
+---
+> - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line. One that matches only the Bill To still prints, because this printout shows no Bill To. In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To. If Print Work Order is clicked while a Ship To change is still saving, the printout waits for the save and shows the newly picked Ship To.
+654c657
+< - **S15-R1:** The invoice data the customer portal reads includes the invoice's Ship To, read-only. Showing it in the portal is out of scope (portal follow-up).
+---
+> - **S15-R1:** The invoice data the customer portal reads includes the invoice's Ship To, read-only. The portal's invoice page shows the printed invoice, so it includes the Ship To when the invoice prints one. A Ship To field or column of its own in the portal is out of scope (portal follow-up).
+703a707,708
+> | 2026-12-18 | Chris Ward | S15-R1 and the portal line in Feature Overview: the portal's invoice page shows the printed invoice, so it includes the Ship To when the invoice prints one. v31. | Tech plan question (Dipesh), 2026-12-18. Chris ruling. No build change. |
+> | 2026-12-18 | Chris Ward | S5-E3, S5-E4, S5-E5 added and S11-R9 extended: a click or a second pick while a Ship To change is still saving waits for the save and uses the newest pick (Create Invoice, a second pick, an edited address, Print Work Order). v32. | QA questions 30 to 33 (Bilal), 2026-12-18. Same rule as the Bill To fix SV-14445. |
