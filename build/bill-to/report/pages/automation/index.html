@@ -1,0 +1,267 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bt{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl)}
+.bt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:0}
+.bt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.bt h3{font-size:15px;font-weight:600;margin:0}
+.bt .lede{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:68ch}
+.bt .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.45;margin:0 0 var(--cds-gap-md);max-width:75ch}
+.bt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bt .big{display:grid;gap:var(--cds-gap-md)}
+.bt .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.bt .hn{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(44px,7vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.bt .hof{font-size:18px;color:var(--color-fg-muted)}
+.bt .hpct{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.bt .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--color-border-line);min-height:34px}
+.bt .bar span{height:100%;min-width:3px}
+.bt .ov{position:relative;min-height:34px}
+.bt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:var(--cds-gap-md)}
+.bt .kpi{border-top:4px solid var(--k);padding-top:10px}
+.bt .kpi .n{font-family:var(--font-anthropic-serif);font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.bt .kpi .l{font-weight:600;margin-top:6px}
+.bt .kpi .s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4;margin-top:2px}
+.bt .k-pass{--k:var(--color-ok)}.bt .k-fail{--k:var(--color-bad)}.bt .k-todo{--k:var(--color-border-line)}.bt .k-block{--k:var(--color-warn)}
+.bt .s-pass{background:var(--color-ok)}.bt .s-fail{background:var(--color-bad)}.bt .s-todo{background:var(--color-border-line)}.bt .s-block{background:var(--color-warn)}
+.bt .areas{position:relative;display:grid;gap:8px;min-height:200px}
+.bt .arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.bt .arow .nm{font-size:14px;line-height:1.25}
+.bt .arow .nm small{display:block;color:var(--color-fg-muted);font-size:12px;margin-top:1px}
+.bt .arow .ct{font-size:13px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt .arow .bar{height:16px;min-height:16px;border-radius:4px}
+.bt .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--color-fg-muted);margin-bottom:var(--cds-gap-md)}
+.bt .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap;z-index:2}
+.bt .pace{position:relative;min-height:240px}
+.bt .pace svg{display:block;width:100%;overflow:visible}
+.bt .pace .axis text{fill:var(--cds-text-secondary);font-size:12px;font-family:var(--font-anthropic-sans)}
+.bt .pace .axis path,.bt .pace .axis line{stroke:var(--cds-chart-axis)}
+.bt .pace .grid line{stroke:var(--cds-chart-grid)}
+.bt .pace .grid path{display:none}
+.bt .now{font-size:16px;line-height:1.5;margin:0 0 var(--cds-gap-md);padding:12px 14px;border-radius:8px;border-left:4px solid var(--color-ok);background:var(--color-bg)}
+.bt .stages{display:grid;gap:var(--cds-gap-lg)}
+.bt .stages>*,.bt>*{min-width:0}
+.bt .stage .sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:4px}
+.bt .stage .cnt{font-size:13px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.bt .stage .sub{margin-bottom:8px}
+.bt .tw{overflow-x:auto}
+.bt table{width:100%;border-collapse:collapse;font-size:14px}
+.bt th{text-align:left;font-weight:600;color:var(--color-fg-muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.bt td{padding:9px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bt td.num,.bt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bt tr.is-running td{font-weight:600}
+.bt .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;color:#fff}
+.bt .pill.s-todo{color:var(--color-fg)}
+.bt .pill.s-block{color:#1b1400}
+.bt a{color:inherit}
+.bt .search{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:6px;background:var(--color-bg);color:var(--color-fg);width:min(100%,24em);margin:10px 0}
+.bt details summary{cursor:pointer;font-weight:600;font-size:var(--cds-font-size-heading)}
+.bt .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.bt .empty{color:var(--color-fg-muted);font-size:14px}
+@media(max-width:620px){.bt .arow{grid-template-columns:minmax(0,1fr) 5em}.bt .arow .nm{grid-column:1/-1}.bt .kpi .n{font-size:36px}.bt .tw table{min-width:540px}}
+</style>
+<style>
+.bt .runs{position:relative;display:grid;gap:10px}
+.bt .rrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7em;gap:12px;align-items:center}
+.bt .rrow .nm{font-size:14px;line-height:1.25}.bt .rrow .nm small{display:block;color:var(--color-fg-muted);font-size:12px;margin-top:1px}
+.bt .rrow .ct{font-size:13px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt .rrow .bar{height:16px;min-height:16px;border-radius:4px}
+.bt td .pill+.pill{margin-left:4px}
+@media(max-width:620px){.bt .rrow{grid-template-columns:minmax(0,1fr) 6em}.bt .rrow .nm{grid-column:1/-1}}
+</style>
+<div class="bt">
+  <header id="top">
+    <h1>Bill To automation on Staging</h1>
+    <p class="lede">The <b data-draw="total" data-source="total">—</b> automated Bill To tests being handed to Mudassir run from start to finish on Staging, again and again — without a screen and with the browser on screen — to prove they pass every time. In each test's newest result, <b data-draw="passed" data-source="newestCounts" data-field="n" data-where="state=Passed">—</b> passed and <b data-draw="failed" data-source="newestCounts" data-field="n" data-where="state=Failed">—</b> failed.</p>
+  </header>
+
+  <section class="card big" id="overall" data-embeddable>
+    <h2>Newest result of each test</h2>
+    <div class="head">
+      <span class="hn" data-draw="head-passed" data-source="newestCounts" data-field="n" data-where="state=Passed">—</span>
+      <span class="hof">of <span data-draw="head-total" data-source="total">—</span> tests passed in their newest run</span>
+      <span class="hpct" data-draw="head-pct" data-source="pct">—</span>
+    </div>
+    <div class="ov" data-draw="overall" data-source="newestCounts" role="img" aria-label="Share of automated tests by their newest result"></div>
+    <div class="kpis">
+      <div class="kpi k-pass"><div class="n" data-draw="kpi-pass" data-source="newestCounts" data-field="n" data-where="state=Passed">—</div><div class="l">Passed</div><div class="s">The newest run of the test went through every step.</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="newestCounts" data-field="n" data-where="state=Failed">—</div><div class="l">Failed</div><div class="s">The newest run of the test stopped at a step. Each one is looked into and the cause is listed further down.</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="kpi-todo" data-source="newestCounts" data-field="n" data-where="state=Not run yet">—</div><div class="l">Not run yet</div><div class="s">Waiting for its first run.</div></div>
+    </div>
+    <p class="note">A failure here is about the automated test, not the feature: every Bill To test has already passed by hand on Staging. The goal is that every test passes in a whole run without a screen and in a whole run with the browser on screen.</p>
+  </section>
+
+  <section class="card" id="by-run" data-embeddable>
+    <h2>Each full run</h2>
+    <p class="sub">Every run goes through all the tests, one at a time, with nothing repeated. Fixes made after a run are used by the next one, so the later runs show whether the fixes hold. A run stopped early or still going has a grey part for the tests it has not reached.</p>
+    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-fail"></i>Failed</span><span><i class="s-todo"></i>Not reached in this run</span></div>
+    <div class="runs" data-draw="runs" data-source="runSummary" role="img" aria-label="Passed and failed tests in each full run"></div>
+  </section>
+
+  <section class="card" id="run-now" data-embeddable>
+    <h2>Where the automated run is now</h2>
+    <p class="sub">The runs go one test file at a time, so that if the cloud machine restarts, the run picks up from the file it stopped in. Run 4 has the browser on screen; the others run without a screen, as they will on the cloud.</p>
+    <span data-draw="now-switch"></span>
+    <p class="now" data-now="running">Working on now: <b data-draw="now-sec" data-source="progressNow" data-field="section" data-row="0">—</b> (<span data-draw="now-run" data-source="progressNow" data-field="run" data-row="0">—</span>, <span data-draw="now-mode" data-source="progressNow" data-field="mode" data-row="0">—</span>), started at <b data-draw="now-since" data-source="progressNow" data-field="started_at" data-row="0">—</b>.</p>
+    <p class="now" data-now="between" hidden>Between parts: the next part has not started yet.</p>
+    <p class="now" data-now="finished" hidden>All planned runs have finished.</p>
+    <div class="stages">
+      <div class="stage" id="stage-3">
+        <div class="sh"><h3>Run 3 · without a screen</h3><span class="cnt"><b data-draw="r3-done" data-source="partSummary" data-field="done" data-where="run_order=3">—</b> of <span data-draw="r3-total" data-source="partSummary" data-field="total" data-where="run_order=3">—</span> files finished</span></div>
+        <div class="tw"><table data-source="parts" data-row-key="step">
+          <thead><tr><th data-field="section">Test file</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="parts-3"></tbody>
+        </table></div>
+      </div>
+      <div class="stage" id="stage-4">
+        <div class="sh"><h3>Run 4 · with the browser on screen</h3><span class="cnt"><b data-draw="r4-done" data-source="partSummary" data-field="done" data-where="run_order=4">—</b> of <span data-draw="r4-total" data-source="partSummary" data-field="total" data-where="run_order=4">—</span> files finished</span></div>
+        <div class="tw"><table data-source="parts" data-row-key="step">
+          <thead><tr><th data-field="section">Test file</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="parts-4"></tbody>
+        </table></div>
+      </div>
+      <div class="stage" id="stage-5">
+        <div class="sh"><h3>Run 5 · without a screen</h3><span class="cnt"><b data-draw="r5-done" data-source="partSummary" data-field="done" data-where="run_order=5">—</b> of <span data-draw="r5-total" data-source="partSummary" data-field="total" data-where="run_order=5">—</span> files finished</span></div>
+        <div class="tw"><table data-source="parts" data-row-key="step">
+          <thead><tr><th data-field="section">Test file</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="parts-5"></tbody>
+        </table></div>
+      </div>
+      <details class="stage" id="stage-early">
+        <summary>Runs 1 and 2 (17 Dec, before the run went file by file)</summary>
+        <div class="tw"><table data-source="parts" data-row-key="step">
+          <thead><tr><th data-field="run">Run</th><th data-field="section">Test file</th><th data-field="status">State</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="parts-early"></tbody>
+        </table></div>
+      </details>
+    </div>
+    <p class="note">Files 08 and 08b of Run 3 were missed when Run 3 was resumed after a restart; they run straight after Run 5.</p>
+  </section>
+
+  <section class="card" id="fixes" data-embeddable>
+    <h2>What made tests fail, and what was changed</h2>
+    <p class="sub">Every failure is traced to its cause from the run's pictures and timings before anything is changed. So far every cause has been in the automated tests or in Staging's speed, never in the Bill To feature.</p>
+    <div class="tw"><table data-source="fixes" data-row-key="what_happened">
+      <thead><tr><th data-field="found">Found</th><th data-field="tests">Tests</th><th data-field="what_happened">What happened</th><th data-field="what_changed">What was changed</th><th data-field="shown_working">Shown working in</th></tr></thead>
+      <tbody data-draw="fixes"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="problems" data-embeddable>
+    <h2>Tests that failed in at least one run</h2>
+    <p class="sub"><b data-draw="ever-n" data-source="everFailedCount">—</b> tests failed at least once. The columns show each run's result, so you can see whether a test passed again after its fix.</p>
+    <div class="tw"><table data-source="everFailed" data-row-key="test">
+      <thead><tr><th data-field="section">Area</th><th data-field="title">Test</th><th data-field="run1">Run 1</th><th data-field="run2">Run 2</th><th data-field="run3">Run 3</th><th data-field="run4">Run 4</th><th data-field="run5">Run 5</th></tr></thead>
+      <tbody data-draw="problems"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="all">
+    <details>
+      <summary>All automated tests (search by area or name)</summary>
+      <input class="search" id="q" type="search" placeholder="Search tests" aria-label="Search tests">
+      <div class="tw"><table data-source="tests" data-row-key="test">
+        <thead><tr><th data-field="test">Test</th><th data-field="section">Area</th><th data-field="title">Name</th><th data-field="newest">Newest result</th><th data-field="newest_run">In</th></tr></thead>
+        <tbody data-draw="all"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <p class="note" id="about">This page shows the automated Playwright tests only. Results come from the runs on Staging (https://app.staging.shopview.com), one test at a time with no second tries, so a test that passes here passed on its first attempt. All times are shown in your own time zone. The page is refreshed every 3 hours while the runs go on.</p>
+</div>
+<script>
+{
+  const CLS = {Passed: 's-pass', Failed: 's-fail', 'Not run yet': 's-todo', 'Not run': 's-todo', Skipped: 's-todo'};
+  window.atCls = CLS;
+  window.atTime = (s) => { if (!s) return null; const d = new Date(String(s).trim()); return isNaN(d) ? null : d; };
+  dash.calc('total', {inputs: ['tests'], title: 'Automated tests', description: 'All tests in the hand-over set.', fn: (tests) => tests.length});
+  dash.calc('newestCounts', {inputs: ['tests'], title: 'Tests per newest result', description: 'How many tests passed, failed or have not run, by their newest run.',
+    fn: (tests) => ['Passed', 'Failed', 'Not run yet'].map((state) => ({state, n: tests.filter((t) => t.newest === state).length}))});
+  dash.calc('pct', {inputs: ['tests'], title: 'Share passed in newest run', description: 'Tests whose newest result is Passed, divided by all tests, as a whole percent.',
+    fn: (tests) => tests.length ? Math.round(100 * tests.filter((t) => t.newest === 'Passed').length / tests.length) + '%' : '0%'});
+  dash.calc('runSummary', {inputs: ['tests', 'parts'], title: 'Results per full run', description: 'For each full run, how many tests passed, failed or were not reached, and how it was run.',
+    fn: (tests, parts) => [1, 2, 3, 4, 5].map((o) => {
+      const k = 'run' + o; const p = parts.find((r) => String(r.run_order) === String(o)) || {};
+      const passed = tests.filter((t) => t[k] === 'Passed').length, failed = tests.filter((t) => t[k] === 'Failed').length;
+      const running = parts.some((r) => String(r.run_order) === String(o) && r.status === 'Running now'); const waiting = parts.filter((r) => String(r.run_order) === String(o)).every((r) => r.status === 'Waiting');
+      return {run_order: String(o), run: p.run || 'Run ' + o, mode: p.mode || '', passed, failed, notrun: tests.length - passed - failed, state: running ? 'Running now' : waiting ? 'Waiting' : passed + failed === tests.length ? 'Complete' : passed + failed ? (o >= 3 ? 'In progress' : 'Stopped early') : 'Waiting'};
+    })});
+  dash.calc('partSummary', {inputs: ['parts'], title: 'Files finished per run', description: 'For each run, how many of its test files have finished.',
+    fn: (parts) => ['1', '2', '3', '4', '5'].map((o) => { const rows = parts.filter((r) => String(r.run_order) === o); return {run_order: o, done: rows.filter((r) => r.status === 'Finished').length, total: rows.length}; })});
+  dash.calc('progressNow', {inputs: ['parts'], title: 'File running now', description: 'The test file being run now, if any.', fn: (parts) => parts.filter((r) => r.status === 'Running now').slice(0, 1)});
+  dash.calc('everFailed', {inputs: ['tests'], title: 'Tests that failed at least once', description: 'Every test with a Failed result in any full run.',
+    fn: (tests) => tests.filter((t) => +t.runs_failed > 0).sort((a, b) => (a.newest === 'Failed' ? 0 : 1) - (b.newest === 'Failed' ? 0 : 1) || a.file_no.localeCompare(b.file_no))});
+  dash.calc('everFailedCount', {inputs: ['tests'], title: 'How many tests failed at least once', description: 'Count of tests with a Failed result in any full run.', fn: (tests) => tests.filter((t) => +t.runs_failed > 0).length});
+}
+</script>
+<script>
+{
+  const fmtT = d3.timeFormat('%H:%M'); const fmtDT = d3.timeFormat('%-d %b, %H:%M');
+  const when = (s) => { const d = window.atTime(s); return d ? fmtDT(d) : ''; };
+  const num = (name, src, pick) => dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== 'ok') { el.textContent = '—'; return; } el.textContent = String(pick(d.data)); });
+  const st = (s) => (r) => (r.find((x) => x.state === s) || {n: 0}).n;
+  num('total', 'total', (v) => v); num('head-total', 'total', (v) => v); num('head-pct', 'pct', (v) => v);
+  for (const [n, s] of [['passed', 'Passed'], ['failed', 'Failed'], ['head-passed', 'Passed'], ['kpi-pass', 'Passed'], ['kpi-fail', 'Failed'], ['kpi-todo', 'Not run yet']]) num(n, 'newestCounts', st(s));
+  num('ever-n', 'everFailedCount', (v) => v);
+  const ps = (o, f) => (r) => (r.find((x) => x.run_order === o) || {})[f] ?? 0;
+  for (const o of ['3', '4', '5']) { num('r' + o + '-done', 'partSummary', ps(o, 'done')); num('r' + o + '-total', 'partSummary', ps(o, 'total')); }
+  num('now-sec', 'progressNow', (r) => r.length ? r[0].section : '—');
+  num('now-run', 'progressNow', (r) => r.length ? r[0].run : '—');
+  num('now-mode', 'progressNow', (r) => r.length ? r[0].mode.toLowerCase() : '—');
+  num('now-since', 'progressNow', (r) => { const d = r.length && window.atTime(r[0].started_at); return d ? fmtT(d) : '—'; });
+  dash.draw('now-switch', (el) => {
+    const d = dash.data('parts'); if (d.status !== 'ok') return;
+    const rows = d.data; const which = rows.some((r) => r.status === 'Running now') ? 'running' : rows.every((r) => r.status !== 'Waiting') ? 'finished' : 'between';
+    for (const p of document.querySelectorAll('.bt [data-now]')) p.hidden = p.getAttribute('data-now') !== which;
+  });
+  const tipFor = (box) => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); } return t; };
+  const place = (box, t, e) => { const r = box.getBoundingClientRect(); let x = e.clientX - r.left + 12; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, e.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px'; };
+  const hover = (box, seg, text) => {
+    seg.addEventListener('pointerenter', () => { const t = tipFor(box); t.textContent = text; t.hidden = false; });
+    seg.addEventListener('pointermove', (e) => place(box, tipFor(box), e));
+    seg.addEventListener('pointerleave', () => { tipFor(box).hidden = true; });
+  };
+  const failMsg = (el, what) => { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This ' + what + ' could not load.'; el.appendChild(p); };
+  dash.draw('overall', (el) => {
+    const d = dash.data('newestCounts'); el.replaceChildren();
+    if (d.status === 'error') return failMsg(el, 'chart'); if (d.status !== 'ok') return;
+    const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
+    const tot = d.data.reduce((s, r) => s + r.n, 0) || 1;
+    for (const r of d.data) { if (!r.n) continue; const s = document.createElement('span'); s.className = window.atCls[r.state]; s.style.width = (100 * r.n / tot) + '%'; hover(el, s, r.state + ': ' + r.n + ' of ' + tot + ' (' + Math.round(100 * r.n / tot) + '%)'); bar.appendChild(s); }
+  });
+  dash.draw('runs', (el) => {
+    const d = dash.data('runSummary'); el.replaceChildren();
+    if (d.status === 'error') return failMsg(el, 'chart'); if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tot = r.passed + r.failed + r.notrun || 1;
+      const row = document.createElement('div'); row.className = 'rrow';
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.run + ' · ' + r.mode.toLowerCase(); const sm = document.createElement('small'); sm.textContent = r.state; nm.appendChild(sm);
+      const bar = document.createElement('div'); bar.className = 'bar';
+      for (const [k, cls, lab] of [['passed', 's-pass', 'Passed'], ['failed', 's-fail', 'Failed'], ['notrun', 's-todo', 'Not reached']]) { if (!r[k]) continue; const s = document.createElement('span'); s.className = cls; s.style.width = (100 * r[k] / tot) + '%'; hover(el, s, r.run + ' — ' + lab + ': ' + r[k]); bar.appendChild(s); }
+      const ct = document.createElement('div'); ct.className = 'ct'; ct.textContent = r.passed + r.failed ? r.passed + ' ✓ · ' + r.failed + ' ✗' : '—';
+      row.append(nm, bar, ct); el.appendChild(row);
+    }
+  });
+  const pill = (text, cls) => { const p = document.createElement('span'); p.className = 'pill ' + (cls || ''); p.textContent = text; return p; };
+  const cell = (tr, v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? '' : String(v); tr.appendChild(td); return td; };
+  const SCLS = {Finished: 's-pass', 'Running now': 's-block', Waiting: 's-todo', 'Not reached': 's-todo', 'Partly run': 's-block'};
+  const table = (name, src, cols, fill, filter) => dash.draw(name, (el) => {
+    const d = dash.data(src); el.replaceChildren();
+    if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'This table could not load.').colSpan = cols; el.appendChild(tr); return; }
+    if (d.status !== 'ok') return;
+    for (const r of d.data) { if (filter && !filter(r)) continue; const tr = document.createElement('tr'); fill(tr, r); el.appendChild(tr); }
+  });
+  const sec = (r) => r.file_no + ' · ' + r.section;
+  const partRow = (tr, r) => { tr.dataset.key = r.step; if (r.status === 'Running now') tr.className = 'is-running'; cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, when(r.finished_at)); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); };
+  for (const o of ['3', '4', '5']) table('parts-' + o, 'parts', 5, partRow, (r) => String(r.run_order) === o);
+  table('parts-early', 'parts', 5, (tr, r) => { tr.dataset.key = r.step; cell(tr, r.run); cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); }, (r) => +r.run_order <= 2);
+  table('fixes', 'fixes', 5, (tr, r) => { tr.dataset.key = r.what_happened; cell(tr, r.found); cell(tr, r.tests); cell(tr, r.what_happened); cell(tr, r.what_changed); cell(tr, r.shown_working); });
+  table('problems', 'everFailed', 7, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.section); cell(tr, r.test + ' · ' + r.title); for (const k of ['run1', 'run2', 'run3', 'run4', 'run5']) cell(tr, pill(r[k], window.atCls[r[k]])); });
+  dash.draw('all', (el) => {
+    const d = dash.data('tests'); el.replaceChildren(); if (d.status !== 'ok') return;
+    const qi = document.getElementById('q'); const q = (qi && qi.value || '').trim().toLowerCase();
+    for (const r of d.data.filter((r) => !q || [r.section, r.title, r.test, r.newest].join(' ').toLowerCase().includes(q))) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, pill(r.newest, window.atCls[r.newest])); cell(tr, r.newest_run); el.appendChild(tr); }
+  });
+  for (const qi of document.querySelectorAll('#q')) qi.addEventListener('input', () => dash.draw('all'));
+}
+</script>

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (108)
+## Facts (109)
 
+- Bill To automation status page (Staging style), refreshed every 3 hours · Every 3 hours (his instruction; it replaces Rule 167's hourly weekday window for this page), until the hand-over proof ends; then delete the task. (L0924 · 2026-12-18)
 - Staging portal contacts registered; Taxes picker needs filtering; 309188 redo resumes safely · Edit Customer → Taxes on Staging lists dozens of E2E taxes before "Exempt": a menu-item click on ^Exempt$ times out; type "Exempt" into the field first, then pick /Exempt/. (L0895 · 2026-12-16)
 - Staging progress page: read the step list live; check a dashboard page locally · A dashboard artifact's own check documents exist only once someone opens the page; check it by drawing it locally (stand-in for the dashboard tools + d3 + Playwright's Chromium) at full and phone width. (L0893 · 2026-12-16)
 - Staging setup findings: staff list paging, AccountingHub remembered Customer filter, Sales By Customer chip, QuickBooks-less locations, Public API key · Use the Staff screen's call: /api/staff?pagination[page]=1&pagination[rowsPerPage]=1000&pagination[sortBy]=first_name&search=. (L0891 · 2026-12-16)

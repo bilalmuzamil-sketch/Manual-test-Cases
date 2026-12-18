@@ -2038,3 +2038,11 @@
 - **h3-13 / 10000812:** on the no-Customers-View user's page the empty work order's "New Line" window opened AFTER openLog's one-time check and covered
   the ⋮ menus (screenshot test-failed-2). **Fix (tests/13 openLog):** wait up to 4 s for it, close it before every ⋮ click, try the round twice (logs it).
 - **General:** any slowness aid that lengthens pauses must not outlast short-lived screen elements; anything the app opens by itself is waited for.
+
+## L0924 — 2026-12-18 — Bill To automation status page (Staging style), refreshed every 3 hours
+- QA lead 18 Dec: "Create the Artifact just like you created for the staging testing for playwrght automation and keep on updating it every 3 hours."
+  His words name the style (the Staging page), so the Rule 163 style question was answered by the request itself.
+- Page: https://claude.ai/artifact/7s6QR1s2LfMynwB91Qos6A (Dashboard type, same CSS as the Staging page). Source in build/bill-to/report/pages/automation/index.html;
+  data from make_automation_csv.py (parts + tests CSVs from /tmp/claude-0/proof) and the hand-written automation-fixes.csv; refresh steps in refresh_automation_page.sh.
+- Every 3 hours (his instruction; it replaces Rule 167's hourly weekday window for this page), until the hand-over proof ends; then delete the task.
+- Found while building it: Run 3 had skipped files 08 and 08b when it was resumed (h3b's file list) — added to the resumable chain and queued after chain10.
