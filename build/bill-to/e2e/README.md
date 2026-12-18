@@ -103,6 +103,21 @@ fails for its own reasons is fixed or, after two attempts, dropped to a hand che
 `TMS-MAPPING.csv` lists every run-62 test: TMS run item, case id, section, title, its manual result, and the spec file + test that automates it
 (regenerate with `python3 make_mapping.py`; needs the TMS token in `/tmp/tms/token`).
 
+### What the nightly run needs to stay steady (learned in the 18 Dec 2026 proof runs)
+
+- **Its own quick-login account, used by nobody else while it runs.** Every sign-in through quick-login key `admin` starts a new session for that account
+  and ENDS the previous one. On 18 Dec 08:59 UTC test 10000873 signed in at 08:59:35, its calls answered 200 until 08:59:39, and at 08:59:49 every call
+  answered `401 session_expired` — someone else signed in as the same account in those ten seconds (nothing in the run did). Run nightly against a
+  key/account reserved for it, or at an hour when nobody else uses quick-login `admin` on the target site. One worker only, for the same reason.
+- **The Google session cookie (BT_SSO) has a fixed end, about 24 h after it was made.** Signing out of the app and in again returns the SAME cookie;
+  a sign-in from a private (Incognito) window gives a new one at any time. Check a cookie without disturbing a running job: GET
+  `/api/auth/me/fe-permissions` with only `sv_sso_session` → `not_authenticated` = alive, `sso_required` = ended.
+- **BT_PUBLIC_API_KEY** (file 19, Public API) comes from the CI secret store; it is never written into the repository.
+- **Slow site:** `fixtures/pace.ts` stretches fixed pauses by the site's measured speed (median of the last 40 answers ÷ 600 ms, at most ×3; the test time
+  limit grows too). `BT_PACE=0` turns it off; `BT_PACE_BASE_MS`, `BT_PACE_MAX` tune it. A pause that waits for a message ends as soon as the message shows.
+- **The site keeps every run's records.** Staging passed 8,000 customers in a few days. Tests look records up by unique names (each run adds a random
+  word) and never by "the first N rows". The Counter Sale customer is found by name, then by scanning every page; `BT_COUNTER_SALE=<its name>` skips that.
+
 ## Hand-over scope for Mudassir (QA lead, 17 Dec 2026)
 His words: *"exclude it from playwrite automated script too while excluding the design and post release and Quick books and portal related tests and all those tests in which we required help from the developers"* ("it" = 10000673, the old paid work order).
 - The list is `handover-scope.csv` (made by `build/bill-to/report/handover_scope.py` from the live run-62 list): **258 tests in the hand-over suite, 129 left out** — 85 design · 18 post-release (release-day) · 14 Customer portal · 11 QuickBooks · 1 that needed a developer (10000673; 10006522 also needs one and is in the portal group). Developer help was found by scanning every run-62 result comment for "developer"/"Dipesh"; the three AccountingHub tests only quote a developer's explanation of a sync delay and stay in.

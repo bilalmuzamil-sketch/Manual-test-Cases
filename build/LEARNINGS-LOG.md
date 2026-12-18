@@ -2083,3 +2083,7 @@
   called closeNL(0) "just look" → waited for ever for a New Line window that never came; all 9 file-13 tests hit the 240 s limit (headed-13). Fix: skip the
   wait when the time is 0 (`if (wait > 0)`). Rule for helpers taking a wait time: a 0 must mean "look only" in code, never be passed to Playwright.
   Swept the suite for variable timeouts (api, pace, ui settle/gotoReady, tests/11): none can be 0.
+- **L0925 addendum 7 (09:15):** 10000873 (headed-20): trace shows quick-login 200 at 08:59:33, calls 200 to 08:59:39, then 401 `session_expired` at 08:59:49 —
+  no sign-in from our run in between, so another quick-login as `admin` (someone else) ended it. A shared quick-login account is a nightly-run hazard:
+  e2e/README "What the nightly run needs to stay steady" now says so (plus BT_SSO fixed end / private window, BT_PUBLIC_API_KEY, pace, unique names).
+  Not excused in the "ready" count: the strict rule stands; the test needs clean passes in every current run.
