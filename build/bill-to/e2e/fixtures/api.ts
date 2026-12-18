@@ -121,7 +121,17 @@ export async function fixedLine(s: Session, id: string, amt: string, status = 'a
 export async function completeLines(s: Session, id: string) {
   const L: any[] = (await call(s, '/api/work-orders/lines/' + id)).j?.data?.collection || [];
   for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
-  const r = await call(s, '/api/work-orders/change-status', { id, status: 'complete' });
+  // 18 Dec 2026 (hand-over proof headed2-07, 10000734): the connection was reset while this answer was on its way (HTTP 502 "read
+  // ECONNRESET" from the cloud relay; without a relay the same reset is thrown as a network error). A status change can be read back,
+  // so after a reset or a 502/503/504 the work order is read: Complete ⇒ it landed; otherwise the change is asked once more.
+  let r: { status: number; j: any };
+  for (let i = 0; ; i++) {
+    try { r = await call(s, '/api/work-orders/change-status', { id, status: 'complete' }); }
+    catch (e) { if (i >= 1 || !/ECONNRESET|socket hang up|ECONNREFUSED|EPIPE|Timeout/i.test(String(e))) throw e; r = { status: 599, j: String(e).slice(0, 200) }; }
+    if (i >= 1 || ![502, 503, 504, 599].includes(r.status)) break;
+    console.log(`complete ${id}: HTTP ${r.status} — reading the work order back before asking again`);
+    if (/complete/i.test(String((await view(s, id)).status))) return { status: 200, j: { readBack: 'Complete' } };
+  }
   // 16 Dec 2026 (Staging): completing the last line can complete the work order by itself; the explicit call then answers 400
   // "Complete work order cannot change its status again." — accept it only when the work order really reads Complete.
   if (r.status === 400 && /cannot change its status again/i.test(JSON.stringify(r.j)) && /complete/i.test(String((await view(s, id)).status))) return r;
