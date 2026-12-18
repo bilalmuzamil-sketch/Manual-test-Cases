@@ -62,10 +62,12 @@ export async function openJob(page: Page, id: string, partSale = false) {
   await woBillTo(page).or(page.locator('[data-test-id=button_toggle_work_order_details]')).first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
   await settle(page);
   // 17 Dec 2026 (hand-over proof h1, 10000689): the "New Line" window can pop LATER than any fixed wait and then covers the next click. A locator
-  // handler closes it whenever it shows up before this test's next action or assertion (once). A test that opens "New Line" on purpose calls
+  // handler closes it whenever it shows up before this test's next action or assertion. A test that opens "New Line" on purpose calls
   // stopAutoNewLine(page) first.
   await stopAutoNewLine(page); const nl = page.locator('.q-dialog').filter({ hasText: 'New Line' }).filter({ has: page.locator('[data-test-id=button_close_dialog]') });
-  await page.addLocatorHandler(nl, async (d) => { await d.locator('[data-test-id=button_close_dialog]').first().click(); }, { times: 1 }); autoNewLine.set(page, nl);
+  // 18 Dec 2026 (hand-over Run 4, 10000694 on a phone): the window popped AGAIN after the details toggle, and a once-only handler was already used,
+  // so it covered the Authorizer field for 60 s. The handler now closes it every time until stopAutoNewLine(page).
+  await page.addLocatorHandler(nl, async (d) => { await d.locator('[data-test-id=button_close_dialog]').first().click(); }); autoNewLine.set(page, nl);
   await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
   for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(600); } }
 }
