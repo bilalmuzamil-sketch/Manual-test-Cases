@@ -4,7 +4,7 @@
 // A log row reads "Bill To changed  <user>  -  Bill To: <from> → <to>  <date>"; the names are links (<a>) when the user may open customers.
 import { test, expect, stepShot } from '../fixtures/test.js';
 import { customer, asset, workOrder, partSale, billTo, view, makeComplete, invoiceWO, nm } from '../fixtures/api.js';
-import { openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, reloadPage } from '../fixtures/ui.js';
+import { openJob, dlg, menuItems, woBillTo, norm, settleAfterCreateInvoice, reloadPage, closeNewLine } from '../fixtures/ui.js';
 import { openFinance, printPdf, blockOf } from '../fixtures/pdf.js';
 import { asUser, go } from '../fixtures/roles.js';
 import type { Page } from 'playwright/test';
@@ -14,7 +14,7 @@ async function openLog(q: Page) {   // the page has several ⋮ menus (and a res
   // 18 Dec 2026 (hand-over proof h3-13, Staging median ~1 s): on a slow site the window opens AFTER a one-time check and covers the menus,
   // so it is waited for (up to 4 s), closed before every ⋮ click, and the round is tried twice.
   const nl = q.locator('.q-dialog:visible').filter({ hasText: 'New Line' });
-  const closeNL = async (wait: number) => { await nl.first().waitFor({ state: 'visible', timeout: wait }).catch(() => {}); if (await nl.count()) { await nl.locator('[data-test-id=button_close_dialog]').first().click().catch(() => {}); await q.waitForTimeout(1500); } };
+  const closeNL = async (wait: number) => { await nl.first().waitFor({ state: 'visible', timeout: wait }).catch(() => {}); if (await nl.count()) await closeNewLine(nl.first()); };
   await closeNL(4000);
   const dots = q.locator('i:visible').filter({ hasText: /^more_vert$/ }); let ok = false;
   for (let round = 0; round < 2 && !ok; round++) {

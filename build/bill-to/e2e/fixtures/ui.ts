@@ -45,6 +45,15 @@ export async function openCustomer(page: Page, id: string) {
 /** Open a work order / part sale page; a job with no lines pops a "New Line" window — closed. */
 const autoNewLine = new WeakMap<Page, import('playwright/test').Locator>();
 /** Stop openJob()'s automatic closing of the "New Line" window — call it before opening "New Line" on purpose. */
+// Closes a "New Line" window reliably: a click while the window is still opening is ignored by the app (18 Dec 2026, 10005940).
+export async function closeNewLine(d: Locator) {
+  for (let i = 0; i < 4; i++) {
+    if (!(await d.isVisible().catch(() => false))) return;
+    await new Promise((r) => setTimeout(r, 700));
+    await d.locator('[data-test-id=button_close_dialog]').first().click({ timeout: 5_000 }).catch(() => {});
+    if (await d.waitFor({ state: 'hidden', timeout: 3_000 }).then(() => true, () => false)) return;
+  }
+}
 export async function stopAutoNewLine(page: Page) { const l = autoNewLine.get(page); if (l) { autoNewLine.delete(page); await page.removeLocatorHandler(l).catch(() => {}); } }
 export async function openJob(page: Page, id: string, partSale = false) {
 
@@ -67,7 +76,9 @@ export async function openJob(page: Page, id: string, partSale = false) {
   await stopAutoNewLine(page); const nl = page.locator('.q-dialog').filter({ hasText: 'New Line' }).filter({ has: page.locator('[data-test-id=button_close_dialog]') });
   // 18 Dec 2026 (hand-over Run 4, 10000694 on a phone): the window popped AGAIN after the details toggle, and a once-only handler was already used,
   // so it covered the Authorizer field for 60 s. The handler now closes it every time until stopAutoNewLine(page).
-  await page.addLocatorHandler(nl, async (d) => { await d.locator('[data-test-id=button_close_dialog]').first().click(); }); autoNewLine.set(page, nl);
+  // 18 Dec 2026 (hand-over Run 4, 10005940): the close click landed ~0.1 s after the window appeared, while it was still sliding in; the app
+  // ignored it and the window stayed for 20 s. closeNewLine() lets it finish opening, clicks, and checks it really went (up to 4 tries).
+  await page.addLocatorHandler(nl, async (d) => { await closeNewLine(d); }); autoNewLine.set(page, nl);
   await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
   for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(600); } }
 }
