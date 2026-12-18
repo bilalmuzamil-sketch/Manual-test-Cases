@@ -153,3 +153,14 @@ Written (`currency-2026-12-07/apply_2026_12_07.py`, ops log, write-result, befor
 - Later 15 Dec (QA lead: no change to a case another session passed or edited in the last 5 days; the change goes in a new case): 5-day audit of 60 cases changed by this session; only 10006520/10006521 affected. 10006521 reverted to v4 content (v6), change moved to new case 10006528 (BT-S16-16, run 62). Not yet checked against a build: 10006518, 10006519, 10006521, 10006522, 10006527, 10006528 (+10006526 step 13).
 - 15 Dec (QA lead: "Attach to the 3"): before files (staging 9 Dec, from branch claude/build-verification-setup-aieu36 build/bill-to-bv/staging-before, commit 10c66c008) added at the end of the Preconditions of C10005354 (3 email-window pictures, v7), C10000860 (invoice CSV as a table, v9), C10005193 (same CSV, v5); nothing else changed; run 62 entries (no results) repointed. Rule 142 compare: results added 0. Files and script: staging-before-files-2026-12-15/.
 - Naming: this squad is "Bill To", not "FM - Bill To" (QA lead 15 Dec); its TMS folder sits under Founder Mode (September 2026).
+
+## 18 Dec 2026: SV-14445 (discount warning + Bill To save) — why it was missed, Rule 147 amendment, 5 new cases
+- Analysis: `SV-14445-MISS-ANALYSIS-2026-12-18.md`. QA lead: "Record all, PERMANENT (Recommended)", "Named set, both suites (Recommended)",
+  state check "Requirements only (Recommended)", live build "No, case creation only (Recommended)".
+- New (folder 10000032 unless noted, run 62 395 -> 400, union only, each read back equal): C10006545 (SV-14445 itself, AUTOMATION READY -
+  EXPECT FAIL), C10006546 Create Invoice right after a Bill To change, C10006547 Add Deposit right after a change (folder 10000030),
+  C10006548 Credit Hold payer then Create Invoice, C10006549 double-click Create Invoice. `PATH-MAP.md`, `TECH-PLAN-RISK-MAP.json` (27 lines
+  mapped); `timing_coverage_check.py` PASS. SV-14445 footer added (Rule 128), read back.
+- PRD moved to **v37** (17 Dec; v36 S8-R5 Remit Payment To box, v37 S1-R2 "Change" under the name; Bilal questions 46/47 from staging testing).
+  Diff `sources/PRD-DIFF-v35-to-v37-2026-12-18.txt`. 15 cases cite those rules (S1-R2: 10001726, 10000904, 10000626, 10005361, 10005363,
+  10005369; S8-R5: 10000753, 10000755, 10000762, 10000763, 10000766, 10000926, 10005388, 10005390, 10005397) — not changed; put to the QA lead.

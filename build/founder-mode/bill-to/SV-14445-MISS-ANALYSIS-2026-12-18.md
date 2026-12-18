@@ -74,3 +74,13 @@ Add a **sixth and seventh check to Rule 147** (zero bug leaks), plus a step in s
 | BT-T5 | Double-click Create Invoice right after a Bill To change → one invoice | NFR-004 |
 
 All of these would go into the suite's normal folders and runs (Bill To run 62, Ship To run 70), union only, after the Rule 142 photos, and only with the QA lead's go-ahead.
+
+## 5. What was done (18 Dec 2026, QA lead's answers)
+
+- Rule 147 amendment recorded, PERMANENT: checks 6 (timing on one page) and 7 (no silent failure, tech-plan risk lines mapped), PATH-MAP.md,
+  `build/testing-tools/timing_coverage_check.py`; skill 01 §5a, skill 15 note, CLAUDE.md line, lesson L-29.
+- Bill To: C10006545 (BT-T1, SV-14445 itself, expect fail), C10006546 (BT-T2), C10006547 (BT-T3), C10006548 (BT-T4), C10006549 (BT-T5); run 62.
+  Footer on SV-14445 (Rule 128).
+- Ship To: C10006550 (ST-T1, q30), C10006551 (ST-T2, q30), C10006552 (ST-T3, q31), C10006553 (ST-T4, q32), C10006554 (ST-T5), C10006555
+  (ST-T6), C10006556 (ST-T7); run 70. Questions 30-32 on the Ship To question page.
+- Both suites: PATH-MAP.md and TECH-PLAN-RISK-MAP.json written; the coverage check passes on both.

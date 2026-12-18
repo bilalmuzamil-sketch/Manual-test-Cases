@@ -124,3 +124,11 @@ not shared yet).
 - Tax setting labels from the ShopView code (TaxDialog.vue, CustomerDialog.vue): "Tax Labor", "Tax Parts", "Tax Shop Supplies"; "Edit Tax" with "Delete".
 - Run 70: 400 → 412 (union only); C10005742's untested entry repointed; folder note "current as of 12/18/2026".
 - Rule 142 snapshots: before 400 cases, 20 runs, 7957 run items, 0 results; after/compare in `currency-2026-12-18/`.
+
+## 18 Dec 2026: SV-14445 follow-up (Rule 147 checks 6 and 7) — 7 new cases, questions 30-32
+- New (run 70 412 -> 419, union only, each read back equal): C10006550 Create Invoice right after a Ship To change (held q30), C10006551
+  discount warning while saving (held q30), C10006552 two quick picks (held q31), C10006553 Print Work Order right after a change (held q32,
+  folder 10000181), C10006554 Change Customer right after a change (folder 10000178), C10006555 double-click a saved address, C10006556 refused
+  change keeps the old Ship To without a reload. Question page questions 30-32 added 18 Dec. `PATH-MAP.md`, `TECH-PLAN-RISK-MAP.json`
+  (11 lines; line 1240 replica-lag window marked not hand-testable pending the QA lead); `timing_coverage_check.py` PASS.
+- Not covered yet (check 6): S5-R9 saved-address edit on the card then picking it before the save ends — put to the QA lead.
