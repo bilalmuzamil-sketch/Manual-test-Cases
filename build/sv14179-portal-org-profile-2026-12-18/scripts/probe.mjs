@@ -1,0 +1,10 @@
+import fs from 'fs';
+import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const OUT='/home/user/Manual-test-Cases/build/sv14179-portal-org-profile-2026-12-18/ev/probe'; fs.mkdirSync(OUT,{recursive:true});
+const s=await open({env:'staging',dir:'/tmp/qa14179',cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),vp:{width:1440,height:900}}); const p=s.page;
+const reqs=[]; p.on('response',r=>{const u=r.url(); if(/portal|organization|logo|profile/i.test(u)&&!/\.(js|css|woff2?|svg|png)(\?|$)/.test(u)) reqs.push(r.status()+' '+r.request().method()+' '+u.slice(0,160));});
+await p.goto('https://staging.portal.shopview.com/',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(5000);
+console.log('url',p.url()); await p.screenshot({path:OUT+'/portal-root.png'});
+console.log('text',(await p.evaluate(()=>document.body.innerText)).replace(/\s+/g,' ').slice(0,400));
+console.log(reqs.join('\n'));
+await s.close();
