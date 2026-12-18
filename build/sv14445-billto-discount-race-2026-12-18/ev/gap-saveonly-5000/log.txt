@@ -1,0 +1,14 @@
+0.53 APPVER v26.50.3-d33536d
+11.22 STATE start {"url":"lines","billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+11.30 clicked Create Invoice
+13.69 picker timeline after click [dialogPresent, pickerDisabled, pickerClickable]: [{"ms":3,"k":"[false,true,false]"},{"ms":2386,"k":"[false,false,true]"}]
+13.72 clicked Bill To picker in the gap at 2416 ms
+15.61 option clickable before warning: {"x":100,"y":414.8125,"topIsOption":false,"dlg":true}
+15.62 picked 2 Trucking at 4319 ms
+15.62 STATE after-pick {"url":"finance","billTo":"This Customer","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The"],"toasts":[]}
+15.69 STATE before-continue {"url":"finance","billTo":"This Customer","selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The"],"toasts":[]}
+15.84 REQ POST /invoices/create {"invoice_number":"S4-45641","due_date":"2026-12-18T05:32:57+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-8
+15.84 clicked Continue
+16.09 STATE continue+0.25 {"url":"finance","billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+20.57 RES 201 /invoices/create
+24.17 STATE settled {"url":"finance","create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Num"],"toasts":[]}

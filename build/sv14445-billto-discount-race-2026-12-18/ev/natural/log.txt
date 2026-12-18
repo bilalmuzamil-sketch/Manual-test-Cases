@@ -1,0 +1,20 @@
+1.07 APPVER v26.50.3-d33536d
+11.52 STATE start {"billTo":"This Customer","sel":true,"selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+11.59 clicked Create Invoice
+11.88 on Finance tab
+12.09 STATE finance-loaded {"billTo":"This Customer","sel":true,"selDis":true,"create":"none","dialog":[],"toasts":[]}
+12.12 opened Bill To
+20.12 opt wait fail
+28.17 pick failed locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('.q-menu .q-item').filter({ hasText: '10 T
+28.17 STATE after-pick {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+28.22 STATE before-continue {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+28.28 REQ POST /invoices/create {"invoice_number":"S4-45617","due_date":"2026-12-18T05:23:35+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-83dd-449d-a7b7-6c4723aeb890","company_id"
+28.29 clicked Continue
+28.59 STATE after-continue+300 {"billTo":"This Customer","sel":true,"selDis":true,"create":"none","dialog":[],"toasts":[]}
+29.86 RES 201 /invoices/create
+30.16 STATE after-continue+1500 {"sel":false,"create":"none","dialog":[],"toasts":[]}
+34.16 STATE after-continue+4000 {"sel":false,"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount "],"toasts":[]}
+37.17 STATE settled {"sel":false,"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount "],"toasts":[]}
+37.40 WO   invoice_id  is_invoice_created  billTo 

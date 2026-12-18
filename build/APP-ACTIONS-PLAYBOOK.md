@@ -6684,3 +6684,10 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - Linux WebKit (`engine:'webkit'`) has no PDF viewer: the blob PDF becomes a download ("Frame load interrupted") and the window stays on "Preparing preview…" — that is the test browser, not ShopView. Use Chromium to see the PDF load.
 - `qa-session.mjs` `dir` must exist before `open()` (else ENOENT on port.txt); `s.go()` can race the post-login redirect — wait 3 s or catch and retry.
 - Script: `build/sv14250-iphone-print-2026-12-17/` (findings) — prod login reads credentials from `/tmp/prod/creds`.
+
+### §BJ. Staging: a completed work order with a discount bigger than its subtotal (SV-14445, proven 18 Dec 2026)
+- **Discount needs a QuickBooks discount item for the location you are SWITCHED TO** (`AdjustmentQbMappingGuard` reads the current workplace). On staging only **US Location `41369a91-00f8-4cef-95e3-cd0fe3cdaea3`** (America/Los_Angeles) has both fee and discount items mapped; check with `GET /api/bookkeeping/adjustment-item-mapping-status` after `POST /api/iam/change-location`.
+- Browser: after change-location also set localStorage `location` / `timezone` / `country_code` before opening the WO, or the SPA bounces to the list.
+- Seed script: `build/sv14445-billto-discount-race-2026-12-18/scripts/seed.mjs` (create WO → contact → fixed-price line `lines/create {fixed_line_total, is_diagnosis, is_authorized_to_repair, is_parts_required_are_authorized, line_name}` → `adjustments/add` discount → `lines/change-story` → line complete → WO auto-completes).
+- Header **Create Invoice** (`button_create_invoice_header`) is disabled until the WO has a contact: `POST /api/contacts/create {company_id, first_name}` → `POST /api/work-orders/change-contact {work_order_id, contact_id}`.
+- Over-discount warning: title "Discount exceeds subtotal", buttons `button_confirm_over_discount` (Continue) / `button_cancel_over_discount`. Bill To picker: `select_bill_to`; current value `text_bill_to_selected`; save = `POST /api/work-orders/change-bill-to {work_order_id, bill_to_company_id}`.

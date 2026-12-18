@@ -1,0 +1,16 @@
+0.27 APPVER v26.50.3-d33536d
+9.98 STATE start {"url":"lines","billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+10.06 clicked Create Invoice
+11.91 warning code held 3000 ms (COMPARISON ONLY - slow network) OverDiscountWarningDialog.bNGW_qf-.js
+11.91 picker timeline after click [dialogPresent, pickerDisabled, pickerClickable]: [{"ms":2,"k":"[false,true,false]"},{"ms":1849,"k":"[false,false,true]"}]
+11.94 clicked Bill To picker in the gap at 1881 ms
+12.38 option clickable before warning: {"x":100,"y":366.8125,"topIsOption":true,"dlg":false}
+12.41 picked 10 Trucking at 2350 ms
+12.42 REQ POST /work-orders/change-bill-to {"work_order_id":"49178e1e-2184-4aa4-886d-f63c6d5f084a","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+12.42 BILLTO save held 5000 ms (COMPARISON ONLY - slow network simulated in the test browser)
+12.43 STATE after-pick {"url":"finance","billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+15.31 STATE before-continue {"url":"finance","billTo":"This Customer","selDis":true,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The"],"toasts":[]}
+15.45 clicked Continue
+15.70 STATE continue+0.25 {"url":"finance","billTo":"This Customer","selDis":true,"create":"none","dialog":[],"toasts":[]}
+17.69 RES 200 /work-orders/change-bill-to
+23.78 STATE settled {"url":"finance","billTo":"10 Trucking","selDis":false,"create":"none","dialog":[],"toasts":[]}

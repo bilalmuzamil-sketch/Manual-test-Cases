@@ -1,0 +1,19 @@
+0.30 APPVER v26.50.3-d33536d
+9.56 STATE start {"billTo":"This Customer","sel":true,"selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.63 clicked Create Invoice
+12.04 warning visible
+12.04 STATE warning-visible {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+12.12 element on top of the Bill To picker while warning open: {"x":184.3125,"y":635.8125,"topIsPicker":false,"top":"q-dialog__backdrop fixed-full"}
+12.12 mouse click on Bill To picker
+13.63 STATE after-picker-click {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+13.67 Bill To list did not open
+13.68 STATE after-pick {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+13.73 STATE before-continue {"billTo":"This Customer","sel":true,"selDis":false,"create":"none","dialog":["Discount exceeds subtotal close The total discount exceeds this work order's subtotal. The subtotal will be reduced to $0.00, but any tax on"],"toasts":[]}
+13.79 REQ POST /invoices/create {"invoice_number":"S4-45620","due_date":"2026-12-18T05:24:47+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-83dd-449d-a7b7-6c4723aeb890","company_id"
+13.80 clicked Continue
+14.10 STATE after-continue+300 {"billTo":"This Customer","sel":true,"selDis":true,"create":"none","dialog":[],"toasts":[]}
+15.67 STATE after-continue+1500 {"billTo":"This Customer","sel":true,"selDis":true,"create":"none","dialog":[],"toasts":[]}
+16.28 RES 201 /invoices/create
+19.68 STATE after-continue+4000 {"sel":false,"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount "],"toasts":[]}
+22.68 STATE settled {"sel":false,"create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount "],"toasts":[]}
+23.17 WO   invoice_id  is_invoice_created  billTo 

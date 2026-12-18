@@ -1,0 +1,18 @@
+0.28 APPVER v26.50.3-d33536d
+8.69 STATE start {"url":"lines","billTo":"This Customer","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+9.17 REQ POST /work-orders/change-bill-to {"work_order_id":"260bc94a-2bfb-4477-8776-b9fdbf6e88b2","bill_to_company_id":"72ccef1e-6cf2-4910-a5c6-3e20cbac7e73"}
+9.19 picked Bill To 10 Trucking
+9.19 STATE just-picked {"url":"lines","billTo":"This Customer","selDis":true,"create":"disabled","dialog":[],"toasts":[]}
+9.27 clicked Create Invoice
+9.45 RES 200 /work-orders/change-bill-to
+9.67 STATE create+0.4 {"url":"lines","billTo":"This Customer","selDis":true,"create":"enabled","dialog":[],"toasts":[]}
+15.73 warning appeared within 6s: false
+15.74 STATE 6s {"url":"lines","billTo":"10 Trucking","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+20.79 STATE settled {"url":"lines","billTo":"10 Trucking","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+20.84 STATE before-retry {"url":"lines","billTo":"10 Trucking","selDis":false,"create":"enabled","dialog":[],"toasts":[]}
+20.86 RETRY Create Invoice
+23.17 retry warning: true
+23.31 REQ POST /invoices/create {"invoice_number":"S4-45624","due_date":"2027-01-17T05:26:32+00:00","discount":0,"cost":"0.00","customer_id":"aa03f16b-8
+23.32 retry Continue
+24.81 RES 201 /invoices/create
+27.32 STATE after-retry {"url":"finance","create":"none","dialog":["New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Num"],"toasts":[]}
