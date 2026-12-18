@@ -1,5 +1,13 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 04:12 UTC)
+- chain10: Run 4 (on screen, headed-NN) in progress → Run 5 (h4-NN) → then /tmp/claude-0/after-chain10.sh runs handover/proof-chain-resumable.sh
+  (only h3-08, h3-08b left) which ends with handover/proof_repair.sh (re-runs files until every test has a current pass in both ways; ≤2 rounds).
+- 04:08 fixtures change (Counter Sale lookup, L0925) ⇒ all tests "not yet proved" until Run 4 parts started after 04:09 + Run 5 + repair rounds.
+- Status page https://claude.ai/artifact/7s6QR1s2LfMynwB91Qos6A — headline "Ready to hand over"; refreshed by the 3-hourly task (trig_016TYfoQcHyE26QB6GcPYv1D).
+- After a restart: relaunch `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`
+  (it skips finished parts and ends with the repair rounds).
+
 ## NOW (18 Dec 03:05 UTC)
 - chain10 running (h3 rest → headed 01–23 → h4 01–23). h3 so far: 193 passed, 2 failed (10000803 in h3-12, 10000812 in h3-13) — both root-caused and
   fixed in c2b77649a (L0923: pace extra pause ends on a pop-up message; openLog waits for the self-opening New Line window). The headed and h4 passes

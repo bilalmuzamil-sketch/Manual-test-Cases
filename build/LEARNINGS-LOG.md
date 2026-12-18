@@ -2050,3 +2050,14 @@
 - **Amended 18 Dec 03:50 (QA lead):** "The artifact should tell me which playwright tests are ready to be handed over to the automation engineer and tested to be ready for running in the nightly run headless and headed mode on cloud. When you say % completed I want to know if that percentage tells me that this percent of tests have been tested and verified to be eligible to run successfully in cloud in our nightly run and would not be flaky."
   → The headline is now **Ready to hand over**: a test counts only when it passed a WHOLE-FILE part of a full run with the browser on screen AND one without a screen, both STARTED after the last change to its spec file or the shared code (fixtures/, global-setup.ts, login.ts, both configs, package-lock.json; uncommitted change = now), and it failed in no such run. Single-test check runs never count. The % is floor(ready / 251). make_automation_csv.py writes `ready`, `current_headless`, `current_headed`, `code_changed` per test; the page lists the ready tests for Mudassir.
   → Consequence to remember: ANY change to the shared code resets every test to "not yet proved" — make such changes only for a real failure, then re-run both modes.
+
+## L0925 — 2026-12-18 — Test data piles up on a shared site: a capped scan or a "type the prefix" search fails once earlier runs leave enough records
+- Hand-over Run 4 (on screen), file 01, 03:50–04:03 UTC: 10000638 + 10005311 "no Counter Sale customer found" — trace shows /api/customers pages 1–80 (×100)
+  all HTTP 200 and no is_system_default row: the shop passed 8,000 customers (each run creates dozens). 10001726: typing "BT-S1-12" listed only the first
+  matches, and >100 older "BT-S1-12 …" customers hid today's two.
+- Fixes: fixtures/ui.ts counterSale() searches "Counter Sale" by name, then scans every page (no cap), once per worker; tests/01 10001726 names start with
+  a word of their own (tok) that step 6 types when today's names are not among the first matches.
+- Rule for every suite that runs nightly on one site: never rely on "the first N records" — look a record up by a unique name/id, give each run's
+  records a unique word, and assume the site's lists grow without end.
+- The shared-code change (fixtures) reset "Ready to hand over" for all 251 tests (by the L0924 rule) — so after Run 5, handover/proof_repair.sh
+  re-runs whole files lacking a current pass in either way (headed2-NN / h5-NN, max 2 rounds); make_automation_csv.py picks the new runs up by name.

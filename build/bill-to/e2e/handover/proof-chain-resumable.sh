@@ -9,3 +9,5 @@ for F in $REST; do run h3 $F -; done; echo "proof-h3 rest done $(date -u +%H:%M)
 for F in $ALL; do run headed $F headed; done; echo "proof-headed ALL PARTS done $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
 for F in $ALL; do run h4 $F -; done; echo "proof-h4 ALL PARTS done $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
 echo "proof-chain10 done $(date -u +%H:%M)" >> /tmp/claude-0/stg.status
+# 18 Dec 2026: then re-run whole files until every test has a current pass in both ways (at most 2 rounds) — handover/proof_repair.sh
+handover/proof_repair.sh

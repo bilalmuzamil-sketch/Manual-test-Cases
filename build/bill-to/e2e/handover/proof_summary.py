@@ -7,7 +7,7 @@ D = '/tmp/claude-0/proof'; OUT = os.path.join(os.path.dirname(os.path.abspath(__
 # after a restart) or "headed-07" (one file per part) — and every part is counted under its pass (later parts win for a test run twice). A part
 # that was killed has no JSON: its log is read instead (a test counts as passed only when the NEXT test started and no failure block names it;
 # the test running at the kill is left out).
-def base(p): m = re.match(r'^(h\d+|headed|fix\d+)(?:[a-z]|-.+)?$', p); return m.group(1) if m else p
+def base(p): m = re.match(r'^(h\d+|headed\d*|fix\d+)(?:[a-z]|-.+)?$', p); return m.group(1) if m else p
 order = ['h1', 'h2', 'h3', 'headed', 'h4']
 parts = sorted({os.path.basename(f)[:-5] for f in glob.glob(f'{D}/*.json')} | {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/*.log') if re.match(r'^(h\d+|headed)', os.path.basename(f))})
 passes = sorted({base(p) for p in parts}, key=lambda p: (order.index(p) if p in order else 99, p))

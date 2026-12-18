@@ -56,6 +56,13 @@ for f in sorted(glob.glob(f'{D}/*.log')):
             pi['start'] = st
         pi['end'] = mt
     partinfo[part] = pi
+# 18 Dec 2026: follow-up runs (proof_repair.sh) are named headed2-NN, h5-NN …; each new code becomes its own run, in the order it started
+_known = {c for c, *_ in RUNS}; _extra = {}
+for part, pi in partinfo.items():
+    c = base(part)
+    if c not in _known and re.match(r'^(h\d+|headed\d+)$', c) and pi.get('start'): _extra[c] = min(_extra.get(c, pi['start']), pi['start'])
+for c in sorted(_extra, key=_extra.get):
+    RUNS.append((c, len(RUNS) + 1, f'Run {len(RUNS) + 1}', 'With the browser on screen' if c.startswith('headed') else 'Without a screen'))
 # which part is running now: a playwright process whose output folder names it
 ps = subprocess.run(['pgrep', '-af', 'playwright test'], capture_output=True, text=True).stdout
 running = set(re.findall(r'--output=\S*/proof-([\w-]+)', ps))

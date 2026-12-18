@@ -129,6 +129,14 @@
           <tbody data-draw="parts-5"></tbody>
         </table></div>
       </div>
+      <div class="stage" id="stage-follow">
+        <div class="sh"><h3>Follow-up runs</h3><span class="cnt"><b data-draw="fu-n" data-source="followCount">—</b> files run again</span></div>
+        <p class="sub">After the main runs, any test file that still lacks a pass on the final tests in one of the two ways is run again as a whole, in that way. A test changed after its run, or a shared change, is why a file runs again.</p>
+        <div class="tw"><table data-source="parts" data-row-key="step">
+          <thead><tr><th data-field="run">Run</th><th data-field="section">Test file</th><th data-field="status">State</th><th data-field="finished_at">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th></tr></thead>
+          <tbody data-draw="parts-follow"></tbody>
+        </table></div>
+      </div>
       <details class="stage" id="stage-early">
         <summary>Runs 1 and 2 (17 Dec, before the run went file by file)</summary>
         <div class="tw"><table data-source="parts" data-row-key="step">
@@ -137,7 +145,7 @@
         </table></div>
       </details>
     </div>
-    <p class="note">Files 08 and 08b of Run 3 were missed when Run 3 was resumed after a restart; they run straight after Run 5.</p>
+    <p class="note">Files 08 and 08b of Run 3 were missed when Run 3 was resumed after a restart; they run straight after Run 5, before the follow-up runs.</p>
   </section>
 
   <section class="card" id="fixes" data-embeddable>
@@ -200,14 +208,15 @@
   window.atTime = (s) => { if (!s) return null; const d = new Date(String(s).trim()); return isNaN(d) ? null : d; };
   dash.calc('total', {inputs: ['tests'], title: 'Automated tests', description: 'All tests in the hand-over set.', fn: (tests) => tests.length});
   dash.calc('runSummary', {inputs: ['tests', 'parts'], title: 'Results per full run', description: 'For each full run, how many tests passed, failed or were not reached, and how it was run.',
-    fn: (tests, parts) => [1, 2, 3, 4, 5].map((o) => {
+    fn: (tests, parts) => [...new Set(parts.map((r) => +r.run_order))].sort((a, b) => a - b).map((o) => {
       const k = 'run' + o; const p = parts.find((r) => String(r.run_order) === String(o)) || {};
       const passed = tests.filter((t) => t[k] === 'Passed').length, failed = tests.filter((t) => t[k] === 'Failed').length;
       const running = parts.some((r) => String(r.run_order) === String(o) && r.status === 'Running now'); const waiting = parts.filter((r) => String(r.run_order) === String(o)).every((r) => r.status === 'Waiting');
       return {run_order: String(o), run: p.run || 'Run ' + o, mode: p.mode || '', passed, failed, notrun: tests.length - passed - failed, state: running ? 'Running now' : waiting ? 'Waiting' : passed + failed === tests.length ? 'Complete' : passed + failed ? (o >= 3 ? 'In progress' : 'Stopped early') : 'Waiting'};
     })});
   dash.calc('partSummary', {inputs: ['parts'], title: 'Files finished per run', description: 'For each run, how many of its test files have finished.',
-    fn: (parts) => ['1', '2', '3', '4', '5'].map((o) => { const rows = parts.filter((r) => String(r.run_order) === o); return {run_order: o, done: rows.filter((r) => r.status === 'Finished').length, total: rows.length}; })});
+    fn: (parts) => [...new Set(parts.map((r) => String(r.run_order)))].map((o) => { const rows = parts.filter((r) => String(r.run_order) === o); return {run_order: o, done: rows.filter((r) => r.status === 'Finished').length, total: rows.length}; })});
+  dash.calc('followCount', {inputs: ['parts'], title: 'Files run again in follow-up runs', description: 'How many test-file runs belong to the follow-up runs (Run 6 and later).', fn: (parts) => parts.filter((r) => +r.run_order >= 6).length});
   dash.calc('progressNow', {inputs: ['parts'], title: 'File running now', description: 'The test file being run now, if any.', fn: (parts) => parts.filter((r) => r.status === 'Running now').slice(0, 1)});
   dash.calc('everFailed', {inputs: ['tests'], title: 'Tests that failed at least once', description: 'Every test with a Failed result in any full run.',
     fn: (tests) => tests.filter((t) => +t.runs_failed > 0).sort((a, b) => (a.newest === 'Failed' ? 0 : 1) - (b.newest === 'Failed' ? 0 : 1) || a.file_no.localeCompare(b.file_no))});
@@ -275,6 +284,8 @@
   const sec = (r) => r.file_no + ' · ' + r.section;
   const partRow = (tr, r) => { tr.dataset.key = r.step; if (r.status === 'Running now') tr.className = 'is-running'; cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, when(r.finished_at)); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); };
   for (const o of ['3', '4', '5']) table('parts-' + o, 'parts', 5, partRow, (r) => String(r.run_order) === o);
+  table('parts-follow', 'parts', 6, (tr, r) => { tr.dataset.key = r.step; if (r.status === 'Running now') tr.className = 'is-running'; cell(tr, r.run + ' · ' + r.mode.toLowerCase()); cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, when(r.finished_at)); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); }, (r) => +r.run_order >= 6);
+  num('fu-n', 'followCount', (v) => v);
   table('parts-early', 'parts', 5, (tr, r) => { tr.dataset.key = r.step; cell(tr, r.run); cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); }, (r) => +r.run_order <= 2);
   table('fixes', 'fixes', 5, (tr, r) => { tr.dataset.key = r.what_happened; cell(tr, r.found); cell(tr, r.tests); cell(tr, r.what_happened); cell(tr, r.what_changed); cell(tr, r.shown_working); });
   table('ready-list', 'readyList', 4, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, r.file_no); });

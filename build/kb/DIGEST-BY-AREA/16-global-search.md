@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/global-search/PROJECT-STATE.md · playbook "§GS — GLOBAL SEARCH V2" · playbook "GS.5 — UNBLOCKING RECIPES" · playbook "§Y — THE IN-PAGE LIST SEARCH IS NOT THE GLOBAL SEARCH" · build/global-search/e2e
 
-## Facts (35)
+## Facts (36)
 
+- Test data piles up on a shared site: a capped scan or a "type the prefix" search fails once earlier runs leave enough records · Rule for every suite that runs nightly on one site: never rely on "the first N records" — look a record up by a unique name/id, give each run's records a unique word, and assume the site's lists grow without end. (L0925 · 2026-12-18)
 - The Work Orders search matches single words, not a full technician name; SV-11627 / SV-11582 verified · GET /api/work-orders?search= (what the page uses): "Eve E7600" and "ZZAUTOTEST Eve E7600" → 0, "E7600" (the lead's unique last name) → the work order, "Ben Bravo" → 0. (L0581 · 2026-10-26)
 - A KEYWORD SEARCH IS NOT A FILTER (QA lead, after SV-11099 was filed in error) · before judging any requirement that says "filter", check WHICH control the source means. (L0301 · 2026-10-09)
 - What happened (2026-10-05, Global Search e2e on staging): the QA lead asked that every test make sure its own data is on the branch before it runs · At the start of the run, global setup asks Playwright which tests were chosen (--list, which does not run global setup) and seeds only their records plus what they depend on (seed.py --only). (L0299 · 2026-10-05)
