@@ -1,0 +1,40 @@
+5c5
+< | **Status** | Ready for tech plan - 2026-12-01 |
+---
+> | **Status** | In development - 2026-12-11 |
+97c97
+< - **No tax lookups in this release; the shop picks from its own taxes.** Precedence on a document: a manual tax change, then the customer's Exempt tax, then the Ship To's tax, then the customer's tax, then the location's tax, then the organization's default tax. **Rationale:** no paid subscription and no outside rate data; a shop knows its own taxes. **Rejected:** a tax service such as Avalara now (a follow-up); free state rate sources (too complex to keep right). Basis: owning PM, 2026-11-17 and 2026-11-20.
+---
+> - **No tax lookups in this release; the shop picks from its own taxes.** Precedence on a document: a manual tax change, then the customer's own tax when it charges nothing (S9-N2), then the Ship To's tax, then the customer's tax, then the location's tax, then the organization's default tax. **Rationale:** no paid subscription and no outside rate data; a shop knows its own taxes. **Rejected:** a tax service such as Avalara now (a follow-up); free state rate sources (too complex to keep right). Basis: owning PM, 2026-11-17, 2026-11-20 and 2026-12-17.
+323c323
+< - **S5-N6:** A Ship To whose street, Address 2, city, State/Province and ZIP/Postal match the customer's own (ignoring capitals, commas and extra spaces, and every space in ZIP/Postal) counts as not different (S5-N1); the printout uses the same rule (S11-N2).
+---
+> - **S5-N6:** A Ship To whose street, Address 2, city, State/Province and ZIP/Postal match the customer's own (ignoring capitals, commas and extra spaces, and every space in ZIP/Postal) counts as not different (S5-N1); the printed documents (S11-N2) and the Print Work Order printout (S11-R9) use the same rule.
+437c437
+< - **S8-R5:** Splitting a work order, splitting a part sale, or reopening a paid work order onto a new one copies the parent's Ship To and its tax; no default applies.
+---
+> - **S8-R5:** Splitting a work order, splitting a part sale, or reopening a paid work order onto a new one copies the parent's Ship To and its tax; no default applies. If that tax was deleted since, the new document has no Ship To tax and its tax falls back as in S9-R3, with no message and no extra Work Order Log entry.
+468c468
+< - **S9-R3:** The document's tax is, in order: a manual tax change on the document, the customer's Exempt tax, the Ship To's tax, the customer's tax, then the location's tax, then the organization's default tax, as today without Ship To.
+---
+> - **S9-R3:** The document's tax is, in order: a manual tax change on the document, the customer's own tax when it charges nothing (S9-N2), the Ship To's tax (S9-R8), the customer's tax, then the location's tax, then the organization's default tax. The manual, customer, location and organization steps work as today; the charges-nothing step and the Ship To step are new.
+472a473
+> - **S9-R8:** When the Ship To's tax applies, it uses its own Tax Labor, Tax Parts and Tax Shop Supplies settings, except that anything turned off for the customer stays untaxed. Turned off means the setting is on in the customer's own tax and off on the customer. A setting that is off in both is not turned off for the customer, so the Ship To's tax decides it. Example: the customer's own tax charges labor and the customer has Tax Labor off, so labor stays untaxed at every Ship To.
+477c478
+< - **S9-N2:** A customer whose tax is Exempt stays exempt whatever the Ship To.
+---
+> - **S9-N2:** A customer whose own tax charges nothing stays tax-free whatever the Ship To. That is a customer whose own tax is Exempt, or has a total rate of 0% under any name, or who has Tax Labor, Tax Parts and Tax Shop Supplies all off. A customer with no tax of their own is not included.
+484c485
+< - **S9-E1:** A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings, as for any tax in use.
+---
+> - **S9-E1:** A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings. Once the document is Invoiced, its Ship To no longer blocks deleting the tax; the invoice keeps the tax it was created with.
+543c544
+< - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set: the address as one line, which wraps beside the label when long.
+---
+> - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line. One that matches only the Bill To still prints, because this printout shows no Bill To. In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To.
+571c572
+< - **S12-R3:** Change Customer resetting the Ship To writes the same entries.
+---
+> - **S12-R3:** Change Customer resetting the Ship To writes the same entries. When the tax moves, one tax change entry covers the whole change, from the tax before Change Customer to the tax after, including any part caused by the new customer's own tax. When the Ship To does not change, Change Customer writes no tax change entry, as today.
+699a701
+> | 2026-12-17 | Chris Ward | S9-R8 added: anything turned off for the customer stays untaxed under a Ship To's tax. S9-N2, S9-R3 and the tax Key Decision: any customer whose own tax charges nothing stays tax-free, not only Exempt. S11-R9, S5-N6: the Print Work Order hides a Ship To that matches the customer's own address; header wrapping stated. S9-E1: only Open documents block deleting a tax. S8-R5: a copied Ship To whose tax was deleted falls back quietly. S12-R3: one tax entry covers the whole Change Customer. v29. | QA questions (Bilal), 2026-12-17. Chris ruling. Build change: S9-R8, S9-N2, S11-R9. No build change: S8-R5, S9-E1, S12-R3. |
