@@ -6691,3 +6691,11 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - Seed script: `build/sv14445-billto-discount-race-2026-12-18/scripts/seed.mjs` (create WO → contact → fixed-price line `lines/create {fixed_line_total, is_diagnosis, is_authorized_to_repair, is_parts_required_are_authorized, line_name}` → `adjustments/add` discount → `lines/change-story` → line complete → WO auto-completes).
 - Header **Create Invoice** (`button_create_invoice_header`) is disabled until the WO has a contact: `POST /api/contacts/create {company_id, first_name}` → `POST /api/work-orders/change-contact {work_order_id, contact_id}`.
 - Over-discount warning: title "Discount exceeds subtotal", buttons `button_confirm_over_discount` (Continue) / `button_cancel_over_discount`. Bill To picker: `select_bill_to`; current value `text_bill_to_selected`; save = `POST /api/work-orders/change-bill-to {work_order_id, bill_to_company_id}`.
+
+### §BK. Receive screens: clearing the invoice date + where each receive screen lives (SV-14000, proven 18 Dec 2026)
+- WO **Parts** tab route = `/workorders/{id}/part-requests` (`/workorders/{id}/parts` is the 404 page). Its per-part **Receive** button opens the "Receive parts" window (`dialog_receive_parts`): `input_invoice_number_<key>`, `date_input_invoice_date_<key>` / `date_icon_invoice_date_<key>`, tick `checkbox_receive_part_<orderItemId>`, submit `button_receive_vendor_<key>`. On production (108db2b) the Receive button sits right of 1440 px — use a 1900 px window.
+- PO receive page `/order/{PO}?receive=1&workOrderId={WO}`: `input_invoice_{PO}`, `date_input_invoice_date_{PO}`, `button_receive_po_{PO}`; two vendors on one PO → two vendor groups with the SAME test ids.
+- Bulk receive `/bulk-receive?ids={PO,...}` ("Receive vendor parts"): rows start collapsed + unticked → `button_toggle_po_{PO}` then `checkbox_po_{PO}`; submit `button_receive_po_{PO}` / `button_receive_all`.
+- Clear a date the way users hit the bug: open the calendar, pick a day, reopen, click the SAME day again (deselect → null).
+- Two vendor parts on the same WO land on ONE purchase order (multi-vendor PO). Vendor invoice numbers must be unique per vendor ("There is already invoice with number: …" 400).
+- Seed script: `build/sv14000-receive-date-cleared-2026-12-18/scripts/seed_po.mjs staging|prod <nVendors>`.
