@@ -1,5 +1,10 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 11:40 UTC)
+- Hand-over proof: run 4 (with a screen, headed-NN) DONE 09:35; run 5 (no screen, h4-NN) in flight, h4-01..07 done (only 10000628 failed in h4-01 -> fixed by topItems in tests/01; file 02 passed, so left unchanged).
+- Chain: after-chain10 runs proof-chain-resumable.sh (h3-08, h3-08b) then proof_repair.sh. If the container restarted: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`
+- Status page refresh every 3 h (trig_016TYfoQcHyE26QB6GcPYv1D, 27 */3 UTC); delete it when the proof ends. Sign-in valid until 19 Dec 07:33 UTC.
+
 ## NOW (18 Dec 06:05 UTC)
 - chain10 (pid 12074) on Run 4 headed-08 (started 06:01, old code). Then Run 5 h4-01..23, then after-chain10 (pid 18866) → h3-08, h3-08b → proof_repair.sh.
 - Shared fixes today: 04:08 Counter Sale, 04:39 New Line every time, 06:02 closeNewLine() (10005940, window closed while still opening) ⇒ every headed
