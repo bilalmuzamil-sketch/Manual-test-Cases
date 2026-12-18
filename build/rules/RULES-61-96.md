@@ -3977,3 +3977,46 @@ be done by build verification"*
 4. A YES applies to that piece of work only; the next piece of work is asked again. The answer is recorded in the suite's PROJECT-STATE.md.
 
 Lesson: `build/LESSONS-REGISTER.md` L-28.
+
+### Rule 153 — BEFORE ANY NEW FEATURE'S CASES ARE WRITTEN, THE FULL QUESTION SET IS ASKED AS PICK-AN-OPTION QUESTIONS; NONE IS EVER SKIPPED (QA lead, 18 Dec 2026, permanent)
+
+**Ordered by the QA lead, 18 Dec 2026, verbatim:** *"Make it a rule, going forward when I ask you to create the test cases for any new
+feature, you ask me several questions and ask me to select the appropriiate option from them. 1: Make sure you never skip any of those
+questions whch you ask. 2: Add one more question which is about "Has the PRD Validation sheet answered by the PO which the PRD Review
+session creates," Then give me th eoption to wait for that review sheet /artifact to be filled by the PO and then proceed with the test
+case creation or continue wthout them for now and I will give you the review sheet later to edit/create new tests for the feature
+accordingly. 3: The most important part if to not skp asking the existing questions which you already ask me before creating the test
+cases"*
+
+1. **When.** Every time he asks me to create test cases for a new feature. No case is drafted for TMS until every question below has an
+   answer. (A Rule 145 Release Calendar feature that I start without being asked: I ask the whole set at the point where Rule 145 makes me
+   stop, before any TMS write, and rework the drafts to match the answers.)
+2. **How.** Pick-an-option questions (the AskUserQuestion tool; it takes at most four questions per call, so I ask in as many rounds as
+   needed). Each question carries its context, what each answer leads to, and my recommendation, listed first (Rule 139). Each names the
+   feature squad (Rule 150).
+3. **The question set. Every one is asked, every time. None is skipped because the answer looks obvious, because the input looks present,
+   or because another feature had the same answer.**
+   - **Q1 Project type:** new feature / V2 or upgrade of an existing feature / revival of an existing project (skill 15 §1a).
+   - **Q2 Inputs:** I list what I hold (PRD with its version, design, epic, tech plan, the PO's name, environment, TMS folder). He confirms
+     the list or supplies what is missing (Rules 1, 30; skill 15 §1).
+   - **Q3 Process:** which process to run on the spec (Rule 11).
+   - **Q4 Live-build check:** whether any part needs the live build, and how it is reached (Rule 22).
+   - **Q5 Quotes and design references:** "Does this suite need the Exact quotes from the source and References from Design?" (Rule 117,
+     sixteenth amendment).
+   - **Q6 State check:** from the requirements only / also confirm on the app / Build Verification does it / no state check (Rule 152).
+   - **Q7 PO question format:** Google Sheet or the claude.ai question page (Rule 131, 16 Nov amendment).
+   - **Q8 PRD Validation sheet (new):** "Has the PO answered the PRD Validation sheet that the PRD Review session creates?" Options:
+     - **Yes, here it is:** he gives the link. I read it in full (Rule 119) and treat its answers as a source.
+     - **Not yet; wait for it:** I wait for the PO to fill it, then create the cases. Until then the feature stays in every report's
+       "Waiting on the PO" (Rule 132). I may read the other sources meanwhile, but I write no case.
+     - **Not yet; continue without it:** I create the cases now. When he later gives me the sheet, it is a new source: every case is
+       checked against it (CONFIRMED / CHANGE / RETIRE / NEW, Rule 134), and I edit or create cases accordingly. Before writing, I ask
+       Rule 122's question (full pass or named set) and Rule 152's question (state check) again. Until the sheet arrives, it is an item in
+       every report's OUTSTANDING.
+     - **There is no review sheet for this feature.**
+4. **Asked later, also never skipped.** These come later, but are still always asked: permission before any TMS write (Rule 6), the list
+   of anyone else's cases before editing them (Rule 123), the last-done date before re-running anything (Rule 80), and full pass or named
+   set before any update (Rule 122).
+5. **Recorded.** The answers go in the suite's PROJECT-STATE.md under "Case-creation answers", with the date. An answer covers that
+   feature only; the next feature is asked again.
+6. A new ask-first rule added later joins this set. The set is in skill `build/skills/15-NEW-PROJECT-INTAKE.md` §1d.

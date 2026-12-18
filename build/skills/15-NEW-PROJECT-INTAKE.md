@@ -107,6 +107,16 @@ check. Name Rule 151's staging route for states the product refuses to create. R
 Ask: "Google Sheet or question page for this suite's PO questions?" with my recommendation and the page's limits (skill 07 §0-FORMAT).
 Record the answer in the suite's PROJECT-STATE.md and keep it for every later question.
 
+## 1d · THE FULL QUESTION SET — asked as pick-an-option questions before any new feature's cases; none skipped (Rule 153, 18 Dec 2026, permanent)
+
+Before any case is drafted for a new feature, ask every one of these as pick-an-option questions (AskUserQuestion, up to four per round),
+each with its context and my recommendation first. Never skip one, even if the answer looks obvious.
+Q1 project type (§1a) · Q2 inputs held / missing (§1) · Q3 process (Rule 11) · Q4 live-build check (Rule 22) · Q5 quotes and design
+references (§1b) · Q6 state check (§1b-2) · Q7 PO question format (§1c) · Q8 "Has the PO answered the PRD Validation sheet that the PRD
+Review session creates?": yes, here it is / not yet, wait for it / not yet, continue without it (I edit or create cases when it comes) /
+there is none. Later, still always asked: TMS write permission (Rule 6), others' cases (Rule 123), last-done date (Rule 80), full pass or
+named set (Rule 122). Record the answers in PROJECT-STATE.md under "Case-creation answers". Read Rule 153.
+
 ## 2 · THE INTAKE CHECKLIST — filled in, committed, and honest
 
 Write `build/<project-slug>/INTAKE-<date>.md` and **commit it**. One row per input, and the verdict is

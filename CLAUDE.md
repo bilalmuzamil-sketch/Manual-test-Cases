@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–152** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–153** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -176,6 +176,11 @@ These are stated here **in full** because a session that gets only this far must
   (e.g. Reverse before Change Customer on an invoiced work order): summary, what YES means, whether it moves my work into build
   verification, my recommendation; options: from the requirements only / also confirm on the app / Build Verification does it / no.
   Read Rule 152 in `build/rules/RULES-61-96.md`.
+- **🔴 BEFORE ANY NEW FEATURE'S CASES, THE FULL QUESTION SET IS ASKED AS PICK-AN-OPTION QUESTIONS; NONE IS EVER SKIPPED (153, 18 Dec 2026,
+  PERMANENT).** Project type, inputs, process (11), live-build check (22), quotes and design references (117), state check (152), PO question
+  format (131), and the new one: "Has the PO answered the PRD Validation sheet that the PRD Review session creates?" (yes, here it is / not
+  yet, wait for it / not yet, continue without it, and I edit or create cases when it comes / there is none). Read Rule 153 in
+  `build/rules/RULES-61-96.md`; the set is in skill 15 §1d.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.
