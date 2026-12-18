@@ -4020,3 +4020,40 @@ cases"*
 5. **Recorded.** The answers go in the suite's PROJECT-STATE.md under "Case-creation answers", with the date. An answer covers that
    feature only; the next feature is asked again.
 6. A new ask-first rule added later joins this set. The set is in skill `build/skills/15-NEW-PROJECT-INTAKE.md` §1d.
+
+#### Rule 153 — AMENDMENT, PERMANENT (QA lead, 18 Dec 2026): every question an existing rule makes me ask is asked, in every kind of work, named or not
+
+**Verbatim:** *"Also there were questions you used to ask me like whether I want V1 or something, I do not want those questions and others
+which I am not naming to be skipped."*
+
+Rule 153 now covers every piece of case work, not only a new feature. Each question below is asked as a pick-an-option question with my
+recommendation, every time its situation arises. A question is never dropped because it is not written here: **if any rule tells me to ask,
+I ask.** Before every piece of case work I check this list and the rule files for the questions that apply.
+
+**A · New feature** — Q1 to Q8 of Rule 153 above. Before Q2, if the feature came with missing links (PRD, design, epic), I ask for them (Rule 1).
+Q2 includes the tech plan question when none was supplied (Rule 30).
+
+**B · Update pass, currency check, source check, or cases from a ticket on an existing suite**
+- **V1 or V2** for any currency check, or for any request to see whether the tests are outdated (Rule 125).
+- **The last-done date** of the check, and whether to run it again (Rules 80, 77).
+- **Source verification first**, offered and gated before build verification or VIU (Rule 81).
+- **Which process** to run on the new or updated source (Rule 11).
+- **Live-build check:** whether any part needs the live build (Rule 22).
+- **Epic re-read:** whether to read the epic in full again (Rule 37).
+- **Full pass or named set**, with the reasons and the evidence (Rule 122).
+- **State check** (Rule 152).
+- **PO question format**, when the suite has no question sheet yet (Rule 131).
+- **PRD Validation sheet** (Q8), when a PRD Review session has made one for the feature.
+
+**C · Asked whenever the situation arises, in any work**
+- Permission before any TMS write, run change or deletion (Rules 6, 142).
+- The list of anyone else's cases before editing them (Rule 123), and before changing a case flagged Automated (Rule 71).
+- Permission per Jira ticket (Rules 62, 51, 94).
+- A rule or skill change: proposed first; one-time or permanent for the Rule 117 standard (Rules 72, 117).
+- An instruction of his that conflicts with a recorded rule (Rule 63).
+- Skipping any part of a source (Rule 119); reading third-party code bundled with a design (Rule 124).
+- Another person's case whose own format would leave it unrunnable (Rule 143).
+- Anything that could block a release (Rule 141).
+- Before re-running any verification or ordered task (Rule 80).
+
+The skill copy is `build/skills/15-NEW-PROJECT-INTAKE.md` §1d.

@@ -180,7 +180,8 @@ These are stated here **in full** because a session that gets only this far must
   PERMANENT).** Project type, inputs, process (11), live-build check (22), quotes and design references (117), state check (152), PO question
   format (131), and the new one: "Has the PO answered the PRD Validation sheet that the PRD Review session creates?" (yes, here it is / not
   yet, wait for it / not yet, continue without it, and I edit or create cases when it comes / there is none). Read Rule 153 in
-  `build/rules/RULES-61-96.md`; the set is in skill 15 §1d.
+  `build/rules/RULES-61-96.md`; the set is in skill 15 §1d. **Amended 18 Dec 2026 (permanent): every question any rule makes me ask is asked,
+  in every kind of work (update passes and currency checks too, e.g. V1 or V2, Rule 125), named or not.**
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.

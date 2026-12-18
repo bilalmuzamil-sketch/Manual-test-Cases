@@ -117,6 +117,13 @@ Review session creates?": yes, here it is / not yet, wait for it / not yet, cont
 there is none. Later, still always asked: TMS write permission (Rule 6), others' cases (Rule 123), last-done date (Rule 80), full pass or
 named set (Rule 122). Record the answers in PROJECT-STATE.md under "Case-creation answers". Read Rule 153.
 
+**Amendment (18 Dec 2026, permanent): every question an existing rule makes me ask is asked, named here or not.** Update passes,
+currency checks, source checks and cases from a ticket also ask: V1 or V2 (Rule 125) · the last-done date (80) · source verification first (81) ·
+which process (11) · live-build check (22) · epic re-read (37) · full pass or named set (122) · state check (152) · question format if none (131) ·
+the PRD Validation sheet if one exists. Whenever the situation arises: TMS write (6/142), others' or Automated cases (123/71), Jira ticket
+(62/51), rule change (72/117), conflict with a rule (63), skipping a source (119), release blockers (141). If any rule says ask, I ask.
+Full text: Rule 153 amendment.
+
 ## 2 · THE INTAKE CHECKLIST — filled in, committed, and honest
 
 Write `build/<project-slug>/INTAKE-<date>.md` and **commit it**. One row per input, and the verdict is
