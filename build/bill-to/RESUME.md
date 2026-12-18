@@ -1,5 +1,11 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (18 Dec 06:05 UTC)
+- chain10 (pid 12074) on Run 4 headed-08 (started 06:01, old code). Then Run 5 h4-01..23, then after-chain10 (pid 18866) → h3-08, h3-08b → proof_repair.sh.
+- Shared fixes today: 04:08 Counter Sale, 04:39 New Line every time, 06:02 closeNewLine() (10005940, window closed while still opening) ⇒ every headed
+  part before 06:02 is re-run by proof_repair.sh round 1 (headed2-NN). Watcher: /tmp/claude-0/watch2.sh. Page refresh task trig_016TYfoQcHyE26QB6GcPYv1D (06:27, every 3 h).
+- Resume if killed: cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &
+
 ## NOW (18 Dec 04:12 UTC)
 - chain10: Run 4 (on screen, headed-NN) in progress → Run 5 (h4-NN) → then /tmp/claude-0/after-chain10.sh runs handover/proof-chain-resumable.sh
   (only h3-08, h3-08b left) which ends with handover/proof_repair.sh (re-runs files until every test has a current pass in both ways; ≤2 rounds).
