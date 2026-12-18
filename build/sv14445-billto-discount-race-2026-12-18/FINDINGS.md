@@ -8,8 +8,8 @@ Nothing posted to Jira.
 | Run | Conditions | Result |
 |---|---|---|
 | gap-slow-5000 (S4-45635) | warning code held 3 s + Bill To save held 5 s | **Reproduced**: Continue clicked while the save was running → warning closed, **no invoice request sent, no message**; after the save: Bill To = 10 Trucking, no invoice. Retry → warning → Continue → invoice created (201). |
-| gap-slow-run2-5000 (S4-45640-ish, d717aac3) | same, picked "2 Trucking" | **Reproduced** (no invoice request after Continue, no message). |
-| gap-saveonly-5000 (4d5489bb) | only the Bill To save slowed | Not reproduced: the warning arrived before the Bill To list filled, so no Bill To change could be made; invoice created normally. |
+| gap-slow-run2-5000 (S4-45640) | same, picked "2 Trucking" | **Reproduced**: no invoice request after Continue, no message; afterwards S4-45640 has Bill To = 2 Trucking and no invoice (read back by API). |
+| gap-saveonly-5000 (S4-45641) | only the Bill To save slowed | Not reproduced: the warning arrived before the Bill To list filled, so no Bill To change could be made; invoice created normally. |
 | natural / gap-natural / behind-dialog / pick-then-create / keyboard | normal speed | Not reproduced — protections below held every time. |
 
 "Held" = **COMPARISON ONLY**: the test browser delayed those two network requests to imitate a slow connection. It is not a ShopView feature and users cannot do it. No server data was changed to cause the failure.
