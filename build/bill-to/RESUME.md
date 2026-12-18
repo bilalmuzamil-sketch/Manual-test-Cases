@@ -9,6 +9,8 @@
 - 13:39 AFTER ANY WORKER RESTART: the old chain keeps a dead proxy port (L0925 add. 11) — kill it and relaunch from a fresh shell: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`. Relaunched 13:39 (h3-08 first, then h4-14…23, then proof_repair).
 - h4-14 went VOID at 13:33 (this container's relay died on a worker restart: "relay: connect ECONNREFUSED 127.0.0.1"), retried by the chain after 13:38. Self-test 41/4 before and after (the 4 are unrelated, pre-existing).
 
+- 17:07: headed2-07 10000734 failed: the connection was cut on the Complete write. Fixed with a read-back retry (commit a55d837b9, fixtures/api.ts). That resets readiness: proof_repair round 2 re-proves all files. If round 2 still leaves files, run another round. Watcher b5uwdszfr.
+
 ## NOW (18 Dec 11:40 UTC)
 - Hand-over proof: run 4 (with a screen, headed-NN) DONE 09:35; run 5 (no screen, h4-NN) in flight, h4-01..07 done (only 10000628 failed in h4-01 -> fixed by topItems in tests/01; file 02 passed, so left unchanged).
 - Chain: after-chain10 runs proof-chain-resumable.sh (h3-08, h3-08b) then proof_repair.sh. If the container restarted: `cd build/bill-to/e2e && setsid nohup handover/proof-chain-resumable.sh > /tmp/claude-0/proof/chain.log 2>&1 < /dev/null &`
