@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 18:27 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Extra recipients and For Customer attachments are sent only when chosen.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: "Bella Baker BT-S9-4" is ticked, "Zack Young BT-S9-4" is not, and "Include 'For Customer' Attachments in email" is unticked. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: "Zack Young BT-S9-4" is ticked. → Verified (Screenshot 2)
+- Step 4: The extra address shows in the address field. → Verified (Screenshot 3)
+- Step 5: The invoice email arrives at "Bella Baker BT-S9-4", "Zack Young BT-S9-4" and the extra address, without "BT-S9-4 photo.jpg". → Verified (Screenshot 4)
+- Step 6: "Include 'For Customer' Attachments in email" is unticked again. → Verified (Screenshot 5)
+- Step 7: "Include 'For Customer' Attachments in email" is ticked. → Verified (Screenshot 6, the screen at step 8)
+- Step 8: The invoice email arrives at "Bella Baker BT-S9-4" with "BT-S9-4 photo.jpg" attached. → Verified (Screenshot 6)
