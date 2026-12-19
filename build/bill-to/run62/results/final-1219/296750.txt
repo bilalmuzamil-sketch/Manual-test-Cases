@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 18:33 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An invoice billed to the payer sits on the payer's tab, A/R Aging and statement.
+- Step 1: Work order BT-S10-1's invoice is listed with Total $210.00 and Balance $210.00, and the "Customer" column reads "BT-S10-1 Branch" on its row. → Verified (Screenshot 1)
+- Step 2: Work order BT-S10-1's invoice is not listed on the tab of "BT-S10-1 Branch", so it cannot be paid from this side. → Verified (Screenshot 2)
+- Step 3: The row of "BT-S10-1 Payer" shows $210.00 owed, in the bucket for invoices dated today. "BT-S10-1 Branch" has no row, or a row with $0.00 owed. → Verified (Screenshot 3)
+- Step 4: The statement lists work order BT-S10-1's invoice for $210.00 and a balance of $210.00. → Verified (Screenshot 4)
+- Step 5: The statement does not list work order BT-S10-1's invoice and shows a balance of $0.00, or the statement has nothing to show. → Verified (Screenshot 5)

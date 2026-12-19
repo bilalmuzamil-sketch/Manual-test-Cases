@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 18:55 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A credit for a returned part on a part sale goes to the Bill To.
+- Step 1: The Finance tab shows the $80.00 invoice. → Verified (Screenshot 1)
+- Step 2: The $80.00 credit for the returned part is issued with no error. The Finance tab does not list credits, here or on production; credits are checked on the paying customer's Invoices tab (QA lead decision, 10 Dec 2026). → Verified (Screenshot 2)
+- Step 3: The $80.00 credit for part sale BT-S10-3 is listed. → Verified (Screenshot 3)
+- Step 4: No credit for part sale BT-S10-3 is listed. → Verified (Screenshot 4)
