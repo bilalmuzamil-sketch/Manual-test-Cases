@@ -128,3 +128,17 @@ All from `build/bill-to/e2e`, with the common environment above. `BT_ONEOFFS=1` 
 
 Also partly open (method found, but a re-run is not written down): **309188** (pre-release record used up), the **QuickBooks seed**
 (second seeding), **296631 / 587677** (run on the QA site only, by ruling). The eight retired tests were never meant to run on Staging.
+
+## 4. The five tests added 18 Dec (667278–667282) — facts found 19 Dec (Rule 119: facts only)
+- They were created in TMS under the QA lead's own account (TMS user 4) on 18 Dec 05:37 UTC, alongside the SV-14445 investigation
+  (https://shopview.atlassian.net/browse/SV-14445 — read its status live before reporting). Steps read live from TMS 19 Dec: each needs its own
+  "BT-T<n> Fleet / Payer / New Payer" customers (COD) and a Complete work order with one $100 part line (T1 also a $150 work-order discount;
+  T3 an Approved work order with no deposits; T4 a "Held Payer" on Credit Hold), then a Bill To change followed "straight away" by Create Invoice /
+  Add Deposit / Continue / a double-click.
+- Facts from the SV-14445 notes (branch origin/claude/heic-upload-iphone-test-sz7h5p, build/sv14445-billto-discount-race-2026-12-18/FINDINGS.md):
+  a work-order discount needs a QuickBooks discount item for the location you are SWITCHED to (Lethbridge / Heavy Duty have none on Staging;
+  "US Location" has one); header Create Invoice needs a contact on the work order; at normal speed the app's protections held every time
+  (picker locked during checks, the warning's backdrop covers the page, Create Invoice greyed until the Bill To save ends); the fault was
+  reproduced only with two requests delayed in the test browser (warning code 3 s, Bill To save 5 s). Scripts there: scripts/seed.mjs, race*.mjs, rec.mjs.
+- So: T1 (10006545, EXPECT FAIL SV-14445) is run at normal speed as written AND, as a disclosed comparison only, with the slow-connection delay;
+  T2–T5 at normal speed as written ("within about a second"), by script, at US Location if a discount or QuickBooks item is needed.
