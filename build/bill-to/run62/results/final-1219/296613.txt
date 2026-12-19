@@ -1,0 +1,14 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 14:27 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Edit Customer shows Bill Invoices To, keeps it on Cancel and saves it on Save.
+- Step 1: The left card shows the Contacts and Assets counters and no "Bill Invoices To" line. → Verified (Screenshot 1)
+- Step 2: You have a picture of the card before the change. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: "Bill Invoices To" reads "This customer". If the window shows "Credit Limit" and "Sales Representative", "Bill Invoices To" sits after "Credit Limit" and before "Sales Representative". → Verified (Screenshot 2)
+- Step 3: Under the field: "New work orders and part sales bill to this customer. Existing ones don't change." → Verified (Screenshot 2)
+- Step 4: The field reads "BT-S2-3 Payer". → Verified (Screenshot 3)
+- Step 5: The window closes and the card still shows no "Bill Invoices To" line. → Verified (Screenshot 4)
+- Step 6: "Bill Invoices To" still reads "This customer". → Verified (Screenshot 5)
+- Step 7: The field reads "BT-S2-3 Payer". → Verified (Screenshot 6)
+- Step 8: The window closes. Under IBS the card now shows "Bill Invoices To" with "BT-S2-3 Payer" and "Change". → Verified (Screenshot 7)
+- Step 8: Every line above the new line is in the same place as in your screenshot; the Contacts and Assets counters keep their left-right place and only move down, below the new line. → Verified (Screenshot 7)
+- Step 9: "Bill Invoices To" reads "BT-S2-3 Payer", with the help line under it. → Verified (Screenshot 8)
+- Step 10: "BT-S2-3 Branch (this customer)" is listed first and "BT-S2-3 Payer" is listed below it, highlighted as the current pick, not moved to the top. → Verified (Screenshot 9)
