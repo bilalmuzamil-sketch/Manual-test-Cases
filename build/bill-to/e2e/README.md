@@ -138,3 +138,9 @@ npm run handover:headed     # the same with the browser on screen
 - Extra evidence files (PDFs, notes) go to `test-results/evidence/` unless `BT_EVDIR` names another folder.
 - The `zz-*` files are our own one-off Staging checks; they are skipped unless `BT_ONEOFFS=1`.
 - How steady it is: `handover/PROOF.md` — the whole set run three times headless and once headed on Staging, every test's result per run.
+
+### Hand-over status (19 Dec 2026, 10:26 UTC) — all 251 ready
+- **All 251 tests in the hand-over set are ready.** Each passed in a whole-file run with the browser on screen (Xvfb) AND in a whole-file run without a screen, both started after the last change to its spec or to the shared code, with no failure in any run since that change. One worker, no retries, on Staging (`Staging Lethbridge`).
+- Per-test record: `../report/automation-tests.csv` (column `ready`); every run: `handover/PROOF.md`; every cause found and fixed: `../report/automation-fixes.csv`.
+- Shared helpers a new test should use, because each one closed a real flaky failure: `gotoReady` (re-opens a page that half-loaded, up to 5 tries with pauses when Staging stops answering), `clickCreateInvoice` (waits for the invoice-create reply, not a fixed pause), the page guard in `fixtures/test.ts` (reloads "This section could not load"; a flow that builds on-screen state must check it survived and redo it once — see `payWindow` in `tests/10-receivables.spec.ts`), and a per-run word at the start of new names (`tests/03`, 10000686) so earlier runs' records never crowd a search.
+- **Run conditions the nightly job needs:** a quick-login account nobody else signs in with while it runs (a second sign-in ends the first session — 10000873 failed once that way on 18 Dec); one run at a time against the same account; about 3 hours per pass headless, longer headed; set the sign-in values and `BT_PUBLIC_API_KEY` as in `.env.example`.
