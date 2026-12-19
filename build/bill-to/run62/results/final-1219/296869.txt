@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:42 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An internal customer is never offered in the Bill To list.
+- Step 1: Work order BT-S15-5 opens for "BT-S15-5 Fleet". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field under Authorizer reads "This customer". → Verified (Screenshot 2)
+- Step 3: The list shows "BT-S15-5 Fleet (this customer)" first and includes "BT-S15-5 Payer". → Verified (Screenshot 3)
+- Step 3: "BT-S15-5 Internal Shop" is not listed. → Verified (Screenshot 3)

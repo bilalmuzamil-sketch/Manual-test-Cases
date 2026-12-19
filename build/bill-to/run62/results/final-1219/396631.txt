@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:47 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Making a payer internal is refused while it bills an open part sale.
+- Step 1: The customer page of "BT-S15-10 Payer" opens. → Verified (Screenshot 1)
+- Step 2: Edit Customer opens with "Internal customer" not ticked. → Verified (Screenshot 2)
+- Step 3: "Internal customer" is ticked. → Verified (Screenshot 3)
+- Step 4: An error toast reads "BT-S15-10 Payer is the Bill To for other customers or for open work orders or part sales. Remove it as their Bill To before making it internal." → Verified (Screenshot 4)
+- Step 4: The customer is not saved. → Verified (Screenshot 4)
+- Step 5: Part sale BT-S15-10 opens for "BT-S15-10 Fleet". → Verified (Screenshot 5)
+- Step 6: The "Bill To" field still reads "BT-S15-10 Payer". → Verified (Screenshot 6)
