@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:44 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Delete Customer names the first three dependents A to Z and how many more.
+- Step 1: The card shows a "Pays for" counter showing 4. → Verified (Screenshot 1)
+- Step 2: Edit Customer opens and "Delete" is offered. → Verified (Screenshot 2)
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete". → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: A window titled "Delete Customer" opens reading "This customer is the default Bill To for BT-S12-11 Alpha Branch, BT-S12-11 Bravo Branch, BT-S12-11 Charlie Branch and 1 more. Remove it from those customers first." → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: "BT-S12-11 Delta Branch" is not named in the message. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: The window lists all four customers as links, in this order: "BT-S12-11 Alpha Branch", "BT-S12-11 Bravo Branch", "BT-S12-11 Charlie Branch", "BT-S12-11 Delta Branch". → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: The window has "Cancel" and "Remove As Default Bill To" buttons. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 5: The customer page of "BT-S12-11 Delta Branch" opens, showing "Bill Invoices To" with "BT-S12-11 Payer". → Verified (Screenshot 3, the screen at the end of the test)

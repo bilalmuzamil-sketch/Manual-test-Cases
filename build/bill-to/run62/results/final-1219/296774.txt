@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:37 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A customer that is the Bill To on a work order cannot be deleted.
+- Step 1: The customer page of "BT-S12-4 Payer" opens with no "Pays for" counter. → Verified (Screenshot 1)
+- Step 2: Edit Customer opens and "Delete" is offered. → Verified (Screenshot 2)
+- Step 3: A "Confirmation" window asks "Are you sure you want to delete this company?" with "Cancel" and "Delete". → Verified (Screenshot 3, the screen at step 5)
+- Step 4: An error toast reads "Company with a work order cannot be deleted.", captioned "Please try to resolve this.", and fades after about 3 seconds. No "Delete Customer" window opens. → Verified (Screenshot 3, the screen at step 5)
+- Step 5: The page of "BT-S12-4 Payer" opens: the customer was not deleted. → Verified (Screenshot 3)
