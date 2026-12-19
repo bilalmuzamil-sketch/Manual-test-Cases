@@ -1,0 +1,12 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 19 Dec 2026, 22:36-22:37 UTC, run by the automated test at Staging Lethbridge - 4310 (Bill To released here 16 Dec 2026), on customers created BEFORE the release (9 Dec 2026, build v26.48.3-12d4bd9; their old Edit Customer window is pictured in build/bill-to/stg/s01).
+- What the test checks holds: after the release, Edit Customer on an existing customer shows "Bill Invoices To" ("This Customer") and keeps an empty Address 2 hidden behind the + button.
+- Step 1: The customer page of "Test-SV-12289 BT-REL-6 Two Lines" opens. → Verified (Screenshot 1)
+- Step 2: Address 2 shows "BT-REL-6 Suite 200" with an x button beside it; the "Bill Invoices To" field reads "This Customer". → Verified (Screenshot 2)
+- Step 3: The window closes. → Verified (Screenshot 3)
+- Step 4: The customer page of "Test-SV-12289 BT-REL-6 One Line" opens. → Verified (Screenshot 4)
+- Step 5: Address 2 is hidden and a + button shows beside Address 1; "Bill Invoices To" reads "This Customer". → Verified (Screenshot 5)
+- Step 6: The tooltip reads "Add Address 2". → Verified (Screenshot 6)
+- Step 7: An empty Address 2 field shows. → Verified (Screenshot 7)
+- Step 8: The window closes. → Verified (Screenshot 8)
+- Step 9: Address 2 is hidden again behind the + button: nothing was saved. → Verified (Screenshot 9)
+- Note: the screen spells it "This Customer" (capital C); the test writes "This customer". Only the capital letter differs. (Screenshots 2 and 5)

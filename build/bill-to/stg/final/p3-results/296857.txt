@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 19 Dec 2026, 22:38-22:39 UTC, run by the automated test at Staging Lethbridge - 4310. The imported invoice was imported on screen on 15 Dec 2026, before the Bill To release (Settings, Invoices Import): customer "Test-SV-12289 BT-AT-5 Import", invoice number ZZBT-AT5-0001, date 12/01/2026, one Labor line $200.00 + tax $10.00 = total $210.00.
+- What the test checks holds: the imported historical invoice has no Bill To of its own (no second customer) and keeps its imported number and total.
+- Step 1: The customer page of "Test-SV-12289 BT-AT-5 Import" opens on the Work Orders tab. → Verified (Screenshot 1)
+- Step 2: With Status "Imported", invoice ZZBT-AT5-0001 is listed with the total from the import file, $210.00; the list has no "Customer" column. → Verified (Screenshot 2)
+- Step 3: The imported invoice opens and names "Test-SV-12289 BT-AT-5 Import" only, with the total $210.00 (Subtotal $200.00, Tax $10.00), and no "Customer" block or second customer. → Verified (Screenshot 3)
+- Note: the imported invoice's single address block is headed "Bill To" and names the same customer; it is the invoice's own customer, not a second one. (Screenshot 3)

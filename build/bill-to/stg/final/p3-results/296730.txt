@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 19 Dec 2026, 22:41-22:42 UTC, run by the automated test; both invoices made with the Finance tab's "Create Invoice" button at Staging Lethbridge - 4310, printed from its AccountingHub.
+- What the test checks holds: the batch invoice prints no Remit Payment To block on either invoice's page.
+- Step 1: The customer page of "BT-S8-10 Payer 62896" opens. → Verified (Screenshot 1)
+- Step 2: Its Invoices tab lists both invoices, S3-48005 and S3-48004. → Verified (Screenshot 2)
+- Step 3: Work order S3-48004's invoice (for "BT-S8-10 Customer 62896", billed to the Payer) is ticked. → Verified (Screenshot 3)
+- Step 4: Work order S3-48005's invoice (the Payer billing itself) is ticked; "Totals selected" reads $348.08. → Verified (Screenshot 4)
+- Step 5: Printed from AccountingHub (Sales > Invoices, Customer "BT-S8-10 Payer 62896", both ticked, "Print 2 selected"). S3-48004's page shows a "Customer" block with "BT-S8-10 Customer 62896" and its address, then the "Bill To" block with "BT-S8-10 Payer 62896"; no Remit Payment To block. S3-48005's page shows one "Bill To" block naming "BT-S8-10 Payer 62896", no Customer block and no Remit Payment To block. → Verified (Screenshots 5, 6 and 7)
+- Note: the location form has no "no Remit To" choice, so, as on the QA site on 10 Dec, the test ran at a location whose Remit To is "To this address" (Staging Lethbridge - 4310). The open question noted on 17 Dec (Chris's question 46) was answered the same day: Bill To PRD v36 (Confluence 1003585538), S8-R5: "A location set to "To this address" prints no box." (Screenshots 6 and 7)
+- Note: AccountingHub shows the two invoices as S-48005 and S-48004 (the shop's own numbers are S3-48005 and S3-48004); the printed pages carry INV-S3-48004 and INV-S3-48005. (Screenshots 5, 6 and 7)

@@ -1,0 +1,12 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 19 Dec 2026, 22:33-22:34 UTC, run by the automated test at Staging Lethbridge - 4310 (modern design). The old invoice: INV-S3-14144 (work order S3-14144), invoiced Apr 6, 2026 — long before Bill To reached Staging on 16 Dec 2026 — billed to "Apollo Beach Truck & Equipment Repair", a customer no other test changes.
+- What the test checks holds: an invoice from before the Bill To release prints the customer's CURRENT phone — after the phone is changed, the same old invoice prints the new number.
+- Step 1: The customer page shows its phone number: (833) 303 - 1757. → Verified (Screenshot 1)
+- Step 2: The old invoice (Invoice date Apr 6, 2026) shows (833) 303 - 1757 in its "Bill To" block. → Verified (Screenshot 2)
+- Step 3: The customer page opens. → Verified (Screenshot 3)
+- Step 4: The Edit Customer window opens. → Verified (Screenshot 4)
+- Step 5: The phone field shows the number typed, 5550141, displayed by the field as "(555) 014 - 1". → Verified (Screenshot 5)
+- Step 6: The window closes and the customer page shows (555) 014 - 1. → Verified (Screenshot 6)
+- Step 7: The same old invoice's "Bill To" block now shows (555) 014 - 1. → Verified (Screenshot 7)
+- Steps 8 and 9: The Edit Customer window opens again and the phone field shows the number written down, (833) 303 - 1757. → Verified (Screenshot 8)
+- Step 10: The customer page shows (833) 303 - 1757 again. → Verified (Screenshot 9)
+- Note: the phone field formats what is typed as a 10-digit phone number, so "555-0141" shows as "(555) 014 - 1" (same digits). The number was already stored as "(833) 303 - 1757" at the start of this run (set back in that format on 17 Dec). (Screenshots 1, 5 and 9)
