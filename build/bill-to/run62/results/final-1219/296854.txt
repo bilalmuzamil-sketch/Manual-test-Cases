@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:26 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Estimate emails still go to the customer's contacts when someone else pays.
+- Step 1: Work order BT-REG-3 opens, in Estimate. → Verified (Screenshot 1)
+- Step 2: "BT-REG-3 Branch Contact" is offered as a recipient; "BT-REG-3 Payer Contact" is not. → Verified (Screenshot 2)
+- Step 3: The window closes and nothing is sent. → Verified (Screenshot 3)
+- Step 4: The "Bill To" field reads "This customer". → Verified (Screenshot 4)
+- Step 5: The list opens. → Verified (Screenshot 5)
+- Step 6: The "Bill To" field reads "BT-REG-3 Payer". → Verified (Screenshot 6, the screen at step 7)
+- Step 7: The recipients are the same as in step 1: "BT-REG-3 Branch Contact" is offered and "BT-REG-3 Payer Contact" is neither offered nor ticked. → Verified (Screenshot 6)

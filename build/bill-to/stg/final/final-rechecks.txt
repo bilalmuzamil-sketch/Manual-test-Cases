@@ -1,3 +1,4 @@
 c10000650|02-bill-invoices-to-in-customer-windows|Edit Customer reopened right after removing Address 2 + Save still shows the old Address 2 (server saved "" at 14:29:01; window showed 'BT-S2-5 Unit 7' 20 s). Recheck: as written, reopen after 10 s, reopen after reload.
 c10000721|06-change-customer|Change Customer button not clickable after the auto 'New Line' window was closed (hover lost; card section intercepts). Recheck: re-run the test once.
 c10000793|11-reverse-and-invoice-again|Staging 'This section could not load' during the payment window; the guard reload wiped the window before the amount was typed. Recheck: re-run the test once.
+c10000886|22-what-must-not-change|Work Orders list kept a 'Status: Closed' filter chip after the test clicked its cancel icon (newer build or a remembered filter). Recheck: re-run once; if it stays, look at the chip by hand.
