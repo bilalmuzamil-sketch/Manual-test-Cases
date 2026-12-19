@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 16:23 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Change Customer clears an Authorizer who is a contact of a Bill To that stays.
+- Step 1: Work order BT-S4-4 opens for "BT-S4-4 Customer". → Verified (Screenshot 1)
+- Step 2: Authorizer shows "BT-S4-4 Bert" and "Bill To" reads "BT-S4-4 Payer". → Verified (Screenshot 2)
+- Step 3: The customer picker opens. → Verified (Screenshot 3)
+- Step 4: "BT-S4-4 New Customer" is picked. → Verified (Screenshot 4)
+- Step 5: The Customer card shows "BT-S4-4 New Customer". "Bill To" still reads "BT-S4-4 Payer". The Authorizer field no longer shows "BT-S4-4 Bert" (it is empty). → Verified (Screenshot 5)

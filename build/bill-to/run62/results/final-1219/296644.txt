@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 16:21 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A payer's contact saved as Authorizer prints as the authorizer on the estimate.
+- Step 1: Work order BT-S4-2 opens for "BT-S4-2 Customer". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S4-2 Payer". → Verified (Screenshot 2)
+- Step 3: "BT-S4-2 Bert" is in the list with "BT-S4-2 Payer" on its second line. → Verified (Screenshot 3)
+- Step 4: Authorizer shows "BT-S4-2 Bert". → Verified (Screenshot 4)
+- Step 5: Work order BT-S4-2 opens again. → Verified (Screenshot 5)
+- Step 6: Authorizer still shows "BT-S4-2 Bert" and "Bill To" still reads "BT-S4-2 Payer". → Verified (Screenshot 6)
+- Step 7: The Finance tab shows the estimate. → Verified (Screenshot 7)
+- Step 8: The estimate shows "BT-S4-2 Bert" as its authorizer. → Verified (Screenshot 8)
