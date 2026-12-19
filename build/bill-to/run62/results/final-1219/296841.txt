@@ -1,0 +1,4 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:17 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Sales by Customer counts a payer-billed invoice as the work customer's sale.
+- Step 1: "BT-TOT-4 Branch" shows sales of $250.00 ($210.00 for work order BT-TOT-4-1 + $40.00 for work order BT-TOT-4-3). → Verified (Screenshot 1)
+- Step 1: "BT-TOT-4 Payer" shows sales of $95.50 (work order BT-TOT-4-2 only): the $210.00 it owes for the branch's work is not counted as its sales. → Verified (Screenshot 1)

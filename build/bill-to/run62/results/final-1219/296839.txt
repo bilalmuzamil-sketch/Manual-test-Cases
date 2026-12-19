@@ -1,0 +1,12 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:13 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A payer's part payment lowers its balance on every screen, not the customer's.
+- Step 1: Work order BT-TOT-2-1's invoice ($210.00) and work order BT-TOT-2-2's ($95.50) are listed. → Verified (Screenshot 1)
+- Step 2: Work order BT-TOT-2-1's invoice is ticked. → Verified (Screenshot 2)
+- Step 3: The "New Customer Payment" window lists work order BT-TOT-2-1's invoice with "Payment amount" $210.00. → Verified (Screenshot 3)
+- Step 4: The payment amount shows $100.00. → Verified (Screenshot 4)
+- Step 5: The payment method is picked. → Verified (Screenshot 5)
+- Step 6: The payment is recorded without an error. → Verified (Screenshot 6)
+- Step 7: Work order BT-TOT-2-1's invoice shows Balance $110.00 ($210.00 − $100.00) and work order BT-TOT-2-2's $95.50; together $205.50 ($110.00 + $95.50). → Verified (Screenshot 7)
+- Step 8: The row of "BT-TOT-2 Payer" shows $205.50 and the row of "BT-TOT-2 Branch" still shows $40.00. → Verified (Screenshot 8)
+- Step 9: The statement shows a balance of $205.50 ($210.00 + $95.50 − $100.00). → Verified (Screenshot 9)
+- Step 10: Only work order BT-TOT-2-3's invoice is listed, Balance $40.00: the payment did not touch "BT-TOT-2 Branch". → Verified (Screenshot 10)
