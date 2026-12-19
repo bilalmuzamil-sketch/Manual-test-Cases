@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 22:22 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Batch invoice keeps the province and postal code on one line.
+- Step 1: The customer page of "BT-D-90 Payer" opens. → Verified (Screenshot 1, the screen at step 4)
+- Step 2: Work order BT-D-90's invoice is listed. → Verified (Screenshot 1, the screen at step 4)
+- Step 3: Work order BT-D-90's invoice is ticked. → Verified (Screenshot 1, the screen at step 4)
+- Step 4: The batch invoice's page for work order BT-D-90 prints "Customer" with "BT-D-90 Customer" and "Bill To" with "BT-D-90 Payer". → Verified (Screenshot 1)
+- Step 4: In the Customer block, "British Columbia" and "P5H 7C4" print together on one line, with no line break inside or between them. Where the address is too long for one line, it breaks before "British Columbia". → Verified (Screenshot 1)
+- Step 4: In the Bill To block, "California" and "96150-1234" print together on one line, with no line break inside or between them. → Verified (Screenshot 1)

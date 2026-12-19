@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:51 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Bill To box prints a long payer name with its IBS number inside.
+- Step 1: Work order BT-D-45-1 opens for "BT-D-45 Customer". → Verified (Screenshot 1)
+- Step 2: The Finance tab shows the invoice. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 3: The BILL TO box shows the long-name payer's name followed by "(IBS#: " and the long-name payer's IBS number and ")", then the long-name payer's address and phone. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 3: The name and IBS number stay inside the BILL TO box: no part of them runs into the CUSTOMER or REMIT PAYMENT TO box or past the page edge; long text wraps inside the box. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 4: Work order BT-D-45-2 opens for "BT-D-45 Customer". → Verified (Screenshot 2, the screen at the end of the test)
+- Step 5: The Finance tab shows the invoice. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 6: The BILL TO box shows the symbols payer's name followed by "(IBS#: " and the symbols payer's IBS number and ")". → Verified (Screenshot 2, the screen at the end of the test)
+- Step 6: The symbols payer's name shows exactly as saved: & " ' [less-than sign] [greater-than sign] appear as typed, not as other characters or codes. → Verified (Screenshot 2, the screen at the end of the test)

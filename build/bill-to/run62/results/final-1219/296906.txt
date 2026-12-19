@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:46 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: The address row has three blocks with no boxes around them, as in the picture: "Customer" on the left, "Bill To" in the middle and "Remit Payment To" on the right. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The headings are bold and in title case ("Customer", "Bill To", "Remit Payment To"). → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The Customer block's text is left aligned, the Bill To block's text is centered and the Remit Payment To block's text is right aligned. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: Neither the Customer block nor the Bill To block prints a phone; the Remit Payment To block prints the location's Remit To details. → Verified (Screenshot 2, the screen at the end of the test)
+- Step 2: The Customer block's city, province or state and postal or ZIP code print in the same format and with the same commas as the Bill To block's, as in after-p4-legacy-postal-together.png; in both blocks the province or state and the postal or ZIP code sit together on one line. → Verified (Screenshot 2, the screen at the end of the test)
