@@ -169,7 +169,9 @@ test.describe('05 · Locked Bill To - invoiced and deposits', () => {
     await page.locator(`text=${OLD}`).first().hover(); await page.waitForTimeout(800);
     await expect(page.locator('[data-test-id=customer_card_change_action]')).toHaveCount(0);
     expect(await tip(page)).toContain(INV); await stepShot(page, 3);                                                                                                   // step 3
-    await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await page.waitForTimeout(4000); await stepShot(page, 4);                                  // steps 4–5
+    // 19 Dec 2026 (proof headed3-05): the Finance tab answered "This section could not load"; the guard reloaded the page and the Reverse menu was
+    // looked for while the page was still on its spinner. Wait for the invoice itself (60 s) before opening the menu.
+    await page.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await expect(page.locator('main').getByText(/Invoice:/).first()).toBeVisible({ timeout: 60_000 }); await page.waitForTimeout(1500); await stepShot(page, 4);   // steps 4–5
     const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await page.waitForTimeout(1200); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await page.keyboard.press('Escape'); }
     await dlg(page).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click(); await page.waitForTimeout(5000); expect((await view(s, W.id)).status).toMatch(/complete/i);
     await reloadPage(page); await page.waitForTimeout(5000);
