@@ -142,3 +142,8 @@ Also partly open (method found, but a re-run is not written down): **309188** (p
   reproduced only with two requests delayed in the test browser (warning code 3 s, Bill To save 5 s). Scripts there: scripts/seed.mjs, race*.mjs, rec.mjs.
 - So: T1 (10006545, EXPECT FAIL SV-14445) is run at normal speed as written AND, as a disclosed comparison only, with the slow-connection delay;
   T2–T5 at normal speed as written ("within about a second"), by script, at US Location if a discount or QuickBooks item is needed.
+
+## 5. 309188 (case 10005484) — plan for the final pass (19 Dec, Rule 157 ladder before any question)
+- Its record S2-43587 (invoiced 9 Dec, before the release) was reversed and re-invoiced in the first pass, so it no longer exists in the needed state.
+- Rung "change the data": find another work order at "Staging Heavy Duty - 9919" invoiced BEFORE Bill To reached Staging (16 Dec), unpaid, its customer billing itself; run the same steps on it with a new customer to change to; the result names the substitute record and says why (Expected unchanged, Rule 114). Needs a Staging API read, so it runs at a break (one sign-in at a time).
+- Only if no such pre-release invoice exists: put it to the QA lead (keep the 17 Dec Staging pass, or leave it unrun), with that as the evidence.
