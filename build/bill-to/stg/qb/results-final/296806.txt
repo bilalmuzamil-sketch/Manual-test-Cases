@@ -1,0 +1,15 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 15:40 to 15:45 UTC.
+- What the test checks holds: after the linked payer "BT-F19-1 Payer" was renamed, both of its invoices (work order S2-47593 and part sale P2-3043) reached the same QuickBooks customer record it was linked to (record 1566, company STAGING Canada), and no new QuickBooks customer was made.
+- Before the test: "BT-F19-1 Payer" is linked to QuickBooks customer record 1566 (by its own set-up invoice S2-47582) → noted (Screenshot 1)
+- Step 1: the customer page of "BT-F19-1 Payer" opens → Verified (Screenshot 2)
+- Step 2: the Edit Customer window opens → Verified (Screenshot 3)
+- Step 3: the name field reads "BT-F19-1 Payer Renamed" → Verified (Screenshot 4)
+- Step 4: the window closes and the customer page shows "BT-F19-1 Payer Renamed" → Verified (Screenshot 5)
+- Step 5: work order BT-F19-1 (S2-47593), Finance tab shows "Create Invoice" → Verified (Screenshot 6)
+- Step 6: the invoice INV-S2-47593 is created, billed to "BT-F19-1 Payer Renamed"; its total is $150.00 → Verified (Screenshots 7 and 8)
+- Step 7: in QuickBooks S2-47593 is on record 1566 (now named "BT-F19-1 Payer Renamed"), not on "BT-F19-1 Fleet" (QuickBooks has no customer of that name: "0 - 0 of 0 items"); its total is 150.00, the same as in ShopView → Verified (Screenshots 9, 10, 16 and 17)
+- Step 8: part sale P2-3043, Finance tab shows "Create Invoice" → Verified (Screenshot 11)
+- Step 9: the part sale invoice P2-3043 is created, billed to "BT-F19-1 Payer Renamed" ($150.00) → Verified (Screenshots 12 and 13)
+- Step 10: in QuickBooks P2-3043 is on the same record 1566, not on "BT-F19-1 Fleet" → Verified (Screenshots 14, 15, 16 and 17)
+- Step 11: QuickBooks customers matching "BT-F19-1 Payer" show one record only ("1 - 1 of 1 items"): no new customer was made → Verified (Screenshot 18)
+- Note: QuickBooks renamed record 1566 to "BT-F19-1 Payer Renamed" together with ShopView, so the search in step 11 finds it under the new name; the record also holds the set-up invoice S2-47582 (Screenshot 16).

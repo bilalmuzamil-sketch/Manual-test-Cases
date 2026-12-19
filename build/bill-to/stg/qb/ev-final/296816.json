@@ -1,0 +1,70 @@
+{
+ "item": "296816",
+ "build": "v26.50.3-1fe21f6",
+ "start": "2026-12-19T16:13:48.949Z",
+ "facts": {
+  "s1": [
+   "Dec 19, 2026 Invoice S2-47604 - $80.00 $80.00 Unpaid more_vert",
+   "Dec 19, 2026 Invoice S2-47603 BT-F19-10 Fleet - $100.00 $100.00 Unpaid more_vert"
+  ],
+  "s4_5": {
+   "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount To Settle (Includes Credits) S2-47603 Today · Staging Heavy Duty - 9919 $100.00 $ S2-47604 Today · Staging Heavy Duty - 9919 $80.00 $ Amount to credit: $ Payment amount: $180.00 Send Payment LinkNew Make Payment Send to Terminal",
+   "toasts": [
+    "warning Part of the page failed to load. Your connection may have dropped. Reload to try again. Reload Close",
+    "priority_high QuickBooks sync is incomplete. The payment was saved, but the QuickBooks sync did not complete. Review pending items in Unexported Items. View Close"
+   ],
+   "open": 0
+  },
+  "s5": {
+   "b1": 0,
+   "b2": 0
+  },
+  "s6": [
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-47603/",
+    "rows": 1,
+    "ok": true,
+    "hover": "Waiting for invoice S2-47603 to be sent to QuickBooks. It is sent once that invoice is.",
+    "title": ""
+   },
+   {
+    "match": "/Invoice Create\\s*S2-47603/",
+    "rows": 1,
+    "ok": true,
+    "hover": "QuickBooks customer BT-F19-10 Twin Fleet is already linked to another ShopView customer.",
+    "title": ""
+   }
+  ],
+  "s6api": [
+   {
+    "type": "customer_payment_create",
+    "number": "",
+    "reason": "Waiting for invoice S2-47603 to be sent to QuickBooks. It is sent once that invoice is."
+   },
+   {
+    "type": "customer_update",
+    "number": "",
+    "reason": "ShopView could not link this customer to QuickBooks customer #1574 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+   },
+   {
+    "type": "customer_invoice_create",
+    "number": "S2-47603",
+    "reason": "QuickBooks customer BT-F19-10 Twin Fleet is already linked to another ShopView customer."
+   },
+   {
+    "type": "customer_update",
+    "number": "",
+    "reason": "ShopView could not link this customer to QuickBooks customer #1574 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+   }
+  ],
+  "s7": {
+   "id": "1574",
+   "named": true,
+   "has2": true,
+   "has1": false,
+   "payment": false,
+   "d180": false
+  },
+  "end": "2026-12-19T16:17:31.667Z"
+ }
+}

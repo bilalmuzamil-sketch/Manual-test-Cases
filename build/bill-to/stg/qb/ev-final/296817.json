@@ -1,0 +1,62 @@
+{
+ "item": "296817",
+ "build": "v26.50.3-1fe21f6",
+ "start": "2026-12-19T16:17:31.669Z",
+ "facts": {
+  "s1": [
+   {
+    "match": "/Invoice Create\\s*S2-47605/",
+    "rows": 1,
+    "ok": true,
+    "hover": "QuickBooks customer BT-F19-11 Twin Fleet is already linked to another ShopView customer.",
+    "title": ""
+   },
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-47605/",
+    "rows": 1,
+    "ok": true,
+    "hover": "Waiting for invoice S2-47605 to be sent to QuickBooks. It is sent once that invoice is.",
+    "title": ""
+   }
+  ],
+  "s2": {
+   "clicked": true,
+   "row": "Today Invoice Create S2-47605 BT-F19-11 Twin Fleet QuickBooks customer BT-F19-11 Twin Fleet is already linked to another ShopView customer. Export Mark As Exported",
+   "confirm": "Confirmation close Are you sure you want to mark this item as exported and therefore remove it from the list? This action cannot be undone. Cancel Mark As Exported",
+   "toasts": []
+  },
+  "s3": [
+   {
+    "match": "/Invoice Create\\s*S2-47605/",
+    "rows": 0,
+    "ok": true
+   },
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-47605/",
+    "rows": 1,
+    "ok": true,
+    "hover": "Invoice S2-47605 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported.",
+    "title": ""
+   }
+  ],
+  "s3api": [
+   {
+    "type": "customer_payment_create",
+    "number": "ZZPAY",
+    "reason": "Invoice S2-47605 was marked as exported, so this payment is not sent automatically. Export it or mark it as exported."
+   },
+   {
+    "type": "customer_update",
+    "number": "",
+    "reason": "ShopView could not link this customer to QuickBooks customer #1575 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+   }
+  ],
+  "s4": {
+   "id": "1575",
+   "named": true,
+   "has": false,
+   "payment": false
+  },
+  "end": "2026-12-19T16:18:59.231Z"
+ }
+}

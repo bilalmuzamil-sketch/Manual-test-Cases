@@ -1,0 +1,92 @@
+{
+ "item": "296812",
+ "build": "v26.50.3-1fe21f6",
+ "start": "2026-12-19T15:59:45.038Z",
+ "facts": {
+  "s1": 1,
+  "s2": {
+   "rounds": [
+    "createInvoice"
+   ],
+   "status": "Invoiced",
+   "number": "S2-47600",
+   "total": "150.00",
+   "balance": 150,
+   "invoice_id": "9d2f3c66-096a-4045-8044-3d577fe98772",
+   "bill_to": "BT-F19-8 Twin Fleet"
+  },
+  "s3": 1,
+  "s4": {
+   "rounds": [
+    "createInvoice"
+   ],
+   "status": "Invoiced",
+   "number": "S2-47601",
+   "total": "80.00",
+   "balance": 80,
+   "invoice_id": "e074d80b-3b06-4005-830e-eef2eebe1087",
+   "bill_to": null
+  },
+  "s5": {
+   "window": "New Customer Payment close event Payment Date Payment Method arrow_drop_down Reference Number Memo Invoice / Date / Location Balance Amount To Settle (Includes Credits) S2-47601 Today · Staging Heavy Duty - 9919 $80.00 $ Amount to credit: $ Payment amount: $80.00 Send Payment LinkNew Make Payment Send to Terminal",
+   "toasts": [],
+   "open": 0,
+   "balance": 0
+  },
+  "s6api": [
+   {
+    "type": "customer_invoice_create",
+    "number": "S2-47600",
+    "reason": "QuickBooks customer BT-F19-8 Twin Fleet is already linked to another ShopView customer."
+   },
+   {
+    "type": "customer_update",
+    "number": "",
+    "reason": "ShopView could not link this customer to QuickBooks customer #1572 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+   },
+   {
+    "type": "customer_update",
+    "number": "",
+    "reason": "ShopView could not link this customer to QuickBooks customer #1572 because a different ShopView customer is already linked to that QuickBooks customer. Two ShopView customers cannot share one QuickBooks customer, so nothing was changed. Give each ShopView customer its own QuickBooks customer with its own name, then retry."
+   }
+  ],
+  "s6": [
+   {
+    "match": "/Invoice Create\\s*S2-47600/",
+    "rows": 1,
+    "ok": true,
+    "hover": "QuickBooks customer BT-F19-8 Twin Fleet is already linked to another ShopView customer.",
+    "title": ""
+   },
+   {
+    "match": "/Invoice Create\\s*S2-47601/",
+    "rows": 0,
+    "ok": true
+   },
+   {
+    "match": "/Payment Create\\s*\\S*.*S2-47601/",
+    "rows": 0,
+    "ok": true
+   }
+  ],
+  "s7": {
+   "found": false
+  },
+  "s8": {
+   "found": true,
+   "listCustomer": "BT-F19-8 Twin Fleet",
+   "listAmount": "$80.00",
+   "customer": "BT-F19-8 Twin Fleet",
+   "total": "80.00"
+  },
+  "s9": {
+   "id": "1572",
+   "named": true,
+   "has2": true,
+   "has1": false,
+   "payment": true,
+   "amt80": true
+  },
+  "end": "2026-12-19T16:05:55.720Z"
+ }
+}

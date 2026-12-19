@@ -1,0 +1,14 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:06 to 16:13 UTC.
+- What the test checks holds: a $100.00 payment on an invoice held for the name twin "BT-F19-9 Twin Fleet" waited on the QB Unexported report and was not posted to QuickBooks on its own; once the twin was renamed and the invoice exported, the invoice reached QuickBooks (company STAGING Canada) with the payment applied, and "BT-F19-9 Twin Fleet" in QuickBooks still has neither.
+- Step 1: work order BT-F19-9 (S2-47602), Finance tab shows "Create Invoice" → Verified (Screenshot 1)
+- Step 2: the invoice INV-S2-47602 is created in ShopView, $100.00; number noted S2-47602 → Verified (Screenshots 2 and 3)
+- Step 3: a payment of $100.00 from "BT-F19-9 Twin Fleet" is recorded and the invoice is paid: nothing is left open, Balance $0.00, "Payments (1)" → Verified (Screenshots 4, 5 and 6)
+- Step 4: the report lists S2-47602 with "QuickBooks customer BT-F19-9 Twin Fleet is already linked to another ShopView customer." and the payment with "Waiting for invoice S2-47602 to be sent to QuickBooks. It is sent once that invoice is." → Verified (Screenshots 7, 8 and 9)
+- Step 5: the QuickBooks customer "BT-F19-9 Twin Fleet" (record 1573) has neither S2-47602 nor a payment (only its set-up invoice S2-47589) → Verified (Screenshot 10)
+- Step 6: the customer page of "BT-F19-9 Twin Fleet" opens → Verified (Screenshot 11)
+- Step 7: the Edit Customer window opens → Verified (Screenshot 12)
+- Step 8: the name field reads "BT-F19-9 Payer Unique" → Verified (Screenshot 13)
+- Step 9: the window closes and the page shows "BT-F19-9 Payer Unique" → Verified (Screenshot 14)
+- Step 10: Export on S2-47602 sent the invoice with no error, the first time → Verified (Screenshots 15 and 16)
+- Step 11: neither S2-47602 nor its payment is listed any more → Verified (Screenshot 16)
+- Step 12: QuickBooks has S2-47602 on "BT-F19-9 Payer Unique", PAID by the payment (open balance $0.00); "BT-F19-9 Twin Fleet" still has neither → Verified (Screenshots 17, 18, 19, 20 and 21)
