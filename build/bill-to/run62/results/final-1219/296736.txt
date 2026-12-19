@@ -1,0 +1,5 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-7b57459 - 19 Dec 2026, 18:16 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Legacy part sale invoice with a vehicle prints the Customer block without unit.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The row reads "Customer" with "BT-S8-18 Customer" on the left, "Bill To" with "BT-S8-18 Payer" in the middle with its text centered, and "Remit Payment To" on the right, right aligned. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The Customer block does not print "BT-S8-18 Unit", 2011, "Hyundai" or "Santa Fe". → Verified (Screenshot 1, the screen at the end of the test)

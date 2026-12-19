@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-7b57459 - 19 Dec 2026, 18:19 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Design: Long and special-character names stay inside their address blocks.
+- Step 1: The Finance tab shows work order BT-S8-12-1's invoice. → Verified (Screenshot 1)
+- Step 2: The long customer's name and every address line stay inside the Customer box, and the long payer's name stays inside the Bill To box: no text runs into the box beside it or past the page's edge, and the postal code "P5H 7C4" is not split across lines. → Verified (Screenshot 2, the screen at step 5)
+- Step 3: The Finance tab shows work order BT-S8-12-2's invoice. → Verified (Screenshot 2, the screen at step 5)
+- Step 4: The Customer box shows the special-character customer's name exactly as saved: &, ', [less-than sign], [greater-than sign] and the double quote appear as typed, not changed into other characters or codes. → Verified (Screenshot 2, the screen at step 5)
+- Step 5: The setting reads legacy. → Verified (Screenshot 2)
+- Step 6: The long customer's name and address stay inside the left block and the long payer's centered text stays inside the middle block: neither overlaps the other or the "Remit Payment To" block, and nothing runs past the page's edge. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 7: The special-character customer's name shows exactly as saved, with &, ', [less-than sign], [greater-than sign] and the double quote as typed. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 8: The setting reads modern again. → Verified (Screenshot 3, the screen at the end of the test)

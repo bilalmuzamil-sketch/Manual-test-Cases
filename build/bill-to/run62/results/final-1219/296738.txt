@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-7b57459 - 19 Dec 2026, 18:18 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: On legacy a Customer block moves no existing block and Remit stays in place.
+- Step 1: The Finance tab shows work order BT-S8-20-1's invoice. → Verified (Screenshot 1)
+- Step 2: The "Bill To" block naming "BT-S8-20 Payer" is on the left and the block headed "Remit Payment To" is on the right. No Customer block prints. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The Finance tab shows work order BT-S8-20-2's invoice. → Verified (Screenshot 2)
+- Step 4: A "Customer" block with "BT-S8-20 Customer" is on the left, the "Bill To" block naming "BT-S8-20 Payer" is in the middle with its text centered, and "Remit Payment To" is in the same right-hand place as in step 2, right aligned, with the same details and heading. → Verified (Screenshot 3, the screen at the end of the test)
+- Step 4: Apart from the address row, every other block on the page (shop header, invoice number and dates, the line tables, totals) is in the same place with the same headings as on work order BT-S8-20-1's PDF in step 2, and no heading that printed in step 2 is missing. → Verified (Screenshot 3, the screen at the end of the test)

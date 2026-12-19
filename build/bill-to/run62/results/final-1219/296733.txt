@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-7b57459 - 19 Dec 2026, 18:14 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Legacy invoice billed to someone else prints Customer, centered Bill To, Remit.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The address row reads, left to right: a "Customer" block, left aligned; the "Bill To" block with "BT-S8-15 Payer" and its address, its text centered; and the "Remit Payment To" block with Location A's Remit To details, right aligned. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The Customer block prints, line by line, "BT-S8-15 Customer", "8237 Brittney Divide", "Apt. 891", then Walshhaven, British Columbia and "P5H 7C4" in the same format as the last address line of the Bill To block beside it. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The right-hand heading reads "Remit Payment To", not "Remit payment to". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: Neither the Customer block nor the Bill To block prints a phone: "555-0151" and "555-0152" are not in the address row. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The Customer block does not print "BT-S8-15 Unit"; the table below the address row prints it. No Ship To block or banner prints. → Verified (Screenshot 1, the screen at the end of the test)
