@@ -83,8 +83,15 @@ test.describe('10 · Receivables follow the Bill To', () => {
   test('10000780 · Paying an invoice that moved to another payer is refused with an error toast @c10000780', async ({ s, page }) => {
     const B = nm('BT-S10-5 Branch'), P = nm('BT-S10-5 Payer'), NP = nm('BT-S10-5 New Payer'); const b = await exemptCustomer(s, B); const p = await customer(s, P); const np = await customer(s, NP);
     const J = await invoicedFor(s, b, p, '210.00');
-    await tab(page, p, 'Invoices'); await tick(page, J.number); await stepShot(page, 1);                                                                               // step 1
-    await newPayment(page).click(); await page.waitForTimeout(3000); const d = dlg(page); await expect(d).toContainText(J.number); await expect(d).toContainText('$210.00'); await stepShot(page, 2);   // step 2
+    // 19 Dec 2026 (proof headed3-10): Staging answered "could not load" as New Payment was clicked; the page guard reloaded the page, which drops
+    // the ticked invoice and the payment window. If the window has not opened with the invoice, steps 1–2 are done ONCE more; a second miss fails.
+    for (let a = 0; ; a++) {
+      await tab(page, p, 'Invoices'); await tick(page, J.number); await stepShot(page, 1);                                                                             // step 1
+      await newPayment(page).click(); await page.waitForTimeout(3000);
+      if (a >= 1 || await dlg(page).getByText(J.number).count()) break;
+      console.log('step 2: the payment window did not open with the invoice (the page was reloaded) — doing steps 1–2 once more');
+    }
+    const d = dlg(page); await expect(d).toContainText(J.number); await expect(d).toContainText('$210.00'); await stepShot(page, 2);   // step 2
     const t2 = await page.context().newPage(); await openFinance(t2, J.id); await expect(t2.locator('main').getByText(/Invoice:/).first()).toBeVisible({ timeout: 60_000 }); await stepShot(page, 3);   // wait for the invoice before its menu (see 05 10005317)                                                                   // step 3: Reverse in the second tab
     const kb = t2.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await t2.waitForTimeout(1200); const it = t2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await t2.keyboard.press('Escape'); }
     await dlg(t2).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click().catch(() => {}); await t2.waitForTimeout(5000); expect((await view(s, J.id)).status).toMatch(/complete/i);
