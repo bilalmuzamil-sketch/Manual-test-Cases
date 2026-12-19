@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 15:09 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A Counter Sale work order and part sale can bill any other customer.
+- Step 1: Work order BT-S3-11 opens for the Counter Sale customer. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The list shows the Counter Sale customer's name followed by "(this customer)" first, then "BT-S3-11 Payer". → Verified (Screenshot 3)
+- Step 4: The "Bill To" field of work order BT-S3-11 reads "BT-S3-11 Payer". → Verified (Screenshot 4)
+- Step 5: Part sale BT-S3-11 opens for the Counter Sale customer. → Verified (Screenshot 5, the screen at the end of the test)
+- Step 6: The "Bill To" field reads "This customer". → Verified (Screenshot 5, the screen at the end of the test)
+- Step 7: The list shows the Counter Sale customer's name followed by "(this customer)" first, then "BT-S3-11 Payer". → Verified (Screenshot 5, the screen at the end of the test)
+- Step 8: The "Bill To" field of part sale BT-S3-11 reads "BT-S3-11 Payer". → Verified (Screenshot 5, the screen at the end of the test)

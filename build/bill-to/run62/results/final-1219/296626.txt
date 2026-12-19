@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 15:03 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Bill To list shows at most the first 50 matching customers, A to Z.
+- Step 1: Work order BT-S3-5 opens for "BT-S3-5 Shop". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field under Authorizer reads "This customer". → Verified (Screenshot 2)
+- Step 3: The list opens with "BT-S3-5 Shop (this customer)" first. → Verified (Screenshot 3)
+- Step 4: After "BT-S3-5 Shop (this customer)" the list holds exactly 50 customers in A to Z order. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The list starts with "BT-S3-5 Shop (this customer)", then "BT-S3-5 Match 01". → Verified (Screenshot 4)
+- Step 6: The list ends at "BT-S3-5 Match 50" (50 rows = the first 50 of the 55 matches); "BT-S3-5 Match 51" to "BT-S3-5 Match 55" are not listed. → Verified (Screenshot 5)
+- Step 7: The list shows "BT-S3-5 Shop (this customer)", then "BT-S3-5 Match 55". → Verified (Screenshot 6)

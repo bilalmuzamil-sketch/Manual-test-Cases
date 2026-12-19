@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 15:14 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Splitting a part sale copies its Bill To to the new part sale.
+- Step 1: Part sale BT-S3-9 opens for "BT-S3-9 Shop" with both part lines. → Verified (Screenshot 1)
+- Step 2: A new part sale is made by the split. → Verified (Screenshot 2)
+- Step 3: The new part sale is for "BT-S3-9 Shop" and holds part line 2. → Verified (Screenshot 3)
+- Step 4: The "Bill To" field reads "BT-S3-9 Payer". → Verified (Screenshot 4)
+- Step 5: Part sale BT-S3-9 holds part line 1. → Verified (Screenshot 5)
+- Step 6: The "Bill To" field still reads "BT-S3-9 Payer". → Verified (Screenshot 6)

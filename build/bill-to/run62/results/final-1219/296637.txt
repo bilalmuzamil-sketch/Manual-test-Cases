@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 15:15 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: In history mode the Bill To is read-only with no lock message.
+- Step 1: The earlier version of work order BT-S3-16-1 opens in history mode. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field under Authorizer reads "BT-S3-16 Payer". → Verified (Screenshot 2)
+- Step 3: No tooltip shows. → Verified (Screenshot 3)
+- Step 4: No error toast and no list shows, and the field still reads "BT-S3-16 Payer". → Verified (Screenshot 4)
+- Step 5: The earlier version of work order BT-S3-16-2 opens in history mode. → Verified (Screenshot 5)
+- Step 6: The card shows Authorizer, and no "Bill To" field under it. → Verified (Screenshot 6)
