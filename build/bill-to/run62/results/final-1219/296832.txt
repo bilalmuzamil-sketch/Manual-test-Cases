@@ -1,0 +1,4 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:25 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Public API per-customer invoice list stays by the customer the work was for.
+- Step 1: The response is 200. The invoices of work order BT-S19-9a and work order BT-S19-9b are both listed, although BT-S19-9a is billed to "BT-S19-9 Payer". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: The response is 200. Work order BT-S19-9c's invoice is listed; work order BT-S19-9a's invoice is not (the payer's invoices are listed with the Bill To filter instead). → Verified (Screenshot 1, the screen at the end of the test)

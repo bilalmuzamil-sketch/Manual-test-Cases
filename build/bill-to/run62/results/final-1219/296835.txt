@@ -1,0 +1,5 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:25 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Public API cannot set a work order's Bill To or read a customer's saved default.
+- Step 1: The Bill To is not set: the request is refused, or it succeeds without changing the Bill To. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: "bill_to_company_id" still holds the id of "BT-S19-11 Payer", and the customer fields still name "BT-S19-11 Branch". → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The response is 200 and holds "BT-S19-11 Branch" with its name. No field in it holds the id or name of "BT-S19-11 Payer", the saved default. → Verified (Screenshot 1, the screen at the end of the test)
