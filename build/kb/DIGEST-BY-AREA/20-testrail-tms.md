@@ -9,7 +9,7 @@ tables in that script, never this file.
 
 ## Facts (69)
 
-- Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time · Lesson: a run's launcher scripts are evidence of HOW it was done — commit them when the run ends, not only the results. (L0926 · 2026-12-19)
+- Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time · the routine is now post → page refresh → commit → watch, for every section and every Part 2/3 step, until the pass ends; a promise of "I'll update it myself" is a step in that routine, never a memory. (L0926 · 2026-12-19)
 - Shared sign-in remembers list filters; retest of fixed tickets; one ticket prefix · Some runners carry hard-coded "bad"/"good" mark captions from the first run (e.g. s01a 296610 "sits above Sales Representative"): on a re-run, re-read every caption before annotating — a stale caption contradicts the picture. (L0813 · 2026-12-10)
 - Rule 133 in TMS: the prefix sweep tool, and "a mentioned ticket is not the ticket" · Tool: python3 build/testing-tools/tms_prefix_sweep.py --run <N> [--dry-run]. (L0797 · 2026-12-10)
 - QA lead approved the result-comment format ("Perfect") — template in build/skills/RESULT-COMMENT-FORMAT.md; C723990 posted with it (L0764 · 2026-12-09)

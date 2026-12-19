@@ -1,4 +1,5 @@
 Failed at Step 4 (Screenshot 2). - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:11 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- Fails against: this test's expected result for Step 4 (its design picture of a customer's own Invoices tab): the headings read "Date, Type, No., Memo, Total, Balance, Status, Action". No ticket: the extra "Payment Link" column comes from separate work (Payment Links), the Bill To point (no Customer column) holds, and the QA lead is asked how to treat it (as for the payment window on 17 Dec).
 - What the test checks: the Customer column shows only where a row is billed for someone else; the customer's own Invoices tab has no Customer column.
 - Step 1: "BT-D-47 Payer 43622"'s page opens on its Invoices tab → Verified (Screenshot 1)
 - Step 2: The invoice for "BT-D-47 Customer 43622"'s work (S3-48023) is listed, with "BT-D-47 Customer 43622" under the Customer column → Verified (Screenshot 1)
