@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:49 UTC.
+- What the test checks holds: on a self-billed invoice from before the release (work order BT-S9-10, S2-43600), the email window ticks the same contacts after the release as before: "Zack Young BT-S9-10" ticked and "Bella Baker BT-S9-10" not ticked, both times.
+- Step 1: the picture saved before the release (9 Dec) lists both contacts. "Zack Young BT-S9-10" is ticked and "Bella Baker BT-S9-10" is not → Verified (Screenshot 1)
+- Step 2: the saved picture is closed → Verified (Screenshot 2 shows the app again)
+- Step 3: the Finance tab of S2-43600 shows invoice INV-S2-43600 → Verified (Screenshot 2)
+- Step 4: the "Sending invoice" window lists "Bella Baker BT-S9-10" and "Zack Young BT-S9-10". Only Zack Young is ticked, the same contact as noted in step 1 → Verified (Screenshot 3)
+- Step 5: the two pictures side by side show the same contact ticked (Zack Young) and the same one unticked (Bella Baker) → Verified (Screenshot 4)
+- Step 6: the window closes with the cross. Nothing was sent and no message showed → Verified (Screenshot 5)
+- Note: the window now also has an "Include Payment Link" box (ticked) with "Amount To Settle $63.00", which the 9 Dec window did not have. The test checks only which contacts are ticked.

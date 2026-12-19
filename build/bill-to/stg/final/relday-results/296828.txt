@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:53 to 16:54 UTC.
+- What the test checks holds: an invoice from before the release (work order BT-S19-4, S2-43582) prints the customer's CURRENT IBS account number. After the number was changed from 1228904 to 1228905, the PDF reads "(IBS#: 1228905)". The PDF saved before the release read 1228904.
+- Step 1: the customer page of "Test-SV-12289 BT-S19-4 Fleet" opens, and its card shows IBS 1228904 → Verified (Screenshot 1)
+- Step 2: the Edit Customer window opens → Verified (Screenshot 2)
+- Step 3: the IBS field holds the new number 1228905 → Verified (Screenshot 3)
+- Step 4: after Save, the customer card shows 1228905 under IBS → Verified (Screenshot 4)
+- Step 5: the Finance tab of S2-43582 shows invoice INV-S2-43582 → Verified (Screenshot 5)
+- Step 6: the PDF's "BILL TO" block reads "Test-SV-12289 BT-S19-4 Fleet (IBS#: 1228905)", the new number. The PDF saved on 9 Dec reads "(IBS#: 1228904)" there; nothing else in the two PDFs differs → Verified (Screenshot 6)
+- Note: the IBS number was set back to 1228904 after the test (read back from the customer record at 16:54 UTC, no picture), so the test's starting point holds for the next tester.

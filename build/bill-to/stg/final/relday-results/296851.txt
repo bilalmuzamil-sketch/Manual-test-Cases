@@ -1,0 +1,9 @@
+**Blocked - Blocked at Step 4 (Screenshot 5).** Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 17:01 to 17:03 UTC (one picture at 17:07 UTC on build v26.50.3-4475853).
+- **The test's starting point is used up, so steps 4 to 8 cannot be done as written: the test needs "BT-REL-3 Part Two" not yet credited, but the first Staging pass credited it on 16 Dec. The customer's Invoices tab still lists that credit, "Credit CM2-4817 - S2-43575, Dec 16, 2026, -$42.00, Unapplied" ($40.00 + GST $2.00). This is our test record, not a fault in the product.**
+- Step 1: Sales By Customer for today (Dec 19, 2026), location Staging Heavy Duty - 9919, has no line for "Test-SV-12289 BT-REL-3 Fleet"; narrowed to that customer it reads "No record matches these filters", so its sales today are $0.00 → Verified (Screenshots 1 and 2)
+- Step 2: the Finance tab shows invoice INV-S2-43575, Parts $300.00 → Verified (Screenshot 3). The total $315.00 ($300.00 + GST $15.00) was read from the same page's text.
+- Step 3: the invoice's three-dot menu shows "Reverse" and "Issue Credit" → Verified (Screenshot 4)
+- **Step 4: the credit window lists only 1616-16-16 "1" MALE NPT X 1" MALE NPT STRAIGHT" $260.00 (BT-REL-3 Part One) under "Parts to return". 1616-20-20 (BT-REL-3 Part Two) is not listed, because it was already credited on 16 Dec → Blocked (Screenshots 5 and 6)**
+- **Steps 5 to 8: not done.** Part One was left unticked and "Issue Credit" stayed greyed out, so no credit was issued today: at 17:07 UTC the Invoices tab still lists only the 16 Dec credit CM2-4817 (Screenshot 6).
+- Note: on 16 Dec (first Staging pass, build v26.50.2-fc2a00d) steps 1 to 8 were done on this record and passed.
+- What is needed: a decision by the QA lead - count the 16 Dec pass for steps 4 to 8, or name another invoice from before the release with a part not yet credited (the other before-release invoices are used by other release-day tests).

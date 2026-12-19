@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com) and its AccountingHub, build v26.50.3-1fe21f6, 19 Dec 2026, 16:50 to 16:53 UTC (one ShopView picture at 17:07 UTC on build v26.50.3-4475853).
+- What the test checks holds: a $20.00 credit issued from an invoice billed to the payer reaches AccountingHub on the payer's account, next to the invoice. The fleet's account has neither.
+- Step 1: work order BT-S18-5 (S2-47640, for "ZZAUTOTEST BT-S18-5 Fleet 57085", Bill To "ZZAUTOTEST BT-S18-5 Payer 57085") Finance tab shows the $100.00 invoice, with Customer and Bill To blocks → Verified (Screenshot 1)
+- Step 2: "Issue Credit" from the invoice's menu, with "Parts are being returned" unticked, Amount $20.00 and Outcome "Issue Store Credit" → Verified (Screenshot 2). ShopView showed "Credit issued", and the payer's Invoices tab lists "Credit CM2-4904 - S2-47640, -$20.00, Unapplied" → Verified (Screenshot 3)
+- Step 3: in AccountingHub, the Payer's account lists "Invoice #S-47640 $100.00 Posted" and "Credit Memo #CM-4904 $20.00 Open" (Credits available $20.00) → Verified (Screenshot 4)
+- Step 4: in AccountingHub, the Fleet's account reads "No transactions yet.": neither the invoice nor the credit → Verified (Screenshot 5)
+- Note: the two customers and the work order were made for this test today. Before the credit, the invoice was already listed in AccountingHub's Invoices list as "S-47640, ZZAUTOTEST BT-S18-5 Payer 57085, $100.00, Posted" (Screenshot 6), as the test's set-up asks.
+- Note: the "Credit issued" message was read from the screen at 16:52 UTC and is not in a picture; Screenshot 3 shows the credit itself.
