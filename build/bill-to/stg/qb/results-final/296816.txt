@@ -1,9 +1,9 @@
-Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:13 to 16:17 UTC.
-- What the test checks holds: one $180.00 payment that pays both a held invoice (S2-47603) and an invoice already in QuickBooks (S2-47604) waits on the QB Unexported report as a whole; no part of it reached QuickBooks (company STAGING Canada), where S2-47604 is still unpaid.
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:13 to 16:17 UTC (QuickBooks invoice pictures taken at 16:29 UTC).
+- What the test checks holds: one $180.00 payment that pays both a held invoice (S2-47603) and an invoice already in QuickBooks (S2-47604) waits on the QB Unexported report as a whole; no part of it reached QuickBooks (company STAGING Canada), where S2-47604 is still $80.00 due.
 - Step 1: both invoices are listed on the Invoices tab of "BT-F19-10 Twin Fleet"; S2-47603's row reads "BT-F19-10 Fleet" under "Customer" → Verified (Screenshot 1)
 - Step 2: S2-47603 is ticked → Verified (Screenshot 2)
 - Step 3: S2-47604 is ticked → Verified (Screenshot 3)
 - Step 4: the "New Customer Payment" window lists both invoices and "Payment amount" reads $180.00 ($100.00 + $80.00) → Verified (Screenshot 4)
 - Step 5: the payment is recorded: nothing is left open, Balance $0.00, "Payments (1)" → Verified (Screenshot 5)
 - Step 6: the payment is listed once, as a whole, with "Waiting for invoice S2-47603 to be sent to QuickBooks. It is sent once that invoice is."; S2-47603 is listed with "QuickBooks customer BT-F19-10 Twin Fleet is already linked to another ShopView customer." → Verified (Screenshots 6, 7 and 8)
-- Step 7: the QuickBooks customer "BT-F19-10 Twin Fleet" (record 1574) lists S2-47604 and no payment; its open balance is $230.00, which is its set-up invoice S2-47590 ($150.00) plus S2-47604 ($80.00) still unpaid, so no part of the $180.00 payment reached QuickBooks → Verified (Screenshot 9)
+- Step 7: the QuickBooks customer "BT-F19-10 Twin Fleet" (record 1574) shows S2-47604 and no payment; the QuickBooks invoice S2-47604 ($80.00) still has balance due $80.00 there, so no part of the $180.00 payment reached QuickBooks → Verified (Screenshots 9, 10 and 11)

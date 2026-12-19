@@ -1,12 +1,12 @@
-Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 15:59 to 16:05 UTC.
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 15:59 to 16:05 UTC (paid-invoice pictures taken at 16:28 to 16:29 UTC).
 - What the test checks holds: for the name twin "BT-F19-8 Twin Fleet", the invoice billed TO it from another customer's work waits on the QB Unexported report, while its OWN $80.00 invoice and the $80.00 payment still reached QuickBooks (company STAGING Canada) on the QuickBooks customer "BT-F19-8 Twin Fleet", the one linked to "BT-F19-8 Owner".
 - Step 1: work order BT-F19-8-1 (S2-47600), Finance tab shows "Create Invoice" → Verified (Screenshot 1)
 - Step 2: the invoice INV-S2-47600 is created in ShopView, billed to "BT-F19-8 Twin Fleet" ($150.00) → Verified (Screenshots 2 and 3)
 - Step 3: work order BT-F19-8-2 (S2-47601), Finance tab shows "Create Invoice" → Verified (Screenshot 4)
 - Step 4: the $80.00 invoice INV-S2-47601 is created ("BT-F19-8 Twin Fleet" bills itself) → Verified (Screenshots 5 and 6)
-- Step 5: a payment of $80.00 from "BT-F19-8 Twin Fleet" is recorded for S2-47601; afterwards S2-47601 is no longer among the open invoices (only S2-47600 is), the Payments tab reads "Payments (1)", and QuickBooks shows S2-47601 PAID by 1 payment → Verified (Screenshots 7, 8, 9 and 14)
-- Step 6: the report lists S2-47600 with the reason "QuickBooks customer BT-F19-8 Twin Fleet is already linked to another ShopView customer."; S2-47601 and its payment are not listed → Verified (Screenshots 10 and 11)
-- Step 7: QuickBooks search for S2-47600: "No results found" → Verified (Screenshot 12)
-- Step 8: QuickBooks invoice S2-47601 exists for $80.00 on the customer "BT-F19-8 Twin Fleet" (record 1572, the one linked to "BT-F19-8 Owner") → Verified (Screenshots 13 and 14)
-- Step 9: that customer's transactions include S2-47601 and the payment, and nothing for S2-47600 → Verified (Screenshot 15)
-- Note: the Invoices tab hides paid invoices while "Open only" is on; in this pass the paid invoice was not pictured with "Open only" switched off, so its ShopView "Balance $0.00 · Paid" row is not shown (Screenshot 9 shows it has left the open list).
+- Step 5: a payment of $80.00 from "BT-F19-8 Twin Fleet" is recorded and S2-47601 is paid ($80.00, Balance $0.00, Paid; the payment $80.00, Paid) → Verified (Screenshots 7, 8, 9, 10 and 11)
+- Step 6: the report lists S2-47600 with the reason "QuickBooks customer BT-F19-8 Twin Fleet is already linked to another ShopView customer."; S2-47601 and its payment are not listed → Verified (Screenshots 12 and 13)
+- Step 7: QuickBooks search for S2-47600: "No results found" → Verified (Screenshot 14)
+- Step 8: QuickBooks invoice S2-47601 exists for $80.00 on the customer "BT-F19-8 Twin Fleet" (record 1572, the one linked to "BT-F19-8 Owner"), PAID by 1 payment → Verified (Screenshots 15 and 16)
+- Step 9: that customer's transactions include S2-47601 and the payment, and nothing for S2-47600 → Verified (Screenshot 17)
+- Note: the Invoices tab hides paid invoices while "Open only" is on (Screenshot 9), so the paid invoice is shown with "Open only" switched off (Screenshot 10).
