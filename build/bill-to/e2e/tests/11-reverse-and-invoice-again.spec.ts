@@ -200,9 +200,16 @@ test.describe('11 · Reverse and invoice again', () => {
   test('10000793 · Reverse is refused once a credit issued from the invoice has been used @c10000793', async ({ s, page }) => {
     const J = await creditedJob(s, 'S11-6'); await openFinance(page, J.id); expect(await J.issue(page)).not.toMatch(/error|failed/i);
     const J2 = await job(s, J.p, {});                                                                                                          // the payer's second invoice ($100.00, any customer)
-    await tab(page, J.p, 'Invoices'); for (const f of [(t: string) => /Credit/i.test(t) && t.includes('20.00'), (t: string) => t.includes(J2.number)]) { const rows = page.locator('main tbody tr:visible'); const n = await rows.count();   // use the credit: tick the CREDIT row and the invoice row → New Payment
-      for (let i = 0; i < n; i++) { if (f(norm(await rows.nth(i).innerText()))) { await rows.nth(i).hover().catch(() => {}); await rows.nth(i).locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); break; } } }
-    await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d = dlg(page);
+    // 19 Dec 2026 (proof headed3-11): Staging answered "could not load" on the Invoices tab; the page guard reloaded the page, which dropped the
+    // ticks and the payment window (same as 10 10000780). If the window has not opened with the invoice, the ticks and New Payment are done ONCE more.
+    for (let a = 0; ; a++) {
+      await tab(page, J.p, 'Invoices'); for (const f of [(t: string) => /Credit/i.test(t) && t.includes('20.00'), (t: string) => t.includes(J2.number)]) { const rows = page.locator('main tbody tr:visible'); const n = await rows.count();   // use the credit: tick the CREDIT row and the invoice row → New Payment
+        for (let i = 0; i < n; i++) { if (f(norm(await rows.nth(i).innerText()))) { await rows.nth(i).hover().catch(() => {}); await rows.nth(i).locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000); break; } } }
+      await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000);
+      if (a >= 1 || await dlg(page).locator('tbody tr').filter({ hasText: J2.number }).count()) break;
+      console.log('New Payment: the window did not open with the invoice (the page was reloaded?) — ticking again and clicking once more');
+    }
+    const d = dlg(page);
     const row = d.locator('tbody tr').filter({ hasText: J2.number }).first(); const box = row.locator('input').last(); await box.fill('20.00'); await box.press('Tab');
     await d.locator('input[aria-label="Payment method"]').click({ force: true }).catch(() => {}); await page.waitForTimeout(1000); await page.locator('.q-menu:visible .q-item').first().click().catch(() => {});
     await d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Pay)/i }).last().click(); await page.waitForTimeout(5000);
