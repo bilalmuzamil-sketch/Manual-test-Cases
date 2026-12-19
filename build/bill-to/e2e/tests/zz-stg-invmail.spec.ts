@@ -13,11 +13,11 @@ import { norm, woBillTo } from '../fixtures/ui.js';
 import { openFinance } from '../fixtures/pdf.js';
 import fs from 'node:fs';
 
-const FN = '/tmp/claude-0/invmail-1217.json';
+const FN = process.env.BT_INVFILE || '/tmp/claude-0/invmail-1217.json';   // 19 Dec final pass: BT_INVFILE + BT_INVTAG give a fresh set (a portal email registers once)
 const S: any = fs.existsSync(FN) ? JSON.parse(fs.readFileSync(FN, 'utf8')) : {};
 const save = () => fs.writeFileSync(FN, JSON.stringify(S, null, 1));
 const EVD = (process.env.BT_EVINV || '/tmp/claude-0/ev-invmail') + '/';
-const mail = (tag: string) => { const [u, d] = fs.readFileSync('/tmp/claude-0/mailbase', 'utf8').trim().split('@'); return `${u}+btstg1217${tag}@${d}`; };
+const mail = (tag: string) => { const [u, d] = fs.readFileSync('/tmp/claude-0/mailbase', 'utf8').trim().split('@'); return `${u}+${process.env.BT_INVTAG || 'btstg1217'}${tag}@${d}`; };
 
 test('seed the two invoice-email tests @invmailseed', async ({ s }) => {
   test.setTimeout(10 * 60_000);
