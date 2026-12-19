@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:20 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: with a Bill To column, only the asset's Work Orders table scrolls sideways; the page itself never does.
+- Step 1: A "Bill To" column shows after Customer; the window has no sideways scroll bar for the page itself (measured), only the table runs past its edge → Verified (Screenshot 1)
+- Step 2: Scrolled to its right end, the table's last columns (Total Price, Created On, Days Open) come into view inside the table; the page header, the asset details and the toolbar (Search, Status, the Customer chip, New) stay where they were → Verified (Screenshot 2)
+- Step 3: Holding Shift and turning the mouse wheel over the page header does not move the page sideways: the header and the page's left edge stay where they were → Verified (Screenshot 3)
+- Note: The automated check could not find the Total Price header where it looked; the picture shows it in view (Screenshot 2), judged by eye. The page's own "no sideways scroll" checks passed.

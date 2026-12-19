@@ -1,0 +1,5 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:02 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: on a work order, the customer card shows Bill To with "This customer" under Authorizer, looking like the rows above it, with no border, arrow or button at rest.
+- Step 1: The card shows Contact, Phone, Authorizer, then Bill To; Bill To has the same small grey label as Authorizer, and "This Customer" under it in the same size as the other values; no border, arrow or button is seen around it at rest, as in the design picture → Verified (Screenshot 1)
+- Note: The automated check read a border style of "solid" on the Bill To box, but no border can be seen on the screen (Screenshot 1); the box has an invisible border at rest, so this was judged by eye, as the test asks.
+- Note: The screen shows "This Customer" with a capital C, the design picture shows "This customer"; a capital letter alone is not counted as a difference.

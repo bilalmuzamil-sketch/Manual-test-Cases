@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 22:55 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: the Bill Invoices To list in New Customer shows the typed name first, then other customers A to Z.
+- Step 1: The New Customer window opens → Verified (Screenshot 1)
+- Step 2: The typed name "Lone Star Fleet Services 83645" shows in Name → Verified (Screenshot 2)
+- Step 3: The list opens (above the field, accepted as built - Chris Ward, Bill To question sheet, question 40, 10 Dec 2026: "Point 5 is accepted as built: the taller New Customer list may open above the field when there is no room below."). The first row reads "Lone Star Fleet Services 83645 (this customer)" in blue text on a light blue background, as in the picture; the next rows are other customers in the list's A to Z order, black text on white → Verified (Screenshot 3)
+- Note: The automated colour check did not count the first row's background as light blue (its threshold); the picture shows the same light blue band as the design picture (Screenshot 3).
+- Note: The list is wider than the field because Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width.

@@ -1,0 +1,27 @@
+{
+ "item": 296947,
+ "case": "10005430",
+ "status": "passed",
+ "core": "on a phone, a work order whose Bill To is on Credit Hold shows the Credit Hold pill and the pink banner, and tapping \"Change Bill To\" opens the details at the customer card with the Bill To list open",
+ "steps": [
+  {
+   "n": 1,
+   "text": "On a 390-pixel-wide screen, work order S3-48037 shows the red-outlined \"Credit Hold\" pill in its summary card; the pink banner sits above where the lines start, its text wrapping over two lines, with \"Change Bill To\" at its bottom right, as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-1cc1a-on-a-phone-design-c10005430/step-1.png",
+   "banner": "phone - Credit Hold pill and banner"
+  },
+  {
+   "n": 2,
+   "text": "Tapping \"Change Bill To\" opens the work order details, scrolls to the customer card and opens the Bill To list, \"BT-D-77 Customer 58511 (this customer)\" first",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-1cc1a-on-a-phone-design-c10005430/test-finished-2.png",
+   "banner": "after the tap - Bill To list open at the customer card"
+  }
+ ],
+ "notes": [
+  "Every automated check of this test passed tonight.",
+  "The list runs past the screen's right edge on one row: Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width."
+ ],
+ "when": "about 23:24 UTC"
+}

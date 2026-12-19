@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:25 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: the work order Bill To list keeps the current Bill To in its A to Z place and highlights only that row.
+- Step 1: Work order S3-48038 opens for "BT-D-85 Shop 58511" → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-D-85 Ref 58511 Bravo" → Verified (Screenshot 2)
+- Step 3: The list opens with "BT-D-85 Shop 58511 (this customer)" first → Verified (Screenshot 3)
+- Step 4: After typing "BT-D-85 Ref" the list shows this customer, then Alpha, Bravo, Charlie, one per row; Bravo stays between Alpha and Charlie and is the only highlighted row, light blue background and blue text → Verified (Screenshot 4)
+- Note: The test names carry a run number ("58511") after "Ref" so each run makes new customers; the order and highlight are the same.
+- Note: The automated colour check did not recognise the highlight colour; the picture shows Bravo as the only light blue row with blue text, so it was judged by eye.

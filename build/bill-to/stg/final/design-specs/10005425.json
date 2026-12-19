@@ -1,0 +1,27 @@
+{
+ "item": 296942,
+ "case": "10005425",
+ "status": "passed",
+ "core": "at 1440 pixels wide, the asset's Work Orders table with its Bill To column runs past its right edge and scrolls sideways inside itself",
+ "steps": [
+  {
+   "n": 1,
+   "text": "The asset \"BT-D-72 Unit\" Work Orders table shows a \"Bill To\" column right after Customer (\"BT-D-72 Payer 45574\"); the last columns run past the table's right edge (\"Total Pric\" is cut off), as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-f08a1-ys-at-1440-design-c10005425/step-1.png",
+   "banner": "Bill To column after Customer, last columns cut off"
+  },
+  {
+   "n": 2,
+   "text": "The table scrolls sideways inside itself and the \"Total Price\" header shows in full, with Created On and Days Open after it; the page around it (header, asset details, toolbar) does not move",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-f08a1-ys-at-1440-design-c10005425/step-2.png",
+   "banner": "table scrolled - Total Price in full, page still"
+  }
+ ],
+ "notes": [
+  "The test says the Total Price header shows \"only its first letter\" before scrolling; on Staging more of it shows (\"Total Pric\"), still cut off by the table's edge; what the step checks, that the last columns run past the edge, holds (as on 17 Dec).",
+  "The automated checks measured an inner box that does not scroll (it read equal widths) and could not find the Total Price header where it looked; the pictures show both steps, judged by eye."
+ ],
+ "when": "about 23:19 UTC"
+}

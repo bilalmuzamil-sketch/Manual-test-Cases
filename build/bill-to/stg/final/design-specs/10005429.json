@@ -1,0 +1,26 @@
+{
+ "item": 296946,
+ "case": "10005429",
+ "status": "passed",
+ "core": "on a work order whose Bill To is on Credit Hold, the Finance tab shows the same pink banner with \"Change Bill To\" under its toolbar, and the toolbar keeps its place",
+ "steps": [
+  {
+   "n": 1,
+   "text": "Work order S3-48036 opens with the red-outlined \"Credit Hold\" pill beside \"Estimate\"",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-34756-inance-tab-design-c10005429/step-1.png",
+   "banner": "Credit Hold pill beside Estimate"
+  },
+  {
+   "n": 2,
+   "text": "On the Finance tab the pink banner \"Cannot invoice. The Bill To customer, BT-D-76 Payer 2546, is on Credit Hold\" with the red \"Change Bill To\" shows under the toolbar; the toolbar (Customer PO, the icons, Add Deposit, Create Invoice) keeps its place, as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-34756-inance-tab-design-c10005429/step-2.png",
+   "banner": "Finance tab - banner under the toolbar"
+  }
+ ],
+ "notes": [
+  "The automated check looked for \"Create Invoice\" before the Finance tab was open (it is not on the Lines tab), so it found nothing; on the Finance tab it is in its place (Screenshot 2), judged by eye."
+ ],
+ "when": "about 23:23 UTC"
+}

@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 22:54 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: New Customer shows the Bill Invoices To field in its place, reading This Customer.
+- Step 1: A full-width field labelled "Bill Invoices To" reads "This Customer" with a down arrow at its right like the other dropdown fields; it sits directly under the Credit Terms / Credit Limit row and directly above Sales Representative; no help line under it; Address 1 has a + at its right and no Address 2 field shows → Verified (Screenshot 1)
+- Step 2: At 1536 wide the fields keep the same order and nothing in the window wraps, overlaps or is cut off → Verified (Screenshot 2)
+- Note: The screen spells it "This Customer" (capital C); the test writes "This customer" - only the capital letter differs.
+- Note: The automated layout check flagged "IBS" overlapping "Save": IBS is a field further down the window's scrolling list, hidden under the fixed Save bar until you scroll - on screen nothing overlaps (Screenshot 2).

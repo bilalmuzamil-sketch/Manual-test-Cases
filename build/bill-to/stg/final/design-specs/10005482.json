@@ -1,0 +1,33 @@
+{
+ "item": 309189,
+ "case": "10005482",
+ "status": "passed",
+ "core": "with a Bill To column, only the asset's Work Orders table scrolls sideways; the page itself never does",
+ "steps": [
+  {
+   "n": 1,
+   "text": "A \"Bill To\" column shows after Customer; the window has no sideways scroll bar for the page itself (measured), only the table runs past its edge",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-c2856-s-sideways-design-c10005482/step-1.png",
+   "banner": "Bill To column, only the table runs past its edge"
+  },
+  {
+   "n": 2,
+   "text": "Scrolled to its right end, the table's last columns (Total Price, Created On, Days Open) come into view inside the table; the page header, the asset details and the toolbar (Search, Status, the Customer chip, New) stay where they were",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-c2856-s-sideways-design-c10005482/step-2.png",
+   "banner": "table at its right end, page still"
+  },
+  {
+   "n": 3,
+   "text": "Holding Shift and turning the mouse wheel over the page header does not move the page sideways: the header and the page's left edge stay where they were",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-c2856-s-sideways-design-c10005482/step-3.png",
+   "banner": "Shift + wheel over the header - page does not move"
+  }
+ ],
+ "notes": [
+  "The automated check could not find the Total Price header where it looked; the picture shows it in view (Screenshot 2), judged by eye. The page's own \"no sideways scroll\" checks passed."
+ ],
+ "when": "about 23:20 UTC"
+}

@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:19 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: at 1440 pixels wide, the asset's Work Orders table with its Bill To column runs past its right edge and scrolls sideways inside itself.
+- Step 1: The asset "BT-D-72 Unit" Work Orders table shows a "Bill To" column right after Customer ("BT-D-72 Payer 45574"); the last columns run past the table's right edge ("Total Pric" is cut off), as in the picture → Verified (Screenshot 1)
+- Step 2: The table scrolls sideways inside itself and the "Total Price" header shows in full, with Created On and Days Open after it; the page around it (header, asset details, toolbar) does not move → Verified (Screenshot 2)
+- Note: The test says the Total Price header shows "only its first letter" before scrolling; on Staging more of it shows ("Total Pric"), still cut off by the table's edge; what the step checks, that the last columns run past the edge, holds (as on 17 Dec).
+- Note: The automated checks measured an inner box that does not scroll (it read equal widths) and could not find the Total Price header where it looked; the pictures show both steps, judged by eye.

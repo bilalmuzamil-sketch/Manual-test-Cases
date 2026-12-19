@@ -1,0 +1,19 @@
+{
+ "item": 296913,
+ "case": "10005396",
+ "status": "hold",
+ "core": "a modern invoice that pays for itself keeps one joined Bill To box: BILL TO on the left, REMIT PAYMENT TO on the right",
+ "steps": [
+  {
+   "n": 1,
+   "text": "S3-48020 shows one BILL TO box for \"BT-D-41 Customer 25123\" with address and phone and no CUSTOMER box, but no REMIT PAYMENT TO half, because this location's Remit To is \"To this address\"",
+   "verdict": "Not judged",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-f3a4b-o-box-design-text-c10005396/step-1.png",
+   "banner": "pays for itself at Staging Lethbridge - no Remit Payment To half"
+  }
+ ],
+ "notes": [
+  "not judged: tonight's run printed this document at \"Staging Lethbridge - 4310\", whose Remit To is \"To this address\" - and since PRD v36 S8-R5 (Chris Ward's answer to question 46, 17 Dec) such a location prints no Remit Payment To box. The test needs a location whose Remit To is another address; on 16 Dec it ran at \"Staging Heavy Duty - 9919\" (remits to Lethbridge) and passed. Re-run with BT_WORKPLACE=\"Staging Heavy Duty\" (stg/queues/e2e_stg2_extra.sh line 8), then judge."
+ ],
+ "when": "about 23:09 UTC"
+}

@@ -1,0 +1,22 @@
+{
+ "item": 296923,
+ "case": "10005406",
+ "status": "passed",
+ "core": "Reverse on a paid invoice that bills itself opens the Warning window with Open Payments beside Close",
+ "steps": [
+  {
+   "n": 1,
+   "text": "On S3-48027 (\"BT-D-51 Customer 75322\" bills itself, paid), Reverse opens \"Warning\" reading \"This invoice has been paid, please delete payment before reversing.\"; a filled blue \"Open Payments\" sits beside an outlined \"Close\" on one line at the bottom right, as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-18060-n-Payments-design-c10005406/step-1.png",
+   "banner": "Warning window - Open Payments beside Close"
+  }
+ ],
+ "notes": [
+  "Accounting Hub is live for this company on Staging and greys out Reverse on every paid invoice before this window can open; to see the window as a company without Accounting Hub sees it, the test hid Accounting Hub in the test browser only, as on 17 Dec; nothing was changed for the company.",
+  "The buttons read \"Open Payments\" and \"Close\", first letters in capitals, as the test now words it (rewritten 17 Dec on the QA lead's 11 Dec decision: today's look meets the PRD's \"in capitals, as it does today\", S11-R6).",
+  "The automated checks still look for \"OPEN PAYMENTS\" / \"CLOSE\" in block capitals (the wording before the 17 Dec rewrite), and their \"Close\" finder picked the x icon at the top right (its icon name is also \"close\"), so the \"one line\" / \"below\" measurements compared the wrong button; the picture shows the real Close button."
+ ],
+ "when": "about 23:15 UTC",
+ "against": "this test's expected results as reworded on 17 Dec (QA lead's 11 Dec capitals decision)"
+}

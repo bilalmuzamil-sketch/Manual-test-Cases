@@ -1,0 +1,41 @@
+{
+ "item": 370915,
+ "case": "10005523",
+ "status": "passed",
+ "core": "the work order Bill To list keeps the current Bill To in its A to Z place and highlights only that row",
+ "steps": [
+  {
+   "n": 1,
+   "text": "Work order S3-48038 opens for \"BT-D-85 Shop 58511\"",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-23c7a-to-Z-place-design-c10005523/step-1.png",
+   "banner": "the work order"
+  },
+  {
+   "n": 2,
+   "text": "The \"Bill To\" field reads \"BT-D-85 Ref 58511 Bravo\"",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-23c7a-to-Z-place-design-c10005523/step-2.png",
+   "banner": "Bill To reads Bravo"
+  },
+  {
+   "n": 3,
+   "text": "The list opens with \"BT-D-85 Shop 58511 (this customer)\" first",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-23c7a-to-Z-place-design-c10005523/step-3.png",
+   "banner": "list open - this customer first"
+  },
+  {
+   "n": 4,
+   "text": "After typing \"BT-D-85 Ref\" the list shows this customer, then Alpha, Bravo, Charlie, one per row; Bravo stays between Alpha and Charlie and is the only highlighted row, light blue background and blue text",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-23c7a-to-Z-place-design-c10005523/step-4.png",
+   "banner": "Bravo in its A to Z place, the only highlighted row"
+  }
+ ],
+ "notes": [
+  "The test names carry a run number (\"58511\") after \"Ref\" so each run makes new customers; the order and highlight are the same.",
+  "The automated colour check did not recognise the highlight colour; the picture shows Bravo as the only light blue row with blue text, so it was judged by eye."
+ ],
+ "when": "about 23:25 UTC"
+}

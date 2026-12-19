@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:22 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: the Bill Invoices To list that opens upward can be read and clicked right to its top row.
+- Step 1: "Change" on "BT-D-83 Branch 18748" opens the Bill Invoices To window → Verified (Screenshot 1)
+- Step 2: The list opens above the field, as in the picture → Verified (Screenshot 2)
+- Step 3: At its top, the first row "BT-D-83 Branch 18748 (this customer)" is fully visible, drawn over the app's top bar and not cut by the window's edge; every row can be read → Verified (Screenshot 3)
+- Step 4: Clicking that row closes the list and the field changes from "BT-D-83 Payer 18748" to "This Customer": the top row took the click → Verified (Screenshot 4)
+- Note: After the click the field reads "This Customer", not "BT-D-83 Branch (this customer)" as the test words it; the same was seen and noted on the QA site on 10 Dec and on Staging on 17 Dec (it is how the window shows a customer billing itself); what the step checks, that the top row takes the click, holds.
+- Note: The automated check judged the list not above the field and looked for the full name in the field; judged by eye from the pictures.
+- Note: The list is wider than the field because Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width.

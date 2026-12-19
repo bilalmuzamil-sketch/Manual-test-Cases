@@ -1,0 +1,34 @@
+{
+ "item": 296876,
+ "case": "10005359",
+ "status": "passed",
+ "core": "the Edit Customer list keeps the current pick where the product document puts it, not at the top",
+ "steps": [
+  {
+   "n": 1,
+   "text": "Edit Customer opens",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-def9c-to-Z-place-design-c10005359/step-1.png",
+   "banner": "Edit Customer window"
+  },
+  {
+   "n": 2,
+   "text": "The list opens with \"BT-D-5 Branch 71176 (this customer)\" as the first row; \"BT-D-5 Payer 71176\" is highlighted (blue text, light blue background) and is listed second, as the product document says for a Bill To outside the first 50 customers",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-def9c-to-Z-place-design-c10005359/step-2.png",
+   "banner": "the list - current pick highlighted, listed second"
+  },
+  {
+   "n": 3,
+   "text": "After typing \"Vald\" the \"(this customer)\" row stays first and the matching customers follow A to Z (Uvalde Estates Truck Centre, Valders Diesel & Fleet Repair)",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-def9c-to-Z-place-design-c10005359/step-3.png",
+   "banner": "after typing Vald - (this customer) first, then A to Z"
+  }
+ ],
+ "notes": [
+  "Before typing (Step 2), \"BT-D-5 Payer 71176\" is listed second, right after \"(this customer)\", not in its A to Z place, because Staging has far more than 50 customers and it is not among the first 50 A to Z. Bill To PRD v35 (Confluence 1003585538), S3-R3: \"The current Bill To sits in its A to Z place; when it is not among the first 50 matches, it is listed second so the field can show its name.\" Handled as on 17 Dec (Screenshot 2).",
+  "The automated checks wanted the pick lower down and its background \"light blue\" by their threshold; the picture shows the light blue band (Screenshot 2)."
+ ],
+ "when": "about 22:57 UTC"
+}

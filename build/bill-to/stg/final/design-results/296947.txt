@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:24 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: on a phone, a work order whose Bill To is on Credit Hold shows the Credit Hold pill and the pink banner, and tapping "Change Bill To" opens the details at the customer card with the Bill To list open.
+- Step 1: On a 390-pixel-wide screen, work order S3-48037 shows the red-outlined "Credit Hold" pill in its summary card; the pink banner sits above where the lines start, its text wrapping over two lines, with "Change Bill To" at its bottom right, as in the picture → Verified (Screenshot 1)
+- Step 2: Tapping "Change Bill To" opens the work order details, scrolls to the customer card and opens the Bill To list, "BT-D-77 Customer 58511 (this customer)" first → Verified (Screenshot 2)
+- Note: Every automated check of this test passed tonight.
+- Note: The list runs past the screen's right edge on one row: Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width.

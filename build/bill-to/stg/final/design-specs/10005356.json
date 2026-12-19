@@ -1,0 +1,34 @@
+{
+ "item": 296873,
+ "case": "10005356",
+ "status": "passed",
+ "core": "the Bill Invoices To list in New Customer shows the typed name first, then other customers A to Z",
+ "steps": [
+  {
+   "n": 1,
+   "text": "The New Customer window opens",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-cf92e-name-first-design-c10005356/step-1.png",
+   "banner": "New Customer window"
+  },
+  {
+   "n": 2,
+   "text": "The typed name \"Lone Star Fleet Services 83645\" shows in Name",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-cf92e-name-first-design-c10005356/step-2.png",
+   "banner": "the typed name in Name"
+  },
+  {
+   "n": 3,
+   "text": "The list opens (above the field, accepted as built - Chris Ward, Bill To question sheet, question 40, 10 Dec 2026: \"Point 5 is accepted as built: the taller New Customer list may open above the field when there is no room below.\"). The first row reads \"Lone Star Fleet Services 83645 (this customer)\" in blue text on a light blue background, as in the picture; the next rows are other customers in the list's A to Z order, black text on white",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-cf92e-name-first-design-c10005356/step-3.png",
+   "banner": "the list - typed name (this customer) first, blue on light blue"
+  }
+ ],
+ "notes": [
+  "The automated colour check did not count the first row's background as light blue (its threshold); the picture shows the same light blue band as the design picture (Screenshot 3).",
+  "The list is wider than the field because Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width."
+ ],
+ "when": "about 22:55 UTC"
+}

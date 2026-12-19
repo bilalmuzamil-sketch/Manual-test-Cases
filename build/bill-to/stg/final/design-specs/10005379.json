@@ -1,0 +1,33 @@
+{
+ "item": 296896,
+ "case": "10005379",
+ "status": "passed",
+ "core": "after the Bill To on a work order is changed, the Work Order Log shows a \"Bill To changed\" row with both customer names as links",
+ "steps": [
+  {
+   "n": 1,
+   "text": "Work order S3-48015 for \"BT-D-25 Customer 85157\" opens",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-841c0-s-as-links-design-c10005379/step-1.png",
+   "banner": "the work order"
+  },
+  {
+   "n": 2,
+   "text": "After picking the payer, the card's Bill To shows \"BT-D-25 Payer 85157\"",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-841c0-s-as-links-design-c10005379/step-2.png",
+   "banner": "Bill To now the payer"
+  },
+  {
+   "n": 3,
+   "text": "The newest row of the Work Order Log reads Event \"Bill To changed\"; its Details read \"Bill To:\" in bold, then \"BT-D-25 Customer 85157\", an arrow, then \"BT-D-25 Payer 85157\", each name an underlined blue link, as in the design picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-841c0-s-as-links-design-c10005379/step-3.png",
+   "banner": "Work Order Log - Bill To changed, both names as links"
+  }
+ ],
+ "notes": [
+  "The automated check could not find the log's rows where it looked for them (it waited for a table row that the window no longer uses), so it read nothing; the row is on the screen (Screenshot 3), judged by eye."
+ ],
+ "when": "about 23:03 UTC"
+}

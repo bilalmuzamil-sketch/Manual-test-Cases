@@ -1,0 +1,19 @@
+{
+ "item": 296884,
+ "case": "10005367",
+ "status": "passed",
+ "core": "New Customer has no Bill Invoices To field for a user without AP/AR access",
+ "steps": [
+  {
+   "n": 1,
+   "text": "Signed in as a user whose role has Customers Create & Edit but not View and Manage AP/AR Data, New Customer has no Bill Invoices To field; the State/Province and Country row is followed directly by Sales Representative, with no empty gap, as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-9cbd9--AR-access-design-c10005367/test-failed-2.png",
+   "banner": "New Customer without AP/AR access - no Bill Invoices To, no gap"
+  }
+ ],
+ "notes": [
+  "The automated gap check measured a larger space further down the window (between Sales Representative and the tier fields, the window's normal spacing there); the place where Bill Invoices To would sit has no gap (Screenshot 1)."
+ ],
+ "when": "about 23:02 UTC"
+}

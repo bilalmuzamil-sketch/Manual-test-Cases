@@ -1,0 +1,42 @@
+{
+ "item": 309190,
+ "case": "10005483",
+ "status": "passed",
+ "core": "the Bill Invoices To list that opens upward can be read and clicked right to its top row",
+ "steps": [
+  {
+   "n": 1,
+   "text": "\"Change\" on \"BT-D-83 Branch 18748\" opens the Bill Invoices To window",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-55604-to-its-top-design-c10005483/step-1.png",
+   "banner": "Bill Invoices To window"
+  },
+  {
+   "n": 2,
+   "text": "The list opens above the field, as in the picture",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-55604-to-its-top-design-c10005483/step-2.png",
+   "banner": "list opens above the field"
+  },
+  {
+   "n": 3,
+   "text": "At its top, the first row \"BT-D-83 Branch 18748 (this customer)\" is fully visible, drawn over the app's top bar and not cut by the window's edge; every row can be read",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-55604-to-its-top-design-c10005483/step-3.png",
+   "banner": "top row fully visible"
+  },
+  {
+   "n": 4,
+   "text": "Clicking that row closes the list and the field changes from \"BT-D-83 Payer 18748\" to \"This Customer\": the top row took the click",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-55604-to-its-top-design-c10005483/step-4.png",
+   "banner": "after the click - This Customer"
+  }
+ ],
+ "notes": [
+  "After the click the field reads \"This Customer\", not \"BT-D-83 Branch (this customer)\" as the test words it; the same was seen and noted on the QA site on 10 Dec and on Staging on 17 Dec (it is how the window shows a customer billing itself); what the step checks, that the top row takes the click, holds.",
+  "The automated check judged the list not above the field and looked for the full name in the field; judged by eye from the pictures.",
+  "The list is wider than the field because Staging has a customer with a very long name with no spaces (test data made by another tester); this test does not cover the list's width."
+ ],
+ "when": "about 23:22 UTC"
+}

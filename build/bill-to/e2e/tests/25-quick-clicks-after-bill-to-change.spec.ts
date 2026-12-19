@@ -138,59 +138,7 @@ async function depositMentions(s: any, company: string, num: string) { const r =
 
 // ======================================================================================================================================
 // 10006545 runs at a location whose QuickBooks has a discount item (see TRAPS) — its own describe block, its own sign-in.
-test.describe('25 · Quick clicks after a Bill To change — discount warning', () => {
-  test.use({ workplace: process.env.BT_DISCOUNT_WORKPLACE || 'US Location' });
-
-  test('10006545 · Changing the Bill To as the discount warning opens still creates the invoice @c10006545', async ({ s, page }) => {
-    const C = '10006545'; const J = await seed(s, C, 'T1', { state: 'complete', discount: 150 });
-    await openFinance(page, J.id); await expect(body(page)).toContainText(J.F); await expect(ciBtn(page)).toBeVisible(); await stepShot(page, 1);   // step 1: the Finance tab opens with Create Invoice
-    await expandCard(page); expect(await shownBillTo(page)).toContain(J.P); await stepShot(page, 2);                                               // step 2: the Customer card shows Bill To = Payer
-    await watchToasts(page); const tr = track(page);
-    try {
-      const created = page.waitForResponse((r) => r.url().includes('/api/invoices/create') && r.request().method() === 'POST', { timeout: 20_000 }).catch(() => null);
-      const warn = page.locator('.q-dialog:visible').filter({ hasText: /Discount exceeds subtotal/i });
-      await ciBtn(page).click(); fact(C, 'createInvoiceClickedMs', tr.ms()); await stepShot(page, 3);                                              // step 3: "Discount exceeds subtotal" opens
-      // step 4 — straight away, while the warning opens, pick New Payer. Recorded as facts: could the list be opened, could the name be clicked.
-      const p4: Record<string, unknown> = { warningAlreadyOpen: await warn.isVisible().catch(() => false), pickerHadArrow: await hasArrow(page) };
-      try { await BT(page).click({ timeout: 4000 }); p4.fieldClickedMs = tr.ms(); } catch (e) { p4.fieldClick = String(e).split('\n')[0].slice(0, 160); }
-      const inp = BT(page).locator('input').first(); if (await inp.count()) await inp.fill(J.NP, { timeout: 3000 }).catch((e) => { p4.typed = String(e).split('\n')[0].slice(0, 160); });
-      const opt = page.locator('.q-menu:visible .q-item').filter({ hasText: J.NP }).first();
-      p4.listOpened = await opt.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
-      if (p4.listOpened) await opt.click({ timeout: 3000 }).then(() => { p4.pickedMs = tr.ms(); }, (e) => { p4.pickClick = String(e).split('\n')[0].slice(0, 160); });
-      p4.billToSavesSent = tr.out.saves.length; p4.shownAfterPick = await shownBillTo(page); fact(C, 'step4', p4); await stepShot(page, 4);
-      // step 5 — straight away, Continue on the warning (positive control: the warning must have opened, else the discount precondition is missing)
-      const cont = warn.getByRole('button', { name: /^\s*Continue\s*$/ });
-      const warned = await cont.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true, () => false); fact(C, 'warningOpened', warned);
-      expect(warned, 'precondition: the "Discount exceeds subtotal" warning opened (the $150 discount is on a $100 work order)').toBeTruthy();
-      const saveRunning = tr.out.saves.some((x) => x.status === undefined);
-      await cont.click({ timeout: 5000 }); fact(C, 'continueClicked', { ms: tr.ms(), billToSaveStillRunning: saveRunning }); await stepShot(page, 5);
-      const res = await created; await page.waitForTimeout(3000);
-      const msgs = billToMsgs(await toastLog(page)); const dialogs = (await page.locator('.q-dialog:visible').allInnerTexts().catch(() => [])).map((t) => norm(t).slice(0, 80));
-      const w = await view(s, J.id); const invoiced = /invoiced/i.test(String(w.status)) || !!w.invoice_id; const picked = tr.out.saves.length > 0;
-      fact(C, 'after', { createResponse: res ? res.status() : null, creates: tr.out.creates, saves: tr.out.saves, messages: msgs, dialogs, status: w.status, invoice_id: w.invoice_id ?? null, billTo: w.bill_to_company_name });
-      // "never closes with no invoice and no message" — holds whatever happened at step 4
-      if (!invoiced && !msgs.length) {
-        const known = picked && !tr.out.creates.length && !dialogs.some((d) => /Discount exceeds subtotal/i.test(d));
-        fact(C, 'outcome', known ? 'SV-14445 exactly: warning closed, no invoice, no message' : 'no invoice and no message, but not the SV-14445 shape');
-        expect(false, known ? 'SV-14445 as expected: after Continue the window closed, no invoice was made and no message said why (TMS outcome 1: mark Failed, raise nothing new)'
-          : `fails DIFFERENTLY from SV-14445 (TMS outcome 2: a new problem — report it): no invoice and no message; Bill To save sent=${picked}, invoice requests=${tr.out.creates.length}`).toBe(true);
-      }
-      if (!invoiced) {                                                                     // a message said why — the Expected's "or a message says why"
-        if (!picked) { fact(C, 'outcome', 'NOT JUDGED: no Bill To change could be made at step 4; no invoice, a message showed'); test.skip(true, 'NOT JUDGED — step 4 could not be done (no Bill To change while the warning opened); no invoice and a message showed (see FACT 10006545 after). Judge by hand.'); }
-        fact(C, 'outcome', 'no invoice, and a message said why — SV-14445 no longer happens as reported (TMS outcome 3: tell the QA lead)'); return;
-      }
-      await settleAfterCreateInvoice(page); const pr = await printPdf(page); const pdfBillTo = norm(blockOf(pr.items, 'b')); fact(C, 'pdfBillTo', pdfBillTo); await stepShot(page, 6);   // step 6: Print
-      if (!picked) {
-        fact(C, 'outcome', 'NOT JUDGED: the Bill To could not be changed while the warning opened (the app kept the picker shut / covered) — the invoice went to ' + w.bill_to_company_name);
-        test.skip(true, 'NOT JUDGED — step 4 could not be done at normal speed: no Bill To change could be made while the warning opened (see FACT 10006545 step4). The invoice was made (no silent loss). Judge by hand.');
-      }
-      // Expected: "the invoice is created billed to New Payer … the PDF Bill To names New Payer"
-      expect(w.bill_to_company_name, 'fails DIFFERENTLY from SV-14445 (TMS outcome 2): an invoice was made but the work order is not billed to New Payer').toBe(J.NP);
-      expect(pdfBillTo, 'fails DIFFERENTLY from SV-14445 (TMS outcome 2): the PDF Bill To does not name New Payer').toContain(J.NP);
-      fact(C, 'outcome', 'PASSED: invoice made, billed to New Payer — SV-14445 no longer happens (TMS outcome 3: tell the QA lead)');
-    } finally { tr.stop(); }
-  });
-});
+// 10006545 (discount warning, at a location with a QuickBooks discount item) lives in 25b-quick-clicks-discount-warning.spec.ts (own top-level test.use).
 
 // ======================================================================================================================================
 test.describe('25 · Quick clicks after a Bill To change', () => {

@@ -1,0 +1,26 @@
+{
+ "item": 296899,
+ "case": "10005382",
+ "status": "passed",
+ "core": "on a work order holding a deposit from the payer, Bill To still looks like the normal field, the Change Customer icon stays, and pointing at Bill To shows a dark grey tooltip with the deposit message",
+ "steps": [
+  {
+   "n": 1,
+   "text": "On work order S3-48017, Bill To shows \"BT-D-28 Payer 54431\" and looks like the normal Bill To at rest; the Change Customer icon (two arrows) is still at the top right of the card",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-9f63d-it-tooltip-design-c10005382/step-1.png",
+   "banner": "deposit held - Bill To at rest, Change Customer icon"
+  },
+  {
+   "n": 2,
+   "text": "Pointing at Bill To shows a dark grey tooltip that reads \"This work order has a $10.00 deposit from BT-D-28 Payer 54431. Reverse it, change the Bill To, then take the deposit again under the new Bill To.\"",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-9f63d-it-tooltip-design-c10005382/step-2.png",
+   "banner": "the deposit tooltip"
+  }
+ ],
+ "notes": [
+  "The automated colour check judged the tooltip's grey a little too light to count as \"dark grey\"; on the screen it is the same dark grey tooltip as in the design picture, so it was judged by eye."
+ ],
+ "when": "about 23:06 UTC"
+}

@@ -1,0 +1,4 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, about 23:02 UTC, run by the automated test (every step pictured), judged by hand against this test's own design pictures.
+- What the test checks: New Customer has no Bill Invoices To field for a user without AP/AR access.
+- Step 1: Signed in as a user whose role has Customers Create & Edit but not View and Manage AP/AR Data, New Customer has no Bill Invoices To field; the State/Province and Country row is followed directly by Sales Representative, with no empty gap, as in the picture → Verified (Screenshot 1)
+- Note: The automated gap check measured a larger space further down the window (between Sales Representative and the tier fields, the window's normal spacing there); the place where Bill Invoices To would sit has no gap (Screenshot 1).

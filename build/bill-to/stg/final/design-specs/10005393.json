@@ -1,0 +1,19 @@
+{
+ "item": 296910,
+ "case": "10005393",
+ "status": "hold",
+ "core": "a modern part sale invoice billed to someone else prints three boxes in one row: CUSTOMER, BILL TO, REMIT PAYMENT TO",
+ "steps": [
+  {
+   "n": 1,
+   "text": "P3-3087 shows the modern part sale invoice at Staging Lethbridge; CUSTOMER and BILL TO print as the test asks (\"BT-D-39 Customer…\" with its address and no phone; \"BT-D-39 Payer…\" with address and phone), but no REMIT PAYMENT TO box prints, because this location's Remit To is \"To this address\"",
+   "verdict": "Not judged",
+   "pic": "/tmp/claude-0/out/final-design-soft/24-design-24-·-Design-—-ho-18091-boxes-design-text-c10005393/step-1.png",
+   "banner": "modern part sale invoice at Staging Lethbridge - two boxes, no Remit Payment To"
+  }
+ ],
+ "notes": [
+  "not judged: tonight's run printed this document at \"Staging Lethbridge - 4310\", whose Remit To is \"To this address\" - and since PRD v36 S8-R5 (Chris Ward's answer to question 46, 17 Dec) such a location prints no Remit Payment To box. The test needs a location whose Remit To is another address; on 16 Dec it ran at \"Staging Heavy Duty - 9919\" (remits to Lethbridge) and passed. Re-run with BT_WORKPLACE=\"Staging Heavy Duty\" (stg/queues/e2e_stg2_extra.sh line 8), then judge."
+ ],
+ "when": "about 23:08 UTC"
+}
