@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 20:57 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Reverse keeps the AccountingHub reversal and the new invoice arrives as new.
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: Work order BT-S18-2 is back to Complete. → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "BT-S18-2 Payer" and is not locked. → Verified (Screenshot 3)
+- Step 4: The list opens. → Verified (Screenshot 4)
+- Step 5: The "Bill To" field reads "BT-S18-2 New Payer". → Verified (Screenshot 5)
+- Step 6: The Finance tab shows "Create Invoice". → Verified (Screenshot 6)
+- Step 7: The invoice is created again with the same invoice number. → Verified (Screenshot 7)
+- Step 8: AccountingHub keeps the reversal record of the first invoice, under "BT-S18-2 Payer", and shows the new invoice as a new entry under "BT-S18-2 New Payer". → Verified (Screenshot 8)
