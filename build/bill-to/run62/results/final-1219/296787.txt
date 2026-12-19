@@ -1,0 +1,11 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:59 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Long and unusual customer names stay inside the Work Order Log Details cell.
+- Step 1: Work order BT-S13-6 opens. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The list opens. → Verified (Screenshot 3)
+- Step 4: The "Bill To" field shows "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest"; if it is too long for the field, it ends in "..." and stays inside the card. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The list opens. → Verified (Screenshot 4)
+- Step 6: The "Bill To" field shows the symbols customer's name. → Verified (Screenshot 5, the screen at step 7)
+- Step 7: The two newest entries are "Bill To changed": the newer from "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest" to the symbols customer, the older from "BT-S13-6 Northern Plains Heavy Truck and Trailer Repair Services West" to "BT-S13-6NorthernPlainsHeavyTruckandTrailerRepairServicesWest", each name a link. → Verified (Screenshot 5)
+- Step 7: Every name stays inside its own Details cell: no part of it covers the next column or the row under it. → Verified (Screenshot 5)
+- Step 7: The symbols customer's name shows exactly as saved: the & " ' [less-than sign] [greater-than sign] characters appear as typed, not turned into other characters or codes. → Verified (Screenshot 5)

@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:52 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Plain Change Customer on a self-billed work order logs only the customer change.
+- Step 1: Work order BT-S13-4 opens. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "This customer". → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The Change Customer window opens. → Verified (Screenshot 2)
+- Step 4: "BT-S13-4 Branch Two" is picked. → Verified (Screenshot 3, the screen at step 5)
+- Step 5: The work order's customer is "BT-S13-4 Branch Two" and the "Bill To" field still reads "This customer". → Verified (Screenshot 3)
+- Step 6: The newest entry is the customer change entry from "BT-S13-4 Branch One" to "BT-S13-4 Branch Two". → Verified (Screenshot 4)
+- Step 6: No "Bill To changed" entry was added for this change. → Verified (Screenshot 4)

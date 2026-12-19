@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:54 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Picking the current Bill To again adds no Bill To changed entry.
+- Step 1: Work order BT-S13-8 opens. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S13-8 Payer". → Verified (Screenshot 2)
+- Step 3: The list opens and "BT-S13-8 Payer" is in it. → Verified (Screenshot 3)
+- Step 4: The "Bill To" field still reads "BT-S13-8 Payer". → Verified (Screenshot 4)
+- Step 5: The log still holds exactly one "Bill To changed" entry, from "BT-S13-8 Branch" to "BT-S13-8 Payer": step 4 added none. → Verified (Screenshot 5)
