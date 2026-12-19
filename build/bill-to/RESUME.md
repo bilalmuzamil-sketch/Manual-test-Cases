@@ -1,6 +1,7 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
 ## NOW (18 Dec 13:42 UTC)
+- 09:27 UTC 19 Dec: round 2 done, every test passed; 213 of 251 ready (38 passed without a screen, waiting for their on-screen run). Round 3 running (on screen 03,05,10,11), then round 4 via proof_more_rounds.sh. zz network check exit 1 = my launcher lacked the Staging settings (L0925 add. 21); relaunched as /tmp/claude-0/after-chain2.sh, waits for 'proof-more-rounds done'. Page refreshed: parts v13 → /_blob/c7b3a037…, tests v13 → /_blob/1190b4f2…, fixes v11 → /_blob/8751426e… (unchanged). Sign-in ends ~19 Dec 14:19 UTC (estimate).
 - 15:28 UTC page refresh: parts v7 → /_blob/845c689b…, tests v7 → /_blob/dc530662…, fixes v6 → /_blob/c6727c40… (old blobs deleted; page check passed). Ready count low by design: all readiness reset by the 13:37 shared change; repair round 1 re-proves every file.
 
 - 15:20 UTC: QA lead sent a NEW Staging sign-in (differs from the saved one; sso-only GET → 401 not_authenticated = alive). Saved to /tmp/qa-cookies/staging-sso.txt (old kept as staging-sso.prev-*.txt). Its end is not in bare values: staging-sso.expires set to an ESTIMATE 19 Dec 14:19 UTC (made ≤1 h before he sent it; fixed ~24 h life). The h4 parts finished 15:07; proof_repair round 1 started 15:07 (headed2-01 first).
