@@ -1,8 +1,9 @@
-**Blocked - Blocked at Step 1 (Screenshot 1).** Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6, 19 Dec 2026, 16:56 to 16:57 UTC.
-- **The test's starting point is used up, so steps 1 and 2 cannot be done as written: work order BT-REL-7 (S2-43591) has to be Complete and not invoiced, but the first Staging pass invoiced it on 16 Dec (INV-S2-43591, Dec 16, 2026). This is our test record, not a fault in the product.**
-- **Step 1: S2-43591 ("Test-SV-12289 BT-REL-7 Solo") is Invoiced. Its Finance tab shows invoice INV-S2-43591, dated Dec 16, 2026, and no "Create Invoice" button → Blocked (Screenshot 1)**
-- **Step 2: not done - the work order was already invoiced on 16 Dec. Nothing was changed today.**
-- Step 3: Reports → Export Reports → "Customer Invoice", Custom 12/19/2026 to 12/19/2026 → Export shows "Data exported successfully" and downloads "customer_invoice.csv" → Verified (Screenshots 2 and 3)
-- Step 4: the new file's heading row has the before file's 15 columns in the same order (InvoiceNo … ShopView Products and Services), plus one new last column "Service Customer" → Verified (Screenshot 4)
-- **Step 4: the S2-43591 row cannot be checked today: that invoice is dated 16 Dec, so it is not in an export for today. Not checked today (no picture).** On 16 Dec (first Staging pass) its two rows read "Test-SV-12289 BT-REL-7 Solo" under "Customer" and were blank under "Service Customer".
-- What is needed: a decision by the QA lead - count the 16 Dec pass for steps 1, 2 and the S2-43591 row, or run steps 1-4 again on a new self-billed work order made Complete today.
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 19 Dec 2026, 23:28–23:30 UTC.
+- What the test checks holds: after the release, the invoice CSV export has the same columns as before the release plus one new last column "Service Customer". A self-billed invoice made today reads its own customer under "Customer" and nothing under "Service Customer".
+- Step 1: work order S2-43591 (BT-REL-7 Solo), Complete, Total $73.50. Its Finance tab shows "Create Invoice" → Verified (Screenshot 1; the total $73.50 was read from the same page's text)
+- Step 2: "Create Invoice" creates invoice INV-S2-43591, dated Dec 19, 2026, and the work order reads Invoiced → Verified (Screenshots 2 and 3)
+- Step 3: Reports → Export Reports → "Customer Invoice", Custom 12/19/2026 to 12/19/2026 → Export shows "Data exported successfully" and downloads "customer_invoice.csv" → Verified (Screenshots 4 and 5)
+- Step 4: the new file's heading row has the before file's 15 columns in the same order (InvoiceNo … ShopView Products and Services), plus one new last column "Service Customer" → Verified (Screenshot 6)
+- Step 4: both S2-43591 rows (dated 12-19-2026) read "Test-SV-12289 BT-REL-7 Solo" under "Customer" and are blank under "Service Customer" → Verified (Screenshot 6)
+- Note: the starting state was restored first. The first Staging pass had invoiced S2-43591 on 16 Dec, so at 23:26 UTC that invoice was reversed (behind the screen, with the app's own reverse action), which put the work order back to Complete and not invoiced, as the test's set-up asks (Screenshot 7). Steps 1-4 were then done on screen.
+- Note: after "Create Invoice" the app opens its "New Customer Payment" window (Screenshot 2); the test does not ask for a payment.
