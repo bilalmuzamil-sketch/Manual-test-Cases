@@ -13,8 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 OUTD, LOG = sys.argv[1], sys.argv[2]; DRY = '--dry' in sys.argv
 ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
-RES = os.path.join(HERE, 'results', 'stg-1216'); os.makedirs(RES, exist_ok=True)
-PICS = '/tmp/claude-0/stg-pics'; os.makedirs(PICS, exist_ok=True)
+# 19 Dec 2026: FINAL_PASS=<tag> (e.g. final-1219) posts a final-pass result (Rule 168 TMS Evidence Run): own ledger, first line says "Final pass".
+FINAL = os.environ.get('FINAL_PASS', '')
+RES = os.path.join(HERE, 'results', FINAL or 'stg-1216'); os.makedirs(RES, exist_ok=True)
+PICS = '/tmp/claude-0/' + (FINAL + '-pics' if FINAL else 'stg-pics'); os.makedirs(PICS, exist_ok=True)
 LEDGER = os.path.join(RES, 'posted.json'); posted = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {}
 ITEM = {r['case_id']: r['run_item'] for r in csv.DictReader(open(os.path.join(ROOT, 'build/bill-to/e2e/TMS-MAPPING.csv')))}
 
@@ -94,7 +96,7 @@ for case, ds in sorted(dirs.items()):
             pics.append(out)
         sk = num[src]; note = '' if own else (f', the screen at step {later[0]}' if later else ', the screen at the end of the test')
         for e in (st[n] or ['(no expected line written for this step)']): lines.append(f'- Step {n}: {e} → Verified (Screenshot {sk}{note})')
-    body = '\n'.join([f'Passed - Staging (app.staging.shopview.com), build {build} - {when}, run by the automated test, which follows the test\'s steps and checks each expected result.',
+    body = '\n'.join([f'Passed - {"Final pass on " if FINAL else ""}Staging (app.staging.shopview.com), build {build} - {when}, run by the automated test, which follows the test\'s steps and checks each expected result.',
                       f'- What the test checks holds: {title}.'] + lines)
     open(os.path.join(RES, f'{item}.txt'), 'w').write(body + '\n')
     if DRY: print('DRY', item, case, len(pics), 'pictures'); done.append(item); continue

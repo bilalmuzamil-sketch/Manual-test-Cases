@@ -63,3 +63,33 @@ Worked example: `build/bill-to/RESUME.md`, `build/bill-to/stg/queues/README.md`,
    repository is public or that the engineer has access); a Slack draft to the engineer when asked.
 Worked example: `build/bill-to/e2e/` (README "Hand-over status", `HANDOVER-PREP.md`, `handover/PROOF.md`),
 `build/bill-to/report/automation-*.csv`, learnings L0918–L0925.
+
+---
+
+## 1a · FINAL PASS — a TMS Evidence Run repeated before the release (QA lead 19 Dec 2026: *"save the final pass method for you to use it repeatedly for the future testing suites too"*)
+
+"Final pass" = option 1 (TMS Evidence Run) once more over the WHOLE test run on the release environment, right before release.
+Every test is run again (Rule 101 — no delta), each new result is ADDED to the same TMS run (the earlier results stay in each test's
+history), and it gets **its own new status page**, built exactly like the suite's first Staging status page (Rule 163/167 style).
+
+1. **Read the run live** and compare with the last pass's list: tests added since (by anyone — name the author, Rule 38) are in
+   scope and get run; retired (Skipped) ones stay out. Bill To 19 Dec: 392 tests (387 + 5 added on 18 Dec by another author).
+2. **New status page** from the suite's first Staging page: copy `pages/staging/index.html` → `pages/final/index.html`, change
+   only the words (title "… final pass on Staging", what counts, the three parts), new Data-type artifact (`type_url` of "Data"),
+   datasets `staging` (final-pass status) + `progress` (final-pass parts). Data makers: `make_final_csv.py` (a test counts when its
+   newest result is after the final-pass start AND the comment says "Final pass" and "Staging"), `make_final_progress_csv.py`
+   (reads the final queue's status file; Part 1 automated files, Part 2 release-day checks, Part 3 other tools from
+   `/tmp/claude-0/final-part3.txt`). Refresh: `refresh_final_page.sh`; schedule per Rule 167 (Mon–Fri hourly, his time), deleted
+   when the pass ends. Give him the link at once.
+3. **Part 1 — automated tests**: `stg/final/final_queue.sh` runs every spec file with the full config, one at a time, waiting for a
+   fresh sign-in near expiry, retrying a VOID part; status in `/tmp/claude-0/final.status`.
+4. **Post the passes** per file: `FINAL_PASS=final-<mmdd> python3 run62/post_staging.py <out-dir> <log>` — pictures per step,
+   annotated; first line "Passed - Final pass on Staging … build …"; own ledger so nothing is posted twice.
+5. **Failures are judged by hand** (Rules 135/140/143/148): look at the trace and pictures, re-run once if the site misbehaved,
+   decide product fault vs test fault; a real fault gets a Failed result with pictures and a prepared ticket held for his go-ahead.
+6. **Part 2/3**: release-day checks against the saved before-values; tests not automated (QuickBooks with its own tools and a live
+   QuickBooks sign-in; portal email checks; one-off checks; newly added tests) run with the same tools as the first pass and posted
+   with the same comment shape.
+7. **End**: every test has a final-pass result; last page refresh; delete the schedule; one plain report (five tables, Rule 98)
+   with the list of anything not Passed and its ticket (Rule 159).
+Worked example: Bill To, 19 Dec 2026 — page https://claude.ai/artifact/HYeViExx4YFXRdpVyFgn4u.
