@@ -1,0 +1,5 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:07 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Reverse on a paid self-billed invoice shows the paid warning and Open Payments.
+- Step 1: The invoice shows Balance $0.00 ($100.00 − $100.00). → Verified (Screenshot 1)
+- Step 2: A "Warning" window opens reading "This invoice has been paid, please delete payment before reversing.", word for word, with the buttons "Open Payments" and "Close" side by side, written as on production today (QA lead decision, 11 Dec 2026: the PRD's "in capitals, as it does today" is met by today's look). → Verified (Screenshot 2)
+- Step 3: The Payments tab of "BT-S11-7 Solo" opens and lists the $100.00 payment. → Verified (Screenshot 3)

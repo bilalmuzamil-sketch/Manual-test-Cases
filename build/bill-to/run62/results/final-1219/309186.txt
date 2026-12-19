@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:20 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Without AP/AR access the deposit reverse warning offers only Close.
+- Step 1: The invoice shows Balance $70.00 ($100.00 − $30.00). → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: A "Warning" window opens reading "This invoice has a deposit from BT-S11-11 Payer applied. Reverse the payment that applied it before reversing." → Verified (Screenshot 1, the screen at the end of the test)
+- Step 2: Its only button is "CLOSE": there is no "OPEN PAYMENTS" button and no "OPEN DEPOSITS" button. → Verified (Screenshot 1, the screen at the end of the test)
+- Step 3: The window closes; the invoice is still listed and work order BT-S11-11 is still Invoiced. → Verified (Screenshot 1, the screen at the end of the test)

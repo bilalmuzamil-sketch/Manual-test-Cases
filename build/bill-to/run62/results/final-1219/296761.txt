@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 19:04 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Reverse removes the invoice and reopens the work order to Complete.
+- Step 1: Work order BT-S11-1-2's invoice is listed. → Verified (Screenshot 1)
+- Step 2: The Finance tab shows work order BT-S11-1-1's invoice. → Verified (Screenshot 2, the screen at step 6)
+- Step 3: The invoice is removed (answer yes if a confirmation shows), work order BT-S11-1-1's status is Complete and "Create Invoice" shows on the Finance tab. → Verified (Screenshot 2, the screen at step 6)
+- Step 4: The Finance tab shows work order BT-S11-1-2's invoice. → Verified (Screenshot 2, the screen at step 6)
+- Step 5: The invoice is removed, work order BT-S11-1-2's status is Complete and "Create Invoice" shows on the Finance tab, the same result as for work order BT-S11-1-1. → Verified (Screenshot 2, the screen at step 6)
+- Step 6: The "Bill To" field still reads "BT-S11-1 Payer". → Verified (Screenshot 2)
+- Step 7: Work order BT-S11-1-2's invoice is no longer listed. → Verified (Screenshot 3)
