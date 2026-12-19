@@ -147,3 +147,6 @@ Also partly open (method found, but a re-run is not written down): **309188** (p
 - Its record S2-43587 (invoiced 9 Dec, before the release) was reversed and re-invoiced in the first pass, so it no longer exists in the needed state.
 - Rung "change the data": find another work order at "Staging Heavy Duty - 9919" invoiced BEFORE Bill To reached Staging (16 Dec), unpaid, its customer billing itself; run the same steps on it with a new customer to change to; the result names the substitute record and says why (Expected unchanged, Rule 114). Needs a Staging API read, so it runs at a break (one sign-in at a time).
 - Only if no such pre-release invoice exists: put it to the QA lead (keep the 17 Dec Staging pass, or leave it unrun), with that as the evidence.
+
+## 6. Portal refund / card-reader tests (found 19 Dec in the final pass: skipped in section 15 without their switches)
+587675 (10006520), 614204 (10006526), 614205 (10006527), 614206 (10006528): run as queue e2e_stg22.sh did — `BT_NEW1216=1 BT_EV1216=<dir> BT_MAILBASE="$(cat /tmp/claude-0/mailbase)"`, source portal-stg-run.env, `tests/15-customer-portal.spec.ts --grep "@c10006520|@c10006526|@c10006527|@c10006528"`, Staging Lethbridge; then read the emails in the mailbox (Gmail connector) and judge by hand. 10000845 (section 16) needs `BT_NOQB_LOCATION="Staging Lethbridge"` (e2e_stg2_extra.sh).

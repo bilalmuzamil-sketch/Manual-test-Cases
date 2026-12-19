@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:20 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A deposit link paid after the Bill To changed is refused and records nothing.
+- Step 1: The Finance tab shows no deposit. → Verified (Screenshot 1, the screen at step 2)
+- Step 2: A $25.00 deposit link is made while "BT-S16-4 Payer" is the Bill To. → Verified (Screenshot 1)
+- Step 3: The "Bill To" field reads "BT-S16-4 Payer". → Verified (Screenshot 2)
+- Step 4: The list opens: the field is not locked, because no deposit is held. → Verified (Screenshot 3, the screen at step 6)
+- Step 5: The "Bill To" field reads "BT-S16-4 New Payer". → Verified (Screenshot 3, the screen at step 6)
+- Step 6: The portal payment page for $25.00 opens. → Verified (Screenshot 3)
+- Step 7: The payment is refused with "This work order is now billed to another customer. Contact the shop." and no payment confirmation shows. → Verified (Screenshot 4)
+- Step 8: No $25.00 deposit is listed on work order BT-S16-4's Finance tab. → Verified (Screenshot 5, the screen at the end of the test)

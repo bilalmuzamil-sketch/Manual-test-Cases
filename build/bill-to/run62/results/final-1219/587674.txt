@@ -1,0 +1,5 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:18 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Portal invoice hides deposit reference and memo from all; admins see them.
+- Step 1: The invoice shows the $20.00 deposit, but its reference number "CHK-1611" and memo "ZZ deposit memo 1611" are not shown anywhere on the invoice. → Verified (Screenshot 1)
+- Step 2: The invoice is shown read-only, and the reference number "CHK-1611" and memo "ZZ deposit memo 1611" are not shown anywhere on it. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: The deposit's own page shows both the reference number "CHK-1611" and the memo "ZZ deposit memo 1611". Source: Bill To PRD v33 (Confluence page 1003585538, 14 Dec 2026), S16-R2a: "On a deposit, the customer's portal contacts see the amount, date, method and status. On the portal invoice no one sees a deposit's reference number or memo; portal admins see both on the deposit's own page." → Verified (Screenshot 2)
