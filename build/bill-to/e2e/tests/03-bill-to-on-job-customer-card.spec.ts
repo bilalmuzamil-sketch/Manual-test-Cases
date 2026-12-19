@@ -324,7 +324,10 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
   });
   test('10000686 · Long and unusual Bill To names stay inside the card and the list @c10000686', async ({ s, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const Sh = nm('BT-S3-19 Shop'), L = nm('BT-S3-19 Northern Plains Heavy Truck and Trailer Repair Services West'), U = `BT-S3-19-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, O = nm(`BT-S3-19 Odd & ' " < >`);
+    // 19 Dec 2026 (hand-over proof headed3-03): typing "BT-S3-19" listed earlier runs' "BT-S3-19 …" customers first and today's long names were not
+    // among the rows the list draws (L0925). tok: a word only today's three names share, first so a search on the start or any part finds it.
+    const tok = 'q' + Date.now().toString(36);
+    const Sh = nm('BT-S3-19 Shop'), L = nm(`${tok} BT-S3-19 Northern Plains Heavy Truck and Trailer Repair Services West`), U = `${tok}-BT-S3-19-NorthernPlainsHeavyTruckandTrailerRepairServicesWest${nm('').trim()}`, O = nm(`${tok} BT-S3-19 Odd & ' " < >`);
     const sh = await customer(s, Sh); const ids = [await customer(s, L), await customer(s, U), await customer(s, O)]; const J: { id: string; number: string }[] = [];
     for (const p of ids) { const w = await workOrder(s, sh, `BT-S3-19 Unit ${J.length + 1}`); await billTo(s, w.id, p); await fixedLine(s, w.id, '100.00'); J.push(w); }
     const cutInside = async (q: Page) => BT(q).evaluate((e) => { const card = e.closest('.q-card') as HTMLElement; const els = [e as HTMLElement, ...Array.from(e.querySelectorAll('*')) as HTMLElement[]];
@@ -338,7 +341,9 @@ test.describe('03 · Bill To on the work order and part sale Customer card', () 
     const pos = async () => ({ card: await card(page).locator('label').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().top))), heads: await page.locator('main thead th:visible').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().left))) });
     const before = await pos(); await stepShot(page, 7);                                                                                                                // step 7
     await BT(page).click(); await page.waitForTimeout(1800); await BT(page).locator('input').fill('BT-S3-19'); await page.waitForTimeout(2800); await stepShot(page, 8);   // step 8
-    const its = page.locator('.q-menu:visible .q-item'); for (const n of [L, U, O]) await expect(its.filter({ hasText: n }).first()).toBeVisible();
+    const its = page.locator('.q-menu:visible .q-item');
+    if (!(await Promise.all([L, U, O].map((n) => its.filter({ hasText: n }).count()))).every((c) => c > 0)) { console.log(`step 8: today's names not in the first matches — typing their shared word ${tok}`); await BT(page).locator('input').fill(tok); await page.waitForTimeout(2800); await stepShot(page, 8); }
+    for (const n of [L, U, O]) await expect(its.filter({ hasText: n }).first()).toBeVisible();
     expect(await overflowing(its, page.locator('.q-menu:visible').last()), 'each name inside its own row').toEqual([]); expect(await pos(), 'card rows and table headings unchanged').toEqual(before);
     await page.mouse.click(1300, 120); await page.waitForTimeout(1500); await expect(page.locator('.q-menu:visible')).toHaveCount(0); await expect(BT(page)).toContainText(O); expect(await pos()).toEqual(before); await stepShot(page, 9);   // step 9
     const { ctx, q } = await phone(s); await stepShot(page, 10);                                                                                                         // steps 10–14
