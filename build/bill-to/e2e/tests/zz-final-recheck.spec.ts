@@ -29,7 +29,7 @@ const OUT = process.env.BT_EVDIR ? process.env.BT_EVDIR + '/final-recheck-650' :
 async function shows(page: Page) { return (await a2input(page).count()) ? await a2input(page).inputValue() : '(no Address 2 box)'; }
 for (const way of ['straight-away', 'after-10s', 'after-reload']) {
   test(`recheck 10000650 · reopen ${way}`, async ({ s, page }) => {
-    const c = await customer(s, nm('BT-F2-5 Addressed'), null, { address_2: 'BT-F2-5 Unit 7' });
+    const c = await customer(s, nm(`BT-F2-5 Addressed ${way}`), null, { address_2: 'BT-F2-5 Unit 7' });
     await openEdit(page, c); await expect(a2input(page)).toHaveValue('BT-F2-5 Unit 7');                     // positive control
     await xBtn(page).click(); await expect(a2input(page)).toHaveCount(0);
     await dlg(page).getByRole('button', { name: /^save$/i }).click(); await expect(page.locator('.q-dialog:visible')).toHaveCount(0);
