@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:46 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: New Work Order's over-limit prompt names a default Bill To over its limit.
+- Step 1: The New Work Order window opens. → Verified (Screenshot 1)
+- Step 2: "BT-S7-11 Branch" is picked. → Verified (Screenshot 2)
+- Step 3: The asset is picked. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: A confirmation reads "Are you sure you want to open a new work order? The Bill To customer, BT-S7-11 Over Payer, is over their credit limit.", although "BT-S7-11 Branch" owes nothing. → Verified (Screenshot 3)
+- Step 5: The confirmation closes and no work order is created for "BT-S7-11 Branch". → Verified (Screenshot 4)

@@ -1,0 +1,9 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:41 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Once invoiced, a payer on Credit Hold shows no Credit Hold banner.
+- Step 1: The customer page of "BT-S7-19 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2, the screen at step 5)
+- Step 3: Credit Terms shows Credit Hold. → Verified (Screenshot 2, the screen at step 5)
+- Step 4: The window closes and the payer is saved on Credit Hold. → Verified (Screenshot 2, the screen at step 5)
+- Step 5: Work order BT-S7-19-3 shows the banner "Cannot invoice. The Bill To customer, BT-S7-19 Payer, is on Credit Hold". → Verified (Screenshot 2)
+- Step 6: Work order BT-S7-19-1 shows status Invoiced and no Credit Hold banner. Source: Bill To PRD v30 (Confluence page 1003585538), S7-N4: "Once invoiced, no Credit Hold banner shows, as today." Chris Ward, Bill To question sheet, question 43, 10 Dec 2026: "Your two tests should check that no banner appears." → Verified (Screenshot 3)
+- Step 6: No banner starting "Cannot invoice. The Bill To customer" and no "Change Bill To" button show on it. → Verified (Screenshot 3)

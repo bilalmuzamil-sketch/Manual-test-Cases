@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:48 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: New Work Order's over-limit prompt names only the customer with no default.
+- Step 1: The New Work Order window opens. → Verified (Screenshot 1)
+- Step 2: "BT-S7-36 Self Over" is picked. → Verified (Screenshot 2)
+- Step 3: The asset is picked. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: A confirmation reads "Are you sure you want to open a new work order? This customer is over their credit limit." → Verified (Screenshot 3)
+- Step 4: Its text does not contain "The Bill To customer". → Verified (Screenshot 3)
+- Step 5: The confirmation closes and no work order is created for "BT-S7-36 Self Over". → Verified (Screenshot 4)

@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:56 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A self-billed customer on Credit Hold is refused an invoice with its own message.
+- Step 1: "Create Invoice" is enabled and no Credit Hold banner shows. → Verified (Screenshot 1)
+- Step 2: The customer page of "BT-REL-4 Solo" opens. → Verified (Screenshot 2)
+- Step 3: The Edit Customer window opens. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: Credit Terms reads Credit Hold. → Verified (Screenshot 3)
+- Step 5: The window closes and the customer page shows the Credit Hold term. → Verified (Screenshot 4, the screen at step 6)
+- Step 6: The first tab still shows "Create Invoice" enabled and no Credit Hold banner. → Verified (Screenshot 4)
+- Step 7: Invoicing is refused with "Cannot invoice this customer. Customer is on Credit Hold" and no invoice is created. → Verified (Screenshot 5)
+- Step 8: The work order shows "This customer is on Credit Hold!" and is still Complete with no invoice. No "Change Bill To" button shows. → Verified (Screenshot 6)

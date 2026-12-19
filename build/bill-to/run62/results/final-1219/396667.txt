@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:47 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: No Credit Hold prompt when only the customer is on hold, not its default.
+- Step 1: The New Work Order window opens. → Verified (Screenshot 1)
+- Step 2: "BT-S7-35 Held Branch" is picked. → Verified (Screenshot 2)
+- Step 3: The asset is picked. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: No Credit Hold confirmation shows, although "BT-S7-35 Held Branch" is on Credit Hold. → Verified (Screenshot 3)
+- Step 4: The new work order opens for "BT-S7-35 Held Branch". → Verified (Screenshot 3)
+- Step 5: The "Bill To" field reads "BT-S7-35 Good Payer", the saved default the prompt checked. → Verified (Screenshot 4, the screen at the end of the test)

@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:58 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Putting a payer on Credit Hold in Edit Customer shows no warning.
+- Step 1: The customer page of "BT-S7-30 Payer" opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2, the screen at step 3)
+- Step 3: Credit Terms shows Credit Hold. → Verified (Screenshot 2)
+- Step 4: The window closes and the payer is saved on Credit Hold. → Verified (Screenshot 3)
+- Step 4: No warning, confirmation or message about work orders billed to "BT-S7-30 Payer" shows. → Verified (Screenshot 3)
+- Step 5: Work order BT-S7-30 shows the banner "Cannot invoice. The Bill To customer, BT-S7-30 Payer, is on Credit Hold" with a "Change Bill To" button, so the hold took effect. → Verified (Screenshot 4)

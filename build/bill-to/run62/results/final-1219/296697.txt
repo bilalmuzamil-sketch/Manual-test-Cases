@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:36 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Change Bill To opens the Bill To list, and picking the customer clears the hold.
+- Step 1: The banner reads "Cannot invoice. The Bill To customer, BT-S7-13 Payer, is on Credit Hold", with "Change Bill To". → Verified (Screenshot 1)
+- Step 2: The page scrolls to the Customer card; the "Bill To" field is focused and its list is open. → Verified (Screenshot 2)
+- Step 2: The list shows "BT-S7-13 Branch (this customer)" first, and "BT-S7-13 Payer" highlighted as the current pick. → Verified (Screenshot 2)
+- Step 3: "Bill To" reads "This customer", and the Credit Hold banner and the "Credit Hold" badge are gone. → Verified (Screenshot 3)
+- Step 4: "Create Invoice" is enabled. → Verified (Screenshot 4)

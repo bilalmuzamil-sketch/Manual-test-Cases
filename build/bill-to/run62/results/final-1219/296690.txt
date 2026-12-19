@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:29 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Changing the Bill To does not change the work order's total.
+- Step 1: Work order BT-S7-5 opens for "BT-S7-5 Branch". → Verified (Screenshot 1)
+- Step 2: The estimate shows Parts $100.00, tax $5.00 (5% of $100.00) and Total $105.00 ($100.00 + $5.00). → Verified (Screenshot 2)
+- Step 3: The "Bill To" field reads "This customer". → Verified (Screenshot 3)
+- Step 4: "Bill To" reads "BT-S7-5 Payer". → Verified (Screenshot 4)
+- Step 5: The estimate still shows Parts $100.00, tax $5.00 and Total $105.00 ($100.00 + $5.00): the tax follows "BT-S7-5 Branch", not the payer. → Verified (Screenshot 5)

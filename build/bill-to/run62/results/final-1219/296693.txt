@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-cf3022c - 19 Dec 2026, 17:33 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: The Over Limit badge measures the payer, and invoicing adds no warning.
+- Step 1: Work order BT-S7-8-2's header shows no "Over Limit" badge. → Verified (Screenshot 1)
+- Step 2: Work order BT-S7-8-1's header shows an "Over Limit" badge: "BT-S7-8 Payer" owes $600.00, over its $500.00 limit. → Verified (Screenshot 2)
+- Step 3: The Finance tab shows "Create Invoice". → Verified (Screenshot 3)
+- Step 4: The invoice is created and listed on the Finance tab with no over-limit warning or window on the way. → Verified (Screenshot 4)
