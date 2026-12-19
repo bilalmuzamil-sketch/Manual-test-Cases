@@ -109,7 +109,7 @@ These entries carry a QA-lead ruling or a method lesson but were filed with the 
 - **Schedule / WO board / tech view:** L0304, L0330, L0390, L0457, L0467, L0469, L0492, L0495, L0508, L0559, L0590
 - **Global search:** L0301
 - **Invoice design / UI layout:** L0706
-- **TestRail / TMS:** L0010, L0011, L0012, L0025, L0028, L0034, L0037, L0138, L0237, L0302, L0305, L0321, L0331, L0411, L0446, L0447, L0452, L0475, L0476, L0486, L0488, L0489, L0561, L0563, L0601, L0755, L0762, L0764, L0797
+- **TestRail / TMS:** L0010, L0011, L0012, L0025, L0028, L0034, L0037, L0138, L0237, L0302, L0305, L0321, L0331, L0411, L0446, L0447, L0452, L0475, L0476, L0486, L0488, L0489, L0561, L0563, L0601, L0755, L0762, L0764, L0797, L0926
 - **Jira and tickets:** L0130, L0306, L0380, L0445, L0575, L0633, L0732, L0734, L0747, L0751, L0827, L0837, L0839, L0862, L0887
 - **Playwright / automation harness and queues:** L0017, L0018, L0023, L0032, L0033
 - **Slack / Gmail / communication rules:** L0137, L0184, L0523, L0863

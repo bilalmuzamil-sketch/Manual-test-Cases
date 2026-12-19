@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §J. TestRail API · playbook "§W — WRITING A PASS'S RESULTS INTO A TESTRAIL RUN" · build/skills/09-TEST-EXECUTION.md · build/testing-tools/push_results_to_run.py · Rules 113, 122, 123, 130, 132, 133, 135, 148, 158
 
-## Facts (68)
+## Facts (69)
 
+- Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time · Lesson: a run's launcher scripts are evidence of HOW it was done — commit them when the run ends, not only the results. (L0926 · 2026-12-19)
 - Shared sign-in remembers list filters; retest of fixed tickets; one ticket prefix · Some runners carry hard-coded "bad"/"good" mark captions from the first run (e.g. s01a 296610 "sits above Sales Representative"): on a re-run, re-read every caption before annotating — a stale caption contradicts the picture. (L0813 · 2026-12-10)
 - Rule 133 in TMS: the prefix sweep tool, and "a mentioned ticket is not the ticket" · Tool: python3 build/testing-tools/tms_prefix_sweep.py --run <N> [--dry-run]. (L0797 · 2026-12-10)
 - QA lead approved the result-comment format ("Perfect") — template in build/skills/RESULT-COMMENT-FORMAT.md; C723990 posted with it (L0764 · 2026-12-09)

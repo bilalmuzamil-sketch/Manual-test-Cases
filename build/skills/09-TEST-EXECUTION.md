@@ -1,5 +1,7 @@
 # 09 · TEST-EXECUTION — execute the cases against a build and record honest results
 
+> **🛑 RULE 168 (QA lead 2026-12-19) — BEFORE TESTING ANY TMS TEST RUN, ASK WHICH WAY:** **TMS Evidence Run** (this skill: every test run and judged, results + screenshots into the run) or **Automation Hand-over Build** (Playwright scripts proved steady headless + headed for the QA automation engineer). Option text and both procedures: [`../TESTING-MODES.md`](../TESTING-MODES.md).
+
 > **🔴 READ [`00-COMMON-CORE.md`](00-COMMON-CORE.md) FIRST.** Non-negotiable from it: the honesty bar ·
 > **§16.0 finality (the branches are NOT final)** · the TestRail write discipline · **§4.1 union-only
 > run sync** · §11.4 what a blocker actually blocks · secrets.

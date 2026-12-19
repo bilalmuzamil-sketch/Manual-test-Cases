@@ -1,5 +1,7 @@
 # SKILL 16 — TEST EXECUTION & DEFECT REPORTING lane · **ROUTER**
 
+> **🛑 RULE 168 (QA lead 2026-12-19) — BEFORE TESTING ANY TMS TEST RUN, ASK WHICH WAY:** **TMS Evidence Run** (this skill: every test run and judged, results + screenshots into the run) or **Automation Hand-over Build** (Playwright scripts proved steady headless + headed for the QA automation engineer). Option text and both procedures: [`../TESTING-MODES.md`](../TESTING-MODES.md).
+
 > **🔴 THIS FILE IS A ROUTER, NOT A SOURCE OF TRUTH.** It holds **no procedure**. The canonical
 > procedure lives in the files listed in §2, and it is maintained **there only**. Created
 > **2026-08-26** as a router from the outset, so it cannot acquire a second copy of anything: the
