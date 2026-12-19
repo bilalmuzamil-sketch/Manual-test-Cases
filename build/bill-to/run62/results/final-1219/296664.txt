@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 16:43 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An invoiced work order that also holds a deposit shows the Invoiced message.
+- Step 1: Work order BT-S5-16 opens with status Invoiced. → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S5-16 Payer" and is read-only. → Verified (Screenshot 2)
+- Step 3: The tooltip reads "Invoiced. Reverse the invoice to change who's billed." and not the deposit message. → Verified (Screenshot 3)
+- Step 4: The error toast shows "Invoiced. Reverse the invoice to change who's billed." with "Go To Invoice" and "Close", and no "Open Deposits" button. → Verified (Screenshot 4)

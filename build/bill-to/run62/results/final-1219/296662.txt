@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 16:41 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A Bill To change after invoicing in another tab is refused and the field locks.
+- Step 1: The "Bill To" field reads "BT-S5-14 Payer". → Verified (Screenshot 1)
+- Step 2: The second tab shows work order BT-S5-14. → Verified (Screenshot 2)
+- Step 3: The Finance tab shows "Create Invoice". → Verified (Screenshot 3)
+- Step 4: The invoice is created and work order BT-S5-14's status is Invoiced. → Verified (Screenshot 4, the screen at step 5)
+- Step 5: The first tab still shows the "Bill To" field as it was. → Verified (Screenshot 4)
+- Step 6: The Bill To list opens, because the first tab has not refreshed. → Verified (Screenshot 5)
+- Step 7: The change is refused with an error toast "Invoiced. Reverse the invoice to change who's billed." with "Go To Invoice" and "Close", and the field refreshes to its locked state, still reading "BT-S5-14 Payer". → Verified (Screenshot 6)
+- Step 8: The tooltip reads "Invoiced. Reverse the invoice to change who's billed." → Verified (Screenshot 7)

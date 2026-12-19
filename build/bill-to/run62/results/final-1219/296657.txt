@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-1fe21f6 - 19 Dec 2026, 16:36 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: A held deposit locks the Bill To and Open Deposits opens the payer's Deposits.
+- Step 1: Work order BT-S5-4 opens for "BT-S5-4 Customer". → Verified (Screenshot 1)
+- Step 2: The "Bill To" field reads "BT-S5-4 Payer" and is read-only. The Change Customer button (the two arrows at the top right of the Customer card) is still shown and enabled. → Verified (Screenshot 2)
+- Step 3: The tooltip reads "This work order has a $10.00 deposit from BT-S5-4 Payer. Reverse it, change the Bill To, then take the deposit again under the new Bill To." → Verified (Screenshot 3)
+- Step 4: An error toast shows the same words with an "Open Deposits" button. No customer list opens. → Verified (Screenshot 4)
+- Step 4: The toast has two buttons: "Open Deposits" and "Close". → Verified (Screenshot 4)
+- Step 5: The toast fades away by itself after 10 seconds. → Verified (Screenshot 5)
+- Step 6: The same toast shows again. → Verified (Screenshot 6)
+- Step 7: The Deposits tab of "BT-S5-4 Payer" opens and lists the $10.00 deposit. → Verified (Screenshot 7)
