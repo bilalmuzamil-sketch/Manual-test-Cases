@@ -1,0 +1,6 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-4475853 - 19 Dec 2026, 17:17 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: With a deposit held, Change Customer to an internal customer is refused.
+- Step 1: The work order opens for "BT-S6-30 Old" and the Customer card's "Bill To" reads "BT-S6-30 Payer". → Verified (Screenshot 1)
+- Step 2: The Change Customer window opens. → Verified (Screenshot 2)
+- Step 3: "BT-S6-30 Internal" is picked. → Verified (Screenshot 3, the screen at step 4)
+- Step 4: The change is refused with an error message: the Customer card still shows "BT-S6-30 Old" as the customer and "Bill To" still reads "BT-S6-30 Payer". Source: Bill To PRD v32 (Confluence page 1003585538, 11 Dec 2026), S6-R3: "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable." → Verified (Screenshot 3)
