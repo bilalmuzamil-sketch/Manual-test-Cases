@@ -30,6 +30,16 @@ const row = (page: Page, num: string) => page.locator('main tbody tr:visible').f
 async function cell(page: Page, num: string, header: string) { const h = await heads(page); const i = h.findIndex((x) => x === header); if (i < 0) return null; return norm(await row(page, num).locator('td').nth(i).innerText()); }
 async function tick(page: Page, num: string) { const r = row(page, num); await r.hover().catch(() => {}); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1200); }
 const newPayment = (page: Page) => page.locator('button:visible').filter({ hasText: /New Payment/i }).first();
+/** 19 Dec 2026 (proof headed3-10, 10000780): Staging can answer "could not load" as New Payment is clicked; the page guard then reloads the page,
+ *  which drops the ticked invoices and the payment window. Click New Payment; if the window has not opened listing every invoice in `nums`, rebuild
+ *  the screen with `redo` (the ticks) and click ONCE more. A second miss returns the window as it is, so the test's own checks fail it. */
+async function payWindow(page: Page, nums: string[], redo: () => Promise<void>) {
+  for (let a = 0; ; a++) {
+    await newPayment(page).click(); await page.waitForTimeout(3000); const d = dlg(page);
+    if (a >= 1 || (await Promise.all(nums.map((n) => d.getByText(n).count()))).every((c) => c > 0)) return d;
+    console.log(`New Payment: the window did not open with ${nums.join(', ')} (the page was reloaded?) — rebuilding the screen and clicking once more`); await redo();
+  }
+}
 async function pickMethod(page: Page, d: ReturnType<typeof dlg>) { await d.locator('input[aria-label="Payment method"]').click({ force: true }); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: /Cash/i }).first().click().catch(async () => page.locator('.q-menu:visible .q-item').first().click()); await page.waitForTimeout(800); }
 const submitPayment = (d: ReturnType<typeof dlg>) => d.locator('button').filter({ hasText: /^\s*(Make Payment|Submit|Save|Record|Create|Pay)/i }).last().click();
 
@@ -72,7 +82,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     const J1 = await invoicedFor(s, a, p, '120.00'), J2 = await invoicedFor(s, bv, p, '80.50');
     await tab(page, p, 'Invoices'); expect(await cell(page, J1.number, 'Customer')).toBe(A); expect(await cell(page, J2.number, 'Customer')).toBe(Bv); await stepShot(page, 1);   // step 1
     await tick(page, J1.number); await tick(page, J2.number); await expect(newPayment(page)).toBeEnabled(); await stepShot(page, 2);                                     // steps 2–3
-    await newPayment(page).click(); await page.waitForTimeout(3000); const d = dlg(page); await stepShot(page, 4);                                                     // step 4
+    const d = await payWindow(page, [J1.number, J2.number], async () => { await tab(page, p, 'Invoices'); await tick(page, J1.number); await tick(page, J2.number); }); await stepShot(page, 4);                                                     // step 4
     await expect(d).toContainText(J1.number); await expect(d).toContainText(J2.number); await expect(d).toContainText('$200.50');
     await pickMethod(page, d); await stepShot(page, 5);                                                                                                                 // step 5
     await submitPayment(d); await page.waitForTimeout(5000); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed|cannot/i); await stepShot(page, 6);   // step 6
@@ -83,15 +93,8 @@ test.describe('10 · Receivables follow the Bill To', () => {
   test('10000780 · Paying an invoice that moved to another payer is refused with an error toast @c10000780', async ({ s, page }) => {
     const B = nm('BT-S10-5 Branch'), P = nm('BT-S10-5 Payer'), NP = nm('BT-S10-5 New Payer'); const b = await exemptCustomer(s, B); const p = await customer(s, P); const np = await customer(s, NP);
     const J = await invoicedFor(s, b, p, '210.00');
-    // 19 Dec 2026 (proof headed3-10): Staging answered "could not load" as New Payment was clicked; the page guard reloaded the page, which drops
-    // the ticked invoice and the payment window. If the window has not opened with the invoice, steps 1–2 are done ONCE more; a second miss fails.
-    for (let a = 0; ; a++) {
-      await tab(page, p, 'Invoices'); await tick(page, J.number); await stepShot(page, 1);                                                                             // step 1
-      await newPayment(page).click(); await page.waitForTimeout(3000);
-      if (a >= 1 || await dlg(page).getByText(J.number).count()) break;
-      console.log('step 2: the payment window did not open with the invoice (the page was reloaded) — doing steps 1–2 once more');
-    }
-    const d = dlg(page); await expect(d).toContainText(J.number); await expect(d).toContainText('$210.00'); await stepShot(page, 2);   // step 2
+    await tab(page, p, 'Invoices'); await tick(page, J.number); await stepShot(page, 1);                                                                               // step 1
+    const d = await payWindow(page, [J.number], async () => { await tab(page, p, 'Invoices'); await tick(page, J.number); }); await expect(d).toContainText(J.number); await expect(d).toContainText('$210.00'); await stepShot(page, 2);   // step 2
     const t2 = await page.context().newPage(); await openFinance(t2, J.id); await expect(t2.locator('main').getByText(/Invoice:/).first()).toBeVisible({ timeout: 60_000 }); await stepShot(page, 3);   // wait for the invoice before its menu (see 05 10005317)                                                                   // step 3: Reverse in the second tab
     const kb = t2.locator('main i').filter({ hasText: /^more_vert$/ }); for (let i = 0; i < await kb.count(); i++) { await kb.nth(i).click(); await t2.waitForTimeout(1200); const it = t2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); break; } await t2.keyboard.press('Escape'); }
     await dlg(t2).locator('button', { hasText: /^\s*Reverse\s*$/ }).last().click().catch(() => {}); await t2.waitForTimeout(5000); expect((await view(s, J.id)).status).toMatch(/complete/i);
@@ -157,7 +160,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
       expect((await view(s, J.id)).display_number, 'same invoice number').toBe(J.number);
       await openFinance(page, J.id); const { items } = await printPdf(page); expect(blockOf(items, 'b')).toContain(billed ? P2 : N); await stepShot(page, 8);           // step 8
       if (billed) expect(blockOf(items, 'c')).toContain(N); else expect(items.some((i) => /^customer$/i.test(i.str.trim())), 'no Customer block (bills itself)').toBeFalsy();
-      await openFinance(page, J.id); await newPayment(page).click(); await page.waitForTimeout(3000); const pd = dlg(page); await pickMethod(page, pd); await stepShot(page, 9);   // step 9
+      await openFinance(page, J.id); const pd = await payWindow(page, [J.number], () => openFinance(page, J.id)); await pickMethod(page, pd); await stepShot(page, 9);   // step 9
       await submitPayment(pd); await page.waitForTimeout(5000); expect(norm((await page.locator('.q-notification:visible').allInnerTexts()).join(' '))).not.toMatch(/error|failed|cannot/i);
       expect(Number((await view(s, J.id)).invoice_balance), 'Balance $0.00').toBe(0);
       await tab(page, payTo, 'Payments'); await expect(page.locator('main tbody tr:visible').filter({ hasText: '$100.00' }).first(), 'the $100.00 payment is listed').toBeVisible(); await stepShot(page, 10);   // step 10
@@ -227,7 +230,7 @@ test.describe('10 · Receivables follow the Bill To', () => {
     await tog.click(); await page.waitForTimeout(3500); const r2 = rows.filter({ hasText: J2.number }).first(); await expect(r2).toContainText(Y); await stepShot(page, 2);   // step 2: the symbols as typed
     expect(await overflowing(r2.locator('td'))).toEqual([]); expect(await xs(), 'no header moved').toEqual(x0);
     await tog.click(); await page.waitForTimeout(3500); expect(await heads(page)).toContain('Customer'); expect(await xs()).toEqual(x0); await stepShot(page, 3);      // step 3
-    await tick(page, J1.number); await newPayment(page).click(); await page.waitForTimeout(3000); const pd = dlg(page); await expect(pd).toContainText(J1.number); await stepShot(page, 4);   // steps 4–5
+    await tick(page, J1.number); const pd = await payWindow(page, [J1.number], async () => { await reloadPage(page); await tick(page, J1.number); }); await expect(pd).toContainText(J1.number); await stepShot(page, 4);   // steps 4–5
     await tab2.bringToFront(); await openFinance(tab2, J1.id); const kb = tab2.locator('main i').filter({ hasText: /^more_vert$/ }); let found = false; await stepShot(page, 6);   // step 6
     for (let i = 0; i < await kb.count() && !found; i++) { await kb.nth(i).click(); await tab2.waitForTimeout(1200); const it = tab2.locator('.q-menu:visible .q-item').filter({ hasText: /^\s*Reverse\s*$/ }); if (await it.count()) { await it.click(); found = true; } else await tab2.keyboard.press('Escape'); }
     expect(found).toBeTruthy(); const cd = tab2.locator('.q-dialog:visible').last(); await cd.locator('button', { hasText: /^\s*(Reverse|Yes|Confirm)\s*$/i }).last().click(); await tab2.waitForTimeout(5000); expect((await view(s, J1.id)).status).toMatch(/complete/i);
