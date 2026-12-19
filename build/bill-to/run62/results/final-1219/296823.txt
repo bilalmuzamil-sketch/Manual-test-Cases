@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:02 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An estimate and invoice billed to a payer use the payer's IBS account and batch.
+- Step 1: Work order BT-S19-1 opens, Complete. → Verified (Screenshot 1, the screen at step 2)
+- Step 2: The remit-to on the estimate is the remit-to of "BT-S19-1 Payer"'s IBS account, not that of "BT-S19-1 Branch". → Verified (Screenshot 1)
+- Step 3: The Finance tab shows "Create Invoice". → Verified (Screenshot 2)
+- Step 4: The invoice is created and its invoice number shows on the Finance tab. → Verified (Screenshot 3, the screen at step 5)
+- Step 5: The "Bill To" block shows "BT-S19-1 Payer (IBS#: N)", where N is the payer's IBS number noted in the preconditions. The IBS number of "BT-S19-1 Branch" appears nowhere on the document. → Verified (Screenshot 3)
+- Step 5: The remit-to on the invoice is the remit-to of "BT-S19-1 Payer"'s IBS account, the same as on the estimate in step 2. → Verified (Screenshot 3)
+- Step 6: Find the invoice number from step 4. → Verified (Screenshot 4)
+- Step 6: The invoice is in the batch under "BT-S19-1 Payer"'s IBS number, not under the IBS number of "BT-S19-1 Branch". → Verified (Screenshot 4)

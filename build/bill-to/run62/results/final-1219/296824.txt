@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 21:05 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: An invoice to a payer without IBS skips IBS, even if the customer has IBS.
+- Step 1: Work order BT-S19-2 opens, Complete. → Verified (Screenshot 1, the screen at step 2)
+- Step 2: The Finance tab shows "Create Invoice". → Verified (Screenshot 1)
+- Step 3: The invoice is created and its invoice number shows on the Finance tab. → Verified (Screenshot 2, the screen at step 4)
+- Step 4: The "Bill To" block shows "BT-S19-2 Payer" with no (IBS#: ...) after the name, and the IBS number of "BT-S19-2 Branch" appears nowhere on the document. → Verified (Screenshot 2)
+- Step 5: Work order BT-S19-2b opens, Complete. → Verified (Screenshot 3, the screen at step 6)
+- Step 6: The Finance tab shows "Create Invoice". → Verified (Screenshot 3)
+- Step 7: Work order BT-S19-2b's invoice is created and its invoice number shows on the Finance tab. → Verified (Screenshot 4, the screen at step 8)
+- Step 8: Work order BT-S19-2b's invoice is in the IBS batch for invoices created today under the IBS number of "BT-S19-2 Branch"; the invoice number from step 3 is in no IBS batch, under either customer. → Verified (Screenshot 4)
