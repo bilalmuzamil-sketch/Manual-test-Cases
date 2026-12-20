@@ -212,7 +212,15 @@ test.describe('25 · Quick clicks after a Bill To change', () => {
       await pickNow(page, J.HP);                                                                                                                    // step 3: Held Payer picked
       const enabledAtClick = await ciBtn(page).isEnabled().catch(() => null);                                                                       // step 4: straight away, Create Invoice
       const clicked = await ciBtn(page).click({ timeout: 1500 }).then(() => true, (e) => String(e).split('\n')[0].slice(0, 160));
-      fact(C, 'createInvoiceClick', { ms: tr.ms(), enabledAtClick, clicked, saves: tr.out.saves }); await stepShot(page, 3);
+      fact(C, 'createInvoiceClick', { ms: tr.ms(), enabledAtClick, clicked, saves: tr.out.saves });
+      // 20 Dec 2026 (proof qc1–qc4): a click that lands WHILE the Bill To save is still running is ignored by the app (it greys Create Invoice during
+      // the save — trap above): no request, no message, no invoice. A person clicks again when the button comes back; so does the test, once, and records it.
+      if (clicked === true && !(await page.waitForRequest((r) => r.url().includes('/api/invoices/create') && r.method() === 'POST', { timeout: 2500 }).then(() => true, () => tr.out.creates.length > 0))) {
+        await expect.poll(() => tr.out.saves.every((x) => x.status !== undefined), { timeout: 15_000 }).toBeTruthy();
+        const again = await ciBtn(page).click({ timeout: 5000 }).then(() => true, (e) => String(e).split('\n')[0].slice(0, 160));
+        fact(C, 'secondClick', { ms: tr.ms(), why: 'the first click landed while the Bill To save was running and was ignored (no request)', again, creates: tr.out.creates.length });
+      }
+      await stepShot(page, 3);
       if (clicked !== true && tr.out.saves.every((x) => x.status !== undefined) && await banner(page).isVisible().catch(() => false)) {
         fact(C, 'outcome', 'NOT JUDGED: the Bill To save finished before the click; the app showed the Credit Hold banner and greyed Create Invoice');
         test.skip(true, 'NOT JUDGED — the click came after the Bill To save finished (the app already refused with its Credit Hold banner); the straight-away moment did not happen');
