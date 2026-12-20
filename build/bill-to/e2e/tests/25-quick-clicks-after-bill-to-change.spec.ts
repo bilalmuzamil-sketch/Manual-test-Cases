@@ -206,10 +206,17 @@ test.describe('25 · Quick clicks after a Bill To change', () => {
     await expandCard(page); expect(await shownBillTo(page)).toContain(J.P); await stepShot(page, 2);                                               // step 2: Bill To = Payer
     await watchToasts(page); const tr = track(page);
     try {
-      await pickNow(page, J.HP); await stepShot(page, 3);                                                                                           // step 3: Held Payer picked
+      // 20 Dec 2026 (hand-over proof qc2): the step 3 picture used to be taken BETWEEN the pick and the click; at 2x it took ~2 s, the Bill To save
+      // finished first, the app showed its Credit Hold banner and greyed Create Invoice, and the click timed out — the "straight away" moment never
+      // happened. Now: pick, click at once, THEN picture step 3. If a slow site still lets the save finish first, the run is NOT JUDGED (facts kept).
+      await pickNow(page, J.HP);                                                                                                                    // step 3: Held Payer picked
       const enabledAtClick = await ciBtn(page).isEnabled().catch(() => null);                                                                       // step 4: straight away, Create Invoice
       const clicked = await ciBtn(page).click({ timeout: 1500 }).then(() => true, (e) => String(e).split('\n')[0].slice(0, 160));
-      fact(C, 'createInvoiceClick', { ms: tr.ms(), enabledAtClick, clicked, saves: tr.out.saves });
+      fact(C, 'createInvoiceClick', { ms: tr.ms(), enabledAtClick, clicked, saves: tr.out.saves }); await stepShot(page, 3);
+      if (clicked !== true && tr.out.saves.every((x) => x.status !== undefined) && await banner(page).isVisible().catch(() => false)) {
+        fact(C, 'outcome', 'NOT JUDGED: the Bill To save finished before the click; the app showed the Credit Hold banner and greyed Create Invoice');
+        test.skip(true, 'NOT JUDGED — the click came after the Bill To save finished (the app already refused with its Credit Hold banner); the straight-away moment did not happen');
+      }
       const holdToast = page.locator('.q-notification:visible').filter({ hasText: HOLD(J.HP) }).first();
       const seen = await holdToast.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true, () => false); await stepShot(page, 4);
       const btnOnToast = seen ? await holdToast.getByRole('button', { name: /Change Bill To/ }).isVisible().catch(() => false) : false;
