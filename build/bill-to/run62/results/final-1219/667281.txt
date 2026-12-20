@@ -1,0 +1,8 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 23:56 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Create Invoice right after picking a payer on Credit Hold is refused.
+- Step 1: The Finance tab shows "Create Invoice". → Verified (Screenshot 1)
+- Step 2: "Bill To" reads "BT-T4 Payer". → Verified (Screenshot 2)
+- Step 3: "Bill To" reads "BT-T4 Held Payer". → Verified (Screenshot 3)
+- Step 4: One error toast shows "Cannot invoice. The Bill To customer, BT-T4 Held Payer, is on Credit Hold", with a "Change Bill To" button; no second error toast shows. → Verified (Screenshot 4)
+- Step 4: No invoice is created. → Verified (Screenshot 4)
+- Step 5: The Finance tab lists no invoice, the banner "Cannot invoice. The Bill To customer, BT-T4 Held Payer, is on Credit Hold" shows, and "Create Invoice" is disabled. → Verified (Screenshot 5)

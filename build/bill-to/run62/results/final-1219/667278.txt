@@ -1,0 +1,12 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 23:56 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Add Deposit right after a Bill To change puts the deposit on the new payer.
+- Step 1: The Finance tab shows "Add Deposit". → Verified (Screenshot 1)
+- Step 2: "Bill To" reads "BT-T3 Payer". → Verified (Screenshot 2)
+- Step 3: "Bill To" reads "BT-T3 New Payer". → Verified (Screenshot 3)
+- Step 4: The "Create Deposit" window opens. → Verified (Screenshot 4)
+- Step 5: A payment method is picked. → Verified (Screenshot 5)
+- Step 6: "Deposit Amount" reads 10.00. → Verified (Screenshot 6)
+- Step 7: The window closes and the Finance tab lists the $10.00 deposit. → Verified (Screenshot 7)
+- Step 7: "Bill To" reads "BT-T3 New Payer" and is now read-only, because a deposit is held. → Verified (Screenshot 7)
+- Step 8: The $10.00 deposit for work order BT-T3 is listed. → Verified (Screenshot 8)
+- Step 9: No deposit for work order BT-T3 is listed. → Verified (Screenshot 9)

@@ -144,6 +144,13 @@ test.describe('25 · Quick clicks after a Bill To change — discount warning', 
 
   test('10006545 · Changing the Bill To as the discount warning opens still creates the invoice @c10006545', async ({ s, page }) => {
     const C = '10006545'; const J = await seed(s, C, 'T1', { state: 'complete', discount: 150 });
+    // BT_SLOW_RACE=1 — COMPARISON ONLY, disclosed in every result: a slow connection simulated in the test browser, as the SV-14445 investigation did
+    // on 18 Dec (scripts race6/race7 on its branch): the warning's code is held 3 s and each Bill To save 5 s, so step 4 can be attempted while the
+    // warning opens. Never counted as a normal-speed result.
+    if (process.env.BT_SLOW_RACE === '1') {
+      await page.route(/OverDiscountWarningDialog.*\.js/, async (r) => { fact(C, 'slow', 'warning code held 3000 ms (COMPARISON ONLY)'); await new Promise((x) => setTimeout(x, 3000)); await r.continue(); });
+      await page.route('**/api/work-orders/change-bill-to', async (r) => { fact(C, 'slow', 'Bill To save held 5000 ms (COMPARISON ONLY)'); await new Promise((x) => setTimeout(x, 5000)); await r.continue(); });
+    }
     await openFinance(page, J.id); await expect(body(page)).toContainText(J.F); await expect(ciBtn(page)).toBeVisible(); await stepShot(page, 1);   // step 1: the Finance tab opens with Create Invoice
     await expandCard(page); expect(await shownBillTo(page)).toContain(J.P); await stepShot(page, 2);                                               // step 2: the Customer card shows Bill To = Payer
     await watchToasts(page); const tr = track(page);

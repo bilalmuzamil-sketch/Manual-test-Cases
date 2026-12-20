@@ -1,0 +1,10 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1 - 19 Dec 2026, 23:54 UTC, run by the automated test, which follows the test's steps and checks each expected result.
+- What the test checks holds: Create Invoice right after a Bill To change bills the payer the page shows.
+- Step 1: The Finance tab shows "Create Invoice". → Verified (Screenshot 1)
+- Step 2: "Bill To" reads "BT-T2 Payer". → Verified (Screenshot 2)
+- Step 3: "Bill To" reads "BT-T2 New Payer". → Verified (Screenshot 3)
+- Step 4: The invoice is created. → Verified (Screenshot 4)
+- Step 4: If the Bill To change could not be saved first, a message says why and "Bill To" goes back to "BT-T2 Payer". It never stays on "BT-T2 New Payer" with no message. → Verified (Screenshot 4)
+- Step 5: The invoice's PDF opens; its "Bill To" block names the same customer that "Bill To" shows on the page ("BT-T2 New Payer" when no message appeared). → Verified (Screenshot 5)
+- Step 6: Work order BT-T2 opens as Invoiced. → Verified (Screenshot 6)
+- Step 7: "Bill To" names the same customer as the invoice's "Bill To" block, and the field is read-only. → Verified (Screenshot 7)
