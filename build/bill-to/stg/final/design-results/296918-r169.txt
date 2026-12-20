@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com), build v26.50.3-daab6c1, 20 Dec 2026, 03:00 UTC, run by the automated test at Staging Lethbridge - 4310 (every step pictured), judged against this test's wording as changed on the QA lead's decision of 20 Dec 2026.
+- What the test checks holds: the payer's Invoices tab shows the same columns as a customer with no Bill To, plus Customer right after No.
+- Step 1: "BT-D-46 Payer 5534"'s page opens. → Verified (Screenshot 1)
+- Step 2: The headings read Date, Type, No., Customer, Memo, Total, Balance, Status, Payment Link, Action: the same as a customer with no Bill To (Step 4), plus Customer right after No., where the attached after pictures show the new column. The Customer cells name "BT-D-46 Customer Two 5534" and "BT-D-46 Customer 5534" in plain black text, not links. → Verified (Screenshot 1)
+- Step 3: At 1536 pixels wide the Customer text stays on one line and does not run into Memo. → Verified (Screenshot 2)
+- Step 4: A customer with no Bill To ("BT-D-46 Self 5534") shows Date, Type, No., Memo, Total, Balance, Status, Payment Link, Action: the same headings as in Step 2, without Customer. → Verified (Screenshot 3)
+- Note: the 19 Dec Failed result was only the new "Payment Link" column (separate Payment Links work, on every customer's tab). The test was reworded on the QA lead's decision and its automated script updated the same day; the script passed on Staging at 03:00 UTC.
