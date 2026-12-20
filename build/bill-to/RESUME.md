@@ -1,6 +1,8 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-## NOW (20 Dec 00:25 UTC)
+## NOW (20 Dec 03:15 UTC)
+- 03:15 UTC 20 Dec: QA lead answered W13 "A" and made RULE 169. 10005401/10005402 reworded (114(c)) and posted Passed (TMS 111005/111006) → run 62 final pass 390 of 392 (the 2 left = release-day, 17 Dec precedent). Six design scripts (10005401/02/03/05/06/08) brought in line with their reworded tests; strict runs on Staging 03:00 and 03:06 UTC: 6/6 and 6/6 (final_rule169.sh). None of the six is in the hand-over set (design is left out), so Mudassir's copy is unaffected by them.
+- Same message: hand-over set 251 → 236 — the 15 tests that needed a Staging before-release snapshot taken out (handover_scope.py BEFORE set; README/HANDOVER-PREP updated). Mudassir not yet told (draft offered to the QA lead). Page refreshed 03:07 UTC (v12). Nothing queued, nothing open in WAITING-ON-QA-LEAD.md.
 - 00:25 UTC 20 Dec: FINAL PASS (Rule 168 TMS Evidence Run) FINISHED on Staging build v26.50.3-daab6c1. TMS run 62: 388 of 392 Passed in the final pass; 2 Failed (296918, 296919 — Payment Link column, question W13 open); 2 not re-runnable (296851, 309188 — release-day records used up; the 17 Dec Staging pass counts, W4 precedent). Page https://claude.ai/artifact/HYeViExx4YFXRdpVyFgn4u last refreshed 00:22 UTC (staging v11 → /_blob/eaf5d89f…, progress v11 → /_blob/59fa9b90…); its scheduled refresh trig_01XFJrMjgXr2YTSzSHFaYas5 DELETED (testing done). Nothing queued. Only open item: W13 (his answer → if A: reword the two steps under 114(c), re-judge from the 19 Dec pictures, post Passed).
 - 614204 (10006526) posted from the 00:02 run; two re-runs to picture the step 11 message were stopped by Stripe's checkout ignoring Pay (hidden robot check) — L0926 addendum 4.
 
