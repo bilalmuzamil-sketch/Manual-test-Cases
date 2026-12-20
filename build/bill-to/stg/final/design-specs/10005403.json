@@ -1,35 +1,35 @@
 {
  "item": 296920,
  "case": "10005403",
- "status": "hold",
+ "status": "passed",
  "core": "the payer's New Customer Payment window lists invoices of different customers billed to it with the same columns as any customer's window, and no Customer column",
  "steps": [
   {
    "n": 1,
    "text": "With both invoices ticked, the Totals selected row shows ($232.06) and New Payment turns solid blue",
    "verdict": "Verified",
-   "pic": "/tmp/claude-0/out/final-design-redo-pay/24-design-24-·-Design-—-ho-73799--the-payer-design-c10005403/step-1.png",
+   "pic": "/tmp/claude-0/out/final-design-redo-pay/24-design-24-\u00b7-Design-\u2014-ho-73799--the-payer-design-c10005403/step-1.png",
    "banner": "both invoices ticked, Totals selected"
   },
   {
    "n": 2,
    "text": "The New Customer Payment window lists both invoices (S3-48050, S3-48051), with no Customer column (\"Invoice / Date / Location\", \"Balance\", \"Amount To Settle (Includes Credits)\"), and the payment amount totals both balances ($232.06)",
    "verdict": "Verified",
-   "pic": "/tmp/claude-0/out/final-design-redo-pay/24-design-24-·-Design-—-ho-73799--the-payer-design-c10005403/step-2.png",
+   "pic": "/tmp/claude-0/out/final-design-redo-pay/24-design-24-\u00b7-Design-\u2014-ho-73799--the-payer-design-c10005403/step-2.png",
    "banner": "payment window - both invoices, no Customer column, $232.06"
   },
   {
    "n": 3,
-   "text": "For \"BT-PAYCOLS Self 50288\" (pays its own invoices; S3-48048, S3-48049 unpaid) the New Customer Payment window never opened: the page showed \"could not load\" and was reloaded, the invoices were left unticked, and no window was pictured, so the columns could not be compared",
-   "verdict": "Not judged",
-   "pic": "/tmp/claude-0/out/final-design-redo-pay/24-design-24-·-Design-—-ho-52c40-ng-customer-columns-paycols/test-failed-1.png",
-   "banner": "self-paying customer - invoices not ticked, no payment window"
+   "text": "For the self-paying customer \"BT-PAYCOLS Self 90983\" (pays its own invoices S3-48059 and S3-48060), with both ticked, the New Customer Payment window shows the same three columns as the payer's window (\"Invoice / Date / Location\", \"Balance\", \"Amount To Settle (Includes Credits)\"), no Customer column, payment amount $232.06",
+   "verdict": "Verified",
+   "pic": "/tmp/claude-0/out/final-paycols2/24-design-24-\u00b7-Design-\u2014-ho-52c40-ng-customer-columns-paycols/step-1.png",
+   "banner": "self-paying customer - same three columns, no Customer column"
   }
  ],
  "notes": [
-  "Step 3 is not judged: in the 23:49 comparison run the self-paying customer's Invoices tab hit Staging's \"could not load\" message, the test reloaded the page, and the New Customer Payment window was never opened (its step picture is blank; the columns it read: none). Re-run the comparison (@paycols) and judge Step 3 from its picture before posting.",
-  "Tonight's two failed automated checks on this test are the old column names (\"No.\", \"Date\", \"Due\", \"Payment\") and an old amount ($200.00) from the wording before the 17 Dec rewrite (W7); the current wording does not ask for them."
+  "Step 3 was pictured in a second comparison run (20 Dec, about 00:02 UTC, same build) because the first one (23:49 UTC) hit Staging's \"could not load\" message and never opened the window.",
+  "Tonight's two failed automated checks on this test are the old column names (\"No.\", \"Date\", \"Due\", \"Payment\") and an old amount ($200.00) from the wording before the 17 Dec rewrite; the current wording does not ask for them."
  ],
- "when": "about 23:50 UTC (re-run 23:49–23:52 UTC)",
+ "when": "steps 1-2 about 23:50 UTC, step 3 about 00:02 UTC on 20 Dec",
  "against": "this test's expected results as reworded on the QA lead's decision (17 Dec 2026)"
 }

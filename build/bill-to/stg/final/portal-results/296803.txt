@@ -1,0 +1,7 @@
+Passed - Final pass on Staging (app.staging.shopview.com) and its customer portal (staging.portal.shopview.com), build v26.50.3-daab6c1, 20 Dec 2026, invoice created at 00:08:31 UTC by the automated test at Staging Lethbridge - 4310; both mailboxes read at 00:13 UTC.
+- What the test checks holds: the "invoice created" email goes to the Bill To's (payer's) portal contact, and the customer's own contact gets none.
+- Step 1: Work order S3-48057 (customer "BT-S16-3 Fleet 4577", Bill To "BT-S16-3 Payer 4577") shows its Finance tab with "Create Invoice". → Verified (Screenshot 1)
+- Step 2: After "Create Invoice", the work order shows "Invoiced" and invoice INV-S3-48057, Bill To "BT-S16-3 Payer 4577". → Verified (Screenshot 2)
+- Step 3: "BT-S16-3 Payer Contact" got the customer portal email "New Invoice Ready - Foothills Group Inc" for invoice S3-48057 ($174.04) at 00:08:42, 11 seconds after the invoice was made. → Verified (Screenshot 3)
+- Step 4: "BT-S16-3 Fleet Contact" got no "invoice created" email; its only email in the window is the portal invitation sent when it was set up for this test. → Verified (Screenshot 4)
+- Note: both contacts accepted their portal invitations and registered before the invoice was made (00:06-00:07 UTC), so both were real portal users.

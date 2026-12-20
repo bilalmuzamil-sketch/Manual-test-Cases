@@ -442,7 +442,8 @@ test.describe('15 · Customer portal', () => {
     let done = null as any; const findBtn = async (re: RegExp) => { for (const fr of q.frames()) { const l = fr.getByRole('button', { name: re }).first(); if (await l.count().catch(() => 0) && await l.isVisible().catch(() => false)) return l; } return null; };
     for (let t = 0; t < 45 && !done; t++) { await q.waitForTimeout(1500); const cap = await q.locator('iframe[src*="hcaptcha"][style*="visibility: visible"], iframe[title*="challenge" i]').count(); expect(cap, 'a CAPTCHA showed — stopped (never bypassed)').toBe(0); done = await findBtn(/^\s*complete\s*$/i);
       // 16 Dec rerun: Stripe sometimes shows a longer layout (an Email box above the card) and the first Pay click is lost — press Pay again once if nothing opened
-      if (!done && t === 12 && /checkout\.stripe\.com/.test(q.url())) await pb.click().catch(() => {}); }
+      // 20 Dec final pass: twice in one night the first Pay click was ignored with the card form filled and nothing opening — press Pay again at ~9 s, ~21 s and ~33 s
+      if (!done && (t === 6 || t === 14 || t === 22) && /checkout\.stripe\.com/.test(q.url())) await pb.click().catch(() => {}); }
     expect(done, 'step 8: the "3D Secure 2 Test Page" window with COMPLETE').toBeTruthy(); const fail = await findBtn(/^\s*fail\s*$/i);
     E.facts.s8url = q.url().slice(0, 40); await E.shot(q, '3ds', 'Step 8: the "3D Secure 2 Test Page" window - the payment has not gone through yet', [{ loc: done, text: '"COMPLETE"' }, ...(fail ? [{ loc: fail, text: '"FAIL"' }] : [])]);
     await page.bringToFront(); const { openJob } = await import('../fixtures/ui.js'); await openJob(page, D.W.id); await page.waitForTimeout(2500); E.facts.s9 = norm(await BTF(page).innerText().catch(() => ''));
@@ -454,9 +455,11 @@ test.describe('15 · Customer portal', () => {
     for (let t = 0; t < 40; t++) { await q.waitForTimeout(1500); if (!/checkout\.stripe\.com/.test(q.url())) break; } await q.waitForTimeout(8000);
     E.facts.s11url = q.url().replace(/\?.*$/, ''); E.facts.s11 = norm(await q.locator('body').innerText().catch(() => '')).slice(0, 1500); E.save();
     const msg = q.getByText('This work order is now billed to another customer. Contact the shop.').first();
+    // the checkout ran in the portal tab itself, so read the message BEFORE that tab moves to Payments (first run 16 Dec read it after and failed itself).
+    // 20 Dec final pass: wait for the message FIRST, then take the picture — the portal shows "Payment Received — Recording the Deposit" for a few
+    // seconds before the message, and the picture taken first showed only that.
+    await expect(msg, 'step 11: the G3 message').toBeVisible({ timeout: 60_000 });
     await E.shot(q, 'after-complete', 'Step 11: what the portal shows after the payment goes through', [{ loc: msg, text: 'The portal\'s message' }]);
-    // the checkout ran in the portal tab itself, so read the message BEFORE that tab moves to Payments (first run 16 Dec read it after and failed itself)
-    await expect(msg, 'step 11: the G3 message').toBeVisible();
     const row = await portalPayRow(np, D.W.number, /Refunded/); E.facts.s11pay = row; E.save();
     await E.shot(np, 'portal-payments', "Step 11: the portal's Payments list - the $25.00 payment", [{ loc: np.locator('tr').filter({ hasText: D.W.number.replace(/^S12289-/, '') }).first(), text: `The $25.00 payment for ${D.W.number}` }]);
     await page.bringToFront(); await openFinance(page, D.W.id); const fin = norm(await page.locator('main').innerText()); E.facts.s12 = fin.slice(0, 900); E.facts.s12deps = fin.match(/DEP-\d+/g) || []; E.facts.t1 = new Date().toISOString();
