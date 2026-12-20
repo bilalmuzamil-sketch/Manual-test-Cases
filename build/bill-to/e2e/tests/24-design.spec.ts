@@ -423,17 +423,25 @@ test.describe('24 · Design — how it looks', () => {
   test('10005401 · Design: Payer\'s Invoices tab shows the Customer column after No. (design) @c10005401', async ({ s, page }) => {
     const P = nm('BT-D-46 Payer'), C1 = nm('BT-D-46 Customer'), C2 = nm('BT-D-46 Customer Two'); const p = await customer(s, P); const c1 = await customer(s, C1); const c2 = await customer(s, C2);
     const j1 = await invoicedFor(s, c1, p), j2 = await invoicedFor(s, c2, p); await viewport(page, 1440); await invTab(page, p); await stepShot(page, 1);                  // steps 1–2
-    expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Customer', 'Memo', 'Total', 'Balance', 'Status', 'Action']);
+    // 20 Dec 2026 (Rule 169): reworded on the QA lead's "A" — no fixed list (separate Payment Links work added a column to EVERY Invoices tab); the payer's
+    // headings must equal a self-paying customer's (step 4) plus Customer right after No.
+    const ph = await heads(page); expect(ph[ph.indexOf('No.') + 1], 'Customer right after No.').toBe('Customer');
     for (const [j, n] of [[j1, C1], [j2, C2]] as const) { const td = page.locator('main tbody tr:visible').filter({ hasText: j.number }).first().locator('td').filter({ hasText: n }).first();
       await expect(td).toBeVisible(); expect(await td.locator('a').count(), 'plain text, not a link').toBe(0); expect(isBlackish(await rgb(td))).toBeTruthy(); }
     await viewport(page, 1536); const td = page.locator('main tbody tr:visible').filter({ hasText: j2.number }).first().locator('td').filter({ hasText: C2 }).first(); expect((await box(td)).height, 'one line').toBeLessThan(60); await stepShot(page, 3);   // step 3
+    await viewport(page, 1440); const own = await customer(s, nm('BT-D-46 Self')); await invoicedFor(s, own, null); await invTab(page, own); await stepShot(page, 4);   // step 4
+    const oh = await heads(page); expect(oh, 'positive control: the self-paying customer\'s tab has headings').toContain('No.'); expect(oh).not.toContain('Customer');
+    expect(ph, 'the payer\'s headings = a self-paying customer\'s plus Customer right after No.').toEqual([...oh.slice(0, oh.indexOf('No.') + 1), 'Customer', ...oh.slice(oh.indexOf('No.') + 1)]);
   });
 
   test('10005402 · Design: Customer column is hidden when no row is billed for someone else (design) @c10005402', async ({ s, page }) => {
     const P = nm('BT-D-47 Payer'), C = nm('BT-D-47 Customer'); const p = await customer(s, P); const c = await customer(s, C); const j = await invoicedFor(s, c, p);
     await invTab(page, p); await expect(page.locator('main tbody tr:visible').filter({ hasText: j.number }).first()).toContainText(C); await stepShot(page, 1);           // steps 1–2
     await invTab(page, c); await expect(page.locator('main')).not.toContainText(j.number); await stepShot(page, 3);                                                    // steps 3–4
-    expect(await heads(page)).toEqual(['Date', 'Type', 'No.', 'Memo', 'Total', 'Balance', 'Status', 'Action']);
+    // 20 Dec 2026 (Rule 169): reworded on the QA lead's "A" — compared with a self-paying customer's tab (step 5), not a fixed list
+    const ch = await heads(page); expect(ch, 'no Customer column').not.toContain('Customer');
+    const own = await customer(s, nm('BT-D-47 Self')); await invoicedFor(s, own, null); await invTab(page, own); await stepShot(page, 5);                                // step 5
+    const oh = await heads(page); expect(oh, 'positive control: the self-paying customer\'s tab has headings').toContain('No.'); expect(ch, 'the same headings as a customer with no Bill To').toEqual(oh);
   });
 
   // @paycols — 17 Dec 2026, Staging only: the SAME window for a customer that pays its own invoices (no Bill To anywhere), to tell whether
@@ -452,8 +460,18 @@ test.describe('24 · Design — how it looks', () => {
     await expect(page.locator('main')).toContainText(/Totals selected/i); const np = page.locator('button:visible').filter({ hasText: /New Payment/i }).first(); expect(isBlue(await rgb(np, 'background-color')), 'solid blue').toBeTruthy();
     await stepShot(page, 1);   // 17 Dec: step 1 was never pictured
     await np.click(); await page.waitForTimeout(3000); const d = dlg(page); await stepShot(page, 2);                                                                    // step 2
-    const hs = (await d.locator('thead th').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down)\b/g, ''))).filter(Boolean); expect(hs).toEqual(['No.', 'Date', 'Due', 'Balance', 'Payment']);
-    for (const j of [j1, j2]) await expect(d).toContainText(j.number); await expect(d).toContainText('$200.00');
+    // 20 Dec 2026 (Rule 169): reworded 17 Dec (QA lead "A", W7) — the window's columns changed for every customer (Payment Links), so no fixed list and no
+    // fixed $200.00 (tax is added): both invoices, no Customer column, the payment amount = the sum of the two rows' balances, and step 3's comparison.
+    const cols = async (w: ReturnType<typeof dlg>) => (await w.locator('thead th').allInnerTexts()).map((x) => norm(x.replace(/\b(arrow_drop_up|arrow_drop_down|check_box|check_box_outline_blank)\b/g, ''))).filter(Boolean);
+    const money = (t: string) => Number((t.match(/\$\s*([\d,]+\.\d\d)/) || ['', 'NaN'])[1].replace(/,/g, ''));
+    const hs = await cols(d); expect(hs, 'no Customer column').not.toContain('Customer'); for (const j of [j1, j2]) await expect(d).toContainText(j.number);
+    const bal = await Promise.all([j1, j2].map(async (j) => money(await d.locator('tbody tr').filter({ hasText: j.number }).first().innerText())));
+    const amt = money(await d.getByText(/Payment amount/i).locator('xpath=..').innerText()); expect(amt, 'Payment amount totals both balances').toBeCloseTo(bal[0] + bal[1], 2);
+    await d.locator('button, i').filter({ hasText: /^\s*close\s*$/i }).first().click(); await page.waitForTimeout(1500);                                             // step 3
+    const own = await customer(s, nm('BT-D-48 Self')); const jo = await invoicedFor(s, own, null); await invTab(page, own);
+    const r = page.locator('main tbody tr:visible').filter({ hasText: jo.number }).first(); await r.hover(); await r.locator('.q-checkbox, [role=checkbox]').first().click({ force: true }); await page.waitForTimeout(1000);
+    await page.locator('button:visible').filter({ hasText: /New Payment/i }).first().click(); await page.waitForTimeout(3000); const d2 = dlg(page); await stepShot(page, 3);
+    const hs2 = await cols(d2); expect(hs2, 'positive control: the self-paying customer\'s window has columns').toContain('Balance'); expect(hs, 'the same columns as a self-paying customer\'s window').toEqual(hs2);
   });
 
   test('10005404 · Design: Sending invoice lists the Bill To\'s Billing contact ticked (design) @c10005404', async ({ s, page }) => {
@@ -474,13 +492,16 @@ test.describe('24 · Design — how it looks', () => {
       if (await all.count()) await q.screenshot({ path: test.info().outputPath(`menu-${i + 1}.png`) });
       const it = all.filter({ hasText: /^\s*Reverse(\s+invoice)?\s*$/i }); if (await it.count()) { await it.first().click(); found = true; } else await q.keyboard.press('Escape'); }
     console.log('REVERSE-MENUS ' + JSON.stringify(seen)); expect(found, 'the invoice menu offers Reverse').toBeTruthy(); await q.waitForTimeout(2000); const d = q.locator('.q-dialog:visible').last(); await expect(d).toContainText('Warning'); return d; }
-  async function warnButtons(d: ReturnType<typeof dlg>) { const op = d.locator('button').filter({ hasText: /open payments/i }).first(), cl = d.locator('button').filter({ hasText: /^\s*close\s*$/i }).first();
-    expect((await op.innerText()).trim(), 'in capitals').toBe('OPEN PAYMENTS'); expect((await cl.innerText()).trim()).toBe('CLOSE'); expect(isBlue(await rgb(op, 'background-color')), 'OPEN PAYMENTS filled blue').toBeTruthy(); return { op, cl }; }
+  // 20 Dec 2026 (Rule 169): the tests were reworded on 17 Dec to the QA lead's 11 Dec decision — "Open Payments" / "Close", first letters in capitals,
+  // as everywhere in the app — so the words are read AS DISPLAYED (innerText, after CSS). The x at the top right is also a button whose icon name is
+  // "close": the Close button is the one WITHOUT an icon (19 Dec final pass: the old finder measured the x and failed "one line" / "below").
+  async function warnButtons(d: ReturnType<typeof dlg>) { const op = d.locator('button').filter({ hasText: /open payments/i }).first(), cl = d.locator('button').filter({ hasText: /^\s*close\s*$/i }).filter({ hasNot: d.page().locator('i') }).first();
+    expect((await op.innerText()).trim(), 'first letters in capitals, as everywhere in the app').toBe('Open Payments'); expect((await cl.innerText()).trim()).toBe('Close'); expect(isBlue(await rgb(op, 'background-color')), 'Open Payments filled blue').toBeTruthy(); return { op, cl }; }
 
   test('10005405 · Design: Reversing a paid invoice billed to someone else shows the Warning window (design) @c10005405', async ({ s, page }) => {
     await hideAccountingHub(page); const { P, id } = await paidJob(s, 'BT-D-50', true); const d = await reverseWarning(page, id); await stepShot(page, 1);              // step 1
     await expect(d.locator('i, button').filter({ hasText: /^close$/ }).first()).toBeVisible(); await expect(d).toContainText(`This invoice has been paid by ${P}. Delete the payment before reversing.`);
-    const { op, cl } = await warnButtons(d); expect(await sameLine(op, cl), 'one line').toBeTruthy(); expect(await leftOf(op, cl), 'OPEN PAYMENTS left of CLOSE').toBeTruthy();
+    const { op, cl } = await warnButtons(d); expect(await sameLine(op, cl), 'one line').toBeTruthy(); expect(await leftOf(op, cl), 'Open Payments left of Close').toBeTruthy();
     const db = await box(d.locator('.q-card').first()), vw = page.viewportSize()!.width; expect(Math.abs(db.x + db.width / 2 - vw / 2), 'in the middle').toBeLessThan(60);
   });
 
@@ -501,7 +522,7 @@ test.describe('24 · Design — how it looks', () => {
     const { P, id } = await paidJob(s, 'BT-D-53', true);
     const ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true }); const q = await ctx.newPage();
     try { await hideAccountingHub(q); const d = await reverseWarning(q, id); await expect(d).toContainText(P);                                // step 1
-      const { op, cl } = await warnButtons(d); expect(await below(cl, op), 'CLOSE below OPEN PAYMENTS').toBeTruthy(); const db = await box(d.locator('.q-card').first()); expect((await box(op)).width, 'full width').toBeGreaterThan(db.width * 0.7);
+      const { op, cl } = await warnButtons(d); expect(await below(cl, op), 'Close below Open Payments').toBeTruthy(); const db = await box(d.locator('.q-card').first()); expect((await box(op)).width, 'full width').toBeGreaterThan(db.width * 0.7);
     } finally { await ctx.close(); }
   });
 

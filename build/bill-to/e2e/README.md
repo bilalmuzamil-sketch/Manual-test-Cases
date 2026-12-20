@@ -126,7 +126,7 @@ His words: *"exclude it from playwrite automated script too while excluding the 
 ### Running the hand-over set (17 Dec 2026)
 
 ```bash
-npm run handover            # the hand-over set only, headless (251 tests in 21 files)
+npm run handover            # the hand-over set only, headless (236 tests in 20 files since 20 Dec)
 npm run handover:headed     # the same with the browser on screen
 ```
 
@@ -138,6 +138,9 @@ npm run handover:headed     # the same with the browser on screen
 - Extra evidence files (PDFs, notes) go to `test-results/evidence/` unless `BT_EVDIR` names another folder.
 - The `zz-*` files are our own one-off Staging checks; they are skipped unless `BT_ONEOFFS=1`.
 - How steady it is: `handover/PROOF.md` — the whole set run three times headless and once headed on Staging, every test's result per run.
+
+### Hand-over status (20 Dec 2026) — 236 tests
+- **20 Dec 2026:** on the QA lead's word, 15 tests that needed a Staging before-release snapshot were taken out of the hand-over set (handover-scope.csv, reason column). The remaining 236 are unchanged and keep the 19 Dec proof below.
 
 ### Hand-over status (19 Dec 2026, 10:26 UTC) — all 251 ready
 - **All 251 tests in the hand-over set are ready.** Each passed in a whole-file run with the browser on screen (Xvfb) AND in a whole-file run without a screen, both started after the last change to its spec or to the shared code, with no failure in any run since that change. One worker, no retries, on Staging (`Staging Lethbridge`).

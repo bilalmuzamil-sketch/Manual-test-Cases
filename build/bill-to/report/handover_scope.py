@@ -9,6 +9,11 @@ Reads bill-to-staging-status.csv (make_staging_csv.py). Writes build/bill-to/e2e
 Usage: python3 handover_scope.py"""
 import csv, os
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 20 Dec 2026, QA lead: "any tests for which we needed the snapshot before the release to staging, we need to exclude those tests from mudassir's
+# handoff too" — the run-62 tests whose "as today" behaviour was confirmed against a Staging BEFORE snapshot (stg/BEFORE-VALUES-STAGING.md §11 B;
+# the release-day ones of §10/§11 A are already out as post-release). Listed by run-62 test id.
+BEFORE = {'296672', '296675', '296678', '296679', '296686', '296703', '296711', '296717', '296726', '296727', '296729', '296757', '296760', '296789',
+          '296846', '296857', '296907', '296914', '396670'}
 DEV = {'10000673': 'old paid work order prepared by a developer (QA site, 11 Dec)', '10006522': 'ShopView-unreachable state needs a developer'}
 rows = list(csv.DictReader(open(os.path.join(HERE, 'bill-to-staging-status.csv'))))
 out = []
@@ -19,6 +24,7 @@ for r in rows:
     if r['area'] == 'QuickBooks sync': why.append('QuickBooks')
     if r['area'] == 'Customer portal': why.append('customer portal')
     if r['case'] in DEV: why.append('developer help: ' + DEV[r['case']])
+    if r['test'] in BEFORE: why.append('needed a Staging before-release snapshot')
     out.append({'test': r['test'], 'case': r['case'], 'area': r['area'], 'title': r['title'], 'handover': 'no' if why else 'yes', 'reason': '; '.join(why)})
 with open(os.path.join(HERE, '..', 'e2e', 'handover-scope.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)

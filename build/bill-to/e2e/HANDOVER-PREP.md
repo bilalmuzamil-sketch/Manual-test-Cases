@@ -1,7 +1,7 @@
 # Mudassir hand-over — preparation notes (started 17 Dec 2026, while Staging runs)
 
 QA lead, 17 Dec: the scripts handed to Mudassir run **headless and headed, on cloud and any machine, and must not be flaky at all**.
-Scope: `handover-scope.csv` (258 in / 129 out: design, post-release, QuickBooks, Customer portal, developer-help tests).
+Scope: `handover-scope.csv` (242 in / 145 out: design, post-release, QuickBooks, Customer portal, developer-help tests, and — 20 Dec 2026, QA lead — tests that needed a Staging before-release snapshot).
 This job starts **after** Staging testing is finished (his order). These are the findings to fix then, found by scanning (no Staging used).
 
 | # | Finding | Where | Fix planned |
@@ -44,3 +44,5 @@ headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope 
   | 06: 10000727 | `page.reload()` waited 60 s for the page "load" event | every `reload()` in the hand-over files now waits for `domcontentloaded` (each is already followed by a 4–8 s wait) |
   | 09: 10000770 | the attachments pattern also matched the new "Include Payment Link" box (strict-mode clash) | click the box by `data-test-id=checkbox_include_customer_attachments` |
 - The hand-over set is now 251 tests in 21 files (08b added).
+
+- 20 Dec 2026 — QA lead: tests that needed a Staging before-release snapshot are also left out. 15 came out of the hand-over set (handover-scope.csv reason "needed a Staging before-release snapshot"; list from stg/BEFORE-VALUES-STAGING.md §11 B): the set is now **236 tests in 20 files**. Their scripts stay in tests/ (Rule 115); `npm run handover` simply does not run them. The other 236 keep their 19 Dec readiness proof (nothing in their scripts changed).

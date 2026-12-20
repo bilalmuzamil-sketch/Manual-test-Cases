@@ -76,21 +76,21 @@ test,case,area,title,handover,reason
 296669,10000712,Locked Bill To - invoiced and deposits,Without Customers View the deposit toast has no Open Deposits,yes,
 296670,10005315,Locked Bill To - invoiced and deposits,Without both Invoicing View and See Financial Data the toast shows only Close,yes,
 296671,10005316,Locked Bill To - invoiced and deposits,Without both AP/AR Data and Customers View the deposit toast shows only Close,yes,
-296672,10005317,Locked Bill To - invoiced and deposits,An invoiced self-billed work order has no Change Customer; after Reverse it moves and bills the new customer,yes,
+296672,10005317,Locked Bill To - invoiced and deposits,An invoiced self-billed work order has no Change Customer; after Reverse it moves and bills the new customer,no,needed a Staging before-release snapshot
 296673,10000719,Change Customer with a Bill To,Change Customer moves a self-billed work order to the new customer's default,yes,
 296674,10000721,Change Customer with a Bill To,A Bill To from the old customer's default follows to the new customer's default,yes,
-296675,10000722,Change Customer with a Bill To,"Invoiced work order: reverse first, then Change Customer moves the default Bill To and the new invoice bills it",yes,
+296675,10000722,Change Customer with a Bill To,"Invoiced work order: reverse first, then Change Customer moves the default Bill To and the new invoice bills it",no,needed a Staging before-release snapshot
 296676,10000723,Change Customer with a Bill To,Change Customer keeps a Bill To that was picked on purpose,yes,
 296677,10000725,Change Customer with a Bill To,"With a deposit held, Change Customer goes through when the Bill To stays",yes,
-296678,10000727,Change Customer with a Bill To,"Self-billed invoiced work order: reverse, Change Customer, invoice again bills the new customer",yes,
-296679,10000728,Change Customer with a Bill To,Invoiced work order with a picked Bill To: after Reverse and Change Customer the payer stays on the new invoice,yes,
+296678,10000727,Change Customer with a Bill To,"Self-billed invoiced work order: reverse, Change Customer, invoice again bills the new customer",no,needed a Staging before-release snapshot
+296679,10000728,Change Customer with a Bill To,Invoiced work order with a picked Bill To: after Reverse and Change Customer the payer stays on the new invoice,no,needed a Staging before-release snapshot
 296680,10005173,Change Customer with a Bill To,"With a deposit held, a contact-only Change Customer goes through",yes,
 296681,10005174,Change Customer with a Bill To,Change Customer on a part sale moves a default Bill To to the new default,yes,
 296682,10005318,Change Customer with a Bill To,Change Customer to a customer with no default keeps the work order self-billed,yes,
 296683,10005319,Change Customer with a Bill To,A Bill To from the old default goes to a new customer that has no default,yes,
 296684,10005320,Change Customer with a Bill To,Changing to the customer that was the picked Bill To makes it self-billed,yes,
 296685,10005321,Change Customer with a Bill To,"With a deposit held, Change Customer is refused when the Bill To would change",yes,
-296686,10005322,Change Customer with a Bill To,"Self-billed invoiced work order: after Reverse, Change Customer moves the Bill To to the new customer's saved default",yes,
+296686,10005322,Change Customer with a Bill To,"Self-billed invoiced work order: after Reverse, Change Customer moves the Bill To to the new customer's saved default",no,needed a Staging before-release snapshot
 296687,10005323,Change Customer with a Bill To,Change Customer on a part sale keeps a Bill To picked on purpose,yes,
 536338,10005955,Change Customer with a Bill To,"With a deposit held, Change Customer to an internal customer is refused",yes,
 296688,10000729,Invoicing to the Bill To,A new invoice prints the payer's details and the due date from its credit term,yes,
@@ -108,7 +108,7 @@ test,case,area,title,handover,reason
 296700,10000745,Invoicing to the Bill To,The customer's own Credit Hold does not block an invoice billed to someone else,yes,
 296701,10000746,Invoicing to the Bill To,A self-billed customer on Credit Hold keeps its own Credit Hold messages,yes,
 296702,10000747,Invoicing to the Bill To,Without Work orders Create & Edit the payer's hold banner has no Change Bill To,yes,
-296703,10000748,Invoicing to the Bill To,"Once invoiced, a payer on Credit Hold shows no Credit Hold banner",yes,
+296703,10000748,Invoicing to the Bill To,"Once invoiced, a payer on Credit Hold shows no Credit Hold banner",no,needed a Staging before-release snapshot
 296704,10000752,Invoicing to the Bill To,A self-billed invoice keeps the phone it was created with,yes,
 296705,10000959,Invoicing to the Bill To,An invoice from before the Bill To release prints the customer's current phone,yes,
 296706,10000751,Invoicing to the Bill To,"The modern invoice's Bill To block prints the payer's name, address and phone",yes,
@@ -116,11 +116,11 @@ test,case,area,title,handover,reason
 296708,10000922,Invoicing to the Bill To,New Work Order's over-limit prompt names a default Bill To over its limit,yes,
 296709,10001735,Invoicing to the Bill To,The Credit Hold banner keeps long or unusual payer names inside it,yes,
 296710,10005324,Invoicing to the Bill To,On the legacy design the invoice's Bill To block prints no phone,yes,
-296711,10005325,Invoicing to the Bill To,Invoiced and billed to a payer: no banner for the customer's own Credit Hold,yes,
+296711,10005325,Invoicing to the Bill To,Invoiced and billed to a payer: no banner for the customer's own Credit Hold,no,needed a Staging before-release snapshot
 296714,10005328,Invoicing to the Bill To,New Part Sale shows no prompt when the default Bill To is on Credit Hold,yes,
 296715,10005329,Invoicing to the Bill To,Create Invoice on an old page bills the Bill To picked in another tab,yes,
 296716,10005330,Invoicing to the Bill To,Create Invoice on an old page invoices the work order's current customer,yes,
-296717,10005331,Invoicing to the Bill To,Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer,yes,
+296717,10005331,Invoicing to the Bill To,Invoiced work order: the Over Limit badge describes its payer; after Reverse and Change Customer it describes the new payer,no,needed a Staging before-release snapshot
 296718,10000881,Invoicing to the Bill To,A self-billed customer on Credit Hold is refused an invoice with its own message,yes,
 309181,10005475,Invoicing to the Bill To,A part sale's Credit Hold badge describes its payer,yes,
 309182,10005476,Invoicing to the Bill To,A part sale's Over Limit badge measures its payer,yes,
@@ -138,9 +138,9 @@ test,case,area,title,handover,reason
 296723,10000763,"Customer, Bill To and Remit Payment To on invoices and estimates","A part sale invoice without a vehicle prints Customer, Bill To and Remit boxes",yes,
 296724,10000764,"Customer, Bill To and Remit Payment To on invoices and estimates",A batch invoice gives only the invoice billed to someone else a Customer block,yes,
 296725,10000766,"Customer, Bill To and Remit Payment To on invoices and estimates",A self-billed invoice keeps one joined Bill To and Remit box,yes,
-296726,10001759,"Customer, Bill To and Remit Payment To on invoices and estimates",An invoice keeps its saved customer name and address after a rename,yes,
-296727,10005175,"Customer, Bill To and Remit Payment To on invoices and estimates",A self-billed invoice keeps one Bill To block after Reverse and Change Customer,yes,
-296729,10000926,"Customer, Bill To and Remit Payment To on invoices and estimates","Modern prints the location's own details in Remit Payment To when its Remit To is ""To this address""",yes,
+296726,10001759,"Customer, Bill To and Remit Payment To on invoices and estimates",An invoice keeps its saved customer name and address after a rename,no,needed a Staging before-release snapshot
+296727,10005175,"Customer, Bill To and Remit Payment To on invoices and estimates",A self-billed invoice keeps one Bill To block after Reverse and Change Customer,no,needed a Staging before-release snapshot
+296729,10000926,"Customer, Bill To and Remit Payment To on invoices and estimates","Modern prints no Remit Payment To box when the location's Remit To is ""To this address""",no,needed a Staging before-release snapshot
 296730,10000935,"Customer, Bill To and Remit Payment To on invoices and estimates",A batch invoice prints no Remit Payment To when the location has no Remit To,yes,
 296731,10000767,"Customer, Bill To and Remit Payment To on invoices and estimates",An invoice created before the release prints no Customer block after it,no,post-release
 296732,10001762,"Customer, Bill To and Remit Payment To on invoices and estimates",Design: Long and special-character names stay inside their address blocks,yes,
@@ -170,11 +170,11 @@ test,case,area,title,handover,reason
 296754,10000780,Receivables follow the Bill To,Paying an invoice that moved to another payer is refused with an error toast,yes,
 296755,10000781,Receivables follow the Bill To,The payer's Invoices tab Customer column keeps the name saved on the invoice,yes,
 296756,10000782,Receivables follow the Bill To,No Customer column on an Invoices tab with no invoice billed for someone else,yes,
-296757,10000784,Receivables follow the Bill To,A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer,yes,
+296757,10000784,Receivables follow the Bill To,A credit on an invoice billed to the payer leaves Sales By Customer as today and never counts against the payer,no,needed a Staging before-release snapshot
 296758,10000785,Receivables follow the Bill To,Payments and credits applied before the release stay as they were,no,post-release
 296759,10001737,Receivables follow the Bill To,Design: Long names stay inside the Invoices tab cells and the payment toast,yes,
-296760,10005341,Receivables follow the Bill To,"Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer",yes,
-396670,10005943,Receivables follow the Bill To,"Invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer",yes,
+296760,10005341,Receivables follow the Bill To,"Self-billed invoiced work order: after Reverse and Change Customer, a payment lands on the new customer",no,needed a Staging before-release snapshot
+396670,10005943,Receivables follow the Bill To,"Invoiced bill-to work order: after Reverse and Change Customer, a payment lands on the new payer",no,needed a Staging before-release snapshot
 296761,10000786,Reverse and invoice again,Reverse removes the invoice and reopens the work order to Complete,yes,
 296762,10000787,Reverse and invoice again,After Reverse the Bill To unlocks and invoicing again bills the new payer,yes,
 296763,10000789,Reverse and invoice again,Reverse on a paid self-billed invoice shows the paid warning and Open Payments,yes,
@@ -207,7 +207,7 @@ test,case,area,title,handover,reason
 296786,10005186,Work Order Log,Change Customer to a customer with a default adds a Bill To changed entry,yes,
 296787,10001741,Work Order Log,Long and unusual customer names stay inside the Work Order Log Details cell,yes,
 296788,10005342,Work Order Log,Picking the current Bill To again adds no Bill To changed entry,yes,
-296789,10005343,Work Order Log,"Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change",yes,
+296789,10005343,Work Order Log,"Invoiced bill-to work order: after Reverse, Change Customer logs its Bill To change",no,needed a Staging before-release snapshot
 296790,10000813,Asset Work Orders tab - whole history and Customer filter,The asset Work Orders tab lists every owner's work orders at this location,yes,
 296791,10000816,Asset Work Orders tab - whole history and Customer filter,The Customer chip lists customers and Bill Tos A to Z and filters by either,yes,
 296792,10000819,Asset Work Orders tab - whole history and Customer filter,The Customer chip offers search only once it has more than 8 options,yes,
@@ -270,7 +270,7 @@ test,case,area,title,handover,reason
 296843,10005184,Totals and balances follow the Bill To,Reversing and invoicing a new payer moves the balance off the old payer,yes,
 296844,10005332,Totals and balances follow the Bill To,"The asset's Invoices tab names the customer the work was for, not the payer",yes,
 296845,10005191,Release day,On release day an asset's Work Orders tab adds the earlier owner's work orders,no,post-release
-296846,10005192,Release day,On release day Edit Customer shows Bill Invoices To and hides an empty Address 2,no,post-release
+296846,10005192,Release day,On release day Edit Customer shows Bill Invoices To and hides an empty Address 2,no,post-release; needed a Staging before-release snapshot
 296847,10005193,Release day,On release day the invoice CSV gains a last Service Customer column,no,post-release
 296848,10005194,Release day,After release an invoice keeps its saved phone and an older one prints the new,no,post-release
 296849,10000877,Release day,On release day existing work orders and part sales show Bill To This customer,no,post-release
@@ -283,7 +283,7 @@ test,case,area,title,handover,reason
 296854,10000884,What must not change,Estimate emails still go to the customer's contacts when someone else pays,yes,
 296855,10000885,What must not change,A credit with no invoice stays on the one customer it is added to,yes,
 296856,10000886,What must not change,"The Work Orders list, Board View and Tech View show no Bill To",yes,
-296857,10000887,What must not change,An imported historical invoice has no Bill To and keeps its imported values,yes,
+296857,10000887,What must not change,An imported historical invoice has no Bill To and keeps its imported values,no,needed a Staging before-release snapshot
 296858,10000888,What must not change,"New Work Order and New Part Sale add no Bill To field, a default still applies",yes,
 296859,10000889,What must not change,A self-billed work order invoices with one Bill To block and the same totals,yes,
 296860,10005195,What must not change,Sales reports still name the customer the work was for when someone else pays,yes,
@@ -336,14 +336,14 @@ test,case,area,title,handover,reason
 296904,10005387,Design — how it looks,Design: Change Bill To opens the card's Bill To list,no,design
 296905,10005388,Design — how it looks,Design: Modern invoice billed to someone else prints three boxes in one row,no,design
 296906,10005389,Design — how it looks,"Design: Legacy invoice billed to someone else prints Customer, Bill To and Remit",no,design
-296907,10005390,Design — how it looks,"Design: Modern invoice billed to someone else, Remit To ""To this address"", prints three boxes",no,design
+296907,10005390,Design — how it looks,"Design: Modern invoice billed to someone else, Remit To ""To this address"", prints two boxes",no,design; needed a Staging before-release snapshot
 296908,10005391,Design — how it looks,Design: Legacy invoice with no Remit To fills Remit Payment To with the shop,no,design
 296909,10005392,Design — how it looks,Design: Modern estimate billed to someone else prints the same three boxes,no,design
 296910,10005393,Design — how it looks,Design: Modern part sale invoice billed to someone else prints the three boxes,no,design
 296911,10005394,Design — how it looks,Design: Legacy estimate billed to someone else follows the legacy row,no,design
 296912,10005395,Design — how it looks,Design: Legacy part sale invoice billed to someone else follows the legacy row,no,design
 296913,10005396,Design — how it looks,Design: Modern invoice that pays for itself keeps one joined Bill To box,no,design
-296914,10005397,Design — how it looks,"Design: Modern invoice paying for itself, Remit To ""To this address"", prints Bill To and Remit boxes",no,design
+296914,10005397,Design — how it looks,"Design: Modern invoice paying for itself, Remit To ""To this address"", prints only the Bill To box",no,design; needed a Staging before-release snapshot
 296915,10005398,Design — how it looks,Design: Legacy invoice that pays for itself reads Remit Payment To,no,design
 296916,10005399,Design — how it looks,Design: Legacy invoice that pays for itself with no Remit To shows the shop,no,design
 296917,10005400,Design — how it looks,Design: Bill To box prints a long payer name with its IBS number inside,no,design
