@@ -1,6 +1,10 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-## NOW (19 Dec 10:31 UTC)
+## NOW (20 Dec 00:25 UTC)
+- 00:25 UTC 20 Dec: FINAL PASS (Rule 168 TMS Evidence Run) FINISHED on Staging build v26.50.3-daab6c1. TMS run 62: 388 of 392 Passed in the final pass; 2 Failed (296918, 296919 — Payment Link column, question W13 open); 2 not re-runnable (296851, 309188 — release-day records used up; the 17 Dec Staging pass counts, W4 precedent). Page https://claude.ai/artifact/HYeViExx4YFXRdpVyFgn4u last refreshed 00:22 UTC (staging v11 → /_blob/eaf5d89f…, progress v11 → /_blob/59fa9b90…); its scheduled refresh trig_01XFJrMjgXr2YTSzSHFaYas5 DELETED (testing done). Nothing queued. Only open item: W13 (his answer → if A: reword the two steps under 114(c), re-judge from the 19 Dec pictures, post Passed).
+- 614204 (10006526) posted from the 00:02 run; two re-runs to picture the step 11 message were stopped by Stripe's checkout ignoring Pay (hidden robot check) — L0926 addendum 4.
+
+## EARLIER (19 Dec 10:31 UTC)
 - 10:31 UTC 19 Dec: HAND-OVER PROOF FINISHED. All 251 ready (round 3 passed, round 4 had nothing left). zz network check 3/3 passed. Last page refresh: parts v14 → /_blob/495ae308…, tests v14 → /_blob/464bd154…, fixes v12 → /_blob/9bbae0ac…. Scheduled refresh task trig_016TYfoQcHyE26QB6GcPYv1D deleted. README 'Hand-over status (19 Dec)' section written. Nothing running on Staging.
 - 09:27 UTC 19 Dec: round 2 done, every test passed; 213 of 251 ready (38 passed without a screen, waiting for their on-screen run). Round 3 running (on screen 03,05,10,11), then round 4 via proof_more_rounds.sh. zz network check exit 1 = my launcher lacked the Staging settings (L0925 add. 21); relaunched as /tmp/claude-0/after-chain2.sh, waits for 'proof-more-rounds done'. Page refreshed: parts v13 → /_blob/c7b3a037…, tests v13 → /_blob/1190b4f2…, fixes v11 → /_blob/8751426e… (unchanged). Sign-in ends ~19 Dec 14:19 UTC (estimate).
 - 15:28 UTC page refresh: parts v7 → /_blob/845c689b…, tests v7 → /_blob/dc530662…, fixes v6 → /_blob/c6727c40… (old blobs deleted; page check passed). Ready count low by design: all readiness reset by the 13:37 shared change; repair round 1 re-proves every file.
