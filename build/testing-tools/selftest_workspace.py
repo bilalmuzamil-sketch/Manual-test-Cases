@@ -210,6 +210,9 @@ def main(quick=False):
     check('gates: script_for_case names a reworded test\'s Playwright script and says when there is none (Rule 169, QA lead 20 Dec 2026)', rc == 0 and '24-design.spec.ts' in out and 'has no Playwright script' in out, out[-200:])
     c169 = [open(os.path.join(ROOT, 'build/bill-to/run62', f)).read() for f in ('tms_case_edit.py', 'tms_expected_114c.py')]
     check('gates: both TMS case-editing tools name the script after a write (Rule 169)', all('RULE 169' in x and 'script_for_case.py' in x for x in c169))
+    pb = os.path.join(ROOT, 'build/PLAYWRIGHT-PLAYBOOK.md'); pbt = open(pb).read() if os.path.exists(pb) else ''
+    kinds = ['Design', 'Release-day', 'before-release snapshot', 'Customer portal', 'QuickBooks', "developer's help", 'manual-only', 'One-off checks', 'Added after the hand-over']
+    check('knowledge: PLAYWRIGHT-PLAYBOOK.md carries the hand-over exclusion question with all nine Bill To kinds (Rule 168 amendment, QA lead 20 Dec 2026)', all(k.lower() in pbt.lower() for k in kinds) and '## A.' in pbt, [k for k in kinds if k.lower() not in pbt.lower()])
     for name, ok, detail, level in RESULTS:
         if level == 'SKIP': print(f'SKIP {name}  — {detail}'); continue
         if level == 'WARN' and not ok: print(f'WARN {name}  — {detail}'); continue

@@ -710,3 +710,5 @@ PRODUCTION; check the production build first.
 - Full text: `build/rules/RULES-61-ONWARD.md` rule 167.
 
 > **Rule 169 (QA lead 2026-12-20):** whenever a test that already has a Playwright script is reworded (114(c), 136, 153, a ruling, a PRD change, a runnability fix), correct its script in the same pass and run it strict twice on the site so it does not fail or go flaky. Find it with `python3 build/testing-tools/script_for_case.py <case id>`. Full text: `build/rules/RULES-61-ONWARD.md` rule 169.
+
+> **Before any Playwright work (Rule 168 amendment, QA lead 2026-12-20):** read `build/PLAYWRIGHT-PLAYBOOK.md` — mistakes never to repeat, traps already solved, speed-ups, the hand-over checklist; and before building a hand-over set, ask the QA lead the exclusion question in its §A (the kinds left out of the Bill To hand-over to Mudassir, with this feature's counts and my recommendation).
