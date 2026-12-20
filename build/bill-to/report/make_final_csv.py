@@ -13,6 +13,7 @@ items = t.items(62); rows = []
 # Not run on Staging by the QA lead's decision (17 Dec 2026: "if that has been tested on the QA branch and it passed the test then no need to run it on staging"):
 # 296631 / case 10000673 (old paid work order needs a developer-prepared record; Passed on the QA site 11 Dec, TMS 94117). QA lead, same day: "consider that test in TMS
 # as passed too" → counted as Passed with its QA-site date; the page's note says it passed on the QA site.
+RELDAY_SPENT = {296851, 309188}  # 20 Dec: release-day records used up on 16 Dec; their 16 Dec Staging pass counts (17 Dec decision W4)
 NOT_ON_STAGING = {296631, 587677}  # 587677 / 10006522 (ShopView taken offline by a developer, Passed on the QA site 15 Dec, TMS 99530): same shape, handled as the 17 Dec ruling (Rule 164)
 for it in items:
     if it.get('current_status') == 6: continue
@@ -28,6 +29,10 @@ for it in items:
             when = lr['created_at'][:16].replace('T', ' ') + ' UTC'
             f = re.search(r'Follow the status here\W+\S*?(SV-\d+)', com) or re.search(r'\b(SV-\d{4,6})\b', com)
             ticket = (m.group(1) if m else '') or (f.group(1) if f and state != 'Passed on Staging' else '')
+    # 20 Dec 2026: the two release-day tests whose pre-release records were used up by their 16 Dec Staging run cannot be run again (no record dated
+    # before the release can be made after it). Their 16 Dec Staging pass counts (QA lead's 17 Dec decision, W4; Rule 164) — shown as that, with its date.
+    if it['id'] in RELDAY_SPENT and it.get('current_status') == 1 and state == 'Not yet run on Staging':
+        state, when = 'Passed on Staging', (lr.get('created_at') or '')[:16].replace('T', ' ') + ' UTC (release day; cannot be run again)'
     if it['id'] in NOT_ON_STAGING and it.get('current_status') == 1: state, when = 'Passed on Staging', (lr.get('created_at') or '')[:16].replace('T', ' ') + ' UTC (QA site)'
     sec = re.sub(r'^\s*\d+\s*[—\-·.]?\s*', '', it.get('section_name') or '')
     rows.append({'test': it['id'], 'case': it.get('case_id'), 'area': sec or 'Other', 'title': clean, 'kind': 'Release-day check' if release else 'Bill To check',

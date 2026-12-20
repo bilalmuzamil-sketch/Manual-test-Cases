@@ -26,12 +26,15 @@ Before writing or proving any hand-over scripts for a feature, put ONE question 
 | 6 | **Needed a developer's help** | A record only a developer could prepare (old paid work order, 10000673) or a state ShopView itself can't reach (10006522) | 2 | QA lead, 17 Dec |
 | 7 | **No script at all (manual-only)** | Data the product can't create any more (10000959), a setup costing more than three hand runs (10005314), a special location/role setup not yet written (10000935, 10005339, 10005478, 10005479) — named in `e2e/README.md` | 6 | Rule 115 (my call, stated in README) |
 | 8 | **One-off checks and helpers** (`tests/zz-*.spec.ts`: probes, seeders, re-checks, Staging-only reads) | Not tests of a requirement; they prepare data or check one moment | all `zz-*` files (`testIgnore`) | Built in, 17 Dec |
-| 9 | **Added after the hand-over was built** (10006545–10006549, quick clicks, 18 Dec) | Never in the set; 10006545 also needs a slowed connection to reach its step | 5 | Open — ask (see below) |
+| 9 | **Added after the hand-over was built** (10006545–10006549, quick clicks, 18 Dec) | Never in the set until asked; the QA lead chose "A" on 20 Dec: the four quick-click tests go in after two headless + two on-screen proof runs | 5 (4 added, 1 out as kind 10) | QA lead, 20 Dec (W14) |
+| 10 | **Needs a special connection setting** (a slowed / throttled connection simulated in the test browser, e.g. 10006545 with `BT_SLOW_RACE=1`) | The result depends on a network setting a normal run doesn't have; it is a disclosed comparison, not a repeatable check | 1 | QA lead, 20 Dec |
+
+**ALWAYS OUT, no need to ask again (QA lead, 20 Dec 2026, verbatim):** *"mudassir's test should not include anything which requires before release snapshot or a soecial bamdwidth bandwidth setting."* — kinds 3 and 10 are left out of EVERY hand-over set without asking; still NAME them (with counts) in the question so he sees what was left out. Find them with `grep -ln "page.route\|context.route\|emulateNetworkConditions\|BT_SLOW" tests/` (a route that only blocks sign-out or hides a panel is not a connection setting) and the feature's `BEFORE-VALUES-*.md`.
 
 **The question template (copy, fill the counts, keep the plain words):**
 > A few words used below: *hand-over set* = the automated tests the automation engineer will run from now on; *before-release snapshot* = values we saved on the site before the feature arrived.
-> Before I build <feature>'s hand-over set: which of these kinds should I leave out, as we did for Bill To? 1 Design (N tests) · 2 Release-day (N) · 3 Needed a before-release snapshot (N) · 4 Customer portal (N) · 5 QuickBooks (N) · 6 Needed a developer's help (N) · 7 Manual-only (N, listed) · 8 One-off helper checks (always out) · 9 Anything added after the set is built (ask again each time).
-> My recommendation: leave out 1–8, as for Bill To. If you don't answer, I build nothing yet and carry on with other work.
+> Before I build <feature>'s hand-over set: which of these kinds should I leave out, as we did for Bill To? 1 Design (N tests) · 2 Release-day (N) · 3 Needed a before-release snapshot (N — always out) · 4 Customer portal (N) · 5 QuickBooks (N) · 6 Needed a developer's help (N) · 7 Manual-only (N, listed) · 8 One-off helper checks (always out) · 9 Anything added after the set is built (ask again each time) · 10 Needs a special connection setting (N — always out).
+> My recommendation: leave out 1–8 and 10, as for Bill To. If you don't answer, I build nothing yet and carry on with other work.
 
 ---
 

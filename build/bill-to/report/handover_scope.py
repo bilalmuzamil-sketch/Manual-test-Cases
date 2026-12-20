@@ -26,6 +26,14 @@ for r in rows:
     if r['case'] in DEV: why.append('developer help: ' + DEV[r['case']])
     if r['test'] in BEFORE: why.append('needed a Staging before-release snapshot')
     out.append({'test': r['test'], 'case': r['case'], 'area': r['area'], 'title': r['title'], 'handover': 'no' if why else 'yes', 'reason': '; '.join(why)})
+# 20 Dec 2026, QA lead "A" (W14) + "mudassir's test should not include anything which requires before release snapshot or a special bandwidth
+# setting": the five tests added to run 62 on 18 Dec (after this list was first built) — the four quick-click tests go in once proved twice headless
+# and twice on screen; 10006545 needs a slowed connection to reach its step, so it stays out. Any test that needs a simulated slow connection is out.
+LATER = {'10006546': ('yes', ''), '10006547': ('yes', ''), '10006548': ('yes', ''), '10006549': ('yes', ''),
+         '10006545': ('no', 'needs a special connection setting (simulated slow connection)')}
+MAP = {r['case_id']: r for r in csv.DictReader(open(os.path.join(HERE, '..', 'e2e', 'TMS-MAPPING.csv')))}
+for c, (h, why) in LATER.items():
+    if not any(o['case'] == c for o in out): out.append({'test': MAP[c]['run_item'], 'case': c, 'area': MAP[c]['section'], 'title': MAP[c]['title'], 'handover': h, 'reason': why})
 with open(os.path.join(HERE, '..', 'e2e', 'handover-scope.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
 yes = [o for o in out if o['handover'] == 'yes']
