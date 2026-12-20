@@ -185,3 +185,5 @@ quote it was checked against, and which of the four outcomes it fell into.
 
 > A case is a claim about what the product should do. **Check the claim before you use it to judge
 > anything** — including when the product agrees with it.
+
+> **Rule 169 (QA lead 2026-12-20):** whenever a test that already has a Playwright script is reworded (114(c), 136, 153, a ruling, a PRD change, a runnability fix), correct its script in the same pass and run it strict twice on the site so it does not fail or go flaky. Find it with `python3 build/testing-tools/script_for_case.py <case id>`. Full text: `build/rules/RULES-61-ONWARD.md` rule 169.

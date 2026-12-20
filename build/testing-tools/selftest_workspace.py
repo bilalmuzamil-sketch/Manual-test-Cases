@@ -206,6 +206,10 @@ def main(quick=False):
     check('knowledge: the session-start summary carries build/SITE-FACTS.md (Rule 156, QA lead 14 Dec 2026)', os.path.exists(os.path.join(ROOT, 'build/SITE-FACTS.md')) and 'SITE FACTS' in out and 'Accounting Hub is LIVE' in out, out[-200:])
     hot = len(re.findall(r'^#{2,3} L\d{4}', open(os.path.join(ROOT, 'build/LEARNINGS-LOG.md')).read(), re.M))
     check('knowledge: the learnings log still holds recent entries for the session-start summary', hot > 0, f'{hot} entries', level='WARN')
+    rc, out = run(['python3', f'{T}/script_for_case.py', '10005401', '99999999'])
+    check('gates: script_for_case names a reworded test\'s Playwright script and says when there is none (Rule 169, QA lead 20 Dec 2026)', rc == 0 and '24-design.spec.ts' in out and 'has no Playwright script' in out, out[-200:])
+    c169 = [open(os.path.join(ROOT, 'build/bill-to/run62', f)).read() for f in ('tms_case_edit.py', 'tms_expected_114c.py')]
+    check('gates: both TMS case-editing tools name the script after a write (Rule 169)', all('RULE 169' in x and 'script_for_case.py' in x for x in c169))
     for name, ok, detail, level in RESULTS:
         if level == 'SKIP': print(f'SKIP {name}  — {detail}'); continue
         if level == 'WARN' and not ok: print(f'WARN {name}  — {detail}'); continue

@@ -674,3 +674,5 @@ edited (Rule 114).** Full text and the worked rewrites: `build/rules/RULES-61-ON
 
 
 > **Rule 137 (QA lead 2026-10-27):** a test and its defect say what the PRD says, in the PRD's own logic. Before writing an Expected line or a ticket's "What the PRD requires", put it beside the live source sentence and ask: does it forbid more, allow more, or say something no correct build can meet? If so, rewrite it to the sentence's logic, and write what does NOT fail as well as what fails. The test and the ticket state the same rule with the same scope. Existing Expected still changes only under 114(c)/136; otherwise report both wordings. Full text: `build/rules/RULES-61-ONWARD.md` rule 137 (worked example C97027).
+
+> **Rule 169 (QA lead 2026-12-20):** whenever a test that already has a Playwright script is reworded (114(c), 136, 153, a ruling, a PRD change, a runnability fix), correct its script in the same pass and run it strict twice on the site so it does not fail or go flaky. Find it with `python3 build/testing-tools/script_for_case.py <case id>`. Full text: `build/rules/RULES-61-ONWARD.md` rule 169.

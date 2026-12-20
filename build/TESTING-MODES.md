@@ -93,3 +93,7 @@ history), and it gets **its own new status page**, built exactly like the suite'
 7. **End**: every test has a final-pass result; last page refresh; delete the schedule; one plain report (five tables, Rule 98)
    with the list of anything not Passed and its ticket (Rule 159).
 Worked example: Bill To, 19 Dec 2026 — page https://claude.ai/artifact/HYeViExx4YFXRdpVyFgn4u.
+
+> **Rule 169 (QA lead 2026-12-20):** whenever a test that already has a Playwright script is reworded (114(c), 136, 153, a ruling, a PRD change, a runnability fix), correct its script in the same pass and run it strict twice on the site so it does not fail or go flaky. Find it with `python3 build/testing-tools/script_for_case.py <case id>`. Full text: `build/rules/RULES-61-ONWARD.md` rule 169.
+
+> **Hand-over scope (QA lead 2026-12-20):** an Automation Hand-over Build also leaves out every test that needed a before-release snapshot of the site (Rule 160) — not only release-day tests. Worked example: Bill To, 15 such tests taken out, 251 → 236 (`build/bill-to/report/handover_scope.py`, BEFORE set).

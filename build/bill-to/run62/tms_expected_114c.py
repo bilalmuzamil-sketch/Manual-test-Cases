@@ -20,3 +20,6 @@ after = {i: len((c([f'{B}/run-items/{i}/results']).get('data') or [])) for i in 
 print(json.dumps({'case': cid, 'version': [cs.get('version_no'), cs2.get('version_no')], 'expected_ok': cs2.get('expected') == newexp,
   'title_same': cs2.get('title') == cs.get('title'), 'pre_same': cs2.get('preconditions') == cs.get('preconditions'), 'steps_same': cs2.get('steps') == cs.get('steps'),
   'run_items_results_before': before, 'after': after, 'update_version': str(uv)[:160]}))
+
+# 20 Dec 2026, RULE 169: a reworded test's Playwright script is corrected in the same pass — name it now.
+import os as _os; subprocess.run([sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../testing-tools/script_for_case.py'), cid])

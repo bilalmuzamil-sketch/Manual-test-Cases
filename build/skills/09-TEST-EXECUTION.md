@@ -708,3 +708,5 @@ PRODUCTION; check the production build first.
 - When testing of a NEW suite starts on a QA site → create its QA-site status page (style https://claude.ai/artifact/UVnj6Ek1Azt5aZ9RN2w1oD, build from `build/bill-to/report/pages/`); when it starts on Staging → a separate Staging page (style https://claude.ai/artifact/SeNDKkFD7BvPfXKHEraShA). Give him both links.
 - For each page: one scheduled task bound to the working session, `CRON_TZ=Asia/Karachi 58 6-21 * * 1-5`, prompt = the refresh recipe + "delete this task when the testing is complete". No weekend refresh. Silent refresh. Delete the task when that page's testing is complete and say so.
 - Full text: `build/rules/RULES-61-ONWARD.md` rule 167.
+
+> **Rule 169 (QA lead 2026-12-20):** whenever a test that already has a Playwright script is reworded (114(c), 136, 153, a ruling, a PRD change, a runnability fix), correct its script in the same pass and run it strict twice on the site so it does not fail or go flaky. Find it with `python3 build/testing-tools/script_for_case.py <case id>`. Full text: `build/rules/RULES-61-ONWARD.md` rule 169.
