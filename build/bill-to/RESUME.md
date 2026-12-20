@@ -1,6 +1,7 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
 ## NOW (20 Dec 11:10 UTC)
+- 20 Dec: QA lead asked me to send the hand-over change note to Mudassir on Slack on his behalf — sent as a direct message (239 tests, pull the latest, README explains).
 - 11:10 UTC: W14 closed ("A"). Hand-over set 239 tests in 21 files (3 quick-click tests added after 4 proof runs, 10006545 + 10006548 out). Playbook build/PLAYWRIGHT-PLAYBOOK.md (§A exclusion question, 11 kinds). Status page v13: 392/392 Passed on Staging (2 release-day = 16 Dec pass, cannot be re-run). Nothing queued; nothing open with the QA lead.
 - 03:15 UTC 20 Dec: QA lead answered W13 "A" and made RULE 169. 10005401/10005402 reworded (114(c)) and posted Passed (TMS 111005/111006) → run 62 final pass 390 of 392 (the 2 left = release-day, 17 Dec precedent). Six design scripts (10005401/02/03/05/06/08) brought in line with their reworded tests; strict runs on Staging 03:00 and 03:06 UTC: 6/6 and 6/6 (final_rule169.sh). None of the six is in the hand-over set (design is left out), so Mudassir's copy is unaffected by them.
 - Same message: hand-over set 251 → 236 — the 15 tests that needed a Staging before-release snapshot taken out (handover_scope.py BEFORE set; README/HANDOVER-PREP updated). Mudassir not yet told (draft offered to the QA lead). Page refreshed 03:07 UTC (v12). Nothing queued, nothing open in WAITING-ON-QA-LEAD.md.
