@@ -46,3 +46,4 @@ headless + 1× headed on Staging; a test not 4/4 is fixed or moved out of scope 
 - The hand-over set is now 251 tests in 21 files (08b added).
 
 - 20 Dec 2026 — QA lead: tests that needed a Staging before-release snapshot are also left out. 15 came out of the hand-over set (handover-scope.csv reason "needed a Staging before-release snapshot"; list from stg/BEFORE-VALUES-STAGING.md §11 B): the set is now **236 tests in 20 files**. Their scripts stay in tests/ (Rule 115); `npm run handover` simply does not run them. The other 236 keep their 19 Dec readiness proof (nothing in their scripts changed).
+- 20 Dec 2026, later — QA lead "A" (W14): 10006546, 10006547, 10006549 added after four proof runs (3/3 each, 10:43–11:06 UTC); 10006545 (special connection setting) and 10006548 (timing race, 4 of 4 runs failed for timing) left out. The set is now **239 tests in 21 files**.

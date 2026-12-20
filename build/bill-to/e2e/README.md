@@ -126,7 +126,7 @@ His words: *"exclude it from playwrite automated script too while excluding the 
 ### Running the hand-over set (17 Dec 2026)
 
 ```bash
-npm run handover            # the hand-over set only, headless (236 tests in 20 files since 20 Dec)
+npm run handover            # the hand-over set only, headless (239 tests in 21 files since 20 Dec)
 npm run handover:headed     # the same with the browser on screen
 ```
 
@@ -139,7 +139,8 @@ npm run handover:headed     # the same with the browser on screen
 - The `zz-*` files are our own one-off Staging checks; they are skipped unless `BT_ONEOFFS=1`.
 - How steady it is: `handover/PROOF.md` — the whole set run three times headless and once headed on Staging, every test's result per run.
 
-### Hand-over status (20 Dec 2026) — 236 tests
+### Hand-over status (20 Dec 2026) — 239 tests
+- **20 Dec 2026, later:** three quick-click tests added (10006546, 10006547, 10006549 — file 25), each passed twice without a screen and twice on screen on Staging (10:43–11:06 UTC). Left out: 10006545 (needs a simulated slow connection) and 10006548 (its message depends on click timing the app decides; not repeatable).
 - **20 Dec 2026:** on the QA lead's word, 15 tests that needed a Staging before-release snapshot were taken out of the hand-over set (handover-scope.csv, reason column). The remaining 236 are unchanged and keep the 19 Dec proof below.
 
 ### Hand-over status (19 Dec 2026, 10:26 UTC) — all 251 ready
