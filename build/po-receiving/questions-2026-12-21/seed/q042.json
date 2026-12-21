@@ -1,24 +1,24 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S10-R6",
- "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
- "stem": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
+ "story": "PRD S6-R15, S6-R37",
+ "title": "What Receive Parts shows for an inventory PO with no lines (Story 6)",
+ "stem": "What Receive Parts shows for an inventory PO with no lines (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "The order the parts were added to their PO, across POs by PO number.",
-   "rec": false,
+   "t": "Receive Parts opens with an empty table and the save button disabled, tooltip \"Tick the parts you received.\"",
+   "rec": true,
    "why": ""
   },
   {
    "k": "b",
-   "t": "The order shown on screen in Receive Parts.",
-   "rec": true,
-   "why": "The tester can see it on the screen they are checking."
+   "t": "Receive points staff back to Add Part.",
+   "rec": false,
+   "why": ""
   }
  ],
- "context": "S10-R6 gives the extra cent to \"the first line in the receiving table's order (the order parts were added)\". From Tasks › Receive, lines from several POs and work orders appear together; \"added\" could mean added to the PO, to the work order, or ticked. Why it matters: A tester must know which line takes the cent. Our cases open Receive from one PO so both readings agree.",
- "where": "PRD v146 S10-R6",
+ "context": "S6-R15 \"Receive is offered on such a PO even with no lines. Staff add the parts with Add Part on PO detail.\" Receive Parts has no Add Part (S6-R37). Why it matters: A tester who chooses Receive on a PO with no lines needs to know what the window should show.",
+ "where": "PRD v146 S6-R15, S6-R37",
  "waiting": 0,
  "n": 42,
  "pictures": [],

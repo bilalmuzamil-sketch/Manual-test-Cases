@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
- "stem": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Which header fields can change on a paid vendor invoice (S13-R16)",
+ "stem": "Which header fields can change on a paid vendor invoice (S13-R16)",
  "options": [
   {
    "k": "a",
-   "t": "The row takes that part's description and cost from the Part Library match, so typing 332.34 shows the 332.34 part's details.",
+   "t": "On a paid invoice only the line description can change; number and date stay disabled.",
    "rec": true,
-   "why": "visible without tools."
+   "why": "it keeps today’s paid lock on the header while letting staff fix a description, which does not touch the amount paid."
   },
   {
    "k": "b",
-   "t": "Another sign (please name it).",
+   "t": "Number, date and description can all change on a paid invoice; only the vendor stays disabled.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Nothing can change on a paid invoice except money corrections.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"Periods also count whenever ShopView matches a part number to an inventory or Part Library part, including ... a part number saved from the Requested tab (S1-R19).\" What on screen shows which part was matched? Why it matters: Without something visible on screen, a tester cannot tell which part the saved number was matched to.",
- "where": "PRD v146 S1-R19, S14-R12",
+ "context": "“Changes that don’t touch money (invoice number, invoice date, description) save in place as today … need only Vendor and order management › Create & Edit.” Also: “On a paid vendor invoice, or in a closed period, Edit Vendor Invoice’s header fields stay disabled.” Why it matters: The header holds the invoice number and date. On a paid invoice a tester cannot tell whether the number, date and description can still be changed in place.",
+ "where": "PRD v146 S13-R16",
  "waiting": 1,
  "n": 66,
  "pictures": [
   {
-   "src": "img/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png",
-   "board": "1.33"
+   "src": "img/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png",
+   "board": "17.3"
   }
  ],
  "held_cases": [
-  "PR-S14-44"
+  "PR-S13-94"
  ]
 }

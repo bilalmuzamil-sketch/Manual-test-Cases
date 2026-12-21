@@ -1,39 +1,40 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks",
- "title": "Failure messages: words \"Try again.\" or a Try Again button",
- "stem": "Failure messages: words \"Try again.\" or a Try Again button",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+ "stem": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
  "options": [
   {
    "k": "a",
-   "t": "Follow the PRD: the message text stops before \"Try again.\" and a Try Again button retries.",
+   "t": "Setting the account clears the hold for every vendor invoice waiting on it and they post once, with no Retry.",
    "rec": true,
-   "why": "The PRD changed this on purpose in v0.81 and is newer than the design text; a button is also easier to act on than a sentence."
+   "why": "and yes for the button: no Retry exists for Accounting Hub in the PRD, and the design (board 5.5) says \"88433 exports once it is set.\""
   },
   {
    "k": "b",
-   "t": "Follow the design: keep \"Try again.\" at the end of the text.",
+   "t": "A Retry appears on the vendor invoice once the account is set.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Both: keep the words and add the button.",
+   "t": "Staff open each vendor invoice and save it. Also: does \"Choose Vendor Charges Account\" open Accounting settings and return to the same vendor invoice, as Open Accounting Hub settings does?",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: About 13 failure messages in the design end with the words \"Try again.\" inside the message text, for example \"The receipt could not be saved. Your entries are kept. Try again.\", \"Couldn't save. Try again or keep editing.\", \"The PO number could not be reserved. Try again.\" and \"The PO could not be emailed. Try again.\" (the PO email message on board 9.2 also shows a \"Try Again\" button). The PRD says: Since v0.81 the PRD's messages stop before those words and offer a Try Again button instead, for example \"The receipt could not be saved. Your entries are kept.\" (receipt), \"Couldn't save.\" (Tasks row), \"The purchase order could not be saved. Your entries are kept.\", \"The PO number could not be reserved.\", \"The PO could not be emailed.\", \"The change could not be saved. Your entries are kept.\", \"The carrier invoice could not be saved. Your entries are kept.\", \"The correction could not be saved. Your entries are kept.\", \"The correction could not be confirmed.\", \"The correction could not be discarded.\", \"The vendor invoice could not be deleted.\" and \"QuickBooks couldn't be reached. Nothing was changed.\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
- "where": "PRD v146 none (design compared with the PRD as a whole)",
- "waiting": 1,
+ "context": "S18-R5: \"Only staff with See Financial Data and Vendor and order management › Create & Edit at the vendor invoice location may retry after other checks clear. Post the same vendor invoice once.\" There is no Retry button for Accounting Hub in the PRD (Retry is only in QB Unexported), and it does not say whether setting the account clears the hold by itself. S18-R14 also does not say where \"Choose Vendor Charges Account\" goes. Why it matters: The tester needs the step that posts the vendor invoice and a place to check it posted once.",
+ "where": "PRD v146 S18-R14, S18-R5",
+ "waiting": 2,
  "n": 83,
  "pictures": [
   {
-   "src": "img/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
-   "board": "3.11"
+   "src": "img/flow5-5-5-accounting-settings-accounting-hub-prototype-simulation-six-.png",
+   "board": "5.5"
   }
  ],
  "held_cases": [
-  "PR-D-60"
+  "PR-S18-07",
+  "PR-S18-15"
  ]
 }

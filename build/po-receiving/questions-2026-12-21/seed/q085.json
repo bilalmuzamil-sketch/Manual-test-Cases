@@ -1,33 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks",
- "title": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
- "stem": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
+ "story": "Expose truthful vendor invoice line destinations",
+ "title": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
+ "stem": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
  "options": [
   {
    "k": "a",
-   "t": "Follow the PRD: \"Over the printed total\".",
+   "t": "The vendor invoice page in ShopView when its lines cannot load.",
    "rec": true,
-   "why": "The PRD gives the tooltip words as an exact list, and the shorter wording matches the other reasons in that list."
+   "why": "; it is the only screen that shows line destinations to staff."
   },
   {
    "k": "b",
-   "t": "Follow the design: \"Location shares above the printed total\".",
+   "t": "The Vendor Invoices list.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Only an API error, with no ShopView message (then the Try Again words are not for ShopView).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: Board 17.5 and the Vendor Invoices Status tooltip say \"Location shares above the printed total\". The PRD says: The PRD lists the tooltip reasons word for word, and this one is \"Over the printed total\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
- "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "context": "S19-R7: \"“Vendor invoice information could not be loaded.” shows with a Try Again button.\" Story 19 is about the Open API, but a Try Again button is a ShopView screen element. No screen is named. Why it matters: A tester needs to know which ShopView page to open and how the failure would appear.",
+ "where": "PRD v146 S19-R7",
  "waiting": 1,
  "n": 85,
- "pictures": [
-  {
-   "src": "img/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png",
-   "board": "17.5"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-D-62"
+  "PR-S19-11"
  ]
 }

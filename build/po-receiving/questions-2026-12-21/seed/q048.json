@@ -1,29 +1,50 @@
 {
  "area": "PO and Receiving",
- "story": "Price parts at receipt and complete missing costs",
- "title": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
- "stem": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 — Cancel or X on a reopened Add freight box",
+ "stem": "Story 10 — Cancel or X on a reopened Add freight box",
  "options": [
   {
    "k": "a",
-   "t": "Here is the list of reports and screens in scope, with their column names (please write them in the note).",
-   "rec": true,
-   "why": "list of report names; we write one case per named report with the $200.00 revenue / $120.00 cost example."
+   "t": "Cancel or X removes the freight from the receipt.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "Something else (please describe).",
+   "t": "Cancel or X closes the box and keeps the freight added before. And for the second part:",
+   "rec": true,
+   "why": "and (c). Cancel normally means \"don't change anything\"; Delete line already exists for removal elsewhere."
+  },
+  {
+   "k": "c",
+   "t": "Continue Receiving shows the saved freight",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "only Edit Vendor Invoice shows it.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S9-R8, S9-R14 and S9-E4 say \"existing affected cost/profit reports\" show Cost Pending; S9-R3 says \"Job cost, part cost and margin reports include no vendor freight\" and S11-R21 says reports count the Freight line \"where they count fees today\". No report is named. Why it matters: A tester needs the report names to open and the column where Cost Pending appears.",
- "where": "PRD v146 S11-R21, S9-E4, S9-R14, S9-R3, S9-R8",
+ "context": "S10-R1: \"+ Add Freight reopens the box with the amount entered, and Cancel or X removes it. A receipt that already has freight opens with it shown.\" It does not say whether Cancel removes the freight already added or only throws away the edit, nor which screen counts as reopening a receipt that already has freight (Continue Receiving, Edit Vendor Invoice). Why it matters: Two opposite results: the Freight row disappears, or stays at the earlier amount.",
+ "where": "PRD v146 S10-R1",
  "waiting": 2,
  "n": 48,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
+   "board": "4.1"
+  },
+  {
+   "src": "img/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
+   "board": "3.5"
+  }
+ ],
  "held_cases": [
-  "PR-S9-55",
-  "PR-S9-56"
+  "PR-S10-05",
+  "PR-S10-07"
  ]
 }

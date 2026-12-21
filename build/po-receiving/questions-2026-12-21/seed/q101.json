@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
- "stem": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
+ "title": "Receive Parts: long descriptions and the freight column",
+ "stem": "Receive Parts: long descriptions and the freight column",
  "options": [
   {
    "k": "a",
-   "t": "Keep today's word: a picked stock part shows \"Received\", as review decision OQ-41 says; the boards are only drawings.",
+   "t": "Wrap or widen so the full description shows, also with Freight.",
    "rec": true,
-   "why": "The PRD keeps today's picking behaviour, and OQ-41 records today's word; a new word would be a change the PRD does not describe."
+   "why": "Receiving needs the user to recognise each part; three letters are not enough."
   },
   {
    "k": "b",
-   "t": "Show \"Picked\" for a picked stock part, as board 19.10 draws (a change from today, to add to the PRD).",
+   "t": "Accept cut-off text, with the full text on hover.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Something else (please give the word).",
+   "t": "Keep as drawn.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "Design board 19.10 (\"Picking turned off: the inventory part shows Picked with no Pick button\") and the captions of boards 16.2 and 16.3 show a stock part as \"Picked\". Review decision OQ-41 (answered from today's product) says \"a received vendor part and a picked inventory part both show Received; there is no Picked pill\", and that board 16.3 was corrected. PRD v146 does not name these statuses (S1-R50 keeps today's Require Picking Inventory Parts setting), so the PRD does not settle which word shows. Why it matters: A tester checks the status word on the work order's Parts tab; \"Picked\" and \"Received\" cannot both pass.",
- "where": "PRD v146 S1-R50",
+ "context": "The design shows: From a PO, the Description box cuts \"Cab mount bushing\" to \"Cab mount bush\". With the Freight column, the boxes show only \"Hc\", \"Alt\", \"Ca\" and the headers run together. The PRD says: The PRD says nothing about long text on Receive Parts (on Tasks it says a long read-only description wraps and other text ends with \"...\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 101,
  "pictures": [
   {
-   "src": "img/flow19-19-10-picking-turned-off-the-inventory-part-shows-picked-with-no-p.png",
-   "board": "19.10"
+   "src": "img/main-receive-modal-from-po-1440.png",
+   "board": "main-receive-modal-f"
   }
  ],
  "held_cases": [
-  "PR-D-84"
+  "PR-D-73"
  ]
 }

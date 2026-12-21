@@ -1,32 +1,45 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S16-R2, S5-N5, S5-R5",
- "title": "Story 5: the second sentence of the \"can't go back\" tooltip",
- "stem": "Story 5: the second sentence of the \"can't go back\" tooltip",
+ "story": "Hold estimates and confirm actual placement, Obtain and share the PO reference",
+ "title": "Stories 3 and 4: failure messages for three saving actions",
+ "stem": "Stories 3 and 4: failure messages for three saving actions",
  "options": [
   {
    "k": "a",
-   "t": "Keep as written (second sentence only with Delete).",
+   "t": "(i) and (ii) use \"Placement could not be confirmed. Check the PO and try again.\"; (iii) uses today's Settings save error.",
+   "rec": true,
+   "why": "for (i) and (ii), and today's Settings behaviour for (iii). Reason: (i) and (ii) confirm placement, which S4-R10 already words; the switch is on today's Settings page."
+  },
+  {
+   "k": "b",
+   "t": "All three use \"The change could not be saved. Your entries are kept.\" with Try Again.",
    "rec": false,
    "why": ""
   },
   {
-   "k": "b",
-   "t": "Show the second sentence to staff who can receive the line.",
-   "rec": true,
-   "why": "the sentence points to Cancel, and Cancel is governed by the receive right."
-  },
-  {
    "k": "c",
-   "t": "Other.",
+   "t": "Other words (please give them).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "§8 for S5-N5: \"Some ticked parts can't go back: their vendor order has received parts. Cancel them on the PO instead.\" — \"Show the second sentence only to staff with Vendor and order management › Delete.\" But S5-R5 / S16-R2 say Cancel \"needs only the right to receive the line\", not the Delete right. So a user who can use Cancel may not be told about it, and a user told about it may be unable to receive. Why it matters: A tester checks the tooltip per role; the two requirements point different ways.",
- "where": "PRD v146 S16-R2, S5-N5, S5-R5",
- "waiting": 0,
+ "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that saves a placed PO (S3-R14), (iii) saving the Alternate purchase order numbering switch (S3-R12). Why it matters: Every saving action needs a failure case that the tester can compare with exact words.",
+ "where": "PRD v146 S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10",
+ "waiting": 3,
  "n": 26,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
+   "board": "19.11"
+  },
+  {
+   "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
+   "board": "9.10"
+  }
+ ],
+ "held_cases": [
+  "PR-S3-30",
+  "PR-S4-27",
+  "PR-S4-28"
+ ]
 }

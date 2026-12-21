@@ -1,39 +1,44 @@
 {
  "area": "PO and Receiving",
- "story": "Correct preparation and resolve actual commitments",
- "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
- "stem": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+ "story": "Obtain and share the PO reference",
+ "title": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
+ "stem": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
  "options": [
   {
    "k": "a",
-   "t": "The part goes back on the job's PO as a new line, as approval does with the setting off (S4-R1).",
+   "t": "The new or reserved PO always becomes / joins the work order's one PO; the reserved Draft is removed and no longer listed anywhere except history/Audit Log.",
    "rec": true,
-   "why": "with the setting off, approval \"creates or reuses the job's PO even if the vendor is blank\" (S4-R1), so a part on the Receive tab normally has a PO line."
+   "why": "for both parts. Reason: it keeps \"one PO per work order\" true and avoids an empty Draft that staff did not create on purpose; \"the reserved number is released\" reads as the reserved PO going away."
   },
   {
    "k": "b",
-   "t": "The part is on no PO until it is received.",
+   "t": "The reserved Draft stays as an empty Draft (listed in Drafts as \"Parts Missing\") until staff discard it.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Other.",
+   "t": "Something else (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "With Require Ordering Parts off, S5-R25 / S5-R14 / S5-R16 send a part \"to the Receive tab\" instead of Auth To Order (S1-R15). S5-R16 says the undone line \"stays on the PO as Draft\"; S5-R25 says the item is removed from the PO. It is not stated whether, after Remove Item or Delete PO with the setting off, the part on the Receive tab is on a PO line again (Draft, or a new line on the job's PO) or on no PO. Why it matters: The tester has to know what the PO and the Receive row should show afterwards.",
- "where": "PRD v146 S1-R15, S4-R1, S5-R14, S5-R16, S5-R25",
- "waiting": 1,
+ "context": "S3-R2: \"Use one PO per work order … except as S3-R17 and S15-R22 allow.\" S3-R17 covers a part put on a reserved PO that is still Draft: \"the reserved PO becomes that destination's PO only if the destination has no PO … Otherwise the part goes on the destination's existing PO. Either way the reserved number is released and never reused.\" Two points are not stated: (a) a new PO saved with Save & Close whose part line has a work order as its Destination (S3-R21/S3-R22) — does that PO take the work order's number (as S3-R17 does for a reserved Draft), or does the line go on the work order's existing PO? (b) when the part goes on the job's existing PO, what happens to the reserved Draft PO itself (now without that part)? Why it matters: The tester has to know which PO number to look for after saving, and whether the reserved Draft should still be listed in Drafts.",
+ "where": "PRD v146 S15-R22, S3-R17, S3-R2, S3-R21, S3-R22",
+ "waiting": 2,
  "n": 20,
  "pictures": [
   {
-   "src": "img/flow8-8-10-remove-this-item-from-the-po-confirmation.png",
-   "board": "8.10"
+   "src": "img/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png",
+   "board": "2.10"
+  },
+  {
+   "src": "img/flow2-2-3-saved-as-a-draft-details-added-later.png",
+   "board": "2.3"
   }
  ],
  "held_cases": [
-  "PR-S5-63"
+  "PR-S3-11",
+  "PR-S3-45"
  ]
 }

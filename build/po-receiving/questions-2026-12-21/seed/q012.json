@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "Order work-order parts and inventory",
- "title": "Teammate check on the Inventory tab",
- "stem": "Teammate check on the Inventory tab",
+ "story": "Gather and follow parts needs",
+ "title": "A $0.00 cost on Auth To Order",
+ "stem": "A $0.00 cost on Auth To Order",
  "options": [
   {
    "k": "a",
-   "t": "The check also applies on the Inventory tab; the example's filters are a separate order.",
+   "t": "\"$0.00\": a cost was entered.",
    "rec": true,
-   "why": "so an inventory part is not ordered twice."
+   "why": "because S2-R23 treats $0.00 as a stored cost."
   },
   {
    "k": "b",
-   "t": "The check applies only to Auth To Order.",
+   "t": "\"No cost yet\".",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “While one employee has a radiator, brake pads and filters ticked, another employee orders the radiator.” Why it matters: Filters are Inventory parts and the radiator and brake pads are Auth To Order parts, but ticks clear on a tab switch (S2-R13), so they cannot be ticked together. It is also unclear whether the check covers Inventory parts at all.",
- "where": "PRD v146 S2-E5, S2-R13, S2-R15",
+ "context": "the PRD says: “Its row then shows “No cost yet” in the cost cell.” Why it matters: A part can have a $0.00 cost. A tester needs to know whether that shows \"$0.00\" or \"No cost yet\".",
+ "where": "PRD v146 S1-R20, S2-R23",
  "waiting": 1,
  "n": 12,
  "pictures": [],
  "held_cases": [
-  "PR-S2-08"
+  "PR-S1-144"
  ]
 }

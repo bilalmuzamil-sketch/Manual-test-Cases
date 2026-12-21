@@ -1,34 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Preserve page permissions and financial visibility",
- "title": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
- "stem": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+ "story": "PRD S14-R6",
+ "title": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
+ "stem": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
  "options": [
   {
    "k": "a",
-   "t": "\"Release\" means clearing a hold on the vendor invoice (for example Confirm Correction, Confirm Separate Documents, Correct Printed Total) — the same freight and financial checks apply to whoever clears it.",
+   "t": "Save Link failure: the confirmation stays open with a message and a Try Again button, as other saves in this PRD do; Add Number is disabled while the field is empty; removing an alternate is out of this release.",
    "rec": true,
-   "why": "Clearing a hold is the only staff action between save and retry that changes money, so it is the one a missing permission must stop."
+   "why": "follows the PRD's own failure pattern."
   },
   {
    "k": "b",
-   "t": "It means the moment a held vendor invoice posts or exports once its holds clear (no person acts).",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "The word is not meant to apply; only save and retry are meant.",
+   "t": "Other behaviour (please give the words).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S16-R9: \"Apply existing financial and document permissions to freight allocation, a separate carrier payable and customer sell-price changes … Enforce the same checks on save, release and retry.\" No screen or button in the PRD is called \"release\" for a vendor invoice or a receipt. Why it matters: A tester has to do the \"release\" step with a user who lacks the right, and see it refused. Without knowing which action it is, the case cannot be written.",
- "where": "PRD v146 S16-R9",
- "waiting": 1,
+ "context": "No message is defined if Save Link fails to save. The PRD also does not say what happens when \"Add Number\" is clicked with the field empty, or whether a saved alternate number can be removed again. Why it matters: Every saving action needs a failure case with exact words, and a way back for every one-way change.",
+ "where": "PRD v146 S14-R6",
+ "waiting": 0,
  "n": 70,
  "pictures": [],
- "held_cases": [
-  "PR-S16-21"
- ]
+ "held_cases": []
 }

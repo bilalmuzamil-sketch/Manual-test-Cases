@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S14-R6",
- "title": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
- "stem": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
+ "story": "Keep one vendor invoice across POs",
+ "title": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+ "stem": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
  "options": [
   {
    "k": "a",
-   "t": "Save Link failure: the confirmation stays open with a message and a Try Again button, as other saves in this PRD do; Add Number is disabled while the field is empty; removing an alternate is out of this release.",
+   "t": "The same message is used: “Invoice number [number] is already recorded for [vendor]. Enter a different number.”",
    "rec": true,
-   "why": "follows the PRD's own failure pattern."
+   "why": "one message for any number already in use keeps the box simple and nothing saves."
   },
   {
    "k": "b",
-   "t": "Other behaviour (please give the words).",
+   "t": "The number saves and the invoice stays held as a duplicate of that other location.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "A different message (please give the words).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "No message is defined if Save Link fails to save. The PRD also does not say what happens when \"Add Number\" is clicked with the field empty, or whether a saved alternate number can be removed again. Why it matters: Every saving action needs a failure case with exact words, and a way back for every one-way change.",
- "where": "PRD v146 S14-R6",
- "waiting": 0,
+ "context": "“Staff … correct a mistyped number on the vendor invoice. The corrected number must pass the S13-R4 check and match no other location’s invoice.” Why it matters: §8 gives a message only for a number already recorded for the vendor at this location. What staff see when the corrected number matches another location’s invoice is not given.",
+ "where": "PRD v146 S13-R19, S13-R4",
+ "waiting": 1,
  "n": 65,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png",
+   "board": "3.7"
+  }
+ ],
+ "held_cases": [
+  "PR-S13-50"
+ ]
 }

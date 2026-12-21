@@ -1,39 +1,40 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
- "stem": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
+ "story": "Design — how it looks, Show work-order freight and vendor extras",
+ "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+ "stem": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
  "options": [
   {
    "k": "a",
-   "t": "The edit is blocked, with a message (please give the words).",
+   "t": "Create Credit on the vendor invoice with a freight amount; Mark Reviewed sits on the work order's flag.",
    "rec": true,
-   "why": "merging two saved vendor invoices through an edit would also merge payments and history, which no other requirement covers; a block with a clear message is safer."
+   "why": "matching design board 4.6, once confirmed in the PRD."
   },
   {
    "k": "b",
-   "t": "The “Add to vendor invoice …?” question appears and the two invoices are merged.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Blocked for the number, merge question for the vendor.",
+   "t": "Other (please say).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S13-R72: “Changing a saved invoice’s number or vendor to an existing one is blocked.” S13-R61: “Changing the vendor … and the S13-R4 check runs against the new vendor.” (S13-R4 asks to add the receipt.) Why it matters: When staff edit a saved vendor invoice’s number or vendor to one already saved at the location, one sentence says the save is blocked and the other says the add-to-invoice question appears. The message the tester should see is not given.",
- "where": "PRD v146 S13-R4, S13-R61, S13-R72",
- "waiting": 1,
+ "context": "S11-R20: \"a vendor credit for freight takes the credited amount off it\". S11-R17 shows Needs Freight Review \"on the supplier credit on Returns › Credits and on the original vendor invoice's page\" and gives Mark Reviewed to staff who can edit the job, but neither says how a freight-only credit is entered, nor where on the work order the flag and Mark Reviewed are. Why it matters: The setup step and the button to click cannot be written without it.",
+ "where": "PRD v146 S11-R17, S11-R20",
+ "waiting": 4,
  "n": 55,
  "pictures": [
   {
-   "src": "img/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png",
-   "board": "17.2"
+   "src": "img/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
+   "board": "14.3"
+  },
+  {
+   "src": "img/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
+   "board": "4.6"
   }
  ],
  "held_cases": [
-  "PR-S13-18"
+  "PR-S11-08",
+  "PR-S11-41",
+  "PR-S11-42",
+  "PR-D-78"
  ]
 }

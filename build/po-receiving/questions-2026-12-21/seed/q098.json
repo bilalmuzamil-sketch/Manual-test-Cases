@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD none (design compared with the PRD as a whole)",
- "title": "Stock pills: what decides green, amber or red",
- "stem": "Stock pills: what decides green, amber or red",
+ "story": "Design — how it looks",
+ "title": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+ "stem": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
  "options": [
   {
    "k": "a",
-   "t": "Green above Min, amber at or below Min, red at 0.",
+   "t": "Keep a heading, written \"Receive Parts\".",
    "rec": true,
-   "why": "It matches how the Inventory tab decides a part is under-supplied; with a rule we can write a look check."
+   "why": "Title Case matches the window title and the rest of ShopView's labels."
   },
   {
    "k": "b",
-   "t": "Another rule; please give it.",
+   "t": "Keep it as drawn, \"Receive parts\".",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No heading.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: Stock pills such as \"11 Available\" show green in some places and amber in others; \"0 Available\" is red. The PRD says: The PRD does not describe these pills. Why it matters: A tester checks the screen against one expected wording or layout. No case is held; your answer adds or removes checks.",
+ "context": "The design shows: Receive Parts, Quick Receive and the work-order receive window head the parts table with \"Receive parts\" (small p); the master's code also has a label \"Total cost\" (small c). The PRD says: The PRD does not mention a section heading; every other label in this feature is in Title Case (\"Receive Parts\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
  "where": "PRD v146 none (design compared with the PRD as a whole)",
- "waiting": 0,
+ "waiting": 1,
  "n": 98,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "board": "3.1"
+  }
+ ],
+ "held_cases": [
+  "PR-D-70"
+ ]
 }

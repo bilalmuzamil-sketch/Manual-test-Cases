@@ -1,18 +1,18 @@
 {
  "area": "PO and Receiving",
- "story": "Hold estimates and confirm actual placement",
- "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
- "stem": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+ "story": "Correct preparation and resolve actual commitments",
+ "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+ "stem": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
  "options": [
   {
    "k": "a",
-   "t": "The Draft line shows read-only and is not saved, like a line the user cannot receive (S16-R20).",
+   "t": "The part goes back on the job's PO as a new line, as approval does with the setting off (S4-R1).",
    "rec": true,
-   "why": "it matches the read-only rule S16-R20 already gives."
+   "why": "with the setting off, approval \"creates or reuses the job's PO even if the vendor is blank\" (S4-R1), so a part on the Receive tab normally has a PO line."
   },
   {
    "k": "b",
-   "t": "The Draft line is not listed.",
+   "t": "The part is on no PO until it is received.",
    "rec": false,
    "why": ""
   },
@@ -23,17 +23,17 @@
    "why": ""
   }
  ],
- "context": "S4-R9: staff \"with the destination's ordering permission (S16-R4) and the line's receiving permission (S16-R20) can confirm the order and receive the actual quantities together\". It does not say what a user who can receive the line but has no ordering permission sees for a Draft line in Receive Parts. Why it matters: The negative case needs a stated outcome.",
- "where": "PRD v146 S16-R20, S16-R4, S4-R9",
+ "context": "With Require Ordering Parts off, S5-R25 / S5-R14 / S5-R16 send a part \"to the Receive tab\" instead of Auth To Order (S1-R15). S5-R16 says the undone line \"stays on the PO as Draft\"; S5-R25 says the item is removed from the PO. It is not stated whether, after Remove Item or Delete PO with the setting off, the part on the Receive tab is on a PO line again (Draft, or a new line on the job's PO) or on no PO. Why it matters: The tester has to know what the PO and the Receive row should show afterwards.",
+ "where": "PRD v146 S1-R15, S4-R1, S5-R14, S5-R16, S5-R25",
  "waiting": 1,
  "n": 22,
  "pictures": [
   {
-   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
-   "board": "9.2"
+   "src": "img/flow8-8-10-remove-this-item-from-the-po-confirmation.png",
+   "board": "8.10"
   }
  ],
  "held_cases": [
-  "PR-S4-11"
+  "PR-S5-63"
  ]
 }

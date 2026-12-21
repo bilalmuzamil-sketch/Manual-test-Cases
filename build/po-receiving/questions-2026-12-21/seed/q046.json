@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Enter vendor and carrier freight on Receive",
- "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
- "stem": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+ "story": "Show work-order freight and vendor extras",
+ "title": "Story 11 — A job whose freight share is $0.00",
+ "stem": "Story 11 — A job whose freight share is $0.00",
  "options": [
   {
    "k": "a",
-   "t": "Hidden.",
+   "t": "No Freight line when the job's share is $0.00.",
    "rec": true,
-   "why": "S11-R20 charges the sum of the line shares, and Don't split gives no shares."
+   "why": "A $0.00 line charges nothing and could not be edited back to $0.00 under S11-R25."
   },
   {
    "k": "b",
-   "t": "Shown but disabled.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Shown and usable (then where does the charge go?).",
+   "t": "A $0.00 Freight line is added.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S10-R1 lists the box as \"Vendor Freight Amount, Split evenly or Don't split, and Charge freight to customers\". S11-R1 shows the checkbox \"when staff … split a positive Vendor Freight Amount evenly\". Why it matters: With Don't split the checkbox could be hidden, shown disabled, or unticked automatically.",
- "where": "PRD v146 S10-R1, S11-R1, S11-R20",
+ "context": "S11-R20: saving with Charge freight to customers ticked \"adds a Freight line to each covered, editable work order or part sale. The line equals the sum of that job's line shares\". S11-R25 refuses a Freight amount of $0.00 or less in Edit Freight. With $0.01 over three jobs, two jobs have a $0.00 share. Why it matters: It is unclear whether those jobs get a $0.00 Freight line (which Edit Freight could never save) or none.",
+ "where": "PRD v146 S11-R20, S11-R25",
  "waiting": 1,
  "n": 46,
  "pictures": [
   {
-   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
-   "board": "4.1"
+   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
+   "board": "4.2"
   }
  ],
  "held_cases": [
-  "PR-S10-09"
+  "PR-S11-09"
  ]
 }

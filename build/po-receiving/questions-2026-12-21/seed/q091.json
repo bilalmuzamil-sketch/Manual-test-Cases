@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
- "stem": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+ "title": "Part number already used: the short message under the part number box",
+ "stem": "Part number already used: the short message under the part number box",
  "options": [
   {
    "k": "a",
-   "t": "Keep a heading, written \"Receive Parts\".",
+   "t": "Follow the PRD: \"[part number] already exists at this location.\" on Tasks and Inventory Add Part; the Part Numbers window keeps \"This part number already exists.\"",
    "rec": true,
-   "why": "Title Case matches the window title and the rest of ShopView's labels."
+   "why": "Naming the number and the location tells the user which part clashes and where, and the PRD keeps the two places deliberately different."
   },
   {
    "k": "b",
-   "t": "Keep it as drawn, \"Receive parts\".",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "No heading.",
+   "t": "Follow the design: \"This part number already exists.\" everywhere.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: Receive Parts, Quick Receive and the work-order receive window head the parts table with \"Receive parts\" (small p); the master's code also has a label \"Total cost\" (small c). The PRD says: The PRD does not mention a section heading; every other label in this feature is in Title Case (\"Receive Parts\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "context": "The design shows: On Tasks › Add Part with destination Inventory, and on the Inventory Add Part, the design shows \"This part number already exists.\" (no number, no location). The PRD says: The PRD's message for that case is \"[part number] already exists at this location.\" (Tasks Add Part, and the alternate-number check). On the Part Numbers window (board 12.5) the design and PRD already agree on \"This part number already exists.\" with the tooltip \"Already used by: [part].\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
  "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 91,
  "pictures": [
   {
-   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
-   "board": "3.1"
+   "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "board": "1.16"
   }
  ],
  "held_cases": [
-  "PR-D-70"
+  "PR-D-61"
  ]
 }

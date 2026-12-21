@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
  "story": "Keep one vendor invoice across POs",
- "title": "How staff confirm a $0.00 line cost (S13-R28)",
- "stem": "How staff confirm a $0.00 line cost (S13-R28)",
+ "title": "Where the old Accept Delivery address is found (S13-R51)",
+ "stem": "Where the old Accept Delivery address is found (S13-R51)",
  "options": [
   {
    "k": "a",
-   "t": "A $0.00 cost shows the amber “Cost missing” outline until someone types 0.00 into it; typing it confirms it.",
+   "t": "The address is the old Accept Delivery link from a purchase order (please give its form, e.g. the path), and it opens Receive Parts for that PO.",
    "rec": true,
-   "why": "it reuses the amber “Cost missing” outline already in S13-R70, so staff and testers can see which lines are unconfirmed."
+   "why": "with the address form written into the PRD: it is the only answer that lets a tester confirm old links still land on Receive Parts."
   },
   {
    "k": "b",
-   "t": "There is a separate “Confirm $0.00” control (please name it).",
+   "t": "Only saved bookmarks are affected; a tester needs a bookmark made before release (a staging-only check).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Any $0.00 cost holds; there is no confirmed $0.00.",
+   "t": "The address is not reachable by staff, so no manual check is needed.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“A blank line cost, or a $0.00 cost a line took under S2-R23 that staff with See Financial Data haven’t entered or confirmed, holds the vendor invoice.” Why it matters: The PRD does not say how staff confirm a $0.00 cost or how a tester tells an unconfirmed $0.00 line from a confirmed one, so the hold cannot be set up or judged.",
- "where": "PRD v146 S13-R28, S13-R70, S2-R23, S8-R6",
+ "context": "“The older Accept Delivery screen is retired at release. Its address opens the same receive screen (S6-R25).” Why it matters: The PRD does not say what that address is or where a tester finds it (an old link, a bookmark, an email). Without it a tester cannot run the check.",
+ "where": "PRD v146 S13-R51, S6-R25",
  "waiting": 1,
  "n": 58,
  "pictures": [
   {
-   "src": "img/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
-   "board": "3.13"
+   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "board": "3.1"
   }
  ],
  "held_cases": [
-  "PR-S13-58"
+  "PR-S13-06"
  ]
 }

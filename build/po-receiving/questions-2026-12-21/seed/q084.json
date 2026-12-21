@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks",
- "title": "Part number already used: the short message under the part number box",
- "stem": "Part number already used: the short message under the part number box",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+ "stem": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
  "options": [
   {
    "k": "a",
-   "t": "Follow the PRD: \"[part number] already exists at this location.\" on Tasks and Inventory Add Part; the Part Numbers window keeps \"This part number already exists.\"",
+   "t": "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\"",
    "rec": true,
-   "why": "Naming the number and the location tells the user which part clashes and where, and the PRD keeps the two places deliberately different."
+   "why": "the same shape as the freight message, added to §8."
   },
   {
    "k": "b",
-   "t": "Follow the design: \"This part number already exists.\" everywhere.",
+   "t": "The same freight message.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No message; Retry is disabled until mapped.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: On Tasks › Add Part with destination Inventory, and on the Inventory Add Part, the design shows \"This part number already exists.\" (no number, no location). The PRD says: The PRD's message for that case is \"[part number] already exists at this location.\" (Tasks Add Part, and the alternate-number check). On the Part Numbers window (board 12.5) the design and PRD already agree on \"This part number already exists.\" with the tooltip \"Already used by: [part].\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
- "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "context": "S18-R12 gives a message for Retry before the freight account is mapped: \"Freight Account Needed. Set the freight account in Administration › Integrations › QuickBooks, then Retry.\" S18-R15 says only \"Retry exports it once the account is mapped, as S18-R12 does for freight\" and gives no message for Retry before mapping. Why it matters: Rule of no silent failure: the tester needs the exact words.",
+ "where": "PRD v146 S18-R12, S18-R15",
  "waiting": 1,
  "n": 84,
  "pictures": [
   {
-   "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
-   "board": "1.16"
+   "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
+   "board": "16.12"
   }
  ],
  "held_cases": [
-  "PR-D-61"
+  "PR-S18-17"
  ]
 }

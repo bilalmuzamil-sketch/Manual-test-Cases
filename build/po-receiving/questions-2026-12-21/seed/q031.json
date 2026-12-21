@@ -1,41 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
- "title": "Which screen moves, splits or reassigns a part line to another job",
- "stem": "Which screen moves, splits or reassigns a part line to another job",
+ "story": "Receive actual quantities in one flow",
+ "title": "Where saving returns after a PO's final receipt (Story 6)",
+ "stem": "Where saving returns after a PO's final receipt (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "Name the screen and steps, for example a Destination split on the Receive Parts line, and today's \"Split work order\" bulk action on the work order's lines for a move.",
+   "t": "S6-R10 applies: the final receipt opens Vendor Invoices searched by the PO number (staff without access return to PO detail)",
    "rec": true,
-   "why": "if it is in scope, using today's \"Split work order\" action for moves, which staff already know; otherwise (b), so the cases can be removed."
+   "why": "S6-R10 is the more specific rule and names this exact case."
   },
   {
    "k": "b",
-   "t": "This is not in the first release; these rules describe later behaviour and the cases are removed.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Another action (please name it).",
+   "t": "S6-R25 applies: always back to PO detail.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R3: \"If a single supplier line serves a work order and stock, prefill the matched split …\". S7-R10: \"A job-assignment correction requires the new destination’s ordering permission … Ten filters matched six to a job and four to stock may be changed to five and five.\" S7-R18: \"Moving, splitting or reassigning a line to another job keeps it on its original vendor order and PO.\" S15-R3: \"Moves retain both destinations and appear in affected work-order history.\" No screen, button or steps are named for making such a line, splitting it, or moving it to another job. Why it matters: Without the screen and the action, the tester cannot set up or perform these cases.",
- "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3",
- "waiting": 3,
+ "context": "S6-R25 says \"Saving or closing it returns staff to that page, for example the work order, or Tasks.\" S6-R10 says \"After its final receipt, open Vendor Invoices searched by that PO’s number, with all linked vendor invoices.\" Why it matters: after a PO's last receipt from PO detail the tester needs one expected page.",
+ "where": "PRD v146 S6-R10, S6-R25",
+ "waiting": 1,
  "n": 31,
- "pictures": [
-  {
-   "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png",
-   "board": "9.3"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S15-10",
-  "PR-S6-82",
-  "PR-S7-09"
+  "PR-S6-31"
  ]
 }

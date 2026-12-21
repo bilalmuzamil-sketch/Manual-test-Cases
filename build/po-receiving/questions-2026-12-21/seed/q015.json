@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Order work-order parts and inventory",
- "title": "Add Part to an invoiced destination, and the destination's permission",
- "stem": "Add Part to an invoiced destination, and the destination's permission",
+ "title": "What shows when staff type more than the line needs",
+ "stem": "What shows when staff type more than the line needs",
  "options": [
   {
    "k": "a",
-   "t": "Invoiced or paid jobs, and jobs the user cannot order for, are not offered in Destination.",
+   "t": "Order is disabled with a tooltip such as \"Only [N] still needed.\" (please give the words).",
    "rec": true,
-   "why": "so staff cannot start an entry that will be refused."
+   "why": "with the exact words, so the case can quote them."
   },
   {
    "k": "b",
-   "t": "They are offered but saving shows a message (please give the words).",
+   "t": "The quantity field will not accept more than the remaining need.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “It needs Vendor and order management › Create & Edit and the destination’s ordering permission (S16-R4). On an invoiced or paid work order or part sale it is disabled” Why it matters: Add Part is disabled by the PO's own job, but staff can choose another destination. Testers need to know what happens when the chosen destination is invoiced, or when they lack its ordering permission.",
- "where": "PRD v146 S16-R4, S2-R29",
+ "context": "the PRD says: “Staff can’t order more than the line still needs” Why it matters: No message or behaviour is given, so a tester cannot judge the result.",
+ "where": "PRD v146 S2-R18",
  "waiting": 1,
  "n": 15,
  "pictures": [],
  "held_cases": [
-  "PR-S2-24"
+  "PR-S2-13"
  ]
 }

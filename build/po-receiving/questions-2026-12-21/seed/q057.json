@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
- "stem": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+ "story": "Price parts at receipt and complete missing costs",
+ "title": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
+ "stem": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
  "options": [
   {
    "k": "a",
-   "t": "Delete goes ahead and Total Qty shows a negative number (for example −2) with no warning.",
-   "rec": false,
-   "why": ""
+   "t": "$10.00: the no-charge line's share is left out.",
+   "rec": true,
+   "why": "It is the plain reading of S9-R21."
   },
   {
    "k": "b",
-   "t": "Delete goes ahead and shows a warning that stock goes below zero.",
-   "rec": true,
-   "why": "stock below zero is allowed elsewhere, but a warning stops an accidental delete that makes inventory negative."
-  },
-  {
-   "k": "c",
-   "t": "Delete is refused while any of its stock has been used.",
+   "t": "$20.00: all the job's shares count.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“Total Qty can go below zero, as in S13-N4.” S13-N4: “the stock comes off and Total Qty can go below zero, as today.” Why it matters: There is no delete today, so “as today” does not tell a tester what to expect after deleting a vendor invoice whose stock was already used: a negative Total Qty, a warning, or a refusal.",
- "where": "PRD v146 S13-N4, S13-R57",
+ "context": "S9-R21: \"S9-R1, S9-R2 and Story 11's customer freight don't apply to … a no-charge line on a billable work order\". S11-R20: the Freight line \"equals the sum of that job's line shares\". Why it matters: With $20.00 over a billable line and a no-charge line, the Freight line could read $10.00 or $20.00.",
+ "where": "PRD v146 S11-R20, S9-R1, S9-R2, S9-R21",
  "waiting": 1,
  "n": 57,
  "pictures": [
   {
-   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
-   "board": "17.15"
+   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
+   "board": "4.2"
   }
  ],
  "held_cases": [
-  "PR-S13-131"
+  "PR-S9-36"
  ]
 }

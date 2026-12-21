@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
  "story": "Keep one vendor invoice across POs",
- "title": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
- "stem": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+ "title": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
+ "stem": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
  "options": [
   {
    "k": "a",
-   "t": "The same message is used: “Invoice number [number] is already recorded for [vendor]. Enter a different number.”",
+   "t": "The edit is blocked, with a message (please give the words).",
    "rec": true,
-   "why": "one message for any number already in use keeps the box simple and nothing saves."
+   "why": "merging two saved vendor invoices through an edit would also merge payments and history, which no other requirement covers; a block with a clear message is safer."
   },
   {
    "k": "b",
-   "t": "The number saves and the invoice stays held as a duplicate of that other location.",
+   "t": "The “Add to vendor invoice …?” question appears and the two invoices are merged.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "A different message (please give the words).",
+   "t": "Blocked for the number, merge question for the vendor.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“Staff … correct a mistyped number on the vendor invoice. The corrected number must pass the S13-R4 check and match no other location’s invoice.” Why it matters: §8 gives a message only for a number already recorded for the vendor at this location. What staff see when the corrected number matches another location’s invoice is not given.",
- "where": "PRD v146 S13-R19, S13-R4",
+ "context": "S13-R72: “Changing a saved invoice’s number or vendor to an existing one is blocked.” S13-R61: “Changing the vendor … and the S13-R4 check runs against the new vendor.” (S13-R4 asks to add the receipt.) Why it matters: When staff edit a saved vendor invoice’s number or vendor to one already saved at the location, one sentence says the save is blocked and the other says the add-to-invoice question appears. The message the tester should see is not given.",
+ "where": "PRD v146 S13-R4, S13-R61, S13-R72",
  "waiting": 1,
  "n": 60,
  "pictures": [
   {
-   "src": "img/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png",
-   "board": "3.7"
+   "src": "img/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png",
+   "board": "17.2"
   }
  ],
  "held_cases": [
-  "PR-S13-50"
+  "PR-S13-18"
  ]
 }

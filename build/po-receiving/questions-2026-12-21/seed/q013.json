@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Order work-order parts and inventory",
- "title": "When Refresh shows and where",
- "stem": "When Refresh shows and where",
+ "title": "Teammate check on the Inventory tab",
+ "stem": "Teammate check on the Inventory tab",
  "options": [
   {
    "k": "a",
-   "t": "On Save or Order, if the record changed since the list loaded, a message with Refresh shows beside the action.",
+   "t": "The check also applies on the Inventory tab; the example's filters are a separate order.",
    "rec": true,
-   "why": "which matches how S2-R15 checks at Order."
+   "why": "so an inventory part is not ordered twice."
   },
   {
    "k": "b",
-   "t": "Something else (please describe).",
+   "t": "The check applies only to Auth To Order.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “When the underlying order changes, offer Refresh to load the latest details and keep staff’s entries.” Why it matters: Testers need to know how Tasks notices the change, where Refresh appears, and where the validation error shows.",
- "where": "PRD v146 S2-R10, S2-R15",
+ "context": "the PRD says: “While one employee has a radiator, brake pads and filters ticked, another employee orders the radiator.” Why it matters: Filters are Inventory parts and the radiator and brake pads are Auth To Order parts, but ticks clear on a tab switch (S2-R13), so they cannot be ticked together. It is also unclear whether the check covers Inventory parts at all.",
+ "where": "PRD v146 S2-E5, S2-R13, S2-R15",
  "waiting": 1,
  "n": 13,
  "pictures": [],
  "held_cases": [
-  "PR-S2-12"
+  "PR-S2-08"
  ]
 }

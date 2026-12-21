@@ -78,7 +78,7 @@ for i in range(0, len(blocks), 3):
     opts = [(k, re.sub(r"\s*Recommended\s*[:.]?.*$", "", v).strip()) for k, v in opts]
     if not unclear: unclear = "The PRD reads: " + title + "."
     pass
-    if n == 48 and not opts:  # old question 73 (renumbered 21 Dec 2026)
+    if n == 53 and not opts:  # old question 73 (renumbered 21 Dec 2026)
         opts = [("a", "Here is the list of reports and screens in scope, with their column names (please write them in the note)."),
                 ("b", "Something else (please describe).")]
     if len(opts) == 1: opts.append((chr(ord(opts[0][0]) + 1), "Something else (please describe)."))

@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
- "stem": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+ "stem": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
  "options": [
   {
    "k": "a",
-   "t": "\"This part number already exists.\" still shows, with no tooltip naming the part.",
-   "rec": true,
-   "why": "blocks the link without exposing a part the user can't see."
+   "t": "S13-R66 is in this release; SV-11665 ships first.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "The same text with a tooltip that does not name the part (please give the words).",
+   "t": "S13-R66 is tested only once SV-11665 is released (cases wait).",
+   "rec": true,
+   "why": "the cases stay drafted and run as soon as Internal Work Orders reach the build."
+  },
+  {
+   "k": "c",
+   "t": "S13-R66 is removed from this release.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD says to \"show the permitted conflicting part\" with the tooltip \"Already used by: [part].\" It does not say what shows when the user is not permitted to see that part. Why it matters: The negative case needs a stated result for a user who may not see the other part, so nothing hidden is shown.",
- "where": "PRD v146 S14-R8, S14-R9",
+ "context": "S13-R66 covers deleting or crediting a vendor invoice on a closed Internal or No Charge work order and depends on Internal Work Orders (SV-11665). Why it matters: SV-11665 is not released, so a tester cannot create a closed Internal work order on the build.",
+ "where": "PRD v146 S13-R66",
  "waiting": 1,
  "n": 64,
  "pictures": [
   {
-   "src": "img/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png",
-   "board": "12.5"
+   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
+   "board": "17.15"
   }
  ],
  "held_cases": [
-  "PR-S14-31"
+  "PR-S13-130"
  ]
 }

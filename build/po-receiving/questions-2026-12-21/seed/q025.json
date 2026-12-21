@@ -1,18 +1,18 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S3-R14, S3-R20, S4-R16",
- "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
- "stem": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+ "story": "PRD S2-R29, S4-R14",
+ "title": "Story 4: a way back after Order Details Complete",
+ "stem": "Story 4: a way back after Order Details Complete",
  "options": [
   {
    "k": "a",
-   "t": "Yes: no error and no change.",
+   "t": "There is no way back: a forgotten part is added as a later purchase (Draft line, then Order).",
    "rec": true,
-   "why": "it is today's behaviour on other ShopView forms and matches S3-R14 (\"Cancel returns to the modal with the entries kept\")."
+   "why": "it follows S2-R29 and keeps the confirmed order time honest."
   },
   {
    "k": "b",
-   "t": "Saving with nothing changed is blocked (please give the words).",
+   "t": "Staff can reopen the original order's details (please name the control).",
    "rec": false,
    "why": ""
   },
@@ -23,8 +23,8 @@
    "why": ""
   }
  ],
- "context": "The PRD does not say what happens when staff save with nothing changed: a reopened Draft saved again (S3-R20), the Add Part window saved with no new part (S4-R16), or the numbering switch turned on and back off. Why it matters: Our cases expect \"no error, nothing changes, the Draft keeps its number\"; please confirm.",
- "where": "PRD v146 S3-R14, S3-R20, S4-R16",
+ "context": "S4-R14: \"clear it [Parts Missing] only when staff complete and save that original order's details with Order Details Complete\". No requirement says how staff go back after Order Details Complete was clicked before every phoned-in part was entered. S2-R29 says a part added afterwards \"is a later purchase\". Why it matters: Our zero-leak check needs a way back for every one-way change, or a confirmed \"none\".",
+ "where": "PRD v146 S2-R29, S4-R14",
  "waiting": 0,
  "n": 25,
  "pictures": [],

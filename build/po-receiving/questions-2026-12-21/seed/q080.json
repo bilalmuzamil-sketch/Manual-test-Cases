@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "What must not change",
- "title": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
- "stem": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 · where Receive Later sits on Tasks (S16-R14)",
+ "stem": "Story 16 · where Receive Later sits on Tasks (S16-R14)",
  "options": [
   {
    "k": "a",
-   "t": "Same as QuickBooks: the receipt stays saved, the vendor invoice shows it failed, and staff with the right permission can send it again (please name the place).",
+   "t": "Tasks has no Receive Later at all; the sentence only means Tasks must not offer a way round it.",
    "rec": true,
-   "why": "so a failure is always visible and staff can fix it."
+   "why": "No Tasks board in the design shows it, and S8-R4 only marks deferred parts \"Awaiting Vendor Invoice\" on the Receive tab."
   },
   {
    "k": "b",
-   "t": "The receipt stays saved and Accounting Hub retries by itself; staff see nothing.",
+   "t": "The Receive tab row or bar offers Receive Later for users with the right.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Something else.",
+   "t": "Receive Parts offers it.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S17-R4 covers a QuickBooks failure (the receipt stays saved, shows in QB Unexported, with Retry). Nothing covers a failed send to Accounting Hub. Why it matters: if a send fails silently, a vendor invoice never reaches the books and nobody knows.",
- "where": "PRD v146 S17-R4",
+ "context": "S16-R14: \"A user without it cannot use the exception through Tasks or another entry point.\" The PRD shows Receive Later on the work order today but does not place it anywhere on Tasks. Why it matters: A tester cannot check \"not available on Tasks\" without knowing where it would be for a user who has the right.",
+ "where": "PRD v146 S16-R14, S8-R4",
  "waiting": 1,
  "n": 80,
  "pictures": [
   {
-   "src": "img/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png",
-   "board": "16.11"
+   "src": "img/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png",
+   "board": "1.11"
   }
  ],
  "held_cases": [
-  "PR-INV-080"
+  "PR-S16-36"
  ]
 }

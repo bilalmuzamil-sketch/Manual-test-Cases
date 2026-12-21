@@ -1,40 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks, Show work-order freight and vendor extras",
- "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
- "stem": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+ "story": "Show work-order freight and vendor extras",
+ "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+ "stem": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
  "options": [
   {
    "k": "a",
-   "t": "Create Credit on the vendor invoice with a freight amount; Mark Reviewed sits on the work order's flag.",
+   "t": "Only invoiced or paid jobs are skipped; a Complete one gets the line.",
    "rec": true,
-   "why": "matching design board 4.6, once confirmed in the PRD."
+   "why": "It matches the only message the PRD gives."
   },
   {
    "k": "b",
-   "t": "Other (please say).",
+   "t": "Any job that can't be edited is skipped with the same message.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Skipped with a different message (please give it).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S11-R20: \"a vendor credit for freight takes the credited amount off it\". S11-R17 shows Needs Freight Review \"on the supplier credit on Returns › Credits and on the original vendor invoice's page\" and gives Mark Reviewed to staff who can edit the job, but neither says how a freight-only credit is entered, nor where on the work order the flag and Mark Reviewed are. Why it matters: The setup step and the button to click cannot be written without it.",
- "where": "PRD v146 S11-R17, S11-R20",
- "waiting": 4,
+ "context": "S11-R20 adds a Freight line to each \"covered, editable\" job and shows \"Freight not added to [job]: it’s invoiced.\" for one that can't be edited. A Complete work order that is not invoiced, or a closed one, may also not be editable. Why it matters: It is unclear whether those jobs get the line, and which message shows if not.",
+ "where": "PRD v146 S11-R20",
+ "waiting": 1,
  "n": 50,
  "pictures": [
   {
-   "src": "img/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
-   "board": "14.3"
-  },
-  {
-   "src": "img/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
-   "board": "4.6"
+   "src": "img/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png",
+   "board": "4.3"
   }
  ],
  "held_cases": [
-  "PR-S11-08",
-  "PR-S11-41",
-  "PR-S11-42",
-  "PR-D-78"
+  "PR-S11-07"
  ]
 }

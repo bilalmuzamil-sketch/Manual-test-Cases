@@ -1,39 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Keep QuickBooks bills complete and recoverable",
- "title": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
- "stem": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+ "story": "PRD S15-R19, S15-R23",
+ "title": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
+ "stem": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
  "options": [
   {
    "k": "a",
-   "t": "A suffix such as \"-2\" replaces the last characters so it stays 21 characters; shown as \"QuickBooks reference\" on the vendor invoice.",
+   "t": "No row menu in these two lists has Audit Log today; History goes where Audit Log would be if one is added.",
    "rec": true,
-   "why": "with the reference shown on the vendor invoice as \"QuickBooks reference\", because S17-R1 already shows it there."
+   "why": ""
   },
   {
    "k": "b",
-   "t": "The first characters are dropped further.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Staff type a reference before Retry.",
+   "t": "Some rows have Audit Log (please say which).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S17-R1: \"If that shortened reference is already used … show the vendor invoice in QB Unexported … and generate a distinct shortened reference on retry.\" How the new reference is made, and where staff see it, is not stated. Why it matters: The tester must check the reference in QuickBooks and on the vendor invoice after Retry.",
- "where": "PRD v146 S17-R1",
- "waiting": 1,
+ "context": "\"the row’s ⋮ menu offers History, after Audit Log where both apply\". The Purchase Orders Audit Log is in the list-level ⋮ (S15-R23), not a row. Why it matters: A tester checking the order of the row menu items needs to know which rows have Audit Log.",
+ "where": "PRD v146 S15-R19, S15-R23",
+ "waiting": 0,
  "n": 74,
- "pictures": [
-  {
-   "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
-   "board": "16.12"
-  }
- ],
- "held_cases": [
-  "PR-S17-05"
- ]
+ "pictures": [],
+ "held_cases": []
 }

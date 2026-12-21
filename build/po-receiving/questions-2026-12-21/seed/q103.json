@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page",
- "stem": "Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page",
+ "title": "Settings › Work Orders: saving the parts switches",
+ "stem": "Settings › Work Orders: saving the parts switches",
  "options": [
   {
    "k": "a",
-   "t": "\"Grey\" means the standard secondary button as drawn: white, with a grey border and dark grey text. The buttons show on the vendor invoice page only, not on the history page.",
+   "t": "Keep today's way of saving the Settings page.",
    "rec": true,
-   "why": "It matches the design's standard secondary button and S7-R19's placement. Keeping the buttons off the history page also matches S15-R19, which lists only the columns and Search. If you choose (a), please change \"grey\" in S7-R19 to \"secondary (white)\" so testers read it one way."
+   "why": "Settings pages are kept as today in this feature; if you choose B, please give the exact words for each switch."
   },
   {
    "k": "b",
-   "t": "Solid grey buttons (grey fill), on the vendor invoice page only.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "As the design draws: white secondary buttons on the vendor invoice page and on the history page.",
+   "t": "Follow the design: save at once with the confirmation line.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: On board 16.9 (the vendor invoice page), \"Create Return\" and \"Create Credit\" are white buttons with a grey border and dark grey text, at the top right, left of the blue \"Edit Vendor Invoice\". This is the design's standard secondary button, the same as \"Cancel\". On board 14.4 the same two white buttons also show on the vendor invoice's history page, beside \"Search\". The PRD says: S7-R19: \"Create Return and Create Credit are buttons on the page of an original vendor invoice with part lines, except a carrier invoice. They are grey and sit at the top right, beside the blue Edit Vendor Invoice (S13-R16).\" S15-R19 describes the history page as \"Who, Event, Date and Time columns, in that order, and Search\", with no buttons. Why it matters: A tester checks the button colour. A white button with a grey border can be read as \"grey\" or as \"not grey\", so the tester may pass or fail the same screen. The tester also needs to know whether the buttons on the history page are a defect. Until you choose, the design version case is held. The case that follows the PRD (PR-D-50) runs meanwhile.",
- "where": "PRD v146 S7-R19 (also S7-R8, S15-R19)",
+ "context": "The design shows: Each parts switch saves at once and shows a line such as \"Require Ordering Parts is now off.\" / \"Require Ordering Parts is now on.\" The PRD says: The PRD does not describe how these switches save or confirm. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 103,
  "pictures": [
   {
-   "src": "img/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png",
-   "board": "16.9"
+   "src": "img/flow19-19-2-require-ordering-parts-turned-off-the-confirmation-line.png",
+   "board": "19.2"
   }
  ],
  "held_cases": [
-  "PR-D-86"
+  "PR-D-75"
  ]
 }

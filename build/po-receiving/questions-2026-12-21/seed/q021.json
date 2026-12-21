@@ -1,34 +1,44 @@
 {
  "area": "PO and Receiving",
- "story": "Correct preparation and resolve actual commitments",
- "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
- "stem": "Story 5: how a tester sees that a credited sale cannot be credited again",
+ "story": "Obtain and share the PO reference",
+ "title": "Story 3: when the number is reserved, and is there a next-number preview",
+ "stem": "Story 3: when the number is reserved, and is there a next-number preview",
  "options": [
   {
    "k": "a",
-   "t": "The credit action is not offered for that part on the invoice.",
+   "t": "Reserved when Save & Close opens the confirmation; no preview.",
    "rec": true,
-   "why": "hiding an action that must never succeed avoids a message nobody can act on."
+   "why": "the confirmation names a real number that staff can quote (S3-R4), and the design shows no preview."
   },
   {
    "k": "b",
-   "t": "It is offered but refused with a message (please give the words).",
+   "t": "Reserved on Save as Draft; the confirmation shows a preview.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Other.",
+   "t": "Reserved on opening New PO; preview shown in the window.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S5-N7: \"If the customer was already credited for a part, receiving its replacement doesn't let the same sale be credited again (S5-R24).\" The PRD does not name the screen or the message that stops the second credit. Why it matters: Without the screen and the words, the tester cannot judge pass or fail.",
- "where": "PRD v146 S5-N7, S5-R24",
- "waiting": 1,
+ "context": "S3-R1 \"Assign the reference immediately when staff reserve a separate PO\"; S3-R3 \"Where a next-number preview is available … refresh it each time the new PO action opens\"; S3-R8 \"Do not show the preview as an assigned reference\". The §8 confirmation text already shows \"PO [PO number] is saved as a Draft\" before Save as Draft is clicked. It is not stated (i) at which click the number is reserved (opening New PO, Save & Close, or Save as Draft), and (ii) whether a preview is shown in the New Purchase Order window at all (the design draws none). Why it matters: The failure message \"The PO number could not be reserved.\" can only be tested at the click that reserves the number; a preview case can only exist if there is a preview.",
+ "where": "PRD v146 S3-R1, S3-R3, S3-R4, S3-R8",
+ "waiting": 2,
  "n": 21,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png",
+   "board": "2.2"
+  },
+  {
+   "src": "img/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
+   "board": "2.1"
+  }
+ ],
  "held_cases": [
-  "PR-S5-62"
+  "PR-S3-20",
+  "PR-S3-22"
  ]
 }

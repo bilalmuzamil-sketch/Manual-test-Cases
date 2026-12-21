@@ -1,33 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Show work-order freight and vendor extras",
- "title": "Story 11 — Tax on a part sale's Freight line",
- "stem": "Story 11 — Tax on a part sale's Freight line",
+ "story": "PRD S10-R6",
+ "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
+ "stem": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
  "options": [
   {
    "k": "a",
-   "t": "Taxable by default at the part sale's tax rate, with Edit Freight's Taxable box.",
-   "rec": true,
-   "why": "It keeps one rule for both kinds of job, and Edit Freight already offers Taxable on the part sale (S11-R25)."
+   "t": "The order the parts were added to their PO, across POs by PO number.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "Never taxed on a part sale.",
-   "rec": false,
-   "why": ""
+   "t": "The order shown on screen in Receive Parts.",
+   "rec": true,
+   "why": "The tester can see it on the screen they are checking."
   }
  ],
- "context": "S11-R21 gives the Freight line a Taxable setting \"taxed at the work order's rate\"; S11-R24 says the part sale total includes the Freight line but does not mention tax. Why it matters: The part sale total differs by the tax on the freight.",
- "where": "PRD v146 S11-R21, S11-R24, S11-R25",
- "waiting": 1,
+ "context": "S10-R6 gives the extra cent to \"the first line in the receiving table's order (the order parts were added)\". From Tasks › Receive, lines from several POs and work orders appear together; \"added\" could mean added to the PO, to the work order, or ticked. Why it matters: A tester must know which line takes the cent. Our cases open Receive from one PO so both readings agree.",
+ "where": "PRD v146 S10-R6",
+ "waiting": 0,
  "n": 47,
- "pictures": [
-  {
-   "src": "img/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png",
-   "board": "16.4"
-  }
- ],
- "held_cases": [
-  "PR-S11-30"
- ]
+ "pictures": [],
+ "held_cases": []
 }

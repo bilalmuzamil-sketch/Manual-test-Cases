@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S9-R25",
- "title": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
- "stem": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+ "stem": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
  "options": [
   {
    "k": "a",
-   "t": "Latest invoice date.",
+   "t": "Hidden.",
+   "rec": true,
+   "why": "S11-R20 charges the sum of the line shares, and Don't split gives no shares."
+  },
+  {
+   "k": "b",
+   "t": "Shown but disabled.",
    "rec": false,
    "why": ""
   },
   {
-   "k": "b",
-   "t": "Latest saved.",
-   "rec": true,
-   "why": "It is what staff last worked on and can't tie."
+   "k": "c",
+   "t": "Shown and usable (then where does the charge go?).",
+   "rec": false,
+   "why": ""
   }
  ],
- "context": "S9-R25: \"A new receipt that matches more than one of them is added to the most recent one that can still take parts\". \"Most recent\" could be the invoice date or the date it was saved. Why it matters: Two invoices with the later invoice date saved first would give different answers.",
- "where": "PRD v146 S9-R25",
- "waiting": 0,
+ "context": "S10-R1 lists the box as \"Vendor Freight Amount, Split evenly or Don't split, and Charge freight to customers\". S11-R1 shows the checkbox \"when staff … split a positive Vendor Freight Amount evenly\". Why it matters: With Don't split the checkbox could be hidden, shown disabled, or unticked automatically.",
+ "where": "PRD v146 S10-R1, S11-R1, S11-R20",
+ "waiting": 1,
  "n": 51,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
+   "board": "4.1"
+  }
+ ],
+ "held_cases": [
+  "PR-S10-09"
+ ]
 }

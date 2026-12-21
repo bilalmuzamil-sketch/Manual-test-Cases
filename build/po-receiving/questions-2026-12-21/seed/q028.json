@@ -1,34 +1,32 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
- "stem": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+ "story": "PRD S16-R2, S5-N5, S5-R5",
+ "title": "Story 5: the second sentence of the \"can't go back\" tooltip",
+ "stem": "Story 5: the second sentence of the \"can't go back\" tooltip",
  "options": [
   {
    "k": "a",
-   "t": "the Purchase Orders list search (listed in the changes from today) holds the S6-R5 search, and the S6-R6 suggestions and pick are on Receive Parts — please give the screen and the disabled-button tooltip words",
-   "rec": true,
-   "why": "with a tooltip in the S6-R38 style such as \"Choose which order this part is for.\""
-  },
-  {
-   "k": "b",
-   "t": "both are on the Purchase Orders list only",
+   "t": "Keep as written (second sentence only with Delete).",
    "rec": false,
    "why": ""
   },
   {
+   "k": "b",
+   "t": "Show the second sentence to staff who can receive the line.",
+   "rec": true,
+   "why": "the sentence points to Cancel, and Cancel is governed by the receive right."
+  },
+  {
    "k": "c",
-   "t": "another screen.",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R5 \"Staff can find an existing PO by vendor or part number … staff pick one under S6-R6.\" S6-R6 \"Search suggestions show outstanding ordered parts first, then requested parts on open jobs and part sales. When an invoice line matches more than one PO or need, show every match and require staff to pick one before saving.\" No screen is named for the suggestions and pick step, and no message is given while a match is unpicked. Why it matters: the tester cannot find the suggestions or judge the \"must pick\" result without the screen and the words.",
- "where": "PRD v146 S6-R38, S6-R5, S6-R6",
- "waiting": 1,
+ "context": "§8 for S5-N5: \"Some ticked parts can't go back: their vendor order has received parts. Cancel them on the PO instead.\" — \"Show the second sentence only to staff with Vendor and order management › Delete.\" But S5-R5 / S16-R2 say Cancel \"needs only the right to receive the line\", not the Delete right. So a user who can use Cancel may not be told about it, and a user told about it may be unable to receive. Why it matters: A tester checks the tooltip per role; the two requirements point different ways.",
+ "where": "PRD v146 S16-R2, S5-N5, S5-R5",
+ "waiting": 0,
  "n": 28,
  "pictures": [],
- "held_cases": [
-  "PR-S6-42"
- ]
+ "held_cases": []
 }

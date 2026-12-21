@@ -1,39 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "What must not change",
- "title": "Who sees Receive on the Purchase Orders list and on PO detail",
- "stem": "Who sees Receive on the Purchase Orders list and on PO detail",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+ "stem": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
  "options": [
   {
    "k": "a",
-   "t": "A user with Work orders › Order parts but not Vendor and order management › Create & Edit sees Receive on both pages for work-order POs.",
+   "t": "Every receipt whose vendor invoice is held or cannot be sent to Accounting Hub.",
    "rec": true,
-   "why": "because S16-R20 is the most specific sentence and matches IT-83."
+   "why": "The words \"accounting completion\" fit every case where the vendor invoice did not post, and staff then always know to look."
   },
   {
    "k": "b",
-   "t": "They don't; they receive from the work order or Tasks only.",
+   "t": "Only the account holds and a failed send.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Something else.",
+   "t": "Only a failed send to Accounting Hub.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R2 says choosing a missing vendor from the Purchase Orders list needs Vendor and order management › Create & Edit; S16-R20 and review item IT-83 say a work-order line can be received with Vendor and order management › Create & Edit or Work orders › Order parts, \"whichever page Receive was opened from\"; review item IT-46 says receiving is checked per line, by the line's destination, with lines the user can't receive shown read-only; and an existing test says Receive on the list needs Work orders › Order parts. None of them says plainly whether the Receive button itself shows on the Purchase Orders list and PO detail for a user with only Work orders › Order parts. Why it matters: testers can't judge the permission cases while these read differently.",
- "where": "PRD v146 S16-R20, S6-R2",
+ "context": "S18-R7: \"“Receipt saved. Accounting completion still needs attention.” Keep the saved receipt and outstanding financial state visible.\" It does not say which states show it: any hold from S13-R23 (for example Line cost missing), only the account holds (Freight account needed, Vendor charges account needed), or a failed send to Accounting Hub. Why it matters: A tester needs a trigger to see the message, and must know when the plain \"Receipt saved\" shows instead.",
+ "where": "PRD v146 S13-R23, S18-R7",
  "waiting": 1,
  "n": 82,
- "pictures": [
-  {
-   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
-   "board": "9.1"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-INV-073"
+  "PR-S18-03"
  ]
 }

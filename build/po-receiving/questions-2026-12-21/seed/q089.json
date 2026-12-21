@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks",
- "title": "Settings › Work Orders: name of the numbering switch",
- "stem": "Settings › Work Orders: name of the numbering switch",
+ "story": "What must not change",
+ "title": "Who sees Receive on the Purchase Orders list and on PO detail",
+ "stem": "Who sees Receive on the Purchase Orders list and on PO detail",
  "options": [
   {
    "k": "a",
-   "t": "\"Alternate purchase order numbering\" (PRD and boards 2.4, 19.11).",
+   "t": "A user with Work orders › Order parts but not Vendor and order management › Create & Edit sees Receive on both pages for work-order POs.",
    "rec": true,
-   "why": "It matches the PRD and the board drawn for this setting, and today's switches above it are noun phrases too."
+   "why": "because S16-R20 is the most specific sentence and matches IT-83."
   },
   {
    "k": "b",
-   "t": "\"Use alternate PO numbering\" (master).",
+   "t": "They don't; they receive from the work order or Tasks only.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: The master and boards 19.1 to 19.10 and 19.12 label it \"Use alternate PO numbering\"; boards 2.4 and 19.11 say \"Alternate purchase order numbering\". The PRD says: The PRD names it \"Alternate purchase order numbering\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
- "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "context": "S6-R2 says choosing a missing vendor from the Purchase Orders list needs Vendor and order management › Create & Edit; S16-R20 and review item IT-83 say a work-order line can be received with Vendor and order management › Create & Edit or Work orders › Order parts, \"whichever page Receive was opened from\"; review item IT-46 says receiving is checked per line, by the line's destination, with lines the user can't receive shown read-only; and an existing test says Receive on the list needs Work orders › Order parts. None of them says plainly whether the Receive button itself shows on the Purchase Orders list and PO detail for a user with only Work orders › Order parts. Why it matters: testers can't judge the permission cases while these read differently.",
+ "where": "PRD v146 S16-R20, S6-R2",
  "waiting": 1,
  "n": 89,
  "pictures": [
   {
-   "src": "img/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png",
-   "board": "19.12"
+   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
+   "board": "9.1"
   }
  ],
  "held_cases": [
-  "PR-D-68"
+  "PR-INV-073"
  ]
 }

@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
- "stem": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+ "title": "Receive Parts: Destination and PO columns",
+ "stem": "Receive Parts: Destination and PO columns",
  "options": [
   {
-   "k": "a",
-   "t": "Keep the tooltip, worded to match the dash (\"A dash until the part is ordered.\").",
-   "rec": true,
-   "why": "The help text should describe what the user actually sees in the cell."
-  },
-  {
    "k": "b",
-   "t": "Keep the tooltip as drawn.",
-   "rec": false,
-   "why": ""
+   "t": "Follow the design: Destination and PO columns.",
+   "rec": true,
+   "why": "The design change is newer and gives the description more room; if you choose B, please update the PRD so the cases can follow it."
   },
   {
-   "k": "c",
-   "t": "No header tooltip.",
+   "k": "a",
+   "t": "Follow the PRD: a line under the description, no Destination or PO column.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: The PO column header's tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\" while the cells show a dash. The PRD says: The PRD says the PO column shows the part's PO number once it has one, and a dash before that. It has no header tooltip. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "context": "The design shows: The parts table has its own Destination and PO columns (caption z25: \"Part Number, Description, Destination and PO in their own columns\"). The PRD says: The PRD lists the columns Part Number, Description, Cost, Sell, Qty Ordered, Qty Received and Total, and says \"under each part's description, a line shows its destination and po\" and \"there is no destination column\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
  "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 99,
  "pictures": [
   {
-   "src": "img/main-tasks-requested-1440.png",
-   "board": "main-tasks-requested"
+   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "board": "3.1"
   }
  ],
  "held_cases": [
-  "PR-D-81"
+  "PR-D-71"
  ]
 }

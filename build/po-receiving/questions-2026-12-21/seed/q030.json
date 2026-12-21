@@ -1,34 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Receive actual quantities in one flow",
- "title": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
- "stem": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+ "title": "Title of Receive opened from a Purchase Orders row (Story 6)",
+ "stem": "Title of Receive opened from a Purchase Orders row (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "the vendor invoice page and Edit Vendor Invoice both show five decimals; a sixth decimal cannot be typed",
+   "t": "a list row counts as \"opened from a PO\": title \"Purchase Order [number]\" with the details card",
    "rec": true,
-   "why": ""
+   "why": "The row acts on one PO, so it behaves like the PO receive page it replaces."
   },
   {
    "k": "b",
-   "t": "only Continue Receiving shows it",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "a sixth decimal is rounded.",
+   "t": "a list row counts as \"every other entry point\": title \"Receive Parts\", no card.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R22 \"$1.23456 remains $1.23456 when staff save and reopen the receipt.\" It does not name where a saved receipt is reopened (vendor invoice page, Edit Vendor Invoice, Continue Receiving), nor what a sixth decimal does. Why it matters: the tester needs the screen to check the reopened value.",
- "where": "PRD v146 S6-R22",
+ "context": "S6-R25 says \"Opened from a PO, it is titled “Purchase Order [number]” and shows the Purchase Order Details card … From every other entry point it is titled “Receive Parts”.\" The entry list names \"PO detail\" and \"a row’s Receive button on the Purchase Orders list\" separately, so it is not clear which group a list row belongs to. Why it matters: the tester needs to know which title and whether the details card should show.",
+ "where": "PRD v146 S6-R25",
  "waiting": 1,
  "n": 30,
  "pictures": [],
  "held_cases": [
-  "PR-S6-49"
+  "PR-S6-12"
  ]
 }

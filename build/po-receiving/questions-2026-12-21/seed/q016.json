@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Order work-order parts and inventory",
- "title": "How the block on buying a placed part again shows",
- "stem": "How the block on buying a placed part again shows",
+ "title": "Add Part to an invoiced destination, and the destination's permission",
+ "stem": "Add Part to an invoiced destination, and the destination's permission",
  "options": [
   {
    "k": "a",
-   "t": "The already placed need is not offered as a destination line; staff can still add a new part line.",
+   "t": "Invoiced or paid jobs, and jobs the user cannot order for, are not offered in Destination.",
    "rec": true,
-   "why": "which keeps Add Part simple."
+   "why": "so staff cannot start an entry that will be refused."
   },
   {
    "k": "b",
-   "t": "A message shows (please give the words).",
+   "t": "They are offered but saving shows a message (please give the words).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Placed or received parts can’t be bought again by adding them to another PO.” Why it matters: A tester needs to know what stops it: the part is not offered in Add Part, or a message shows.",
- "where": "PRD v146 S2-N1",
+ "context": "the PRD says: “It needs Vendor and order management › Create & Edit and the destination’s ordering permission (S16-R4). On an invoiced or paid work order or part sale it is disabled” Why it matters: Add Part is disabled by the PO's own job, but staff can choose another destination. Testers need to know what happens when the chosen destination is invoiced, or when they lack its ordering permission.",
+ "where": "PRD v146 S16-R4, S2-R29",
  "waiting": 1,
  "n": 16,
  "pictures": [],
  "held_cases": [
-  "PR-S2-57"
+  "PR-S2-24"
  ]
 }

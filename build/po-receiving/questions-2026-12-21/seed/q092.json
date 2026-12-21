@@ -1,33 +1,33 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Receive Parts: Destination and PO columns",
- "stem": "Receive Parts: Destination and PO columns",
+ "title": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
+ "stem": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
  "options": [
   {
-   "k": "b",
-   "t": "Follow the design: Destination and PO columns.",
+   "k": "a",
+   "t": "Follow the PRD: \"Over the printed total\".",
    "rec": true,
-   "why": "The design change is newer and gives the description more room; if you choose B, please update the PRD so the cases can follow it."
+   "why": "The PRD gives the tooltip words as an exact list, and the shorter wording matches the other reasons in that list."
   },
   {
-   "k": "a",
-   "t": "Follow the PRD: a line under the description, no Destination or PO column.",
+   "k": "b",
+   "t": "Follow the design: \"Location shares above the printed total\".",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The design shows: The parts table has its own Destination and PO columns (caption z25: \"Part Number, Description, Destination and PO in their own columns\"). The PRD says: The PRD lists the columns Part Number, Description, Cost, Sell, Qty Ordered, Qty Received and Total, and says \"under each part's description, a line shows its destination and po\" and \"there is no destination column\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "context": "The design shows: Board 17.5 and the Vendor Invoices Status tooltip say \"Location shares above the printed total\". The PRD says: The PRD lists the tooltip reasons word for word, and this one is \"Over the printed total\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
  "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 92,
  "pictures": [
   {
-   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
-   "board": "3.1"
+   "src": "img/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png",
+   "board": "17.5"
   }
  ],
  "held_cases": [
-  "PR-D-71"
+  "PR-D-62"
  ]
 }

@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
  "story": "Keep one vendor invoice across POs",
- "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
- "stem": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+ "title": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+ "stem": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
  "options": [
   {
    "k": "a",
-   "t": "S13-R66 is in this release; SV-11665 ships first.",
+   "t": "Receive Parts keeps the saved date silently (as S13-R4 says).",
    "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "S13-R66 is tested only once SV-11665 is released (cases wait).",
+   "t": "Receive Parts shows a message about the different date before adding.",
    "rec": true,
-   "why": "the cases stay drafted and run as soon as Internal Work Orders reach the build."
+   "why": "the receipt keeps the saved date but staff are told, so a typo in either date is noticed; it also lines up with the bulk page’s message."
   },
   {
    "k": "c",
-   "t": "S13-R66 is removed from this release.",
+   "t": "Receive Parts refuses a different date, as the bulk page does.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S13-R66 covers deleting or crediting a vendor invoice on a closed Internal or No Charge work order and depends on Internal Work Orders (SV-11665). Why it matters: SV-11665 is not released, so a tester cannot create a closed Internal work order on the build.",
- "where": "PRD v146 S13-R66",
+ "context": "S13-R4: “The saved vendor invoice keeps its invoice date” when a receipt is added to it. S6-R25 (bulk page): “dates must match … POs on invoice [number] have different invoice dates. Make them match.” Why it matters: On Receive Parts, a receipt typed with a different Invoice Date is added and its date is not kept, with no message; on the bulk page the same difference is refused. A tester cannot tell whether a silent date change on Receive Parts is right.",
+ "where": "PRD v146 S13-R4, S6-R25",
  "waiting": 1,
  "n": 59,
  "pictures": [
   {
-   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
-   "board": "17.15"
+   "src": "img/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png",
+   "board": "3.4"
   }
  ],
  "held_cases": [
-  "PR-S13-130"
+  "PR-S13-10"
  ]
 }

@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Preserve page permissions and financial visibility",
- "title": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
- "stem": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
+ "story": "Find POs and trace purchasing history",
+ "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+ "stem": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
  "options": [
   {
    "k": "a",
-   "t": "Rows show part, quantity and PO number, but the PO number is not a link and PO detail does not open.",
+   "t": "Nothing new on the list; receipts and vendor invoices are reached from the PO (detail and History).",
    "rec": true,
-   "why": "It keeps the inventory context the sentence promises and matches S16-R11 (\"Opening the workspace does not grant the other area’s record access\")."
+   "why": "keeps today's columns as stated."
   },
   {
    "k": "b",
-   "t": "Rows show part and quantity only; no PO number or vendor.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "PO detail opens read-only without money.",
+   "t": "A new column or a tooltip (please name it).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S16-E2: \"A staff member with Part Library and Inventory › View but no purchasing view can open the workspace for permitted inventory context without gaining full PO details.\" The PRD does not list which PO details show and which do not (PO number, vendor, quantities, link to PO detail). Why it matters: The tester has to judge what is visible on Tasks rows and whether the PO can be opened.",
- "where": "PRD v146 S16-E2, S16-R11",
+ "context": "\"The Purchase Orders list shows open POs, with their related receipts, vendor invoices and current operational issues where permitted. It keeps today’s columns.\" Why it matters: A tester has to know where on the Purchase Orders list (or elsewhere) the receipts and vendor invoices should show.",
+ "where": "PRD v146 S15-R2",
  "waiting": 1,
  "n": 72,
  "pictures": [
   {
-   "src": "img/flow1-1-7-tasks-for-a-part-library-and-inventory-create-edit-only-the-.png",
-   "board": "1.7"
+   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
+   "board": "9.1"
   }
  ],
  "held_cases": [
-  "PR-S16-24"
+  "PR-S15-06"
  ]
 }

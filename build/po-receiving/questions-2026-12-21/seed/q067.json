@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Find POs and trace purchasing history",
- "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
- "stem": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+ "story": "Keep one vendor invoice across POs",
+ "title": "A part-number change on a paid vendor invoice's inventory line (S13-R16)",
+ "stem": "A part-number change on a paid vendor invoice's inventory line (S13-R16)",
  "options": [
   {
    "k": "a",
-   "t": "Nothing new on the list; receipts and vendor invoices are reached from the PO (detail and History).",
+   "t": "Saved in place with history, like any same-total correction.",
    "rec": true,
-   "why": "keeps today's columns as stated."
+   "why": "the amount owed does not change, which is the PRD’s own reason for saving same-total corrections in place."
   },
   {
    "k": "b",
-   "t": "A new column or a tooltip (please name it).",
+   "t": "Saved as a linked credit for the old part and a linked additional invoice for the new part.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Not allowed on a paid invoice.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"The Purchase Orders list shows open POs, with their related receipts, vendor invoices and current operational issues where permitted. It keeps today’s columns.\" Why it matters: A tester has to know where on the Purchase Orders list (or elsewhere) the receipts and vendor invoices should show.",
- "where": "PRD v146 S15-R2",
+ "context": "“A part-number change on an inventory line moves stock and Avg Cost, so it is a correction.” Why it matters: The PRD does not say what is saved when the total stays the same on a paid invoice: an in-place update (as for a same-total correction), or a credit plus an additional vendor invoice.",
+ "where": "PRD v146 S13-R16",
  "waiting": 1,
  "n": 67,
  "pictures": [
   {
-   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
-   "board": "9.1"
+   "src": "img/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png",
+   "board": "17.3"
   }
  ],
  "held_cases": [
-  "PR-S15-06"
+  "PR-S13-95"
  ]
 }

@@ -1,45 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Find POs and trace purchasing history, Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
- "stem": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
+ "story": "Keep one vendor invoice across POs",
+ "title": "How staff confirm a $0.00 line cost (S13-R28)",
+ "stem": "How staff confirm a $0.00 line cost (S13-R28)",
  "options": [
   {
    "k": "a",
-   "t": "The same in-place edit with a row Save button, as on Tasks.",
+   "t": "A $0.00 cost shows the amber “Cost missing” outline until someone types 0.00 into it; typing it confirms it.",
    "rec": true,
-   "why": "matches S1-R21/S1-R43, which the PRD says S14-R1 follows."
+   "why": "it reuses the amber “Cost missing” outline already in S13-R70, so staff and testers can see which lines are unconfirmed."
   },
   {
    "k": "b",
-   "t": "The change saves when the field loses focus or Enter is pressed.",
+   "t": "There is a separate “Confirm $0.00” control (please name it).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Another control (please name it).",
+   "t": "Any $0.00 cost holds; there is no confirmed $0.00.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD says staff edit the part number \"on PO detail\" and pick \"a different part for an inventory line\" in its Part Number cell. Tasks rows have a row Save (S1-R21) and Receive Parts saves with the receipt, but PO detail's save control is not named. Why it matters: the tester needs the button or action that saves the change on PO detail.",
- "where": "PRD v146 S1-R21, S1-R43, S14-R1, S15-R3",
- "waiting": 3,
+ "context": "“A blank line cost, or a $0.00 cost a line took under S2-R23 that staff with See Financial Data haven’t entered or confirmed, holds the vendor invoice.” Why it matters: The PRD does not say how staff confirm a $0.00 cost or how a tester tells an unconfirmed $0.00 line from a confirmed one, so the hold cannot be set up or judged.",
+ "where": "PRD v146 S13-R28, S13-R70, S2-R23, S8-R6",
+ "waiting": 1,
  "n": 63,
  "pictures": [
   {
-   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
-   "board": "9.2"
-  },
-  {
-   "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png",
-   "board": "9.3"
+   "src": "img/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
+   "board": "3.13"
   }
  ],
  "held_cases": [
-  "PR-S14-03",
-  "PR-S14-12",
-  "PR-S15-08"
+  "PR-S13-58"
  ]
 }

@@ -1,45 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Hold estimates and confirm actual placement, Obtain and share the PO reference",
- "title": "Stories 3 and 4: failure messages for three saving actions",
- "stem": "Stories 3 and 4: failure messages for three saving actions",
+ "story": "Hold estimates and confirm actual placement",
+ "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+ "stem": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
  "options": [
   {
    "k": "a",
-   "t": "(i) and (ii) use \"Placement could not be confirmed. Check the PO and try again.\"; (iii) uses today's Settings save error.",
+   "t": "The Draft line shows read-only and is not saved, like a line the user cannot receive (S16-R20).",
    "rec": true,
-   "why": "for (i) and (ii), and today's Settings behaviour for (iii). Reason: (i) and (ii) confirm placement, which S4-R10 already words; the switch is on today's Settings page."
+   "why": "it matches the read-only rule S16-R20 already gives."
   },
   {
    "k": "b",
-   "t": "All three use \"The change could not be saved. Your entries are kept.\" with Try Again.",
+   "t": "The Draft line is not listed.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Other words (please give them).",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that saves a placed PO (S3-R14), (iii) saving the Alternate purchase order numbering switch (S3-R12). Why it matters: Every saving action needs a failure case that the tester can compare with exact words.",
- "where": "PRD v146 S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10",
- "waiting": 3,
+ "context": "S4-R9: staff \"with the destination's ordering permission (S16-R4) and the line's receiving permission (S16-R20) can confirm the order and receive the actual quantities together\". It does not say what a user who can receive the line but has no ordering permission sees for a Draft line in Receive Parts. Why it matters: The negative case needs a stated outcome.",
+ "where": "PRD v146 S16-R20, S16-R4, S4-R9",
+ "waiting": 1,
  "n": 24,
  "pictures": [
   {
-   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
-   "board": "19.11"
-  },
-  {
-   "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
-   "board": "9.10"
+   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
+   "board": "9.2"
   }
  ],
  "held_cases": [
-  "PR-S3-30",
-  "PR-S4-27",
-  "PR-S4-28"
+  "PR-S4-11"
  ]
 }

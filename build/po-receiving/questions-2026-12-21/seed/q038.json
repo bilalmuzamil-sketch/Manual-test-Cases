@@ -1,26 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S6-R2, S6-R37",
- "title": "Who can change Vendor on Receive Parts (Story 6)",
- "stem": "Who can change Vendor on Receive Parts (Story 6)",
+ "story": "Receive actual quantities in one flow",
+ "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+ "stem": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "the S6-R2 entry-point rules apply to changing a vendor too",
+   "t": "X and Cancel are disabled until the save finishes; Try Again is disabled while retrying",
    "rec": true,
-   "why": ""
+   "why": "It keeps the receipt from being saved without staff seeing the result."
   },
   {
    "k": "b",
-   "t": "anyone who can receive the lines.",
+   "t": "closing is allowed and the save finishes in the background.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R37 \"Staff can change Vendor, as on today’s PO receive page.\" No permission is named, while S6-R2 names permissions per entry point for a missing vendor. Why it matters: Permission cases need one rule for who may change Vendor on Receive Parts.",
- "where": "PRD v146 S6-R2, S6-R37",
- "waiting": 0,
+ "context": "S6-N1 \"Retrying must not receive the same units twice.\" The PRD does not say what X or Cancel does while a save is running, or whether Try Again is disabled while a retry runs. Why it matters: a tester can press X during a slow save; the expected result is needed.",
+ "where": "PRD v146 S6-N1",
+ "waiting": 1,
  "n": 38,
  "pictures": [],
- "held_cases": []
+ "held_cases": [
+  "PR-S6-62"
+ ]
 }

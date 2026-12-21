@@ -2,7 +2,7 @@
 
 **Feature squad:** PO and Receiving ("Fast, Flexible Purchase Orders and Receiving", epic SV-13714) · **For:** Ammar Mughamis (PO) · **PRD:** Confluence 943128585 v146 ("Draft v1.3", 20 Dec 2026) · **Design:** claude.ai artifact EGZySpWd8PyEb7DSxmiHsV, version 1797792174-b3a8 · **Format chosen at intake:** the claude.ai question page (`build/po-question-page/`). **Status: not sent.**
 
-104 open questions, numbered 1 to 104. 90 of them hold 126 draft test cases; the others hold none (the cases follow the PRD as written, and the answer only confirms it or adds checks). On 21 Dec 2026 the eight pre-send checks (skill 07 §6.0) withdrew 46 of the 150 questions because a source already settles them; the list before that filter is in `questions-withdrawn-2026-12-21/PO-QUESTIONS-ALL-before-filter.md`, the reasons are in `QUESTION-FILTER-2026-12-21.md`, and old-to-new numbers are in `QUESTION-RENUMBER-MAP-2026-12-21.json`. Merged from the nine drafting workers' lists: 4 pairs raised twice were merged into one question each, one question was added for design board 19.10, and the 3 questions a worker had already withdrawn are in the appendix. Each question names the PRD ids, what is unclear, why it matters to a tester, the possible answers, our recommendation with its reason, and the draft test cases held until you answer. Held cases carry the line "AUTOMATION: HOLD - waiting on the PO (question N)".
+111 open questions, numbered 1 to 111. 94 of them hold 130 draft test cases; the others hold none (the cases follow the PRD as written, and the answer only confirms it or adds checks). On 21 Dec 2026 the eight pre-send checks (skill 07 §6.0) withdrew 39 of the 150 questions because a source already settles them (7 first withdrawn were restored by the QA lead's reviewer); the list before that filter is in `questions-withdrawn-2026-12-21/PO-QUESTIONS-ALL-before-filter.md`, the reasons are in `QUESTION-FILTER-2026-12-21.md`, and old-to-new numbers are in `QUESTION-RENUMBER-MAP-2026-12-21.json`. Merged from the nine drafting workers' lists: 4 pairs raised twice were merged into one question each, one question was added for design board 19.10, and the 3 questions a worker had already withdrawn are in the appendix. Each question names the PRD ids, what is unclear, why it matters to a tester, the possible answers, our recommendation with its reason, and the draft test cases held until you answer. Held cases carry the line "AUTOMATION: HOLD - waiting on the PO (question N)".
 
 ---
 
@@ -161,7 +161,22 @@
 
 ---
 
-## Question 11 — A $0.00 cost on Auth To Order
+## Question 11 — How long the New pill shows
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S1-R41
+- **Held cases:** PR-S1-139
+
+- **What is unclear:** the PRD says: “A blue New pill shows next to Tasks in the Parts left navigation for one working week from release day.”
+- **Why it matters to a tester:** "One working week" could be 5 working days or 7 calendar days, and the time zone is not named.
+- **Possible answers:**
+  - a) 5 working days (Monday to Friday) from release day, in the location's time zone.
+  - b) 7 calendar days.
+- **Recommended answer:** a, matching the words "working week".
+
+---
+
+## Question 12 — A $0.00 cost on Auth To Order
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S1-R20, S2-R23
@@ -176,7 +191,7 @@
 
 ---
 
-## Question 12 — Teammate check on the Inventory tab
+## Question 13 — Teammate check on the Inventory tab
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-E5, S2-R13, S2-R15
@@ -191,7 +206,7 @@
 
 ---
 
-## Question 13 — When Refresh shows and where
+## Question 14 — When Refresh shows and where
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-R10, S2-R15
@@ -206,7 +221,7 @@
 
 ---
 
-## Question 14 — What shows when staff type more than the line needs
+## Question 15 — What shows when staff type more than the line needs
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-R18
@@ -221,7 +236,7 @@
 
 ---
 
-## Question 15 — Add Part to an invoiced destination, and the destination's permission
+## Question 16 — Add Part to an invoiced destination, and the destination's permission
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R4, S2-R29
@@ -236,7 +251,7 @@
 
 ---
 
-## Question 16 — How the block on buying a placed part again shows
+## Question 17 — How the block on buying a placed part again shows
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-N1
@@ -251,7 +266,7 @@
 
 ---
 
-## Question 17 — What "confirming a draft" means
+## Question 18 — What "confirming a draft" means
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-N3
@@ -266,7 +281,23 @@
 
 ---
 
-## Question 18 — Story 3 "Obtain and share the PO reference": which PO a work-order part lands on
+## Question 19 — Ordering a part with no vendor: work order vs Tasks
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S1-R25, S4-R15
+- **Held cases:** none (cases follow the PRD as written)
+
+- **What is unclear:** the PRD says: “S1-R25: Order is disabled for a ticked part with Vendor Missing … S4-R15: A part with no vendor can be ordered, as today, and staff choose its vendor in Receive”
+- **Why it matters to a tester:** The same part can be ordered without a vendor on the work order but not on Tasks. Cases follow the PRD as written and are not held; please confirm the difference is intended.
+- **Possible answers:**
+  - a) Intended: Tasks needs a vendor, the work order keeps today's behaviour.
+  - b) Tasks should also allow it.
+  - c) The work order should also block it.
+- **Recommended answer:** a, which is what both requirements say.
+
+---
+
+## Question 20 — Story 3 "Obtain and share the PO reference": which PO a work-order part lands on
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S15-R22, S3-R17, S3-R2, S3-R21, S3-R22
@@ -287,7 +318,7 @@ for a reserved Draft), or does the line go on the work order's existing PO?
 
 ---
 
-## Question 19 — Story 3: when the number is reserved, and is there a next-number preview
+## Question 21 — Story 3: when the number is reserved, and is there a next-number preview
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S3-R1, S3-R3, S3-R4, S3-R8
@@ -303,7 +334,7 @@ in the New Purchase Order window at all (the design draws none).
 
 ---
 
-## Question 20 — Story 5 "Correct preparation and resolve actual commitments": a part sent back to Receive with ordering off
+## Question 22 — Story 5 "Correct preparation and resolve actual commitments": a part sent back to Receive with ordering off
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S1-R15, S4-R1, S5-R14, S5-R16, S5-R25
@@ -318,7 +349,7 @@ Receive tab is on a PO line again (Draft, or a new line on the job's PO) or on n
 
 ---
 
-## Question 21 — Story 5: how a tester sees that a credited sale cannot be credited again
+## Question 23 — Story 5: how a tester sees that a credited sale cannot be credited again
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S5-N7, S5-R24
@@ -332,7 +363,7 @@ name the screen or the message that stops the second credit.
 
 ---
 
-## Question 22 — Story 4 "Hold estimates and confirm actual placement": receiving a Draft line without the ordering permission
+## Question 24 — Story 4 "Hold estimates and confirm actual placement": receiving a Draft line without the ordering permission
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R20, S16-R4, S4-R9
@@ -346,7 +377,7 @@ quantities together". It does not say what a user who can receive the line but h
 
 ---
 
-## Question 23 — Story 4: a way back after Order Details Complete
+## Question 25 — Story 4: a way back after Order Details Complete
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S2-R29, S4-R14
@@ -359,7 +390,7 @@ quantities together". It does not say what a user who can receive the line but h
 
 ---
 
-## Question 24 — Stories 3 and 4: failure messages for three saving actions
+## Question 26 — Stories 3 and 4: failure messages for three saving actions
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10
@@ -373,7 +404,7 @@ quantities together". It does not say what a user who can receive the line but h
 
 ---
 
-## Question 25 — Stories 3 and 4: saving with nothing changed (confirmation only)
+## Question 27 — Stories 3 and 4: saving with nothing changed (confirmation only)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S3-R14, S3-R20, S4-R16
@@ -387,7 +418,7 @@ quantities together". It does not say what a user who can receive the line but h
 
 ---
 
-## Question 26 — Story 5: the second sentence of the "can't go back" tooltip
+## Question 28 — Story 5: the second sentence of the "can't go back" tooltip
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R2, S5-N5, S5-R5
@@ -402,7 +433,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 27 — Stories 3, 4 and 5: actions that overlap in time
+## Question 29 — Stories 3, 4 and 5: actions that overlap in time
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S3-R14, S4-R18, S5-N4
@@ -418,7 +449,33 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 28 — Where staff search for a PO line by part number, and the unpicked-match message (Story 6)
+## Question 30 — Title of Receive opened from a Purchase Orders row (Story 6)
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S6-R25
+- **Held cases:** PR-S6-12
+
+- **Unclear:** S6-R25 says *"Opened from a PO, it is titled “Purchase Order [number]” and shows the Purchase Order Details card … From every other entry point it is titled “Receive Parts”."* The entry list names "PO detail" and "a row’s Receive button on the Purchase Orders list" separately, so it is not clear which group a list row belongs to.
+- **Why it matters:** the tester needs to know which title and whether the details card should show.
+- **Answers:** (a) a list row counts as "opened from a PO": title "Purchase Order [number]" with the details card; (b) a list row counts as "every other entry point": title "Receive Parts", no card.
+- **Recommendation:** (a). The row acts on one PO, so it behaves like the PO receive page it replaces.
+
+---
+
+## Question 31 — Where saving returns after a PO's final receipt (Story 6)
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S6-R10, S6-R25
+- **Held cases:** PR-S6-31
+
+- **Unclear:** S6-R25 says *"Saving or closing it returns staff to that page, for example the work order, or Tasks."* S6-R10 says *"After its final receipt, open Vendor Invoices searched by that PO’s number, with all linked vendor invoices."*
+- **Why it matters:** after a PO's last receipt from PO detail the tester needs one expected page.
+- **Answers:** (a) S6-R10 applies: the final receipt opens Vendor Invoices searched by the PO number (staff without access return to PO detail); (b) S6-R25 applies: always back to PO detail.
+- **Recommendation:** (a). S6-R10 is the more specific rule and names this exact case.
+
+---
+
+## Question 32 — Where staff search for a PO line by part number, and the unpicked-match message (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R38, S6-R5, S6-R6
@@ -431,7 +488,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 29 — Quick Receive: words of the greyed-out Receive Parts tooltip
+## Question 33 — Quick Receive: words of the greyed-out Receive Parts tooltip
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R38, S6-R46
@@ -447,7 +504,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 30 — Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)
+## Question 34 — Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R22
@@ -460,7 +517,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 31 — Which screen moves, splits or reassigns a part line to another job
+## Question 35 — Which screen moves, splits or reassigns a part line to another job
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R3, S7-R10, S7-R18, S15-R3
@@ -476,7 +533,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 32 — Where a vendor credit names its vendor invoice and line (Story 7)
+## Question 36 — Where a vendor credit names its vendor invoice and line (Story 7)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S7-R9
@@ -489,7 +546,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 33 — How a receipt stops matching its vendor or location, and how staff resolve it (Story 6)
+## Question 37 — How a receipt stops matching its vendor or location, and how staff resolve it (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-E2
@@ -502,7 +559,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 34 — Closing Receive Parts during a save, and Try Again pressed twice (Story 6)
+## Question 38 — Closing Receive Parts during a save, and Try Again pressed twice (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-N1
@@ -515,7 +572,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 35 — What vendor tax is worked out on (Story 6)
+## Question 39 — What vendor tax is worked out on (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R28
@@ -528,7 +585,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 36 — When "More than ordered" shows, and whether Qty Ordered changes (Story 6)
+## Question 40 — When "More than ordered" shows, and whether Qty Ordered changes (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R9
@@ -541,7 +598,20 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 37 — What Receive Parts shows for an inventory PO with no lines (Story 6)
+## Question 41 — Which bin the bulk page uses for a part with several bins (Story 6)
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S6-R4
+- **Held cases:** none (cases follow the PRD as written)
+
+- **Unclear:** S6-R4 says staff choose the bin on Receive Parts, *"not on the bulk receive page"*, without saying where the quantity goes there.
+**Why it matters to a tester:** A tester receiving a part with several bins on the bulk page has to know which bin's quantity should go up.
+- **Answers:** (a) the part's default bin; (b) the bin last used.
+- **Recommendation:** (a).
+
+---
+
+## Question 42 — What Receive Parts shows for an inventory PO with no lines (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R15, S6-R37
@@ -554,7 +624,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 38 — Who can change Vendor on Receive Parts (Story 6)
+## Question 43 — Who can change Vendor on Receive Parts (Story 6)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R2, S6-R37
@@ -567,7 +637,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 39 — Price and notice when a part is received at a new cost: which rule applies at this feature's release
+## Question 44 — Price and notice when a part is received at a new cost: which rule applies at this feature's release
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S9-R1, S9-R2, S9-R20
@@ -583,7 +653,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 ---
 
-## Question 40 — Story 10 — Rounding of freight shares when more than one cent is left
+## Question 45 — Story 10 — Rounding of freight shares when more than one cent is left
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S10-R6, S10-R7
@@ -601,7 +671,7 @@ short, so $6.68, $6.66, $6.66). $1.00 over six lines leaves two or four cents ei
 
 ---
 
-## Question 41 — Story 11 — A job whose freight share is $0.00
+## Question 46 — Story 11 — A job whose freight share is $0.00
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R20, S11-R25
@@ -616,7 +686,7 @@ With $0.01 over three jobs, two jobs have a $0.00 share.
 
 ---
 
-## Question 42 — Story 10 — "The receiving table's order" when Receive opens from Tasks (not blocking)
+## Question 47 — Story 10 — "The receiving table's order" when Receive opens from Tasks (not blocking)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S10-R6
@@ -630,7 +700,7 @@ Tasks › Receive, lines from several POs and work orders appear together; "adde
 
 ---
 
-## Question 43 — Story 10 — Cancel or X on a reopened Add freight box
+## Question 48 — Story 10 — Cancel or X on a reopened Add freight box
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S10-R1
@@ -646,7 +716,7 @@ And for the second part: (c) Continue Receiving shows the saved freight; (d) onl
 
 ---
 
-## Question 44 — Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled
+## Question 49 — Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S10-R3, S10-R4
@@ -660,7 +730,7 @@ It does not say whether a carrier invoice already saved stays when staff then ca
 
 ---
 
-## Question 45 — Story 11 — Jobs that cannot take freight for a reason other than being invoiced
+## Question 50 — Story 11 — Jobs that cannot take freight for a reason other than being invoiced
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R20
@@ -675,7 +745,7 @@ same message. (c) Skipped with a different message (please give it).
 
 ---
 
-## Question 46 — Story 10 / 11 — Charge freight to customers when "Don't split" is chosen
+## Question 51 — Story 10 / 11 — Charge freight to customers when "Don't split" is chosen
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S10-R1, S11-R1, S11-R20
@@ -689,7 +759,7 @@ shows the checkbox "when staff … split a positive Vendor Freight Amount evenly
 
 ---
 
-## Question 47 — Story 11 — Tax on a part sale's Freight line
+## Question 52 — Story 11 — Tax on a part sale's Freight line
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R21, S11-R24, S11-R25
@@ -703,7 +773,7 @@ includes the Freight line but does not mention tax.
 
 ---
 
-## Question 48 — Story 9 — Which reports and screens show Cost Pending and leave freight out
+## Question 53 — Story 9 — Which reports and screens show Cost Pending and leave freight out
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R21, S9-E4, S9-R14, S9-R3, S9-R8
@@ -717,7 +787,7 @@ and margin reports include no vendor freight" and S11-R21 says reports count the
 
 ---
 
-## Question 49 — Story 9 — Avg Cost when a missing cost is entered and older stock is on hand
+## Question 54 — Story 9 — Avg Cost when a missing cost is entered and older stock is on hand
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S9-R32
@@ -733,7 +803,7 @@ stock. (b) Another method (please give a worked example).
 
 ---
 
-## Question 50 — Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show
+## Question 55 — Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R17, S11-R20
@@ -748,7 +818,7 @@ but neither says how a freight-only credit is entered, nor where on the work ord
 
 ---
 
-## Question 51 — Story 9 — "The most recent one" among same-number pre-release vendor invoices (not blocking)
+## Question 56 — Story 9 — "The most recent one" among same-number pre-release vendor invoices (not blocking)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S9-R25
@@ -762,7 +832,7 @@ but neither says how a freight-only credit is entered, nor where on the work ord
 
 ---
 
-## Question 52 — Story 9 / 11 — A no-charge line's freight share on a billable work order
+## Question 57 — Story 9 / 11 — A no-charge line's freight share on a billable work order
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S11-R20, S9-R1, S9-R2, S9-R21
@@ -776,7 +846,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 53 — Where the old Accept Delivery address is found (S13-R51)
+## Question 58 — Where the old Accept Delivery address is found (S13-R51)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R51, S6-R25
@@ -797,7 +867,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 54 — A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)
+## Question 59 — A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R4, S6-R25
@@ -818,7 +888,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 55 — Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)
+## Question 60 — Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R4, S13-R61, S13-R72
@@ -839,7 +909,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 56 — PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)
+## Question 61 — PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S17-R1
@@ -860,7 +930,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 57 — Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)
+## Question 62 — Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-N4, S13-R57
@@ -881,7 +951,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 58 — How staff confirm a $0.00 line cost (S13-R28)
+## Question 63 — How staff confirm a $0.00 line cost (S13-R28)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R28, S13-R70, S2-R23, S8-R6
@@ -902,7 +972,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 59 — Deleting or crediting on a closed Internal or No Charge work order (S13-R66)
+## Question 64 — Deleting or crediting on a closed Internal or No Charge work order (S13-R66)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R66
@@ -923,7 +993,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 60 — A corrected vendor invoice number that matches another location's invoice (S13-R19)
+## Question 65 — A corrected vendor invoice number that matches another location's invoice (S13-R19)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R19, S13-R4
@@ -944,7 +1014,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 61 — Which header fields can change on a paid vendor invoice (S13-R16)
+## Question 66 — Which header fields can change on a paid vendor invoice (S13-R16)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R16
@@ -965,7 +1035,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 62 — A part-number change on a paid vendor invoice's inventory line (S13-R16)
+## Question 67 — A part-number change on a paid vendor invoice's inventory line (S13-R16)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R16
@@ -986,7 +1056,7 @@ S11-R20: the Freight line "equals the sum of that job's line shares".
 
 ---
 
-## Question 63 — Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?
+## Question 68 — Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S1-R21, S1-R43, S14-R1, S15-R3
@@ -1001,7 +1071,7 @@ Why it matters: the tester needs the button or action that saves the change on P
 
 ---
 
-## Question 64 — Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?
+## Question 69 — Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S14-R8, S14-R9
@@ -1015,7 +1085,7 @@ user is not permitted to see that part.
 
 ---
 
-## Question 65 — Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number
+## Question 70 — Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S14-R6
@@ -1029,7 +1099,7 @@ empty, or whether a saved alternate number can be removed again.
 
 ---
 
-## Question 66 — Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?
+## Question 71 — Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S1-R19, S14-R12
@@ -1043,7 +1113,7 @@ the Requested tab (S1-R19)." What on screen shows which part was matched?
 
 ---
 
-## Question 67 — Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?
+## Question 72 — Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S15-R2
@@ -1057,7 +1127,7 @@ keeps today’s columns."
 
 ---
 
-## Question 68 — Story 15, S15-R27: which number is "[number]" in "Vendor Invoices › Delivery: [number]"?
+## Question 73 — Story 15, S15-R27: which number is "[number]" in "Vendor Invoices › Delivery: [number]"?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S15-R27
@@ -1070,7 +1140,21 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 69 — Story 15, S15-R9: what does an empty history show?
+## Question 74 — Story 15, S15-R19: which row ⋮ menu has an Audit Log item?
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S15-R19, S15-R23
+- **Held cases:** none (cases follow the PRD as written)
+
+"the row’s ⋮ menu offers History, after Audit Log where both apply". The Purchase Orders Audit Log is in the list-level ⋮ (S15-R23), not
+a row.
+**Why it matters to a tester:** A tester checking the order of the row menu items needs to know which rows have Audit Log.
+- a) No row menu in these two lists has Audit Log today; History goes where Audit Log would be if one is added. **Recommended**.
+- b) Some rows have Audit Log (please say which).
+
+---
+
+## Question 75 — Story 15, S15-R9: what does an empty history show?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S15-R9
@@ -1082,7 +1166,22 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 70 — Story 16 "Preserve page permissions and financial visibility" · what "release" means in S16-R9
+## Question 76 — Story 15, S15-R18: what are the Audit Log entry names, and when is "PO number assignment" recorded?
+
+- **Feature squad:** PO and Receiving
+- **PRD ids:** S15-R18
+- **Held cases:** PR-S15-30
+
+Names are given for Line authorized, Quoted, Part ordered, Part received, Freight added, Freight line edited and Freight line removed.
+Names for the undone placement, vendor/part/quantity/cost changes, price at receipt, Sell override, deleted vendor invoice, Not A Separate
+Vendor Invoice, deleted placed part, PO number assignment and Receive Later are not given, nor the moment a PO number is "assigned".
+**Why it matters to a tester:** Testers check Audit Log entries by name and need the moment a PO number assignment is recorded.
+- a) Entry names as the product uses today where they exist; PO number assignment is recorded when the part is first put on a PO. **Recommended**.
+- b) Please give the names and the moment.
+
+---
+
+## Question 77 — Story 16 "Preserve page permissions and financial visibility" · what "release" means in S16-R9
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R9
@@ -1095,7 +1194,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 71 — Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)
+## Question 78 — Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R1, S16-R4, S16-R8
@@ -1108,7 +1207,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 72 — Story 16 · what a Part Library viewer sees of a PO (S16-E2)
+## Question 79 — Story 16 · what a Part Library viewer sees of a PO (S16-E2)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-E2, S16-R11
@@ -1121,7 +1220,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 73 — Story 16 · where Receive Later sits on Tasks (S16-R14)
+## Question 80 — Story 16 · where Receive Later sits on Tasks (S16-R14)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R14, S8-R4
@@ -1134,7 +1233,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 74 — Story 17 "Keep QuickBooks bills complete and recoverable" · the new reference made on Retry (S17-R1)
+## Question 81 — Story 17 "Keep QuickBooks bills complete and recoverable" · the new reference made on Retry (S17-R1)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S17-R1
@@ -1147,7 +1246,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 75 — Story 18 "Keep Accounting Hub bills and credits aligned" · when "Accounting completion still needs attention." shows (S18-R7)
+## Question 82 — Story 18 "Keep Accounting Hub bills and credits aligned" · when "Accounting completion still needs attention." shows (S18-R7)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R23, S18-R7
@@ -1160,7 +1259,7 @@ The page is the vendor invoice page, but the crumb says "Delivery".
 
 ---
 
-## Question 76 — Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)
+## Question 83 — Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S18-R14, S18-R5
@@ -1174,7 +1273,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 77 — Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)
+## Question 84 — Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S18-R12, S18-R15
@@ -1187,7 +1286,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 78 — Story 19 "Expose truthful vendor invoice line destinations" · where "Vendor invoice information could not be loaded." shows (S19-R7)
+## Question 85 — Story 19 "Expose truthful vendor invoice line destinations" · where "Vendor invoice information could not be loaded." shows (S19-R7)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S19-R7
@@ -1200,7 +1299,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 79 — Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)
+## Question 86 — Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S17-R4
@@ -1213,7 +1312,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 80 — What staff see when sending a vendor invoice to Accounting Hub fails (high risk)
+## Question 87 — What staff see when sending a vendor invoice to Accounting Hub fails (high risk)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S17-R4
@@ -1226,7 +1325,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 81 — Deleting a work order after its received parts were returned (high risk)
+## Question 88 — Deleting a work order after its received parts were returned (high risk)
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S5-R7
@@ -1240,7 +1339,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 82 — Who sees Receive on the Purchase Orders list and on PO detail
+## Question 89 — Who sees Receive on the Purchase Orders list and on PO detail
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S16-R20, S6-R2
@@ -1253,7 +1352,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 83 — Failure messages: words "Try again." or a Try Again button
+## Question 90 — Failure messages: words "Try again." or a Try Again button
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1274,7 +1373,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 84 — Part number already used: the short message under the part number box
+## Question 91 — Part number already used: the short message under the part number box
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1294,7 +1393,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 85 — Held vendor invoice: wording of the "over the printed total" reason in the Status tooltip
+## Question 92 — Held vendor invoice: wording of the "over the printed total" reason in the Status tooltip
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1314,7 +1413,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 86 — Tasks Group By chip text while Work Order is chosen
+## Question 93 — Tasks Group By chip text while Work Order is chosen
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1334,7 +1433,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 87 — Tasks "unsaved changes" window: subtitle, missing state, when it shows, title punctuation
+## Question 94 — Tasks "unsaved changes" window: subtitle, missing state, when it shows, title punctuation
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1355,7 +1454,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 88 — PRD messages and labels that no board shows
+## Question 95 — PRD messages and labels that no board shows
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1375,7 +1474,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 89 — Settings › Work Orders: name of the numbering switch
+## Question 96 — Settings › Work Orders: name of the numbering switch
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1395,7 +1494,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 90 — Tasks Drafts window: columns
+## Question 97 — Tasks Drafts window: columns
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1415,7 +1514,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 91 — Letter case: section heading "Receive parts" and the label "Total cost"
+## Question 98 — Letter case: section heading "Receive parts" and the label "Total cost"
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1436,7 +1535,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 92 — Receive Parts: Destination and PO columns
+## Question 99 — Receive Parts: Destination and PO columns
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1456,7 +1555,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 93 — Tasks Receive tab: where Status sits, and the narrow Qty column
+## Question 100 — Tasks Receive tab: where Status sits, and the narrow Qty column
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1476,7 +1575,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 94 — Receive Parts: long descriptions and the freight column
+## Question 101 — Receive Parts: long descriptions and the freight column
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1497,7 +1596,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 95 — New PO window: parts table wider than the window
+## Question 102 — New PO window: parts table wider than the window
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1517,7 +1616,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 96 — Settings › Work Orders: saving the parts switches
+## Question 103 — Settings › Work Orders: saving the parts switches
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1537,7 +1636,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 97 — Field messages the PRD does not have
+## Question 104 — Field messages the PRD does not have
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1557,7 +1656,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 98 — Stock pills: what decides green, amber or red
+## Question 105 — Stock pills: what decides green, amber or red
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1577,7 +1676,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 99 — Tasks PO column: header tooltip says "Blank", the PRD says a dash
+## Question 106 — Tasks PO column: header tooltip says "Blank", the PRD says a dash
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1598,7 +1697,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 100 — Button label "Add to This Vendor Invoice"
+## Question 107 — Button label "Add to This Vendor Invoice"
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** none (design compared with the PRD as a whole)
@@ -1618,7 +1717,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 101 — Work order part status after Pick: "Picked" on design board 19.10, "Received" in review decision OQ-41
+## Question 108 — Work order part status after Pick: "Picked" on design board 19.10, "Received" in review decision OQ-41
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S1-R50
@@ -1634,7 +1733,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 102 — Receive Parts: link name "+ Vendor charge" or "+ Add Vendor Charge", and where the discount hint shows
+## Question 109 — Receive Parts: link name "+ Vendor charge" or "+ Add Vendor Charge", and where the discount hint shows
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S13-R6 (also S6-R19, S6-R37)
@@ -1656,7 +1755,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 103 — Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page
+## Question 110 — Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S7-R19 (also S7-R8, S15-R19)
@@ -1678,7 +1777,7 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
-## Question 104 — Quick Receive: does it open with one blank part row, or with no part row until "+ Add Part"?
+## Question 111 — Quick Receive: does it open with one blank part row, or with no part row until "+ Add Part"?
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R43, S6-R44
@@ -1712,8 +1811,8 @@ Raised by the "What must not change" worker and withdrawn the same day because t
 | Question | Draft numbers |
 |---|---|
 | Old 23 (withdrawn 21 Dec 2026 by the pre-send filter) | W1-Q23, W9-Q24 |
-| 29 | W3-Q4, W9-Q9 |
-| 31 | W3-Q6, W6-Q21 |
-| 39 | W4-Q1, W8-Q1 |
+| 33 | W3-Q4, W9-Q9 |
+| 35 | W3-Q6, W6-Q21 |
+| 44 | W4-Q1, W8-Q1 |
 
 The full draft-number map is in `QUESTION-NUMBER-MAP.json` (numbers from before the 21 Dec 2026 filter; convert them with `QUESTION-RENUMBER-MAP-2026-12-21.json`).

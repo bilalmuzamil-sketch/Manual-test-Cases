@@ -1,39 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Keep Accounting Hub bills and credits aligned",
- "title": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
- "stem": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+ "stem": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
  "options": [
   {
    "k": "a",
-   "t": "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\"",
+   "t": "\"Release\" means clearing a hold on the vendor invoice (for example Confirm Correction, Confirm Separate Documents, Correct Printed Total) — the same freight and financial checks apply to whoever clears it.",
    "rec": true,
-   "why": "the same shape as the freight message, added to §8."
+   "why": "Clearing a hold is the only staff action between save and retry that changes money, so it is the one a missing permission must stop."
   },
   {
    "k": "b",
-   "t": "The same freight message.",
+   "t": "It means the moment a held vendor invoice posts or exports once its holds clear (no person acts).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "No message; Retry is disabled until mapped.",
+   "t": "The word is not meant to apply; only save and retry are meant.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S18-R12 gives a message for Retry before the freight account is mapped: \"Freight Account Needed. Set the freight account in Administration › Integrations › QuickBooks, then Retry.\" S18-R15 says only \"Retry exports it once the account is mapped, as S18-R12 does for freight\" and gives no message for Retry before mapping. Why it matters: Rule of no silent failure: the tester needs the exact words.",
- "where": "PRD v146 S18-R12, S18-R15",
+ "context": "S16-R9: \"Apply existing financial and document permissions to freight allocation, a separate carrier payable and customer sell-price changes … Enforce the same checks on save, release and retry.\" No screen or button in the PRD is called \"release\" for a vendor invoice or a receipt. Why it matters: A tester has to do the \"release\" step with a user who lacks the right, and see it refused. Without knowing which action it is, the case cannot be written.",
+ "where": "PRD v146 S16-R9",
  "waiting": 1,
  "n": 77,
- "pictures": [
-  {
-   "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
-   "board": "16.12"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S18-17"
+  "PR-S16-21"
  ]
 }

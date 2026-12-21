@@ -1,33 +1,33 @@
 {
  "area": "PO and Receiving",
  "story": "Design — how it looks",
- "title": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
- "stem": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
+ "title": "Field messages the PRD does not have",
+ "stem": "Field messages the PRD does not have",
  "options": [
   {
    "k": "a",
-   "t": "No part row until \"+ Add Part\" is clicked (\"empty\" means no lines).",
-   "rec": false,
-   "why": ""
+   "t": "Follow the PRD: greyed-out Save with the \"Still needed\" tooltip only.",
+   "rec": true,
+   "why": "One way of telling the user what is missing is easier to learn, and the PRD's tooltip already does it."
   },
   {
    "k": "b",
-   "t": "One blank part row is ready when the window opens, as the design draws (Destination \"Inventory\", Qty 1).",
-   "rec": true,
-   "why": "A blank row saves a click on every Quick Receive, and the cursor still starts in Vendor as S6-R43 asks. Please add one sentence to S6-R43 either way, so the story case and the design case can follow the same words."
+   "t": "Also show these messages; please say where.",
+   "rec": false,
+   "why": ""
   }
  ],
- "context": "The design shows: Boards 20.2 and 20.11 show Quick Receive opening with one blank part row already in place: empty Part Number and Description, Destination \"Inventory\", Cost and Sell Price $0.00, Qty 1, Total $0.00. The row is there before \"+ Add Part\" is clicked. The PRD says: S6-R43: \"Quick Receive opens an empty receive window like Receive Parts, with Vendor …, Vendor Invoice # and Invoice Date, which defaults to today. Quick Receive opens with the cursor in Vendor.\" S6-R44: \"+ Add Part puts the cursor in the new line's Part Number\". The PRD does not say whether \"empty\" includes one blank row. Why it matters: A tester counts the part rows when the window opens and after \"+ Add Part\" is clicked. With a blank starting row, the first \"+ Add Part\" makes two rows. Without one, it makes the first row. Until you choose, the design version case is held. The cases that follow the PRD (PR-D-41 and the Story 6 Quick Receive case) check only what both readings share.",
- "where": "PRD v146 S6-R43, S6-R44",
+ "context": "The design shows: The design's code holds the messages \"Choose a destination.\", \"Enter a description.\", \"Enter a quantity of 1 or more.\", \"Enter the sell price as a number.\", \"Enter the cost as a number.\" (the Tasks Add Part row's fields) and \"Choose a vendor first.\" The PRD says: On Tasks the PRD keeps Save greyed out with the tooltip \"Still needed: [fields].\"; it has none of these messages. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 104,
  "pictures": [
   {
-   "src": "img/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
-   "board": "20.11"
+   "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "board": "1.16"
   }
  ],
  "held_cases": [
-  "PR-D-87"
+  "PR-D-77"
  ]
 }

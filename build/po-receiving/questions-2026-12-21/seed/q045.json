@@ -1,39 +1,40 @@
 {
  "area": "PO and Receiving",
- "story": "Show work-order freight and vendor extras",
- "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
- "stem": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 — Rounding of freight shares when more than one cent is left",
+ "stem": "Story 10 — Rounding of freight shares when more than one cent is left",
  "options": [
   {
    "k": "a",
-   "t": "Only invoiced or paid jobs are skipped; a Complete one gets the line.",
-   "rec": true,
-   "why": "It matches the only message the PRD gives."
+   "t": "Round each share to the nearest cent; the first line takes whatever is left over or short, even if more than a cent.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "Any job that can't be edited is skipped with the same message.",
+   "t": "Round each share down; the first line takes the rest.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Skipped with a different message (please give it).",
-   "rec": false,
-   "why": ""
+   "t": "Spread leftover cents one at a time from the first line down.",
+   "rec": true,
+   "why": "It never moves more than one cent onto one line, keeps every share within a cent of the others, and matches the \"a cent\" wording; $20.00 ÷ 3 would read $6.67, $6.67, $6.66."
   }
  ],
- "context": "S11-R20 adds a Freight line to each \"covered, editable\" job and shows \"Freight not added to [job]: it’s invoiced.\" for one that can't be edited. A Complete work order that is not invoiced, or a closed one, may also not be editable. Why it matters: It is unclear whether those jobs get the line, and which message shows if not.",
- "where": "PRD v146 S11-R20",
- "waiting": 1,
+ "context": "S10-R6: \"If the split leaves a cent over or short, the first line in the receiving table's order (the order parts were added) takes it.\" The PRD does not say how each line's base share is rounded. $20.00 over three lines gives $6.666…: rounding to the nearest cent gives $6.67 × 3 = $20.01 (one cent over, so $6.66, $6.67, $6.67), while rounding down gives $6.66 × 3 = $19.98 (two cents short, so $6.68, $6.66, $6.66). $1.00 over six lines leaves two or four cents either way, more than \"a cent\". Why it matters: The tester must judge each share to the cent (S10-R7: shares add up to the freight cost).",
+ "where": "PRD v146 S10-R6, S10-R7",
+ "waiting": 2,
  "n": 45,
  "pictures": [
   {
-   "src": "img/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png",
-   "board": "4.3"
+   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
+   "board": "4.2"
   }
  ],
  "held_cases": [
-  "PR-S11-07"
+  "PR-S10-13",
+  "PR-S10-15"
  ]
 }

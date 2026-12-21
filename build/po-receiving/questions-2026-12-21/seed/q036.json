@@ -1,26 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S6-R9",
- "title": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
- "stem": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
+ "story": "Track delivery problems and corrections",
+ "title": "Where a vendor credit names its vendor invoice and line (Story 7)",
+ "stem": "Where a vendor credit names its vendor invoice and line (Story 7)",
  "options": [
   {
    "k": "a",
-   "t": "any receipt that is not on a paid or closed vendor invoice; Qty Ordered stays at the original figure and the extra shows as received",
-   "rec": true,
+   "t": "on the Returns › Credits row and the credit's own page, as \"Vendor invoice [number]\" and the part",
+   "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "only Continue Receiving.",
+   "t": "on the vendor invoice page only (linked credits, S13)",
    "rec": false,
    "why": ""
+  },
+  {
+   "k": "c",
+   "t": "both.",
+   "rec": true,
+   "why": "so a credit can be traced from either side."
   }
  ],
- "context": "S6-R9 \"On an open vendor invoice, if the vendor delivers and bills more of the same ordered part than remains on the PO, the line shows “More than ordered …”.\" \"On an open vendor invoice\" could mean only Continue Receiving, or any receipt. It also does not say whether Qty Ordered changes after confirming. Why it matters: A tester has to know on which receipts the \"More than ordered\" line can appear and what Qty Ordered should read after confirming.",
- "where": "PRD v146 S6-R9",
- "waiting": 0,
+ "context": "S7-R9 \"The vendor credit is a separate record that names the vendor invoice it started from and the line it credits.\" The screen and field are not named. Why it matters: the tester needs to know where to look.",
+ "where": "PRD v146 S7-R9",
+ "waiting": 1,
  "n": 36,
  "pictures": [],
- "held_cases": []
+ "held_cases": [
+  "PR-S7-07"
+ ]
 }

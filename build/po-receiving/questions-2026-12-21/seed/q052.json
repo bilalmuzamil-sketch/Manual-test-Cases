@@ -1,33 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Price parts at receipt and complete missing costs",
- "title": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
- "stem": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
+ "story": "Show work-order freight and vendor extras",
+ "title": "Story 11 — Tax on a part sale's Freight line",
+ "stem": "Story 11 — Tax on a part sale's Freight line",
  "options": [
   {
    "k": "a",
-   "t": "$10.00: the no-charge line's share is left out.",
+   "t": "Taxable by default at the part sale's tax rate, with Edit Freight's Taxable box.",
    "rec": true,
-   "why": "It is the plain reading of S9-R21."
+   "why": "It keeps one rule for both kinds of job, and Edit Freight already offers Taxable on the part sale (S11-R25)."
   },
   {
    "k": "b",
-   "t": "$20.00: all the job's shares count.",
+   "t": "Never taxed on a part sale.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S9-R21: \"S9-R1, S9-R2 and Story 11's customer freight don't apply to … a no-charge line on a billable work order\". S11-R20: the Freight line \"equals the sum of that job's line shares\". Why it matters: With $20.00 over a billable line and a no-charge line, the Freight line could read $10.00 or $20.00.",
- "where": "PRD v146 S11-R20, S9-R1, S9-R2, S9-R21",
+ "context": "S11-R21 gives the Freight line a Taxable setting \"taxed at the work order's rate\"; S11-R24 says the part sale total includes the Freight line but does not mention tax. Why it matters: The part sale total differs by the tax on the freight.",
+ "where": "PRD v146 S11-R21, S11-R24, S11-R25",
  "waiting": 1,
  "n": 52,
  "pictures": [
   {
-   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
-   "board": "4.2"
+   "src": "img/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png",
+   "board": "16.4"
   }
  ],
  "held_cases": [
-  "PR-S9-36"
+  "PR-S11-30"
  ]
 }
