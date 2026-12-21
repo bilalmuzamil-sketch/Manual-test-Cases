@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (123)
+## Facts (124)
 
+- PRD v38 (S11-R5b): what changed, the one missing test, and checking "is anything not created / not run" · Run 62 holds 400 items = 392 judged + 8 retired Skipped (status 6, 10–15 Dec, PART3-PLAN.md) — not new work. 35 cases were edited 21 Dec 09:03/10:44 by TMS user 6 (priority 2 → 3/4 only; no new text version, results untouched). (L0928 · 2026-12-21)
 - The cloud container can restart mid-run (twice in 50 min): a long proof must be resumable in parts · 18 Dec 00:10 and 00:56 UTC the session's container restarted and every detached process died with it (setsid/nohup do not survive a restart); /tmp survived (sign-in, keys, logs). h3 was cut at 94/251, h3b at 48/159 — both clean so far. (L0922 · 2026-12-18)
 - Staging got 3–8× slower at 22:17 UTC: measure the site's speed from the traces before blaming code, and let fixed pauses follow it · Checked: empty/healthy → 1, 1.8 s or 4.1 s → 3, off → 1. (L0921 · 2026-12-17)
 - Hand-over proof h2: Staging half-loads pages now and then; a hand-over suite must re-open them, and a pass needs a 5-h limit · Lesson: on a shared Staging, "not flaky" means recovering from the site's own slow moments inside the helpers (open, read), never by retrying whole tests; each recovery logs a line, so a run shows how often Staging needed it. (L0920 · 2026-12-17)

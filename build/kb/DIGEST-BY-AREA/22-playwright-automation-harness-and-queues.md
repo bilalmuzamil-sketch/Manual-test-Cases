@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §I. UI automation (Quasar) · playbook HEADLESS-AUTOMATION TECHNIQUES · playbook §L. Git practice with parallel workers · build/testing-tools/probe_lib.mjs, probe_guard.mjs, run_queue.sh · Rules 104, 105, 115
 
-## Facts (37)
+## Facts (38)
 
+- One Playwright playbook for every feature; the hand-over starts with the exclusion question · Rule 168 amended (read the playbook first; ask §A before a hand-over set); KNOWLEDGE-MAP row; pointers in TESTING-MODES, skills 01/09/16 and the Bill To e2e README; self-test checks the nine kinds are in §A (proved by a deliberate break). (L0927 · 2026-12-20)
 - Bill To e2e queue: more script-side causes (fix33–fix37) and the 2-hour runner chain · addPart: a part listed in stock can refuse the pick ("… is not available to pick.") → remove the request (POST /api/work-orders/part/remove-request/{id}) and try the next part (fixtures/parts.ts). (L0875 · 2026-12-15)
 - Bill To e2e: asset tab toolbar and report Customer filter (queue7 s14b/s20b) (L0871 · 2026-12-15)
 - Bill To e2e: more script-side causes (queue7 fix16–fix19) · Scripts close it via [data-test-id=button_close_dialog] first (13-work-order-log openLog, 03 phone details). (L0870 · 2026-12-15)

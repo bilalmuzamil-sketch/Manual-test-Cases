@@ -57,7 +57,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--title", required=True, help="what the reader is LOOKING AT, not the ticket title")
-    ap.add_argument("--mark", action="append", default=[], help="x,y,w,h:good|bad:sentence")
+    ap.add_argument("--mark", action="append", default=[], help="x,y,w,h:good|bad:sentence — x,y,w,h in the SOURCE picture's own pixels (a 2x capture: CSS px times 2), not CSS px (21 Dec 2026)")
     ap.add_argument("--scale", type=float, default=1.0, help="source capture scale; 2 for a retina grab")
     ap.add_argument("--gutter", type=int, default=330)
     a = ap.parse_args()

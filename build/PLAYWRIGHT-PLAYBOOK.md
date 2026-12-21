@@ -41,6 +41,8 @@ Before writing or proving any hand-over scripts for a feature, put ONE question 
 
 ## B. Mistakes I made — never again
 
+- **Boxes in the wrong place on annotated pictures (21 Dec, L0928).** `annotate_v2.py --mark x,y,w,h` takes the SOURCE picture's pixels; for a 2× capture that is CSS px × 2. Half-size numbers drew every box in the top-left quarter. Always open the finished picture and look before sending it.
+
 - **Rewording a test but not its script.** 17 Dec rewording of four design tests changed TMS text only; the 19 Dec final strict run failed all four on words the tests no longer asked for and they were judged by hand. Guard: Rule 169 — `script_for_case.py <id>`, correct the script in the same pass, run strict twice (20 Dec: 6/6, 6/6). [L0926 add. 5]
 - **Auto-poster posted 14 FALSE PASSES.** It judged "passed" by `test-finished-1.png` present / `test-failed-*.png` absent, but with `screenshot: 'on'` a failed AND a self-skipped test both leave `test-finished-1.png`. TMS cannot edit/delete results, so 14 correcting Retest results were needed. Guard: failure = `error-context.md` or `trace.zip` or `test-failed-*.png`; never post more passes than the runner's "N passed"; reconcile the post count with the runner's count before trusting it. [L0886]
 - **"Posted 28" that posted nothing.** A loop with `… | tail -1` counted iterations while every post died on a ledger assert. Guard: print every result line and read one item back from TMS before calling a batch posted. [L0926 add. 3]

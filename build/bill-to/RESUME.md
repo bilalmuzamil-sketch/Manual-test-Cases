@@ -1,6 +1,9 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-## NOW (21 Dec 15:35 UTC)
+## NOW (21 Dec 15:55 UTC)
+- W15 answered: 10007759 stays library-only (not in run 62); the AccountingHub line was added to the 11 M6/M7 tests (results kept). Running /tmp/claude-0/r5c.sh: 10007759 + the 5 scripted tests (10000789, 10000790, 10005909, 10005405, 10005406, 10005408), twice on Staging; status in /tmp/claude-0/stg.status (r5c-1/2). Pictures for him: run62/v38new/annotated/.
+
+## (earlier) 21 Dec 15:35 UTC
 - PRD v38 (S11-R5b) checked: one new test 10007759 created (library, folder Reverse and invoice again), passed twice on Staging (Playwright @c10007759, pictures run62/v38new/evidence/). Waiting on W15: (1) add it to run 62 → run62_snapshot.py before, POST /runs/62/items ids [10007759], snapshot --compare, post Passed with the 6 pictures; (2) add the "no AccountingHub live" precondition line to the 11 M6/M7 tests (tms_case_edit.py, preconditions only; scripts already hide AccountingHub, Rule 169 = no script change, say so).
 - Staging sign-in saved 15:21 UTC, ends 22 Dec 10:37 UTC.
 
