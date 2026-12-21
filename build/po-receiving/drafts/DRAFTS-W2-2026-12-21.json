@@ -335,13 +335,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q4)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 38)",
   "refs": "SV-6941 (S3-R14 S3-R23)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q4.",
+  "hold_reason": "Waiting on the PO's answer to question 38.",
   "basis": [
    "S3-R14",
    "S3-R23"
@@ -970,13 +970,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q1)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 35)",
   "refs": "SV-6941 (S3-R2 S3-R22)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q1 (which PO a New PO with a work-order line becomes).",
+  "hold_reason": "Waiting on the PO's answer to question 35 (which PO a New PO with a work-order line becomes).",
   "basis": [
    "S3-R2",
    "S3-R22"
@@ -1642,13 +1642,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q3)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 37)",
   "refs": "SV-6941 (S3-R8 S3-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q3 (when the number is reserved and whether a preview is shown).",
+  "hold_reason": "Waiting on the PO's answer to question 37 (when the number is reserved and whether a preview is shown).",
   "basis": [
    "S3-R8",
    "S3-R1"
@@ -1804,13 +1804,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q3)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 37)",
   "refs": "SV-6941 (S3-R3 S3-E1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q3.",
+  "hold_reason": "Waiting on the PO's answer to question 37.",
   "basis": [
    "S3-R3",
    "S3-E1"
@@ -2504,13 +2504,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 43)",
   "refs": "SV-6941 (S3-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-11-settings-alternate-purchase-order-numbering.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q9.",
+  "hold_reason": "Waiting on the PO's answer to question 43.",
   "basis": [
    "S3-R12"
   ],
@@ -2632,6 +2632,7 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
    "Work at a location used only for this test, where no PO is a Draft and none is flagged Parts Missing.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Have a vendor created for this test, \"PR-S3-32 Vendor\".",
    "Have a Draft PO saved first for this test with no vendor and one line, part \"PR-S3-32 Hose\" (quantity 1, destination Inventory).",
    "Then have a second Draft PO saved for this test with vendor \"PR-S3-32 Vendor\" and no lines."
@@ -2710,13 +2711,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q4)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 38)",
   "refs": "SV-6941 (S3-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q4.",
+  "hold_reason": "Waiting on the PO's answer to question 38.",
   "basis": [
    "S3-R15"
   ],
@@ -3002,7 +3003,8 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
    "Work at one location for the whole test.",
-   "Have a Draft PO saved for this test with vendor \"PR-S3-38 Vendor\" and no lines, saved at least one day before the test (write down its number)."
+   "Keep the computer's time zone set to the location's time zone.",
+   "Have a Draft PO saved for this test with vendor \"PR-S3-38 Vendor\" and no lines, saved around midday (12:00) at the location's local time on the day before the test; write down its number and that date."
   ],
   "steps": [
    "Open \"Tasks\".",
@@ -3019,7 +3021,7 @@
     "step": 2,
     "results": [
      "The Draft PO is listed with its number and \"Parts Missing\"",
-     "Its Created On date is the day it was saved, not today"
+     "Its Created On date is the date you wrote down (the day before the test, in the location's time zone), not today"
     ]
    }
   ],
@@ -3563,13 +3565,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q1)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 35)",
   "refs": "SV-6941 (S3-R17 S3-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q1.",
+  "hold_reason": "Waiting on the PO's answer to question 35.",
   "basis": [
    "S3-R17",
    "S3-R5"
@@ -3643,13 +3645,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q2)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 36)",
   "refs": "SV-6941 (S3-R17 S3-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q2.",
+  "hold_reason": "Waiting on the PO's answer to question 36.",
   "basis": [
    "S3-R17",
    "S3-R2"
@@ -4121,13 +4123,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q12)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 46)",
   "refs": "SV-6941 (S3-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q12.",
+  "hold_reason": "Waiting on the PO's answer to question 46.",
   "basis": [
    "S3-R14"
   ],
@@ -4792,13 +4794,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q7)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 41)",
   "refs": "SV-13717 (S4-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q7.",
+  "hold_reason": "Waiting on the PO's answer to question 41.",
   "basis": [
    "S4-R9"
   ],
@@ -5047,7 +5049,7 @@
     "step": 9,
     "results": [
      "The \"Ordered\" event still shows the phoned-in time 09:00",
-     "The \"Added to PO\" events for \"PR-S4-14 Radiator\" and \"PR-S4-14 Hose\" show today's time of entry, not 09:00"
+     "The \"Added to PO\" events for \"PR-S4-14 Radiator\" and \"PR-S4-14 Hose\" each show the time you saved that part (the location's local time), not 09:00"
     ]
    }
   ],
@@ -5090,13 +5092,15 @@
    {
     "step": 1,
     "results": [
-     "\"Parts Missing\" no longer shows on the PO"
+     "\"Parts Missing\" no longer shows on the PO",
+     "\"PR-S4-15 Radiator\" (quantity 1) is still listed on the PO."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button)"
+     "The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button)",
+     "The Tasks page opens with its tabs and toolbar shown."
     ]
    },
    {
@@ -5373,13 +5377,15 @@
    {
     "step": 6,
     "results": [
-     "\"Parts Missing\" no longer shows"
+     "\"Parts Missing\" no longer shows",
+     "\"PR-S4-19 Radiator\" is still on the PO as \"Ordered\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button)"
+     "The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button)",
+     "The toolbar shows its other buttons, including \"Quick Receive\"."
     ]
    }
   ],
@@ -5461,7 +5467,8 @@
    {
     "step": 7,
     "results": [
-     "\"Parts Missing\" no longer shows"
+     "\"Parts Missing\" no longer shows",
+     "The PO is still shown, with its vendor \"PR-S4-20 Vendor\"."
     ]
    },
    {
@@ -5841,13 +5848,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 43)",
   "refs": "SV-13717 (S4-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q9.",
+  "hold_reason": "Waiting on the PO's answer to question 43.",
   "basis": [
    "S4-R14"
   ],
@@ -5918,11 +5925,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 43)",
   "refs": "SV-6941 (S3-R14)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q9.",
+  "hold_reason": "Waiting on the PO's answer to question 43.",
   "basis": [
    "S3-R14"
   ],
@@ -5987,13 +5994,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q12)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 46)",
   "refs": "SV-13717 (S4-R18 S4-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-8-tasks-a-placed-po-with-parts-missing-opens-add-part-over-tas.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q12.",
+  "hold_reason": "Waiting on the PO's answer to question 46.",
   "basis": [
    "S4-R18",
    "S4-R14"
@@ -7149,13 +7156,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q12)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 46)",
   "refs": "SV-13718 (S5-N4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q12.",
+  "hold_reason": "Waiting on the PO's answer to question 46.",
   "basis": [
    "S5-N4"
   ],
@@ -7731,7 +7738,8 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S5-29 Hose\" is no longer on the work order"
+     "\"PR-S5-29 Hose\" is no longer on the work order",
+     "The approved line that held it is still on the work order."
     ]
    },
    {
@@ -7792,7 +7800,8 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S5-30 Hose\" is no longer on the work order"
+     "\"PR-S5-30 Hose\" is no longer on the work order",
+     "\"PR-S5-30 Clamp\" is still on the work order."
     ]
    },
    {
@@ -7913,7 +7922,8 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S5-32 Line A\" is no longer on the work order"
+     "\"PR-S5-32 Line A\" is no longer on the work order",
+     "\"PR-S5-32 Line B\" is still on the work order with \"PR-S5-32 Clamp\"."
     ]
    },
    {
@@ -7958,7 +7968,7 @@
     "step": 1,
     "results": [
      "The warning starts with \"This line has parts on a placed vendor order. Deleting it removes their PO lines, and any PO left with nothing on it.\"",
-     "Today's sentence about the line's inspections follows it",
+     "A second sentence, warning about the line's inspections, follows it",
      "It has \"Cancel\" and \"Delete\""
     ]
    }
@@ -8255,7 +8265,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Vendor and order management → View'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-38 Vendor\".",
-   "Have an inventory PO created for this test with vendor \"PR-S5-38 Vendor\" and one line \"PR-S5-38 Filter\", ordered, nothing received (write down the PO number).",
+   "Have an inventory PO created for this test with vendor \"PR-S5-38 Vendor\" and one line \"PR-S5-38 Filter\" (an inventory part created for this test with no Min set), ordered, nothing received (write down the PO number).",
    "Start on the PO's detail page."
   ],
   "steps": [
@@ -8308,7 +8318,8 @@
    {
     "step": 7,
     "results": [
-     "If \"PR-S5-38 Filter\" is listed, it is only because its stock is at or below Min; it is not shown as on a PO"
+     "\"No parts match your search.\" shows: \"PR-S5-38 Filter\" is not listed, because it has no Min and is no longer on a PO.",
+     "The search box shows \"PR-S5-38 Filter\"."
     ]
    }
   ],
@@ -8668,8 +8679,8 @@
     "step": 7,
     "results": [
      "\"PR-S5-43 Radiator\" shows \"Draft\"",
-     "\"PR-S5-43 Thermostat\" still shows \"Ordered\"",
-     "The vendor order still shows as placed"
+     "\"PR-S5-43 Thermostat\" shows \"Ordered\"",
+     "The vendor order shows as placed"
     ]
    }
   ],
@@ -9940,11 +9951,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q6)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 40)",
   "refs": "SV-13718 (S5-N7)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q6.",
+  "hold_reason": "Waiting on the PO's answer to question 40.",
   "basis": [
    "S5-N7"
   ],
@@ -9989,13 +10000,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W2-Q5)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 39)",
   "refs": "SV-13718 (S5-R25 S5-R14 S5-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question W2-Q5.",
+  "hold_reason": "Waiting on the PO's answer to question 39.",
   "basis": [
    "S5-R25",
    "S5-R14",

@@ -344,8 +344,9 @@
   "title": "One invoice date, defaulting to today, is saved for two POs",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location; \"today\" and \"yesterday\" below are dates in that location's time zone.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Work at a location whose time zone you know; \"today\" and \"yesterday\" below are dates in that time zone.",
    "Have a vendor created for this test, \"PR-S6-5 Napa\", with tax rate 0%.",
    "Have an inventory PO for \"PR-S6-5 Napa\" holding part \"PR-S6-5 Filter\" (quantity 2, cost $10.00), placed and not received.",
    "Have a work order created for this test with part \"PR-S6-5 Brake Pad\" (quantity 1, cost $30.00, vendor \"PR-S6-5 Napa\"), ordered and not received."
@@ -446,6 +447,7 @@
   "title": "An invoice date in a closed accounting period saves nothing",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Work at a location that uses Accounting Hub with Fiscal Period Closure, with November 2026 closed in Accounting.",
    "Have a vendor created for this test, \"PR-S6-6 Napa\".",
@@ -972,11 +974,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q1)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 47)",
   "refs": "SV-13719 (S6-R25)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q1: S6-R25 does not say whether Receive on a Purchase Orders row is titled like PO detail or 'Receive Parts'.",
+  "hold_reason": "question 47: S6-R25 does not say whether Receive on a Purchase Orders row is titled like PO detail or 'Receive Parts'.",
   "basis": [
    "S6-R25"
   ],
@@ -2606,11 +2608,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q2)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 48)",
   "refs": "SV-13719 (S6-R10 S6-R25)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q2: S6-R25 says saving returns to the starting page; S6-R10 sends a PO's final receipt to Vendor Invoices.",
+  "hold_reason": "question 48: S6-R25 says saving returns to the starting page; S6-R10 sends a PO's final receipt to Vendor Invoices.",
   "basis": [
    "S6-R10",
    "S6-R25"
@@ -3420,11 +3422,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q3)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 49)",
   "refs": "SV-13719 (S6-R6 S6-R5)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q3: S6-R5/S6-R6 do not name the screen with the matching search or the message shown while a match is unpicked.",
+  "hold_reason": "question 49: S6-R5/S6-R6 do not name the screen with the matching search or the message shown while a match is unpicked.",
   "basis": [
    "S6-R6",
    "S6-R5"
@@ -3996,11 +3998,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q5)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 51)",
   "refs": "SV-13719 (S6-R22)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q5: S6-R22 does not name where a saved receipt is reopened.",
+  "hold_reason": "question 51: S6-R22 does not name where a saved receipt is reopened.",
   "basis": [
    "S6-R22"
   ],
@@ -4939,11 +4941,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q8)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 54)",
   "refs": "SV-13719 (S6-E2 S6-N2)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q8: S6-E2 does not say how the mismatch arises or how staff resolve it.",
+  "hold_reason": "question 54: S6-E2 does not say how the mismatch arises or how staff resolve it.",
   "basis": [
    "S6-E2",
    "S6-N2"
@@ -5228,11 +5230,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 55)",
   "refs": "SV-13719 (S6-R11 S6-N1)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q9: The PRD does not say what closing Receive Parts during a save does.",
+  "hold_reason": "question 55: The PRD does not say what closing Receive Parts during a save does.",
   "basis": [
    "S6-R11",
    "S6-N1"
@@ -5457,11 +5459,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q10)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 56)",
   "refs": "SV-13719 (S6-R28)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q10: S6-R28 does not say whether vendor tax is worked out on freight and vendor charges too.",
+  "hold_reason": "question 56: S6-R28 does not say whether vendor tax is worked out on freight and vendor charges too.",
   "basis": [
    "S6-R28"
   ],
@@ -5570,7 +5572,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "Core and environmental fee rows keep today's behaviour on Receive",
+  "title": "Core and environmental fee rows on Receive take no freight share",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -5649,6 +5651,7 @@
   "title": "The vendor invoice Due date follows the vendor's terms and shows only there",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Have two vendors created for this test, \"PR-S6-68 Napa\" with terms Net 30 and \"PR-S6-68 Valley\" with terms Net 15.",
    "Have an inventory PO for \"PR-S6-68 Napa\" holding \"PR-S6-68 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
@@ -5658,7 +5661,7 @@
    "Click \"Receive\".",
    "Change \"Invoice Date\" to 12/06/2026.",
    "Type \"PR-S6-68-33\" in \"Vendor Invoice #\".",
-   "Click the save button.",
+   "Click \"Receive Parts (1)\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
    "Open vendor invoice \"PR-S6-68-33\".",
    "Click \"Edit Vendor Invoice\".",
@@ -5751,7 +5754,8 @@
   "title": "Quick Receive on Tasks and Inventory opens empty with the cursor in Vendor",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Work at a location whose time zone you know; \"today\" below is the date in that time zone."
+   "Work at one location; \"today\" and \"yesterday\" below are dates in that location's time zone.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen."
   ],
   "steps": [
    "Open \"Tasks\".",
@@ -6311,11 +6315,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q4)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 50)",
   "refs": "SV-13719 (S6-R46)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q4: S6-R46 gives no tooltip words for a missing vendor or line details in Quick Receive.",
+  "hold_reason": "question 50: S6-R46 gives no tooltip words for a missing vendor or line details in Quick Receive.",
   "basis": [
    "S6-R46"
   ],
@@ -6670,7 +6674,7 @@
    {
     "step": 13,
     "results": [
-     "The amber outline is gone."
+     "The cost box shows $10.00 with no amber outline."
     ]
    },
    {
@@ -6823,7 +6827,7 @@
    {
     "step": 16,
     "results": [
-     "The hold is gone."
+     "The hold is gone: the vendor invoice page shows no hold badge, and \"PR-S6-78 Pad\" shows cost $10.00."
     ]
    },
    {
@@ -7224,11 +7228,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q6)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 52)",
   "refs": "SV-13719 (S6-R3) SV-13720 (S7-R10)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q6: S6-R3/S7-R10/S7-R18 do not say how a supplier line is split or moved between jobs, or on which screen.",
+  "hold_reason": "question 52: S6-R3/S7-R10/S7-R18 do not say how a supplier line is split or moved between jobs, or on which screen.",
   "basis": [
    "S6-R3",
    "S7-R10"
@@ -7310,7 +7314,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
-  "title": "Create Return on a vendor invoice opens today's page with the vendor locked",
+  "title": "Create Return on a vendor invoice opens with the vendor locked",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S7-1 Napa\".",
@@ -7371,7 +7375,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
-  "title": "Create Credit on a vendor invoice opens today's page with the vendor locked",
+  "title": "Create Credit on a vendor invoice opens with the vendor locked",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Part sales → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S7-2 Napa\", and a customer, \"PR-S7-2 Customer\".",
@@ -7457,7 +7461,7 @@
    {
     "step": 4,
     "results": [
-     "Nothing was saved."
+     "The Create Return page closes with no message that a return was saved."
     ]
    },
    {
@@ -7563,7 +7567,7 @@
    {
     "step": 1,
     "results": [
-     "The Returns page opens with no \"Create Return\" button, so this role cannot open today's Create Return page."
+     "The Returns page opens with no \"Create Return\" button, so this role cannot open the Create Return page."
     ]
    },
    {
@@ -7780,11 +7784,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q7)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 53)",
   "refs": "SV-13720 (S7-R9 S7-R17)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q7: S7-R9 does not say where a credit shows the vendor invoice and line it came from.",
+  "hold_reason": "question 53: S7-R9 does not say where a credit shows the vendor invoice and line it came from.",
   "basis": [
    "S7-R9",
    "S7-R17"
@@ -7804,7 +7808,7 @@
   ],
   "steps": [
    "Open the work order.",
-   "Return \"PR-S7-8 Alternator\" in full from the work order, as today.",
+   "Return \"PR-S7-8 Alternator\" in full (quantity 1) from the work order.",
    "Open \"Parts\" and then \"Returns\".",
    "Click the \"Credits\" tab."
   ],
@@ -7895,11 +7899,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q6)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 52)",
   "refs": "SV-13720 (S7-R18 S7-R10)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q6: S6-R3/S7-R10/S7-R18 do not say how a supplier line is split or moved between jobs, or on which screen.",
+  "hold_reason": "question 52: S6-R3/S7-R10/S7-R18 do not say how a supplier line is split or moved between jobs, or on which screen.",
   "basis": [
    "S7-R18",
    "S7-R10"
@@ -8394,7 +8398,8 @@
    {
     "step": 7,
     "results": [
-     "No vendor invoice exists for \"PR-S8-1 Filter\"; the packing slip added nothing."
+     "No vendor invoice exists for \"PR-S8-1 Filter\"; the packing slip added nothing.",
+     "The Vendor Invoices list opens with its search box."
     ]
    }
   ],
@@ -8559,7 +8564,8 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S8-3 Filter\" is no longer listed on the \"Receive\" tab."
+     "\"PR-S8-3 Filter\" is no longer listed on the \"Receive\" tab.",
+     "The window closes and Tasks shows \"Receipt saved\"."
     ]
    },
    {
@@ -9061,7 +9067,7 @@
    {
     "step": 1,
     "results": [
-     "The \"Waiting On Parts\" column is not shown, as by default today."
+     "The Work Orders list opens with its default columns; \"Waiting On Parts\" is not one of them."
     ]
    },
    {
@@ -9074,7 +9080,7 @@
    {
     "step": 3,
     "results": [
-     "The column is gone."
+     "The \"Waiting On Parts\" column is gone, and the list still shows \"PR-S12-1 WO Three\" with its other columns."
     ]
    },
    {
@@ -9270,11 +9276,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W3-Q11)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 57)",
   "refs": "SV-13725 (S12-R10)",
   "pictures": [],
   "held": true,
-  "hold_reason": "W3-Q11: S12-R10 does not say which PO the link opens when a work order lists several POs.",
+  "hold_reason": "question 57: S12-R10 does not say which PO the link opens when a work order lists several POs.",
   "basis": [
    "S12-R10"
   ],

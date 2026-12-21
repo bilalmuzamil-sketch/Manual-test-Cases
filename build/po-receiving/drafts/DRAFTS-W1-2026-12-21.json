@@ -18,7 +18,7 @@
     "step": 1,
     "results": [
      "A \"Supply Chain\" group is in the left navigation and holds \"Tasks\".",
-     "The parts catalog entry still reads \"Part Library\", as before this release."
+     "The parts catalog entry in the same left navigation reads \"Part Library\"."
     ]
    },
    {
@@ -1090,7 +1090,8 @@
    {
     "step": 1,
     "results": [
-     "The line no longer shows as approved."
+     "The line no longer shows as approved.",
+     "The line is still listed on the work order with \"PR-S1-16-HOSE\", quantity 2."
     ]
    },
    {
@@ -1118,11 +1119,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q1)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 1)",
   "refs": "SV-13715 (S1-R29)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q1",
+  "hold_reason": "Waiting on the PO, question 1",
   "basis": [
    "S1-R29"
   ],
@@ -1224,11 +1225,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q2)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
   "refs": "SV-13715 (S1-R29)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q2",
+  "hold_reason": "Waiting on the PO, question 2",
   "basis": [
    "S1-R29"
   ],
@@ -2024,11 +2025,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q3)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 3)",
   "refs": "SV-13715 (S1-R4)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q3",
+  "hold_reason": "Waiting on the PO, question 3",
   "basis": [
    "S1-R4"
   ],
@@ -2369,6 +2370,7 @@
   "title": "With ordering required, approval alone does not start the Overdue clock",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'Work orders → Order parts'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Every record below is at your active location.",
    "Have a vendor named \"PR-S1-36 Vendor\".",
@@ -2720,11 +2722,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q4)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 4)",
   "refs": "SV-13715, SV-13718 (S1-R7 S5-R5)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q4",
+  "hold_reason": "Waiting on the PO, question 4",
   "basis": [
    "S1-R7",
    "S5-R5"
@@ -2777,11 +2779,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q5)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 5)",
   "refs": "SV-13715 (S1-R7)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q5",
+  "hold_reason": "Waiting on the PO, question 5",
   "basis": [
    "S1-R7"
   ],
@@ -3303,11 +3305,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q6)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 6)",
   "refs": "SV-13715 (S1-R10)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q6",
+  "hold_reason": "Waiting on the PO, question 6",
   "basis": [
    "S1-R10"
   ],
@@ -3495,11 +3497,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q7)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
   "refs": "SV-13715 (S1-R24)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q7",
+  "hold_reason": "Waiting on the PO, question 7",
   "basis": [
    "S1-R24"
   ],
@@ -3967,11 +3969,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q8)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 8)",
   "refs": "SV-13715 (S1-R45 S1-R18)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q8",
+  "hold_reason": "Waiting on the PO, question 8",
   "basis": [
    "S1-R45",
    "S1-R18"
@@ -5143,11 +5145,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
   "refs": "SV-13715 (S1-R21)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q9",
+  "hold_reason": "Waiting on the PO, question 9",
   "basis": [
    "S1-R21"
   ],
@@ -5210,7 +5212,8 @@
    {
     "step": 6,
     "results": [
-     "The rotor leaves the Requested tab: a $0.00 sell price counts, and cost is not needed."
+     "The rotor leaves the Requested tab: a $0.00 sell price counts, and cost is not needed.",
+     "The Requested tab still shows its toolbar and search box."
     ]
    },
    {
@@ -5404,11 +5407,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q9)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 9)",
   "refs": "SV-13715, SV-13716 (S1-R21 S2-R16)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q9",
+  "hold_reason": "Waiting on the PO, question 9",
   "basis": [
    "S1-R21",
    "S2-R16"
@@ -5816,11 +5819,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q10)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
   "refs": "SV-13715 (S1-R19)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q10",
+  "hold_reason": "Waiting on the PO, question 10",
   "basis": [
    "S1-R19"
   ],
@@ -5872,11 +5875,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q11)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 11)",
   "refs": "SV-13715 (S1-R19)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q11",
+  "hold_reason": "Waiting on the PO, question 11",
   "basis": [
    "S1-R19"
   ],
@@ -6683,11 +6686,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q12)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 12)",
   "refs": "SV-13715 (S1-R21)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q12",
+  "hold_reason": "Waiting on the PO, question 12",
   "basis": [
    "S1-R21"
   ],
@@ -7009,11 +7012,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q13)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 13)",
   "refs": "SV-13715 (S1-R43 S1-R56)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q13",
+  "hold_reason": "Waiting on the PO, question 13",
   "basis": [
    "S1-R43",
    "S1-R56"
@@ -7510,11 +7513,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q14)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 14)",
   "refs": "SV-13715 (S1-R53 S1-R52)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q14",
+  "hold_reason": "Waiting on the PO, question 14",
   "basis": [
    "S1-R53",
    "S1-R52"
@@ -7581,11 +7584,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q15)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 15)",
   "refs": "SV-13715 (S1-R51)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q15",
+  "hold_reason": "Waiting on the PO, question 15",
   "basis": [
    "S1-R51"
   ],
@@ -8750,11 +8753,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q16)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 16)",
   "refs": "SV-13715 (S1-R48)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q16",
+  "hold_reason": "Waiting on the PO, question 16",
   "basis": [
    "S1-R48"
   ],
@@ -8964,11 +8967,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q17)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 17)",
   "refs": "SV-13715 (S1-R48)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q17",
+  "hold_reason": "Waiting on the PO, question 17",
   "basis": [
    "S1-R48"
   ],
@@ -9485,11 +9488,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q18)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 18)",
   "refs": "SV-13715 (S1-R57)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q18",
+  "hold_reason": "Waiting on the PO, question 18",
   "basis": [
    "S1-R57"
   ],
@@ -9608,11 +9611,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q19)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 19)",
   "refs": "SV-13715 (S1-R22 S1-R33)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q19",
+  "hold_reason": "Waiting on the PO, question 19",
   "basis": [
    "S1-R22",
    "S1-R33"
@@ -10141,11 +10144,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q20)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 20)",
   "refs": "SV-13715 (S1-R56)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q20",
+  "hold_reason": "Waiting on the PO, question 20",
   "basis": [
    "S1-R56"
   ],
@@ -10182,11 +10185,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q21)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 21)",
   "refs": "SV-13715 (S1-R41)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q21",
+  "hold_reason": "Waiting on the PO, question 21",
   "basis": [
    "S1-R41"
   ],
@@ -10245,11 +10248,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q22)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 22)",
   "refs": "SV-13715 (S1-R17)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q22",
+  "hold_reason": "Waiting on the PO, question 22",
   "basis": [
    "S1-R17"
   ],
@@ -10292,11 +10295,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q23)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 23)",
   "refs": "SV-13715 (S1-N2 S1-R12)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q23",
+  "hold_reason": "Waiting on the PO, question 23",
   "basis": [
    "S1-N2",
    "S1-R12"
@@ -10415,11 +10418,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q24)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 24)",
   "refs": "SV-13715 (S1-R49)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q24",
+  "hold_reason": "Waiting on the PO, question 24",
   "basis": [
    "S1-R49"
   ],
@@ -10471,11 +10474,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q25)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 25)",
   "refs": "SV-13715 (S1-R20)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q25",
+  "hold_reason": "Waiting on the PO, question 25",
   "basis": [
    "S1-R20"
   ],
@@ -10806,11 +10809,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q26)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 26)",
   "refs": "SV-13716 (S2-R14)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q26",
+  "hold_reason": "Waiting on the PO, question 26",
   "basis": [
    "S2-R14"
   ],
@@ -11233,11 +11236,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q27)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 27)",
   "refs": "SV-13716 (S2-R15 S2-E5)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q27",
+  "hold_reason": "Waiting on the PO, question 27",
   "basis": [
    "S2-R15",
    "S2-E5"
@@ -11475,11 +11478,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q12)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 12)",
   "refs": "SV-13716 (S2-R14)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q12",
+  "hold_reason": "Waiting on the PO, question 12",
   "basis": [
    "S2-R14"
   ],
@@ -11553,11 +11556,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q28)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 28)",
   "refs": "SV-13716 (S2-R10)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q28",
+  "hold_reason": "Waiting on the PO, question 28",
   "basis": [
    "S2-R10"
   ],
@@ -11623,11 +11626,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q29)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 29)",
   "refs": "SV-13716 (S2-R18)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q29",
+  "hold_reason": "Waiting on the PO, question 29",
   "basis": [
    "S2-R18"
   ],
@@ -12312,11 +12315,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q30)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 30)",
   "refs": "SV-13716, SV-13729 (S2-R29 S16-R4)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q30",
+  "hold_reason": "Waiting on the PO, question 30",
   "basis": [
    "S2-R29",
    "S16-R4"
@@ -14732,11 +14735,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q31)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 31)",
   "refs": "SV-13716 (S2-R25)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q31",
+  "hold_reason": "Waiting on the PO, question 31",
   "basis": [
    "S2-R25"
   ],
@@ -14904,11 +14907,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q32)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 32)",
   "refs": "SV-13716 (S2-N1)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q32",
+  "hold_reason": "Waiting on the PO, question 32",
   "basis": [
    "S2-N1"
   ],
@@ -14980,11 +14983,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question W1-Q33)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 33)",
   "refs": "SV-13716 (S2-N3)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question W1-Q33",
+  "hold_reason": "Waiting on the PO, question 33",
   "basis": [
    "S2-N3"
   ],
