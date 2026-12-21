@@ -1,33 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Find POs and trace purchasing history",
- "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
- "stem": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+ "story": "Design — how it looks",
+ "title": "New PO window: parts table wider than the window",
+ "stem": "New PO window: parts table wider than the window",
  "options": [
   {
    "k": "a",
-   "t": "Nothing new on the list; receipts and vendor invoices are reached from the PO (detail and History).",
+   "t": "Fit the table in the window with no sideways scroll.",
    "rec": true,
-   "why": "keeps today's columns as stated."
+   "why": "A half-hidden Add button is easy to miss, and Tasks already promises no sideways scrolling."
   },
   {
    "k": "b",
-   "t": "A new column or a tooltip (please name it).",
+   "t": "Keep the sideways scroll.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"The Purchase Orders list shows open POs, with their related receipts, vendor invoices and current operational issues where permitted. It keeps today’s columns.\" Why it matters: A tester has to know where on the Purchase Orders list (or elsewhere) the receipts and vendor invoices should show.",
- "where": "PRD v146 S15-R2",
+ "context": "The design shows: The parts table (about 791 pixels) is wider than its area (about 670 pixels): Total Cost and Action are cut off, the Add button is half hidden and the table scrolls sideways, at 1440 and 1536. The PRD says: The PRD does not describe this window's width. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 95,
  "pictures": [
   {
-   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
-   "board": "9.1"
+   "src": "img/main-new-po-1440.png",
+   "board": "main-new-po-1440.png"
   }
  ],
  "held_cases": [
-  "PR-S15-06"
+  "PR-D-74"
  ]
 }

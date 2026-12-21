@@ -1,28 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Title of Receive opened from a Purchase Orders row (Story 6)",
- "stem": "Title of Receive opened from a Purchase Orders row (Story 6)",
+ "story": "Show work-order freight and vendor extras",
+ "title": "Story 11 — Tax on a part sale's Freight line",
+ "stem": "Story 11 — Tax on a part sale's Freight line",
  "options": [
   {
    "k": "a",
-   "t": "a list row counts as \"opened from a PO\": title \"Purchase Order [number]\" with the details card",
+   "t": "Taxable by default at the part sale's tax rate, with Edit Freight's Taxable box.",
    "rec": true,
-   "why": "The row acts on one PO, so it behaves like the PO receive page it replaces."
+   "why": "It keeps one rule for both kinds of job, and Edit Freight already offers Taxable on the part sale (S11-R25)."
   },
   {
    "k": "b",
-   "t": "a list row counts as \"every other entry point\": title \"Receive Parts\", no card.",
+   "t": "Never taxed on a part sale.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R25 says \"Opened from a PO, it is titled “Purchase Order [number]” and shows the Purchase Order Details card … From every other entry point it is titled “Receive Parts”.\" The entry list names \"PO detail\" and \"a row’s Receive button on the Purchase Orders list\" separately, so it is not clear which group a list row belongs to. Why it matters: the tester needs to know which title and whether the details card should show.",
- "where": "PRD v146 S6-R25",
+ "context": "S11-R21 gives the Freight line a Taxable setting \"taxed at the work order's rate\"; S11-R24 says the part sale total includes the Freight line but does not mention tax. Why it matters: The part sale total differs by the tax on the freight.",
+ "where": "PRD v146 S11-R21, S11-R24, S11-R25",
  "waiting": 1,
  "n": 47,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png",
+   "board": "16.4"
+  }
+ ],
  "held_cases": [
-  "PR-S6-12"
+  "PR-S11-30"
  ]
 }

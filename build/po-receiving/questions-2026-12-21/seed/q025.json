@@ -1,28 +1,32 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "A $0.00 cost on Auth To Order",
- "stem": "A $0.00 cost on Auth To Order",
+ "story": "PRD S3-R14, S3-R20, S4-R16",
+ "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+ "stem": "Stories 3 and 4: saving with nothing changed (confirmation only)",
  "options": [
   {
    "k": "a",
-   "t": "\"$0.00\": a cost was entered.",
+   "t": "Yes: no error and no change.",
    "rec": true,
-   "why": "because S2-R23 treats $0.00 as a stored cost."
+   "why": "it is today's behaviour on other ShopView forms and matches S3-R14 (\"Cancel returns to the modal with the entries kept\")."
   },
   {
    "k": "b",
-   "t": "\"No cost yet\".",
+   "t": "Saving with nothing changed is blocked (please give the words).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Its row then shows “No cost yet” in the cost cell.” Why it matters: A part can have a $0.00 cost. A tester needs to know whether that shows \"$0.00\" or \"No cost yet\".",
- "where": "PRD v146 S1-R20, S2-R23",
- "waiting": 1,
+ "context": "The PRD does not say what happens when staff save with nothing changed: a reopened Draft saved again (S3-R20), the Add Part window saved with no new part (S4-R16), or the numbering switch turned on and back off. Why it matters: Our cases expect \"no error, nothing changes, the Draft keeps its number\"; please confirm.",
+ "where": "PRD v146 S3-R14, S3-R20, S4-R16",
+ "waiting": 0,
  "n": 25,
  "pictures": [],
- "held_cases": [
-  "PR-S1-144"
- ]
+ "held_cases": []
 }

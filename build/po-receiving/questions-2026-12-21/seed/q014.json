@@ -1,34 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "Leaving Tasks by reloading or closing the page with unsaved rows",
- "stem": "Leaving Tasks by reloading or closing the page with unsaved rows",
+ "story": "Order work-order parts and inventory",
+ "title": "What shows when staff type more than the line needs",
+ "stem": "What shows when staff type more than the line needs",
  "options": [
   {
    "k": "a",
-   "t": "Reload, close and location switch show the browser's own leave warning; leaving then drops the edits.",
+   "t": "Order is disabled with a tooltip such as \"Only [N] still needed.\" (please give the words).",
    "rec": true,
-   "why": "so edits are not lost silently."
+   "why": "with the exact words, so the case can quote them."
   },
   {
    "k": "b",
-   "t": "They leave without any prompt and drop the edits.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Add a Discard option to the prompt.",
+   "t": "The quantity field will not accept more than the remaining need.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Leaving Tasks, switching tabs or choosing Receive while any row is unsaved asks once … Unsaved edits are never kept.” Why it matters: The prompt only offers Keep Editing and Save Changes. Testers need to know whether reloading, closing the browser tab or switching location also prompts, and whether there is a way to leave without saving.",
- "where": "PRD v146 S1-N1, S1-R52, S1-R53",
+ "context": "the PRD says: “Staff can’t order more than the line still needs” Why it matters: No message or behaviour is given, so a tester cannot judge the result.",
+ "where": "PRD v146 S2-R18",
  "waiting": 1,
  "n": 14,
  "pictures": [],
  "held_cases": [
-  "PR-S1-105"
+  "PR-S2-13"
  ]
 }

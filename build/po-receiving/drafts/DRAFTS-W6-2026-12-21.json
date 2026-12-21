@@ -268,13 +268,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 89)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 63)",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
   "held": true,
-  "hold_reason": "question 89",
+  "hold_reason": "question 63",
   "basis": [
    "S14-R1"
   ],
@@ -612,7 +612,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
-  "title": "Empty part number on an invoiced work order",
+  "title": "An empty part number stays editable on an invoiced work order",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
    "Work at a location you can access.",
@@ -649,17 +649,17 @@
    {
     "step": 4,
     "results": [
-     "The part number behaves as the product owner answers: either a field opens for typing, or it stays read-only with a tooltip."
+     "A field opens for typing the part number."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 88)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
   ],
-  "held": true,
-  "hold_reason": "question 88",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R1"
   ],
@@ -1069,13 +1069,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 89)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 63)",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
   "held": true,
-  "hold_reason": "question 89",
+  "hold_reason": "question 63",
   "basis": [
    "S14-R1"
   ],
@@ -2636,13 +2636,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 91)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 64)",
   "refs": "SV-13727 (S14-R8 S14-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png"
   ],
   "held": true,
-  "hold_reason": "question 91",
+  "hold_reason": "question 64",
   "basis": [
    "S14-R8",
    "S14-R9"
@@ -3689,13 +3689,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 94)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 66)",
   "refs": "SV-13727 (S14-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
   ],
   "held": true,
-  "hold_reason": "question 94",
+  "hold_reason": "question 66",
   "basis": [
    "S14-R12"
   ],
@@ -3826,7 +3826,8 @@
    "Type \"PR-S14-46-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Click the PO number on the row.",
-   "Find the received number where the product owner says it shows in the history."
+   "Click \"⋮\" at the top right of PO detail.",
+   "Click \"Audit Log\"."
   ],
   "expected": [
    {
@@ -3898,17 +3899,25 @@
    {
     "step": 12,
     "results": [
-     "The received number \"PR-S14-46-NEW\" shows there, and the Ordered event still shows \"PR-S14-46-OLD\"."
+     "The menu opens with \"Audit Log\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"Purchase Order History\" opens.",
+     "The \"Received\" event shows \"PR-S14-46-NEW\".",
+     "The \"Ordered\" event shows \"PR-S14-46-OLD\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 101)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13727 (S14-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
   ],
-  "held": true,
-  "hold_reason": "question 101",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R5"
   ],
@@ -4318,13 +4327,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 95)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 67)",
   "refs": "SV-13728 (S15-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
   ],
   "held": true,
-  "hold_reason": "question 95",
+  "hold_reason": "question 67",
   "basis": [
    "S15-R2"
   ],
@@ -4491,13 +4500,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 89)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 63)",
   "refs": "SV-13728 (S15-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
   ],
   "held": true,
-  "hold_reason": "question 89",
+  "hold_reason": "question 63",
   "basis": [
    "S15-R3"
   ],
@@ -4646,13 +4655,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 52)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 31)",
   "refs": "SV-13728 (S15-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
   ],
   "held": true,
-  "hold_reason": "question 52",
+  "hold_reason": "question 31",
   "basis": [
    "S15-R3"
   ],
@@ -6462,11 +6471,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 102)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13728 (S15-R18)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 102",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R18"
   ],
@@ -7631,13 +7640,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 97)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 68)",
   "refs": "SV-13728 (S15-R27)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
   "held": true,
-  "hold_reason": "question 97",
+  "hold_reason": "question 68",
   "basis": [
    "S15-R27"
   ],
@@ -7716,13 +7725,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 97)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 68)",
   "refs": "SV-13728 (S15-R27)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
   "held": true,
-  "hold_reason": "question 97",
+  "hold_reason": "question 68",
   "basis": [
    "S15-R27"
   ],
@@ -7929,12 +7938,13 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
-  "title": "A PO with every remaining line cancelled and the list",
+  "title": "A PO whose remaining lines were all cancelled leaves the list",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Have a vendor created for this test, \"PR-S15-55 Vendor\".",
-   "Have an inventory PO created for this test for \"PR-S15-55 Vendor\" with one line \"PR-S15-55-A\", quantity 3, cost $10.00, ordered, 1 of the 3 received and the other 2 cancelled."
+   "Have an inventory PO created for this test for \"PR-S15-55 Vendor\" with one line \"PR-S15-55-A\", quantity 3, cost $10.00, ordered, 1 of the 3 received and the other 2 cancelled.",
+   "Have a second inventory PO created for this test for \"PR-S15-55 Vendor\" with one line \"PR-S15-55-B\", quantity 1, cost $10.00, ordered and not received."
   ],
   "steps": [
    "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
@@ -7943,17 +7953,18 @@
    {
     "step": 1,
     "results": [
-     "The PO is listed or not, as the product owner answers."
+     "The PO holding \"PR-S15-55-B\" is listed.",
+     "The PO holding \"PR-S15-55-A\" is not listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 98)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13728 (S15-R28)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
   ],
-  "held": true,
-  "hold_reason": "question 98",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R28"
   ],
@@ -8074,7 +8085,8 @@
   "steps": [
    "Type the PO's number in the global search.",
    "Open the PO.",
-   "Open the PO's history the way the product owner names."
+   "Click \"⋮\" at the top right of PO detail.",
+   "Click \"Audit Log\"."
   ],
   "expected": [
    {
@@ -8092,17 +8104,24 @@
    {
     "step": 3,
     "results": [
+     "The menu opens with \"Audit Log\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Purchase Order History\" opens.",
      "\"Added to PO\", \"Ordered\" and \"Received\" are all listed, not only the vendor invoice."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 107)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13728 (S15-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
   ],
-  "held": true,
-  "hold_reason": "question 107",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-N1"
   ],

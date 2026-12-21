@@ -1,33 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Enter vendor and carrier freight on Receive",
- "title": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
- "stem": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
+ "story": "PRD S15-R9",
+ "title": "Story 15, S15-R9: what does an empty history show?",
+ "stem": "Story 15, S15-R9: what does an empty history show?",
  "options": [
   {
    "k": "a",
-   "t": "The carrier invoice stays; it is its own vendor invoice.",
+   "t": "The page shows the column headers and a short line such as \"No history yet.\" (please give the words).",
    "rec": true,
-   "why": "S10-R4 says a carrier invoice is not linked to the receipt, and it was already saved."
+   "why": "lets a tester tell empty from failed."
   },
   {
    "k": "b",
-   "t": "It is removed with the cancelled receipt.",
+   "t": "Something else (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S10-R3: \"Save Carrier Invoice and Cancel both return staff to the same open parts receipt with all entries intact.\" It does not say whether a carrier invoice already saved stays when staff then cancel the parts receipt. Why it matters: The tester must judge whether a carrier payable exists after Cancel.",
- "where": "PRD v146 S10-R3, S10-R4",
- "waiting": 1,
+ "context": "\"distinguish a load failure from an empty history\", but no empty-history text is given. Why it matters: Without words for an empty history, a tester cannot tell an empty history from a page that failed to load.",
+ "where": "PRD v146 S15-R9",
+ "waiting": 0,
  "n": 69,
- "pictures": [
-  {
-   "src": "img/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png",
-   "board": "5.1"
-  }
- ],
- "held_cases": [
-  "PR-S10-39"
- ]
+ "pictures": [],
+ "held_cases": []
 }

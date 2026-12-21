@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Correct preparation and resolve actual commitments, Hold estimates and confirm actual placement, Obtain and share the PO reference",
- "title": "Stories 3, 4 and 5: actions that overlap in time",
- "stem": "Stories 3, 4 and 5: actions that overlap in time",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+ "stem": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
  "options": [
   {
    "k": "a",
-   "t": "(i) the save completes and its toast shows on the page underneath; (ii) Order Details Complete waits until the save finishes, then clears the flag; (iii) the cancel is refused with \"The change could not be saved. Your entries are kept.\" and the dialog shows the new balance.",
+   "t": "Hidden.",
    "rec": true,
-   "why": "each keeps what was really saved or received and never cancels received units."
+   "why": "S11-R20 charges the sum of the line shares, and Don't split gives no shares."
   },
   {
    "k": "b",
-   "t": "Other results (please describe).",
+   "t": "Shown but disabled.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Shown and usable (then where does the charge go?).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD does not say what happens when: (i) staff close the New Purchase Order window while Save & Close is still saving (S3-R14); (ii) staff click Order Details Complete while a part in the Add Part window is still saving (S4-R18 only covers unsaved parts); (iii) one user opens Cancel for \"the 4 not yet received\" while another user receives 2 of them, then the first user confirms (S5-N4: \"Cancellation cannot exceed the still-unreceived balance\"). Why it matters: Each needs a stated result for the tester to compare.",
- "where": "PRD v146 S3-R14, S4-R18, S5-N4",
- "waiting": 3,
+ "context": "S10-R1 lists the box as \"Vendor Freight Amount, Split evenly or Don't split, and Charge freight to customers\". S11-R1 shows the checkbox \"when staff … split a positive Vendor Freight Amount evenly\". Why it matters: With Don't split the checkbox could be hidden, shown disabled, or unticked automatically.",
+ "where": "PRD v146 S10-R1, S11-R1, S11-R20",
+ "waiting": 1,
  "n": 46,
  "pictures": [
   {
-   "src": "img/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
-   "board": "2.1"
-  },
-  {
-   "src": "img/flow9-9-8-tasks-a-placed-po-with-parts-missing-opens-add-part-over-tas.png",
-   "board": "9.8"
+   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
+   "board": "4.1"
   }
  ],
  "held_cases": [
-  "PR-S3-52",
-  "PR-S4-29",
-  "PR-S5-18"
+  "PR-S10-09"
  ]
 }

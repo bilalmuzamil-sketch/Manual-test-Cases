@@ -1,33 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Show work-order freight and vendor extras",
- "title": "Story 11 — A job whose freight share is $0.00",
- "stem": "Story 11 — A job whose freight share is $0.00",
+ "story": "Keep confirmed alternate part numbers searchable",
+ "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+ "stem": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
  "options": [
   {
    "k": "a",
-   "t": "No Freight line when the job's share is $0.00.",
+   "t": "The row takes that part's description and cost from the Part Library match, so typing 332.34 shows the 332.34 part's details.",
    "rec": true,
-   "why": "A $0.00 line charges nothing and could not be edited back to $0.00 under S11-R25."
+   "why": "visible without tools."
   },
   {
    "k": "b",
-   "t": "A $0.00 Freight line is added.",
+   "t": "Another sign (please name it).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S11-R20: saving with Charge freight to customers ticked \"adds a Freight line to each covered, editable work order or part sale. The line equals the sum of that job's line shares\". S11-R25 refuses a Freight amount of $0.00 or less in Edit Freight. With $0.01 over three jobs, two jobs have a $0.00 share. Why it matters: It is unclear whether those jobs get a $0.00 Freight line (which Edit Freight could never save) or none.",
- "where": "PRD v146 S11-R20, S11-R25",
+ "context": "\"Periods also count whenever ShopView matches a part number to an inventory or Part Library part, including ... a part number saved from the Requested tab (S1-R19).\" What on screen shows which part was matched? Why it matters: Without something visible on screen, a tester cannot tell which part the saved number was matched to.",
+ "where": "PRD v146 S1-R19, S14-R12",
  "waiting": 1,
  "n": 66,
  "pictures": [
   {
-   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
-   "board": "4.2"
+   "src": "img/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png",
+   "board": "1.33"
   }
  ],
  "held_cases": [
-  "PR-S11-09"
+  "PR-S14-44"
  ]
 }

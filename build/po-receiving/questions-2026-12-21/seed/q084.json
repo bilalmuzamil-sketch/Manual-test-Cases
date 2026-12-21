@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
- "stem": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+ "story": "Design — how it looks",
+ "title": "Part number already used: the short message under the part number box",
+ "stem": "Part number already used: the short message under the part number box",
  "options": [
   {
    "k": "a",
-   "t": "S13-R66 is in this release; SV-11665 ships first.",
-   "rec": false,
-   "why": ""
+   "t": "Follow the PRD: \"[part number] already exists at this location.\" on Tasks and Inventory Add Part; the Part Numbers window keeps \"This part number already exists.\"",
+   "rec": true,
+   "why": "Naming the number and the location tells the user which part clashes and where, and the PRD keeps the two places deliberately different."
   },
   {
    "k": "b",
-   "t": "S13-R66 is tested only once SV-11665 is released (cases wait).",
-   "rec": true,
-   "why": "the cases stay drafted and run as soon as Internal Work Orders reach the build."
-  },
-  {
-   "k": "c",
-   "t": "S13-R66 is removed from this release.",
+   "t": "Follow the design: \"This part number already exists.\" everywhere.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S13-R66 covers deleting or crediting a vendor invoice on a closed Internal or No Charge work order and depends on Internal Work Orders (SV-11665). Why it matters: SV-11665 is not released, so a tester cannot create a closed Internal work order on the build.",
- "where": "PRD v146 S13-R66",
+ "context": "The design shows: On Tasks › Add Part with destination Inventory, and on the Inventory Add Part, the design shows \"This part number already exists.\" (no number, no location). The PRD says: The PRD's message for that case is \"[part number] already exists at this location.\" (Tasks Add Part, and the alternate-number check). On the Part Numbers window (board 12.5) the design and PRD already agree on \"This part number already exists.\" with the tooltip \"Already used by: [part].\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 84,
  "pictures": [
   {
-   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
-   "board": "17.15"
+   "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "board": "1.16"
   }
  ],
  "held_cases": [
-  "PR-S13-130"
+  "PR-D-61"
  ]
 }

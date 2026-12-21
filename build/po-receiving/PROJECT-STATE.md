@@ -47,3 +47,7 @@ Intake done; Rule 153 answers recorded below.
 | Q8 | PRD Validation sheet | **Not yet, continue without it**; edit or create cases when it comes |
 | TMS | Folder | **New top-level folder** (not under Founder Mode), named like its neighbours, e.g. "Fast, Flexible Purchase Orders and Receiving (MM/DD/YYYY)"; created only after the TMS write permission |
 | Name | Squad name | QA lead: use the PRD's name. **PO and Receiving** / "Fast, Flexible Purchase Orders and Receiving" |
+
+## 21 Dec 2026 — pre-send filter of the PO questions (skill 07 §6.0)
+
+QA lead: "Filter now, update TMS". 150 questions checked: 104 kept (renumbered 1–104), 46 withdrawn (b 26, c 9, g 6, a 4, d 1). Held drafts on withdrawn questions: 9 released, 21 rewritten and released, 5 design-version cases marked `remove`. 126 drafts stay held on 90 questions, with new numbers. Report `QUESTION-FILTER-2026-12-21.md`; map `QUESTION-RENUMBER-MAP-2026-12-21.json`; before copy `questions-withdrawn-2026-12-21/`. **Not yet done (local files only):** TMS (run `tms-2026-12-21/apply_filter_por.py`, dry run first), the question page, `build/PO-QUESTIONS-OPEN.md`.

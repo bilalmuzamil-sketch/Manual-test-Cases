@@ -1,40 +1,40 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks, Receive actual quantities in one flow",
- "title": "Quick Receive: words of the greyed-out Receive Parts tooltip",
- "stem": "Quick Receive: words of the greyed-out Receive Parts tooltip",
+ "story": "Design — how it looks, Show work-order freight and vendor extras",
+ "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+ "stem": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
  "options": [
   {
    "k": "a",
-   "t": "One tooltip lists everything still needed, as the design draws; please give the exact words and their order (the order of the fields on screen).",
+   "t": "Create Credit on the vendor invoice with a freight amount; Mark Reviewed sits on the work order's flag.",
    "rec": true,
-   "why": "Listing everything at once saves staff guessing in a long form; with the exact words, in the order of the fields on screen, the PRD and the cases can quote them."
+   "why": "matching design board 4.6, once confirmed in the PRD."
   },
   {
    "k": "b",
-   "t": "One message for the first thing missing, in S6-R38's style; please give the words for each gap.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "One general tooltip, such as \"Fill in every part line.\"",
+   "t": "Other (please say).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R46 says the tooltip \"says what is still needed, as in S6-R38\". S6-R38 names the first thing missing in fixed words (for example \"Enter the vendor invoice number.\"), but has no words for a missing vendor, part number, description, quantity, destination, Sell Price or a negative amount. The design shows one tooltip listing everything still needed, for example \"Still needed: Vendor from the list, Vendor Invoice #, at least one part.\" or \"Still needed: Vendor Invoice #, at least one part.\", and field texts such as \"Choose a vendor from the list.\", \"Description is required.\", \"Part number is required\", \"Quantity must be above 0.\", \"Sell price is required\", \"Cost and sell price must be numbers of 0 or more.\" and \"Add at least one part.\" Why it matters: The tester compares the tooltip word for word and cannot check it without the words for each gap.",
- "where": "PRD v146 S6-R38, S6-R46",
- "waiting": 2,
+ "context": "S11-R20: \"a vendor credit for freight takes the credited amount off it\". S11-R17 shows Needs Freight Review \"on the supplier credit on Returns › Credits and on the original vendor invoice's page\" and gives Mark Reviewed to staff who can edit the job, but neither says how a freight-only credit is entered, nor where on the work order the flag and Mark Reviewed are. Why it matters: The setup step and the button to click cannot be written without it.",
+ "where": "PRD v146 S11-R17, S11-R20",
+ "waiting": 4,
  "n": 50,
  "pictures": [
   {
-   "src": "img/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
-   "board": "20.11"
+   "src": "img/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
+   "board": "14.3"
+  },
+  {
+   "src": "img/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
+   "board": "4.6"
   }
  ],
  "held_cases": [
-  "PR-D-67",
-  "PR-S6-74"
+  "PR-S11-08",
+  "PR-S11-41",
+  "PR-S11-42",
+  "PR-D-78"
  ]
 }

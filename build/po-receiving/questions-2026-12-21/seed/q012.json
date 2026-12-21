@@ -1,29 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs, Order work-order parts and inventory",
- "title": "Acting while a save or Order is still running",
- "stem": "Acting while a save or Order is still running",
+ "story": "Order work-order parts and inventory",
+ "title": "Teammate check on the Inventory tab",
+ "stem": "Teammate check on the Inventory tab",
  "options": [
   {
    "k": "a",
-   "t": "The row or table is locked until the save finishes.",
+   "t": "The check also applies on the Inventory tab; the example's filters are a separate order.",
    "rec": true,
-   "why": "which avoids a half-saved row."
+   "why": "so an inventory part is not ordered twice."
   },
   {
    "k": "b",
-   "t": "New edits and ticks are allowed and kept as new unsaved changes; only what was saved is saved.",
+   "t": "The check applies only to Auth To Order.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Edits are held on the row until staff choose Save … When staff choose Order, record the order for the ticked parts straight away” Why it matters: The PRD does not say what happens if staff type in a row, or tick another part, before a Save or Order finishes.",
- "where": "PRD v146 S1-R21, S2-R14",
- "waiting": 2,
+ "context": "the PRD says: “While one employee has a radiator, brake pads and filters ticked, another employee orders the radiator.” Why it matters: Filters are Inventory parts and the radiator and brake pads are Auth To Order parts, but ticks clear on a tab switch (S2-R13), so they cannot be ticked together. It is also unclear whether the check covers Inventory parts at all.",
+ "where": "PRD v146 S2-E5, S2-R13, S2-R15",
+ "waiting": 1,
  "n": 12,
  "pictures": [],
  "held_cases": [
-  "PR-S1-95",
-  "PR-S2-11"
+  "PR-S2-08"
  ]
 }

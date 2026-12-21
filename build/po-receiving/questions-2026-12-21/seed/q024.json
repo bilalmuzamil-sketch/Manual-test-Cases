@@ -1,28 +1,45 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "No Parts Yet group in vendor grouping",
- "stem": "No Parts Yet group in vendor grouping",
+ "story": "Hold estimates and confirm actual placement, Obtain and share the PO reference",
+ "title": "Stories 3 and 4: failure messages for three saving actions",
+ "stem": "Stories 3 and 4: failure messages for three saving actions",
  "options": [
   {
    "k": "a",
-   "t": "It shows the same way, as its own group, in vendor grouping.",
+   "t": "(i) and (ii) use \"Placement could not be confirmed. Check the PO and try again.\"; (iii) uses today's Settings save error.",
    "rec": true,
-   "why": "so staff do not lose sight of a placed order."
+   "why": "for (i) and (ii), and today's Settings behaviour for (iii). Reason: (i) and (ii) confirm placement, which S4-R10 already words; the switch is on today's Settings page."
   },
   {
    "k": "b",
-   "t": "It shows only in work-order grouping.",
+   "t": "All three use \"The change could not be saved. Your entries are kept.\" with Try Again.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other words (please give them).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “On the Receive tab, a placed PO with no lines shows as its own group, open, labelled with its PO number and “No Parts Yet”.” Why it matters: It is unclear whether the empty PO also shows when the Receive tab is grouped by vendor, and how.",
- "where": "PRD v146 S1-R49",
- "waiting": 1,
+ "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that saves a placed PO (S3-R14), (iii) saving the Alternate purchase order numbering switch (S3-R12). Why it matters: Every saving action needs a failure case that the tester can compare with exact words.",
+ "where": "PRD v146 S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10",
+ "waiting": 3,
  "n": 24,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
+   "board": "19.11"
+  },
+  {
+   "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
+   "board": "9.10"
+  }
+ ],
  "held_cases": [
-  "PR-S1-143"
+  "PR-S3-30",
+  "PR-S4-27",
+  "PR-S4-28"
  ]
 }

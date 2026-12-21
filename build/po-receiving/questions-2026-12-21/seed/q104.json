@@ -1,26 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S1-R7, S15-E2",
- "title": "Story 15, S15-E2: does the Purchase Orders list show an Overdue flag at all?",
- "stem": "Story 15, S15-E2: does the Purchase Orders list show an Overdue flag at all?",
+ "story": "Design — how it looks",
+ "title": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
+ "stem": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
  "options": [
   {
    "k": "a",
-   "t": "No Overdue on the Purchase Orders list; the edge case means the PO's parts on Tasks and PO detail.",
-   "rec": true,
+   "t": "No part row until \"+ Add Part\" is clicked (\"empty\" means no lines).",
+   "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "The list shows Overdue too (please describe).",
-   "rec": false,
-   "why": ""
+   "t": "One blank part row is ready when the window opens, as the design draws (Destination \"Inventory\", Qty 1).",
+   "rec": true,
+   "why": "A blank row saves a click on every Quick Receive, and the cursor still starts in Vendor as S6-R43 asks. Please add one sentence to S6-R43 either way, so the story case and the design case can follow the same words."
   }
  ],
- "context": "\"An older open PO in Purchase orders does not get a new overdue flag from its age alone.\" The Overdue pill is defined on the Tasks row and PO detail line (S1-R7). Why it matters: A tester has to know whether the Purchase Orders list should show any Overdue flag at all.",
- "where": "PRD v146 S1-R7, S15-E2",
- "waiting": 0,
+ "context": "The design shows: Boards 20.2 and 20.11 show Quick Receive opening with one blank part row already in place: empty Part Number and Description, Destination \"Inventory\", Cost and Sell Price $0.00, Qty 1, Total $0.00. The row is there before \"+ Add Part\" is clicked. The PRD says: S6-R43: \"Quick Receive opens an empty receive window like Receive Parts, with Vendor …, Vendor Invoice # and Invoice Date, which defaults to today. Quick Receive opens with the cursor in Vendor.\" S6-R44: \"+ Add Part puts the cursor in the new line's Part Number\". The PRD does not say whether \"empty\" includes one blank row. Why it matters: A tester counts the part rows when the window opens and after \"+ Add Part\" is clicked. With a blank starting row, the first \"+ Add Part\" makes two rows. Without one, it makes the first row. Until you choose, the design version case is held. The cases that follow the PRD (PR-D-41 and the Story 6 Quick Receive case) check only what both readings share.",
+ "where": "PRD v146 S6-R43, S6-R44",
+ "waiting": 1,
  "n": 104,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
+   "board": "20.11"
+  }
+ ],
+ "held_cases": [
+  "PR-D-87"
+ ]
 }

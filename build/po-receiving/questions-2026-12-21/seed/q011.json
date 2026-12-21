@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Gather and follow parts needs",
- "title": "Five or two decimals for costs on Tasks",
- "stem": "Five or two decimals for costs on Tasks",
+ "title": "A $0.00 cost on Auth To Order",
+ "stem": "A $0.00 cost on Auth To Order",
  "options": [
   {
    "k": "a",
-   "t": "A PO line cost shows five decimals on Tasks; a cost typed on Tasks is saved with two decimals.",
+   "t": "\"$0.00\": a cost was entered.",
    "rec": true,
-   "why": "which reads both sentences together."
+   "why": "because S2-R23 treats $0.00 as a stored cost."
   },
   {
    "k": "b",
-   "t": "All costs on Tasks show two decimals.",
+   "t": "\"No cost yet\".",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Tasks shows the PO line’s cost to five decimals when one exists; otherwise the work-order part’s cost to two decimals. … Costs keep two decimals.” Why it matters: The same requirement asks for five decimals and then says costs keep two. A tester checking a $1.23456 PO line cannot tell which to expect.",
- "where": "PRD v146 S1-R19",
+ "context": "the PRD says: “Its row then shows “No cost yet” in the cost cell.” Why it matters: A part can have a $0.00 cost. A tester needs to know whether that shows \"$0.00\" or \"No cost yet\".",
+ "where": "PRD v146 S1-R20, S2-R23",
  "waiting": 1,
  "n": 11,
  "pictures": [],
  "held_cases": [
-  "PR-S1-85"
+  "PR-S1-144"
  ]
 }

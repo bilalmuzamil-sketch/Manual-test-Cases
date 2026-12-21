@@ -1,28 +1,41 @@
 {
  "area": "PO and Receiving",
- "story": "Order work-order parts and inventory",
- "title": "Bar count wording when no ticked part is in a collapsed group",
- "stem": "Bar count wording when no ticked part is in a collapsed group",
+ "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
+ "title": "Which screen moves, splits or reassigns a part line to another job",
+ "stem": "Which screen moves, splits or reassigns a part line to another job",
  "options": [
   {
    "k": "a",
-   "t": "\"1 part selected\" / \"2 parts selected\".",
+   "t": "Name the screen and steps, for example a Destination split on the Receive Parts line, and today's \"Split work order\" bulk action on the work order's lines for a move.",
    "rec": true,
-   "why": "the same sentence without the second half."
+   "why": "if it is in scope, using today's \"Split work order\" action for moves, which staff already know; otherwise (b), so the cases can be removed."
   },
   {
    "k": "b",
-   "t": "Other words (please give them).",
+   "t": "This is not in the first release; these rules describe later behaviour and the cases are removed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Another action (please name it).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “the count then says so, for example “12 parts selected, 8 in collapsed groups”.” Why it matters: Only the collapsed-group form is given. A tester needs the exact words for, say, 1 part with none collapsed.",
- "where": "PRD v146 S2-R25",
- "waiting": 1,
+ "context": "S6-R3: \"If a single supplier line serves a work order and stock, prefill the matched split …\". S7-R10: \"A job-assignment correction requires the new destination’s ordering permission … Ten filters matched six to a job and four to stock may be changed to five and five.\" S7-R18: \"Moving, splitting or reassigning a line to another job keeps it on its original vendor order and PO.\" S15-R3: \"Moves retain both destinations and appear in affected work-order history.\" No screen, button or steps are named for making such a line, splitting it, or moving it to another job. Why it matters: Without the screen and the action, the tester cannot set up or perform these cases.",
+ "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3",
+ "waiting": 3,
  "n": 31,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png",
+   "board": "9.3"
+  }
+ ],
  "held_cases": [
-  "PR-S2-54"
+  "PR-S15-10",
+  "PR-S6-82",
+  "PR-S7-09"
  ]
 }

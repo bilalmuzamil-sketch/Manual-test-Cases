@@ -1,28 +1,28 @@
 {
  "area": "PO and Receiving",
  "story": "Gather and follow parts needs",
- "title": "What \"vendor-confirmed cancellation\" means for the Overdue pill",
- "stem": "What \"vendor-confirmed cancellation\" means for the Overdue pill",
+ "title": "Five or two decimals for costs on Tasks",
+ "stem": "Five or two decimals for costs on Tasks",
  "options": [
   {
    "k": "a",
-   "t": "Cancel on the Receive tab or PO detail is the vendor-confirmed cancellation; the pill clears.",
+   "t": "A PO line cost shows five decimals on Tasks; a cost typed on Tasks is saved with two decimals.",
    "rec": true,
-   "why": "because Cancel is the only cancellation the PRD describes for an unreceived quantity."
+   "why": "which reads both sentences together."
   },
   {
    "k": "b",
-   "t": "A separate vendor confirmation is needed (please name it).",
+   "t": "All costs on Tasks show two decimals.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Flag only the quantity still due and clear its flag on arrival or vendor-confirmed cancellation.” Why it matters: The case cancels the rest of a part with Cancel (S5-R5) and expects the pill to clear. If a vendor confirmation is a separate step, the case needs that step added.",
- "where": "PRD v146 S1-R7, S5-R5",
+ "context": "the PRD says: “Tasks shows the PO line’s cost to five decimals when one exists; otherwise the work-order part’s cost to two decimals. … Costs keep two decimals.” Why it matters: The same requirement asks for five decimals and then says costs keep two. A tester checking a $1.23456 PO line cannot tell which to expect.",
+ "where": "PRD v146 S1-R19",
  "waiting": 1,
  "n": 4,
  "pictures": [],
  "held_cases": [
-  "PR-S1-40"
+  "PR-S1-85"
  ]
 }

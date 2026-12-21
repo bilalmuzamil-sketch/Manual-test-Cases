@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "How staff confirm a $0.00 line cost (S13-R28)",
- "stem": "How staff confirm a $0.00 line cost (S13-R28)",
+ "story": "Design — how it looks",
+ "title": "Failure messages: words \"Try again.\" or a Try Again button",
+ "stem": "Failure messages: words \"Try again.\" or a Try Again button",
  "options": [
   {
    "k": "a",
-   "t": "A $0.00 cost shows the amber “Cost missing” outline until someone types 0.00 into it; typing it confirms it.",
+   "t": "Follow the PRD: the message text stops before \"Try again.\" and a Try Again button retries.",
    "rec": true,
-   "why": "it reuses the amber “Cost missing” outline already in S13-R70, so staff and testers can see which lines are unconfirmed."
+   "why": "The PRD changed this on purpose in v0.81 and is newer than the design text; a button is also easier to act on than a sentence."
   },
   {
    "k": "b",
-   "t": "There is a separate “Confirm $0.00” control (please name it).",
+   "t": "Follow the design: keep \"Try again.\" at the end of the text.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Any $0.00 cost holds; there is no confirmed $0.00.",
+   "t": "Both: keep the words and add the button.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“A blank line cost, or a $0.00 cost a line took under S2-R23 that staff with See Financial Data haven’t entered or confirmed, holds the vendor invoice.” Why it matters: The PRD does not say how staff confirm a $0.00 cost or how a tester tells an unconfirmed $0.00 line from a confirmed one, so the hold cannot be set up or judged.",
- "where": "PRD v146 S13-R28, S13-R70, S2-R23, S8-R6",
+ "context": "The design shows: About 13 failure messages in the design end with the words \"Try again.\" inside the message text, for example \"The receipt could not be saved. Your entries are kept. Try again.\", \"Couldn't save. Try again or keep editing.\", \"The PO number could not be reserved. Try again.\" and \"The PO could not be emailed. Try again.\" (the PO email message on board 9.2 also shows a \"Try Again\" button). The PRD says: Since v0.81 the PRD's messages stop before those words and offer a Try Again button instead, for example \"The receipt could not be saved. Your entries are kept.\" (receipt), \"Couldn't save.\" (Tasks row), \"The purchase order could not be saved. Your entries are kept.\", \"The PO number could not be reserved.\", \"The PO could not be emailed.\", \"The change could not be saved. Your entries are kept.\", \"The carrier invoice could not be saved. Your entries are kept.\", \"The correction could not be saved. Your entries are kept.\", \"The correction could not be confirmed.\", \"The correction could not be discarded.\", \"The vendor invoice could not be deleted.\" and \"QuickBooks couldn't be reached. Nothing was changed.\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 83,
  "pictures": [
   {
-   "src": "img/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
-   "board": "3.13"
+   "src": "img/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "board": "3.11"
   }
  ],
  "held_cases": [
-  "PR-S13-58"
+  "PR-D-60"
  ]
 }

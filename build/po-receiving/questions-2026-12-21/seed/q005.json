@@ -1,28 +1,29 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "How the Overdue pill shows on a partly received part",
- "stem": "How the Overdue pill shows on a partly received part",
+ "story": "Gather and follow parts needs, Order work-order parts and inventory",
+ "title": "Acting while a save or Order is still running",
+ "stem": "Acting while a save or Order is still running",
  "options": [
   {
    "k": "a",
-   "t": "The pill shows on the row as usual; \"2 remaining\" next to it is enough to show only those are flagged.",
+   "t": "The row or table is locked until the save finishes.",
    "rec": true,
-   "why": "because the Status column already shows \"[N] remaining\" beside the pill."
+   "why": "which avoids a half-saved row."
   },
   {
    "k": "b",
-   "t": "The pill names the quantity, for example \"2 overdue 10 days\" (please give the words).",
+   "t": "New edits and ticks are allowed and kept as new unsaved changes; only what was saved is saved.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Flag only the quantity still due” Why it matters: On a part with 1 of 3 received, a tester cannot tell what on screen shows that only the 2 still due are flagged.",
- "where": "PRD v146 S1-R7",
- "waiting": 1,
+ "context": "the PRD says: “Edits are held on the row until staff choose Save … When staff choose Order, record the order for the ticked parts straight away” Why it matters: The PRD does not say what happens if staff type in a row, or tick another part, before a Save or Order finishes.",
+ "where": "PRD v146 S1-R21, S2-R14",
+ "waiting": 2,
  "n": 5,
  "pictures": [],
  "held_cases": [
-  "PR-S1-41"
+  "PR-S1-95",
+  "PR-S2-11"
  ]
 }

@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
- "stem": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+ "story": "What must not change",
+ "title": "Who sees Receive on the Purchase Orders list and on PO detail",
+ "stem": "Who sees Receive on the Purchase Orders list and on PO detail",
  "options": [
   {
    "k": "a",
-   "t": "Delete goes ahead and Total Qty shows a negative number (for example −2) with no warning.",
+   "t": "A user with Work orders › Order parts but not Vendor and order management › Create & Edit sees Receive on both pages for work-order POs.",
+   "rec": true,
+   "why": "because S16-R20 is the most specific sentence and matches IT-83."
+  },
+  {
+   "k": "b",
+   "t": "They don't; they receive from the work order or Tasks only.",
    "rec": false,
    "why": ""
   },
   {
-   "k": "b",
-   "t": "Delete goes ahead and shows a warning that stock goes below zero.",
-   "rec": true,
-   "why": "stock below zero is allowed elsewhere, but a warning stops an accidental delete that makes inventory negative."
-  },
-  {
    "k": "c",
-   "t": "Delete is refused while any of its stock has been used.",
+   "t": "Something else.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“Total Qty can go below zero, as in S13-N4.” S13-N4: “the stock comes off and Total Qty can go below zero, as today.” Why it matters: There is no delete today, so “as today” does not tell a tester what to expect after deleting a vendor invoice whose stock was already used: a negative Total Qty, a warning, or a refusal.",
- "where": "PRD v146 S13-N4, S13-R57",
+ "context": "S6-R2 says choosing a missing vendor from the Purchase Orders list needs Vendor and order management › Create & Edit; S16-R20 and review item IT-83 say a work-order line can be received with Vendor and order management › Create & Edit or Work orders › Order parts, \"whichever page Receive was opened from\"; review item IT-46 says receiving is checked per line, by the line's destination, with lines the user can't receive shown read-only; and an existing test says Receive on the list needs Work orders › Order parts. None of them says plainly whether the Receive button itself shows on the Purchase Orders list and PO detail for a user with only Work orders › Order parts. Why it matters: testers can't judge the permission cases while these read differently.",
+ "where": "PRD v146 S16-R20, S6-R2",
  "waiting": 1,
  "n": 82,
  "pictures": [
   {
-   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
-   "board": "17.15"
+   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
+   "board": "9.1"
   }
  ],
  "held_cases": [
-  "PR-S13-131"
+  "PR-INV-073"
  ]
 }

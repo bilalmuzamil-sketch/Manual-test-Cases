@@ -1,34 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
- "stem": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+ "story": "Price parts at receipt and complete missing costs",
+ "title": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
+ "stem": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
  "options": [
   {
    "k": "a",
-   "t": "the Purchase Orders list search (listed in the changes from today) holds the S6-R5 search, and the S6-R6 suggestions and pick are on Receive Parts — please give the screen and the disabled-button tooltip words",
+   "t": "Avg Cost is worked out again as if the blank units had been received at the entered cost, counting only units still in stock.",
    "rec": true,
-   "why": "with a tooltip in the S6-R38 style such as \"Choose which order this part is for.\""
+   "why": "It matches \"units still in stock are recalculated\"; with nothing used, $8.80."
   },
   {
    "k": "b",
-   "t": "both are on the Purchase Orders list only",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "another screen.",
+   "t": "Another method (please give a worked example).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R5 \"Staff can find an existing PO by vendor or part number … staff pick one under S6-R6.\" S6-R6 \"Search suggestions show outstanding ordered parts first, then requested parts on open jobs and part sales. When an invoice line matches more than one PO or need, show every match and require staff to pick one before saving.\" No screen is named for the suggestions and pick step, and no message is given while a match is unpicked. Why it matters: the tester cannot find the suggestions or judge the \"must pick\" result without the screen and the words.",
- "where": "PRD v146 S6-R38, S6-R5, S6-R6",
+ "context": "S9-R32: \"Stock received with a blank cost goes into Avg Cost at $0.00, as today. When the cost is entered, the Avg Cost of units still in stock is recalculated, and units already used keep $0.00.\" With 6 on hand at $8.00 plus 4 received blank (Avg Cost $4.80), entering $10.00 later could give $8.80 ((6 × $8.00 + 4 × $10.00) ÷ 10) or another figure once some of the 10 were used. Why it matters: The expected Avg Cost must be exact to the cent.",
+ "where": "PRD v146 S9-R32",
  "waiting": 1,
  "n": 49,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png",
+   "board": "17.20"
+  }
+ ],
  "held_cases": [
-  "PR-S6-42"
+  "PR-S9-21"
  ]
 }

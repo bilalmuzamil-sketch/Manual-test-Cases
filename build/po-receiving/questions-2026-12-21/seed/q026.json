@@ -1,28 +1,32 @@
 {
  "area": "PO and Receiving",
- "story": "Order work-order parts and inventory",
- "title": "Confirmation when one Order places parts on several POs",
- "stem": "Confirmation when one Order places parts on several POs",
+ "story": "PRD S16-R2, S5-N5, S5-R5",
+ "title": "Story 5: the second sentence of the \"can't go back\" tooltip",
+ "stem": "Story 5: the second sentence of the \"can't go back\" tooltip",
  "options": [
   {
    "k": "a",
-   "t": "One toast with one line and one Open PO link per PO.",
-   "rec": true,
-   "why": "so the confirmations do not stack."
+   "t": "Keep as written (second sentence only with Delete).",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "One toast per PO.",
+   "t": "Show the second sentence to staff who can receive the line.",
+   "rec": true,
+   "why": "the sentence points to Cancel, and Cancel is governed by the receive right."
+  },
+  {
+   "k": "c",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “After the save, a message names what was ordered and the PO, for example “Ordered 4 parts on PO S2-1042 (Napa).”, with Open PO S2-1042 for each PO.” Why it matters: When two work orders' parts are ordered at once, a tester needs to know whether one toast lists both POs or one toast shows per PO.",
- "where": "PRD v146 S2-R14",
- "waiting": 1,
+ "context": "§8 for S5-N5: \"Some ticked parts can't go back: their vendor order has received parts. Cancel them on the PO instead.\" — \"Show the second sentence only to staff with Vendor and order management › Delete.\" But S5-R5 / S16-R2 say Cancel \"needs only the right to receive the line\", not the Delete right. So a user who can use Cancel may not be told about it, and a user told about it may be unable to receive. Why it matters: A tester checks the tooltip per role; the two requirements point different ways.",
+ "where": "PRD v146 S16-R2, S5-N5, S5-R5",
+ "waiting": 0,
  "n": 26,
  "pictures": [],
- "held_cases": [
-  "PR-S2-04"
- ]
+ "held_cases": []
 }

@@ -1,0 +1,2301 @@
+{
+ "made": "2026-12-21",
+ "checks_source": "skill 07 §6.0",
+ "project": "PO and Receiving (epic SV-13714)",
+ "prd": "Confluence 943128585 v146",
+ "design_of_record": "master prototype Main.dc.html (claude.ai artifact EGZySpWd8PyEb7DSxmiHsV, version 1797792174-b3a8)",
+ "kept": 104,
+ "dropped": 46,
+ "results": [
+  {
+   "old_n": 1,
+   "new_n": 1,
+   "title": "How a placed part's line stops being approved",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result. Only the product repository shows how approval is removed; repository facts are not a source of expected results.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-16"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 2,
+   "new_n": null,
+   "title": "Which tab an estimate's parts go to",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD already names both tabs for estimates; our recommended answer (a) is that sentence.",
+   "quote": "S1-R29: \"The Requested and Auth To Order tabs list parts on estimates and on work orders and part sales that aren't invoiced or paid … Estimate rows show the estimate's number as work-order rows do, with no extra marker.\"",
+   "settled_answer": "An approved estimate line puts its part on Auth To Order, as on a work order.",
+   "held_cases": [
+    "PR-S1-18"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-18",
+     "action": "RELEASE",
+     "why": "The case already expects the estimate part on Auth To Order, as S1-R29 says."
+    }
+   ]
+  },
+  {
+   "old_n": 3,
+   "new_n": null,
+   "title": "Does Search match part of a word?",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD is silent on partial matches; the design of record's Tasks search matches any part of the text.",
+   "quote": "Design (master prototype, Tasks search): \"const matchQ = (l) => !qq || [l.part, l.pn, l.wo, l.dest, CUST[l.wo] || '', cvOf(l), this.finalPo(l) || ''].join(' ').toLowerCase().indexOf(qq) >= 0\"",
+   "settled_answer": "Search matches any part of a part number, part name, work order, destination or customer.",
+   "held_cases": [
+    "PR-S1-29"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-29",
+     "action": "RELEASE",
+     "why": "The case already expects a match on part of the number."
+    }
+   ]
+  },
+  {
+   "old_n": 4,
+   "new_n": null,
+   "title": "What \"vendor-confirmed cancellation\" means for the Overdue pill",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD names Cancel as the vendor-confirmed cancellation and says the flag clears on it.",
+   "quote": "S5-R5: \"Staff who can receive a PO line can cancel its quantity still to be received with Cancel, on Receive Parts (S6-R40) or on PO detail.\" · S1-R7: \"clear its flag on arrival or vendor-confirmed cancellation.\"",
+   "settled_answer": "Cancelling the rest with Cancel clears the Overdue flag.",
+   "held_cases": [
+    "PR-S1-40"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-40",
+     "action": "RELEASE",
+     "why": "The case already cancels with Cancel and expects the pill gone."
+    }
+   ]
+  },
+  {
+   "old_n": 5,
+   "new_n": null,
+   "title": "How the Overdue pill shows on a partly received part",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD gives the pill text; the design shows the remaining count beside it.",
+   "quote": "S1-R7: \"The pill reads \"Overdue 10 days\" when first flagged…\" · Design: \"qtyShort: … + ' remaining'\"",
+   "settled_answer": "The row shows \"2 remaining\" and the pill \"Overdue 10 days\".",
+   "held_cases": [
+    "PR-S1-41"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-41",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 4 now names the exact pill text and remaining count."
+    }
+   ]
+  },
+  {
+   "old_n": 6,
+   "new_n": 2,
+   "title": "Kept sort when the sorted column is not on the next tab",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-49"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 7,
+   "new_n": null,
+   "title": "What \"the Inventory group\" is",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD says the Inventory group stays first; the design's note names the same group.",
+   "quote": "S1-R24: \"The Inventory group always stays first, whatever the sort.\" · Design note: \"z25v item 5: Inventory stays pinned to the top, whatever the sort\"",
+   "settled_answer": "The Inventory group is the group of parts bought for stock; it stays first whatever the sort.",
+   "held_cases": [
+    "PR-S1-52"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-52",
+     "action": "RELEASE",
+     "why": "The case already expects the Inventory group first."
+    }
+   ]
+  },
+  {
+   "old_n": 8,
+   "new_n": null,
+   "title": "Group By after reopening Tasks from the menu",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says Tasks opens on Work Order.",
+   "quote": "S1-R45: \"Tasks opens on Work Order; staff choose Vendor to see one vendor's parts together.\"",
+   "settled_answer": "Tasks opened from the menu opens grouped by Work Order.",
+   "held_cases": [
+    "PR-S1-60"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-60",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 5 now reads \"Group By: Work Order\"."
+    }
+   ]
+  },
+  {
+   "old_n": 9,
+   "new_n": null,
+   "title": "Which Save tooltip shows when a row is unchanged and also incomplete",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD is silent on which tooltip wins; the design of record shows the missing fields first.",
+   "quote": "Design: \"saveTip: missing.length ? ('Still needed: ' + missing.join(', ') + '.') : (dirty ? '' : 'No changes to save.')\"",
+   "settled_answer": "\"Still needed: …\" shows before \"No changes to save.\"; the bar reads \"Still needed on N parts: …\".",
+   "held_cases": [
+    "PR-S1-75",
+    "PR-S1-78"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-75",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 4 now reads \"Still needed: Sell Price.\""
+    },
+    {
+     "key": "PR-S1-78",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 6 now reads \"Still needed on 2 parts: Sell Price.\""
+    }
+   ]
+  },
+  {
+   "old_n": 10,
+   "new_n": 3,
+   "title": "Does a work order edit appear on an open Tasks page without a refresh?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-84"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 11,
+   "new_n": 4,
+   "title": "Five or two decimals for costs on Tasks",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master shows Tasks costs to 2 decimals.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-85"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 12,
+   "new_n": 5,
+   "title": "Acting while a save or Order is still running",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-95",
+    "PR-S2-11"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 13,
+   "new_n": null,
+   "title": "Where a line goes after its vendor is changed on Receive",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD keeps one PO per work order and records each vendor order on it.",
+   "quote": "S2-R14: \"Record one order per vendor. … Keep one PO per work order.\" · S15-R15: \"For new work-order purchases, record each vendor order separately on the work-order PO.\"",
+   "settled_answer": "Only that line moves to a vendor order for the new vendor on the same PO.",
+   "held_cases": [
+    "PR-S1-99"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-99",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 6 now names the same PO and the new vendor's order."
+    }
+   ]
+  },
+  {
+   "old_n": 14,
+   "new_n": 6,
+   "title": "Leaving Tasks by reloading or closing the page with unsaved rows",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-105"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 15,
+   "new_n": 7,
+   "title": "Does typing back the saved value remove \"Unsaved\"?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The design and the PRD differ on behaviour.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-106"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 16,
+   "new_n": null,
+   "title": "\"A part number not already used at this location\" and Part Library parts",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD lets staff pick a Part Library part; only a number already at this location is refused.",
+   "quote": "S1-R48: \"Typing in Part number lists matching Part Library parts, as on the work order today, and staff can still type a new part number.\" · S14-N3: \"A second inventory part with exactly the same number at the same location is still blocked\"",
+   "settled_answer": "A Part Library part not stocked at this location is added to Inventory.",
+   "held_cases": [
+    "PR-S1-119"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-119",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 7 now expects the part added."
+    }
+   ]
+  },
+  {
+   "old_n": 17,
+   "new_n": 8,
+   "title": "How Add Part shows to staff who cannot add Inventory parts",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped. The design disables Add Part with \"Adding a part needs Vendor and order management › Create & Edit.\"",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-122"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 18,
+   "new_n": null,
+   "title": "Which name the Assignee chip shows first",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD is silent; the design of record shows the first name ticked.",
+   "quote": "Design: \"asgChipText\" uses \"asgFilter[0]\" and the tick adds to the end with \"cur.concat([o.value])\"",
+   "settled_answer": "The chip shows the first name ticked, then \", +1\".",
+   "held_cases": [
+    "PR-S1-129"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-129",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 4 now reads \"Assignee: PR-S1-129 Zulu, +1\"."
+    }
+   ]
+  },
+  {
+   "old_n": 19,
+   "new_n": 9,
+   "title": "What a technician's request is, and when a part is Unassigned",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result. Settled only from the product repository, which is not a source.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-131"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 20,
+   "new_n": 10,
+   "title": "Where a new PO or draft is highlighted on Tasks",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-138"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 21,
+   "new_n": null,
+   "title": "How long the New pill shows",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD gives the length.",
+   "quote": "S1-R41: \"...for one working week from release day.\"",
+   "settled_answer": "Five working days (Monday to Friday) from the deployment date.",
+   "held_cases": [
+    "PR-S1-139"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-139",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 1 now says five working days."
+    }
+   ]
+  },
+  {
+   "old_n": 22,
+   "new_n": null,
+   "title": "Does a Quoted part go back to Requested when its sell price is cleared?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD defines Quoted and Requested by the sell price.",
+   "quote": "S1-R17: \"A part is Quoted once it has a description, a quantity and a sell price. … Until then the part is Requested.\"",
+   "settled_answer": "Yes: clearing the sell price returns the part to Requested.",
+   "held_cases": [
+    "PR-S1-140"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-140",
+     "action": "RELEASE",
+     "why": "The case already expects Requested."
+    }
+   ]
+  },
+  {
+   "old_n": 23,
+   "new_n": null,
+   "title": "Words for empty and not-yet-possible states (Tasks tabs and other screens)",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled (an empty list is not a failure); missing wording is left out, and the Tasks search wording is in the design.",
+   "quote": "S1-R12: \"For each Parts working list, distinguish initial loading, a genuinely empty result and a refresh failure.\" · Design (Tasks search): title=\"No parts match your search.\" with \"Clear Search\"",
+   "settled_answer": "Empty tabs are checked by behaviour only; a Tasks search with no match shows \"No parts match your search.\"",
+   "held_cases": [
+    "PR-D-82",
+    "PR-S1-141"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-82",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "The design's Tasks search words are \"No parts match your search.\" with Clear Search (\"No work orders match.\" is the destination list's text)."
+    },
+    {
+     "key": "PR-S1-141",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Results now check behaviour only: no parts, no load error."
+    }
+   ]
+  },
+  {
+   "old_n": 24,
+   "new_n": null,
+   "title": "No Parts Yet group in vendor grouping",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD says how the group shows; the design adds it with no Group By condition.",
+   "quote": "S1-R49: \"On the Receive tab, a placed PO with no lines shows as its own group, open, labelled with its PO number and \"No Parts Yet\".\"",
+   "settled_answer": "Under any grouping, the empty PO shows as its own open group labelled with its PO number and \"No Parts Yet\".",
+   "held_cases": [
+    "PR-S1-143"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S1-143",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 5 now quotes the group label."
+    }
+   ]
+  },
+  {
+   "old_n": 25,
+   "new_n": 11,
+   "title": "A $0.00 cost on Auth To Order",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question. The design shows \"No cost yet\" for $0.00; the PRD does not.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S1-144"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 26,
+   "new_n": null,
+   "title": "Confirmation when one Order places parts on several POs",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD gives one message with an Open PO link for each PO.",
+   "quote": "S2-R14: \"…with Open PO S2-1042 for each PO.\"",
+   "settled_answer": "One message names what was ordered on each PO, with an Open PO link for each.",
+   "held_cases": [
+    "PR-S2-04"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S2-04",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 7 now expects one message with a link per PO."
+    }
+   ]
+  },
+  {
+   "old_n": 27,
+   "new_n": 12,
+   "title": "Teammate check on the Inventory tab",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-08"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 28,
+   "new_n": 13,
+   "title": "When Refresh shows and where",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-12"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 29,
+   "new_n": 14,
+   "title": "What shows when staff type more than the line needs",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-13"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 30,
+   "new_n": 15,
+   "title": "Add Part to an invoiced destination, and the destination's permission",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-24"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 31,
+   "new_n": null,
+   "title": "Bar count wording when no ticked part is in a collapsed group",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled (count covers ticked parts); the design adds no collapsed-group note when none is hidden.",
+   "quote": "S2-R25: \"The bar's count and actions cover the ticked parts…\" · Design: \"bulkHidOn: hid > 0\"",
+   "settled_answer": "The count shows the ticked parts and says nothing about collapsed groups.",
+   "held_cases": [
+    "PR-S2-54"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S2-54",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 5 now checks behaviour only."
+    }
+   ]
+  },
+  {
+   "old_n": 32,
+   "new_n": 16,
+   "title": "How the block on buying a placed part again shows",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-57"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 33,
+   "new_n": 17,
+   "title": "What \"confirming a draft\" means",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S2-59"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 34,
+   "new_n": null,
+   "title": "Ordering a part with no vendor: work order vs Tasks",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "Both sentences already say which screen does what; no case is held.",
+   "quote": "S1-R25: \"Order is disabled for a ticked part with Vendor Missing…\" · S4-R15: \"A part with no vendor can be ordered, as today…\"",
+   "settled_answer": "Tasks disables Order for a part with no vendor; the work order still orders it as today.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 35,
+   "new_n": 18,
+   "title": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S3-11",
+    "PR-S3-45"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 36,
+   "new_n": null,
+   "title": "Story 3: alternate numbering and a reserved Draft that becomes a job's PO",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says the Draft takes the destination's number and the reserved one is released.",
+   "quote": "S3-R17: \"It then takes the destination's PO number under S3-R2. … Either way the reserved number is released and never reused (S3-R5).\" · S3-R2: \"If the client enables alternate numbering, assign that work-order PO one separate generated number\"",
+   "settled_answer": "The PO gets a new alternate number; the reserved number is released.",
+   "held_cases": [
+    "PR-S3-46"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S3-46",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 7 now expects a new number starting with \"A\"."
+    }
+   ]
+  },
+  {
+   "old_n": 37,
+   "new_n": 19,
+   "title": "Story 3: when the number is reserved, and is there a next-number preview",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S3-20",
+    "PR-S3-22"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 38,
+   "new_n": null,
+   "title": "Story 3: \"Destination Missing\" and \"more than one\" in the Drafts window",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD makes a missing destination a missing detail; the design lists each missing item on its own line.",
+   "quote": "S3-R23: \"A line with no destination is a missing detail under S3-R14 and S3-R15.\" · Design: \"<sc-for list=\"{{n.whatList}}\" as=\"w\"><div>{{w}}</div></sc-for>\"",
+   "settled_answer": "Save & Close asks to save as a Draft; the Drafts row lists each missing item.",
+   "held_cases": [
+    "PR-S3-04",
+    "PR-S3-33"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S3-04",
+     "action": "RELEASE",
+     "why": "The case already expects the Save as Draft question."
+    },
+    {
+     "key": "PR-S3-33",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 2 now names \"Vendor Missing\" and \"Parts Missing\"."
+    }
+   ]
+  },
+  {
+   "old_n": 39,
+   "new_n": 20,
+   "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S5-63"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 40,
+   "new_n": 21,
+   "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S5-62"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 41,
+   "new_n": 22,
+   "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S4-11"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 42,
+   "new_n": 23,
+   "title": "Story 4: a way back after Order Details Complete",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped. Rule 147 check 1 (save with nothing changed).",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 43,
+   "new_n": 24,
+   "title": "Stories 3 and 4: failure messages for three saving actions",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S3-30",
+    "PR-S4-27",
+    "PR-S4-28"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 44,
+   "new_n": 25,
+   "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped. Rule 147 check 2 (a way back).",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 45,
+   "new_n": 26,
+   "title": "Story 5: the second sentence of the \"can't go back\" tooltip",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result. Rule 147 check 5: a PRD decision conflicts with a requirement.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 46,
+   "new_n": 27,
+   "title": "Stories 3, 4 and 5: actions that overlap in time",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S3-52",
+    "PR-S4-29",
+    "PR-S5-18"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 47,
+   "new_n": null,
+   "title": "Title of Receive opened from a Purchase Orders row (Story 6)",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD titles Receive opened from a PO, including a Purchase Orders row.",
+   "quote": "S6-R25: \"Opened from a PO, it is titled \"Purchase Order [number]\" …\" · Design: \"receiveTitle: S.recvFrom === 'po' ? 'Purchase Order ' + S.recvPo : 'Receive Parts'\"",
+   "settled_answer": "Title \"Purchase Order\" and the PO number, with the Purchase Order Details card.",
+   "held_cases": [
+    "PR-S6-12"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S6-12",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 2 now names the title and card."
+    }
+   ]
+  },
+  {
+   "old_n": 48,
+   "new_n": null,
+   "title": "Where saving returns after a PO's final receipt (Story 6)",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says where saving goes.",
+   "quote": "S6-R10: \"After its final receipt, open Vendor Invoices searched by that PO's number, with all linked vendor invoices.\"",
+   "settled_answer": "Vendor Invoices opens searched by the PO number.",
+   "held_cases": [
+    "PR-S6-31"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S6-31",
+     "action": "RELEASE",
+     "why": "The case already expects that."
+    }
+   ]
+  },
+  {
+   "old_n": 49,
+   "new_n": 28,
+   "title": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S6-42"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 50,
+   "new_n": 29,
+   "title": "Quick Receive: words of the greyed-out Receive Parts tooltip",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-67",
+    "PR-S6-74"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 51,
+   "new_n": 30,
+   "title": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S6-49"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 52,
+   "new_n": 31,
+   "title": "Which screen moves, splits or reassigns a part line to another job",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S15-10",
+    "PR-S6-82",
+    "PR-S7-09"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 53,
+   "new_n": 32,
+   "title": "Where a vendor credit names its vendor invoice and line (Story 7)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S7-07"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 54,
+   "new_n": 33,
+   "title": "How a receipt stops matching its vendor or location, and how staff resolve it (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S6-59"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 55,
+   "new_n": 34,
+   "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S6-62"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 56,
+   "new_n": 35,
+   "title": "What vendor tax is worked out on (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S6-65"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 57,
+   "new_n": null,
+   "title": "Which PO \"N Parts Waiting\" opens when a work order has several POs (Story 12)",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says it opens the work order's own PO.",
+   "quote": "S12-R10: \"\"N Parts Waiting\" opens Receive Parts (S6-R25) for the work order's PO.\"",
+   "settled_answer": "Receive Parts opens for the work order's own PO.",
+   "held_cases": [
+    "PR-S12-05"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S12-05",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 2 now names the work order's own PO."
+    }
+   ]
+  },
+  {
+   "old_n": 58,
+   "new_n": null,
+   "title": "Quick Receive and \"an unordered part isn't received\" (Stories 6 and 7)",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says Quick Receive is for parts that arrived with a vendor invoice, and refused goods follow returns; no case is held.",
+   "quote": "S6-R42: \"...receives parts that arrived with a vendor invoice before any PO was made.\" · S6-R9: \"Goods the client did not buy or accept follow S7-R4.\"",
+   "settled_answer": "Quick Receive receives what arrived; unaccepted goods go through returns.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 59,
+   "new_n": null,
+   "title": "Wording of the Quick Receive History entry (Story 6)",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled (History records it); only wording is missing; no case is held.",
+   "quote": "S6-R47: \"its History records that Quick Receive created it.\"",
+   "settled_answer": "History records that Quick Receive created the PO.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 60,
+   "new_n": 36,
+   "title": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 61,
+   "new_n": null,
+   "title": "Which bin the bulk page uses for a part with several bins (Story 6)",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says the bin is chosen on Receive Parts and starts on the default bin; no case is held.",
+   "quote": "S6-R4: \"staff choose the bin on Receive Parts, not on the bulk receive page. It starts on the part's default bin.\"",
+   "settled_answer": "The bulk page uses the part's default bin.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 62,
+   "new_n": 37,
+   "title": "What Receive Parts shows for an inventory PO with no lines (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 63,
+   "new_n": 38,
+   "title": "Who can change Vendor on Receive Parts (Story 6)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 64,
+   "new_n": 39,
+   "title": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-INV-043",
+    "PR-INV-043-2",
+    "PR-S9-01",
+    "PR-S9-02",
+    "PR-S9-03",
+    "PR-S9-04",
+    "PR-S9-05",
+    "PR-S9-06",
+    "PR-S9-07",
+    "PR-S9-08",
+    "PR-S9-09",
+    "PR-S9-10",
+    "PR-S9-11",
+    "PR-S9-12",
+    "PR-S9-30",
+    "PR-S9-34",
+    "PR-S9-60"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 65,
+   "new_n": 40,
+   "title": "Story 10 — Rounding of freight shares when more than one cent is left",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question. The design rounds down and the first line takes the rest; the PRD does not say.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S10-13",
+    "PR-S10-15"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 66,
+   "new_n": 41,
+   "title": "Story 11 — A job whose freight share is $0.00",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S11-09"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 67,
+   "new_n": 42,
+   "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 68,
+   "new_n": 43,
+   "title": "Story 10 — Cancel or X on a reopened Add freight box",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S10-05",
+    "PR-S10-07"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 69,
+   "new_n": 44,
+   "title": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S10-39"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 70,
+   "new_n": 45,
+   "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S11-07"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 71,
+   "new_n": 46,
+   "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S10-09"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 72,
+   "new_n": 47,
+   "title": "Story 11 — Tax on a part sale's Freight line",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S11-30"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 73,
+   "new_n": 48,
+   "title": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S9-55",
+    "PR-S9-56"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 74,
+   "new_n": 49,
+   "title": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S9-21"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 75,
+   "new_n": 50,
+   "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-78",
+    "PR-S11-08",
+    "PR-S11-41",
+    "PR-S11-42"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 76,
+   "new_n": 51,
+   "title": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 77,
+   "new_n": 52,
+   "title": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S9-36"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 78,
+   "new_n": 53,
+   "title": "Where the old Accept Delivery address is found (S13-R51)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result. Settled only from the product repository, which is not a source.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-06"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 79,
+   "new_n": 54,
+   "title": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-10"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 80,
+   "new_n": 55,
+   "title": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-18"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 81,
+   "new_n": 56,
+   "title": "PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-78"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 82,
+   "new_n": 57,
+   "title": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-131"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 83,
+   "new_n": 58,
+   "title": "How staff confirm a $0.00 line cost (S13-R28)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-58"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 84,
+   "new_n": 59,
+   "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question. Also check f: the closed Internal/No Charge case depends on SV-11665, but deleting or crediting a vendor invoice changes cost, so it stays.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-130"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 85,
+   "new_n": 60,
+   "title": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-50"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 86,
+   "new_n": 61,
+   "title": "Which header fields can change on a paid vendor invoice (S13-R16)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-94"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 87,
+   "new_n": 62,
+   "title": "A part-number change on a paid vendor invoice's inventory line (S13-R16)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S13-95"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 88,
+   "new_n": null,
+   "title": "Story 14, S14-R1: can an empty part number still be filled after the work order is invoiced or paid?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD locks a filled number only; an empty one stays editable until any is received.",
+   "quote": "S14-R1: \"As today, the number can't be edited once any of the line is received, or, when it is filled, once the work order or part sale is invoiced or paid.\"",
+   "settled_answer": "An empty part number can still be filled after invoicing.",
+   "held_cases": [
+    "PR-S14-07"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S14-07",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 4 now expects a field to open; title reworded."
+    }
+   ]
+  },
+  {
+   "old_n": 89,
+   "new_n": 63,
+   "title": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S14-03",
+    "PR-S14-12",
+    "PR-S15-08"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 90,
+   "new_n": null,
+   "title": "Story 14, S14-R1: what does a locked description show on an inventory line and on PO detail?",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled (locked once invoiced or paid); only display wording is missing; no case is held.",
+   "quote": "S14-R1: \"The description can't be edited once the work order is invoiced or paid.\"",
+   "settled_answer": "The description is read-only once invoiced or paid.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 91,
+   "new_n": 64,
+   "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S14-31"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 92,
+   "new_n": 65,
+   "title": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 93,
+   "new_n": null,
+   "title": "Story 14, S14-N3 and S14-R11: which number does the duplicate message name?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD gives the message and how numbers compare; no case is held.",
+   "quote": "S14-N3: \"…blocked, with today's message, for example \"33234 already exists at this location.\"\" · S14-R11: \"Letter case, spaces, hyphens and asterisks are still ignored, as today.\"",
+   "settled_answer": "Today's message, naming the number typed.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 94,
+   "new_n": 66,
+   "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S14-44"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 95,
+   "new_n": 67,
+   "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result. \"It keeps today's columns\" does not say where receipts show.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S15-06"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 96,
+   "new_n": null,
+   "title": "Story 15, S15-R23: is the list Audit Log a button or the first item of a ⋮ menu?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says it is the first item of a ⋮ menu; no case is held.",
+   "quote": "S15-R23: \"The Purchase Orders list has a ⋮ menu to the right of New PO, with Audit Log first.\"",
+   "settled_answer": "First item of the ⋮ menu right of New PO.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 97,
+   "new_n": 68,
+   "title": "Story 15, S15-R27: which number is \"[number]\" in \"Vendor Invoices › Delivery: [number]\"?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "no_source",
+   "reason": "No sentence in the PRD, the design of record or the review settles it; the answer changes an expected result.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S15-50",
+    "PR-S15-51"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 98,
+   "new_n": null,
+   "title": "Story 15, S15-R28: is a PO whose remaining lines were all cancelled \"fully received\"?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD treats cancelled units like arrived ones.",
+   "quote": "S5-R12: \"A vendor order leaves delivery-waiting follow-up when every unit it ordered has physically arrived or has been explicitly cancelled; the PO then shows Fulfilled…\"",
+   "settled_answer": "Yes: the PO is Fulfilled and leaves the list of open POs.",
+   "held_cases": [
+    "PR-S15-55"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S15-55",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Result 1 now expects the PO not listed; title reworded."
+    }
+   ]
+  },
+  {
+   "old_n": 99,
+   "new_n": null,
+   "title": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD names the row ⋮ menu; no case is held.",
+   "quote": "S15-R19: \"the row's ⋮ menu offers History, after Audit Log where both apply\"",
+   "settled_answer": "The Purchase Orders row ⋮ menu: Audit Log, then History.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 100,
+   "new_n": 69,
+   "title": "Story 15, S15-R9: what does an empty history show?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped. A history load failure must be told apart from an empty history (S15-R9); failure states stay (Rule 147).",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 101,
+   "new_n": null,
+   "title": "Story 14, S14-R5: where does a tester see the number actually received?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says the PO's history keeps both numbers.",
+   "quote": "S14-R5: \"Preserve the originally ordered and actually received numbers in transaction history\" · S14-R1: \"The PO's history keeps the number originally ordered\"",
+   "settled_answer": "PO history shows the received number on Received and the ordered number on Ordered.",
+   "held_cases": [
+    "PR-S14-46"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S14-46",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Last step now opens the PO's history from ⋮ › Audit Log; result names both events."
+    }
+   ]
+  },
+  {
+   "old_n": 102,
+   "new_n": null,
+   "title": "Story 15, S15-R18: what are the Audit Log entry names, and when is \"PO number assignment\" recorded?",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled (each change with who, when, before and after); only entry names are missing.",
+   "quote": "S15-R18: \"records each change made through this feature, with who, when, and the value before and after\"",
+   "settled_answer": "The Audit Log records the PO number change with who, when, before and after.",
+   "held_cases": [
+    "PR-S15-30"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S15-30",
+     "action": "RELEASE",
+     "why": "The case already checks who, when, before and after."
+    }
+   ]
+  },
+  {
+   "old_n": 103,
+   "new_n": null,
+   "title": "Story 15, S15-R22 and S15-R15: a new vendor on a work order that already has several POs",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says where later purchases go; no case is held.",
+   "quote": "S15-R22: \"Purchases recorded after release go on the work order's most recently created PO.\"",
+   "settled_answer": "On the work order's most recently created PO.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 104,
+   "new_n": null,
+   "title": "Story 15, S15-E2: does the Purchase Orders list show an Overdue flag at all?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD puts the Overdue pill on Tasks and PO detail only; no case is held.",
+   "quote": "S1-R7: \"flagged with an Overdue pill on its Tasks row and PO detail line\" · S15-E2: \"An older open PO in Purchase orders does not get a new overdue flag from its age alone.\"",
+   "settled_answer": "No Overdue flag on the Purchase Orders list.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 105,
+   "new_n": null,
+   "title": "Story 15, S15-N3: \"Part-history events and links\" while S15-R11 says \"Part History stays as today\"",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD keeps Part History as today; no case is held.",
+   "quote": "S15-R11: \"Part History stays as today.\"",
+   "settled_answer": "Part History is unchanged.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 106,
+   "new_n": null,
+   "title": "Story 15, S15-R27: breadcrumbs for a vendor invoice opened from a PO's History or from global search",
+   "verdict": "DROP",
+   "check": "g",
+   "reason": "Behaviour is settled for the named entries; missing breadcrumb wording is left out; no case is held.",
+   "quote": "S15-R27: \"The vendor invoice page shows Vendor Invoices › Delivery: [number] … or Receive Parts › Delivery: [number] when opened from Receive Parts.\"",
+   "settled_answer": "Breadcrumbs as S15-R27 lists.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 107,
+   "new_n": null,
+   "title": "Story 15, S15-N1 and S15-R19: how is the history of a fully received PO opened?",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD keeps the history reachable; the design opens it from PO detail ⋮ › Audit Log.",
+   "quote": "S15-N1: \"Fully received does not make the PO inaccessible or replace its history with only the vendor invoice.\" · Design: \"onClick=\"{{pOpenHist}}\">Audit Log</button>\" (opens Purchase Order History)",
+   "settled_answer": "PO detail ⋮ › Audit Log opens the full history.",
+   "held_cases": [
+    "PR-S15-58"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-S15-58",
+     "action": "REWRITE_AND_RELEASE",
+     "why": "Step 3 split into ⋮ then Audit Log, with a result each."
+    }
+   ]
+  },
+  {
+   "old_n": 108,
+   "new_n": 70,
+   "title": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S16-21"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 109,
+   "new_n": 71,
+   "title": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S16-16"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 110,
+   "new_n": 72,
+   "title": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S16-24"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 111,
+   "new_n": 73,
+   "title": "Story 16 · where Receive Later sits on Tasks (S16-R14)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S16-36"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 112,
+   "new_n": 74,
+   "title": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question. The design's QuickBooks reference trims to 19 characters plus \"-2\".",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S17-05"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 113,
+   "new_n": 75,
+   "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped. The design shows \"Accounting completion still needs attention.\" only for a failed completion.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S18-03"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 114,
+   "new_n": 76,
+   "title": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question. The design adds \"Choose the Other Vendor Charges account below. [n] exports once it is set.\"",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S18-07",
+    "PR-S18-15"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 115,
+   "new_n": 77,
+   "title": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped. The design adds \"Vendor Charges Account Needed. Set the Other Vendor Charges account …, then Retry.\"",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S18-17"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 116,
+   "new_n": 78,
+   "title": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-S19-11"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 117,
+   "new_n": null,
+   "title": "Stories 13, 17 and 18 · letter case of the account-missing reasons (no draft held)",
+   "verdict": "DROP",
+   "check": "c",
+   "reason": "The PRD and design agree on each place's wording; no case is held.",
+   "quote": "S13-R53: \"Freight account needed\" (Accounting Hub reasons) · S18-R12: \"QB Unexported with Freight Account Needed\"",
+   "settled_answer": "Each screen keeps the letter case the PRD gives there.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 118,
+   "new_n": 79,
+   "title": "Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 119,
+   "new_n": 80,
+   "title": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-INV-080"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 120,
+   "new_n": 81,
+   "title": "Deleting a work order after its received parts were returned (high risk)",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "money",
+   "reason": "It is about money (cost, price, tax, accounting or vendor-invoice totals); the coordinator's rule keeps every money question.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-INV-018"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 121,
+   "new_n": 82,
+   "title": "Who sees Receive on the Purchase Orders list and on PO detail",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "permission",
+   "reason": "It is about permissions or security; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-INV-073"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 122,
+   "new_n": null,
+   "title": "A work-order PO received short: is anything asked?",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "The PRD says nothing is asked.",
+   "quote": "S5-R5: \"Neither Receive Parts nor the bulk receive page asks for today's Delivery status after a short receipt; the rest stays on the PO until it arrives or is cancelled with Cancel.\"",
+   "settled_answer": "Nothing is asked; the rest stays on the PO.",
+   "held_cases": [
+    "PR-INV-091"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-INV-091",
+     "action": "RELEASE",
+     "why": "The case already expects no question."
+    }
+   ]
+  },
+  {
+   "old_n": 123,
+   "new_n": 83,
+   "title": "Failure messages: words \"Try again.\" or a Try Again button",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-60"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 124,
+   "new_n": 84,
+   "title": "Part number already used: the short message under the part number box",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master reads \"This part number already exists.\"",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-61"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 125,
+   "new_n": 85,
+   "title": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master reads \"Location shares above the printed total\".",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-62"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 126,
+   "new_n": 86,
+   "title": "Tasks Group By chip text while Work Order is chosen",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master chip reads \"Group By\".",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-63"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 127,
+   "new_n": 87,
+   "title": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-64"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 128,
+   "new_n": 88,
+   "title": "PRD messages and labels that no board shows",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "rule147",
+   "reason": "It is a Rule 147 question (failure, timing, way back or save-unchanged); never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 129,
+   "new_n": null,
+   "title": "Bulk receive page: a vendor invoice number that was already saved",
+   "verdict": "DROP",
+   "check": "a",
+   "reason": "Only flow board 9.4 differs; the design of record (master) agrees with the PRD.",
+   "quote": "PRD §6: \"The master prototype is the design of record; the flow boards illustrate it.\" · Master: \"if (dupInfo.length && !confirmed) { this.viAddAsk('bulk', …\" with \"already exists. These parts will be added to it.\"",
+   "settled_answer": "Follow the PRD and the master: ask to add to the saved vendor invoice.",
+   "held_cases": [
+    "PR-D-65"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-65",
+     "action": "REMOVE",
+     "why": "Design-version case for board 9.4; the master agrees with the PRD, so the PRD case covers it."
+    }
+   ]
+  },
+  {
+   "old_n": 130,
+   "new_n": null,
+   "title": "Receive Parts: choosing another vendor after typing",
+   "verdict": "DROP",
+   "check": "a",
+   "reason": "Only flow board 5.8 differs; the master asks first, as the PRD does.",
+   "quote": "PRD §6: \"The master prototype is the design of record; the flow boards illustrate it.\" · Master: \"vcTitle: 'Change vendor?', vcText: 'What you entered for ' + S.vendor + ' will be cleared.'\"",
+   "settled_answer": "Follow the PRD and the master: confirm, then clear.",
+   "held_cases": [
+    "PR-D-66"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-66",
+     "action": "REMOVE",
+     "why": "Design-version case for board 5.8; the master agrees with the PRD."
+    }
+   ]
+  },
+  {
+   "old_n": 131,
+   "new_n": 89,
+   "title": "Settings › Work Orders: name of the numbering switch",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master reads \"Use alternate PO numbering\".",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-68"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 132,
+   "new_n": 90,
+   "title": "Tasks Drafts window: columns",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master's Drafts columns are PO, Missing, Vendor, Created, Created By.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-69"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 133,
+   "new_n": 91,
+   "title": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master heading reads \"Receive parts\".",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-70"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 134,
+   "new_n": 92,
+   "title": "Receive Parts: Destination and PO columns",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-71"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 135,
+   "new_n": 93,
+   "title": "Tasks Receive tab: where Status sits, and the narrow Qty column",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-72"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 136,
+   "new_n": 94,
+   "title": "Receive Parts: long descriptions and the freight column",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-73"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 137,
+   "new_n": 95,
+   "title": "New PO window: parts table wider than the window",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-74"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 138,
+   "new_n": 96,
+   "title": "Settings › Work Orders: saving the parts switches",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-75"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 139,
+   "new_n": null,
+   "title": "The blue \"New\" pill beside new window titles",
+   "verdict": "DROP",
+   "check": "d",
+   "reason": "The design's own note says the pill is a review marker and the design library forbids release badges.",
+   "quote": "Design canvas note 12: \"Note: blue New pill marks new things per build standards B-11, though the DS skill says no release badges.\"",
+   "settled_answer": "Design marker only; not built.",
+   "held_cases": [
+    "PR-D-76"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-76",
+     "action": "REMOVE",
+     "why": "Tests a review marker the design library rules out."
+    }
+   ]
+  },
+  {
+   "old_n": 140,
+   "new_n": 97,
+   "title": "Field messages the PRD does not have",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-77"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 141,
+   "new_n": null,
+   "title": "Texts in the design's code that no board shows",
+   "verdict": "DROP",
+   "check": "b",
+   "reason": "These retired texts are named retired in the PRD; no case is held.",
+   "quote": "PRD: \"The typed vendor invoice total, its mismatch and missing-total holds and Reconcile Vendor Invoice are retired\"",
+   "settled_answer": "Not built; no case.",
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 142,
+   "new_n": 98,
+   "title": "Stock pills: what decides green, amber or red",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 143,
+   "new_n": null,
+   "title": "Receive Parts cost notice: \"Average Cost\" or \"Avg Cost\"",
+   "verdict": "DROP",
+   "check": "a",
+   "reason": "Only flow boards differ; the master uses the PRD's \"Avg Cost\".",
+   "quote": "PRD §6: \"The master prototype is the design of record; the flow boards illustrate it.\" · Master: \"'Updating the cost updates the part\\'s Avg Cost and its sell price from the pricing matrix.'\"",
+   "settled_answer": "\"Avg Cost\", as the PRD and the master read.",
+   "held_cases": [
+    "PR-D-80"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-80",
+     "action": "REMOVE",
+     "why": "Design-version case for the flow-board wording; the master agrees with the PRD."
+    }
+   ]
+  },
+  {
+   "old_n": 144,
+   "new_n": 99,
+   "title": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master tooltip reads \"Blank until the part is ordered.\"",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-81"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 145,
+   "new_n": null,
+   "title": "\"Which line is this part for?\" window: second sentence",
+   "verdict": "DROP",
+   "check": "a",
+   "reason": "Only flow boards 2.6/20.6 differ; the master uses the PRD's sentence.",
+   "quote": "PRD §6: \"The master prototype is the design of record; the flow boards illustrate it.\" · Master: \"apLineIntro: … ' lines. Choose the line this part goes on.'\"",
+   "settled_answer": "\"Choose the line this part goes on.\", as the PRD and the master read.",
+   "held_cases": [
+    "PR-D-83"
+   ],
+   "case_actions": [
+    {
+     "key": "PR-D-83",
+     "action": "REMOVE",
+     "why": "Design-version case for the flow-board wording; the master agrees with the PRD."
+    }
+   ]
+  },
+  {
+   "old_n": 146,
+   "new_n": 100,
+   "title": "Button label \"Add to This Vendor Invoice\"",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped.",
+   "settled_answer": null,
+   "held_cases": [],
+   "case_actions": []
+  },
+  {
+   "old_n": 147,
+   "new_n": 101,
+   "title": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master shows a \"Picked\" pill; review item OQ-41 says Received.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-84"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 148,
+   "new_n": 102,
+   "title": "Receive Parts: link name \"+ Vendor charge\" or \"+ Add Vendor Charge\", and where the discount hint shows",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master shows \"+ Add Vendor Charge\" with an info icon.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-85"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 149,
+   "new_n": 103,
+   "title": "Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master history page offers Create Return and Create Credit.",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-86"
+   ],
+   "case_actions": []
+  },
+  {
+   "old_n": 150,
+   "new_n": 104,
+   "title": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
+   "verdict": "KEEP",
+   "check": "h",
+   "keep_reason": "prd_vs_design",
+   "reason": "The PRD and the design of record (master prototype) disagree on behaviour or words; never dropped. The master opens Quick Receive with one blank line (Inventory, quantity 1).",
+   "settled_answer": null,
+   "held_cases": [
+    "PR-D-87"
+   ],
+   "case_actions": []
+  }
+ ]
+}

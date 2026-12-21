@@ -1,28 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Order work-order parts and inventory",
- "title": "Teammate check on the Inventory tab",
- "stem": "Teammate check on the Inventory tab",
+ "story": "Correct preparation and resolve actual commitments, Hold estimates and confirm actual placement, Obtain and share the PO reference",
+ "title": "Stories 3, 4 and 5: actions that overlap in time",
+ "stem": "Stories 3, 4 and 5: actions that overlap in time",
  "options": [
   {
    "k": "a",
-   "t": "The check also applies on the Inventory tab; the example's filters are a separate order.",
+   "t": "(i) the save completes and its toast shows on the page underneath; (ii) Order Details Complete waits until the save finishes, then clears the flag; (iii) the cancel is refused with \"The change could not be saved. Your entries are kept.\" and the dialog shows the new balance.",
    "rec": true,
-   "why": "so an inventory part is not ordered twice."
+   "why": "each keeps what was really saved or received and never cancels received units."
   },
   {
    "k": "b",
-   "t": "The check applies only to Auth To Order.",
+   "t": "Other results (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “While one employee has a radiator, brake pads and filters ticked, another employee orders the radiator.” Why it matters: Filters are Inventory parts and the radiator and brake pads are Auth To Order parts, but ticks clear on a tab switch (S2-R13), so they cannot be ticked together. It is also unclear whether the check covers Inventory parts at all.",
- "where": "PRD v146 S2-E5, S2-R13, S2-R15",
- "waiting": 1,
+ "context": "The PRD does not say what happens when: (i) staff close the New Purchase Order window while Save & Close is still saving (S3-R14); (ii) staff click Order Details Complete while a part in the Add Part window is still saving (S4-R18 only covers unsaved parts); (iii) one user opens Cancel for \"the 4 not yet received\" while another user receives 2 of them, then the first user confirms (S5-N4: \"Cancellation cannot exceed the still-unreceived balance\"). Why it matters: Each needs a stated result for the tester to compare.",
+ "where": "PRD v146 S3-R14, S4-R18, S5-N4",
+ "waiting": 3,
  "n": 27,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
+   "board": "2.1"
+  },
+  {
+   "src": "img/flow9-9-8-tasks-a-placed-po-with-parts-missing-opens-add-part-over-tas.png",
+   "board": "9.8"
+  }
+ ],
  "held_cases": [
-  "PR-S2-08"
+  "PR-S3-52",
+  "PR-S4-29",
+  "PR-S5-18"
  ]
 }

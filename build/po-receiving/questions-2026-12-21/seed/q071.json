@@ -1,39 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Enter vendor and carrier freight on Receive",
- "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
- "stem": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+ "stem": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
  "options": [
   {
    "k": "a",
-   "t": "Hidden.",
+   "t": "Work orders › Order parts is needed (destination rule wins) — the user cannot add the part.",
    "rec": true,
-   "why": "S11-R20 charges the sum of the line shares, and Don't split gives no shares."
+   "why": "S16-R4 is the more specific sentence and S16-R8 says gathering needs grants no new job access."
   },
   {
    "k": "b",
-   "t": "Shown but disabled.",
+   "t": "Vendor and order management › Create & Edit is enough.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Shown and usable (then where does the charge go?).",
+   "t": "Both are needed.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S10-R1 lists the box as \"Vendor Freight Amount, Split evenly or Don't split, and Charge freight to customers\". S11-R1 shows the checkbox \"when staff … split a positive Vendor Freight Amount evenly\". Why it matters: With Don't split the checkbox could be hidden, shown disabled, or unticked automatically.",
- "where": "PRD v146 S10-R1, S11-R1, S11-R20",
+ "context": "S16-R1: \"normal purchase-order actions use Vendor and order management › Create & Edit.\" S16-R4: \"Apply that destination’s existing ordering permission at the active location to add a confirmed original-order omission to a placed PO. Work-order placement and undo use Work orders › Order parts for the relevant PO.\" A user with Vendor and order management › Create & Edit but without Work orders › Order parts meets one rule and not the other when using Add Part on a placed work-order PO. Why it matters: The case needs one expected result: Add Part works, or it cannot be used.",
+ "where": "PRD v146 S16-R1, S16-R4, S16-R8",
  "waiting": 1,
  "n": 71,
- "pictures": [
-  {
-   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
-   "board": "4.1"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S10-09"
+  "PR-S16-16"
  ]
 }

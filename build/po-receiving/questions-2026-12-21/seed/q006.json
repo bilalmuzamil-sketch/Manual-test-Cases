@@ -1,34 +1,34 @@
 {
  "area": "PO and Receiving",
  "story": "Gather and follow parts needs",
- "title": "Kept sort when the sorted column is not on the next tab",
- "stem": "Kept sort when the sorted column is not on the next tab",
+ "title": "Leaving Tasks by reloading or closing the page with unsaved rows",
+ "stem": "Leaving Tasks by reloading or closing the page with unsaved rows",
  "options": [
   {
    "k": "a",
-   "t": "The tab falls back to oldest first, and the kept sort comes back when staff return to a tab that has the column.",
+   "t": "Reload, close and location switch show the browser's own leave warning; leaving then drops the edits.",
    "rec": true,
-   "why": "so the sort staff chose is not lost by looking at another tab."
+   "why": "so edits are not lost silently."
   },
   {
    "k": "b",
-   "t": "The tab falls back to oldest first and the kept sort is dropped.",
+   "t": "They leave without any prompt and drop the edits.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Something else.",
+   "t": "Add a Discard option to the prompt.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “Keep the sort while staff switch between Requested, Auth To Order and Receive.” Why it matters: Margin is only on Requested and PO Created only on Receive. A tester sorting by one of them and switching tabs needs to know which order to expect.",
- "where": "PRD v146 S1-R10",
+ "context": "the PRD says: “Leaving Tasks, switching tabs or choosing Receive while any row is unsaved asks once … Unsaved edits are never kept.” Why it matters: The prompt only offers Keep Editing and Save Changes. Testers need to know whether reloading, closing the browser tab or switching location also prompts, and whether there is a way to leave without saving.",
+ "where": "PRD v146 S1-N1, S1-R52, S1-R53",
  "waiting": 1,
  "n": 6,
  "pictures": [],
  "held_cases": [
-  "PR-S1-49"
+  "PR-S1-105"
  ]
 }

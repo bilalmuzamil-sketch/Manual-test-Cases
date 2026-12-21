@@ -1,28 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
- "stem": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
+ "stem": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
  "options": [
   {
    "k": "a",
-   "t": "X and Cancel are disabled until the save finishes; Try Again is disabled while retrying",
+   "t": "The edit is blocked, with a message (please give the words).",
    "rec": true,
-   "why": "It keeps the receipt from being saved without staff seeing the result."
+   "why": "merging two saved vendor invoices through an edit would also merge payments and history, which no other requirement covers; a block with a clear message is safer."
   },
   {
    "k": "b",
-   "t": "closing is allowed and the save finishes in the background.",
+   "t": "The “Add to vendor invoice …?” question appears and the two invoices are merged.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Blocked for the number, merge question for the vendor.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-N1 \"Retrying must not receive the same units twice.\" The PRD does not say what X or Cancel does while a save is running, or whether Try Again is disabled while a retry runs. Why it matters: a tester can press X during a slow save; the expected result is needed.",
- "where": "PRD v146 S6-N1",
+ "context": "S13-R72: “Changing a saved invoice’s number or vendor to an existing one is blocked.” S13-R61: “Changing the vendor … and the S13-R4 check runs against the new vendor.” (S13-R4 asks to add the receipt.) Why it matters: When staff edit a saved vendor invoice’s number or vendor to one already saved at the location, one sentence says the save is blocked and the other says the add-to-invoice question appears. The message the tester should see is not given.",
+ "where": "PRD v146 S13-R4, S13-R61, S13-R72",
  "waiting": 1,
  "n": 55,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png",
+   "board": "17.2"
+  }
+ ],
  "held_cases": [
-  "PR-S6-62"
+  "PR-S13-18"
  ]
 }

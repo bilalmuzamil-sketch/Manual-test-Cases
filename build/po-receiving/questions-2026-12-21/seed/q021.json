@@ -1,28 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "To be Run On Staging",
- "title": "How long the New pill shows",
- "stem": "How long the New pill shows",
+ "story": "Correct preparation and resolve actual commitments",
+ "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
+ "stem": "Story 5: how a tester sees that a credited sale cannot be credited again",
  "options": [
   {
    "k": "a",
-   "t": "5 working days (Monday to Friday) from release day, in the location's time zone.",
+   "t": "The credit action is not offered for that part on the invoice.",
    "rec": true,
-   "why": "matching the words \"working week\"."
+   "why": "hiding an action that must never succeed avoids a message nobody can act on."
   },
   {
    "k": "b",
-   "t": "7 calendar days.",
+   "t": "It is offered but refused with a message (please give the words).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “A blue New pill shows next to Tasks in the Parts left navigation for one working week from release day.” Why it matters: \"One working week\" could be 5 working days or 7 calendar days, and the time zone is not named.",
- "where": "PRD v146 S1-R41",
+ "context": "S5-N7: \"If the customer was already credited for a part, receiving its replacement doesn't let the same sale be credited again (S5-R24).\" The PRD does not name the screen or the message that stops the second credit. Why it matters: Without the screen and the words, the tester cannot judge pass or fail.",
+ "where": "PRD v146 S5-N7, S5-R24",
  "waiting": 1,
  "n": 21,
  "pictures": [],
  "held_cases": [
-  "PR-S1-139"
+  "PR-S5-62"
  ]
 }

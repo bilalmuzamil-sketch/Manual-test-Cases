@@ -1,39 +1,32 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
- "stem": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+ "story": "PRD S17-R4",
+ "title": "Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)",
+ "stem": "Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)",
  "options": [
   {
    "k": "a",
-   "t": "Receive Parts keeps the saved date silently (as S13-R4 says).",
+   "t": "Only the named reasons exist; other failures show QuickBooks' own message as the reason.",
    "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "Receive Parts shows a message about the different date before adding.",
+   "t": "There is a list of reasons to add to §8.",
    "rec": true,
-   "why": "the receipt keeps the saved date but staff are told, so a typo in either date is noticed; it also lines up with the bulk page’s message."
+   "why": "so every reason a tester can meet is in §8."
   },
   {
    "k": "c",
-   "t": "Receive Parts refuses a different date, as the bulk page does.",
+   "t": "Other failures show a general reason.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S13-R4: “The saved vendor invoice keeps its invoice date” when a receipt is added to it. S6-R25 (bulk page): “dates must match … POs on invoice [number] have different invoice dates. Make them match.” Why it matters: On Receive Parts, a receipt typed with a different Invoice Date is added and its date is not kept, with no message; on the bulk page the same difference is refused. A tester cannot tell whether a silent date change on Receive Parts is right.",
- "where": "PRD v146 S13-R4, S6-R25",
- "waiting": 1,
+ "context": "S17-R4: \"If an intended export fails or required setup is missing, retain the saved receipt and show the vendor invoice in QB Unexported.\" Only two setups are named (freight account, Other Vendor Charges) and one data case (reference already used). Other mappings (parts, tax, vendor not in QuickBooks) are not listed with their reason words. Why it matters: Without the reason words a tester cannot check other failures word for word.",
+ "where": "PRD v146 S17-R4",
+ "waiting": 0,
  "n": 79,
- "pictures": [
-  {
-   "src": "img/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png",
-   "board": "3.4"
-  }
- ],
- "held_cases": [
-  "PR-S13-10"
- ]
+ "pictures": [],
+ "held_cases": []
 }

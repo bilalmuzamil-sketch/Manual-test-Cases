@@ -1,40 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Design — how it looks, Show work-order freight and vendor extras",
- "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
- "stem": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+ "stem": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
  "options": [
   {
    "k": "a",
-   "t": "Create Credit on the vendor invoice with a freight amount; Mark Reviewed sits on the work order's flag.",
+   "t": "Every receipt whose vendor invoice is held or cannot be sent to Accounting Hub.",
    "rec": true,
-   "why": "matching design board 4.6, once confirmed in the PRD."
+   "why": "The words \"accounting completion\" fit every case where the vendor invoice did not post, and staff then always know to look."
   },
   {
    "k": "b",
-   "t": "Other (please say).",
+   "t": "Only the account holds and a failed send.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Only a failed send to Accounting Hub.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S11-R20: \"a vendor credit for freight takes the credited amount off it\". S11-R17 shows Needs Freight Review \"on the supplier credit on Returns › Credits and on the original vendor invoice's page\" and gives Mark Reviewed to staff who can edit the job, but neither says how a freight-only credit is entered, nor where on the work order the flag and Mark Reviewed are. Why it matters: The setup step and the button to click cannot be written without it.",
- "where": "PRD v146 S11-R17, S11-R20",
- "waiting": 4,
+ "context": "S18-R7: \"“Receipt saved. Accounting completion still needs attention.” Keep the saved receipt and outstanding financial state visible.\" It does not say which states show it: any hold from S13-R23 (for example Line cost missing), only the account holds (Freight account needed, Vendor charges account needed), or a failed send to Accounting Hub. Why it matters: A tester needs a trigger to see the message, and must know when the plain \"Receipt saved\" shows instead.",
+ "where": "PRD v146 S13-R23, S18-R7",
+ "waiting": 1,
  "n": 75,
- "pictures": [
-  {
-   "src": "img/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
-   "board": "14.3"
-  },
-  {
-   "src": "img/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
-   "board": "4.6"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S11-08",
-  "PR-S11-41",
-  "PR-S11-42",
-  "PR-D-78"
+  "PR-S18-03"
  ]
 }

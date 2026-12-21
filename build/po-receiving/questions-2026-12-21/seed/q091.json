@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
- "stem": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+ "story": "Design — how it looks",
+ "title": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+ "stem": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
  "options": [
   {
    "k": "a",
-   "t": "\"This part number already exists.\" still shows, with no tooltip naming the part.",
+   "t": "Keep a heading, written \"Receive Parts\".",
    "rec": true,
-   "why": "blocks the link without exposing a part the user can't see."
+   "why": "Title Case matches the window title and the rest of ShopView's labels."
   },
   {
    "k": "b",
-   "t": "The same text with a tooltip that does not name the part (please give the words).",
+   "t": "Keep it as drawn, \"Receive parts\".",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No heading.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD says to \"show the permitted conflicting part\" with the tooltip \"Already used by: [part].\" It does not say what shows when the user is not permitted to see that part. Why it matters: The negative case needs a stated result for a user who may not see the other part, so nothing hidden is shown.",
- "where": "PRD v146 S14-R8, S14-R9",
+ "context": "The design shows: Receive Parts, Quick Receive and the work-order receive window head the parts table with \"Receive parts\" (small p); the master's code also has a label \"Total cost\" (small c). The PRD says: The PRD does not mention a section heading; every other label in this feature is in Title Case (\"Receive Parts\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 91,
  "pictures": [
   {
-   "src": "img/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png",
-   "board": "12.5"
+   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "board": "3.1"
   }
  ],
  "held_cases": [
-  "PR-S14-31"
+  "PR-D-70"
  ]
 }

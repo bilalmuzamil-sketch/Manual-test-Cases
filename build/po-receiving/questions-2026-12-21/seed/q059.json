@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S6-R47",
- "title": "Wording of the Quick Receive History entry (Story 6)",
- "stem": "Wording of the Quick Receive History entry (Story 6)",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+ "stem": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
  "options": [
   {
    "k": "a",
-   "t": "\"Created by Quick Receive\" with the user and time",
-   "rec": true,
+   "t": "S13-R66 is in this release; SV-11665 ships first.",
+   "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "other words.",
+   "t": "S13-R66 is tested only once SV-11665 is released (cases wait).",
+   "rec": true,
+   "why": "the cases stay drafted and run as soon as Internal Work Orders reach the build."
+  },
+  {
+   "k": "c",
+   "t": "S13-R66 is removed from this release.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R47 \"its History records that Quick Receive created it.\" The words are not given. Why it matters: Testers compare the History entry word for word; without the words they can only check that some entry exists.",
- "where": "PRD v146 S6-R47",
- "waiting": 0,
+ "context": "S13-R66 covers deleting or crediting a vendor invoice on a closed Internal or No Charge work order and depends on Internal Work Orders (SV-11665). Why it matters: SV-11665 is not released, so a tester cannot create a closed Internal work order on the build.",
+ "where": "PRD v146 S13-R66",
+ "waiting": 1,
  "n": 59,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png",
+   "board": "17.15"
+  }
+ ],
+ "held_cases": [
+  "PR-S13-130"
+ ]
 }

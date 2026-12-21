@@ -1,28 +1,29 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Where saving returns after a PO's final receipt (Story 6)",
- "stem": "Where saving returns after a PO's final receipt (Story 6)",
+ "story": "Price parts at receipt and complete missing costs",
+ "title": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
+ "stem": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
  "options": [
   {
    "k": "a",
-   "t": "S6-R10 applies: the final receipt opens Vendor Invoices searched by the PO number (staff without access return to PO detail)",
+   "t": "Here is the list of reports and screens in scope, with their column names (please write them in the note).",
    "rec": true,
-   "why": "S6-R10 is the more specific rule and names this exact case."
+   "why": "list of report names; we write one case per named report with the $200.00 revenue / $120.00 cost example."
   },
   {
    "k": "b",
-   "t": "S6-R25 applies: always back to PO detail.",
+   "t": "Something else (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R25 says \"Saving or closing it returns staff to that page, for example the work order, or Tasks.\" S6-R10 says \"After its final receipt, open Vendor Invoices searched by that PO’s number, with all linked vendor invoices.\" Why it matters: after a PO's last receipt from PO detail the tester needs one expected page.",
- "where": "PRD v146 S6-R10, S6-R25",
- "waiting": 1,
+ "context": "S9-R8, S9-R14 and S9-E4 say \"existing affected cost/profit reports\" show Cost Pending; S9-R3 says \"Job cost, part cost and margin reports include no vendor freight\" and S11-R21 says reports count the Freight line \"where they count fees today\". No report is named. Why it matters: A tester needs the report names to open and the column where Cost Pending appears.",
+ "where": "PRD v146 S11-R21, S9-E4, S9-R14, S9-R3, S9-R8",
+ "waiting": 2,
  "n": 48,
  "pictures": [],
  "held_cases": [
-  "PR-S6-31"
+  "PR-S9-55",
+  "PR-S9-56"
  ]
 }

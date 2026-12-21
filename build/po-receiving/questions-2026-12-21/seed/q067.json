@@ -1,26 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S10-R6",
- "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
- "stem": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
+ "story": "Find POs and trace purchasing history",
+ "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+ "stem": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
  "options": [
   {
    "k": "a",
-   "t": "The order the parts were added to their PO, across POs by PO number.",
-   "rec": false,
-   "why": ""
+   "t": "Nothing new on the list; receipts and vendor invoices are reached from the PO (detail and History).",
+   "rec": true,
+   "why": "keeps today's columns as stated."
   },
   {
    "k": "b",
-   "t": "The order shown on screen in Receive Parts.",
-   "rec": true,
-   "why": "The tester can see it on the screen they are checking."
+   "t": "A new column or a tooltip (please name it).",
+   "rec": false,
+   "why": ""
   }
  ],
- "context": "S10-R6 gives the extra cent to \"the first line in the receiving table's order (the order parts were added)\". From Tasks › Receive, lines from several POs and work orders appear together; \"added\" could mean added to the PO, to the work order, or ticked. Why it matters: A tester must know which line takes the cent. Our cases open Receive from one PO so both readings agree.",
- "where": "PRD v146 S10-R6",
- "waiting": 0,
+ "context": "\"The Purchase Orders list shows open POs, with their related receipts, vendor invoices and current operational issues where permitted. It keeps today’s columns.\" Why it matters: A tester has to know where on the Purchase Orders list (or elsewhere) the receipts and vendor invoices should show.",
+ "where": "PRD v146 S15-R2",
+ "waiting": 1,
  "n": 67,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
+   "board": "9.1"
+  }
+ ],
+ "held_cases": [
+  "PR-S15-06"
+ ]
 }

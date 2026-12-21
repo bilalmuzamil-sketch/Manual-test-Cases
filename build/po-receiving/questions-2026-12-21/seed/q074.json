@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Price parts at receipt and complete missing costs",
- "title": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
- "stem": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
+ "story": "Keep QuickBooks bills complete and recoverable",
+ "title": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+ "stem": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
  "options": [
   {
    "k": "a",
-   "t": "Avg Cost is worked out again as if the blank units had been received at the entered cost, counting only units still in stock.",
+   "t": "A suffix such as \"-2\" replaces the last characters so it stays 21 characters; shown as \"QuickBooks reference\" on the vendor invoice.",
    "rec": true,
-   "why": "It matches \"units still in stock are recalculated\"; with nothing used, $8.80."
+   "why": "with the reference shown on the vendor invoice as \"QuickBooks reference\", because S17-R1 already shows it there."
   },
   {
    "k": "b",
-   "t": "Another method (please give a worked example).",
+   "t": "The first characters are dropped further.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Staff type a reference before Retry.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S9-R32: \"Stock received with a blank cost goes into Avg Cost at $0.00, as today. When the cost is entered, the Avg Cost of units still in stock is recalculated, and units already used keep $0.00.\" With 6 on hand at $8.00 plus 4 received blank (Avg Cost $4.80), entering $10.00 later could give $8.80 ((6 × $8.00 + 4 × $10.00) ÷ 10) or another figure once some of the 10 were used. Why it matters: The expected Avg Cost must be exact to the cent.",
- "where": "PRD v146 S9-R32",
+ "context": "S17-R1: \"If that shortened reference is already used … show the vendor invoice in QB Unexported … and generate a distinct shortened reference on retry.\" How the new reference is made, and where staff see it, is not stated. Why it matters: The tester must check the reference in QuickBooks and on the vendor invoice after Retry.",
+ "where": "PRD v146 S17-R1",
  "waiting": 1,
  "n": 74,
  "pictures": [
   {
-   "src": "img/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png",
-   "board": "17.20"
+   "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
+   "board": "16.12"
   }
  ],
  "held_cases": [
-  "PR-S9-21"
+  "PR-S17-05"
  ]
 }

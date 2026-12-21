@@ -1,45 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Find POs and trace purchasing history, Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
- "stem": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
+ "story": "Design — how it looks",
+ "title": "Settings › Work Orders: name of the numbering switch",
+ "stem": "Settings › Work Orders: name of the numbering switch",
  "options": [
   {
    "k": "a",
-   "t": "The same in-place edit with a row Save button, as on Tasks.",
+   "t": "\"Alternate purchase order numbering\" (PRD and boards 2.4, 19.11).",
    "rec": true,
-   "why": "matches S1-R21/S1-R43, which the PRD says S14-R1 follows."
+   "why": "It matches the PRD and the board drawn for this setting, and today's switches above it are noun phrases too."
   },
   {
    "k": "b",
-   "t": "The change saves when the field loses focus or Enter is pressed.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Another control (please name it).",
+   "t": "\"Use alternate PO numbering\" (master).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD says staff edit the part number \"on PO detail\" and pick \"a different part for an inventory line\" in its Part Number cell. Tasks rows have a row Save (S1-R21) and Receive Parts saves with the receipt, but PO detail's save control is not named. Why it matters: the tester needs the button or action that saves the change on PO detail.",
- "where": "PRD v146 S1-R21, S1-R43, S14-R1, S15-R3",
- "waiting": 3,
+ "context": "The design shows: The master and boards 19.1 to 19.10 and 19.12 label it \"Use alternate PO numbering\"; boards 2.4 and 19.11 say \"Alternate purchase order numbering\". The PRD says: The PRD names it \"Alternate purchase order numbering\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
  "n": 89,
  "pictures": [
   {
-   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
-   "board": "9.2"
-  },
-  {
-   "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png",
-   "board": "9.3"
+   "src": "img/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png",
+   "board": "19.12"
   }
  ],
  "held_cases": [
-  "PR-S14-03",
-  "PR-S14-12",
-  "PR-S15-08"
+  "PR-D-68"
  ]
 }

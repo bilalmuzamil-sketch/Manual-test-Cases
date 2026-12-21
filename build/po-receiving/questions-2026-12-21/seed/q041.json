@@ -1,39 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "Hold estimates and confirm actual placement",
- "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
- "stem": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+ "story": "Show work-order freight and vendor extras",
+ "title": "Story 11 — A job whose freight share is $0.00",
+ "stem": "Story 11 — A job whose freight share is $0.00",
  "options": [
   {
    "k": "a",
-   "t": "The Draft line shows read-only and is not saved, like a line the user cannot receive (S16-R20).",
+   "t": "No Freight line when the job's share is $0.00.",
    "rec": true,
-   "why": "it matches the read-only rule S16-R20 already gives."
+   "why": "A $0.00 line charges nothing and could not be edited back to $0.00 under S11-R25."
   },
   {
    "k": "b",
-   "t": "The Draft line is not listed.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Other.",
+   "t": "A $0.00 Freight line is added.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S4-R9: staff \"with the destination's ordering permission (S16-R4) and the line's receiving permission (S16-R20) can confirm the order and receive the actual quantities together\". It does not say what a user who can receive the line but has no ordering permission sees for a Draft line in Receive Parts. Why it matters: The negative case needs a stated outcome.",
- "where": "PRD v146 S16-R20, S16-R4, S4-R9",
+ "context": "S11-R20: saving with Charge freight to customers ticked \"adds a Freight line to each covered, editable work order or part sale. The line equals the sum of that job's line shares\". S11-R25 refuses a Freight amount of $0.00 or less in Edit Freight. With $0.01 over three jobs, two jobs have a $0.00 share. Why it matters: It is unclear whether those jobs get a $0.00 Freight line (which Edit Freight could never save) or none.",
+ "where": "PRD v146 S11-R20, S11-R25",
  "waiting": 1,
  "n": 41,
  "pictures": [
   {
-   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
-   "board": "9.2"
+   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
+   "board": "4.2"
   }
  ],
  "held_cases": [
-  "PR-S4-11"
+  "PR-S11-09"
  ]
 }

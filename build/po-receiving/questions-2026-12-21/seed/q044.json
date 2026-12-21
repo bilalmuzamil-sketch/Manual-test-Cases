@@ -1,32 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S3-R14, S3-R20, S4-R16",
- "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
- "stem": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
+ "stem": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
  "options": [
   {
    "k": "a",
-   "t": "Yes: no error and no change.",
+   "t": "The carrier invoice stays; it is its own vendor invoice.",
    "rec": true,
-   "why": "it is today's behaviour on other ShopView forms and matches S3-R14 (\"Cancel returns to the modal with the entries kept\")."
+   "why": "S10-R4 says a carrier invoice is not linked to the receipt, and it was already saved."
   },
   {
    "k": "b",
-   "t": "Saving with nothing changed is blocked (please give the words).",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Other.",
+   "t": "It is removed with the cancelled receipt.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD does not say what happens when staff save with nothing changed: a reopened Draft saved again (S3-R20), the Add Part window saved with no new part (S4-R16), or the numbering switch turned on and back off. Why it matters: Our cases expect \"no error, nothing changes, the Draft keeps its number\"; please confirm.",
- "where": "PRD v146 S3-R14, S3-R20, S4-R16",
- "waiting": 0,
+ "context": "S10-R3: \"Save Carrier Invoice and Cancel both return staff to the same open parts receipt with all entries intact.\" It does not say whether a carrier invoice already saved stays when staff then cancel the parts receipt. Why it matters: The tester must judge whether a carrier payable exists after Cancel.",
+ "where": "PRD v146 S10-R3, S10-R4",
+ "waiting": 1,
  "n": 44,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png",
+   "board": "5.1"
+  }
+ ],
+ "held_cases": [
+  "PR-S10-39"
+ ]
 }

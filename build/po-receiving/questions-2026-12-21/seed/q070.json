@@ -1,39 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Show work-order freight and vendor extras",
- "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
- "stem": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+ "stem": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
  "options": [
   {
    "k": "a",
-   "t": "Only invoiced or paid jobs are skipped; a Complete one gets the line.",
+   "t": "\"Release\" means clearing a hold on the vendor invoice (for example Confirm Correction, Confirm Separate Documents, Correct Printed Total) — the same freight and financial checks apply to whoever clears it.",
    "rec": true,
-   "why": "It matches the only message the PRD gives."
+   "why": "Clearing a hold is the only staff action between save and retry that changes money, so it is the one a missing permission must stop."
   },
   {
    "k": "b",
-   "t": "Any job that can't be edited is skipped with the same message.",
+   "t": "It means the moment a held vendor invoice posts or exports once its holds clear (no person acts).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Skipped with a different message (please give it).",
+   "t": "The word is not meant to apply; only save and retry are meant.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S11-R20 adds a Freight line to each \"covered, editable\" job and shows \"Freight not added to [job]: it’s invoiced.\" for one that can't be edited. A Complete work order that is not invoiced, or a closed one, may also not be editable. Why it matters: It is unclear whether those jobs get the line, and which message shows if not.",
- "where": "PRD v146 S11-R20",
+ "context": "S16-R9: \"Apply existing financial and document permissions to freight allocation, a separate carrier payable and customer sell-price changes … Enforce the same checks on save, release and retry.\" No screen or button in the PRD is called \"release\" for a vendor invoice or a receipt. Why it matters: A tester has to do the \"release\" step with a user who lacks the right, and see it refused. Without knowing which action it is, the case cannot be written.",
+ "where": "PRD v146 S16-R9",
  "waiting": 1,
  "n": 70,
- "pictures": [
-  {
-   "src": "img/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png",
-   "board": "4.3"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S11-07"
+  "PR-S16-21"
  ]
 }

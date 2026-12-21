@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S15-R19, S15-R23",
- "title": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
- "stem": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
+ "story": "Design — how it looks",
+ "title": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+ "stem": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
  "options": [
   {
    "k": "a",
-   "t": "No row menu in these two lists has Audit Log today; History goes where Audit Log would be if one is added.",
+   "t": "Keep the tooltip, worded to match the dash (\"A dash until the part is ordered.\").",
    "rec": true,
-   "why": ""
+   "why": "The help text should describe what the user actually sees in the cell."
   },
   {
    "k": "b",
-   "t": "Some rows have Audit Log (please say which).",
+   "t": "Keep the tooltip as drawn.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No header tooltip.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"the row’s ⋮ menu offers History, after Audit Log where both apply\". The Purchase Orders Audit Log is in the list-level ⋮ (S15-R23), not a row. Why it matters: A tester checking the order of the row menu items needs to know which rows have Audit Log.",
- "where": "PRD v146 S15-R19, S15-R23",
- "waiting": 0,
+ "context": "The design shows: The PO column header's tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\" while the cells show a dash. The PRD says: The PRD says the PO column shows the part's PO number once it has one, and a dash before that. It has no header tooltip. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
  "n": 99,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/main-tasks-requested-1440.png",
+   "board": "main-tasks-requested"
+  }
+ ],
+ "held_cases": [
+  "PR-D-81"
+ ]
 }

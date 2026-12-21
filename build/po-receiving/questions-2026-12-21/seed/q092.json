@@ -1,26 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S14-R6",
- "title": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
- "stem": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
+ "story": "Design — how it looks",
+ "title": "Receive Parts: Destination and PO columns",
+ "stem": "Receive Parts: Destination and PO columns",
  "options": [
   {
-   "k": "a",
-   "t": "Save Link failure: the confirmation stays open with a message and a Try Again button, as other saves in this PRD do; Add Number is disabled while the field is empty; removing an alternate is out of this release.",
+   "k": "b",
+   "t": "Follow the design: Destination and PO columns.",
    "rec": true,
-   "why": "follows the PRD's own failure pattern."
+   "why": "The design change is newer and gives the description more room; if you choose B, please update the PRD so the cases can follow it."
   },
   {
-   "k": "b",
-   "t": "Other behaviour (please give the words).",
+   "k": "a",
+   "t": "Follow the PRD: a line under the description, no Destination or PO column.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "No message is defined if Save Link fails to save. The PRD also does not say what happens when \"Add Number\" is clicked with the field empty, or whether a saved alternate number can be removed again. Why it matters: Every saving action needs a failure case with exact words, and a way back for every one-way change.",
- "where": "PRD v146 S14-R6",
- "waiting": 0,
+ "context": "The design shows: The parts table has its own Destination and PO columns (caption z25: \"Part Number, Description, Destination and PO in their own columns\"). The PRD says: The PRD lists the columns Part Number, Description, Cost, Sell, Qty Ordered, Qty Received and Total, and says \"under each part's description, a line shows its destination and po\" and \"there is no destination column\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
  "n": 92,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "board": "3.1"
+  }
+ ],
+ "held_cases": [
+  "PR-D-71"
+ ]
 }

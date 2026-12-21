@@ -1,28 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "Does a Quoted part go back to Requested when its sell price is cleared?",
- "stem": "Does a Quoted part go back to Requested when its sell price is cleared?",
+ "story": "Hold estimates and confirm actual placement",
+ "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+ "stem": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
  "options": [
   {
    "k": "a",
-   "t": "Yes, it becomes Requested and shows on the Requested tab again.",
+   "t": "The Draft line shows read-only and is not saved, like a line the user cannot receive (S16-R20).",
    "rec": true,
-   "why": "because the status follows the part's details."
+   "why": "it matches the read-only rule S16-R20 already gives."
   },
   {
    "k": "b",
-   "t": "No, once Quoted it stays Quoted.",
+   "t": "The Draft line is not listed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “A part is Quoted once it has a description, a quantity and a sell price. … Until then the part is Requested.” Why it matters: Quoting is shown one way only. Testers need to know whether clearing the sell price on the work order puts the part back on Requested.",
- "where": "PRD v146 S1-R17",
+ "context": "S4-R9: staff \"with the destination's ordering permission (S16-R4) and the line's receiving permission (S16-R20) can confirm the order and receive the actual quantities together\". It does not say what a user who can receive the line but has no ordering permission sees for a Draft line in Receive Parts. Why it matters: The negative case needs a stated outcome.",
+ "where": "PRD v146 S16-R20, S16-R4, S4-R9",
  "waiting": 1,
  "n": 22,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
+   "board": "9.2"
+  }
+ ],
  "held_cases": [
-  "PR-S1-140"
+  "PR-S4-11"
  ]
 }

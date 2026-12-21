@@ -1,30 +1,24 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S2-R29, S4-R14",
- "title": "Story 4: a way back after Order Details Complete",
- "stem": "Story 4: a way back after Order Details Complete",
+ "story": "PRD S10-R6",
+ "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
+ "stem": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
  "options": [
   {
    "k": "a",
-   "t": "There is no way back: a forgotten part is added as a later purchase (Draft line, then Order).",
-   "rec": true,
-   "why": "it follows S2-R29 and keeps the confirmed order time honest."
+   "t": "The order the parts were added to their PO, across POs by PO number.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "Staff can reopen the original order's details (please name the control).",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Other.",
-   "rec": false,
-   "why": ""
+   "t": "The order shown on screen in Receive Parts.",
+   "rec": true,
+   "why": "The tester can see it on the screen they are checking."
   }
  ],
- "context": "S4-R14: \"clear it [Parts Missing] only when staff complete and save that original order's details with Order Details Complete\". No requirement says how staff go back after Order Details Complete was clicked before every phoned-in part was entered. S2-R29 says a part added afterwards \"is a later purchase\". Why it matters: Our zero-leak check needs a way back for every one-way change, or a confirmed \"none\".",
- "where": "PRD v146 S2-R29, S4-R14",
+ "context": "S10-R6 gives the extra cent to \"the first line in the receiving table's order (the order parts were added)\". From Tasks › Receive, lines from several POs and work orders appear together; \"added\" could mean added to the PO, to the work order, or ticked. Why it matters: A tester must know which line takes the cent. Our cases open Receive from one PO so both readings agree.",
+ "where": "PRD v146 S10-R6",
  "waiting": 0,
  "n": 42,
  "pictures": [],

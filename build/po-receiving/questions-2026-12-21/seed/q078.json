@@ -1,39 +1,34 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "Where the old Accept Delivery address is found (S13-R51)",
- "stem": "Where the old Accept Delivery address is found (S13-R51)",
+ "story": "Expose truthful vendor invoice line destinations",
+ "title": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
+ "stem": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
  "options": [
   {
    "k": "a",
-   "t": "The address is the old Accept Delivery link from a purchase order (please give its form, e.g. the path), and it opens Receive Parts for that PO.",
+   "t": "The vendor invoice page in ShopView when its lines cannot load.",
    "rec": true,
-   "why": "with the address form written into the PRD: it is the only answer that lets a tester confirm old links still land on Receive Parts."
+   "why": "; it is the only screen that shows line destinations to staff."
   },
   {
    "k": "b",
-   "t": "Only saved bookmarks are affected; a tester needs a bookmark made before release (a staging-only check).",
+   "t": "The Vendor Invoices list.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "The address is not reachable by staff, so no manual check is needed.",
+   "t": "Only an API error, with no ShopView message (then the Try Again words are not for ShopView).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "“The older Accept Delivery screen is retired at release. Its address opens the same receive screen (S6-R25).” Why it matters: The PRD does not say what that address is or where a tester finds it (an old link, a bookmark, an email). Without it a tester cannot run the check.",
- "where": "PRD v146 S13-R51, S6-R25",
+ "context": "S19-R7: \"“Vendor invoice information could not be loaded.” shows with a Try Again button.\" Story 19 is about the Open API, but a Try Again button is a ShopView screen element. No screen is named. Why it matters: A tester needs to know which ShopView page to open and how the failure would appear.",
+ "where": "PRD v146 S19-R7",
  "waiting": 1,
  "n": 78,
- "pictures": [
-  {
-   "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
-   "board": "3.1"
-  }
- ],
+ "pictures": [],
  "held_cases": [
-  "PR-S13-06"
+  "PR-S19-11"
  ]
 }

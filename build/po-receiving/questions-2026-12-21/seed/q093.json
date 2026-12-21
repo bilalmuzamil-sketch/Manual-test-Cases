@@ -1,26 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S14-N3, S14-R11",
- "title": "Story 14, S14-N3 and S14-R11: which number does the duplicate message name?",
- "stem": "Story 14, S14-N3 and S14-R11: which number does the duplicate message name?",
+ "story": "Design — how it looks",
+ "title": "Tasks Receive tab: where Status sits, and the narrow Qty column",
+ "stem": "Tasks Receive tab: where Status sits, and the narrow Qty column",
  "options": [
   {
    "k": "a",
-   "t": "The number as the user typed it, as today.",
+   "t": "Follow the PRD: PO right after Vendor; Status after PO Created.",
    "rec": true,
-   "why": "today's behaviour, which the PRD keeps."
+   "why": "It keeps PO in the same place on every tab; please also confirm the Qty width is acceptable for 3-digit quantities."
   },
   {
    "k": "b",
-   "t": "The saved number it matched.",
+   "t": "Follow the design: Status between Vendor and PO.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"33234 already exists at this location.\" When the typed number only matches after ignoring case, spaces, hyphens or asterisks (for instance typing \"ab12\" when \"AB12\" exists), the message could name the typed number or the saved one. Why it matters: Testers compare the message word for word, so they need to know which number it names.",
- "where": "PRD v146 S14-N3, S14-R11",
- "waiting": 0,
+ "context": "The design shows: The Receive tab shows Vendor, Status, PO, PO Created. The Qty column is about 40 pixels wide at 1440 and 1536. The PRD says: The PRD says every Tasks tab has a PO column right after Vendor, and that every Tasks table shows all its columns. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
  "n": 93,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/main-tasks-receive-1440.png",
+   "board": "main-tasks-receive-1"
+  }
+ ],
+ "held_cases": [
+  "PR-D-72"
+ ]
 }

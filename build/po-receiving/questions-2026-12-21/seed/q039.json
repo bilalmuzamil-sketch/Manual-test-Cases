@@ -1,39 +1,59 @@
 {
  "area": "PO and Receiving",
- "story": "Correct preparation and resolve actual commitments",
- "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
- "stem": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+ "story": "Price parts at receipt and complete missing costs, What must not change",
+ "title": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+ "stem": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
  "options": [
   {
    "k": "a",
-   "t": "The part goes back on the job's PO as a new line, as approval does with the setting off (S4-R1).",
-   "rec": true,
-   "why": "with the setting off, approval \"creates or reuses the job's PO even if the vendor is blank\" (S4-R1), so a part on the Receive tab normally has a PO line."
+   "t": "This feature reaches production first: test the margin rule, the kept typed price, the S9-R20 fixed-price rules and the longer notice as written.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "The part is on no PO until it is received.",
+   "t": "The later pricing release reaches production before or with this feature: testers expect the first-cost price and the shorter notice, and these cases are rewritten to it.",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Other.",
-   "rec": false,
-   "why": ""
+   "t": "Something else (please say which rules stay, or give the release order).",
+   "rec": true,
+   "why": "please give the release order (or the rules that stay): the PRD names a later pricing release, so only the order decides which expected results apply, and we release the held cases the same day."
   }
  ],
- "context": "With Require Ordering Parts off, S5-R25 / S5-R14 / S5-R16 send a part \"to the Receive tab\" instead of Auth To Order (S1-R15). S5-R16 says the undone line \"stays on the PO as Draft\"; S5-R25 says the item is removed from the PO. It is not stated whether, after Remove Item or Delete PO with the setting off, the part on the Receive tab is on a PO line again (Draft, or a new line on the job's PO) or on no PO. Why it matters: The tester has to know what the PO and the Receive row should show afterwards.",
- "where": "PRD v146 S1-R15, S4-R1, S5-R14, S5-R16, S5-R25",
- "waiting": 1,
+ "context": "S9-R1, S9-R2 and the section 8 notice for S9-R1 keep today's rules until a later pricing release that the PRD names: a new cost keeps the line's own margin (new cost × current price ÷ previous cost), a price typed before the part had a cost is kept when its first cost arrives, and the notice reads \"Updating the cost also updates the sell price to keep the margin.\" Your December 10 decision (review note R23, OP-1) moves receipts to the first-cost price and the shorter notice \"Updating the cost also updates the sell price.\" from that later release onward. The development code we compared already prices the newer way. Which of the two releases reaches production first is not stated. Why it matters: The expected results differ: a $60.00 cost / $90.00 price part received at $66.00 reads $99.00 under the margin rule; a typed $85.00 price is kept when the first cost is $50.00; and the notice words differ. A tester cannot tell on the day which set applies.",
+ "where": "PRD v146 S9-R1, S9-R2, S9-R20",
+ "waiting": 17,
  "n": 39,
  "pictures": [
   {
-   "src": "img/flow8-8-10-remove-this-item-from-the-po-confirmation.png",
-   "board": "8.10"
+   "src": "img/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
+   "board": "17.10"
+  },
+  {
+   "src": "img/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png",
+   "board": "5.7"
   }
  ],
  "held_cases": [
-  "PR-S5-63"
+  "PR-INV-043",
+  "PR-INV-043-2",
+  "PR-S9-01",
+  "PR-S9-02",
+  "PR-S9-03",
+  "PR-S9-04",
+  "PR-S9-05",
+  "PR-S9-06",
+  "PR-S9-07",
+  "PR-S9-08",
+  "PR-S9-09",
+  "PR-S9-10",
+  "PR-S9-11",
+  "PR-S9-12",
+  "PR-S9-30",
+  "PR-S9-34",
+  "PR-S9-60"
  ]
 }

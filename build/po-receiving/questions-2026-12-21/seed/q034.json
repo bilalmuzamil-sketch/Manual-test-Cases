@@ -1,32 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S1-R25, S4-R15",
- "title": "Ordering a part with no vendor: work order vs Tasks",
- "stem": "Ordering a part with no vendor: work order vs Tasks",
+ "story": "Receive actual quantities in one flow",
+ "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+ "stem": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "Intended: Tasks needs a vendor, the work order keeps today's behaviour.",
+   "t": "X and Cancel are disabled until the save finishes; Try Again is disabled while retrying",
    "rec": true,
-   "why": "which is what both requirements say."
+   "why": "It keeps the receipt from being saved without staff seeing the result."
   },
   {
    "k": "b",
-   "t": "Tasks should also allow it.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "The work order should also block it.",
+   "t": "closing is allowed and the save finishes in the background.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “S1-R25: Order is disabled for a ticked part with Vendor Missing … S4-R15: A part with no vendor can be ordered, as today, and staff choose its vendor in Receive” Why it matters: The same part can be ordered without a vendor on the work order but not on Tasks. Cases follow the PRD as written and are not held; please confirm the difference is intended.",
- "where": "PRD v146 S1-R25, S4-R15",
- "waiting": 0,
+ "context": "S6-N1 \"Retrying must not receive the same units twice.\" The PRD does not say what X or Cancel does while a save is running, or whether Try Again is disabled while a retry runs. Why it matters: a tester can press X during a slow save; the expected result is needed.",
+ "where": "PRD v146 S6-N1",
+ "waiting": 1,
  "n": 34,
  "pictures": [],
- "held_cases": []
+ "held_cases": [
+  "PR-S6-62"
+ ]
 }

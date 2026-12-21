@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Price parts at receipt and complete missing costs",
- "title": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
- "stem": "Story 9 / 11 — A no-charge line's freight share on a billable work order",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+ "stem": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
  "options": [
   {
    "k": "a",
-   "t": "$10.00: the no-charge line's share is left out.",
+   "t": "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\"",
    "rec": true,
-   "why": "It is the plain reading of S9-R21."
+   "why": "the same shape as the freight message, added to §8."
   },
   {
    "k": "b",
-   "t": "$20.00: all the job's shares count.",
+   "t": "The same freight message.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No message; Retry is disabled until mapped.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S9-R21: \"S9-R1, S9-R2 and Story 11's customer freight don't apply to … a no-charge line on a billable work order\". S11-R20: the Freight line \"equals the sum of that job's line shares\". Why it matters: With $20.00 over a billable line and a no-charge line, the Freight line could read $10.00 or $20.00.",
- "where": "PRD v146 S11-R20, S9-R1, S9-R2, S9-R21",
+ "context": "S18-R12 gives a message for Retry before the freight account is mapped: \"Freight Account Needed. Set the freight account in Administration › Integrations › QuickBooks, then Retry.\" S18-R15 says only \"Retry exports it once the account is mapped, as S18-R12 does for freight\" and gives no message for Retry before mapping. Why it matters: Rule of no silent failure: the tester needs the exact words.",
+ "where": "PRD v146 S18-R12, S18-R15",
  "waiting": 1,
  "n": 77,
  "pictures": [
   {
-   "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
-   "board": "4.2"
+   "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
+   "board": "16.12"
   }
  ],
  "held_cases": [
-  "PR-S9-36"
+  "PR-S18-17"
  ]
 }

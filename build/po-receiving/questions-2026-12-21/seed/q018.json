@@ -1,28 +1,44 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "Which name the Assignee chip shows first",
- "stem": "Which name the Assignee chip shows first",
+ "story": "Obtain and share the PO reference",
+ "title": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
+ "stem": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
  "options": [
   {
    "k": "a",
-   "t": "The first name ticked.",
+   "t": "The new or reserved PO always becomes / joins the work order's one PO; the reserved Draft is removed and no longer listed anywhere except history/Audit Log.",
    "rec": true,
-   "why": "which matches the words \"first choice\"."
+   "why": "for both parts. Reason: it keeps \"one PO per work order\" true and avoids an empty Draft that staff did not create on purpose; \"the reserved number is released\" reads as the reserved PO going away."
   },
   {
    "k": "b",
-   "t": "The first ticked name in the menu's order.",
+   "t": "The reserved Draft stays as an empty Draft (listed in Drafts as \"Parts Missing\") until staff discard it.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “the Assignee chip reads “Assignee: [first choice]”, adding “, +[N]” for more.” Why it matters: \"First choice\" could be the first name ticked or the first in the menu's order.",
- "where": "PRD v146 S1-R57",
- "waiting": 1,
+ "context": "S3-R2: \"Use one PO per work order … except as S3-R17 and S15-R22 allow.\" S3-R17 covers a part put on a reserved PO that is still Draft: \"the reserved PO becomes that destination's PO only if the destination has no PO … Otherwise the part goes on the destination's existing PO. Either way the reserved number is released and never reused.\" Two points are not stated: (a) a new PO saved with Save & Close whose part line has a work order as its Destination (S3-R21/S3-R22) — does that PO take the work order's number (as S3-R17 does for a reserved Draft), or does the line go on the work order's existing PO? (b) when the part goes on the job's existing PO, what happens to the reserved Draft PO itself (now without that part)? Why it matters: The tester has to know which PO number to look for after saving, and whether the reserved Draft should still be listed in Drafts.",
+ "where": "PRD v146 S15-R22, S3-R17, S3-R2, S3-R21, S3-R22",
+ "waiting": 2,
  "n": 18,
- "pictures": [],
+ "pictures": [
+  {
+   "src": "img/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png",
+   "board": "2.10"
+  },
+  {
+   "src": "img/flow2-2-3-saved-as-a-draft-details-added-later.png",
+   "board": "2.3"
+  }
+ ],
  "held_cases": [
-  "PR-S1-129"
+  "PR-S3-11",
+  "PR-S3-45"
  ]
 }

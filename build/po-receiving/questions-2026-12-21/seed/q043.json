@@ -1,45 +1,50 @@
 {
  "area": "PO and Receiving",
- "story": "Hold estimates and confirm actual placement, Obtain and share the PO reference",
- "title": "Stories 3 and 4: failure messages for three saving actions",
- "stem": "Stories 3 and 4: failure messages for three saving actions",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Story 10 — Cancel or X on a reopened Add freight box",
+ "stem": "Story 10 — Cancel or X on a reopened Add freight box",
  "options": [
   {
    "k": "a",
-   "t": "(i) and (ii) use \"Placement could not be confirmed. Check the PO and try again.\"; (iii) uses today's Settings save error.",
-   "rec": true,
-   "why": "for (i) and (ii), and today's Settings behaviour for (iii). Reason: (i) and (ii) confirm placement, which S4-R10 already words; the switch is on today's Settings page."
+   "t": "Cancel or X removes the freight from the receipt.",
+   "rec": false,
+   "why": ""
   },
   {
    "k": "b",
-   "t": "All three use \"The change could not be saved. Your entries are kept.\" with Try Again.",
-   "rec": false,
-   "why": ""
+   "t": "Cancel or X closes the box and keeps the freight added before. And for the second part:",
+   "rec": true,
+   "why": "and (c). Cancel normally means \"don't change anything\"; Delete line already exists for removal elsewhere."
   },
   {
    "k": "c",
-   "t": "Other words (please give them).",
+   "t": "Continue Receiving shows the saved freight",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "only Edit Vendor Invoice shows it.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that saves a placed PO (S3-R14), (iii) saving the Alternate purchase order numbering switch (S3-R12). Why it matters: Every saving action needs a failure case that the tester can compare with exact words.",
- "where": "PRD v146 S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10",
- "waiting": 3,
+ "context": "S10-R1: \"+ Add Freight reopens the box with the amount entered, and Cancel or X removes it. A receipt that already has freight opens with it shown.\" It does not say whether Cancel removes the freight already added or only throws away the edit, nor which screen counts as reopening a receipt that already has freight (Continue Receiving, Edit Vendor Invoice). Why it matters: Two opposite results: the Freight row disappears, or stays at the earlier amount.",
+ "where": "PRD v146 S10-R1",
+ "waiting": 2,
  "n": 43,
  "pictures": [
   {
-   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
-   "board": "19.11"
+   "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
+   "board": "4.1"
   },
   {
-   "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
-   "board": "9.10"
+   "src": "img/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
+   "board": "3.5"
   }
  ],
  "held_cases": [
-  "PR-S3-30",
-  "PR-S4-27",
-  "PR-S4-28"
+  "PR-S10-05",
+  "PR-S10-07"
  ]
 }

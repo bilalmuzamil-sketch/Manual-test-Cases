@@ -1,18 +1,18 @@
 {
  "area": "PO and Receiving",
  "story": "Gather and follow parts needs",
- "title": "Which tab an estimate's parts go to",
- "stem": "Which tab an estimate's parts go to",
+ "title": "Kept sort when the sorted column is not on the next tab",
+ "stem": "Kept sort when the sorted column is not on the next tab",
  "options": [
   {
    "k": "a",
-   "t": "An approved line on an estimate puts its part on Auth To Order, as on a work order.",
+   "t": "The tab falls back to oldest first, and the kept sort comes back when staff return to a tab that has the column.",
    "rec": true,
-   "why": "because the sentence names both tabs for estimates."
+   "why": "so the sort staff chose is not lost by looking at another tab."
   },
   {
    "k": "b",
-   "t": "Estimate parts only ever show on Requested; the Auth To Order mention does not apply to estimates.",
+   "t": "The tab falls back to oldest first and the kept sort is dropped.",
    "rec": false,
    "why": ""
   },
@@ -23,12 +23,12 @@
    "why": ""
   }
  ],
- "context": "the PRD says: “The Requested and Auth To Order tabs list parts on estimates and on work orders and part sales that aren’t invoiced or paid” Why it matters: Auth To Order holds parts on approved work-order lines. An estimate's lines are not usually approved work-order lines, so a tester cannot tell when an estimate part should be on Auth To Order.",
- "where": "PRD v146 S1-R29",
+ "context": "the PRD says: “Keep the sort while staff switch between Requested, Auth To Order and Receive.” Why it matters: Margin is only on Requested and PO Created only on Receive. A tester sorting by one of them and switching tabs needs to know which order to expect.",
+ "where": "PRD v146 S1-R10",
  "waiting": 1,
  "n": 2,
  "pictures": [],
  "held_cases": [
-  "PR-S1-18"
+  "PR-S1-49"
  ]
 }

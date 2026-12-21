@@ -1,33 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep confirmed alternate part numbers searchable",
- "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
- "stem": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+ "story": "Design — how it looks",
+ "title": "Receive Parts: long descriptions and the freight column",
+ "stem": "Receive Parts: long descriptions and the freight column",
  "options": [
   {
    "k": "a",
-   "t": "The row takes that part's description and cost from the Part Library match, so typing 332.34 shows the 332.34 part's details.",
+   "t": "Wrap or widen so the full description shows, also with Freight.",
    "rec": true,
-   "why": "visible without tools."
+   "why": "Receiving needs the user to recognise each part; three letters are not enough."
   },
   {
    "k": "b",
-   "t": "Another sign (please name it).",
+   "t": "Accept cut-off text, with the full text on hover.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Keep as drawn.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "\"Periods also count whenever ShopView matches a part number to an inventory or Part Library part, including ... a part number saved from the Requested tab (S1-R19).\" What on screen shows which part was matched? Why it matters: Without something visible on screen, a tester cannot tell which part the saved number was matched to.",
- "where": "PRD v146 S1-R19, S14-R12",
+ "context": "The design shows: From a PO, the Description box cuts \"Cab mount bushing\" to \"Cab mount bush\". With the Freight column, the boxes show only \"Hc\", \"Alt\", \"Ca\" and the headers run together. The PRD says: The PRD says nothing about long text on Receive Parts (on Tasks it says a long read-only description wraps and other text ends with \"...\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
  "waiting": 1,
  "n": 94,
  "pictures": [
   {
-   "src": "img/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png",
-   "board": "1.33"
+   "src": "img/main-receive-modal-from-po-1440.png",
+   "board": "main-receive-modal-f"
   }
  ],
  "held_cases": [
-  "PR-S14-44"
+  "PR-D-73"
  ]
 }

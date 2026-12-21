@@ -1,44 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Obtain and share the PO reference",
- "title": "Story 3: when the number is reserved, and is there a next-number preview",
- "stem": "Story 3: when the number is reserved, and is there a next-number preview",
+ "story": "PRD S6-R15, S6-R37",
+ "title": "What Receive Parts shows for an inventory PO with no lines (Story 6)",
+ "stem": "What Receive Parts shows for an inventory PO with no lines (Story 6)",
  "options": [
   {
    "k": "a",
-   "t": "Reserved when Save & Close opens the confirmation; no preview.",
+   "t": "Receive Parts opens with an empty table and the save button disabled, tooltip \"Tick the parts you received.\"",
    "rec": true,
-   "why": "the confirmation names a real number that staff can quote (S3-R4), and the design shows no preview."
+   "why": ""
   },
   {
    "k": "b",
-   "t": "Reserved on Save as Draft; the confirmation shows a preview.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Reserved on opening New PO; preview shown in the window.",
+   "t": "Receive points staff back to Add Part.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S3-R1 \"Assign the reference immediately when staff reserve a separate PO\"; S3-R3 \"Where a next-number preview is available … refresh it each time the new PO action opens\"; S3-R8 \"Do not show the preview as an assigned reference\". The §8 confirmation text already shows \"PO [PO number] is saved as a Draft\" before Save as Draft is clicked. It is not stated (i) at which click the number is reserved (opening New PO, Save & Close, or Save as Draft), and (ii) whether a preview is shown in the New Purchase Order window at all (the design draws none). Why it matters: The failure message \"The PO number could not be reserved.\" can only be tested at the click that reserves the number; a preview case can only exist if there is a preview.",
- "where": "PRD v146 S3-R1, S3-R3, S3-R4, S3-R8",
- "waiting": 2,
+ "context": "S6-R15 \"Receive is offered on such a PO even with no lines. Staff add the parts with Add Part on PO detail.\" Receive Parts has no Add Part (S6-R37). Why it matters: A tester who chooses Receive on a PO with no lines needs to know what the window should show.",
+ "where": "PRD v146 S6-R15, S6-R37",
+ "waiting": 0,
  "n": 37,
- "pictures": [
-  {
-   "src": "img/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png",
-   "board": "2.2"
-  },
-  {
-   "src": "img/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
-   "board": "2.1"
-  }
- ],
- "held_cases": [
-  "PR-S3-20",
-  "PR-S3-22"
- ]
+ "pictures": [],
+ "held_cases": []
 }

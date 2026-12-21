@@ -1,26 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S6-R42, S7-R4",
- "title": "Quick Receive and \"an unordered part isn't received\" (Stories 6 and 7)",
- "stem": "Quick Receive and \"an unordered part isn't received\" (Stories 6 and 7)",
+ "story": "Keep one vendor invoice across POs",
+ "title": "How staff confirm a $0.00 line cost (S13-R28)",
+ "stem": "How staff confirm a $0.00 line cost (S13-R28)",
  "options": [
   {
    "k": "a",
-   "t": "Quick Receive is the deliberate exception for parts the shop bought without a PO; S7-R4 covers parts the shop did not buy",
+   "t": "A $0.00 cost shows the amber “Cost missing” outline until someone types 0.00 into it; typing it confirms it.",
    "rec": true,
-   "why": ""
+   "why": "it reuses the amber “Cost missing” outline already in S13-R70, so staff and testers can see which lines are unconfirmed."
   },
   {
    "k": "b",
-   "t": "S7-R4 also limits Quick Receive.",
+   "t": "There is a separate “Confirm $0.00” control (please name it).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Any $0.00 cost holds; there is no confirmed $0.00.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S7-R4 \"An unordered … part delivered to this shop … isn’t received.\" S6-R42 \"Quick Receive … receives parts that arrived with a vendor invoice before any PO was made.\" Why it matters: both rules are tested; a reader could see them as opposite.",
- "where": "PRD v146 S6-R42, S7-R4",
- "waiting": 0,
+ "context": "“A blank line cost, or a $0.00 cost a line took under S2-R23 that staff with See Financial Data haven’t entered or confirmed, holds the vendor invoice.” Why it matters: The PRD does not say how staff confirm a $0.00 cost or how a tester tells an unconfirmed $0.00 line from a confirmed one, so the hold cannot be set up or judged.",
+ "where": "PRD v146 S13-R28, S13-R70, S2-R23, S8-R6",
+ "waiting": 1,
  "n": 58,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
+   "board": "3.13"
+  }
+ ],
+ "held_cases": [
+  "PR-S13-58"
+ ]
 }

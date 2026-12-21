@@ -1,26 +1,33 @@
 {
  "area": "PO and Receiving",
- "story": "PRD S14-R1",
- "title": "Story 14, S14-R1: what does a locked description show on an inventory line and on PO detail?",
- "stem": "Story 14, S14-R1: what does a locked description show on an inventory line and on PO detail?",
+ "story": "Design — how it looks",
+ "title": "Tasks Drafts window: columns",
+ "stem": "Tasks Drafts window: columns",
  "options": [
   {
    "k": "a",
-   "t": "Inventory description: plain read-only text with no tooltip; PO detail: the same tooltips as Tasks.",
+   "t": "Follow the PRD order and words: PO, Missing, Vendor, Created By, Created On.",
    "rec": true,
-   "why": "consistent with section 8's wording."
+   "why": "\"Created On\" matches the Purchase Orders list; please also confirm there is no Status column (the caption mentions one)."
   },
   {
    "k": "b",
-   "t": "Another behaviour (please describe).",
+   "t": "Follow the design: PO, Missing, Vendor, Created, Created By.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "Section 8 gives the description tooltip \"on Tasks and in Receive Parts\" for invoiced, paid or closed jobs. For an inventory line's read-only description no tooltip is given, and for PO detail no description lock text is given. Also, section 8 lists the invoiced tooltip on the Tasks Requested tab, where the case writer could not see how a filled number on an invoiced job reaches that tab. Why it matters: A tester hovering a locked description needs to know whether a tooltip should appear, and its words.",
- "where": "PRD v146 S14-R1",
- "waiting": 0,
+ "context": "The design shows: Columns: PO, Missing, Vendor, Created, Created By. Caption 1.1a still mentions a status column. The PRD says: Each row shows the PO number, what is missing, the vendor, Created By and the Created On date (in that order). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
  "n": 90,
- "pictures": [],
- "held_cases": []
+ "pictures": [
+  {
+   "src": "img/main-tasks-drafts-1440.png",
+   "board": "main-tasks-drafts-14"
+  }
+ ],
+ "held_cases": [
+  "PR-D-69"
+ ]
 }

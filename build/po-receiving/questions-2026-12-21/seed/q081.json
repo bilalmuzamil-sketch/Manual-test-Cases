@@ -1,39 +1,39 @@
 {
  "area": "PO and Receiving",
- "story": "Keep one vendor invoice across POs",
- "title": "PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)",
- "stem": "PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)",
+ "story": "What must not change",
+ "title": "Deleting a work order after its received parts were returned (high risk)",
+ "stem": "Deleting a work order after its received parts were returned (high risk)",
  "options": [
   {
    "k": "a",
-   "t": "The bill shows both PO numbers (where: memo, line description or note?).",
-   "rec": true,
-   "why": "in the bill memo: accountants matching a bill to purchasing need both numbers, and the memo is the field QuickBooks shows on the bill list."
-  },
-  {
-   "k": "b",
-   "t": "PO numbers stay in ShopView only; the bill has no PO numbers.",
+   "t": "The PO is deleted with the work order (its vendor invoices and returns stay on their own lists).",
    "rec": false,
    "why": ""
   },
   {
+   "k": "b",
+   "t": "The PO stays listed and can be opened.",
+   "rec": true,
+   "why": "if vendor invoices must keep a PO to point to; otherwise (a), as the PRD sentence says."
+  },
+  {
    "k": "c",
-   "t": "The bill keeps today’s single note with the first PO number.",
+   "t": "It stays exactly as it is now (listed, cannot be opened).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The review decisions ask for a case where one vendor invoice across two POs exports as one QuickBooks bill “with the original number, the full total and both PO numbers”. PRD v146 S17-R1 says only “Keep the original PO links traceable in ShopView”. Why it matters: The PRD does not say the PO numbers appear on the QuickBooks bill (today the PO number goes in a QuickBooks note).",
- "where": "PRD v146 S17-R1",
+ "context": "S5-R7 (v146): \"Deleting a work order works as today: the work order and its PO are deleted, whether or not its parts are on order.\" - What ShopView does now: if all received parts of a work order were returned and the work order is then deleted, its PO stays on the Purchase Orders list but can't be opened. So \"as today\" and \"its PO is deleted\" point different ways for this one case. Why it matters: the PO carries the returned lines and their vendor invoices; deleting it, or leaving it listed but unopenable, both affect money records.",
+ "where": "PRD v146 S5-R7",
  "waiting": 1,
  "n": 81,
  "pictures": [
   {
-   "src": "img/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
-   "board": "3.5"
+   "src": "img/flow8-8-4-delete-work-order-a-plain-confirmation-as-today.png",
+   "board": "8.4"
   }
  ],
  "held_cases": [
-  "PR-S13-78"
+  "PR-INV-018"
  ]
 }

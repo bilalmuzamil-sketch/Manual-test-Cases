@@ -1,28 +1,34 @@
 {
  "area": "PO and Receiving",
  "story": "Gather and follow parts needs",
- "title": "Does a work order edit appear on an open Tasks page without a refresh?",
- "stem": "Does a work order edit appear on an open Tasks page without a refresh?",
+ "title": "Where a new PO or draft is highlighted on Tasks",
+ "stem": "Where a new PO or draft is highlighted on Tasks",
  "options": [
   {
    "k": "a",
-   "t": "It appears on an open Tasks page without any refresh.",
+   "t": "The new draft's row in the Drafts modal is highlighted.",
    "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "It appears the next time Tasks loads or refreshes its list.",
+   "t": "The new PO's group on the Receive tab is highlighted.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Both, depending on whether it is a draft or placed.",
    "rec": true,
-   "why": "unless live updates are planned, because S1-R12 already describes list refreshes."
+   "why": "naming where New PO opens from on Tasks."
   }
  ],
- "context": "the PRD says: “an edit saved on the work order shows on Tasks at once” Why it matters: A tester needs to know whether to expect the change on a Tasks page that is already open, or only after Tasks is opened again or refreshed.",
- "where": "PRD v146 S1-R12, S1-R19",
+ "context": "the PRD says: “Saving a new PO or a draft highlights its row the same way.” Why it matters: Tasks has no New PO button in its toolbar (S1-R36), and drafts show in the Drafts modal. A tester needs to know which row is highlighted and where.",
+ "where": "PRD v146 S1-R36, S1-R56",
  "waiting": 1,
  "n": 10,
  "pictures": [],
  "held_cases": [
-  "PR-S1-84"
+  "PR-S1-138"
  ]
 }

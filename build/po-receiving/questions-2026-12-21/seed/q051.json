@@ -1,34 +1,26 @@
 {
  "area": "PO and Receiving",
- "story": "Receive actual quantities in one flow",
- "title": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
- "stem": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+ "story": "PRD S9-R25",
+ "title": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
+ "stem": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
  "options": [
   {
    "k": "a",
-   "t": "the vendor invoice page and Edit Vendor Invoice both show five decimals; a sixth decimal cannot be typed",
-   "rec": true,
+   "t": "Latest invoice date.",
+   "rec": false,
    "why": ""
   },
   {
    "k": "b",
-   "t": "only Continue Receiving shows it",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "a sixth decimal is rounded.",
-   "rec": false,
-   "why": ""
+   "t": "Latest saved.",
+   "rec": true,
+   "why": "It is what staff last worked on and can't tie."
   }
  ],
- "context": "S6-R22 \"$1.23456 remains $1.23456 when staff save and reopen the receipt.\" It does not name where a saved receipt is reopened (vendor invoice page, Edit Vendor Invoice, Continue Receiving), nor what a sixth decimal does. Why it matters: the tester needs the screen to check the reopened value.",
- "where": "PRD v146 S6-R22",
- "waiting": 1,
+ "context": "S9-R25: \"A new receipt that matches more than one of them is added to the most recent one that can still take parts\". \"Most recent\" could be the invoice date or the date it was saved. Why it matters: Two invoices with the later invoice date saved first would give different answers.",
+ "where": "PRD v146 S9-R25",
+ "waiting": 0,
  "n": 51,
  "pictures": [],
- "held_cases": [
-  "PR-S6-49"
- ]
+ "held_cases": []
 }

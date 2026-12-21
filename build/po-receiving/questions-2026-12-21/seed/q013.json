@@ -1,34 +1,28 @@
 {
  "area": "PO and Receiving",
- "story": "Gather and follow parts needs",
- "title": "Where a line goes after its vendor is changed on Receive",
- "stem": "Where a line goes after its vendor is changed on Receive",
+ "story": "Order work-order parts and inventory",
+ "title": "When Refresh shows and where",
+ "stem": "When Refresh shows and where",
  "options": [
   {
    "k": "a",
-   "t": "It moves to a vendor order for the new vendor on the same PO, still placed.",
+   "t": "On Save or Order, if the record changed since the list loaded, a message with Refresh shows beside the action.",
    "rec": true,
-   "why": "because the work-order PO stays one PO per work order (S2-R14)."
+   "why": "which matches how S2-R15 checks at Order."
   },
   {
    "k": "b",
-   "t": "It moves to a new PO for the new vendor.",
-   "rec": false,
-   "why": ""
-  },
-  {
-   "k": "c",
-   "t": "Something else.",
+   "t": "Something else (please describe).",
    "rec": false,
    "why": ""
   }
  ],
- "context": "the PRD says: “A vendor change moves only that line.” Why it matters: The part is already on a placed PO for the old vendor. A tester needs to know whether it moves to another vendor order on the same PO, to a new PO, or back to Draft.",
- "where": "PRD v146 S1-R43, S2-R14",
+ "context": "the PRD says: “When the underlying order changes, offer Refresh to load the latest details and keep staff’s entries.” Why it matters: Testers need to know how Tasks notices the change, where Refresh appears, and where the validation error shows.",
+ "where": "PRD v146 S2-R10, S2-R15",
  "waiting": 1,
  "n": 13,
  "pictures": [],
  "held_cases": [
-  "PR-S1-99"
+  "PR-S2-12"
  ]
 }
