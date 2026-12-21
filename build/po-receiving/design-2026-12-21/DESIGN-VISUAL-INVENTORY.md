@@ -138,6 +138,7 @@ Design v1797792174-b3a8, driven 21 Dec 2026 (Rule 126, lessons L-01, L-21). Meas
 | Disabled "Save" | tooltip: No changes to save. / Still needed: Description, Sell Price. / Still needed: Sell Price. | (see screens.json) | CASE-NEEDED |
 | Disabled "on" | tooltip: A core row follows its part | (see screens.json) | CASE-NEEDED |
 | Native tooltips | 3777 elements carry a title attribute (shown by the browser next to the pointer) | all boards | CASE-NEEDED where the PRD names the tooltip; position is the browser's |
+| Custom tooltips found by hovering in the sweep | 11 | sweep | CASE-NEEDED |
 
 ## 7 · Density and overlap at 1440 and 1536 px
 

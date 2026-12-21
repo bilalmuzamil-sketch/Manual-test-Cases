@@ -5,7 +5,7 @@ Design: claude.ai artifact EGZySpWd8PyEb7DSxmiHsV, version 1797792174-b3a8 ("Des
 ## Counts
 - PRD quoted texts (§8 messages, §7 quoted strings and bold labels) checked against every design text (rendered boards, master journeys, one-click sweep, and the design source code for text the master builds at run time): **256** rows — MATCH **219**, DIFFERS **24**, PRD-ONLY **3**, example data only **10**.
 - Requirement-level differences found by reading boards, captions and the master against the PRD (table 2): **14** (DIFFERS 8, PRD-ONLY 2, DESIGN-ONLY 2, possible conflict 1, stale note 1, prototype artefact 1).
-- Design labels with no PRD wording: **455** — DESIGN-ONLY **98**; the rest are example data (227), today's screens kept as today (114) and page frame / prototype bar (16).
+- Design labels with no PRD wording: **467** — DESIGN-ONLY **104**; the rest are example data (228), today's screens kept as today (119) and page frame / prototype bar (16).
 - Look problems seen when rendering at 1440 and 1536 px: **4** (table 3).
 
 ## 1 · The ten most important differences
@@ -92,14 +92,14 @@ Run on 21 Dec 2026 against all 194 boards and sv27-shared.js (PRD copy with requ
 | S1-R7 | PRD quoted text (§7) | Overdue 20 days | Overdue 10 days |  | **DATA** | Example values only. |
 | S2-R25 | PRD quoted text (§7) | 12 parts selected, 8 in collapsed groups | 2 parts selected, 2 in collapsed groups |  | **DATA** | Example values only (template "[N] parts selected, [N] in collapsed groups" matches). |
 | S4-R17 | PRD quoted text (§7) | Phoned in at 09:00, recorded 12:14 by Dana Wells | Phoned in at 12:30, recorded 12:40 by Dana Wells |  | **DATA** | Example times only. |
-| S5-E2 | PRD quoted text (§7) | The job still needs these 4 | The job still needs these 3 |  | **DATA** | Example counts only. |
-| S5-E4 | PRD quoted text (§7) | The job still needs this 1 | The job still needs these 3 |  | **DATA** | Example counts only. |
+| S5-E2 | PRD quoted text (§7) | The job still needs these 4 |  |  | **DATA** | Example counts only. |
+| S5-E4 | PRD quoted text (§7) | The job still needs this 1 | The job still needs these 4 |  | **DATA** | Example counts only. |
 | S5-R6 | PRD message (§8) | The job still needs these [N] |  |  | **DATA** | Example counts only. |
 | S5-R6 | PRD quoted text (§7) | The job still needs these [N] |  |  | **DATA** | Example counts only. |
-| S5-R6 | PRD quoted text (§7) | The job still needs this 1 | The job still needs these 3 |  | **DATA** | Example counts only. |
+| S5-R6 | PRD quoted text (§7) | The job still needs this 1 | The job still needs these 4 |  | **DATA** | Example counts only. |
 | S6-R26 | PRD quoted text (§7) | S2-1057 · PO S2-1057 |  |  | **DATA** | Example PO numbers only. |
-| S1-N2 | PRD message (§8) | No parts match your search. |  |  | **MATCH** | source only (not rendered at first load) |
-| S1-N2 | PRD quoted text (§7) | No parts match your search. |  |  | **MATCH** | source only (not rendered at first load) |
+| S1-N2 | PRD message (§8) | No parts match your search. |  |  | **MATCH** | rendered |
+| S1-N2 | PRD quoted text (§7) | No parts match your search. |  |  | **MATCH** | rendered |
 | S1-R1 | PRD quoted text (§7) | Part Library |  |  | **MATCH** | rendered |
 | S1-R20 | PRD quoted text (§7) | No cost yet |  |  | **MATCH** | rendered |
 | S1-R21 | PRD message (§8) | Still needed: [fields]. |  |  | **MATCH** | rendered (placeholders filled) |
@@ -114,7 +114,7 @@ Run on 21 Dec 2026 against all 194 boards and sv27-shared.js (PRD copy with requ
 | S1-R39 | PRD quoted text (§7) | [N] remaining |  |  | **MATCH** | rendered (placeholders filled) |
 | S1-R45 | PRD quoted text (§7) | Group By: Vendor |  |  | **MATCH** | Design: "Group By: Vendor" chip when Vendor is chosen (1.31-1.35, master). |
 | S1-R48 | PRD message (§8) | Enter a part number for the Inventory part. |  |  | **MATCH** | source only (not rendered at first load) |
-| S1-R48 | PRD message (§8) | Added [part] to Inventory. |  |  | **MATCH** | fixed pieces found |
+| S1-R48 | PRD message (§8) | Added [part] to Inventory. |  |  | **MATCH** | rendered (placeholders filled) |
 | S1-R48 | PRD message (§8) | Which line is this part for? |  |  | **MATCH** | rendered |
 | S1-R48 | PRD quoted text (§7) | Which line is this part for? |  |  | **MATCH** | rendered |
 | S1-R48 | PRD quoted text (§7) | [work order] has [N] lines. Choose the line this part goes on. |  |  | **MATCH** | rendered (placeholders filled) |
@@ -236,7 +236,7 @@ Run on 21 Dec 2026 against all 194 boards and sv27-shared.js (PRD copy with requ
 | S18-R7 | PRD quoted text (§7) | Receipt saved. Accounting completion still needs attention. |  |  | **MATCH** | source only (not rendered at first load) |
 | S2-N4 | PRD message (§8) | Enter an order quantity for [part]. |  |  | **MATCH** | rendered (placeholders filled) |
 | S2-N4 | PRD quoted text (§7) | Enter an order quantity for [part]. |  |  | **MATCH** | rendered (placeholders filled) |
-| S2-R14 | PRD quoted text (§7) | Ordered 4 parts on PO S2-1042 (Napa). | Ordered 2 parts on PO I2-1101 (Valley Diesel). |  | **MATCH** | Same template; example values differ ("Ordered 2 parts on PO I2-1101 (Valley Diesel)."). |
+| S2-R14 | PRD quoted text (§7) | Ordered 4 parts on PO S2-1042 (Napa). | Ordered 1 part on PO S2-1057 (Northline). |  | **MATCH** | Same template; example values differ ("Ordered 2 parts on PO I2-1101 (Valley Diesel)."). |
 | S2-R15 | PRD message (§8) | [Part] was ordered by [name] at [time]. Untick it to continue. |  |  | **MATCH** | rendered (placeholders filled) |
 | S2-R15 | PRD quoted text (§7) | [Part] was ordered by [name] at [time]. Untick it to continue. |  |  | **MATCH** | rendered (placeholders filled) |
 | S2-R19 | PRD quoted text (§7) | Select all |  |  | **MATCH** | rendered |
@@ -255,7 +255,7 @@ Run on 21 Dec 2026 against all 194 boards and sv27-shared.js (PRD copy with requ
 | S3-R14 | PRD message (§8) | Saved PO [PO number] as ordered with [vendor]. |  |  | **MATCH** | rendered (placeholders filled) |
 | S3-R14 | PRD quoted text (§7) | Save now and add the details later? |  |  | **MATCH** | Title and body drawn as separate title/body; words match. |
 | S3-R15 | PRD message (§8) | Drafts ([N]) |  |  | **MATCH** | Template "Drafts (N)"; design shows Drafts (10) / (11). |
-| S3-R15 | PRD quoted text (§7) | Drafts (6) | Drafts ( |  | **MATCH** | Template "Drafts (N)"; design shows Drafts (10) / (11). |
+| S3-R15 | PRD quoted text (§7) | Drafts (6) | Drafts (9) |  | **MATCH** | Template "Drafts (N)"; design shows Drafts (10) / (11). |
 | S3-R27 | PRD quoted text (§7) | Which line is this part for? |  |  | **MATCH** | rendered |
 | S4-R10 | PRD message (§8) | Placement could not be confirmed. Check the PO and try again. |  |  | **MATCH** | rendered |
 | S4-R10 | PRD quoted text (§7) | Placement could not be confirmed. Check the PO and try again. |  |  | **MATCH** | rendered |
@@ -324,26 +324,29 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 
 | Design text | Boards (count) | Category | Note |
 |---|---|---|---|
+| Edit profile | Flow1-8 (after click), Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click) (80) | DESIGN-ONLY | Design-system header menu hidden under the prototype "Account and shop menu" hotspot; opens only with a forced click. Prototype artefact; 15.1 as-today menu applies. |
+| Account settings | Flow1-8 (after click), Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click) (80) | DESIGN-ONLY | See Edit profile. |
+| Log out | Flow1-8 (after click), Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click) (80) | DESIGN-ONLY | See Edit profile. |
 | Work Order Part Number | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (66) | DESIGN-ONLY |  |
 | Status PO PO Created Cost | Flow1-11a, Flow1-14, Flow1-27, Flow1-28 (51) | DESIGN-ONLY |  |
 | Dismiss | Flow1-10, Flow1-13, Flow1-2, Flow1-27 (37) | DESIGN-ONLY |  |
-| Category | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (29) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
-| Receive parts | Flow20-11, Flow20-12, Flow20-13, Flow20-14 (29) | DESIGN-ONLY | Section header in lower-case "parts" (Quick Receive 20.11-20.15, work-order receive); the modal title is "Receive Parts". |
-| Edit profile | Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click), Flow12-1 (after click) (20) | DESIGN-ONLY | Design-system header menu hidden under the prototype "Account and shop menu" hotspot; opens only with a forced click. Prototype artefact; 15.1 as-today menu applies. |
-| Account settings | Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click), Flow12-1 (after click) (20) | DESIGN-ONLY | See Edit profile. |
-| Log out | Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click), Flow12-1 (after click) (20) | DESIGN-ONLY | See Edit profile. |
-| + Add Vendor Charge | Flow3-1, Flow3-1 (after click), Flow3-11, Flow3-13 (17) | DESIGN-ONLY |  |
+| Receive parts | Flow20-11, Flow20-12, Flow20-13, Flow20-14 (36) | DESIGN-ONLY | Section header in lower-case "parts" (Quick Receive 20.11-20.15, work-order receive); the modal title is "Receive Parts". |
+| Category | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (32) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
+| + Add Vendor Charge | Flow3-1, Flow3-1 (after click), Flow3-11, Flow3-11 (after click) (24) | DESIGN-ONLY |  |
+| Receive Parts New | Flow3-1, Flow3-1 (after click), Flow3-11, Flow3-11 (after click) (23) | DESIGN-ONLY |  |
+| Manufacturer | Flow16-9, Flow17-17, Flow17-19, Flow17-2 (19) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
 | All Pending/Held Unpaid Partial Paid | Flow16-11, Flow16-12, Flow17-1, Flow17-15 (17) | DESIGN-ONLY |  |
 | Sell price | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (17) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
-| Receive Parts New | Flow3-1, Flow3-1 (after click), Flow3-11, Flow3-13 (16) | DESIGN-ONLY |  |
 | All Needs Export Review QB Unexported | Flow16-11, Flow16-12, Flow17-1, Flow17-15 (16) | DESIGN-ONLY |  |
 | PO Cost | Flow1-1, Flow1-10, Flow1-11, Flow1-11b (15) | DESIGN-ONLY |  |
-| Manufacturer | Flow16-9, Flow17-17, Flow17-19, Flow17-2 (15) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
 | Build Lines | Flow1-24, Flow10-2, Flow10-5, Flow10-6 (14) | DESIGN-ONLY |  |
 | More options | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (11) | DESIGN-ONLY |  |
+| Vendor Invoice # * | Flow3-1 (after click), Flow3-11 (after click), Flow3-13 (after click), Flow3-14 (after click) (11) | DESIGN-ONLY |  |
+| Invoice Date * | Flow3-1 (after click), Flow3-11 (after click), Flow3-13 (after click), Flow3-14 (after click) (11) | DESIGN-ONLY |  |
 | PO Bin Location | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (10) | DESIGN-ONLY |  |
 | Min Max Cost | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (10) | DESIGN-ONLY |  |
 | Sell Price Margin | Flow1-11, Flow1-21, Flow1-22, Flow1-5 (9) | DESIGN-ONLY |  |
+| Part Number Description Destination PO Cost Sell Qty Ordered Qty Received Total | Flow3-1 (after click), Flow3-11 (after click), Flow3-13 (after click), Flow3-14 (after click) (9) | DESIGN-ONLY |  |
 | Clear selection | Flow1-1, Flow1-11b, Flow1-12, Flow1-3 (8) | DESIGN-ONLY |  |
 | Work Order Number | Flow16-9, Flow17-19, Flow17-2, Flow17-20 (8) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
 | Date received | Flow16-9, Flow17-17, Flow17-19, Flow17-2 (8) | DESIGN-ONLY |  |
@@ -366,8 +369,6 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Requested At | Flow10-4, Flow19-10, Flow19-3, Flow4-6 (4) | DESIGN-ONLY |  |
 | Parts totals | Flow10-4, Flow19-10, Flow19-3, Flow4-6 (4) | DESIGN-ONLY |  |
 | Require Ordering Parts is now off. | Flow19-2, Flow19-3, Flow19-4, Flow19-5 (4) | DESIGN-ONLY |  |
-| Vendor Invoice # * | Flow3-1 (after click), Flow3-6 (after click), Flow4-2 (after click), Main (after click) (4) | DESIGN-ONLY |  |
-| Invoice Date * | Flow3-1 (after click), Flow3-6 (after click), Flow4-2 (after click), Main (after click) (4) | DESIGN-ONLY |  |
 | PO Missing Vendor Created Created By | Flow1-11a, Flow2-8, Main (after click) (3) | DESIGN-ONLY | Drafts window columns: PRD S3-R15 lists PO number, what is missing, vendor, Created By, Created On. Design: PO, Missing, Vendor, Created, Created By. |
 | Vendor charge name | Flow5-6, Flow5-7, Flow5-8 (3) | DESIGN-ONLY |  |
 | Vendor charge amount | Flow5-6, Flow5-7, Flow5-8 (3) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
@@ -384,7 +385,10 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Require Ordering Parts is now on. | Flow19-6, Flow19-9 (2) | DESIGN-ONLY |  |
 | Remove part | Flow20-4, Flow20-5 (2) | DESIGN-ONLY |  |
 | Assignee: Unassigned, +1 | Flow1-38, Flow1-39 (2) | DESIGN-ONLY |  |
-| Part Number Description Destination PO Cost Sell Qty Ordered Qty Received Total | Flow3-1 (after click), Flow3-6 (after click) (2) | DESIGN-ONLY |  |
+| Net 15 | Flow18-3 (after click), Flow18-4 (after click) (2) | DESIGN-ONLY |  |
+| Net 45 | Flow18-3 (after click), Flow18-4 (after click) (2) | DESIGN-ONLY |  |
+| GST (5%) | Flow18-3 (after click), Flow18-4 (after click) (2) | DESIGN-ONLY |  |
+| HST (13%) | Flow18-3 (after click), Flow18-4 (after click) (2) | DESIGN-ONLY |  |
 | Choose vendor | Flow8-2 (1) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
 | The PO could not be emailed. Try Again | Flow9-2 (1) | DESIGN-ONLY |  |
 | Vendor invoice details | Flow14-4 (1) | DESIGN-ONLY | same words, different capitals or punctuation in the PRD |
@@ -422,11 +426,15 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Vendor(s) | Flow3-6 (after click) (1) | DESIGN-ONLY |  |
 | Follows the part's quantity · OK · returned | Flow3-6 (after click) (1) | DESIGN-ONLY |  |
 | Part Number Description Destination PO Cost Sell Qty Ordered Qty Received Total Freight | Flow4-2 (after click) (1) | DESIGN-ONLY |  |
+| Core OK · returned | Flow4-5 (after click) (1) | DESIGN-ONLY |  |
+| Core NOT OK · charged | Flow4-5 (after click) (1) | DESIGN-ONLY |  |
+| Permissions: All permissions | Flow13-3, Flow13-3 (after click), Flow13-4 (3) | AS-TODAY screen (not compared) |  |
+| Locations: All locations | Flow13-3, Flow13-3 (after click), Flow13-4 (3) | AS-TODAY screen (not compared) |  |
+| Departments: All departments | Flow13-3, Flow13-3 (after click), Flow13-4 (3) | AS-TODAY screen (not compared) |  |
 | Delete role | Flow13-1, Flow13-2 (2) | AS-TODAY screen (not compared) | same words, different capitals or punctuation in the PRD |
-| Permissions: All permissions | Flow13-3, Flow13-4 (2) | AS-TODAY screen (not compared) |  |
-| Locations: All locations | Flow13-3, Flow13-4 (2) | AS-TODAY screen (not compared) |  |
-| Departments: All departments | Flow13-3, Flow13-4 (2) | AS-TODAY screen (not compared) |  |
+| Show cores only | Flow14-1, Flow14-1 (after click) (2) | AS-TODAY screen (not compared) |  |
 | New Staff Member | Flow13-3, Flow13-4 (2) | AS-TODAY screen (not compared) |  |
+| Yes | Flow13-4, Flow13-4 (after click) (2) | AS-TODAY screen (not compared) |  |
 | Assigned to me | Flow10-1 (1) | AS-TODAY screen (not compared) |  |
 | Asset on Site | Flow10-1 (1) | AS-TODAY screen (not compared) |  |
 | Classification | Flow10-1 (1) | AS-TODAY screen (not compared) |  |
@@ -445,7 +453,6 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Basic Details | Flow13-2 (1) | AS-TODAY screen (not compared) |  |
 | Parts Department | Flow13-2 (1) | AS-TODAY screen (not compared) |  |
 | Show cores only Cores only: on | Flow14-1 (1) | AS-TODAY screen (not compared) |  |
-| Show cores only | Flow14-1 (1) | AS-TODAY screen (not compared) |  |
 | Returned | Flow14-1 (1) | AS-TODAY screen (not compared) | same words, different capitals or punctuation in the PRD |
 | Status: Estimate, +2 | Flow14-2 (1) | AS-TODAY screen (not compared) |  |
 | New Part Sale | Flow14-2 (1) | AS-TODAY screen (not compared) |  |
@@ -456,7 +463,6 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | What's New | Flow15-1 (1) | AS-TODAY screen (not compared) |  |
 | Clock Out & Logout | Flow15-1 (1) | AS-TODAY screen (not compared) |  |
 | Logout | Flow15-1 (1) | AS-TODAY screen (not compared) |  |
-| Yes | Flow13-4 (1) | AS-TODAY screen (not compared) |  |
 | Resend Invitation | Flow13-4 (1) | AS-TODAY screen (not compared) |  |
 | Deactivate Account | Flow13-4 (1) | AS-TODAY screen (not compared) |  |
 | First Name | Flow13-4 (1) | AS-TODAY screen (not compared) |  |
@@ -477,17 +483,23 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Receive This PO (1) | Flow9-5 (1) | AS-TODAY screen (not compared) |  |
 | Receive Selected (4) | Flow9-5 (1) | AS-TODAY screen (not compared) |  |
 | Name * | Flow18-3 (1) | AS-TODAY screen (not compared) |  |
-| Day & Ross | Flow1-1, Flow1-10, Flow1-11b, Flow1-12 (68) | DATA (sample data) |  |
+| Cores only: on | Flow14-1 (after click) (1) | AS-TODAY screen (not compared) |  |
+| Date: 60 days | Flow14-3 (after click) (1) | AS-TODAY screen (not compared) |  |
+| Date: 30 days | Flow14-3 (after click) (1) | AS-TODAY screen (not compared) |  |
+| Date: All time | Flow14-3 (after click) (1) | AS-TODAY screen (not compared) |  |
+| Day & Ross | Flow1-1, Flow1-10, Flow1-11b, Flow1-12 (83) | DATA (sample data) |  |
 | Requested 3 | Flow1-10, Flow1-11, Flow1-11a, Flow1-13 (67) | DATA (sample data) |  |
 | Inventory 8 | Flow1-10, Flow1-11, Flow1-11a, Flow1-14 (66) | DATA (sample data) |  |
 | Auth To Order 9 | Flow1-11, Flow1-11a, Flow1-13, Flow1-14 (56) | DATA (sample data) |  |
+| Filters | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (37) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
 | Select all in Inventory | Flow1-11a, Flow1-14, Flow1-27, Flow1-28 (37) | DATA (sample data) |  |
 | Expand or collapse Inventory | Flow1-11a, Flow1-14, Flow1-27, Flow1-28 (37) | DATA (sample data) |  |
+| Brakes | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (32) | DATA (sample data) |  |
 | Oil filters | Flow1-17, Flow1-31, Flow1-32, Flow1-33 (29) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
 | Radiator | Flow1-1, Flow1-10, Flow1-3, Flow1-31 (26) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
 | Hose | Flow1-1, Flow1-3, Flow1-31, Flow1-32 (26) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
 | Wheel seal | Flow1-1, Flow1-11b, Flow1-3, Flow1-31 (25) | DATA (sample data) |  |
-| Filters | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (25) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
+| Seals | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (25) | DATA (sample data) |  |
 | Select Hose | Flow1-1, Flow1-3, Flow1-31, Flow1-32 (24) | DATA (sample data) |  |
 | Select all in Napa | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (24) | DATA (sample data) |  |
 | Expand or collapse Napa | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (24) | DATA (sample data) |  |
@@ -495,21 +507,26 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Expand or collapse Northline | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (24) | DATA (sample data) |  |
 | Select Gasket | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (23) | DATA (sample data) |  |
 | Select Hydraulic hose | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (23) | DATA (sample data) |  |
+| Fluids | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (23) | DATA (sample data) |  |
 | Gasket | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (22) | DATA (sample data) |  |
 | Hydraulic hose | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (22) | DATA (sample data) |  |
 | Select Radiator | Flow1-1, Flow1-10, Flow1-3, Flow1-31 (21) | DATA (sample data) |  |
+| Wipers | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (21) | DATA (sample data) |  |
 | Brake pads | Flow1-1, Flow1-3, Flow1-31, Flow1-32 (20) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
 | Select Wheel seal | Flow1-1, Flow1-11b, Flow1-3, Flow1-31 (20) | DATA (sample data) |  |
-| Brakes | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (20) | DATA (sample data) |  |
+| Uncategorized | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (20) | DATA (sample data) |  |
+| Belts | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (20) | DATA (sample data) |  |
+| Hardware | Flow1-15, Flow1-15 (after click), Flow1-16, Flow1-16 (after click) (20) | DATA (sample data) |  |
+| Wondee | Flow16-9, Flow17-17, Flow17-19, Flow17-2 (18) | DATA (sample data) |  |
 | Jaime Johnson | Flow1-24, Flow10-2, Flow10-4, Flow10-5 (18) | DATA (sample data) |  |
 | Air filters | Flow1-17, Flow1-31, Flow1-32, Flow1-33 (17) | DATA (sample data) |  |
+| Corbin | Flow16-9, Flow17-19, Flow17-2, Flow17-20 (16) | DATA (sample data) |  |
 | Lee Chan | Flow1-24, Flow10-2, Flow10-4, Flow10-5 (16) | DATA (sample data) |  |
-| Seals | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (16) | DATA (sample data) |  |
 | Select Brake pads | Flow1-1, Flow1-3, Flow1-31, Flow1-32 (15) | DATA (sample data) |  |
 | Select Alternator | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (15) | DATA (sample data) |  |
 | Select Cab mount bushing | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (15) | DATA (sample data) |  |
-| Wondee | Flow16-9, Flow17-17, Flow17-19, Flow17-2 (14) | DATA (sample data) |  |
 | Napa Northline Valley Diesel Kenworth Purolator Day & Ross | Flow3-1, Flow3-11, Flow3-13, Flow3-14 (14) | DATA (sample data) |  |
+| Receive Parts (1) | Flow3-11, Flow3-11 (after click), Flow3-13, Flow3-13 (after click) (14) | DATA (sample data) |  |
 | Alternator | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
 | Cab mount bushing | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
 | Select Oil filters | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
@@ -518,23 +535,20 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Hub bolts | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
 | Select Cabin air filter | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
 | Cabin air filter | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (14) | DATA (sample data) |  |
-| Fluids | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (14) | DATA (sample data) |  |
 | Select Wiper blades | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (13) | DATA (sample data) |  |
 | Select Hub bolts | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (13) | DATA (sample data) |  |
 | Select Fuel pump relay | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (13) | DATA (sample data) |  |
 | Fuel pump relay | Flow1-31, Flow1-32, Flow1-33, Flow1-34 (13) | DATA (sample data) |  |
-| Corbin | Flow16-9, Flow17-19, Flow17-2, Flow17-20 (12) | DATA (sample data) |  |
 | Select all in Vendor Missing | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (12) | DATA (sample data) |  |
 | Expand or collapse Vendor Missing | Flow1-12, Flow1-13, Flow1-15, Flow1-16 (12) | DATA (sample data) |  |
 | Preventative maintenance | Flow1-20, Flow1-24, Flow10-5, Flow10-6 (12) | DATA (sample data) |  |
 | Second radiator ships Monday | Flow16-11, Flow17-16, Flow17-17, Flow17-22 (12) | DATA (sample data) |  |
-| Wipers | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (12) | DATA (sample data) |  |
 | Replace - Radiator | Flow1-20, Flow1-24, Flow10-2, Flow10-5 (11) | DATA (sample data) |  |
-| Uncategorized | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (11) | DATA (sample data) |  |
-| Belts | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (11) | DATA (sample data) |  |
-| Hardware | Flow1-15, Flow1-16, Flow1-17, Flow1-18 (11) | DATA (sample data) |  |
-| Receive Parts (1) | Flow3-11, Flow3-13, Flow3-14, Flow3-2 (10) | DATA (sample data) |  |
+| Electrical | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (10) | DATA (sample data) |  |
+| Hydraulics | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (10) | DATA (sample data) |  |
+| Suspension | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (10) | DATA (sample data) |  |
 | Prairie Freight Ltd | Flow1-24, Flow10-5, Flow10-7, Flow16-1 (10) | DATA (sample data) |  |
+| Receive Parts (2) | Flow3-1, Flow3-1 (after click), Flow5-1, Flow5-6 (9) | DATA (sample data) |  |
 | Select all in Valley Diesel | Flow1-12, Flow1-15, Flow1-16, Flow1-17 (9) | DATA (sample data) |  |
 | Expand or collapse Valley Diesel | Flow1-12, Flow1-15, Flow1-16, Flow1-17 (9) | DATA (sample data) |  |
 | Sam Kerr | Flow1-38, Flow16-1, Flow16-3, Flow17-18 (8) | DATA (sample data) |  |
@@ -547,25 +561,57 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Select Door handle | Flow1-1, Flow1-11b, Flow1-3, Flow19-5 (7) | DATA (sample data) |  |
 | Door handle | Flow1-1, Flow1-11b, Flow1-3, Flow19-5 (7) | DATA (sample data) |  |
 | Priya Rao | Flow1-38, Flow17-17, Flow17-2, Flow17-21 (7) | DATA (sample data) |  |
-| Electrical | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (7) | DATA (sample data) |  |
-| Hydraulics | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (7) | DATA (sample data) |  |
-| Suspension | Flow2-1, Flow2-1 (after click), Flow2-2, Flow2-5 (7) | DATA (sample data) |  |
 | Receive Gasket | Flow3-11, Flow3-2, Flow3-3, Flow3-4 (7) | DATA (sample data) |  |
 | Select Air dryer cartridge | Flow1-12, Flow1-23, Flow1-5, Flow1-7 (6) | DATA (sample data) |  |
 | Manufacturer Corbin Wondee | Flow2-1, Flow2-2, Flow2-5, Flow2-9 (6) | DATA (sample data) |  |
-| Receive Parts (2) | Flow3-1, Flow3-1 (after click), Flow5-1, Flow5-6 (6) | DATA (sample data) |  |
 | Northern Haul Co | Flow10-6, Flow16-3, Flow16-5, Flow17-18 (6) | DATA (sample data) |  |
 | Select Belt tensioner | Flow1-21, Flow1-22, Flow1-5, Flow1-9 (5) | DATA (sample data) |  |
 | Belt tensioner | Flow1-21, Flow1-22, Flow1-5, Flow1-9 (5) | DATA (sample data) |  |
 | Select all rows | Flow2-1, Flow2-2, Flow9-1, Flow9-6 (5) | DATA (sample data) |  |
 | Lines (3) | Flow1-24, Flow19-10, Flow19-3, Flow19-7 (5) | DATA (sample data) |  |
 | Prairie Freight Lines | Flow18-4, Flow18-5, Flow18-6, Flow18-7 (5) | DATA (sample data) |  |
+| HOS-20 · Hose | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| OF-51 · Oil filters | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| GSK-11 · Gasket | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| AF-22 · Air filters | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| WB-18 · Wiper blades | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| GR-05 · Grease cartridge | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| HB-09 · Hub bolts | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| BT-60 · Belt tensioner | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| STR-90 · Starter motor | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| BLT-75 · Fan belt | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| CLN-50 · Coolant | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| WSL-12 · Wheel seal | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| MFS-02 · Mud flap set | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| FF-12 · Fuel filters | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| AD-30 · Air dryer cartridge | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| BT-44 · Serpentine belts | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| BF-04 · Brake fluid | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| HS-22 · Hose clamps | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| HYD-40 · Hydraulic hose | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| DK-12 · Desiccant kit | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
+| FF-33 · Fuel filter | Flow2-1 (after click), Flow2-5 (after click), Flow2-9 (after click), Flow9-10 (after click) (5) | DATA (sample data) |  |
 | Air dryer cartridge | Flow1-5, Flow1-9, Flow1-9a, Flow20-10 (4) | DATA (sample data) |  |
 | Receive Cab mount bushing | Flow3-6, Flow5-6, Flow5-7, Flow5-8 (4) | DATA (sample data) |  |
 | Core charge for Alternator | Flow3-6, Flow3-6 (after click), Flow9-5, Flow9-9 (4) | DATA (sample data) |  |
 | Wiper blade | Flow1-10, Flow1-18, Flow1-19, Flow1-20 (4) | DATA (sample data) |  |
 | Cascade Carriers | Flow16-2, Flow16-4, Flow16-5, Flow4-5 (4) | DATA (sample data) |  |
 | Parts (6) | Flow1-24, Flow19-3, Flow19-7, Flow19-8 (4) | DATA (sample data) |  |
+| Alberta | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| British Columbia | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Manitoba | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| New Brunswick | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Newfoundland and Labrador | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Nova Scotia | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Ontario | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Prince Edward Island | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Quebec | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Saskatchewan | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Northwest Territories | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Nunavut | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Yukon | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| Canada | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
+| United States | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | DATA (sample data) |  |
 | Select all in Kenworth | Flow1-31, Flow5-6, Flow5-7, Flow5-8 (4) | DATA (sample data) |  |
 | Expand or collapse Kenworth | Flow1-31, Flow5-6, Flow5-7, Flow5-8 (4) | DATA (sample data) |  |
 | Hose clamp | Flow20-12, Flow20-13, Flow20-14, Flow20-15 (4) | DATA (sample data) |  |
@@ -609,22 +655,8 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | 3 Service - Hydraulic hose Leak at fitting | Flow2-6, Flow20-6 (2) | DATA (sample data) |  |
 | Receive Fan belt | Flow3-13, Flow3-14 (2) | DATA (sample data) |  |
 | Canada United States | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Alberta | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| British Columbia | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Manitoba | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| New Brunswick | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Newfoundland and Labrador | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Nova Scotia | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Ontario | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Prince Edward Island | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Quebec | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Saskatchewan | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Northwest Territories | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Nunavut | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Yukon | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| Canada | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
-| United States | Flow18-3, Flow18-4 (2) | DATA (sample data) |  |
 | Heater hose | Flow20-4, Flow20-5 (2) | DATA (sample data) |  |
+| Moves to Northline when received. | Flow5-8, Flow5-8 (after click) (2) | DATA (sample data) |  |
 | Auth To Order 5 | Flow1-2 (1) | DATA (sample data) |  |
 | Auth To Order 2 | Flow1-6 (1) | DATA (sample data) |  |
 | Inventory 0 | Flow1-6 (1) | DATA (sample data) |  |
@@ -676,35 +708,14 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | Mud flap set | Flow20-10 (1) | DATA (sample data) |  |
 | Calgary South | Flow20-10 (1) | DATA (sample data) |  |
 | Dana Wells has access to Calgary South | Flow20-10 (1) | DATA (sample data) |  |
-| Moves to Northline when received. | Flow5-8 (1) | DATA (sample data) |  |
 | Clear Assignee filter | Flow1-39 (1) | DATA (sample data) |  |
 | OF-5 | Flow20-16 (1) | DATA (sample data) | same words, different capitals or punctuation in the PRD |
-| HOS-20 · Hose | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| OF-51 · Oil filters | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| GSK-11 · Gasket | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| AF-22 · Air filters | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| WB-18 · Wiper blades | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| GR-05 · Grease cartridge | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| HB-09 · Hub bolts | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| BT-60 · Belt tensioner | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| STR-90 · Starter motor | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| BLT-75 · Fan belt | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| CLN-50 · Coolant | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| WSL-12 · Wheel seal | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| MFS-02 · Mud flap set | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| FF-12 · Fuel filters | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| AD-30 · Air dryer cartridge | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| BT-44 · Serpentine belts | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| BF-04 · Brake fluid | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| HS-22 · Hose clamps | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| HYD-40 · Hydraulic hose | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| DK-12 · Desiccant kit | Flow2-1 (after click) (1) | DATA (sample data) |  |
-| FF-33 · Fuel filter | Flow2-1 (after click) (1) | DATA (sample data) |  |
 | — 1 | Flow3-6 (after click) (1) | DATA (sample data) |  |
 | — 1 — | Flow3-6 (after click) (1) | DATA (sample data) |  |
 | — 2 | Flow3-6 (after click) (1) | DATA (sample data) |  |
 | — — | Flow4-2 (after click) (1) | DATA (sample data) |  |
-| Calgary North | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (214) | SHELL (page frame / prototype bar) |  |
+| (Expense) Repair And Maintenance | Flow5-5 (after click) (1) | DATA (sample data) |  |
+| Calgary North | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (274) | SHELL (page frame / prototype bar) |  |
 | Dashboard | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (194) | SHELL (page frame / prototype bar) |  |
 | Schedule | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (194) | SHELL (page frame / prototype bar) |  |
 | Customers | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (194) | SHELL (page frame / prototype bar) | same words, different capitals or punctuation in the PRD |
@@ -715,8 +726,8 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | PARTS | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (158) | SHELL (page frame / prototype bar) | same words, different capitals or punctuation in the PRD |
 | SALES & SERVICE | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (146) | SHELL (page frame / prototype bar) |  |
 | SUPPLY CHAIN | Flow1-1, Flow1-10, Flow1-11, Flow1-11a (146) | SHELL (page frame / prototype bar) | same words, different capitals or punctuation in the PRD |
-| Light | Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click), Flow12-1 (after click) (21) | SHELL (page frame / prototype bar) | same words, different capitals or punctuation in the PRD |
-| Dark | Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click), Flow12-1 (after click) (21) | SHELL (page frame / prototype bar) |  |
+| Light | Flow1-8 (after click), Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click) (81) | SHELL (page frame / prototype bar) | same words, different capitals or punctuation in the PRD |
+| Dark | Flow1-8 (after click), Flow10-1 (after click), Flow10-2 (after click), Flow10-3 (after click) (81) | SHELL (page frame / prototype bar) |  |
 | Reset prototype | Main (1) | SHELL (page frame / prototype bar) |  |
 | Working as | Main (1) | SHELL (page frame / prototype bar) |  |
 | Simulation | Main (1) | SHELL (page frame / prototype bar) |  |
@@ -758,27 +769,28 @@ DESIGN-ONLY rows first; the categories below them are listed for completeness (e
 | City | Flow18-1, Flow18-2, Flow18-3, Flow18-4 (5) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | State/Province | Flow18-1, Flow18-2, Flow18-3, Flow18-4 (5) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Zip/Postal Code | Flow18-1, Flow18-2, Flow18-3, Flow18-4 (5) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| Not set | Flow4-4, Flow4-4 (after click), Flow5-5, Flow5-5 (after click) (4) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
+| COD | Flow18-3, Flow18-3 (after click), Flow18-4, Flow18-4 (after click) (4) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
 | Packaging Slip | Flow14-5, Flow16-9, Flow7-1 (3) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Save Return | Flow14-5, Flow16-9, Flow7-1 (3) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| (Cost of Goods Sold) Cost Of Goods Sold | Flow4-4, Flow5-5, Flow5-5 (after click) (3) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| (Expense) Freight and Delivery | Flow4-4, Flow4-4 (after click), Flow5-5 (after click) (3) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| Not set (uses the fee income account) | Flow4-4, Flow4-4 (after click), Flow5-5 (after click) (3) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Qty To Return | Flow14-5, Flow7-1 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Restocking Fee | Flow14-5, Flow7-1 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Restricted | Flow16-3, Flow17-18 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
-| (Cost of Goods Sold) Cost Of Goods Sold | Flow4-4, Flow5-5 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| Not set | Flow4-4, Flow5-5 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
 | ACCOUNTS | Flow4-4, Flow5-5 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
 | ADVANCED MAPPING | Flow4-4, Flow5-5 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
+| Sales - Freight Income | Flow5-5, Flow5-5 (after click) (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| Other Income | Flow5-5, Flow5-5 (after click) (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | ZIP/Postal Code | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Website | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
 | Country | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Credit Terms | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| COD | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) | same words, different capitals or punctuation in the PRD |
 | Credit Limit | Flow18-3, Flow18-4 (2) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Save Settings | Flow2-4 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| (Expense) Freight and Delivery | Flow4-4 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| Not set (uses the fee income account) | Flow4-4 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 | Accounting Hub accounts | Flow5-5 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| Sales - Freight Income | Flow5-5 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
-| Other Income | Flow5-5 (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
+| (Expense) Other Vendor Charges | Flow5-5 (after click) (1) | TODAY'S SCREEN (work order record, Settings, Vendors, Returns: kept as today) |  |
 
 ## 7 · Boards and parts that are hand-drawn, retired or prototype only
 
