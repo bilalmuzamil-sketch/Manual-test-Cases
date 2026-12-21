@@ -1,0 +1,728 @@
+{
+ "project": "PO and Receiving (Fast, Flexible Purchase Orders and Receiving), epic SV-13714",
+ "design": "claude.ai artifact EGZySpWd8PyEb7DSxmiHsV, version 1797792174-b3a8 (driven 21 Dec 2026)",
+ "prd": "Confluence 943128585 v146, Draft v1.3, 20 Dec 2026 (PO Ammar Mughamis)",
+ "made": "2026-12-21 by W9 (design worker)",
+ "how": "Both directions (Rule 130): design → PRD from TEXT-INVENTORY-CLASSIFIED.json and the visual inventory; PRD → design from work/spec-to-design-check.json and work/design-vs-prd-final.json (24 DIFFERS, 3 PRD-ONLY rows), plus each dialog, menu and column set checked by hand. Every difference is closed by a PO question on this feature's claude.ai question page and has a held design-version case where the design draws something to hold.",
+ "unsent_questions": 21,
+ "unsent_note": "Drafted in build/po-receiving/drafts/PO-QUESTIONS-W9.md; not yet on the claude.ai question page (W9 drafts only). They count as UNSENT until the coordinator publishes them.",
+ "differences": [
+  {
+   "id": "D-01.01",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "Couldn't save. Try again.  /  Couldn't save. Try again or keep editing.",
+   "prd_words": "Couldn't save. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S1-R21",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S1-R21",
+   "note": ""
+  },
+  {
+   "id": "D-01.02",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The purchase order could not be saved. Your entries are kept. Try again.",
+   "prd_words": "The purchase order could not be saved. Your entries are kept. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S2-R10",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S2-R10",
+   "note": ""
+  },
+  {
+   "id": "D-01.03",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The PO number could not be reserved. Try again.",
+   "prd_words": "The PO number could not be reserved. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S3-R8",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S3-R8",
+   "note": ""
+  },
+  {
+   "id": "D-01.04",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The PO could not be emailed. Try again.  (board 9.2 also: Try Again)",
+   "prd_words": "The PO could not be emailed. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S3-R9",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S3-R9",
+   "note": ""
+  },
+  {
+   "id": "D-01.05",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The change could not be saved. Your entries are kept. Try again.",
+   "prd_words": "The change could not be saved. Your entries are kept. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S5-R10",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S5-R10",
+   "note": ""
+  },
+  {
+   "id": "D-01.06",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The receipt could not be saved. Your entries are kept. Try again.",
+   "prd_words": "The receipt could not be saved. Your entries are kept. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S6-R11",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S6-R11",
+   "note": ""
+  },
+  {
+   "id": "D-01.07",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The correction could not be confirmed. Try again.",
+   "prd_words": "The correction could not be confirmed. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S9-R13",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S9-R13",
+   "note": ""
+  },
+  {
+   "id": "D-01.08",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The correction could not be discarded. Try again.",
+   "prd_words": "The correction could not be discarded. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S9-R13",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S9-R13",
+   "note": ""
+  },
+  {
+   "id": "D-01.09",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The carrier invoice could not be saved. Your entries are kept. Try again.",
+   "prd_words": "The carrier invoice could not be saved. Your entries are kept. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S10-R3",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S10-R3",
+   "note": ""
+  },
+  {
+   "id": "D-01.10",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The correction could not be saved. Your entries are kept. Try again.",
+   "prd_words": "The correction could not be saved. Your entries are kept. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S13-R16",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S13-R16",
+   "note": ""
+  },
+  {
+   "id": "D-01.11",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "The vendor invoice could not be deleted. Try again.",
+   "prd_words": "The vendor invoice could not be deleted. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S13-R57",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S13-R57",
+   "note": ""
+  },
+  {
+   "id": "D-01.12",
+   "kind": "DIFFERS (message words)",
+   "board": "master code; 3.11; 9.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+   "design_words": "QuickBooks couldn't be reached. Nothing was changed. Try again.",
+   "prd_words": "QuickBooks couldn't be reached. Nothing was changed. (with a Try Again button, PRD v0.81)",
+   "prd_code": "S13-R64",
+   "outcome": "QUESTION",
+   "question": "W9-Q1",
+   "held_case": "PR-D-60",
+   "prd_case": "story worker for S13-R64",
+   "note": ""
+  },
+  {
+   "id": "D-02",
+   "kind": "DIFFERS (message words)",
+   "board": "master Tasks Add Part (Inventory); Inventory Add Part",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "design_words": "This part number already exists.",
+   "prd_words": "[part number] already exists at this location.",
+   "prd_code": "S1-R48",
+   "outcome": "QUESTION",
+   "question": "W9-Q2",
+   "held_case": "PR-D-61",
+   "prd_case": "story worker for S1-R48",
+   "note": "Board 12.5 (Part Numbers) matches S14-R9's \"this part number already exists.\"; only Add Part differs."
+  },
+  {
+   "id": "D-03",
+   "kind": "DIFFERS (message words)",
+   "board": "master Add Part; 12.5 context",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png",
+   "design_words": "This part number already exists.",
+   "prd_words": "33234 already exists at this location.",
+   "prd_code": "S14-N3",
+   "outcome": "QUESTION",
+   "question": "W9-Q2",
+   "held_case": "PR-D-61",
+   "prd_case": "story worker for S14-N3",
+   "note": ""
+  },
+  {
+   "id": "D-04",
+   "kind": "DIFFERS (tooltip words)",
+   "board": "17.5; master Status tooltip",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png",
+   "design_words": "Location shares above the printed total",
+   "prd_words": "Over the printed total",
+   "prd_code": "S13-R53",
+   "outcome": "QUESTION",
+   "question": "W9-Q3",
+   "held_case": "PR-D-62",
+   "prd_case": "story worker for S13-R53",
+   "note": ""
+  },
+  {
+   "id": "D-05",
+   "kind": "DIFFERS (chip text)",
+   "board": "master grpChipText; 1.1",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png",
+   "design_words": "Group By",
+   "prd_words": "Group By: Work Order",
+   "prd_code": "S1-R45",
+   "outcome": "QUESTION",
+   "question": "W9-Q4",
+   "held_case": "PR-D-63",
+   "prd_case": "story worker for S1-R45",
+   "note": ""
+  },
+  {
+   "id": "D-06",
+   "kind": "DESIGN-ONLY (subtitle)",
+   "board": "1.36",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png",
+   "design_words": "Save them to update the work orders, or keep editing.",
+   "prd_words": "(none)",
+   "prd_code": "S1-R52",
+   "outcome": "QUESTION",
+   "question": "W9-Q5",
+   "held_case": "PR-D-64",
+   "prd_case": "story worker for S1-R52",
+   "note": ""
+  },
+  {
+   "id": "D-07",
+   "kind": "PRD-ONLY (state not drawn)",
+   "board": "1.36 (not drawn)",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png",
+   "design_words": "(not drawn)",
+   "prd_words": "[N] lines need finishing before they can be saved. Finish them or keep editing.",
+   "prd_code": "S1-R52",
+   "outcome": "QUESTION",
+   "question": "W9-Q5",
+   "held_case": "PR-D-64",
+   "prd_case": "story worker for S1-R52",
+   "note": ""
+  },
+  {
+   "id": "D-08",
+   "kind": "DIFFERS (when it shows)",
+   "board": "caption 1.36",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png",
+   "design_words": "leaves Tasks or switches tabs",
+   "prd_words": "leaving, switching tabs and choosing Receive",
+   "prd_code": "S1-R52",
+   "outcome": "QUESTION",
+   "question": "W9-Q5",
+   "held_case": "PR-D-64",
+   "prd_case": "story worker for S1-R52",
+   "note": ""
+  },
+  {
+   "id": "D-09",
+   "kind": "DIFFERS (punctuation)",
+   "board": "1.36",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png",
+   "design_words": "You have unsaved changes on 2 lines",
+   "prd_words": "You have unsaved changes on [N] lines. (per PRD §8 row)",
+   "prd_code": "S1-R52",
+   "outcome": "QUESTION",
+   "question": "W9-Q5",
+   "held_case": "PR-D-64",
+   "prd_case": "story worker for S1-R52",
+   "note": ""
+  },
+  {
+   "id": "D-10",
+   "kind": "PRD-ONLY (message not drawn)",
+   "board": "(none)",
+   "picture": "",
+   "design_words": "(not in any board or the master code)",
+   "prd_words": "Vendor invoice information could not be loaded.",
+   "prd_code": "S19-R7",
+   "outcome": "QUESTION",
+   "question": "W9-Q6",
+   "held_case": null,
+   "prd_case": "story worker for S19-R7",
+   "note": "No design version can be written: the design draws nothing. The PRD case is the story worker's."
+  },
+  {
+   "id": "D-11",
+   "kind": "DIFFERS (behaviour)",
+   "board": "9.4; caption 9.5",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow9-9-4-purchase-orders-tick-pos-2-selected-and-receive-selected-ope.png",
+   "design_words": "bulk receive blocks a reused vendor invoice number",
+   "prd_words": "Add to vendor invoice [number]? (asks, then adds)",
+   "prd_code": "S13-R4, S13-R10",
+   "outcome": "QUESTION",
+   "question": "W9-Q7",
+   "held_case": "PR-D-65",
+   "prd_case": "story worker for S13-R4, S13-R10",
+   "note": ""
+  },
+  {
+   "id": "D-12",
+   "kind": "DIFFERS (behaviour)",
+   "board": "5.8",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow5-5-8-receive-parts-vendor-is-editable.png",
+   "design_words": "changing Vendor keeps entries, no confirmation",
+   "prd_words": "Change vendor? What you entered for [vendor] will be cleared.",
+   "prd_code": "S6-R25",
+   "outcome": "QUESTION",
+   "question": "W9-Q8",
+   "held_case": "PR-D-66",
+   "prd_case": "story worker for S6-R25",
+   "note": "The master prototype does show the confirmation; only board 5.8 differs."
+  },
+  {
+   "id": "D-13",
+   "kind": "DIFFERS (tooltip words)",
+   "board": "20.2, 20.11; master code",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
+   "design_words": "Still needed: Vendor from the list, Vendor Invoice #, at least one part. / Still needed: Vendor Invoice #, at least one part. / Choose a vendor from the list. / Description is required. (+ Part number is required, Quantity must be above 0., Sell price is required, Cost and sell price must be numbers of 0 or more., Add at least one part., Choose a destination from the list.)",
+   "prd_words": "its tooltip says what is still needed, as in S6-R38 (first missing item, fixed words)",
+   "prd_code": "S6-R46, S6-R38",
+   "outcome": "QUESTION",
+   "question": "W9-Q9",
+   "held_case": "PR-D-67",
+   "prd_case": "story worker for S6-R46, S6-R38",
+   "note": ""
+  },
+  {
+   "id": "D-14",
+   "kind": "DIFFERS (label)",
+   "board": "master, 19.1-19.10, 19.12 (2.4 and 19.11 match the PRD)",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png",
+   "design_words": "Use alternate PO numbering",
+   "prd_words": "Alternate purchase order numbering",
+   "prd_code": "S3-R12",
+   "outcome": "QUESTION",
+   "question": "W9-Q10",
+   "held_case": "PR-D-68",
+   "prd_case": "story worker for S3-R12",
+   "note": ""
+  },
+  {
+   "id": "D-15",
+   "kind": "DIFFERS (columns)",
+   "board": "1.1a, 2.8, master",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png",
+   "design_words": "PO · Missing · Vendor · Created · Created By (caption 1.1a also mentions a status column)",
+   "prd_words": "po number, what is missing, vendor, created by, created on",
+   "prd_code": "S3-R15",
+   "outcome": "QUESTION",
+   "question": "W9-Q11",
+   "held_case": "PR-D-69",
+   "prd_case": "story worker for S3-R15",
+   "note": ""
+  },
+  {
+   "id": "D-16",
+   "kind": "DESIGN-ONLY (heading, letter case)",
+   "board": "3.1, 20.11-20.15, master",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "design_words": "Receive parts",
+   "prd_words": "(no heading; window title \"Receive Parts\")",
+   "prd_code": "S6-R25",
+   "outcome": "QUESTION",
+   "question": "W9-Q12",
+   "held_case": "PR-D-70",
+   "prd_case": "story worker for S6-R25",
+   "note": ""
+  },
+  {
+   "id": "D-17",
+   "kind": "DIFFERS (columns)",
+   "board": "3.1, 3.6, master (caption z25)",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "design_words": "Part Number · Description · Destination · PO · Cost · Sell · Qty Ordered · Qty Received · Total",
+   "prd_words": "part number, description, cost, sell, qty ordered, qty received and total; destination and po on a line under the description; there is no destination column",
+   "prd_code": "S6-R26",
+   "outcome": "QUESTION",
+   "question": "W9-Q13",
+   "held_case": "PR-D-71",
+   "prd_case": "story worker for S6-R26",
+   "note": "Found by W9 in the visual inventory column sets; not in DESIGN-VS-PRD.md."
+  },
+  {
+   "id": "D-18",
+   "kind": "DIFFERS (column order)",
+   "board": "master Tasks Receive tab; 1.32",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+   "design_words": "Vendor · Status · PO · PO Created",
+   "prd_words": "every tasks tab has a po column right after vendor",
+   "prd_code": "S1-R47",
+   "outcome": "QUESTION",
+   "question": "W9-Q14",
+   "held_case": "PR-D-72",
+   "prd_case": "story worker for S1-R47",
+   "note": "Found by W9 in the visual inventory column sets; not in DESIGN-VS-PRD.md."
+  },
+  {
+   "id": "D-19",
+   "kind": "LOOK (narrow column)",
+   "board": "master Tasks Receive tab",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+   "design_words": "Qty column 40 px wide at 1440 and 1536 (measured; no overlap seen in the picture)",
+   "prd_words": "every tasks table ... shows all its columns",
+   "prd_code": "S1-R38",
+   "outcome": "QUESTION",
+   "question": "W9-Q14",
+   "held_case": "PR-D-72",
+   "prd_case": "story worker for S1-R38",
+   "note": ""
+  },
+  {
+   "id": "D-20",
+   "kind": "LOOK (cut-off text)",
+   "board": "master Receive Parts from a PO; 4.2",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png",
+   "design_words": "\"Cab mount bushing\" shows as \"Cab mount bush\"; with Freight the boxes show \"Hc\", \"Alt\", \"Ca\" and headers run together",
+   "prd_words": "(silent for Receive Parts)",
+   "prd_code": "S6-R26, S10-R6",
+   "outcome": "QUESTION",
+   "question": "W9-Q15",
+   "held_case": "PR-D-73",
+   "prd_case": "story worker for S6-R26, S10-R6",
+   "note": ""
+  },
+  {
+   "id": "D-21",
+   "kind": "LOOK (table wider than window)",
+   "board": "master New PO; 2.1",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-new-po-1440.png",
+   "design_words": "parts table 791 px in a 670 px area; Total Cost and Action cut off; Add half hidden; sideways scroll",
+   "prd_words": "(silent)",
+   "prd_code": "S3-R14",
+   "outcome": "QUESTION",
+   "question": "W9-Q16",
+   "held_case": "PR-D-74",
+   "prd_case": "story worker for S3-R14",
+   "note": ""
+  },
+  {
+   "id": "D-22",
+   "kind": "DESIGN-ONLY (behaviour)",
+   "board": "19.2, 19.6, 19.12",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow19-19-2-require-ordering-parts-turned-off-the-confirmation-line.png",
+   "design_words": "Require Ordering Parts is now off. / Require Ordering Parts is now on. (switch saves at once)",
+   "prd_words": "(silent)",
+   "prd_code": "S3-R12",
+   "outcome": "QUESTION",
+   "question": "W9-Q17",
+   "held_case": "PR-D-75",
+   "prd_case": "story worker for S3-R12",
+   "note": ""
+  },
+  {
+   "id": "D-23",
+   "kind": "DESIGN-ONLY (pill; design-library sentence)",
+   "board": "every new screen; canvas note 12",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+   "design_words": "blue New pill beside titles; note: \"the DS skill says no release badges\"",
+   "prd_words": "(silent)",
+   "prd_code": "S6-R25",
+   "outcome": "QUESTION",
+   "question": "W9-Q18",
+   "held_case": "PR-D-76",
+   "prd_case": "story worker for S6-R25",
+   "note": ""
+  },
+  {
+   "id": "D-24",
+   "kind": "DESIGN-ONLY (field messages)",
+   "board": "master code (Add Part row)",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "design_words": "Choose a destination. / Enter a description. / Enter a quantity of 1 or more. / Enter the sell price as a number. / Enter the cost as a number. / Choose a vendor first.",
+   "prd_words": "Save disabled with the tooltip \"Still needed: [fields].\"",
+   "prd_code": "S1-R21, S1-R48",
+   "outcome": "QUESTION",
+   "question": "W9-Q19",
+   "held_case": "PR-D-77",
+   "prd_case": "story worker for S1-R21, S1-R48",
+   "note": ""
+  },
+  {
+   "id": "D-25",
+   "kind": "DESIGN-ONLY (leftover code texts)",
+   "board": "master code only, no board picture",
+   "picture": "",
+   "design_words": "vendor invoice total texts, follow-up texts, sort/group options No grouping / Most parts / Fewest parts / Recently modified, Receive into bin, Status changed by hand, Tick parts first.",
+   "prd_words": "no vendor invoice total field; no follow-up field; Group By Work Order / Vendor; sort by column header",
+   "prd_code": "S6-R19, S1-R45, S1-R10",
+   "outcome": "QUESTION",
+   "question": "W9-Q20",
+   "held_case": null,
+   "prd_case": "story worker for S6-R19, S1-R45, S1-R10",
+   "note": "Not drawn on any board picture, so no design version can be written; cases follow the PRD."
+  },
+  {
+   "id": "D-26",
+   "kind": "LOOK (pill colours with no rule)",
+   "board": "1.17 suggestions, Quick Receive part search",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow1-1-17-add-part-typing-a-part-number-suggests-part-library-matches.png",
+   "design_words": "\"N Available\" pills green or amber; \"0 Available\" red",
+   "prd_words": "(silent)",
+   "prd_code": "S1-R48",
+   "outcome": "QUESTION",
+   "question": "W9-Q21",
+   "held_case": null,
+   "prd_case": "story worker for S1-R48",
+   "note": "The design shows the same count in green and amber, so no design version can be written until the rule is given."
+  }
+ ],
+ "settled": [
+  {
+   "what": "219 PRD messages and labels match the design word for word (work/design-vs-prd-final.json, v = MATCH)",
+   "outcome": "MATCH"
+  },
+  {
+   "what": "Part Numbers window (12.5): \"This part number already exists.\" with tooltip \"Already used by: [part].\"",
+   "prd_code": "S14-R9",
+   "outcome": "MATCH"
+  },
+  {
+   "what": "PO detail columns Part Number, Description, Destination, Ordered, Received, Cancelled, Outstanding, State",
+   "prd_code": "S2-R32",
+   "outcome": "MATCH"
+  },
+  {
+   "what": "Requested and Inventory tab columns",
+   "prd_code": "S1-R30, S2-R27",
+   "outcome": "MATCH"
+  },
+  {
+   "what": "Purchase Order Log columns Event, User, PO, Details, Date, Time; Vendor Invoice History Who, Event, Date, Time",
+   "prd_code": "S15-R23, S15-R19",
+   "outcome": "MATCH"
+  }
+ ],
+ "not_shown": [
+  {
+   "what": "Dark theme",
+   "outcome": "DESIGN-SILENT: no dark board drawn; ShopView has no dark theme in this feature's screens."
+  },
+  {
+   "what": "Phone and tablet widths",
+   "outcome": "DESIGN-SILENT: only desktop boards; the PRD does not ask for phone layouts in this release."
+  },
+  {
+   "what": "Load failures such as \"Parts could not be loaded.\"",
+   "prd_code": "S1-R8",
+   "outcome": "In the master code only (not rendered at first load); PRD words match; story cases cover it."
+  },
+  {
+   "what": "Vendor invoice information could not be loaded.",
+   "prd_code": "S19-R7",
+   "outcome": "PRD-ONLY: register D-10, question W9-Q6."
+  },
+  {
+   "what": "[N] lines need finishing before they can be saved.",
+   "prd_code": "S1-R52",
+   "outcome": "PRD-ONLY: register D-07, question W9-Q5."
+  }
+ ],
+ "question_sheet": "claude.ai question page for PO and Receiving (build/po-question-page/), chosen at intake; W9 questions drafted in build/po-receiving/drafts/PO-QUESTIONS-W9.md, NOT SENT.",
+ "questions": {
+  "W9-Q1": {
+   "about": "Failure messages: words \"Try again.\" or a Try Again button",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-60"
+   ]
+  },
+  "W9-Q2": {
+   "about": "Part number already used: the short message under the part number box",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-61"
+   ]
+  },
+  "W9-Q3": {
+   "about": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-62"
+   ]
+  },
+  "W9-Q4": {
+   "about": "Tasks Group By chip text while Work Order is chosen",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-63"
+   ]
+  },
+  "W9-Q5": {
+   "about": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+   "recommendation": "C",
+   "held_cases": [
+    "PR-D-64"
+   ]
+  },
+  "W9-Q6": {
+   "about": "Vendor invoice information could not be loaded: where it shows",
+   "recommendation": "A",
+   "held_cases": []
+  },
+  "W9-Q7": {
+   "about": "Bulk receive page: a vendor invoice number that was already saved",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-65"
+   ]
+  },
+  "W9-Q8": {
+   "about": "Receive Parts: choosing another vendor after typing",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-66"
+   ]
+  },
+  "W9-Q9": {
+   "about": "Quick Receive: the greyed-out Receive Parts tooltip wording",
+   "recommendation": "B",
+   "held_cases": [
+    "PR-D-67"
+   ]
+  },
+  "W9-Q10": {
+   "about": "Settings › Work Orders: name of the numbering switch",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-68"
+   ]
+  },
+  "W9-Q11": {
+   "about": "Tasks Drafts window: columns",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-69"
+   ]
+  },
+  "W9-Q12": {
+   "about": "Receive windows: section heading \"Receive parts\"",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-70"
+   ]
+  },
+  "W9-Q13": {
+   "about": "Receive Parts: Destination and PO columns",
+   "recommendation": "B",
+   "held_cases": [
+    "PR-D-71"
+   ]
+  },
+  "W9-Q14": {
+   "about": "Tasks Receive tab: where Status sits, and the narrow Qty column",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-72"
+   ]
+  },
+  "W9-Q15": {
+   "about": "Receive Parts: long descriptions and the freight column",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-73"
+   ]
+  },
+  "W9-Q16": {
+   "about": "New PO window: parts table wider than the window",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-74"
+   ]
+  },
+  "W9-Q17": {
+   "about": "Settings › Work Orders: saving the parts switches",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-75"
+   ]
+  },
+  "W9-Q18": {
+   "about": "The blue \"New\" pill beside new window titles",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-76"
+   ]
+  },
+  "W9-Q19": {
+   "about": "Field messages the PRD does not have",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-77"
+   ]
+  },
+  "W9-Q20": {
+   "about": "Texts in the design's code that no board shows",
+   "recommendation": "A",
+   "held_cases": []
+  },
+  "W9-Q21": {
+   "about": "Stock pills: what decides green, amber or red",
+   "recommendation": "A",
+   "held_cases": []
+  }
+ },
+ "design_versions_checked": [
+  "1797792174-b3a8"
+ ],
+ "updated": "2026-12-21"
+}

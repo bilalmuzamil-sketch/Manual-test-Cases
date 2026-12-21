@@ -1,0 +1,4581 @@
+{
+ "worker": "W9",
+ "project": "PO and Receiving",
+ "made": "2026-12-21",
+ "design": "claude.ai artifact EGZySpWd8PyEb7DSxmiHsV, version 1797792174-b3a8 (driven 21 Dec 2026)",
+ "prd": "Confluence 943128585 v146, Draft v1.3, 20 Dec 2026 (PO Ammar Mughamis)",
+ "note": "Design — how it looks. Runnable look cases PR-D-01..PR-D-59; held design versions PR-D-60..PR-D-77 (one per register difference, Rule 130).",
+ "cases": [
+  {
+   "key": "PR-D-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks is listed under Supply Chain in the Parts menu",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" in the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The left menu shows the headings \"SALES & SERVICE\", \"PARTS\" and \"SUPPLY CHAIN\".",
+      "\"Tasks\" is listed under \"SUPPLY CHAIN\", above \"Returns\", \"Purchase Orders\", \"Vendor Invoices\" and \"Vendors\".",
+      "The parts catalog is still labelled \"Part Library\", under \"PARTS\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page title \"Tasks\" is at the top of the page and the tabs sit directly under it.",
+      "\"Tasks\" is highlighted in the left menu, as in the attached design picture \"main-tasks-requested-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R1, S1-R36)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R1",
+    "S1-R36"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks shows four tabs in order and opens on Requested",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Four tabs show, left to right: \"Requested\", \"Auth To Order\", \"Inventory\", \"Receive\", each followed by its count.",
+      "The \"Requested\" tab is the selected tab."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R2, S1-R36)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R2",
+    "S1-R36"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Auth To Order tab is hidden when ordering is not required",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is off."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Three tabs show, left to right: \"Requested\", \"Inventory\", \"Receive\".",
+      "There is no \"Auth To Order\" tab between \"Requested\" and \"Inventory\".",
+      "The tab row has no gap where \"Auth To Order\" would be, as in the attached design picture \"flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R2, S1-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png",
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-4-tasks-with-ordering-off-requested-inventory-and-receive-no-a.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R2",
+    "S1-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks toolbar shows its controls in the right order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-04 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" and saved with \"Save & Close\" with no part on it, so it is a draft, using the vendor \"PR-D-04 Vendor\"."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"⋮\" button at the right end of the toolbar."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The toolbar sits under the tabs and above the table.",
+      "\"Search\" is at the left end of the toolbar.",
+      "At the right, left to right: \"Group By\", \"Assignee\", \"Drafts\" with a count in brackets, \"Quick Receive\", \"Add Part\", \"⋮\".",
+      "\"Add Part\" is a blue filled button with white text.",
+      "\"Drafts\" and \"Quick Receive\" are white buttons with a grey border and dark text, as in the attached design picture \"main-tasks-requested-1440.png\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A menu opens with one item, \"Audit Log\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R36, S1-R42, S1-R33, S1-R45); SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow2-2-7-tasks-drafts-n-is-on-tasks-only.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R36",
+    "S1-R42",
+    "S3-R15",
+    "S1-R33",
+    "S1-R45"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Requested tab shows its columns in order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-05 Vendor\".",
+    "Have a work order created for this test, \"PR-D-05 WO\", holding the part \"PR-D-05 Hose\" (part number PR-D-05-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-05 Vendor\", on a job line that still needs approval, with no sell price entered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the arrow on the group row \"PR-D-05 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The column headers read, left to right: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\", \"Sell Price\", \"Margin\".",
+      "There is no \"Assignee\" column.",
+      "The part \"PR-D-05 Hose\" shows a dash in the \"PO\" column.",
+      "The order of the columns matches the attached design picture \"main-tasks-requested-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R30, S1-R46, S1-R47, S1-R22)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-5-requested-grouped-by-work-order-edit-a-part-in-place-cost-th.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R30",
+    "S1-R46",
+    "S1-R47",
+    "S1-R22"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Auth To Order tab shows its columns in order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-06 Vendor\".",
+    "Have a work order created for this test, \"PR-D-06 WO\", holding the part \"PR-D-06 Hose\" (part number PR-D-06-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-06 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-06 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The column headers read, left to right: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\".",
+      "There is no \"Sell Price\", \"Margin\" or \"Assignee\" column.",
+      "\"PR-D-06 Hose\" shows a dash in the \"PO\" column, as in the attached design picture \"main-tasks-auth-to-order-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R46, S1-R47, S1-R29)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R46",
+    "S1-R47",
+    "S1-R29"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Inventory tab shows its columns in order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-07 Vendor\".",
+    "Have an inventory part created for this test, \"PR-D-07 Filter\" (part number PR-D-07-FIL), with vendor \"PR-D-07 Vendor\", Min 5, Max 10 and 2 in stock."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Inventory\" tab.",
+    "Click the arrow on the group row \"PR-D-07 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The parts are grouped by vendor and there is no \"Group By\" chip in the toolbar."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The column headers read, left to right: \"Part Number\", \"Description\", \"Vendor\", \"PO\", \"Bin Location\", \"Total Qty\", \"Min\", \"Max\", \"Cost\", \"Order Qty\".",
+      "\"PR-D-07 Filter\" shows 2 under \"Total Qty\", 5 under \"Min\" and 10 under \"Max\".",
+      "The order of the columns matches the attached design picture \"main-tasks-inventory-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R18, S1-R46, S1-R47); SV-13716 (S2-R27)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-inventory-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-12-inventory-tab-parts-at-or-below-min-grouped-by-vendor-two-ti.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S2-R27",
+    "S1-R18",
+    "S1-R46",
+    "S1-R47"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive tab adds Status and PO Created and has no Margin",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-08 Vendor\".",
+    "Have a work order created for this test, \"PR-D-08 WO\", holding the part \"PR-D-08 Hose\" (part number PR-D-08-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-08 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-08 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The headers include \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"Status\", \"PO\", \"PO Created\", \"Cost\" and \"Sell Price\".",
+      "\"Description\" is directly after \"Part Number\".",
+      "\"PO Created\" is directly after \"PO\" and shows today's date for the part's purchase order.",
+      "There is no \"Margin\" column.",
+      "\"Status\" shows on this tab only: the \"Requested\" tab had no \"Status\" column."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R39, S1-R54, S1-R47, S1-R46)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-32-receive-tab-a-po-created-column-after-po.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R39",
+    "S1-R54",
+    "S1-R47",
+    "S1-R46"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks column headers are grey, bold and not in capitals",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-09 Vendor\".",
+    "Have a work order created for this test, \"PR-D-09 WO\", holding the part \"PR-D-09 Hose\" (part number PR-D-09-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-09 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The header texts are grey, semi-bold and smaller than the row texts, on a white background.",
+      "The headers are written as \"Work Order\", \"Part Number\": first letters capital, the rest small, never all capitals."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Headers that need more room wrap onto two lines and show in full.",
+      "\"Work Order\" and \"Part Number\" each stay on one line.",
+      "No header text is cut off or overlaps the next header, as in the attached design picture \"main-tasks-receive-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A work order group row shows its number, vehicle and count",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-10 Vendor\".",
+    "Have a customer vehicle created for this test, \"PR-D-10 Truck\" (2019 Freightliner Cascadia).",
+    "Have a work order created for this test, \"PR-D-10 WO\", for the vehicle \"PR-D-10 Truck\", with one approved job line holding two parts from \"PR-D-10 Vendor\", not yet ordered: \"PR-D-10 Hose\" (quantity 1, cost $10.00, sell price $25.00) and \"PR-D-10 Belt\" (quantity 2, cost $5.00, sell price $12.00)."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the work order number on the group row \"PR-D-10 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The group row reads the work order number, a dot, the vehicle, a dot and \"2 parts\", in that order.",
+      "The work order number is a blue link and the group starts collapsed (its parts are not shown).",
+      "The group row matches the group rows in the attached design picture \"flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order \"PR-D-10 WO\" opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R18)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R18"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: An open group has a light background and a line between groups",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-11 Vendor\".",
+    "Have a work order created for this test, \"PR-D-11 WO 1\", holding the part \"PR-D-11 Hose\" (part number PR-D-11-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-11 Vendor\", on an approved job line, not yet ordered.",
+    "Have a work order created for this test, \"PR-D-11 WO 2\", holding the part \"PR-D-11 Belt\" (part number PR-D-11-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-11 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-11 WO 1\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Both groups, \"PR-D-11 WO 1\" and \"PR-D-11 WO 2\", are collapsed and a thin line separates them."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-11 WO 1\" opens and shows \"PR-D-11 Hose\".",
+      "The open group has a light grey background; the collapsed group \"PR-D-11 WO 2\" stays white.",
+      "The thin line between the two groups is still there, as in the attached design picture \"flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R37, S1-R18)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-5-requested-grouped-by-work-order-edit-a-part-in-place-cost-th.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R37",
+    "S1-R18"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Opening and closing a group does not move any column",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-12 Vendor\".",
+    "Have a work order created for this test, \"PR-D-12 WO\", holding the part \"PR-D-12 Hose\" (part number PR-D-12-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-12 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Take a screenshot of the page.",
+    "Click the arrow on the group row \"PR-D-12 WO\".",
+    "Take a second screenshot of the page.",
+    "Click the arrow on the group row \"PR-D-12 WO\" again."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected and every group is collapsed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The group opens and shows \"PR-D-12 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Laid over the first screenshot, every column header (\"Work Order\" to \"Cost\") is at the same left edge and the same width as before.",
+      "The page title, tabs and toolbar have not moved."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The group closes and the headers are still in the same place as in the first screenshot."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-5-requested-grouped-by-work-order-edit-a-part-in-place-cost-th.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Changing Group By does not move any column",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-13 Vendor\".",
+    "Have a work order created for this test, \"PR-D-13 WO\", holding the part \"PR-D-13 Hose\" (part number PR-D-13-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-13 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Take a screenshot of the page.",
+    "Click the \"Group By\" chip.",
+    "Click \"Vendor\" in the menu.",
+    "Take a second screenshot of the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Parts are grouped by work order and the group \"PR-D-13 WO\" shows."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A menu opens with \"Work Order\" and \"Vendor\", in that order."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The menu closes and parts are now grouped by vendor: a group row \"PR-D-13 Vendor\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Laid over the first screenshot, every column header is at the same left edge and the same width as before.",
+      "No column was added or removed; the toolbar and tabs have not moved."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R45, S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-31-a-line-moves-on-tasks-its-group-opens-scrolls-into-view-and-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R45",
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Sorting by PO Created does not move any column",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-14 Vendor\".",
+    "Have a work order created for this test, \"PR-D-14 WO 1\", holding the part \"PR-D-14 Hose\" (part number PR-D-14-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-14 Vendor\", ordered with \"Order\" on Tasks today and not yet received.",
+    "Have a work order created for this test, \"PR-D-14 WO 2\", holding the part \"PR-D-14 Belt\" (part number PR-D-14-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-14 Vendor\", ordered with \"Order\" on Tasks today, after the hose, and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Take a screenshot of the page.",
+    "Click the \"PO Created\" column header.",
+    "Take a second screenshot of the page.",
+    "Click the \"PO Created\" column header again."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The groups \"PR-D-14 WO 1\" and \"PR-D-14 WO 2\" show."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The groups sort newest purchase order first: \"PR-D-14 WO 2\" is above \"PR-D-14 WO 1\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Laid over the first screenshot, every column header is at the same left edge and the same width as before."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The order reverses: \"PR-D-14 WO 1\" is above \"PR-D-14 WO 2\", and the headers have still not moved."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R54, S1-R10, S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-37-receive-tab-po-created-sorted-newest-first.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-32-receive-tab-a-po-created-column-after-po.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R54",
+    "S1-R10",
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-15",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Searching Tasks does not move any column",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-15 Vendor\".",
+    "Have a work order created for this test, \"PR-D-15 WO 1\", holding the part \"PR-D-15 Hose\" (part number PR-D-15-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-15 Vendor\", on an approved job line, not yet ordered.",
+    "Have a work order created for this test, \"PR-D-15 WO 2\", holding the part \"PR-D-15 Belt\" (part number PR-D-15-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-15 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Take a screenshot of the page.",
+    "Type \"PR-D-15 Belt\" in \"Search\".",
+    "Take a second screenshot of the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The groups \"PR-D-15 WO 1\" and \"PR-D-15 WO 2\" show."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Only the group \"PR-D-15 WO 2\" shows; \"PR-D-15 WO 1\" is gone from the list."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Laid over the first screenshot, every column header is at the same left edge and the same width as before.",
+      "The table did not shrink to the width of the remaining rows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R38, S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R38",
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The group row stays pinned at the top while scrolling",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-16 Vendor\".",
+    "Have a work order created for this test, \"PR-D-16 WO\", with one approved job line holding 15 parts from \"PR-D-16 Vendor\", not yet ordered, named \"PR-D-16 Part 1\" to \"PR-D-16 Part 15\" (each quantity 1, cost $10.00, sell price $25.00)."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-16 WO\".",
+    "Scroll down inside the table until \"PR-D-16 Part 15\" shows."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The group opens and shows \"PR-D-16 Part 1\" first."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The group row \"PR-D-16 WO\" stays at the top of the table while its parts scroll under it.",
+      "The page title, tabs and toolbar stay in view.",
+      "This matches the attached design picture \"flow1-1-11b-group-row-stays-pinned-while-scrolling.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R18, S1-R38)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11b-group-row-stays-pinned-while-scrolling.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R18",
+    "S1-R38"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Every Tasks tab fits 1440 and 1536 px with no sideways scroll",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-17 Vendor\".",
+    "Have a work order created for this test, \"PR-D-17 WO 1\", holding the part \"PR-D-17 Hose\" (part number PR-D-17-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-17 Vendor\", on a job line that still needs approval, with no sell price entered.",
+    "Have a work order created for this test, \"PR-D-17 WO 2\", holding the part \"PR-D-17 Belt\" (part number PR-D-17-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-17 Vendor\", on an approved job line, not yet ordered.",
+    "Have a work order created for this test, \"PR-D-17 WO 3\", holding the part \"PR-D-17 Pump\" (part number PR-D-17-PUM, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-17 Vendor\", ordered with \"Order\" on Tasks today and not yet received.",
+    "Have an inventory part created for this test, \"PR-D-17 Filter\", with vendor \"PR-D-17 Vendor\", Min 5, Max 10 and 2 in stock."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the \"Inventory\" tab.",
+    "Click the \"Receive\" tab.",
+    "Widen the browser window to 1536 pixels."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "On \"Requested\" every column shows in full, from \"Work Order\" to \"Margin\", with the row buttons, and there is no sideways scroll bar on the page or the table."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "On \"Auth To Order\" every column shows in full and there is no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "On \"Inventory\" every column shows in full, from \"Part Number\" to \"Order Qty\", and there is no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "On \"Receive\" every column shows in full, from \"Work Order\" to \"Sell Price\", and no text box overlaps the column next to it.",
+      "There is no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Receive\" table still shows every column with no sideways scroll bar and nothing overlapping, as in the attached design picture \"main-tasks-receive-1536.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R38)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-inventory-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1536.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R38"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Long texts on Tasks wrap or end with ... and show in full on hover",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test whose name has no spaces, \"PR-D-18VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\".",
+    "Have a vendor created for this test whose name has special characters, \"PR-D-18 Ünïçødé & Søns <Parts> 'O'Brien' #2 / Ltd.\".",
+    "Have a work order created for this test, \"PR-D-18 WO\", with one approved job line holding two parts, not yet ordered: \"PR-D-18 Heavy duty radiator hose assembly with clamps, brackets and the long reinforced upper section for the cab\" (quantity 1, cost $10.00, sell price $25.00) from the vendor with no spaces, and \"PR-D-18 Ünïçødé & <Belt> 'Spécial' #7 / 50%\" (quantity 1, cost $5.00, sell price $12.00) from the vendor with special characters."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-18 WO\".",
+    "Point at the vendor name of the hose row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The long hose description wraps onto more lines and is shown in full.",
+      "The vendor name with no spaces is cut off at the column edge and ends with \"...\"; it does not push the next column to the right.",
+      "The belt description and its vendor show every special character exactly as typed: \"Ü\", \"&\", \"<\", \">\", the apostrophes, \"#\", \"/\" and \"%\".",
+      "Every column keeps the width it has in the attached design picture \"main-tasks-auth-to-order-1440.png\" and nothing overlaps."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A tooltip shows the full vendor name \"PR-D-18VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R37, S1-R39)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-5-requested-grouped-by-work-order-edit-a-part-in-place-cost-th.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R37",
+    "S1-R39"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-19",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Long names keep the Drafts window readable",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test whose name has no spaces, \"PR-D-19VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\".",
+    "Have a purchase order created for this test with \"New PO\" for that vendor and saved with \"Save & Close\" with no part on it, so it is a draft.",
+    "Have a second purchase order created for this test with \"New PO\", saved with \"Save & Close\" with no vendor and one part \"PR-D-19 Ünïçødé & <Hose> '#2'\" (quantity 1, cost $10.00), so it is a draft."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Drafts\" button in the toolbar."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Drafts\" button shows a count of at least 2 in brackets."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Drafts window opens over Tasks, newest purchase order first.",
+      "The long vendor name ends with \"...\" inside its column and does not push \"Open PO\" out of the window.",
+      "Every row still shows its \"Open PO\" button and the window has a \"Close\" button.",
+      "There is no sideways scroll bar, as in the attached design picture \"main-tasks-drafts-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-drafts-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11a-the-drafts-window-over-tasks-the-draft-pos-missing-a-vendor-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-20",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Long vendor names keep the Purchase Orders list readable",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test whose name has no spaces, \"PR-D-20VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\".",
+    "Have a vendor created for this test whose name has special characters, \"PR-D-20 Ünïçødé & Søns <Parts> #2 / Ltd.\".",
+    "Have a purchase order created for this test with \"New PO\" for the vendor with no spaces, with one part \"PR-D-20 Hose\" (quantity 1, cost $10.00), ordered and not yet received.",
+    "Have a second purchase order created for this test for the vendor with special characters, with one part \"PR-D-20 Belt\" (quantity 1, cost $5.00), ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Point at the long vendor name."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The columns read \"Work Order\", \"Purchase Order Number\", \"Vendor\", \"Order Status\", \"Created On\", \"Ordered By\", \"Total Cost\", \"Note\", \"Actions\".",
+      "The long vendor name ends with \"...\" inside the \"Vendor\" column and does not push \"Actions\" off the page.",
+      "The special-character vendor name shows exactly as typed.",
+      "There is no sideways scroll bar, as in the attached design picture \"main-purchase-orders-1440.png\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A tooltip shows the full name \"PR-D-20VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13728 (S15-R20)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-purchase-orders-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S15-R20"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-21",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Assignee chip lists Unassigned first and shows the first choice",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a staff member created for this test at the location, \"PR-D-21 Buyer\", whose role has \"Vendor and order management › Create & Edit\"."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Assignee\" chip.",
+    "Tick \"Unassigned\".",
+    "Tick \"PR-D-21 Buyer\".",
+    "Click anywhere outside the menu.",
+    "Point at the \"Assignee\" chip.",
+    "Click the \"x\" on the chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Assignee\" chip is white with grey text, to the right of \"Group By\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A menu opens with \"Unassigned\" first, then the staff names."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Unassigned\" is ticked and the menu stays open."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-D-21 Buyer\" is ticked and the menu stays open."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The menu closes and the chip reads \"Assignee: Unassigned, +1\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "An \"x\" shows in place of the chip's arrow, as in the attached design picture \"flow1-1-39-tasks-the-x-on-an-active-chip-clears-it.png\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The chip reads \"Assignee\" again and every part shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R33, S1-R57)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-38-tasks-the-assignee-filter-is-a-multi-select-chip.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-39-tasks-the-x-on-an-active-chip-clears-it.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R33",
+    "S1-R57"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-22",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Group By chip turns blue for Vendor and shows an x on hover",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-22 Vendor\".",
+    "Have a work order created for this test, \"PR-D-22 WO\", holding the part \"PR-D-22 Hose\" (part number PR-D-22-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-22 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Group By\" chip.",
+    "Click \"Vendor\".",
+    "Click the \"Auth To Order\" tab.",
+    "Point at the \"Group By: Vendor\" chip.",
+    "Click the \"x\" on the chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Group By\" chip is white with grey text, left of \"Assignee\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A menu opens with \"Work Order\" then \"Vendor\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The menu closes. The chip reads \"Group By: Vendor\" in blue text on a light blue background."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The chip still reads \"Group By: Vendor\" on the \"Auth To Order\" tab."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "An \"x\" shows in place of the chip's arrow."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Parts are grouped by work order again and the group \"PR-D-22 WO\" shows; the chip is white with grey text."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R45)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-31-a-line-moves-on-tasks-its-group-opens-scrolls-into-view-and-.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R45"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-23",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The black selection bar counts parts in collapsed groups",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-23 Vendor\".",
+    "Have a work order created for this test, \"PR-D-23 WO 1\", with one approved job line holding 2 parts from \"PR-D-23 Vendor\", not yet ordered: \"PR-D-23 Hose\" and \"PR-D-23 Belt\" (each quantity 1, cost $10.00, sell price $25.00).",
+    "Have a second work order created for this test, \"PR-D-23 WO 2\", with one approved job line holding 3 parts from \"PR-D-23 Vendor\", not yet ordered: \"PR-D-23 Pump\", \"PR-D-23 Seal\" and \"PR-D-23 Gasket\" (each quantity 1, cost $10.00, sell price $25.00)."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-23 WO 1\".",
+    "Tick the checkbox on the group row \"PR-D-23 WO 1\".",
+    "Tick the checkbox on the group row \"PR-D-23 WO 2\" without opening it.",
+    "Click the \"x\" at the right of the bar."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Both groups are collapsed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-23 WO 1\" opens and shows its 2 parts; \"PR-D-23 WO 2\" stays collapsed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A black bar replaces the toolbar across the full width, showing the count 2, a blue \"Order\" button and an \"x\".",
+      "Both parts of \"PR-D-23 WO 1\" are ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-D-23 WO 2\" stays collapsed and its checkbox is ticked.",
+      "The bar's count says 5 parts are selected, 3 of them in collapsed groups (2 + 3 = 5)."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The bar closes, the toolbar comes back and no checkbox is ticked."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13716 (S2-R25, S2-R19)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-9a-requested-save-several-ticked-parts-together-from-the-black-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S2-R25",
+    "S2-R19"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-24",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Checkboxes are indented by level and show a minus when partly ticked",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-24 Vendor\".",
+    "Have a work order created for this test, \"PR-D-24 WO\", with one approved job line holding 2 parts from \"PR-D-24 Vendor\", not yet ordered: \"PR-D-24 Hose\" and \"PR-D-24 Belt\" (each quantity 1, cost $10.00, sell price $25.00)."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-24 WO\".",
+    "Tick the checkbox on the row \"PR-D-24 Hose\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Select all\" checkbox sits in the table header, in its own cell left of \"Work Order\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The group row's checkbox is one step to the right of the header checkbox, and each part's checkbox is one step to the right of the group row's."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-D-24 Hose\" is ticked and \"PR-D-24 Belt\" is not.",
+      "The group row's checkbox and the header checkbox both show a minus sign, as in the attached design picture \"flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13716 (S2-R19)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S2-R19"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-25",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: An edited row shows an amber Unsaved label beside Save",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-25 Vendor\".",
+    "Have a work order created for this test, \"PR-D-25 WO\", holding the part \"PR-D-25 Hose\" (part number PR-D-25-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-25 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-25 WO\".",
+    "Change the \"Cost\" of \"PR-D-25 Hose\" from 10.00 to 12.00.",
+    "Click \"Save\" on that row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-25 Hose\" shows cost $10.00 and no \"Unsaved\" label."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An amber \"Unsaved\" label shows beside the row's \"Save\" button, as in the attached design picture \"flow1-1-35-a-line-with-unsaved-edits-shows-unsaved-beside-its-save-butt.png\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Unsaved\" label goes away and the cost shows $12.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R51, S1-R21)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-35-a-line-with-unsaved-edits-shows-unsaved-beside-its-save-butt.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R51",
+    "S1-R21"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-26",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A row's Save is greyed out with a tooltip saying what is missing",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-26 Vendor\".",
+    "Have a work order created for this test, \"PR-D-26 WO\", holding the part \"PR-D-26 Hose\" (part number PR-D-26-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-26 Vendor\", on a job line that still needs approval, with no sell price entered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the arrow on the group row \"PR-D-26 WO\".",
+    "Point at \"Save\" on the row \"PR-D-26 Hose\".",
+    "Change \"Qty\" on that row from 1 to 9.",
+    "Change \"Qty\" on that row back to 1.",
+    "Point at \"Save\" on that row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-D-26 Hose\" shows with an empty \"Sell Price\" and a greyed-out \"Save\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A tooltip reads \"Still needed: Sell Price.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The quantity shows 9 and an amber \"Unsaved\" label shows; \"Save\" is still greyed out because the sell price is missing."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Save\" button is still greyed out and its tooltip reads \"Still needed: Sell Price.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R21)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-9-requested-a-part-stays-here-until-it-has-a-description-a-qua.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-5-requested-grouped-by-work-order-edit-a-part-in-place-cost-th.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R21"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-27",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Sell Price amounts are centred in their column on Tasks",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-27 Vendor\".",
+    "Have a work order created for this test, \"PR-D-27 WO\", holding the part \"PR-D-27 Hose\" (part number PR-D-27-HOS, quantity 1, cost $10.00, sell price $125.00) from the vendor \"PR-D-27 Vendor\", on a job line that still needs approval, with no description entered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the arrow on the group row \"PR-D-27 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The amount $125.00 sits in the middle of the \"Sell Price\" column, with equal space on its left and right.",
+      "\"Cost\" and \"Margin\" keep their own alignment, as in the attached design picture \"main-tasks-requested-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R37)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R37"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-28",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A partly received part shows remaining count with Cancel under it",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-28 Vendor\".",
+    "Have a work order created for this test, \"PR-D-28 WO\", holding the part \"PR-D-28 Hose\" (part number PR-D-28-HOS, quantity 2, cost $10.00, sell price $25.00) from the vendor \"PR-D-28 Vendor\", ordered with \"Order\" on Tasks today, with 1 of the 2 received on vendor invoice PR-D-28-INV."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-28 WO\".",
+    "Point at \"1 remaining\" in the \"Status\" column."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"Status\" cell of \"PR-D-28 Hose\" reads \"1 remaining\" on one line, with \"Cancel\" centred under it.",
+      "Every other cell on the row stays on one line."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A tooltip reads \"1 of 2 received\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R39, S1-R6); SV-13718 (S5-R5)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-32-receive-tab-a-po-created-column-after-po.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R39",
+    "S1-R6",
+    "S5-R5"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-29",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Messages after an action on Tasks show at the bottom right",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-29 Vendor\".",
+    "Have a work order created for this test, \"PR-D-29 WO\", holding the part \"PR-D-29 Hose\" (part number PR-D-29-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-29 Vendor\", on an approved job line, not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-29 WO\".",
+    "Tick \"PR-D-29 Hose\".",
+    "Click \"Order\" in the black bar."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-29 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The black bar shows with the count 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A message box shows at the bottom right corner of the page, not at the top and not in the middle.",
+      "\"PR-D-29 Hose\" leaves the \"Auth To Order\" tab, as in the attached design picture \"flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R36); SV-13716 (S2-R14)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R36",
+    "S2-R14"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-30",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: + Add Part link sits under work order groups but not vendor groups",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-30 Vendor\".",
+    "Have a work order created for this test, \"PR-D-30 WO\", holding the part \"PR-D-30 Hose\" (part number PR-D-30-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-30 Vendor\", on an approved job line, not yet ordered.",
+    "Have an inventory part created for this test, \"PR-D-30 Filter\", with vendor \"PR-D-30 Vendor\", Min 5, Max 10 and 2 in stock."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-30 WO\".",
+    "Click the \"Group By\" chip.",
+    "Click \"Vendor\".",
+    "Click the arrow on the group row \"PR-D-30 Vendor\".",
+    "Click the \"Inventory\" tab.",
+    "Click the arrow on the group row \"PR-D-30 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A blue \"+ Add Part\" link shows under the last part of \"PR-D-30 WO\", on a light grey strip."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A menu opens with \"Work Order\" and \"Vendor\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Parts are grouped by vendor."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-D-30 Hose\" shows under \"PR-D-30 Vendor\" and there is no \"+ Add Part\" link under the vendor group."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The \"Inventory\" tab is selected."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-D-30 Filter\" shows and a blue \"+ Add Part\" link shows under the vendor group, as in the attached design picture \"flow1-1-23-inventory-tab-add-part-under-a-vendor-group.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R44, S1-R48)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-21-requested-add-part-on-a-work-order-group-expands-the-group.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-23-inventory-tab-add-part-under-a-vendor-group.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R44",
+    "S1-R48"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-31",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Tasks Add Part row asks for the destination first",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a Part Library part created for this test, \"PR-D-31 Wiper blade\" (part number PR-D-31-WIP)."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Add Part\" in the toolbar.",
+    "Click the destination box.",
+    "Type \"PR-D-31-WIP\" in \"Part number\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "One new row opens at the top of the table with the destination box first, then the part fields."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A list opens with \"Inventory\" pinned at the top, then the open work orders and part sales, as in the attached design picture \"flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A list of Part Library matches opens under the box and includes \"PR-D-31 Wiper blade\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R48)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-17-add-part-typing-a-part-number-suggests-part-library-matches.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R48"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-32",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Drafts button opens a window with Open PO on each row",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-32 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-32 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Drafts\" in the toolbar.",
+    "Click \"Close\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A white \"Drafts\" button with the count in brackets shows between \"Assignee\" and \"Quick Receive\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A window opens over Tasks listing the draft purchase orders, newest first; the row for \"PR-D-32 Vendor\" says what is missing and has an \"Open PO\" button.",
+      "The window has a \"Close\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window closes and Tasks shows the same tab as before."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R36); SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11a-the-drafts-window-over-tasks-the-draft-pos-missing-a-vendor-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R15",
+    "S1-R36"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-33",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Drafts button is hidden when no purchase order is a draft",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure no purchase order at the location is a draft: open each one listed in the Drafts window on Tasks and add what it is missing, or discard it."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\".",
+      "There is no \"Drafts\" button between \"Assignee\" and \"Quick Receive\", and no empty gap where it would be."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-34",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive Parts from Tasks has no Purchase Order Details card",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-34 Vendor\".",
+    "Have a work order created for this test, \"PR-D-34 WO\", holding the part \"PR-D-34 Hose\" (part number PR-D-34-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-34 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-34 WO\".",
+    "Click \"Receive\" on the row \"PR-D-34 Hose\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-34 Hose\" shows with a \"Receive\" button."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A window titled \"Receive Parts\" opens over Tasks, with an \"x\" at the top right.",
+      "There is no \"Purchase Order Details\" card on the left.",
+      "\"Vendor\", \"Vendor Invoice #\" and \"Invoice Date\" sit in one row at the top, and the cursor is in \"Vendor Invoice #\".",
+      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side directly under the parts list.",
+      "Subtotal, Tax and Total line up in one column at the right, with a grey line under Total: \"Check this against the total on the vendor invoice.\"",
+      "\"Cancel\" and \"Receive Parts (1)\" are at the bottom right, as in the attached design picture \"flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R25, S6-R7, S6-R19, S6-R27)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R25",
+    "S6-R7",
+    "S6-R19",
+    "S6-R27"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-35",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive Parts from a PO keeps the Purchase Order Details card",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-35 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-35 Vendor\", with one part \"PR-D-35 Hose\" (quantity 1, cost $10.00) for inventory, ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Receive\" on the row of the purchase order for \"PR-D-35 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order for \"PR-D-35 Vendor\" is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A window titled \"Purchase Order\" followed by the purchase order number opens.",
+      "A \"Purchase Order Details\" card sits on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\".",
+      "The receiving fields and parts sit to the right of the card, as in the attached design picture \"flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R25"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-36",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive Parts button stays pale until the invoice number is typed",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-36 Vendor\".",
+    "Have a work order created for this test, \"PR-D-36 WO\", holding the part \"PR-D-36 Hose\" (part number PR-D-36-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-36 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-36 WO\".",
+    "Click \"Receive\" on the row \"PR-D-36 Hose\".",
+    "Point at \"Receive Parts (1)\".",
+    "Type \"PR-D-36-INV\" in \"Vendor Invoice #\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-36 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Receive Parts\" window opens and \"Receive Parts (1)\" is pale blue with white text."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A tooltip reads \"Enter the vendor invoice number.\""
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Receive Parts (1)\" turns strong blue with white text, like the \"Order\" button on Tasks."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R38)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R38"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-37",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tax opens a box on hover and totals line up at the right",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-37 Vendor\".",
+    "Have a work order created for this test, \"PR-D-37 WO\", holding the part \"PR-D-37 Hose\" (part number PR-D-37-HOS, quantity 1, cost $100.00, sell price $150.00) from the vendor \"PR-D-37 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-37 WO\".",
+    "Click \"Receive\" on the row \"PR-D-37 Hose\".",
+    "Point at the Tax amount.",
+    "Click \"+ Add Vendor Charge\".",
+    "Type \"Fuel surcharge\" as the vendor charge name and 5.00 as its amount."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-37 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Subtotal reads $100.00 (1 × $100.00) and Subtotal, Tax and Total line up in one right-aligned column."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A box appears around the Tax amount, showing it can be typed in."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A vendor charge row opens under the parts list with a name box and an amount box."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The vendor charge shows in the totals column between Tax and Total, its amount right-aligned with the others.",
+      "Its delete icon sits to the left of its amount, as in the attached design picture \"flow5-5-6-receive-parts-totals-right-aligned-the-delete-icon-left-of-e.png\".",
+      "Total grows by $5.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R19, S6-R49)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow5-5-6-receive-parts-totals-right-aligned-the-delete-icon-left-of-e.png",
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R19",
+    "S6-R49"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-38",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: An empty cost box on Receive Parts is outlined in amber",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-38 Vendor\".",
+    "Have a work order created for this test, \"PR-D-38 WO\", holding the part \"PR-D-38 Hose\" (part number PR-D-38-HOS, quantity 1, sell price $25.00) from the vendor \"PR-D-38 Vendor\", with no cost entered, ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-38 WO\".",
+    "Click \"Receive\" on the row \"PR-D-38 Hose\".",
+    "Type 10.00 in the empty \"Cost\" box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-38 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The empty \"Cost\" box has an amber outline and a light amber fill.",
+      "Under it, an amber warning sign and the words \"Cost missing\" show, as in the attached design picture \"flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amber outline and \"Cost missing\" go away, as in the attached design picture \"flow3-3-14-receive-the-highlight-goes-away-once-a-cost-is-typed.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R46); SV-13726 (S13-R28)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-14-receive-the-highlight-goes-away-once-a-cost-is-typed.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S13-R28",
+    "S6-R46"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-39",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Record Carrier Invoice box has four fields and no tax field",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-39 Vendor\".",
+    "Have a work order created for this test, \"PR-D-39 WO\", holding the part \"PR-D-39 Hose\" (part number PR-D-39-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-39 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-39 WO\".",
+    "Click \"Receive\" on the row \"PR-D-39 Hose\".",
+    "Click \"+ Record Carrier Invoice\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-39 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side under the parts list."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A box opens with \"Carrier\", invoice number, invoice date and subtotal, and an \"x\" and \"Cancel\".",
+      "The cursor is in \"Carrier\", which starts empty.",
+      "There is no tax field in the box, and \"Save Carrier Invoice\" is greyed out."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R7, S6-R27); SV-13723 (S10-R3, S10-R26)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png",
+    "build/po-receiving/design-2026-12-21/shots/flow18-18-6-vendor-invoices-record-carrier-invoice-the-carrier-box-start.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S10-R3",
+    "S10-R26",
+    "S6-R7",
+    "S6-R27"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-40",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Quick Receive sits left of Add Part and beside Inventory Search",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Open \"Parts\" → \"Inventory\" from the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A white \"Quick Receive\" button with a grey border sits directly left of the blue \"Add Part\" button."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Quick Receive\" button sits next to \"Search\", as in the attached design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R36); SV-13719 (S6-R42)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-1-tasks-a-secondary-quick-receive-button-left-of-add-part.png",
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-10-inventory-a-quick-receive-button-next-to-search.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R36",
+    "S6-R42"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-41",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Quick Receive opens empty with its buttons in one row",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Quick Receive\".",
+    "Click \"+ Add Part\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Quick Receive window opens with an empty vendor, vendor invoice number and invoice date.",
+      "\"+ Add Part\", \"+ Add Freight\" and \"+ Record Carrier Invoice\" sit in one row.",
+      "\"Receive Parts\" is pale blue and no red message banner shows."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A part row opens with \"Part Number\", \"Description\", \"Destination\", \"Cost\", \"Sell Price\", \"Qty\" and \"Total\", and a remove icon at the right.",
+      "The cursor is in the new row's part number and \"Destination\" shows \"Inventory\", as in the attached design picture \"main-quick-receive-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R42, S6-R46, S6-R44)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-2-quick-receive-opens-empty-vendor-invoice-number-and-date-the.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-quick-receive-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R42",
+    "S6-R46",
+    "S6-R44"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-42",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: New PO shows Please add parts to order before a part is added",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"New PO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list shows a blue \"New PO\" button."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The New PO window opens with its purchase order number already shown.",
+      "The parts area shows \"Please add parts to order\".",
+      "\"Save & Close\" is at the bottom right, as in the attached design picture \"flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-6941 (S3-R14)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-new-po-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R14"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-43",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: PO detail shows its parts columns in order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-43 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-43 Vendor\", with one part \"PR-D-43 Hose\" (quantity 2, cost $10.00) for inventory, ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click the purchase order number of the order for \"PR-D-43 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO page shows the vendor name with its state pill, then the parts table.",
+      "The parts columns read, left to right: \"Part Number\", \"Description\", \"Destination\", \"Ordered\", \"Received\", \"Cancelled\", \"Outstanding\", \"State\", then the line's actions.",
+      "\"PR-D-43 Hose\" shows 2 under \"Ordered\", 0 under \"Received\", 0 under \"Cancelled\" and 2 under \"Outstanding\".",
+      "There is no \"Cost\" column.",
+      "A \"History\" panel sits under the parts lines, as in the attached design picture \"flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R7); SV-13716 (S2-R32)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png",
+    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S2-R32",
+    "S1-R7"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-44",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A PO with no lines says No part lines on this PO yet.",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-44 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-44 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Drafts\".",
+    "Click \"Open PO\" on the row for \"PR-D-44 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Drafts\" button shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Drafts window lists the purchase order for \"PR-D-44 Vendor\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The PO page opens and its parts area reads \"No part lines on this PO yet.\"",
+      "An \"Add Part\" button shows, as in the attached design picture \"flow2-2-3-saved-as-a-draft-details-added-later.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13716 (S2-R4); SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png",
+    "build/po-receiving/design-2026-12-21/shots/flow8-8-2-discard-a-draft.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R15",
+    "S2-R4"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-45",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Purchase Orders ⋮ sits right of New PO with Audit Log first",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-45 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-45 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click the \"⋮\" right of \"New PO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A \"⋮\" button sits directly right of the blue \"New PO\" button.",
+      "There is no \"Drafts\" button on this page, even though a draft exists (the \"Drafts\" button shows on Tasks)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A menu opens with \"Audit Log\" as its first item."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-6941 (S3-R15); SV-13728 (S15-R23)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-6-purchase-orders-the-after-new-po-opens-audit-log.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-purchase-orders-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S15-R23",
+    "S3-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-46",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Purchase Order Log keeps its columns as more events load",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-46 Vendor\".",
+    "Have 60 purchase order events at the location: create 30 purchase orders with \"New PO\" for \"PR-D-46 Vendor\", each with one part \"PR-D-46 Hose\" (quantity 1, cost $10.00), and order each one."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"⋮\" right of \"New PO\".",
+    "Click \"Audit Log\".",
+    "Take a screenshot of the window.",
+    "Scroll to the bottom of the event list.",
+    "Take a second screenshot of the window."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The menu shows \"Audit Log\" first."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A window titled \"Purchase Order Log\" opens with \"Search\" and the columns \"Event\", \"User\", \"PO\", \"Details\", \"Date\" and \"Time\", newest first.",
+      "It shows 50 events."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The screenshot is saved."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "More events load under the first 50."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Laid over the first screenshot, every column header is at the same left edge and the same width; the window did not change size or jump."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13728 (S15-R23)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-7-purchase-order-log-search-event-user-po-details-date-time-ne.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S15-R23"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-47",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Vendor Invoices shows Status pills and its two filters",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-47 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-47 Vendor\" with one part \"PR-D-47 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-47-INV\", not paid."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click the Status filter.",
+    "Click the Export filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The row for \"PR-D-47-INV\" shows a grey \"Unpaid\" pill in the \"Status\" column.",
+      "The column headers are in Title Case, as in the attached design picture \"main-vendor-invoices-1440.png\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Status filter lists \"All\", \"Pending/Held\", \"Unpaid\", \"Partial\" and \"Paid\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Export filter lists \"All\" and \"Needs Export Review\" (and \"QB Unexported\" for a QuickBooks account)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13726 (S13-R53, S13-R23)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png",
+    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-vendor-invoices-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S13-R53",
+    "S13-R23"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-48",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Vendor Invoices shows Note on hover and ⋮ right after the last column",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-48 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-48 Vendor\" with one part \"PR-D-48 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-48-INV\" with the note \"PR-D-48 Box arrived damaged on one corner, driver signed\"."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Point at \"Note\" on the row \"PR-D-48-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Note\" column of \"PR-D-48-INV\" shows only the word \"Note\" and the column stays narrow.",
+      "The row's \"⋮\" sits directly after the last column, not pushed to the far right edge of the page."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A tooltip shows the full note \"PR-D-48 Box arrived damaged on one corner, driver signed\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13726 (S13-R55, S13-R56)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-1-vendor-invoices-row-only-the-actions-that-apply-s13-r56.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-vendor-invoices-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S13-R55",
+    "S13-R56"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-49",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A vendor invoice with no line cost shows Needs Export Review",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-49 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-49 Vendor\" with one part \"PR-D-49 Hose\" (quantity 1) for inventory with no cost, ordered and received today on vendor invoice \"PR-D-49-INV\" with the cost left empty."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Point at the status of the row \"PR-D-49-INV\".",
+    "Click the invoice number \"PR-D-49-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The row \"PR-D-49-INV\" shows one \"Needs Export Review\" warning badge."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tooltip lists \"Line cost missing\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice page shows the \"Needs Export Review\" badge and, under it, the reason in plain words.",
+      "It matches the attached design picture \"flow17-17-19-vendor-invoice-that-needs-export-review-the-edit-vendor-invo.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13726 (S13-R23, S13-R28, S13-R53)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-19-vendor-invoice-that-needs-export-review-the-edit-vendor-invo.png",
+    "build/po-receiving/design-2026-12-21/shots/flow5-5-4-vendor-invoice-88433-held-for-freight-account-needed-account.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S13-R23",
+    "S13-R28",
+    "S13-R53"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-50",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Vendor invoice page shows Create Return, Create Credit and history",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-50 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-50 Vendor\" with one part \"PR-D-50 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-50-INV\"."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click the invoice number \"PR-D-50-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-D-50-INV\" is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page shows the white buttons \"Create Return\" and \"Create Credit\" and one \"Edit Vendor Invoice\" button.",
+      "A \"Vendor Invoice History\" section lists events in the columns \"Who\", \"Event\", \"Date\", \"Time\", in that order.",
+      "It matches the attached design picture \"flow14-14-4-vendor-invoice-88310-create-return-and-create-credit-buttons.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13726 (S13-R16); SV-13728 (S15-R19)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow14-14-4-vendor-invoice-88310-create-return-and-create-credit-buttons.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S15-R19",
+    "S13-R16"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-51",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Part Numbers window shows Number and Status with Current in green",
+   "preconditions": [
+    "Sign in as a user whose role has \"Inventory › Create & Edit\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have an inventory part created for this test, \"PR-D-51 Oil filter\", with part number PR-D-51-OF1."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Open the part \"PR-D-51 Oil filter\".",
+    "Click \"Part Numbers\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-D-51 Oil filter\" is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The part opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A window titled \"Part Numbers\" opens with the columns \"Number\" and \"Status\".",
+      "PR-D-51-OF1 shows a green \"Current\" pill.",
+      "An \"Add Number\" button shows, as in the attached design picture \"flow12-12-2-part-numbers-dialog-current-and-last-received-alternates-add.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13727 (S14-R1, S14-R9)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow12-12-2-part-numbers-dialog-current-and-last-received-alternates-add.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-8-part-numbers-for-a-part-library-and-inventory-create-edit-on.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S14-R1",
+    "S14-R9"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-52",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Look up a part at another location shows four columns",
+   "preconditions": [
+    "Sign in as a user who works at two locations and whose role has \"Inventory › Create & Edit\" at both.",
+    "Work at the first location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have an inventory part created for this test at the second location, \"PR-D-52 Oil filter\" (part number PR-D-52-OF1), with 4 in stock."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Open \"Look up a part at another location\".",
+    "Type \"PR-D-52-OF1\" in its search box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Inventory list shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A window titled \"Look up a part at another location\" opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A row shows \"PR-D-52 Oil filter\" in the columns \"Part\", \"Numbers\", \"Looked Up At\", \"Total Qty\", with 4 under \"Total Qty\".",
+      "It matches the attached design picture \"flow12-12-6-look-up-at-another-location-found-by-either-number-stock-sta.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13727 (S14-R1)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow12-12-6-look-up-at-another-location-found-by-either-number-stock-sta.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S14-R1"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-53",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The numbering switch sits below the three parts switches",
+   "preconditions": [
+    "Sign in as a user whose role has \"Settings › App Settings\".",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Settings\" → \"Work Orders\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts switches show \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\".",
+      "The purchase order numbering switch sits directly below those three, as in the attached design picture \"flow19-19-11-settings-alternate-purchase-order-numbering.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-6941 (S3-R12)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-11-settings-alternate-purchase-order-numbering.png",
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-1-settings-work-orders-require-ordering-parts-is-on.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S3-R12"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-54",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Undo Placement stays pale until a reason is typed",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location. The role also has \"Vendor and order management › Delete\".",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-54 Vendor\".",
+    "Have a work order created for this test, \"PR-D-54 WO\", holding the part \"PR-D-54 Hose\" (part number PR-D-54-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-54 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-54 WO\".",
+    "Tick \"PR-D-54 Hose\".",
+    "Click \"Undo Placement\" in the black bar.",
+    "Type \"Ordered by mistake\" as the reason."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-54 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The black bar shows with the count 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A confirmation window opens with a reason box; its \"Undo Placement\" button is pale blue."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"Undo Placement\" button turns strong blue."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13718 (S5-R19, S5-N5)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow8-8-1-undo-placement-reason-required-only-before-receipt.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S5-R19",
+    "S5-N5"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-55",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Delete PO asks with a plain box and a red Delete PO button",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location. The role also has \"Vendor and order management › Delete\".",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-55 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-55 Vendor\" with two parts, \"PR-D-55 Hose\" and \"PR-D-55 Belt\" (each quantity 1, cost $10.00), ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click the purchase order number of the order for \"PR-D-55 Vendor\".",
+    "Click \"⋮\" at the top right of the page.",
+    "Click \"Delete PO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A menu shows \"Audit Log\", \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A small confirmation box opens in the middle of the page, titled \"Delete PO\" followed by the number and a question mark.",
+      "It says 2 unreceived lines will be removed.",
+      "At its bottom right are a white \"Cancel\" button and a red \"Delete PO\" button, as in the attached design picture \"flow8-8-8-delete-po-delete-po-a-plain-confirmation.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13718 (S5-R13)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-11-po-detail-expand-all-rows-collapse-all-rows-delete-po-s5-r13.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S5-R13"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-56",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Esc on a filled Add Part row asks to discard it",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Add Part\".",
+    "Type \"PR-D-56 Hose\" in \"Description\".",
+    "Press the Esc key.",
+    "Click \"Discard Part\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A new Add Part row opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-56 Hose\" shows in the description box."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation opens titled \"Discard Part\" with the words \"The details you entered will be lost.\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Add Part row closes and nothing was added to Tasks."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R48)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-19-add-part-esc-with-details-asks-to-discard.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R48"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-57",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Waiting On Parts shows a blue N parts waiting link",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-57 Vendor\".",
+    "Have a work order created for this test, \"PR-D-57 WO\", with one approved job line holding two parts from \"PR-D-57 Vendor\", \"PR-D-57 Hose\" and \"PR-D-57 Belt\" (each quantity 1, cost $10.00, sell price $25.00), both ordered with \"Order\" on Tasks today and not yet received.",
+    "Make sure the \"Waiting On Parts\" column is turned on in the Work Orders list's column settings."
+   ],
+   "steps": [
+    "Open \"Work Orders\" from the top menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The row for \"PR-D-57 WO\" shows a blue \"2 parts waiting\" link in the \"Waiting On Parts\" column.",
+      "It matches the attached design picture \"flow10-10-1-work-orders-list-the-waiting-on-parts-column-when-staff-turn.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13725 (S12-R9)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow10-10-1-work-orders-list-the-waiting-on-parts-column-when-staff-turn.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S12-R9"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-58",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Parts lists and Quick Receive fit 1440 and 1536 px wide",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Click \"Quick Receive\".",
+    "Widen the browser window to 1536 pixels."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Every column shows in full, from \"Work Order\" to \"Actions\", with no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Every column shows in full, from \"Work Order\" to the row \"⋮\", with no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Every column shows in full with no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Quick Receive window shows every column of its part table with no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Quick Receive window still shows every column with nothing cut off or overlapping, as in the attached design picture \"main-quick-receive-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R38); SV-13719 (S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-purchase-orders-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-vendor-invoices-1536.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-quick-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-inventory-1536.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R38",
+    "S6-R25"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-59",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Page and window titles use the design's sizes and weights",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-59 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-59 Vendor\" with one part \"PR-D-59 Hose\" (quantity 1, cost $10.00), ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Receive\" on the row of the order for \"PR-D-59 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The title \"Tasks\" is the largest text on the page, semi-bold and dark grey, the same size as in the attached design picture \"main-tasks-requested-1440.png\" at 100% zoom."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The title \"Purchase Orders\" has the same size and weight as \"Tasks\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window title \"Purchase Order\" with its number is smaller than a page title and medium weight (between regular and semi-bold), as in the attached design picture \"main-receive-modal-from-po-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13715 (S1-R36); SV-13719 (S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S1-R36",
+    "S6-R25"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-78",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Mark Reviewed clears Needs Freight Review on the work order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-78 Vendor\".",
+    "Have a work order created for this test, \"PR-D-78 WO\", with one approved job line holding \"PR-D-78 Hose\" (quantity 1, cost $10.00, sell price $25.00) from \"PR-D-78 Vendor\", ordered, received on vendor invoice \"PR-D-78-INV\" with freight $20.00 charged to the customer, and then invoiced.",
+    "Have the freight on vendor invoice \"PR-D-78-INV\" changed from $20.00 to $30.00 with \"Edit Vendor Invoice\" after the work order was invoiced."
+   ],
+   "steps": [
+    "Open the work order \"PR-D-78 WO\".",
+    "Click \"Mark Reviewed\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A \"Needs Freight Review\" warning badge shows on the work order with a \"Mark Reviewed\" button, as in the attached design picture \"flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The badge and the \"Mark Reviewed\" button go away.",
+      "A message reads \"Freight reviewed.\" at the bottom right."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13723 (S10-R12, S10-R6)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-18-work-order-audit-log-after-mark-reviewed-freight-reviewed-wi.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S10-R12",
+    "S10-R6"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-79",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A core row on Receive Parts follows its part and cannot be ticked",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-79 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-79 Vendor\" with one part \"PR-D-79 Alternator\" (quantity 1, cost $185.00) with a core charge of $35.00, for a work order \"PR-D-79 WO\", ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Receive\" on the row of the order for \"PR-D-79 Vendor\".",
+    "Change \"Qty Received\" of \"PR-D-79 Alternator\" from 1 to 0."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A \"Purchase Order Details\" card shows on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\".",
+      "Under \"PR-D-79 Alternator\" a core row reads \"Core charge for\" and the part name, with the grey line \"Follows the part's quantity\" and \"$35.00\".",
+      "The core row's checkbox is greyed out and cannot be ticked, as in the attached design picture \"main-receive-modal-from-po-1440.png\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The core row's quantity follows to 0 and its total shows $0.00 (0 × $35.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "refs": "SV-13719 (S6-R26, S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
+   ],
+   "held": false,
+   "hold_reason": "",
+   "basis": [
+    "S6-R26",
+    "S6-R25"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-60",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A failed receipt save ends its message with Try again.",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-60 Vendor\".",
+    "Have a work order created for this test, \"PR-D-60 WO\", holding the part \"PR-D-60 Hose\" (part number PR-D-60-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-60 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-60 WO\".",
+    "Click \"Receive\" on the row \"PR-D-60 Hose\".",
+    "Type \"PR-D-60-INV\" in \"Vendor Invoice #\".",
+    "Turn off the computer's network connection (unplug the cable or switch off Wi-Fi).",
+    "Click \"Receive Parts (1)\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-60 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Receive Parts\" window opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Receive Parts (1)\" turns strong blue."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The network is off."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"The receipt could not be saved. Your entries are kept. Try again.\", with the words \"Try again.\" at the end of the text.",
+      "The window stays open with the invoice number still typed, as in the attached design picture \"flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q1)",
+   "refs": "SV-13715 (S1-R21); SV-13716 (S2-R10); SV-6941 (S3-R8, S3-R9); SV-13718 (S5-R10); SV-13719 (S6-R11); SV-13722 (S9-R13); SV-13723 (S10-R3); SV-13726 (S13-R16, S13-R57, S13-R64)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png",
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q1.",
+   "basis": [
+    "S6-R11",
+    "S1-R21",
+    "S2-R10",
+    "S3-R8",
+    "S3-R9",
+    "S5-R10",
+    "S9-R13",
+    "S10-R3",
+    "S13-R16",
+    "S13-R57",
+    "S13-R64"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-61",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A used part number shows This part number already exists.",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have an inventory part created for this test, \"PR-D-61 Oil filter\", with part number PR-D-61-OF1."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Add Part\".",
+    "Choose \"Inventory\" in the destination box.",
+    "Type \"PR-D-61-OF1\" in \"Part number\".",
+    "Click outside the part number box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A new Add Part row opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The destination shows \"Inventory\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-D-61-OF1\" shows in the box."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Under the part number box, the short text \"This part number already exists.\" shows, without the part number and without the words \"at this location\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q2)",
+   "refs": "SV-13715 (S1-R48); SV-13727 (S14-N3)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+    "build/po-receiving/design-2026-12-21/shots/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q2.",
+   "basis": [
+    "S1-R48",
+    "S14-N3"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-62",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Status tooltip names Location shares above the printed total",
+   "preconditions": [
+    "Sign in as a user who works at two locations and whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at both.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-62 Vendor\".",
+    "Have a vendor invoice \"PR-D-62-INV\" for \"PR-D-62 Vendor\" with a printed total of $100.00, received at the first location for $70.00 and at the second location for $40.00 (shares $70.00 + $40.00 = $110.00, above $100.00), so it is held."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Point at the Status of the row \"PR-D-62-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-D-62-INV\" shows its status pill and the \"Needs Export Review\" badge."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tooltip lists the reason as \"Location shares above the printed total\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q3)",
+   "refs": "SV-13726 (S13-R53, S13-R39)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q3.",
+   "basis": [
+    "S13-R53",
+    "S13-R39"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-63",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Group By chip reads only Group By while Work Order is chosen",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Parts are grouped by work order and the chip reads \"Group By\", in grey text on white, without the words \": Work Order\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q4)",
+   "refs": "SV-13715 (S1-R45)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q4.",
+   "basis": [
+    "S1-R45"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-64",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Leaving Tasks with unsaved lines shows the designed warning",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-64 Vendor\".",
+    "Have a work order created for this test, \"PR-D-64 WO\", with one approved job line holding two parts from \"PR-D-64 Vendor\", \"PR-D-64 Hose\" and \"PR-D-64 Belt\" (each quantity 1, cost $10.00, sell price $25.00), not yet ordered."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the arrow on the group row \"PR-D-64 WO\".",
+    "Change the \"Cost\" of \"PR-D-64 Hose\" to 12.00.",
+    "Change the \"Cost\" of \"PR-D-64 Belt\" to 6.00.",
+    "Click the \"Receive\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-64 Hose\" and \"PR-D-64 Belt\" show."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "An amber \"Unsaved\" label shows on the hose row."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "An amber \"Unsaved\" label shows on the belt row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A window opens titled \"You have unsaved changes on 2 lines\", with no full stop at the end.",
+      "Under the title it reads \"Save them to update the work orders, or keep editing.\"",
+      "It has the buttons \"Keep Editing\" and \"Save Changes\", as in the attached design picture \"flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q5)",
+   "refs": "SV-13715 (S1-R52)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q5.",
+   "basis": [
+    "S1-R52"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-65",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The bulk receive page blocks a vendor invoice number used before",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-65 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-65 Vendor\" with one part \"PR-D-65 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-65-INV\", not paid.",
+    "Have a second purchase order created for this test for \"PR-D-65 Vendor\" with one part \"PR-D-65 Belt\" (quantity 1, cost $5.00), ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Tick the second purchase order.",
+    "Click \"Receive Selected\".",
+    "Type \"PR-D-65-INV\" as the vendor invoice number on the \"PR-D-65 Vendor\" card.",
+    "Click \"Receive Selected\" at the bottom of the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The second purchase order is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The bar shows 1 selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The bulk receive page opens with a card for \"PR-D-65 Vendor\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-D-65-INV\" shows on the card."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Nothing is saved for that card and the page says the vendor invoice number is already used; no question \"Add to vendor invoice\" appears."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q7)",
+   "refs": "SV-13726 (S13-R4, S13-R10)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-4-purchase-orders-tick-pos-2-selected-and-receive-selected-ope.png",
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q7.",
+   "basis": [
+    "S13-R4",
+    "S13-R10"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-66",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Choosing another vendor on Receive Parts keeps what was typed",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-66 Vendor A\".",
+    "Have a vendor created for this test, \"PR-D-66 Vendor B\".",
+    "Have a work order created for this test, \"PR-D-66 WO\", with one approved job line holding \"PR-D-66 Hose\" from \"PR-D-66 Vendor A\" and \"PR-D-66 Belt\" from \"PR-D-66 Vendor B\" (each quantity 1, cost $10.00, sell price $25.00), both ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Receive\" on the row of \"PR-D-66 WO\".",
+    "Type \"PR-D-66-INV\" in \"Vendor Invoice #\".",
+    "Choose \"PR-D-66 Vendor B\" in \"Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order of \"PR-D-66 WO\" is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The receive window opens for \"PR-D-66 Vendor A\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-66-INV\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window switches to the parts of \"PR-D-66 Vendor B\" with no confirmation box, and \"PR-D-66-INV\" is still in \"Vendor Invoice #\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q8)",
+   "refs": "SV-13719 (S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow5-5-8-receive-parts-vendor-is-editable.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q8.",
+   "basis": [
+    "S6-R25"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-67",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Quick Receive's greyed-out button names what is missing",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-67 Vendor\"."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Quick Receive\".",
+    "Point at \"Receive Parts\".",
+    "Choose \"PR-D-67 Vendor\" in \"Vendor\".",
+    "Point at \"Receive Parts\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Quick Receive window opens empty."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Still needed: Vendor from the list, Vendor Invoice #, at least one part.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-D-67 Vendor\" shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The tooltip reads \"Still needed: Vendor Invoice #, at least one part.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q9)",
+   "refs": "SV-13719 (S6-R46, S6-R38)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-2-quick-receive-opens-empty-vendor-invoice-number-and-date-the.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q9.",
+   "basis": [
+    "S6-R46",
+    "S6-R38"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-68",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The numbering switch is labelled Use alternate PO numbering",
+   "preconditions": [
+    "Sign in as a user whose role has \"Settings › App Settings\".",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Settings\" → \"Work Orders\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The fourth parts switch is labelled \"Use alternate PO numbering\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q10)",
+   "refs": "SV-6941 (S3-R12)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png",
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-1-settings-work-orders-require-ordering-parts-is-on.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q10.",
+   "basis": [
+    "S3-R12"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-69",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Drafts window shows PO, Missing, Vendor, Created, Created By",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-69 Vendor\".",
+    "Have a purchase order created for this test with \"New PO\" for \"PR-D-69 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Drafts\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Drafts\" button shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The columns read, left to right: \"PO\", \"Missing\", \"Vendor\", \"Created\", \"Created By\".",
+      "There is no column labelled \"Created On\" and no \"Status\" column."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q11)",
+   "refs": "SV-6941 (S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-drafts-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q11.",
+   "basis": [
+    "S3-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-70",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The receive windows head their part list Receive parts",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-70 Vendor\".",
+    "Have a work order created for this test, \"PR-D-70 WO\", holding the part \"PR-D-70 Hose\" (part number PR-D-70-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-70 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-70 WO\".",
+    "Click \"Receive\" on the row \"PR-D-70 Hose\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-70 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Above the parts table, a section heading reads \"Receive parts\", with a small \"p\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q12)",
+   "refs": "SV-13719 (S6-R25, S6-R42)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q12.",
+   "basis": [
+    "S6-R25",
+    "S6-R42"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-71",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive Parts has Destination and PO columns",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-71 Vendor\".",
+    "Have a work order created for this test, \"PR-D-71 WO\", holding the part \"PR-D-71 Hose\" (part number PR-D-71-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-71 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-71 WO\".",
+    "Click \"Receive\" on the row \"PR-D-71 Hose\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-71 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The columns read \"Part Number\", \"Description\", \"Destination\", \"PO\", \"Cost\", \"Sell\", \"Qty Ordered\", \"Qty Received\", \"Total\".",
+      "The work order number shows in its own \"Destination\" column and again in the \"PO\" column, not as a line under the description."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q13)",
+   "refs": "SV-13719 (S6-R26)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q13.",
+   "basis": [
+    "S6-R26"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-72",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Receive tab puts Status between Vendor and PO",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-72 Vendor\".",
+    "Have a work order created for this test, \"PR-D-72 WO\", holding the part \"PR-D-72 Hose\" (part number PR-D-72-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-72 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-72 WO\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The headers read \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"Status\", \"PO\", \"PO Created\", \"Cost\", \"Sell Price\".",
+      "\"Status\" sits between \"Vendor\" and \"PO\".",
+      "The \"Qty\" column is the narrowest column, about the width of two digits, as in the attached design picture \"main-tasks-receive-1440.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q14)",
+   "refs": "SV-13715 (S1-R47, S1-R39, S1-R38)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1536.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q14.",
+   "basis": [
+    "S1-R47",
+    "S1-R39",
+    "S1-R38"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-73",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Receive Parts cuts off long descriptions inside their box",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-73 Vendor\".",
+    "Have a purchase order created for this test for \"PR-D-73 Vendor\" with one part \"PR-D-73 Cab mount bushing\" (part number PR-D-73-CMB, quantity 2, cost $18.00), ordered and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Receive\" on the row of the order for \"PR-D-73 Vendor\".",
+    "Click \"+ Add Freight\".",
+    "Type 20.00 as the freight amount with \"Split evenly\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The purchase order is listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The description box shows the start of the description and cuts the rest off at the box edge, as \"Cab mount bush\" is cut in the attached design picture \"main-receive-modal-from-po-1440.png\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A \"Freight\" column is added and the part number and description boxes narrow so that only their first letters show."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q15)",
+   "refs": "SV-13719 (S6-R26); SV-13723 (S10-R6)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q15.",
+   "basis": [
+    "S6-R26",
+    "S10-R6"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-74",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The New PO parts table is wider than its window",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"New PO\".",
+    "Widen the browser window to 1536 pixels."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The parts table is wider than its area: \"Total Cost\" and \"Action\" are cut off at the right, the \"Add\" button is half hidden and the table scrolls sideways."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The same columns are still cut off and the table still scrolls sideways, as in the attached design picture \"main-new-po-1536.png\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q16)",
+   "refs": "SV-13716 (S2-R4); SV-6941 (S3-R14)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/visual/main-new-po-1440.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-new-po-1536.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/Flow2-1-1440.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q16.",
+   "basis": [
+    "S3-R14",
+    "S2-R4"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-75",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Turning a parts switch shows a confirmation line",
+   "preconditions": [
+    "Sign in as a user whose role has \"Settings › App Settings\".",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on."
+   ],
+   "steps": [
+    "Open \"Settings\" → \"Work Orders\".",
+    "Turn off \"Require Ordering Parts\".",
+    "Turn on \"Require Ordering Parts\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Require Ordering Parts\" is on."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The switch saves at once, with no Save button, and a line reads \"Require Ordering Parts is now off.\""
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A line reads \"Require Ordering Parts is now on.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q17)",
+   "refs": "SV-13715 (S1-R15); SV-6941 (S3-R12)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-2-require-ordering-parts-turned-off-the-confirmation-line.png",
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q17.",
+   "basis": [
+    "S3-R12",
+    "S1-R15"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-76",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A blue New pill shows beside the new window titles",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-76 Vendor\".",
+    "Have a work order created for this test, \"PR-D-76 WO\", holding the part \"PR-D-76 Hose\" (part number PR-D-76-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-76 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click the \"Receive\" tab.",
+    "Click the arrow on the group row \"PR-D-76 WO\".",
+    "Click \"Receive\" on the row \"PR-D-76 Hose\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-76 Hose\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A small blue pill with white text \"New\" sits right of the title \"Receive Parts\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q18)",
+   "refs": "SV-13719 (S6-R25, S6-R42)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png",
+    "build/po-receiving/design-2026-12-21/shots/visual/main-receive-modal-from-po-1440.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q18.",
+   "basis": [
+    "S6-R25",
+    "S6-R42"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-77",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Tasks Add Part row shows a message for an empty field",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Add Part\".",
+    "Type \"PR-D-77-HOS\" in \"Part number\".",
+    "Click \"Save\" on the new row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The \"Requested\" tab is selected."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A new Add Part row opens with \"Inventory\" as the destination."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-D-77-HOS\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row is not saved and the message \"Enter a description.\" shows for the empty description."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question W9-Q19)",
+   "refs": "SV-13715 (S1-R48, S1-R21)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-29-destination-starts-as-inventory-save-adds-a-stock-part-with-.png"
+   ],
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers W9-Q19.",
+   "basis": [
+    "S1-R48",
+    "S1-R21"
+   ],
+   "no_manual": false
+  }
+ ]
+}
