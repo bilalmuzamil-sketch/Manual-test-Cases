@@ -12,10 +12,10 @@
 
 | Row | Item | Who | Status |
 |---|---|---|---|
-| POR-1 | Permission to write the cases to TMS: new top-level folder "Fast, Flexible Purchase Orders and Receiving (12/21/2026)", its subfolders, a test run and the currency note | QA lead | Answered 21 Dec 2026: yes, write all (after the design-case PRD re-read) |
+| POR-1 | Permission to write the cases to TMS: new top-level folder "Fast, Flexible Purchase Orders and Receiving (12/21/2026)", its subfolders, a test run and the currency note | QA lead | DONE 21 Dec 2026: folder 10000234, 1,189 cases, run 99 (998 cases), currency note |
 | POR-2 | Where the 30 checks that cannot be done by hand go (recommended: their own folder, outside the tester run) | QA lead | Answered 21 Dec 2026: own folder, not in the run |
 | POR-3 | 26 existing cases in other suites that the new purchase order flow changes or removes (11 automated, so Vlad must hear first) | QA lead | Answered 21 Dec 2026: leave them all; list in po-receiving/v1-baseline/RETIRE-CANDIDATES.md |
-| POR-4 | Share the question page with Ammar Mughamis (147 questions, 157 cases wait on them) | QA lead | Page ready 21 Dec 2026 |
+| POR-4 | Share the question page with Ammar Mughamis (150 questions, 161 cases wait on them) | QA lead | Page ready 21 Dec 2026 |
 | POR-5 | The engineering tech plan, when it exists | QA lead / engineering | Missing |
 
 ## 2026-10-08 — Part Lifecycle full update (PRD v26): what waits on whom

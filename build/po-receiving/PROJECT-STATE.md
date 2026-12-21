@@ -26,6 +26,14 @@ Intake done; Rule 153 answers recorded below.
   4. Design cases: **"Full PRD re-read"**: one worker reads the whole PRD v146 against the 84 design cases **before** the TMS write.
 - Staging "before" pictures: the 78 staging drafts need their before pictures taken on staging before the feature is deployed there (Rule 149/151); PR-S15-S04 needs a part ordered 11 days before deployment.
 
+## TMS write done (21 Dec 2026)
+- Top folder **10000234** "Fast, Flexible Purchase Orders and Receiving (12/21/2026)" (https://tms.shopview.com/projects/1/library?section=10000234), 23 subfolders (10000235-10000257), currency note 12/21/2026.
+- **1,189 cases** (C10006569-C10007757), each read back and matched (ops log `tms-2026-12-21/ops-write-2026-12-21.jsonl`, 0 mismatches); 182 design pictures; map key → case id in `tms-2026-12-21/write-result-2026-12-21.json` and `TICKET-LEDGER.json` (tms_cases).
+- **Run 99** "Fast, Flexible Purchase Orders and Receiving - Execution" (https://tms.shopview.com/runs/99): 998 cases, missing 0, extra 0; not assigned, no milestone. Out of the run: 161 held (`HELD-CASES-2026-12-21.md`) and 30 in "Developer or automated checks".
+- Rule 142: folder tree 1,089 → 1,113 entries (24 ours, 0 lost, 0 foreign), runs 98 → 99 (only run 99 new, no other run's counts changed); photos in `tms-2026-12-21/`.
+- One case (PR-D-60) was first refused: a single reference over TMS's 100-character limit; its refs now use commas, written on the second pass.
+- Questions 148-150 (full PRD re-read of the design cases, `drafts/DESIGN-REREAD-2026-12-21.md`) are on the question page; design cases 84 → 87.
+
 ## Case-creation answers (QA lead, 21 Dec 2026, Rule 153 set)
 | # | Question | Answer |
 |---|---|---|

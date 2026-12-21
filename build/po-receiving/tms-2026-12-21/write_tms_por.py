@@ -169,8 +169,9 @@ def main():
     # 6. Rule 142 after-photo and compare
     before = json.load(open(f"{H}/photo-before-2026-12-21.json")); after = photo(t, "photo-after-2026-12-21.json")
     mine = {st["top"], *st["folders"].values()}
-    lost = [x for x in before["tree"] if x not in after["tree"]]
-    added = [x for x in after["tree"] if x not in before["tree"] and x[0] not in mine]
+    after = json.load(open(f"{H}/photo-after-2026-12-21.json"))   # compare JSON with JSON (lists, string run ids)
+    bt, at = {tuple(x) for x in before["tree"]}, {tuple(x) for x in after["tree"]}
+    lost = sorted(bt - at); added = [x for x in at - bt if x[0] not in mine]
     runs_changed = [rid for rid, r in before["runs"].items() if after["runs"].get(rid) != r]
     print("Rule 142: tree entries lost", lost[:5], "| foreign entries added", added[:5], "| other runs changed", runs_changed[:10])
     json.dump({"top": st["top"], "folders": st["folders"], "run": st["run"], "cases": st["cases"], "pictures": st["pictures"],
