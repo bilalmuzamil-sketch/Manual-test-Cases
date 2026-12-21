@@ -2,7 +2,7 @@
 
 Staging `v26.50.3-f7114a1`, location Staging Heavy Duty - 9919, app time zone America/Edmonton, browser time zone America/Edmonton, pictures at 2x. Feature not deployed (see DEPLOYMENT-CHECK.md). Full detail per case in MANIFEST.json.
 
-Totals: BLOCKED 3, DONE 70, PENDING 5
+Totals: BLOCKED 3, DONE 74, PENDING 1
 
 | Draft | TMS id | Status | Pictures | Note |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Totals: BLOCKED 3, DONE 70, PENDING 5
 | PR-S15-S03 | 10007417 | DONE | 2 |  |
 | PR-S15-S04 | 10007418 | DONE | 2 |  |
 | PR-S15-S05 | 10007419 | DONE | 2 |  |
-| PR-S15-S06 | 10007420 | PENDING | 0 |  |
+| PR-S15-S06 | 10007420 | DONE | 2 |  |
 | PR-S15-S07 | 10007421 | DONE | 2 |  |
 | PR-S15-S08 | 10007422 | DONE | 6 |  |
 | PR-S15-S09 | 10007423 | DONE | 4 |  |
@@ -39,9 +39,9 @@ Totals: BLOCKED 3, DONE 70, PENDING 5
 | PR-S17-19 | 10007487 | DONE | 4 |  |
 | PR-S18-26 | 10007518 | BLOCKED | 1 | Staging refuses invoice number "PRS18-26-LEGACY-LONG-NUMBER-01" (30 characters) today: the receive screen shows "Invoice number cannot be lo |
 | PR-INV-002 | 10007535 | DONE | 5 |  |
-| PR-INV-003-2 | 10007537 | DONE | 2 |  |
+| PR-INV-003-2 | 10007537 | DONE | 3 |  |
 | PR-INV-008 | 10007546 | DONE | 1 |  |
-| PR-INV-009 | 10007548 | PENDING | 0 |  |
+| PR-INV-009 | 10007548 | DONE | 3 |  |
 | PR-INV-009-2 | 10007549 | DONE | 3 |  |
 | PR-INV-014-3 | 10007557 | DONE | 1 |  |
 | PR-INV-015 | 10007558 | DONE | 2 |  |
@@ -62,7 +62,7 @@ Totals: BLOCKED 3, DONE 70, PENDING 5
 | PR-INV-049-2 | 10007600 | DONE | 3 |  |
 | PR-INV-049-3 | 10007601 | DONE | 2 |  |
 | PR-INV-052 | 10007604 | DONE | 2 |  |
-| PR-INV-054-3 | 10007607 | PENDING | 0 |  |
+| PR-INV-054-3 | 10007607 | DONE | 2 |  |
 | PR-INV-056 | 10007609 | DONE | 1 |  |
 | PR-INV-062 | 10007617 | DONE | 1 |  |
 | PR-INV-063 | 10007618 | DONE | 2 |  |
@@ -83,7 +83,7 @@ Totals: BLOCKED 3, DONE 70, PENDING 5
 | PR-INV-093 | 10007667 | DONE | 2 |  |
 | PR-INV-094 | 10007668 | DONE | 2 |  |
 | PR-INV-095 | 10007669 | DONE | 1 |  |
-| PR-INV-096 | 10007670 | PENDING | 0 |  |
+| PR-INV-096 | 10007670 | DONE | 4 |  |
 
 ## General notes
 
@@ -105,3 +105,5 @@ Totals: BLOCKED 3, DONE 70, PENDING 5
 | 2026-12-21T17:08:53.419Z | requireVendorInvoiceNumber | True | False | restored after picture: PR-INV-041-4 needs Require Receiving Parts Before Completion on |
 | 2026-12-21T17:08:55.676Z | requireOrderingParts | True | False | changed for picture: PR-S15-S06 needs Require Ordering Parts off |
 | 2026-12-21T17:09:34.495Z | requireOrderingParts | False | True | restored after picture: PR-S15-S06 needs Require Ordering Parts off |
+| 2026-12-21T17:31:28.712Z | requireOrderingParts | True | False | changed for picture: PR-S15-S06 needs Require Ordering Parts off |
+| 2026-12-21T17:32:09.057Z | requireOrderingParts | False | True | restored after picture: PR-S15-S06 needs Require Ordering Parts off |

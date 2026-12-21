@@ -81,6 +81,24 @@
     "after": true,
     "status": 200,
     "why": "restored after picture: PR-S15-S06 needs Require Ordering Parts off"
+   },
+   {
+    "t": "2026-12-21T17:31:28.712Z",
+    "key": "requireOrderingParts",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "changed for picture: PR-S15-S06 needs Require Ordering Parts off"
+   },
+   {
+    "t": "2026-12-21T17:32:09.057Z",
+    "key": "requireOrderingParts",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "restored after picture: PR-S15-S06 needs Require Ordering Parts off"
    }
   ],
   "noTmsWrites": "Nothing was attached to TMS cases; the QA lead decides that."
@@ -1325,7 +1343,7 @@
   "PR-S15-S06": {
    "tmsCaseId": 10007420,
    "title": "Unordered part-sale parts move to Receive at release with Ordering off",
-   "status": "PENDING",
+   "status": "DONE",
    "reason": null,
    "user": "Admin Shopview (DEV quick-login Admin)",
    "tester": null,
@@ -1347,7 +1365,28 @@
      "ordered": false
     }
    },
-   "screenshots": [],
+   "screenshots": [
+    {
+     "file": "PR-S15-S06/01-settings-ordering-off.png",
+     "what": "Settings - Work Orders with Require Ordering Parts off",
+     "url": "/administration/settings",
+     "takenAt": "2026-12-21T17:31:58.856Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Organization Invoice Work Orders WORKFLOW Require Approval for New Lines When on, new work order lines require approval. When off, they are auto-approved. Require Review Before Completion Work orders "
+    },
+    {
+     "file": "PR-S15-S06/02-part-sale.png",
+     "what": "Part sale P2-3107 with the unordered PR-S15-S06 Filter (Require Ordering Parts off)",
+     "url": "/parts/part-sale/b12cdc04-8502-409d-9405-598fb6964ed9/part-requests",
+     "takenAt": "2026-12-21T17:32:06.909Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Parts (1) Notes Stats Finance Authorize Decline more_vert Add Part more_vert Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions AS PR-S15-S06 Filter arrow"
+    }
+   ],
    "notes": "Require Ordering Parts was turned off only for the pictures and restored right after.",
    "settingsChanged": [],
    "futureDate": null
@@ -2203,26 +2242,36 @@
    "screenshots": [
     {
      "file": "PR-INV-003-2/01-inventory-row-hover.png",
-     "what": "Inventory row with the Part History clock icon",
+     "what": "Inventory row as PR-INV-3b Tester: no Part History clock icon shows for this role today (the icon needs the history-logs permission, which the case role does not list)",
      "url": "/parts/inventory?search=PRINV3B-AF",
-     "takenAt": "2026-12-21T16:25:00.456Z",
+     "takenAt": "2026-12-21T17:35:53.855Z",
      "version": "v26.50.3-f7114a1",
      "user": "PR-INV-3b Tester",
      "browserTimeZone": "America/Edmonton",
      "pageStart": "Inventory Active Inactive search cancel place Bin Location: All bin locations keyboard_arrow_down list Category: All categories keyboard_arrow_down inventory_2 Supply keyboard_arrow_down width_normal "
     },
     {
-     "file": "PR-INV-003-2/02-part-history.png",
-     "what": "Part History of PR-INV-3b Air Filter",
-     "url": "/parts/inventory",
-     "takenAt": "2026-12-21T16:25:11.522Z",
+     "file": "PR-INV-003-2/02-inventory-row-admin.png",
+     "what": "Inventory row as Admin Shopview: the Part History clock icon (tooltip \"Part History\"); this admin has the Description column hidden in their own column settings",
+     "url": "/parts/inventory?search=PRINV3B-AF",
+     "takenAt": "2026-12-21T17:39:38.746Z",
      "version": "v26.50.3-f7114a1",
-     "user": "PR-INV-3b Tester",
+     "user": "Admin Shopview",
      "browserTimeZone": "America/Edmonton",
-     "pageStart": "Inventory Active Inactive search Search place Bin Location: All bin locations keyboard_arrow_down list Category: All categories keyboard_arrow_down inventory_2 Supply keyboard_arrow_down width_normal "
+     "pageStart": "Inventory Active Inactive search cancel place Bin Location: All bin locations keyboard_arrow_down list Category: All categories keyboard_arrow_down inventory_2 Supply keyboard_arrow_down width_normal "
+    },
+    {
+     "file": "PR-INV-003-2/03-part-history-admin.png",
+     "what": "Part History of PR-INV-3b Air Filter, opened from the clock icon as Admin Shopview",
+     "url": "/parts/history/c2f88075-44b7-45f7-850a-7e81391887fa",
+     "takenAt": "2026-12-21T17:39:44.517Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Part details PR-INV-3b Air Filt.. Part number PRINV3B-AF Category Uncategorized Manufacturer Measurement Part History search Search Staff Date arrow_drop_up Time Event Admin Shopview Dec 21, 2026 09:5"
     }
    ],
-   "notes": null,
+   "notes": "The draft role for PR-INV-3b Tester lists no history-logs permission, and today the Part History clock icon shows only to users with that permission (and only for parts with history). So the tester picture shows the row with no icon; the Part History icon and page were pictured as Admin Shopview. The case role likely needs the history-logs permission added (for the QA lead / case author).",
    "settingsChanged": [],
    "futureDate": null
   },
@@ -2295,7 +2344,7 @@
   "PR-INV-009": {
    "tmsCaseId": 10007548,
    "title": "Inventory PO numbers keep their own series at each location",
-   "status": "PENDING",
+   "status": "DONE",
    "reason": null,
    "user": "PR-INV-9 Tester",
    "tester": {
@@ -2319,7 +2368,38 @@
     "vendor": "7ba0575b-baec-48d7-85cf-c0ac68216b8f",
     "part": {}
    },
-   "screenshots": [],
+   "screenshots": [
+    {
+     "file": "PR-INV-009/01-new-po-filled.png",
+     "what": "New PO filled (PR-INV-9 Clamp, quantity 1)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T17:28:40.525Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-9 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    },
+    {
+     "file": "PR-INV-009/02-new-po-after-add.png",
+     "what": "After clicking Add: the line is in the PO table (the line is only added after Add today)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T17:28:43.351Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-9 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    },
+    {
+     "file": "PR-INV-009/03-po-list-after-save.png",
+     "what": "Purchase Orders list after Save & Close (new PO number at the top)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T17:28:48.159Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-9 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    }
+   ],
    "notes": null,
    "settingsChanged": [],
    "futureDate": null
@@ -3716,7 +3796,7 @@
   "PR-INV-054-3": {
    "tmsCaseId": 10007607,
    "title": "Waiting On Parts column defaults stay as before in both views",
-   "status": "PENDING",
+   "status": "DONE",
    "reason": null,
    "user": "PR-INV-54c Tester",
    "tester": {
@@ -3738,7 +3818,28 @@
    "browserTimeZone": "America/Edmonton",
    "recordsSeededAt": "2026-12-21T15:55:31.490Z",
    "records": {},
-   "screenshots": [],
+   "screenshots": [
+    {
+     "file": "PR-INV-054-3/01-work-orders-list.png",
+     "what": "Work Orders list (default columns, list view)",
+     "url": "/workorders",
+     "takenAt": "2026-12-21T17:34:31.517Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-54c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "All Estimates Work Orders Completed Search Status keyboard_arrow_down Assigned to me Asset on Site keyboard_arrow_down Type keyboard_arrow_down Create Work Order On Site arrow_drop_up Status arrow_dro"
+    },
+    {
+     "file": "PR-INV-054-3/02-tech-view.png",
+     "what": "Tech View (default columns)",
+     "url": "/workorders",
+     "takenAt": "2026-12-21T17:34:36.406Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-54c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "All Estimates Work Orders Completed Search Status keyboard_arrow_down Assigned to me Technician keyboard_arrow_down Asset on Site keyboard_arrow_down Type keyboard_arrow_down chevron_right Create Work"
+    }
+   ],
    "notes": null,
    "settingsChanged": [],
    "futureDate": null
@@ -4895,7 +4996,7 @@
   "PR-INV-096": {
    "tmsCaseId": 10007670,
    "title": "Create Return with a restocking fee totals the same as before",
-   "status": "PENDING",
+   "status": "DONE",
    "reason": null,
    "user": "PR-INV-96 Tester",
    "tester": {
@@ -4919,7 +5020,48 @@
     "orderId": "78aa085d-afed-4abc-b47f-e25bbd87541e",
     "vendorInvoice": "PR-INV-96-1"
    },
-   "screenshots": [],
+   "screenshots": [
+    {
+     "file": "PR-INV-096/01-vendor-invoices.png",
+     "what": "Vendor Invoices searched for PR-INV-96-1",
+     "url": "/parts/deliveries?search=PR-INV-96-1",
+     "takenAt": "2026-12-21T17:33:24.407Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-96 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_up Date Received arrow_drop_up Invoice D"
+    },
+    {
+     "file": "PR-INV-096/02-vendor-invoice.png",
+     "what": "Vendor invoice PR-INV-96-1: there is no Create Return button on the vendor invoice today",
+     "url": "/parts/delivery/b368bbd3-8635-4490-ae61-6452809c7409",
+     "takenAt": "2026-12-21T17:33:32.418Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-96 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Vendor Invoice edit_note PR-INV-96-1 Invoice date Today Due date Jan 20, 2027 Vendor PR-INV-96 Vendor Delivery Details I-1710 Date received Today Ordered by Admin Shopview Received by Admin Shopview I"
+    },
+    {
+     "file": "PR-INV-096/03-returns.png",
+     "what": "Returns page, where Create Return is today",
+     "url": "/parts/returns",
+     "takenAt": "2026-12-21T17:33:38.877Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-96 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Returns Credits search Search Show cores only keyboard_arrow_down person Vendor keyboard_arrow_down Create Return Work Order arrow_drop_up Vendor Invoice arrow_drop_up Vendor arrow_drop_up Part Number"
+    },
+    {
+     "file": "PR-INV-096/04-create-return-filled.png",
+     "what": "Create Return with PR-INV-96 Filter, Qty To Return 1, Restocking Fee $15.00, with the totals (not saved)",
+     "url": "/parts/create-return",
+     "takenAt": "2026-12-21T17:33:52.785Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-96 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Create Return Vendor PR-INV-96 Vendor Packaging Slip N/A Create Return Vendor PR-INV-96 Vendor arrow_drop_down Packaging Slip Part Number Description Bin Location Qty In Stock Qty To Return Price Per "
+    }
+   ],
    "notes": "Today there is no Create Return button on the vendor invoice; Create Return is on the Returns page. The pictures show that route, filled the same way, not saved.",
    "settingsChanged": [],
    "futureDate": null
