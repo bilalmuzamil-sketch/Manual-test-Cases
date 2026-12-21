@@ -1,6 +1,9 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
-## NOW (21 Dec 15:55 UTC)
+## NOW (21 Dec 16:55 UTC) — PRD v38 work DONE
+- 10007759 (library only): passed alone r5b ×2, in real order r5e-1, own-file + 10-min limit r5f ×2 (16:45, 16:49). The 6 old Reverse scripts passed r5c ×2 and r5e ×2. Failures on the way were my script (shared-browser hide leak r5c ×2; 240 s limit r5e-2) — fixed, L0928 addenda 3–4. Nothing open with the QA lead.
+
+## (earlier) 21 Dec 15:55 UTC
 - W15 answered: 10007759 stays library-only (not in run 62); the AccountingHub line was added to the 11 M6/M7 tests (results kept). Running /tmp/claude-0/r5c.sh: 10007759 + the 5 scripted tests (10000789, 10000790, 10005909, 10005405, 10005406, 10005408), twice on Staging; status in /tmp/claude-0/stg.status (r5c-1/2). Pictures for him: run62/v38new/annotated/.
 
 ## (earlier) 21 Dec 15:35 UTC
