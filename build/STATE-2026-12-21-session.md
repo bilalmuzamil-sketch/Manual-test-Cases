@@ -12,5 +12,5 @@ Standing (Rule 147 amendment 18 Dec): checks 6 (timing on one page) and 7 (no si
 `timing_coverage_check.py` before any write. Rule 153: the full question set before any new feature's cases.
 Open PO questions: `build/PO-QUESTIONS-OPEN.md`. Every suite's detail: its own PROJECT-STATE.md.
 
-Next: new feature "Tech Review" (QA lead, 21 Dec): epic SV-13714; PRD Confluence 943128585 "Fast Flexible Purchase Orders and Receiving";
+Next: new feature "PO and Receiving" (QA lead said "Tech Review" on 21 Dec; PRD name used per his follow-up; folder build/po-receiving/): epic SV-13714; PRD Confluence 943128585 "Fast Flexible Purchase Orders and Receiving";
 design claude.ai artifact EGZySpWd8PyEb7DSxmiHsV. Intake and the Rule 153 question set first.
