@@ -948,7 +948,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 - a) This feature reaches production first: test the margin rule, the kept typed price, the S9-R20 fixed-price rules and the longer notice as written.
 - b) The later pricing release reaches production before or with this feature: testers expect the first-cost price and the shorter notice, and these cases are rewritten to it.
 - c) Something else (please say which rules stay, or give the release order).
-**Recommended answer:** tell us the release order; if it is not known yet, (b), because the build testers receive already behaves that way, and a date lets us release the held cases the same day.
+**Recommended answer:** (c), please give the release order (or the rules that stay): the PRD names a later pricing release, so only the order decides which expected results apply, and we release the held cases the same day.
 
 ---
 

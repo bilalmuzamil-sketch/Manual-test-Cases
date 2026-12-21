@@ -1,0 +1,28 @@
+{
+ "area": "PO and Receiving",
+ "story": "Open Receive Parts from Waiting On Parts",
+ "title": "Which PO \"N Parts Waiting\" opens when a work order has several POs (Story 12)",
+ "stem": "Which PO \"N Parts Waiting\" opens when a work order has several POs (Story 12)",
+ "options": [
+  {
+   "k": "a",
+   "t": "it opens the work order's own PO only",
+   "rec": true,
+   "why": "matching the review decision that the link always opens the work order's PO."
+  },
+  {
+   "k": "b",
+   "t": "it opens Receive Parts with the waiting parts of every PO the work order lists, one vendor at a time.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S12-R10 \"“N Parts Waiting” opens Receive Parts (S6-R25) for the work order’s PO.\" A work order can list more than one PO after a line is moved (S7-R18, S13-R8). Why it matters: the tester needs to know which parts should show.",
+ "where": "PRD v146 S12-R10, S13-R8, S6-R25, S7-R18",
+ "waiting": 1,
+ "n": 57,
+ "pictures": [],
+ "held_cases": [
+  "PR-S12-05"
+ ]
+}

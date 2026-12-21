@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+ "stem": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+ "options": [
+  {
+   "k": "a",
+   "t": "the Purchase Orders list search (listed in the changes from today) holds the S6-R5 search, and the S6-R6 suggestions and pick are on Receive Parts — please give the screen and the disabled-button tooltip words",
+   "rec": true,
+   "why": "with a tooltip in the S6-R38 style such as \"Choose which order this part is for.\""
+  },
+  {
+   "k": "b",
+   "t": "both are on the Purchase Orders list only",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "another screen.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-R5 \"Staff can find an existing PO by vendor or part number … staff pick one under S6-R6.\" S6-R6 \"Search suggestions show outstanding ordered parts first, then requested parts on open jobs and part sales. When an invoice line matches more than one PO or need, show every match and require staff to pick one before saving.\" No screen is named for the suggestions and pick step, and no message is given while a match is unpicked. Why it matters: the tester cannot find the suggestions or judge the \"must pick\" result without the screen and the words.",
+ "where": "PRD v146 S6-R38, S6-R5, S6-R6",
+ "waiting": 1,
+ "n": 49,
+ "pictures": [],
+ "held_cases": [
+  "PR-S6-42"
+ ]
+}

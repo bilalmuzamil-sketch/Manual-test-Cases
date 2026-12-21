@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "How a placed part's line stops being approved",
+ "stem": "How a placed part's line stops being approved",
+ "options": [
+  {
+   "k": "a",
+   "t": "Staff can take the approval off a line on the work order today (say how), and the part stays on Receive.",
+   "rec": true,
+   "why": "with the exact way to remove approval, so the case can be run as written."
+  },
+  {
+   "k": "b",
+   "t": "A line cannot lose its approval once a part is placed; the sentence only guards a rare data case, and no case is needed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please describe).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "the PRD says: “A part whose PO line is placed stays here until it is received or its placement is undone or cancelled, even if its line is no longer approved.” Why it matters: To test this a tester must take the approval off a line whose part is already ordered. We could not find in the PRD how a line becomes unapproved after approval.",
+ "where": "PRD v146 S1-R29",
+ "waiting": 1,
+ "n": 1,
+ "pictures": [],
+ "held_cases": [
+  "PR-S1-16"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "area": "PO and Receiving",
+ "story": "Obtain and share the PO reference",
+ "title": "Story 3: \"Destination Missing\" and \"more than one\" in the Drafts window",
+ "stem": "Story 3: \"Destination Missing\" and \"more than one\" in the Drafts window",
+ "options": [
+  {
+   "k": "a",
+   "t": "The cell lists each missing item, comma-separated; the Destination box can be cleared and the confirmation then opens.",
+   "rec": true,
+   "why": "listing the names tells staff what to add without opening the PO, and S3-R14 already treats \"a part with no destination\" as a reason for the confirmation."
+  },
+  {
+   "k": "b",
+   "t": "The cell shows a count such as \"2 missing\"; the box cannot be cleared.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S3-R15: each row shows \"what is missing (Vendor Missing, Parts Missing, Destination Missing, Freight Hold, or more than one)\". S3-R23: on New PO a line's Destination \"starts as Inventory\". (i) How should the cell look when more than one item is missing (both names, a count, other)? (ii) Can staff clear the Destination box on a New PO line so the line has no destination, and does Save & Close then open the \"Save now and add the details later?\" confirmation? Why it matters: The tester needs the exact text to compare, and a way to make a line with no destination.",
+ "where": "PRD v146 S3-R14, S3-R15, S3-R23",
+ "waiting": 2,
+ "n": 38,
+ "pictures": [
+  {
+   "src": "img/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png",
+   "board": "2.2"
+  },
+  {
+   "src": "img/flow2-2-8-drafts-each-po-that-is-still-missing-something.png",
+   "board": "2.8"
+  }
+ ],
+ "held_cases": [
+  "PR-S3-04",
+  "PR-S3-33"
+ ]
+}

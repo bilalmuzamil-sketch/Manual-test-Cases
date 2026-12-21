@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Design — how it looks",
+ "title": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
+ "stem": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
+ "options": [
+  {
+   "k": "a",
+   "t": "Keep today's word: a picked stock part shows \"Received\", as review decision OQ-41 says; the boards are only drawings.",
+   "rec": true,
+   "why": "The PRD keeps today's picking behaviour, and OQ-41 records today's word; a new word would be a change the PRD does not describe."
+  },
+  {
+   "k": "b",
+   "t": "Show \"Picked\" for a picked stock part, as board 19.10 draws (a change from today, to add to the PRD).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please give the word).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Design board 19.10 (\"Picking turned off: the inventory part shows Picked with no Pick button\") and the captions of boards 16.2 and 16.3 show a stock part as \"Picked\". Review decision OQ-41 (answered from today's product) says \"a received vendor part and a picked inventory part both show Received; there is no Picked pill\", and that board 16.3 was corrected. PRD v146 does not name these statuses (S1-R50 keeps today's Require Picking Inventory Parts setting), so the PRD does not settle which word shows. Why it matters: A tester checks the status word on the work order's Parts tab; \"Picked\" and \"Received\" cannot both pass.",
+ "where": "PRD v146 S1-R50",
+ "waiting": 1,
+ "n": 147,
+ "pictures": [
+  {
+   "src": "img/flow19-19-10-picking-turned-off-the-inventory-part-shows-picked-with-no-p.png",
+   "board": "19.10"
+  }
+ ],
+ "held_cases": [
+  "PR-D-84"
+ ]
+}

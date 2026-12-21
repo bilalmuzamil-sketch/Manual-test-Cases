@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep one vendor invoice across POs",
+ "title": "PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)",
+ "stem": "PO numbers on the QuickBooks bill for one vendor invoice across two POs (S17-R1)",
+ "options": [
+  {
+   "k": "a",
+   "t": "The bill shows both PO numbers (where: memo, line description or note?).",
+   "rec": true,
+   "why": "in the bill memo: accountants matching a bill to purchasing need both numbers, and the memo is the field QuickBooks shows on the bill list."
+  },
+  {
+   "k": "b",
+   "t": "PO numbers stay in ShopView only; the bill has no PO numbers.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The bill keeps today’s single note with the first PO number.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The review decisions ask for a case where one vendor invoice across two POs exports as one QuickBooks bill “with the original number, the full total and both PO numbers”. PRD v146 S17-R1 says only “Keep the original PO links traceable in ShopView”. Why it matters: The PRD does not say the PO numbers appear on the QuickBooks bill (today the PO number goes in a QuickBooks note).",
+ "where": "PRD v146 S17-R1",
+ "waiting": 1,
+ "n": 81,
+ "pictures": [
+  {
+   "src": "img/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
+   "board": "3.5"
+  }
+ ],
+ "held_cases": [
+  "PR-S13-78"
+ ]
+}

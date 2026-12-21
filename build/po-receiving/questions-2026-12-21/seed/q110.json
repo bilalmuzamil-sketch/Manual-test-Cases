@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
+ "stem": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
+ "options": [
+  {
+   "k": "a",
+   "t": "Rows show part, quantity and PO number, but the PO number is not a link and PO detail does not open.",
+   "rec": true,
+   "why": "It keeps the inventory context the sentence promises and matches S16-R11 (\"Opening the workspace does not grant the other area’s record access\")."
+  },
+  {
+   "k": "b",
+   "t": "Rows show part and quantity only; no PO number or vendor.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "PO detail opens read-only without money.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S16-E2: \"A staff member with Part Library and Inventory › View but no purchasing view can open the workspace for permitted inventory context without gaining full PO details.\" The PRD does not list which PO details show and which do not (PO number, vendor, quantities, link to PO detail). Why it matters: The tester has to judge what is visible on Tasks rows and whether the PO can be opened.",
+ "where": "PRD v146 S16-E2, S16-R11",
+ "waiting": 1,
+ "n": 110,
+ "pictures": [
+  {
+   "src": "img/flow1-1-7-tasks-for-a-part-library-and-inventory-create-edit-only-the-.png",
+   "board": "1.7"
+  }
+ ],
+ "held_cases": [
+  "PR-S16-24"
+ ]
+}

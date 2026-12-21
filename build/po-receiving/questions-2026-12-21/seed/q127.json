@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Design — how it looks",
+ "title": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+ "stem": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+ "options": [
+  {
+   "k": "c",
+   "t": "PRD states and triggers, plus the design's subtitle.",
+   "rec": true,
+   "why": "The PRD's extra state and trigger stop users losing edits; the subtitle is harmless help text if you want it. Please also confirm the title's full stop."
+  },
+  {
+   "k": "a",
+   "t": "Follow the PRD: add the \"lines need finishing\" state, show the window also on Receive, and drop the subtitle.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "b",
+   "t": "Follow the design as drawn.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The design shows: Board 1.36 shows the title \"You have unsaved changes on 2 lines\" (no full stop) with the subtitle \"Save them to update the work orders, or keep editing.\" The caption says it shows when the user leaves Tasks or switches tabs. No board draws the case where some lines are not finished. The PRD says: The PRD also covers choosing Receive with unsaved lines, and has a second state: \"[N] lines need finishing before they can be saved. Finish them or keep editing.\" It does not have the subtitle. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
+ "n": 127,
+ "pictures": [
+  {
+   "src": "img/flow1-1-36-leaving-tasks-with-unsaved-lines-you-have-unsaved-changes-on.png",
+   "board": "1.36"
+  }
+ ],
+ "held_cases": [
+  "PR-D-64"
+ ]
+}

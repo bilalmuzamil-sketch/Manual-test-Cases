@@ -1,0 +1,29 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "Which Save tooltip shows when a row is unchanged and also incomplete",
+ "stem": "Which Save tooltip shows when a row is unchanged and also incomplete",
+ "options": [
+  {
+   "k": "a",
+   "t": "\"No changes to save.\" shows until something is typed, then \"Still needed: …\".",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "b",
+   "t": "\"Still needed: …\" always wins when a field is missing.",
+   "rec": true,
+   "why": "because it tells staff what to enter to quote the part."
+  }
+ ],
+ "context": "the PRD says: “Save is disabled while the row lacks a description or a quantity, or on the Requested tab a sell price, with the tooltip “Still needed: [fields].”, and while nothing on the row has changed, with the tooltip “No changes to save.”” Why it matters: Every Requested row lacks a description, quantity or sell price, so an untouched Requested row meets both conditions. The same happens with the bar's Save when ticked rows are unchanged and lack a sell price.",
+ "where": "PRD v146 S1-R21",
+ "waiting": 2,
+ "n": 9,
+ "pictures": [],
+ "held_cases": [
+  "PR-S1-75",
+  "PR-S1-78"
+ ]
+}

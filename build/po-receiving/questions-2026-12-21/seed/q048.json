@@ -1,0 +1,28 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Where saving returns after a PO's final receipt (Story 6)",
+ "stem": "Where saving returns after a PO's final receipt (Story 6)",
+ "options": [
+  {
+   "k": "a",
+   "t": "S6-R10 applies: the final receipt opens Vendor Invoices searched by the PO number (staff without access return to PO detail)",
+   "rec": true,
+   "why": "S6-R10 is the more specific rule and names this exact case."
+  },
+  {
+   "k": "b",
+   "t": "S6-R25 applies: always back to PO detail.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-R25 says \"Saving or closing it returns staff to that page, for example the work order, or Tasks.\" S6-R10 says \"After its final receipt, open Vendor Invoices searched by that PO’s number, with all linked vendor invoices.\" Why it matters: after a PO's last receipt from PO detail the tester needs one expected page.",
+ "where": "PRD v146 S6-R10, S6-R25",
+ "waiting": 1,
+ "n": 48,
+ "pictures": [],
+ "held_cases": [
+  "PR-S6-31"
+ ]
+}

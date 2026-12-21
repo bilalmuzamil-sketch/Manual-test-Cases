@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "What must not change",
+ "title": "Who sees Receive on the Purchase Orders list and on PO detail",
+ "stem": "Who sees Receive on the Purchase Orders list and on PO detail",
+ "options": [
+  {
+   "k": "a",
+   "t": "A user with Work orders › Order parts but not Vendor and order management › Create & Edit sees Receive on both pages for work-order POs.",
+   "rec": true,
+   "why": "because S16-R20 is the most specific sentence and matches IT-83."
+  },
+  {
+   "k": "b",
+   "t": "They don't; they receive from the work order or Tasks only.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-R2 says choosing a missing vendor from the Purchase Orders list needs Vendor and order management › Create & Edit; S16-R20 and review item IT-83 say a work-order line can be received with Vendor and order management › Create & Edit or Work orders › Order parts, \"whichever page Receive was opened from\"; review item IT-46 says receiving is checked per line, by the line's destination, with lines the user can't receive shown read-only; and an existing test says Receive on the list needs Work orders › Order parts. None of them says plainly whether the Receive button itself shows on the Purchase Orders list and PO detail for a user with only Work orders › Order parts. Why it matters: testers can't judge the permission cases while these read differently.",
+ "where": "PRD v146 S16-R20, S6-R2",
+ "waiting": 1,
+ "n": 121,
+ "pictures": [
+  {
+   "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
+   "board": "9.1"
+  }
+ ],
+ "held_cases": [
+  "PR-INV-073"
+ ]
+}

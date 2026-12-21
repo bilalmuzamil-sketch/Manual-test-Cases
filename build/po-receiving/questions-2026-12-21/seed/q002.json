@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "Which tab an estimate's parts go to",
+ "stem": "Which tab an estimate's parts go to",
+ "options": [
+  {
+   "k": "a",
+   "t": "An approved line on an estimate puts its part on Auth To Order, as on a work order.",
+   "rec": true,
+   "why": "because the sentence names both tabs for estimates."
+  },
+  {
+   "k": "b",
+   "t": "Estimate parts only ever show on Requested; the Auth To Order mention does not apply to estimates.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "the PRD says: “The Requested and Auth To Order tabs list parts on estimates and on work orders and part sales that aren’t invoiced or paid” Why it matters: Auth To Order holds parts on approved work-order lines. An estimate's lines are not usually approved work-order lines, so a tester cannot tell when an estimate part should be on Auth To Order.",
+ "where": "PRD v146 S1-R29",
+ "waiting": 1,
+ "n": 2,
+ "pictures": [],
+ "held_cases": [
+  "PR-S1-18"
+ ]
+}

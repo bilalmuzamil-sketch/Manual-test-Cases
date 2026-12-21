@@ -1,0 +1,28 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "\"A part number not already used at this location\" and Part Library parts",
+ "stem": "\"A part number not already used at this location\" and Part Library parts",
+ "options": [
+  {
+   "k": "a",
+   "t": "A Part Library part not stocked at this location is allowed; only a number already stocked here is refused.",
+   "rec": true,
+   "why": "because the refusal message says \"already exists at this location\"."
+  },
+  {
+   "k": "b",
+   "t": "Only a new number is allowed for Inventory.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "the PRD says: “It needs a part number not already used at this location … Typing in Part number lists matching Part Library parts” Why it matters: It is unclear whether a Part Library part that is not yet stocked at this location can be chosen for an Inventory stock order, or only a brand-new number.",
+ "where": "PRD v146 S1-R48",
+ "waiting": 1,
+ "n": 16,
+ "pictures": [],
+ "held_cases": [
+  "PR-S1-119"
+ ]
+}

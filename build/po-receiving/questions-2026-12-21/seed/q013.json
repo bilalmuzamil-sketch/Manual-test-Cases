@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "Where a line goes after its vendor is changed on Receive",
+ "stem": "Where a line goes after its vendor is changed on Receive",
+ "options": [
+  {
+   "k": "a",
+   "t": "It moves to a vendor order for the new vendor on the same PO, still placed.",
+   "rec": true,
+   "why": "because the work-order PO stays one PO per work order (S2-R14)."
+  },
+  {
+   "k": "b",
+   "t": "It moves to a new PO for the new vendor.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "the PRD says: “A vendor change moves only that line.” Why it matters: The part is already on a placed PO for the old vendor. A tester needs to know whether it moves to another vendor order on the same PO, to a new PO, or back to Draft.",
+ "where": "PRD v146 S1-R43, S2-R14",
+ "waiting": 1,
+ "n": 13,
+ "pictures": [],
+ "held_cases": [
+  "PR-S1-99"
+ ]
+}

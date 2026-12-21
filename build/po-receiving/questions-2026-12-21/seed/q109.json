@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Preserve page permissions and financial visibility",
+ "title": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+ "stem": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+ "options": [
+  {
+   "k": "a",
+   "t": "Work orders › Order parts is needed (destination rule wins) — the user cannot add the part.",
+   "rec": true,
+   "why": "S16-R4 is the more specific sentence and S16-R8 says gathering needs grants no new job access."
+  },
+  {
+   "k": "b",
+   "t": "Vendor and order management › Create & Edit is enough.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Both are needed.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S16-R1: \"normal purchase-order actions use Vendor and order management › Create & Edit.\" S16-R4: \"Apply that destination’s existing ordering permission at the active location to add a confirmed original-order omission to a placed PO. Work-order placement and undo use Work orders › Order parts for the relevant PO.\" A user with Vendor and order management › Create & Edit but without Work orders › Order parts meets one rule and not the other when using Add Part on a placed work-order PO. Why it matters: The case needs one expected result: Add Part works, or it cannot be used.",
+ "where": "PRD v146 S16-R1, S16-R4, S16-R8",
+ "waiting": 1,
+ "n": 109,
+ "pictures": [],
+ "held_cases": [
+  "PR-S16-16"
+ ]
+}

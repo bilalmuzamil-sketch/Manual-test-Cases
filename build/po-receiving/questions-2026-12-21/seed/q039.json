@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Correct preparation and resolve actual commitments",
+ "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+ "stem": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+ "options": [
+  {
+   "k": "a",
+   "t": "The part goes back on the job's PO as a new line, as approval does with the setting off (S4-R1).",
+   "rec": true,
+   "why": "with the setting off, approval \"creates or reuses the job's PO even if the vendor is blank\" (S4-R1), so a part on the Receive tab normally has a PO line."
+  },
+  {
+   "k": "b",
+   "t": "The part is on no PO until it is received.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "With Require Ordering Parts off, S5-R25 / S5-R14 / S5-R16 send a part \"to the Receive tab\" instead of Auth To Order (S1-R15). S5-R16 says the undone line \"stays on the PO as Draft\"; S5-R25 says the item is removed from the PO. It is not stated whether, after Remove Item or Delete PO with the setting off, the part on the Receive tab is on a PO line again (Draft, or a new line on the job's PO) or on no PO. Why it matters: The tester has to know what the PO and the Receive row should show afterwards.",
+ "where": "PRD v146 S1-R15, S4-R1, S5-R14, S5-R16, S5-R25",
+ "waiting": 1,
+ "n": 39,
+ "pictures": [
+  {
+   "src": "img/flow8-8-10-remove-this-item-from-the-po-confirmation.png",
+   "board": "8.10"
+  }
+ ],
+ "held_cases": [
+  "PR-S5-63"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+ "stem": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+ "options": [
+  {
+   "k": "a",
+   "t": "Every receipt whose vendor invoice is held or cannot be sent to Accounting Hub.",
+   "rec": true,
+   "why": "The words \"accounting completion\" fit every case where the vendor invoice did not post, and staff then always know to look."
+  },
+  {
+   "k": "b",
+   "t": "Only the account holds and a failed send.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Only a failed send to Accounting Hub.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S18-R7: \"“Receipt saved. Accounting completion still needs attention.” Keep the saved receipt and outstanding financial state visible.\" It does not say which states show it: any hold from S13-R23 (for example Line cost missing), only the account holds (Freight account needed, Vendor charges account needed), or a failed send to Accounting Hub. Why it matters: A tester needs a trigger to see the message, and must know when the plain \"Receipt saved\" shows instead.",
+ "where": "PRD v146 S13-R23, S18-R7",
+ "waiting": 1,
+ "n": 113,
+ "pictures": [],
+ "held_cases": [
+  "PR-S18-03"
+ ]
+}

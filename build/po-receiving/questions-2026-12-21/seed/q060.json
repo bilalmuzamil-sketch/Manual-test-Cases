@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "PRD S6-R9",
+ "title": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
+ "stem": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
+ "options": [
+  {
+   "k": "a",
+   "t": "any receipt that is not on a paid or closed vendor invoice; Qty Ordered stays at the original figure and the extra shows as received",
+   "rec": true,
+   "why": ""
+  },
+  {
+   "k": "b",
+   "t": "only Continue Receiving.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-R9 \"On an open vendor invoice, if the vendor delivers and bills more of the same ordered part than remains on the PO, the line shows “More than ordered …”.\" \"On an open vendor invoice\" could mean only Continue Receiving, or any receipt. It also does not say whether Qty Ordered changes after confirming. Why it matters: A tester has to know on which receipts the \"More than ordered\" line can appear and what Qty Ordered should read after confirming.",
+ "where": "PRD v146 S6-R9",
+ "waiting": 0,
+ "n": 60,
+ "pictures": [],
+ "held_cases": []
+}

@@ -1,0 +1,33 @@
+{
+ "area": "PO and Receiving",
+ "story": "Design — how it looks",
+ "title": "Field messages the PRD does not have",
+ "stem": "Field messages the PRD does not have",
+ "options": [
+  {
+   "k": "a",
+   "t": "Follow the PRD: greyed-out Save with the \"Still needed\" tooltip only.",
+   "rec": true,
+   "why": "One way of telling the user what is missing is easier to learn, and the PRD's tooltip already does it."
+  },
+  {
+   "k": "b",
+   "t": "Also show these messages; please say where.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The design shows: The design's code holds the messages \"Choose a destination.\", \"Enter a description.\", \"Enter a quantity of 1 or more.\", \"Enter the sell price as a number.\", \"Enter the cost as a number.\" (the Tasks Add Part row's fields) and \"Choose a vendor first.\" The PRD says: On Tasks the PRD keeps Save greyed out with the tooltip \"Still needed: [fields].\"; it has none of these messages. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+ "where": "PRD v146 none (design compared with the PRD as a whole)",
+ "waiting": 1,
+ "n": 140,
+ "pictures": [
+  {
+   "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
+   "board": "1.16"
+  }
+ ],
+ "held_cases": [
+  "PR-D-77"
+ ]
+}
