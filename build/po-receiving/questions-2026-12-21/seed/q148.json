@@ -1,0 +1,39 @@
+{
+ "area": "PO and Receiving",
+ "story": "Design — how it looks",
+ "title": "Receive Parts: link name \"+ Vendor charge\" or \"+ Add Vendor Charge\", and where the discount hint shows",
+ "stem": "Receive Parts: link name \"+ Vendor charge\" or \"+ Add Vendor Charge\", and where the discount hint shows",
+ "options": [
+  {
+   "k": "a",
+   "t": "Follow the PRD: the link reads \"+ Vendor charge\" and its own tooltip reads \"To enter a discount, type a negative amount.\"",
+   "rec": true,
+   "why": "S13-R6 gives the exact label and tooltip words. A design that does not match it needs a PRD change, and the PRD is newer (v1.3, 20 Dec). Note: \"+ Add Freight\" and \"+ Add Part\" use \"Add\", so if you prefer the same pattern for all three links, choose (c) and change S13-R6's label."
+  },
+  {
+   "k": "b",
+   "t": "Follow the design: \"+ Add Vendor Charge\" with an info icon beside it. Please give the icon's exact words, and update S13-R6.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The design's label with the PRD's tooltip on the link (no info icon).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The design shows: Board 3.3 and the master Receive Parts show a link \"+ Add Vendor Charge\", styled like \"+ Add Freight\", with an info icon beside it that says a discount is a negative amount. The PRD says: S13-R6: \"staff with financial access see Tax and + Vendor charge as soon as Receive Parts opens. + Vendor charge adds a row with a name and an amount … the tooltip on + Vendor charge reads \"To enter a discount, type a negative amount.\"\". So the PRD's link is \"+ Vendor charge\" and the hint is the link's own tooltip. Why it matters: A tester checks the link's words and points at it for the hint. \"+ Vendor charge\" with a tooltip on the link and \"+ Add Vendor Charge\" with an info icon cannot both pass. Until you choose, the design version case is held. The case that follows the PRD (PR-D-37) runs meanwhile.",
+ "where": "PRD v146 S13-R6 (also S6-R19, S6-R37)",
+ "waiting": 1,
+ "n": 148,
+ "pictures": [
+  {
+   "src": "img/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png",
+   "board": "3.3"
+  }
+ ],
+ "held_cases": [
+  "PR-D-85"
+ ]
+}

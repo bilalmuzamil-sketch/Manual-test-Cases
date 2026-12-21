@@ -678,6 +678,48 @@
    "held_case": "PR-D-84",
    "prd_case": "PR-INV-095 (compares the status with the before screenshot on staging; asserts neither word)",
    "note": "Found by the 'What must not change' worker (W8). PRD v146 checked 21 Dec 2026: it does not settle the word, so a question was added rather than a note. OQ-41 names board 16.3 only; a ruling covers only what it names."
+  },
+  {
+   "id": "D-37",
+   "kind": "DIFFERS (label)",
+   "board": "3.3 and master Receive Parts",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png",
+   "design_words": "+ Add Vendor Charge, with an info icon for the discount hint",
+   "prd_words": "S13-R6: link \"+ Vendor charge\"; its own tooltip reads \"To enter a discount, type a negative amount.\"",
+   "prd_code": "S13-R6",
+   "outcome": "QUESTION",
+   "question": "question 148",
+   "held_case": "PR-D-85",
+   "prd_case": "PR-D-37, PR-S11-43",
+   "note": "Found by the full PRD re-read of the design cases, 21 Dec 2026 (QA lead's order). On the question page 21 Dec 2026, not yet sent."
+  },
+  {
+   "id": "D-38",
+   "kind": "DIFFERS (colour / placement)",
+   "board": "16.9 and 14.4",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png",
+   "design_words": "Create Return and Create Credit as white secondary buttons; also on the history page (14.4)",
+   "prd_words": "S7-R19: grey buttons beside the blue Edit Vendor Invoice; S15-R19 history page lists only the columns and Search",
+   "prd_code": "S7-R19, S15-R19",
+   "outcome": "QUESTION",
+   "question": "question 149",
+   "held_case": "PR-D-86",
+   "prd_case": "PR-D-50",
+   "note": "Found by the full PRD re-read of the design cases, 21 Dec 2026 (QA lead's order). On the question page 21 Dec 2026, not yet sent."
+  },
+  {
+   "id": "D-39",
+   "kind": "DIFFERS (starting row)",
+   "board": "20.2 and 20.11",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png",
+   "design_words": "Quick Receive opens with one blank part row (Destination Inventory, Qty 1)",
+   "prd_words": "S6-R43: Quick Receive opens an empty receive window; silent on a starting row",
+   "prd_code": "S6-R43, S6-R44",
+   "outcome": "QUESTION",
+   "question": "question 150",
+   "held_case": "PR-D-87",
+   "prd_case": "PR-D-41, PR-S6-69 (check only what both readings share)",
+   "note": "Found by the full PRD re-read of the design cases, 21 Dec 2026 (QA lead's order). On the question page 21 Dec 2026, not yet sent."
   }
  ],
  "settled": [
@@ -968,5 +1010,5 @@
  "design_versions_checked": [
   "1797792174-b3a8"
  ],
- "updated": "2026-12-21 (fix pass: question numbers from QUESTION-NUMBER-MAP.json; D-36 added)"
+ "updated": "2026-12-21 (D-37 to D-39 added: questions 148-150)"
 }

@@ -6,7 +6,7 @@ The QA lead ordered a full PRD re-read for the design cases on 21 Dec 2026. Read
 
 **One change to an existing question (for the coordinator):** design case PR-D-78 is now the held design version of **question 75** (how a freight credit is entered and where Needs Freight Review and Mark Reviewed show on the work order). Add PR-D-78 to question 75's "Held cases" line. The wording of question 75 does not change.
 
-**Another worker's case affected by question 150:** PR-S6-69 (Story 6, "What Quick Receive opens with") expects "there are no part lines" when Quick Receive opens. The coordinator should hold it on question 150 too, or leave it running if the PO's earlier answer settles it.
+**Another worker's case affected by question 150:** PR-S6-69 (Story 6, "What Quick Receive opens with") expects "there are no part lines" when Quick Receive opens. Coordinator, 21 Dec 2026: PR-S6-69 no longer claims "no part lines"; it checks only what both readings share and stays in the run.
 
 ---
 
@@ -58,13 +58,13 @@ The QA lead ordered a full PRD re-read for the design cases on 21 Dec 2026. Read
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R43, S6-R44
-- **Held cases:** PR-D-87 (also affects PR-S6-69, see the note at the top)
+- **Held cases:** PR-D-87
 
 **The design shows:** Boards 20.2 and 20.11 show Quick Receive opening with one blank part row already in place: empty Part Number and Description, Destination "Inventory", Cost and Sell Price $0.00, Qty 1, Total $0.00. The row is there before "+ Add Part" is clicked.
 
 **The PRD says:** S6-R43: "Quick Receive opens an empty receive window like Receive Parts, with Vendor …, Vendor Invoice # and Invoice Date, which defaults to today. Quick Receive opens with the cursor in Vendor." S6-R44: "+ Add Part puts the cursor in the new line's Part Number". The PRD does not say whether "empty" includes one blank row.
 
-**Why it matters to a tester:** A tester counts the part rows when the window opens and after "+ Add Part" is clicked. With a blank starting row, the first "+ Add Part" makes two rows. Without one, it makes the first row. One story case already expects no rows. Until you choose, the design version case is held. The design case that follows the PRD (PR-D-41) checks only what both readings share.
+**Why it matters to a tester:** A tester counts the part rows when the window opens and after "+ Add Part" is clicked. With a blank starting row, the first "+ Add Part" makes two rows. Without one, it makes the first row. Until you choose, the design version case is held. The cases that follow the PRD (PR-D-41 and the Story 6 Quick Receive case) check only what both readings share.
 
 **Choices:**
 
