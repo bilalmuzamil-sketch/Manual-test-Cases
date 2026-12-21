@@ -5,7 +5,7 @@ import json, re, sys, os, collections
 sys.path.insert(0, os.path.dirname(__file__))
 from rules import base_rules
 from manual_overrides import MANUAL
-from extra_rules import extra
+from extra_rules import extra, master, fuzzy_ids
 
 H = os.path.dirname(__file__)
 P = json.load(open(f"{H}/pass1.json"))
@@ -118,8 +118,10 @@ def classify(r):
         return ("PRD:" + ",".join(r["ids"][:5]), "the PRD states this text; the story workers cover those requirement ids", "")
     if r["cited"]:
         return ("PRD:" + ",".join(r["cited"][:5]), "design annotation citing the PRD requirement(s)", "")
-    x = extra(t, f, r)
+    x = extra(t, f, r) or master(t, f)
     if x: return x
+    ids = fuzzy_ids(t)
+    if ids: return ("PRD:" + ",".join(ids), "PRD text found in the PRD (fuzzy match on its longest piece); story workers cover it", "")
     return None
 
 out = []; left = []

@@ -1733,6 +1733,7 @@
   "title": "Another user's change shows a refresh alert and keeps entries",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S13-23 Vendor\".",
    "Have an inventory part created for this test, \"PR-S13-23 Radiator\", on a placed inventory purchase order to \"PR-S13-23 Vendor\" for quantity 2 at cost $200.00.",
@@ -1745,7 +1746,7 @@
    "In browser 1, change the description of the radiator line to \"PR-S13-23 first edit\" without saving.",
    "In browser 2, open vendor invoice \"PR-S13-23-INV\".",
    "In browser 2, click \"Edit Vendor Invoice\".",
-   "In browser 2, change the invoice date.",
+   "In browser 2, change the invoice date to 12/15/2026.",
    "In browser 2, click \"Save Vendor Invoice\".",
    "In browser 1, click \"Save Vendor Invoice\".",
    "In browser 1, click \"Refresh\" on the alert."
@@ -1784,7 +1785,7 @@
    {
     "step": 6,
     "results": [
-     "The invoice date shows the new date."
+     "The invoice date shows 12/15/2026."
     ]
    },
    {
@@ -1803,7 +1804,7 @@
    {
     "step": 9,
     "results": [
-     "The page shows the invoice date browser 2 saved.",
+     "The page shows the invoice date 12/15/2026 that browser 2 saved.",
      "The description still shows \"PR-S13-23 first edit\"."
     ]
    }
@@ -3028,7 +3029,7 @@
    {
     "step": 9,
     "results": [
-     "The badge is gone."
+     "The badge is gone and the invoice total still reads $100.00."
     ]
    },
    {
@@ -3941,7 +3942,7 @@
    {
     "step": 3,
     "results": [
-     "The held vendor invoice is cancelled and no longer listed as held."
+     "The vendor invoice shows as cancelled."
     ]
    },
    {
@@ -7773,7 +7774,7 @@
    {
     "step": 4,
     "results": [
-     "The reason \"Closed period correction waiting for confirmation\" is gone."
+     "The reason \"Closed period correction waiting for confirmation\" is gone and the page still lists credit \"PR-S13-110-INV-C1\" for $10.00."
     ]
    },
    {
@@ -8407,7 +8408,8 @@
    "Work at one location for the whole test.",
    "Make sure the location is connected to QuickBooks (Administration → Integrations → QuickBooks) and you can sign in to that QuickBooks company.",
    "Have a vendor created for this test, \"PR-S13-122 Vendor\".",
-   "Have vendor invoice \"PR-S13-122-INV\" from \"PR-S13-122 Vendor\" for $60.00, sent to QuickBooks, unpaid in both."
+   "Have vendor invoice \"PR-S13-122-INV\" from \"PR-S13-122 Vendor\" for $60.00, sent to QuickBooks, unpaid in both.",
+   "Have a second vendor invoice \"PR-S13-122-CTRL\" from \"PR-S13-122 Vendor\" for $25.00, sent to QuickBooks, as a control."
   ],
   "steps": [
    "Open the row \"⋮\" of \"PR-S13-122-INV\".",
@@ -8437,7 +8439,8 @@
    {
     "step": 4,
     "results": [
-     "The bill is no longer in QuickBooks."
+     "Bill \"PR-S13-122-INV\" is no longer in QuickBooks.",
+     "The control bill \"PR-S13-122-CTRL\" ($25.00) is still listed."
     ]
    }
   ],
@@ -8638,7 +8641,7 @@
    {
     "step": 4,
     "results": [
-     "The hose is no longer on the work order."
+     "The hose is no longer on the work order, and the work order is still open."
     ]
    },
    {
@@ -8934,7 +8937,7 @@
    {
     "step": 4,
     "results": [
-     "The radiator's cost on the closed work order does not change."
+     "The work order stays closed and the radiator's cost on it does not change."
     ]
    }
   ],
@@ -9259,6 +9262,49 @@
    "S13-R8",
    "S13-R15",
    "S13-R2"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S13-136",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A line's core cannot be changed in Edit Vendor Invoice",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-136 Vendor\".",
+   "Have vendor invoice \"PR-S13-136-INV\" from \"PR-S13-136 Vendor\", unpaid, with part \"PR-S13-136 Alternator\" at $150.00 and its core at $40.00."
+  ],
+  "steps": [
+   "Open vendor invoice \"PR-S13-136-INV\".",
+   "Click \"Edit Vendor Invoice\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The page lists the alternator and its core."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The alternator's cost box can be typed in.",
+     "The core's fields cannot be changed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "refs": "SV-13726 (S13-R16)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S13-R16"
   ],
   "no_manual": false
  }

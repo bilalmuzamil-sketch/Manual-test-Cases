@@ -28,3 +28,26 @@ def extra(t, f, r):
     if ids:
         return ("PRD:" + ",".join(ids), "PRD template with sample values filled in; story workers cover it", "")
     return None
+
+def fuzzy_ids(t):
+    s = norm(t)
+    s = re.sub(r"\{…\}|\{\.\.\.\}", "|", s)
+    frags = [f.strip(" .,:;·()'\"+?") for f in re.split(r"[|(){}]|\s[-–]\s|: ", s)]
+    frags = [f for f in frags if len(f) >= 10]
+    hits = []
+    for f in sorted(frags, key=len, reverse=True)[:2]:
+        hits += [k for k, v in C.items() if f in v]
+    return list(dict.fromkeys(hits))[:5]
+
+HIST = r"(changed|removed|deleted|added|created|cancelled|confirmed|corrected|discarded|reversed|saved|placed|received|moved|released|switched|linked|posted|declined|completed|started|stopped|cleared|kept|retried)\b|^Audit Log entry|History|Item removed|PO updated|Line created|Edited item|Removed item|Part placed|Part removed|Part changed|Line deleted|Removed (from|with)|still unreceived|Awaiting|→"
+TODAY_W = r"ShopCoach|Labor|Line Builder|Estimated Time|Tech Time|Line Approved|Why are you doing it|What are you doing|Add Deposit|REMIT|SIGNATURE|PRINTED NAME|DATE __|Shop supplies|Fee / Discount|Move (up|down)|Delete Work Order|Edit Delivery Item|Search roles|Choose a template|Custom Role|Role|role|Search (returns|part sales|staff)|No (returns|credits|staff) found|Credit Date|Post Credit|New part sale|Parts role|View Permissions|template|Estimate, \+|Brake inspection|Oil and filter service|Cooling system repair|Air brake chamber|Add Technician|Walk-in, no asset|WORK (PERFORMED|SUMMARY)|Asset on Site|Fleet customer|Sales rep|Contacts \(|← (Customers|Vendors|Work Orders)|No unpaid invoices|No vendors yet|No results match your search|saved\. It is now in every vendor list|Enter a name for the vendor|Reopen Job Line|Complete Job Line|Create Customer Invoice|Customer invoice created|Line in Auth|Lines in Auth|Auth Req|Part(s)? (Requested|Auth To Order|In Stock)$|Order on Parts Tab|Tick the parts and use Order on the Parts tab|Are you sure you want to delete a line that has inspections|Download, email and print|Return saved|Qty To Return|quantity to return|credit memo number|Add at least one part with a quantity\.|Not allowed|Unchanged from today|The other columns are as today|No work orders found\.|Labor Rate|HD Fleet Rate|incoming from a vendor|None incoming|approved, not ordered|Parts to order|Technician completed the job line"
+SIM = r"Accounting Hub|Freight account (saved|needed)|Freight Account Needed|Freight Item cleared|Fee Item|Other Vendor Charges account|Choose Freight Account|Choose the (Freight|Other Vendor Charges) account|exports once it is set|Shipping and Freight|QuickBooks export retried|Vendor Charges Account Needed|Shown read-only\.|Nothing here yet\.|^This page$|Schedule timeline|Reports pages|try BP-300|Work orders in progress|Parts need a quote|Parts ready to order|Parts waiting to receive|Purchase orders to receive|Work orders and their parts|only$|all parts permissions|has See Financial Data|has Work Orders|has Accounting|Before Completion is on$|minmax|recvErrTone|' \+|\" \+|\? '|uDelRole|uNoPerm|0\.004|Delete Role|Require (Receiving Parts Before Completion|Picking Inventory Parts) is now$|Require Ordering Parts is now$|Alternate purchase order numbering is now$|The assignee in Tasks is set automatically|Work orders, Schedule, Customers"
+def master(t, f):
+    if not f.endswith("Main.dc.html") and not f.endswith("sv27-shared.js"): return None
+    s = t.strip()
+    if re.search(SIM, s): return ("OUT-OF-SCOPE", "prototype simulation, prototype-only page, design note or code fragment (not ShopView text)", "")
+    if re.search(TODAY_W, s): return ("PRD:AS-TODAY", "today's screen (work order record, roles, staff, returns, vendors) kept as today; W8 covers what must not change", "")
+    ids = fuzzy_ids(s)
+    if ids: return ("PRD:" + ",".join(ids), "PRD text (or a run-time piece of a PRD message) found in the PRD; story workers cover it", "")
+    if re.search(HIST, s): return ("PRD:S15-R18,S15-R23,S15-R24", "history / audit-log event wording (run-time piece); the PRD says which events are recorded, the story workers for S15 cover them", "")
+    return None
