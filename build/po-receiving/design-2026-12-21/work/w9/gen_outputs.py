@@ -74,8 +74,8 @@ q("W9-Q11", "Tasks Drafts window: columns",
   "Each row shows the PO number, what is missing, the vendor, Created By and the Created On date (in that order).",
   ["A. Follow the PRD order and words: PO, Missing, Vendor, Created By, Created On.", "B. Follow the design: PO, Missing, Vendor, Created, Created By."],
   "A", "\"Created On\" matches the Purchase Orders list; please also confirm there is no Status column (the caption is out of date).", ["PR-D-69"])
-q("W9-Q12", "Receive windows: section heading \"Receive parts\"",
-  "Receive Parts, Quick Receive and the work-order receive window head the parts table with \"Receive parts\" (small p).",
+q("W9-Q12", "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+  "Receive Parts, Quick Receive and the work-order receive window head the parts table with \"Receive parts\" (small p); the master's code also has a label \"Total cost\" (small c).",
   "The PRD does not mention a section heading; every other label in this feature is in Title Case (\"Receive Parts\").",
   ["A. Keep a heading, written \"Receive Parts\".", "B. Keep it as drawn, \"Receive parts\".", "C. No heading."],
   "A", "Title Case matches the window title and the rest of ShopView's labels.", ["PR-D-70"])
@@ -124,6 +124,33 @@ q("W9-Q21", "Stock pills: what decides green, amber or red",
   "The PRD does not describe these pills.",
   ["A. Green above Min, amber at or below Min, red at 0.", "B. Another rule; please give it."],
   "A", "It matches how the Inventory tab decides a part is under-supplied; with a rule we can write a look check.", [])
+
+
+q("W9-Q22", "Receive Parts cost notice: \"Average Cost\" or \"Avg Cost\"",
+  "The note under an inventory line reads \"Updating the cost updates the part's Average Cost and its sell price from the pricing matrix.\" and, for a fixed sell price, \"Updating the cost updates the part's Average Cost.\"",
+  "The PRD's notices read \"Updating the cost updates the part's Avg Cost and its sell price from the pricing matrix.\" and \"Updating the cost updates the part's Avg Cost.\"",
+  ["A. Follow the PRD: \"Avg Cost\" (today's Inventory column name).", "B. Follow the design: \"Average Cost\"."],
+  "A", "\"Avg Cost\" is the name the user sees on the Inventory list today, so the notice points at a column they can find.", ["PR-D-80"])
+q("W9-Q23", "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+  "The PO column header's tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\" while the cells show a dash.",
+  "The PRD says the PO column shows the part's PO number once it has one, and a dash before that. It has no header tooltip.",
+  ["A. Keep the tooltip, worded to match the dash (\"A dash until the part is ordered.\").", "B. Keep the tooltip as drawn.", "C. No header tooltip."],
+  "A", "The help text should describe what the user actually sees in the cell.", ["PR-D-81"])
+q("W9-Q24", "Empty and guard messages the PRD does not word",
+  "The design has its own words for empty or not-yet-possible states: \"No work orders match.\" (Tasks search), \"No parts to receive.\", \"No parts to order.\", \"Tick Auth To Order parts.\", \"Nothing left to receive on the selected purchase orders.\", \"Tick the purchase orders to receive, then choose Receive.\", \"No vendor invoices yet. Save a receipt to create one.\", \"This invoice has no delivery items yet.\", \"No vendors match.\", \"No part found for [number]\", \"The parts below were not refreshed.\", and the toast \"Added [part] to [work order], line [n]. It is in Auth To Order.\"",
+  "The PRD does not give words for these states (it does for others, for example \"Added [part] to inventory.\").",
+  ["A. Accept the design's words and add them to the PRD's message list.", "B. Give other words.", "C. Some of these states should not show a message; please say which."],
+  "A", "The wording is clear and consistent with the PRD's style; putting it in the PRD lets the cases quote it.", ["PR-D-82"])
+q("W9-Q25", "\"Which line is this part for?\" window: second sentence",
+  "Boards 2.6 and 20.6 read \"S2-1057 has 3 lines. Choose the line for Hose.\"",
+  "The PRD reads \"[work order] has [N] lines. Choose the line this part goes on.\"",
+  ["A. Follow the PRD: \"Choose the line this part goes on.\"", "B. Follow the design: \"Choose the line for [part].\""],
+  "B", "Naming the part helps when several parts are added in a row; if you choose B, please update the PRD sentence.", ["PR-D-83"])
+q("W9-Q26", "Button label \"Add to This Vendor Invoice\"",
+  "The master prototype's code has a button \"Add to This Vendor Invoice\" beside the part-name box (\"e.g. Oil filter\") and \"Cancel add part\"; the confirmation on boards 3.4 and 20.15 uses \"Add to Vendor Invoice\".",
+  "The PRD's button is \"Add to Vendor Invoice\".",
+  ["A. \"Add to Vendor Invoice\" everywhere.", "B. Keep \"Add to This Vendor Invoice\" where the design's code uses it; please say where that is."],
+  "A", "One label for one action is easier to learn.", [])
 
 # ---------------- Differences ----------------
 D = []
@@ -208,13 +235,32 @@ d("D-26", "LOOK (pill colours with no rule)", "1.17 suggestions, Quick Receive p
   "\"N Available\" pills green or amber; \"0 Available\" red", "(silent)", "S1-R48", "W9-Q21", None,
   "The design shows the same count in green and amber, so no design version can be written until the rule is given.")
 
+d("D-27", "DIFFERS (notice words)", "17.10; master Receive Parts", "flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
+  "Updating the cost updates the part's Average Cost and its sell price from the pricing matrix. / Updating the cost updates the part's Average Cost.",
+  "Updating the cost updates the part's Avg Cost and its sell price from the pricing matrix. / Updating the cost updates the part's Avg Cost.", "S9-R32", "W9-Q22", "PR-D-80",
+  "Found by W9 in the row-by-row review; not in DESIGN-VS-PRD.md.")
+d("D-28", "DIFFERS (tooltip words)", "1.1 (PO header tooltip)", "visual/main-tasks-requested-1440.png",
+  "The purchase order the part is on. Blank until the part is ordered.", "shows the part's po number once it has one, and a dash before that", "S1-R47", "W9-Q23", "PR-D-81",
+  "Found by W9 in the row-by-row review.")
+d("D-29", "DESIGN-ONLY (empty and guard messages)", "master code; 1.10", "visual/main-tasks-auth-to-order-1440.png",
+  "No work orders match. / No parts to receive. / No parts to order. / Tick Auth To Order parts. / Nothing left to receive on the selected purchase orders. / Tick the purchase orders to receive, then choose Receive. / No vendor invoices yet. Save a receipt to create one. / This invoice has no delivery items yet. / No vendors match. / No part found for / The parts below were not refreshed. / Added [part] to [work order], line [n]. It is in Auth To Order.",
+  "(no words given)", "S1-R38, S1-R48, S6-R25", "W9-Q24", "PR-D-82")
+d("D-30", "DIFFERS (dialog words)", "2.6, 20.6; master", "flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png",
+  "[work order] has [N] lines. Choose the line for [part].", "[work order] has [N] lines. Choose the line this part goes on.", "S1-R48, S3-R27", "W9-Q25", "PR-D-83",
+  "Found by W9 in the row-by-row review; not in DESIGN-VS-PRD.md.")
+d("D-31", "DIFFERS (button label)", "master code only", "",
+  "Add to This Vendor Invoice", "Add to Vendor Invoice", "S13-R10, S13-R4", "W9-Q26", None,
+  "Not drawn on a board picture W9 could tie it to, so no design version can be written.")
+d("D-16b", "DESIGN-ONLY (letter case)", "master code (line 3106)", "",
+  "Total cost", "(Title Case labels: \"Total Cost\")", "S6-R25", "W9-Q12", "PR-D-70")
+
 def main():
     cases = cases_lib.CASES
     keys = [c["key"] for c in cases]
     assert len(keys) == len(set(keys))
     os.makedirs(f"{ROOT}/drafts", exist_ok=True)
     json.dump({"worker": "W9", "project": "PO and Receiving", "made": "2026-12-21", "design": DESIGN, "prd": PRD,
-               "note": "Design — how it looks. Runnable look cases PR-D-01..PR-D-59; held design versions PR-D-60..PR-D-77 (one per register difference, Rule 130).",
+               "note": "Design — how it looks. Runnable look cases PR-D-01..PR-D-59, PR-D-78, PR-D-79; held design versions PR-D-60..PR-D-77, PR-D-80..PR-D-83 (one per register difference, Rule 130).",
                "cases": cases}, open(f"{ROOT}/drafts/DRAFTS-W9-2026-12-21.json", "w"), indent=1, ensure_ascii=False)
     reg = {"project": "PO and Receiving (Fast, Flexible Purchase Orders and Receiving), epic SV-13714",
            "design": DESIGN, "prd": PRD, "made": "2026-12-21 by W9 (design worker)",

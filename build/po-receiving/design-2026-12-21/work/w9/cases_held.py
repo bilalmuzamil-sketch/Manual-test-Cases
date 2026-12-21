@@ -186,3 +186,43 @@ C(k, "Design: The Tasks Add Part row shows a message for an empty field", ["S1-R
   [["The \"Requested\" tab is selected."], ["A new Add Part row opens with \"Inventory\" as the destination."], [f"\"{k}-HOS\" shows."],
    ["The row is not saved and the message \"Enter a description.\" shows for the empty description."]],
   held="W9-Q19")
+
+k = "PR-D-80"
+C(k, "Design: The cost notice on an inventory line names the Average Cost", ["S9-R32"],
+  ["flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png"],
+  [ROLE, LOC, SCREEN, vendor(k),
+   f'Have an inventory part created for this test, "{k} Oil filter", with vendor "{k} Vendor".',
+   f'Have a purchase order created for this test for "{k} Vendor" with "{k} Oil filter" (quantity 10, cost $8.50) for inventory, ordered and not yet received.'],
+  ['Open "Parts" → "Purchase Orders" from the left menu.', 'Click "Receive" on the row of the order for "' + k + ' Vendor".', f'Change the "Cost" of "{k} Oil filter" from 8.50 to 9.00.'],
+  [["The purchase order is listed."], ["The receive window opens."],
+   ["A note row under the line reads \"Updating the cost updates the part's Average Cost and its sell price from the pricing matrix.\", with the words \"Average Cost\" spelled out."]],
+  held="W9-Q22")
+
+k = "PR-D-81"
+C(k, "Design: The PO column header tooltip says the cell is blank until ordered", ["S1-R47"],
+  [V + "main-tasks-requested-1440.png"],
+  [ROLE, LOC, SCREEN],
+  ['Open "Parts" → "Tasks" from the left menu.', 'Point at the "PO" column header.'],
+  [["The \"Requested\" tab is selected."],
+   ["A tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\""]],
+  held="W9-Q23")
+
+k = "PR-D-82"
+C(k, "Design: A Tasks search with no match says No work orders match.", ["S1-R38"],
+  [V + "main-tasks-auth-to-order-1440.png"],
+  [ROLE, LOC, SCREEN],
+  ['Open "Parts" → "Tasks" from the left menu.', f'Type "{k} nothing matches this" in "Search".'],
+  [["The \"Requested\" tab is selected."],
+   ["The table shows the line \"No work orders match.\" in place of the groups."]],
+  held="W9-Q24")
+
+k = "PR-D-83"
+C(k, "Design: The which-line window says Choose the line for and the part name", ["S1-R48", "S3-R27"],
+  ["flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png", "flow20-20-6-receive-parts-on-a-work-order-part-which-line-is-this-part-f.png"],
+  [ROLE, LOC, SCREEN, vendor(k),
+   f'Have a work order created for this test, "{k} WO", with three approved job lines: "{k} Line 1", "{k} Line 2" and "{k} Line 3".'],
+  ['Open "Parts" → "Tasks" from the left menu.', 'Click "Add Part".', f'Choose "{k} WO" in the destination box.', 'Type "' + k + ' Hose" in "Description".', 'Type 1 in "Qty".', 'Type 25.00 in "Sell price".', 'Click "Save" on the new row.'],
+  [["The \"Requested\" tab is selected."], ["A new Add Part row opens."], [f"The destination shows \"{k} WO\"."], [f"\"{k} Hose\" shows in the description box."], ["The quantity shows 1."], ["The sell price shows $25.00."],
+   ["A window titled \"Which line is this part for?\" opens.",
+    f"It reads the work order number, then \"has 3 lines. Choose the line for {k} Hose.\", and lists the three lines."]],
+  held="W9-Q25")

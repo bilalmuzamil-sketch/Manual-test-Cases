@@ -4,7 +4,7 @@
  "prd": "Confluence 943128585 v146, Draft v1.3, 20 Dec 2026 (PO Ammar Mughamis)",
  "made": "2026-12-21 by W9 (design worker)",
  "how": "Both directions (Rule 130): design → PRD from TEXT-INVENTORY-CLASSIFIED.json and the visual inventory; PRD → design from work/spec-to-design-check.json and work/design-vs-prd-final.json (24 DIFFERS, 3 PRD-ONLY rows), plus each dialog, menu and column set checked by hand. Every difference is closed by a PO question on this feature's claude.ai question page and has a held design-version case where the design draws something to hold.",
- "unsent_questions": 21,
+ "unsent_questions": 26,
  "unsent_note": "Drafted in build/po-receiving/drafts/PO-QUESTIONS-W9.md; not yet on the claude.ai question page (W9 drafts only). They count as UNSENT until the coordinator publishes them.",
  "differences": [
   {
@@ -524,6 +524,90 @@
    "held_case": null,
    "prd_case": "story worker for S1-R48",
    "note": "The design shows the same count in green and amber, so no design version can be written until the rule is given."
+  },
+  {
+   "id": "D-27",
+   "kind": "DIFFERS (notice words)",
+   "board": "17.10; master Receive Parts",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
+   "design_words": "Updating the cost updates the part's Average Cost and its sell price from the pricing matrix. / Updating the cost updates the part's Average Cost.",
+   "prd_words": "Updating the cost updates the part's Avg Cost and its sell price from the pricing matrix. / Updating the cost updates the part's Avg Cost.",
+   "prd_code": "S9-R32",
+   "outcome": "QUESTION",
+   "question": "W9-Q22",
+   "held_case": "PR-D-80",
+   "prd_case": "story worker for S9-R32",
+   "note": "Found by W9 in the row-by-row review; not in DESIGN-VS-PRD.md."
+  },
+  {
+   "id": "D-28",
+   "kind": "DIFFERS (tooltip words)",
+   "board": "1.1 (PO header tooltip)",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
+   "design_words": "The purchase order the part is on. Blank until the part is ordered.",
+   "prd_words": "shows the part's po number once it has one, and a dash before that",
+   "prd_code": "S1-R47",
+   "outcome": "QUESTION",
+   "question": "W9-Q23",
+   "held_case": "PR-D-81",
+   "prd_case": "story worker for S1-R47",
+   "note": "Found by W9 in the row-by-row review."
+  },
+  {
+   "id": "D-29",
+   "kind": "DESIGN-ONLY (empty and guard messages)",
+   "board": "master code; 1.10",
+   "picture": "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png",
+   "design_words": "No work orders match. / No parts to receive. / No parts to order. / Tick Auth To Order parts. / Nothing left to receive on the selected purchase orders. / Tick the purchase orders to receive, then choose Receive. / No vendor invoices yet. Save a receipt to create one. / This invoice has no delivery items yet. / No vendors match. / No part found for / The parts below were not refreshed. / Added [part] to [work order], line [n]. It is in Auth To Order.",
+   "prd_words": "(no words given)",
+   "prd_code": "S1-R38, S1-R48, S6-R25",
+   "outcome": "QUESTION",
+   "question": "W9-Q24",
+   "held_case": "PR-D-82",
+   "prd_case": "story worker for S1-R38, S1-R48, S6-R25",
+   "note": ""
+  },
+  {
+   "id": "D-30",
+   "kind": "DIFFERS (dialog words)",
+   "board": "2.6, 20.6; master",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png",
+   "design_words": "[work order] has [N] lines. Choose the line for [part].",
+   "prd_words": "[work order] has [N] lines. Choose the line this part goes on.",
+   "prd_code": "S1-R48, S3-R27",
+   "outcome": "QUESTION",
+   "question": "W9-Q25",
+   "held_case": "PR-D-83",
+   "prd_case": "story worker for S1-R48, S3-R27",
+   "note": "Found by W9 in the row-by-row review; not in DESIGN-VS-PRD.md."
+  },
+  {
+   "id": "D-31",
+   "kind": "DIFFERS (button label)",
+   "board": "master code only",
+   "picture": "",
+   "design_words": "Add to This Vendor Invoice",
+   "prd_words": "Add to Vendor Invoice",
+   "prd_code": "S13-R10, S13-R4",
+   "outcome": "QUESTION",
+   "question": "W9-Q26",
+   "held_case": null,
+   "prd_case": "story worker for S13-R10, S13-R4",
+   "note": "Not drawn on a board picture W9 could tie it to, so no design version can be written."
+  },
+  {
+   "id": "D-16b",
+   "kind": "DESIGN-ONLY (letter case)",
+   "board": "master code (line 3106)",
+   "picture": "",
+   "design_words": "Total cost",
+   "prd_words": "(Title Case labels: \"Total Cost\")",
+   "prd_code": "S6-R25",
+   "outcome": "QUESTION",
+   "question": "W9-Q12",
+   "held_case": "PR-D-70",
+   "prd_case": "story worker for S6-R25",
+   "note": ""
   }
  ],
  "settled": [
@@ -655,7 +739,7 @@
    ]
   },
   "W9-Q12": {
-   "about": "Receive windows: section heading \"Receive parts\"",
+   "about": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
    "recommendation": "A",
    "held_cases": [
     "PR-D-70"
@@ -717,6 +801,39 @@
   },
   "W9-Q21": {
    "about": "Stock pills: what decides green, amber or red",
+   "recommendation": "A",
+   "held_cases": []
+  },
+  "W9-Q22": {
+   "about": "Receive Parts cost notice: \"Average Cost\" or \"Avg Cost\"",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-80"
+   ]
+  },
+  "W9-Q23": {
+   "about": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-81"
+   ]
+  },
+  "W9-Q24": {
+   "about": "Empty and guard messages the PRD does not word",
+   "recommendation": "A",
+   "held_cases": [
+    "PR-D-82"
+   ]
+  },
+  "W9-Q25": {
+   "about": "\"Which line is this part for?\" window: second sentence",
+   "recommendation": "B",
+   "held_cases": [
+    "PR-D-83"
+   ]
+  },
+  "W9-Q26": {
+   "about": "Button label \"Add to This Vendor Invoice\"",
    "recommendation": "A",
    "held_cases": []
   }

@@ -174,9 +174,9 @@ Each question says what the design shows, what the PRD says, the choices, and ou
 
 **Test cases waiting on this answer:** PR-D-69
 
-## W9-Q12 — Receive windows: section heading "Receive parts"
+## W9-Q12 — Letter case: section heading "Receive parts" and the label "Total cost"
 
-**The design shows:** Receive Parts, Quick Receive and the work-order receive window head the parts table with "Receive parts" (small p).
+**The design shows:** Receive Parts, Quick Receive and the work-order receive window head the parts table with "Receive parts" (small p); the master's code also has a label "Total cost" (small c).
 
 **The PRD says:** The PRD does not mention a section heading; every other label in this feature is in Title Case ("Receive Parts").
 
@@ -323,5 +323,82 @@ Each question says what the design shows, what the PRD says, the choices, and ou
 - B. Another rule; please give it.
 
 **Our recommendation: A.** It matches how the Inventory tab decides a part is under-supplied; with a rule we can write a look check.
+
+**Test cases waiting on this answer:** none held (cases follow the PRD; the answer only adds or removes checks)
+
+## W9-Q22 — Receive Parts cost notice: "Average Cost" or "Avg Cost"
+
+**The design shows:** The note under an inventory line reads "Updating the cost updates the part's Average Cost and its sell price from the pricing matrix." and, for a fixed sell price, "Updating the cost updates the part's Average Cost."
+
+**The PRD says:** The PRD's notices read "Updating the cost updates the part's Avg Cost and its sell price from the pricing matrix." and "Updating the cost updates the part's Avg Cost."
+
+**Choices:**
+
+- A. Follow the PRD: "Avg Cost" (today's Inventory column name). ← recommended
+- B. Follow the design: "Average Cost".
+
+**Our recommendation: A.** "Avg Cost" is the name the user sees on the Inventory list today, so the notice points at a column they can find.
+
+**Test cases waiting on this answer:** PR-D-80
+
+## W9-Q23 — Tasks PO column: header tooltip says "Blank", the PRD says a dash
+
+**The design shows:** The PO column header's tooltip reads "The purchase order the part is on. Blank until the part is ordered." while the cells show a dash.
+
+**The PRD says:** The PRD says the PO column shows the part's PO number once it has one, and a dash before that. It has no header tooltip.
+
+**Choices:**
+
+- A. Keep the tooltip, worded to match the dash ("A dash until the part is ordered."). ← recommended
+- B. Keep the tooltip as drawn.
+- C. No header tooltip.
+
+**Our recommendation: A.** The help text should describe what the user actually sees in the cell.
+
+**Test cases waiting on this answer:** PR-D-81
+
+## W9-Q24 — Empty and guard messages the PRD does not word
+
+**The design shows:** The design has its own words for empty or not-yet-possible states: "No work orders match." (Tasks search), "No parts to receive.", "No parts to order.", "Tick Auth To Order parts.", "Nothing left to receive on the selected purchase orders.", "Tick the purchase orders to receive, then choose Receive.", "No vendor invoices yet. Save a receipt to create one.", "This invoice has no delivery items yet.", "No vendors match.", "No part found for [number]", "The parts below were not refreshed.", and the toast "Added [part] to [work order], line [n]. It is in Auth To Order."
+
+**The PRD says:** The PRD does not give words for these states (it does for others, for example "Added [part] to inventory.").
+
+**Choices:**
+
+- A. Accept the design's words and add them to the PRD's message list. ← recommended
+- B. Give other words.
+- C. Some of these states should not show a message; please say which.
+
+**Our recommendation: A.** The wording is clear and consistent with the PRD's style; putting it in the PRD lets the cases quote it.
+
+**Test cases waiting on this answer:** PR-D-82
+
+## W9-Q25 — "Which line is this part for?" window: second sentence
+
+**The design shows:** Boards 2.6 and 20.6 read "S2-1057 has 3 lines. Choose the line for Hose."
+
+**The PRD says:** The PRD reads "[work order] has [N] lines. Choose the line this part goes on."
+
+**Choices:**
+
+- B. Follow the design: "Choose the line for [part]." ← recommended
+- A. Follow the PRD: "Choose the line this part goes on."
+
+**Our recommendation: B.** Naming the part helps when several parts are added in a row; if you choose B, please update the PRD sentence.
+
+**Test cases waiting on this answer:** PR-D-83
+
+## W9-Q26 — Button label "Add to This Vendor Invoice"
+
+**The design shows:** The master prototype's code has a button "Add to This Vendor Invoice" beside the part-name box ("e.g. Oil filter") and "Cancel add part"; the confirmation on boards 3.4 and 20.15 uses "Add to Vendor Invoice".
+
+**The PRD says:** The PRD's button is "Add to Vendor Invoice".
+
+**Choices:**
+
+- A. "Add to Vendor Invoice" everywhere. ← recommended
+- B. Keep "Add to This Vendor Invoice" where the design's code uses it; please say where that is.
+
+**Our recommendation: A.** One label for one action is easier to learn.
 
 **Test cases waiting on this answer:** none held (cases follow the PRD; the answer only adds or removes checks)

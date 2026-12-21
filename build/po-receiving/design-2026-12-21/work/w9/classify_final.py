@@ -95,7 +95,11 @@ def classify(r):
                 return ("PRD:" + ",".join(r["cited"][:5]), "board caption (design annotation) restating the PRD requirement(s) it cites; read in full, differences it states are in the register", "")
             return ("OUT-OF-SCOPE", "board caption or board title (design annotation, not ShopView text); read in full, differences it states are in the register", "")
         if c == "ARIA":
-            return ("CASE-NEEDED", "hover name of a row control; checked in the look cases on the row controls", "PR-D-24" if t.startswith("Select") else ("PR-D-12" if t.startswith("Expand") else "PR-D-18"))
+            if re.match(r"^(Cost|Qty|Order qty|Sell price|Vendor|Description|Part number|Qty Received|Core) for ", t):
+                return ("OUT-OF-SCOPE", "screen-reader name of a text box (not shown on screen); the box itself is checked in the look cases", "")
+            amap = [("Select", "PR-D-24"), ("Expand", "PR-D-12"), ("Sort by", "PR-D-14"), ("Remove", "PR-D-41"), ("Receive", "PR-D-34"), ("Open", "PR-D-10"), ("Actions for", "PR-D-48")]
+            key = next((kk for pre, kk in amap if t.startswith(pre)), "PR-D-24")
+            return ("CASE-NEEDED", "hover name of a row icon or button; checked in the look case that drives that row", key)
     if re.search(AS_TODAY, t):
         return ("PRD:AS-TODAY", "today's screen kept as today (PRD \"as today\"); W8 \"What must not change\" covers it", "")
     if re.search(BULK, t):

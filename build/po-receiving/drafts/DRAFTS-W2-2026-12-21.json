@@ -13,9 +13,10 @@
   "steps": [
    "Open \"Purchase Orders\" from the main menu.",
    "Click \"New PO\".",
-   "Without choosing a vendor or adding a part, click \"Save & Close\".",
+   "Click \"Save & Close\" without choosing a vendor or adding a part.",
    "Click \"Save as Draft\".",
-   "In the Purchase Orders list, search for the PO number you wrote down and open that PO."
+   "In the Purchase Orders list, search for the PO number you wrote down.",
+   "Open that PO."
   ],
   "expected": [
    {
@@ -50,7 +51,13 @@
    {
     "step": 5,
     "results": [
-     "The PO is in the list (a PO with no lines stays listed) and its detail page opens",
+     "The PO is listed (a PO with no lines stays listed)"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The PO's detail page opens",
      "The detail page shows the same PO number",
      "The PO has no vendor and no part lines",
      "The PO is a Draft, not an ordered PO"
@@ -86,10 +93,11 @@
    "Have a vendor created for this test, \"PR-S3-2 Vendor\"."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "In the first part line, type \"PR-S3-2 Hose\" in the part number box.",
    "Type 2 in \"Quantity\".",
-   "Without choosing a vendor, click \"Save & Close\".",
+   "Click \"Save & Close\" without choosing a vendor.",
    "Click \"Cancel\".",
    "Choose \"PR-S3-2 Vendor\" in the Vendor box.",
    "Click \"Save & Close\".",
@@ -99,23 +107,29 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens with one empty part line"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part line shows \"PR-S3-2 Hose\""
+     "The \"New Purchase Order\" window opens with one empty part line"
     ]
    },
    {
     "step": 3,
     "results": [
-     "Quantity reads 2"
+     "The part line shows \"PR-S3-2 Hose\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "Quantity reads 2"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "A confirmation opens over the \"New Purchase Order\" window with the title \"Save now and add the details later?\"",
      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\" (write down the PO number it shows)",
@@ -123,7 +137,7 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The confirmation closes and the \"New Purchase Order\" window is still open",
      "The part line still shows \"PR-S3-2 Hose\" with Quantity 2",
@@ -132,20 +146,20 @@
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The Vendor box shows \"PR-S3-2 Vendor\""
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "No confirmation opens this time",
      "The message \"Saved PO [number] as ordered with PR-S3-2 Vendor.\" shows"
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "Exactly one PO for \"PR-S3-2 Vendor\" is listed",
      "Its Order Status reads \"Ordered\""
@@ -176,7 +190,8 @@
    "Have a vendor created for this test, \"PR-S3-3 Vendor\"."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-3 Vendor\" in the Vendor box.",
    "In the first part line, type \"PR-S3-3 Filter\" in the part number box.",
    "Type 3 in \"Quantity\".",
@@ -188,36 +203,42 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-3 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Vendor box shows \"PR-S3-3 Vendor\""
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The part line shows \"PR-S3-3 Filter\"",
      "The line's Destination box, below Description and next to Quantity, reads \"Inventory\""
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "Quantity reads 3"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The line cost reads $40.00"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The window closes without any confirmation",
      "The message \"Saved PO [number] as ordered with PR-S3-3 Vendor.\" shows",
@@ -225,7 +246,7 @@
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "One PO for \"PR-S3-3 Vendor\" is listed with Order Status \"Ordered\"",
      "Its Total cost reads $120.00 (3 × $40.00)"
@@ -259,9 +280,11 @@
    "Have a vendor created for this test, \"PR-S3-4 Vendor\"."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-4 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-4 Belt\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-4 Belt\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Clear the line's Destination box so it is empty.",
    "Click \"Save & Close\"."
   ],
@@ -269,30 +292,42 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-4 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Vendor box shows \"PR-S3-4 Vendor\""
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The row shows \"PR-S3-4 Belt\""
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The part line shows \"PR-S3-4 Belt\" with Quantity 1",
      "Its Destination box reads \"Inventory\""
     ]
    },
    {
-    "step": 4,
+    "step": 6,
     "results": [
      "The Destination box is empty"
     ]
    },
    {
-    "step": 5,
+    "step": 7,
     "results": [
      "A confirmation opens over the \"New Purchase Order\" window with the title \"Save now and add the details later?\"",
      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\" (write down the PO number it shows)",
@@ -326,7 +361,8 @@
    "Have an open part sale created for this test for customer \"PR-S3-5 Buyer\" (not invoiced)."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Click the Destination box in the first part line.",
    "Type the work order's number in the Destination box.",
    "Clear the Destination box.",
@@ -336,31 +372,37 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens with one part line"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The \"New Purchase Order\" window opens with one part line"
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The Destination box sits below \"Description\" and next to \"Quantity\"",
      "A list opens with \"Inventory\" at the top"
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "\"Inventory\" is still at the top of the list",
      "The work order created for this test is listed under it"
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The Destination box is empty"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Inventory\" is at the top of the list",
      "The part sale created for this test is listed under it"
@@ -394,9 +436,11 @@
    "Have two work orders created for this test, one for customer \"PR-S3-6 Customer A\" and one for customer \"PR-S3-6 Customer B\", each with one approved line and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-6 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-6 Clamp\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-6 Clamp\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order for \"PR-S3-6 Customer A\".",
    "In the Destination box, choose the work order for \"PR-S3-6 Customer B\".",
    "Click \"Save & Close\".",
@@ -407,47 +451,59 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-6 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-6 Clamp\" with Quantity 1"
+     "The Vendor box shows \"PR-S3-6 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the work order for \"PR-S3-6 Customer A\""
+     "The row shows \"PR-S3-6 Clamp\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Destination box now shows the work order for \"PR-S3-6 Customer B\" only"
+     "The part line shows \"PR-S3-6 Clamp\" with Quantity 1"
     ]
    },
    {
     "step": 6,
     "results": [
-     "The message \"Saved PO [number] as ordered with PR-S3-6 Vendor.\" shows"
+     "The Destination box shows the work order for \"PR-S3-6 Customer A\""
     ]
    },
    {
     "step": 7,
     "results": [
-     "Its Parts tab lists \"PR-S3-6 Clamp\" on its line"
+     "The Destination box now shows the work order for \"PR-S3-6 Customer B\" only"
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The message \"Saved PO [number] as ordered with PR-S3-6 Vendor.\" shows"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Its Parts tab lists \"PR-S3-6 Clamp\" on its line"
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "Its Parts tab does not list \"PR-S3-6 Clamp\"; the line created for this test is still shown"
     ]
@@ -480,9 +536,11 @@
    "Have a work order created for this test for customer \"PR-S3-7 Customer\", with two approved lines, \"PR-S3-7 Line A\" and \"PR-S3-7 Line B\", and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-7 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-7 Hose\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-7 Hose\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
    "Click \"Save & Close\".",
    "Click \"PR-S3-7 Line B\" in the list.",
@@ -494,29 +552,41 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-7 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-7 Hose\" with Quantity 1"
+     "The Vendor box shows \"PR-S3-7 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the work order"
+     "The row shows \"PR-S3-7 Hose\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The part line shows \"PR-S3-7 Hose\" with Quantity 1"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Destination box shows the work order"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "A dialog titled \"Which line is this part for?\" opens",
      "Its text reads \"[work order number] has 2 lines. Choose the line this part goes on.\"",
@@ -525,28 +595,28 @@
     ]
    },
    {
-    "step": 6,
+    "step": 8,
     "results": [
      "\"PR-S3-7 Line B\" is selected",
      "\"Add Part\" can now be clicked"
     ]
    },
    {
-    "step": 7,
+    "step": 9,
     "results": [
      "The dialog closes",
      "The message \"Saved PO [number] as ordered with PR-S3-7 Vendor.\" shows"
     ]
    },
    {
-    "step": 8,
+    "step": 10,
     "results": [
      "\"PR-S3-7 Hose\" is listed under \"PR-S3-7 Line B\" with the status \"Awaiting\"",
      "\"PR-S3-7 Line A\" does not list \"PR-S3-7 Hose\"; its line row is still shown"
     ]
    },
    {
-    "step": 9,
+    "step": 11,
     "results": [
      "\"PR-S3-7 Hose\" is listed in the work order's group on the Receive tab"
     ]
@@ -580,9 +650,11 @@
    "Have a work order created for this test for customer \"PR-S3-8 Customer\", with two approved lines, \"PR-S3-8 Line A\" and \"PR-S3-8 Line B\", and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-8 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-8 Gasket\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-8 Gasket\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
    "Click \"Save & Close\".",
    "Click \"Cancel\" in the dialog."
@@ -591,35 +663,47 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-8 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-8 Gasket\" with Quantity 1"
+     "The Vendor box shows \"PR-S3-8 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the work order"
+     "The row shows \"PR-S3-8 Gasket\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The dialog \"Which line is this part for?\" opens"
+     "The part line shows \"PR-S3-8 Gasket\" with Quantity 1"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Destination box shows the work order"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The dialog \"Which line is this part for?\" opens"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The dialog closes",
      "No \"Saved PO\" message shows",
@@ -653,9 +737,11 @@
    "Have a work order created for this test for customer \"PR-S3-9 Customer\", with one approved line \"PR-S3-9 Line A\" and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-9 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-9 Hose\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-9 Hose\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
    "Click \"Save & Close\".",
    "Open the work order and its Parts tab."
@@ -664,36 +750,48 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-9 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-9 Hose\" with Quantity 1"
+     "The Vendor box shows \"PR-S3-9 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the work order"
+     "The row shows \"PR-S3-9 Hose\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The part line shows \"PR-S3-9 Hose\" with Quantity 1"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Destination box shows the work order"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "No \"Which line is this part for?\" dialog opens",
      "The message \"Saved PO [number] as ordered with PR-S3-9 Vendor.\" shows straight away"
     ]
    },
    {
-    "step": 6,
+    "step": 8,
     "results": [
      "\"PR-S3-9 Hose\" is listed under \"PR-S3-9 Line A\" with the status \"Awaiting\""
     ]
@@ -725,9 +823,11 @@
    "Have an open part sale created for this test for customer \"PR-S3-10 Buyer\" (not invoiced), with no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-10 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-10 Wiper\" in the part number box and 2 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-10 Wiper\" in the part number box.",
+   "Type 2 in \"Quantity\".",
    "In the Destination box, choose the part sale created for this test.",
    "Click \"Save & Close\".",
    "Open the part sale.",
@@ -737,41 +837,53 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-10 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-10 Wiper\" with Quantity 2"
+     "The Vendor box shows \"PR-S3-10 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the part sale"
+     "The row shows \"PR-S3-10 Wiper\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The message \"Saved PO [number] as ordered with PR-S3-10 Vendor.\" shows"
+     "The part line shows \"PR-S3-10 Wiper\" with Quantity 2"
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S3-10 Wiper\" is listed on the part sale with quantity 2"
+     "The Destination box shows the part sale"
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The message \"Saved PO [number] as ordered with PR-S3-10 Vendor.\" shows"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S3-10 Wiper\" is listed on the part sale with quantity 2"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "\"PR-S3-10 Wiper\" is listed in the part sale's group on the Receive tab"
     ]
@@ -805,9 +917,11 @@
    "Have a work order created for this test for customer \"PR-S3-11 Customer\", with one approved line \"PR-S3-11 Line A\" and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Choose \"PR-S3-11 Vendor\" in the Vendor box.",
-   "In the first part line, type \"PR-S3-11 Hose\" in the part number box and 1 in \"Quantity\".",
+   "In the first part line, type \"PR-S3-11 Hose\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
    "Click \"Save & Close\"."
   ],
@@ -815,29 +929,41 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor box shows \"PR-S3-11 Vendor\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part line shows \"PR-S3-11 Hose\" with Quantity 1"
+     "The Vendor box shows \"PR-S3-11 Vendor\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Destination box shows the work order"
+     "The row shows \"PR-S3-11 Hose\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The part line shows \"PR-S3-11 Hose\" with Quantity 1"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Destination box shows the work order"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The message \"Saved PO [number] as ordered with PR-S3-11 Vendor.\" shows",
      "The PO number in the message is the work order's own number"
@@ -874,7 +1000,8 @@
   "steps": [
    "Open the work order and its Parts tab.",
    "Click \"Order\" in the \"PR-S3-12 Radiator\" row.",
-   "Open \"Purchase Orders\" and search for the work order's number."
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number."
   ],
   "expected": [
    {
@@ -891,6 +1018,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "One PO is listed for the work order",
      "Its PO number is exactly the work order's number (same type letter, shop number, dash and sequence)"
@@ -926,7 +1059,8 @@
    "Open \"Tasks\" and the \"Auth To Order\" tab.",
    "Tick \"PR-S3-13 Battery\".",
    "Click \"Order\".",
-   "Open \"Purchase Orders\" and search for the part sale's number."
+   "Open \"Purchase Orders\".",
+   "Search for the part sale's number."
   ],
   "expected": [
    {
@@ -949,6 +1083,12 @@
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One PO is listed for the part sale",
      "Its PO number is exactly the part sale's number"
@@ -986,7 +1126,8 @@
    "Open the work order and its Parts tab.",
    "Click \"Order\" in the \"PR-S3-14 Radiator\" row.",
    "Click \"Order\" in the \"PR-S3-14 Brake Pad\" row.",
-   "Open \"Purchase Orders\" and search for the work order's number.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
    "Open the PO."
   ],
   "expected": [
@@ -1011,12 +1152,18 @@
    {
     "step": 4,
     "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "Only one PO is listed for the work order",
      "Its PO number is the work order's number"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The PO shows two vendor orders, one for \"PR-S3-14 Vendor A\" and one for \"PR-S3-14 Vendor B\"",
      "\"PR-S3-14 Vendor A\"'s order holds only \"PR-S3-14 Radiator\"",
@@ -1053,9 +1200,11 @@
   ],
   "steps": [
    "Open the work order's PO from \"Purchase Orders\".",
-   "Choose \"PR-S3-15 Vendor A\"'s order and click \"Download\".",
+   "Choose \"PR-S3-15 Vendor A\"'s order.",
+   "Click \"Download\".",
    "Open the downloaded vendor copy.",
-   "Back on the PO, choose \"PR-S3-15 Vendor B\"'s order and click \"Download\".",
+   "Choose \"PR-S3-15 Vendor B\"'s order.",
+   "Click \"Download\".",
    "Open the second downloaded vendor copy."
   ],
   "expected": [
@@ -1068,11 +1217,17 @@
    {
     "step": 2,
     "results": [
-     "A vendor copy file downloads"
+     "That vendor order is selected"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "A vendor copy file downloads"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The copy shows the PO number (the work order's number)",
      "It lists \"PR-S3-15 Radiator\" with cost $250.00",
@@ -1082,13 +1237,19 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
+    "results": [
+     "That vendor order is selected"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A second vendor copy file downloads"
     ]
    },
    {
-    "step": 5,
+    "step": 7,
     "results": [
      "The copy shows the same PO number",
      "It lists \"PR-S3-15 Brake Pad\" with cost $30.00 and does not list \"PR-S3-15 Radiator\"",
@@ -1129,7 +1290,7 @@
    "Click \"Download\".",
    "Open the downloaded vendor copy.",
    "Click \"Print\".",
-   "Close the print window and look at the PO again."
+   "Close the print window."
   ],
   "expected": [
    {
@@ -1198,7 +1359,7 @@
   ],
   "steps": [
    "Open the PO from \"Purchase Orders\".",
-   "Choose \"PR-S3-17 Vendor\"'s order and look at the vendor copy buttons.",
+   "Choose \"PR-S3-17 Vendor\"'s order.",
    "Click \"Download\"."
   ],
   "expected": [
@@ -1248,7 +1409,8 @@
   ],
   "steps": [
    "Open the PO from \"Purchase Orders\".",
-   "Choose \"PR-S3-18 Vendor\"'s order and click \"Send Email\".",
+   "Choose \"PR-S3-18 Vendor\"'s order.",
+   "Click \"Send Email\".",
    "Send the email from the window that opens.",
    "Refresh the PO page.",
    "Open the vendor's mailbox."
@@ -1263,24 +1425,30 @@
    {
     "step": 2,
     "results": [
-     "An email window opens for the vendor copy"
+     "That vendor order is selected"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The app confirms the email was sent"
+     "An email window opens for the vendor copy"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The app confirms the email was sent"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The \"PR-S3-18 Oil Filter\" line still shows \"Ordered\"",
      "The PO's Order Status is unchanged"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "One email has arrived with the vendor copy showing the PO number and \"PR-S3-18 Oil Filter\""
     ]
@@ -1315,7 +1483,8 @@
   ],
   "steps": [
    "Open the PO from \"Purchase Orders\".",
-   "Choose \"PR-S3-19 Vendor\"'s order and click \"Send Email\".",
+   "Choose \"PR-S3-19 Vendor\"'s order.",
+   "Click \"Send Email\".",
    "Turn off the computer's network connection.",
    "Send the email from the window.",
    "Turn the network connection back on.",
@@ -1332,17 +1501,23 @@
    {
     "step": 2,
     "results": [
-     "An email window opens"
+     "That vendor order is selected"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The computer shows it is offline"
+     "An email window opens"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The computer shows it is offline"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The message \"The PO could not be emailed.\" shows with a \"Try Again\" button",
      "No message says the email was sent",
@@ -1350,20 +1525,20 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The computer is back online"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The app confirms the email was sent",
      "The \"PR-S3-19 Oil Filter\" line still shows \"Ordered\""
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "Exactly one email with the vendor copy has arrived"
     ]
@@ -1393,8 +1568,10 @@
    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable)."
   ],
   "steps": [
-   "Open \"Tasks\" and write down the number on the \"Drafts\" button (0 if there is no button).",
-   "Open \"Purchase Orders\" and click \"New PO\".",
+   "Open \"Tasks\".",
+   "Write down the number on the \"Drafts\" button (0 if there is no button).",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
    "Turn off the computer's network connection.",
    "Click \"Save & Close\".",
    "Turn the network connection back on.",
@@ -1412,42 +1589,54 @@
    {
     "step": 2,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The computer shows it is offline"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"New Purchase Order\" window opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The computer shows it is offline"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The message \"The PO number could not be reserved.\" shows with a \"Try Again\" button",
      "No PO number is shown as assigned"
     ]
    },
    {
-    "step": 5,
+    "step": 7,
     "results": [
      "The computer is back online"
     ]
    },
    {
-    "step": 6,
+    "step": 8,
     "results": [
      "The confirmation \"Save now and add the details later?\" shows with a real PO number"
     ]
    },
    {
-    "step": 7,
+    "step": 9,
     "results": [
      "The message \"Saved PO [number] as a Draft.\" shows with the same number"
     ]
    },
    {
-    "step": 8,
+    "step": 10,
     "results": [
      "The \"Drafts\" button now shows a number exactly one higher than the number written down"
     ]
@@ -1478,10 +1667,12 @@
    "Use two browsers on the same computer, one signed in as each user."
   ],
   "steps": [
-   "In the first browser, open \"Purchase Orders\" and click \"New PO\".",
-   "In the second browser, open \"Purchase Orders\" and click \"New PO\".",
-   "In the first browser, click \"Save & Close\", then write down the PO number in the confirmation.",
-   "In the second browser, click \"Save & Close\", then write down the PO number in the confirmation.",
+   "In the first browser, Open \"Purchase Orders\".",
+   "In the first browser, Click \"New PO\".",
+   "In the second browser, Open \"Purchase Orders\".",
+   "In the second browser, Click \"New PO\".",
+   "In the first browser, click \"Save & Close\" (write down the PO number in the confirmation).",
+   "In the second browser, click \"Save & Close\" (write down the PO number in the confirmation).",
    "In the first browser, click \"Save as Draft\".",
    "In the second browser, click \"Save as Draft\"."
   ],
@@ -1489,7 +1680,7 @@
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
@@ -1501,23 +1692,35 @@
    {
     "step": 3,
     "results": [
-     "The confirmation \"Save now and add the details later?\" shows a PO number"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 4,
     "results": [
-     "The confirmation shows a PO number"
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 5,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows with the first browser's number"
+     "The confirmation \"Save now and add the details later?\" shows a PO number"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The confirmation shows a PO number"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The message \"Saved PO [number] as a Draft.\" shows with the first browser's number"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The message \"Saved PO [number] as a Draft.\" shows with the second browser's number",
      "The two PO numbers are different"
@@ -1549,32 +1752,53 @@
    "Use two browsers, one signed in as each user."
   ],
   "steps": [
-   "In the first browser, open \"Purchase Orders\" and click \"New PO\".",
+   "In the first browser, Open \"Purchase Orders\".",
+   "In the first browser, Click \"New PO\".",
    "Close the window without saving.",
-   "In the second browser, save a new Draft PO with \"New PO\", \"Save & Close\" and \"Save as Draft\".",
+   "In the second browser, click \"New PO\".",
+   "In the second browser, click \"Save & Close\".",
+   "In the second browser, click \"Save as Draft\".",
    "In the first browser, click \"New PO\" again."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window shows a next-number preview"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The window closes"
+     "The \"New Purchase Order\" window shows a next-number preview"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows"
+     "The window closes"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"New Purchase Order\" window opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The confirmation \"Save now and add the details later?\" opens"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The message \"Saved PO [number] as a Draft.\" shows"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The preview shows a number different from the one the second browser just saved"
     ]
@@ -1604,53 +1828,74 @@
    "Work at one location for the whole test."
   ],
   "steps": [
-   "Open \"Purchase Orders\", click \"New PO\", click \"Save & Close\" and write down the PO number in the confirmation.",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
+   "Click \"Save & Close\" (write down the PO number in the confirmation).",
    "Click \"Save as Draft\".",
    "Open that Draft PO.",
    "Click \"Discard Draft\".",
    "Tick \"I confirm nothing was actually ordered or received\".",
    "Click \"Discard Draft\" in the dialog.",
-   "Click \"New PO\", click \"Save & Close\" and look at the PO number."
+   "Click \"New PO\".",
+   "Click \"Save & Close\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The confirmation shows a PO number"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows"
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Draft PO detail page opens with that number"
+     "The confirmation shows a PO number"
     ]
    },
    {
     "step": 4,
     "results": [
-     "The discard dialog opens"
+     "The message \"Saved PO [number] as a Draft.\" shows"
     ]
    },
    {
     "step": 5,
     "results": [
-     "The box is ticked"
+     "The Draft PO detail page opens with that number"
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Draft PO is discarded"
+     "The discard dialog opens"
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The box is ticked"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Draft PO is discarded"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The \"New Purchase Order\" window opens"
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The confirmation shows a new PO number",
      "The new number is different from the discarded Draft's number"
@@ -1686,11 +1931,13 @@
   ],
   "steps": [
    "Open the work order's PO from \"Purchase Orders\".",
-   "Open the ⋮ menu and click \"Delete PO\".",
+   "Open the PO's ⋮ menu.",
+   "Click \"Delete PO\".",
    "Click \"Delete PO\" in the confirmation.",
    "Open the work order and its Parts tab.",
    "Click \"Order\" in the \"PR-S3-24 Hose\" row.",
-   "Open \"Purchase Orders\" and search for the work order's number."
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number."
   ],
   "expected": [
    {
@@ -1702,29 +1949,41 @@
    {
     "step": 2,
     "results": [
-     "A confirmation opens"
+     "The menu shows \"Delete PO\""
     ]
    },
    {
     "step": 3,
     "results": [
-     "The PO is deleted"
+     "A confirmation opens"
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S3-24 Hose\" shows a blue \"Order\" button again"
+     "The PO is deleted"
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S3-24 Hose\" shows \"Awaiting\""
+     "\"PR-S3-24 Hose\" shows a blue \"Order\" button again"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"PR-S3-24 Hose\" shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "One PO is listed and its number is again the work order's number"
     ]
@@ -1754,18 +2013,25 @@
    "Work at one location for the whole test."
   ],
   "steps": [
-   "Open \"Settings\" and then \"Work Orders\".",
+   "Open \"Settings\".",
+   "Click \"Work Orders\".",
    "Scroll to the Parts section."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Work Orders settings page opens"
+     "The Settings page opens"
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Work Orders settings page opens"
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The Parts section shows \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\"",
      "The switch \"Alternate purchase order numbering\" is shown below those three switches"
@@ -1800,20 +2066,37 @@
    "Have a work order created for this test for customer \"PR-S3-26 Customer\", with one approved line holding \"PR-S3-26 Radiator\" (vendor \"PR-S3-26 Vendor A\") and \"PR-S3-26 Brake Pad\" (vendor \"PR-S3-26 Vendor B\"), both on Auth To Order, and no PO yet."
   ],
   "steps": [
-   "Open the work order and click \"Order\" in the \"PR-S3-26 Radiator\" row.",
-   "Open \"Purchase Orders\" and search for the work order's number.",
-   "Open the work order and click \"Order\" in the \"PR-S3-26 Brake Pad\" row.",
-   "Open \"Purchase Orders\", search for the work order's number and open the PO."
+   "Open the work order's Parts tab.",
+   "Click \"Order\" in the \"PR-S3-26 Radiator\" row.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
+   "Open the work order's Parts tab.",
+   "Click \"Order\" in the \"PR-S3-26 Brake Pad\" row.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
+   "Open the PO."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "\"PR-S3-26 Radiator\" shows \"Awaiting\""
+     "\"PR-S3-26 Radiator\" shows a blue \"Order\" button"
     ]
    },
    {
     "step": 2,
+    "results": [
+     "\"PR-S3-26 Radiator\" shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "One PO is listed and its Work Order column shows the work order's number",
      "The PO number starts with the letter \"A\", then the location's number as other PO numbers show it, a dash and a sequence number",
@@ -1821,15 +2104,32 @@
     ]
    },
    {
-    "step": 3,
+    "step": 5,
+    "results": [
+     "\"PR-S3-26 Brake Pad\" shows a blue \"Order\" button"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S3-26 Brake Pad\" shows \"Awaiting\""
     ]
    },
    {
-    "step": 4,
+    "step": 7,
     "results": [
-     "Still only one PO is listed for the work order, with the same A number",
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Still only one PO is listed for the work order, with the same A number"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The PO shows two vendor orders, \"PR-S3-26 Vendor A\" with \"PR-S3-26 Radiator\" and \"PR-S3-26 Vendor B\" with \"PR-S3-26 Brake Pad\""
     ]
    }
@@ -1865,15 +2165,18 @@
    "Have two work orders created for this test, for customers \"PR-S3-27 Customer A\" and \"PR-S3-27 Customer B\", each with one approved line holding one part from \"PR-S3-27 Vendor\" on Auth To Order, and no PO yet."
   ],
   "steps": [
-   "Open the work order for \"PR-S3-27 Customer A\" and click \"Order\" on its part.",
-   "Open the work order for \"PR-S3-27 Customer B\" and click \"Order\" on its part.",
-   "Open \"Purchase Orders\" and search for \"PR-S3-27 Vendor\"."
+   "Open the Parts tab of the work order for \"PR-S3-27 Customer A\".",
+   "Click \"Order\" on its part.",
+   "Open the Parts tab of the work order for \"PR-S3-27 Customer B\".",
+   "Click \"Order\" on its part.",
+   "Open \"Purchase Orders\".",
+   "Search for \"PR-S3-27 Vendor\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The part shows \"Awaiting\""
+     "The part shows a blue \"Order\" button"
     ]
    },
    {
@@ -1884,6 +2187,24 @@
    },
    {
     "step": 3,
+    "results": [
+     "The part shows a blue \"Order\" button"
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The part shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Two POs are listed, both numbered with \"A\", the location's number and a dash",
      "The second PO's sequence number is higher than the first one's",
@@ -1919,32 +2240,67 @@
    "Have a second work order created for this test for customer \"PR-S3-28 Customer B\", already open, with one approved line holding one part from \"PR-S3-28 Vendor\" on Auth To Order, and no PO yet."
   ],
   "steps": [
-   "Open \"Settings\", then \"Work Orders\", and turn on \"Alternate purchase order numbering\".",
-   "Open \"Purchase Orders\" and search for the work order for \"PR-S3-28 Customer A\".",
-   "Open the work order for \"PR-S3-28 Customer B\" and click \"Order\" on its part.",
-   "Open \"Purchase Orders\" and search for the work order for \"PR-S3-28 Customer B\"."
+   "Open \"Settings\".",
+   "Click \"Work Orders\".",
+   "Turn on \"Alternate purchase order numbering\".",
+   "Open \"Purchase Orders\".",
+   "Search for the number of the work order for \"PR-S3-28 Customer A\".",
+   "Open the Parts tab of the work order for \"PR-S3-28 Customer B\".",
+   "Click \"Order\" on its part.",
+   "Open \"Purchase Orders\".",
+   "Search for the number of the work order for \"PR-S3-28 Customer B\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The switch shows on"
+     "The Settings page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "Its PO number is still the work order's own number"
+     "The Work Orders settings page opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part shows \"Awaiting\""
+     "The switch shows on"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Its PO number is still the work order's own number"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The part shows a blue \"Order\" button"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The part shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Its PO number starts with \"A\" and the location's number, not the work order's number"
     ]
@@ -1981,40 +2337,96 @@
    "Have a second work order created for this test for customer \"PR-S3-29 Customer B\" with one approved part from \"PR-S3-29 Vendor A\" on Auth To Order and no PO yet."
   ],
   "steps": [
-   "Open \"Settings\", then \"Work Orders\", and turn off \"Alternate purchase order numbering\".",
-   "Open \"Purchase Orders\" and search for the work order for \"PR-S3-29 Customer A\".",
-   "Open the work order for \"PR-S3-29 Customer A\" and click \"Order\" in the \"PR-S3-29 Brake Pad\" row.",
-   "Open \"Purchase Orders\" and search for the work order for \"PR-S3-29 Customer A\" again.",
-   "Open the work order for \"PR-S3-29 Customer B\", click \"Order\" on its part, then search \"Purchase Orders\" for it."
+   "Open \"Settings\".",
+   "Click \"Work Orders\".",
+   "Turn off \"Alternate purchase order numbering\".",
+   "Open \"Purchase Orders\".",
+   "Search for the number of the work order for \"PR-S3-29 Customer A\".",
+   "Open the Parts tab of the work order for \"PR-S3-29 Customer A\".",
+   "Click \"Order\" in the \"PR-S3-29 Brake Pad\" row.",
+   "Open \"Purchase Orders\".",
+   "Search for the number of the work order for \"PR-S3-29 Customer A\" again.",
+   "Open the Parts tab of the work order for \"PR-S3-29 Customer B\".",
+   "Click \"Order\" on its part.",
+   "Open \"Purchase Orders\".",
+   "Search for that work order."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The switch shows off"
+     "The Settings page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "Its PO still has the same A number"
+     "The Work Orders settings page opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-29 Brake Pad\" shows \"Awaiting\""
+     "The switch shows off"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Its PO still has the same A number"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The part shows a blue \"Order\" button"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S3-29 Brake Pad\" shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Still one PO for that work order, with the same A number",
      "It now holds a second vendor order for \"PR-S3-29 Vendor B\""
     ]
    },
    {
-    "step": 5,
+    "step": 10,
+    "results": [
+     "The part shows a blue \"Order\" button"
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The part shows \"Awaiting\""
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "Its PO number is the work order's own number"
     ]
@@ -2047,32 +2459,46 @@
    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable)."
   ],
   "steps": [
-   "Open \"Settings\" and then \"Work Orders\".",
+   "Open \"Settings\".",
+   "Click \"Work Orders\".",
    "Turn off the computer's network connection.",
    "Turn on \"Alternate purchase order numbering\".",
-   "Turn the network connection back on and refresh the page."
+   "Turn the network connection back on.",
+   "Refresh the page."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The page shows the switch off"
+     "The Settings page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The computer shows it is offline"
+     "The page shows the switch off"
     ]
    },
    {
     "step": 3,
     "results": [
-     "A failure message shows and the switch is not shown as saved on"
+     "The computer shows it is offline"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "A failure message shows and the switch is not shown as saved on"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The computer is back online"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The switch shows off"
     ]
@@ -2102,9 +2528,15 @@
   ],
   "steps": [
    "Open \"Tasks\".",
-   "Open \"Purchase Orders\", click \"New PO\", click \"Save & Close\" and click \"Save as Draft\".",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
+   "Click \"Save & Close\".",
+   "Click \"Save as Draft\".",
    "Open \"Tasks\".",
-   "Open the Draft PO from \"Purchase Orders\" and discard it with \"Discard Draft\".",
+   "Open the Draft PO from \"Purchase Orders\".",
+   "Click \"Discard Draft\".",
+   "Tick \"I confirm nothing was actually ordered or received\".",
+   "Click \"Discard Draft\" in the dialog.",
    "Open \"Tasks\"."
   ],
   "expected": [
@@ -2118,24 +2550,60 @@
    {
     "step": 2,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The \"New Purchase Order\" window opens"
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The confirmation \"Save now and add the details later?\" opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The message \"Saved PO [number] as a Draft.\" shows"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The toolbar shows \"Drafts (1)\" between \"Assignee\" and \"Quick Receive\"",
      "\"Drafts (1)\" is a secondary (not blue) button"
     ]
    },
    {
-    "step": 4,
+    "step": 7,
+    "results": [
+     "The Draft PO's detail page opens"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The discard dialog opens"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The box is ticked"
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Draft PO is discarded"
     ]
    },
    {
-    "step": 5,
+    "step": 11,
     "results": [
      "There is no \"Drafts\" button again",
      "\"Group By\", \"Assignee\", \"Quick Receive\" and \"Add Part\" are still shown"
@@ -2171,7 +2639,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click \"Drafts (2)\".",
-   "Open \"Purchase Orders\" and look at the toolbar."
+   "Open \"Purchase Orders\"."
   ],
   "expected": [
    {
@@ -2267,7 +2735,8 @@
    "Have a Draft PO saved for this test with no vendor and one line, part \"PR-S3-34 Belt\" (quantity 2, cost $15.00, destination Inventory)."
   ],
   "steps": [
-   "Open \"Tasks\" and click the \"Receive\" tab.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the Draft PO's row.",
    "Choose \"PR-S3-34 Vendor\" in the Vendor box.",
@@ -2277,17 +2746,23 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab is shown"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Drafts window opens and lists the Draft PO with \"Vendor Missing\""
+     "The Receive tab is shown"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Drafts window opens and lists the Draft PO with \"Vendor Missing\""
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The Drafts window closes",
      "The \"New Purchase Order\" window opens over Tasks",
@@ -2296,13 +2771,13 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The Vendor box shows \"PR-S3-34 Vendor\""
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The window closes with no confirmation",
      "A message \"Saved PO [number] as ordered with PR-S3-34 Vendor.\" shows at the bottom right of Tasks",
@@ -2338,7 +2813,8 @@
    "Have a Draft PO saved for this test with no vendor and one line, part \"PR-S3-35 Belt\" (quantity 2, destination Inventory)."
   ],
   "steps": [
-   "Open \"Tasks\" and click the \"Receive\" tab.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the Draft PO's row.",
    "Close the \"New Purchase Order\" window without saving.",
@@ -2348,30 +2824,36 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab is shown"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Drafts window lists the Draft PO"
+     "The Receive tab is shown"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"New Purchase Order\" window opens over Tasks with the \"PR-S3-35 Belt\" line"
+     "The Drafts window lists the Draft PO"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"New Purchase Order\" window opens over Tasks with the \"PR-S3-35 Belt\" line"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The window closes with no message",
      "Tasks still shows the Receive tab"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The Draft PO is still listed with \"Vendor Missing\""
     ]
@@ -2401,9 +2883,10 @@
    "Have a Draft PO saved for this test with no vendor and one line, part \"PR-S3-36 Belt\" (quantity 2, destination Inventory)."
   ],
   "steps": [
-   "Open \"Tasks\" and click the \"Drafts\" button.",
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the Draft PO's row.",
-   "Without changing anything, click \"Save & Close\".",
+   "Click \"Save & Close\" without changing anything.",
    "Click \"Save as Draft\".",
    "Click the \"Drafts\" button."
   ],
@@ -2411,29 +2894,35 @@
    {
     "step": 1,
     "results": [
-     "The Drafts window lists the Draft PO"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"New Purchase Order\" window opens with the PO's number"
+     "The Drafts window lists the Draft PO"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The confirmation \"Save now and add the details later?\" opens with the same PO number"
+     "The \"New Purchase Order\" window opens with the PO's number"
     ]
    },
    {
     "step": 4,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows with the same number"
+     "The confirmation \"Save now and add the details later?\" opens with the same PO number"
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The message \"Saved PO [number] as a Draft.\" shows with the same number"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The Draft PO is listed once, with the same number and \"Vendor Missing\"",
      "The count on the \"Drafts\" button is unchanged"
@@ -2466,18 +2955,25 @@
    "Have an inventory PO created for this test with vendor \"PR-S3-37 Vendor\", received with freight of $25.00, so its vendor invoice is held for the missing Freight account."
   ],
   "steps": [
-   "Open \"Tasks\" and click the \"Drafts\" button.",
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button.",
    "Click \"Open PO\" on that PO's row."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The PO is listed and its missing item reads \"Freight Hold\""
+     "The Tasks page opens"
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The PO is listed and its missing item reads \"Freight Hold\""
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The Drafts window closes",
      "The PO's detail page opens (not the \"New Purchase Order\" window)"
@@ -2509,11 +3005,18 @@
    "Have a Draft PO saved for this test with vendor \"PR-S3-38 Vendor\" and no lines, saved at least one day before the test (write down its number)."
   ],
   "steps": [
-   "Open \"Tasks\" and click the \"Drafts\" button."
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button."
   ],
   "expected": [
    {
     "step": 1,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 2,
     "results": [
      "The Draft PO is listed with its number and \"Parts Missing\"",
      "Its Created On date is the day it was saved, not today"
@@ -2611,7 +3114,8 @@
   ],
   "steps": [
    "Open the Draft PO from \"Purchase Orders\".",
-   "Open \"Tasks\" and click the \"Drafts\" button."
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button."
   ],
   "expected": [
    {
@@ -2624,6 +3128,12 @@
    },
    {
     "step": 2,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The PO is listed with \"Parts Missing\""
     ]
@@ -2656,7 +3166,8 @@
   "steps": [
    "Open the PO from \"Purchase Orders\".",
    "Click \"Add Part\".",
-   "Type \"PR-S3-41 Spark Plug\" in the part number box and 4 in \"Quantity\".",
+   "Type \"PR-S3-41 Spark Plug\" in the part number box.",
+   "Type 4 in \"Quantity\".",
    "Save the new part."
   ],
   "expected": [
@@ -2675,11 +3186,17 @@
    {
     "step": 3,
     "results": [
-     "The row shows \"PR-S3-41 Spark Plug\" with quantity 4"
+     "The row shows \"PR-S3-41 Spark Plug\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The row shows \"PR-S3-41 Spark Plug\" with quantity 4"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "\"PR-S3-41 Spark Plug\" is a new line on the PO with Destination Inventory",
      "Its status reads \"Draft\""
@@ -2717,9 +3234,11 @@
    "Open the PO from \"Purchase Orders\".",
    "Click \"Add Part\".",
    "In the Destination box, choose the work order created for this test.",
-   "Type \"PR-S3-42 Hose\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S3-42 Hose\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part.",
-   "Choose \"PR-S3-42 Line A\" and click \"Add Part\".",
+   "Choose \"PR-S3-42 Line A\".",
+   "Click \"Add Part\".",
    "Open the work order and its Parts tab."
   ],
   "expected": [
@@ -2744,24 +3263,36 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-42 Hose\" with quantity 1"
+     "The row shows \"PR-S3-42 Hose\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The row shows \"PR-S3-42 Hose\" with quantity 1"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The dialog \"Which line is this part for?\" opens",
      "Its text reads \"[work order number] has 2 lines. Choose the line this part goes on.\""
     ]
    },
    {
-    "step": 6,
+    "step": 7,
+    "results": [
+     "\"PR-S3-42 Line A\" is selected"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The dialog closes and \"PR-S3-42 Hose\" is a line on the PO"
     ]
    },
    {
-    "step": 7,
+    "step": 9,
     "results": [
      "\"PR-S3-42 Hose\" is listed under \"PR-S3-42 Line A\" and not under \"PR-S3-42 Line B\""
     ]
@@ -2799,7 +3330,8 @@
    "Open the Draft PO from \"Purchase Orders\".",
    "Click \"Add Part\".",
    "In the Destination box, choose the work order created for this test.",
-   "Type \"PR-S3-43 Radiator\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S3-43 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part.",
    "Search \"Purchase Orders\" for the number you wrote down.",
    "Search \"Purchase Orders\" for the work order's number."
@@ -2826,24 +3358,30 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-43 Radiator\" with quantity 1"
+     "The row shows \"PR-S3-43 Radiator\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The row shows \"PR-S3-43 Radiator\" with quantity 1"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The PO now shows the work order's number as its PO number",
      "\"PR-S3-43 Radiator\" is a line on it"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "No PO is found with the number written down"
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "One PO is listed with the work order's number",
      "It holds \"PR-S3-43 Radiator\""
@@ -2882,7 +3420,8 @@
    "Open the Draft PO from \"Purchase Orders\".",
    "Click \"Add Part\".",
    "In the Destination box, choose the work order created for this test.",
-   "Type \"PR-S3-44 Radiator\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S3-44 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part.",
    "Open the work order's PO from \"Purchase Orders\"."
   ],
@@ -2908,17 +3447,23 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-44 Radiator\" with quantity 1"
+     "The row shows \"PR-S3-44 Radiator\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The part is saved"
+     "The row shows \"PR-S3-44 Radiator\" with quantity 1"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The part is saved"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The work order's PO (numbered with the work order's number) lists \"PR-S3-44 Radiator\" as well as \"PR-S3-44 Filter\""
     ]
@@ -2953,9 +3498,14 @@
   ],
   "steps": [
    "Open the Draft PO from \"Purchase Orders\".",
-   "Add part \"PR-S3-45 Radiator\", quantity 1, with the work order as its Destination, and save it.",
+   "Click \"Add Part\".",
+   "In the Destination box, choose the work order created for this test.",
+   "Type \"PR-S3-45 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
+   "Save the new part.",
    "Search \"Purchase Orders\" for the number you wrote down.",
-   "Open \"Tasks\" and click the \"Drafts\" button."
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button."
   ],
   "expected": [
    {
@@ -2967,17 +3517,47 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S3-45 Radiator\" is saved on the work order's PO"
+     "The add-part row opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The reserved Draft PO is shown as the PO answers"
+     "The Destination box shows the work order"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The row shows \"PR-S3-45 Radiator\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Quantity reads 1"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S3-45 Radiator\" is saved on the work order's PO"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The reserved Draft PO is shown as the PO answers"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The Drafts window shows the reserved Draft as the PO answers"
     ]
@@ -3012,7 +3592,11 @@
   ],
   "steps": [
    "Open the Draft PO from \"Purchase Orders\".",
-   "Add part \"PR-S3-46 Radiator\", quantity 1, with the work order as its Destination, and save it.",
+   "Click \"Add Part\".",
+   "In the Destination box, choose the work order created for this test.",
+   "Type \"PR-S3-46 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
+   "Save the new part.",
    "Look at the PO number."
   ],
   "expected": [
@@ -3025,11 +3609,35 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S3-46 Radiator\" is saved"
+     "The add-part row opens"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Destination box shows the work order"
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The row shows \"PR-S3-46 Radiator\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Quantity reads 1"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S3-46 Radiator\" is saved"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The PO number is as the PO answers (a new A number, or the reserved number kept)"
     ]
@@ -3066,10 +3674,13 @@
    "Open the PO from \"Purchase Orders\".",
    "Click \"Add Part\".",
    "In the Destination box, choose the work order created for this test.",
-   "Type \"PR-S3-47 Radiator\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S3-47 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part.",
    "Type the number you wrote down in the global search box at the top of the app.",
-   "Open \"Tasks\", click the \"Receive\" tab and search for the number you wrote down.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Search for the number you wrote down.",
    "Open the work order and its Parts tab."
   ],
   "expected": [
@@ -3094,30 +3705,48 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-47 Radiator\" with quantity 1"
+     "The row shows \"PR-S3-47 Radiator\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The row shows \"PR-S3-47 Radiator\" with quantity 1"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The PO number is still the number written down",
      "\"PR-S3-47 Radiator\" is a line on it"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The search results show the PO with the number written down"
     ]
    },
    {
-    "step": 7,
+    "step": 8,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The tab is shown"
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-S3-47 Radiator\" is listed with the PO number written down"
     ]
    },
    {
-    "step": 8,
+    "step": 11,
     "results": [
      "\"PR-S3-47 Radiator\" is listed on \"PR-S3-47 Line A\" and shows the PO number written down"
     ]
@@ -3151,8 +3780,10 @@
   ],
   "steps": [
    "Open \"Tasks\" and the \"Auth To Order\" tab.",
-   "Tick \"PR-S3-48 Cable\" and click \"Order\".",
-   "Open \"Purchase Orders\" and search for the part sale's number.",
+   "Tick \"PR-S3-48 Cable\".",
+   "Click \"Order\".",
+   "Open \"Purchase Orders\".",
+   "Search for the part sale's number.",
    "Open the PO."
   ],
   "expected": [
@@ -3165,17 +3796,29 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
+     "\"PR-S3-48 Cable\" is ticked"
     ]
    },
    {
     "step": 3,
     "results": [
-     "Only one PO is listed for the part sale, numbered with the part sale's number"
+     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Only one PO is listed for the part sale, numbered with the part sale's number"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The PO shows two vendor orders: \"PR-S3-48 Vendor A\" with \"PR-S3-48 Battery\" and \"PR-S3-48 Vendor B\" with \"PR-S3-48 Cable\""
     ]
@@ -3209,25 +3852,39 @@
    "Have a work order created for this test for customer \"PR-S3-49 Customer\" whose part \"PR-S3-49 Hose\" from \"PR-S3-49 Vendor\" was ordered and fully received, plus a second approved part \"PR-S3-49 Clamp\" from \"PR-S3-49 Vendor\" on Auth To Order."
   ],
   "steps": [
-   "Open the work order and click \"Order\" in the \"PR-S3-49 Clamp\" row.",
-   "Open \"Purchase Orders\" and search for the work order's number.",
+   "Open the work order's Parts tab.",
+   "Click \"Order\" in the \"PR-S3-49 Clamp\" row.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
    "Open the PO."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "\"PR-S3-49 Clamp\" shows \"Awaiting\""
+     "\"PR-S3-49 Clamp\" shows a blue \"Order\" button"
     ]
    },
    {
     "step": 2,
     "results": [
-     "One PO is listed for the work order, with the work order's number"
+     "\"PR-S3-49 Clamp\" shows \"Awaiting\""
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "One PO is listed for the work order, with the work order's number"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The PO shows two vendor orders for \"PR-S3-49 Vendor\"",
      "The first holds \"PR-S3-49 Hose\", received",
@@ -3328,8 +3985,11 @@
    "Work at one location for the whole test."
   ],
   "steps": [
-   "Open \"Tasks\" and write down the number on the \"Drafts\" button (0 if there is no button).",
-   "Open \"Purchase Orders\", click \"New PO\" and click \"Save & Close\".",
+   "Open \"Tasks\".",
+   "Write down the number on the \"Drafts\" button (0 if there is no button).",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
+   "Click \"Save & Close\".",
    "Double-click \"Save as Draft\".",
    "Open \"Tasks\"."
   ],
@@ -3343,17 +4003,35 @@
    {
     "step": 2,
     "results": [
-     "The confirmation shows a PO number"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "One message \"Saved PO [number] as a Draft.\" shows"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"New Purchase Order\" window opens"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The confirmation shows a PO number"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "One message \"Saved PO [number] as a Draft.\" shows"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The \"Drafts\" button shows a number exactly one higher than the number written down"
     ]
@@ -3384,32 +4062,60 @@
    "Have a vendor created for this test, \"PR-S3-52 Vendor\"."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and click \"New PO\".",
-   "Choose \"PR-S3-52 Vendor\", type \"PR-S3-52 Hose\" in the part number box and 1 in \"Quantity\".",
-   "Click \"Save & Close\" and at once close the window.",
+   "Open \"Purchase Orders\".",
+   "Click \"New PO\".",
+   "Choose \"PR-S3-52 Vendor\" in the Vendor box.",
+   "Type \"PR-S3-52 Hose\" in the part number box.",
+   "Type 1 in \"Quantity\".",
+   "Click \"Save & Close\".",
+   "At once, close the window.",
    "Search the Purchase Orders list for \"PR-S3-52 Vendor\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The line shows \"PR-S3-52 Hose\""
+     "The \"New Purchase Order\" window opens"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The window closes"
+     "The Vendor box shows \"PR-S3-52 Vendor\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The line shows \"PR-S3-52 Hose\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-S3-52 Hose\""
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The save starts"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The window closes"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The list shows the result the PO gives for this timing"
     ]
@@ -4117,7 +4823,8 @@
    "Open the PO's History.",
    "Open \"Tasks\".",
    "Click the \"Drafts\" button.",
-   "Open \"Vendor Invoices\" and search for \"PR-S4-12 Vendor\"."
+   "Open \"Vendor Invoices\".",
+   "Search for \"PR-S4-12 Vendor\"."
   ],
   "expected": [
    {
@@ -4158,6 +4865,12 @@
    {
     "step": 6,
     "results": [
+     "The Vendor Invoices list opens"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "No vendor invoice is listed for \"PR-S4-12 Vendor\"",
      "The Vendor Invoices page and its search box are shown"
     ]
@@ -4195,7 +4908,8 @@
    "Hover over \"Order\".",
    "Click \"Order\".",
    "Click \"Add Part\".",
-   "Type \"PR-S4-13 Gasket\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S4-13 Gasket\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part."
   ],
   "expected": [
@@ -4222,11 +4936,17 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S4-13 Gasket\" with quantity 1"
+     "The row shows \"PR-S4-13 Gasket\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The row shows \"PR-S4-13 Gasket\" with quantity 1"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S4-13 Gasket\" is saved as a second line",
      "The PO is still a Draft with the same number",
@@ -4262,10 +4982,12 @@
   ],
   "steps": [
    "Click \"Add Part\".",
-   "Type \"PR-S4-14 Radiator\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S4-14 Radiator\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part.",
    "Click \"Add Part\".",
-   "Type \"PR-S4-14 Hose\" in the part number box and 2 in \"Quantity\".",
+   "Type \"PR-S4-14 Hose\" in the part number box.",
+   "Type 2 in \"Quantity\".",
    "Save the new part.",
    "Open the PO's History."
   ],
@@ -4280,37 +5002,49 @@
    {
     "step": 2,
     "results": [
-     "The row shows \"PR-S4-14 Radiator\" with quantity 1"
+     "The row shows \"PR-S4-14 Radiator\""
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The row shows \"PR-S4-14 Radiator\" with quantity 1"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"PR-S4-14 Radiator\" is a line with the status \"Ordered\" (no \"Order\" step is offered for it)",
      "\"Parts Missing\" still shows"
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The add-part row opens"
     ]
    },
    {
-    "step": 5,
+    "step": 6,
+    "results": [
+     "The row shows \"PR-S4-14 Hose\""
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The row shows \"PR-S4-14 Hose\" with quantity 2"
     ]
    },
    {
-    "step": 6,
+    "step": 8,
     "results": [
      "\"PR-S4-14 Hose\" is a line with the status \"Ordered\"",
      "\"Parts Missing\" still shows"
     ]
    },
    {
-    "step": 7,
+    "step": 9,
     "results": [
      "The \"Ordered\" event still shows the phoned-in time 09:00",
      "The \"Added to PO\" events for \"PR-S4-14 Radiator\" and \"PR-S4-14 Hose\" show today's time of entry, not 09:00"
@@ -4345,10 +5079,11 @@
   ],
   "steps": [
    "Click \"Order Details Complete\".",
-   "Open \"Tasks\" and look at the toolbar.",
+   "Open \"Tasks\".",
    "Open the PO again.",
    "Click \"Add Part\".",
-   "Type \"PR-S4-15 Clamp\" in the part number box and 1 in \"Quantity\".",
+   "Type \"PR-S4-15 Clamp\" in the part number box.",
+   "Type 1 in \"Quantity\".",
    "Save the new part."
   ],
   "expected": [
@@ -4379,11 +5114,17 @@
    {
     "step": 5,
     "results": [
-     "The row shows \"PR-S4-15 Clamp\" with quantity 1"
+     "The row shows \"PR-S4-15 Clamp\""
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The row shows \"PR-S4-15 Clamp\" with quantity 1"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S4-15 Clamp\" is a line with the status \"Draft\"",
      "\"Order\" shows beside the vendor order's name",
@@ -4592,7 +5333,8 @@
   "steps": [
    "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the PO's row.",
-   "Add part \"PR-S4-19 Radiator\" with quantity 1.",
+   "Type \"PR-S4-19 Radiator\" in the part number box of a new row.",
+   "Type 1 in \"Quantity\".",
    "Save the part in the window.",
    "Click \"Order Details Complete\".",
    "Look at the Tasks toolbar."
@@ -4613,23 +5355,29 @@
    {
     "step": 3,
     "results": [
-     "The new row shows \"PR-S4-19 Radiator\" with quantity 1"
+     "The row shows \"PR-S4-19 Radiator\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S4-19 Radiator\" is saved on the PO as \"Ordered\""
+     "The new row shows \"PR-S4-19 Radiator\" with quantity 1"
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Parts Missing\" no longer shows"
+     "\"PR-S4-19 Radiator\" is saved on the PO as \"Ordered\""
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Parts Missing\" no longer shows"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button)"
     ]
@@ -4664,7 +5412,8 @@
   "steps": [
    "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the PO's row.",
-   "Add part \"PR-S4-20 Hose\" with quantity 2 without saving it.",
+   "Type \"PR-S4-20 Hose\" in the part number box of a new row.",
+   "Type 2 in \"Quantity\" without saving.",
    "Hover over \"Order Details Complete\".",
    "Remove the unsaved \"PR-S4-20 Hose\" row.",
    "Click \"Order Details Complete\".",
@@ -4686,31 +5435,37 @@
    {
     "step": 3,
     "results": [
-     "The unsaved row shows \"PR-S4-20 Hose\""
+     "The row shows \"PR-S4-20 Hose\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The unsaved row shows \"PR-S4-20 Hose\""
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "\"Order Details Complete\" is greyed out",
      "The tooltip reads \"Save the parts you added first, or remove them.\""
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The row is gone",
      "\"Order Details Complete\" can be clicked"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Parts Missing\" no longer shows"
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The PO has no \"PR-S4-20 Hose\" line",
      "\"Parts Missing\" does not show"
@@ -4900,25 +5655,39 @@
    "Have a Draft PO saved for this test with vendor \"PR-S4-24 Vendor\" and no lines (write down its number)."
   ],
   "steps": [
-   "Open \"Purchase Orders\" and search for the number written down.",
-   "Open \"Tasks\" and click the \"Receive\" tab.",
+   "Open \"Purchase Orders\".",
+   "Search for the number written down.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Search the Receive tab for the number written down."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The PO is listed and its Order Status does not read \"Ordered\""
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Receive tab is shown"
+     "The PO is listed and its Order Status does not read \"Ordered\""
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Receive tab is shown"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "Nothing is listed for that number",
      "The Receive tab's search box shows the number"
@@ -5100,7 +5869,8 @@
    "Open \"Purchase Orders\".",
    "Click \"New PO\".",
    "Choose \"PR-S4-28 Vendor\" in the Vendor box.",
-   "Add part \"PR-S4-28 Filter\" with quantity 1.",
+   "Type \"PR-S4-28 Filter\" in the part number box of a new row.",
+   "Type 1 in \"Quantity\".",
    "Turn off the computer's network connection.",
    "Click \"Save & Close\"."
   ],
@@ -5126,17 +5896,23 @@
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-S4-28 Filter\""
+     "The row shows \"PR-S4-28 Filter\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The computer shows it is offline"
+     "The line shows \"PR-S4-28 Filter\""
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The computer shows it is offline"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "A failure message shows, no \"Saved PO\" message shows and the window keeps the entries"
     ]
@@ -5168,7 +5944,8 @@
   "steps": [
    "Click the \"Drafts\" button.",
    "Click \"Open PO\" on the PO's row.",
-   "Add part \"PR-S4-29 Radiator\" with quantity 1.",
+   "Type \"PR-S4-29 Radiator\" in the part number box of a new row.",
+   "Type 1 in \"Quantity\".",
    "Save the part.",
    "While it is still saving, click \"Order Details Complete\"."
   ],
@@ -5188,17 +5965,23 @@
    {
     "step": 3,
     "results": [
-     "The new row shows \"PR-S4-29 Radiator\""
+     "The row shows \"PR-S4-29 Radiator\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The save starts"
+     "The new row shows \"PR-S4-29 Radiator\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The save starts"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The result is as the PO answers"
     ]
@@ -5233,7 +6016,7 @@
   "steps": [
    "Click \"Undo Placement\" for \"PR-S5-1 Vendor\"'s order.",
    "Tick \"No order was given to the vendor for these parts.\"",
-   "Type \"PR-S5-1 typed in error\" in \"Reason\".",
+   "Type \"PR-S5-1 Typed in error\" in \"Reason\".",
    "Click \"Undo Placement\" in the dialog.",
    "Open the PO's History."
   ],
@@ -5270,7 +6053,7 @@
     "step": 5,
     "results": [
      "An Undo Placement event is listed with your name, the date and time",
-     "It shows the state before (ordered) and after (Draft) and the reason \"PR-S5-1 typed in error\""
+     "It shows the state before (ordered) and after (Draft) and the reason \"PR-S5-1 Typed in error\""
     ]
    }
   ],
@@ -5302,7 +6085,7 @@
   ],
   "steps": [
    "Click \"Undo Placement\" for \"PR-S5-2 Vendor\"'s order.",
-   "Type \"PR-S5-2 check\" in \"Reason\".",
+   "Type \"PR-S5-2 Check\" in \"Reason\".",
    "Close the dialog without confirming."
   ],
   "expected": [
@@ -5315,7 +6098,7 @@
    {
     "step": 2,
     "results": [
-     "\"Reason\" shows \"PR-S5-2 check\""
+     "\"Reason\" shows \"PR-S5-2 Check\""
     ]
    },
    {
@@ -5495,7 +6278,8 @@
    "Click \"Discard Draft\" in the dialog.",
    "Open the work order's Parts tab.",
    "Open \"Purchase Orders\".",
-   "Open the ⋮ menu to the right of \"New PO\" and click \"Audit Log\".",
+   "Open the ⋮ menu to the right of \"New PO\".",
+   "Click \"Audit Log\".",
    "Search the Audit Log for the PO number written down."
   ],
   "expected": [
@@ -5539,11 +6323,17 @@
    {
     "step": 7,
     "results": [
-     "The Audit Log opens"
+     "The menu opens with \"Audit Log\" first"
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Audit Log opens"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Events for the PO number written down are still listed, including the discard"
     ]
@@ -5679,7 +6469,8 @@
    "Click \"Cancel\" on the \"PR-S5-9 Filter\" line.",
    "Click \"Cancel\" in the confirmation.",
    "Open the PO's History.",
-   "Open \"Vendor Invoices\" and open \"PR-S5-9 INV\"."
+   "Open \"Vendor Invoices\".",
+   "Open \"PR-S5-9 INV\"."
   ],
   "expected": [
    {
@@ -5707,6 +6498,12 @@
    },
    {
     "step": 4,
+    "results": [
+     "The Vendor Invoices list opens"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The invoice still lists \"PR-S5-9 Filter\" with quantity 6",
      "Its total still reads $30.00 (6 × $5.00)",
@@ -5869,7 +6666,8 @@
    "Clear the tick box \"The job still needs these 4\".",
    "Click \"Cancel\" in the confirmation.",
    "Open the work order's Parts tab.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab."
   ],
   "expected": [
    {
@@ -5901,6 +6699,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S5-12 Filter\" is not listed in the work order's group",
      "The Auth To Order tab is shown"
@@ -5940,7 +6744,8 @@
    "Click \"Cancel\" in the confirmation.",
    "Open the PO's History.",
    "Open the work order's Parts tab.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab."
   ],
   "expected": [
    {
@@ -5980,6 +6785,12 @@
    {
     "step": 6,
     "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-13 Rotor\" is not listed",
      "The Auth To Order tab is shown"
     ]
@@ -6018,7 +6829,8 @@
    "Click \"Cancel\" on the \"PR-S5-14 Filter\" line.",
    "Click the tick box \"The job still needs these 4\".",
    "Click \"Cancel\" in the confirmation.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab.",
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab.",
    "Tick \"PR-S5-14 Filter\".",
    "Click \"Order\".",
    "Open the work order's PO again."
@@ -6048,23 +6860,29 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S5-14 Filter\" is listed in the work order's group with quantity 4"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S5-14 Filter\" is ticked"
+     "\"PR-S5-14 Filter\" is listed in the work order's group with quantity 4"
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S5-14 Filter\" leaves the Auth To Order tab"
+     "\"PR-S5-14 Filter\" is ticked"
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"PR-S5-14 Filter\" leaves the Auth To Order tab"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The PO shows the 4 \"PR-S5-14 Filter\" on order again, not received"
     ]
@@ -6237,7 +7055,8 @@
    "Type 6 as the quantity received for \"PR-S5-17 Filter\".",
    "Type \"PR-S5-17 INV\" as the vendor invoice number.",
    "Save the receipt.",
-   "Open \"Tasks\" on the \"Receive\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -6268,6 +7087,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S5-17 Filter\" is listed with \"4 remaining\" and \"Cancel\""
     ]
@@ -6390,7 +7215,8 @@
    "Click \"Remove Item\" on the \"PR-S5-20 Hose\" line.",
    "Click \"Remove Item\" in the confirmation.",
    "Open the PO's History.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab.",
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab.",
    "Open the work order's Parts tab."
   ],
   "expected": [
@@ -6417,11 +7243,17 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S5-20 Hose\" is listed in the work order's group"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S5-20 Hose\" is listed in the work order's group"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S5-20 Hose\" shows a blue \"Order\" button",
      "It is not shown as \"Awaiting\""
@@ -6457,7 +7289,8 @@
   "steps": [
    "Click \"Remove Item\" on the \"PR-S5-21 Hose\" line.",
    "Click \"Remove Item\" in the confirmation.",
-   "Open \"Tasks\" on the \"Receive\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -6474,6 +7307,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"PR-S5-21 Hose\" is listed in the work order's group"
     ]
@@ -6509,7 +7348,8 @@
   "steps": [
    "Click \"Remove Item\" on the \"PR-S5-22 Mirror\" line.",
    "Click \"Remove Item\" in the confirmation.",
-   "Open \"Tasks\" on the \"Requested\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Requested\" tab."
   ],
   "expected": [
    {
@@ -6526,6 +7366,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"PR-S5-22 Mirror\" is listed in the work order's group"
     ]
@@ -6741,7 +7587,8 @@
   "steps": [
    "Click \"Remove Item\" on the \"PR-S5-27 Hose\" line.",
    "Click \"Remove Item\" in the confirmation.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab.",
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab.",
    "Tick \"PR-S5-27 Hose\".",
    "Click \"Order\"."
   ],
@@ -6761,17 +7608,23 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S5-27 Hose\" is listed in the work order's group"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S5-27 Hose\" is ticked"
+     "\"PR-S5-27 Hose\" is listed in the work order's group"
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S5-27 Hose\" is ticked"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S5-27 Hose\" leaves the Auth To Order tab and is on the Receive tab"
     ]
@@ -6805,7 +7658,8 @@
   "steps": [
    "Open the work order.",
    "Delete the work order.",
-   "Open \"Purchase Orders\" and search for the work order's number."
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number."
   ],
   "expected": [
    {
@@ -6822,6 +7676,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "No PO is listed for that number",
      "The list and its search box are shown"
@@ -6857,7 +7717,8 @@
   "steps": [
    "Delete the \"PR-S5-29 Hose\" part.",
    "Click \"Delete\" in the warning.",
-   "Open \"Purchase Orders\" and search for the work order's number."
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number."
   ],
   "expected": [
    {
@@ -6875,6 +7736,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "No PO is listed for that number",
      "The list and its search box are shown"
@@ -6910,7 +7777,8 @@
   "steps": [
    "Delete the \"PR-S5-30 Hose\" part.",
    "Click \"Delete\" in the warning.",
-   "Open the work order's ⋮ menu and click \"Audit Log\".",
+   "Open the work order's ⋮ menu.",
+   "Click \"Audit Log\".",
    "Open the work order's PO from \"Purchase Orders\".",
    "Open the PO's History."
   ],
@@ -6930,18 +7798,24 @@
    {
     "step": 3,
     "results": [
-     "The Audit Log lists the removal of \"PR-S5-30 Hose\" with the PO number and \"PR-S5-30 Vendor\", your name, date and time"
+     "The menu shows \"Audit Log\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Audit Log lists the removal of \"PR-S5-30 Hose\" with the PO number and \"PR-S5-30 Vendor\", your name, date and time"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The PO still exists",
      "It holds \"PR-S5-30 Clamp\" and no \"PR-S5-30 Hose\""
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The removal of \"PR-S5-30 Hose\" is listed with the PO number and \"PR-S5-30 Vendor\""
     ]
@@ -7147,21 +8021,28 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Vendor and order management → Delete'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-35 Vendor\".",
-   "Have an inventory PO created for this test with vendor \"PR-S5-35 Vendor\" and one line \"PR-S5-35 Filter\" (quantity 2), fully received."
+   "Have an inventory PO created for this test with vendor \"PR-S5-35 Vendor\" and one line \"PR-S5-35 Filter\" (quantity 2), fully received (write down the PO number)."
   ],
   "steps": [
-   "Search \"Purchase Orders\" for \"PR-S5-35 Vendor\" with the global search and open the PO.",
+   "Type the PO number written down in the global search box at the top of the app.",
+   "Open the PO from the results.",
    "Open the PO's ⋮ menu."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The PO opens with \"PR-S5-35 Filter\" received"
+     "The PO is in the search results"
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The PO opens with \"PR-S5-35 Filter\" received"
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The menu lists \"Expand All Rows\" and \"Collapse All Rows\"",
      "It has no \"Delete PO\""
@@ -7198,8 +8079,10 @@
    "Open the PO's ⋮ menu.",
    "Click \"Delete PO\".",
    "Click \"Delete PO\" in the confirmation.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab.",
-   "Open \"Vendor Invoices\" and open \"PR-S5-36 INV\".",
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab.",
+   "Open \"Vendor Invoices\".",
+   "Open \"PR-S5-36 INV\".",
    "Open the work order's Parts tab."
   ],
   "expected": [
@@ -7225,19 +8108,30 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" are listed in the work order's group",
-     "They are not on the Receive tab"
+     "The Tasks page opens"
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" are listed in the work order's group"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S5-36 Radiator\" is still listed on the invoice",
      "Its total still reads $250.00 (1 × $250.00)"
     ]
    },
    {
-    "step": 6,
+    "step": 8,
     "results": [
      "\"PR-S5-36 Radiator\" is still received",
      "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" show a blue \"Order\" button, not \"Awaiting\""
@@ -7275,9 +8169,11 @@
    "Click \"Delete PO\".",
    "Click \"Delete PO\" in the confirmation.",
    "Open \"Purchase Orders\".",
-   "Open the ⋮ menu to the right of \"New PO\" and click \"Audit Log\".",
+   "Open the ⋮ menu to the right of \"New PO\".",
+   "Click \"Audit Log\".",
    "Search the Audit Log for the PO number written down.",
-   "Open the work order's ⋮ menu and click \"Audit Log\"."
+   "Open the work order's ⋮ menu.",
+   "Click \"Audit Log\"."
   ],
   "expected": [
    {
@@ -7307,17 +8203,29 @@
    {
     "step": 5,
     "results": [
-     "The Audit Log opens with the columns Event, User, PO, Details, Date and Time"
+     "The menu opens with \"Audit Log\" first"
     ]
    },
    {
     "step": 6,
     "results": [
-     "A deletion event for the PO number is listed with your name, date, time and \"PR-S5-37 Hose\" as the line removed"
+     "The Audit Log opens with the columns Event, User, PO, Details, Date and Time"
     ]
    },
    {
     "step": 7,
+    "results": [
+     "A deletion event for the PO number is listed with your name, date, time and \"PR-S5-37 Hose\" as the line removed"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The menu shows \"Audit Log\""
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The work order's Audit Log lists the PO deletion with your name, date, time and \"PR-S5-37 Hose\""
     ]
@@ -7355,7 +8263,9 @@
    "Click \"Delete PO\".",
    "Click \"Delete PO\" in the confirmation.",
    "Search \"Purchase Orders\" for the PO number written down.",
-   "Open \"Tasks\" on the \"Inventory\" tab and search for \"PR-S5-38 Filter\"."
+   "Open \"Tasks\".",
+   "Click the \"Inventory\" tab.",
+   "Search for \"PR-S5-38 Filter\"."
   ],
   "expected": [
    {
@@ -7385,6 +8295,18 @@
    },
    {
     "step": 5,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The tab is shown"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "If \"PR-S5-38 Filter\" is listed, it is only because its stock is at or below Min; it is not shown as on a PO"
     ]
@@ -7547,7 +8469,8 @@
    "Click \"Delete PO\".",
    "Double-click \"Delete PO\" in the confirmation.",
    "Open \"Purchase Orders\".",
-   "Open the ⋮ menu to the right of \"New PO\" and click \"Audit Log\".",
+   "Open the ⋮ menu to the right of \"New PO\".",
+   "Click \"Audit Log\".",
    "Search for the PO number written down."
   ],
   "expected": [
@@ -7579,11 +8502,17 @@
    {
     "step": 5,
     "results": [
-     "The Audit Log opens"
+     "The menu opens with \"Audit Log\" first"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Audit Log opens"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Exactly one deletion event is listed for the PO number"
     ]
@@ -7688,7 +8617,7 @@
   "steps": [
    "Tick \"PR-S5-43 Radiator\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-43 entered twice\" in \"Reason\".",
+   "Type \"PR-S5-43 Entered twice\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Auth To Order\" tab.",
@@ -7712,7 +8641,7 @@
    {
     "step": 3,
     "results": [
-     "\"Reason\" shows \"PR-S5-43 entered twice\""
+     "\"Reason\" shows \"PR-S5-43 Entered twice\""
     ]
    },
    {
@@ -7775,7 +8704,7 @@
   "steps": [
    "Tick \"PR-S5-44 Radiator\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-44 wrong vendor\" in \"Reason\".",
+   "Type \"PR-S5-44 Wrong vendor\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Open the work order's PO from \"Purchase Orders\".",
@@ -7858,7 +8787,7 @@
   "steps": [
    "Tick \"PR-S5-45 Mirror\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-45 not approved\" in \"Reason\".",
+   "Type \"PR-S5-45 Not approved\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Requested\" tab.",
@@ -7938,7 +8867,7 @@
   "steps": [
    "Tick \"PR-S5-46 Mirror\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-46 not approved\" in \"Reason\".",
+   "Type \"PR-S5-46 Not approved\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Requested\" tab."
@@ -8010,7 +8939,7 @@
   "steps": [
    "Tick \"PR-S5-47 Hose\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-47 duplicate\" in \"Reason\".",
+   "Type \"PR-S5-47 Duplicate\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Open the work order's PO from \"Purchase Orders\"."
@@ -8081,7 +9010,7 @@
   "steps": [
    "Tick \"PR-S5-48 Wiper\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-48 not sent\" in \"Reason\".",
+   "Type \"PR-S5-48 Not sent\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Inventory\" tab.",
@@ -8160,7 +9089,7 @@
   "steps": [
    "Tick \"PR-S5-49 Wiper\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-49 not sent\" in \"Reason\".",
+   "Type \"PR-S5-49 Not sent\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Inventory\" tab."
@@ -8506,7 +9435,7 @@
   "steps": [
    "Tick \"PR-S5-55 Radiator\".",
    "Click \"Undo Placement\" in the bar.",
-   "Type \"PR-S5-55 retry\" in \"Reason\".",
+   "Type \"PR-S5-55 Retry\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Turn off the computer's network connection.",
    "Click \"Undo Placement\" in the dialog.",
@@ -8548,7 +9477,7 @@
     "step": 6,
     "results": [
      "The message \"The change could not be saved. Your entries are kept.\" shows with a \"Try Again\" button",
-     "\"Reason\" still shows \"PR-S5-55 retry\"",
+     "\"Reason\" still shows \"PR-S5-55 Retry\"",
      "\"PR-S5-55 Radiator\" is still on the Receive tab"
     ]
    },
@@ -8806,7 +9735,8 @@
    "Click \"Cancel\" on the \"PR-S5-59 Filter\" line.",
    "Double-click \"Cancel\" in the confirmation.",
    "Open the PO's History.",
-   "Open \"Tasks\" on the \"Auth To Order\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Auth To Order\" tab."
   ],
   "expected": [
    {
@@ -8831,6 +9761,12 @@
    },
    {
     "step": 4,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "\"PR-S5-59 Filter\" is listed once with quantity 4, not 8"
     ]
@@ -8865,7 +9801,8 @@
   "steps": [
    "Click \"Cancel\" on the \"PR-S5-60 Filter\" line.",
    "Click \"Cancel\" in the confirmation.",
-   "Open \"Tasks\" on the \"Receive\" tab."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -8885,6 +9822,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "The Tasks page opens"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"PR-S5-60 Filter\" is not listed",
      "\"PR-S5-60 Hose\" is still listed"
@@ -8918,7 +9861,8 @@
   ],
   "steps": [
    "Decline \"PR-S5-61 Line\".",
-   "Open \"Purchase Orders\" and search for the work order's number.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
    "Open the PO."
   ],
   "expected": [
@@ -8931,11 +9875,17 @@
    {
     "step": 2,
     "results": [
-     "The PO is still listed"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The PO is still listed"
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"PR-S5-61 Hose\" is still on the PO with \"Ordered\""
     ]
@@ -8967,7 +9917,8 @@
   ],
   "steps": [
    "Receive the reordered \"PR-S5-62 Filter\".",
-   "Open the work order's invoice and try to credit \"PR-S5-62 Filter\" again."
+   "Open the work order's invoice.",
+   "Try to credit \"PR-S5-62 Filter\" again."
   ],
   "expected": [
    {
@@ -8978,6 +9929,12 @@
    },
    {
     "step": 2,
+    "results": [
+     "The invoice opens"
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The second credit is not possible, shown as the PO answers"
     ]
