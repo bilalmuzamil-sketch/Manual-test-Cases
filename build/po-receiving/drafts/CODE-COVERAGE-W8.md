@@ -1,7 +1,7 @@
 # Code coverage — W8 "What must not change" (PO and Receiving, 21 Dec 2026)
 
 Feature squad: **PO and Receiving** (epic SV-13714, PRD Confluence 943128585 v146, PO Ammar Mughamis). Worker W8. Drafts: `DRAFTS-W8-2026-12-21.json` (137 drafts).
-Updated 21 Dec 2026 after reading the review-decisions digest, the Ideal-Test-Case Standard and the design FLOWS / DESIGN-VS-PRD files in full (reading coverage at the bottom).
+Updated 21 Dec 2026 after reading the review-decisions digest, the Ideal-Test-Case Standard and FLOWS.md in full, and the parts of DESIGN-VS-PRD.md that touch the screens these cases use (reading coverage at the bottom).
 
 Every row of `build/po-receiving/v1-baseline/INVARIANTS.md` (90 rows: 65 CASE, 18 COVERED-BY-NEW, 7 PO-QUESTION) is listed below with the drafts that cover it,
 or the story that already covers it (COVERED-BY-NEW, no W8 case). The eighth high-risk item (the Delivery status prompt, REROUTED, INVARIANTS.md
@@ -134,6 +134,20 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | OQ-42 — the PRD does not change today's return/credit totals (tax after the restocking fee) | Create Return totals | **PR-INV-096 (new, staging)** |
 | OQ-47 / S1-R17 — work order shows Requested for an unpriced part awaiting approval | Requested status | Story 1 folder (S1-R17) |
 | OQ-53 / S9-R33 — each receipt adds its own part at its own cost | Several receipts at different costs | Story 9 folder (S9-R33) |
+| IT-55, IT-67, IT-84, IT-85 — a new cost reprices automatically as today (no Keep / Apply); Fixed Line Total and Fixed Labor lines as today; earlier received parts take the repriced sell price; an unpriced part on an invoiced job gets the matrix price | Repricing at receipt | Story 9 folder (S9-R1, S9-R2, S9-R20, S9-R30, S9-R33); the margin wording itself is held under W8-Q1 (PR-INV-043, PR-INV-043-2) |
+| IT-57 — an invoiced or paid service work order refuses a cost-changing receipt with today's message | Receipt on an invoiced job | PR-INV-045 |
+| IT-56 — a part sale can be invoiced with a receipt outstanding, as today | Invoicing a part sale | PR-INV-042 |
+| IT-58, IT-87 — Due date read-only from invoice date and terms, shown on the vendor invoice page | Due date | PR-INV-029 to PR-INV-029-3 |
+| IT-60 — PO number format (type letter, shop number, dash, sequence; work-order PO uses the work-order number) | PO numbers | PR-INV-006, PR-INV-006-2, PR-INV-008 |
+| IT-70 — core rows read-only "OK · returned" / "Not OK · charged" | Core rows | PR-INV-028 |
+| IT-76 — PO list Vendor column shows first vendor and "+N" | PO list vendor column | PR-INV-069 |
+| IT-78 — inventory lines on Receive have no Sell | Sell column | Story 6 folder (S6-R29) |
+| IT-82, IT-83 — ordering and receiving use today's rights (vendor right; Work Orders — Order Parts on work-order lines) | Receiving rights | Story 16 folder (S16-R1, S16-R20); PR-INV-077, PR-INV-073 (held, W8-Q4) |
+| IT-89 — "1 Part Waiting" for one part | Waiting On Parts text | PR-INV-054 |
+| IT-104 — periods now count in the duplicate inventory part number check; search still ignores periods | Duplicate check and part search | Story 14 folder (S14-R11, S14-R12) for the change; PR-INV-032 (search ignoring dots) agrees with it |
+| IT-109 — other Audit Logs unchanged | Work Order Audit Log | PR-INV-075 |
+| IT-125 — unchanged on purpose: quoted parts on unapproved lines stay on the work order; ordering without a cost stays allowed; freight never goes into part cost or sell price | Unapproved lines, no-cost ordering, freight | PR-INV-015 (unapproved line); Story 2 folder (S2-R23, $0.00 cost); Story 9 folder (S9-R29, freight) |
+| IT-127, OQ-30 — Receive stays a visible button on Purchase Orders rows | PO row Receive | PR-INV-083 (hover on the row's Receive); who sees it is held under W8-Q4 (PR-INV-073) |
 | OQ-64 / S9-R1 — staff without See Financial Data never reprice | Receipt keeps PO cost and price | PR-INV-051-2 |
 | OQ-22 — receive the billed quantity, the rest stays waiting | Short-billed receipt | Story 6 folder (S6-R9) |
 | OQ-29 — a cancelled quantity or undone placement can't be restored | Cancel confirmation | Story 5 folder (S5-R1) |
@@ -170,7 +184,7 @@ is taken from the PRD sentence named in the draft's refs; nothing was checked on
 | v1-baseline/INVARIANTS.md | 150 lines | 1–150 |
 | v1-baseline/V1-BASELINE.md | 291 lines | 1–291 |
 | v1-baseline/RUN-LOG-digest.md | 72 lines | 1–72 |
-| requirements/REVIEW-DECISIONS-digest.md | 464 lines, 171,958 bytes | 1–120 and 201–464 read directly; 121–200 (items IT-55 to IT-131) read by searching for every PRD id, permission and screen W8 uses (IT-55, IT-61, IT-66, IT-81, IT-98, IT-112, IT-127, IT-128 lines found and read) — **not every line of 121–200 was read word for word** |
+| requirements/REVIEW-DECISIONS-digest.md | 464 lines, 171,958 bytes | lines 1–464, 100% read (1–120 and 201–464 in the first pass; 121–200, items IT-55 to IT-131, in this pass) |
 | requirements/RQ-part1..3.md | — | every requirement W8 cites, verbatim (49.7 KB extract) plus S5-R7, S6-R4, S6-R15, S6-R42, S8-R4, S9-R12, S9-R18, S9-R33, S12-R10, S13-R16, S13-R57, S14-R1, S15-R11, S15-R20, S16-R2, S16-E2, S19-R2 and §8 |
 | build/skills/IDEAL-TEST-CASE-STANDARD.md | 181 lines | 1–181 |
 | design-2026-12-21/FLOWS.md | 373 lines | 1–373 |
