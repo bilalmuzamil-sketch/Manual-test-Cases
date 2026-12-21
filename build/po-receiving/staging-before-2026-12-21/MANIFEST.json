@@ -1,0 +1,2683 @@
+{
+ "_about": {
+  "what": "Staging \"before\" pictures for the PO and Receiving cases in \"To be Run On Staging\" (Rules 149, 151)",
+  "environment": "https://app.staging.shopview.com",
+  "appVersion": "v26.50.3-f7114a1",
+  "location": "Staging Heavy Duty - 9919 (unless a case says otherwise)",
+  "appTimeZoneSetting": "location time zone America/Edmonton (Mountain Time)",
+  "browserTimeZone": "America/Edmonton (Playwright timezoneId)",
+  "viewport": "1600x1000 CSS px at deviceScaleFactor 2",
+  "signIn": "staging DEV quick-login as Admin; named testers through Account Access (impersonation)",
+  "deploymentCheck": "DEPLOYMENT-CHECK.md - feature NOT on staging on 21 Dec 2026",
+  "sharedSettingChanges": [],
+  "noTmsWrites": "Nothing was attached to TMS cases; the QA lead decides that."
+ },
+ "cases": {
+  "PR-S1-42": {
+   "tmsCaseId": 10006610,
+   "title": "On staging, a PO open on release day starts its Overdue clock that day",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:18:33.689Z",
+   "records": {
+    "workOrderId": "6f72ee14-179e-4ec5-8b21-7793ffe04a8d",
+    "workOrderNumber": "S2-48294",
+    "customer": "PR-S1-42 Customer",
+    "parts": [
+     {
+      "desc": "PR-S1-42 Hose",
+      "pn": "PR-S1-42-HOSE",
+      "qty": 1,
+      "cost": 20,
+      "vendor": "PR-S1-42 Vendor",
+      "prid": "cc94773f-6578-4390-b9d2-af397a22dce0",
+      "orderId": "ba9fbfec-105e-4f06-a851-6c8cc941c417",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "1c6af230-378b-493c-a5b0-0e87adfa2f63"
+     }
+    ],
+    "lines": {
+     "authorized": "1c6af230-378b-493c-a5b0-0e87adfa2f63"
+    },
+    "poNumber": "S-48294"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S1-42/01-po-detail.png",
+     "what": "Purchase order detail page of ba9fbfec-105e-4f06-a851-6c8cc941c417",
+     "route": "/order/ba9fbfec-105e-4f06-a851-6c8cc941c417",
+     "takenAt": "2026-12-21T15:41:21.941Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48294 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S1-42/02-work-order.png",
+     "what": "Work order page of 6f72ee14-179e-4ec5-8b21-7793ffe04a8d",
+     "route": "/workorders/6f72ee14-179e-4ec5-8b21-7793ffe04a8d",
+     "takenAt": "2026-12-21T15:41:29.223Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": "Part PR-S1-42 Hose ordered on 21 Dec 2026 (PO S-48294): 11 days old on 1 Jan 2027 (location time zone America/Edmonton). Deployment must be on or after 1 Jan 2027 for the 11-day clock."
+  },
+  "PR-S1-53": {
+   "tmsCaseId": 10006621,
+   "title": "On staging, parts already waiting at release sort by their last update",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:20:54.855Z",
+   "records": {
+    "early": {
+     "workOrderId": "76ac98b7-d279-4979-a450-94c9ec43ab06",
+     "workOrderNumber": "S2-48296",
+     "customer": "PR-S1-53 Early",
+     "parts": [
+      {
+       "desc": "PR-S1-53 Early Part",
+       "pn": "PR-S1-53-EARLY",
+       "qty": 1,
+       "cost": 15,
+       "vendor": "PR-S1-53 Vendor",
+       "prid": "781f8aa3-c750-4fbb-8293-54512d126cf0",
+       "line": "authorized",
+       "lineId": "c3b301b6-af8b-4b67-ac2f-b2506aac01eb"
+      }
+     ],
+     "lines": {
+      "authorized": "c3b301b6-af8b-4b67-ac2f-b2506aac01eb"
+     },
+     "partUpdatedAt": "2026-12-21T15:21:00.148Z"
+    },
+    "late": {
+     "workOrderId": "7b620fe4-2f70-4f6c-b773-9ead9b1a4786",
+     "workOrderNumber": "S2-48297",
+     "customer": "PR-S1-53 Late",
+     "parts": [
+      {
+       "desc": "PR-S1-53 Late Part",
+       "pn": "PR-S1-53-LATE",
+       "qty": 1,
+       "cost": 15,
+       "vendor": "PR-S1-53 Vendor",
+       "prid": "0ea20bad-4f8c-4cb7-a336-284dac60257f",
+       "line": "authorized",
+       "lineId": "5275adb1-7346-40c5-99af-530a23f9e3ec"
+      }
+     ],
+     "lines": {
+      "authorized": "5275adb1-7346-40c5-99af-530a23f9e3ec"
+     },
+     "partUpdatedAt": "2026-12-21T15:22:14.149Z"
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-S1-53/01-work-order.png",
+     "what": "Work order page of 76ac98b7-d279-4979-a450-94c9ec43ab06",
+     "route": "/workorders/76ac98b7-d279-4979-a450-94c9ec43ab06",
+     "takenAt": "2026-12-21T15:41:36.273Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S1-53/02-work-order.png",
+     "what": "Work order page of 7b620fe4-2f70-4f6c-b773-9ead9b1a4786",
+     "route": "/workorders/7b620fe4-2f70-4f6c-b773-9ead9b1a4786",
+     "takenAt": "2026-12-21T15:41:43.539Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": "The Auth To Order tab does not exist before deployment; the pictures show both work orders with their unordered parts. Early part updated first, Late about 70 s later (times in records).",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S1-133": {
+   "tmsCaseId": 10006701,
+   "title": "On staging, open parts at release take the last quoter, orderer or receiver",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:13.727Z",
+   "records": {
+    "orderer": {
+     "user_id": "e0b4c3db-5823-4972-b700-b526bbab5c0d",
+     "staff_id": "489c149b-df07-40e7-b642-b36a1850e48f",
+     "email": "pr.s1.133.orderer.zzautotest@staging.shopview.local",
+     "name": "PR-S1-133 Orderer",
+     "role": "PR-S1-133 Orderer Role"
+    },
+    "ordererRole": {
+     "id": "2fab41de-809b-4444-8917-b10eac827666",
+     "name": "PR-S1-133 Orderer Role",
+     "existed": true
+    },
+    "ordered": {
+     "workOrderId": "2787bdb3-8940-4b8d-b7aa-bf82ac7137f8",
+     "workOrderNumber": "S2-48302",
+     "customer": "PR-S1-133 Customer",
+     "parts": [
+      {
+       "desc": "PR-S1-133 Hose",
+       "pn": "PR-S1-133-HOSE",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S1-133 Vendor",
+       "prid": "f1579d85-5ed9-4830-9f1c-5c40c48060e4",
+       "orderId": "4ffacd9a-c55e-4cef-8bfc-bccfca9da24d",
+       "line": "authorized",
+       "lineId": "d6b23a3f-7222-411e-ac15-20fa27b39b4f",
+       "orderedBy": "PR-S1-133 Orderer"
+      }
+     ],
+     "lines": {
+      "authorized": "d6b23a3f-7222-411e-ac15-20fa27b39b4f"
+     },
+     "poNumber": "S-48302"
+    },
+    "quiet": {
+     "workOrderId": "c968d12f-0a82-4abe-9f77-1ed935d79aa1",
+     "workOrderNumber": "S2-48303",
+     "customer": "PR-S1-133 Quiet",
+     "parts": [
+      {
+       "desc": "PR-S1-133 Lamp",
+       "pn": "PR-S1-133-LAMP",
+       "qty": 1,
+       "prid": "bd2ed0ea-afe3-4f96-8c14-6659e632028d",
+       "line": "authorization_required",
+       "lineId": "c1648703-217d-4e76-9377-c77e6a0a9d6a"
+      }
+     ],
+     "lines": {
+      "authorization_required": "c1648703-217d-4e76-9377-c77e6a0a9d6a"
+     }
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-S1-133/01-po-detail.png",
+     "what": "Purchase order detail page of 4ffacd9a-c55e-4cef-8bfc-bccfca9da24d",
+     "route": "/order/4ffacd9a-c55e-4cef-8bfc-bccfca9da24d",
+     "takenAt": "2026-12-21T15:41:51.494Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48302 open_in_new Date Ordered Dec 21, 2026 Ordered By PR-S1-133 Orderer Note edit_note Receive more_vert Remaining "
+    },
+    {
+     "file": "PR-S1-133/02-work-order.png",
+     "what": "Work order page of 2787bdb3-8940-4b8d-b7aa-bf82ac7137f8",
+     "route": "/workorders/2787bdb3-8940-4b8d-b7aa-bf82ac7137f8",
+     "takenAt": "2026-12-21T15:41:59.017Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S1-133/03-work-order.png",
+     "what": "Work order page of c968d12f-0a82-4abe-9f77-1ed935d79aa1",
+     "route": "/workorders/c968d12f-0a82-4abe-9f77-1ed935d79aa1",
+     "takenAt": "2026-12-21T15:42:06.524Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S1-139": {
+   "tmsCaseId": 10006707,
+   "title": "On staging, a blue New pill shows next to Tasks for one working week",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": "Note only: the feature was not on staging on 21 Dec 2026 15:03-15:10 UTC (v26.50.3-f7114a1, see DEPLOYMENT-CHECK.md). The deployment date must be noted on the day it happens.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S5-42": {
+   "tmsCaseId": 10006895,
+   "title": "Release-day PO: Delete PO removes unreceived lines from every tab",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:58:00Z",
+   "records": {
+    "workOrderId": "88f63e27-c286-40fc-bb25-be19efc729a6",
+    "workOrderNumber": "S2-48295",
+    "customer": "PR-S5-42 Customer",
+    "vendor": "PR-S5-42 Vendor",
+    "orderId": "570bc095-3f27-47fa-be1b-e497f56d8fe8",
+    "poNumber": "S-48295 (shown as S2-48295)",
+    "parts": [
+     {
+      "desc": "PR-S5-42 Radiator",
+      "pn": "PR-S5-42-RAD",
+      "qty": 1,
+      "cost": 300,
+      "sell": 450,
+      "state": "received on vendor invoice PR-S5-42-1 (received through the Receive Parts screen; the API receive answered 500)"
+     },
+     {
+      "desc": "PR-S5-42 Hose",
+      "pn": "PR-S5-42-HOSE",
+      "qty": 1,
+      "cost": 20,
+      "sell": 30,
+      "state": "ordered, not received"
+     }
+    ],
+    "vendorInvoice": "PR-S5-42-1",
+    "poStatus": "partial_delivery"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S5-42/01-po-detail.png",
+     "what": "Purchase order detail page of 570bc095-3f27-47fa-be1b-e497f56d8fe8",
+     "route": "/order/570bc095-3f27-47fa-be1b-e497f56d8fe8",
+     "takenAt": "2026-12-21T15:42:13.774Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48295 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S5-42/02-work-order.png",
+     "what": "Work order page of 88f63e27-c286-40fc-bb25-be19efc729a6",
+     "route": "/workorders/88f63e27-c286-40fc-bb25-be19efc729a6",
+     "takenAt": "2026-12-21T15:42:21.045Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (2) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S5-42/03-vendor-invoices-PR-S5-42-1.png",
+     "what": "Vendor Invoices list (search PR-S5-42-1)",
+     "route": "/parts/deliveries?search=PR-S5-42-1",
+     "takenAt": "2026-12-21T15:42:28.021Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S6-83": {
+   "tmsCaseId": 10006999,
+   "title": "A pre-release PO with two vendors receives only the Northline parts",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:27.291Z",
+   "records": {
+    "orderId": "1a0d7bcf-fd0b-4958-ab5f-a91bd7c41795",
+    "poNumber": "I-1679",
+    "assignVendorStatus": 200,
+    "assignVendorResp": "{\"data\":[]}",
+    "items": [
+     {
+      "pn": "PR-S6-83-BELT",
+      "desc": "PR-S6-83 Belt",
+      "qty": "2.00",
+      "cost": 25
+     },
+     {
+      "pn": "PR-S6-83-HOSE",
+      "desc": "PR-S6-83 Hose",
+      "qty": "3.00",
+      "cost": 15
+     }
+    ]
+   },
+   "screenshots": [
+    {
+     "file": "PR-S6-83/01-po-detail.png",
+     "what": "Purchase order detail page of 1a0d7bcf-fd0b-4958-ab5f-a91bd7c41795",
+     "route": "/order/1a0d7bcf-fd0b-4958-ab5f-a91bd7c41795",
+     "takenAt": "2026-12-21T15:42:35.961Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1679 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST PR-S6-83 pre-release two-vendor PO Receive more_ver"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S9-50": {
+   "tmsCaseId": 10007077,
+   "title": "Same-number vendor invoices from before release stay separate",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:25:45.162Z",
+   "records": {
+    "vendorInvoiceNumber": "95001",
+    "customerA": {
+     "workOrderId": "a6532b5b-791a-4d18-bca3-3c8be20c204b",
+     "workOrderNumber": "S2-48310",
+     "customer": "PR-S9-50 Customer A",
+     "parts": [
+      {
+       "desc": "PR-S9-50 Part A",
+       "pn": "PR-S9-50-A",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-50 Vendor",
+       "prid": "5c7873f7-404b-4fac-be86-4679aff6d36b",
+       "orderId": "69047efd-f8cd-4cfd-895b-9c3828714b01",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "a2142e3b-1aa9-4e1c-ac16-934e104108d5"
+      }
+     ],
+     "lines": {
+      "authorized": "a2142e3b-1aa9-4e1c-ac16-934e104108d5"
+     },
+     "poNumber": "S-48310"
+    },
+    "customerB": {
+     "workOrderId": "3bf9983b-b666-4475-9e96-1770a08caf54",
+     "workOrderNumber": "S2-48311",
+     "customer": "PR-S9-50 Customer B",
+     "parts": [
+      {
+       "desc": "PR-S9-50 Part B",
+       "pn": "PR-S9-50-B",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-50 Vendor",
+       "prid": "2f4e1067-0ca6-4ddf-8ed9-df9eac815361",
+       "orderId": "06351828-74e7-4cff-94f2-5dc34a945514",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "83d3fc91-00fa-4866-b26c-52ddd67fbb14"
+      }
+     ],
+     "lines": {
+      "authorized": "83d3fc91-00fa-4866-b26c-52ddd67fbb14"
+     },
+     "poNumber": "S-48311"
+    },
+    "receipts": "both POs received together under vendor invoice 95001 (one vendor invoice per PO), unpaid",
+    "receivedAt": "2026-12-21T16:27Z"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S9-50/01-po-detail.png",
+     "what": "Purchase order detail page of 69047efd-f8cd-4cfd-895b-9c3828714b01",
+     "route": "/order/69047efd-f8cd-4cfd-895b-9c3828714b01",
+     "takenAt": "2026-12-21T15:42:43.175Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95001 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-50 Vendor Delivery Details S2-48310 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-50/02-po-detail.png",
+     "what": "Purchase order detail page of 06351828-74e7-4cff-94f2-5dc34a945514",
+     "route": "/order/06351828-74e7-4cff-94f2-5dc34a945514",
+     "takenAt": "2026-12-21T15:42:50.376Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95001 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-50 Vendor Delivery Details S2-48311 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-50/03-work-order.png",
+     "what": "Work order page of a6532b5b-791a-4d18-bca3-3c8be20c204b",
+     "route": "/workorders/a6532b5b-791a-4d18-bca3-3c8be20c204b",
+     "takenAt": "2026-12-21T15:42:57.576Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-50/04-work-order.png",
+     "what": "Work order page of 3bf9983b-b666-4475-9e96-1770a08caf54",
+     "route": "/workorders/3bf9983b-b666-4475-9e96-1770a08caf54",
+     "takenAt": "2026-12-21T15:43:04.786Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-50/05-vendor-invoices-95001.png",
+     "what": "Vendor Invoices list (search 95001)",
+     "route": "/parts/deliveries?search=95001",
+     "takenAt": "2026-12-21T15:43:12.030Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S9-51": {
+   "tmsCaseId": 10007078,
+   "title": "Editing a pre-release vendor invoice without changing its number saves",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:25:54.682Z",
+   "records": {
+    "vendorInvoiceNumber": "95101",
+    "customerA": {
+     "workOrderId": "b985b5f4-d066-4546-aefc-9de0f45fbb2c",
+     "workOrderNumber": "S2-48312",
+     "customer": "PR-S9-51 Customer A",
+     "parts": [
+      {
+       "desc": "PR-S9-51 Part A",
+       "pn": "PR-S9-51-A",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-51 Vendor",
+       "prid": "4ea434d3-bf1f-4996-b3e6-d8a11f2cebfa",
+       "orderId": "8bb215fb-789f-4b73-bf49-717048772dc7",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "aca94c6a-24d3-4611-98a8-067a342fc071"
+      }
+     ],
+     "lines": {
+      "authorized": "aca94c6a-24d3-4611-98a8-067a342fc071"
+     },
+     "poNumber": "S-48312"
+    },
+    "customerB": {
+     "workOrderId": "def1a9c0-1f6f-48af-869d-953106dbaa27",
+     "workOrderNumber": "S2-48313",
+     "customer": "PR-S9-51 Customer B",
+     "parts": [
+      {
+       "desc": "PR-S9-51 Part B",
+       "pn": "PR-S9-51-B",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-51 Vendor",
+       "prid": "d806b4a1-c0e2-4df8-b5d1-1575ba63aee2",
+       "orderId": "9b41763d-26c9-4804-b924-6d5ee81c6511",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "e164b7b4-963f-43f9-b8fa-a2905fbec61f"
+      }
+     ],
+     "lines": {
+      "authorized": "e164b7b4-963f-43f9-b8fa-a2905fbec61f"
+     },
+     "poNumber": "S-48313"
+    },
+    "receipts": "both POs received together under 95101 (one vendor invoice per PO)"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S9-51/01-po-detail.png",
+     "what": "Purchase order detail page of 8bb215fb-789f-4b73-bf49-717048772dc7",
+     "route": "/order/8bb215fb-789f-4b73-bf49-717048772dc7",
+     "takenAt": "2026-12-21T15:43:19.295Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95101 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-51 Vendor Delivery Details S2-48312 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-51/02-po-detail.png",
+     "what": "Purchase order detail page of 9b41763d-26c9-4804-b924-6d5ee81c6511",
+     "route": "/order/9b41763d-26c9-4804-b924-6d5ee81c6511",
+     "takenAt": "2026-12-21T15:43:26.640Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95101 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-51 Vendor Delivery Details S2-48313 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-51/03-work-order.png",
+     "what": "Work order page of b985b5f4-d066-4546-aefc-9de0f45fbb2c",
+     "route": "/workorders/b985b5f4-d066-4546-aefc-9de0f45fbb2c",
+     "takenAt": "2026-12-21T15:43:33.882Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-51/04-work-order.png",
+     "what": "Work order page of def1a9c0-1f6f-48af-869d-953106dbaa27",
+     "route": "/workorders/def1a9c0-1f6f-48af-869d-953106dbaa27",
+     "takenAt": "2026-12-21T15:43:42.685Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-51/05-vendor-invoices-95101.png",
+     "what": "Vendor Invoices list (search 95101)",
+     "route": "/parts/deliveries?search=95101",
+     "takenAt": "2026-12-21T15:43:50.580Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S9-52": {
+   "tmsCaseId": 10007079,
+   "title": "Continue Receiving adds only to the chosen pre-release vendor invoice",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:26:04.724Z",
+   "records": {
+    "vendorInvoiceNumber": "95201",
+    "customerA": {
+     "workOrderId": "8d69baad-70da-44b2-a166-9294b2eff233",
+     "workOrderNumber": "S2-48314",
+     "customer": "PR-S9-52 Customer A",
+     "parts": [
+      {
+       "desc": "PR-S9-52 Part A",
+       "pn": "PR-S9-52-A",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-52 Vendor",
+       "prid": "d54ed653-3913-40dc-8821-8dc191c88dfa",
+       "orderId": "4ac7bca7-e3a0-412d-9711-183dd4cf2f8b",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "d3bae361-11a9-4c87-9292-61b7ca6403a8"
+      },
+      {
+       "desc": "PR-S9-52 Extra Bolt",
+       "pn": "PR-S9-52-BOLT",
+       "qty": 1,
+       "cost": 5,
+       "prid": "630a0498-20a0-4481-99d7-09ba841341b6",
+       "orderId": "4ac7bca7-e3a0-412d-9711-183dd4cf2f8b"
+      }
+     ],
+     "lines": {
+      "authorized": "d3bae361-11a9-4c87-9292-61b7ca6403a8"
+     },
+     "poNumber": "S-48314"
+    },
+    "customerB": {
+     "workOrderId": "65c422dd-d93a-4a0f-b852-9e7d38442c94",
+     "workOrderNumber": "S2-48315",
+     "customer": "PR-S9-52 Customer B",
+     "parts": [
+      {
+       "desc": "PR-S9-52 Part B",
+       "pn": "PR-S9-52-B",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-52 Vendor",
+       "prid": "5f1d786b-c40e-4bbb-8249-77f60dd5267b",
+       "orderId": "f22d1c97-19fd-42dc-aab4-9afeec3ab2fe",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "ee6dcfc7-14a1-4887-acb4-dd0146c79152"
+      }
+     ],
+     "lines": {
+      "authorized": "ee6dcfc7-14a1-4887-acb4-dd0146c79152"
+     },
+     "poNumber": "S-48315"
+    },
+    "receipts": "PR-S9-52 Part A and PR-S9-52 Part B received together under 95201 (one vendor invoice per PO); PR-S9-52 Extra Bolt left ordered, not received, on Customer A's PO"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S9-52/01-po-detail.png",
+     "what": "Purchase order detail page of 4ac7bca7-e3a0-412d-9711-183dd4cf2f8b",
+     "route": "/order/4ac7bca7-e3a0-412d-9711-183dd4cf2f8b",
+     "takenAt": "2026-12-21T15:43:58.445Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48314 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S9-52/02-po-detail.png",
+     "what": "Purchase order detail page of f22d1c97-19fd-42dc-aab4-9afeec3ab2fe",
+     "route": "/order/f22d1c97-19fd-42dc-aab4-9afeec3ab2fe",
+     "takenAt": "2026-12-21T15:44:05.661Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95201 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-52 Vendor Delivery Details S2-48315 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-52/03-work-order.png",
+     "what": "Work order page of 8d69baad-70da-44b2-a166-9294b2eff233",
+     "route": "/workorders/8d69baad-70da-44b2-a166-9294b2eff233",
+     "takenAt": "2026-12-21T15:44:12.901Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (2) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-52/04-work-order.png",
+     "what": "Work order page of 65c422dd-d93a-4a0f-b852-9e7d38442c94",
+     "route": "/workorders/65c422dd-d93a-4a0f-b852-9e7d38442c94",
+     "takenAt": "2026-12-21T15:44:19.887Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-52/05-vendor-invoices-95201.png",
+     "what": "Vendor Invoices list (search 95201)",
+     "route": "/parts/deliveries?search=95201",
+     "takenAt": "2026-12-21T15:44:26.839Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S9-53": {
+   "tmsCaseId": 10007080,
+   "title": "A new matching receipt is added to the newer pre-release vendor invoice",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:26:16.220Z",
+   "records": {
+    "vendorInvoiceNumber": "95301",
+    "customerA": {
+     "workOrderId": "f8f7d529-148e-46e5-8372-d599aa861404",
+     "workOrderNumber": "S2-48323",
+     "customer": "PR-S9-53 Customer A",
+     "parts": [
+      {
+       "desc": "PR-S9-53 Part A",
+       "pn": "PR-S9-53-A",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-53 Vendor",
+       "prid": "ad8483ec-e932-4b4c-9679-4fbc946206a1",
+       "orderId": "ebc24a19-1c71-4af6-8c9e-fa70a7699912",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "093900e4-8b25-4009-aeb2-fdfd3b6fd7a6"
+      }
+     ],
+     "lines": {
+      "authorized": "093900e4-8b25-4009-aeb2-fdfd3b6fd7a6"
+     },
+     "poNumber": "S-48323",
+     "deliveryId": "0298b0c6-a482-462c-8742-dc5b0e22f347"
+    },
+    "customerB": {
+     "workOrderId": "1f410745-3a16-49cf-89c2-6f302fed74d3",
+     "workOrderNumber": "S2-48324",
+     "customer": "PR-S9-53 Customer B",
+     "parts": [
+      {
+       "desc": "PR-S9-53 Part B",
+       "pn": "PR-S9-53-B",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-53 Vendor",
+       "prid": "ac851c54-9ada-4149-b933-baa45ff12b87",
+       "orderId": "2c1557f3-64a3-4b8d-a0b9-74f30c61e976",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "5243557c-1753-4cd6-8646-d65687ca15ea"
+      }
+     ],
+     "lines": {
+      "authorized": "5243557c-1753-4cd6-8646-d65687ca15ea"
+     },
+     "poNumber": "S-48324",
+     "deliveryId": "2294b710-b601-47a2-9397-bc31994d7501"
+    },
+    "firstAttempt": {
+     "retired": [
+      "PRS9-53-RETIRED-A (WO S2-48316)",
+      "PRS9-53-RETIRED-B (WO S2-48317)"
+     ]
+    },
+    "deliveriesNow": [
+     {
+      "n": "95301",
+      "date": "2026-12-22 00:00:00",
+      "po": "S-48324",
+      "saved": "2026-12-21 15:32:25"
+     },
+     {
+      "n": "95301",
+      "date": "2026-12-21 00:00:00",
+      "po": "S-48323",
+      "saved": "2026-12-21 15:32:25"
+     }
+    ],
+    "note": "Both 95301 invoices were saved in one receipt on 21 Dec 2026 (staging refuses a second, separate receipt under an existing number); Customer B invoice date then edited to 12/22/2026. Saved a day later cannot be reproduced; the invoice date differs."
+   },
+   "screenshots": [
+    {
+     "file": "PR-S9-53/01-po-detail.png",
+     "what": "Purchase order detail page of ebc24a19-1c71-4af6-8c9e-fa70a7699912",
+     "route": "/order/ebc24a19-1c71-4af6-8c9e-fa70a7699912",
+     "takenAt": "2026-12-21T15:44:33.986Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95301 Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S9-53 Vendor Delivery Details S2-48323 Date received Today Ordered by Admi"
+    },
+    {
+     "file": "PR-S9-53/02-po-detail.png",
+     "what": "Purchase order detail page of 2c1557f3-64a3-4b8d-a0b9-74f30c61e976",
+     "route": "/order/2c1557f3-64a3-4b8d-a0b9-74f30c61e976",
+     "takenAt": "2026-12-21T15:44:40.956Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note 95301 Invoice date Today Due date Jan 20, 2027 Vendor PR-S9-53 Vendor Delivery Details S2-48324 Date received Today Ordered by Admin Sh"
+    },
+    {
+     "file": "PR-S9-53/03-work-order.png",
+     "what": "Work order page of f8f7d529-148e-46e5-8372-d599aa861404",
+     "route": "/workorders/f8f7d529-148e-46e5-8372-d599aa861404",
+     "takenAt": "2026-12-21T15:44:48.149Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-53/04-work-order.png",
+     "what": "Work order page of 1f410745-3a16-49cf-89c2-6f302fed74d3",
+     "route": "/workorders/1f410745-3a16-49cf-89c2-6f302fed74d3",
+     "takenAt": "2026-12-21T15:44:55.344Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-53/05-vendor-invoices-95301.png",
+     "what": "Vendor Invoices list (search 95301)",
+     "route": "/parts/deliveries?search=95301",
+     "takenAt": "2026-12-21T15:45:02.663Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": "Staging refuses a second, separate receipt under an existing vendor invoice number, so both 95301 invoices were saved in one receipt (S-48323 and S-48324) and Customer B's invoice date was then edited to 12/22/2026. 'Saved a day later' cannot be reproduced. First attempt renamed PRS9-53-RETIRED-A / -B (WOs S2-48316, S2-48317).",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S9-54": {
+   "tmsCaseId": 10007081,
+   "title": "A matching receipt is blocked when no pre-release invoice can take it",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:26:24.888Z",
+   "records": {
+    "vendorInvoiceNumber": "95401",
+    "customerA": {
+     "workOrderId": "48738fc9-e403-4159-9760-10220f61d233",
+     "workOrderNumber": "S2-48318",
+     "customer": "PR-S9-54 Customer A",
+     "parts": [
+      {
+       "desc": "PR-S9-54 Part A",
+       "pn": "PR-S9-54-A",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-54 Vendor",
+       "prid": "6878578e-047d-42ab-823c-7591338e1f07",
+       "orderId": "1e080b3b-15e7-47ba-92dc-de80de9a24a6",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "e8a5ce0d-e314-43cb-8679-f8a457bb2638"
+      }
+     ],
+     "lines": {
+      "authorized": "e8a5ce0d-e314-43cb-8679-f8a457bb2638"
+     },
+     "poNumber": "S-48318"
+    },
+    "customerB": {
+     "workOrderId": "23125cc1-b358-4f09-a830-c6432d0f9813",
+     "workOrderNumber": "S2-48319",
+     "customer": "PR-S9-54 Customer B",
+     "parts": [
+      {
+       "desc": "PR-S9-54 Part B",
+       "pn": "PR-S9-54-B",
+       "qty": 1,
+       "cost": 20,
+       "vendor": "PR-S9-54 Vendor",
+       "prid": "38638e5b-6a6e-4934-ae7b-bbbc90d8468e",
+       "orderId": "f5b67576-909f-424f-bcef-18114a7aa949",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "69d52fcb-f414-4a33-84e5-e4857f0961fc"
+      }
+     ],
+     "lines": {
+      "authorized": "69d52fcb-f414-4a33-84e5-e4857f0961fc"
+     },
+     "poNumber": "S-48319"
+    },
+    "receipts": "both POs received together under 95401 (one vendor invoice per PO); both paid in full on 21 Dec 2026 with payment method 10000 Calgary Chequing",
+    "payments": [
+     {
+      "amt": 20,
+      "status": 200,
+      "resp": "{\"data\":{\"headers\":{}}}"
+     },
+     {
+      "amt": 20,
+      "status": 200,
+      "resp": "{\"data\":{\"headers\":{}}}"
+     }
+    ]
+   },
+   "screenshots": [
+    {
+     "file": "PR-S9-54/01-po-detail.png",
+     "what": "Purchase order detail page of 1e080b3b-15e7-47ba-92dc-de80de9a24a6",
+     "route": "/order/1e080b3b-15e7-47ba-92dc-de80de9a24a6",
+     "takenAt": "2026-12-21T15:45:09.850Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note This action is blocked because this transaction is linked to other accounting activity. info_outline 95401 Invoice date Yesterday Due d"
+    },
+    {
+     "file": "PR-S9-54/02-po-detail.png",
+     "what": "Purchase order detail page of f5b67576-909f-424f-bcef-18114a7aa949",
+     "route": "/order/f5b67576-909f-424f-bcef-18114a7aa949",
+     "takenAt": "2026-12-21T15:45:17.060Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note This action is blocked because this transaction is linked to other accounting activity. info_outline 95401 Invoice date Yesterday Due d"
+    },
+    {
+     "file": "PR-S9-54/03-work-order.png",
+     "what": "Work order page of 48738fc9-e403-4159-9760-10220f61d233",
+     "route": "/workorders/48738fc9-e403-4159-9760-10220f61d233",
+     "takenAt": "2026-12-21T15:45:24.360Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-54/04-work-order.png",
+     "what": "Work order page of 23125cc1-b358-4f09-a830-c6432d0f9813",
+     "route": "/workorders/23125cc1-b358-4f09-a830-c6432d0f9813",
+     "takenAt": "2026-12-21T15:45:31.591Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    },
+    {
+     "file": "PR-S9-54/05-vendor-invoices-95401.png",
+     "what": "Vendor Invoices list (search 95401)",
+     "route": "/parts/deliveries?search=95401",
+     "takenAt": "2026-12-21T15:45:38.761Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S13-134": {
+   "tmsCaseId": 10007307,
+   "title": "Pre-release vendor invoice takes a new receipt on the latest one",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:29.778Z",
+   "records": {
+    "vendorInvoiceNumber": "PR-S13-134-OLD",
+    "workOrders": [
+     {
+      "wo": "S2-48325",
+      "orderId": "fc4ed014-5fce-4599-8d6b-7ecc2705a449"
+     },
+     {
+      "wo": "S2-48326",
+      "orderId": "439fc3df-b588-4452-b8ed-e03648b046d6"
+     }
+    ],
+    "deliveriesNow": [
+     {
+      "n": "PR-S13-134-OLD",
+      "date": "2026-12-21 00:00:00",
+      "po": "S-48326",
+      "total": "25.00"
+     },
+     {
+      "n": "PR-S13-134-OLD",
+      "date": "2026-12-21 00:00:00",
+      "po": "S-48325",
+      "total": "25.00"
+     }
+    ],
+    "firstAttempt": "Inventory PO affb96b1 invoice renamed PR-S13-134-RETIRED; inventory POs 44b37862, I-1692, I-1693 left open (unreceived; staging only receives work-order POs together).",
+    "note": "Both invoices saved in one receipt on 21 Dec 2026, unpaid. Work order for PR-S13-134 Customer with Pads is created after deployment per the draft."
+   },
+   "screenshots": [
+    {
+     "file": "PR-S13-134/01-po-detail.png",
+     "what": "Purchase order detail page of fc4ed014-5fce-4599-8d6b-7ecc2705a449",
+     "route": "/order/fc4ed014-5fce-4599-8d6b-7ecc2705a449",
+     "takenAt": "2026-12-21T15:45:45.986Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S13-134-OLD Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S13-134 Vendor Delivery Details S2-48325 Date received Today Orde"
+    },
+    {
+     "file": "PR-S13-134/02-po-detail.png",
+     "what": "Purchase order detail page of 439fc3df-b588-4452-b8ed-e03648b046d6",
+     "route": "/order/439fc3df-b588-4452-b8ed-e03648b046d6",
+     "takenAt": "2026-12-21T15:45:53.207Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S13-134-OLD Invoice date Yesterday Due date Jan 19, 2027 Vendor PR-S13-134 Vendor Delivery Details S2-48326 Date received Today Orde"
+    },
+    {
+     "file": "PR-S13-134/03-vendor-invoices-PR-S13-134-OLD.png",
+     "what": "Vendor Invoices list (search PR-S13-134-OLD)",
+     "route": "/parts/deliveries?search=PR-S13-134-OLD",
+     "takenAt": "2026-12-21T15:46:00.397Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": "Both PR-S13-134-OLD invoices saved in one receipt on WO POs S-48325 and S-48326 (staging refuses a separate second receipt with the same number). First attempt's invoice renamed PR-S13-134-RETIRED; inventory POs 44b37862, I-1692, I-1693 left open.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S01": {
+   "tmsCaseId": 10007415,
+   "title": "An old fully received PO is found by its exact PO number",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:18:39.371Z",
+   "records": {
+    "orderId": "f90c8a62-ce0e-4e48-9743-155d745603f1",
+    "vendorInvoice": "PR-S15-S01-INV"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S01/01-po-detail.png",
+     "what": "Purchase order detail page of f90c8a62-ce0e-4e48-9743-155d745603f1",
+     "route": "/order/f90c8a62-ce0e-4e48-9743-155d745603f1",
+     "takenAt": "2026-12-21T15:46:07.635Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S15-S01-INV Invoice date Today Due date Jan 20, 2027 Vendor PR-S15-S01 Vendor Delivery Details I-1677 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S15-S01/02-vendor-invoices-PR-S15-S01-INV.png",
+     "what": "Vendor Invoices list (search PR-S15-S01-INV)",
+     "route": "/parts/deliveries?search=PR-S15-S01-INV",
+     "takenAt": "2026-12-21T15:46:14.893Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S02": {
+   "tmsCaseId": 10007416,
+   "title": "An older PO's history shows the incomplete-history notice",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:18:46.831Z",
+   "records": {
+    "orderId": "15a7bae9-58fa-40ab-ade5-2b82e0545e32",
+    "poNumber": "I-1678"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S02/01-po-detail.png",
+     "what": "Purchase order detail page of 15a7bae9-58fa-40ab-ade5-2b82e0545e32",
+     "route": "/order/15a7bae9-58fa-40ab-ade5-2b82e0545e32",
+     "takenAt": "2026-12-21T15:40:33.223Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1678 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST Receive more_vert Remaining Parts Received Parts Ad"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S03": {
+   "tmsCaseId": 10007417,
+   "title": "An open PO from before release keeps its data and shows on Receive",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:45:00Z",
+   "records": {
+    "workOrderId": "49106977-419b-46f1-8d55-78d2a221a88e",
+    "workOrderNumber": "S2-48293",
+    "customer": "PR-S15-S03 Customer",
+    "vendor": "PR-S15-S03 Vendor",
+    "parts": [
+     {
+      "desc": "PR-S15-S03 Brake Pad",
+      "pn": "PR-S15-S03-BP",
+      "qty": 2,
+      "cost": 40,
+      "prid": "c6ef49fb-d87e-427f-a975-ef30754d9c9e",
+      "orderId": "6b9aff86-7943-48dd-aaab-43f1154c7fe8"
+     }
+    ],
+    "poNumber": "S-48293"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S03/01-po-detail.png",
+     "what": "Purchase order detail page of 6b9aff86-7943-48dd-aaab-43f1154c7fe8",
+     "route": "/order/6b9aff86-7943-48dd-aaab-43f1154c7fe8",
+     "takenAt": "2026-12-21T15:40:40.401Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48293 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S03/02-work-order.png",
+     "what": "Work order page of 49106977-419b-46f1-8d55-78d2a221a88e",
+     "route": "/workorders/49106977-419b-46f1-8d55-78d2a221a88e",
+     "takenAt": "2026-12-21T15:40:47.537Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S04": {
+   "tmsCaseId": 10007418,
+   "title": "An open PO from before release has no Overdue pill on release day",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:37.487Z",
+   "records": {
+    "workOrderId": "d567d81a-da1c-47a0-8a66-34ce06d9b500",
+    "workOrderNumber": "S2-48304",
+    "customer": "PR-S15-S04 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S04 Brake Pad",
+      "pn": "PR-S15-S04-BP",
+      "qty": 1,
+      "cost": 40,
+      "vendor": "PR-S15-S04 Vendor",
+      "prid": "58674553-58ee-4851-aac2-9c0aa2b55510",
+      "orderId": "b69654b2-1368-44a9-958c-c59323abf234",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "4030145d-7cf2-4e66-8e9d-55ce66792cdd"
+     }
+    ],
+    "lines": {
+     "authorized": "4030145d-7cf2-4e66-8e9d-55ce66792cdd"
+    },
+    "poNumber": "S-48304"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S04/01-po-detail.png",
+     "what": "Purchase order detail page of b69654b2-1368-44a9-958c-c59323abf234",
+     "route": "/order/b69654b2-1368-44a9-958c-c59323abf234",
+     "takenAt": "2026-12-21T15:46:22.122Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48304 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S04/02-work-order.png",
+     "what": "Work order page of d567d81a-da1c-47a0-8a66-34ce06d9b500",
+     "route": "/workorders/d567d81a-da1c-47a0-8a66-34ce06d9b500",
+     "takenAt": "2026-12-21T15:46:29.424Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": "Part PR-S15-S04-BP ordered on 21 Dec 2026 (PO S-48304): 11 days old on 1 Jan 2027 (America/Edmonton). Usable if deployment is on or after 1 Jan 2027."
+  },
+  "PR-S15-S05": {
+   "tmsCaseId": 10007419,
+   "title": "Overdue starts counting from release day for a PO open then",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:42.332Z",
+   "records": {
+    "workOrderId": "7c3ebfa1-827a-491c-9aab-8605974764c3",
+    "workOrderNumber": "S2-48305",
+    "customer": "PR-S15-S05 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S05 Brake Pad",
+      "pn": "PR-S15-S05-BP",
+      "qty": 1,
+      "cost": 40,
+      "vendor": "PR-S15-S05 Vendor",
+      "prid": "dc7c75ae-a249-4ade-b037-98756bf55feb",
+      "orderId": "ce3dcb3d-ecc8-4d13-8408-b039c8904537",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "94a0aa6e-f982-4468-b7ae-b94e6d3e4232"
+     }
+    ],
+    "lines": {
+     "authorized": "94a0aa6e-f982-4468-b7ae-b94e6d3e4232"
+    },
+    "poNumber": "S-48305"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S05/01-po-detail.png",
+     "what": "Purchase order detail page of ce3dcb3d-ecc8-4d13-8408-b039c8904537",
+     "route": "/order/ce3dcb3d-ecc8-4d13-8408-b039c8904537",
+     "takenAt": "2026-12-21T15:46:36.392Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48305 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S05/02-work-order.png",
+     "what": "Work order page of 7c3ebfa1-827a-491c-9aab-8605974764c3",
+     "route": "/workorders/7c3ebfa1-827a-491c-9aab-8605974764c3",
+     "takenAt": "2026-12-21T15:46:43.677Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S06": {
+   "tmsCaseId": 10007420,
+   "title": "Unordered part-sale parts move to Receive at release with Ordering off",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:38:54.792Z",
+   "records": {
+    "partSaleId": "b12cdc04-8502-409d-9405-598fb6964ed9",
+    "partSaleNumber": "P2-3107",
+    "customer": "PR-S15-S06 Customer",
+    "part": {
+     "pn": "PR-S15-S06-FL",
+     "desc": "PR-S15-S06 Filter",
+     "qty": 1,
+     "cost": 25,
+     "vendor": "PR-S15-S06 Vendor",
+     "prid": "2a4a68ab-3703-4fa9-a27e-e1d385548f08",
+     "ordered": false
+    }
+   },
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S07": {
+   "tmsCaseId": 10007421,
+   "title": "Release does not combine, split or renumber existing POs",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:47.262Z",
+   "records": {
+    "napa": {
+     "orderId": "026456ac-0ab0-4a4b-96b5-1e10f6e34fde",
+     "poNumber": "I-1682"
+    },
+    "partsCo": {
+     "orderId": "8142a6b5-5abe-4e67-a5a7-06464438ad31",
+     "poNumber": "I-1683"
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S07/01-po-detail.png",
+     "what": "Purchase order detail page of 026456ac-0ab0-4a4b-96b5-1e10f6e34fde",
+     "route": "/order/026456ac-0ab0-4a4b-96b5-1e10f6e34fde",
+     "takenAt": "2026-12-21T15:46:50.679Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1682 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST Receive more_vert Remaining Parts Received Parts Ad"
+    },
+    {
+     "file": "PR-S15-S07/02-po-detail.png",
+     "what": "Purchase order detail page of 8142a6b5-5abe-4e67-a5a7-06464438ad31",
+     "route": "/order/8142a6b5-5abe-4e67-a5a7-06464438ad31",
+     "takenAt": "2026-12-21T15:46:57.618Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1683 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST Receive more_vert Remaining Parts Received Parts Ad"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S08": {
+   "tmsCaseId": 10007422,
+   "title": "Vendor invoices already in QuickBooks stay unchanged after release",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:43.395Z",
+   "records": {
+    "first": {
+     "orderId": "2f4fc419-16f6-43cb-bef3-88af757e030b",
+     "vendorInvoice": "PR-S15-S08-INV",
+     "amount": 50
+    },
+    "second": {
+     "orderId": "43afa9b0-163b-4e8a-817b-ae303cdbb95c",
+     "vendorInvoice": "PR-S15-S08-INV-1",
+     "amount": 25
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S08/01-po-detail.png",
+     "what": "Purchase order detail page of 2f4fc419-16f6-43cb-bef3-88af757e030b",
+     "route": "/order/2f4fc419-16f6-43cb-bef3-88af757e030b",
+     "takenAt": "2026-12-21T15:47:04.717Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S15-S08-INV Invoice date Today Due date Jan 20, 2027 Vendor PR-S15-S08 Vendor Delivery Details I-1689 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S15-S08/02-po-detail.png",
+     "what": "Purchase order detail page of 43afa9b0-163b-4e8a-817b-ae303cdbb95c",
+     "route": "/order/43afa9b0-163b-4e8a-817b-ae303cdbb95c",
+     "takenAt": "2026-12-21T15:47:11.639Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S15-S08-INV-1 Invoice date Today Due date Jan 20, 2027 Vendor PR-S15-S08 Vendor Delivery Details I-1690 Date received Today Ordered "
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S09": {
+   "tmsCaseId": 10007423,
+   "title": "Vendor invoices already in Accounting Hub stay unchanged after release",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:52.285Z",
+   "records": {
+    "orderId": "5b4026ad-a864-4aee-ad76-65a63ef8a37f",
+    "vendorInvoice": "PR-S15-S09-INV"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S09/01-po-detail.png",
+     "what": "Purchase order detail page of 5b4026ad-a864-4aee-ad76-65a63ef8a37f",
+     "route": "/order/5b4026ad-a864-4aee-ad76-65a63ef8a37f",
+     "takenAt": "2026-12-21T15:47:18.772Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S15-S09-INV Invoice date Today Due date Jan 20, 2027 Vendor PR-S15-S09 Vendor Delivery Details I-1691 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S15-S09/02-vendor-invoices-PR-S15-S09-INV.png",
+     "what": "Vendor Invoices list (search PR-S15-S09-INV)",
+     "route": "/parts/deliveries?search=PR-S15-S09-INV",
+     "takenAt": "2026-12-21T15:47:26.692Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S10": {
+   "tmsCaseId": 10007424,
+   "title": "Receive Later used before release is kept",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:49.603Z",
+   "records": {
+    "workOrderId": "01dc71dc-69ad-4b5b-86a6-ddafa18467e4",
+    "workOrderNumber": "S2-48306",
+    "customer": "PR-S15-S10 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S10 Brake Pad",
+      "pn": "PR-S15-S10-BP",
+      "qty": 2,
+      "cost": 40,
+      "vendor": "PR-S15-S10 Vendor",
+      "prid": "3d8b89bb-1df6-43e1-9ec4-d13fa39fb839",
+      "orderId": "5d1025e4-0897-449a-a46e-fb2eeebcf98a",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "086dc6ed-6b09-40db-9ba1-d34b1423fcf4"
+     }
+    ],
+    "lines": {
+     "authorized": "086dc6ed-6b09-40db-9ba1-d34b1423fcf4"
+    },
+    "poNumber": "S-48306",
+    "receiveLater": {
+     "status": 200,
+     "resp": "{\"data\":{\"deferred\":[\"3d8b89bb-1df6-43e1-9ec4-d13fa39fb839\"]}}"
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S10/01-po-detail.png",
+     "what": "Purchase order detail page of 5d1025e4-0897-449a-a46e-fb2eeebcf98a",
+     "route": "/order/5d1025e4-0897-449a-a46e-fb2eeebcf98a",
+     "takenAt": "2026-12-21T15:47:33.894Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48306 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S10/02-work-order.png",
+     "what": "Work order page of 01dc71dc-69ad-4b5b-86a6-ddafa18467e4",
+     "route": "/workorders/01dc71dc-69ad-4b5b-86a6-ddafa18467e4",
+     "takenAt": "2026-12-21T15:47:41.840Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S11": {
+   "tmsCaseId": 10007425,
+   "title": "Deleting a release-day PO with a work-order line returns nothing to Tasks",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:54.234Z",
+   "records": {
+    "workOrderId": "acc3d549-578b-4d99-a8d4-44ffb6773836",
+    "workOrderNumber": "S2-48307",
+    "customer": "PR-S15-S11 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S11-A",
+      "pn": "PR-S15-S11-A",
+      "qty": 2,
+      "cost": 10,
+      "vendor": "PR-S15-S11 Vendor",
+      "prid": "487c6dd2-cde9-47b0-9ee6-db470e075300",
+      "orderId": "d6c81edb-e40b-40ec-b068-df7b858e61cf",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "ecbc0e4a-42c8-44b4-bdb7-47ddc92b8a1c"
+     }
+    ],
+    "lines": {
+     "authorized": "ecbc0e4a-42c8-44b4-bdb7-47ddc92b8a1c"
+    },
+    "poNumber": "S-48307"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S11/01-po-detail.png",
+     "what": "Purchase order detail page of d6c81edb-e40b-40ec-b068-df7b858e61cf",
+     "route": "/order/d6c81edb-e40b-40ec-b068-df7b858e61cf",
+     "takenAt": "2026-12-21T15:47:49.291Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48307 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S11/02-work-order.png",
+     "what": "Work order page of acc3d549-578b-4d99-a8d4-44ffb6773836",
+     "route": "/workorders/acc3d549-578b-4d99-a8d4-44ffb6773836",
+     "takenAt": "2026-12-21T15:47:56.556Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S12": {
+   "tmsCaseId": 10007426,
+   "title": "Deleting a release-day PO with a part-sale line returns nothing to Tasks",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:38:48.905Z",
+   "records": {
+    "partSaleId": "7c794f13-6b10-4bf5-a7b6-c0c8fc387e80",
+    "partSaleNumber": "P2-3106",
+    "customer": "PR-S15-S12 Customer",
+    "part": {
+     "pn": "PR-S15-S12-A",
+     "qty": 2,
+     "cost": 10,
+     "vendor": "PR-S15-S12 Vendor",
+     "prid": "f666809f-9421-48ff-9d46-49a86abf4e31",
+     "orderId": "b01bfdf6-68da-46a1-bdd8-d79ade3c3f86",
+     "status": "waiting_to_receive"
+    },
+    "poNumber": "P-3106"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S12/01-po-detail.png",
+     "what": "Purchase order detail page of b01bfdf6-68da-46a1-bdd8-d79ade3c3f86",
+     "route": "/order/b01bfdf6-68da-46a1-bdd8-d79ade3c3f86",
+     "takenAt": "2026-12-21T15:48:03.807Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number P2-3106 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Part"
+    },
+    {
+     "file": "PR-S15-S12/02-part-sale.png",
+     "what": "Part sale page",
+     "route": "/parts/part-sale/7c794f13-6b10-4bf5-a7b6-c0c8fc387e80",
+     "takenAt": "2026-12-21T15:48:11.353Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Parts (1) Notes Stats Finance more_vert Add Part more_vert Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions AS $"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S13": {
+   "tmsCaseId": 10007427,
+   "title": "Deleting a release-day PO with a inventory line returns nothing to Tasks",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:23:58.966Z",
+   "records": {
+    "orderId": "89015fb3-1ca6-4dc2-a27f-652f92247eda",
+    "poNumber": "I-1684"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S13/01-po-detail.png",
+     "what": "Purchase order detail page of 89015fb3-1ca6-4dc2-a27f-652f92247eda",
+     "route": "/order/89015fb3-1ca6-4dc2-a27f-652f92247eda",
+     "takenAt": "2026-12-21T15:48:18.332Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1684 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST Receive more_vert Remaining Parts Received Parts Ad"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S14": {
+   "tmsCaseId": 10007428,
+   "title": "Cancel on the Delete PO confirmation keeps a release-day PO",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:00.277Z",
+   "records": {
+    "orderId": "24eec76f-05da-4cc6-a5df-d07064a9a2e2",
+    "poNumber": "I-1685",
+    "vendorInvoice": "PR-S15-S14-INV"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S14/01-po-detail.png",
+     "what": "Purchase order detail page of 24eec76f-05da-4cc6-a5df-d07064a9a2e2",
+     "route": "/order/24eec76f-05da-4cc6-a5df-d07064a9a2e2",
+     "takenAt": "2026-12-21T15:48:25.569Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details I2-1685 Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note ZZAUTOTEST Receive more_vert Remaining Parts Received Parts Ad"
+    },
+    {
+     "file": "PR-S15-S14/02-vendor-invoices-PR-S15-S14-INV.png",
+     "what": "Vendor Invoices list (search PR-S15-S14-INV)",
+     "route": "/parts/deliveries?search=PR-S15-S14-INV",
+     "takenAt": "2026-12-21T15:48:32.671Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S15": {
+   "tmsCaseId": 10007429,
+   "title": "A legacy multi-vendor PO keeps its identity when one vendor is received",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:06.862Z",
+   "records": {
+    "workOrderId": "03aa8190-d398-4004-b3e3-47ca9733cca7",
+    "workOrderNumber": "S2-48308",
+    "customer": "PR-S15-S15 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S15-A",
+      "pn": "PR-S15-S15-A",
+      "qty": 1,
+      "cost": 30,
+      "vendor": "PR-S15-S15 Napa",
+      "prid": "bd2ab531-1dfc-49ae-90d2-90451e424cfb",
+      "orderId": "04b3a5d4-c802-4ce7-8127-d16e7a11a86f",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "002d8ca4-8f11-4a59-bf23-48e86aef6b6b"
+     },
+     {
+      "desc": "PR-S15-S15-B",
+      "pn": "PR-S15-S15-B",
+      "qty": 2,
+      "cost": 20,
+      "vendor": "PR-S15-S15 Parts Co",
+      "prid": "8e27a2ca-47c5-45d2-8f14-6aadef7ce3fc",
+      "orderId": "04b3a5d4-c802-4ce7-8127-d16e7a11a86f",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "002d8ca4-8f11-4a59-bf23-48e86aef6b6b"
+     }
+    ],
+    "lines": {
+     "authorized": "002d8ca4-8f11-4a59-bf23-48e86aef6b6b"
+    },
+    "poNumber": "S-48308",
+    "samePO": true
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S15/01-po-detail.png",
+     "what": "Purchase order detail page of 04b3a5d4-c802-4ce7-8127-d16e7a11a86f",
+     "route": "/order/04b3a5d4-c802-4ce7-8127-d16e7a11a86f",
+     "takenAt": "2026-12-21T15:48:39.855Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48308 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S15/02-work-order.png",
+     "what": "Work order page of 03aa8190-d398-4004-b3e3-47ca9733cca7",
+     "route": "/workorders/03aa8190-d398-4004-b3e3-47ca9733cca7",
+     "takenAt": "2026-12-21T15:48:46.841Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (2) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S16": {
+   "tmsCaseId": 10007430,
+   "title": "A completed PO from before release keeps its number and vendor invoice",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:16.994Z",
+   "records": {
+    "orderId": "8d67674c-8745-430c-b1c6-66360447b92a",
+    "vendorInvoice": "PR-S15-S16-INV"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S16/01-po-detail.png",
+     "what": "Purchase order detail page of 8d67674c-8745-430c-b1c6-66360447b92a",
+     "route": "/order/8d67674c-8745-430c-b1c6-66360447b92a",
+     "takenAt": "2026-12-21T15:48:53.775Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PR-S15-S16-INV Invoice date Today Due date Jan 20, 2027 Vendor PR-S15-S16 Vendor Delivery Details I-1686 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S15-S16/02-vendor-invoices-PR-S15-S16-INV.png",
+     "what": "Vendor Invoices list (search PR-S15-S16-INV)",
+     "route": "/parts/deliveries?search=PR-S15-S16-INV",
+     "takenAt": "2026-12-21T15:49:00.991Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S15-S17": {
+   "tmsCaseId": 10007431,
+   "title": "New purchases go on the most recent PO of a work order with several",
+   "status": "BLOCKED",
+   "reason": "Today's staging puts every ordered part of a work order on the one open PO of that work order: ordering PR-S15-S17-B (21 Dec 2026) landed on the older PO S-48309, so a work order with two open POs for the same vendor cannot be made before deployment. Records kept: WO S2-48309 with PO S-48309 holding A and B. Possible way round (for the QA lead): receive A in full first so the PO closes, then order B onto a new PO; that makes the older PO received, not ordered.",
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:22.976Z",
+   "records": {
+    "workOrderId": "8cf9e26d-3ce1-49b9-80a2-735c574a906c",
+    "workOrderNumber": "S2-48309",
+    "customer": "PR-S15-S17 Customer",
+    "parts": [
+     {
+      "desc": "PR-S15-S17-A",
+      "pn": "PR-S15-S17-A",
+      "qty": 1,
+      "cost": 30,
+      "vendor": "PR-S15-S17 Vendor",
+      "prid": "f67a7fe0-edcb-4121-bba0-652df28193e8",
+      "orderId": "65dcfbbf-511f-461b-8a7f-77d234f00394",
+      "status": "waiting_to_receive",
+      "line": "authorized",
+      "lineId": "30b49e88-73c8-4f48-8f8b-9785ecf5286e"
+     },
+     {
+      "desc": "PR-S15-S17-B",
+      "pn": "PR-S15-S17-B",
+      "prid": "dfb5ca5f-0f2a-4c7e-8890-67845a07e05d"
+     }
+    ],
+    "lines": {
+     "authorized": "30b49e88-73c8-4f48-8f8b-9785ecf5286e"
+    },
+    "secondPO": {
+     "status": 400,
+     "resp": "{\"errors\":[{\"error\":\"Part request does not exist.\"}]}"
+    },
+    "olderPO": "S-48309"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S15-S17/01-po-detail.png",
+     "what": "Purchase order detail page of 65dcfbbf-511f-461b-8a7f-77d234f00394",
+     "route": "/order/65dcfbbf-511f-461b-8a7f-77d234f00394",
+     "takenAt": "2026-12-21T15:49:08.268Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Purchase Order Details Work Order Number S2-48309 open_in_new Date Ordered Dec 21, 2026 Ordered By Admin Shopview Note edit_note Receive more_vert Remaining Par"
+    },
+    {
+     "file": "PR-S15-S17/02-work-order.png",
+     "what": "Work order page of 8cf9e26d-3ce1-49b9-80a2-735c574a906c",
+     "route": "/workorders/8cf9e26d-3ce1-49b9-80a2-735c574a906c",
+     "takenAt": "2026-12-21T15:49:15.932Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Lines (1) Parts (2) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S17-18": {
+   "tmsCaseId": 10007486,
+   "title": "Vendor invoice sent to QuickBooks before release is unchanged after release",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:29.976Z",
+   "records": {
+    "orderId": "6a7264bc-5dfd-4325-97e9-f77aadf3ba4a",
+    "vendorInvoice": "PRS17-18-LEGACY"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S17-18/01-po-detail.png",
+     "what": "Purchase order detail page of 6a7264bc-5dfd-4325-97e9-f77aadf3ba4a",
+     "route": "/order/6a7264bc-5dfd-4325-97e9-f77aadf3ba4a",
+     "takenAt": "2026-12-21T15:49:23.233Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PRS17-18-LEGACY Invoice date Today Due date Jan 20, 2027 Vendor PR-S17-18 Vendor Delivery Details I-1687 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S17-18/02-vendor-invoices-PRS17-18-LEGACY.png",
+     "what": "Vendor Invoices list (search PRS17-18-LEGACY)",
+     "route": "/parts/deliveries?search=PRS17-18-LEGACY",
+     "takenAt": "2026-12-21T15:49:30.203Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S17-19": {
+   "tmsCaseId": 10007487,
+   "title": "A credit on a vendor invoice from before release leaves its bill as it was",
+   "status": "DONE",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": "2026-12-21T15:24:37.426Z",
+   "records": {
+    "orderId": "77cbe38b-5c54-4a88-9aad-2da492dc30fc",
+    "vendorInvoice": "PRS17-19-LEGACY"
+   },
+   "screenshots": [
+    {
+     "file": "PR-S17-19/01-po-detail.png",
+     "what": "Purchase order detail page of 77cbe38b-5c54-4a88-9aad-2da492dc30fc",
+     "route": "/order/77cbe38b-5c54-4a88-9aad-2da492dc30fc",
+     "takenAt": "2026-12-21T15:49:37.403Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoice edit_note PRS17-19-LEGACY Invoice date Today Due date Jan 20, 2027 Vendor PR-S17-19 Vendor Delivery Details I-1688 Date received Today Ordered by"
+    },
+    {
+     "file": "PR-S17-19/02-vendor-invoices-PRS17-19-LEGACY.png",
+     "what": "Vendor Invoices list (search PRS17-19-LEGACY)",
+     "route": "/parts/deliveries?search=PRS17-19-LEGACY",
+     "takenAt": "2026-12-21T15:49:44.641Z",
+     "version": "v26.50.3-f7114a1",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_"
+    }
+   ],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-S18-26": {
+   "tmsCaseId": 10007518,
+   "title": "Accounting Hub bills from before release are unchanged after release",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-002": {
+   "tmsCaseId": 10007535,
+   "title": "Inventory Under-supplied filter lists the same parts as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-003-2": {
+   "tmsCaseId": 10007537,
+   "title": "Part History page keeps the same layout and entry names",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-008": {
+   "tmsCaseId": 10007546,
+   "title": "PO numbers given before the deployment stay the same after it",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-009": {
+   "tmsCaseId": 10007548,
+   "title": "Inventory PO numbers keep their own series at each location",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-009-2": {
+   "tmsCaseId": 10007549,
+   "title": "Inventory PO numbers keep their own series at the second location",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-014-3": {
+   "tmsCaseId": 10007557,
+   "title": "Without Order parts the work-order Order control stays as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-015": {
+   "tmsCaseId": 10007558,
+   "title": "Ordering a part on an unapproved line is refused as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-016": {
+   "tmsCaseId": 10007559,
+   "title": "Turning on Order parts in a role still turns on See Financial Data",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-017-2": {
+   "tmsCaseId": 10007561,
+   "title": "A work order with received parts still cannot be deleted",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-021": {
+   "tmsCaseId": 10007568,
+   "title": "An invoiced work order's part quantity still cannot be changed",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-022": {
+   "tmsCaseId": 10007569,
+   "title": "Returns tab and Create Return page keep their layout and fields",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-022-2": {
+   "tmsCaseId": 10007570,
+   "title": "Credits tab and Create Credit page keep their layout and fields",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-035": {
+   "tmsCaseId": 10007581,
+   "title": "A PO line can still be ordered with a decimal quantity",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-035-2": {
+   "tmsCaseId": 10007582,
+   "title": "A decimal quantity can still be received and shows on the vendor invoice",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-036": {
+   "tmsCaseId": 10007583,
+   "title": "PO and receipt dates still follow the location's time zone",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-037": {
+   "tmsCaseId": 10007584,
+   "title": "A PO cost of 1,000 or more keeps its comma grouping",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-038": {
+   "tmsCaseId": 10007585,
+   "title": "A work-order part with a $0.00 sell price can still be received",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-040-3": {
+   "tmsCaseId": 10007588,
+   "title": "With Require Receiving off the Receive control stays as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-041-3": {
+   "tmsCaseId": 10007591,
+   "title": "With Require Receiving off completion works as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-041-4": {
+   "tmsCaseId": 10007592,
+   "title": "With Require Receiving on invoicing waits for the receipt as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-049": {
+   "tmsCaseId": 10007599,
+   "title": "Vendor invoices saved before the deployment under one number stay separate",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-049-2": {
+   "tmsCaseId": 10007600,
+   "title": "Editing an older shared-number vendor invoice without changing its number saves",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-049-3": {
+   "tmsCaseId": 10007601,
+   "title": "Older vendor invoices with -1 and -2 numbers keep their numbers and export rows",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-052": {
+   "tmsCaseId": 10007604,
+   "title": "The Vendors page and New Vendor keep their layout and fields",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-054-3": {
+   "tmsCaseId": 10007607,
+   "title": "Waiting On Parts column defaults stay as before in both views",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-056": {
+   "tmsCaseId": 10007609,
+   "title": "Vendor Invoices list keeps its Work Order column and other columns",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-062": {
+   "tmsCaseId": 10007617,
+   "title": "Received By shows N/A when no receiver is recorded",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-063": {
+   "tmsCaseId": 10007618,
+   "title": "Inventory Value and Vendor Bill Export keep their layouts",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-067-2": {
+   "tmsCaseId": 10007630,
+   "title": "A number matching an inactive part shows the same inactive message",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-068": {
+   "tmsCaseId": 10007631,
+   "title": "The Purchase Orders list keeps its columns",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-074": {
+   "tmsCaseId": 10007637,
+   "title": "The Purchase Orders list still opens newest first",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-074-2": {
+   "tmsCaseId": 10007638,
+   "title": "The Purchase Orders search still matches note and ordered-by",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-074-3": {
+   "tmsCaseId": 10007639,
+   "title": "The Purchase Orders search still matches status, date and total",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-075": {
+   "tmsCaseId": 10007640,
+   "title": "The Work Order Audit Log is unchanged",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-081": {
+   "tmsCaseId": 10007645,
+   "title": "With bookkeeping off nothing is sent to QuickBooks",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-083": {
+   "tmsCaseId": 10007646,
+   "title": "A pre-release PO still missing a vendor is not exported",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-085": {
+   "tmsCaseId": 10007649,
+   "title": "Global search still finds a PO by vendor and part number",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-085-2": {
+   "tmsCaseId": 10007650,
+   "title": "Global search still finds a PO by part name and ordered-by name",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-087": {
+   "tmsCaseId": 10007651,
+   "title": "Receiving more than ordered still raises the PO quantity and total",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-088": {
+   "tmsCaseId": 10007652,
+   "title": "Purchase Orders and Vendor Invoices show only this location's records",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-089-2": {
+   "tmsCaseId": 10007654,
+   "title": "The three Parts switches keep their descriptions",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-090": {
+   "tmsCaseId": 10007655,
+   "title": "A received part with no part number creates no inventory item",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-093": {
+   "tmsCaseId": 10007667,
+   "title": "The message when a waiting part blocks completion reads as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-094": {
+   "tmsCaseId": 10007668,
+   "title": "An In Stock part counts in the line total only after Pick",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-095": {
+   "tmsCaseId": 10007669,
+   "title": "A received vendor part and a picked stock part show the same status as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-096": {
+   "tmsCaseId": 10007670,
+   "title": "Create Return with a restocking fee totals the same as before",
+   "status": "PENDING",
+   "reason": null,
+   "user": "Admin Shopview (DEV quick-login Admin)",
+   "tester": null,
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "recordsSeededAt": null,
+   "records": null,
+   "screenshots": [],
+   "notes": null,
+   "settingsChanged": [],
+   "futureDate": null
+  }
+ }
+}
