@@ -2982,26 +2982,150 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "From the Purchase Orders list only Create & Edit can set a missing vendor",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Have a vendor created for this test, \"PR-S6-37 Napa\".",
+   "Have a work order created for this test, by a user with full rights, whose PO holds part \"PR-S6-37 Hose\" (quantity 1, cost $15.00, no vendor) and part \"PR-S6-37 Belt\" (quantity 1, cost $12.00, vendor \"PR-S6-37 Napa\"), both approved by the customer."
+  ],
+  "steps": [
+   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Receive\" on the row of the work order's PO.",
+   "Tick \"PR-S6-37 Hose\".",
+   "Tick \"PR-S6-37 Belt\".",
+   "Type \"PR-S6-37-86\" in \"Vendor Invoice #\".",
+   "Click the save button."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The receive window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"PR-S6-37 Hose\" line reads \"Needs Vendor and order management › Create & Edit to set the vendor.\" and has no \"Assign Vendor\" button."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S6-37 Belt\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-37-86\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S6-37 Belt\" is received and \"PR-S6-37 Hose\" is still waiting to be received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "refs": "SV-13719 (S6-R2)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R2"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S6-38",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "In the Complete work order wizard only Create & Edit can set a missing vendor",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+   "Have a work order created for this test, by a user with full rights, with one line completed by the technician, holding part \"PR-S6-38 Hose\" (quantity 1, cost $15.00, no vendor), approved by the customer and not received."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Click \"Complete\".",
+   "Click \"Receive\" in the receive step.",
+   "Click \"Cancel\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"PR-S6-38 Hose\" shows waiting to be received."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Complete work order wizard opens at its receive step."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Receive Parts\" window opens with \"PR-S6-38 Hose\" ticked.",
+     "The \"PR-S6-38 Hose\" line reads \"Needs Vendor and order management › Create & Edit to set the vendor.\" and has no \"Assign Vendor\" button."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The window closes and the wizard shows again with \"PR-S6-38 Hose\" still waiting."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "refs": "SV-13719 (S6-R2 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R2",
+   "S6-R25"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S6-39",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receiving puts inventory parts in the default bin once",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-37 Napa\".",
-   "Have an inventory part \"PR-S6-37 Filter\" whose default bin is \"PR-S6-37 Bin A\" with 2 units, and a second bin \"PR-S6-37 Bin B\" with 0 units, at this location.",
-   "Have an inventory part \"PR-S6-37 New Gasket\" with no bin chosen and 0 units.",
-   "Have a work order created for this test with part \"PR-S6-37 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-37 Napa\"), ordered and not received.",
-   "Have an inventory PO for \"PR-S6-37 Napa\" holding \"PR-S6-37 Filter\" (quantity 5, cost $10.00) and \"PR-S6-37 New Gasket\" (quantity 3, cost $4.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-39 Napa\".",
+   "Have an inventory part \"PR-S6-39 Filter\" whose default bin is \"PR-S6-39 Bin A\" with 2 units, and a second bin \"PR-S6-39 Bin B\" with 0 units, at this location.",
+   "Have an inventory part \"PR-S6-39 New Gasket\" with no bin chosen and 0 units.",
+   "Have a work order created for this test with part \"PR-S6-39 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-39 Napa\"), ordered and not received.",
+   "Have an inventory PO for \"PR-S6-39 Napa\" holding \"PR-S6-39 Filter\" (quantity 5, cost $10.00) and \"PR-S6-39 New Gasket\" (quantity 3, cost $4.00), placed and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-37 Radiator\".",
-   "Tick \"PR-S6-37 Filter\".",
-   "Tick \"PR-S6-37 New Gasket\".",
+   "Tick \"PR-S6-39 Radiator\".",
+   "Tick \"PR-S6-39 Filter\".",
+   "Tick \"PR-S6-39 New Gasket\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-37-04\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-39-04\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (3)\".",
    "Open \"Inventory\".",
-   "Type \"PR-S6-37\" in \"Search\"."
+   "Type \"PR-S6-39\" in \"Search\"."
   ],
   "expected": [
    {
@@ -3013,38 +3137,38 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-37 Radiator\", \"PR-S6-37 Filter\" and \"PR-S6-37 New Gasket\" are listed."
+     "\"PR-S6-39 Radiator\", \"PR-S6-39 Filter\" and \"PR-S6-39 New Gasket\" are listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-37 Radiator\" is ticked."
+     "\"PR-S6-39 Radiator\" is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-37 Filter\" is ticked."
+     "\"PR-S6-39 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-37 New Gasket\" is ticked."
+     "\"PR-S6-39 New Gasket\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
      "Each line shows its destination and PO under its description and the quantity being received (1, 5 and 3).",
-     "\"PR-S6-37 Filter\" has a bin choice reading \"PR-S6-37 Bin A\"; \"PR-S6-37 Radiator\" has no bin choice."
+     "\"PR-S6-39 Filter\" has a bin choice reading \"PR-S6-39 Bin A\"; \"PR-S6-39 Radiator\" has no bin choice."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-37-04\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-39-04\"."
     ]
    },
    {
@@ -3062,9 +3186,9 @@
    {
     "step": 10,
     "results": [
-     "\"PR-S6-37 Filter\" shows 7 units (2 + 5), all added to \"PR-S6-37 Bin A\", and \"PR-S6-37 Bin B\" still has 0.",
-     "\"PR-S6-37 New Gasket\" shows 3 units in the location's default storage bin.",
-     "\"PR-S6-37 Radiator\" is not in Inventory, while \"PR-S6-37 Filter\" is."
+     "\"PR-S6-39 Filter\" shows 7 units (2 + 5), all added to \"PR-S6-39 Bin A\", and \"PR-S6-39 Bin B\" still has 0.",
+     "\"PR-S6-39 New Gasket\" shows 3 units in the location's default storage bin.",
+     "\"PR-S6-39 Radiator\" is not in Inventory, while \"PR-S6-39 Filter\" is."
     ]
    }
   ],
@@ -3081,29 +3205,29 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-38",
+  "key": "PR-S6-40",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A part with two bins lets staff choose the bin on Receive Parts",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-38 Napa\".",
-   "Have an inventory part \"PR-S6-38 Filter\" whose default bin is \"PR-S6-38 Bin A\" with 0 units, and a second bin \"PR-S6-38 Bin B\" with 0 units, at this location.",
-   "Have two inventory POs for \"PR-S6-38 Napa\", each holding \"PR-S6-38 Filter\" (quantity 4, cost $10.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-40 Napa\".",
+   "Have an inventory part \"PR-S6-40 Filter\" whose default bin is \"PR-S6-40 Bin A\" with 0 units, and a second bin \"PR-S6-40 Bin B\" with 0 units, at this location.",
+   "Have two inventory POs for \"PR-S6-40 Napa\", each holding \"PR-S6-40 Filter\" (quantity 4, cost $10.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
-   "Open the first PO holding \"PR-S6-38 Filter\".",
+   "Open the first PO holding \"PR-S6-40 Filter\".",
    "Click \"Receive\".",
-   "Choose \"PR-S6-38 Bin B\" as the bin.",
-   "Type \"PR-S6-38-05\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-40 Bin B\" as the bin.",
+   "Type \"PR-S6-40-05\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open \"Parts\" and then \"Purchase Orders\".",
-   "Tick the second PO holding \"PR-S6-38 Filter\".",
+   "Tick the second PO holding \"PR-S6-40 Filter\".",
    "Click \"Receive Selected\".",
    "Open \"Inventory\".",
-   "Type \"PR-S6-38 Filter\" in \"Search\"."
+   "Type \"PR-S6-40 Filter\" in \"Search\"."
   ],
   "expected": [
    {
@@ -3121,19 +3245,19 @@
    {
     "step": 3,
     "results": [
-     "The \"PR-S6-38 Filter\" line has a bin choice reading \"PR-S6-38 Bin A\"."
+     "The \"PR-S6-40 Filter\" line has a bin choice reading \"PR-S6-40 Bin A\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The bin choice reads \"PR-S6-38 Bin B\"."
+     "The bin choice reads \"PR-S6-40 Bin B\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-38-05\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-40-05\"."
     ]
    },
    {
@@ -3157,7 +3281,7 @@
    {
     "step": 9,
     "results": [
-     "The bulk receive page shows \"PR-S6-38 Filter\" with no bin choice, while its quantity and cost show."
+     "The bulk receive page shows \"PR-S6-40 Filter\" with no bin choice, while its quantity and cost show."
     ]
    },
    {
@@ -3169,7 +3293,7 @@
    {
     "step": 11,
     "results": [
-     "\"PR-S6-38 Bin B\" holds 4 units from the first receipt and \"PR-S6-38 Bin A\" holds 0."
+     "\"PR-S6-40 Bin B\" holds 4 units from the first receipt and \"PR-S6-40 Bin A\" holds 0."
     ]
    }
   ],
@@ -3184,16 +3308,16 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-39",
+  "key": "PR-S6-41",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Purchase Orders search finds a PO by part number however it is typed",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-39 Napa\".",
-   "Have an inventory PO for \"PR-S6-39 Napa\" holding part \"OF51\" with description \"PR-S6-39 Oil Filter\" (quantity 1, cost $10.00), placed and not received.",
-   "Have an inventory PO for \"PR-S6-39 Napa\" holding part \"332.34\" with description \"PR-S6-39 Seal A\" (quantity 1, cost $3.00) and another holding part \"33234\" with description \"PR-S6-39 Seal B\" (quantity 1, cost $3.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-41 Napa\".",
+   "Have an inventory PO for \"PR-S6-41 Napa\" holding part \"OF51\" with description \"PR-S6-41 Oil Filter\" (quantity 1, cost $10.00), placed and not received.",
+   "Have an inventory PO for \"PR-S6-41 Napa\" holding part \"332.34\" with description \"PR-S6-41 Seal A\" (quantity 1, cost $3.00) and another holding part \"33234\" with description \"PR-S6-41 Seal B\" (quantity 1, cost $3.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -3202,7 +3326,7 @@
    "Replace the search with \"OF*51\".",
    "Replace the search with \"332.34\".",
    "Replace the search with \"33234\".",
-   "Replace the search with \"PR-S6-39 Napa\"."
+   "Replace the search with \"PR-S6-41 Napa\"."
   ],
   "expected": [
    {
@@ -3244,7 +3368,7 @@
    {
     "step": 7,
     "results": [
-     "The POs of \"PR-S6-39 Napa\" are listed."
+     "The POs of \"PR-S6-41 Napa\" are listed."
     ]
    }
   ],
@@ -3259,28 +3383,28 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-40",
+  "key": "PR-S6-42",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A part matching two POs must be picked before saving",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-40 Napa\".",
-   "Have an inventory PO for \"PR-S6-40 Napa\" holding part \"PR-S6-40 Filter\" (quantity 1, cost $10.00), placed and not received.",
-   "Have a work order created for this test with part \"PR-S6-40 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-40 Napa\"), ordered and not received.",
-   "Have an open part sale created for this test with part \"PR-S6-40 Filter\" requested and not yet ordered."
+   "Have a vendor created for this test, \"PR-S6-42 Napa\".",
+   "Have an inventory PO for \"PR-S6-42 Napa\" holding part \"PR-S6-42 Filter\" (quantity 1, cost $10.00), placed and not received.",
+   "Have a work order created for this test with part \"PR-S6-42 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-42 Napa\"), ordered and not received.",
+   "Have an open part sale created for this test with part \"PR-S6-42 Filter\" requested and not yet ordered."
   ],
   "steps": [
-   "Search for part \"PR-S6-40 Filter\" where the product owner says supplier documents are matched.",
-   "Choose to receive \"PR-S6-40 Filter\" without picking which of the matches it is.",
-   "Pick the work order's \"PR-S6-40 Filter\"."
+   "Search for part \"PR-S6-42 Filter\" where the product owner says supplier documents are matched.",
+   "Choose to receive \"PR-S6-42 Filter\" without picking which of the matches it is.",
+   "Pick the work order's \"PR-S6-42 Filter\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The suggestions list the two ordered \"PR-S6-40 Filter\" lines first, then the requested \"PR-S6-40 Filter\" on the part sale."
+     "The suggestions list the two ordered \"PR-S6-42 Filter\" lines first, then the requested \"PR-S6-42 Filter\" on the part sale."
     ]
    },
    {
@@ -3308,25 +3432,25 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-41",
+  "key": "PR-S6-43",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A retired part on an order line can still be received",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-41 Napa\".",
-   "Have an inventory part \"PR-S6-41 Old Filter\", on an inventory PO for \"PR-S6-41 Napa\" (quantity 1, cost $10.00), placed and not received.",
-   "After the PO was placed, \"PR-S6-41 Old Filter\" was retired in Inventory."
+   "Have a vendor created for this test, \"PR-S6-43 Napa\".",
+   "Have an inventory part \"PR-S6-43 Old Filter\", on an inventory PO for \"PR-S6-43 Napa\" (quantity 1, cost $10.00), placed and not received.",
+   "After the PO was placed, \"PR-S6-43 Old Filter\" was retired in Inventory."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
-   "Type \"PR-S6-41-07\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-43-07\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open \"Inventory\".",
-   "Type \"PR-S6-41 Old Filter\" in \"Search\"."
+   "Type \"PR-S6-43 Old Filter\" in \"Search\"."
   ],
   "expected": [
    {
@@ -3338,25 +3462,25 @@
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-41 Old Filter\" with 1 remaining."
+     "PO detail shows \"PR-S6-43 Old Filter\" with 1 remaining."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-41 Old Filter\" is listed and ticked."
+     "\"PR-S6-43 Old Filter\" is listed and ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-41-07\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-43-07\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "PO detail shows \"PR-S6-41 Old Filter\" received."
+     "PO detail shows \"PR-S6-43 Old Filter\" received."
     ]
    },
    {
@@ -3368,7 +3492,7 @@
    {
     "step": 7,
     "results": [
-     "There is one \"PR-S6-41 Old Filter\" and it is still retired; no second copy of the part was created."
+     "There is one \"PR-S6-43 Old Filter\" and it is still retired; no second copy of the part was created."
     ]
    }
   ],
@@ -3383,7 +3507,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-42",
+  "key": "PR-S6-44",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -3391,20 +3515,20 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-42 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with part \"PR-S6-42 Filter\" (quantity 4, cost $10.00, vendor \"PR-S6-42 Napa\"), ordered and not received."
+   "Have a vendor created for this test, \"PR-S6-44 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with part \"PR-S6-44 Filter\" (quantity 4, cost $10.00, vendor \"PR-S6-44 Napa\"), ordered and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-42 Filter\".",
+   "Tick \"PR-S6-44 Filter\".",
    "Click \"Receive\".",
    "Change \"Qty Received\" to 3.",
-   "Type \"PR-S6-42-88300\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-44-88300\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Tick \"PR-S6-42 Filter\".",
+   "Tick \"PR-S6-44 Filter\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-42-88301\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-44-88301\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\"."
   ],
   "expected": [
@@ -3417,13 +3541,13 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-42 Filter\" is listed."
+     "\"PR-S6-44 Filter\" is listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-42 Filter\" is ticked."
+     "\"PR-S6-44 Filter\" is ticked."
     ]
    },
    {
@@ -3441,19 +3565,19 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-42-88300\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-44-88300\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tasks shows \"PR-S6-42 Filter\" still listed with \"1 remaining\"."
+     "Tasks shows \"PR-S6-44 Filter\" still listed with \"1 remaining\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-S6-42 Filter\" is ticked."
+     "\"PR-S6-44 Filter\" is ticked."
     ]
    },
    {
@@ -3465,14 +3589,14 @@
    {
     "step": 10,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-42-88301\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-44-88301\"."
     ]
    },
    {
     "step": 11,
     "results": [
-     "\"PR-S6-42 Filter\" is no longer listed on the \"Receive\" tab.",
-     "The work order shows \"PR-S6-42 Filter\" with 4 received."
+     "\"PR-S6-44 Filter\" is no longer listed on the \"Receive\" tab.",
+     "The work order shows \"PR-S6-44 Filter\" with 4 received."
     ]
    }
   ],
@@ -3488,22 +3612,22 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-43",
+  "key": "PR-S6-45",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receiving more than is on the order asks first and keeps the original quantity",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-43 Napa\".",
-   "Have an inventory PO for \"PR-S6-43 Napa\" holding part \"PR-S6-43 Filter\" ordered at quantity 3, cost $10.00, placed; 1 was already received on vendor invoice \"PR-S6-43-90\"."
+   "Have a vendor created for this test, \"PR-S6-45 Napa\".",
+   "Have an inventory PO for \"PR-S6-45 Napa\" holding part \"PR-S6-45 Filter\" ordered at quantity 3, cost $10.00, placed; 1 was already received on vendor invoice \"PR-S6-45-90\"."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
    "Change \"Qty Received\" to 3.",
-   "Type \"PR-S6-43-91\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-45-91\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Confirm the quantity in the confirmation.",
    "Open the PO's History."
@@ -3518,7 +3642,7 @@
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-43 Filter\" with 2 remaining and 1 received."
+     "PO detail shows \"PR-S6-45 Filter\" with 2 remaining and 1 received."
     ]
    },
    {
@@ -3536,7 +3660,7 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-43-91\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-45-91\"."
     ]
    },
    {
@@ -3548,13 +3672,13 @@
    {
     "step": 7,
     "results": [
-     "The receipt is saved and PO detail shows \"PR-S6-43 Filter\" with 4 received (1 + 3)."
+     "The receipt is saved and PO detail shows \"PR-S6-45 Filter\" with 4 received (1 + 3)."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The History still shows \"PR-S6-43 Filter\" ordered at quantity 3."
+     "The History still shows \"PR-S6-45 Filter\" ordered at quantity 3."
     ]
    }
   ],
@@ -3569,7 +3693,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-44",
+  "key": "PR-S6-46",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -3577,35 +3701,35 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-44 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with part \"PR-S6-44 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-44 Napa\"), already received on vendor invoice \"PR-S6-44-1\" this morning.",
-   "Later, part \"PR-S6-44 Hose\" (quantity 1, cost $50.00, vendor \"PR-S6-44 Napa\") was added to the same work order and ordered on its PO."
+   "Have a vendor created for this test, \"PR-S6-46 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with part \"PR-S6-46 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-46 Napa\"), already received on vendor invoice \"PR-S6-46-1\" this morning.",
+   "Later, part \"PR-S6-46 Hose\" (quantity 1, cost $50.00, vendor \"PR-S6-46 Napa\") was added to the same work order and ordered on its PO."
   ],
   "steps": [
    "Open the work order.",
-   "Click \"Receive\" on \"PR-S6-44 Hose\".",
-   "Type \"PR-S6-44-2\" in \"Vendor Invoice #\".",
+   "Click \"Receive\" on \"PR-S6-46 Hose\".",
+   "Type \"PR-S6-46-2\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-44-1\" in the search box."
+   "Type \"PR-S6-46-1\" in the search box."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "\"PR-S6-44 Radiator\" shows received and \"PR-S6-44 Hose\" shows waiting to be received."
+     "\"PR-S6-46 Radiator\" shows received and \"PR-S6-46 Hose\" shows waiting to be received."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"Receive Parts\" window lists \"PR-S6-44 Hose\" ticked; \"PR-S6-44 Radiator\" is not listed, while \"PR-S6-44 Hose\" is."
+     "The \"Receive Parts\" window lists \"PR-S6-46 Hose\" ticked; \"PR-S6-46 Radiator\" is not listed, while \"PR-S6-46 Hose\" is."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-44-2\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-46-2\"."
     ]
    },
    {
@@ -3623,7 +3747,7 @@
    {
     "step": 6,
     "results": [
-     "Vendor invoice \"PR-S6-44-1\" still holds only \"PR-S6-44 Radiator\", total $400.00, unchanged."
+     "Vendor invoice \"PR-S6-46-1\" still holds only \"PR-S6-46 Radiator\", total $400.00, unchanged."
     ]
    }
   ],
@@ -3639,22 +3763,22 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-45",
+  "key": "PR-S6-47",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Line totals round to the cent and Total adds tax, freight and charges",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-45 Napa\", with tax rate 0%.",
-   "Have an inventory PO for \"PR-S6-45 Napa\" holding \"PR-S6-45 Washer\" (quantity 7, cost $1.00) and \"PR-S6-45 Clip\" (quantity 1, cost $1.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-47 Napa\", with tax rate 0%.",
+   "Have an inventory PO for \"PR-S6-47 Napa\" holding \"PR-S6-47 Washer\" (quantity 7, cost $1.00) and \"PR-S6-47 Clip\" (quantity 1, cost $1.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
-   "Change the cost of \"PR-S6-45 Washer\" to 1.23456.",
-   "Change the cost of \"PR-S6-45 Clip\" to 1.005.",
+   "Change the cost of \"PR-S6-47 Washer\" to 1.23456.",
+   "Change the cost of \"PR-S6-47 Clip\" to 1.005.",
    "Change \"Tax\" to 0.50.",
    "Click \"+ Vendor charge\".",
    "Type 2.00 as the vendor charge amount.",
@@ -3747,21 +3871,21 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-46",
+  "key": "PR-S6-48",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Five decimal unit costs show all five digits on Receive Parts",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-46 Napa\".",
-   "Have an inventory PO for \"PR-S6-46 Napa\" holding \"PR-S6-46 Washer\" (quantity 1, cost $1.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-48 Napa\".",
+   "Have an inventory PO for \"PR-S6-48 Napa\" holding \"PR-S6-48 Washer\" (quantity 1, cost $1.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
-   "Change the cost of \"PR-S6-46 Washer\" to 2.",
+   "Change the cost of \"PR-S6-48 Washer\" to 2.",
    "Change the cost to 1234.5."
   ],
   "expected": [
@@ -3809,22 +3933,22 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-47",
+  "key": "PR-S6-49",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A five decimal cost reads the same after the receipt is reopened",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-47 Napa\".",
-   "Have an inventory PO for \"PR-S6-47 Napa\" holding \"PR-S6-47 Washer\" (quantity 7, cost $1.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-49 Napa\".",
+   "Have an inventory PO for \"PR-S6-49 Napa\" holding \"PR-S6-49 Washer\" (quantity 7, cost $1.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
-   "Change the cost of \"PR-S6-47 Washer\" to 1.23456.",
-   "Type \"PR-S6-47-22\" in \"Vendor Invoice #\".",
+   "Change the cost of \"PR-S6-49 Washer\" to 1.23456.",
+   "Type \"PR-S6-49-22\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Reopen the saved receipt where the product owner says it is reopened."
   ],
@@ -3856,7 +3980,7 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-47-22\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-49-22\"."
     ]
    },
    {
@@ -3883,34 +4007,34 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-48",
+  "key": "PR-S6-50",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "An inventory PO with no lines can be received after Add Part",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-48 Napa\", with tax rate 0%.",
-   "Have an inventory part \"PR-S6-48 Filter\" with cost $10.00."
+   "Have a vendor created for this test, \"PR-S6-50 Napa\", with tax rate 0%.",
+   "Have an inventory part \"PR-S6-50 Filter\" with cost $10.00."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Click \"New PO\".",
-   "Choose \"PR-S6-48 Napa\" as the vendor.",
+   "Choose \"PR-S6-50 Napa\" as the vendor.",
    "Click \"Save & Close\".",
    "Click \"Save as Draft\".",
    "Open the PO.",
    "Click \"Add Part\".",
-   "Type \"PR-S6-48 Filter\" as the part number and choose it from the suggestions.",
+   "Type \"PR-S6-50 Filter\" as the part number and choose it from the suggestions.",
    "Type 6 as the quantity.",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
-   "Type \"PR-S6-48-15\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-50-15\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open the PO's History.",
    "Open \"Inventory\".",
-   "Type \"PR-S6-48 Filter\" in \"Search\".",
-   "Click the history icon of \"PR-S6-48 Filter\"."
+   "Type \"PR-S6-50 Filter\" in \"Search\".",
+   "Click the history icon of \"PR-S6-50 Filter\"."
   ],
   "expected": [
    {
@@ -3928,7 +4052,7 @@
    {
     "step": 3,
     "results": [
-     "The vendor reads \"PR-S6-48 Napa\"."
+     "The vendor reads \"PR-S6-50 Napa\"."
     ]
    },
    {
@@ -3958,7 +4082,7 @@
    {
     "step": 8,
     "results": [
-     "The row shows \"PR-S6-48 Filter\"."
+     "The row shows \"PR-S6-50 Filter\"."
     ]
    },
    {
@@ -3970,19 +4094,19 @@
    {
     "step": 10,
     "results": [
-     "PO detail shows \"PR-S6-48 Filter\", quantity 6."
+     "PO detail shows \"PR-S6-50 Filter\", quantity 6."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The receive window shows \"PR-S6-48 Filter\" ticked, total $60.00 (6 × $10.00)."
+     "The receive window shows \"PR-S6-50 Filter\" ticked, total $60.00 (6 × $10.00)."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-48-15\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
     ]
    },
    {
@@ -4006,14 +4130,14 @@
    {
     "step": 16,
     "results": [
-     "\"PR-S6-48 Filter\" is listed with 6 more units."
+     "\"PR-S6-50 Filter\" is listed with 6 more units."
     ]
    },
    {
     "step": 17,
     "results": [
      "Part History records \"Received\" for 6.",
-     "No other PO was created; the Purchase Orders list shows one PO holding \"PR-S6-48 Filter\"."
+     "No other PO was created; the Purchase Orders list shows one PO holding \"PR-S6-50 Filter\"."
     ]
    }
   ],
@@ -4032,16 +4156,16 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-49",
+  "key": "PR-S6-51",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive is disabled on an inventory PO with no vendor",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have an inventory PO created for this test with part \"PR-S6-49 Filter\" (quantity 1, cost $10.00) and no vendor, saved as a draft.",
+   "Have an inventory PO created for this test with part \"PR-S6-51 Filter\" (quantity 1, cost $10.00) and no vendor, saved as a draft.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
-   "Have a work order created for this test whose PO holds part \"PR-S6-49 Hose\" (quantity 1, cost $15.00) with no vendor, approved by the customer."
+   "Have a work order created for this test whose PO holds part \"PR-S6-51 Hose\" (quantity 1, cost $15.00) with no vendor, approved by the customer."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -4102,28 +4226,28 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-50",
+  "key": "PR-S6-52",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Staff with tax rights can change Tax so Total matches the vendor invoice",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-50 Napa\", with tax rate 5%.",
-   "Have a work order created for this test with part \"PR-S6-50 Radiator\" (quantity 1, cost $200.00, sell price $300.00, vendor \"PR-S6-50 Napa\"), ordered and not received. The work order's total for this part is $300.00."
+   "Have a vendor created for this test, \"PR-S6-52 Napa\", with tax rate 5%.",
+   "Have a work order created for this test with part \"PR-S6-52 Radiator\" (quantity 1, cost $200.00, sell price $300.00, vendor \"PR-S6-52 Napa\"), ordered and not received. The work order's total for this part is $300.00."
   ],
   "steps": [
    "Open the work order.",
-   "Click \"Receive\" on \"PR-S6-50 Radiator\".",
+   "Click \"Receive\" on \"PR-S6-52 Radiator\".",
    "Hover over \"Tax\".",
    "Click \"Tax\".",
    "Type 10.37 in \"Tax\".",
    "Click \"+ Vendor charge\".",
    "Click the delete icon of the vendor charge.",
-   "Type \"PR-S6-50-19\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-52-19\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-50-19\" in the search box."
+   "Type \"PR-S6-52-19\" in the search box."
   ],
   "expected": [
    {
@@ -4173,13 +4297,13 @@
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-50-19\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-52-19\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The work order shows \"PR-S6-50 Radiator\" received and its sell price still $300.00; the work order total is unchanged."
+     "The work order shows \"PR-S6-52 Radiator\" received and its sell price still $300.00; the work order total is unchanged."
     ]
    },
    {
@@ -4210,7 +4334,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-51",
+  "key": "PR-S6-53",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4218,16 +4342,21 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-51 Napa\".",
-   "Have a work order created for this test, by a user with full rights, with part \"PR-S6-51 Filter\" (quantity 2, cost $10.00, sell price $15.00, vendor \"PR-S6-51 Napa\"), ordered and not received."
+   "Have a vendor created for this test, \"PR-S6-53 Napa\".",
+   "Have a work order created for this test, by a user with full rights, with part \"PR-S6-53 Filter\" (quantity 2, cost $10.00, sell price $15.00, vendor \"PR-S6-53 Napa\"), ordered and not received.",
+   "Have a second user, \"PR-S6-53 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-51 Filter\".",
+   "Tick \"PR-S6-53 Filter\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-51-20\" in \"Vendor Invoice #\".",
-   "Click \"Receive Parts (1)\"."
+   "Type \"PR-S6-53-20\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Sign in as \"PR-S6-53 Buyer\" in a private browser window.",
+   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Open vendor invoice \"PR-S6-53-20\".",
+   "Open the work order."
   ],
   "expected": [
    {
@@ -4239,13 +4368,13 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-51 Filter\" is listed with its quantity and no cost."
+     "\"PR-S6-53 Filter\" is listed with its quantity and no cost."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-51 Filter\" is ticked."
+     "\"PR-S6-53 Filter\" is ticked."
     ]
    },
    {
@@ -4258,13 +4387,37 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-51-20\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-53-20\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Tasks shows \"Receipt saved\" and \"PR-S6-51 Filter\" is no longer listed."
+     "Tasks shows \"Receipt saved\" and \"PR-S6-53 Filter\" is no longer listed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "You are signed in as \"PR-S6-53 Buyer\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-S6-53 Filter\" shows cost $10.00, the PO's cost, and total $20.00 (2 × $10.00)."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"PR-S6-53 Filter\" still shows sell price $15.00."
     ]
    }
   ],
@@ -4283,7 +4436,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-52",
+  "key": "PR-S6-54",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4291,16 +4444,16 @@
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-52 Napa\", with tax rate 5%.",
-   "Have a work order created for this test, by a user with full rights, with part \"PR-S6-52 Filter\" (quantity 2, cost $10.00, vendor \"PR-S6-52 Napa\"), ordered and not received."
+   "Have a vendor created for this test, \"PR-S6-54 Napa\", with tax rate 5%.",
+   "Have a work order created for this test, by a user with full rights, with part \"PR-S6-54 Filter\" (quantity 2, cost $10.00, vendor \"PR-S6-54 Napa\"), ordered and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-52 Filter\".",
+   "Tick \"PR-S6-54 Filter\".",
    "Click \"Receive\".",
    "Click \"Tax\".",
-   "Type \"PR-S6-52-21\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-54-21\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\"."
   ],
   "expected": [
@@ -4313,13 +4466,13 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-52 Filter\" is listed with cost $10.00."
+     "\"PR-S6-54 Filter\" is listed with cost $10.00."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-52 Filter\" is ticked."
+     "\"PR-S6-54 Filter\" is ticked."
     ]
    },
    {
@@ -4337,7 +4490,7 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-52-21\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-54-21\"."
     ]
    },
    {
@@ -4359,15 +4512,15 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-53",
+  "key": "PR-S6-55",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Money on Receive Parts shows a dollar sign, commas and two decimals",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-53 Napa\", with tax rate 0%.",
-   "Have an inventory PO for \"PR-S6-53 Napa\" holding \"PR-S6-53 Engine\" (quantity 1, cost $1,234.50), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-55 Napa\", with tax rate 0%.",
+   "Have an inventory PO for \"PR-S6-55 Napa\" holding \"PR-S6-55 Engine\" (quantity 1, cost $1,234.50), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -4405,7 +4558,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-54",
+  "key": "PR-S6-56",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4413,22 +4566,22 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-54 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with part \"PR-S6-54 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-54 Napa\"), ordered and not received.",
-   "Have an inventory PO for \"PR-S6-54 Napa\" created with New PO and saved as a draft, with six \"PR-S6-54 Oil Filter\" (cost $10.00 each) added with Add Part on PO detail."
+   "Have a vendor created for this test, \"PR-S6-56 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with part \"PR-S6-56 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-56 Napa\"), ordered and not received.",
+   "Have an inventory PO for \"PR-S6-56 Napa\" created with New PO and saved as a draft, with six \"PR-S6-56 Oil Filter\" (cost $10.00 each) added with Add Part on PO detail."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-54 Radiator\".",
-   "Tick \"PR-S6-54 Oil Filter\".",
+   "Tick \"PR-S6-56 Radiator\".",
+   "Tick \"PR-S6-56 Oil Filter\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-54-460\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-56-460\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-54-460\" in the search box.",
+   "Type \"PR-S6-56-460\" in the search box.",
    "Open \"Inventory\".",
-   "Type \"PR-S6-54\" in \"Search\"."
+   "Type \"PR-S6-56\" in \"Search\"."
   ],
   "expected": [
    {
@@ -4440,19 +4593,19 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-54 Radiator\" and \"PR-S6-54 Oil Filter\" are listed under \"PR-S6-54 Napa\"."
+     "\"PR-S6-56 Radiator\" and \"PR-S6-56 Oil Filter\" are listed under \"PR-S6-56 Napa\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-54 Radiator\" is ticked."
+     "\"PR-S6-56 Radiator\" is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-54 Oil Filter\" is ticked."
+     "\"PR-S6-56 Oil Filter\" is ticked."
     ]
    },
    {
@@ -4464,7 +4617,7 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-54-460\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-56-460\"."
     ]
    },
    {
@@ -4494,7 +4647,7 @@
    {
     "step": 11,
     "results": [
-     "\"PR-S6-54 Oil Filter\" shows 6 more units; \"PR-S6-54 Radiator\" is not in Inventory, while \"PR-S6-54 Oil Filter\" is."
+     "\"PR-S6-56 Oil Filter\" shows 6 more units; \"PR-S6-56 Radiator\" is not in Inventory, while \"PR-S6-56 Oil Filter\" is."
     ]
    }
   ],
@@ -4511,7 +4664,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-55",
+  "key": "PR-S6-57",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4519,23 +4672,23 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Part sales → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-55 Napa\", with tax rate 0%, and a customer, \"PR-S6-55 Customer\".",
-   "Have a work order created for this test with part \"PR-S6-55 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-55 Napa\"), ordered and not received.",
-   "Have a part sale created for this test for \"PR-S6-55 Customer\" with part \"PR-S6-55 Brake Pad\" (quantity 1, cost $150.00, sell price $200.00, vendor \"PR-S6-55 Napa\"), approved and not yet ordered."
+   "Have a vendor created for this test, \"PR-S6-57 Napa\", with tax rate 0%, and a customer, \"PR-S6-57 Customer\".",
+   "Have a work order created for this test with part \"PR-S6-57 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-57 Napa\"), ordered and not received.",
+   "Have a part sale created for this test for \"PR-S6-57 Customer\" with part \"PR-S6-57 Brake Pad\" (quantity 1, cost $150.00, sell price $200.00, vendor \"PR-S6-57 Napa\"), approved and not yet ordered."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
-   "Tick \"PR-S6-55 Brake Pad\".",
+   "Tick \"PR-S6-57 Brake Pad\".",
    "Click \"Order\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-55 Radiator\".",
-   "Tick \"PR-S6-55 Brake Pad\".",
+   "Tick \"PR-S6-57 Radiator\".",
+   "Tick \"PR-S6-57 Brake Pad\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-55-550\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-57-550\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-55-550\" in the search box."
+   "Type \"PR-S6-57-550\" in the search box."
   ],
   "expected": [
    {
@@ -4547,37 +4700,37 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-55 Brake Pad\" is listed."
+     "\"PR-S6-57 Brake Pad\" is listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-55 Brake Pad\" is ticked."
+     "\"PR-S6-57 Brake Pad\" is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-55 Brake Pad\" leaves the \"Auth To Order\" tab."
+     "\"PR-S6-57 Brake Pad\" leaves the \"Auth To Order\" tab."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-55 Radiator\" and \"PR-S6-55 Brake Pad\" are listed."
+     "\"PR-S6-57 Radiator\" and \"PR-S6-57 Brake Pad\" are listed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S6-55 Radiator\" is ticked."
+     "\"PR-S6-57 Radiator\" is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S6-55 Brake Pad\" is ticked."
+     "\"PR-S6-57 Brake Pad\" is ticked."
     ]
    },
    {
@@ -4589,7 +4742,7 @@
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-55-550\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-57-550\"."
     ]
    },
    {
@@ -4622,7 +4775,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-56",
+  "key": "PR-S6-58",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4630,17 +4783,17 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-56 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with parts \"PR-S6-56 Radiator\" (quantity 1, cost $400.00) and \"PR-S6-56 Hose\" (quantity 1, cost $50.00), both from \"PR-S6-56 Napa\"; its placed PO lists only \"PR-S6-56 Radiator\", not received."
+   "Have a vendor created for this test, \"PR-S6-58 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with parts \"PR-S6-58 Radiator\" (quantity 1, cost $400.00) and \"PR-S6-58 Hose\" (quantity 1, cost $50.00), both from \"PR-S6-58 Napa\"; its placed PO lists only \"PR-S6-58 Radiator\", not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the work order's PO.",
    "Click \"Add Part\".",
-   "Type \"PR-S6-56 Hose\" as the part number and choose the work order's \"PR-S6-56 Hose\".",
+   "Type \"PR-S6-58 Hose\" as the part number and choose the work order's \"PR-S6-58 Hose\".",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
-   "Type \"PR-S6-56-450\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-58-450\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open the PO's History."
   ],
@@ -4654,7 +4807,7 @@
    {
     "step": 2,
     "results": [
-     "PO detail lists \"PR-S6-56 Radiator\" only."
+     "PO detail lists \"PR-S6-58 Radiator\" only."
     ]
    },
    {
@@ -4666,13 +4819,13 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S6-56 Hose\" for the work order."
+     "The row shows \"PR-S6-58 Hose\" for the work order."
     ]
    },
    {
     "step": 5,
     "results": [
-     "PO detail lists \"PR-S6-56 Radiator\" and \"PR-S6-56 Hose\"."
+     "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\"."
     ]
    },
    {
@@ -4684,19 +4837,19 @@
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-56-450\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Both parts show received on one vendor invoice \"PR-S6-56-450\"."
+     "Both parts show received on one vendor invoice \"PR-S6-58-450\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The History shows who added \"PR-S6-56 Hose\" and when.",
+     "The History shows who added \"PR-S6-58 Hose\" and when.",
      "The original entry for placing the order is still there, unchanged."
     ]
    }
@@ -4713,7 +4866,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-57",
+  "key": "PR-S6-59",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4721,17 +4874,17 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Work with access to two locations, \"PR-S6-57 Location A\" and \"PR-S6-57 Location B\".",
-   "Have a vendor created for this test, \"PR-S6-57 Napa\".",
-   "Have a work order at \"PR-S6-57 Location A\" with part \"PR-S6-57 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-57 Napa\"), ordered and not received."
+   "Work with access to two locations, \"PR-S6-59 Location A\" and \"PR-S6-59 Location B\".",
+   "Have a vendor created for this test, \"PR-S6-59 Napa\".",
+   "Have a work order at \"PR-S6-59 Location A\" with part \"PR-S6-59 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-59 Napa\"), ordered and not received."
   ],
   "steps": [
-   "Open \"Tasks\" at \"PR-S6-57 Location A\" in a browser tab.",
+   "Open \"Tasks\" at \"PR-S6-59 Location A\" in a browser tab.",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-57 Filter\".",
+   "Tick \"PR-S6-59 Filter\".",
    "Click \"Receive\".",
-   "In a second browser tab, switch the location to \"PR-S6-57 Location B\".",
-   "Back in the first tab, type \"PR-S6-57-02\" in \"Vendor Invoice #\".",
+   "In a second browser tab, switch the location to \"PR-S6-59 Location B\".",
+   "Back in the first tab, type \"PR-S6-59-02\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Resolve it the way the product owner says."
   ],
@@ -4745,13 +4898,13 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-57 Filter\" is listed."
+     "\"PR-S6-59 Filter\" is listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-57 Filter\" is ticked."
+     "\"PR-S6-59 Filter\" is ticked."
     ]
    },
    {
@@ -4763,26 +4916,26 @@
    {
     "step": 5,
     "results": [
-     "The second tab works at \"PR-S6-57 Location B\"."
+     "The second tab works at \"PR-S6-59 Location B\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-57-02\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-59-02\"."
     ]
    },
    {
     "step": 7,
     "results": [
      "The window reads \"This receipt no longer matches the vendor or location you started from.\"",
-     "Nothing is saved and \"PR-S6-57 Filter\" is not moved to another vendor or location."
+     "Nothing is saved and \"PR-S6-59 Filter\" is not moved to another vendor or location."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt can then be saved at \"PR-S6-57 Location A\" only."
+     "The receipt can then be saved at \"PR-S6-59 Location A\" only."
     ]
    }
   ],
@@ -4798,7 +4951,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-58",
+  "key": "PR-S6-60",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -4806,230 +4959,22 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-58 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with part \"PR-S6-58 Filter\" (quantity 3, cost $10.00, vendor \"PR-S6-58 Napa\"), ordered and not received."
-  ],
-  "steps": [
-   "Open \"Tasks\".",
-   "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-58 Filter\".",
-   "Click \"Receive\".",
-   "Change \"Qty Received\" to 2.",
-   "Type \"PR-S6-58-11\" in \"Vendor Invoice #\".",
-   "Turn off the computer's Wi-Fi or unplug its network cable.",
-   "Click \"Receive Parts (1)\".",
-   "Turn the Wi-Fi back on or plug the network cable back in.",
-   "Click \"Try Again\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-58-11\" in the search box."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "Tasks opens."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "\"PR-S6-58 Filter\" is listed."
-    ]
-   },
-   {
-    "step": 3,
-    "results": [
-     "\"PR-S6-58 Filter\" is ticked."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
-     "The \"Receive Parts\" window opens."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "\"Qty Received\" reads 2."
-    ]
-   },
-   {
-    "step": 6,
-    "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-58-11\"."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "The computer has no network connection."
-    ]
-   },
-   {
-    "step": 8,
-    "results": [
-     "A toast reads \"The receipt could not be saved. Your entries are kept.\" with a \"Try Again\" button.",
-     "The window stays open with \"Qty Received\" 2 and \"PR-S6-58-11\" still entered."
-    ]
-   },
-   {
-    "step": 9,
-    "results": [
-     "The computer is connected again."
-    ]
-   },
-   {
-    "step": 10,
-    "results": [
-     "The receipt is saved and Tasks shows \"PR-S6-58 Filter\" with \"1 remaining\"."
-    ]
-   },
-   {
-    "step": 11,
-    "results": [
-     "The Vendor Invoices list opens."
-    ]
-   },
-   {
-    "step": 12,
-    "results": [
-     "Exactly one vendor invoice is listed, holding 2 \"PR-S6-58 Filter\", total $20.00 (2 × $10.00)."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13719 (S6-R11 S6-R2 S6-N1)",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png"
-  ],
-  "held": false,
-  "hold_reason": "",
-  "basis": [
-   "S6-R11",
-   "S6-R2",
-   "S6-N1"
-  ],
-  "no_manual": false
- },
- {
-  "key": "PR-S6-59",
-  "action": "create",
-  "tms_id": null,
-  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "A change by another user offers Refresh, which keeps entries and saves nothing",
-  "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a second user, \"PR-S6-59 Second User\", with the same role, signed in on another computer or in a private browser window.",
-   "Have a vendor created for this test, \"PR-S6-59 Napa\".",
-   "Have a work order created for this test with parts \"PR-S6-59 Filter\" (quantity 1, cost $10.00) and \"PR-S6-59 Belt\" (quantity 1, cost $20.00), both from \"PR-S6-59 Napa\", ordered and not received."
-  ],
-  "steps": [
-   "Open \"Tasks\".",
-   "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-59 Filter\".",
-   "Tick \"PR-S6-59 Belt\".",
-   "Click \"Receive\".",
-   "Type \"PR-S6-59-13\" in \"Vendor Invoice #\".",
-   "As \"PR-S6-59 Second User\", receive \"PR-S6-59 Belt\" on vendor invoice \"PR-S6-59-14\".",
-   "In your window, click \"Receive Parts (2)\".",
-   "Click \"Refresh\".",
-   "Click \"Receive Parts (1)\"."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "Tasks opens."
-    ]
-   },
-   {
-    "step": 2,
-    "results": [
-     "Both parts are listed."
-    ]
-   },
-   {
-    "step": 3,
-    "results": [
-     "\"PR-S6-59 Filter\" is ticked."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
-     "\"PR-S6-59 Belt\" is ticked."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "The \"Receive Parts\" window opens."
-    ]
-   },
-   {
-    "step": 6,
-    "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-59-13\"."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "\"PR-S6-59 Belt\" is received by the second user."
-    ]
-   },
-   {
-    "step": 8,
-    "results": [
-     "The toast reads \"The receipt could not be saved. Your entries are kept.\" and \"Refresh\" is offered."
-    ]
-   },
-   {
-    "step": 9,
-    "results": [
-     "The window shows \"PR-S6-59 Belt\" as no longer waiting, with \"PR-S6-59 Filter\" and \"PR-S6-59-13\" still entered.",
-     "Nothing was saved by \"Refresh\"; \"PR-S6-59 Filter\" is still not received."
-    ]
-   },
-   {
-    "step": 10,
-    "results": [
-     "Only \"PR-S6-59 Filter\" is received on \"PR-S6-59-13\"."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13719 (S6-R11)",
-  "pictures": [],
-  "held": false,
-  "hold_reason": "",
-  "basis": [
-   "S6-R11"
-  ],
-  "no_manual": false
- },
- {
-  "key": "PR-S6-60",
-  "action": "create",
-  "tms_id": null,
-  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "Closing Receive Parts while it saves does not lose or double the receipt",
-  "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-60 Napa\".",
-   "Have a work order created for this test with part \"PR-S6-60 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-60 Napa\"), ordered and not received."
+   "Have a vendor created for this test, \"PR-S6-60 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with part \"PR-S6-60 Filter\" (quantity 3, cost $10.00, vendor \"PR-S6-60 Napa\"), ordered and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Tick \"PR-S6-60 Filter\".",
    "Click \"Receive\".",
-   "Type \"PR-S6-60-16\" in \"Vendor Invoice #\".",
+   "Change \"Qty Received\" to 2.",
+   "Type \"PR-S6-60-11\" in \"Vendor Invoice #\".",
+   "Turn off the computer's Wi-Fi or unplug its network cable.",
    "Click \"Receive Parts (1)\".",
-   "Click \"X\" before the window closes by itself."
+   "Turn the Wi-Fi back on or plug the network cable back in.",
+   "Click \"Try Again\".",
+   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Type \"PR-S6-60-11\" in the search box."
   ],
   "expected": [
    {
@@ -5059,7 +5004,215 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-60-16\"."
+     "\"Qty Received\" reads 2."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-60-11\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The computer has no network connection."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A toast reads \"The receipt could not be saved. Your entries are kept.\" with a \"Try Again\" button.",
+     "The window stays open with \"Qty Received\" 2 and \"PR-S6-60-11\" still entered."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The computer is connected again."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The receipt is saved and Tasks shows \"PR-S6-60 Filter\" with \"1 remaining\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Exactly one vendor invoice is listed, holding 2 \"PR-S6-60 Filter\", total $20.00 (2 × $10.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "refs": "SV-13719 (S6-R11 S6-R2 S6-N1)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R11",
+   "S6-R2",
+   "S6-N1"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S6-61",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A change by another user offers Refresh, which keeps entries and saves nothing",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a second user, \"PR-S6-61 Second User\", with the same role, signed in on another computer or in a private browser window.",
+   "Have a vendor created for this test, \"PR-S6-61 Napa\".",
+   "Have a work order created for this test with parts \"PR-S6-61 Filter\" (quantity 1, cost $10.00) and \"PR-S6-61 Belt\" (quantity 1, cost $20.00), both from \"PR-S6-61 Napa\", ordered and not received."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Tick \"PR-S6-61 Filter\".",
+   "Tick \"PR-S6-61 Belt\".",
+   "Click \"Receive\".",
+   "Type \"PR-S6-61-13\" in \"Vendor Invoice #\".",
+   "As \"PR-S6-61 Second User\", receive \"PR-S6-61 Belt\" on vendor invoice \"PR-S6-61-14\".",
+   "In your window, click \"Receive Parts (2)\".",
+   "Click \"Refresh\".",
+   "Click \"Receive Parts (1)\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Both parts are listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S6-61 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S6-61 Belt\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Receive Parts\" window opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-61-13\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S6-61 Belt\" is received by the second user."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The toast reads \"The receipt could not be saved. Your entries are kept.\" and \"Refresh\" is offered."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The window shows \"PR-S6-61 Belt\" as no longer waiting, with \"PR-S6-61 Filter\" and \"PR-S6-61-13\" still entered.",
+     "Nothing was saved by \"Refresh\"; \"PR-S6-61 Filter\" is still not received."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Only \"PR-S6-61 Filter\" is received on \"PR-S6-61-13\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "refs": "SV-13719 (S6-R11)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R11"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S6-62",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "Closing Receive Parts while it saves does not lose or double the receipt",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-S6-62 Napa\".",
+   "Have a work order created for this test with part \"PR-S6-62 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-62 Napa\"), ordered and not received."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Tick \"PR-S6-62 Filter\".",
+   "Click \"Receive\".",
+   "Type \"PR-S6-62-16\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"X\" before the window closes by itself."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-S6-62 Filter\" is listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S6-62 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Receive Parts\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-62-16\"."
     ]
    },
    {
@@ -5087,15 +5240,15 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-61",
+  "key": "PR-S6-63",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A receipt note shows with that receipt in the PO History",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-61 Napa\".",
-   "Have an inventory PO for \"PR-S6-61 Napa\" holding \"PR-S6-61 Filter\" (quantity 4, cost $10.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-63 Napa\".",
+   "Have an inventory PO for \"PR-S6-63 Napa\" holding \"PR-S6-63 Filter\" (quantity 4, cost $10.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -5103,7 +5256,7 @@
    "Click \"Receive\".",
    "Type \"Driver said one box short\" in \"Note\".",
    "Change \"Qty Received\" to 3.",
-   "Type \"PR-S6-61-41\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-63-41\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open the PO's History."
   ],
@@ -5141,7 +5294,7 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-61-41\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-63-41\"."
     ]
    },
    {
@@ -5153,7 +5306,7 @@
    {
     "step": 8,
     "results": [
-     "The receipt of 3 \"PR-S6-61 Filter\" on \"PR-S6-61-41\" shows the note \"Driver said one box short\"."
+     "The receipt of 3 \"PR-S6-63 Filter\" on \"PR-S6-63-41\" shows the note \"Driver said one box short\"."
     ]
    }
   ],
@@ -5170,15 +5323,15 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-62",
+  "key": "PR-S6-64",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Add Freight and Record Carrier Invoice put the cursor in their first field",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-62 Napa\".",
-   "Have an inventory PO for \"PR-S6-62 Napa\" holding \"PR-S6-62 Filter\" (quantity 1, cost $10.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-64 Napa\".",
+   "Have an inventory PO for \"PR-S6-64 Napa\" holding \"PR-S6-64 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -5248,15 +5401,15 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-63",
+  "key": "PR-S6-65",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Vendor tax with freight on the receipt",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-63 Napa\", with tax rate 5%.",
-   "Have an inventory PO for \"PR-S6-63 Napa\" holding \"PR-S6-63 Filter\" (quantity 10, cost $20.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 5%.",
+   "Have an inventory PO for \"PR-S6-65 Napa\" holding \"PR-S6-65 Filter\" (quantity 10, cost $20.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -5315,7 +5468,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-64",
+  "key": "PR-S6-66",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -5323,19 +5476,19 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-64 Napa\".",
-   "Have a work order created for this test with part \"PR-S6-64 Radiator\" (quantity 1, cost $60.00, sell price $90.00, vendor \"PR-S6-64 Napa\"), ordered and not received.",
-   "Have an inventory PO for \"PR-S6-64 Napa\" holding \"PR-S6-64 Filter\" (quantity 1, cost $10.00), placed and not received."
+   "Have a vendor created for this test, \"PR-S6-66 Napa\".",
+   "Have a work order created for this test with part \"PR-S6-66 Radiator\" (quantity 1, cost $60.00, sell price $90.00, vendor \"PR-S6-66 Napa\"), ordered and not received.",
+   "Have an inventory PO for \"PR-S6-66 Napa\" holding \"PR-S6-66 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-64 Radiator\".",
-   "Tick \"PR-S6-64 Filter\".",
+   "Tick \"PR-S6-66 Radiator\".",
+   "Tick \"PR-S6-66 Filter\".",
    "Click \"Receive\".",
-   "Change the Cost of \"PR-S6-64 Radiator\" to 66.00.",
-   "Change the Sell of \"PR-S6-64 Radiator\" to 105.00.",
-   "Type \"PR-S6-64-29\" in \"Vendor Invoice #\".",
+   "Change the Cost of \"PR-S6-66 Radiator\" to 66.00.",
+   "Change the Sell of \"PR-S6-66 Radiator\" to 105.00.",
+   "Type \"PR-S6-66-29\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
    "Open the work order."
   ],
@@ -5355,19 +5508,19 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S6-64 Radiator\" is ticked."
+     "\"PR-S6-66 Radiator\" is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-64 Filter\" is ticked."
+     "\"PR-S6-66 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-64 Radiator\" shows Sell $90.00; \"PR-S6-64 Filter\" shows no Sell, while its Cost shows."
+     "\"PR-S6-66 Radiator\" shows Sell $90.00; \"PR-S6-66 Filter\" shows no Sell, while its Cost shows."
     ]
    },
    {
@@ -5385,7 +5538,7 @@
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-64-29\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-66-29\"."
     ]
    },
    {
@@ -5397,7 +5550,7 @@
    {
     "step": 10,
     "results": [
-     "\"PR-S6-64 Radiator\" shows cost $66.00 and sell price $105.00."
+     "\"PR-S6-66 Radiator\" shows cost $66.00 and sell price $105.00."
     ]
    }
   ],
@@ -5413,7 +5566,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-65",
+  "key": "PR-S6-67",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -5421,14 +5574,14 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
-   "Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with part \"PR-S6-65 Alternator\" (quantity 1, cost $200.00, vendor \"PR-S6-65 Napa\") that has a core row marked OK on the work order, and part \"PR-S6-65 Battery\" (quantity 1, cost $100.00, vendor \"PR-S6-65 Napa\") that has an environmental fee row. Both parts are ordered and not received."
+   "Have a vendor created for this test, \"PR-S6-67 Napa\", with tax rate 0%.",
+   "Have a work order created for this test with part \"PR-S6-67 Alternator\" (quantity 1, cost $200.00, vendor \"PR-S6-67 Napa\") that has a core row marked OK on the work order, and part \"PR-S6-67 Battery\" (quantity 1, cost $100.00, vendor \"PR-S6-67 Napa\") that has an environmental fee row. Both parts are ordered and not received."
   ],
   "steps": [
    "Open the work order.",
-   "Click \"Receive\" on \"PR-S6-65 Alternator\".",
-   "Click the tick box of the environmental fee row of \"PR-S6-65 Battery\".",
-   "Tick \"PR-S6-65 Battery\".",
+   "Click \"Receive\" on \"PR-S6-67 Alternator\".",
+   "Click the tick box of the environmental fee row of \"PR-S6-67 Battery\".",
+   "Tick \"PR-S6-67 Battery\".",
    "Click \"+ Add Freight\".",
    "Type 10.00 in \"Vendor Freight Amount\".",
    "Click \"Add Freight\"."
@@ -5443,7 +5596,7 @@
    {
     "step": 2,
     "results": [
-     "The core row follows the \"PR-S6-65 Alternator\" line and reads \"OK · returned\"; it cannot be changed here."
+     "The core row follows the \"PR-S6-67 Alternator\" line and reads \"OK · returned\"; it cannot be changed here."
     ]
    },
    {
@@ -5455,7 +5608,7 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S6-65 Battery\" is ticked."
+     "\"PR-S6-67 Battery\" is ticked."
     ]
    },
    {
@@ -5473,7 +5626,7 @@
    {
     "step": 7,
     "results": [
-     "The \"Freight\" column reads $5.00 on \"PR-S6-65 Alternator\" and $5.00 on \"PR-S6-65 Battery\" ($10.00 ÷ 2).",
+     "The \"Freight\" column reads $5.00 on \"PR-S6-67 Alternator\" and $5.00 on \"PR-S6-67 Battery\" ($10.00 ÷ 2).",
      "The core row and the environmental fee row show no freight share, while the two part lines do."
     ]
    }
@@ -5489,28 +5642,28 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-66",
+  "key": "PR-S6-68",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "The vendor invoice Due date follows the vendor's terms and shows only there",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have two vendors created for this test, \"PR-S6-66 Napa\" with terms Net 30 and \"PR-S6-66 Valley\" with terms Net 15.",
-   "Have an inventory PO for \"PR-S6-66 Napa\" holding \"PR-S6-66 Filter\" (quantity 1, cost $10.00), placed and not received."
+   "Have two vendors created for this test, \"PR-S6-68 Napa\" with terms Net 30 and \"PR-S6-68 Valley\" with terms Net 15.",
+   "Have an inventory PO for \"PR-S6-68 Napa\" holding \"PR-S6-68 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the PO.",
    "Click \"Receive\".",
    "Change \"Invoice Date\" to 12/06/2026.",
-   "Type \"PR-S6-66-33\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-68-33\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Open vendor invoice \"PR-S6-66-33\".",
+   "Open vendor invoice \"PR-S6-68-33\".",
    "Click \"Edit Vendor Invoice\".",
    "Change the invoice date to 12/10/2026.",
-   "Change the vendor to \"PR-S6-66 Valley\"."
+   "Change the vendor to \"PR-S6-68 Valley\"."
   ],
   "expected": [
    {
@@ -5540,7 +5693,7 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-66-33\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-68-33\"."
     ]
    },
    {
@@ -5591,7 +5744,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-67",
+  "key": "PR-S6-69",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -5658,7 +5811,7 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-68",
+  "key": "PR-S6-70",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
@@ -5709,20 +5862,20 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-69",
+  "key": "PR-S6-71",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive Add Part adds a line, moves the cursor and prices from the matrix",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-69 Napa\".",
+   "Have a vendor created for this test, \"PR-S6-71 Napa\".",
    "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-69 Napa\" in \"Vendor\".",
+   "Choose \"PR-S6-71 Napa\" in \"Vendor\".",
    "Click \"+ Add Part\".",
    "Type 10.00 in \"Cost\".",
    "Change \"Sell Price\" to 18.00.",
@@ -5746,7 +5899,7 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-69 Napa\".",
+     "\"Vendor\" reads \"PR-S6-71 Napa\".",
      "\"+ Add Part\" sits beside \"+ Add Freight\" and \"+ Record Carrier Invoice\"."
     ]
    },
@@ -5804,31 +5957,31 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-70",
+  "key": "PR-S6-72",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive destination lists open jobs and asks which line",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-70 Napa\", with tax rate 0%, and a customer, \"PR-S6-70 Customer\".",
-   "Have an open work order created for this test for \"PR-S6-70 Customer\" with two lines, \"PR-S6-70 Line 1 Brakes\" and \"PR-S6-70 Line 2 Oil\".",
-   "Have a work order created for this test for \"PR-S6-70 Customer\" whose status is Complete.",
-   "Have an open part sale created for this test for \"PR-S6-70 Customer\"."
+   "Have a vendor created for this test, \"PR-S6-72 Napa\", with tax rate 0%, and a customer, \"PR-S6-72 Customer\".",
+   "Have an open work order created for this test for \"PR-S6-72 Customer\" with two lines, \"PR-S6-72 Line 1 Brakes\" and \"PR-S6-72 Line 2 Oil\".",
+   "Have a work order created for this test for \"PR-S6-72 Customer\" whose status is Complete.",
+   "Have an open part sale created for this test for \"PR-S6-72 Customer\"."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-70 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-70-45\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-72 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-72-45\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
    "Open \"Destination\".",
    "Choose the open work order with two lines.",
-   "Fill in the line: \"Part Number\" \"PR-S6-70 Pad\", \"Description\" \"Brake pad\", \"Cost\" 30.00, \"Sell Price\" 50.00, \"Qty\" 1.",
+   "Fill in the line: \"Part Number\" \"PR-S6-72 Pad\", \"Description\" \"Brake pad\", \"Cost\" 30.00, \"Sell Price\" 50.00, \"Qty\" 1.",
    "Click \"Receive Parts\".",
    "Click \"Cancel\".",
    "Click \"Receive Parts\".",
-   "Choose \"PR-S6-70 Line 1 Brakes\".",
+   "Choose \"PR-S6-72 Line 1 Brakes\".",
    "Click \"Add Part\".",
    "Open the work order."
   ],
@@ -5848,13 +6001,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-70 Napa\"."
+     "\"Vendor\" reads \"PR-S6-72 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-70-45\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-72-45\"."
     ]
    },
    {
@@ -5903,7 +6056,7 @@
    {
     "step": 12,
     "results": [
-     "\"PR-S6-70 Line 1 Brakes\" is chosen."
+     "\"PR-S6-72 Line 1 Brakes\" is chosen."
     ]
    },
    {
@@ -5915,7 +6068,7 @@
    {
     "step": 14,
     "results": [
-     "\"PR-S6-70 Pad\" shows received on \"PR-S6-70 Line 1 Brakes\" with sell price $50.00."
+     "\"PR-S6-72 Pad\" shows received on \"PR-S6-72 Line 1 Brakes\" with sell price $50.00."
     ]
    }
   ],
@@ -5935,26 +6088,26 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-71",
+  "key": "PR-S6-73",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive needs vendor, number, date and complete lines to enable",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-71 Napa\", and a customer, \"PR-S6-71 Customer\".",
-   "Have an open work order created for this test for \"PR-S6-71 Customer\" with one line."
+   "Have a vendor created for this test, \"PR-S6-73 Napa\", and a customer, \"PR-S6-73 Customer\".",
+   "Have an open work order created for this test for \"PR-S6-73 Customer\" with one line."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-71 Napa\" in \"Vendor\".",
+   "Choose \"PR-S6-73 Napa\" in \"Vendor\".",
    "Hover over \"Receive Parts\".",
    "Paste a vendor invoice number of 101 characters into \"Vendor Invoice #\".",
    "Hover over \"Receive Parts\".",
    "Delete the last character so the number is 100 characters long.",
    "Click \"+ Add Part\".",
-   "Type \"PR-S6-71 Filter\" in \"Part Number\".",
+   "Type \"PR-S6-73 Filter\" in \"Part Number\".",
    "Type \"Oil filter\" in \"Description\".",
    "Type 1 in \"Qty\".",
    "Change \"Qty\" to 0.",
@@ -6096,21 +6249,21 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-72",
+  "key": "PR-S6-74",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive tooltips name the missing vendor and line details",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-72 Napa\"."
+   "Have a vendor created for this test, \"PR-S6-74 Napa\"."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
    "Hover over \"Receive Parts\".",
-   "Choose \"PR-S6-72 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-72-46\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-74 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-74-46\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
    "Hover over \"Receive Parts\"."
   ],
@@ -6136,13 +6289,13 @@
    {
     "step": 4,
     "results": [
-     "\"Vendor\" reads \"PR-S6-72 Napa\"."
+     "\"Vendor\" reads \"PR-S6-74 Napa\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-72-46\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-74-46\"."
     ]
    },
    {
@@ -6169,30 +6322,30 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-73",
+  "key": "PR-S6-75",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive puts parts on POs as New PO would and records it in History",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-73 Napa\", with tax rate 0%, and a customer, \"PR-S6-73 Customer\".",
-   "Have an open work order created for this test for \"PR-S6-73 Customer\" with one line, whose PO already holds part \"PR-S6-73 Wiper\" from \"PR-S6-73 Napa\", received.",
-   "Have a second open work order created for this test for \"PR-S6-73 Customer\" with one line and no PO."
+   "Have a vendor created for this test, \"PR-S6-75 Napa\", with tax rate 0%, and a customer, \"PR-S6-75 Customer\".",
+   "Have an open work order created for this test for \"PR-S6-75 Customer\" with one line, whose PO already holds part \"PR-S6-75 Wiper\" from \"PR-S6-75 Napa\", received.",
+   "Have a second open work order created for this test for \"PR-S6-75 Customer\" with one line and no PO."
   ],
   "steps": [
    "Open \"Inventory\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-73 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-73-47\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-75 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-75-47\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-73 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 2.",
+   "Fill in the new line: \"PR-S6-75 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 2.",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-73 Belt\", \"Belt\", destination \"Inventory\", cost 20.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-75 Belt\", \"Belt\", destination \"Inventory\", cost 20.00, quantity 1.",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-73 Hose\", \"Hose\", destination the work order whose PO holds \"PR-S6-73 Wiper\", cost 40.00, sell price 60.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-75 Hose\", \"Hose\", destination the work order whose PO holds \"PR-S6-75 Wiper\", cost 40.00, sell price 60.00, quantity 1.",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-73 Pad\", \"Brake pad\", destination the second work order, cost 30.00, sell price 45.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-75 Pad\", \"Brake pad\", destination the second work order, cost 30.00, sell price 45.00, quantity 1.",
    "Click \"Receive Parts\".",
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the new inventory PO's History."
@@ -6213,13 +6366,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-73 Napa\"."
+     "\"Vendor\" reads \"PR-S6-75 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-73-47\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-75-47\"."
     ]
    },
    {
@@ -6279,15 +6432,15 @@
    {
     "step": 14,
     "results": [
-     "One new inventory PO for \"PR-S6-73 Napa\" holds \"PR-S6-73 Filter\" and \"PR-S6-73 Belt\", placed and received.",
-     "The first work order's PO holds \"PR-S6-73 Hose\", received, beside \"PR-S6-73 Wiper\".",
-     "A new PO with the same number as the second work order holds \"PR-S6-73 Pad\", placed and received."
+     "One new inventory PO for \"PR-S6-75 Napa\" holds \"PR-S6-75 Filter\" and \"PR-S6-75 Belt\", placed and received.",
+     "The first work order's PO holds \"PR-S6-75 Hose\", received, beside \"PR-S6-75 Wiper\".",
+     "A new PO with the same number as the second work order holds \"PR-S6-75 Pad\", placed and received."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The History records that Quick Receive created the PO, with the receipt on \"PR-S6-73-47\"."
+     "The History records that Quick Receive created the PO, with the receipt on \"PR-S6-75-47\"."
     ]
    }
   ],
@@ -6306,27 +6459,27 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-74",
+  "key": "PR-S6-76",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive saves one vendor invoice with totals and the hint",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-74 Napa\", with tax rate 5%."
+   "Have a vendor created for this test, \"PR-S6-76 Napa\", with tax rate 5%."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-74 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-74-48\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-76 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-76-48\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-74 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 3.",
+   "Fill in the new line: \"PR-S6-76 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 3.",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-74 Belt\", \"Belt\", destination \"Inventory\", cost 25.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-76 Belt\", \"Belt\", destination \"Inventory\", cost 25.00, quantity 1.",
    "Click \"Receive Parts\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-74-48\" in the search box."
+   "Type \"PR-S6-76-48\" in the search box."
   ],
   "expected": [
    {
@@ -6344,13 +6497,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-74 Napa\"."
+     "\"Vendor\" reads \"PR-S6-76 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-74-48\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-76-48\"."
     ]
    },
    {
@@ -6412,32 +6565,32 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-75",
+  "key": "PR-S6-77",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive without See Financial Data saves the cost missing",
   "preconditions": [
-   "Sign in as \"PR-S6-75 Receiver\", a user whose role has 'Vendor and order management → Create & Edit' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
-   "Have a second user, \"PR-S6-75 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-75 Napa\".",
-   "Have an inventory part \"PR-S6-75 Filter\" with a saved cost of $12.00.",
+   "Sign in as \"PR-S6-77 Receiver\", a user whose role has 'Vendor and order management → Create & Edit' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
+   "Have a second user, \"PR-S6-77 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-S6-77 Napa\".",
+   "Have an inventory part \"PR-S6-77 Filter\" with a saved cost of $12.00.",
    "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Inventory\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-75 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-75-50\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-77 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-77-50\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Type \"PR-S6-75 Filter\" in \"Part Number\" and choose it from the suggestions.",
+   "Type \"PR-S6-77 Filter\" in \"Part Number\" and choose it from the suggestions.",
    "Type 2 in \"Qty\".",
    "Click \"Receive Parts\".",
-   "Sign in as \"PR-S6-75 Buyer\" in a private browser window.",
+   "Sign in as \"PR-S6-77 Buyer\" in a private browser window.",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Open vendor invoice \"PR-S6-75-50\".",
+   "Open vendor invoice \"PR-S6-77-50\".",
    "Click \"Edit Vendor Invoice\".",
-   "Type 10.00 as the cost of \"PR-S6-75 Filter\".",
+   "Type 10.00 as the cost of \"PR-S6-77 Filter\".",
    "Click \"Save Vendor Invoice\"."
   ],
   "expected": [
@@ -6456,13 +6609,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-75 Napa\"."
+     "\"Vendor\" reads \"PR-S6-77 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-75-50\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-77-50\"."
     ]
    },
    {
@@ -6474,7 +6627,7 @@
    {
     "step": 6,
     "results": [
-     "The line shows \"PR-S6-75 Filter\" and its description."
+     "The line shows \"PR-S6-77 Filter\" and its description."
     ]
    },
    {
@@ -6492,7 +6645,7 @@
    {
     "step": 9,
     "results": [
-     "You are signed in as \"PR-S6-75 Buyer\"."
+     "You are signed in as \"PR-S6-77 Buyer\"."
     ]
    },
    {
@@ -6505,13 +6658,13 @@
     "step": 11,
     "results": [
      "The vendor invoice is held with the reason \"Line cost missing\".",
-     "The \"PR-S6-75 Filter\" line has no cost, although the part's saved cost is $12.00."
+     "The \"PR-S6-77 Filter\" line has no cost, although the part's saved cost is $12.00."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The \"PR-S6-75 Filter\" cost box is outlined in amber with \"Cost missing\"."
+     "The \"PR-S6-77 Filter\" cost box is outlined in amber with \"Cost missing\"."
     ]
    },
    {
@@ -6544,35 +6697,35 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-76",
+  "key": "PR-S6-78",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A Quick Receive job line without See Financial Data is priced at its first cost",
   "preconditions": [
-   "Sign in as \"PR-S6-76 Receiver\", a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
-   "Have a second user, \"PR-S6-76 Buyer\", whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-76 Napa\", and a customer, \"PR-S6-76 Customer\".",
-   "Have an inventory part \"PR-S6-76 Pad\" with a saved sell price of $18.00.",
-   "Have an open work order created for this test for \"PR-S6-76 Customer\" with one line.",
+   "Sign in as \"PR-S6-78 Receiver\", a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
+   "Have a second user, \"PR-S6-78 Buyer\", whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-S6-78 Napa\", and a customer, \"PR-S6-78 Customer\".",
+   "Have an inventory part \"PR-S6-78 Pad\" with a saved sell price of $18.00.",
+   "Have an open work order created for this test for \"PR-S6-78 Customer\" with one line.",
    "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-76 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-76-51\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-78 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-78-51\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Type \"PR-S6-76 Pad\" in \"Part Number\" and choose it from the suggestions.",
+   "Type \"PR-S6-78 Pad\" in \"Part Number\" and choose it from the suggestions.",
    "Choose the open work order in \"Destination\".",
    "Type 1 in \"Qty\".",
    "Click \"Receive Parts\".",
-   "Sign in as \"PR-S6-76 Buyer\" in a private browser window.",
+   "Sign in as \"PR-S6-78 Buyer\" in a private browser window.",
    "Open the work order.",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Open vendor invoice \"PR-S6-76-51\".",
+   "Open vendor invoice \"PR-S6-78-51\".",
    "Click \"Edit Vendor Invoice\".",
-   "Type 10.00 as the cost of \"PR-S6-76 Pad\".",
+   "Type 10.00 as the cost of \"PR-S6-78 Pad\".",
    "Click \"Save Vendor Invoice\".",
    "Open the work order."
   ],
@@ -6592,13 +6745,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-76 Napa\"."
+     "\"Vendor\" reads \"PR-S6-78 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-76-51\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-78-51\"."
     ]
    },
    {
@@ -6610,7 +6763,7 @@
    {
     "step": 6,
     "results": [
-     "The line shows \"PR-S6-76 Pad\"."
+     "The line shows \"PR-S6-78 Pad\"."
     ]
    },
    {
@@ -6634,13 +6787,13 @@
    {
     "step": 10,
     "results": [
-     "You are signed in as \"PR-S6-76 Buyer\"."
+     "You are signed in as \"PR-S6-78 Buyer\"."
     ]
    },
    {
     "step": 11,
     "results": [
-     "\"PR-S6-76 Pad\" shows received with sell price $18.00, the part's saved sell price, and no cost."
+     "\"PR-S6-78 Pad\" shows received with sell price $18.00, the part's saved sell price, and no cost."
     ]
    },
    {
@@ -6676,7 +6829,7 @@
    {
     "step": 17,
     "results": [
-     "\"PR-S6-76 Pad\" shows cost $10.00 and sell price $15.00 from the pricing matrix."
+     "\"PR-S6-78 Pad\" shows cost $10.00 and sell price $15.00 from the pricing matrix."
     ]
    }
   ],
@@ -6692,25 +6845,25 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-77",
+  "key": "PR-S6-79",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Double-clicking Receive Parts in Quick Receive saves one receipt",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-77 Napa\", with tax rate 0%."
+   "Have a vendor created for this test, \"PR-S6-79 Napa\", with tax rate 0%."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-77 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-77-52\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-79 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-79-52\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-77 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-79 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
    "Double-click \"Receive Parts\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-77-52\" in the search box.",
+   "Type \"PR-S6-79-52\" in the search box.",
    "Open \"Parts\" and then \"Purchase Orders\"."
   ],
   "expected": [
@@ -6729,13 +6882,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-77 Napa\"."
+     "\"Vendor\" reads \"PR-S6-79 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-77-52\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-79-52\"."
     ]
    },
    {
@@ -6771,7 +6924,7 @@
    {
     "step": 10,
     "results": [
-     "Exactly one new inventory PO holds \"PR-S6-77 Filter\"."
+     "Exactly one new inventory PO holds \"PR-S6-79 Filter\"."
     ]
    }
   ],
@@ -6788,29 +6941,29 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-78",
+  "key": "PR-S6-80",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Changing a Quick Receive destination before saving uses the last choice",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-78 Napa\", and a customer, \"PR-S6-78 Customer\".",
-   "Have an open work order created for this test for \"PR-S6-78 Customer\" with one line."
+   "Have a vendor created for this test, \"PR-S6-80 Napa\", and a customer, \"PR-S6-80 Customer\".",
+   "Have an open work order created for this test for \"PR-S6-80 Customer\" with one line."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-78 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-78-53\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-80 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-80-53\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-78 Filter\", \"Oil filter\", cost 10.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-80 Filter\", \"Oil filter\", cost 10.00, quantity 1.",
    "Choose the open work order in \"Destination\".",
    "Choose \"Inventory\" in \"Destination\" again.",
    "Click \"Receive Parts\".",
    "Open the work order.",
    "Open \"Inventory\".",
-   "Type \"PR-S6-78 Filter\" in \"Search\"."
+   "Type \"PR-S6-80 Filter\" in \"Search\"."
   ],
   "expected": [
    {
@@ -6828,13 +6981,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-78 Napa\"."
+     "\"Vendor\" reads \"PR-S6-80 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-78-53\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-80-53\"."
     ]
    },
    {
@@ -6870,7 +7023,7 @@
    {
     "step": 10,
     "results": [
-     "\"PR-S6-78 Filter\" is not on the work order, while the work order still shows its line."
+     "\"PR-S6-80 Filter\" is not on the work order, while the work order still shows its line."
     ]
    },
    {
@@ -6882,7 +7035,7 @@
    {
     "step": 12,
     "results": [
-     "\"PR-S6-78 Filter\" shows 1 unit received."
+     "\"PR-S6-80 Filter\" shows 1 unit received."
     ]
    }
   ],
@@ -6898,28 +7051,28 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-79",
+  "key": "PR-S6-81",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A failed Quick Receive save keeps the window filled in",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-79 Napa\", with tax rate 0%."
+   "Have a vendor created for this test, \"PR-S6-81 Napa\", with tax rate 0%."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Choose \"PR-S6-79 Napa\" in \"Vendor\".",
-   "Type \"PR-S6-79-54\" in \"Vendor Invoice #\".",
+   "Choose \"PR-S6-81 Napa\" in \"Vendor\".",
+   "Type \"PR-S6-81-54\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-79 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
+   "Fill in the new line: \"PR-S6-81 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
    "Turn off the computer's Wi-Fi or unplug its network cable.",
    "Click \"Receive Parts\".",
    "Turn the Wi-Fi back on or plug the network cable back in.",
    "Click \"Try Again\".",
    "Open \"Parts\" and then \"Vendor Invoices\".",
-   "Type \"PR-S6-79-54\" in the search box."
+   "Type \"PR-S6-81-54\" in the search box."
   ],
   "expected": [
    {
@@ -6937,13 +7090,13 @@
    {
     "step": 3,
     "results": [
-     "\"Vendor\" reads \"PR-S6-79 Napa\"."
+     "\"Vendor\" reads \"PR-S6-81 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-79-54\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-81-54\"."
     ]
    },
    {
@@ -6968,7 +7121,7 @@
     "step": 8,
     "results": [
      "A toast reads \"The receipt could not be saved. Your entries are kept.\" with a \"Try Again\" button.",
-     "The window stays open with \"PR-S6-79 Napa\", \"PR-S6-79-54\" and the \"PR-S6-79 Filter\" line still filled in."
+     "The window stays open with \"PR-S6-81 Napa\", \"PR-S6-81-54\" and the \"PR-S6-81 Filter\" line still filled in."
     ]
    },
    {
@@ -7008,23 +7161,23 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-80",
+  "key": "PR-S6-82",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "One supplier line for a work order and stock opens with the split prefilled",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
-   "Have a vendor created for this test, \"PR-S6-80 Napa\".",
-   "Have one supplier line of 10 \"PR-S6-80 Filter\" from \"PR-S6-80 Napa\" matched 6 to a work order and 4 to Inventory, set up the way the product owner describes."
+   "Have a vendor created for this test, \"PR-S6-82 Napa\".",
+   "Have one supplier line of 10 \"PR-S6-82 Filter\" from \"PR-S6-82 Napa\" matched 6 to a work order and 4 to Inventory, set up the way the product owner describes."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Tick \"PR-S6-80 Filter\".",
+   "Tick \"PR-S6-82 Filter\".",
    "Click \"Receive\".",
    "Change the split to 5 and 5.",
-   "Type \"PR-S6-80-03\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-82-03\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\"."
   ],
   "expected": [
@@ -7037,13 +7190,13 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-80 Filter\" is listed."
+     "\"PR-S6-82 Filter\" is listed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-80 Filter\" is ticked."
+     "\"PR-S6-82 Filter\" is ticked."
     ]
    },
    {
@@ -7061,7 +7214,7 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-80-03\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-82-03\"."
     ]
    },
    {
@@ -7083,22 +7236,22 @@
   "no_manual": false
  },
  {
-  "key": "PR-S6-81",
+  "key": "PR-S6-83",
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "A pre-release PO with two vendors receives only the Northline parts",
   "preconditions": [
    "Sign in on staging as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
-   "Have two vendors created on staging for this test, \"PR-S6-81 Northline\" and \"PR-S6-81 Valley Diesel\".",
-   "Before the feature is deployed to staging, have an inventory PO created and placed on staging holding \"PR-S6-81 Belt\" from \"PR-S6-81 Northline\" (quantity 2, cost $25.00) and \"PR-S6-81 Hose\" from \"PR-S6-81 Valley Diesel\" (quantity 3, cost $15.00), not received. Take a picture of its PO detail and History then.",
+   "Have two vendors created on staging for this test, \"PR-S6-83 Northline\" and \"PR-S6-83 Valley Diesel\".",
+   "Before the feature is deployed to staging, have an inventory PO created and placed on staging holding \"PR-S6-83 Belt\" from \"PR-S6-83 Northline\" (quantity 2, cost $25.00) and \"PR-S6-83 Hose\" from \"PR-S6-83 Valley Diesel\" (quantity 3, cost $15.00), not received. Take a picture of its PO detail and History then.",
    "The feature is now deployed to staging."
   ],
   "steps": [
    "Open \"Parts\" and then \"Purchase Orders\" on staging.",
    "Open the pre-release PO.",
    "Click \"Receive\".",
-   "Type \"PR-S6-81-NL1\" in \"Vendor Invoice #\".",
+   "Type \"PR-S6-83-NL1\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open the PO's History."
   ],
@@ -7112,32 +7265,32 @@
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-81 Belt\" 2 remaining and \"PR-S6-81 Hose\" 3 remaining, as in the picture taken before deployment."
+     "PO detail shows \"PR-S6-83 Belt\" 2 remaining and \"PR-S6-83 Hose\" 3 remaining, as in the picture taken before deployment."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens with \"Vendor\" reading \"PR-S6-81 Northline\" and \"PR-S6-81 Belt\" ticked at quantity 2."
+     "The receive window opens with \"Vendor\" reading \"PR-S6-83 Northline\" and \"PR-S6-83 Belt\" ticked at quantity 2."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-81-NL1\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-83-NL1\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "PO detail keeps the same PO number and shows \"PR-S6-81 Belt\" 2 received.",
-     "\"PR-S6-81 Hose\" still shows 3 ordered, 3 remaining and 0 received."
+     "PO detail keeps the same PO number and shows \"PR-S6-83 Belt\" 2 received.",
+     "\"PR-S6-83 Hose\" still shows 3 ordered, 3 remaining and 0 received."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The History entries from before deployment are all still there, as in the picture, with one new receipt of 2 \"PR-S6-81 Belt\" on \"PR-S6-81-NL1\"."
+     "The History entries from before deployment are all still there, as in the picture, with one new receipt of 2 \"PR-S6-83 Belt\" on \"PR-S6-83-NL1\"."
     ]
    }
   ],

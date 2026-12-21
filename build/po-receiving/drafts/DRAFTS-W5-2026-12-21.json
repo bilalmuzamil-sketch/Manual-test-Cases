@@ -784,6 +784,7 @@
   "title": "Adding to a vendor invoice keeps its saved invoice date",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S13-10 Vendor\".",
    "Have a work order for a customer created for this test, \"PR-S13-10 Customer\", with an approved part line \"PR-S13-10 Radiator\", cost $200.00, quantity 1, ordered from \"PR-S13-10 Vendor\" so that it sits on a placed purchase order.",
@@ -6450,6 +6451,7 @@
   "title": "Without See Financial Data only number, date and description edit",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\" and \"Vendor and order management → Create & Edit\" at the location, and without \"See Financial Data\".",
+   "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S13-90 Vendor\" with payment terms of Net 30.",
    "Have vendor invoice \"PR-S13-90-INV\" from \"PR-S13-90 Vendor\", invoice date 12/01/2026, due date 12/31/2026, unpaid."
@@ -7664,10 +7666,10 @@
   "title": "A held linked credit is dated on the edit day in the location's time zone",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
    "Have a vendor created for this test, \"PR-S13-109 Vendor\".",
-   "Note the location's time zone (Administration → location settings) and today's date there.",
    "Have vendor invoice \"PR-S13-109-INV\" from \"PR-S13-109 Vendor\" for 1 part at $100.00, posted, paid in full, dated in a month since closed in Accounting Hub."
   ],
   "steps": [
@@ -7802,6 +7804,7 @@
   "title": "A date in a closed period cannot be saved",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
    "Have a vendor created for this test, \"PR-S13-111 Vendor\".",
@@ -8033,13 +8036,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - a manual tester cannot make QuickBooks unreachable for ShopView only",
+  "automation": "AUTOMATION: HOLD - QuickBooks cannot be made unreachable for ShopView alone by hand",
   "refs": "SV-13726 (S13-R64)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png"
   ],
   "held": false,
-  "hold_reason": "a manual tester cannot make QuickBooks unreachable for ShopView only",
+  "hold_reason": "QuickBooks cannot be made unreachable for ShopView alone by hand",
   "basis": [
    "S13-R64"
   ],
@@ -9141,9 +9144,9 @@
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Work on staging at one location.",
    "Have a vendor created for this test, \"PR-S13-134 Vendor\".",
-   "Have two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\" saved on staging before the release reached staging, on two purchase orders, both unpaid.",
+   "Have two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\", saved on staging before the new receiving release was deployed there, on two purchase orders, both unpaid.",
    "Have a work order for a customer created for this test, \"PR-S13-134 Customer\", with an approved part line \"PR-S13-134 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-134 Vendor\" so that it sits on a placed purchase order.",
-   "Make sure the release has now reached staging."
+   "Make sure the new receiving release has now been deployed to staging."
   ],
   "steps": [
    "Open the \"Receive\" tab on \"Tasks\".",
