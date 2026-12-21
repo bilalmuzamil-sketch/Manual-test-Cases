@@ -52,6 +52,15 @@ Intake done; Rule 153 answers recorded below.
 
 QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1–111), 39 withdrawn (the QA lead's reviewer restored 7 of a first 46: old 21, 34, 47, 48, 61, 99, 102). Held drafts on withdrawn questions: released, rewritten and released, or (5 design-version cases) marked `remove`; 130 drafts stay held on 94 questions with new numbers. Report `QUESTION-FILTER-2026-12-21.md`; map `QUESTION-RENUMBER-MAP-2026-12-21.json`; before copy `questions-withdrawn-2026-12-21/`. **Not yet done (local files only):** TMS (`tms-2026-12-21/apply_filter_por.py`, dry run first), the question page, `build/PO-QUESTIONS-OPEN.md`.
 
+## Staging "before" pictures attached (21 Dec 2026)
+
+- Taken on staging v26.50.3-f7114a1 (feature not deployed; DEPLOYMENT-CHECK.md), Staging Heavy Duty - 9919, America/Edmonton: build/po-receiving/staging-before-2026-12-21/ (MANIFEST.json/.md). 75 DONE, 3 BLOCKED.
+- Attached at the end of Preconditions of 74 TMS cases (183 pictures), heading "Before files (taken on staging on 12/21/2026 ...)": script and logs in build/po-receiving/tms-2026-12-21/before-pictures/. Rule 142: tree same, run 99 1,024 before and after, only our 74 entries repointed (none had a result). C10007583 heading corrected to the Asia/Karachi browser time zone.
+- Not attached: PR-S15-S17 C10007431 (staging puts all ordered parts on the one open PO, so two open POs for the same vendor cannot be made), PR-S18-26 C10007518 (staging limits invoice numbers to 21 characters; the 30-character number is refused), PR-INV-083 C10007646 (a PO with no vendor cannot be made). PR-S1-139 C10006707 needs only the deployment date.
+- Dates to keep: PR-S1-42 (PO S2-48294) and PR-S15-S04 (PO S2-48304) reach 11 days old on 1 Jan 2027. PR-INV-074 needs two more POs on two later days; PR-INV-036 needs control invoice PR-INV-36-C received on an earlier day than the run.
+- Draft problems found by the picture run (our own cases, not yet changed): PR-INV-003-2 role lacks the history-logs permission; PR-INV-009/009-2/035/036 steps miss clicking "Add" before "Save & Close"; PR-INV-040-3, 041-4, 095 roles get no Parts or Finance tab; PR-INV-094 role has no Pick button; no QuickBooks sign-in for S15-S08, S17-18, S17-19, INV-081; PR-INV-062-1 needs an Open API key; no Vendor Bill Export in Reports (049-3, 063).
+- Staging leftovers (all ZZAUTOTEST): WO S2-48358, orphan POs for PR-INV-088 and PR-S13-134, renamed invoices *-RETIRED. Shared settings changed only for pictures and restored (MANIFEST.md table).
+
 ## Pre-send question filter applied (21 Dec 2026)
 
 - Skill 07 §6.0 checks a-h on all 150 questions; my own review restored 7 withdrawals (old 21, 34, 47, 48, 61, 99, 102). Final: 111 kept (renumbered 1-111), 39 withdrawn. QA lead approved ("yes apply it").
