@@ -1,5 +1,9 @@
 # Bill To — RESUME (Rule 150: overwritten at every step; read this first after any pause, restart or new session)
 
+## NOW (21 Dec 15:35 UTC)
+- PRD v38 (S11-R5b) checked: one new test 10007759 created (library, folder Reverse and invoice again), passed twice on Staging (Playwright @c10007759, pictures run62/v38new/evidence/). Waiting on W15: (1) add it to run 62 → run62_snapshot.py before, POST /runs/62/items ids [10007759], snapshot --compare, post Passed with the 6 pictures; (2) add the "no AccountingHub live" precondition line to the 11 M6/M7 tests (tms_case_edit.py, preconditions only; scripts already hide AccountingHub, Rule 169 = no script change, say so).
+- Staging sign-in saved 15:21 UTC, ends 22 Dec 10:37 UTC.
+
 ## NOW (20 Dec 11:10 UTC)
 - 20 Dec: QA lead asked me to send the hand-over change note to Mudassir on Slack on his behalf — sent as a direct message (239 tests, pull the latest, README explains).
 - 11:10 UTC: W14 closed ("A"). Hand-over set 239 tests in 21 files (3 quick-click tests added after 4 proof runs, 10006545 + 10006548 out). Playbook build/PLAYWRIGHT-PLAYBOOK.md (§A exclusion question, 11 kinds). Status page v13: 392/392 Passed on Staging (2 release-day = 16 Dec pass, cannot be re-run). Nothing queued; nothing open with the QA lead.

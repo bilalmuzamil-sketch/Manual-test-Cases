@@ -2,6 +2,9 @@
 
 > **Read first: `build/bill-to/LESSONS-BILL-TO.md`** — everything learned testing Bill To (9–16 Dec 2026), by topic, each fact pointing at its learning entry.
 
+## PRD v38 (21 Dec 2026, L0928)
+- PRD v38 (20 Dec) added only S11-R5b (AccountingHub's blocked message instead of M6/M7 where AccountingHub is live). New library test **10007759** (not yet in run 62 — W15), passed twice on Staging by Playwright @c10007759. Run 62 = 400 items: 392 Passed + 8 retired Skipped.
+
 ## Inputs (9 Dec 2026)
 - **TMS run 62 "Bill To - Execution"** (https://tms.shopview.com/runs/62), created 1 Dec 2026 by us: 384 tests, all Untested; 24 sections (Design — how it looks 85, Invoicing to the Bill To 38, Bill To on the work order and part sale Customer card 24, Customer/Bill To/Remit Payment To on invoices and estimates 23, Locked Bill To 22, Change Customer 15, Saved default Bill To 14, Reverse and invoice again 14, Receivables 12, Deleting a customer that pays for others 12, QuickBooks sync 12, What must not change 12, Internal and No Charge 11, Bill Invoices To in New/Edit Customer 10, Authorizer list 10, Invoice email 10, Work Order Log 9, Release day 9, Asset Work Orders tab 8, Customer portal 8, IBS and invoice export 7, Public API 7, Totals and balances 7, AccountingHub 5). Cases in TMS folder 10000025 "Founder Mode (September 2026) / Bill To", brought up to PRD v21 (30 Nov 2026), the 1 Dec design and tech plan rev 4 (run description).
 - **Epic SV-12289 "Bill To"** — Ready for Development (read 9 Dec). **Stories SV-12303 … SV-12321: all "Open"** (read 9 Dec) ⇒ Rule 112: no Story Defect until a story is Ready for QA / Testing QA / QA Complete. Tasks SV-13226, 13231, 13232, 13234, 13235 Board Backlog.
