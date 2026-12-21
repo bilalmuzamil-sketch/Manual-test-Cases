@@ -4,7 +4,7 @@
 - **Epic:** SV-13714. **PRD:** Confluence 943128585 v146 (Draft v1.3). **Design:** claude.ai artifact EGZySpWd8PyEb7DSxmiHsV v1797792174-b3a8.
 - **PO:** Ammar Mughamis. **Design authority:** Fabian Bonjean, Mathieu Lachapelle.
 - **Intake:** `INTAKE-2026-12-21.md`, 3 of 7 PRESENT (missing: tech plan, QA branch, TMS target).
-- **Ticket ledger:** `TICKET-LEDGER.json`, 23 rows, all PENDING-INTAKE.
+- **Ticket ledger:** `TICKET-LEDGER.json`, 23 rows, all NEW-CASES (21 Dec 2026); `ticket_sweep.py` exit 0 (22 tickets, PRD v146 handled).
 
 ## Status (21 Dec 2026)
 Intake done; Rule 153 answers recorded below.
@@ -12,6 +12,15 @@ Intake done; Rule 153 answers recorded below.
 - Design text inventory: `design-2026-12-21/TEXT-INVENTORY.*` (197 files, 3,042 texts, to classify). The design renders locally (recipe in the scratchpad, `support.js` = `artifact-type/dc-runtime.js`).
 - Running: design drive (184 master screens + 194 boards, sweep, flows, visual inventory, design vs PRD) and the V1 baseline / invariant set (plus the run log page 966590477 read in full).
 - Next: classify the text inventory, draft cases per story, PO question page, gates. No case drafted and no TMS write yet.
+
+## Status (21 Dec 2026, evening): drafts done, waiting on the QA lead before any TMS write
+- **1,186 draft cases** in `drafts/ALL-DRAFTS-2026-12-21.json` (proposals in `authoring/proposals.json`): 84 design cases ("Design — how it looks"), 91 "What must not change" (incl. API), 78 "To be Run On Staging", the rest across the 19 story folders. **157 held** on PO questions; **30 are not runnable by hand** (Open API / server checks, `no_manual`).
+- Coverage: 507 of 510 PRD requirement ids have drafts (S3-R19, S7-R5, S7-N5 not testable by hand, reasons in `CODE-COVERAGE-2026-12-21.md`); all 122 section-8 message rows and all 90 invariant rows covered.
+- Gates: merge self-check 0 problems; `tester_readiness_check.py` exit 0 (incl. Rule 141); `timing_coverage_check.py` exit 0; `ticket_sweep.py` exit 0.
+- **PO questions:** 147 on the claude.ai question page https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7 (private; the QA lead shares it with Ammar Mughamis from the Share menu); 119 of them hold the 157 drafts. Full text `PO-QUESTIONS-ALL-2026-12-21.md`; design differences `DESIGN-DIVERGENCE-REGISTER.json`.
+- Retire / rewrite candidates in other suites: `v1-baseline/RETIRE-CANDIDATES.md` (26: 16 created by the QA lead's account, 9 by Vladimir Tomovic, 1 by Parth Fadadu; 11 automated). Nothing touched.
+- **Asked the QA lead (21 Dec):** TMS write permission (new top-level folder, subfolders, run, currency note 12/21/2026); where the 30 not-by-hand drafts go; the 26 candidates; W9's reading scope.
+- Staging "before" pictures: the 78 staging drafts need their before pictures taken on staging before the feature is deployed there (Rule 149/151); PR-S15-S04 needs a part ordered 11 days before deployment.
 
 ## Case-creation answers (QA lead, 21 Dec 2026, Rule 153 set)
 | # | Question | Answer |

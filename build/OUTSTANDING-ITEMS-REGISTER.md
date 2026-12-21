@@ -7,6 +7,17 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+
+## 2026-12-21 — PO and Receiving: 1,186 test cases drafted, nothing written to TMS yet
+
+| Row | Item | Who | Status |
+|---|---|---|---|
+| POR-1 | Permission to write the cases to TMS: new top-level folder "Fast, Flexible Purchase Orders and Receiving (12/21/2026)", its subfolders, a test run and the currency note | QA lead | Asked 21 Dec 2026 |
+| POR-2 | Where the 30 checks that cannot be done by hand go (recommended: their own folder, outside the tester run) | QA lead | Asked 21 Dec 2026 |
+| POR-3 | 26 existing cases in other suites that the new purchase order flow changes or removes (11 automated, so Vlad must hear first) | QA lead | Asked 21 Dec 2026; list in po-receiving/v1-baseline/RETIRE-CANDIDATES.md |
+| POR-4 | Share the question page with Ammar Mughamis (147 questions, 157 cases wait on them) | QA lead | Page ready 21 Dec 2026 |
+| POR-5 | The engineering tech plan, when it exists | QA lead / engineering | Missing |
+
 ## 2026-10-08 — Part Lifecycle full update (PRD v26): what waits on whom
 
 - **Done:** 61 cases rewritten and 198 new (C425585–C425782) under section 20439; 288 of 288 requirements covered. Report: `build/founder-mode/part-lifecycle/update-2026-10-08/FULL-UPDATE-2026-10-08.md`.
