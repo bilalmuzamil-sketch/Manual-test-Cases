@@ -33,6 +33,7 @@ test.describe('11b · Reverse with AccountingHub on', () => {
   // 10000789/10000790 this test saw a bare "Reverse". It therefore runs in its OWN worker (test.use workplace → fresh sign-in, fresh browser)
   // and requires a 200 answer from AccountingHub about an invoice (a hidden browser answers 403 "hidden in this test browser").
   test('10007759 · AccountingHub live: Reverse on a paid invoice shows AccountingHub\'s message @c10007759', async ({ s, page }) => {
+    test.setTimeout(600_000);   // 21 Dec 2026 r5e-2: 5 customers + 3 invoiced work orders overran 240 s on a slow Staging, at step 6 after every check had passed
     const MSG = 'This action is blocked because this transaction is linked to other accounting activity.';
     const asked: string[] = []; page.on('response', (r) => { if (/\/api\/accounting-restrictions\//.test(r.url())) asked.push(`${r.status()} ${r.url().split('/api/')[1]}`); });
     async function blockedReverse(J: { id: string }, banned: string) {

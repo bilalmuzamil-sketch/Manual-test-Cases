@@ -41,6 +41,8 @@ Before writing or proving any hand-over scripts for a feature, put ONE question 
 
 ## B. Mistakes I made — never again
 
+- **A seed-heavy test with the default limit (21 Dec, L0928).** 10007759 seeds 5 customers and 3 invoiced work orders; the 240 s default ran out at the last step on a slow Staging. Give such a test its own `test.setTimeout(600_000)` when written, not after it fails.
+
 - **A browser-only "hide" leaks into every later test (21 Dec, L0928).** The Bill To harness shares ONE browser per worker (`s.page`); `hideAccountingHub()` adds a route + init script to that browser, so every test after it also has AccountingHub hidden. Test 10007759 (needs AccountingHub ON) passed alone twice and failed twice after 10000789/10000790. Fix: a test that needs the opposite state goes in its OWN FILE with a top-level `test.use({ workplace: … })` (fresh worker → fresh sign-in and browser; Playwright REFUSES a worker option inside a `test.describe`, and that error stops the whole file loading — run `npx playwright test --list <files>` after such a change) and asserts the state it depends on (a 200 answer about an invoice, not the 403 "hidden in this test browser"). Prove such a test both alone AND in the order it will really run in.
 
 - **Boxes in the wrong place on annotated pictures (21 Dec, L0928).** `annotate_v2.py --mark x,y,w,h` takes the SOURCE picture's pixels; for a 2× capture that is CSS px × 2. Half-size numbers drew every box in the top-left quarter. Always open the finished picture and look before sending it.

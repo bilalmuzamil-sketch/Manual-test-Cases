@@ -32,6 +32,10 @@ npm run report                  # HTML report (failures keep a screenshot + trac
 - Needs Node 22, `npm ci`, `npx playwright install --with-deps chromium`, and the env vars above as secrets. Example workflow: `ci/github-actions-example.yml`.
 - Open point: the Google session cookie expires; an unattended nightly job needs either a refreshed secret or a non-Google test login on the target site.
 
+## PRD v38 (21 Dec 2026)
+- `tests/11b-reverse-accountinghub-on.spec.ts` — case 10007759 (S11-R5b: AccountingHub's blocked message instead of the Reverse warnings). Library only, NOT in run 62 and NOT in the hand-over set (QA lead 21 Dec). Its own file on purpose: it needs AccountingHub ON, and every other Reverse test hides it in the shared browser. Proved on Staging v26.50.3-f7114a1 alone (r5b ×2) and after the hiding tests (r5e ×2).
+- The 11 Reverse warning tests got a precondition line (organization without AccountingHub live); their scripts already hide AccountingHub, so no script change (Rule 169), re-run r5e ×2.
+
 ## Not automated (and why)
 
 Rule 115: a case is automated only when a test can judge it fairly; otherwise it stays a hand check and is named here.
