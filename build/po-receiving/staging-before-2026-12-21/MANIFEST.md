@@ -2,7 +2,7 @@
 
 Staging `v26.50.3-f7114a1`, location Staging Heavy Duty - 9919, app time zone America/Edmonton, browser time zone America/Edmonton, pictures at 2x. Feature not deployed (see DEPLOYMENT-CHECK.md). Full detail per case in MANIFEST.json.
 
-Totals: BLOCKED 3, DONE 74, PENDING 1
+Totals: BLOCKED 3, DONE 75
 
 | Draft | TMS id | Status | Pictures | Note |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Totals: BLOCKED 3, DONE 74, PENDING 1
 | PR-INV-022-2 | 10007570 | DONE | 2 |  |
 | PR-INV-035 | 10007581 | DONE | 4 |  |
 | PR-INV-035-2 | 10007582 | DONE | 3 |  |
-| PR-INV-036 | 10007583 | PENDING | 0 |  |
+| PR-INV-036 | 10007583 | DONE | 6 |  |
 | PR-INV-037 | 10007584 | DONE | 1 |  |
 | PR-INV-038 | 10007585 | DONE | 2 |  |
 | PR-INV-040-3 | 10007588 | DONE | 2 |  |

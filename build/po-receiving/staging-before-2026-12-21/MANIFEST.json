@@ -3093,7 +3093,7 @@
   "PR-INV-036": {
    "tmsCaseId": 10007583,
    "title": "PO and receipt dates still follow the location's time zone",
-   "status": "PENDING",
+   "status": "DONE",
    "reason": null,
    "user": "PR-INV-36 Tester",
    "tester": {
@@ -3116,10 +3116,80 @@
    "records": {
     "vendor": "13af39fd-b19e-496f-b916-9b9fe0b43638",
     "part": {},
-    "control": "PR-INV-36-C must be received at midday location time on an earlier day: not possible today (cannot back-date); create it on a later day before deployment."
+    "control": "PR-INV-36-C must be received at midday location time on an earlier day: not possible today (cannot back-date); create it on a later day before deployment.",
+    "beforePicture": {
+     "poNumber": "I-1718",
+     "vendorInvoice": "PR-INV-36-1",
+     "retiredFirstTry": {
+      "poNumber": "I-1717",
+      "vendorInvoice": "PR-INV-36-RETIRED"
+     },
+     "vendorCreditTerm": "Net 7"
+    }
    },
-   "screenshots": [],
-   "notes": null,
+   "screenshots": [
+    {
+     "file": "PR-INV-036/01-new-po-filled.png",
+     "what": "New PO filled (browser on Asia/Karachi, a day ahead of the location)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T19:06:17.751Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    },
+    {
+     "file": "PR-INV-036/02-new-po-after-add.png",
+     "what": "After clicking Add: the line is in the PO table (the line is only added after Add today)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T19:06:20.590Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    },
+    {
+     "file": "PR-INV-036/03-po-list-after-save.png",
+     "what": "Purchase Orders after Save & Close (Created On)",
+     "url": "/parts/orders",
+     "takenAt": "2026-12-21T19:06:25.368Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "Purchase Orders search Search width_normal New PO Work Order arrow_drop_up Purchase Order Number arrow_drop_up Vendor arrow_drop_up Order Status arrow_drop_up Created On arrow_drop_up Ordered By arrow"
+    },
+    {
+     "file": "PR-INV-036/04-receive-filled.png",
+     "what": "Receive Parts filled; Invoice Date left at its default",
+     "url": "/order/45325bd9-777d-4f2f-a9f6-613319785835?receive=1",
+     "takenAt": "2026-12-21T19:06:35.010Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "arrow_back Purchase Order I2-1718 Purchase Order Details Purchase Order Number I2-1718 Date Ordered Dec 21, 2026 Vendor(s) PR-INV-36 Vendor Ordered By PR-INV-36 Tester Note \u2014 PR-INV-36 Vendor 1 part V"
+    },
+    {
+     "file": "PR-INV-036/05-vendor-invoices.png",
+     "what": "Vendor Invoices searched for PR-INV-36 (dates)",
+     "url": "/parts/deliveries?search=PR-INV-36",
+     "takenAt": "2026-12-21T19:06:44.506Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "Vendor Invoices search cancel Work Order arrow_drop_up Invoice Number arrow_drop_up Order Number arrow_drop_up Received By arrow_drop_up Vendor Name arrow_drop_up Date Received arrow_drop_up Invoice D"
+    },
+    {
+     "file": "PR-INV-036/06-po-detail.png",
+     "what": "PO / vendor invoice detail dates",
+     "url": "/parts/delivery/f39a8498-c582-49a4-abf2-1250ea578810",
+     "takenAt": "2026-12-21T19:06:51.803Z",
+     "version": "v26.50.3-f7114a1",
+     "user": "PR-INV-36 Tester",
+     "browserTimeZone": "Asia/Karachi",
+     "pageStart": "Vendor Invoice edit_note PR-INV-36-1 Invoice date Today Due date Dec 28, 2026 Vendor PR-INV-36 Vendor Delivery Details I-1718 Date received Today Ordered by PR-INV-36 Tester Received by PR-INV-36 Test"
+    }
+   ],
+   "notes": "Taken 21 Dec 2026 19:05 UTC = 22 Dec 00:05 in Asia/Karachi (browser time zone) and 21 Dec 12:05 at the location (app time zone America/Edmonton; the draft names America/Denver, which has the same offset in December). PO I-1718 (screen I2-1718) and vendor invoice PR-INV-36-1 made through the screens as PR-INV-36 Tester, Invoice Date left at its default. Vendor PR-INV-36 Vendor is on Net 7 (set at 19:04 UTC; the first try at 19:02 ran while the vendor was still Net 30, so its receipt was renamed PR-INV-36-RETIRED, PO I-1717). The control invoice PR-INV-36-C was not made: it must be received at midday location time on an earlier day, and nothing can be back-dated, so it has to be made on a later day before deployment.",
    "settingsChanged": [],
    "futureDate": null
   },
